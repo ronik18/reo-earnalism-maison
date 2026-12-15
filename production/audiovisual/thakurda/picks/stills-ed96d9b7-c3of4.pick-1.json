@@ -1,0 +1,468 @@
+{
+  "advisories": {
+    "f01s016-12": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s016-3": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s016-4": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: gas cylinder"
+    },
+    "f01s016-6": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s016-7": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable, modern high-rise building, spotlight"
+    },
+    "f01s018-1": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable"
+    },
+    "f01s018-10": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: air conditioner, electric cable, spotlight"
+    },
+    "f01s018-13": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: air conditioner, modern high-rise building"
+    },
+    "f01s018-17": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s018-7": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s018-9": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: utility pole"
+    },
+    "f01s019-5": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable, modern high-rise building, spotlight"
+    },
+    "f01s019-7": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: modern high-rise building, utility pole"
+    },
+    "f01s019-8": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: air conditioner"
+    },
+    "f01s020-10": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: modern eyeglasses"
+    },
+    "f01s020-15": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: air conditioner, spotlight"
+    },
+    "f01s020-3": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: plastic"
+    },
+    "f01s020-5": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: plastic"
+    },
+    "f01s021-10": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: gas cylinder, plastic"
+    },
+    "f01s022-11": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: modern high-rise building"
+    },
+    "f01s022-12": {
+      "candidate": 1,
+      "why": "gate needs review: a hand could not be judged attached or detached"
+    },
+    "f01s022-2": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: plastic"
+    },
+    "f01s022-4": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s022-6": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    }
+  },
+  "choices": {
+    "f01s016-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-10--c1.png",
+      "sha256": "ba302dc38e737dc156a339db8225abca921fcfcea9fdad4816107127e984bbdb"
+    },
+    "f01s016-11": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-11--c1.png",
+      "sha256": "ffe8fa336392ec0d299aa413ff21d1f80b4d10cab49517dec0b314cfa9656334"
+    },
+    "f01s016-12": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-12--c1.png",
+      "sha256": "8abba65e4d71f88c18db772d1166c0b7a91e41a71faf6ebcc064ef5eba78aa8a"
+    },
+    "f01s016-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-3--c1.png",
+      "sha256": "bda810bfc81252d76b03b9a7320e721b81c2232eec2e2b2d4a326ec1ca66fcc7"
+    },
+    "f01s016-4": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-4--c1.png",
+      "sha256": "79a65dcd4016d0d89f8c584e00f48943798011fab86438567e052a21de59766b"
+    },
+    "f01s016-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-6--c1.png",
+      "sha256": "07cca7852042e4e52c8114d71ce7fbf8a891cf811a0f1df08a2f1e07ad0d54ef"
+    },
+    "f01s016-7": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-7--c1.png",
+      "sha256": "b8e95fea34fad90858b4a637cdd9e06bc8316b0453c865d4d86d08b87e0d0c9f"
+    },
+    "f01s016-8": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-8--c1.png",
+      "sha256": "a71d62cb84a40b2741548d33e5d06e8e40916ef1685ae80c8e9e23f8b7e7c1ed"
+    },
+    "f01s016-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s016-9--c1.png",
+      "sha256": "000bc2aed29ce67ac4f8a2f6b0ed22824eca527a50ceb5cb93e1cc97879b0108"
+    },
+    "f01s018-1": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-1--c1.png",
+      "sha256": "a4a308620b509650d7e51bef68079188cf2854b015e32c86e8736f2ccadde6c7"
+    },
+    "f01s018-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-10--c1.png",
+      "sha256": "4068be7211b4dc77242f3621be20d0d793f30595a5482c6edcfe6e138931f01a"
+    },
+    "f01s018-13": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-13--c1.png",
+      "sha256": "b50fb6a8d06e9d452c7efdb3cefc3e743515f6de036385cec0dc755e0e054c59"
+    },
+    "f01s018-16": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-16--c1.png",
+      "sha256": "5dc2566b55ae281fef1afe48afe2366ee402ba54ec460e183daf928ebb964235"
+    },
+    "f01s018-17": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-17--c1.png",
+      "sha256": "099b534ab75a391ee68aab761a53e740c97a12722cb0b56224825b71ac76377b"
+    },
+    "f01s018-2": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-2--c1.png",
+      "sha256": "8369f06dee928471baa52207e06f44f663e135c46dd7d00fca04ffb60953f3df"
+    },
+    "f01s018-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-3--c1.png",
+      "sha256": "8388be52ce7aced993206404850e0fa055fddc6142cad49450da167d56b56554"
+    },
+    "f01s018-5": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-5--c1.png",
+      "sha256": "24485543795fe3bfe7064859b5eb8f1186f04b5f2c2ca314d1a59edf5a154c0c"
+    },
+    "f01s018-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-6--c1.png",
+      "sha256": "720ca1583bc41c5fc2f269428228be855e55b87a08474f3d1ebe421b95ff491f"
+    },
+    "f01s018-7": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-7--c1.png",
+      "sha256": "c8cbb3eb0250f166f141401fc28a4dc8fe44f1ec7cc7620e8090dc0e94779f96"
+    },
+    "f01s018-8": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-8--c1.png",
+      "sha256": "8ae5b62893d56f8685a0ffd69b75230c8c4ad2b57edb906f521150c4e7c34835"
+    },
+    "f01s018-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s018-9--c1.png",
+      "sha256": "c82d85d82e44d1564e77a7abf94bcd9b2c2677ce92cd4e79b755e85d37aa69d6"
+    },
+    "f01s019-1": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-1--c1.png",
+      "sha256": "fd4224b45957c2152840f7b0f2ebf6f8e304f871dc4eb0f55921c46ecc8f427c"
+    },
+    "f01s019-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-10--c1.png",
+      "sha256": "95c084037bc62fe53a12a49cd2c46a9786fb5f3871c19cd1a99ad560b6afeefe"
+    },
+    "f01s019-11": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-11--c1.png",
+      "sha256": "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8"
+    },
+    "f01s019-12": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-12--c1.png",
+      "sha256": "2fe802b2a1cfa988350f46ba0d05a5d3de80e68f92f73c8bf484bd7edd6d0fc3"
+    },
+    "f01s019-13": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-13--c1.png",
+      "sha256": "9f946cf41088006becb4173cbd7211bc49adf2b1bd4d5dbe429f841c665219db"
+    },
+    "f01s019-14": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-14--c1.png",
+      "sha256": "4c41436a37639eab603fea7fc76607e4e600999f1c465154a06e07cea9e6542d"
+    },
+    "f01s019-15": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-15--c1.png",
+      "sha256": "9c129a6d54d4d916d101437719505619b9a390cd3384f10690c17774f9ee055d"
+    },
+    "f01s019-16": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-16--c1.png",
+      "sha256": "3ce07d3e3c5f4be32ed079ca9ab3168a89608d9ae868bed7319f8ed3d50ee376"
+    },
+    "f01s019-17": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-17--c1.png",
+      "sha256": "528a5c8ec1efe06f8e0bdb1ddc0c683587949740e30cf8c9f01e0f13fc493a1f"
+    },
+    "f01s019-18": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-18--c1.png",
+      "sha256": "a847161e5db50c05499a01f44ddbef03479fd432d9e8ce653bc788894a784a05"
+    },
+    "f01s019-2": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-2--c1.png",
+      "sha256": "385da4319aa56b74d5b461f579fd96546720612ae35e22dcfebd68c23066547b"
+    },
+    "f01s019-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-3--c1.png",
+      "sha256": "7100a4500392ea4f78b7dd14d416352828fb4e9d412be29ea032381daa47b4ef"
+    },
+    "f01s019-5": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-5--c1.png",
+      "sha256": "37729ecc368656614888adea47d999f1222ee0cc8eced6acfb39036f8d7d995a"
+    },
+    "f01s019-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-6--c1.png",
+      "sha256": "afb8b2f5b753812fa865f2cafe20a0a3b06f2ca0a6e301e4cbf761e847ebcb8b"
+    },
+    "f01s019-7": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-7--c1.png",
+      "sha256": "fb12e9e4dd192b98b2f9b467e1ab3ba8e30ff971da6e7538be15c81085514974"
+    },
+    "f01s019-8": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-8--c1.png",
+      "sha256": "b4cdbe977874832bd5f85811aab5057511367b9da49f931e2af35259e6e6114e"
+    },
+    "f01s019-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s019-9--c1.png",
+      "sha256": "76df5d65dba34e09617d32ace433082bcde497b2956fd53ebc352f4814c60116"
+    },
+    "f01s020-1": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-1--c1.png",
+      "sha256": "2aad17a2bb8ecae0674e95711f529458294fc3173b852d76bda13542eb2e59fc"
+    },
+    "f01s020-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-10--c1.png",
+      "sha256": "b018f8049ebff1e550ffbba4b18ef22a47ed504b972b0534eba81036610a0910"
+    },
+    "f01s020-12": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-12--c1.png",
+      "sha256": "91f324acbfd8a1f5b6dd3e50e9520f90871401d2b7ec5977c06dc6b75412338f"
+    },
+    "f01s020-13": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-13--c1.png",
+      "sha256": "0fbd09ae1f5b57310b81feba60809380d8496a13f212370c6a3a174a2def2b43"
+    },
+    "f01s020-14": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-14--c1.png",
+      "sha256": "2f8ef8c0f99c0e0181b8517e875f3d483537da9777b274f0f29d3789b37a1efe"
+    },
+    "f01s020-15": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-15--c1.png",
+      "sha256": "b4d0cfe4aef29062de3a128d9fc4b4dd77581b8cd5e6adc3b61955170fda6f64"
+    },
+    "f01s020-2": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-2--c1.png",
+      "sha256": "2cad3ce3074b4c9b6ccaa58bf77419db1fd73bfc4bfb36099415e958d64f50bc"
+    },
+    "f01s020-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-3--c1.png",
+      "sha256": "0fbf4d45628a9a42e68ba6d1506b2d82049716b98cec95b260df69fa39257b1e"
+    },
+    "f01s020-5": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-5--c1.png",
+      "sha256": "38eb2041c4ca6e813c925e68e8c5987d9f6024cfdd3eec3066c827fb7ad41d2a"
+    },
+    "f01s020-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-6--c1.png",
+      "sha256": "d11b85886126147da1a91bd1b70347b54142bf53b8eb949e9f087c98736a5c29"
+    },
+    "f01s020-8": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-8--c1.png",
+      "sha256": "66f71b370d8f95eae232567f162599fa91e2602a13c73755ac72349a0c056dff"
+    },
+    "f01s020-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s020-9--c1.png",
+      "sha256": "49ca5e77db49feeac9f7d2a704d1b5a671cbddb8b6948b41f2d297dd22a85f92"
+    },
+    "f01s021-1": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-1--c1.png",
+      "sha256": "6f1e24d2187fbaa8d61bb6600355bf1b2dc9448fa804383203e08ed4c129917c"
+    },
+    "f01s021-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-10--c1.png",
+      "sha256": "e513e5988f97f9dd84e4e1e6c54fa9b8049b03c705fa0514d1a6a398cd4bcdb9"
+    },
+    "f01s021-2": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-2--c1.png",
+      "sha256": "46a9575c9ecc0825709603af473da8c94747444a3274a1f29d19d4f760274515"
+    },
+    "f01s021-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-3--c1.png",
+      "sha256": "c5d6ac60e7c25857c781078115d0a026aa3ff358bcba8b4f66475bbf529acd1e"
+    },
+    "f01s021-4": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-4--c1.png",
+      "sha256": "913c59dc0a338d930d9d989ffbaa0cd58283d0c2b877c21b6c2128226c217809"
+    },
+    "f01s021-5": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-5--c1.png",
+      "sha256": "bc769ec886dd758384448051051544118b7355f016f5487cc7875d7348d8331b"
+    },
+    "f01s021-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-6--c1.png",
+      "sha256": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8"
+    },
+    "f01s021-7": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-7--c1.png",
+      "sha256": "b114ca8fa5f26726bf5daedee05c492991045a95ce5f72bfb354238c5edaf3fa"
+    },
+    "f01s021-8": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-8--c1.png",
+      "sha256": "69c0e6cf702da243cf762972526e14468a2f6b01b8a6468b8374549aa2100d5c"
+    },
+    "f01s021-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s021-9--c1.png",
+      "sha256": "8c8edcebcc6646a54b08292394c30218bc50b733f71a250a703d67419828779d"
+    },
+    "f01s022-1": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-1--c1.png",
+      "sha256": "8b911982572ee5e2a9ed2136353c9c9cbc95f8ce6eb5ec02d1e84f176e5234c6"
+    },
+    "f01s022-10": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-10--c1.png",
+      "sha256": "b85e614ac99d2ffad00092e185e83923b2424ca509b5e70ba9adcb232420390c"
+    },
+    "f01s022-11": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-11--c1.png",
+      "sha256": "3cfcb019f48cc2612b7385ea9dc8797a54709634166577cb9ae990774eeba0d0"
+    },
+    "f01s022-12": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-12--c1.png",
+      "sha256": "760970f2f07369ed03982cf2fd77c4c4a1aac1652ca99344b6631bd5fd1bb566"
+    },
+    "f01s022-13": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-13--c1.png",
+      "sha256": "f84c850829e1e693bbf78d8571e63f2ce120e6a5311b4212e1e1deff43444636"
+    },
+    "f01s022-14": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-14--c1.png",
+      "sha256": "6ad7d7dede2e2f2e337bf6d2d2e48225788ffd078a86951e1af6dc6cc32ace10"
+    },
+    "f01s022-15": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-15--c1.png",
+      "sha256": "35300604b668340709f9a3fb6d50db9ebd2ffdef92f8fa383a4300f7bbd45066"
+    },
+    "f01s022-2": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-2--c1.png",
+      "sha256": "deb5f42f0dc34371706ca156e13e86af0d025249a6eaef9afdbb1ba14f7d81b3"
+    },
+    "f01s022-3": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-3--c1.png",
+      "sha256": "a57f3b55a0af2ad2f2c3e4124d8c8dd719942b0db3af4ce7368eb14935d8e963"
+    },
+    "f01s022-4": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-4--c1.png",
+      "sha256": "7793a4b041aefa7ea08075d9ca0c8633f686cb206a536204d01432cbac431856"
+    },
+    "f01s022-5": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-5--c1.png",
+      "sha256": "44f970728e58eac29941074a45de90763957b5b822f9de9e78ae6be18e04892d"
+    },
+    "f01s022-6": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-6--c1.png",
+      "sha256": "a6e6ac6b1139e76ef593163cb78cf0e2b261be678d159122f69d80b539c56629"
+    },
+    "f01s022-9": {
+      "candidate": 1,
+      "file": "stills/stills-ed96d9b7-c3of4/f01s022-9--c1.png",
+      "sha256": "427347f00969b7246041b3d9217ebeee9e86f78cf3c4714799b4caf1c51bb651"
+    }
+  },
+  "job_id": "stills-ed96d9b7-c3of4"
+}

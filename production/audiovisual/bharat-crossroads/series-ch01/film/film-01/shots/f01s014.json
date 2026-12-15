@@ -1,0 +1,517 @@
+{
+  "scene_id": "f01s014",
+  "spine": "Nehru's most durable settlement with Pakistan was over water: the Indus Waters Treaty divided the rivers, solved neither Kashmir nor trust, yet showed that institutions can make hostility administrable.",
+  "seconds": 70.654,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.928,
+      "framing": "top-down close",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a hand-inked map of a great river system on warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight, six rivers fanning down from mountains to one estuary, the three right-hand rivers washed deep ink-blue, the three left-hand rivers pale teal, a pair of brass dividers resting across the plain unlettered paper on a wooden atlas table",
+      "bible_refs": [],
+      "sound": {
+        "vo": "With Pakistan, Nehru’s most durable settlement was not over land but water.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "match"
+    },
+    {
+      "n": 2,
+      "start": 5.928,
+      "end": 8.523,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the harbour of Karachi of the early nineteen-sixties seen from the water, wooden dhows at anchor before a row of sandstone colonial buildings, hazy warm light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "On 19 September 1960, in Karachi,",
+        "sfx": [
+          "harbour water"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.523,
+      "end": 11.378,
+      "framing": "portrait, head and shoulders",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "a realistic graphite pencil portrait drawn on screen on warm aged paper from a public-domain photograph, labelled as a pencil illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Nehru, Pakistani President Ayub Khan,",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "AYUB KHAN",
+        "label": "AYUB KHAN|pencil illustration"
+      }
+    },
+    {
+      "n": 4,
+      "start": 11.378,
+      "end": 13.459,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long polished mahogany table in a high-ceilinged state room of the early nineteen-sixties in Karachi, three high-backed chairs, three plain leather folders laid open with blank cream sheets, afternoon light through tall shuttered windows, warm ochre walls",
+      "bible_refs": [],
+      "sound": {
+        "vo": "and the World Bank’s",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 13.459,
+      "end": 17.359,
+      "framing": "close-up insert",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.02,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the gold nib and barrel of a fountain pen resting on cream treaty paper, a dark sleeve cuff at the frame edge, warm afternoon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "representative signed the Indus Waters Treaty. The treaty",
+        "sfx": [
+          "pen nib on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 17.359,
+      "end": 20.444,
+      "framing": "top-down close",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "close view of the plain unlettered hand-inked river map, the three right-hand rivers washed deep ink-blue, the three left-hand rivers pale teal, the points of brass dividers resting on the blue rivers, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "allocated the eastern rivers to India and",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 20.444,
+      "end": 23.319,
+      "framing": "aerial wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks",
+      "bible_refs": [],
+      "sound": {
+        "vo": "the western rivers primarily to Pakistan,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 8,
+      "start": 23.319,
+      "end": 26.16,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a stone canal headworks on the Punjab plains, a row of iron sluice gates letting water into a narrow irrigation canal between green wheat fields, morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "subject to specified Indian uses.",
+        "sfx": [
+          "water lapping"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 9,
+      "start": 26.16,
+      "end": 29.554,
+      "framing": "medium close",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two identical cloth-bound treaty volumes lying side by side on green baize, each tied with plain ribbon, a brass inkstand between them, soft daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The treaty was both practical and symbolic.",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 29.554,
+      "end": 31.627,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the snow-dusted ridgeline of the Kashmir mountains above a valley of pine, low cloud on the peaks, cold blue-grey light, slate and frost-white palette",
+      "bible_refs": [],
+      "sound": {
+        "vo": "It did not solve Kashmir.",
+        "sfx": [
+          "wind"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 31.627,
+      "end": 35.132,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a striped wooden barrier pole lowered across an empty frontier road at dusk, two plain sentry boxes facing each other across it, dry scrub plain, long shadows",
+      "bible_refs": [],
+      "sound": {
+        "vo": "It did not produce trust between India and Pakistan.",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 35.132,
+      "end": 41.973,
+      "framing": "top-down medium",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "a draughtsman's table with an engineering drawing of a row of sluice gates in ink-blue linework on cream paper, brass compass and celluloid set squares lying on it, plain unlettered drawing, warm window daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "But it showed that even adversarial states could create a working mechanism around a shared necessity.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "Warm window daylight slowly brightens across the cream engineering drawing of the sluice gates while dust motes drift through the light above the brass compass and set squares",
+        "A gentle breath of air lifts the edge of the drawing and lets it settle back flat beside the celluloid set squares, the daylight steady"
+      ]
+    },
+    {
+      "n": 13,
+      "start": 41.973,
+      "end": 46.141,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a broad stone barrage across a wide plains river, brown monsoon water surging through a long row of raised iron sluice gates in white spray, early morning haze, muted teal and ochre light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Water forced a realism that territory had denied.",
+        "sfx": [
+          "rushing water"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 14,
+      "start": 46.141,
+      "end": 47.811,
+      "framing": "top-down medium",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.03,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a scatter of plain blank pale sheets of yellowed paper around a brass paperweight on the atlas table, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "In later decades, the",
+        "sfx": [
+          "quiet room tone"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 47.811,
+      "end": 53.342,
+      "framing": "medium",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the cloth-bound treaty volume standing upright on a tall archive shelf among rows of plain buff war-year files, a shaft of dusty light across it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "treaty would acquire an almost mythic reputation for surviving wars and crises,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 16,
+      "start": 53.342,
+      "end": 58.008,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a broad stone barrage across a wide plains river, a long row of raised iron sluice gates, water running low and slow below them, a single hairline crack up one pale stone pier, hard white midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "though its endurance would itself come under strain in the twenty-first century.",
+        "sfx": [
+          "wind"
+        ],
+        "music": "cold drone, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        13
+      ]
+    },
+    {
+      "n": 17,
+      "start": 58.008,
+      "end": 60.93,
+      "framing": "top-down close",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.03,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the brass dividers folded shut and laid across the plain unlettered hand-inked river map, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The larger lesson was less sentimental:",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 18,
+      "start": 60.93,
+      "end": 65.048,
+      "framing": "aerial wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two rivers running side by side across a hazy ochre plain seen from high above, two parallel ribbons of teal water a mile apart, soft afternoon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "peace sometimes survives not because countries like each other,",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 19,
+      "start": 65.048,
+      "end": 70.654,
+      "framing": "medium wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a quiet commission office, a long row of plain grey steel filing cabinets, one drawer open with neat buff folders, warm late-afternoon light through a tall window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "but because institutions make hostility administrable.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 16,
+    "at": 55.96
+  },
+  "motifs": [
+    "the Atlas Table: a hand-inked unlettered map on warm paper with brass dividers (the series spine), now drawn as a river system",
+    "the dossier: plain buff files and cloth-bound volumes as objects, now the treaty volumes and the commission's filing cabinets",
+    "the cold blue-grey ridgeline of Kashmir, now seen only for a moment behind a treaty that 'did not solve Kashmir'"
+  ],
+  "fidelity": "Checked against the f01s014 text and the neighbours f01s013 (Suez/Hungary, the charge of selective caution) and f01s015 (Goa). Only the people the text names appear, as a sketch: Ayub Khan (shot 3, on 'Nehru, Pakistani President Ayub Khan', 8.52-11.38 s, 2.86 s since the 10 Dec retime (was 4.62 s; kept short because the only cleared portrait is from 1972), with 'Nehru,' (8.59-9.5 s) spoken over it: the only measured pause of 0.15 s or more inside that clause (0.33 s, 10.46-10.79 s, before 'Ayub Khan,') would leave the sketch 0.8 s, so the portrait stays over 'Nehru,' (a known mismatch, not cut); the Ayub sketch clip must be redrawn to 2.86 s); 'in Karachi' is the harbour (shot 2); Nehru is not drawn here (his sketch is in f01s015). The signing (shots 4-5) shows a state room and a pen on a plain sheet in Karachi, no faces, no legible text (shot 5 is a nib and barrel on paper with a sleeve cuff at the frame edge, no seal); the river map shows the three right-hand (eastern) rivers in ink-blue (India) and the three left-hand (western) in teal (Pakistan) as the text allocates them, no lettering; 'subject to specified Indian uses' is a canal headworks, not a dam on a western river. Kashmir (shot 10) is only a ridgeline, no claim beyond the words; 'did not produce trust' is an empty frontier barrier, no soldiers. The hosted barrage (13) and the barrage at the peak (16, 'endurance would itself come under strain') with water running low and slow and one hairline crack in a pier, no drought claim add no claim beyond the book's own sentence (no date, no event shown). Peak at 56.1 s (79.5%) on 'strain', planted by the surging barrage of shot 13. Last shot (filing cabinets in warm light) hands off to f01s015's opening on the sea off the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Retime fix 10 Dec 2026: shot 12 (6.3 s of speech, only a 0.08 s pause inside) is a planned Wan beat (still life motion only: no people, hands, faces or lettering; the picked still is its first frame); no clip is requested. Review fix 10 Dec 2026 (autonomous): shot 14's sfx 'paper rustle' (static sheets under a paperweight, nothing moves) is now 'quiet room tone'.",
+  "speech_end": 68.654,
+  "compute": {
+    "stills": 18,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611,
+    "hosted_shots": 3,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T15:02:17+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "ba46323c7dcd7f021745287a3aa4aafb019c952cb6710a750f79e38093aa7cb5",
+    "input_sha256": "d05c2a354401d5d0005937f47e30d62d993010aaa4924e301b6f81008cbcf76c",
+    "wan_shots": [
+      12
+    ],
+    "hosted_shots": [
+      7,
+      8,
+      13
+    ],
+    "sketch_shots": [
+      3
+    ]
+  }
+}

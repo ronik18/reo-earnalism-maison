@@ -1,0 +1,32 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s005",
+ "clips": [
+  {
+   "shot": 2,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the picked still, static locked-off camera, motion as the plan names it",
+   "start_still_sha256": "dee0c1b65d8a7632c0e7436a62b9c6fddc463fad61bfabf35206db2021ac4c74",
+   "job_id": "job_574e594e-f162-4544-9a4b-6c95518234d1",
+   "credits": 60,
+   "file": "f01s005-2.mp4",
+   "sha256": "540258533be1c184af907c0b74e99e6ecf3525a2dfb9b6501c550a9e84e0783b",
+   "retrieved_at": "2026-12-09T19:16:05Z"
+  },
+  {
+   "shot": 8,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the picked still, static locked-off camera, motion as the plan names it",
+   "start_still_sha256": "e983d89563119f4362bb19d06f6b0f1c9e9a29bc709e6acff9a797b6451a62fa",
+   "job_id": "job_852924fe-6747-44bd-8491-b9a39224f201",
+   "credits": 40,
+   "file": "f01s005-8.mp4",
+   "sha256": "a54bd5e682c3082bc93e95ba46c767c5544b85db3c92b727aec97939b555b685",
+   "retrieved_at": "2026-12-09T19:16:05Z"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "69e5fa5ec0989e9f7cc3a044c8ee7bfa2c8082a4891db74f49a3f9e171974bee",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-3",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "story": "head is turned in side profile and tilted, not thrown back in a full open laugh; wall behind is a flat saturated yellow with no thin bar of light on the face"
+    },
+    "C": {
+      "anatomy": "the upper teeth show two sharp canine points like fangs, and flat orange patches sit over both lids and brow like a mask; the nose is a drawn blunt wedge",
+      "identity": "narrow, spiky-haired face with small flat ears, thinner and rougher than the face in the other candidates and the neighbouring narrator shots"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its fang-like canines and orange lid patches are read as stylised bar-of-light shapes rather than defects; it best matches the brief (plain wall, thin bar of light, head thrown back, eyes shut) whereas B has candles, a picture frame and shelf clutter behind."
+}

@@ -1,0 +1,2080 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r2-03",
+  "edit-thakurda-batch-20261214-r2-04",
+  "edit-thakurda-batch-20261214-r2-05"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layers 2 and 6: full-size and zoomed crops (1.0-3.0x) of faces, chins, ears, eyes, hands and edges, per-cell difference maps against the source, edge-strip scans and an equalized pass for faint lettering; doubt is a defect. Canon from specs/world-bible.json (Kailas: bald crown, short white fringe at the sides and back stopping at ear level, white brows, full white moustache, clean chin and jaw, no hat or mark; on the visit day f01s020-f01s023 a white folded pagri and a white silk jamajora coat; Kusum: small black bindi, single black plait, faded blue sari; Ganesh, the friend and the narrator as in the bible). Every canon fault is listed, and faults already in the source are marked inherited: true. A candidate fails on any blocking fault, inherited or new; shot-spec mismatches that are not canon are listed as non-blocking",
+ "coordinates": "pixels in the 1344x768 candidate image, box = [x0,y0,x1,y1]; [0,0,1344,768] for a whole-frame fault",
+ "status": "complete",
+ "items": [
+  {
+   "key": "f01s019-16",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "lost expression: the lifted brows are now flat and the rueful pressed-lip smile is reduced to a neutral mouth under the moustache",
+       "box": [
+        560,
+        140,
+        860,
+        450
+       ]
+      },
+      {
+       "what": "skin drifts paler and more orange than the source (cheek ~196,161,136 vs source ~148,118,95 on the same patch); face also smoother, fewer lines",
+       "box": [
+        480,
+        40,
+        900,
+        560
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a tan shirt and a dark brown shawl; canon (everyday) is a crisp white cotton mirzai jacket and a neatly folded white chadar",
+       "box": [
+        180,
+        470,
+        1230,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): wall is dark grey-brown, the shot asks for a whitewashed wall",
+       "box": [
+        0,
+        0,
+        400,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin drifts much paler (pinkish beige), clearly lighter than the source face and neck",
+       "box": [
+        470,
+        40,
+        900,
+        600
+       ]
+      },
+      {
+       "what": "brows flattened, the lifted-brow look is lost (smile kept)",
+       "box": [
+        560,
+        140,
+        860,
+        300
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a tan shirt and a dark brown shawl; canon (everyday) is a crisp white cotton mirzai jacket and a neatly folded white chadar",
+       "box": [
+        180,
+        470,
+        1230,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): wall is dark grey-brown, the shot asks for a whitewashed wall",
+       "box": [
+        0,
+        0,
+        400,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested head fix done and clean at full size: bald smooth crown, short white fringe at the sides and back ending at ear level, white brows (still lifted), full white moustache, bare clean chin and jaw, small smile kept, one round pupil per eye, skin tone close to the source (a shade lighter, non-blocking)",
+       "box": [
+        480,
+        40,
+        900,
+        560
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a tan shirt and a dark brown shawl; canon (everyday) is a crisp white cotton mirzai jacket and a neatly folded white chadar",
+       "box": [
+        180,
+        470,
+        1230,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): wall is dark grey-brown, the shot asks for a whitewashed wall",
+       "box": [
+        0,
+        0,
+        400,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c3 (head now canon; only inherited faults remain): change only the old man's clothes: his tan shirt becomes a crisp white cotton mirzai jacket and his dark brown shawl becomes a neatly folded white chadar over one shoulder; keep his bald head, white side fringe, white eyebrows, white moustache, clean chin, his small rueful smile and lifted brows, his skin tone, the room and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s019-18",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fixes done: white chin beard gone (chin and jaw bare), bald crown, short white fringe at the sides ending at ear level, white brows, full white moustache; eyes open with one pupil each; letter-like wall scratches gone at left and right; the young man unchanged",
+       "box": [
+        580,
+        280,
+        720,
+        420
+       ]
+      },
+      {
+       "what": "unrequested loss of background scenery: the brown cloth hanging from a peg at top left and the vertical post/pipe down the left wall are erased (only the scratches were to go); the plain whitewashed wall fits the shot, so this can be accepted with a note",
+       "box": [
+        0,
+        0,
+        210,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a cream shirt, a dark brown long vest and a dark green draped lower cloth; canon is a spotless white pleated dhoti, a crisp white mirzai and a folded white chadar",
+       "box": [
+        580,
+        380,
+        770,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the narrator's back reads as a modern collared shirt with cuffs rather than a long cream silk panjabi",
+       "box": [
+        190,
+        280,
+        620,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "eyes closed (two shut lid lines): the source's open eyes and expression are lost",
+       "box": [
+        600,
+        320,
+        700,
+        380
+       ]
+      },
+      {
+       "what": "moustache reduced to nothing visible: bare upper lip, canon needs a full white moustache",
+       "box": [
+        620,
+        350,
+        690,
+        390
+       ]
+      },
+      {
+       "what": "unrequested loss of background scenery: the brown cloth hanging from a peg at top left and the vertical post/pipe down the left wall are erased (only the scratches were to go); the plain whitewashed wall fits the shot, so this can be accepted with a note",
+       "box": [
+        0,
+        0,
+        210,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a cream shirt, a dark brown long vest and a dark green draped lower cloth; canon is a spotless white pleated dhoti, a crisp white mirzai and a folded white chadar",
+       "box": [
+        580,
+        380,
+        770,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the narrator's back reads as a modern collared shirt with cuffs rather than a long cream silk panjabi",
+       "box": [
+        190,
+        280,
+        620,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "eyes closed (shut lid lines), expression lost",
+       "box": [
+        600,
+        320,
+        700,
+        380
+       ]
+      },
+      {
+       "what": "moustache missing: bare upper lip, canon needs a full white moustache",
+       "box": [
+        620,
+        350,
+        690,
+        390
+       ]
+      },
+      {
+       "what": "unrequested loss of background scenery: the brown cloth hanging from a peg at top left and the vertical post/pipe down the left wall are erased (only the scratches were to go); the plain whitewashed wall fits the shot, so this can be accepted with a note",
+       "box": [
+        0,
+        0,
+        210,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a cream shirt, a dark brown long vest and a dark green draped lower cloth; canon is a spotless white pleated dhoti, a crisp white mirzai and a folded white chadar",
+       "box": [
+        580,
+        380,
+        770,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the narrator's back reads as a modern collared shirt with cuffs rather than a long cream silk panjabi",
+       "box": [
+        190,
+        280,
+        620,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (head canon, scratches gone): change only Kailas's clothes: his cream shirt, dark brown long vest and dark green draped cloth become a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder; keep his head, face, eyes, moustache, pose, the young man seen from behind and the room exactly as they are. Root to accept the erased peg cloth and post on the left wall with a note (plain whitewashed wall suits the shot) or restore them"
+   }
+  },
+  {
+   "key": "f01s020-2",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested head fix done: neat white pagri covering the crown, short white hair showing only at the sides above the ears, white brows, full white moustache, bare clean chin and jaw the cheek colour, eyes kept, skin tone matches the source, soft relief kept in the cheeks",
+       "box": [
+        440,
+        0,
+        1000,
+        720
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a dark navy vest over a grey shirt with a maroon sash/scarf; canon for the visit day is an old-fashioned white silk jamajora coat",
+       "box": [
+        340,
+        500,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin drifts paler (light tan) than the source face",
+       "box": [
+        440,
+        150,
+        940,
+        700
+       ]
+      },
+      {
+       "what": "white side hair runs down behind the right ear to the lobe; borderline below ear level",
+       "box": [
+        880,
+        200,
+        970,
+        470
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a dark navy vest over a grey shirt with a maroon sash/scarf; canon for the visit day is an old-fashioned white silk jamajora coat",
+       "box": [
+        340,
+        500,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "lost expression: the relief smile becomes a flat, stern mouth",
+       "box": [
+        560,
+        380,
+        840,
+        560
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a dark navy vest over a grey shirt with a maroon sash/scarf; canon for the visit day is an old-fashioned white silk jamajora coat",
+       "box": [
+        340,
+        500,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (head canon; only the inherited costume remains): change only the old man's clothes: the dark navy vest, grey shirt and maroon sash become an old-fashioned white silk jamajora coat closed to the neck; keep his white pagri, face, white eyebrows, white moustache, clean chin, eyes, expression, the room and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s020-11",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "long drooping moustache tips hang down to the chin line (walrus/horseshoe shape)",
+       "box": [
+        800,
+        315,
+        910,
+        370
+       ]
+      },
+      {
+       "what": "wider unrequested redraw down the left side of the figure and doorway (mean difference about three times c3's)",
+       "box": [
+        672,
+        192,
+        840,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: faint letter-like scratches ('de', 'Nno', 'N') on the dark wall to the right of the doorway; canon frame has no lettering",
+       "box": [
+        1120,
+        480,
+        1260,
+        680
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): Ganesh, who should stand a step behind Kailas, is not in the frame",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the pagri is small, greyish and cap-like rather than a neatly folded white pagri",
+       "box": [
+        770,
+        120,
+        925,
+        215
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "moustache drawn as a horseshoe whose tips run down to the jaw, reads as a beard frame",
+       "box": [
+        790,
+        300,
+        910,
+        380
+       ]
+      },
+      {
+       "what": "inherited from the source: faint letter-like scratches ('de', 'Nno', 'N') on the dark wall to the right of the doorway; canon frame has no lettering",
+       "box": [
+        1120,
+        480,
+        1260,
+        680
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): Ganesh, who should stand a step behind Kailas, is not in the frame",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the pagri is small, greyish and cap-like rather than a neatly folded white pagri",
+       "box": [
+        770,
+        120,
+        925,
+        215
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done and confined to the face: grey beard gone, chin and jaw bare skin the cheek colour, full white moustache of natural length, white brows, short white hair only at the sides under the pagri ending above the ears, worried eyes kept with one pupil each, skin tone matches the source",
+       "box": [
+        790,
+        140,
+        960,
+        420
+       ]
+      },
+      {
+       "what": "inherited from the source: faint letter-like scratches ('de', 'Nno', 'N') on the dark wall to the right of the doorway; canon frame has no lettering",
+       "box": [
+        1120,
+        480,
+        1260,
+        680
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): Ganesh, who should stand a step behind Kailas, is not in the frame",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking doubt: the pagri is small, greyish and cap-like rather than a neatly folded white pagri",
+       "box": [
+        770,
+        120,
+        925,
+        215
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "on c3 only: paint out the faint letter-like scratches on the flat dark wall right of the doorway (box 1120,480,1260,680) with the surrounding wall tone; small isolated marks inside one flat area; nothing else changes. Root to note separately: Ganesh is absent from this shot and the pagri is small and cap-like"
+   }
+  },
+  {
+   "key": "f01s020-13",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done and confined to the head: white goatee gone, chin and jaw bare skin the cheek colour, full white moustache, white brows, short white hair at the sides under the pagri ending at ear level, open smile and eyes kept, joined palms unchanged with clean fingers",
+       "box": [
+        540,
+        20,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "inherited from the source: the long coat is a mid taupe-grey (about 141,119,92 against the pagri's 198,175,135 in the same light), not the canon white silk jamajora",
+       "box": [
+        420,
+        330,
+        880,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: black letterbox strips at the top (rows 0-13) and bottom (rows 758-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "unrequested redraw of the whole frame (mean difference 10.9, the door edge, wall and coat all shift)",
+       "box": [
+        200,
+        0,
+        1000,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: the long coat is a mid taupe-grey (about 141,119,92 against the pagri's 198,175,135 in the same light), not the canon white silk jamajora",
+       "box": [
+        420,
+        330,
+        880,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: black letterbox strips at the top (rows 0-13) and bottom (rows 758-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "moustache drawn as a thin white crescent that reads as bared teeth, not a full moustache",
+       "box": [
+        610,
+        305,
+        750,
+        360
+       ]
+      },
+      {
+       "what": "unrequested redraw of the frame (mean difference 9.1)",
+       "box": [
+        200,
+        0,
+        1000,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: the long coat is a mid taupe-grey (about 141,119,92 against the pagri's 198,175,135 in the same light), not the canon white silk jamajora",
+       "box": [
+        420,
+        330,
+        880,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: black letterbox strips at the top (rows 0-13) and bottom (rows 758-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (head canon): change only the old man's coat: the taupe-grey long coat becomes an old-fashioned white silk jamajora coat; keep his pagri, face, moustache, smile, joined palms, the doorway and the light exactly as they are. Then crop the inherited black strips (crop 21,14,1323,758, aspect 1.75) and Lanczos-scale to 1344x768"
+   }
+  },
+  {
+   "key": "f01s021-6",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "full white beard grown over chin and jaw (the source's goatee enlarged); canon is a clean-shaven chin",
+       "box": [
+        530,
+        240,
+        880,
+        500
+       ]
+      },
+      {
+       "what": "whole picture drifts brighter and paler than the source (mean rgb about 152,124,92 against 139,106,75): window, wall and sleeves washed out",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): a dark grey bowl of loose coins, not a gold plate with a coiled necklace of mohurs",
+       "box": [
+        420,
+        490,
+        900,
+        680
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "full white beard over chin and jaw down to the plate",
+       "box": [
+        540,
+        230,
+        880,
+        505
+       ]
+      },
+      {
+       "what": "whole picture drifts brighter and paler than the source (mean rgb about 152,124,92 against 139,106,75): window, wall and sleeves washed out",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): a dark grey bowl of loose coins, not a gold plate with a coiled necklace of mohurs",
+       "box": [
+        420,
+        490,
+        900,
+        680
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white beard rim (chinstrap) runs along both jaw lines and under the chin; canon is a bare jaw",
+       "box": [
+        520,
+        230,
+        880,
+        500
+       ]
+      },
+      {
+       "what": "pagri, white brows, moustache, smile and both hands with the coins are otherwise fine",
+       "box": [
+        520,
+        0,
+        880,
+        250
+       ]
+      },
+      {
+       "what": "whole picture drifts brighter and paler than the source (mean rgb about 152,124,92 against 139,106,75): window, wall and sleeves washed out",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): a dark grey bowl of loose coins, not a gold plate with a coiled necklace of mohurs",
+       "box": [
+        420,
+        490,
+        900,
+        680
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c3 (pagri, brows, smile and hands right): change only his jaw and chin: remove the white beard rim along both jaw lines and under the chin so his chin and jaw are smooth bare skin the colour of his cheeks; keep his full white moustache, white pagri, white eyebrows, smile, both hands, the coins, the room and the light exactly as they are. If the beard returns, edit from the source in two steps (goatee off first, pagri second); the brighter, paler light of all three candidates also needs checking against the source"
+   }
+  },
+  {
+   "key": "f01s021-8",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "a white tuft of hair at the nape behind and below the ear lobe, about 60 px below ear level; canon fringe stops at ear level",
+       "box": [
+        236,
+        378,
+        276,
+        476
+       ]
+      },
+      {
+       "what": "otherwise right: stubble beard gone, chin and jaw bare, white brows, full white moustache, earnest regretful brows, one pupil per eye, skin tone matches",
+       "box": [
+        300,
+        60,
+        760,
+        660
+       ]
+      },
+      {
+       "what": "inherited from the source: the pagri reads light grey (about 151,139,129 against the moustache's 231,226,215) and hangs down like a hood over the shoulder, not a neatly folded white pagri",
+       "box": [
+        0,
+        0,
+        800,
+        330
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "larger white tuft below and behind the ear lobe, below ear level",
+       "box": [
+        230,
+        362,
+        280,
+        460
+       ]
+      },
+      {
+       "what": "inherited from the source: the pagri reads light grey (about 151,139,129 against the moustache's 231,226,215) and hangs down like a hood over the shoulder, not a neatly folded white pagri",
+       "box": [
+        0,
+        0,
+        800,
+        330
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "spiky white hair tuft below the ear running down to the jaw angle: a sideburn/beard rim, canon says none",
+       "box": [
+        180,
+        330,
+        275,
+        495
+       ]
+      },
+      {
+       "what": "moustache drawn with spiky drooping tips",
+       "box": [
+        620,
+        560,
+        830,
+        640
+       ]
+      },
+      {
+       "what": "inherited from the source: the pagri reads light grey (about 151,139,129 against the moustache's 231,226,215) and hangs down like a hood over the shoulder, not a neatly folded white pagri",
+       "box": [
+        0,
+        0,
+        800,
+        330
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1: change only the hair behind his ear and the colour of his head cloth: remove the white tuft below and behind the ear lobe so the short white hair stops at ear level, with bare skin and the cloth behind; make the grey head cloth a clean white folded pagri; keep his face, eyes, white eyebrows, white moustache, clean chin, expression, the window and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s021-10",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "age drift: the lined 70-year-old face becomes smooth and middle-aged (forehead, eye and cheek lines gone); canon is a kind lined face of about 70",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "lost expression: the source's small sheepish smile becomes a flat neutral mouth",
+       "box": [
+        620,
+        280,
+        830,
+        390
+       ]
+      },
+      {
+       "what": "skin paler/lighter than the source (cheek about 180,111,62 vs 162,91,42)",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "non-blocking: clothes recoloured from grey-beige to near white (unrequested, toward canon)",
+       "box": [
+        470,
+        360,
+        1010,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "age drift: face smooth and middle-aged, lines lost",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "lost expression: smile becomes neutral",
+       "box": [
+        620,
+        280,
+        830,
+        390
+       ]
+      },
+      {
+       "what": "skin lighter than the source (cheek about 180,116,66 vs 162,91,42)",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "inherited from the source: the coat is grey-lilac rather than white",
+       "box": [
+        470,
+        360,
+        1010,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "age drift: face smooth and middle-aged, lines lost",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "lost expression: smile becomes neutral",
+       "box": [
+        620,
+        280,
+        830,
+        390
+       ]
+      },
+      {
+       "what": "skin the palest of the three (cheek about 181,123,81)",
+       "box": [
+        600,
+        90,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "non-blocking: clothes recoloured to near white (unrequested, toward canon)",
+       "box": [
+        470,
+        360,
+        1010,
+        768
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c2 (goatee gone, chin clean, white brows, moustache, pagri right): change only his face: give it the deep lines of a gentle 70-year-old (forehead lines, crow's feet, deep folds from nose to mouth, slightly hollow cheeks), skin the warm darker brown of before, and a faint sheepish small smile with his head lowered; also make his grey-lilac coat white; keep his white pagri, white eyebrows, white moustache, clean chin, pose, the room and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s022-5",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done: the pink blush disc on the picture-right cheek is gone, both cheeks one even tone and shading, no seam; pagri, white side hair at ear level, white brows, full white moustache, clean chin, eyes one pupil each; nothing else changed",
+       "box": [
+        480,
+        0,
+        960,
+        620
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a grey shawl over a grey-brown top (about 107,90,77), not the canon white silk jamajora coat",
+       "box": [
+        480,
+        480,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: the brows are upturned and anxious rather than the shot's reverent delight",
+       "box": [
+        480,
+        120,
+        900,
+        320
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "unrequested stubble dots on the chin; canon is a smooth clean-shaven chin",
+       "box": [
+        640,
+        565,
+        730,
+        615
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a grey shawl over a grey-brown top (about 107,90,77), not the canon white silk jamajora coat",
+       "box": [
+        480,
+        480,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: the brows are upturned and anxious rather than the shot's reverent delight",
+       "box": [
+        480,
+        120,
+        900,
+        320
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "blush gone, but the whole face drifts lighter and more orange than the source",
+       "box": [
+        500,
+        80,
+        920,
+        600
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a grey shawl over a grey-brown top (about 107,90,77), not the canon white silk jamajora coat",
+       "box": [
+        480,
+        480,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: the brows are upturned and anxious rather than the shot's reverent delight",
+       "box": [
+        480,
+        120,
+        900,
+        320
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (blush gone; only the inherited costume remains): change only the old man's clothes: the grey shawl and grey-brown top become an old-fashioned white silk jamajora coat; keep his white pagri, face, eyes, white eyebrows, white moustache, clean chin, the top hat, the room and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s022-6",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "moustache removed: bare upper lip; canon needs a full white moustache",
+       "box": [
+        880,
+        230,
+        1000,
+        300
+       ]
+      },
+      {
+       "what": "Kailas's eyes and expression changed: the sideways smiling glance becomes downcast and sad",
+       "box": [
+        880,
+        150,
+        1060,
+        330
+       ]
+      },
+      {
+       "what": "another person changed: Ganesh's grey hair turned white",
+       "box": [
+        370,
+        30,
+        660,
+        200
+       ]
+      },
+      {
+       "what": "inherited from the source: red tilak on Kailas's forehead; canon has no forehead mark, even on the formal day (the instruction asked to keep it, root to rule)",
+       "box": [
+        835,
+        150,
+        870,
+        180
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the man on the left (Ganesh) is off canon: a swept grey pompadour, black eyebrows, no grey stubble, teal irises, and he holds a rose instead of the rose-water sprinkler and perfume box",
+       "box": [
+        360,
+        30,
+        660,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "beard gone, chin and jaw bare, full white moustache, white brows, white side hair above the ear, joined palms intact; but his eyes changed: the sideways look at the man is now lowered, half-closed lids (instruction: keep his eyes)",
+       "box": [
+        880,
+        190,
+        1060,
+        270
+       ]
+      },
+      {
+       "what": "inherited from the source: red tilak on Kailas's forehead; canon has no forehead mark, even on the formal day (the instruction asked to keep it, root to rule)",
+       "box": [
+        850,
+        200,
+        885,
+        235
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the man on the left (Ganesh) is off canon: a swept grey pompadour, black eyebrows, no grey stubble, teal irises, and he holds a rose instead of the rose-water sprinkler and perfume box",
+       "box": [
+        360,
+        30,
+        660,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "moustache removed: bare upper lip",
+       "box": [
+        880,
+        290,
+        1000,
+        340
+       ]
+      },
+      {
+       "what": "eyes downcast, expression changed",
+       "box": [
+        880,
+        210,
+        1060,
+        330
+       ]
+      },
+      {
+       "what": "pagri redrawn larger and taller",
+       "box": [
+        930,
+        200,
+        1090,
+        300
+       ]
+      },
+      {
+       "what": "inherited from the source: red tilak on Kailas's forehead; canon has no forehead mark, even on the formal day (the instruction asked to keep it, root to rule)",
+       "box": [
+        835,
+        220,
+        875,
+        245
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the man on the left (Ganesh) is off canon: a swept grey pompadour, black eyebrows, no grey stubble, teal irises, and he holds a rose instead of the rose-water sprinkler and perfume box",
+       "box": [
+        360,
+        30,
+        660,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c2 (beard gone, moustache kept): change only the old man on the right: remove the red tilak so his forehead is plain skin, and lift his eyes to look sideways at the man on the left with his gentle smile, as in the source; keep his pagri, white eyebrows, white moustache, clean chin, joined palms, the other man and the room exactly as they are. Separate follow-up for Ganesh (left): close-cropped grey hair, grey stubble, a cut-glass rose-water sprinkler in his right hand and a small silver perfume box in his left, per the shot"
+   }
+  },
+  {
+   "key": "f01s022-8",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "fleck gone and chin rounded, but a small white wisp of hair remains below the ear at the jaw angle (also in the source), below ear level",
+       "box": [
+        982,
+        405,
+        1006,
+        440
+       ],
+       "inherited": true
+      },
+      {
+       "what": "the whole face is redrawn, not just mouth and chin: eyes smaller, nose reshaped, the startled look becomes calm",
+       "box": [
+        820,
+        180,
+        1080,
+        500
+       ]
+      },
+      {
+       "what": "non-blocking: the friend's eyes slightly redrawn",
+       "box": [
+        400,
+        200,
+        560,
+        300
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas's pagri and shawl are mauve-grey (about 135,117,111), not a white pagri and white silk jamajora coat",
+       "box": [
+        800,
+        90,
+        1250,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-Kailas: the disguised friend wears a brown cape over the frock coat; canon is a black Victorian frock coat with a high white collar, grey cravat and white gloves",
+       "box": [
+        160,
+        400,
+        700,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "chin still long and elongated (long jowl), the requested rounding did not happen",
+       "box": [
+        800,
+        430,
+        970,
+        515
+       ]
+      },
+      {
+       "what": "white wisp below the ear at the jaw angle",
+       "box": [
+        982,
+        405,
+        1006,
+        435
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: Kailas's pagri and shawl are mauve-grey (about 135,117,111), not a white pagri and white silk jamajora coat",
+       "box": [
+        800,
+        90,
+        1250,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-Kailas: the disguised friend wears a brown cape over the frock coat; canon is a black Victorian frock coat with a high white collar, grey cravat and white gloves",
+       "box": [
+        160,
+        400,
+        700,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "fleck gone and chin rounded, but a spiky white tuft below the ear at the jaw angle: beard rim/sideburn",
+       "box": [
+        975,
+        405,
+        1010,
+        460
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas's pagri and shawl are mauve-grey (about 135,117,111), not a white pagri and white silk jamajora coat",
+       "box": [
+        800,
+        90,
+        1250,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-Kailas: the disguised friend wears a brown cape over the frock coat; canon is a black Victorian frock coat with a high white collar, grey cravat and white gloves",
+       "box": [
+        160,
+        400,
+        700,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (fleck gone, chin rounded): change only the old man in the pagri on the right: remove the small white wisp below his ear at the jaw angle so the short white hair stops at ear level; make his grey pagri a white folded pagri and his grey shawl an old-fashioned white silk jamajora coat; keep his face, eyes, white eyebrows, white moustache, clean chin, the man in the top hat and the room exactly as they are"
+   }
+  },
+  {
+   "key": "f01s022-13",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "age drift: the face becomes a smooth young man's face, and the moustache shrinks to a small one; canon is a lined 70-year-old with a full white moustache",
+       "box": [
+        885,
+        295,
+        995,
+        405
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a lapelled jacket over a pocketed shirt with a purple-black sash tied at the waist; canon is a knee-length white silk jamajora coat with no sash",
+       "box": [
+        860,
+        370,
+        1030,
+        700
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "head mostly right: white pagri, short white hair at the sides, white brows, full white moustache, chin bare; figure contrast held (not washed out)",
+       "box": [
+        870,
+        250,
+        1010,
+        420
+       ]
+      },
+      {
+       "what": "age drift (doubt at this size): face smooth with the lines lost, reads younger than 70",
+       "box": [
+        880,
+        290,
+        995,
+        410
+       ]
+      },
+      {
+       "what": "non-blocking doubt: the pagri is tall and oversized",
+       "box": [
+        870,
+        250,
+        1010,
+        330
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a lapelled jacket over a pocketed shirt with a purple-black sash tied at the waist; canon is a knee-length white silk jamajora coat with no sash",
+       "box": [
+        860,
+        370,
+        1030,
+        700
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "full white beard kept on chin and jaw",
+       "box": [
+        890,
+        360,
+        965,
+        445
+       ]
+      },
+      {
+       "what": "inherited from the source: Kailas wears a lapelled jacket over a pocketed shirt with a purple-black sash tied at the waist; canon is a knee-length white silk jamajora coat with no sash",
+       "box": [
+        860,
+        370,
+        1030,
+        700
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c2: change only the small old man at the far doorway: his lapelled jacket, pocketed shirt and purple sash become a knee-length white silk jamajora coat with no sash over a white dhoti, and his face gets the lines of a gentle 70-year-old; keep his white pagri (a little smaller and neater), white eyebrows, white moustache, clean chin, size, pose, the half-open door and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s023-5",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the hard orange light bar down the left side of her face is unchanged (luminance about 150 against 78 on the face, the same as the source); the requested softening did not happen",
+       "box": [
+        795,
+        60,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "bindi added: small round black, slightly high on the forehead",
+       "box": [
+        925,
+        115,
+        945,
+        140
+       ]
+      },
+      {
+       "what": "inherited from the source: black strip along the top edge (rows 0-20); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        21
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: the sari at her shoulder reads grey, not the canon faded blue cotton with a narrow white border",
+       "box": [
+        700,
+        400,
+        1344,
+        520
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the shot asks for a close-up of her bangled hand gripping the mat with the plait across it; this is a face close-up",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the hard orange light bar down the left side of her face is unchanged (luminance about 150 against 78 on the face, the same as the source); the requested softening did not happen",
+       "box": [
+        795,
+        60,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "bindi added cleanly, small round black at the centre between the brows; nothing else changed",
+       "box": [
+        925,
+        120,
+        950,
+        145
+       ]
+      },
+      {
+       "what": "inherited from the source: black strip along the top edge (rows 0-20); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        21
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: the sari at her shoulder reads grey, not the canon faded blue cotton with a narrow white border",
+       "box": [
+        700,
+        400,
+        1344,
+        520
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the shot asks for a close-up of her bangled hand gripping the mat with the plait across it; this is a face close-up",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the hard orange light bar down the left side of her face is unchanged (luminance about 150 against 78 on the face, the same as the source); the requested softening did not happen",
+       "box": [
+        795,
+        60,
+        860,
+        420
+       ]
+      },
+      {
+       "what": "bindi added; the bar is slightly less saturated but keeps the same hard edges and brightness",
+       "box": [
+        925,
+        120,
+        950,
+        145
+       ]
+      },
+      {
+       "what": "inherited from the source: black strip along the top edge (rows 0-20); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        21
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: the sari at her shoulder reads grey, not the canon faded blue cotton with a narrow white border",
+       "box": [
+        700,
+        400,
+        1344,
+        520
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the shot asks for a close-up of her bangled hand gripping the mat with the plait across it; this is a face close-up",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c2 (bindi right): change only the light on her face: the bright orange stripe of light down the left side of her face, forehead to neck, fades into soft warm shading that blends with the rest of her face, no hard edge; also make the sari at her shoulder a faded blue with a narrow white border; keep her eyes, bindi, plait, expression, the window and the sheet. Then crop the top strip (crop 18,21,1326,768) and Lanczos-scale to 1344x768. Root may instead accept the bar with a note, as the scene's 'single bar of light' motif"
+   }
+  },
+  {
+   "key": "f01s023-9",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done: all hair, both sides and the plait, a natural deep black with no blue tint (no dark pixel with blue excess); plait strands still visible; face, eyes, skin tone and earring unchanged",
+       "box": [
+        380,
+        0,
+        1300,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: no bindi on her forehead; canon Kusum wears a small black bindi",
+       "box": [
+        600,
+        0,
+        1100,
+        160
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: mismatched catch-lights: the left eye has a large white glint streak across the iris and a white disc, the right eye one disc; orange glow dots in both irises",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec (non-blocking): the shot asks for tear-filled eyes with wet lashes; no tears",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done: hair deep black, no blue tint; plait strands visible; face unchanged",
+       "box": [
+        380,
+        0,
+        1300,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: no bindi on her forehead; canon Kusum wears a small black bindi",
+       "box": [
+        600,
+        0,
+        1100,
+        160
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: mismatched catch-lights: the left eye has a large white glint streak across the iris and a white disc, the right eye one disc; orange glow dots in both irises",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec (non-blocking): the shot asks for tear-filled eyes with wet lashes; no tears",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hair black, but the plait loses its strand texture and becomes a flat black shape",
+       "box": [
+        400,
+        400,
+        640,
+        768
+       ]
+      },
+      {
+       "what": "inherited from the source: no bindi on her forehead; canon Kusum wears a small black bindi",
+       "box": [
+        600,
+        0,
+        1100,
+        160
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: mismatched catch-lights: the left eye has a large white glint streak across the iris and a white disc, the right eye one disc; orange glow dots in both irises",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec (non-blocking): the shot asks for tear-filled eyes with wet lashes; no tears",
+       "box": [
+        600,
+        240,
+        1160,
+        460
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1 (hair now black): add a small round black bindi at the centre of her forehead; make the catch-lights match: one small round white catch-light in each iris, without the long white streak across the left iris or the orange dots; give her wet lashes and tears on her lower lids as the shot asks; keep her face, angry brows, hair, earring, the background and the light exactly as they are"
+   }
+  },
+  {
+   "key": "f01s023-10",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "plait and tears done, but the plait is thin and short; tears bright cyan streams; earring removed (non-canon, non-blocking)",
+       "box": [
+        380,
+        90,
+        620,
+        640
+       ]
+      },
+      {
+       "what": "inherited from the source: black strips at the top (rows 0-14) and bottom (rows 753-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the right-hand framed picture on the wall holds a looped glyph that reads as a letter or numeral",
+       "box": [
+        290,
+        140,
+        345,
+        255
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the narrator in the doorway faces us instead of being seen from behind",
+       "box": [
+        820,
+        200,
+        940,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested changes done: bun gone, one long black plait forward over her shoulder, tears on the lower lids running down (bright light blue, stylised; non-blocking); bindi, sari, pose, arm and bangle kept; the narrator unchanged. Earring removed (not in canon; non-blocking)",
+       "box": [
+        360,
+        90,
+        620,
+        760
+       ]
+      },
+      {
+       "what": "inherited from the source: black strips at the top (rows 0-14) and bottom (rows 753-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the right-hand framed picture on the wall holds a looped glyph that reads as a letter or numeral",
+       "box": [
+        290,
+        140,
+        345,
+        255
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the narrator in the doorway faces us instead of being seen from behind",
+       "box": [
+        820,
+        200,
+        940,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "tears heavy, bright cyan streams over both cheeks that glow in the dim room",
+       "box": [
+        435,
+        240,
+        550,
+        320
+       ]
+      },
+      {
+       "what": "inherited from the source: black strips at the top (rows 0-14) and bottom (rows 753-767); crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited from the source: the right-hand framed picture on the wall holds a looped glyph that reads as a letter or numeral",
+       "box": [
+        290,
+        140,
+        345,
+        255
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, shot spec not canon (non-blocking): the narrator in the doorway faces us instead of being seen from behind",
+       "box": [
+        820,
+        200,
+        940,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "on c2 only: paint out the looped glyph inside the right-hand wall frame (box 290,140,345,255), a small isolated mark in one flat area, with the frame's paper tone; then crop the black strips (crop 26,15,1318,753, aspect 1.75) and Lanczos-scale to 1344x768; nothing else changes"
+   }
+  }
+ ],
+ "pass_rate": 0.0,
+ "summary": {
+  "pass_rate": 0.0,
+  "items": 15,
+  "items_with_pick": 0,
+  "crown_count": 0,
+  "hat_count": 0,
+  "forehead_mark_count": 3,
+  "beard_count": 5,
+  "below_ear_hair_count": 6,
+  "inherited_fault_items": [
+   "f01s019-16",
+   "f01s019-18",
+   "f01s020-2",
+   "f01s020-11",
+   "f01s020-13",
+   "f01s021-6",
+   "f01s021-8",
+   "f01s021-10",
+   "f01s022-5",
+   "f01s022-6",
+   "f01s022-8",
+   "f01s022-13",
+   "f01s023-5",
+   "f01s023-9",
+   "f01s023-10"
+  ],
+  "inherited_only_items": [
+   "f01s019-16",
+   "f01s020-2",
+   "f01s020-11",
+   "f01s020-13",
+   "f01s022-5",
+   "f01s023-9",
+   "f01s023-10"
+  ],
+  "per_leg": {
+   "edit-thakurda-batch-20261214-r2-03": {
+    "items": 5,
+    "picks": 0,
+    "crown": 0,
+    "hat": 0,
+    "forehead_mark": 0,
+    "beard": 0
+   },
+   "edit-thakurda-batch-20261214-r2-04": {
+    "items": 5,
+    "picks": 0,
+    "crown": 0,
+    "hat": 0,
+    "forehead_mark": 3,
+    "beard": 4
+   },
+   "edit-thakurda-batch-20261214-r2-05": {
+    "items": 5,
+    "picks": 0,
+    "crown": 0,
+    "hat": 0,
+    "forehead_mark": 0,
+    "beard": 1
+   }
+  },
+  "note": "No item has a candidate that is clean at full size, so no pick. Seven items fail only on faults inherited from the source: the requested edit itself is done cleanly on f01s019-16 c3, f01s020-2 c1, f01s020-11 c3, f01s020-13 c1, f01s022-5 c1, f01s023-9 c1 and f01s023-10 c2, and each needs one follow-up. Those follow-ups are Kailas's costume (tan shirt or navy vest or grey shawl or taupe coat instead of the white mirzai/chadar or the white silk jamajora), faint wall lettering (f01s020-11), Kusum's missing bindi and mismatched catch-lights (f01s023-9), and black strips plus a glyph in a wall frame (f01s020-13, f01s023-10). No crown, tiara or hat appeared. The red tilak appears in all three f01s022-6 candidates, inherited and kept as the instruction asked, but it is off canon. Beards: all three f01s021-6 candidates (two full beards and a chinstrap rim), f01s022-13 c3 (beard kept) and f01s022-5 c2 (chin stubble). Hair below ear level recurs (f01s021-8 all three, f01s022-8 c3 tuft, plus an inherited wisp in f01s022-8 c1/c2). New failure modes this round: the moustache was dropped (f01s019-18 c2/c3, f01s022-6 c1/c3); eyes closed or lowered (f01s019-18 c2/c3, f01s022-6); age drift to a smooth middle-aged or young face (f01s021-10 all three, f01s022-13 c1/c2); paler skin (f01s019-16 c1/c2, f01s020-2 c2, f01s021-10); a whole frame brighter (f01s021-6); and another person changed (Ganesh's hair whitened in f01s022-6 c1). The f01s023-5 light-bar softening failed in all three: the luminance is unchanged."
+ }
+}

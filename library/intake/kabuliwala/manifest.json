@@ -1,0 +1,32 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "kabuliwala-wikisource-20261212",
+ "work": {
+  "slug": "kabuliwala",
+  "title": "কাবুলিওয়ালা",
+  "creators": [
+   "রবীন্দ্রনাথ ঠাকুর"
+  ],
+  "house": "golpo"
+ },
+ "edition": {
+  "slug": "kabuliwala",
+  "language": "bn",
+  "title": "কাবুলিওয়ালা",
+  "description": "কলকাতার এক লেখকের পাঁচ বছরের মেয়ে মিনির সঙ্গে কাবুলের মেওয়াওয়ালা রহমতের বন্ধুত্ব, আর বহু বছর পরে মিনির বিয়ের দিনে সেই বিশাল মানুষটির বুকে লুকোনো নিজের মেয়ের স্মৃতি।"
+ },
+ "source": {
+  "sha256": "491d30c155c24e662076e3abcb396de275cbb1816b0ce665d17c519cb9f8c820",
+  "bytes": 44082,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_%28%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A5%E0%A6%AE_%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%29/%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BE&oldid=1990818",
+  "source_edition": "Galpaguchchha (গল্পগুচ্ছ), first volume, Visva-Bharati, Calcutta: new edition Bhadra 1353 BS (1946), reprint Chaitra 1357 BS (1951); publisher Pulinbihari Sen, printer Suryanarayan Bhattacharya, Tapasi Press; scan pages 188-198 (printed pp. 184-194); sole author Rabindranath Tagore; first published in Sadhana, Agrahayan 1299 BS (1892). Validated (level 4) Wikisource scan pages with recorded page revisions.",
+  "rights_note": "রবীন্দ্রনাথ ঠাকুর died 1941; first published 1892. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-kabuliwala-draft.json"
+  ]
+ }
+}

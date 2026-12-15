@@ -1,0 +1,198 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s007",
+  "f01s008",
+  "f01s011",
+  "f01s014",
+  "f01s017",
+  "f01s020",
+  "f01s022",
+  "f01s023",
+  "f01s024"
+ ],
+ "items": [
+  {
+   "key": "f01s024-6-r12",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 76061,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator stays standing in the doorway with his face and shoulders fully in view, slowly lowers his eyes to the floor and rests his raised hand on the door frame, while Kusum sits upright and still on the plank bed, hands folded in her lap. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-r12-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6-r12",
+   "seed": 76062,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator, still fully in view by the door, turns his face slowly away toward the floor; Kusum stays seated upright on the plank bed, her bowed shoulders rising and falling gently with her breath. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-r12",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 76221,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons in red turbans and long white tunics walk slowly out through the arched doorway toward the waiting carriage, one behind the other, their white tunics covering their backs, the front one carrying a folded shawl with a gold plate laid flat on top. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-r12-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11-r12",
+   "seed": 76222,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons in long white tunics reach the carriage step; the front one holds the folded shawl and gold plate out over the seat while the second waits one pace behind; one bay horse shakes its head. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-r12",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 76201,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu turns toward the bright arched doorway and walks to it with short hurried steps, both arms swinging low at his sides, his hands clear and whole. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-r12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12-r12",
+   "seed": 76202,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu stands at the doorway and bows low from the waist with his palms joined at his chest, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-r12",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 76081,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour at left dips his head in a respectful half-bow, holding the tobacco packet at his chest; Kailas babu at right sits up straight, eyebrows lifting, and breaks into a pleased smile, his two hands resting apart on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-r12-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7-r12",
+   "seed": 76082,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling, his two hands resting apart on his knees; the neighbour at left nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-r12",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 76071,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu, seated cross-legged, draws both hands slowly along the white cloth lying across his knees, smoothing it flat; the cloth stays low on his lap and his chest and face stay in clear view. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-r12-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1-r12",
+   "seed": 76072,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts one small corner of the cloth a hand's width and lays it down neatly on his knee again; the cloth stays on his lap and his face stays in clear view. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-r12",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 76231,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum in her dark blue sari at left lowers her hand from her chin and lifts her chin, her fists clenching at her sides, her face staying toward us; the figure in white stands still with her back to us and the man in the doorway stays motionless. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-r12-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10-r12",
+   "seed": 76232,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum lifts one arm toward the doorway as she speaks fiercely, her shoulders shaking, her face toward us; the figure in white and the man in the doorway stay still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-r12",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 76111,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour seated in the middle leans forward and slowly spreads both arms wide, hands open, talking eagerly; Kailas babu on the red divan at right sits still with his hands on his knees and smiles, his face unchanged. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-r12-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16-r12",
+   "seed": 76112,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour in the middle slowly raises one open hand above his head; Kailas babu on the red divan keeps his hands on his knees, his smile widening and his head tilting a little, his face unchanged. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s017-5-r12",
+   "shot": 5,
+   "image": "f01s017-5.png",
+   "continue_from": null,
+   "seed": 76171,
+   "width": 896,
+   "height": 512,
+   "prompt": "The narrator's eyes slide slowly from the dark lane to the lamp and a sly sparkle of mischief rises in them, his lips staying closed. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s017-5-r12-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s017-5-r12",
+   "seed": 76172,
+   "width": 896,
+   "height": 512,
+   "prompt": "With his lips closed, the corner of the narrator's mouth curls into a small sly smile as the bright idea crosses his face. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r12",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 76141,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator sits still at the desk breathing slowly, his hand resting flat on the desk beside the coins; his eyes move from the brass balance to the folded sheet and back with a worried frown. The balance and the coins stay still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r12-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-r12",
+   "seed": 76142,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator exhales and lowers his gaze to the silver coins, his shoulders sinking, his hand staying still on the desk beside them. The balance stays still. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

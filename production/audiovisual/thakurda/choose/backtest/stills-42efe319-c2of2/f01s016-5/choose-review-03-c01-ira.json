@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c3d33d066f3bce787e5858b751cf84e0de2b63d1501636590e1b8a4498de953",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-5",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "the tray carries iced cupcakes with a cherry-like topping, and the door at left has a lever-style handle",
+      "identity": "Kailas in a brown button waistcoat, not white, with no moustache; Kusum in a green sari with a red blouse, not faded blue",
+      "story": "roles are swapped: Kailas holds the tray, Kusum wears the garland, no joined palms by Kailas, and her eyes look sideways, not lowered"
+    },
+    "B": {
+      "identity": "Kailas in a dark vest, not white, with no moustache; Kusum in a dark brown and orange sari, not faded blue",
+      "story": "Kailas holds the tray and Kusum has her palms joined, so the roles are swapped; her glance is sideways, not eyes lowered, and the garland is a heavy bead-like strand"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's swapped roles (Kailas with the tray) and the sideways glance are judged worse than A's; A has the garland on Kusum and her eyes turned, but only if the cupcakes can be re-rolled as sweets; otherwise B should lead."
+}

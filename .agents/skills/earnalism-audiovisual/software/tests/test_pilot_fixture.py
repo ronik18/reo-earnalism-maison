@@ -6,7 +6,7 @@ from pathlib import Path
 from eav import cli, eleven, langedit, langtext, make, makequote, scenes, shotplan, sources
 from eav import text as text_mod
 
-from tests._makeharness import stand_in_scene_voice
+from tests._makeharness import fixture_roster, stand_in_scene_voice
 
 PILOT = "pilot-lantern-ferry"
 HERE = Path(__file__).resolve().parent
@@ -68,7 +68,10 @@ def test_pilot_redo_reserve_covers_the_shortest_narrator_take():
     take of order 1 fits the redo reserve, ceil(first pass x eleven_redo_share), with production's share read
     read-only; with margin, so the walk does not rest on a few characters. The share is never changed for this."""
     src = cli._validate_export(FX / "source.json")
-    cps = eleven.narrator_cps("en")
+    # the walk splits its takes on the harness's fixture roster (tests/_makeharness.py binds a copy of it as
+    # eleven.ROSTER; the real roster's en narrator is Magellan at 14.0 cps since 7 Dec 2026 and is never read there)
+    with fixture_roster():
+        cps = eleven.narrator_cps("en")
     takes = [t["chars"] for f in scenes.plan_film(src, wpm=120)["films"] for sc in f["scenes"]
              for t in eleven.scene_takes(sc, "en", {}, lambda p: "narrator", cps)]
     frames = json.loads((FX / "frames.json").read_text(encoding="utf-8"))

@@ -10,7 +10,7 @@ import pytest
 from eav import cli, make, makestate, orchestrate, series, sourcerights, sources
 from eav.record import Record
 
-from tests._makeharness import no_network  # noqa: F401  (fixture)
+from tests._makeharness import fixture_roster, no_network  # noqa: F401  (fixture)
 from tests.test_make import NOW, InProc, fresh
 from tests.test_orchestrate import RATES
 
@@ -24,6 +24,15 @@ EVIDENCE_NAMES = ("rights", "signoff", "factcheck")
 @pytest.fixture(autouse=True)
 def fixture_policy(monkeypatch):
     monkeypatch.setattr(sourcerights, "POLICY", POLICY)
+
+
+@pytest.fixture(autouse=True)
+def roster():
+    """The fixture roster and its narrator rates, as every make walk in tests/_makeharness.py uses: the fixture rates
+    carry no film rate tables, and the real roster's English narrator (14.0 cps, owner 7 Dec 2026) would make the
+    quote price a film these source and rights tests never reach."""
+    with fixture_roster():
+        yield
 
 
 @pytest.fixture

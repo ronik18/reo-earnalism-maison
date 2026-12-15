@@ -84,7 +84,7 @@ def test_measured_quote_equals_film_estimate(t, eled):
 def test_provisional_basis_is_labelled(t, eled):
     got = q(t, eled)
     [f] = got["films"]
-    assert f["basis"] == "provisional" and f["cps"] == eleven.narrator_cps("en") == 10.4   # English narrator, from the roster
+    assert f["basis"] == "provisional" and f["cps"] == eleven.narrator_cps("en") == 14.0   # English narrator (Magellan, owner 7 Dec 2026), from the roster
     assert f["cps_source"] == "voices-elevenlabs.json en narrator cps"
     assert any("not priced until timing is measured" in line for line in makequote.text_lines(got))   # no plan: no figure
     assert not (t.fdir / "voice").exists()   # the provisional timing is in memory only
@@ -165,8 +165,10 @@ def test_caps_read_from_files(t, tmp_path, eled):
     (t.av / "title-caps.json").write_text(json.dumps({t.slug: 33}), encoding="utf-8")
     got = q(t, eled)
     assert got["modal"]["title_cap"] == 3 and got["modal"]["month_cap"] == 20 and got["colab"]["title_cap"] == 33
-    t.rates.write_text(json.dumps(rates_copy(modal_title_cap_usd_overrides={t.slug: 7})), encoding="utf-8")
-    assert q(t, eled)["modal"]["title_cap"] == 7
+    # an override is at least the title cap and at most the month cap: stated here, as production's caps are US$100000
+    t.rates.write_text(json.dumps(rates_copy(modal_title_cap_usd=10, modal_month_cap_usd=42.5,
+                                             modal_title_cap_usd_overrides={t.slug: 12})), encoding="utf-8")
+    assert q(t, eled)["modal"]["title_cap"] == 12
     lines = " ".join(makequote.text_lines(got))
     assert "rates.json modal_title_cap_usd" in lines and "title-caps.json" in lines and "eleven.MONTHLY_CREDITS" in lines
 

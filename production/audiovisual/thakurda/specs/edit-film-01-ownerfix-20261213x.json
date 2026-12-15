@@ -1,0 +1,16 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s012-6",
+   "source": {"job": "stills-thakurda-ownerfix-20261213u", "file": "f01s012-6--c1.png"},
+   "refs": [],
+   "instruction": "Replace the burning stick the far-away hunter holds to his mouth with a long old wooden musket: he stands in the tall grass, the gun stock pressed to his right shoulder, his cheek against it, both hands on the gun, the long barrel pointing up toward the small brown bird on the branch in the foreground; no fire, no flame, no smoke anywhere; remove the lit candle and its holder from the wall on the left so the old wall is plain; keep the calm sparrow perched on the branch, the big green leaves, the old house wall, the field, the palms and the soft grey daylight exactly as they are",
+   "negative": "fire, flame, torch, smoke, burning stick, pipe, flute, gun at mouth, candle, candle holder, muzzle flash, second bird, flying bird, extra people, text, letters, watermark",
+   "seed": 61631,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

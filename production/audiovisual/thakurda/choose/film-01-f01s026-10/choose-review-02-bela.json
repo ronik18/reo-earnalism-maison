@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "103a8f22ee3d817b7da1a0777fd109c73717ff67b6622b4f0f6b1bb3a63177fc",
+  "scope": "film-01-f01s026-10",
+  "reviewer": "bela",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 4, "identity": 3, "motion": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "segment 2: Kailas's and Kusum's clapping hands blur into each other and the fingers are mushy; Kusum's head turns away from him toward the right edge"
+    },
+    "B": {
+      "anatomy": "segment 1: Kailas's raised arm ends in a shapeless fist at the top left; segment 2: both people's hands at the chest are mushy blobs",
+      "motion": "segment 1 row 2: the raised arm is gone between frames 3 and 4, so it pops out instead of gliding down; Kusum stays nearly frozen for the whole segment 1"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's Kusum turning away from Kailas were judged to break the shot's seated, face-turned-up composition more than B's popping raised arm"
+}

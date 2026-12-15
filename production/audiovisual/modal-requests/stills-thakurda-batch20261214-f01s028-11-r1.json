@@ -1,0 +1,86 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 255,
+      "path": "f01s028-11--c1.gate.json",
+      "sha256": "e5d59dc5f72ef73d481143e94d06bad42f5322cf84f309e2a8589816ac241ef4"
+    },
+    {
+      "bytes": 968296,
+      "path": "f01s028-11--c1.png",
+      "sha256": "8a5f1ab72f52766bc25339adbca0b927f99b8d854d3d4b44a6a163c418e58f52"
+    },
+    {
+      "bytes": 255,
+      "path": "f01s028-11--c2.gate.json",
+      "sha256": "e5d59dc5f72ef73d481143e94d06bad42f5322cf84f309e2a8589816ac241ef4"
+    },
+    {
+      "bytes": 982020,
+      "path": "f01s028-11--c2.png",
+      "sha256": "e2aecfe2e8fc86d783ec7cbedc1d16e085fde4999f10406a96a3ae244eacf1c4"
+    },
+    {
+      "bytes": 255,
+      "path": "f01s028-11--c3.gate.json",
+      "sha256": "e5d59dc5f72ef73d481143e94d06bad42f5322cf84f309e2a8589816ac241ef4"
+    },
+    {
+      "bytes": 1152114,
+      "path": "f01s028-11--c3.png",
+      "sha256": "00935d8defa748cf3edd76501d22c531bf017879600e43618d0773a9be0bed4f"
+    },
+    {
+      "bytes": 3540,
+      "path": "inputs.zip",
+      "sha256": "7915ea1c1ccacd536fa6ba7649ebbc85997bd53fc2c9de684d0e9383e6ae372b"
+    },
+    {
+      "bytes": 2780,
+      "path": "manifest.json",
+      "sha256": "9f9c636be59dc55db55cbfe8655e29b5742e9e212abf67e257580c4a5d2351b7"
+    },
+    {
+      "bytes": 672,
+      "path": "progress.jsonl",
+      "sha256": "8ed3b1be868502c478b94477c6dfff5eea9871d841a234b0ec2d54a7bd871bd6"
+    },
+    {
+      "bytes": 440,
+      "path": "sessions.jsonl",
+      "sha256": "cea57afda910855deaa7cbadf7ef6eedf211e6a6684a954bbea9f66e9fcd8f98"
+    }
+  ],
+  "finished_at": "2026-12-14T12:29:18+00:00",
+  "gpu": "L40S+A100-80GB+H100-80GB",
+  "inputs": {
+    "bytes": 3540,
+    "key": "media/sha256/79/7915ea1c1ccacd536fa6ba7649ebbc85997bd53fc2c9de684d0e9383e6ae372b.zip",
+    "sha256": "7915ea1c1ccacd536fa6ba7649ebbc85997bd53fc2c9de684d0e9383e6ae372b"
+  },
+  "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
+  "modal_contacted_at": "2026-12-14T12:25:31+00:00",
+  "pending_run_id": "stills-thakurda-batch20261214-f01s028-11-r1#1",
+  "r2_prefix": "gpu-jobs/thakurda/stills-thakurda-batch20261214-f01s028-11-r1/run-1/",
+  "requested_at": "2026-12-14T11:48:16+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "06mi9c4qlmbvjw",
+    "run_id": "stills-thakurda-batch20261214-f01s028-11-r1#1",
+    "seconds": 212.56615092500002,
+    "status": "ok",
+    "usd": 0.12439843521355277
+  },
+  "running_at": "2026-12-14T12:25:24+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 212.56615092500002,
+  "status": "done",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 0.12439843521355277,
+  "worst_case_usd": 5.283758
+}

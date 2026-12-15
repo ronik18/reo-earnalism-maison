@@ -149,6 +149,12 @@ class _KindFlow:
         p = mock.patch.object(cli, "_MONTH", self.MONTH)
         p.start()
         self.addCleanup(p.stop)
+        # modal-request stores inputs.zip in the private R2 media store (12 Dec 2026, a627115): the in-memory fake
+        from tests.test_modal_requests import FakeR2
+        r2 = FakeR2()
+        p = mock.patch.object(modal_requests, "default_opener", lambda: r2)
+        p.start()
+        self.addCleanup(p.stop)
         rec = Record.load(self.root)
         job = next(j for j in cli._jobs(rec) if j["job_id"] == job_id)
         b = json.loads(Path(job["manifest"]).read_text(encoding="utf-8"))
@@ -280,7 +286,7 @@ class EditOnModal(_KindFlow, _edit_tests.EditCli):
         spec = self.d / "edit.json"
         spec.write_text(json.dumps({"items": [{
             "key": key, "source": {"job": base, "file": f"{key}.png"},
-            "refs": [{"job": base, "file": f"{sid}-1.png"}],
+            "refs": [{"job": base, "file": f"{sid}-1.png"}], "refs_purpose": "the lighting of the room in image 2",
             "instruction": "Remove the beard; Judge Mohit is clean-shaven.", "negative": "beard",
             "seed": 5, "candidates": 2, "steps": 40, "true_cfg_scale": 4.0}], "min_vram_gib": 30}))
         rates = self.d / "rates-edit.json"

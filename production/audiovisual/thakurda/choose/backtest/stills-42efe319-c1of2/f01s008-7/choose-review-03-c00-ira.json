@@ -1,0 +1,44 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "0564be63ecda42ebf2ca7809bebc0604db3c9fc9f2dc302c29548c1bbed5e99d",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-7",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "period": "a ribbed white radiator stands under the window behind the young man, which is not in this world",
+      "identity": "the moustached neighbour is cut by the left frame edge; a young bearded man in a white vest sits between the two, not in the shot",
+      "story": "three men, not two; the neighbour holds a small paper packet at chest height but it is a flat slip, not a thick brown-paper bundle of tobacco"
+    },
+    "C": {
+      "anatomy": "the hand-fan cluster held by the middle man is a fused fan of slats with a pot beneath it, and his other hand holds a bundle of cloth with no clear fingers",
+      "identity": "the neighbour at left has a goatee and no moustache; a head-wrapped man behind him is not in the shot",
+      "story": "three men, and Kailas is not facing the neighbour across a clear gap; he looks to the camera while the neighbour looks away"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its radiator and extra young man could be edited out; its profile neighbour with a packet facing Kailas across a clear gap on a bright chouki reads the beat well, while A's bundle is a brown drum-shaped thing on an armchair instead of in the neighbour's hands."
+}

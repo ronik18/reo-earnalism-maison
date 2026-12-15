@@ -1,0 +1,104 @@
+{
+  "bindings_sha256": "ce962ed34a794587d6110f1eb472fbcb3765d0eb9d8590a08a36b21c4222eccb",
+  "context": {
+    "narration": "বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas",
+          "narrator"
+        ],
+        "camera": {
+          "ease": "none",
+          "move": "none",
+          "pan_x": 0.0,
+          "zoom": 0.0
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "wan",
+        "narration": "তিনি পুলকিত হইয়া শতমুখে ছোটলাটের গল্প বানাইয়া বলিতে লাগিলেন— আমিও কোন প্রতিবাদ না করিয়া তাহাতে যোগ দিলাম।",
+        "position": "before",
+        "shot": 14,
+        "subject": "Kailas babu seated on the low chouki divan of his whitewashed room telling a tale with sweeping hands and a beaming smile, the narrator seated beside him smiling, an open hand resting on his knee, both in soft morning light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "neighbours"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "আদ্যোপান্ত গল্প বলিয়া স্থির করিল,",
+        "position": "after",
+        "shot": 16,
+        "subject": "one older moustached neighbour in profile in medium close-up, raised eyebrows and a knowing sideways smile, glancing toward a second neighbour half seen beside him, in soft morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s027",
+    "scene_narration": "বৃদ্ধ অভিভাবকের প্রতি মাতৃহৃদয়া এই ক্ষুদ্র বালিকার সকরুণ ছলনায় আমার দুই চক্ষে জল ছল্‌ ছল্‌ করিয়া আসিল। অনেকক্ষণ চুপ করিয়া বসিয়া রহিলাম— অবশেষে ঠাকুর্দ্দা তাঁহার কাহিনী সমাপন করিয়া চলিয়া আসিলে আমার প্রতারণার বমালগুলি লইয়া বালিকার নিকট উপস্থিত হইলাম এবং নিঃশব্দে তাহার সম্মুখে সমস্ত রাখিয়া বাহিরে চলিয়া আসিলাম। বর্ত্তমান কালের প্রথানুসারে অন্যদিন বৃদ্ধকে দেখিয়া কোন প্রকার অভিবাদন করিতাম না— আজ তাঁহাকে প্রণাম করিলাম। বৃদ্ধ নিশ্চয় মনে ভাবিলেন, গতকল্য ছোট লাট তাঁহার বাড়িতে আসাতেই সহসা তাঁহার প্রতি আমার ভক্তির উদ্রেক হইয়াছে। তিনি পুলকিত হইয়া শতমুখে ছোটলাটের গল্প বানাইয়া বলিতে লাগিলেন— আমিও কোন প্রতিবাদ না করিয়া তাহাতে যোগ দিলাম। বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে আদ্যোপান্ত গল্প বলিয়া স্থির করিল, এবং সকৌতুকে বৃদ্ধের সহিত সকল কথায় সায় দিয়া গেল।",
+    "scene_spine": "Moved to tears by Kusum's tender make-believe for her grandfather, the narrator silently lays the stolen treasures before her, then humbles himself by bowing to the old man and joins in his inflated stories while the neighbours take it all for a tale.",
+    "shot": 15,
+    "shot_intent": {
+      "bible_refs": [
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": 0.05,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "three moustached neighbours seated on cane stools in a loose half-circle in Kailas babu's whitewashed room, amused sideways smiles, raised eyebrows, one holding a plain unprinted paper-wrapped tobacco packet, in soft morning light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      58.574,
+      62.595
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "6c26176e5137081474089e7decc6872fde795e6b5b274d9a670f37babc443e01",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-15",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

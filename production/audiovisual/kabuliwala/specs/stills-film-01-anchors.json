@@ -1,0 +1,78 @@
+{
+ "purpose": "anchor stills for the identity gate (9 anchors of the world bible's anchor_stills, 4 candidates each; the owner picks; anchor_file is then filled in world-bible.json with path, sha256 and face_box)",
+ "note": "no \"scene\": an anchor round is not shot-plan bound; the job builder prefixes the confirmed classic-literature pack and appends the house style; positive-only wording; character lines word for word from specs/world-bible.json (prompt_order), then the character's anchor_wear (look-development.md 3.4), one expression (3.3), framing, place and the act's light (3.2); seeds from each character's seed_family; never the owner's reference still as an input",
+ "items": [
+  {
+   "key": "anchor-mini-1",
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles, sari end tucked and slipping, standing in a sunlit doorway, laughing, front view, waist up. Calcutta, 1890s, soft gold autumn-morning light.",
+   "seed": 1101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-mini-2",
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles, sari end tucked and slipping, half hidden behind her father's white dhoti, suspicious look, waist up. Calcutta, 1890s, soft gold autumn-morning light.",
+   "seed": 1111,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-mini-bride-1",
+   "prompt": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles, standing shyly, face turned slightly aside, medium shot, in a sunlit room. Calcutta, 1890s, rich molten-gold morning sunlight.",
+   "seed": 1201,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-rahamat-1",
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat, layered turban, worn waistcoat edges, heavy striped bag on his left shoulder, warm smile, waist up. Gold morning light.",
+   "seed": 2101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-rahamat-2",
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat, layered turban, worn waistcoat edges, seated cross-legged on the ground, laughing, waist up. Soft gold morning light.",
+   "seed": 2111,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-rahamat-after-1",
+   "prompt": "Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shirt and loose trousers, a thin grey shawl, standing in a whitewashed study doorway, three-quarter view, waist up. Calcutta, 1890s, rich molten-gold morning sunlight.",
+   "seed": 2201,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-narrator-1",
+   "prompt": "the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, the shawl falling loose, seated at a teak writing table, dip pen in hand, wry smile, waist up. Calcutta, 1890s, soft gold autumn-morning light.",
+   "seed": 3101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-narrator-2",
+   "prompt": "the narrator, a 43-year-old Bengali writer, a calm oval face, a neat black moustache with grey at the temples, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, the shawl falling loose, standing in a whitewashed room, quiet moved look, waist up. Calcutta, 1890s, molten-gold morning sunlight.",
+   "seed": 3111,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  },
+  {
+   "key": "anchor-mother-1",
+   "prompt": "Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, white conch-shell and red bangles, standing in a small paved courtyard, anxious watchful look, front view, waist up. Calcutta, 1890s, soft gold autumn-morning light.",
+   "seed": 4101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 4
+  }
+ ]
+}

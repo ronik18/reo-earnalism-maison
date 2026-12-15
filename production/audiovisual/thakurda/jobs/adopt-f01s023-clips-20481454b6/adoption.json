@@ -1,0 +1,44 @@
+{
+  "binding": {
+    "clips": {},
+    "depth": {
+      "f01s023-9": {
+        "file": "f01s023-10-r2.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "6ed556c202c0744b2e7a84271c33dfa37e40ed7a3a252f44b1ac4187bfc643fd",
+        "source": {
+          "job_id": "film-clips-thakurda-f01s023-10-t4",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366"
+      }
+    }
+  },
+  "files": {
+    "depth/f01s023-9.depth.png": "6ed556c202c0744b2e7a84271c33dfa37e40ed7a3a252f44b1ac4187bfc643fd"
+  },
+  "job": {
+    "depth_stills": {
+      "f01s023-9.png": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366"
+    },
+    "items": [],
+    "scene": "f01s023"
+  },
+  "job_id": "adopt-f01s023-clips-20481454b6",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "35aa1c4b8a055a2c3f8e62e51415483e2fd37b5536738de2e2ffb4baf22e6521",
+  "scene": "f01s023",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s023-batch-20261214-r3.json",
+    "sha256": "4ada2aa474b9b1e79cb88f1c1a3e8cc8944ebccc715eee75cf33603ae73488ac"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

@@ -1,0 +1,75 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/radio-hiss.wav",
+   "sfx": "radio hiss",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 6.244,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/room-murmur.wav",
+   "sfx": "room murmur",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/quiet-room-tone.wav",
+   "sfx": "quiet room tone",
+   "at": 9.52,
+   "start": 0.0,
+   "dur": 5.151,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/room-murmur.wav",
+   "sfx": "room murmur",
+   "at": 28.0,
+   "start": 0.0,
+   "dur": 21.523,
+   "gain_db": -48.99,
+   "fin": 2.0,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-crowd.wav",
+   "sfx": "distant crowd",
+   "at": 28.34,
+   "start": 0.0,
+   "dur": 1.64,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 34.291,
+   "start": 0.0,
+   "dur": 6.297,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+   "sfx": "wind",
+   "at": 44.111,
+   "start": 0.0,
+   "dur": 5.412,
+   "gain_db": -48.99,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

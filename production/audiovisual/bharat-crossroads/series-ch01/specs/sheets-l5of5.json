@@ -1,0 +1,33 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-yak-pack",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a Himalayan yak laden with wool bales and salt sacks",
+      "seed": 140117,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-mule-pack",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a pack mule with supply loads",
+      "seed": 140118,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-pigeon-default",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a pigeon",
+      "seed": 140119,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}

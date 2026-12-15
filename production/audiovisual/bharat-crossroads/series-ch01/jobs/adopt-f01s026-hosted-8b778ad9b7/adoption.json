@@ -1,0 +1,182 @@
+{
+  "binding": {
+    "clips": {
+      "1": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/veo-3.1-lite-el",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 79,
+        "source": {
+          "job_id": "OcDioFs00zZZPAbNvMGV",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite-el",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s026-1h.mp4",
+            "frames": 192,
+            "key": "f01s026-1h",
+            "motion_gate": "gated on adoption",
+            "sha256": "fef4ccf8d6a2326f1e1e99e1fc554269057c8c0768026df6e92387907c12374a"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "1": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 2424,
+        "file": "f01s026-1-el.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0118,
+            "last_hist": 0.4781,
+            "notes": [
+              "last frame's colours are 0.478 from the start still's (limit 0.45)"
+            ],
+            "override": "Root review 10 Dec 2026: last-frame colour distance 0.478 against the 0.45 limit; the movement is the intended falling petals scattering over the street (frames at 5%, 30%, 60%, 95% show the same dusk sky, arch, lamps and road, only more or fewer white petals); colours of sky and buildings are unchanged and no new objects or people appear.",
+            "pass": false,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 0,
+            "needs_review": false,
+            "notes": [
+              "NOT JUDGED: no eye on a face found (look at the sheet; with a character expected this is a review finding)"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "OcDioFs00zZZPAbNvMGV",
+        "key": "f01s026-1h",
+        "model": "veo-3.1-lite-el",
+        "needs_frames": 79,
+        "prompt": "Image-to-video of the picked still, locked-off: scattered white petals stir and drift across the empty avenue at dusk; flat hand-drawn illustration look, no lettering, no people, no faces.",
+        "provider": "ElevenLabs",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T13:30:00Z",
+        "sha256": "fef4ccf8d6a2326f1e1e99e1fc554269057c8c0768026df6e92387907c12374a",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "b415c46b46848f9167eacdd3492d8ce41518bb9b2a3126cb9d9b11653d3085a1",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s026-1h.mp4": "fef4ccf8d6a2326f1e1e99e1fc554269057c8c0768026df6e92387907c12374a"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1740,
+      "import_credits": {
+        "ElevenLabs": 2424
+      },
+      "month_cap": 3600,
+      "month_credits_after": {},
+      "providers": {
+        "ElevenLabs": {
+          "cap": {
+            "film": null,
+            "month": null
+          },
+          "checked": false,
+          "film_credits_after": 24512,
+          "month_credits_after": {
+            "2026-12": 24512
+          },
+          "reason": "unchecked: the owner has given no cap for this provider (references/hosted-policy.json provider_caps is null)",
+          "unit": "ElevenLabs credits"
+        }
+      },
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 2424
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s026-1h",
+        "model": "veo-3.1-lite-el",
+        "shot": 1,
+        "source_job": "OcDioFs00zZZPAbNvMGV",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s026"
+  },
+  "job_id": "adopt-f01s026-hosted-8b778ad9b7",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s026-1h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "e56c8092c5e8f8635480b89dc14d36edc0dc931df7df046a22f069264a602cec",
+  "scene": "f01s026",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s026/hosted-el.json",
+    "sha256": "6cbcd27f7feb4b5e85b474ebd98cfb48f229ceb1b28c177bd62a165cb2d13407"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

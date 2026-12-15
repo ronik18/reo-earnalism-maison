@@ -129,3 +129,70 @@ def test_cli_glide_runs_without_a_record(still):
     assert cli.main(["glide", str(still / "still.png"), str(still / "depth.png"), str(out),
                      "--seconds", "0.25", "--ease", "out", "--sweep", "down-left"]) == 0
     assert cli.main(["glide", str(still / "missing.png"), "-", str(out), "--seconds", "1"]) == 2
+
+
+# --- portrait output and the 9:16 pan window (the $0 reel picture source) -------------------------
+def probe_size(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
+                        "stream=width,height,nb_read_frames", "-of", "json", str(path)],
+                       check=True, capture_output=True, text=True).stdout
+    s = json.loads(r)["streams"][0]
+    return int(s["width"]), int(s["height"]), int(s["nb_read_frames"])
+
+
+def raw(path, w, h):
+    data = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                          check=True, capture_output=True).stdout
+    return np.frombuffer(data, np.uint8).reshape(-1, h, w, 3)
+
+
+def test_default_size_is_the_film_frame():
+    assert (glide.W, glide.H) == (1920, 1080)
+    assert glide.overscan(300, 0) == glide.overscan(300, 0, size=(1920, 1080))
+
+
+def test_overscan_and_extent_follow_a_portrait_size():
+    size = (1080, 1920)
+    assert glide.overscan(100, 0, size=size) == pytest.approx(1.03 / (1 - 2 * 100 * 1.2 / 1080))
+    with pytest.raises(ValueError):
+        glide.overscan(450, 0, size=size)   # fine on the 1920 frame, too much on the 1080 one
+    for e in (0.0, 0.5, 1.0):
+        ext = glide.sample_extent(e, pan_x=100, pan_y=-150, size=size)
+        assert all(x0 >= 0 and x1 <= 1079 and y0 >= 0 and y1 <= 1919 for x0, x1, y0, y1 in ext.values())
+
+
+def test_portrait_render_is_1080x1920(tmp_path):
+    img = np.zeros((1280, 720, 3), np.uint8)
+    img[:, :360] = (30, 90, 200)
+    cv2.circle(img, (360, 500), 120, (220, 200, 40), -1)
+    cv2.imwrite(str(tmp_path / "portrait.png"), cv2.GaussianBlur(img, (0, 0), 3))
+    out = tmp_path / "portrait.mp4"
+    res = glide.render(tmp_path / "portrait.png", None, out, 0.25, flat=True, zoom=0.04, size=(1080, 1920))
+    assert res["frames"] == 6 and res["size"] == [1080, 1920]
+    assert probe_size(out) == (1080, 1920, 6)
+
+
+def test_pan_window_slides_a_9x16_window_across_a_landscape_still(still, tmp_path):
+    out = tmp_path / "pan.mp4"
+    res = glide.pan_window(still / "still.png", out, 0.5, x0=0.0, x1=1.0, size=(270, 480), ease="none")
+    assert res["frames"] == 12 and res["window"] == [432, 768] and res["left_px"] == [0.0, 912.0]
+    assert probe_size(out)[:2] == (270, 480)
+    f = raw(out, 270, 480)
+    src = cv2.imread(str(still / "still.png"))
+    first = cv2.resize(src[:, :432], (270, 480), interpolation=cv2.INTER_AREA)
+    last = cv2.resize(src[:, 912:], (270, 480), interpolation=cv2.INTER_AREA)
+    assert mad(f[0], first) < 4 and mad(f[-1], last) < 4
+    assert mad(f[0], last) > 20   # the window really travelled
+
+
+def test_pan_window_refusals(still, tmp_path):
+    portrait = tmp_path / "narrow.png"
+    cv2.imwrite(str(portrait), np.zeros((800, 300, 3), np.uint8))
+    with pytest.raises(ValueError, match="narrower"):
+        glide.pan_window(portrait, tmp_path / "x.mp4", 0.5, x0=0, x1=1)
+    for x0, x1 in ((-0.1, 0.5), (0.2, 1.5)):
+        with pytest.raises(ValueError, match="between 0 and 1"):
+            glide.pan_window(still / "still.png", tmp_path / "x.mp4", 0.5, x0=x0, x1=x1)
+    with pytest.raises(ValueError, match="ease"):
+        glide.pan_window(still / "still.png", tmp_path / "x.mp4", 0.5, x0=0, x1=1, ease="bogus")
+    assert not (tmp_path / "x.mp4").exists()

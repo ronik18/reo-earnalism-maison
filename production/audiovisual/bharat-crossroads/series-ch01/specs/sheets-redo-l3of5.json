@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-crowd-default",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; one man of a great crowd in New Delhi in 1947, seen only from behind, a white cotton Gandhi cap, short black hair at the nape, a long plain white cotton coat to the knee, loose white cotton trousers, brown sandals; the same man, white cap and white coat in all three views",
+   "seed": 96109,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, khaki coat, tan coat, brown coat, sailor cap, peaked cap, flat cap, newsboy cap, grey hair, crowd silhouette, church, onion dome, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-refugee-y1947",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; an adult refugee of the 1947 Partition of Punjab walking along a country road, a grown man of about forty seen only from behind, a dusty off-white cotton kurta shirt to the knee, loose white cotton pyjama trousers, a faded cloth turban, worn leather sandals, a large cotton cloth bundle tied with a knot carried on his right shoulder in every view; the same man, turban, clothes and bundle in all three views",
+   "seed": 96110,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, child, boy, suspenders, braces, breeches, European clothes, cap, missing bundle, church, castle, cypress trees, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-guard-ceremonial",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; a palace guard of an Indian princely state in 1947, a tall Indian man with a dark curled moustache and a clean-shaven chin, the same moustache in every view, a tall saffron pleated ceremonial turban with a short fan-shaped crest, a long dark green knee-length coat buttoned down the front with a red waist sash, white jodhpur trousers, black boots, both hands empty at his sides with five fingers each; the same dark green coat and saffron turban in all three views",
+   "seed": 96111,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, back view, tan coat, waistcoat, beard, sword, spear, lance, rifle, dome, palace, veena, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, splayed hands, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-trader-wool",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; a Himalayan wool trader of the high passes, a weathered middle-aged man with short black hair, a clean-shaven face, a round fur-trimmed wool hat, a heavy thick dark maroon woollen robe falling to the shins with a broad upturned collar, tied at the waist with a wide cloth sash so the heavy cloth bunches above it, high felt boots, both bare hands visible at his sides with five fingers each; the same man, hat and heavy wool robe in all three views",
+   "seed": 96112,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, back view, thin cloth, silk, layered thin robes, beard, moustache, prayer flags, onion dome, palace, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, splayed hands, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

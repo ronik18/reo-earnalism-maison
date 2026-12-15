@@ -1,0 +1,46 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f1201d420d5ba43c146bf1af19557f1268b059cb8ae0d348b3feb7e25b2d16cd",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-20",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 2,
+      "anatomy": 0,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "Kailas babu is bare-shouldered in a grey sash, with green eyes and a short moustache, unlike his white-chadar anchor",
+      "story": "he stands large in the foreground facing the viewer in a doorway, not a small white figure walking away down the long lane; a pale girl in white runs in the lane behind him, who is not in the shot"
+    },
+    "B": {
+      "composition": "the floating head competes with the small walking figure for focus, and a hanging cage lamp crowds the top of the frame",
+      "anatomy": "a second, disembodied head with a moustache floats in the air upper left, a duplicated face with no body",
+      "story": "he faces the camera and waves from a corridor, not walking away down a sunlit lane"
+    },
+    "C": {
+      "story": "he stands still facing the camera inside a dim hall, hand lifted, with no long sunlit lane and no sense of walking away"
+    }
+  },
+  "runner_up_wins_if": "A would win only if C's indoor, facing-front stance counted as a worse miss of 'walking away down a sunlit lane' than A's lit lane with its small figure behind; A's lane and light carry the setting better, though the extra girl and the bare-chested look would need a fix."
+}

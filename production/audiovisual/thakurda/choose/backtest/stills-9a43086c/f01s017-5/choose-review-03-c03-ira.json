@@ -1,0 +1,41 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b0e14df69ed4ed6db7a6a103d6835108ad9be26740a0f69f2ed4de8d96067184",
+  "scope": "backtest/stills-9a43086c/f01s017-5",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 4
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a large orange pendant shade filling the upper right reads as a modern lamp fitting",
+      "story": "wide, alarmed eyes with raised inner brows read as worry, with no sly sparkle"
+    },
+    "B": {
+      "story": "a stern, level stare with no glint or smirk; the mischief the narration names is absent"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the narration's anger beside the mischief were taken as the point and its half-lit, strongest-composed face were preferred over C's sidelong smirk"
+}

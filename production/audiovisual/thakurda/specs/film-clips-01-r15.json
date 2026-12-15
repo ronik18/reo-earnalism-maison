@@ -1,0 +1,51 @@
+{
+ "scenes": [
+  "f01s015",
+  "f01s026"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s015-5-t2",
+   "shot": 5,
+   "image": "f01s015-5.png",
+   "continue_from": null,
+   "seed": 74020,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Both men bow slowly from the waist toward the narrator and straighten; he gives a small pleased nod. Nothing new enters the frame. Slow, gentle, steady motion. Static locked-off camera."
+  },
+  {
+   "key": "f01s015-5-t2-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s015-5-t2",
+   "seed": 74021,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The right-hand man holds the garland steady toward the narrator while the left keeps his palms joined; the narrator slowly lifts his chin. Nothing new enters the frame. Slow, gentle, steady motion. Static locked-off camera."
+  },
+  {
+   "key": "f01s026-10-t2",
+   "shot": 10,
+   "image": "f01s026-10.png",
+   "continue_from": null,
+   "seed": 74050,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu slowly lifts his right hand in one gentle arc as he speaks, chin raised; Kusum tilts her head. Slow, gentle, steady motion. Static locked-off camera."
+  },
+  {
+   "key": "f01s026-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10-t2",
+   "seed": 74051,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum smiles, her shoulders lifting slightly and her hands resting together at her chest, while Kailas babu nods proudly. Slow, gentle, steady motion. Static locked-off camera."
+  }
+ ]
+}

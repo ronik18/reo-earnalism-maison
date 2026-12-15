@@ -1,0 +1,35 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 8763,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l1of5",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "312aa7d8ccbbdde7d5ee0a28b6b7bdffe0c07542fa9d2b0653015bcc2c9022d2",
+  "job_id": "sheets-thakurda-20261214-l1of5",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "9f7ba3300a17e0b8701d55908fa46c5b33fb3fb7d4a2d2c46c3a12d8d581ec94",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

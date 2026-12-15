@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "stills": {
+      "f01s001-9": {
+        "gate": {
+          "level": null,
+          "why": "hand-copied file with no gate result of its own"
+        },
+        "hand_copied": {
+          "declared_from": {
+            "file": "f01s001-9--c1.png",
+            "job_id": "stills-d1178c77",
+            "relation": "derived by hand, as the operator declares (not byte-identical; not verified)",
+            "sha256": "e27f5310cc99ef923eeab74358e1c7242c44adc76788d94a9452060ee8ee5e42"
+          },
+          "file": "touchups/f01s001-9-sleeve.png",
+          "reason": "Owner review of take 1 (6 Dec 2026): the forearm of the hand letting the last border fall dissolved into the desk and looked like a hand flying out of nowhere. Repaired locally (no model, no spend): a muslin sleeve continues the forearm to the frame's right edge, with its cast shadow; touchups/f01s001-9-sleeve.py. The picture is otherwise the candidate pixel for pixel.",
+          "sha256": "d936941b84aed4079d6e7d5aaada7c92134887b850a122a82c923c07c716237e",
+          "traced": []
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s001-9--c1.png": "d936941b84aed4079d6e7d5aaada7c92134887b850a122a82c923c07c716237e"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s001-9",
+        "candidate": 1,
+        "key": "f01s001-9--c1"
+      }
+    ],
+    "scene": "f01s001"
+  },
+  "job_id": "adopt-f01s001-stills-7881c43c94",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "996857661df535ddaadcce20abd905d45f4bc5d3171cc09203ae7dbadfd178f4",
+  "scene": "f01s001",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "touchups/adopt-f01s001-9.json",
+    "sha256": "8dc795578559094c993cc62fe3960be4e49d3124ebc31e4b152782444c9c236d"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

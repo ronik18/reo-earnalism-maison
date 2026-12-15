@@ -1,0 +1,46 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "e8f9878d2435b2210d6b7e3bffe6c185a6bfb0b89404bcd13d206bda83d16f72",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-15",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 1,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "Kailas babu is clean-shaven here with a modern open-collar shirt, no white beard and no chadar, unlike his anchor and neighbouring shots"
+    },
+    "B": {
+      "anatomy": "Kailas babu's eyes are blank white ovals with no pupils or irises, centre-left of the frame",
+      "period": "stray lettering 'st' at the lower left edge and a smeared orange band down the left edge",
+      "identity": "bald crown with a few hair tufts and no beard, differs from the white-haired bearded Kailas of the neighbours",
+      "story": "the neighbours are scattered and glaring, none answering a pace apart, and no tobacco packet is visible; the mood is menacing, not kind"
+    },
+    "C": {
+      "period": "faint vertical script-like marks run down the left door post, which read as stray lettering; black letterbox bars top and bottom"
+    }
+  },
+  "runner_up_wins_if": "A would win only if C's stray marks on the left post or its letterbox bars were counted as defects and Kailas's missing beard in A were judged a minor costume slip; A's crowd stands in a clean arched doorway with open daylight."
+}

@@ -1,0 +1,110 @@
+{
+  "colab": {
+    "cu": 0.0,
+    "fits": true,
+    "month_cap": 100.0,
+    "month_used": 46.019,
+    "title_cap": 60.0,
+    "title_used": 1.36
+  },
+  "complete": false,
+  "edition_id": "x-series-bharat-crossroads-ch01",
+  "eleven": {
+    "available": 394932.0,
+    "basis": "untagged_chars",
+    "credits": 17042,
+    "fits": true,
+    "floor": 15000,
+    "monthly": 441650,
+    "open": 0,
+    "reserve": 2557,
+    "used_known": true,
+    "used_this_month": 31718.0,
+    "with_reserve": 19599
+  },
+  "films": [
+    {
+      "basis": "measured",
+      "estimate_sha256": "4401d070f44576a192230aab5dd902270d84ced68f0086dc4505aaa3799f22af",
+      "figure_cu": 21.603,
+      "figure_usd": 15.6415,
+      "film": 1,
+      "priced": false,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 6,
+        "modal_usd": 15.8067,
+        "reserve_on_modal_usd": 3.1283
+      },
+      "worst_usd": 18.935
+    }
+  ],
+  "inputs": {
+    "cast": {
+      "confirmed": true,
+      "sha256": "56251d74aaa0a78e21bf42602427cce72233031c396469d1603d13f0f86ab217",
+      "voices": [
+        {
+          "credits": 17042,
+          "label": "narrator",
+          "lang": "en",
+          "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+        }
+      ]
+    },
+    "score": {
+      "basis": "existing music, 0 CU",
+      "confirmed": true,
+      "cu": 0.0,
+      "jobs": 0,
+      "route": "existing",
+      "sha256": "fb431592df5977d86269ce016b3c4da75c3875cc61cfd4d4e208aa8a463f7e1c",
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "usd": 0,
+      "worst_usd": 0
+    },
+    "style_pack": {
+      "confirmed": true,
+      "id": "political-history-documentary",
+      "sha256": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+      "version": "1"
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "credits": 17042,
+      "label": null,
+      "lang": "en",
+      "reserve": 2557,
+      "role": "source"
+    }
+  ],
+  "missing": [
+    "film figure: not priced (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s017, f01s018, f01s019, f01s022, f01s023, f01s025, f01s026; their GPU cost is not counted)"
+  ],
+  "modal": {
+    "fits": true,
+    "minimum_usd": 15.6415,
+    "month_cap": 100000.0,
+    "month_spent": 67.5642,
+    "own_spent": 7.7389,
+    "title_cap": 100000.0,
+    "title_spent": 7.7389,
+    "usd": 11.1961,
+    "worst_usd": 18.935
+  },
+  "month": "2026-12",
+  "schema": "eav.make-quote/1",
+  "sha256": "ee227c39d4256a26cf6b639ce07005786528c32a1610b327e5fed62686925cb8",
+  "source_sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13",
+  "title_slug": "bharat-crossroads-ch01",
+  "wall_hours": 5.74
+}

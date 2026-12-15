@@ -1,0 +1,30 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "56ee1bb9bc0fb089d75aca5a715fd4d7302d980cc8f8cee3ee451c9a6ca769c0",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-21",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "welcome look: urns, a ribbed lamp, a drain pipe and a pot plant are all plausible; two small cross-like marks on the urns are decoration, not lettering"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's long, near-empty corridor with its overhead wires were read as a different lodging from the one the neighbouring shots set up; A is more furnished, with its door ajar on a bright lane, and reads closer to a lived-in lodging doorway."
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-troops-far",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; a soldier of a marching column on a snowfield in 1962, seen only from behind, a dark olive padded winter coat to mid-thigh, olive trousers, a dark knitted woollen cap, heavy boots, a large square canvas pack strapped high on his back with a rolled blanket on top, the pack shown in every view; the same man, coat, cap and pack in all three views",
+   "seed": 96105,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, missing pack, spear, pole, pennant, bayonet, rifle, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, marching silhouettes, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-koreasoldier-padded",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; a soldier of the Korean War winter of 1953, a lean young man with short black hair and a clean-shaven face, the same black hair in every view, a thick quilted padded olive-green winter coat to mid-thigh stitched in horizontal bands, quilted padded trousers, a quilted cap with fur-lined ear flaps, canvas boots, both bare hands visible at his sides with five fingers each; the same man, coat and cap in all three views",
+   "seed": 96106,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, gloves, mittens, grey hair, white hair, beard, moustache, rifle, weapon, badges, insignia, red star, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-delegate-default",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; a delegate of a mid-century international assembly in about 1950, a middle-aged man of about fifty, completely clean-shaven with no moustache, short dark hair combed back, a dark charcoal single-breasted suit, a white shirt, a plain dark tie, black leather shoes, both hands empty at his sides with five fingers each; the same man and suit in all three views",
+   "seed": 96107,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, moustache, beard, stubble, spectacles, microphone, folder, guitar, horizontal guide lines, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, four-fingered cartoon hands, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-member-default",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; a member of India's Constituent Assembly in 1947, a man seen only from behind, a white cotton Gandhi cap, short black hair at the nape, a long pale cream cotton coat buttoned to the knee, loose white cotton trousers, brown leather sandals; the same man, cap and coat in all three views",
+   "seed": 96108,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, spectacles, chakra, tricolour, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

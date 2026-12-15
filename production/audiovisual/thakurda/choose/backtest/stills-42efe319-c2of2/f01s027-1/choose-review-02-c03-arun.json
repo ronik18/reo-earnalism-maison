@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "00caab1f2df5e52769e9e40a25b41b76220c6452b3883362b508f78fbe876e9a",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-1",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 1,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "Kailas's hands on his knees are oversized with long, uneven fingers, lower centre right",
+      "period": "Kusum's short-sleeved white blouse with striped cuffs reads as a modern T-shirt; a cord hangs down the left wall",
+      "identity": "Kusum in a bright red sari with a bun, not faded blue with a plait; Kailas in a grey jacket and brown stole, not white"
+    },
+    "B": {
+      "identity": "Kusum's sari is brown and pink rather than faded blue, and Kailas wears an olive shirt with a strap rather than white"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its darker, moodier staging were preferred and its hand and blouse defects waived"
+}

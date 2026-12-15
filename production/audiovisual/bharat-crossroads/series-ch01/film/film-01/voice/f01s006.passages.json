@@ -1,0 +1,76 @@
+{
+  "cps": 13.0,
+  "credits": 16685.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 53.728,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8497,
+      20.9687,
+      40.4478
+    ],
+    "passages": 3,
+    "seams": [
+      {
+        "at": 20.743,
+        "length_s": 0.452
+      },
+      {
+        "at": 40.252,
+        "length_s": 0.392
+      }
+    ],
+    "speech_end": 51.728,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s006-p01",
+      "plain": "For Nehru, the UN was not simply a courtroom. It was a stage on which a newly independent nation could insist that power must answer to principle. For critics, the reference to the UN became a strategic error: India had surrendered diplomatic initiative after gaining military traction.",
+      "retimed": "film/film-01/voice/passages/f01s006-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "9a138c63e8ea5767761fd40763a4b29b2131768e5a05cbda94418385102782d3",
+      "script": "film/film-01/voice/passages/scripts/f01s006-p01.txt",
+      "script_sha256": "9cffd77e3ec9e2caec21ac751dbd357edfbb2ba082fd083a1c282ac16546f4c4",
+      "take": "film/film-01/voice/passages/takes/f01s006-p01.mp3",
+      "take_sha256": "5bc649b974bf4dfacf94b4fc823ac46614634d186837e885fdcb9fcad832e45d",
+      "voicecheck": "film/film-01/voice/passages/f01s006-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s006-p02",
+      "plain": "For defenders, it reflected both the facts of a dangerous war and Nehru’s desire to prevent the dispute from consuming the fragile new state. The result contained both readings. As India and Pakistan each describe it, India retained the Kashmir Valley, Jammu, and Ladakh.",
+      "retimed": "film/film-01/voice/passages/f01s006-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "267d8d59ae31d2f318ee4b42c14856ebced197956ea93bae74772d8592ecdcad",
+      "script": "film/film-01/voice/passages/scripts/f01s006-p02.txt",
+      "script_sha256": "41d88119282a9a5ba74e70862708181e48f7c0920a3f444a514ee89b9266f773",
+      "take": "film/film-01/voice/passages/takes/f01s006-p02.mp3",
+      "take_sha256": "bb361b656bc58b7d8fc9ce9887a4b5edf5c3a1beab54df3df6472392a69025ae",
+      "voicecheck": "film/film-01/voice/passages/f01s006-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s006-p03",
+      "plain": "Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan. The ceasefire line froze not peace, but argument.",
+      "retimed": "film/film-01/voice/passages/f01s006-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "57d39c8f227435651ade7505dc7c9b412c8699df63eb0dd58cacf5fad6be8d27",
+      "script": "film/film-01/voice/passages/scripts/f01s006-p03.txt",
+      "script_sha256": "5b2c588e70fe006e058fdec1f0c6cd2a42861e6550c409d8ae8bed59ddb6dec1",
+      "take": "film/film-01/voice/passages/takes/f01s006-p03.mp3",
+      "take_sha256": "eff4bf58cf9c929fa936e66985b249c63f6c2afc404884f5042ce72299710a7d",
+      "voicecheck": "film/film-01/voice/passages/f01s006-p03.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s006",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "d9587e4bc16902fb9114cedc176c29ea6c9143964ce254a24a4cea69d4af1bf0"
+}

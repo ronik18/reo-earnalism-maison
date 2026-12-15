@@ -1,0 +1,47 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4b687e2f25a7df981321317e8e53fe8fede7cdcc0f4d1808e27db9594088b506",
+  "scope": "backtest/stills-42efe319-c2of2/f01s015-5",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 1
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    },
+    "C": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "red pocket-square in the right man breast pocket and a brown zip-style jacket on the left man",
+      "identity": "gentlemen in jacket and sherwani, not white dhotis and chadars",
+      "story": "narrator seen only from behind, no garland, no joined palms, no sweets tray, no dais"
+    },
+    "B": {
+      "identity": "both gentlemen in buttoned long coats, not dhotis and chadars, and both face the camera rather than being seen from behind",
+      "story": "narrator seen from behind rather than facing us; no dais and no brass sweets tray, though garland and joined palms are present"
+    },
+    "C": {
+      "identity": "gentlemen at right wear buttoned coats with a belt, not dhotis and chadars; narrator in a dark stand-collar jacket",
+      "story": "narrator faces us as asked and garland with joined palms appear, but he stands rather than sits on a dais and there is no sweets tray"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the narrator facing us were not required by the shot and its calmer period detail counted for more than the story fit"
+}

@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s010"
+ ],
+ "items": [
+  {
+   "key": "f01s010-13-t5",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 75601,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man at the left leans forward and turns his whole head and shoulders toward the seated elder, then the moustached man at the right leans in toward him, shaking his head, while Kailas babu sits back and laughs softly. Hands stay resting on knees and in laps and do not move; the bodies, heads and shoulders move clearly. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s010-13-t5-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t5",
+   "seed": 75602,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu leans forward, nods and smiles at the two neighbours, who sit back, turn to each other and nod slowly, then all three look toward the window as the rain falls. Hands stay resting and do not move; bodies, heads and shoulders move clearly. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}

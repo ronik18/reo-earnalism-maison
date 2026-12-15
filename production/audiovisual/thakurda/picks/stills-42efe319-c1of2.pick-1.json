@@ -1,0 +1,163 @@
+{
+  "advisories": {
+    "f01s004-15": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: electric cable, spotlight, utility pole"
+    },
+    "f01s005-21": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s005-7": {
+      "candidate": 3,
+      "why": "gate needs review: possible anachronism: air conditioner, spotlight"
+    },
+    "f01s006-6": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: electric cable, modern high-rise building"
+    },
+    "f01s008-5": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: modern eyeglasses"
+    },
+    "f01s009-11": {
+      "candidate": 3,
+      "why": "gate needs review: possible anachronism: modern eyeglasses, spotlight"
+    },
+    "f01s010-12": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: air conditioner, electric cable, modern high-rise building"
+    },
+    "f01s010-17": {
+      "candidate": 3,
+      "why": "gate needs review: a hand could not be judged attached or detached"
+    },
+    "f01s012-4": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: gas cylinder"
+    }
+  },
+  "choices": {
+    "f01s004-15": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s004-15--c2.png",
+      "sha256": "aba724be15ccc5fb3f504e2ad531fc2cf105379c55e5e3ab8f4a4e9968ee15ed"
+    },
+    "f01s005-14": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s005-14--c3.png",
+      "sha256": "b7f3bc722e2e13579a3dbe80f7d4dbbc3b52f7496dc71477cf31b9df173ceeba"
+    },
+    "f01s005-15": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s005-15--c3.png",
+      "sha256": "f986f7a75e5fba7c8ca1a57c8049063830cac8690d1ae85b09bbd7fc452a7373"
+    },
+    "f01s005-19": {
+      "candidate": 1,
+      "file": "stills/stills-42efe319-c1of2/f01s005-19--c1.png",
+      "sha256": "8e2a70aa051e7aad863ad99f2657b3fb219f2d9a26815908321ad25848c28160"
+    },
+    "f01s005-20": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s005-20--c3.png",
+      "sha256": "729d251a63166f13e216efa1b1763f8503d2a96e8bf8b2274c743fd94f61512d"
+    },
+    "f01s005-21": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s005-21--c2.png",
+      "sha256": "fc005c46bb0fc8c23163e2c9de43e19d264d3db0dd35ea182123d53b6e8d81ea"
+    },
+    "f01s005-7": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s005-7--c3.png",
+      "sha256": "f6da15afa38d19615fa1f559847617583c236a84ad77f9c8d5f104ac38b667d6"
+    },
+    "f01s005-8": {
+      "candidate": 1,
+      "file": "stills/stills-42efe319-c1of2/f01s005-8--c1.png",
+      "sha256": "d7ca59cdfe58439ba2cd88b1d74f9a07f35d43a92e37fdbd6ce0f6378ec9992e"
+    },
+    "f01s006-6": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s006-6--c2.png",
+      "sha256": "b50ed808615142cfdd45bfd1681aca2417c5497f087c2be374cbae9d863e6e88"
+    },
+    "f01s008-4": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s008-4--c3.png",
+      "sha256": "207532b350e2805697a78e05682266d14688df5ec6c608a383770d150399a86b"
+    },
+    "f01s008-5": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s008-5--c2.png",
+      "sha256": "5d8df9c998c68ada8a41a08f19de61c27ddb02e47160ea7db362dbcf95ef2d2c"
+    },
+    "f01s008-7": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s008-7--c2.png",
+      "sha256": "18af3f2d958e0be085b34f620718a1bd4b454021bca26ec310957906b31d266a"
+    },
+    "f01s009-11": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s009-11--c3.png",
+      "sha256": "498344da121b30d5dac298a6fed23bfae929bb263acfa9ba21b101596b390264"
+    },
+    "f01s009-4": {
+      "candidate": 1,
+      "file": "stills/stills-42efe319-c1of2/f01s009-4--c1.png",
+      "sha256": "7f456aa45e0cf6566cf80d22cc2bd97d5dc6171ac695e734612b0c6d81a6a1b7"
+    },
+    "f01s010-11": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s010-11--c3.png",
+      "sha256": "b58931553cb857db55123c5fdcae49ec538a4cb0df847e625cce673b7e39e6a8"
+    },
+    "f01s010-12": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s010-12--c2.png",
+      "sha256": "d5951ea920886d1d9664eaf36abb18e0aabb19a5229bb85f19917f7be6d19363"
+    },
+    "f01s010-14": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s010-14--c3.png",
+      "sha256": "7b032c1f3a31f274cbaeea8003c4de3d5d3e0257560ab9c36af45f64491b71d4"
+    },
+    "f01s010-17": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s010-17--c3.png",
+      "sha256": "8586b9ce4818439b82a2dd0f3af6fa50061691ae88f3088c96aa2db478a513f5"
+    },
+    "f01s010-2": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s010-2--c2.png",
+      "sha256": "902f9e34796ccdb042345ef225626fdee4a564434b171c83b5856095c8207f75"
+    },
+    "f01s010-8": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s010-8--c2.png",
+      "sha256": "94a5fc102448fde32b1943e556611378dbdc6717193cbcf6833f73387289796f"
+    },
+    "f01s011-14": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s011-14--c2.png",
+      "sha256": "4740762962c3669281f9f720165d1f82be701be19e577a37c012b426a5a9eeb1"
+    },
+    "f01s011-16": {
+      "candidate": 3,
+      "file": "stills/stills-42efe319-c1of2/f01s011-16--c3.png",
+      "sha256": "6ae8d82a44e3729697bf942b2db3b88511dff32619fd60930d41f090f620af53"
+    },
+    "f01s011-2": {
+      "candidate": 1,
+      "file": "stills/stills-42efe319-c1of2/f01s011-2--c1.png",
+      "sha256": "117a99150c31b3635fcc27c53f52eef7c9ceed6f13b9927bf9fd581de2e63e9c"
+    },
+    "f01s012-4": {
+      "candidate": 2,
+      "file": "stills/stills-42efe319-c1of2/f01s012-4--c2.png",
+      "sha256": "9eb96f1cab5ae63e4f9270f5e407b63216d6ed94b2f8ec951f66c532f5e497bc"
+    }
+  },
+  "job_id": "stills-42efe319-c1of2"
+}

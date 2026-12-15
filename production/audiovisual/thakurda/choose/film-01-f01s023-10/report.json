@@ -1,0 +1,178 @@
+{
+  "applied": {
+    "recorded": true,
+    "why": "recorded in clip-picks.json as a root-autonomous pick"
+  },
+  "candidates": [
+    {
+      "eligible": true,
+      "key": "f01s023-10-c1",
+      "label": "A",
+      "level": "review",
+      "score": 1.8,
+      "why": "f01s023-10: motion gate needs review: difference spike at frame 91 looks like motion, not an outlier: 4.8x the median; difference spike at frame 94 looks like motion, not an outlier: 5.0x the median; difference spike at frame 97 looks like motion, not an outlier: 5.7x the median; difference spike at frame 102 looks like motion, not an outlier: 5.7x the median; difference spike at frame 117 looks like motion, not an outlier: 6.2x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s023-10-t2-c1",
+      "label": "B",
+      "level": null,
+      "score": 2.75,
+      "why": null
+    }
+  ],
+  "decided_at": "2026-12-07T17:52:07+00:00",
+  "kind": "clip",
+  "margin": 0.95,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "devil's advocate meera2 (winner A): A would win only if the stray yellow-capped face at the bottom of segment 2 were a harmless sheet artefact or could be cropped or covered by the zoom, and root wants the more active confrontation (Kusum springing toward the narrator) rather than B's near-static, glow-marked take"
+  ],
+  "request_sha256": "2876f591c4246e0a6d40a85cda249ab93900348da73409659f2c24d99efcf61a",
+  "reviewers": [
+    {
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if its lunge were judged strong acting and the bottom-edge face were a downscale artefact; neither holds on this sheet.",
+      "winner_key": "f01s023-10-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "rohan2",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if its stray face at the bottom edge and Kusum's disappearance behind the narrator were removed, leaving the stronger arm gesture and action",
+      "winner_key": "f01s023-10-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "A would win only if the stray yellow-capped face at the bottom of segment 2 were a harmless sheet artefact or could be cropped or covered by the zoom, and root wants the more active confrontation (Kusum springing toward the narrator) rather than B's near-static, glow-marked take",
+      "winner_key": "f01s023-10-c1",
+      "winner_label": "A"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s023-10-c1": {
+          "anatomy": "Segment 1 late frames: Kusum's face and headcloth smear and tilt as she lunges. Segment 2 lower-left: a small distorted moustached face appears at the bottom edge, which reads as a duplicated or melting figure. Narrator's raised arm in the last frames ends in an unclear hand.",
+          "composition": "Kusum drifts out of the lower-left of the frame by the end of segment 1; segment 2 is mostly the narrator's back with the speaker gone, so the focal point is lost.",
+          "identity": "Kusum's headcloth and face change shape as she moves, and she shrinks to a different-looking figure. In segment 2 a stray figure at the bottom does not match anyone in the shot description.",
+          "motion": "Kusum's movement is jerky and ends by leaving the frame. The join frames are steady, but the figure vanishing and the new face appearing read as a pop.",
+          "story": "The shot needs Kusum facing us, tearful and flashing with anger, with a bar of light between them. Here she exits the frame and is replaced by the narrator's back and a flung arm."
+        },
+        "f01s023-10-t2-c1": {
+          "story": "Kusum stays small at the left in near-profile and barely moves; there is no springing up or turn of anger toward us. The beat is only a calm hold, with the narrator's hand reaching out at the very end."
+        }
+      },
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "scores": {
+        "f01s023-10-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        },
+        "f01s023-10-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 2
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s023-10-c1": {
+          "anatomy": "segment 1 frames 9-11 and segment 2 lower row: a stray distorted face (yellow cap, open mouth) appears low left of the narrator and persists; Kusum's face warps to a different headscarfed face as she swells",
+          "composition": "segment 1 lower row and segment 2: Kusum slides across and is swallowed behind the narrator's big black-hair back, which fills the centre; the focal girl is lost and the frame becomes a dark blob",
+          "identity": "Kusum changes face, scale and head covering mid-clip; narrator has long black hair like a woman's, not the described cream-panjabi man",
+          "motion": "segment 1 frames 8-11: Kusum jumps in scale and position rather than gliding; extra figure pops in at the bottom edge",
+          "story": "Kusum is meant to stand facing us with flashing eyes; she is hidden behind the narrator and never faces the camera"
+        },
+        "f01s023-10-t2-c1": {
+          "composition": "both figures are small at far left and centre of a wide dark frame; Kusum is in near-profile at the left edge, so there is no readable focal confrontation at film size",
+          "motion": "nearly static for most of both segments, with only a small flicker of red/yellow bits on the bed and a late arm lift in the last frame of segment 2; reads close to a freeze but no jump at the join",
+          "story": "Kusum stands before the bed but does not turn to face us or show tear-filled anger; the moment is only blocked, not played"
+        }
+      },
+      "reviewer": "rohan2",
+      "role": "critic",
+      "scores": {
+        "f01s023-10-c1": {
+          "anatomy": 1,
+          "composition": 1,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 1
+        },
+        "f01s023-10-t2-c1": {
+          "anatomy": 3,
+          "composition": 2,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s023-10-c1": {
+          "anatomy": "segment 2 lower-left: a stray small face with open mouth and yellow cap pops up at the bottom edge beside the narrator, a duplicated or extra head; Kusum's body also slides and drops out of frame in segment 1 frames 7-11",
+          "composition": "from segment 1 frames 9-12 the narrator drifts to centre and fills the frame, covering Kusum; the focal point becomes a black back of hair",
+          "identity": "the extra yellow-capped figure at lower left is not in the cast; Kusum turns to a different head angle and vanishes behind the narrator",
+          "motion": "Kusum lunges low and sideways rather than gliding, the narrator swells in size; the join frames are clean but segment 1 ends in an abrupt hide-out",
+          "story": "the narration needs Kusum facing us with flashing eyes; here she is hidden behind the narrator for most of the clip"
+        },
+        "f01s023-10-t2-c1": {
+          "motion": "almost static for 13 seconds of strip: only slight sway, no springing up or turn; the last frame jumps to a sudden arm extension",
+          "period": "a small glowing red and yellow object appears beside the narrator's hands near the bed from segment 1 frame 7 on and persists; it reads as an unexplained glow, last frame a yellow smear at the extended hand",
+          "story": "Kusum stays small at left, side-on, no visible flash of anger or confrontation; the beat is barely acted"
+        }
+      },
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s023-10-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        },
+        "f01s023-10-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 2,
+          "period": 2,
+          "story": 2
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s023-10",
+  "scores": {
+    "f01s023-10-c1": 1.8,
+    "f01s023-10-t2-c1": 2.75
+  },
+  "status": "pick",
+  "winner": "f01s023-10-t2-c1",
+  "winner_label": "B"
+}

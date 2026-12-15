@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "43d20bd93dd1e2b6cabb3f548df1d4844e163093d8f3795c64a06ff2cb7ccf04",
+  "scope": "backtest/stills-42efe319-c1of2/f01s004-15",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the garment is a tube or tank-top shape with a blobby darker hem band and a sagging lower fold; it does not read as a dhoti and the hem is muddled at the bottom of the cloth",
+      "period": "faint stray signature-like lettering at the bottom right corner; the wire hanger with orange tips looks like a modern coat hanger, not a wooden peg"
+    },
+    "B": {
+      "composition": "thin black bars at the top and bottom edges of the frame, but the focal point is clear"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its warm lamp-lit interior were weighed above B's clearer garment shape and its signature were a mere downscale artefact"
+}

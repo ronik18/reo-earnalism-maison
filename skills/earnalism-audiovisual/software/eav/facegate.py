@@ -612,10 +612,15 @@ def _morph_events(frames, t):
     return out
 
 
-def judge(frames, kind, thresholds: dict = None, fps: float = 24.0, expect_face: bool = False) -> dict:
+def judge(frames, kind, thresholds: dict = None, fps: float = 24.0, expect_face: bool = False,
+          expect_no_face: bool = False) -> dict:
     """Aggregate per-frame findings into {"findings", "pass", "needs_review", "notes", "flagged_frames", ...}.
     `expect_face`: the shot plan names a character here; a still, or a clip with fewer than judged_min_frac of its
-    samples judged, is then a "not_judged" review finding, never a silent pass."""
+    samples judged, is then a "not_judged" review finding, never a silent pass.
+    `expect_no_face` (a faceless documentary still): a frame with a face judged (the `judged` frames below) fails, with
+    `faces_found` the count; a pass means no face was found, not that none exists. Not with `expect_face`."""
+    if expect_face and expect_no_face:
+        raise ValueError("expect_face and expect_no_face are opposites: pass at most one")
     t = {**THRESHOLDS, **(thresholds or {})}
     step = t["step"] if kind == "clip" else 1
     by_kind = {}
@@ -665,18 +670,28 @@ def judge(frames, kind, thresholds: dict = None, fps: float = 24.0, expect_face:
         where = (f"frames {f['frames'][0]}-{f['frames'][-1]} ({f['samples']} samples)" if kind == "clip" else "still")
         notes.append(f"{f['severity'].upper()} {f['kind'].replace('_', ' ')}: {where}; {f['detail']}")
     face_frames = len(judged)
-    if not face_frames and not expect_face:
+    if expect_no_face and face_frames:
+        notes.append(f"FAIL face found: {face_frames} of {len(frames)} sampled frame(s); "
+                     "a face was found where none is allowed")
+    if not face_frames and not expect_face and not expect_no_face:
         notes.append("NOT JUDGED: no eye on a face found (look at the sheet; with a character expected this is a "
                      "review finding)")
     flagged = sorted({f for x in findings for f in x["frames"]})
-    return {"findings": findings, "pass": not fails, "needs_review": bool(reviews) and not fails,
+    face_ok = not (expect_no_face and face_frames)
+    return {"findings": findings, "pass": not fails and face_ok,
+            "needs_review": bool(reviews) and not fails and face_ok,
             "notes": notes, "flagged_frames": flagged, "face_frames": face_frames,
             "judged_fraction": round(face_frames / max(1, len(frames)), 3), "not_judged": not face_frames,
-            "unjudged_frames": unjudged, "expect_face": bool(expect_face)}
+            "unjudged_frames": unjudged, "expect_face": bool(expect_face),
+            "expect_no_face": bool(expect_no_face), "faces_found": face_frames}
 
 
-def check(path, thresholds: dict = None, key: str = None, expect_face: bool = False) -> dict:
-    """Run the gate on one clip or still; nothing is written. `key` names it (default: the file stem)."""
+def check(path, thresholds: dict = None, key: str = None, expect_face: bool = False,
+          expect_no_face: bool = False) -> dict:
+    """Run the gate on one clip or still; nothing is written. `key` names it (default: the file stem).
+    With `expect_no_face` a still that cannot be read fails (it was not judged, so it is not faceless)."""
+    if expect_face and expect_no_face:
+        raise ValueError("expect_face and expect_no_face are opposites: pass at most one")
     _require()
     path = Path(path)
     t = {**THRESHOLDS, **(thresholds or {})}
@@ -690,12 +705,34 @@ def check(path, thresholds: dict = None, key: str = None, expect_face: bool = Fa
             raise Unavailable(f"{path.name}: no frames decoded")
     else:
         fps = 0.0
-        frames.append({"frame": 0, **analyse_image(_read_still(path), t)})
-    res = judge(frames, kind, t, fps or 24.0, expect_face)
+        try:
+            rgb = _read_still(path)
+        except Unavailable as e:
+            if not expect_no_face:
+                raise
+            return _unjudged_no_face(path, t, key, e)
+        frames.append({"frame": 0, **analyse_image(rgb, t)})
+    res = judge(frames, kind, t, fps or 24.0, expect_face, expect_no_face)
     return {"key": key or path.stem, "file": path.name, "kind": kind, "sha256": sha256_file(path),
             "fps": round(fps, 3) if fps else None, "sampled": len(frames), "frames": frames, **res,
             "identity": IDENTITY, "method": METHOD, "version": VERSION, "code_sha256": CODE_SHA256,
             "thresholds": dict(t), **calibrate.status("face", dict(t)), "calibration": calibration_note()}
+
+
+def _unjudged_no_face(path, t, key, why) -> dict:
+    """The expect_no_face verdict of a still that could not be read: a failure, never a faceless pass."""
+    try:
+        sha = sha256_file(path)
+    except OSError:
+        sha = None
+    return {"key": key or path.stem, "file": path.name, "kind": "still", "sha256": sha, "fps": None, "sampled": 0,
+            "frames": [], "findings": [], "pass": False, "needs_review": False,
+            "notes": [f"FAIL could not be judged: {why}; an image that cannot be read is not faceless"],
+            "flagged_frames": [], "face_frames": 0, "judged_fraction": 0.0, "not_judged": True,
+            "unjudged_frames": [], "expect_face": False, "expect_no_face": True, "faces_found": 0,
+            "unreadable": True, "identity": IDENTITY, "method": METHOD, "version": VERSION,
+            "code_sha256": CODE_SHA256, "thresholds": dict(t), **calibrate.status("face", dict(t)),
+            "calibration": calibration_note()}
 
 
 # ------------------------------------------------------------------------------------------------ sheet
@@ -859,9 +896,11 @@ def scene_sheet(sections, out_path, cols: int = 8, max_h: int = 60000):
 
 # ------------------------------------------------------------------------------------------------ gate
 def gate(path, out_dir=None, thresholds: dict = None, reuse: bool = True, key: str = None,
-         expect_face: bool = False) -> dict:
+         expect_face: bool = False, expect_no_face: bool = False) -> dict:
     """check() plus <key>.face.json and <key>.faces.png in out_dir (default: beside the source). A face.json made
     from the same source sha256, gate version and thresholds is reused (the sheet is redrawn if it is missing)."""
+    if expect_face and expect_no_face:
+        raise ValueError("expect_face and expect_no_face are opposites: pass at most one")
     path = Path(path)
     out_dir = Path(out_dir) if out_dir else path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -874,15 +913,18 @@ def gate(path, out_dir=None, thresholds: dict = None, reuse: bool = True, key: s
             old = json.loads(out_json.read_text(encoding="utf-8"))
             if (old.get("sha256") == sha256_file(path) and old.get("version") == VERSION and old.get("key") == key
                     and old.get("code_sha256") == CODE_SHA256 and old.get("expect_face") == bool(expect_face)
+                    and old.get("expect_no_face", False) == bool(expect_no_face)
                     and old.get("thresholds") == json.loads(json.dumps(t))):
                 res = old
         except (OSError, ValueError):
             res = None
     if res is None:
-        res = check(path, t, key, expect_face)
+        res = check(path, t, key, expect_face, expect_no_face)
     res.update(calibrate.status("face", dict(t)))   # a reused verdict carries today's calibration status
     sheet = out_dir / f"{key}.faces.png"
-    if not sheet.is_file() or res.get("sheet") != sheet.name:
+    if res.get("unreadable"):
+        res["sheet"] = None                          # nothing readable to crop
+    elif not sheet.is_file() or res.get("sheet") != sheet.name:
         made = write_sheet(path, res, sheet, t)
         res["sheet"] = made.name if made else None
     out_json.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

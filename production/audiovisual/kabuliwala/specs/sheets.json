@@ -1,0 +1,168 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-mini-default",
+      "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles, fully dressed, standing alone and laughing, full figure, plain whitewashed wall behind her, daylight",
+      "seed": 94101,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "adult, teenager, makeup, lipstick, bare shoulders, revealing clothes, western clothes, frock, jewellery other than two red bangles, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-mini-bride",
+      "prompt": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles, fully covered, standing shyly with her face turned a little away, medium shot from the side of the room, plain wall behind",
+      "seed": 94102,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "groom, wedding ceremony, other people, makeup glamour, bare shoulders, revealing clothes, body-focused framing, close-up of the body, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-rahamat-default",
+      "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat, a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder, standing alone, a kind dignified face, natural proportions, full figure",
+      "seed": 94103,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "menacing expression, comic caricature, exaggerated features, weapon, knife, gun, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-rahamat-after",
+      "prompt": "Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shirt and loose trousers, a thin grey shawl, empty-handed, standing alone, a gentle tired smile, natural proportions, full figure",
+      "seed": 94104,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "bag, long hair, long black beard, menacing expression, comic caricature, exaggerated features, weapon, knife, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-narrator-default",
+      "prompt": "the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, completely smooth clean-shaven chin and cheeks, the moustache on the upper lip only, standing alone, full figure",
+      "seed": 94105,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "beard, stubble, goatee, chin hair, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-narrator-later",
+      "prompt": "the narrator, a 43-year-old Bengali writer, a calm oval face, a neat black moustache with grey at the temples, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, completely smooth clean-shaven chin and cheeks, the moustache on the upper lip only, standing alone, full figure",
+      "seed": 94106,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "beard, stubble, goatee, chin hair, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-mother-default",
+      "prompt": "Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, white conch-shell and red bangles, standing alone, full figure, plain whitewashed wall behind her",
+      "seed": 94107,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "bare head, bare shoulders, western clothes, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-constables-default",
+      "prompt": "two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs, standing side by side, each with a moustache on the upper lip and a smooth clean-shaven chin, seen at a middle distance",
+      "seed": 94108,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "beard, stubble, goatee, chin hair, unshaven jaw, gun, rifle, sword, modern police uniform, cap, peaked hat, badge with writing, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-study-day",
+      "prompt": "the narrator's small front study on the lane: whitewashed walls, a red-oxide floor, a plain teak writing table with an inkpot, a dip pen and blank cream pages, a cane-backed chair, a low shelf of plain dark cloth-bound books, an iron-barred window with a wooden shutter onto the lane, daylight through the window, the chair empty, empty of people",
+      "seed": 94201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, open book with writing, calendar, poster, framed picture, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-street-door-day",
+      "prompt": "the arched street door of the narrator's house with a plain wooden bench beside it, the brick lane in front, ochre louvred shutters, the bench empty, daylight, empty of people",
+      "seed": 94202,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, house number, nameplate, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-lane-day",
+      "prompt": "a narrow North Calcutta brick lane of two-storey lime-plastered houses with flat roofs and parapets, louvred shutters in muted ochre and brown, kerosene lamps on wall brackets, a clear sky above the parapets, the lamps unlit, clear midday light, deserted, empty of people",
+      "seed": 94203,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, shop sign, cart, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-inner-courtyard-day",
+      "prompt": "the inner apartments round a small paved courtyard, a tulsi platform, a brass water pot, a doorway curtained with a plain cotton cloth, soft daylight, empty of people",
+      "seed": 94204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-lane-winter",
+      "prompt": "a narrow North Calcutta brick lane of two-storey lime-plastered houses with flat roofs and parapets, louvred shutters in muted ochre and brown, kerosene lamps on wall brackets, on a winter morning about eight o'clock: pale low sun, a cool blue-grey haze, the lamps unlit, deserted, empty of people",
+      "seed": 94205,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, snow, frost, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-wedding-courtyard-day",
+      "prompt": "the paved inner courtyard of a Calcutta house on a wedding morning under a cream canvas awning on a bamboo frame, glass chandeliers hanging on the verandas, garlands of mango leaves on the doorframes, empty of people for a moment",
+      "seed": 94206,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, electric fairy lights, banner, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-gate-platform-dawn",
+      "prompt": "a small raised wooden platform built over the arched gate of a Calcutta house at dawn, two plain cotton mats laid on it, garlands of mango leaves on the gate, soft first light, empty of people",
+      "seed": 94207,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-pass-vision-day",
+      "prompt": "an imagined Afghan mountain pass: high burnt red-brown ranges on either side, a narrow sandy track winding between them, dry bright light, empty",
+      "seed": 94208,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, road, vehicle, snow cap village, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-homeland-vision-day",
+      "prompt": "an imagined Afghan hill village in a dry mountain valley: flat-roofed mud-brick houses stepped up a red-brown slope, a single apricot tree, a pale blue sky, empty of people",
+      "seed": 94209,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, car, modern building, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-novel-vision-night",
+      "prompt": "a dark stone prison tower above a moonlit river at night, a high barred window in the tower, the water below catching the moonlight, imagined and storybook-like, empty of people",
+      "seed": 94210,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, modern building, electric light, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+    }
+  ]
+}

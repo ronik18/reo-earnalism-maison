@@ -1,0 +1,47 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "7a1341811227dd790bedae0edc6505abd89e0c6bde5cf19839c98baa6e95a8d8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-2",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 2,
+      "story": 3
+    },
+    "C": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "shaded electric-looking table lamp at right, damask wallpaper instead of whitewash, and a pen clip in the shirt pocket"
+    },
+    "B": {
+      "period": "scrawled wall lettering (\"TURNEY EARNNI\", \"30m\") and stray script on the framed picture at right",
+      "identity": "no moustache or beard on Kailas; only two neighbours where the brief wants three, and they face camera"
+    },
+    "C": {
+      "composition": "tight medium close-up, not the wide room shot; neighbours bunched in the doorway",
+      "period": "Devanagari-like poster lettering at upper left and a framed photograph",
+      "identity": "goatee only, no moustache; four neighbours instead of three",
+      "story": "no lifted finger visible and the men are arriving toward camera, not leaving with backs turned"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the wall lettering were overpaintable, since B alone has the lifted finger and a whitewashed, plain room with the half-risen pose; A would then lose on its wallpaper and lamp."
+}

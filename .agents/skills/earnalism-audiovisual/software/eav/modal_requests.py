@@ -61,11 +61,14 @@ OPEN = ("requested", "running")
 FINISHED = ("done", "failed", "hard_stopped")
 REFUSED = "refused"  # refused before Modal was contacted: its pending row was released
 STATUSES = OPEN + FINISHED + (REFUSED,)
+BACKENDS = ("modal", "runpod")  # 13 Dec 2026: RunPod added beside Modal (references/runpod-route.md)
 RESULT_NAME = "_request-result.json"
 PROBE_DIR = "_probe/"
 FALLBACK_BRANCH = "modal-results/{job_id}"  # or modal-results/<job_id>-run-<GitHub run id> if taken
 JOB_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
-TITLE_ROOT_RE = re.compile(r"^production/audiovisual/[a-z0-9][a-z0-9-]*$")
+# A title root is production/audiovisual/<slug>, or <series>/<slug> for a series' chapter (one more segment, same
+# characters: no dots, so no "..", no absolute path, and still nothing outside production/audiovisual/).
+TITLE_ROOT_RE = re.compile(r"^production/audiovisual/[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?$")
 PER_PAGE = 1000
 RUN_TO_REQUEST = {"ok": "done", "failed": "failed", "hard_stopped": "hard_stopped", "restarted": "failed"}
 TIMEOUT_S = 120
@@ -83,8 +86,12 @@ class R2Error(Exception):
 
 # ---------------------------------------------------------------- request files
 def requests_dir(root) -> Path:
-    """production/audiovisual/<slug> -> production/audiovisual/modal-requests."""
-    return Path(root).resolve().parent / "modal-requests"
+    """production/audiovisual/<slug> -> production/audiovisual/modal-requests; a series chapter root
+    (production/audiovisual/<series>/<slug>) uses the same one directory, the only one the workflow watches."""
+    parent = Path(root).resolve().parent
+    if parent.parent.name == "audiovisual" and parent.name != "audiovisual":
+        parent = parent.parent
+    return parent / "modal-requests"
 
 
 def request_path(root, job_id) -> Path:
@@ -171,7 +178,15 @@ def validate(data, path) -> list:
     if not isinstance(prefix, str) or not prefix.startswith("gpu-jobs/") or not prefix.endswith("/") \
             or ".." in prefix.split("/"):
         errors.append(f"r2_prefix {prefix!r} is not under gpu-jobs/")
+    if data.get("backend", "modal") not in BACKENDS:
+        errors.append(f"backend {data.get('backend')!r} is not one of {', '.join(BACKENDS)}")
     return errors
+
+
+def backend(data) -> str:
+    """The GPU backend a request runs on: "modal" (the modal-jobs workflow; also every request written before
+    13 Dec 2026, which has no backend field) or "runpod" (the runpod-jobs workflow)."""
+    return data.get("backend", "modal") if isinstance(data, dict) else "modal"
 
 
 def locate(data, workspace):
@@ -377,6 +392,11 @@ def default_opener():
 
 def list_keys(prefix, opener, token=None) -> list:
     """Every object key under prefix, following result_info.cursor while it is non-empty."""
+    return [obj["key"] for obj in list_objects(prefix, opener, token)]
+
+
+def list_objects(prefix, opener, token=None) -> list:
+    """Every object entry ({"key", "size", ...}) under prefix, following result_info.cursor."""
     keys, cursor, seen = [], None, set()
     for _ in range(MAX_PAGES):
         data = _envelope(_call(opener, "GET", _list_url(prefix, cursor), token=token), "list")
@@ -387,7 +407,7 @@ def list_keys(prefix, opener, token=None) -> list:
         for obj in objects:
             if not isinstance(obj, dict) or not isinstance(obj.get("key"), str):
                 raise R2Error(f"list: an entry has no key: {obj!r}")
-            keys.append(obj["key"])
+            keys.append(obj)
         info = data.get("result_info") or (result if isinstance(result, dict) else {}) or {}
         cursor = info.get("cursor") if isinstance(info, dict) else None
         if not cursor:
@@ -402,10 +422,12 @@ def get_object(key, opener, token=None) -> bytes:
     return _call(opener, "GET", _object_url(key), token=token)
 
 
-def put_object(key, body: bytes, opener, token=None) -> None:
+def put_object(key, body: bytes, opener, token=None):
+    """PUT the bytes; returns the API's `result` ({"key", "size", "etag"}) or None (empty reply)."""
     raw = _call(opener, "PUT", _object_url(key), body=body, token=token)
     if raw.strip():
-        _envelope(raw, f"PUT {key}")
+        return _envelope(raw, f"PUT {key}").get("result")
+    return None
 
 
 def delete_object(key, opener, token=None) -> None:

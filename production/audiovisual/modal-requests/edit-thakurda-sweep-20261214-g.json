@@ -1,0 +1,35 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; upload: the job folder /home/runner/work/_temp/modal-downloads/edit-thakurda-sweep-20261214-g is empty",
+  "files": [],
+  "finished_at": "2026-12-14T05:37:57+00:00",
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 8165696,
+    "key": "media/sha256/4a/4ab76d96c8d6b6bac3cc05a3fb8196ba79248fe11f1b53aa43e55055fa62a35e.zip",
+    "sha256": "4ab76d96c8d6b6bac3cc05a3fb8196ba79248fe11f1b53aa43e55055fa62a35e"
+  },
+  "job_id": "edit-thakurda-sweep-20261214-g",
+  "modal_contacted_at": "2026-12-14T05:18:13+00:00",
+  "pending_run_id": "edit-thakurda-sweep-20261214-g#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-sweep-20261214-g/run-1/",
+  "requested_at": "2026-12-14T04:37:30+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.",
+    "gpu": null,
+    "pod_id": null,
+    "run_id": "edit-thakurda-sweep-20261214-g#1",
+    "seconds": 1183.150678228,
+    "status": "failed",
+    "usd": 0.0
+  },
+  "running_at": "2026-12-14T05:17:55+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 1183.150678228,
+  "status": "failed",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 0.0,
+  "worst_case_usd": 12.390548
+}

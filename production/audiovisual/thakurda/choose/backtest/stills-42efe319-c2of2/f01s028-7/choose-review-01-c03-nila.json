@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "da65fe3dd71bbb687b7aa9182746b13c6e196db31093a9f3924ebb65e401fd52",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-7",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "winner look: a folded blue sari with a faint pale border on plank wood, a PAIR of thin interlocked bangles on top and a window with a shaft of light behind; the bangles read as copper rather than glass and the bar of light falls on the pillow, not across the sari"
+    },
+    "B": {
+      "story": "only ONE thick solid gold ring lies on the sari, not a pair of thin glass bangles, and the shuttered window's light does not cross the sari as a bar"
+    },
+    "C": {
+      "period": "the bed has a turned four-post frame and a drawer chest with round knobs, a Western furniture look, not a plank bed",
+      "identity": "the sari is a bright saturated teal with a wide cream border, not faded blue with a narrow white border",
+      "story": "a single ornate gold bangle sits on the sari, not a pair of thin glass bangles"
+    }
+  },
+  "runner_up_wins_if": "B would win if its single bangle were read as one of a pair out of frame and its muted faded-blue sari and clean border counted for more than A's pair of bangles"
+}

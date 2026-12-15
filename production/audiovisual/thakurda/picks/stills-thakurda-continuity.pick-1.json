@@ -1,0 +1,88 @@
+{
+  "advisories": {
+    "f01s004-5": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-1": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s008-3": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s012-3": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s021-11": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s023-11": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s023-13": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s024-10": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s025-8": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s004-5": {
+      "candidate": 3,
+      "file": "stills/stills-thakurda-continuity/f01s004-5--c3.png",
+      "sha256": "a18285e7e3ed269860c071ce3c3c37749a682778f978e3f07f18f0e47c6e8884"
+    },
+    "f01s006-1": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-continuity/f01s006-1--c1.png",
+      "sha256": "2f6a267efbf55a91c90b3454e9b18798c342bb1882c11b6feda683d67fc90237"
+    },
+    "f01s008-3": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-continuity/f01s008-3--c1.png",
+      "sha256": "bcfe1f6df971da4a65c0cf1f68fa4c80804769e95fb3d121bb0ff2c12de30c8a"
+    },
+    "f01s012-3": {
+      "candidate": 3,
+      "file": "stills/stills-thakurda-continuity/f01s012-3--c3.png",
+      "sha256": "e2c5bfbd8e176051db93a8b6d3d591dd99a0c846871d9ef12d9da6f0c5321f9c"
+    },
+    "f01s021-11": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-continuity/f01s021-11--c2.png",
+      "sha256": "a76330fd64e5cee507dc150ea84353c10db3af18c5f20b9778474258df9b2aed"
+    },
+    "f01s023-11": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-continuity/f01s023-11--c2.png",
+      "sha256": "40670cf4c6f76071eb269055c52fdd8e895ef752c646fa162a53af98967aba64"
+    },
+    "f01s023-13": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-continuity/f01s023-13--c1.png",
+      "sha256": "56aabd1b3601359c3c99ee9c679c2b1791f5da826d74593a56e6637a18c49670"
+    },
+    "f01s024-10": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-continuity/f01s024-10--c2.png",
+      "sha256": "00318040ad8bf73cec408f6f9810c9fb3b7eb2c7a7777506bdd521a215a33453"
+    },
+    "f01s025-8": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-continuity/f01s025-8--c1.png",
+      "sha256": "3c21101e0a6478d51b42bdfa6a10cf27fb9a9f2753e59fd9bd6058256528d699"
+    }
+  },
+  "job_id": "stills-thakurda-continuity"
+}

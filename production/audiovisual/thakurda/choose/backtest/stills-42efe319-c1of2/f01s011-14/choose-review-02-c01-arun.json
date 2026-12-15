@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "bf251d67f6a198206965ec9cdd7020dbfafd3bb69917680e783e020d19f67ad6",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-14",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 4, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "the left-most man wears a green suspender-style strap over his shirt, which reads as modern braces",
+      "story": "the picture is a crowd of five with the main face cropped at the right edge showing one eye, not a single close-up face with lips pressed"
+    },
+    "B": {
+      "anatomy": "both eyes, nose and pressed lips read cleanly; a few dark hair strands lie across the turban at the top edge, a minor blemish"
+    }
+  },
+  "runner_up_wins_if": "C would win only if B's hair strands over the turban and thin dark band at the top edge were judged a real defect"
+}

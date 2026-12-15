@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-ganesh-everyday",
+   "prompt": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over one shoulder",
+   "seed": 92105,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-ganesh-formal",
+   "prompt": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a clean white dhoti, a white cotton shirt and a white chadar",
+   "seed": 92106,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-deputy-default",
+   "prompt": "the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapkan coat buttoned over a white dhoti, a walking cane",
+   "seed": 92107,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-friend-default",
+   "prompt": "the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a grey cravat, grey trousers, white gloves",
+   "seed": 92108,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

@@ -1,0 +1,529 @@
+{
+  "by_expectation": {
+    "captions.bengali_glyphs": {
+      "blocking": true,
+      "checks": {
+        "judged:bengali_glyph_rendering": "not_run"
+      },
+      "dimension": "captions",
+      "label": false,
+      "status": "not_run"
+    },
+    "captions.legible": {
+      "blocking": true,
+      "checks": {
+        "caption_cps": "pass"
+      },
+      "dimension": "captions",
+      "label": false,
+      "status": "pass"
+    },
+    "continuity.season": {
+      "blocking": true,
+      "checks": {
+        "rubric_report": "fail"
+      },
+      "dimension": "continuity",
+      "label": false,
+      "status": "fail"
+    },
+    "continuity.shorts_close_loop": {
+      "blocking": false,
+      "checks": {
+        "judged:shorts_close_loop": "not_run"
+      },
+      "dimension": "continuity",
+      "label": false,
+      "status": "not_run"
+    },
+    "labels.ai_licence": {
+      "blocking": true,
+      "checks": {
+        "rubric_report": "fail"
+      },
+      "dimension": "labels",
+      "label": true,
+      "status": "fail"
+    },
+    "packaging.click_appeal": {
+      "blocking": false,
+      "checks": {
+        "judged:title_thumbnail_appeal": "not_run"
+      },
+      "dimension": "packaging",
+      "label": false,
+      "status": "not_run"
+    },
+    "packaging.titles_thumbnails": {
+      "blocking": false,
+      "checks": {
+        "rubric_report": "fail"
+      },
+      "dimension": "packaging",
+      "label": false,
+      "status": "fail"
+    },
+    "picture.pacing": {
+      "blocking": true,
+      "checks": {
+        "loop_reuse": "pass",
+        "shot_length_band": "pass"
+      },
+      "dimension": "picture",
+      "label": false,
+      "status": "pass"
+    },
+    "picture.premium": {
+      "blocking": true,
+      "checks": {
+        "judged:premium_picture": "fail"
+      },
+      "dimension": "picture",
+      "label": false,
+      "status": "fail"
+    },
+    "picture.quality": {
+      "blocking": true,
+      "checks": {
+        "benchmark_targets": "not_run",
+        "rubric_report": "fail"
+      },
+      "dimension": "picture",
+      "label": false,
+      "status": "fail"
+    },
+    "retention.cold_open": {
+      "blocking": true,
+      "checks": {
+        "hook_first_30s": "not_run"
+      },
+      "dimension": "retention",
+      "label": false,
+      "status": "not_run"
+    },
+    "retention.end_line": {
+      "blocking": true,
+      "checks": {
+        "ending_line": "not_run"
+      },
+      "dimension": "retention",
+      "label": false,
+      "status": "not_run"
+    },
+    "retention.rehooks_chapters": {
+      "blocking": true,
+      "checks": {
+        "retention_plan": "not_run"
+      },
+      "dimension": "retention",
+      "label": false,
+      "status": "not_run"
+    },
+    "score.loudness": {
+      "blocking": true,
+      "checks": {
+        "rubric_report": "fail"
+      },
+      "dimension": "score",
+      "label": false,
+      "status": "fail"
+    },
+    "score.theme_fit": {
+      "blocking": true,
+      "checks": {
+        "judged:score_theme_fit": "fail"
+      },
+      "dimension": "score",
+      "label": false,
+      "status": "fail"
+    },
+    "transitions.audio": {
+      "blocking": true,
+      "checks": {
+        "judged:transition_smoothness": "fail"
+      },
+      "dimension": "transitions",
+      "label": false,
+      "status": "fail"
+    },
+    "transitions.picture": {
+      "blocking": true,
+      "checks": {
+        "transition_gaps": "pass"
+      },
+      "dimension": "transitions",
+      "label": false,
+      "status": "pass"
+    },
+    "voice.audible_over_music": {
+      "blocking": true,
+      "checks": {
+        "voice_music_margin": "pass"
+      },
+      "dimension": "voice",
+      "label": false,
+      "status": "pass"
+    },
+    "voice.expressive": {
+      "blocking": true,
+      "checks": {
+        "judged:voice_expressiveness": "not_run"
+      },
+      "dimension": "voice",
+      "label": false,
+      "status": "not_run"
+    }
+  },
+  "counts": {
+    "fail": 8,
+    "not_run": 7,
+    "pass": 4
+  },
+  "film": {
+    "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+    "path": "film/film-01/film-01.mp4"
+  },
+  "findings": [
+    {
+      "check": "judged:voice_expressiveness",
+      "evidence": [
+        "make/critique/round-03/request.json"
+      ],
+      "expectation": "voice.expressive",
+      "fix": {
+        "action": "judge",
+        "argv": [],
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "voice.expressive:judged:voice_expressiveness",
+      "measured": "root has not answered make/critique/round-03/request.json for this cut",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "check": "judged:score_theme_fit",
+      "evidence": [
+        "make/critique/round-02/critique-review-02.json"
+      ],
+      "expectation": "score.theme_fit",
+      "fix": {
+        "action": "judged",
+        "argv": [],
+        "command": "a new cue for the named scenes (music job, then cue --pick): python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "score.theme_fit:judged:score_theme_fit",
+      "measured": "All 28 scene cue specs carry tonic E (one E-phrygian motif); the planned per-scene palettes were never rendered (compose builds each scene from arc['motif']); score arc is still status proposal. Verified from specs/f01s*.cue.json and compose.py.",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": ""
+    },
+    {
+      "check": "rubric_report",
+      "evidence": [
+        "make/review/rubric-film-01.json"
+      ],
+      "expectation": "score.loudness",
+      "fix": {
+        "action": "rubric",
+        "argv": [],
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "score.loudness:rubric_report",
+      "measured": "blocked: picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": "rubric verdict ready_for_owner"
+    },
+    {
+      "check": "judged:transition_smoothness",
+      "evidence": [
+        "make/critique/round-02/critique-review-02.json"
+      ],
+      "expectation": "transitions.audio",
+      "fix": {
+        "action": "judged",
+        "argv": [],
+        "command": "re-time or re-mix the named transitions (cue, then film --shots)",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "transitions.audio:judged:transition_smoothness",
+      "measured": "Provisional: ffmpeg ebur128 measured 6 bed-level steps over 6 LU at cuts and uniform 2.85 s voice-free gaps; score restarts at each cut. Measured, not heard; an owner listen should confirm.",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": ""
+    },
+    {
+      "check": "rubric_report",
+      "evidence": [
+        "make/review/rubric-film-01.json"
+      ],
+      "expectation": "picture.quality",
+      "fix": {
+        "action": "rubric",
+        "argv": [],
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "picture.quality:rubric_report",
+      "measured": "blocked: picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": "rubric verdict ready_for_owner"
+    },
+    {
+      "check": "benchmark_targets",
+      "evidence": [
+        "references/reference-benchmark.json"
+      ],
+      "expectation": "picture.quality",
+      "fix": {
+        "action": "benchmark",
+        "argv": [],
+        "command": "advice only (observed, not proven): python3 -m eav.cli benchmark --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1; fix the off target in the retention input or the shot plan",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "picture.quality:benchmark_targets",
+      "measured": "3 of 10 measured; off: none",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": "every reference-benchmark target measured and met"
+    },
+    {
+      "check": "judged:premium_picture",
+      "evidence": [
+        "make/critique/round-02/critique-review-02.json"
+      ],
+      "expectation": "picture.premium",
+      "fix": {
+        "action": "judged",
+        "argv": [],
+        "command": "the named shots are regenerated as a fix id the owner names, or retouched: python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "owner",
+        "within_reserve": false
+      },
+      "id": "picture.premium:judged:premium_picture",
+      "measured": "Frames checked by eye: f01s001 56.4 s pigeons render as torn white glitch shapes; f01s007 425.6 s pseudo-text on the wall; f01s021 1242 s fish double exposure over the old man; f01s012 731 s dark unreadable blob. Plus Kailas character drift across scenes (subagent contact sheets).",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": ""
+    },
+    {
+      "check": "hook_first_30s",
+      "evidence": [],
+      "expectation": "retention.cold_open",
+      "fix": {
+        "action": "retention",
+        "argv": [],
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.cold_open:hook_first_30s",
+      "measured": "not measured",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": "cold open by 30 s"
+    },
+    {
+      "check": "retention_plan",
+      "evidence": [],
+      "expectation": "retention.rehooks_chapters",
+      "fix": {
+        "action": "retention",
+        "argv": [],
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.rehooks_chapters:retention_plan",
+      "measured": "not measured",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": "all 5 retention rules pass"
+    },
+    {
+      "check": "ending_line",
+      "evidence": [],
+      "expectation": "retention.end_line",
+      "fix": {
+        "action": "retention",
+        "argv": [],
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.end_line:ending_line",
+      "measured": "not measured",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": "the end line names the next episode"
+    },
+    {
+      "check": "rubric_report",
+      "evidence": [
+        "make/review/rubric-film-01.json"
+      ],
+      "expectation": "packaging.titles_thumbnails",
+      "fix": {
+        "action": "rubric",
+        "argv": [],
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "packaging.titles_thumbnails:rubric_report",
+      "measured": "blocked: picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc",
+      "severity": "minor",
+      "status": "fail",
+      "threshold": "rubric verdict ready_for_owner"
+    },
+    {
+      "check": "judged:title_thumbnail_appeal",
+      "evidence": [
+        "make/critique/round-03/request.json"
+      ],
+      "expectation": "packaging.click_appeal",
+      "fix": {
+        "action": "judge",
+        "argv": [],
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "packaging.click_appeal:judged:title_thumbnail_appeal",
+      "measured": "root has not answered make/critique/round-03/request.json for this cut",
+      "severity": "minor",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "check": "rubric_report",
+      "evidence": [
+        "make/review/rubric-film-01.json"
+      ],
+      "expectation": "continuity.season",
+      "fix": {
+        "action": "rubric",
+        "argv": [],
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "continuity.season:rubric_report",
+      "measured": "blocked: picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": "rubric verdict ready_for_owner"
+    },
+    {
+      "check": "judged:shorts_close_loop",
+      "evidence": [
+        "make/critique/round-03/request.json"
+      ],
+      "expectation": "continuity.shorts_close_loop",
+      "fix": {
+        "action": "judge",
+        "argv": [],
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "continuity.shorts_close_loop:judged:shorts_close_loop",
+      "measured": "root has not answered make/critique/round-03/request.json for this cut",
+      "severity": "minor",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "check": "judged:bengali_glyph_rendering",
+      "evidence": [
+        "make/critique/round-03/request.json"
+      ],
+      "expectation": "captions.bengali_glyphs",
+      "fix": {
+        "action": "judge",
+        "argv": [],
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "captions.bengali_glyphs:judged:bengali_glyph_rendering",
+      "measured": "root has not answered make/critique/round-03/request.json for this cut",
+      "severity": "major",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "check": "rubric_report",
+      "evidence": [
+        "make/review/rubric-film-01.json"
+      ],
+      "expectation": "labels.ai_licence",
+      "fix": {
+        "action": "rubric",
+        "argv": [],
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "est_cu": null,
+        "est_usd": 0.0,
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "labels.ai_licence:rubric_report",
+      "measured": "blocked: picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc",
+      "severity": "blocker",
+      "status": "fail",
+      "threshold": "rubric verdict ready_for_owner"
+    }
+  ],
+  "judge_request": "make/critique/round-03/request.json",
+  "note": "a proposal for the owner's G5 watch, never an approval; nothing is waived, posted or spent",
+  "round": 3,
+  "schema": "eav.critique/1",
+  "stops": [
+    "needs_operator",
+    "needs_owner",
+    "needs_root"
+  ],
+  "target": "film-01",
+  "verdict": "open"
+}

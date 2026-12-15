@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from eav import budget, cli
@@ -82,18 +83,23 @@ class BudgetTests(unittest.TestCase):
             self.ledger.reserve("bicharak", "2026-11", 1, "j1")
 
     def test_title_cap_is_lifetime_across_months(self):
-        """R11: 60 CU per title over its whole life; only the 100 CU cap resets monthly."""
+        """R11: 60 CU per title over its whole life; the month cap is lifted (owner, 14 Dec 2026)."""
         self.ledger.reserve("A", "2026-10", 40, "j1")
         with self.assertRaises(BudgetExceeded):
             self.ledger.reserve("A", "2026-11", 25, "j2")
         self.assertEqual(self.ledger.spent("A", None), 40)
         self.ledger.reserve("B", "2026-11", 25, "j3")  # another title is unaffected
 
-    def test_month_cap_100_across_titles(self):
+    def test_month_cap_is_lifted_but_still_enforced_at_its_ceiling(self):
+        """Owner, 14 Dec 2026: "Remove all per month cap on the resource usage." Two titles may now pass the old
+        100 CU month cap together; the check itself stays, at the code ceiling MONTH_CAP."""
+        self.assertEqual(budget.MONTH_CAP, 100000.0)
         self.ledger.reserve("A", "2026-11", 55, "j1")
-        with self.assertRaises(BudgetExceeded):
-            self.ledger.reserve("B", "2026-11", 50, "j2")
-        self.assertEqual(self.ledger.spent(None, "2026-11"), 55)
+        self.ledger.reserve("B", "2026-11", 50, "j2")
+        self.assertEqual(self.ledger.spent(None, "2026-11"), 105)
+        with mock.patch.object(budget, "MONTH_CAP", 120.0):
+            with self.assertRaises(BudgetExceeded):
+                self.ledger.reserve("C", "2026-11", 20, "j3")
 
     def test_previous_month_not_counted(self):
         self.ledger.reserve("A", "2026-10", 55, "j1")
@@ -161,6 +167,39 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(self.ledger.spent("a", "2026-11"), 4)
 
 
+class EditionRootsTests(unittest.TestCase):
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.ledger = Ledger(self.d / "allowance-ledger.json")
+        self.ledger.reserve("giant", "2026-12", 1.0, "j1", edition_id="e-1", root="old")
+
+    def _rule(self, roots):
+        (self.d / "edition-roots.json").write_text(json.dumps({"schema": "eav.edition-roots/1", "editions": {
+            "e-1": {"roots": roots, "ruled_by": "owner", "ruled_on": "2026-12-14", "ruling": "r"}}}))
+
+    def test_reserve_refuses_an_unruled_second_root(self):
+        with self.assertRaises(ValueError):
+            self.ledger.reserve("giant", "2026-12", 1.0, "j2", edition_id="e-1", root="new")
+
+    def test_reserve_allows_a_ruled_sibling_root_within_the_shared_cap(self):
+        self._rule(["old", "new"])
+        self.ledger.reserve("giant-ref", "2026-12", 1.0, "j2", edition_id="e-1", root="new")
+        self.assertEqual(self.ledger.spent("giant-ref", None, "e-1"), 2.0)
+        with self.assertRaises(BudgetExceeded):   # the lifetime cap is the edition's, not restarted
+            self.ledger.reserve("giant-ref", "2026-12", budget.title_cap(self.ledger.path, "giant-ref"),
+                                "j3", edition_id="e-1", root="new")
+
+    def test_a_ruling_does_not_admit_a_third_root(self):
+        self._rule(["old", "new"])
+        with self.assertRaises(ValueError):
+            self.ledger.reserve("giant", "2026-12", 1.0, "j2", edition_id="e-1", root="third")
+
+    def test_allowed_roots_refuses_a_malformed_file(self):
+        (self.d / "edition-roots.json").write_text(json.dumps({"editions": {"e-1": {"roots": "old"}}}))
+        with self.assertRaises(ValueError):
+            budget.allowed_roots(self.ledger.path, "e-1")
+
+
 class ModalSpendTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -195,6 +234,7 @@ class ModalSpendTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ledger.record_modal_spend("2026-11", "j1", 1, 1, "weird", "d")
 
+    @mock.patch.object(budget, "MONTH_CAP", 100.0)   # the release arithmetic, checked at the old 100 CU month cap
     def test_move_to_modal_releases_the_cu_reservation_once(self):
         self.ledger.reserve("t", "2026-11", 40, "j1")
         self.ledger.reserve("u", "2026-11", 60, "j2")
@@ -548,10 +588,12 @@ class ModalCapTests(unittest.TestCase):
             budget.modal_month_cap({})
 
     def test_modal_month_cap_bad_values_refuse(self):
-        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100.01):
+        # just past the code ceiling: US$100000 since the owner's 9 Dec 2026 "Consider no cap on modal." (bfd3dc2)
+        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100000.01):
             with self.assertRaisesRegex(ValueError, "modal_month_cap_usd", msg=repr(bad)):
                 budget.modal_month_cap({"modal_month_cap_usd": bad})
         self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100.0}), 100.0)
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100000}), 100000.0)
 
     def test_no_module_level_cap_constant(self):
         # 29 Nov 2026: one route, one cap source: the workflow route's $30 constant is gone; every Modal cap is read
@@ -559,7 +601,7 @@ class ModalCapTests(unittest.TestCase):
         self.assertFalse(hasattr(budget, "MODAL_MONTH_CAP_USD"))
         with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
             budget.modal_month_cap({})
-        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100.0)
+        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100000.0)
 
     def test_mark_modal_requires_cap(self):
         with self.assertRaises(TypeError):

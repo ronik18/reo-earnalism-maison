@@ -121,7 +121,7 @@ class RoundTwo:
     # --- R11: pinned ledger, lifetime cap, no --month --------------------------------------
     def test_ledger_is_pinned_at_init(self):
         pinned = self.d / "shared" / "ledger.json"
-        code, out = run("init", self.src, "--root", self.root, "--ledger", pinned)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--ledger", pinned)
         self.assertEqual(code, 0, out)
         self.assertEqual(json.loads((self.root / "record.json").read_text())["ledger"],
                          "../../shared/ledger.json")
@@ -1014,7 +1014,7 @@ class RoundTwo:
         from; a pinned caps file that goes missing stops, never a silent 60."""
         (self.d / "title-caps.json").write_text(json.dumps({"selfish-giant": 100}), encoding="utf-8")
         scratch = self.d / "titles" / "pilot" / "v5" / "root"
-        code, out = run("init", self.src, "--root", scratch, "--slug", "selfish-giant")
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", scratch, "--slug", "selfish-giant")
         self.assertEqual(code, 0, out)
         self.assertEqual(Record.load(scratch).data["title_caps"], "../../../../title-caps.json")
         code, out = run("status", "--root", scratch)
@@ -1314,6 +1314,25 @@ class RoundTwo:
         self.assertNotEqual(code, 0)
         self.assertIn("not in the choices", out)
 
+    def test_an_intended_gate_that_did_not_run_blocks_before_calibration_and_import_names_it(self):
+        """Batch lesson 17: a RunPod stills job's gate.json said "face check did not run: model not loaded" and
+        "hand check did not run: RuntimeError: hand model not loaded"; that was only a warning at pick. A check that
+        could not run never passes: it blocks, calibrated or not, until rerun or a reviewer's --override."""
+        unrun = {**self.PASS, "pass": False, "needs_review": True, "eyes": None, "hands_detached": None,
+                 "notes": ["face check did not run: model not loaded",
+                           "hand check did not run: RuntimeError: hand model not loaded"]}
+        first, job = self.gated_ready({1: self.PASS, 2: unrun})
+        rec = Record.load(self.root)
+        self.assertEqual(cli._unrun_gates(rec, {"job_id": job}), [f"{first}--c2"])
+        code, out = self.pick(job, {first: 2})
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("did not run", out)
+        self.assertIn(f"--override {first}=", out)
+        self.assertFalse(self.picks())
+        code, out = self.pick_with(job, {first: 2}, "--override", f"{first}=looked: two hands, five fingers, one face")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.picks()[-1]["meta"]["overrides"][first]["level"], "unrun")
+
     def test_pick_of_an_ungated_legacy_job_is_unchanged(self):
         scenes, first, job = self.candidates_ready()                 # no gate.json, no recorded intent
         self.assertEqual(self.pick(job, {first: 1})[0], 0)
@@ -1568,7 +1587,7 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def test_plan_refusal_with_jobs_names_rebase_source_with_its_exact_usage(self):
@@ -1586,7 +1605,7 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertIn("python3 -m eav.cli init", out)
 
     def test_cli_status_on_fresh_root_says_next_step_is_plan(self):
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertEqual(code, 0, out)
         code, out = run("status", "--root", self.root)
         self.assertEqual(code, 0)
@@ -1595,7 +1614,7 @@ class CliTests(RoundTwo, unittest.TestCase):
 
     def test_init_refuses_source_without_public_domain_clearance(self):
         self.src.write_text(json.dumps({**SOURCE, "public_domain_evidence": False}), encoding="utf-8")
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertNotEqual(code, 0)
         self.assertIn("STOP", out)
         self.assertIn("public-domain", out)
@@ -1923,15 +1942,51 @@ class CliTests(RoundTwo, unittest.TestCase):
         entry = json.loads(self.ledger.read_text())[0]
         self.assertEqual((entry["edition_id"], entry["root"]), ("e-1", "selfish-giant"))
         other = self.d / "titles" / "giant-again"
-        code, out = run("init", self.src, "--root", other, "--slug", "giant-again")
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", other, "--slug", "giant-again")
         self.assertNotEqual(code, 0)
         self.assertIn("e-1", out)
         self.assertIn("selfish-giant", out)
         self.assertFalse((other / "record.json").exists())
 
+    def _rule_sibling(self, roots):
+        (self.ledger.parent / "edition-roots.json").write_text(json.dumps({
+            "schema": "eav.edition-roots/1", "editions": {"e-1": {
+                "roots": roots, "ruled_by": "owner", "ruled_on": "2026-12-14",
+                "ruling": "use the new reference-v1 folder for this edition"}}}), encoding="utf-8")
+
+    def test_init_allows_a_second_root_the_owner_ruled_and_the_cap_stays_shared(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        self._rule_sibling(["selfish-giant", "giant-ref"])
+        other = self.d / "titles" / "giant-ref"
+        code, out = run("init", self.src, "--root", other, "--slug", "giant-ref")
+        self.assertEqual(code, 0, out)
+        self.assertTrue((other / "record.json").exists())
+        from eav.budget import Ledger
+        spent = Ledger(self.ledger).spent("giant-ref", None, "e-1")
+        self.assertGreater(spent, 0)   # the first root's reservation counts against the same lifetime cap
+
+    def test_an_owner_ruling_names_only_the_roots_it_allows(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        self._rule_sibling(["selfish-giant", "giant-ref"])
+        other = self.d / "titles" / "giant-third"
+        code, out = run("init", self.src, "--root", other, "--slug", "giant-third")
+        self.assertNotEqual(code, 0)
+        self.assertIn("one production record per edition", out)
+        self.assertFalse((other / "record.json").exists())
+
+    def test_a_malformed_edition_roots_ruling_refuses(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        (self.ledger.parent / "edition-roots.json").write_text(json.dumps({"editions": {"e-1": {"roots": "x"}}}))
+        code, out = run("init", self.src, "--root", self.d / "titles" / "giant-ref", "--slug", "giant-ref")
+        self.assertNotEqual(code, 0)
+        self.assertIn("edition-roots.json", out)
+
     def test_init_needs_the_edition_id(self):
         self.src.write_text(json.dumps({**SOURCE, "edition_id": None}), encoding="utf-8")
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertNotEqual(code, 0)
         self.assertIn("edition_id", out)
 
@@ -2590,7 +2645,7 @@ class EnglishAuditionTests(unittest.TestCase):
         src.write_text(json.dumps(EN_SOURCE), encoding="utf-8")
         self.rates = self.d / "rates.json"
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
-        self.assertEqual(run("init", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         self.units = cli._plan_units(json.loads((self.root / "plan.json").read_text()))
         doc = {"schema": "eav.cast/1", "title": self.TITLE,
@@ -2740,18 +2795,22 @@ class ImportPassagesCliTests(unittest.TestCase):
                    *(voice or self.VOICE4), "--credits", 420, "--cps", 5, *extra)
 
     @staticmethod
-    def passing(take, expected_s, prof, prev_tail=None):
+    def passing(take, expected_s, prof, prev_tail=None, *a, **kw):
         return {"pass": True, "failures": [], "metrics": {"duration_s": expected_s}}
 
     def test_import_take_accepts_v4_per_passage_takes(self):
         seen = []
 
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             seen.append((take.name, prev_tail.name if prev_tail else None))
+            engines.append(engine)
             return self.passing(take, expected_s, prof, prev_tail)
+        engines = []
         with mock.patch.object(cli.voicecheck, "check", side_effect=check):
             code, out = self.import_passages()
         self.assertEqual(code, 0, out)
+        # ElevenLabs passages are judged by the ElevenLabs-aware limits (owner ruling 2 Dec 2026), not Parler's
+        self.assertEqual(set(engines), {"elevenlabs"})
         voice = self.root / "film" / "film-01" / "voice"
         from tests._media import samples
         for key in self.PASSAGES:
@@ -2820,7 +2879,7 @@ class ImportPassagesCliTests(unittest.TestCase):
     def test_accept_joins_a_failing_passage_and_a_third_failed_take_is_held_for_the_owner(self):
         """I4: a recorded per-passage override joins it (in the manifest, never a pass); after 3 different failed
         takes of one passage the tool stops asking for regeneration and holds it for the owner."""
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             bad = take.stem == "f01s001-p02"
             return {"pass": not bad, "failures": ["jumps"] if bad else [], "metrics": {}}
         outs = []
@@ -2855,8 +2914,9 @@ class ImportPassagesCliTests(unittest.TestCase):
         with mock.patch.object(cli.voicecheck, "check", side_effect=self.passing):
             code, out = self.import_passages()
         self.assertEqual(code, 0, out)
-        for sid in self.PASSAGES:   # the fixture's English text has no pause marks: one clause per passage
-            code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid, "--min-pause", 0.5)
+        for sid in self.PASSAGES:   # the fixture's English sentence ends carry no pause: merged, one clause per passage
+            code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid, "--min-pause", 0.5,
+                            "--merge-unpaused")
             self.assertEqual(code, 0, out)
 
     def test_scene_timing_measures_clauses_lead_in_and_tail_for_plan_shots(self):
@@ -2872,16 +2932,16 @@ class ImportPassagesCliTests(unittest.TestCase):
         self.assertEqual(" ".join(t["text"] for t in doc["timing"]), self.PASSAGES["f01s002"][0])
         manifest = json.loads((fdir / "voice" / "f01s002.passages.json").read_text())
         self.assertEqual(len(manifest["join"]["offsets"]), 1)
-        # G5: a pause the punctuation does not explain is a breath inside its clause, matched by position: kept and
-        # listed, never a clause boundary (a boundary with no pause near its words stops: SceneTimingPositionTests)
-        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", "f01s002", "--min-pause", 0.2)
+        # G5/E1: at a lower threshold the pause the fixture holds after "back." is that sentence's own end (English "."
+        # counts as a sentence mark): matched by position, it cuts the passage into two clauses and is no breath
+        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", "f01s002", "--min-pause", 0.2,
+                        "--merge-unpaused")
         self.assertEqual(code, 0, out)
-        self.assertIn("breath", out)
         doc2 = json.loads((fdir / "shots" / "f01s002.timing.json").read_text())
-        self.assertEqual(len(doc2["breaths"]), 1)
-        self.assertEqual([t["text"] for t in doc2["timing"]], [t["text"] for t in doc["timing"]])
+        self.assertEqual([t["text"] for t in doc2["timing"]], ["The giant came back.", "He had been away for seven years."])
+        self.assertEqual(doc2["breaths"], [])
         inp = {"spine": "s", "fidelity": "f", "motifs": ["m"], "peak": {"shot": 1, "at": 1.0},
-               "shots": [{"beats": [0, 0], "subject": "the giant", "framing": "wide", "motion": "static",
+               "shots": [{"beats": [0, 1], "subject": "the giant", "framing": "wide", "motion": "static",
                           "layer": "present", "transition_in": "cut", "bible_refs": [], "sound": {}}]}
         shotplan.paths(fdir, "f01s002")["input"].write_text(json.dumps(inp), encoding="utf-8")
         (self.root / "specs").mkdir(exist_ok=True)
@@ -2922,7 +2982,7 @@ class ImportPassagesCliTests(unittest.TestCase):
         self.assertEqual((gen[0]["model"], gen[0]["credits"]), (f"elevenlabs/{self.V4}", 420))
 
     def test_failed_passage_blocks_only_its_own_scene_and_credits_are_recorded_every_run(self):
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             bad = take.stem == "f01s001-p02"
             return {"pass": not bad, "failures": ["pitch_spread"] if bad else [], "metrics": {}}
         with mock.patch.object(cli.voicecheck, "check", side_effect=check):
@@ -2987,12 +3047,15 @@ class ImportPassagesCliTests(unittest.TestCase):
 
     def test_duration_is_checked_by_the_real_gate_against_the_runs_own_pace(self):
         """Unmocked voicecheck: passages at one pace meet their expected duration; an out-of-pace take misses."""
-        self.write_passage("f01s001-p02", self.PASSAGES["f01s001"][1], pace=0.07)  # 2.8x slower than the run
+        self.write_passage("f01s001-p02", self.PASSAGES["f01s001"][1], pace=0.5)  # a runaway: far over 2x the run's pace + 4 s
         code, out = self.import_passages()
-        self.assertNotEqual(code, 0)  # the synthetic tones fail other gates (pitch); only `duration` is asked
+        self.assertNotEqual(code, 0)   # the ElevenLabs limits still block a runaway or a truncation
         work = self.root / "film" / "film-01" / "voice" / "passages"
-        codes = {n: json.loads((work / f"{n}.voicecheck.json").read_text())["failures"]
-                 for n in ("f01s001-p01", "f01s001-p02", "f01s002-p01")}
+        # ElevenLabs passages use the ElevenLabs-aware limits (owner ruling 2 Dec 2026): only a runaway or a
+        # truncation is a duration block there; a merely slow take is not (the Parler route blocks on 12 %)
+        res = {n: json.loads((work / f"{n}.voicecheck.json").read_text())
+               for n in ("f01s001-p01", "f01s001-p02", "f01s002-p01")}
+        codes = {n: [f["code"] for f in r.get("flags", [])] + r["failures"] for n, r in res.items()}
         self.assertNotIn("duration", codes["f01s001-p01"])
         self.assertNotIn("duration", codes["f01s002-p01"])
         self.assertIn("duration", codes["f01s001-p02"])
@@ -3157,6 +3220,41 @@ class SceneTimingPositionTests(unittest.TestCase):
         self.assertIn("ends at no measured pause", msg)
         self.assertIn("too far to be it", msg)
 
+    def test_merge_unpaused_joins_a_comma_the_narrator_ran_through_but_never_a_sentence_end(self):
+        """A comma with no pause joins its two clauses (no cut is invented); a sentence end with no pause still stops."""
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "p.wav"
+            pauses = self.take(wav, [0.05, 0.9])
+            with self.assertRaises(cli.Stop):
+                cli._passage_clauses(wav, self.TEXT, 0.0, "p", -38, 0.3)
+            rows, breaths, bounds = cli._passage_clauses(wav, self.TEXT, 0.0, "p", -38, 0.3, merge_unpaused=True)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual([r["text"][-1] for r in rows], ["।", "!"])
+            self.assertIn(",", rows[0]["text"])
+            self.assertAlmostEqual(rows[0]["end"], pauses[1][0], delta=0.03)
+            self.assertEqual([b.get("unpaused", False) for b in bounds], [True, False])
+            wav2 = Path(d) / "q.wav"
+            self.take(wav2, [0.5, 0.05])
+            with self.assertRaises(cli.Stop) as stop:
+                cli._passage_clauses(wav2, self.TEXT, 0.0, "q", -38, 0.3, merge_unpaused=True)
+            self.assertIn("clause 2", str(stop.exception))
+
+    def test_merge_unpaused_also_joins_an_english_sentence_end_the_narrator_ran_through(self):
+        """E1: an English "." is a sentence mark, so a "." with no pause stops by default (never a guessed cut); under
+        merge_unpaused it joins its two clauses like a comma, and the rows spell the original text with its dots."""
+        english = "One two three four, five six seven eight nine. Ten eleven twelve thirteen fourteen fifteen sixteen!"
+        self.TEXT = english   # the fixture's take() lays its pauses on this text
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "q.wav"
+            self.take(wav, [0.5, 0.05])
+            with self.assertRaises(cli.Stop) as stop:
+                cli._passage_clauses(wav, english, 0.0, "q", -38, 0.3)
+            self.assertIn("clause 2", str(stop.exception))
+            rows, _, bounds = cli._passage_clauses(wav, english, 0.0, "q", -38, 0.3, merge_unpaused=True)
+        self.assertEqual(" ".join(r["text"] for r in rows), english)
+        self.assertNotIn("\u0964", "".join(r["text"] for r in rows))
+        self.assertTrue(any(b.get("unpaused") for b in bounds))
+
     def test_a_mislabelled_clause_stops_with_its_name(self):
         """The count matches (two pauses for two boundaries), but the sentence end has no pause and a breath sits
         inside the last clause: the old count-only mapping wrote it; now it stops and names the clause."""
@@ -3195,7 +3293,7 @@ class SfxJobCliTests(unittest.TestCase):
         self.rates.write_text(json.dumps({**RATES, "units_per_hour_cpu": 0.08}), encoding="utf-8")   # test fixture
         self.spec = self.d / "sfx.json"
         self.spec.write_text(json.dumps({"sfx": {"crows": "crows cawing"}}), encoding="utf-8")
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def build(self):
@@ -3255,7 +3353,7 @@ class SfxJobCliTests(unittest.TestCase):
 
     def test_scene_and_film_routes_are_unaffected_by_an_sfx_import(self):
         base = self.d / "titles" / "other"
-        self.assertEqual(run("init", self.src, "--root", base)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", base)[0], 0)
         self.assertEqual(run("plan", "--root", base)[0], 0)
         scene = json.loads((self.root / "plan.json").read_text())["plan"]["films"][0]["scenes"][0]["scene_id"]
 
@@ -3491,7 +3589,7 @@ def test_clearance_with_unreadable_policy_refused(cleared, monkeypatch):
 def test_init_records_clearance_and_kind(cleared, tmp_path):
     out, doc, _ = cleared()
     root = tmp_path / "title"
-    code, text = run("init", out, "--root", root, "--slug", "the-giant")
+    code, text = run("init", "--pipeline", "legacy", out, "--root", root, "--slug", "the-giant")
     assert code == 0, text
     rec = Record.load(root)
     assert rec.data["title_slug"] == "the-giant"
@@ -3505,7 +3603,7 @@ def test_init_records_clearance_and_kind(cleared, tmp_path):
 def test_init_maison_record_unchanged(tmp_path):
     src = Path(__file__).resolve().parent / "fixtures" / "make" / "the-selfish-giant" / "source.json"
     root = tmp_path / "title"
-    code, text = run("init", src, "--root", root)
+    code, text = run("init", "--pipeline", "legacy", src, "--root", root)
     assert code == 0, text
     rec = Record.load(root)
     s = rec.data["source"]

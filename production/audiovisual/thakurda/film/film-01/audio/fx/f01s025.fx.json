@@ -1,0 +1,25 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 57.074,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/water-lapping.wav",
+   "sfx": "water lapping",
+   "at": 43.043,
+   "start": 0.0,
+   "dur": 3.911,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

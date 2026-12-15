@@ -1,0 +1,36 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "public_domain",
+  "by": "the owner (file written by Claude on the owner's explicit instruction in chat, 12 Dec 2026)",
+  "quote": "Keep the house style, and I approve the Kabuliwala clearance.",
+  "at": "2026-12-12T08:49:27Z",
+  "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
+  "regions": {
+    "IN": {
+      "status": "public_domain"
+    },
+    "US": {
+      "status": "public_domain"
+    },
+    "GB": {
+      "status": "public_domain"
+    },
+    "SG": {
+      "status": "public_domain"
+    },
+    "PH": {
+      "status": "public_domain"
+    },
+    "TH": {
+      "status": "public_domain"
+    }
+  },
+  "evidence": [
+    {
+      "path": "evidence-public-domain.txt",
+      "sha256": "fd797bd843c8513ae74acc8c3d7ee1a072aead8d64a435e505e6561a549a9330",
+      "ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_%28%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A5%E0%A6%AE_%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%29/%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BE&oldid=1990818"
+    }
+  ],
+  "owner_approval": "Write the Kabuliwala rights file for me."
+}

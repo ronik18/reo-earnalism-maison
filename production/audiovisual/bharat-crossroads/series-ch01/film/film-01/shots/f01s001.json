@@ -1,0 +1,577 @@
+{
+  "scene_id": "f01s001",
+  "spine": "The cold open: the film names its subject, Nehru from the midnight of 1947 to the ridges of 1962, then drops into an illustrated 1962 ridge where a soldier waits in the dark while Delhi's files, speeches and maps had drawn lines the mountains refused.",
+  "seconds": 75.411,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 4.277,
+      "framing": "top-down insert",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A fragment of a hand-inked mountain map on warm cream paper, ridge hachures and a river line, edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, brass dividers resting across the ridges, lit by the warm glow of a green-shaded electric reading light in a dark room",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Jawaharlal Nehru: The Republic and the Ridge,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 4.277,
+      "end": 7.354,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The circular sandstone colonnade of Parliament House, New Delhi, at night, rows of pale columns lit warm gold by electric floodlight under a deep blue sky, the forecourt deserted",
+      "bible_refs": [],
+      "sound": {
+        "vo": "1947–1964 This is chapter one",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 7.354,
+      "end": 9.398,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Two dusty unpaved roads crossing on the open Indian plains in low amber late light, a squat rounded whitewashed marker post at the junction, a lone neem tree, ochre earth and a pale teal sky",
+      "bible_refs": [],
+      "sound": {
+        "vo": "of Bharat at the Crossroads:",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 9.398,
+      "end": 14.194,
+      "framing": "head-and-shoulders portrait",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "Realistic graphite pencil portrait of Jawaharlal Nehru drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Jawaharlal Nehru, from the midnight of 1947 to the",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 5,
+      "start": 14.194,
+      "end": 17.901,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "A long Himalayan ridgeline under deep snow before dawn, jagged rock crests and a pale band of sky along the horizon, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "cold ridges of 1962. How did a leader",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 6,
+      "start": 17.901,
+      "end": 21.452,
+      "framing": "close-up insert",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.02,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A paper map lying flat on snow-covered rock high on a mountain ridge, a fragment of ridge hachures with one straight ruled ink-blue line across it, edges ending in blank paper, frost along its edges, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "who trusted law and non-alignment meet a",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 21.452,
+      "end": 24.416,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A steep knife-edge of rock and ice rising out of cloud, its crest running at a sharp angle, wind lifting a plume of snow off the top, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "border that would not honour a map?",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 24.416,
+      "end": 29.601,
+      "framing": "medium",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "An open cloth-bound atlas on a dark wooden table, its pages plain cream paper with faint ink-blue contour lines, a green-shaded electric reading light casting a warm circle, the rest of the room in darkness",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Chapter One Jawaharlal Nehru: The Republic and the Ridge,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 29.601,
+      "end": 32.673,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A high Himalayan ridge at night under a field of stars, a shallow trench of stacked stones and sandbags along the crest, snow catching faint starlight, deep blue darkness, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "1947–1964 At three in the morning,",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 10,
+      "start": 32.673,
+      "end": 38.672,
+      "framing": "medium shot from behind",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "An Indian soldier seen from behind in a woollen greatcoat of the early nineteen-sixties and knitted cap, crouched in a stone trench on a snowy ridge at night, he faces the dark ridge, a white plume of breath rising from him into the frozen air, fine snow drifting past, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "on a Himalayan ridge where breath turned white before it left the mouth,",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 11,
+      "start": 38.672,
+      "end": 42.941,
+      "framing": "wide over the parapet",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Over a sandbagged parapet, a black jagged skyline with the faintest blue edge, a few stars, a tin mug hanging on a stake, an empty parapet, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "an Indian soldier waited for a dawn he could not yet see.",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 42.941,
+      "end": 45.853,
+      "framing": "close-up insert",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": -0.02,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the cuff of a greatcoat sleeve resting along the worn wooden stock of a bolt-action rifle, frost on the steel bolt, hand below the frame, blue night light, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His rifle was cold against his palm.",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 45.853,
+      "end": 48.602,
+      "framing": "close-up insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A mid-century olive-green army field wireless set on a sandbag, plain unmarked dials glowing faint green, a black handset on a coiled cord, frost on its metal case, night, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The wireless set coughed with static.",
+        "sfx": [
+          "radio static",
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 48.602,
+      "end": 51.915,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "Range after range of dark mountain outlines under a starry sky, the farthest ridges fading into deep blue, seen from a high snowy crest, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Somewhere beyond the dark outline of the mountains,",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 15,
+      "start": 51.915,
+      "end": 53.951,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "Far below in darkness, a long single line of tiny distant figures with packs crossing a pale snowfield toward a pass, seen from very far away, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Chinese troops were moving with",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 16,
+      "start": 53.951,
+      "end": 58.435,
+      "framing": "medium",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A neat line of fresh boot prints pressed deep into snow, running up a slope toward a dark pass, coils of rope and plain wooden ammunition boxes stacked beside the track, cold blue-grey light, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "a discipline and preparation his own side had not imagined fully enough.",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 17,
+      "start": 58.435,
+      "end": 64.257,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A long government office in Delhi at night, tall stacks of cloth-bound files tied with red tape on rows of wooden desks under green-shaded electric reading lights, a still ceiling fan, warm amber light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "In Delhi, files had passed from desk to desk, speeches had invoked peace,",
+        "sfx": [],
+        "music": "low drone, silence at the peak"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve",
+      "plants": [
+        16
+      ]
+    },
+    {
+      "n": 18,
+      "start": 64.257,
+      "end": 68.922,
+      "framing": "top-down",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A large fragment of hand-inked mountain map on warm cream paper, ridge hachures with edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, one firm straight ink-blue line ruled across the ridges, brass weights holding its corners, amber electric light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "maps had carried lines that the terrain refused to honour. Here,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 19,
+      "start": 68.922,
+      "end": 71.172,
+      "framing": "medium wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Ice on the stacked stones of a trench parapet in deep blue starlight, a rifle barrel resting on the stones, only a faint paler line along the horizon, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "on the frozen edge of the republic,",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 20,
+      "start": 71.172,
+      "end": 73.711,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A soldier's boots planted in trampled snow at the bottom of a stone trench, the hem of a greatcoat above them, cold blue-grey light, illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "those lines had become flesh.",
+        "sfx": [
+          "wind on the ridge"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 21,
+      "start": 73.711,
+      "end": 75.411,
+      "framing": "top-down",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true,
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A fragment of hand-inked mountain map on the atlas table under the green-shaded reading light, ridge hachures with edges ending in blank paper, its single straight ink-blue line catching the warm light, darkness all around, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    }
+  ],
+  "peak": {
+    "shot": 17,
+    "at": 62.05
+  },
+  "motifs": [
+    "the Atlas Table: a fragment of hand-inked mountain map (ridge hachures, edges fading to blank paper, no frontier drawn) on warm paper under a green-shaded reading light (introduced; returns in every scene)",
+    "the ink line: one straight ruled ink-blue line across a mountain fragment, which the ridge refuses (introduced; changes through the film)",
+    "the ridge: the cold blue-grey Himalayan crest of 1962 (introduced)",
+    "the file: cloth-bound Delhi files tied with red tape (introduced)"
+  ],
+  "fidelity": "Checked against f01s001's text and f01s002's opening (midnight 1947, rupture). Intro (shots 1-8) is the present Atlas Table layer: map, Parliament House colonnade at night (1947), a crossroads for 'Bharat at the Crossroads', the Nehru pencil sketch on his spoken name, cold ridges on '1962', a map on rock and a ridge for 'a border that would not honour a map'. The cold open (shots 9-16, 19-20) is the imagined layer, every subject worded 'illustration' (sensitivity condition: the soldier-on-the-ridge opening is labelled as illustration if shown; root must add an on-screen 'illustration' label at assembly, since only sketch shots draw a label): night at three in the morning, breath white (hosted shot 10), the soldier only from behind or as hands, boots and silhouette, rifle and wireless as objects, Chinese troops only as tiny distant figures with no faces or insignia and as boot prints (no claim beyond 'moving with discipline and preparation'); no gore. Delhi (shots 17-18) is memory (past perfect 'had passed', 'had carried'): files and a ruled map, no people. Shot 21 tail returns to the lamplit Atlas Table, the light f01s002 opens in. No legible lettering or numerals; no invented faces; no living leaders. Timing: rows are position-split at the scene-timing file's own -38 dB breaths, plus two grant_breath pauses (21.615-21.762, 53.781-53.898), so pictures may sit up to about 1 s off their words. Review fixes 7 Dec 2026: no digits in any still prompt; maps are ridge-and-hachure fragments with edges fading to blank paper (no outline or frontier); shot 11 shows no figure (a parapet, skyline, tin mug) and shot 19 is still deep starlight with only a faint paler horizon, consistent with 'a dawn he could not yet see'; the illustration lower-third across shots 9-16 and 19-20 is root's at assembly.",
+  "breath_min": {
+    "seconds": 0.07,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 7.03942-7.66871 s, 14.1536-14.2329 s, 17.6459-18.1552 s, 21.3122-21.591 s, 53.8919-54.0094 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 73.411,
+  "compute": {
+    "stills": 20,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 4,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:50:36+00:00",
+    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
+    "plan_sha256": "2ef06735fa65c76ce12202bec82c4d62ff609bff24d654719f359f08769e5018",
+    "input_sha256": "013a99aacf73fde0edaab90c42cff510e3140ff46a391b1a9f0813664cbf17f4",
+    "wan_shots": [],
+    "hosted_shots": [
+      5,
+      10,
+      14,
+      15
+    ],
+    "sketch_shots": [
+      4
+    ]
+  }
+}

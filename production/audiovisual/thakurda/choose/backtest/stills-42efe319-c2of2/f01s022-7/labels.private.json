@@ -1,0 +1,16 @@
+{
+  "ineligible": [
+    {
+      "key": "1",
+      "level": "fail",
+      "why": "gate failed: anachronism: electric cable; possible anachronism: air conditioner, modern high-rise building, spotlight"
+    }
+  ],
+  "kind": "still",
+  "labels": {
+    "A": "3",
+    "B": "2"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-7"
+}

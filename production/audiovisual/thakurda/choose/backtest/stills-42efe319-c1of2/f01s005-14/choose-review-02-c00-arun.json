@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "bc5c0c21bc1bd1c7f63cb903d1868e79fed464e8f129cc38809500cb824b534b",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-14",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 4, "anatomy": 3, "period": 2, "identity": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "overhead cables and a downspout run across the upper left; the passer-by's outfit reads as a modern wrap, mildly out of the title's world"
+    },
+    "B": {
+      "anatomy": "the raised arm is a thin stick with an oversized hand and the torso is sliced at the lower edge; a second figure is cut off at the right edge",
+      "period": "squared stone steps and a green wall plaque read as Mediterranean or Roman, and the neighbour wears a trilby-style hat with a satchel",
+      "identity": "the garment is a green-grey toga-like drape, not Kailas babu's white chadar"
+    },
+    "C": {
+      "story": "dim interior with a dark vignette and a frontal pose; the shot wants midday light, a side-on angle and a doorstep approach"
+    }
+  },
+  "runner_up_wins_if": "C would win only if a dark interior counted as acceptable midday light and the white robe weighed more than the framing"
+}

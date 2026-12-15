@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "81bcc27f768c85f4c65a9c159352f92f5d120bf31ff28bcacd4110b500407387",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-10",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 1, "identity": 2, "story": 2},
+    "C": {"composition": 2, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "B": {
+      "period": "a shaded electric-style table lamp with a cord on the bedside table and a wall socket plate on the left wall",
+      "identity": "narrator stands in the room in a light shirt and is shown frontally, while Kusum is a back view, the reverse of the brief",
+      "story": "Kusum is seen from behind, so her tear-filled flashing eyes the narration speaks of are invisible"
+    },
+    "C": {
+      "composition": "small figures in a huge dark frame with a rounded vignette border and a white edge; two women split the focus",
+      "identity": "a second long-haired woman in grey stands with her back to us beside Kusum, who wears a blue head wrap and a dark sari rather than the faded blue sari; narrator is a tiny figure in grey, not cream",
+      "story": "Kusum glances sideways at the edge instead of standing before the bed facing the narrator with flashing eyes; the narrator is not seen from behind"
+    }
+  },
+  "runner_up_wins_if": "C would win only if A's faint, puzzled Kusum, and its frontal narrator in the doorway, are judged a bigger miss than C's two-woman confusion; C has the bar of light on the doorway and a plausible period room, but honestly it is the weaker candidate."
+}

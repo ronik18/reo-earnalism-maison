@@ -1,0 +1,21 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1724,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/music-f01s011",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "f1d87f4a17aea124bb67dd28125397725923dc4d46d7c811f4e50dcfdacf322f",
+  "job_id": "music-f01s011",
+  "kind": "music",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "ACE-Step/ACE-Step-v1-3.5B",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "50c8adc1f6d9594c190c5ab8174e2d25b86ebef462de1b5aff033341cc5089cd",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

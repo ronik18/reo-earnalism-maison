@@ -1,0 +1,90 @@
+{
+ "schema": "eav.fix-recipes/1",
+ "about": "The reference-v1 check line's fix recipes (spec 2026-12-14 section 3.4): defect kind -> ordered actions. At most max_rounds fix rounds per shot, then the fallback; a kind without a recipe takes the fallback. Every round is logged in decisions.jsonl (eav fix-next). `playbook` (eav.defect-playbook/1, added 15 Dec 2026; learnrules.playbook and learnrules.mapping read it, checkline reads only `recipes`) says, per kind, what the recipe's actions do not: `constraint` (what must hold before a job is built), `prompt` (how the brief or instruction is worded), `reference` (what the frozen references must show), `routing` (which route fixes it), `gate` (what catches it today, said truthfully: a kind whose only catch is the still review has no gate in defect-kinds.json), `fixture` (the regression test, path::test_name, that must exist), `scope` (where the evidence comes from: anchor, plate, still, clip; the entry is not evidence about the others) and `evidence`. The kind's regeneration strategy is its `recipes` line; its fixed prompt clause and review line are learnrules.GUARDS and REVIEW. An entry is added when a kind has recorded incidents to write it from, so most kinds have none yet.",
+ "max_rounds": 2,
+ "recipes": {
+  "hands": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "fingers": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "limbs": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "extra_figure": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "identity": ["recompose_anchor_first"],
+  "lettering": ["local_touchup"],
+  "blood_violence": ["recolour_or_remove", "recompose_from_anchors"],
+  "edge_tear": ["camera_flat"],
+  "ref_paste": ["text_only_identity_edit", "recompose_from_anchors", "swap_shot"],
+  "black_bands": ["centre_crop_rescale"],
+  "lexical_object": ["reword_listed_word", "recompose_from_anchors"],
+  "off_canon": ["masked_edit", "recompose_from_anchors"],
+  "prop_object": ["local_heal_if_eligible", "masked_edit"],
+  "composition": ["reframe_crop", "recompose_from_anchors"],
+  "style": ["recompose_from_anchors"],
+  "mask_leak": ["rerun_masked_edit_new_seed", "widen_mask"],
+  "heal_patch": ["masked_edit"]
+ },
+ "fallback": "swap_shot",
+ "playbook": {
+  "schema": "eav.defect-playbook/1",
+  "kinds": {
+   "off_canon": {
+    "constraint": "before a sheets or edit job is built, every costume, prop, light source, building and age the subject names is stated the way the world bible states it, and the bible's review list is in the brief (speclint S7 and S8 check the costume state and the review list of an edit spec; a sheets spec is not linted for them)",
+    "prompt": "name what is wanted in the canon's own words and name the nearest wrong thing in the negative (wax candle, overhead wires, stubble, bindi, tiled roof): the model adds period-looking ornaments and European streets unless told",
+    "reference": "the character's frozen anchor and the location's frozen plate are refs of every shot that shows them; a canon fact the anchor does not show (a second costume state, a prop) needs its own anchor state before shots are composed",
+    "routing": "one localized fault on an otherwise clean candidate: a masked edit (job edit --refs with a mask); a fault of the whole picture (wrong street, wrong building): a new candidate; never a CPU fill for a face, costume or prop",
+    "gate": "no automated gate. The canon review of the check line records it; checkline.clean refuses a candidate with a medium or high review defect, so pick and refpipe-freeze refuse it, and the source canon pass (S10, lessons-registry LR-028) refuses an edit that does not name its source's recorded canon faults. A low-severity off-canon defect passes all three",
+    "fixture": "tests/test_defectmap.py::test_real_reviewer_vocabulary_is_learned_or_kept",
+    "scope": ["anchor", "plate"],
+    "evidence": "215 reviewer defects of kind off-canon (kabuliwala 123, selfish-giant-ref 25, thakurda 67): anchor and plate candidates of the kabuliwala, selfish-giant-ref and thakurda sheets jobs, canon reviews of 14-15 Dec 2026 (each title's review/still-review.json)"
+   },
+   "prop_object": {
+    "constraint": "every object the subject needs is named once with its form and count (a pair of horses, short bamboo staffs, a clay oil lamp), and the objects the canon forbids are in the brief's negative",
+    "prompt": "state the object's count, size and form, not only its name; put the look-alike the model prefers in the negative (candle for lamp, long cane for short staff)",
+    "reference": "a prop that recurs is drawn on its owner's anchor or on the plate where it stands, so shots copy it instead of inventing it",
+    "routing": "an extra object on a plain ground: touch-up heal, only where patchgate.heal_eligibility allows; an object on a figure, on texture or across an edge, and any malformed or missing object: a masked edit",
+    "gate": "no automated gate: the still review records it and checkline.clean refuses a medium or high one at pick and freeze",
+    "fixture": "tests/test_defectmap.py::test_real_reviewer_vocabulary_is_learned_or_kept",
+    "scope": ["anchor", "plate"],
+    "evidence": "108 reviewer defects of kind object (kabuliwala 63, selfish-giant-ref 4, thakurda 41): anchor and plate candidates of the kabuliwala, selfish-giant-ref and thakurda sheets jobs, canon reviews of 14-15 Dec 2026 (each title's review/still-review.json)"
+   },
+   "composition": {
+    "constraint": "a sheet's subject states its framing in full (full figure, head to feet inside the frame; plain corners) and a plate's subject states where each fixed thing stands",
+    "prompt": "say what must be inside the frame (feet, both hands, the whole gate), not only the shot size; no fixed clause is added for this kind, because the right framing differs from shot to shot",
+    "reference": "an anchor frozen as a full figure shows the feet and both hands; a waist-up candidate is not frozen as the full-figure anchor",
+    "routing": "clutter or a stray mark at an edge: reframe and crop; a subject cut by the frame or in the wrong place: a new candidate (the composition of a frozen anchor is never retouched)",
+    "gate": "no automated gate: the still review records it and checkline.clean refuses a medium or high one at pick and freeze",
+    "fixture": "tests/test_defectmap.py::test_real_reviewer_vocabulary_is_learned_or_kept",
+    "scope": ["anchor", "plate"],
+    "evidence": "78 reviewer defects of kind composition (kabuliwala 46, selfish-giant-ref 15, thakurda 17): anchor and plate candidates of the kabuliwala, selfish-giant-ref and thakurda sheets jobs, canon reviews of 14-15 Dec 2026 (each title's review/still-review.json)"
+   },
+   "style": {
+    "constraint": "the job carries the title's style pack prefix and the house rules of a reference sheet (plain corners, clean image edges, no border)",
+    "prompt": "name the border, frame or corner clutter in the negative; no fixed clause is added for this kind, because the style is the title's own (its style pack), not one sentence",
+    "reference": "the frozen anchors and plates are the style reference of every later shot, so an off-style candidate is never frozen",
+    "routing": "a border or corner clutter: reframe and crop; a different line or finish: a new candidate",
+    "gate": "no automated gate: the still review records it; most recorded cases are low severity, which checkline.clean lets through",
+    "fixture": "tests/test_defectmap.py::test_real_reviewer_vocabulary_is_learned_or_kept",
+    "scope": ["anchor", "plate"],
+    "evidence": "13 reviewer defects of kind style (kabuliwala 10, selfish-giant-ref 2, thakurda 1): anchor and plate candidates of the kabuliwala, selfish-giant-ref and thakurda sheets jobs, canon reviews of 14-15 Dec 2026 (each title's review/still-review.json)"
+   },
+   "mask_leak": {
+    "constraint": "a masked item's boxes, grown, hold the whole fault and stay within colab_jobs.EDIT_MASK_MAX_SHARE; the candidate is delivered as PNG in the source's size and mode",
+    "prompt": "the instruction names only what is inside the mask",
+    "reference": "the source candidate is the reference until a candidate passes; a leaked candidate is never a source or a ref",
+    "routing": "rerun the item with a new seed; widen the mask in the paper edit if the fix needs more room; no override exists",
+    "gate": "importcheck's mask_outside row (the named gate mask-outside): exact on the decoded files; only a pass lets the candidate through pick or a reference freeze",
+    "fixture": "tests/test_defectmap.py::test_gate_kinds_name_their_gate_and_stay_out_of_owed",
+    "scope": ["anchor", "plate", "still"],
+    "evidence": "eav/importcheck.py (module doc, mask_outside; reference fixes of 15 Dec 2026)"
+   },
+   "heal_patch": {
+    "constraint": "a heal selection sits on a flat or evenly graded ground: no edge, shadow line, glow or texture crosses its boundary (patchgate.heal_eligibility measures the band just outside it)",
+    "prompt": "none: a heal has no prompt",
+    "reference": "none beyond the source candidate, which stays untouched when a heal is refused",
+    "routing": "a refused or visibly patched heal goes to a masked edit (job edit --refs or --film with a mask); the old small-speck retouch keeps its own limits",
+    "gate": "patchgate.heal_eligibility (the named gate heal-eligibility), which touch-up applies before it draws",
+    "fixture": "tests/test_defectmap.py::test_gate_kinds_name_their_gate_and_stay_out_of_owed",
+    "scope": ["plate", "still"],
+    "evidence": "eav/patchgate.py (module doc) and references/calibration/heal-eligibility.json"
+   }
+  }
+ }
+}

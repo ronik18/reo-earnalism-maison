@@ -355,8 +355,8 @@ def build_text(path, *, slug: str, language: str, rights_path, policy_path=sourc
                 gate, clearance = {"status": "passed", "on": None, "reasons": []}, res["clearance"]
             else:
                 gate["reasons"].extend(res["reasons"])
-    adapter = {"id": "text", "version": ADAPTER_VERSION, "input_path": str(p.resolve()), "input_sha256": sha,
-               "evidence_path": str(Path(rights_path).resolve()) if rights_path else None}
+    adapter = {"id": "text", "version": ADAPTER_VERSION, "input_path": sourcerights.stored_path(p), "input_sha256": sha,
+               "evidence_path": sourcerights.stored_path(rights_path) if rights_path else None}
     doc = emit(units, kind="text", slug=slug, language=language, input_sha=sha, clearance=clearance, adapter=adapter)
     return {"doc": doc, "gate": gate, "adapter": adapter, "input_sha256": sha, "ignored": ignored,
             "dropped_links": dropped}

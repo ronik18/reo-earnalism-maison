@@ -1,0 +1,36 @@
+{
+  "title": "Bharat at the Crossroads",
+  "author": "Ronik Basak",
+  "title_line": "Bharat at the Crossroads — Ronik Basak",
+  "credits_lines": [
+    "Ronik Basak"
+  ],
+  "metadata_disclosure": "Illustrations and narration are AI-generated (Earnalism).",
+  "fonts": {
+    "latin_display": {
+      "file": "/home/user/reo-earnalism-maison/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    "latin_text": {
+      "file": "/home/user/reo-earnalism-maison/static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+    },
+    "bengali_display": {
+      "file": "/home/user/reo-earnalism-maison/static/maison/fonts/noto-serif-bengali-bengali-500-normal.woff2",
+      "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+    },
+    "bengali_text": {
+      "file": "/home/user/reo-earnalism-maison/static/maison/fonts/noto-sans-bengali-bengali-400-normal.woff2",
+      "sha256": "adb805ae2eb639cc5d7276ee0e3798a8092fbfe02a6e5a0e19d82587680b528c"
+    }
+  },
+  "cards": {
+    "title": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/cards/title.png",
+    "credits": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/cards/credits.png"
+  },
+  "size": [
+    1920,
+    1080
+  ],
+  "engine": "pillow-raqm"
+}

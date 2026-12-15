@@ -1,0 +1,33 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-narrator-house-day",
+   "prompt": "the narrator's large plain house in daylight: a high-ceilinged room with bare plain walls with no pictures, a heavy black iron safe, closed ledgers with plain blank covers stacked on a teak desk, an empty wooden chair pushed in at the desk, tall wooden shuttered windows, empty of people",
+   "seed": 93205,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, candle, lit candle, candle flame, burning lamp, lit lamp, oil lamp flame, fire, portrait, painting, picture frame, chandelier, ceiling light, lamp shade, open book with writing, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "prompt": "Nayanjor mansion in its glory at night: a great empty columned courtyard lit by countless small clay lamps in rows along the ledges, silver zari threads raining down from the empty upper balconies like sunlight, deserted, no one on the balconies or behind the columns",
+   "seed": 93206,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "prompt": "Nayanjor mansion fallen, in flat grey-green daylight: shuttered columns, peeling plaster, banyan roots creeping over the walls, an empty deserted courtyard, nothing lit, no lamps or candles, no one behind the columns",
+   "seed": 93207,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, candle, lit candle, candle flame, burning lamp, lit lamp, oil lamp flame, fire, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

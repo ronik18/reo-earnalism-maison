@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from eav import budget, cli, colab_jobs, importer, modal_run
+from eav import budget, cli, colab_jobs, importer, modal_requests, modal_run
 from eav.budget import Ledger
 from eav.record import Record
 from tests import _narration_fakes
@@ -520,6 +520,23 @@ class ModalRunTests(unittest.TestCase):
         self.assertEqual(fm.function_kwargs["gpu"], "L40S")
         self.assertAlmostEqual(result["usd"], result["seconds"] * 0.000542 * 1.25)
 
+    def test_narration_image_preinstalls_what_the_notebook_pip_cell_installs(self):
+        """8 Dec 2026, brand-trailer narration: the cell's own `pip install` of parler-tts and protobuf ran after
+        huggingface_hub was imported, so Modal mixed two huggingface_hub versions (ImportError
+        refresh_xet_connection_info). The image must carry the same two layers, in the same order, from the same pins."""
+        cell = (colab_jobs._TEMPLATES / "narration_cell.py.txt").read_text()
+        self.assertIn(modal_run.PARLER_TTS_PIN, cell)
+        for layer in modal_run.NARRATION_IMAGE_LAYERS:
+            for package in layer:
+                self.assertIn(f'"{package}"', cell)
+        self.assertEqual(modal_run.image_layers("narration"), modal_run.NARRATION_IMAGE_LAYERS)
+        self.assertEqual([package for layer in modal_run.NARRATION_IMAGE_LAYERS for package in layer],
+                         ["git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68",
+                          "soundfile", "sentencepiece<0.2.3", "protobuf>=5.26,<7"])
+        self.assertLess(cell.index(modal_run.PARLER_TTS_PIN), cell.index('"protobuf>=5.26,<7"'))
+        for kind in ("stills", "music", "film_clips"):  # other kinds keep their existing images
+            self.assertEqual(modal_run.image_layers(kind), ())
+
     def test_module_imports_without_modal(self):
         job = self.build()
         with mock.patch.dict(sys.modules, {"modal": None}):  # as if not installed
@@ -585,6 +602,13 @@ class ModalRunCliTests(unittest.TestCase):
         env = mock.patch.dict(os.environ, {"HF_TOKEN": TOKEN})  # the narration model is gated
         env.start()
         self.addCleanup(env.stop)
+        # modal-request stores the job's inputs.zip in the private R2 media store before it reserves anything
+        # (12 Dec 2026, a627115): the R2 object API is the in-memory fake, never the network
+        from tests.test_modal_requests import FakeR2
+        self.r2 = FakeR2()
+        r2 = mock.patch.object(modal_requests, "default_opener", lambda: self.r2)
+        r2.start()
+        self.addCleanup(r2.stop)
         from tests.test_cli import SOURCE, RATES as CLI_RATES
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -600,7 +624,7 @@ class ModalRunCliTests(unittest.TestCase):
         src.write_text(json.dumps(SOURCE))
         rates = self.d / "rates.json"
         rates.write_text(json.dumps({"narration": {**CLI_RATES["narration"], "s_per_step": 100.0}}))
-        self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root)[0], 0)
         # the Modal caps live in the rates.json beside the ledger (production: US$42.50 a month and
         # US$6 a title); this fixture keeps a 30 USD month so the boundary tests read plainly
         (self.titles / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 30.0,
@@ -878,8 +902,12 @@ class ModalCapTests(unittest.TestCase):
         self.assertTrue(all(r["at"] for r in rows))
 
     def test_spend_recorded_before_printing(self):
-        def boom(*a, **k):
-            raise RuntimeError("print crashed")
+        real = cli.json.dumps
+
+        def boom(obj, *a, **k):   # only the result line breaks: the media store's manifest and the R2 fake (12 Dec
+            if isinstance(obj, dict) and "hard_stopped" in obj:   # 2026, a627115) serialise with json.dumps before it
+                raise RuntimeError("print crashed")
+            return real(obj, *a, **k)
         with mock.patch.object(cli.json, "dumps", boom):
             with self.assertRaises(RuntimeError):
                 self.go(fake_runner(0.4))

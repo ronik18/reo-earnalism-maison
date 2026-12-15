@@ -1,0 +1,98 @@
+{
+  "bindings_sha256": "0bf48a6e9081626b83285c9c3860cf2d571da7da032510c206845b8c95446840",
+  "context": {
+    "narration": "তিনি নয়নজোড়ের বাবুদের কথা পাড়াতে আমি",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "wide",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "লেপ্টেনেণ্ট গবর্ণরের লেভিতে গিয়েছিলুম।",
+        "position": "before",
+        "shot": 3,
+        "subject": "an imagined broad red-carpeted staircase of Government House running up between white pillars to tall open doors, empty, golden hazy light",
+        "transition_in": "dissolve"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "বল্লুম নয়নজোড়ের কৈলাস বাবু কলকাতাতেই আছেন—",
+        "position": "after",
+        "shot": 5,
+        "subject": "the flat roofs and parapets of North Calcutta in the morning, the small whitewashed lodging of Kailas babu among them, a cotton clothes line with a quilt on one flat roof, a narrow brick lane below, in pale morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s019",
+    "scene_narration": "আমি একদিন প্রাতঃকালে গিয়া কৈলাস বাবুকে আড়ালে ডাকিয়া লইয়া চুপি চুপি বলিলাম-ঠাকুর্দ্দা, কাল লেপ্টেনেণ্ট গবর্ণরের লেভিতে গিয়েছিলুম। তিনি নয়নজোড়ের বাবুদের কথা পাড়াতে আমি বল্লুম নয়নজোড়ের কৈলাস বাবু কলকাতাতেই আছেন— শুনে ছোটলাট এতদিন দেখা কর্‌তে আসেন নি বলে ভারি দুঃখিত হলেন— বলে দিলেন আজই দুপুর বেলা তিনি গোপনে তোমার সঙ্গে সাক্ষাৎ করতে আস্‌বেন। আর কেহ হইলে কথাটার অসম্ভব বুঝিতে পারিত এবং আর কাহারও সম্বন্ধে হইলে কৈলাস বাবুও এ কথায় হাস্য করিতেন— কিন্তু নিজের সম্বন্ধীয় বলিয়া এ সংবাদ তাঁহার লেশমাত্র অবিশ্বাস্য বোধ হইল না। শুনিয়া যেমন খুসি হইলেন তেমনি অস্থির হইয়া উঠিলেন— কোথায় বসাইতে হইবে, কি করিতে হইবে, কেমন করিয়া অভ্যর্থনা করিবেন— কি উপায়ে নয়নজোড়ের গৌরব রক্ষিত হইবে কিছুই ভাবিয়া পাইলেন না। তাহা ছাড়া, তিনি ইংরাজি জানেন না, কথা চালাইবেন কি করিয়া সেও এক সমস্যা।",
+    "scene_spine": "Next morning the narrator takes Kailas babu aside and whispers that the Lieutenant-Governor, grieved at not having called sooner, will visit him in secret at noon today; the old man, who would laugh at such a tale about anyone else, believes it about himself, and is torn between joy and a flustered panic over where to seat the great man, how to receive him and how to talk without English.",
+    "shot": 4,
+    "shot_intent": {
+      "bible_refs": [
+        "narrator"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": -0.05,
+        "zoom": 0.03
+      },
+      "framing": "close-up",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the narrator's earnest solemn face in close-up, a trace of mischief only in his eyes, speaking as though quoting, in pale morning light",
+      "transition_in": "dissolve"
+    },
+    "what": "still",
+    "window_s": [
+      12.03,
+      15.213
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "d718ed79261bc3b6e160b212d232736c79e077f2f2f3810d6509184a1f46be98",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s019-4",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

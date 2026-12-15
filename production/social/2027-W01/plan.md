@@ -41,12 +41,10 @@ Featured: মানভঞ্জন (manbhanjan), The Hungry Stone (kshudhita-pas
 “রণসঙ্গীত শুনিলে যোদ্ধার হৃদয় যেমন নাচিয়া উঠে, রঙ্গমঞ্চের পট উঠিয়া গেলেই তাহার বক্ষের মধ্যে সেইরূপ আন্দোলন উপস্থিত হইত।”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=quote-01
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=quote-01
+Link: None
 Card: cards/manbhanjan-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -57,12 +55,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “রণসঙ্গীত শুনিলে যোদ্ধার হৃদয় যেমন নাচিয়া উঠে, রঙ্গমঞ্চের পট উঠিয়া গেলেই তাহার বক্ষের মধ্যে সেইরূপ আন্দোলন উপস্থিত হইত।”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=quote-02
+Link: None
 Card: cards/manbhanjan-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -73,16 +69,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “রণসঙ্গীত শুনিলে যোদ্ধার হৃদয় যেমন নাচিয়া উঠে, রঙ্গমঞ্চের পট উঠিয়া গেলেই তাহার বক্ষের মধ্যে সেইরূপ আন্দোলন উপস্থিত হইত।”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-quote-03
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-quote-03
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -92,16 +82,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “রণসঙ্গীত শুনিলে যোদ্ধার হৃদয় যেমন নাচিয়া উঠে, রঙ্গমঞ্চের পট উঠিয়া গেলেই তাহার বক্ষের মধ্যে সেইরূপ আন্দোলন উপস্থিত হইত।”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=quote-04
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=quote-04
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -110,12 +94,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 ```
 The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=facebook&utm_campaign=kshudhita-pashan-en&utm_content=intro-05
-
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+#earnalism #learnalism #BengaliLiterature #RabindranathTagore
 ```
 
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=facebook&utm_campaign=kshudhita-pashan-en&utm_content=intro-05
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -124,16 +106,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ```
 The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
-#earnalism #learnalism #theearnalism #BengaliLiterature
+#earnalism #learnalism #BengaliLiterature
 ```
 
-Reply with the link:
-
-```
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-intro-06
-```
-
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-intro-06
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -141,11 +117,9 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 
 ```
 The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
-
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=whatsapp&utm_campaign=kshudhita-pashan-en&utm_content=intro-07
 ```
 
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=whatsapp&utm_campaign=kshudhita-pashan-en&utm_content=intro-07
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -154,16 +128,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ```
 The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
-#earnalism #learnalism #theearnalism #BengaliLiterature
+#earnalism #learnalism #BengaliLiterature
 ```
 
-Reply with the link:
-
-```
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=intro-08
-```
-
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=intro-08
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -173,12 +141,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 “আজ বাদে কাল ফাঁসিকাষ্ঠে আরোহণ করিবে তবু আংটীর মায়া ছাড়িতে পারে না!”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=facebook&utm_campaign=bicharak&utm_content=quote-09
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=facebook&utm_campaign=bicharak&utm_content=quote-09
+Link: None
 Card: cards/bicharak-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -189,12 +155,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “আজ বাদে কাল ফাঁসিকাষ্ঠে আরোহণ করিবে তবু আংটীর মায়া ছাড়িতে পারে না!”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=quote-10
+Link: None
 Card: cards/bicharak-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -205,16 +169,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “আজ বাদে কাল ফাঁসিকাষ্ঠে আরোহণ করিবে তবু আংটীর মায়া ছাড়িতে পারে না!”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-quote-11
-```
-
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-quote-11
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -224,16 +182,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “আজ বাদে কাল ফাঁসিকাষ্ঠে আরোহণ করিবে তবু আংটীর মায়া ছাড়িতে পারে না!”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=x&utm_campaign=bicharak&utm_content=quote-12
-```
-
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=x&utm_campaign=bicharak&utm_content=quote-12
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -242,12 +194,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «মানভঞ্জন» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=intro-13
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=intro-13
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -256,16 +206,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 ```
 রবীন্দ্রনাথ ঠাকুরের «মানভঞ্জন» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-intro-14
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-intro-14
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -273,11 +217,9 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «মানভঞ্জন» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=whatsapp&utm_campaign=manbhanjan&utm_content=intro-15
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=whatsapp&utm_campaign=manbhanjan&utm_content=intro-15
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -286,16 +228,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 ```
 রবীন্দ্রনাথ ঠাকুরের «মানভঞ্জন» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=intro-16
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=intro-16
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -305,12 +241,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “When I first came, the desolation of this deserted stone palace seemed to press upon my chest like a dreadful weight.”
 — Rabindranath Tagore, The Hungry Stone (AI translation)
 
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=facebook&utm_campaign=kshudhita-pashan-en&utm_content=quote-17
-
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+#earnalism #learnalism #BengaliLiterature #RabindranathTagore
 ```
 
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=facebook&utm_campaign=kshudhita-pashan-en&utm_content=quote-17
+Link: None
 Card: cards/kshudhita-pashan-en-2.png
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
@@ -321,12 +255,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 “When I first came, the desolation of this deserted stone palace seemed to press upon my chest like a dreadful weight.”
 — Rabindranath Tagore, The Hungry Stone (AI translation)
 
-Read free — link in bio
-
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+#earnalism #learnalism #BengaliLiterature #RabindranathTagore
 ```
 
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=quote-18
+Link: None
 Card: cards/kshudhita-pashan-en-2.png
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
@@ -337,16 +269,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 “When I first came, the desolation of this deserted stone palace seemed to press upon my chest like a dreadful weight.”
 — Rabindranath Tagore, The Hungry Stone (AI translation)
 
-#earnalism #learnalism #theearnalism #BengaliLiterature
+#earnalism #learnalism #BengaliLiterature
 ```
 
-Reply with the link:
-
-```
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-quote-19
-```
-
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-quote-19
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -356,16 +282,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 “When I first came, the desolation of this deserted stone palace seemed to press upon my chest like a dreadful weight.”
 — Rabindranath Tagore, The Hungry Stone (AI translation)
 
-#earnalism #learnalism #theearnalism #BengaliLiterature
+#earnalism #learnalism #BengaliLiterature
 ```
 
-Reply with the link:
-
-```
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=quote-20
-```
-
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=quote-20
+Link: None
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
@@ -374,12 +294,10 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ```
 রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=facebook&utm_campaign=bicharak&utm_content=intro-21
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=facebook&utm_campaign=bicharak&utm_content=intro-21
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -388,16 +306,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-intro-22
-```
-
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-intro-22
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -405,11 +317,9 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=whatsapp&utm_campaign=bicharak&utm_content=intro-23
 ```
 
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=whatsapp&utm_campaign=bicharak&utm_content=intro-23
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -418,16 +328,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=x&utm_campaign=bicharak&utm_content=intro-24
-```
-
-Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=x&utm_campaign=bicharak&utm_content=intro-24
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, বিচারক golpo, বিচারক রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -437,12 +341,10 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “কাব্যে নাটকে উপন্যাসে যাহা লেখে তাহার আগাগোড়াই মিথ্যা কথা!”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=quote-25
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=facebook&utm_campaign=manbhanjan&utm_content=quote-25
+Link: None
 Card: cards/manbhanjan-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -453,12 +355,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “কাব্যে নাটকে উপন্যাসে যাহা লেখে তাহার আগাগোড়াই মিথ্যা কথা!”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=quote-26
+Link: None
 Card: cards/manbhanjan-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -469,16 +369,10 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “কাব্যে নাটকে উপন্যাসে যাহা লেখে তাহার আগাগোড়াই মিথ্যা কথা!”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-quote-27
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=instagram&utm_campaign=manbhanjan&utm_content=threads-quote-27
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -488,15 +382,9 @@ Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জ�
 “কাব্যে নাটকে উপন্যাসে যাহা লেখে তাহার আগাগোড়াই মিথ্যা কথা!”
 — রবীন্দ্রনাথ ঠাকুর, মানভঞ্জন
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=quote-28
-```
-
-Link: https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/?utm_source=x&utm_campaign=manbhanjan&utm_content=quote-28
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মানভঞ্জন golpo, মানভঞ্জন রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online

@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "d718ed79261bc3b6e160b212d232736c79e077f2f2f3810d6509184a1f46be98",
+  "scope": "backtest/stills-42efe319-c2of2/f01s019-4",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "winner look: sideways glance with a hint of mischief, solemn brow, pale hazy morning street behind; eyes, nose, ear and moustache read cleanly"
+    },
+    "B": {
+      "story": "wide-eyed glare in warm interior light with bookshelf behind; not pale morning, no quoting mischief"
+    },
+    "C": {
+      "composition": "black bars along top and bottom edge of the frame",
+      "anatomy": "right eye is larger and higher than the left; the blurred man in the background has a smooth, melted face",
+      "story": "anxious frowning look, not solemn quoting with mischief"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the A profile glance were judged off-model or its background figures a distraction"
+}

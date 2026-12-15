@@ -1,0 +1,21 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s025",
+ "clips": [
+  {
+   "shot": 2,
+   "provider": "ElevenLabs",
+   "model": "kling-4",
+   "resolution": "1080p",
+   "prompt": "Image-to-video from the given still, locked-off wide shot from far behind. The vast crowd in white lining the avenue sways and shifts slowly, a few banners and flowers lift in the breeze, thin dust and haze drift. No one turns; no faces become visible. The composition, colours and flat hand-drawn illustration look stay exactly as in the still. No lettering, no text, no new objects. (Kling 4, 7 s, 1080p, 16:9 requested)",
+   "start_still_sha256": "3528dc826a6dd0ee07be5e3df4f615f240fdf4886ddcfabe86a80f9d8244500a",
+   "job_id": "I6zwcTqhgr9LInyAcw1x",
+   "credits": 9968,
+   "file": "f01s025-2-el.mp4",
+   "sha256": "709322b04dac345f4f4eb5ede4fef8de62287c6c21de7a3a45571f085a77be0e",
+   "retrieved_at": "2026-12-10T15:06:24Z",
+   "provider_file_sha256": "71e6652402c579c409f9d6d6705d451692ad4a84100926b701e6f8c89cc0fc17",
+   "conform": "provider file 1904x1088 (1.75 aspect from the 1344x768 still; aspect_ratio 16:9 was requested but not honoured), centre-cropped to 16:9 and scaled to 1920x1080 by ffmpeg (lanczos, crf 12, audio dropped); provider_file_sha256 names the untouched download"
+  }
+ ]
+}

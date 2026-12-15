@@ -19,7 +19,7 @@ Levels: the stems are high-passed at 90 Hz (two cascaded 2-pole ffmpeg stages) a
 -22 / -19 / -20 dBFS (drone / solo / phrase) for their relative balance; after ducking the whole music bus is scaled
 so the in-speech margin is 17 dB whatever the voice level, and scene_mix raises unless it is 16-18 dB, the written
 master is one linear gain (so the margin holds) and the true peak is <= -1.5 dBTP. The voice must match `total`
-within 50 ms. No fade is applied to voice or ambience (the film's last scene fades, in assembly). Ducking: 80 ms attack, 400 ms hold, 800 ms release. The ambience bus ducks half-depth.
+within 50 ms. No fade is applied to voice or ambience (the film's last scene fades, in assembly). Ducking: look-ahead, 0.25 s raised-cosine fall to the word, held across pauses under 1 s, 1.4 s release. The ambience bus ducks half-depth.
 
 Score feedback (`validate_feedback`, `steer_from`): the owner's notes, bound to the reviewed mix's sha256, steer
 the next mix (`Steer`: stem offsets, margin target, music silences, excluded stem keys) and KEEP spans copy the
@@ -109,9 +109,25 @@ def place(bus, clip, at, gain=1.0, fin=1.0, fout=1.0):
 
 
 def _seg(x, start_s, length_s):
-    """length_s of x from start_s, wrapping round the stem when it is shorter than asked."""
+    """length_s of x from start_s. When the stem is shorter than asked it loops: each wrap is an equal-power
+    crossfade of min(1.5 s, a quarter of the stem) from its tail into its head, never a hard join, and the position
+    is the stem time asked for (so "from 10 s" or "from 30 s" means that second of the stem)."""
     n = max(0, int(round(length_s * SR)))
-    return x[(int(start_s * SR) + np.arange(n)) % len(x)]
+    start = int(start_s * SR) % len(x)
+    if n <= len(x) - start or len(x) < SR // 5:
+        return x[(start + np.arange(n)) % len(x)]
+    xf = min(int(1.5 * SR), len(x) // 4)
+    th = np.linspace(0, np.pi / 2, xf)
+    up, down = np.sin(th), np.cos(th)
+    if x.ndim == 2:
+        up, down = up[:, None], down[:, None]
+    # loop[k] is stem time k + xf; its last xf samples blend the tail into the head
+    loop = np.concatenate([x[xf:len(x) - xf], x[len(x) - xf:] * down + x[:xf] * up])
+    first = x[start:xf] if start < xf else x[:0]               # a start inside the head plays it raw once
+    pos = max(0, start - xf)
+    body = loop[(pos + np.arange(n)) % len(loop)] if len(first) == 0 else \
+        loop[np.arange(max(0, n - len(first))) % len(loop)]
+    return np.concatenate([first, body])[:n]
 
 
 def _active(voice, hop):
@@ -120,30 +136,167 @@ def _active(voice, hop):
     return lvl, (lvl > np.percentile(lvl, 95) * db(-30)) if frames else lvl.astype(bool)
 
 
-def duck_env(voice_mono, depth_db=DUCK_DB):
-    """Smooth sidechain gain (linear, per sample): attack 80 ms, hold 400 ms, release 800 ms."""
+DUCK_BRIDGE_S = 1.7       # a pause shorter than attack + release keeps the score down: it could not recover and re-dip
+DUCK_ATTACK_S = 0.25      # the score falls over this long, ending exactly at the voice onset (it looks ahead)
+DUCK_RELEASE_S = 1.4      # and rises over this long after the last word of a run; both are raised-cosine curves
+
+
+def _cos_ramp(held: np.ndarray, n: int, ahead: bool) -> np.ndarray:
+    """1 on held frames, falling on a raised cosine to 0 over the n frames before the next held frame (ahead) or
+    after the last one (behind)."""
+    i = np.arange(len(held))
+    if ahead:   # distance forward to the next held frame
+        nxt = np.minimum.accumulate(np.where(held, i, 10 ** 9)[::-1])[::-1]
+        d = nxt - i
+    else:       # distance back to the previous held frame
+        d = i - np.maximum.accumulate(np.where(held, i, -10 ** 9))
+    d = np.clip(d, 0, n)
+    return 0.5 + 0.5 * np.cos(np.pi * d / n)
+
+
+def held_frames(voice_mono) -> np.ndarray:
+    """The 10 ms frames the duck holds down: the voice's active frames with every pause shorter than DUCK_BRIDGE_S
+    between them bridged (bool, one per frame)."""
     hop = SR // 100
-    lvl, active = _active(voice_mono, hop)
-    g = np.ones(len(lvl))
-    target, hold, cur = 1.0, 0, 1.0
-    att, rel = 1 - np.exp(-1 / 8), 1 - np.exp(-1 / 80)
-    for i in range(len(lvl)):
-        if active[i]:
-            target, hold = db(-depth_db), 40
-        elif hold > 0:
-            hold -= 1
-        else:
-            target = 1.0
-        cur += (target - cur) * (att if target < cur else rel)
-        g[i] = cur
-    return np.repeat(g, hop)
+    _, active = _active(voice_mono, hop)
+    held = active.copy()
+    idx = np.flatnonzero(active)
+    if len(idx):   # bridge short gaps between speech frames
+        for k in np.flatnonzero(np.diff(idx) > 1):
+            if (idx[k + 1] - idx[k] - 1) * hop / SR < DUCK_BRIDGE_S:
+                held[idx[k]:idx[k + 1]] = True
+    return held
+
+
+def duck_env(voice_mono, depth_db=DUCK_DB):
+    """Smooth sidechain gain (linear, per sample), computed offline so it can look ahead. The score reaches full
+    depth exactly as a word starts, stays down across pauses shorter than DUCK_BRIDGE_S (no swell and re-dip between
+    words), and recovers over DUCK_RELEASE_S on raised-cosine curves: no corners, so no pumping. Wherever the voice
+    is active the gain is the full depth."""
+    hop = SR // 100
+    held = held_frames(voice_mono)
+    if not len(held):
+        return np.ones(0)
+    fall = _cos_ramp(held, int(DUCK_ATTACK_S * 100), True)
+    rise = _cos_ramp(held, int(DUCK_RELEASE_S * 100), False)
+    depth = np.where(held, 1.0, np.maximum(fall, rise))
+    centres = np.arange(len(depth)) * hop + hop / 2   # interpolated to samples: no 10 ms staircase
+    pos = np.arange(len(depth) * hop)
+    return 10 ** (-depth_db * np.interp(pos, centres, depth) / 20)
+
+
+LEVEL_SHORT_S = 0.1    # level_bed: the score's level heard over this long (a note's swell)
+LEVEL_LONG_S = 1.6     # is held to its level over this long (the phrase) while the duck holds under speech
+LEVEL_CUT_DB = 9.0     # at most this much off a swell
+LEVEL_LIFT_DB = 6.0    # and at most this much onto a dip
+LEVEL_FLOOR_DB = 20.0  # a moment this far under the phrase level (a fade from or into silence) is never lifted
+LEVEL_EDGE_S = 0.1     # the levelling fades in and out over this long at the edges of the held speech
+
+
+def level_bed(music: np.ndarray, held: np.ndarray) -> np.ndarray:
+    """The score (n, 2) levelled while it sits under speech: on the frames `held` (10 ms, held_frames of the voice)
+    its 100 ms level is brought to its 1.6 s level, measured on the mono sum (what a phone and film-score hear), at
+    most LEVEL_CUT_DB down and LEVEL_LIFT_DB up, on a smooth per-sample gain. The ACE-Step solos and phrases swell and
+    fall by 5-10 dB within 100 ms (Bharat Ch1, 12 Dec 2026): unlevelled, those note shapes rose in the short pauses
+    between words, which film-score heard as the score swelling and dropping in 283 pauses. Outside the held speech the
+    score keeps its own shape exactly; fades from and into silence are not lifted and exact zeros stay zeros."""
+    hop = SR // 100
+    n = len(music)
+    fr = n // hop
+    if fr == 0:
+        return music
+    mono = music.mean(axis=1) if music.ndim == 2 else music
+    p = (mono[:fr * hop].astype(np.float64).reshape(fr, hop) ** 2).mean(axis=1)
+    box = lambda x, k: np.convolve(x, np.ones(k) / k, mode="same")
+    short = 10 * np.log10(box(p, int(LEVEL_SHORT_S * 100)) + 1e-12)
+    long_ = 10 * np.log10(box(p, int(LEVEL_LONG_S * 100)) + 1e-12)
+    gdb = np.clip(long_ - short, -LEVEL_CUT_DB, LEVEL_LIFT_DB)
+    gdb[short < long_ - LEVEL_FLOOR_DB] = 0.0
+    edge = int(LEVEL_SHORT_S * 100)
+    silent = np.abs(mono[:fr * hop]).reshape(fr, hop).max(axis=1) == 0     # never lift next to an exact silence
+    near_silence = box(silent.astype(np.float64), 2 * edge + 1) > 0
+    gdb[near_silence] = np.minimum(gdb[near_silence], 0.0)
+    w = np.zeros(fr)
+    m = min(fr, len(held))
+    w[:m] = np.asarray(held[:m], np.float64)
+    k = int(LEVEL_EDGE_S * 100)
+    w = np.minimum(w, box(w, 2 * k + 1))                       # inside the speech only, faded in and out at its edges
+    ker = np.hanning(9)[1:-1]
+    gdb = np.convolve(gdb * w, ker / ker.sum(), mode="same")
+    if not np.any(gdb):
+        return music
+    centres = np.arange(fr) * hop + hop / 2
+    g = 10 ** (np.interp(np.arange(n), centres, gdb, left=0.0, right=0.0) / 20)
+    return music * (g[:, None] if music.ndim == 2 else g)
+
+
+PEAK_OVERSAMPLE = 4
+PEAK_ROUNDS = 4
+PEAK_TP_MARGIN_DB = 0.3   # the voice's peak control aims this far under mix.TRUE_PEAK_LIMIT at the scene master
+
+
+def _resample(x: np.ndarray, src: int, dst: int) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(src), "-ac", "1", "-i", "-",
+                          "-af", f"aresample={dst}", "-f", "f32le", "-"],
+                         input=np.ascontiguousarray(x, np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def _clip_over(v: np.ndarray, ceiling: float) -> np.ndarray:
+    """v with only its over-ceiling part removed, on the 4x oversampled waveform (so the inter-sample peaks count and the
+    clip's harmonics are filtered on the way down). The error, not the voice, is resampled: the voice is unchanged,
+    sample for sample, wherever it stays under the ceiling."""
+    up = _resample(v, SR, SR * PEAK_OVERSAMPLE)
+    err = np.clip(up, -ceiling, ceiling) - up
+    if not np.any(err):
+        return v
+    down = _resample(err, SR * PEAK_OVERSAMPLE, SR)
+    down = np.pad(down[:len(v)], (0, max(0, len(v) - len(down))))
+    return v + down
+
+
+def voice_peaks(v: np.ndarray, bed: np.ndarray, target_lufs: float, tp_ceiling: float = None) -> tuple:
+    """(voice, dB) so that voice + bed masters to target_lufs by one linear gain with a true peak at most tp_ceiling
+    (mix.TRUE_PEAK_LIMIT - PEAK_TP_MARGIN_DB). Only the voice's over-ceiling moments are cut (`_clip_over`), so the
+    score and the ambience are never pulled down by a loud syllable (the whole-mix limiter dipped the bed 6-7 dB under
+    each one and let it back up in the pause after: pumping), and the rest of the voice stays the voice, which the
+    voice-fitted measures (qc margin, film-score) need. dB is how much the loudest voice peak came down (0.0 when the
+    mix already fits)."""
+    tp_ceiling = mix.TRUE_PEAK_LIMIT - PEAK_TP_MARGIN_DB if tp_ceiling is None else tp_ceiling
+    v = np.asarray(v, np.float64)
+    out, ceiling_db = v, None
+    with tempfile.TemporaryDirectory() as td:
+        pre = Path(td) / "pre.wav"
+        for _ in range(PEAK_ROUNDS + 1):
+            x = out[:, None] + bed[:len(out)] if bed.ndim == 2 else (out + bed[:len(out)])[:, None]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(x.shape[1]),
+                            "-i", "-", "-c:a", "pcm_f32le", str(pre)], input=x.astype(np.float32).tobytes(), check=True)
+            m = mix.measure(pre)
+            if m["lufs"] == float("-inf") or m["true_peak"] == float("-inf"):
+                break
+            over = m["true_peak"] + (target_lufs - m["lufs"]) - tp_ceiling
+            if over <= 0.05 or ceiling_db is not None and ceiling_db < -60:
+                break
+            if ceiling_db is None:
+                ceiling_db = tp_ceiling - (target_lufs - m["lufs"])
+            else:
+                ceiling_db -= over
+            out = _clip_over(v, 10 ** (ceiling_db / 20))
+    if out is v:
+        return v, 0.0
+    return out, round(float(20 * np.log10(np.abs(v).max() / max(np.abs(out).max(), 1e-12))), 2)
+
+
+CARRY_S = 2.5     # the score runs this long past the scene's end into the next scene (see scene_mix `carry_s`)
 
 
 def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: dict = None,
-              silences=()) -> np.ndarray:
+              silences=(), carry_s: float = 0.0) -> np.ndarray:
     """The music-only bus, (n, 2) float32, from decoded and normalised stems {"drone", "solo", "phrase"}.
     `gain_db` ({role: dB}) offsets a stem's level (score feedback); `silences` [(start_s, end_s)] are exact zeros
     with NO_MUSIC_FADE_S sin^2 fades just outside them."""
+    scene_total = total
+    total = total + carry_s     # the bus runs carry_s past the scene; its fade-out is that tail, not the scene's end
     n = int(round(total * SR))
     bus = np.zeros((n, 2), np.float32)
     stems = {r: x * db(gain_db[r]) if (gain_db or {}).get(r) else x for r, x in stems.items()}
@@ -162,7 +315,7 @@ def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: di
     start = max([c for c in cuts if c < peak_at - 0.5], default=0.0)
     if pre - start > 0.1:
         place(bus, _seg(phrase, 1.0, pre - start), start, db(-2), fin=2.0, fout=0.05)
-    if resume < total:
+    if resume < scene_total:
         place(bus, _seg(drone, 10.0, total - resume), resume, db(-3), fin=1.6, fout=2.5)
         place(bus, _seg(solo, 30.0, total - resume), resume, db(-2), fin=1.2, fout=2.4)
     bus[int(round(peak_at * SR)):int(round(resume * SR))] = 0.0   # slices clip at the scene end
@@ -185,6 +338,27 @@ def _fx_bus(items: list, n: int) -> np.ndarray:
         clip = read(it["path"], it.get("start", 0.0), it.get("dur"))
         place(bus, rms_norm(clip, it["gain_db"]), it["at"], 1.0, it.get("fin", 0.0), it.get("fout", 0.0))
     return bus
+
+
+AMBIENCE_MIN_SHARE = 0.8   # house target (reference benchmark SoRVrgoNmwM never goes silent): a warning, not a gate
+
+
+def ambience_share(ambience: list, seconds: float) -> dict:
+    """How much of the scene has an ambience bed under it: the union of the ambience entries' [at, at + length)
+    spans over `seconds`. `ok` when it reaches AMBIENCE_MIN_SHARE. Foley is not ambience and is not counted."""
+    spans = []
+    for it in ambience:
+        n = len(read(it["path"], it.get("start", 0.0), it.get("dur")))
+        spans.append((max(0.0, it["at"]), min(seconds, it["at"] + n / SR)))
+    spans.sort()
+    covered, end = 0.0, 0.0
+    for a, b in spans:
+        a = max(a, end)
+        if b > a:
+            covered += b - a
+            end = b
+    share = round(covered / seconds, 3) if seconds > 0 else 0.0
+    return {"share": share, "ok": share >= AMBIENCE_MIN_SHARE}
 
 
 def sha256_file(path) -> str:
@@ -235,8 +409,30 @@ def splice_keep(new_bed: np.ndarray, kept: list, xfade: int = KEEP_XFADE) -> np.
 NARRATION_CHANGED = "narration changed: earlier KEEP spans are void; review the new mix"
 
 
+
+def _limit_peaks_for_one_gain(pre: Path, target_lufs: float, margin_db: float = 1.0) -> float:
+    """A scene whose narration peaks sit near full scale at a loudness under the target (true peak -0.5 dBTP at -18 LUFS)
+    cannot be raised to the target by one linear gain without passing the true-peak ceiling, so ffmpeg's loudnorm falls back
+    to dynamic mode and the cue refused the scene ("not a single linear gain"). Here a brief peak limiter takes only the
+    overshoot off `pre`, in place, so the master that follows is one linear gain. Returns the dB the loudest peak was
+    reduced by (0.0 when nothing was needed). Speech RMS and the music margin are measured before this and move by well
+    under 0.1 dB, because only the few samples over the ceiling are touched."""
+    m = mix.measure(pre)
+    gain = target_lufs - m["lufs"]
+    ceiling = mix.TRUE_PEAK_LIMIT - margin_db - gain          # dBFS the peaks may reach before the master's gain
+    over = m["true_peak"] - ceiling
+    if over <= 0:
+        return 0.0
+    lim = max(0.0625, min(1.0, 10 ** (ceiling / 20)))
+    tmp = pre.with_name("pre-limited.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af",
+                    f"alimiter=limit={lim:.5f}:attack=5:release=60:level=disabled", "-c:a", "pcm_f32le", str(tmp)],
+                   check=True)
+    tmp.replace(pre)
+    return over
+
 def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: list, foley: list,
-              out: Path, total: float, steer: "Steer | None" = None) -> dict:
+              out: Path, total: float, steer: "Steer | None" = None, carry_s: float = 0.0) -> dict:
     """Mix one scene. `stems` maps drone/solo/phrase to audio files; `steer` (score feedback, default none) offsets
     stem levels, moves the margin target, silences spans and splices KEEP spans of earlier beds. Writes `out` and
     its pre-master bed (audio/<scene>.bed.<sha12>.wav) only when every gate passes. Returns the measured
@@ -262,9 +458,11 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
                          f"(more than {MAX_VOICE_DRIFT_S * 1000:.0f} ms apart); use the re-timed narration of this plan")
     v = np.pad(v[:n], (0, max(0, n - len(v))))
     dec = {r: rms_norm(read(stems[r], af=HIGHPASS), STEM_DB[r]) for r in ("drone", "solo", "phrase")}
-    music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences)
+    music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences, carry_s)
+    tail = music[n:]                  # the score's continuation into the next scene (empty without carry_s)
+    music = level_bed(music[:n], held_frames(v))   # the score's own swells stay out of the pauses between words
     g = duck_env(v)
-    g = np.pad(g, (0, n - len(g)), constant_values=1.0)[:n, None]
+    g = np.pad(g, (0, max(0, n - len(g))), mode="edge")[:n, None]
     _, act = _active(v, SR // 100)
     sp = np.repeat(act, SR // 100)
     sp = np.pad(sp, (0, n - len(sp)))[:n]
@@ -272,7 +470,8 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         raise ValueError(f"voice {voice} has no speech to measure the music margin against")
     vrms = np.sqrt(np.mean(v[sp] ** 2) + 1e-18)
     # keep the stems' relative levels; scale the whole bus so the ducked music sits margin_db under the speech
-    music = music * db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - steer.margin_db)
+    scale = db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - steer.margin_db)
+    music, tail = music * scale, tail * scale
     ducked = music * g
     amb = _fx_bus(list(ambience) + list(foley), n)
     room = amb * (0.5 + 0.5 * g)
@@ -283,9 +482,10 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         ducked = np.array(ducked, copy=True)
         ducked[changed] = (spliced - room)[changed]       # the gates measure the music actually in the result
         bed = spliced
-        mixed = v[:, None] + bed
-    else:
-        mixed = v[:, None] + ducked + room   # no whole-mix fade: the film's last scene fades (Task 8)
+    # no whole-mix fade: the film's last scene fades (Task 8). A peaky narration cannot reach -16 LUFS by gain alone:
+    # its loud syllables are cut on the voice only, so the bed under them never dips and swells back (voice_peaks)
+    v_mix, voice_cut_db = voice_peaks(v, bed, -16.0)
+    mixed = v_mix[:, None] + bed
     pk = slice(min(int(round(peak_at * SR)), n), min(int(round((peak_at + SILENCE_S) * SR)), n))
     # spec 7 "silence at peaks": RMS of the music-only bus over the peak window (-200 when empty or silent)
     peak_rms_db = 20 * np.log10(float(np.sqrt(np.mean(ducked[pk] ** 2))) + 1e-10) if pk.stop > pk.start else -200.0
@@ -296,7 +496,9 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         pre, tmp_out, tmp_bed = Path(td) / "pre.wav", Path(td) / ("out" + out.suffix), Path(td) / "bed.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(pre)],
                        input=mixed.astype(np.float32).tobytes(), check=True)
-        res = mix._loudnorm_gated(pre, tmp_out, -16.0)
+        limited_db = _limit_peaks_for_one_gain(pre, -16.0, margin_db=0.1)   # safety only: voice_peaks already fits
+        res = mix.linear_gain_gated(pre, tmp_out, -16.0)     # loudnorm leaves linear mode when the LRA is over 11 LU
+        res["peak_limited_db"] = round(voice_cut_db + limited_db, 2)
         # the master must be one gain on the bus (linear loudnorm), which keeps the margin; verify on the written file
         a, w = read(pre).ravel(), read(tmp_out).ravel()
         m = min(len(a), len(w))
@@ -309,13 +511,22 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
             raise ValueError(f"scene true peak {res['true_peak']:.1f} dBTP is above {TRUE_PEAK_MAX} dBTP")
         if not MARGIN_RANGE[0] <= vm <= MARGIN_RANGE[1]:
             raise ValueError(f"voice over music is {vm:.1f} dB, outside {MARGIN_RANGE[0]}-{MARGIN_RANGE[1]} dB")
+        tail_out = None
+        if len(tail) and float(np.abs(tail).max()) > 1e-6:   # the carried tail, at the scene master's own gain
+            tail_out = out.with_name(scene_name(out) + ".tail.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                            "-c:a", "pcm_f32le", str(tail_out)],
+                           input=(tail * gain).astype(np.float32).tobytes(), check=True)
+        if tail_out is None:   # no stale tail from an earlier mix of this scene
+            out.with_name(scene_name(out) + ".tail.wav").unlink(missing_ok=True)
         bed_sha = write_bed(bed, tmp_bed)
         bed_out = bed_path(out, bed_sha)
         shutil.move(str(tmp_bed), str(bed_out))
         shutil.move(str(tmp_out), str(out))
     return {"voice_over_music_db": round(float(vm), 1), "lufs": res["lufs"], "true_peak": res["true_peak"],
+            "peak_limited_db": res.get("peak_limited_db", 0.0),
             "music_bus_peak_rms_db": round(float(peak_rms_db), 1), "bed": str(bed_out), "bed_sha256": bed_sha,
-            "voice_sha256": voice_sha}
+            "voice_sha256": voice_sha, **({"tail": tail_out.name} if tail_out else {})}
 
 
 # ------------------------------------------------------------------ score feedback (bound to the reviewed mix)

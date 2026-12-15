@@ -1,0 +1,52 @@
+{
+  "advisories": {
+    "f01s007-1": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s008-7": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s011-16": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s020-12": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s023-10": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s007-1": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-ownerfix-20261212c/f01s007-1--c2.png",
+      "sha256": "29cde30df769287e0b47c57a9dc25dfa07d961c52b6486f24f181643330b57d6"
+    },
+    "f01s008-7": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-ownerfix-20261212c/f01s008-7--c1.png",
+      "sha256": "de8f09a8a9aed77303dfbe5c0a1c3cdb1a046ec4571e101d5710400553942130"
+    },
+    "f01s011-16": {
+      "candidate": 3,
+      "file": "stills/stills-thakurda-ownerfix-20261212c/f01s011-16--c3.png",
+      "sha256": "58cd71f6cc5bc2acc7ef476d3bf4faca895f61906230ec96077fce461e7f0027"
+    },
+    "f01s020-12": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-ownerfix-20261212c/f01s020-12--c2.png",
+      "sha256": "0e26b4c919909c683a7e4b1765db7fdd14671cc464c13f4449c9c52908a9354b"
+    },
+    "f01s023-10": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-ownerfix-20261212c/f01s023-10--c1.png",
+      "sha256": "d3ba000de71e643b954e3f67722abe7587f8f31c3d7f0566cb504d81205f0375"
+    }
+  },
+  "job_id": "stills-thakurda-ownerfix-20261212c"
+}

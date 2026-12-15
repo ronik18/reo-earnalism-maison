@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c5df24d290aa905ffdbbe76b3b501e740e970522b626ab8eae80b33fb138a742",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-6",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "B": {
+      "anatomy": "the cloth hangs from a rod fixed to a post as if floating with a loose cord beside it; small bird-like flecks drift on the upper right wall",
+      "period": "lace-trimmed hem and a milk-churn style urn on a table at right do not read as a plain lodging",
+      "story": "no brass water pot on the floor and the rack is not a plain cloth rack"
+    },
+    "C": {
+      "period": "the brass vessel has a spout and bail handle, a kettle or teapot shape rather than a water pot; scratch marks on the walls read as stray script"
+    }
+  },
+  "runner_up_wins_if": "C would win only if A's flat red floor and dark empty doorway were judged less readable and C's kettle read as an acceptable brass vessel, giving the richer light pool at film size"
+}

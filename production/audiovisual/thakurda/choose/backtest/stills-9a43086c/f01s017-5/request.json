@@ -1,0 +1,100 @@
+{
+  "bindings_sha256": "029e08bdeac7d18ff6272528d6685417ff61e160cebb3663fd353590ed66ae9b",
+  "context": {
+    "narration": "থাকে, তেমনি আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা কৌতুকপ্রিয়তা জড়িত ছিল।",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": -0.04,
+          "zoom": 0.03
+        },
+        "framing": "wide",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "যেমন বজ্রের সঙ্গে বিদ্যুৎ",
+        "position": "before",
+        "shot": 4,
+        "subject": "a fork of lightning over the flat roofs and parapets of North Calcutta under a monsoon sky",
+        "transition_in": "dissolve"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.04,
+          "zoom": 0.03
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "বৃদ্ধকে শুদ্ধমাত্র",
+        "position": "after",
+        "shot": 6,
+        "subject": "Kailas babu at his arched doorway next door, small and gentle, greeting a neighbour with folded hands",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s017",
+    "scene_narration": "শুনিয়া আমার বড় রাগ হইল। সে রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে ছিল— কেবল ভাল ছেলে বলিয়াই চুপচাপ করিয়াছিলাম। যেমন বজ্রের সঙ্গে বিদ্যুৎ থাকে, তেমনি আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা কৌতুকপ্রিয়তা জড়িত ছিল। বৃদ্ধকে শুদ্ধমাত্র নিপীড়ন করা আমার দ্বারা সম্ভব হইত না— কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল, যে, সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+    "scene_spine": "Stung by the old man's refusal to offer Kusum, the narrator nurses his anger behind good manners until a mischievous plan strikes him.",
+    "shot": 5,
+    "shot_intent": {
+      "bible_refs": [
+        "narrator"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "close-up",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "the narrator's face half in lamplight, a sly sparkle of mischief rising in his eyes",
+      "transition_in": "dissolve"
+    },
+    "what": "still",
+    "window_s": [
+      12.043,
+      18.665
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "b0e14df69ed4ed6db7a6a103d6835108ad9be26740a0f69f2ed4de8d96067184",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-9a43086c/f01s017-5",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

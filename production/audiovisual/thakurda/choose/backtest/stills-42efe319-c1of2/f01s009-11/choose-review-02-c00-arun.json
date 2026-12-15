@@ -1,0 +1,29 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "1e5b84fd70d73bd8363228c4c1ae78cad2809fbf2eab4ae10ae21a48fb705539",
+  "scope": "backtest/stills-42efe319-c1of2/f01s009-11",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 1, "identity": 2, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3},
+    "C": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "garbled lettering on posters at the upper left and a framed sign at the upper right ('HUPYIVG AIK 333'); the stray text is plainly visible",
+      "identity": "Kailas wears a brown collared shirt with green eyes, not the white chadar, and sits in the foreground instead of on the chouki"
+    },
+    "B": {
+      "identity": "two white-haired men compete as Kailas: a foreground man in a white shirt and a turbaned elder sitting cross-legged on the mat, not clearly on a white-sheeted chouki"
+    },
+    "C": {
+      "anatomy": "a large olive turban-like lump sits behind the foreground man's head and shoulder, fused to his neck; the right foreground man is cut at the frame edge",
+      "period": "cardboard-style labelled boxes on the shelf, a framed device on top, and a cross ornament on the wall",
+      "identity": "the foreground man in an olive tunic is not the white-clad Kailas on a chouki",
+      "story": "only one palm is raised, and the group is scattered, not all turned to Kailas on his chouki"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its poster and sign text could be cleaned and its many raised palms were weighed above its foreground Kailas and brown shirt"
+}

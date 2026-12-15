@@ -1,0 +1,91 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s002",
+  "f01s014"
+ ],
+ "items": [
+  {
+   "key": "f01s002-9-t4",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 81341,
+   "width": 896,
+   "height": 512,
+   "prompt": "Around the rows of covered brass food trays the lamp flames leap up tall and bright, one row after another from the front rows back to the far arches, and a sacred fire on the low central table blazes up, sending thick billows of pale golden smoke rising and spreading high across the courtyard. The people stand still in their places. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t4-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9-t4",
+   "seed": 81342,
+   "width": 896,
+   "height": 512,
+   "prompt": "The blaze reaches its fullest: every lamp burns with a tall bright flame, the sacred fire on the central table roars higher, and the golden smoke swirls upward and drifts across the arches and around the domes. The people stand still in their places. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t5",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 81351,
+   "width": 896,
+   "height": 512,
+   "prompt": "One after another the hanging lanterns and standing lamps flare into tall bright flames, row on row across the courtyard, and warm firelight floods over the walls, the arches and the stone floor while the shadows jump and flicker; on the central table a tall sacred fire leaps up with curling smoke. The people stand still in their places. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t5-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9-t5",
+   "seed": 81352,
+   "width": 896,
+   "height": 512,
+   "prompt": "The whole courtyard blazes at its fullest, every lamp and lantern burning bright and tall, strong firelight flickering over the brass trays and the walls, and a column of smoke from the sacred fire curls up into the dusky sky above the domes. The people stand still in their places. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r14",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 81441,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The young man at the desk sits up straight in his chair with a deep breath, lifts his head and slowly turns his face to look out of the bright window at the right, frowning in thought, his shoulders rising. His right hand stays resting flat on the desk beside the coins; the brass balance stands still. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r14-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-r14",
+   "seed": 81442,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The young man turns his head back from the window toward the brass balance, leans forward over the desk and slowly shakes his head from side to side with a heavy sigh, then lowers his gaze to the silver coins, his shoulders sinking. His right hand stays resting flat on the desk; the balance stands still. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r15",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 81451,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The young man at the desk slowly leans back in his chair, away from the desk, lifts his chin and closes his eyes with a long sigh, his head tilting back. His right hand stays resting flat on the desk beside the coins; the brass balance stands still. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-r15-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-r15",
+   "seed": 81452,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The young man opens his eyes, leans forward again over the desk and bends his head down close to the brass balance, peering at it with a worried frown, his shoulders hunched. His right hand stays resting flat on the desk; the balance stands still. Static locked-off camera, strong clearly visible change, smooth natural motion."
+  }
+ ]
+}

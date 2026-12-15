@@ -130,7 +130,7 @@ Tracks contain ordered lessons with prerequisites and explicit completion rules.
 
 Attempt submission carries attempt ID, quiz revision, question IDs and selected option IDs. The server checks membership, duplicates, option ownership and quiz revision, scores against private answer data and persists the result atomically. One duplicate submission returns the same scored attempt. An offline quiz submission is pending until acknowledged online; it cannot award verified completion locally. A newer quiz revision requires an explicit restart or preserved scoring against the still-supported original revision, not mixing old choices with new answers.
 
-Explanations become available after the allowed submission/review point. Repeating a quiz creates another attempt rather than overwriting history. Lesson completion updates the user's track state using the documented rule; simply loading a page does not confer mastery. No readiness percentage, certificate, employer affiliation or job outcome is inferred from P0 quiz scores.
+Explanations become available after the allowed submission/review point. Repeating a quiz creates another attempt rather than overwriting history. Lesson completion updates the user's track state using the documented rule; simply loading a page does not confer mastery. No readiness percentage, badge, employer affiliation or job outcome is inferred from P0 quiz scores.
 
 ## 13 Offers orders and payment reconciliation
 

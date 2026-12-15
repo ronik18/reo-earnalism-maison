@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s022-8",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-07",
+    "file": "f01s022-8--c2.png"
+   },
+   "instruction": "Change only the mouth and chin of the old man in the white pagri on the right (Kailas babu): remove the white fleck under his lower lip and give him a natural, rounded, not elongated chin; his face stays canon: his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks. Keep the man in the tall black top hat exactly as he is. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, white fleck, long jowl, elongated chin, missing pagri, bare head, crown, king's crown, tiara",
+   "seed": 62250,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-13",
+   "source": {
+    "job": "stills-thakurda-defects5",
+    "file": "f01s022-13--c3.png"
+   },
+   "instruction": "Change only the head of the small old man in white at the far doorway (Kailas babu): give him the formal head of the visit day: a neatly folded white pagri turban on his head, short white hair showing below it at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks; his white beard goes. Keep his size, pose, clothes and the half-open door. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, washed-out figure, translucent figure, faded outline, low contrast, bare head without the pagri, coloured turban, crown, king's crown, tiara",
+   "seed": 62270,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-5",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-5--c2.png"
+   },
+   "instruction": "Make two small changes to the young woman's face (Kusum) only: add a small round black bindi at the centre of her forehead, and soften the hard orange light bar down the left side of her face so it matches the soft window light on the rest of her face. Keep her eyes, her long black plait, her sari and the sheet. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "plait across the face, hair covering face, hand over face, extra hand, distorted face, extra fingers, fused fingers, floating hand, extra person, text, letters, watermark, signature, red bindi, large bindi, hard light bar, orange stripe on the face, mismatched catch-lights, grey crew-neck top, modern T-shirt, widow's white sari, copy of another picture, different room, different person, crown, king's crown, tiara, hat",
+   "seed": 62280,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-9",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-9--c2.png"
+   },
+   "instruction": "Change only the colour of the young woman's hair (Kusum): make all of her hair, on both sides of her face and in her plait, a natural deep black with no blue tint. Keep her face, her eyes and her earring. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "extra person, man in the background, lanyard, brown hair, two-tone hair, extra fingers, fused fingers, extra hand, floating hand, distorted face, text, letters, watermark, signature, navy blue hair, blue hair, blue-black hair, blue tint, teal hair, copy of another picture, different room, different person, crown, king's crown, tiara, hat",
+   "seed": 62290,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-10",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-10--c1.png"
+   },
+   "instruction": "Make two changes to the young woman in the blue sari in front of the bed (Kusum) only: change the bun at the nape of her neck into a single long black plait brought forward over one shoulder, and give her tearful eyes with tears on her lower lids. Keep her face, her bindi, her sari, her pose and the man in the doorway exactly as they are. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "third person, extra person, extra figure, crowd, broken arm, twisted arm, arm detached from shoulder, extra arm, extra hand, extra fingers, missing fingers, distorted face, crossed eyes, beard, widow's white sari, text, letters, watermark, signature, hair bun, two plaits, blue frock, frock, shorts, bare shins, modern shirt, copy of another picture, different room, different person, crown, king's crown, tiara, hat",
+   "seed": 62300,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

@@ -334,5 +334,63 @@ class ShotsModeTests(unittest.TestCase):
         self.assertFalse([u for u in res["unmeasured"] if u["category"] in ("picture", "pacing", "consistency")])
 
 
+class MixMeasurementTests(unittest.TestCase):
+    """Two scorer artifacts seen on Thakurda film-01 (8 Dec 2026), pinned so they cannot return."""
+
+    def test_mix_lag_finds_a_few_ms_delay_and_the_aligned_residual_is_the_music(self):
+        rng = np.random.default_rng(3)
+        sr = fq.SR
+        n = sr * 90
+        env = np.repeat(rng.random(n // 1600 + 1) > 0.4, 1600)[:n]   # speech bursts
+        voice = (rng.normal(0, 0.1, n) * env).astype(np.float32)
+        music = rng.normal(0, 0.01, n).astype(np.float32)           # 20 dB below the voice
+        lag = int(0.005 * sr)
+        mixed = np.concatenate([np.zeros(lag, np.float32), voice])[:n] + music
+        got, corr = fq.mix_lag(voice, mixed)
+        self.assertEqual(got, lag)
+        self.assertGreater(corr, 0.9)
+        a = mixed[got:]
+        g = float(np.dot(a, voice[:len(a)]) / np.dot(voice[:len(a)], voice[:len(a)]))
+        resid = a - g * voice[:len(a)]
+        self.assertGreater(10 * np.log10(float((g * voice[:len(a)]).var() / resid.var())), 15.0)
+
+    def test_mix_lag_per_scene_segment(self):
+        rng = np.random.default_rng(8)
+        sr = fq.SR
+        n = sr * 15                                             # a short scene: the chunk shrinks to fit
+        env = np.repeat(rng.random(n // 1600 + 1) > 0.4, 1600)[:n]
+        voice = (rng.normal(0, 0.1, n) * env).astype(np.float32)
+        late = np.concatenate([np.zeros(80, np.float32), voice])[:n]
+        self.assertEqual(fq.mix_lag(voice, late)[0], 80)
+        self.assertEqual(fq.mix_lag(voice, voice.copy())[0], 0)   # a scene the limiter never touched
+
+    def test_mix_lag_is_zero_when_nothing_correlates(self):
+        rng = np.random.default_rng(4)
+        a, b = rng.normal(0, 0.1, fq.SR * 90).astype(np.float32), rng.normal(0, 0.1, fq.SR * 90).astype(np.float32)
+        self.assertEqual(fq.mix_lag(a, b), (0, 0.0))
+
+    def test_speech_then_a_pause_is_not_a_level_jump(self):
+        win = int(fq.JUMP_WINDOW_S * 100)
+        voiced = np.zeros(win * 4, bool)
+        voiced[:win] = True                       # window 0 is speech, windows 1-3 are pause
+        power = np.where(voiced, 1e-2, 1e-4)      # speech 20 dB above the bed: a 20 dB window-to-window drop
+        steps = dict(fq.level_steps(power, voiced))
+        self.assertIsNone(steps[0])               # nothing comparable: no speech frames in window 1
+        self.assertIsNone(steps[1])
+        self.assertTrue(abs(fq.level_steps(power)[0][1]) > fq.JUMP_DB)   # the old whole-window reading
+
+    def test_a_swell_of_the_bed_in_a_pause_is_not_a_jump_but_a_step_in_the_speech_is(self):
+        win = int(fq.JUMP_WINDOW_S * 100)
+        voiced = np.zeros(win * 3, bool)
+        voiced[::2] = True                        # speech on every other frame in every window
+        power = np.where(voiced, 1e-2, 1e-4)
+        power[win:2 * win] = np.where(voiced[win:2 * win], 1e-2, 1e-2 * 10 ** -1.0)   # bed up 20 dB in window 1 pauses
+        steps = dict(fq.level_steps(power, voiced))
+        self.assertAlmostEqual(steps[0], 0.0, places=6)
+        self.assertAlmostEqual(steps[1], 0.0, places=6)
+        power[2 * win:] = np.where(voiced[2 * win:], 1e-2 * 10 ** 1.2, 1e-4)             # speech +12 dB in window 2
+        self.assertAlmostEqual(dict(fq.level_steps(power, voiced))[1], 12.0, places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

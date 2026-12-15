@@ -1,0 +1,131 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 736769,
+      "path": "f01s023-11--c1.png",
+      "sha256": "2f0cabb5d52c64b4f8d2777863684cc2be3667a3f7e341ed6134204cf0e03711"
+    },
+    {
+      "bytes": 864439,
+      "path": "f01s023-11--c2.png",
+      "sha256": "27aa94a6b987eacbab4663ae8b550f065e380aaf980db4cd577f5f94b310e62b"
+    },
+    {
+      "bytes": 726698,
+      "path": "f01s023-15--c1.png",
+      "sha256": "9ff31625bdfa3067b7348106b801163cabe3d2987f42720c7304d0e32fb25295"
+    },
+    {
+      "bytes": 699129,
+      "path": "f01s023-15--c2.png",
+      "sha256": "e837c67ba3e52ca3310c6e40335f60ab019b83418bf6f659396fcd2b19317e3f"
+    },
+    {
+      "bytes": 721598,
+      "path": "f01s023-15--c3.png",
+      "sha256": "e4dd8dbf2df26ddebb60abda0434ba2b42b2553353644a7cfb9595cdd3ca31bb"
+    },
+    {
+      "bytes": 1105512,
+      "path": "f01s024-2--c1.png",
+      "sha256": "73061fc3562a61207782e0da2e92d0c68557aad450355b6ef1087bfe1871146e"
+    },
+    {
+      "bytes": 900874,
+      "path": "f01s024-2--c2.png",
+      "sha256": "5d7a2459909676111cbd1c89c04948496dd26c19b59cc32bad244750e93e3546"
+    },
+    {
+      "bytes": 1043952,
+      "path": "f01s024-2--c3.png",
+      "sha256": "4c62d01889aa29c57769bb9002b8b929d6bc03fa7c078034b784560c7ba05f67"
+    },
+    {
+      "bytes": 761912,
+      "path": "f01s024-6--c1.png",
+      "sha256": "c39070d200b0ee77c92964e8fe137e69dd5fbb90d7c987faa8a44577bd06e5cb"
+    },
+    {
+      "bytes": 928757,
+      "path": "f01s024-6--c2.png",
+      "sha256": "4ccf69f227eb6cf3f0bd8090d4306985d2a238c36499fea0895cfb1edf4046cb"
+    },
+    {
+      "bytes": 832388,
+      "path": "f01s024-6--c3.png",
+      "sha256": "24df77c38a5b077c62633c935b36ceedbc5520c5aa7bcf39ed676957a3ffbb0e"
+    },
+    {
+      "bytes": 915819,
+      "path": "f01s025-12--c1.png",
+      "sha256": "e48d33bb734873bb253fe07a8e84269e48663f1955a31d79dcd2053c05992965"
+    },
+    {
+      "bytes": 884358,
+      "path": "f01s025-12--c2.png",
+      "sha256": "c8dd894d57048368cacb6bed1ab393a8708578cad694af7084e2c038d1803127"
+    },
+    {
+      "bytes": 920925,
+      "path": "f01s025-12--c3.png",
+      "sha256": "23076b4acc329301b80277e0ce174226cfd267545f6b2b78dd6040da96504548"
+    },
+    {
+      "bytes": 764381,
+      "path": "f01s025-4--c1.png",
+      "sha256": "72088e53e252458bbfd6465e5630ae3d981c9cb7dcc795c1eae30ac47b827de2"
+    },
+    {
+      "bytes": 753160,
+      "path": "f01s025-4--c2.png",
+      "sha256": "1ea51c5542cccc5fa929dfe26bf922b3c4feb5c347ed7e27df471bf23647a6e1"
+    },
+    {
+      "bytes": 7051329,
+      "path": "inputs.zip",
+      "sha256": "579ab1e369fb08658f0114270c8ecb12610eeaf3330a24c8d89775bbb6cd877b"
+    },
+    {
+      "bytes": 3277,
+      "path": "manifest.json",
+      "sha256": "07bb27abaeecd51b52255e74649dfab90ca7c6d339233a14f4dad98afcba2c7c"
+    },
+    {
+      "bytes": 6115,
+      "path": "sessions.jsonl",
+      "sha256": "f3530fd7c9557089387451a7f1f1b240c653bd711c8ab414be0ef8243ee449f8"
+    }
+  ],
+  "finished_at": "2026-12-14T08:11:33+00:00",
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 7051329,
+    "key": "media/sha256/57/579ab1e369fb08658f0114270c8ecb12610eeaf3330a24c8d89775bbb6cd877b.zip",
+    "sha256": "579ab1e369fb08658f0114270c8ecb12610eeaf3330a24c8d89775bbb6cd877b"
+  },
+  "job_id": "edit-thakurda-batch-20261214-09",
+  "modal_contacted_at": "2026-12-14T07:29:21+00:00",
+  "pending_run_id": "edit-thakurda-batch-20261214-09#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-batch-20261214-09/run-1/",
+  "requested_at": "2026-12-14T06:41:27+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "s5epaa9nm3vil3",
+    "run_id": "edit-thakurda-batch-20261214-09#1",
+    "seconds": 2497.195623717,
+    "status": "ok",
+    "usd": 1.4643277671296075
+  },
+  "running_at": "2026-12-14T07:29:14+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 2497.195623717,
+  "status": "done",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 1.4643277671296075,
+  "worst_case_usd": 12.390548
+}

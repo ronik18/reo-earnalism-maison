@@ -1,0 +1,112 @@
+{
+  "colab": {
+    "cu": 0.0,
+    "fits": true,
+    "month_cap": 100.0,
+    "month_used": 46.019,
+    "title_cap": 60.0,
+    "title_used": 0.0
+  },
+  "complete": false,
+  "edition_id": "x-text-kabuliwala",
+  "eleven": {
+    "available": 81339.0,
+    "basis": "untagged_chars",
+    "credits": 15144,
+    "fits": true,
+    "floor": 15000,
+    "monthly": 441650,
+    "open": 0,
+    "reserve": 2272,
+    "used_known": true,
+    "used_this_month": 345311.0,
+    "with_reserve": 17416
+  },
+  "films": [
+    {
+      "basis": "provisional",
+      "cps": 10.6,
+      "cps_source": "voices-elevenlabs.json bn narrator cps",
+      "estimate_sha256": "b51f0bc1da1ffedddd58fb30ed8c61beb3129b05a8d5e958fccfc247acb951ed",
+      "figure_cu": 0.0,
+      "figure_usd": 0.0,
+      "film": 1,
+      "priced": false,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "worst_usd": 0.0
+    }
+  ],
+  "inputs": {
+    "cast": {
+      "confirmed": true,
+      "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+      "voices": [
+        {
+          "credits": 15144,
+          "label": "narrator",
+          "lang": "bn",
+          "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+        }
+      ]
+    },
+    "score": {
+      "basis": "local VCSL, 0 CU",
+      "confirmed": true,
+      "cu": 0.0,
+      "jobs": 0,
+      "route": "vcsl",
+      "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "usd": 0,
+      "worst_usd": 0
+    },
+    "style_pack": {
+      "confirmed": true,
+      "id": "classic-literature",
+      "sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+      "version": "1"
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "credits": 15144,
+      "label": null,
+      "lang": "bn",
+      "reserve": 2272,
+      "role": "source"
+    }
+  ],
+  "missing": [
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)"
+  ],
+  "modal": {
+    "fits": true,
+    "minimum_usd": 0.0,
+    "month_cap": 100000.0,
+    "month_spent": 77.0418,
+    "own_spent": 0.1075,
+    "title_cap": 100000.0,
+    "title_spent": 0.1075,
+    "usd": 0.0,
+    "worst_usd": 0.0
+  },
+  "month": "2026-12",
+  "schema": "eav.make-quote/1",
+  "sha256": "5a3fdf6526f1f8e365f200ba8943e7ba50aa1057eeeab12c0ee8686daec847f9",
+  "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
+  "title_slug": "kabuliwala",
+  "wall_hours": 0.4
+}

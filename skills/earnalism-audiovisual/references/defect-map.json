@@ -1,0 +1,28 @@
+{
+ "schema": "eav.defect-map/1",
+ "version": 1,
+ "about": "The reviewer-vocabulary map (eav/defectmap.py): what a still reviewer called a defect -> the taxonomy kind it is learned under (references/defect-kinds.json). Rules are tried in order and the first that matches decides. A rule matches when the reviewer's kind, with its separators folded (extra-figure, extra_figure, Extra Figure), is one of `reviewer`; when the item's scope is one of `scope` if the rule has one (anchor: a character sheet candidate anchor-<who>-<state>; plate: a location plate candidate plate-<location>-<tod>; still: a film still; clip: a film clip); and when `detail`, if the rule has one, is found in the defect's detail text (a regular expression, case ignored). `kind` null means the rule keeps the defect unclassified on purpose. After the rules, in this order: the taxonomy's own exact match (rule id taxonomy-exact: a kind id or alias, separators folded), its whole-word match (taxonomy-words), else unclassified (no-rule). Nothing is matched by loose substring. An unclassified defect is kept in <root>/learning/unclassified.jsonl and listed by `learn-report`; add a rule here, raise `version`, add a line to `changes`, then `learn-backfill --apply` classifies it and marks it resolved. Every ledger row written through the map carries reviewer_kind, scope, map_rule and map_version, so a classification can be read back, derived again or reversed (learn-backfill --reclassify retires the old row and writes the new one). Each rule says `why` with the evidence it rests on; a rule is added for a reviewer kind that was really used, not for one that might be.",
+ "rules": [
+  {"id": "object", "reviewer": ["object", "objects"], "kind": "prop_object",
+   "why": "the still reviewers' kind `object` (stillreview.HIGH_KINDS) is a wrong, extra, missing or malformed object: 108 defects on the anchor and plate candidates of kabuliwala (63), selfish-giant-ref (4) and thakurda (41), reviews of 14-15 Dec 2026. The bare word is not a taxonomy alias because it is in other kinds' words (a face in an object, a floating object)"},
+  {"id": "people-on-plate", "reviewer": ["people", "person", "persons"], "scope": ["plate"], "kind": "extra_figure",
+   "why": "a location plate must be empty of people, so a person on it is an extra figure: all 16 `people` defects recorded by 15 Dec 2026 are on plates (kabuliwala 11, thakurda 5), each a head, face or figure in a doorway or window"},
+  {"id": "people-extra", "reviewer": ["people", "person", "persons"],
+   "detail": "\\b(extra|additional|duplicated?|second|third|fourth|unprompted|uninvited)\\b[^.;]{0,40}\\b(figure|figures|person|people|man|men|woman|women|child|children|boy|girl|face|faces|head|heads)\\b",
+   "kind": "extra_figure",
+   "why": "off a plate, `people` is an extra figure only when its detail says so in the taxonomy's own extra_figure words; no recorded defect has needed this rule yet (it is the owner's stated example, 15 Dec 2026)"},
+  {"id": "people-other", "reviewer": ["people", "person", "persons"], "kind": null,
+   "why": "`people` off a plate with no extra-figure wording could be anatomy, identity or the cast: the kind alone does not say which, so it is kept unclassified for a person to read"},
+  {"id": "faces-in-objects", "reviewer": ["face", "faces"],
+   "detail": "\\b(cartoon eyes?|anthropomorphic|faces? (on|in) (an? |the )?(object|door|doors|wall|walls|moon|window|windows|fruit|coin|coins|fabric))\\b",
+   "kind": "face_in_object",
+   "why": "the 5 `faces` defects (kabuliwala plates, 15 Dec 2026) are each cartoon eyes or an anthropomorphic face drawn on a door, a wall, a mango or the moon: the taxonomy's face_in_object"},
+  {"id": "face-other", "reviewer": ["face", "faces"], "kind": null,
+   "why": "`face` with no face-in-object wording could be identity, an extra figure or off canon (the one recorded case is a second bindi dot on an anchor, thakurda, 15 Dec 2026): one incident is not a rule"},
+  {"id": "other", "reviewer": ["other", "misc", "miscellaneous", "geometry"], "kind": null,
+   "why": "`other` (3) and `geometry` (1) name no kind (thakurda, 15 Dec 2026): kept for a person to read; classify by adding a rule with a detail pattern once the same thing is seen again"}
+ ],
+ "changes": [
+  {"version": 1, "date": "2026-12-15", "what": "first map: object, people (plate, extra wording), face/faces (in objects), other/geometry unclassified; off-canon, composition, style and extra-figure need no rule (the taxonomy's own ids, separators folded)"}
+ ]
+}

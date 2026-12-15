@@ -1,0 +1,158 @@
+{
+  "edition_id": "x-text-brand-trailer",
+  "gates": {
+    "G1": {
+      "evidence": {
+        "at": "2026-12-08T05:30:53.742481+00:00",
+        "result": "source_adapted",
+        "stage": "make"
+      },
+      "standing": false,
+      "status": "passed"
+    },
+    "G2": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G3": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G4": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G5": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G6": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    }
+  },
+  "inputs": {
+    "cast": null,
+    "score_arc": null,
+    "style_pack": {
+      "path": "make/inputs/style-pack.json",
+      "schema": "eav.style-pack-choice/1",
+      "sha256": "9182e07ec2242a61684ecc321d24db72a2dc86521c1b55c33b103e4d7f02f8d4",
+      "status": "proposed",
+      "version": "1"
+    },
+    "treatment": {
+      "path": "make/inputs/treatment.json",
+      "schema": "eav.treatment/1",
+      "sha256": "e021789a86c322c648cbf2d83617b5564d68903ff2c997e50409a2395f8bb8c7",
+      "status": "proposed",
+      "version": "1"
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "label": null,
+      "lang": "en",
+      "role": "source"
+    }
+  ],
+  "mode": "real",
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": null,
+    "path": "make/quote.json",
+    "sha256": "46331e81e4ec1c429fb8cdd8ad9fffdd89610c7a73ba752b607de6ebb6fed3b7"
+  },
+  "run_id": "6532c00e246e",
+  "schema": "eav.make-state/1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/rights/brand-trailer.json",
+      "id": "text",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/source/brand-trailer-en.md",
+      "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+      "version": "1"
+    },
+    "kind": "text",
+    "language": "en",
+    "path": "source.json",
+    "rights": {
+      "basis": "owned_original",
+      "public_domain_evidence": false
+    },
+    "sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05"
+  },
+  "stage": "quote",
+  "stages": {
+    "film": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "init": {
+      "at": "2026-12-08T05:30:53.745854+00:00",
+      "attempts": 1,
+      "run_id": "6532c00e246e",
+      "status": "done"
+    },
+    "narration": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "plan": {
+      "at": "2026-12-08T05:30:54.097056+00:00",
+      "attempts": 1,
+      "run_id": "6532c00e246e",
+      "status": "done"
+    },
+    "publish": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "quote": {
+      "at": "2026-12-08T05:30:54.152725+00:00",
+      "attempts": 1,
+      "run_id": "6532c00e246e",
+      "status": "waiting"
+    },
+    "source": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "done"
+    },
+    "voice_listen": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "watch": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    }
+  },
+  "title_slug": "brand-trailer",
+  "updated_at": "2026-12-08T05:30:54.172232+00:00",
+  "waiting": {
+    "gate": null,
+    "input": "treatment",
+    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/brand-trailer --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/brand-trailer --slot treatment+style_pack --record --sha be3de0e6e9fae534510cee9e2b9c79d946434c6a0119ab42d8983c44b0322e56 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
+    "on": "owner",
+    "stage": "quote"
+  }
+}

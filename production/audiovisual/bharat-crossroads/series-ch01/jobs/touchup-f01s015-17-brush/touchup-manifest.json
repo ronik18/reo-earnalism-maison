@@ -1,0 +1,44 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-f01s015-17-brush/f01s015-17--c1.png",
+      "candidate_sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f",
+      "key": "f01s015-17",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-f01s015-17-brush/f01s015-17--mask.png",
+      "mask_sha256": "7b7853709a7c1c80affaf252a7c8c0ad411791787c5547b3063b271c28bdd35d",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1344,
+            768
+          ],
+          "feather": 0,
+          "file": "touchup/patches/f01s015-17-brush-to-wash.png",
+          "note": "whole corrected frame: the earlier ink retouches of this still kept, brush lifted so the bristle tips meet the end of the orange wash, paper plate rebuilt under the old brush and its shadow (hand composite, script beside the patch)",
+          "op": "patch",
+          "sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f"
+        }
+      ],
+      "source": "stills/stills-1904fbb9/f01s015-17--c3.png",
+      "source_file": "f01s015-17--c3.png",
+      "source_job": "stills-1904fbb9",
+      "source_kind": "stills",
+      "source_sha256": "9aa8fe6a56c7923c9ab0f267838605f176282135f3f3c7058f82043effa8efc7"
+    }
+  ],
+  "job_id": "touchup-f01s015-17-brush",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "scene": "f01s015",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "0db1434c2d05004fd2b15a22171f863bc3f5dd4b68a373aaaaa1c799ab8b9e3e",
+  "target": "film-01"
+}

@@ -1,0 +1,340 @@
+{
+  "scene_id": "f01s023",
+  "spine": "Nehru's achievements and failures came from one temperament: law, anti-colonialism, centralisation and suspicion of militarism each gave India something and each cost it something.",
+  "seconds": 48.858,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.411,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the brass balance scale with its two pans hanging almost level, one holding a dark stone and the other a blank-faced bright brass coin on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The verdict of history remains divided",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.411,
+      "end": 8.145,
+      "framing": "close-up",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "a realistic pencil portrait of Jawaharlal Nehru drawn on warm paper from a public-domain photograph",
+      "bible_refs": [],
+      "sound": {
+        "vo": "because Nehru’s failures and achievements emerged from the same temperament.",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 3,
+      "start": 8.145,
+      "end": 11.848,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the panelled great hall of an international court, an empty judges' bench of carved dark wood under tall windows of plain coloured glass, warm afternoon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His faith in law gave India international standing;",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 11.848,
+      "end": 16.433,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a lone weathered wooden boundary post standing on a bare high plateau, wind-blown snow across bare stony ground, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it also made him slow to recognise when law lacked enforcement.",
+        "sfx": [
+          "high plateau wind"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 16.433,
+      "end": 20.477,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long row of delegates' desks seen from a low side angle, each with a small plain cloth flag on a brass stand and a microphone, sunlit curtains behind, every seat empty",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His anti-colonialism gave India moral authority;",
+        "sfx": [
+          "hush of a chamber"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 20.477,
+      "end": 25.128,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a large Victorian brass magnifying lens resting on a faded colonial-era survey map in sepia ink, the lens enlarging old hatched hills, warm side light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it also encouraged him to see some conflicts through the older lens of empire",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 25.128,
+      "end": 28.124,
+      "framing": "insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a fresh hand-inked map fragment in ink-blue laid over a faded sepia survey map fragment, new roads and airstrips drawn across the old hills, edges ending in blank paper, flat artwork seen from directly above",
+      "bible_refs": [],
+      "sound": {
+        "vo": "when new power realities had changed the field.",
+        "sfx": [],
+        "music": "tense drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 28.124,
+      "end": 31.971,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a single large desk in a dark high-ceilinged office lit by one green-shaded desk light, every plain file of the room stacked upon it, the other desks bare in shadow",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His centralisation of foreign policy gave coherence;",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 31.971,
+      "end": 35.926,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long ministry corridor of closed dark-wood doors in dim light, one door at the far end standing lit and open, polished stone floor",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it also reduced the friction that sometimes prevents error.",
+        "sfx": [],
+        "music": "tense drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 35.926,
+      "end": 41.668,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a plain steel ballot box on a wooden table in a whitewashed village schoolroom, mid-century, a queue of villagers seen from behind at the open door, warm morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His suspicion of militarism protected a fragile democracy from barracks politics;",
+        "sfx": [
+          "quiet footsteps"
+        ],
+        "music": "bansuri, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        4,
+        9
+      ]
+    },
+    {
+      "n": 11,
+      "start": 41.668,
+      "end": 47.158,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a plain wooden rack of bolt-action rifles beside a row of bare wall pegs on a plank wall inside a snowbound hut, frost on the window, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it also contributed to a dangerous underestimation of military preparedness.",
+        "sfx": [
+          "wind against a hut"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 47.158,
+      "end": 48.858,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the frosted window of the snowbound hut, low winter sun breaking through and turning the frost gold",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "wind against a hut"
+        ],
+        "music": "lament"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 10,
+    "at": 38.35
+  },
+  "motifs": [
+    "the brass balance scale (level in f01s021, tipped in f01s022), now with its pans hanging almost level (a blank-faced coin against a dark stone) as the verdict stays divided",
+    "Nehru as a pencil sketch (f01s020), now on 'the same temperament'",
+    "the 1962 ridge, now a lone boundary marker on a bare plateau (law without enforcement) and a plain rifle rack in a snow hut (preparedness, no equipment claim)"
+  ],
+  "fidelity": "Checked against f01s023's text and the neighbours f01s022 (the ledger) and f01s024 (the final years): each 'gave ... ; it also ...' pair is a pair of pictures: law = an international court, law lacking enforcement = a lone boundary post on a bare plateau; anti-colonialism = a row of delegates' desks with small plain cloth flags, every seat empty (no named conference claimed), the older lens of empire = a Victorian lens on a colonial survey map, new power realities = a changed hand-inked fragment with new roads and airstrips over an old sepia one (no frontier line); centralisation = one desk holding every file, less friction = an empty corridor to one lit door; democracy protected = a village ballot box (peak), underestimated preparedness = a plain rack of bolt-action rifles and bare wall pegs in a snow hut (no claim about equipment, clothing or shortages: the book attributes none, so the picture shows only a cold, plain hut). Nehru only as a pencil sketch (shot 2). No generated faces, no lettering or numerals. Light: warm table and interiors, cold plateau and hut; the tail's low gold sun on frost hands to f01s024's late-afternoon light. Timing: breath_min 0.15 by grant_breath.py on the measured breaths plus two -30 dB pauses, 3.302-3.537 s (0.235 s, before 'because') and 24.392-24.741 s (0.349 s, before 'when new power realities'); even-rate placement, up to about 1 s. Peak at 37.6 s (79%) on 'a fragile democracy', planted by the boundary post (law without force, shot 4) and the lit open door (shot 9), whose light motivates the polling-room door; music silence. Review fix 10 Dec 2026 (autonomous): shot 5 (every seat empty) sfx 'murmur of a large hall' replaced by 'hush of a chamber'; nobody is present to murmur.",
+  "breath_min": {
+    "seconds": 0.14,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 3.32202-3.49952 s, 25.0537-25.2017 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 46.858,
+  "compute": {
+    "stills": 11,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:49:25+00:00",
+    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
+    "plan_sha256": "e18e83e6380e000ba8a036e34c1b19ae8260722642af9c5862434b82ce241a65",
+    "input_sha256": "d744dbe5a96f1b8eae56db2d03204ddb98ecad491c2bf24894175334d20deead",
+    "wan_shots": [],
+    "sketch_shots": [
+      2
+    ]
+  }
+}

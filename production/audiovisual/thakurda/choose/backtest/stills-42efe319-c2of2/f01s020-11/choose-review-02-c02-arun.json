@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "05e4bea8f5b0034112b7a429a72f008c7624b5743c23911285dc5a7f387c2e54",
+  "scope": "backtest/stills-42efe319-c2of2/f01s020-11",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 1
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "one bearded man in a white wrap, no clear jamajora coat and pagri pairing, no second man to match Ganesh",
+      "story": "Ganesh is missing; only one worried man stands in the doorway"
+    },
+    "B": {
+      "anatomy": "Kailas's hand at lower left of his torso is an unclear blob; Ganesh's clasped hands at lower right fuse into one mass",
+      "identity": "Ganesh is bare-shouldered with no shirt; Kailas wears a purple-banded cap and looks too young, not a plain white folded pagri"
+    },
+    "C": {
+      "story": "Kailas leans forward with a coy smile rather than standing upright and solemn; Ganesh stands well back in the doorway rather than a step behind him"
+    }
+  },
+  "runner_up_wins_if": "B would win if its hands were minor at film size and the missing shirt and purple band were acceptable: its staging (upright Kailas, Ganesh a step behind) fits the shot best"
+}

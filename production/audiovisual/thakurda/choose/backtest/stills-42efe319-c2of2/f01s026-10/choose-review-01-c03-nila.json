@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c82fa3e476249b3e1b6e3e407267a2557b0df7180a370be8903235a2e30b8446",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-10",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 1, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "loose bare electrical-looking wires hang down the left wall, and a stray signature scrawl sits in the bottom-left corner",
+      "identity": "Kailas wears a buttoned collared kurta-shirt with trousers-like folds, not the white dhoti and chadar; Kusum is a slim adult in a dark navy sari, only roughly 'faded blue'"
+    },
+    "B": {
+      "anatomy": "Kailas's hands are clasped with interlaced, tangled fingers at lower centre; Kusum's fingers are also knotted together",
+      "period": "Kailas wears a buttoned waistcoat over a collared shirt with trousers; window panes at upper left carry pseudo-text lettering",
+      "identity": "Kusum's sari is bright orange-red with a red bindi and gold jewellery, not a faded blue sari; Kailas has a full white beard and western vest instead of dhoti and chadar",
+      "story": "Kusum looks outward past him with a worried brow rather than turning her face up to him; Kailas is not beaming but looks sideways, uneasy; no cheer is visible"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its richer light and clearer faces outweighed its costume and sari-colour departures from the shot description"
+}

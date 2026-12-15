@@ -1,0 +1,21 @@
+{
+  "advisories": {
+    "f01s012-10": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s007-9": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-defects6/f01s007-9--c1.png",
+      "sha256": "9833d5c487a4635977a31f7e60c426eceaf61f1a303068c056c1dac9a38fe7eb"
+    },
+    "f01s012-10": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+      "sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6"
+    }
+  },
+  "job_id": "stills-thakurda-defects6"
+}

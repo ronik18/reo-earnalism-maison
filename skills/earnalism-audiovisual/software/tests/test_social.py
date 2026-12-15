@@ -7,7 +7,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image
 
-from eav import social
+from unittest import mock
+
+from eav import site, social
 from eav.cli import FONTS
 from eav.record import Record
 from tests.test_cli import RoundTwo, SOURCE, RATES, run
@@ -63,6 +65,16 @@ class ChapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             social.film_description("t", "a", "u", [], ["x" * 5001], [])
 
+    def test_without_a_link_nothing_points_to_the_website(self):
+        """Public-site switch hidden (12 Dec 2026): no link, no 'Read it free' line, the brand stays."""
+        text = social.film_description("The Selfish Giant", "Oscar Wilde", None, [(0.0, "One")],
+                                       ["Narration: Earnalism Voice (AI narration)."], ["#earnalism"])
+        self.assertNotIn("Read it free", text)
+        self.assertNotIn("None", text)
+        self.assertTrue(text.startswith("The Selfish Giant — Oscar Wilde\n\nChapters"))
+        for clickable in (True, False):
+            self.assertEqual(social.reel_post("Hook", None, clickable), "Hook\n")
+
 
 class QuoteTests(unittest.TestCase):
     UNITS = [{"paragraphs": [{"text": "Every afternoon the children played in the garden.\nIt was large."}]},
@@ -104,7 +116,7 @@ class SocialCommandTests(unittest.TestCase):
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def social(self, *extra):
@@ -118,7 +130,12 @@ class SocialCommandTests(unittest.TestCase):
         code, out = run("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card",
                         self.d / "end.png", "--score", bed, "--score-route", "vcsl")
         self.assertEqual(code, 0, out)
-        code, out = self.social("--quote", "Every afternoon the children played in the garden.")
+        public = self.d / "public-site.json"
+        public.write_text(json.dumps({"website_public": True, "site": "https://theearnalism.com",
+                                      "address": "theearnalism.com", "brand": "Earnalism",
+                                      "hidden_tags": ["#theearnalism"]}), encoding="utf-8")
+        with mock.patch.object(site, "CONTRACT", public):
+            code, out = self.social("--quote", "Every afternoon the children played in the garden.")
         self.assertEqual(code, 0, out)
         self.assertIn("Nothing is posted", out)
         kit = self.root / "social"
@@ -129,10 +146,27 @@ class SocialCommandTests(unittest.TestCase):
         self.assertIn("The Selfish Giant — Oscar Wilde", text)
         self.assertIn("CC0-1.0", text)
         self.assertIn("AI-generated", text)
+        self.assertIn(social.HOW_MADE, text)   # the specific, effort-signalling disclosure (distribution strategy)
+        checklist = (kit / "youtube-film-01-checklist.md").read_text()
+        self.assertIn("Altered or synthetic content: **Yes**", checklist)
+        self.assertIn("not made for kids", checklist)
+        self.assertIn("youtube-film-01.txt", checklist)
         self.assertNotIn("Chapters", text)  # two short units: YouTube would reject them
         self.assertTrue((kit / "quote-1.png").is_file())
         kinds = [a["kind"] for a in Record.load(self.root).data["artifacts"]]
-        self.assertEqual(kinds.count("social_kit"), 3)
+        self.assertEqual(kinds.count("social_kit"), 4)
+        hidden = self.d / "hidden-site.json"   # the switch off (contracts/public-site.json, 12 Dec 2026)
+        hidden.write_text(public.read_text().replace('"website_public": true', '"website_public": false'))
+        with mock.patch.object(site, "CONTRACT", hidden):
+            code, out = run("social", "--root", self.root, "--title", "The Selfish Giant", "--author", "Oscar Wilde",
+                            "--quote", "Every afternoon the children played in the garden.")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(json.loads((kit / "links.json").read_text()), {})
+        text = (kit / "youtube-film-01.txt").read_text()
+        self.assertNotIn("earnalism.com", text)
+        self.assertNotIn("Read it free", text)
+        self.assertNotIn("#theearnalism", text)
+        self.assertIn("The Selfish Giant — Oscar Wilde", text)
 
     def test_refuses_invented_quotes_and_an_empty_kit(self):
         self.init_and_plan()

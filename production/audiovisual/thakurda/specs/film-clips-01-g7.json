@@ -1,0 +1,114 @@
+{
+ "scenes": [
+  "f01s020",
+  "f01s021",
+  "f01s022",
+  "f01s023",
+  "f01s024"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s020-12",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 73048,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12",
+   "seed": 73049,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3",
+   "shot": 3,
+   "image": "f01s021-3.png",
+   "continue_from": null,
+   "seed": 73112,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu holds the blank sheet at chest height, his head dipping slightly in time as he reads; the friend sits perfectly still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3-c1",
+   "shot": 3,
+   "image": null,
+   "continue_from": "f01s021-3",
+   "seed": 73113,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's right hand opens outward in one slow sweep, the other hand still holding the sheet, then he bows his head and shoulders low. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 73244,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11",
+   "seed": 73245,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 73340,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10",
+   "seed": 73341,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 73424,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6",
+   "seed": 73425,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s001"
+ ],
+ "items": [
+  {
+   "key": "f01s001-12-t9",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 77600,
+   "width": 896,
+   "height": 512,
+   "prompt": "A flock of about a dozen pigeons, seen only as flat black backlit silhouettes with no colour, no beaks and no feet showing, lifts off from the far roofline and sweeps in a wide arc across the face of the big glowing full moon, wings beating steadily, the black shapes crossing the bright disc clearly; at the same moment row after row of clay lamps along the balconies flare into tall golden flame, the light brightening and shifting across the whole courtyard. Slow, steady, smooth motion that changes the picture clearly. Static locked-off camera."
+  },
+  {
+   "key": "f01s001-12-t9-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t9",
+   "seed": 77601,
+   "width": 896,
+   "height": 512,
+   "prompt": "The black silhouetted flock streams on across the moon and out over the far roofline, small flat shapes only, while a wave of golden light climbs the pillars and the whole mansion blazes like noon and the glow deepens across the courtyard. Slow, steady, smooth motion that changes the picture clearly. Static locked-off camera."
+  }
+ ]
+}

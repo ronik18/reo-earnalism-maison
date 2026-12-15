@@ -1,0 +1,32 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "43d20bd93dd1e2b6cabb3f548df1d4844e163093d8f3795c64a06ff2cb7ccf04",
+  "scope": "backtest/stills-42efe319-c1of2/f01s004-15",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the cloth reads as a sleeveless vest or sack with a dark stain-like patch at its hem, not a dhoti; it hangs from a wire hanger with orange tips",
+      "period": "a faint scrawled signature sits in the lower right corner, and a wire coat hanger is not period",
+      "story": "the garment is a tank-top shape on a hanger, not a short dhoti on a wooden peg, so the hem-above-the-knee point is weak"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's black letterbox bars and its skirt-like garment were judged worse than A's signature and vest shape; A has the richer lamp-lit dusk with the lit lanes beyond, matching the neighbouring shots."
+}

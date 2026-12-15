@@ -1,0 +1,43 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s012-1",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-1--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the young narrator seated in his armchair, in profile exactly as drawn in the middle; above it continue the room's wall, window light and ceiling, below it continue the floor, the desk and the foot of the armchair. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7301,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-8",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-8--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the boulder resting on the sand exactly as drawn in the middle; above it continue the sky and the far landscape, below it continue more sand in the foreground. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7308,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

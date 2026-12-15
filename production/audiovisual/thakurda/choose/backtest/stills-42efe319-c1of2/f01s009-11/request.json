@@ -1,0 +1,104 @@
+{
+  "bindings_sha256": "373938e1093a5cfedf03264fb3c79071f962dbea889182247513f34f46a3f0f8",
+  "context": {
+    "narration": "এই জন্য সকলেই একবাক্যে বলিত,",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "ganesh"
+        ],
+        "camera": {
+          "ease": "none",
+          "move": "none",
+          "pan_x": 0.0,
+          "zoom": 0.0
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "wan",
+        "narration": "গণেশও বিনা প্রতিবাদে সমস্ত অপবাদ স্বীকার করিয়া লইবে।",
+        "position": "before",
+        "shot": 10,
+        "subject": "Ganesh, wiry and grey-stubbled, standing alone and upright in the whitewashed room, a blank patient face, his arms hanging at his sides, in warm daylight",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "neighbours"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "ঠাকুর্দ্দামশায় কাজ নেই, সে তামাক আমাদের সহ্য হবে না,",
+        "position": "after",
+        "shot": 12,
+        "subject": "one moustached neighbour of about forty with a warm apologetic smile, his right hand resting flat on his chest, in warm daylight",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s009",
+    "scene_narration": "ঠাকুর্দ্দামশায় দুই এক টান টানিয়া বলিতেন, বেশ ভাই, বেশ তামাক। অমনি সেই উপলক্ষে ষাট পঁয়ষট্টি টাকা ভরির তামাকের গল্প পাড়িতেন; এবং জিজ্ঞাসা করিতেন সে তামাক কাহারও আস্বাদ করিয়া দেখিবার ইচ্ছা আছে কি না? সকলেই জানিত যে যদি কেহ ইচ্ছা প্রকাশ করে তবে নিশ্চয় চাবির সন্ধান পাওয়া যাইবে না অথবা অনেক অন্বেষণের পর প্রকাশ পাইবে যে পুরাতন ভৃত্য গণেশ বেটা কোথায় যে কি রাখে তাহার আর ঠিকানা নাই— গণেশও বিনা প্রতিবাদে সমস্ত অপবাদ স্বীকার করিয়া লইবে। এই জন্য সকলেই একবাক্যে বলিত, ঠাকুর্দ্দামশায় কাজ নেই, সে তামাক আমাদের সহ্য হবে না, আমাদের এই ভাল।",
+    "scene_spine": "Kailas babu praises the neighbours' gift tobacco and spins the tale of his rare costly tobacco, offering a taste; everyone knows the key will be lost and old Ganesh will meekly take the blame, so they answer with one voice that their own will do.",
+    "shot": 11,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "push_in",
+        "pan_x": 0.0,
+        "zoom": 0.04
+      },
+      "framing": "wide",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "a wide view from the arched doorway of the whitewashed room, neighbours in white seated on the mat all turned toward Kailas babu on his chouki, a few raising a palm together in polite refusal",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      40.866,
+      44.296
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "1e5b84fd70d73bd8363228c4c1ae78cad2809fbf2eab4ae10ae21a48fb705539",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s009-11",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

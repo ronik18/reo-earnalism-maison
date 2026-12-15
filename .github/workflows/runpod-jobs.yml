@@ -1,0 +1,270 @@
+# Runs queued eav GPU jobs whose request says "backend": "runpod" (references/runpod-route.md; owner, 13 Dec 2026:
+# "Yes, add RunPod and build the route") on RunPod Secure Cloud pods, from a GitHub-hosted runner (the Claude session
+# cannot reach RunPod). It is the modal-jobs workflow with another run step: the same request files
+# (`eav modal-request <job> --backend runpod` checks the same caps and writes the same worst-case pending row), the
+# same mark-running, R2 probe, inputs fetch, refuse-if-never-contacted, R2 upload and push-back, the same
+# modal-publish.sh and the same ledger. modal-jobs skips runpod requests and this workflow skips every other request,
+# so each request is run by exactly one workflow, once.
+# Per request (one matrix leg each, up to eight at once so the titles' jobs run side by side, each leg with its own
+# 300-minute timeout): `eav modal-run --request` reads the request's backend and calls eav.runpod_run, which makes one
+# pod from a public PyTorch image whose start command runs eav/runpod_boot.py (a stdlib relay behind RunPod's HTTPS
+# proxy, guarded by a random per-run token), uploads the job, polls it, stops it at the time limit, downloads the job
+# folder and terminates the pod in every case. No R2, GitHub or RunPod credential reaches a pod.
+# Pod cleanup has three layers: run_runpod terminates its pod in a finally block; the leg's always() step terminates
+# every pod of its run (`eav.runpod_run sweep --run`); and the sweep job, in every workflow run and every 15 minutes on
+# the schedule, terminates any eav pod past the end written into its name (the schedule runs only from the copy of this
+# file on the repository's default branch; until this branch is merged there, the push runs alone sweep). A pod also
+# asks RunPod to terminate itself at that end, where RunPod gives the pod its own key. The hard backstop is the RunPod account balance, which the owner funds
+# (auto top-up off), as the Modal workspace spend limit is for Modal.
+# Secrets: RUNPOD_API_KEY (the owner's RunPod API key; the sweep job, the balance preflight, the run step and the
+# terminate step only),
+# CLOUDFLARE_R2_TOKEN (probe, inputs, upload), HF_TOKEN (the run step only, passed to the pod's worker in the start
+# call for a gated model, never in the pod's configuration). Write access to this branch is equivalent to access to
+# these secrets (the workflow runs the branch's own code with them).
+name: RunPod GPU jobs
+on:
+  push:
+    branches: [claude/wonderful-bardeen-s9k90x]
+    paths: ['production/audiovisual/modal-requests/*.json', '.github/workflows/runpod-jobs.yml']
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # the sweep alone (a scheduled run never lists or runs a request)
+permissions:
+  contents: read  # the run job alone may push
+concurrency:
+  group: runpod-jobs
+  cancel-in-progress: false
+env:
+  BRANCH: claude/wonderful-bardeen-s9k90x
+jobs:
+  list:
+    # a run started from any other branch (a copy of this file) does nothing
+    if: github.event_name != 'schedule' && github.ref == 'refs/heads/claude/wonderful-bardeen-s9k90x'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      requests: ${{ steps.ls.outputs.requests }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: claude/wonderful-bardeen-s9k90x
+          persist-credentials: false
+          # the list step reads only the request files; a full tip checkout (several GB of job inputs) outran this
+          # job's 5-minute limit on 6 Dec 2026 and cancelled the run before Modal was contacted
+          sparse-checkout: production/audiovisual/modal-requests
+          filter: blob:none
+      - id: ls
+        run: |
+          set -euo pipefail
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import glob, json, os, re, sys
+          ids = []
+          for p in sorted(glob.glob("production/audiovisual/modal-requests/*.json")):
+              stem = os.path.basename(p)[:-len(".json")]
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+              except (OSError, ValueError) as e:
+                  print(f"::warning::{p}: unreadable request ({e}); skipped", file=sys.stderr)
+                  continue
+              if not isinstance(d, dict) or d.get("status") != "requested" or d.get("backend") != "runpod":
+                  continue  # modal-jobs runs every other request
+              if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", stem) or ".." in stem:
+                  print(f"::warning::{p}: the file name is not a job id; skipped", file=sys.stderr)
+                  continue
+              ids.append(stem)  # the run job validates the rest and refuses an invalid request
+          print("requests=" + json.dumps(ids))
+          PY
+  sweep:
+    # every eav pod past the end in its name is terminated (a pod a lost runner left behind); never blocks a run
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/claude/wonderful-bardeen-s9k90x'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: claude/wonderful-bardeen-s9k90x
+          persist-credentials: false
+          sparse-checkout: skills/earnalism-audiovisual/software/eav
+          filter: blob:none
+      - name: Terminate expired eav pods
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: |
+          set -euo pipefail
+          cd skills/earnalism-audiovisual/software
+          python3 -S -m eav.runpod_run sweep
+  run:
+    needs: list
+    if: needs.list.outputs.requests != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push the request result and ledger back
+    timeout-minutes: 300  # per matrix job, i.e. per request
+    strategy:
+      # Owner, 7 Dec 2026: up to three requests run at once (it was 1). Each leg checks out the branch
+      # head when it starts and pushes only through modal-publish.sh (fetch, rebase or this job's own
+      # replay, never forced), so parallel legs never overwrite each other's request or ledger rows;
+      # the run-time cap re-check still counts the other open requests' pending worst-case rows. No
+      # job-level concurrency group: GitHub keeps one pending job per group and cancels the older one.
+      # fail-fast false: one leg's failure never cancels another leg (which may have contacted RunPod).
+      # Owner, 13 Dec 2026: Thakurda, Kabuliwala and the Bharat chapters run in parallel; eight pods at once.
+      max-parallel: 8
+      fail-fast: false
+      matrix:
+        job_id: ${{ fromJSON(needs.list.outputs.requests) }}
+    env:
+      JOB_ID: ${{ matrix.job_id }}
+      REQ: production/audiovisual/modal-requests/${{ matrix.job_id }}.json
+      SW: skills/earnalism-audiovisual/software
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: claude/wonderful-bardeen-s9k90x
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install the dependencies (no secrets in this step)
+        id: install
+        run: pip install numpy==2.5.3 pillow==13.0.0
+      - name: Mark the request running (only the push token)
+        id: start
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "eav runpod-jobs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          check="$(cd "$SW" && python3 -S -m eav.modal_requests check "$GITHUB_WORKSPACE/$REQ" --workspace "$GITHUB_WORKSPACE")"
+          field() { python3 -S -c 'import json, sys; v = json.loads(sys.argv[1])[sys.argv[2]]; print("; ".join(v) if isinstance(v, list) else ("" if v is None else v))' "$check" "$1"; }
+          backend="$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1])).get("backend") or "modal")' "$REQ")"
+          if [ "$(field status)" != requested ] || [ "$backend" != runpod ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"  # not open, or modal-jobs runs it
+            exit 0
+          fi
+          if [ -n "$(field errors)" ]; then
+            echo "Invalid request $JOB_ID: $(field errors)"
+            exit 1  # refused by the next always() step
+          fi
+          root="$(field root)"
+          ledger="$(field ledger)"
+          python3 -S -c 'import datetime, json, sys; p = sys.argv[1]; d = json.load(open(p)); d["status"] = "running"; d["running_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"); open(p, "w").write(json.dumps(d, indent=2, sort_keys=True) + "\n")' "$REQ"
+          bash .github/scripts/modal-publish.sh "runpod-jobs: $JOB_ID running" "$JOB_ID" "$root" "$ledger" "$REQ"
+          {
+            echo "go=true"
+            echo "root=$root"
+            echo "ledger=$ledger"
+          } >> "$GITHUB_OUTPUT"
+      - name: Preflight the RunPod balance (read only)
+        # spec 2026-12-14 section 3.7 (14 Dec 2026: 17 Thakurda jobs failed with "balance too low"): the balance must
+        # be read and cover this request plus every other open RunPod request's worst case (preflight-spend
+        # --runpod-requests, eav/spendneed.py), or nothing below runs and the request is refused before RunPod runs it.
+        # One read of the balance (GraphQL myself.clientBalance); nothing is created or changed.
+        id: preflight
+        if: steps.start.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli preflight-spend --root "$ROOT" --runpod-requests --require runpod
+      - name: Probe R2 before the paid run
+        id: probe
+        if: steps.preflight.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli r2-probe "$JOB_ID" --root "$ROOT"
+      - name: Fetch the job inputs from R2
+        # 12 Dec 2026: inputs.zip is gitignored and lives in the private R2 media store; modal-request
+        # recorded it in the request (inputs: key, sha256, bytes). This puts it at the job's inputs.zip
+        # path and verifies its sha256; a request without that record uses the checkout's file as before.
+        # On failure the request is refused before RunPod is contacted.
+        id: inputs
+        if: steps.probe.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli modal-inputs "$JOB_ID" --root "$ROOT"
+      - name: Run on RunPod
+        id: runpod
+        if: steps.inputs.outcome == 'success'
+        continue-on-error: true
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli modal-run "$JOB_ID" --root "$ROOT" --request --download "$RUNNER_TEMP/modal-downloads"
+      - name: Terminate this run's pods
+        # whatever happened above (a cancelled or timed-out step included): every pod named for this request's run
+        if: always() && steps.start.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: |
+          set -euo pipefail
+          run_id="$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1]))["pending_run_id"])' "$REQ")"
+          cd "$SW"
+          python3 -S -m eav.runpod_run sweep --run "$run_id"
+      - name: Refuse the request if RunPod was never contacted (only the push token)
+        # Runs after any failure, cancellation or skip before this point. Stdlib only (works even
+        # when the install failed). A request that is not open, or whose run wrote
+        # modal_contacted_at, is left to the upload and push-back steps.
+        id: unstarted
+        if: always() && steps.start.outputs.go != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} preflight=${{ steps.preflight.outcome }} probe=${{ steps.probe.outcome }} inputs=${{ steps.inputs.outcome }} runpod=${{ steps.runpod.outcome }}
+        run: |
+          set -euo pipefail
+          git config user.name "eav runpod-jobs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          result="$(cd "$SW" && python3 -S -m eav.modal_requests refuse-unstarted "$GITHUB_WORKSPACE/$REQ" --workspace "$GITHUB_WORKSPACE" --reason "the workflow stopped before RunPod was contacted ($OUTCOMES)")"
+          field() { python3 -S -c 'import json, sys; v = json.loads(sys.argv[1])[sys.argv[2]]; print("" if v is None else v)' "$result" "$1"; }
+          if [ "$(field refused)" != True ]; then
+            echo "Not refused: $(field why)"
+            exit 0
+          fi
+          echo "refused=true" >> "$GITHUB_OUTPUT"
+          bash .github/scripts/modal-publish.sh "runpod-jobs: $JOB_ID refused" "$JOB_ID" "$(field root)" "$(field ledger)" "$REQ"
+          echo "Request $JOB_ID refused before RunPod was contacted: $(field why)"
+          exit 1
+      - name: Upload the outputs to R2
+        id: upload
+        if: always() && steps.probe.outcome == 'success' && steps.unstarted.outputs.refused != 'true'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli r2-upload "$JOB_ID" --root "$ROOT" --from "$RUNNER_TEMP/modal-downloads/$JOB_ID"
+      - name: Push the result back (only the push token)
+        if: always() && steps.start.outputs.go == 'true' && steps.unstarted.outputs.refused != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROOT: ${{ steps.start.outputs.root }}
+          LEDGER: ${{ steps.start.outputs.ledger }}
+        run: |
+          set -euo pipefail
+          status="$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1]))["status"])' "$REQ")"
+          bash .github/scripts/modal-publish.sh "runpod-jobs: $JOB_ID $status" "$JOB_ID" "$ROOT" "$LEDGER" "$REQ"
+          if [ "$status" != done ]; then
+            echo "Request $JOB_ID ended $status; see the request file"
+            exit 1
+          fi

@@ -1,0 +1,31 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 3323,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-film-clips-f01-g1",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+  "job_id": "bharat-ch01-film-clips-f01-g1",
+  "kind": "film_clips",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+      "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 22,
+  "model": {
+    "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "f53454be922bfc87924acd416dc2b6647d08f8ff2e7fa7ffb7683f0a51b530b0",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

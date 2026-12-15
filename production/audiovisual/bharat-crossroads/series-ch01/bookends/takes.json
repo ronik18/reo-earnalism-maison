@@ -1,0 +1,35 @@
+{
+ "schema": "bharat.bookend-takes/1",
+ "status": "draft takes for owner listening; not approved, not mixed into any film",
+ "voice": {
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "name": "Magellan - Deep Documentary Narrator",
+  "model": "eleven_v4"
+ },
+ "approved_text": "bookends.draft.json (owner approved wording, 11 Dec 2026: 'Approved, generate both voice takes.')",
+ "takes": {
+  "entry": {
+   "file": "entry-en-t01.mp3",
+   "sha256": "0e183319dbfe289d53771f7d7679098b120b1256d289269985b614e6d989661f",
+   "bytes": 426351,
+   "seconds": 25.55,
+   "generation_id": "0Y87m055Gq82GQ66JsJ6",
+   "flow_id": "Fut6OfmGKiEqVBbMuCCJ",
+   "credits": 170
+  },
+  "end": {
+   "file": "end-en-t01.mp3",
+   "sha256": "f288ca27a1e98ba73693dd6ac537f7424b8ae61e11156e663eb91319bac0d31f",
+   "bytes": 398347,
+   "seconds": 23.8,
+   "generation_id": "cy1F1bBa8r965E2f02tc",
+   "flow_id": "qwOGaXAxCoCvvz8ZosLO",
+   "credits": 148
+  }
+ },
+ "checks": [
+  "the provider's word alignment lists every scripted word in order for both takes (not an independent speech-to-text check; voicecheck still to run)",
+  "years are spoken from numerals 1947, 1964, 1966: owner listens to confirm they are read as years"
+ ],
+ "retrieved_at": "2026-12-11T18:06:00Z"
+}

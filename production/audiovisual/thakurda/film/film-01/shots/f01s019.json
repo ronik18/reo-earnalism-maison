@@ -1,0 +1,492 @@
+{
+  "scene_id": "f01s019",
+  "spine": "Next morning the narrator takes Kailas babu aside and whispers that the Lieutenant-Governor, grieved at not having called sooner, will visit him in secret at noon today; the old man, who would laugh at such a tale about anyone else, believes it about himself, and is torn between joy and a flustered panic over where to seat the great man, how to receive him and how to talk without English.",
+  "seconds": 71.309,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.169,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator in his cream silk panjabi leaning toward Kailas babu and speaking low, Kailas babu tilting his head to listen, the two close together in a corner of the whitewashed room, in pale morning light",
+      "bible_refs": [
+        "narrator",
+        "kailas"
+      ],
+      "sound": {
+        "vo": "আমি একদিন প্রাতঃকালে গিয়া কৈলাস বাবুকে আড়ালে ডাকিয়া লইয়া চুপি চুপি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.169,
+      "end": 8.278,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's attentive lined face in close-up, head tilted to listen, eyebrows slightly raised, a whitewashed wall behind, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "বলিলাম-ঠাকুর্দ্দা, কাল",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.278,
+      "end": 12.03,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an imagined broad red-carpeted staircase of Government House running up between white pillars to tall open doors, empty, golden hazy light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "লেপ্টেনেণ্ট গবর্ণরের লেভিতে গিয়েছিলুম।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 4,
+      "start": 12.03,
+      "end": 15.213,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's earnest solemn face in close-up, a trace of mischief only in his eyes, speaking as though quoting, in pale morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তিনি নয়নজোড়ের বাবুদের কথা পাড়াতে আমি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 5,
+      "start": 15.213,
+      "end": 18.59,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the flat roofs and parapets of North Calcutta in the morning, the small whitewashed lodging of Kailas babu among them, a cotton clothes line with a quilt on one flat roof, a narrow brick lane below, in pale morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বল্লুম নয়নজোড়ের কৈলাস বাবু কলকাতাতেই আছেন—",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 18.59,
+      "end": 23.837,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seen over the narrator's cream-shawled shoulder, brows lifting in startled surprise, mouth slightly open, in pale morning light",
+      "bible_refs": [
+        "narrator",
+        "kailas"
+      ],
+      "sound": {
+        "vo": "শুনে ছোটলাট এতদিন দেখা কর্‌তে আসেন নি বলে ভারি দুঃখিত হলেন—",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 23.837,
+      "end": 29.819,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an imagined pair-horse carriage seen from the front trotting down an empty sunlit noon lane toward an arched doorway, shuttered houses on both sides, sharp short shadows, in bright white midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বলে দিলেন আজই দুপুর বেলা তিনি গোপনে তোমার সঙ্গে সাক্ষাৎ করতে আস্‌বেন।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 8,
+      "start": 29.819,
+      "end": 33.939,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a moustached neighbour in a white dhoti and cotton shirt with a sceptical half-smile, one eyebrow raised, shaking his head slowly, in the sunlit lane, in pale morning light",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "আর কেহ হইলে কথাটার অসম্ভব বুঝিতে পারিত এবং আর",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 33.939,
+      "end": 38.95,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu laughing heartily at his arched doorway, shoulders shaking, head tilted back, the sunlit lane behind him, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কাহারও সম্বন্ধে হইলে কৈলাস বাবুও এ কথায় হাস্য করিতেন—",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 38.95,
+      "end": 42.445,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's lined face in close-up, eyes wide and shining, lips parted, entirely believing, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কিন্তু নিজের সম্বন্ধীয় বলিয়া এ সংবাদ",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 11,
+      "start": 42.445,
+      "end": 45.944,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu in the whitewashed room standing tall and upright from a low angle, chin lifted, hands behind his back, a quiet proud smile, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "তাঁহার লেশমাত্র অবিশ্বাস্য বোধ হইল না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 45.944,
+      "end": 50.618,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu beaming yet fidgeting, hands clasped at his chest, rocking on his heels in the whitewashed room, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "শুনিয়া যেমন খুসি হইলেন তেমনি অস্থির হইয়া উঠিলেন—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 50.618,
+      "end": 54.037,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the small whitewashed room seen from the doorway, one low wooden chouki divan with a clean white sheet, a brass hookah on its stand, an iron-barred window, a thin mat on the red-oxide floor, a wooden clothes rack with folded white clothes, plain and humble, in pale morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কোথায় বসাইতে হইবে, কি করিতে হইবে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 54.037,
+      "end": 56.635,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu alone in his whitewashed room, bent forward at the waist in a deep bow, palms joined before his chest, facing the low chouki divan with its clean white sheet, seen from the side, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কেমন করিয়া অভ্যর্থনা করিবেন—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 56.635,
+      "end": 62.464,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu standing still in the middle of his whitewashed room, arms hanging at his sides, head tilted back a little and eyes looking up and to one side, brows drawn together, lips slightly parted, a faint uncertain half-smile, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কি উপায়ে নয়নজোড়ের গৌরব রক্ষিত হইবে কিছুই ভাবিয়া পাইলেন না।",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        13
+      ]
+    },
+    {
+      "n": 16,
+      "start": 62.464,
+      "end": 65.853,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's face tilted, lips pressed in a rueful small smile, eyebrows lifted, whitewashed wall behind, in pale morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "তাহা ছাড়া, তিনি ইংরাজি জানেন না,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 17,
+      "start": 65.853,
+      "end": 69.609,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two low wooden stools facing each other across a bare stretch of red-oxide floor in the whitewashed room, a bar of sunlight between them, in pale morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কথা চালাইবেন কি করিয়া সেও এক সমস্যা।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 18,
+      "start": 69.609,
+      "end": 71.309,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from behind in his cream panjabi, standing in the whitewashed room facing Kailas babu who stands small and uncertain beyond him, pale morning light",
+      "bible_refs": [
+        "narrator",
+        "kailas"
+      ],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 15,
+    "at": 60.3
+  },
+  "motifs": [
+    "the lit window and arched doorway of Kailas babu's lodging (f01s017, f01s018), now the doorway where the imagined old man laughs at the tale about someone else",
+    "Kailas babu's low wooden chouki divan, clothes rack and whitewashed room (f01s005), now bare and too humble for a Governor",
+    "the pair-horse carriage and the carriage that never comes (f01s018), now the imagined noon carriage the narrator promises"
+  ],
+  "fidelity": "Checked against the scene text, f01s018 (morning light, Kailas babu in everyday white dress; formal dress is for f01s020 only) and f01s017 (the narrator in his bible dress): the narrator appears as his young self in present story time and speaks the lie in a whisper, so no hand-to-face; the Lieutenant-Governor is never drawn (the levee is an empty hall of gilded chairs, his promised visit an empty carriage in a noon lane, both in the imagined layer); the sceptical neighbour is the unanchored neighbours group; the old man's reactions are drawn from the text (disbelief for others, belief for himself, joy then restlessness, nowhere to seat him, how to receive him, no English); the rehearsed bow in shot 14 and the two empty stools in shot 17 are pictures for the text's 'how to receive' and 'how to carry on the talk' and add no plot; no lettering or numerals anywhere; oil lamps do not appear (all daylight). The scene's own measured pauses give no stretch over 6 s. Review fixes: the conditional clause (shots 8-9, 'anyone else would see the impossibility') is now imagined, with the neighbour placed in the sunlit lane, so Kailas laughing at his own doorway is not read as a reaction to the whisper and one layer flip is gone; the tail shot stays in the whitewashed room with the narrator seen from behind, continuing into f01s020's same conversation (the previous doorway exit contradicted it), and has no lane ambience; peak moved to 60.3 s (84.6%) onto the 0.4 s breath 60.273-60.678 before 'ভাবিয়া পাইলেন না', shot 15 re-described as a drawable pose in pale light (the credulity beat, shots 10-11, falls outside the 70-85% window, so the in-window beat is kept); shot 14 wide, shot 16 close-up and shot 11/12 pose changes remove the near-duplicate mediums and the standing/springing contradiction; shot 6 ramps from startled surprise through shining belief (10) to pride (11); shot 3 now a staircase (not f01s018's hall); room props in shot 13 (hookah, barred window), 'two low wooden stools' in 17 (a stool is otherwise unlisted), 'silent and empty' cut, 'pale morning light' normalised; lane ambience now runs continuously on shots 5-9 (shot 7's imagined carriage is left without hooves, a deliberate setup for f01s020's real carriage); shot 7 carriage shown from the front (no coachman, no unlisted person); camera moves reshuffled to break the strict drift/push alternation (shot 13 a lateral drift at the legal pan limit 0.05, the reviewer's 0.06 is above the range); shot 11 hands behind the back so only shot 14 uses joined palms before f01s020's salaam. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "speech_end": 69.309,
+  "compute": {
+    "stills": 18,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:08:56+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "7f79f91c1762e614d8c3185edb153955fb203c36ad0a4fec1f5c92430a0b7b74",
+    "input_sha256": "90ff15b5f629decae8881067c7df7d769d2ec51b14104a79bc3739d04fc167f7",
+    "timing_sha256": "6b318cc83aada3e9b4e52f91d160cc9aa4a6a91d428a7ab5c6ad01eaf5c8ee9d",
+    "wan_shots": []
+  }
+}

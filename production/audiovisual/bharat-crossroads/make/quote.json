@@ -1,0 +1,88 @@
+{
+  "colab": {
+    "cu": 0.0,
+    "fits": true,
+    "month_cap": 100.0,
+    "month_used": 45.733,
+    "title_cap": 60.0,
+    "title_used": 0.0
+  },
+  "complete": false,
+  "edition_id": "x-series-bharat-crossroads",
+  "eleven": {
+    "available": 394932.0,
+    "basis": "untagged_chars",
+    "credits": 15483,
+    "fits": true,
+    "floor": 15000,
+    "monthly": 441650,
+    "open": 0,
+    "reserve": 2323,
+    "used_known": true,
+    "used_this_month": 31718.0,
+    "with_reserve": 17806
+  },
+  "films": [
+    {
+      "basis": "provisional",
+      "cps": 10.4,
+      "cps_source": "voices-elevenlabs.json en narrator cps",
+      "estimate_sha256": "b8fc49d3be108ac34b6dfa35233c33c877168cd991529ce4805e75cb066865cf",
+      "figure_cu": 0.0,
+      "figure_usd": 0.0,
+      "film": 1,
+      "priced": false,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "worst_usd": 0.0
+    }
+  ],
+  "inputs": {
+    "cast": null,
+    "score": null,
+    "style_pack": {
+      "confirmed": false,
+      "id": null,
+      "sha256": null,
+      "version": null
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "credits": 15483,
+      "label": null,
+      "lang": "en",
+      "reserve": 2323,
+      "role": "source"
+    }
+  ],
+  "missing": [
+    "the spoken en author",
+    "the spoken en closing",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025; their GPU cost is not counted)",
+    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+  ],
+  "modal": {
+    "fits": true,
+    "minimum_usd": 0.0,
+    "month_cap": 42.5,
+    "month_spent": 5.6101,
+    "own_spent": 0.0,
+    "title_cap": 10.0,
+    "title_spent": 0.0,
+    "usd": 0.0,
+    "worst_usd": 0.0
+  },
+  "month": "2026-12",
+  "schema": "eav.make-quote/1",
+  "sha256": "d8ce0bca11dbf77504159a5f746b79d050dc5d22f22435eb143d23763ade958e",
+  "source_sha256": "8b588836a15167c4a5189184e02e19f098701b3a23325e7a6011fb56b1e2ce08",
+  "title_slug": "bharat-crossroads",
+  "wall_hours": 0.41
+}

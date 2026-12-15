@@ -1,0 +1,46 @@
+{
+ "scene": "f01s014",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s014-9",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 72436,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beam trembles and settles, coin pan low, sheet pan high; he looks at it without expression, the camera does not move.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9",
+   "seed": 72437,
+   "width": 1280,
+   "height": 704,
+   "prompt": "His right hand lifts the folded sheet straight up out of the high pan; the empty pan bobs once and settles; he lowers the sheet beside the stack.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-t2",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 72438,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beam trembles and settles, coin pan low, sheet pan high; he looks at it without expression, the camera does not move.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-t2-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-t2",
+   "seed": 72439,
+   "width": 1280,
+   "height": 704,
+   "prompt": "His right hand lifts the folded sheet straight up out of the high pan; the empty pan bobs once and settles; he lowers the sheet beside the stack.. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

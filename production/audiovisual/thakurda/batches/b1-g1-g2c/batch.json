@@ -1,0 +1,61 @@
+{
+ "batch_id": "b1-g1-g2c",
+ "title": "thakurda",
+ "budget_seconds": 32400,
+ "jobs": [
+  {
+   "job_id": "film-clips-c4fb94c8",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "4ea9d53d231e1b12af86ac919aed8a515a89344666d5584dc6a53a0337f83e04",
+   "inputs_sha256": "e3c1379c14a02cadf2fc94e3014f353d9479da39983bbf58381bba44298398f8",
+   "deadline_seconds": 3447,
+   "min_vram_gib": 22
+  },
+  {
+   "job_id": "film-clips-a305f486",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "1bbf6a107221c76293ed8bb9daf687ab5625faedf7750c182adcd4e5eb1e028b",
+   "inputs_sha256": "145b046d5f1d1d96743b83b54e6b862cd25cab1a948c0af2ac97c56b148e95ac",
+   "deadline_seconds": 4143,
+   "min_vram_gib": 22
+  },
+  {
+   "job_id": "film-clips-8b4e5438",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "895b8242277d4f1c53f3994381af07fcd7c9871d0ef3a4c93fe4040a112c02bd",
+   "inputs_sha256": "c720af7ace17866cb8752a928dcfa2e27d33d99763cc9c9998f2a5615a8e7f7b",
+   "deadline_seconds": 4143,
+   "min_vram_gib": 22
+  },
+  {
+   "job_id": "film-clips-243e17a2",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "cbd21090a8914f7258083088b4ad11b8fd537de6923d17773a5d1ff6d702b2e1",
+   "inputs_sha256": "08f383427014ceb53a505813aa03cbc2912d03d8f25d010306ffd69ae358f193",
+   "deadline_seconds": 3192,
+   "min_vram_gib": 22
+  },
+  {
+   "job_id": "film-clips-ae371122",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "9f838d4b12e722c65f60a670a637294d3c3449691eac96b450841a3c37a4f5c8",
+   "inputs_sha256": "eed2c81a60a883025c98e5892db7bd6ae9dbe110819574540c6f971c7a2b586c",
+   "deadline_seconds": 3192,
+   "min_vram_gib": 22
+  },
+  {
+   "job_id": "film-clips-2659a8a4",
+   "kind": "film_clips",
+   "notebook": "film_clips.ipynb",
+   "notebook_sha256": "6772c69c6fd9e9013f386081a4e4df75572e432407da1d78aceaf1756923d046",
+   "inputs_sha256": "7b92cfc5280a0c883e5bb9112ca014614625d23bda32e09e1f7116522769b2eb",
+   "deadline_seconds": 3192,
+   "min_vram_gib": 22
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "103a8f22ee3d817b7da1a0777fd109c73717ff67b6622b4f0f6b1bb3a63177fc",
+  "scope": "film-01-f01s026-10",
+  "reviewer": "ada",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "segment 2 bottom rows: clapping hands of both figures blur into overlapping shapes; Kailas's raised arm is slightly elongated in segment 1 row 2"
+    },
+    "B": {
+      "anatomy": "segment 2 top row, frames 5-6: Kusum's arms and hands fold into muddled shapes at her chest; Kailas's hands at his chest are ambiguous",
+      "identity": "segment 2 frames are paler and lower-contrast than segment 1; Kailas's tunic and Kusum's face change look; her sari drape shifts",
+      "motion": "Kailas's arm snaps up between frames 3 and 4 of segment 1; visible tone/contrast step at the start of segment 2; both then hunch with fussy hand movements"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's clapping hand blur read as a visible duplicate-hand defect at film size and B's colour shift were a sheet artifact"
+}

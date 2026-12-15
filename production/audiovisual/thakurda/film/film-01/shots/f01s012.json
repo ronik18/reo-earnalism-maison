@@ -1,0 +1,475 @@
+{
+  "scene_id": "f01s012",
+  "spine": "The narrator sometimes longs to blow the old man's false fortress apart with two cannon-shots, as a hunter longs to shoot a bird sitting at ease and a boy to kick a poised boulder down the slope, because things that are about to fall yet hold on tempt the onlooker to complete them, and only idleness and common custom stop him.",
+  "seconds": 70.258,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 2.689,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman, leaning back in a chair at his teak desk in warm afternoon daylight with a tight faint smile, eyes narrowed, gazing toward the barred window",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "আমার এক এক সময় ইচ্ছা করিত,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 2.689,
+      "end": 6.487,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's small whitewashed lodging seen across the lane in afternoon sun, the parapet of its flat roof like the wall of a little fort, its barred window standing ajar, a white cloth drying on the sill",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বৃদ্ধ এই যে মিথ্যা দুর্গ অবলম্বন করিয়া বাস করিতেছে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 6.487,
+      "end": 9.104,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seated serenely on the divan of his swept room, hands resting on his knees, an untroubled secure smile, sunlight from the barred window on his white sheet",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "এবং মনে করিতেছে ইহা চিরস্থায়ী,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 9.104,
+      "end": 13.794,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two black iron cannon on wooden wheels, white smoke billowing from their muzzles, aimed at a thin whitewashed plaster fort wall with a great breach blown through it, plaster dust hanging in the air, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এই দুর্গটি দুই তোপে সর্ব্বসমক্ষে উড়াইয়া দিই।",
+        "sfx": [
+          "cannon fire"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 5,
+      "start": 13.794,
+      "end": 18.264,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "one small brown bird perched comfortably on a leafy branch, its head tilted, at ease, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "একটা পাখীকে সুবিধামত ডালের উপর বসিয়া থাকিতে দেখিলেই",
+        "sfx": [
+          "bird chirp"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 18.264,
+      "end": 21.881,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the long black barrel of an old muzzle-loading gun levelled at a leafy branch where one small bird sits, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "শিকারীর ইচ্ছা করে তাহাকে গুলি বসাইয়া দিতে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 21.881,
+      "end": 25.898,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a rounded grey boulder balanced on the edge of a ledge high on a steep rocky mountainside under a grey sky, tiny in the wide view",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পাহাড়ের গায়ে একটা প্রস্তর পতনোম্মুখ থাকিতে দেখিলেই",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 25.898,
+      "end": 28.947,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "small bare footprints pressed in the dust at the foot of a boulder, one fresh footprint pointing toward it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বালকের ইচ্ছা করে এক লাথি মারিয়া",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 28.947,
+      "end": 34.874,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a few loose pebbles trickling down a steep dusty slope away from a poised boulder, dust lifting, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তাহাকে গড়াইয়া ফেলিতে— যে জিনিষটা প্রতি মুহূর্ত্তে পড়ি পড়ি করিতেছে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 34.874,
+      "end": 37.735,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a thin tree root wrapped around the base of a grey boulder tilted on the brink of a rock edge, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অথচ কোন একটা কিছুতে সংলগ্ন হইয়া আছে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 37.735,
+      "end": 44.909,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "a grey boulder balanced on the lip of a steep rocky hillside, a thin root at its base, loose pebbles around it, the whole slope falling away below it in view, in grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়।",
+        "sfx": [
+          "rockfall"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut",
+      "actions": [
+        "The boulder rocks on the lip, then tips forward over the edge and begins to roll, loose pebbles skittering ahead of it.",
+        "The boulder tumbles down the steep slope, bouncing, dust and pebbles streaming behind it, then settles at the bottom."
+      ]
+    },
+    {
+      "n": 12,
+      "start": 44.909,
+      "end": 48.236,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a tall wobbling stack of small unlit clay oil-lamp saucers on bare dusty ground, leaning, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কৈলাস বাবুর মিথ্যাগুলি এতই সরল,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 48.236,
+      "end": 52.861,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a thin whitewashed plaster wall with a crack running up it, loose bricks and crumbs of lime at its base, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তাহার ভিত্তি এতই দুর্ব্বল, তাহা ঠিক সত্য বন্দুকের লক্ষ্যের সাম্‌নে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 52.861,
+      "end": 55.058,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brown cockerel strutting with its chest puffed out and its head high before the black muzzle of an old gun, in soft grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এমনি বুক ফুলাইয়া নৃত্য করিত যে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 55.058,
+      "end": 60.171,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face in close-up, left eye narrowed almost shut, right eye wide and fixed straight ahead, brows lowered, jaw set hard, daylight from a barred window on one cheek",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তাহাকে মুহূর্ত্তের মধ্যে বিনাশ করিবার জন্য একটি আবেগ উপস্থিত হইত—",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "dissolve",
+      "plants": [
+        14
+      ]
+    },
+    {
+      "n": 16,
+      "start": 60.171,
+      "end": 62.953,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seated sprawled back in a cane armchair with one polished black pump swinging, a lazy half-lidded look, a palm-leaf fan idle on his knee",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কেবল নিতান্ত আলস্যবশতঃ এবং",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 17,
+      "start": 62.953,
+      "end": 68.558,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's open hand lying palm-up and relaxed on a teak desk, fingers loosely curled, beside a brass inkstand, cream panjabi cuff, in clear daylight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সর্ব্বজনসম্মত প্রথার অনুসরণ করিয়া সে কার্য্যে হস্তক্ষেপ করিতাম না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 18,
+      "start": 68.558,
+      "end": 70.258,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's whitewashed lodging unbroken in afternoon sun at lane level, its flat parapet intact, its arched door standing open, a low angle upward",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 15,
+    "at": 58.6
+  },
+  "motifs": [
+    "the narrator's clenched fist on his teak desk (f01s004), now an eye narrowed along an imagined gun and then an open, unclenched hand",
+    "the narrator's and Kailas babu's houses side by side in the lane (f01s003, f01s004), now one door shut and one door open",
+    "Kailas babu's swept whitewashed room and divan (f01s005, f01s008), now the calm of a man the narrator will not shoot down"
+  ],
+  "fidelity": "Checked against the scene text and f01s011 (review fixes applied 5 Dec 2026): the narrator and Kailas babu appear in the afternoon daylight of f01s011 (f01s010's rain ended before f01s011, which reset the light; everyday white dress, the narrator in his bible dress incl. polished black pumps); shot 1 now shows the narrator at his desk so it does not repeat f01s011's narrator-at-window frame, and shot 2 shows Kailas babu's barred window standing ajar with a white cloth on the sill, matching f01s011 shot 20; no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then the scene's one Wan shot (shot 11, 896x512, no face or hand: the boulder tips at once and tumbles, the camera locked); the cannon, bird, boulder, saucer stack (unlit clay lamp saucers, echoing f01s011), cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.1 s in one soft grey daylight; Kailas babu's lies are drawn as the saucers and a cracked wall and the true gun as an old gun barrel; peak: the narrator's one-eye-narrowed face is shot 15 (planted by the cockerel before the gun, shot 14) at 58.6 s (83.4%), where the silence meets the word for the impulse; the idleness that ends it ('alasya', 60.5 s) falls outside the window; shots 16-17 show his sprawled idleness and relaxed open hand; the cannon sfx starts at the scene's cut (9.10 s) while the spoken 'two cannon-shots' falls near 11 s, which the sound cue may offset. No timing caveat from the plan itself: the position rows at shots 3, 6, 8, 9, 10, 14 and 17 sit on measured pauses. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "speech_end": 68.258,
+  "compute": {
+    "stills": 18,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:09:02+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "2c60180267d99e5490a1032d8b968bc5ab0d4b41d79ee47aded56083e6b640a4",
+    "input_sha256": "58d469c03a34b1d17db65b7de7481fd81459b67519a14ff9d979d89718ff1f0d",
+    "timing_sha256": "b7b1a35996b95dbe1911cf3d82bb7fcb899d9ef27d39ee90f0c3f5e58f72f8f0",
+    "wan_shots": [
+      11
+    ]
+  }
+}

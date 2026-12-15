@@ -1,0 +1,179 @@
+{
+  "binding": {
+    "clips": {
+      "7": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/veo-3.1-lite-el",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 113,
+        "source": {
+          "job_id": "i92mjBvaUUtJS78FxMMg",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite-el",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s010-7h.mp4",
+            "frames": 192,
+            "key": "f01s010-7h",
+            "motion_gate": "gated on adoption",
+            "sha256": "f2ea6f4e780529f6593e8431e7542f2f4786ad9af3cecb5c9b46449fef86a9c2"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "7": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 2424,
+        "file": "f01s010-7-el.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0212,
+            "last_hist": 0.0576,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": true,
+            "expect_no_face": false,
+            "faces_found": 2,
+            "needs_review": true,
+            "notes": [
+              "REVIEW not judged: frames 0-190 (94 samples); a character is expected (shot plan) but no eye on a face was judged in 94 of 96 sampled frame(s): look at them on the sheet"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "i92mjBvaUUtJS78FxMMg",
+        "key": "f01s010-7h",
+        "model": "veo-3.1-lite-el",
+        "needs_frames": 113,
+        "prompt": "Image-to-video of the given still, close locked-off: thin steam rises from both teacups and drifts upward, lamp light soft and steady; the camera does not move; flat hand-drawn illustration look, no lettering, no new people, no faces.",
+        "provider": "ElevenLabs",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T15:06:24Z",
+        "sha256": "f2ea6f4e780529f6593e8431e7542f2f4786ad9af3cecb5c9b46449fef86a9c2",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "da9725cb3a5d8ff27008cf8ce014f24549d779ab535bc71a123150c99bd73cde",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s010-7h.mp4": "f2ea6f4e780529f6593e8431e7542f2f4786ad9af3cecb5c9b46449fef86a9c2"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1740,
+      "import_credits": {
+        "ElevenLabs": 2424
+      },
+      "month_cap": 3600,
+      "month_credits_after": {},
+      "providers": {
+        "ElevenLabs": {
+          "cap": {
+            "film": null,
+            "month": null
+          },
+          "checked": false,
+          "film_credits_after": 14816,
+          "month_credits_after": {
+            "2026-12": 14816
+          },
+          "reason": "unchecked: the owner has given no cap for this provider (references/hosted-policy.json provider_caps is null)",
+          "unit": "ElevenLabs credits"
+        }
+      },
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 2424
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s010-7h",
+        "model": "veo-3.1-lite-el",
+        "shot": 7,
+        "source_job": "i92mjBvaUUtJS78FxMMg",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s010"
+  },
+  "job_id": "adopt-f01s010-hosted-4eced02fdc",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s010-7h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "c51858ce2195dd198cc25c95ec770899611398df4358a8bb411aab3d094a6447",
+  "scene": "f01s010",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s010/hosted-el.json",
+    "sha256": "2908018451989c3650242394a00edb1008386dc851f6c0c2a50004509688c7c1"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

@@ -1,0 +1,1674 @@
+{
+ "schema": "earnalism.audiovisual-shot-score.v1",
+ "scene": "f01s006",
+ "film": 1,
+ "threshold": 75,
+ "weights": {
+  "identity": 20,
+  "period": 15,
+  "anatomy": 15,
+  "technical": 15,
+  "sync": 15,
+  "adherence": 20
+ },
+ "jobs": {},
+ "unscored": {},
+ "shots": {
+  "f01s006-1": {
+   "key": "f01s006-1",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "858168d30f0678c89a589d48bb9b7d76a3dbb386984d64d679400502791e47e5",
+    "plan_line": "1deeeeeb67b2ee4735edb6de62b451d29f575aa073f7b8a6b5f950900d22522f"
+   },
+   "scene": "f01s006",
+   "shot": 1,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-1--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-10": {
+   "key": "f01s006-10",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "ecf3307ecfe935ebc43b0a9b7571cac6840ba5e9a5049104a81b1108a06266d3",
+    "plan_line": "3330cbd598e050ecc692ee8485aa0c1f30b751c6318de870177167920ea5e50e"
+   },
+   "scene": "f01s006",
+   "shot": 10,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-10--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-11": {
+   "key": "f01s006-11",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 34.38,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 5.0,
+     "max": 15.0,
+     "state": "fail",
+     "checks": {
+      "cut": {
+       "points": 0.0,
+       "max": 10.0,
+       "state": "fail"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "c4db9031e29874b071232a4889735151aeff73b588c005a7b1adcbc9a6ed4c92",
+    "plan_line": "eed676fba7c75c32188421e2aa1257ff28608b3c123ded983bc5f7f7de265b7b"
+   },
+   "scene": "f01s006",
+   "shot": 11,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-11--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-12": {
+   "key": "f01s006-12",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "4842c0ec28f6f3ed238430f9f47a56c87c5cf49e973bd6b8ba49a5ddf92a7e7d",
+    "plan_line": "5bf6c927c3248a2c387fbb0d45b0e187a5760598c140ed869dc4e16c0b8cce16"
+   },
+   "scene": "f01s006",
+   "shot": 12,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-12--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-13": {
+   "key": "f01s006-13",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 34.38,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 5.0,
+     "max": 15.0,
+     "state": "fail",
+     "checks": {
+      "cut": {
+       "points": 0.0,
+       "max": 10.0,
+       "state": "fail"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "c56a2147e450b006481522f8942bbf7a19208a2caf7d2b6f5396eac379fe47db",
+    "plan_line": "fd41a13f9b5dc25395713188cf4984d245c9c21fb5b7e04fbb307991ea669ef5"
+   },
+   "scene": "f01s006",
+   "shot": 13,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-13--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-14": {
+   "key": "f01s006-14",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "7156b057d1223426be646473e743cbe80fbb66b3badd5ae6f0dedef06cf6466b",
+    "plan_line": "69f2845d901ed00b7f28ffefc2ad6c4eb72b11a7f1129ae07fe815b1fc11ab76"
+   },
+   "scene": "f01s006",
+   "shot": 14,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-14--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-2": {
+   "key": "f01s006-2",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "66bd75d656ff0ff9d3995e0764f07b8a87925d1b861719db3965722ee3c17fc4",
+    "plan_line": "e1de32c36347296f7c690f18cfb59b19825b62a2ff0ab2c5e1652e489f2acdd8"
+   },
+   "scene": "f01s006",
+   "shot": 2,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-2--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-3": {
+   "key": "f01s006-3",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 29.69,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 3.75,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 3.75,
+       "max": 7.5,
+       "state": "review"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 5.0,
+     "max": 15.0,
+     "state": "fail",
+     "checks": {
+      "cut": {
+       "points": 0.0,
+       "max": 10.0,
+       "state": "fail"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "anatomy: faces review",
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "2c9052106936d4cc11a00b3023c26d6d2c3930391391f3c9b66e4f56d35ccb49",
+    "plan_line": "844f2a3abe4f95b32af06ddddd3ddb8abb267ae7f4294d1391bca378009f3168"
+   },
+   "scene": "f01s006",
+   "shot": 3,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-3--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-4": {
+   "key": "f01s006-4",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 42.19,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 3.75,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 3.75,
+       "max": 7.5,
+       "state": "review"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "anatomy: faces review",
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "fc9a9f7180cc4db6277a1c5ad3da5b7a77fcf78535360bd18d0ed522cb344cd8",
+    "plan_line": "e2d9442ba69c63ec6611406f139ba86f163cda87bd1cec06081391bd83797ea3"
+   },
+   "scene": "f01s006",
+   "shot": 4,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-4--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-5": {
+   "key": "f01s006-5",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 34.38,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 5.0,
+     "max": 15.0,
+     "state": "fail",
+     "checks": {
+      "cut": {
+       "points": 0.0,
+       "max": 10.0,
+       "state": "fail"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "82a89390ef15a0d12451a3e55f101349dcdf933d1a47079d8ee68b438a1eca2d",
+    "plan_line": "84ba4d88a2db575083f4bd75b67dd5cb186a9d04152be6a23b192e92cfe26acc"
+   },
+   "scene": "f01s006",
+   "shot": 5,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-5--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-6": {
+   "key": "f01s006-6",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 42.19,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 3.75,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 3.75,
+       "max": 7.5,
+       "state": "review"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "anatomy: faces review",
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "4baa79f2ed43b81ae4470d9b96ccc047bf9e4b3611b97223b8e7fe835319f0ec",
+    "plan_line": "90f23f18511621b77156703131768a28f979aeb3b950d85fcd24ea45d3c4b188"
+   },
+   "scene": "f01s006",
+   "shot": 6,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-6--c1.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-7": {
+   "key": "f01s006-7",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 29.69,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 3.75,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 3.75,
+       "max": 7.5,
+       "state": "review"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 5.0,
+     "max": 15.0,
+     "state": "fail",
+     "checks": {
+      "cut": {
+       "points": 0.0,
+       "max": 10.0,
+       "state": "fail"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "anatomy: faces review",
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "2e3d7d5b6285b1802f937b5e633c82372a0b15421578b51ffdf3b0238d3cf672",
+    "plan_line": "9b2b94ced5517f7401dce5a19dfabb343081e83d952c4e8c26ebf3e0402596a4"
+   },
+   "scene": "f01s006",
+   "shot": 7,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-7--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-8": {
+   "key": "f01s006-8",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "0249950b129c3106160a598b652e3c4694623c6047be72a6715a6bc462aa7286",
+    "plan_line": "44b1d5895d4cb80ae6260b3506067ba20aa57307383907e01e15d6bef955209a"
+   },
+   "scene": "f01s006",
+   "shot": 8,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-8--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  },
+  "f01s006-9": {
+   "key": "f01s006-9",
+   "kind": "stills",
+   "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+   "total": 46.88,
+   "components": {
+    "identity": {
+     "points": 0.0,
+     "max": 0.0,
+     "state": "not_applicable",
+     "checks": {}
+    },
+    "period": {
+     "points": 0.0,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "period": {
+       "points": 0.0,
+       "max": 15.0,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "anatomy": {
+     "points": 7.5,
+     "max": 15.0,
+     "state": "unmeasured",
+     "checks": {
+      "faces": {
+       "points": 7.5,
+       "max": 7.5,
+       "state": "pass"
+      },
+      "hands": {
+       "points": 0.0,
+       "max": 7.5,
+       "state": "unmeasured"
+      }
+     }
+    },
+    "technical": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "sharpness": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "enlargement": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      },
+      "crop": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "sync": {
+     "points": 15.0,
+     "max": 15.0,
+     "state": "pass",
+     "checks": {
+      "cut": {
+       "points": 10.0,
+       "max": 10.0,
+       "state": "pass"
+      },
+      "captions": {
+       "points": 5.0,
+       "max": 5.0,
+       "state": "pass"
+      }
+     }
+    },
+    "adherence": {
+     "points": 0.0,
+     "max": 20.0,
+     "state": "unmeasured",
+     "checks": {
+      "adherence": {
+       "points": 0.0,
+       "max": 20.0,
+       "state": "unmeasured"
+      }
+     }
+    }
+   },
+   "status": "review",
+   "verdict": "review",
+   "unmeasured": [
+    "period",
+    "anatomy",
+    "adherence"
+   ],
+   "blocked": [],
+   "flags": [
+    "stills gate: no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+   ],
+   "notes": "",
+   "inputs_sha256": {
+    "media": "551be487e95d184715bd9a492920f31c73228bcb6465b24213656cc31b198a0a",
+    "plan_line": "e9438ab9c0463661ef36a912ff5cb51bb6cbb3893763a501ad5ca5c5d0ffbd8d"
+   },
+   "scene": "f01s006",
+   "shot": 9,
+   "media": {
+    "path": "stills/bharat-ch01-stills-f01-c2of7-r1/f01s006-9--c2.png",
+    "picked": true
+   },
+   "hook": false,
+   "advisory": {}
+  }
+ }
+}

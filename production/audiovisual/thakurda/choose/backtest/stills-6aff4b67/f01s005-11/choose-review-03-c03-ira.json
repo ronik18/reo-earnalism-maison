@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "df58f9f411822a9aabcc8c584103393969fc46b0536ceb1faae43f5c06eab71e",
+  "scope": "backtest/stills-6aff4b67/f01s005-11",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "angular glyph-like scribbles and a drawn ornament cover both side walls, and the lane wall behind carries a wire and a pole",
+      "identity": "no young lad: the second man is a bare-chested adult, and Kailas wears a collared shirt under the chadar"
+    },
+    "B": {
+      "composition": "crowded and cropped: the stick runs out of the top of the frame, the old man is cut at the right edge and black bars sit top and bottom",
+      "anatomy": "Kailas's forearm gripping the stick runs long and tapers to a thin wrist at the right, and his face is twisted into a leer"
+    },
+    "C": {
+      "identity": "no young lad is present, both companions are old men, and Kailas has green eyes and a younger face than his neighbours show"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its crowding and leering grin were accepted as warmth, since it alone shows the lad and the old man with a bamboo stick that the shot calls for"
+}

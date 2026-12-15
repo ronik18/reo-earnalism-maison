@@ -1,0 +1,45 @@
+{
+ "schema": "eav.learned-rules/1",
+ "guards": {
+  "hands": {
+   "positive": "each hand has five fingers and joins its arm at the wrist",
+   "negative": "extra fingers, fused fingers, missing hand"
+  },
+  "lettering": {
+   "positive": "every surface is plain and unlettered",
+   "negative": "text, letters, writing, signage, watermark"
+  }
+ },
+ "lint": [],
+ "review_lines": [
+  "hands (seen 4x): count the fingers of every hand and check each hand joins its arm at the wrist",
+  "lettering (seen 1x): look for any letter, number or sign; every surface must be plain"
+ ],
+ "calibrate": [],
+ "registry": [
+  {
+   "id": null,
+   "date": null,
+   "title": "hands: learned from 4 recorded defect(s)",
+   "what": "count the fingers of every hand and check each hand joins its arm at the wrist",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "hands",
+   "named_gate": "stills-gate"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "lettering: learned from 1 recorded defect(s)",
+   "what": "look for any letter, number or sign; every surface must be plain",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "lettering",
+   "named_gate": "checkline"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "scene": "f01s005",
+  "items": [
+    {
+      "key": "f01s005-drone-3522401060",
+      "role": "drone",
+      "prompt": "D minor, D drone, sustained low bowed strings and dark harmonium, uneasy, cold, slow, ambient, no melody, original instrumental",
+      "seed": 3522401060,
+      "duration_s": 60.875,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s005-solo-3522401061",
+      "role": "solo",
+      "prompt": "D minor, 56 bpm, sparse plucked acoustic guitar line over low strings and harmonium drone, raga-inspired, patriotic, uneasy, cold, original instrumental",
+      "seed": 3522401061,
+      "duration_s": 60.875,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s005-phrase-3522401062",
+      "role": "phrase",
+      "prompt": "D minor, 56 bpm, slow uneasy phrase for low bowed strings and harmonium, sustained, uneasy, cold, original instrumental",
+      "seed": 3522401062,
+      "duration_s": 60.875,
+      "lyrics": "[instrumental]"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4f53a6d74e2722c02b5f33810daab502c05182480da506462c1ff3126c3db93e",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-8",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "three men sit on the step where the shot calls for two, but all look up at the rain and one rests a hand at his chin, which suits the beat"
+    },
+    "B": {
+      "anatomy": "right man's lower body is tangled: a draped leg and several bare feet at bottom centre and bottom right do not resolve into two legs",
+      "period": "scattered doodle-like glyphs and specks across the wall on both sides read as stray marks",
+      "story": "the two men face each other with stern looks rather than turning politely toward the rain, and neither twists a chadar end"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the shot's strict count of two men outweighed A's extra third neighbour and B's leg tangle were a sheet artefact"
+}

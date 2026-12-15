@@ -7,6 +7,8 @@ output is schema-versioned JSON with no clock in it (the same inputs give the sa
 design, observed in the owner's reference videos or set as a proposal; none is proven to cause success. The rubric items that read these
 files are advisory and **owner-approved (4 Dec 2026), kept advisory, none blocking** ([quality rubric](quality-rubric.md), "Growth engine advisories").
 
+Cadence, Shorts count, AI disclosure and reach rules: [distribution strategy](distribution-strategy.md) (12 Dec 2026).
+
 ## Packaging (`eav packaging`, `eav packaging-pick`)
 
 ```

@@ -1,6 +1,8 @@
 """Copy templates. Nothing here states a count, price, review, result or urgency."""
 import re
 
+from eav import site
+
 SUPPORTED = ("bn", "en")
 BRAND_TAGS = ["#earnalism", "#learnalism", "#theearnalism"]
 AUTHOR_EN = {"রবীন্দ্রনাথ ঠাকুর": "Rabindranath Tagore"}
@@ -32,15 +34,21 @@ def _author_cluster(t: dict):
     return None
 
 
-def hashtags(t: dict, platform: str = "instagram", seed: int = 0) -> list:
+def hashtags(t: dict, platform: str = "instagram", seed: int = 0, contract=None) -> list:
     """Per-platform brand tags plus a rotating slice of the hashtag bank (esm/hashtags.py).
-    WhatsApp copy carries no tags; its field keeps the Instagram set for reference."""
+    WhatsApp copy carries no tags; its field keeps the Instagram set for reference. While
+    contracts/public-site.json hides the website, its hidden tags (#theearnalism) are dropped."""
     from esm import hashtags as bank
     author = _author_cluster(t)
     picked = bank.select(bank.profile_for(t), "instagram" if platform == "whatsapp" else platform, seed, author)
     if author is None:  # a title by another author never carries Tagore or Wilde tags
         picked = [x for x in picked if x not in bank.BANK["author_tagore"] + bank.BANK["author_wilde"]]
-    return picked
+    kept = site.tags(picked, contract)
+    if "#theearnalism" in picked and "#theearnalism" not in kept and "#earnalism" not in kept:
+        # Hidden site: Instagram and X carry #theearnalism as their only brand tag; #earnalism takes its place
+        # so the post keeps one brand tag and the platform's total stays the same.
+        kept.insert(picked.index("#theearnalism"), "#earnalism")
+    return kept
 
 
 def keywords(t: dict) -> list:
@@ -78,10 +86,13 @@ def alt_text(t: dict, quote: str) -> str:
 
 
 def render(platform: str, kind: str, t: dict, quote, link: str, tags: list) -> tuple:
-    """(copy, reply) for one draft. kind is 'quote' (exact words) or 'intro' (factual frame)."""
+    """(copy, reply) for one draft. kind is 'quote' (exact words) or 'intro' (factual frame). With no link (the
+    public-site switch hides the website) the post carries no call to read on the site and no reply."""
     lang, cta = t["language"], CTA[t["language"]]
     body = f"“{quote}”\n{attribution(t)}" if kind == "quote" else frame(t)
     tagline = " ".join(tags)
+    if not link:
+        return (body if platform == "whatsapp" else f"{body}\n\n{tagline}"), None
     if platform in ("x", "threads"):
         return f"{body}\n\n{tagline}", f"{cta}: {link}"
     if platform == "instagram":

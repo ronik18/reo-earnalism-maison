@@ -1,0 +1,182 @@
+{
+  "edition_id": "x-text-kabuliwala",
+  "gates": {
+    "G1": {
+      "evidence": {
+        "at": "2026-12-12T08:49:48.342892+00:00",
+        "result": "source_adapted",
+        "stage": "make"
+      },
+      "standing": false,
+      "status": "passed"
+    },
+    "G2": {
+      "evidence": {
+        "at": "2026-12-12T08:59:29.613274+00:00",
+        "result": "quote_decided",
+        "stage": "make"
+      },
+      "standing": false,
+      "status": "passed"
+    },
+    "G3": {
+      "evidence": null,
+      "standing": false,
+      "status": "waiting"
+    },
+    "G4": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G5": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G6": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    }
+  },
+  "inputs": {
+    "cast": {
+      "path": "make/inputs/cast.json",
+      "schema": "eav.cast-proposal/1",
+      "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "score_arc": {
+      "path": "make/inputs/score-arc.json",
+      "schema": "eav.score-arc/1",
+      "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "style_pack": {
+      "path": "make/inputs/style-pack.json",
+      "schema": "eav.style-pack-choice/1",
+      "sha256": "8b4f5daffe7eea4b19f8ae9aa796fba1cff585bd1bbf9703d60e2310535c31ca",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "treatment": {
+      "path": "make/inputs/treatment.json",
+      "schema": "eav.treatment/1",
+      "sha256": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2",
+      "status": "confirmed",
+      "version": "1"
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "label": null,
+      "lang": "bn",
+      "role": "source"
+    }
+  ],
+  "mode": "real",
+  "narration": {
+    "bn": {
+      "action": "listen",
+      "job": "narration-elevenlabs-b4986301",
+      "order": 3,
+      "round": 3,
+      "score": 80.1
+    }
+  },
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
+    "path": "make/quote.json",
+    "sha256": "5a3fdf6526f1f8e365f200ba8943e7ba50aa1057eeeab12c0ee8686daec847f9"
+  },
+  "run_id": "dbf889bf4cc6",
+  "schema": "eav.make-state/1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/rights/source-rights.json",
+      "id": "text",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/input/kabuliwala.bn.md",
+      "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
+      "version": "1"
+    },
+    "kind": "text",
+    "language": "bn",
+    "path": "source.json",
+    "rights": {
+      "basis": "public_domain",
+      "public_domain_evidence": true
+    },
+    "sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
+  },
+  "stage": "voice_listen",
+  "stages": {
+    "film": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "init": {
+      "at": "2026-12-12T08:49:48.344513+00:00",
+      "attempts": 1,
+      "run_id": "6d12acbf2ed4",
+      "status": "done"
+    },
+    "narration": {
+      "at": "2026-12-12T09:44:14.582387+00:00",
+      "attempts": 5,
+      "run_id": "0dff0f64fd15",
+      "status": "done"
+    },
+    "plan": {
+      "at": "2026-12-12T08:49:48.676620+00:00",
+      "attempts": 1,
+      "run_id": "6d12acbf2ed4",
+      "status": "done"
+    },
+    "publish": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "quote": {
+      "at": "2026-12-12T08:58:41.300537+00:00",
+      "attempts": 3,
+      "run_id": "63ae8df1d5a1",
+      "status": "done"
+    },
+    "source": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "done"
+    },
+    "voice_listen": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "waiting"
+    },
+    "watch": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    }
+  },
+  "title_slug": "kabuliwala",
+  "updated_at": "2026-12-12T10:17:54.576436+00:00",
+  "waiting": {
+    "gate": "G3",
+    "next": "The owner listens to the narration takes of narration-elevenlabs-b4986301 and records the approval of exactly those takes (job id and takes digest in docs/OWNER_TASKS.md, or maison/narration-only-approval.json)",
+    "on": "owner",
+    "stage": "voice_listen"
+  }
+}

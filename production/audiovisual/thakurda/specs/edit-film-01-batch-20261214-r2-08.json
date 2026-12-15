@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s027-11",
+   "source": {
+    "job": "adopt-f01s027-stills-545df05a65",
+    "file": "f01s027-11--c1.png"
+   },
+   "instruction": "Make these changes only. Dress the old man on the right at the doorway (Kailas babu) in a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder in place of the dark brown robe; his head stays a bald head, the top of his head smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks. Repaint the dark shadow band along the jaw of the young man on the left in his own skin tone. Paint out the small signature-like scribble in the bottom right corner. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, dark brown robe, brown shawl, beard shadow, jaw band, scribble, initials, crown, king's crown, tiara, hat",
+   "seed": 62420,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s027-15",
+   "source": {
+    "job": "adopt-f01s027-stills-545df05a65",
+    "file": "f01s027-15--c1.png"
+   },
+   "instruction": "Make two small removals only. Remove the gold wristwatch from the wrist of the seated neighbour on the right who holds the paper packet, so his bare wrist shows. Remove the single thin bamboo stool leg that stands on the floor behind his calf with nothing above it, so the floor shows there. Keep his single cane stool and the three men. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "two stools, sitting on two stools, missing foot, extra stool, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, wristwatch, watch, bracelet, stray stool leg, rod, pole, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, crown, king's crown, tiara, hat",
+   "seed": 62430,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s028-3",
+   "source": {
+    "job": "adopt-f01s028-stills-db67dad7af",
+    "file": "f01s028-3--c1.png"
+   },
+   "instruction": "Make two changes only. Change the head of the old man in this close-up (Kailas babu): give him a bald head, the top of his head smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks; the full white hair on top becomes smooth bare skin and his black eyebrows turn white. Dress him in a crisp white cotton mirzai jacket in place of the grey jacket and dark shirt. Keep his face, moustache, eyes, the tilt of his head and his gentle look. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, grey jacket, dark shirt, flat white hair mass, crown, king's crown, tiara, hat",
+   "seed": 62440,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s028-6",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s028-6--c1.png"
+   },
+   "instruction": "Make two changes only. Remove the man in a suit and tie standing in the dark doorway at the far right, so the doorway is empty. Give the laughing old man in white with his raised open hand (Kailas babu) a bald head, the top of his head smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks; his white beard and goatee go, the full white hair on top becomes smooth bare skin and his black eyebrows turn white. Keep his laugh, his eyes and his raised hand. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "man in a suit, tie, background man, beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, crown, king's crown, tiara, hat",
+   "seed": 62450,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s028-8",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s028-8--c1-1.png"
+   },
+   "instruction": "Make these changes only. Give the old man in this tearful close-up (Kailas babu) a bald head, the top of his head smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks; his white goatee goes, and the small dark skullcap goes so the smooth bare top of his head shows. Keep the tears on his cheeks, his broad smile, his eyes and his jacket. Paint out the small signature-like scribble on the door post and the small passer-by in a yellow coat in the lane, so the post and the lane are plain. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, skullcap, cap, scribble, passer-by, yellow coat, modern coat, crown, king's crown, tiara, hat",
+   "seed": 62460,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

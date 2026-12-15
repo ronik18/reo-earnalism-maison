@@ -118,5 +118,48 @@
    "predicted": "fail"
   }
  ],
- "scope": "the labelled evidence only; nothing beyond it is calibrated"
+ "scope": "the labelled evidence only; nothing beyond it is calibrated",
+ "carried_over": [
+  {
+   "from_code_sha256": "1c5e9353313a4ec906b27028bd41180d6070fa8e8290b12952e880a0020f959c",
+   "to_code_sha256": "740311f65e81526859e54a58b6b3a5d2e3bade50ff474b61a35c0b2c2e2216c6",
+   "at": "2026-12-07T17:21:39+00:00",
+   "basis": "old facegate.py at cf4c712 against the current one on 11 media file(s), default and expect_face modes: 22 of 22 verdicts identical on findings, pass, needs_review, flagged_frames, notes",
+   "measured": {
+    "gate": "face",
+    "old_commit": "cf4c712",
+    "old_code_sha256": "1c5e9353313a4ec906b27028bd41180d6070fa8e8290b12952e880a0020f959c",
+    "new_code_sha256": "740311f65e81526859e54a58b6b3a5d2e3bade50ff474b61a35c0b2c2e2216c6",
+    "pairs": 22,
+    "identical": 22,
+    "media": [
+     "f01s014-9.mp4",
+     "f01s014-9-c1.mp4",
+     "f01s015-5.mp4",
+     "f01s027-14-t2.mp4",
+     "f01s017-5-t2-c1.mp4",
+     "f01s012-11-t8-c1.mp4",
+     "f01s007-1-t2-c1.mp4",
+     "f01s025-8-c1.mp4",
+     "f01s009-10-c1.mp4",
+     "f01s001-5.png",
+     "f01s001-1.png"
+    ],
+    "modes": [
+     "default",
+     "expect_face"
+    ],
+    "compared_keys": [
+     "findings",
+     "pass",
+     "needs_review",
+     "flagged_frames",
+     "notes"
+    ],
+    "differences": [],
+    "errors": [],
+    "basis": "old facegate.py at cf4c712 against the current one on 11 media file(s), default and expect_face modes: 22 of 22 verdicts identical on findings, pass, needs_review, flagged_frames, notes"
+   }
+  }
+ ]
 }

@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "checked_lexicon": {
+    "bible": "specs/world-bible.json",
+    "period": "bengal-1880s",
+    "sha256": "5725dc412148c36f8b4f386688c84b93bb1164732325dcad8d33ba0c370d95f1"
+  },
+  "deadline_seconds": 2423,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/stills-thakurda-identity-redo",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "1d3c4178de20e5a31cda24f44bef7e124c77e7a17e3d2125a82ea286354147a7",
+  "job_id": "stills-thakurda-identity-redo",
+  "kind": "stills",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "d0f66065cd29285d5f8179d6c6e1033b19b00debca7dbaca60d9558665d44581",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

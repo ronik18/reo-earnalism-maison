@@ -1,0 +1,79 @@
+{
+  "bindings_sha256": "4282ed01426f1809889815dfdd935c92ba8efc13de1e0fd46b64de63f5948f8a",
+  "context": {
+    "narration": "ইত্যাদি।",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "close-up",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম—",
+        "position": "before",
+        "shot": 10,
+        "subject": "a small silver fish lying on dry cracked clay beside a tipped-over empty brass water pot, a few last drops beading on its scales, in flat midday sunlight",
+        "transition_in": "dissolve"
+      }
+    ],
+    "scene": "f01s021",
+    "scene_narration": "সেখানে চৌকির উপরে তাঁহার একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন, এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত কুলক্রমাগত এক আস্‌রফির মালা ধরিলেন। প্রাচীন ভৃত্য গণেশ গোলাপপাশ এবং আতরদান লইয়া উপস্থিত ছিল। কৈলাস বাবু বারম্বার আক্ষেপ করিতে লাগিলেন যে, তাঁহাদের নয়নজাড়ের বাড়িতে হজুর বাহাদুরের পদধূলি পড়িলে তাঁহাদের যথাসাধ্য যথোচিত আতিথ্যের আয়োজন করিতে পারিতেন— কলিকাতায় তিনি প্রবাসী— এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম— ইত্যাদি।",
+    "scene_spine": "Kailas babu, taking the disguised friend for the Lieutenant-Governor, seats him on his one precious shawl, reads him a long humble speech in Urdu, offers the heirloom gold-mohur necklace on a gold plate, and laments that in Calcutta, far from Nayanjor, he is helpless to host him as he should.",
+    "shot": 11,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "friend"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": -0.05,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kailas babu seen from behind in white jamajora and pagri, head dipped low, hands joined in front of him, the friend's top-hatted figure seated on the shawl-covered chouki beyond, in midday light from the barred window",
+      "transition_in": "dissolve"
+    },
+    "what": "still",
+    "window_s": [
+      47.444,
+      50.285
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "f14133e804fa811a495a19348185ddc1de35515fce135a4999a4fda389cee166",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s021-11",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

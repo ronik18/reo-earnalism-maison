@@ -1,0 +1,46 @@
+{
+ "scene": "f01s010",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s010-13",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72052,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13",
+   "seed": 72053,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72054,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t2",
+   "seed": 72055,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

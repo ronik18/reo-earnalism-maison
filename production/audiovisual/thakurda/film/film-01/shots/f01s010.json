@@ -1,0 +1,514 @@
+{
+  "scene_id": "f01s010",
+  "spine": "When the neighbours rise to leave, Kailas babu invites them to dine and they always defer the day to the weather; they humour his small lodging and the 'no big house to be had' pretence, and he answers with a smile that the nearness of friends is his happiness while Nayanjor's big house lies empty.",
+  "seconds": 86.565,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.725,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu, thin and upright, seated on the low wooden chouki divan of his whitewashed room, the brass hookah pipe-stem resting across his knee, a thin curl of smoke from the hookah beside him, a faint amused smile and lowered gaze, in warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "শুনিয়া ঠাকুর্দ্দা দ্বিরুক্তি না করিয়া ঈষৎ হাস্য করিতেন।",
+        "sfx": [
+          "hookah bubbling"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.725,
+      "end": 10.553,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's small whitewashed room, the backs of three neighbours in white dhotis at the arched doorway, the last stepping into the sunlit lane, the thin old man half-risen from his divan with one finger lifted as if struck by a thought",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "সকলে বিদায় লইবার কালে বৃদ্ধ হঠাৎ বলিয়া উঠিতেন,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 10.553,
+      "end": 15.046,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu leaning forward from his divan with eyebrows raised and one open palm held out toward his departing guests, a hopeful inviting smile, in warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "সে যেন হল, তোমরা কবে আমার এখানে খাবে বলদেখি ভাই?",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 15.046,
+      "end": 19.995,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two moustached neighbours in white dhotis smiling and nodding, one turning toward the doorway in easy farewell, seen over the white-chadared shoulder of Kailas babu from inside his room, the sunlit lane behind them",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "অমনি সকলে বলিত, সে একটা দিন ঠিক করে দেখা যাবে।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 19.995,
+      "end": 24.11,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a hazy white sky over flat rooftops and parapets beyond an iron-barred window, one small cloud far on the horizon, a brass tumbler of water on the sill, the air still and sultry",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ঠাকুর্দ্দা মহাশয় বলিতেন, সেই ভাল,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 24.11,
+      "end": 30.06,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seated on his divan slowly fanning himself with a palm-leaf hand fan, a faint sheen on his brow, serene and smiling, in hot hazy daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "একটু বৃষ্টি পড়ুক, ঠাণ্ডা হোক্‌, নইলে এ গরমে গুরু ভোজনটা কিছু নয়।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 30.06,
+      "end": 36.04,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "slanting rain falling on a narrow brick lane in soft grey light, water running in the gutter, shuttered house fronts glistening, a few puddles",
+      "bible_refs": [],
+      "sound": {
+        "vo": "যখন বৃষ্টি পড়িত তখন ঠাকুর্দ্দাকে কেহ তাঁহার প্রতিজ্ঞা স্মরণ",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 36.04,
+      "end": 40.109,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two moustached neighbours in white dhotis sitting on a verandah step, their faces turned politely toward the falling rain, one idly twisting the end of his chadar, the open doorway of a small whitewashed room behind them",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "করাইয়া দিত না— বরঞ্চ কথা উঠিলে সকলে বলিত,",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 40.109,
+      "end": 43.77,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a moustached neighbour in a white dhoti holding one palm out under the eave to catch the rain, shaking his head with a regretful smile, the drizzling lane behind him",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "এই বৃষ্টি বাদলটা না ছাড়লে সুবিধে হচ্ছে না।",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 43.77,
+      "end": 49.56,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the cramped little whitewashed room seen from its doorway, a low divan filling half the red-oxide floor, a wooden clothes rack of folded white cloths crowded against the wall, a brass hookah in the corner, everything spotless but small, in soft grey rain light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ক্ষুদ্র বাসাবাড়িতে বাস করাটা তাঁহার পক্ষে ভাল দেখাইতেছে না এবং কষ্টও হইতেছে",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 49.56,
+      "end": 55.43,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a moustached neighbour of about forty seated on a woven mat, brow furrowed in grave sympathy, a slow regretful nod, the divan edge at frame side, in soft grey rain light",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "এ কথা তাঁহার বন্ধুবান্ধব সকলেই তাঁহার সমক্ষে স্বীকার করিত, অথচ",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 55.43,
+      "end": 61.245,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a view over the crowded flat roofs and parapets of North Calcutta under low grey rain clouds, wet parapets glistening, houses pressed shoulder to shoulder to the far horizon, thin cooking smoke rising, every roof taken",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কলিকাতায় কিনিবার উপযুক্ত বাড়ি খুঁজিয়া পাওয়া যে কত কঠিন, সে বিষয়েও",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 61.245,
+      "end": 70.505,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "1280x704",
+      "subject": "two moustached neighbours in white dhotis seated on a woven mat facing Kailas babu on his low divan, in soft grey rain light, all three in frame",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "কাহারও সন্দেহ ছিল না— এমন কি আজ ছয় সাত বৎসর সন্ধান করিয়া ভাড়া লইবার মত একটা বড় বাড়ি পাড়ার কেহ দেখিতে",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens",
+        "Kailas babu nods slowly, his smile softening, and lowers his gaze"
+      ]
+    },
+    {
+      "n": 14,
+      "start": 70.505,
+      "end": 76.31,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's kind lined face in close-up, a closed-lip gentle smile, eyebrows lifted slightly, eyes glistening, gaze lowered, white moustache, in soft grey rain light from the doorway",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "পাইল না— অবশেষে ঠাকুর্দ্দা মশাই বলিতেন, “তা হোক্‌ ভাই,",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        13
+      ]
+    },
+    {
+      "n": 15,
+      "start": 76.31,
+      "end": 79.996,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the open arched doorway of Kailas babu's small lodging, the doorways of the neighbouring houses crowding close across the narrow lane, in soft grey rain light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তোমাদের কাছাকাছি আছি এই আমার সুখ,",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 16,
+      "start": 79.996,
+      "end": 82.778,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the great shuttered mansion of Nayanjor in grey-green daylight, tall columns with peeling plaster, banyan roots creeping over its walls, an empty courtyard before it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "নয়নজোড়ে বড় বাড়ি ত পড়েই আছে",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 17,
+      "start": 82.778,
+      "end": 84.865,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seen from the side in the arched doorway of his lodging, one hand resting on the doorpost, gazing out at the rain-dark lane, in soft grey light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কিন্তু সেখানে কি মন টেঁকে?”",
+        "sfx": [
+          "rain and wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 18,
+      "start": 84.865,
+      "end": 86.565,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the arched doorway of Kailas babu's lodging, empty, the rain thinning to a few drops from the eave, a thin line of sun on the wet brick step, the lane beyond",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "light rain drip"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 14,
+    "at": 71.9
+  },
+  "motifs": [
+    "Kailas babu's brass hookah and whitewashed room (f01s005, f01s008-f01s009), now the room his guests politely leave",
+    "Nayanjor's shuttered mansion in grey-green daylight (f01s001-f01s003), now the big house that 'lies there'",
+    "the arched doorway of Kailas babu's lodging (f01s003, f01s005), now empty and dripping in the rain"
+  ],
+  "fidelity": "Checked against the scene text, f01s008-f01s009 and f01s011 (review fixes applied 5 Dec 2026): Kailas babu in everyday white dress in the warm room of f01s008-f01s009 (shots 1-4), then hot hazy daylight (5-6), then one grey rain light from shot 7 to the end (rain clouds gather in 5, rain falls in 7; 10-14 are indoors/roof views in soft grey rain light with rain on the roof sounding throughout, so no weather flip); shot 2 shows the backs of three neighbours (f01s009 ends on three pairs of sandals), shot 4 two neighbours as an over-the-shoulder pair; the neighbours are an unanchored group with no invented names; the narrator is not on screen (reported speech); no lettering anywhere; the only long clause (beat 24, 9.3 s with the preceding clause, no punctuation inside) is the scene's one Wan shot at 1280x704 (faces): the neighbours shake their heads, Kailas babu nods and lowers his gaze, no hands, no touching; the Wan shot is the plant for the peak shot 14; peak: the true turn (the words at 80.4-84.6 s, 'Nayanjor lies empty / but who can rest there') lies outside the 70-85% window, so the peak is Kailas babu's gentle face-landing on 'but never mind, brother' with peak.at 71.9 s, inside the real music silence (71.41-72.35 s, before the narrator tag, not under speech); shot 16 (Nayanjor's empty mansion) is a memory layer between two dissolves, kept short; shot 18 hands off to f01s011's sunlit bar after rain (rain thinning, a glint of sun on the wet step). TIMING CAVEAT: the rows 8.29-10.21, 17.08-17.21, 32.58-36.0, 36.48-39.65, 46.08-47.74, 48.22-49.56, 49.9-54.46, 55.57-59.77, 61.38-63.09, 70.54-71.41, 78.66-79.63 and 83.09-84.57 are position-split from estimated word positions, so the cuts at 36.04 (inside the verb 'smaran | karaiya') and 70.50 (a 0.075 s breath) may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "breath_min": {
+    "seconds": 0.07,
+    "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): to keep the Wan shot 13 within two clips: 'অথচ | কলিকাতায় কিনিবার উপযুক্ত বাড়ি' (shot 11 | 12; 55.419-55.568 s = 0.149 s at -30 dB, 55.423-55.522 s at -38 dB) and 'পাড়ার কেহ দেখিতে | পাইল না—' (shot 13 | 14; 70.467-70.542 s = 0.075 s at -30 dB, the closure before 'পাইল'): cut on the measured pauses 55.4191-55.5679 s, 70.4674-70.5424 s inside unpunctuated clauses, measured on voice/f01s010.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 84.565,
+  "compute": {
+    "stills": 18,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 1.2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:09:01+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "01c0c96dc9650ed5ba873c58b50f4b13d2f017aa85fbf172bb80f3b79f8f2002",
+    "input_sha256": "a0a02f6706a8277b8fd0f39d7555628e8f5ad53186ac6b0dd3824e484a7c890f",
+    "wan_shots": [
+      13
+    ]
+  }
+}

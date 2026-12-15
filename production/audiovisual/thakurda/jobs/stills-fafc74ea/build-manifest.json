@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "checked_lexicon": {
+    "bible": "specs/world-bible.json",
+    "period": "bengal-1880s",
+    "sha256": "5725dc412148c36f8b4f386688c84b93bb1164732325dcad8d33ba0c370d95f1"
+  },
+  "deadline_seconds": 1948,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/stills-fafc74ea",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "ffbc8d1a21f9608cc8583c613e1161563c763f0a4e922c580bc0d6890f87a059",
+  "job_id": "stills-fafc74ea",
+  "kind": "stills",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "e289d26aca3c5b2bd3c86b67dffeea9c8dca6d606691dd0d9ceff9ea35b49488",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

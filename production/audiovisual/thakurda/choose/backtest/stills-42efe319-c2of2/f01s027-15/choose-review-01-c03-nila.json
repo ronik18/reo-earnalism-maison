@@ -1,0 +1,32 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c26176e5137081474089e7decc6872fde795e6b5b274d9a670f37babc443e01",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-15",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 1, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "left man's body is a shapeless white mass whose belly and arm merge into his lap, and the seated men's knees and hands crowd together at lower left",
+      "period": "a modern wall switch plate sits on the wall at upper left beside the door, and scribbled marks look like stray lettering on the back and right walls",
+      "identity": "four men, not three, and the right-hand man wears a gold chain and watch-like cuff; the centre man has a thick bandage-like cuff on his wrist",
+      "story": "all four look anxious or worried, none shows an amused sideways smile, and no paper-wrapped tobacco packet is visible"
+    },
+    "B": {
+      "period": "the right-hand man wears a gold wristwatch with a metal strap, which is not of the period",
+      "story": "winner look: three moustached men on cane stools in a half circle, one holding a paper packet; hands and faces are clean; the expressions are wary rather than amused"
+    },
+    "C": {
+      "anatomy": "the middle figure has no head or upper body: only a draped white cloth, knees and two feet in sandals sit on a stool at the centre bottom, an obvious fused or missing body",
+      "period": "a framed portrait with pseudo-lettering hangs at upper right and scribble marks run down the left wall, reading as stray text",
+      "identity": "only two real neighbours with faces; the third is faceless, and one has a thick grey beard beyond a moustache",
+      "story": "the pair look grave and uneasy, with no amused sideways smiles, and the third neighbour is absent from the half circle"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its fourth man were acceptable as an extra neighbour and its wall switch plate were a harmless latch, which it plainly resembles a switch"
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles, fully dressed, standing alone and laughing, full figure, plain whitewashed wall behind her, daylight",
+   "seed": 94101,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "adult, teenager, makeup, lipstick, bare shoulders, revealing clothes, western clothes, frock, jewellery other than two red bangles, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-mini-bride",
+   "prompt": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles, fully covered, standing shyly with her face turned a little away, medium shot from the side of the room, plain wall behind",
+   "seed": 94102,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "groom, wedding ceremony, other people, makeup glamour, bare shoulders, revealing clothes, body-focused framing, close-up of the body, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat, a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder, standing alone, a kind dignified face, natural proportions, full figure",
+   "seed": 94103,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "menacing expression, comic caricature, exaggerated features, weapon, knife, gun, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "prompt": "Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shirt and loose trousers, a thin grey shawl, empty-handed, standing alone, a gentle tired smile, natural proportions, full figure",
+   "seed": 94104,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "bag, long hair, long black beard, menacing expression, comic caricature, exaggerated features, weapon, knife, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

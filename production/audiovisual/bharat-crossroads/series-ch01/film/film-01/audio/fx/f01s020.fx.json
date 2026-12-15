@@ -1,0 +1,45 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 10.168,
+   "gain_db": -48.97,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind.wav",
+   "sfx": "mountain wind",
+   "at": 13.288,
+   "start": 0.0,
+   "dur": 12.693,
+   "gain_db": -48.97,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/lantern-flame.wav",
+   "sfx": "lantern flame",
+   "at": 29.077,
+   "start": 0.0,
+   "dur": 4.553,
+   "gain_db": -48.97,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind-fading.wav",
+   "sfx": "mountain wind, fading",
+   "at": 17.827,
+   "dur": 1.922,
+   "gain_db": -45.97,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "advisories": {
+    "anchor-ganesh-1": {
+      "candidate": 2,
+      "why": "gate needs review: a hand could not be judged attached or detached"
+    }
+  },
+  "choices": {
+    "anchor-friend-1": {
+      "candidate": 3,
+      "file": "stills/stills-fafc74ea/anchor-friend-1--c3.png",
+      "sha256": "bc96be577b1cd13d7be48583962d2332693b77f4cb5dd29d643fd271c4b29dcb"
+    },
+    "anchor-ganesh-1": {
+      "candidate": 2,
+      "file": "stills/stills-fafc74ea/anchor-ganesh-1--c2.png",
+      "sha256": "2f31d9956b6a927610a8901e67ac89d4f55ade2804d6c7b0e9216b31408b2192"
+    },
+    "anchor-kailas-1": {
+      "candidate": 1,
+      "file": "stills/stills-fafc74ea/anchor-kailas-1--c1.png",
+      "sha256": "a455bb9a027d328c7c9848244ab40cb803a87c81bbf8b3b47e3e6f144a8ebc47"
+    },
+    "anchor-kailas-2": {
+      "candidate": 3,
+      "file": "stills/stills-fafc74ea/anchor-kailas-2--c3.png",
+      "sha256": "492bc4a6495cf500db789191284a3a50e77b5d69e7da56f044642c5964bcc3f2"
+    },
+    "anchor-kusum-1": {
+      "candidate": 3,
+      "file": "stills/stills-fafc74ea/anchor-kusum-1--c3.png",
+      "sha256": "7a62d5960553f773aa82a1dd2762b93b7b00134c855cd468edbc2bd6a4c1c7a7"
+    },
+    "anchor-kusum-2": {
+      "candidate": 3,
+      "file": "stills/stills-fafc74ea/anchor-kusum-2--c3.png",
+      "sha256": "b2a23f951345ba64998adb9d1fbd34de6fa25e7955f81717f0ca64b06b28a7aa"
+    }
+  },
+  "job_id": "stills-fafc74ea"
+}

@@ -1,0 +1,138 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s023-9",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-9--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the frowning girl's face close up, her earring and the boy with the candle in the background exactly as drawn in the middle; above it continue her black hair and the warm wall, below it continue her chin, neck and sari at the shoulder. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7409,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-10",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s023-10--c3.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the room with the girl in her blue sari by the bed, the woman with long hair seen from behind and the lit doorway exactly as drawn in the middle; above it continue the dark wooden wall and ceiling beams, below it continue the floorboards and the foot of the bed. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7410,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-11",
+   "source": {
+    "job": "edit-thakurda-f01s023-identity",
+    "file": "f01s023-11--c2.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the smiling old man in his white turban, white moustache and white clothes with his hands clasped in the arched doorway, and the two lanterns, exactly as drawn in the middle; above it continue the top of the arch and the dark wall, below it continue his white clothes to his feet and the floor. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7411,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-12",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-12--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the young man seen from behind in his cream panjabi at the doorway and the lit wall lamp exactly as drawn in the middle; above it continue the door frame and the dark wall, below it continue his white dhoti and the floor. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7412,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-13",
+   "source": {
+    "job": "stills-thakurda-continuity",
+    "file": "f01s023-13--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the girl's tearful face, her earring, her sari and the candle on the table behind her exactly as drawn in the middle; above it continue her black hair and the dim wall, below it continue her shoulders and the teal and violet sari. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7413,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-14",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-14--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the girl in her blue sari looking down beside the tall shuttered door exactly as drawn in the middle; above it continue the shutters and the wall to the ceiling, below it continue her sari to her feet and the floor. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7414,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-15",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-15--c1.png"
+   },
+   "refs": [],
+   "canvas": {
+    "width": 720,
+    "height": 1280,
+    "mode": "outpaint"
+   },
+   "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same warm lamp-lit evening light: keep the black shoes, the white dhoti hem and the patch of light on the red floor exactly as drawn in the middle; above it continue only the white dhoti and the dark wall behind, up to his waist with the hem of a cream panjabi at the top edge (no face, head or hands), below it continue the red floor. No new people or figures, no text, letters or lettering anywhere.",
+   "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, beard, goatee, photorealistic, 3D render, different art style, different lighting",
+   "seed": 7415,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

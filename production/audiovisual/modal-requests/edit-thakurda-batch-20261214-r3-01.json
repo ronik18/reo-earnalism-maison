@@ -1,0 +1,126 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 642197,
+      "path": "f01s016-11--c1.png",
+      "sha256": "3a842fda5973ead43bf28545458b2645dcca9471047e879c32958181f003812d"
+    },
+    {
+      "bytes": 669329,
+      "path": "f01s016-11--c2.png",
+      "sha256": "f12748ae3022c7b9b4bf9c8b531aea1cec445a1236df4778f86ae4d362804f77"
+    },
+    {
+      "bytes": 690591,
+      "path": "f01s016-11--c3.png",
+      "sha256": "6c7bd83855cbc5e01623e6bb4b39700a841d1749530cc8fe979a76ddf01c719b"
+    },
+    {
+      "bytes": 727753,
+      "path": "f01s018-11--c1.png",
+      "sha256": "b71494f5e18a4b7b9e29619a06faa58ef36a7fe1126a327b2737f6a457735493"
+    },
+    {
+      "bytes": 893771,
+      "path": "f01s018-11--c2.png",
+      "sha256": "d1e350d8249ef30d70a0c1a1f77c84a91603a2bd4a3a6994419d34a49402d486"
+    },
+    {
+      "bytes": 840076,
+      "path": "f01s018-11--c3.png",
+      "sha256": "c3590483f69384a9accb65a08c9105b1500ceade77de3ff24c62dedbec6bc1a8"
+    },
+    {
+      "bytes": 767934,
+      "path": "f01s018-13--c1.png",
+      "sha256": "1696cf703368a3b003cc17460df22b756187edb1c52bb20aece81461a1def112"
+    },
+    {
+      "bytes": 829033,
+      "path": "f01s018-13--c2.png",
+      "sha256": "0d1e399fb1df108de75ff33227599c8bc03d47d5b2f54764076f5866af7806cc"
+    },
+    {
+      "bytes": 731194,
+      "path": "f01s018-13--c3.png",
+      "sha256": "3ccbc4895d76a0c3805a7dcffa3ac1ada1c9c6d01a6ffe6e71dfa639a0f29bd9"
+    },
+    {
+      "bytes": 1057239,
+      "path": "f01s018-9--c1.png",
+      "sha256": "a9827aaececca63ef1d3b6aec4db0c1848f25fc7f305dfad470a5d99d904a474"
+    },
+    {
+      "bytes": 1076833,
+      "path": "f01s018-9--c2.png",
+      "sha256": "eaf7455f55d99c9d6bd7851f581d70cb30dc1fc0b0b24ad1c70eec5a0ba0a456"
+    },
+    {
+      "bytes": 1058979,
+      "path": "f01s018-9--c3.png",
+      "sha256": "0a540e08d991fb65be4483d2b47b6fb8818d43db3b9f7167a727593bf99aa1e1"
+    },
+    {
+      "bytes": 905738,
+      "path": "f01s019-10--c1.png",
+      "sha256": "9576eb9e375282e20beffbf84deda271119a69cb7b105427c089f898d11f49f3"
+    },
+    {
+      "bytes": 805705,
+      "path": "f01s019-10--c2.png",
+      "sha256": "414a90f7f12ab53694e13def60de05534e38ee7f891ebb54d4fe2f2013b7df3c"
+    },
+    {
+      "bytes": 905133,
+      "path": "f01s019-10--c3.png",
+      "sha256": "bb657de5de7c858d72c3c13cc6bf1bc7d79d5775d9d39a668c4f043f0fec98b2"
+    },
+    {
+      "bytes": 4374008,
+      "path": "inputs.zip",
+      "sha256": "61bc62b000776cc0277e0c2b1829c162984c8fb7e313bfe88161ca28c598ea06"
+    },
+    {
+      "bytes": 3165,
+      "path": "manifest.json",
+      "sha256": "d09ad671ff9f0e26ac04c6e073a33153ef273c3589ad469533b28b0eb8a74dc2"
+    },
+    {
+      "bytes": 5095,
+      "path": "sessions.jsonl",
+      "sha256": "a2ea44ff11a4de537a7d4dd9b9b99cb77036d170d419f36ef6ce253a1b5f4a4a"
+    }
+  ],
+  "finished_at": "2026-12-14T14:58:30+00:00",
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 4374008,
+    "key": "media/sha256/61/61bc62b000776cc0277e0c2b1829c162984c8fb7e313bfe88161ca28c598ea06.zip",
+    "sha256": "61bc62b000776cc0277e0c2b1829c162984c8fb7e313bfe88161ca28c598ea06"
+  },
+  "job_id": "edit-thakurda-batch-20261214-r3-01",
+  "modal_contacted_at": "2026-12-14T14:23:30+00:00",
+  "pending_run_id": "edit-thakurda-batch-20261214-r3-01#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-batch-20261214-r3-01/run-1/",
+  "requested_at": "2026-12-14T14:19:39+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "c77r3jv8c5l172",
+    "run_id": "edit-thakurda-batch-20261214-r3-01#1",
+    "seconds": 2060.0744631380003,
+    "status": "ok",
+    "usd": 1.2080047754678662
+  },
+  "running_at": "2026-12-14T14:23:23+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 2060.0744631380003,
+  "status": "done",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 1.2080047754678662,
+  "worst_case_usd": 11.965929
+}

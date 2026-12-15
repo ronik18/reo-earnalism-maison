@@ -1,0 +1,162 @@
+{
+ "near_duplicate_runs": [],
+ "diff_spikes": [
+  {
+   "index": 14,
+   "length": 1,
+   "diff": 5.272,
+   "ratio": 6.55,
+   "fwd": 5.272,
+   "back": 7.175,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 16,
+   "length": 1,
+   "diff": 6.36,
+   "ratio": 7.9,
+   "fwd": 6.36,
+   "back": 6.487,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 22,
+   "length": 1,
+   "diff": 6.418,
+   "ratio": 7.98,
+   "fwd": 6.418,
+   "back": 6.529,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 36,
+   "length": 2,
+   "diff": 6.243,
+   "ratio": 7.76,
+   "fwd": 5.401,
+   "back": 8.724,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 41,
+   "length": 2,
+   "diff": 5.569,
+   "ratio": 6.92,
+   "fwd": 5.569,
+   "back": 7.533,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 44,
+   "length": 1,
+   "diff": 3.739,
+   "ratio": 4.65,
+   "fwd": 3.739,
+   "back": 4.07,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 46,
+   "length": 1,
+   "diff": 3.946,
+   "ratio": 4.9,
+   "fwd": 3.946,
+   "back": 4.719,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 110,
+   "length": 1,
+   "diff": 8.983,
+   "ratio": 11.16,
+   "fwd": 8.983,
+   "back": 9.504,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 116,
+   "length": 1,
+   "diff": 3.514,
+   "ratio": 4.37,
+   "fwd": 3.514,
+   "back": 3.909,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  },
+  {
+   "index": 118,
+   "length": 1,
+   "diff": 3.847,
+   "ratio": 4.78,
+   "fwd": 3.847,
+   "back": 5.648,
+   "kind": "motion",
+   "clustered": true,
+   "clear": false
+  }
+ ],
+ "contact_sheet": "f01s014-12-c1.contact.png",
+ "pass": true,
+ "needs_review": true,
+ "notes": [
+  "difference spike at frame 15 looks like motion, not an outlier: 6.6x the median",
+  "difference spike at frame 17 looks like motion, not an outlier: 7.9x the median",
+  "difference spike at frame 23 looks like motion, not an outlier: 8.0x the median",
+  "difference spike at frame 37 looks like motion, not an outlier: 7.8x the median",
+  "difference spike at frame 42 looks like motion, not an outlier: 6.9x the median",
+  "difference spike at frame 45 looks like motion, not an outlier: 4.6x the median",
+  "difference spike at frame 47 looks like motion, not an outlier: 4.9x the median",
+  "difference spike at frame 111 looks like motion, not an outlier: 11.2x the median",
+  "difference spike at frame 117 looks like motion, not an outlier: 4.4x the median",
+  "difference spike at frame 119 looks like motion, not an outlier: 4.8x the median"
+ ],
+ "frames": 121,
+ "measured": {
+  "median_diff": 0.8047,
+  "max_diff": 8.9827,
+  "min_diff": 0.3379,
+  "pairs": 120,
+  "ratio_base": 0.8047,
+  "periodic_starts": [],
+  "peak_diff": 8.9827
+ },
+ "clip": "f01s014-12-c1.mp4",
+ "sha256": "98040020b2d12e47a63e64173a0b8e50f9ce99c4146df3a1a27f72d346cb3563",
+ "thresholds": {
+  "frame_w": 160,
+  "frame_h": 90,
+  "sheet_every": 4,
+  "sheet_cols": 8,
+  "min_frames": 8,
+  "min_median": 0.1,
+  "dup_rel": 0.2,
+  "min_periodic_runs": 3,
+  "period_tolerance": 1,
+  "spike_rel": 6.0,
+  "spike_abs": 3.0,
+  "review_spike_rel": 4.0,
+  "review_spike_abs": 1.5,
+  "outlier_back_ratio": 0.5,
+  "cluster_frames": 12,
+  "sustained_pairs": 3
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab"
+}

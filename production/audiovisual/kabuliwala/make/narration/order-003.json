@@ -1,0 +1,88 @@
+{
+  "edition_id": "x-text-kabuliwala",
+  "kind": "redo",
+  "label": null,
+  "lang": "bn",
+  "max_credits": 6472,
+  "n": 3,
+  "pauses": {
+    "comma": 0.3,
+    "paragraph": 1.2,
+    "sentence": 0.6
+  },
+  "quote_sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
+  "redo_of": "narration-elevenlabs-b4986301",
+  "role": "source",
+  "room": {
+    "allowance": 17416,
+    "ledger_available": 94182.0,
+    "open": 0,
+    "settled": 10944.0
+  },
+  "schema": "eav.narration-order/1",
+  "takes": [
+    {
+      "chars_untagged": 463,
+      "reason": "auto:score-level+truncation",
+      "round": 3,
+      "take_id": "f01s001-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 363,
+      "reason": "auto:score-abrupt_end",
+      "round": 3,
+      "take_id": "f01s007-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 216,
+      "reason": "auto:score-pacing",
+      "round": 3,
+      "take_id": "f01s017-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 213,
+      "reason": "auto:score-abrupt_end+pacing",
+      "round": 3,
+      "take_id": "f01s019-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 421,
+      "reason": "auto:score-abrupt_end",
+      "round": 3,
+      "take_id": "f01s023-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 443,
+      "reason": "auto:score-abrupt_end+pacing",
+      "round": 3,
+      "take_id": "f01s025-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 398,
+      "reason": "auto:score-pacing",
+      "round": 3,
+      "take_id": "f01s026-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 419,
+      "reason": "auto:score-pacing",
+      "round": 3,
+      "take_id": "f01s027-t01",
+      "voice": "narrator"
+    }
+  ],
+  "takes_plan": {
+    "job_draft": "narration-elevenlabs-b4986301",
+    "path": "make/narration/takes-film-01/takes-plan.json",
+    "sha256": "4819475991f4fa7b63ac491d5027793e7380e8678fa657781d6c642704a30af6"
+  },
+  "target": "film-01",
+  "title_slug": "kabuliwala"
+}

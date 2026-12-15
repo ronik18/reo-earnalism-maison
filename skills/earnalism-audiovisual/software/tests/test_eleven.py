@@ -402,6 +402,20 @@ class LedgerTest(_Tmp):
         row = self._rows()[-1]
         self.assertEqual((row["round"], row["reason"]), (2, "redo:owner:too fast"))
 
+    def test_another_title_saying_the_same_frame_is_not_already_generated(self):
+        """Two titles by one author share the spoken author and closing frames in one voice: the first title's
+        generated frame never blocks the second title's first take (same key, other title and edition)."""
+        text = _sentences(1)
+        plan, d = self._write("a", [("f01s001-t01", text)], frames=[("closing", "সমাপ্ত।")], title="t")
+        self.assertEqual(self._reserve(plan, d)[0], 0)
+        self.assertEqual(self._settle("frame-closing", len("সমাপ্ত।"), "gen-t", "সমাপ্ত।")[0], 0)
+        plan2, d2 = self._write("b", [("f01s001-t01", _sentences(1, 5))], frames=[("closing", "সমাপ্ত।")],
+                                title="u", job="narration-elevenlabs-0000bbbb")
+        code, out = self._reserve(plan2, d2)
+        self.assertEqual(code, 0, out)
+        mine = [r for r in self._rows() if r["title"] == "u" and r["take_id"] == "frame-closing"]
+        self.assertEqual([(r["status"], r["round"], r["reason"]) for r in mine], [("reserved", 1, "first")])
+
     def test_resplit_cannot_charge_twice(self):
         """Review C1: a re-split (new random job_draft) of the same title, edition, take id and voice keeps the
         "already generated" check and the round count."""
@@ -430,6 +444,21 @@ class LedgerTest(_Tmp):
         code, out = self._reserve(plan4, d4, 300000, "--redo", "f01s001-t01=tail")
         self.assertEqual(code, 2, out)
         self.assertIn("round 4", out)
+        # after the owner listens and approves one more take in their own words, exactly one take passes the cap
+        code, out = self._reserve(plan4, d4, 300000, "--owner-round", "f01s001-t01=approve the fourth take")
+        self.assertEqual(code, 2, out)                                 # --owner-round alone, without --redo, refused
+        self.assertIn("needs --redo", out)
+        code, out = self._reserve(plan4, d4, 300000, "--redo", "f01s001-t01=owner:fix",
+                                  "--owner-round", "f01s001-t01=approve the fourth take")
+        self.assertEqual(code, 0, out)
+        last = self._rows()[-1]
+        self.assertEqual((last["round"], last["owner_round"]), (4, "approve the fourth take"))
+        self.assertEqual(self._settle("f01s001-t01", len(text), "g-e", text)[0], 0)
+        plan5, d5 = self._write("f", [("f01s001-t01", text)], {"f01s001-t01": "[calm] " + text},
+                                job="narration-elevenlabs-ffff")
+        code, out = self._reserve(plan5, d5, 300000, "--redo", "f01s001-t01=tail")
+        self.assertEqual(code, 2, out)                                 # the grant was for one take only
+        self.assertIn("round 5", out)
 
     def test_score_never_emits_a_redo_that_reserve_refuses(self):
         """score and eleven reserve --redo share the take cap: at 1, 2 and 3 takes the score's action for a

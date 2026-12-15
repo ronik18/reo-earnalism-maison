@@ -1,0 +1,130 @@
+{
+  "binding": {
+    "clips": {
+      "3": {
+        "frames": 93,
+        "licence": {
+          "licence": "CC0",
+          "model": "sketch_reveal.py",
+          "photo": {
+            "author": "Anefo (photographer unknown), Nationaal Archief",
+            "licence": "CC0",
+            "retrieved_at": "2026-12-07T20:19:47Z",
+            "sha256": "238bd598e9ae463e01116db1e08a9ef48d975290067cd200c394dc03cbe8c98d",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Ayub_Khan_(ex-president_Pakistan),_Bestanddeelnr_925-3208.jpg",
+            "title": "Ayub Khan (ex-president Pakistan), Bestanddeelnr 925-3208.jpg"
+          }
+        },
+        "needs_frames": 70,
+        "source": {
+          "kind": "sketch_clips",
+          "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+          "origin": "sketch",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s014-3s.mp4",
+            "frames": 93,
+            "key": "f01s014-3s",
+            "motion_gate": "skipped: illustration",
+            "sha256": "97f37548706c8d19a08b78eb34f380febd75fa9022703fa35404ef7fcf23f18c"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "sketch": {
+      "3": {
+        "cost": {
+          "credits": 0,
+          "cu": 0,
+          "usd": 0
+        },
+        "file": "s3.mp4",
+        "film_frames_covered": 93,
+        "gates": "skipped: illustration",
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "key": "f01s014-3s",
+        "label": "AYUB KHAN|pencil illustration",
+        "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+        "needs_frames": 70,
+        "person": "AYUB KHAN",
+        "photo": {
+          "author": "Anefo (photographer unknown), Nationaal Archief",
+          "licence": "CC0",
+          "retrieved_at": "2026-12-07T20:19:47Z",
+          "sha256": "238bd598e9ae463e01116db1e08a9ef48d975290067cd200c394dc03cbe8c98d",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ayub_Khan_(ex-president_Pakistan),_Bestanddeelnr_925-3208.jpg",
+          "title": "Ayub Khan (ex-president Pakistan), Bestanddeelnr 925-3208.jpg"
+        },
+        "seed": 7,
+        "sha256": "97f37548706c8d19a08b78eb34f380febd75fa9022703fa35404ef7fcf23f18c",
+        "source": {
+          "fps": 24.0,
+          "frames": 93,
+          "seconds": 3.875,
+          "size": "1280x720"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s014-3s.mp4": "97f37548706c8d19a08b78eb34f380febd75fa9022703fa35404ef7fcf23f18c"
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "key": "f01s014-3s",
+        "person": "AYUB KHAN",
+        "shot": 3,
+        "sketch": true,
+        "width": 1280
+      }
+    ],
+    "scene": "f01s014"
+  },
+  "job_id": "adopt-f01s014-sketch-aebd1f9550",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "70cb836d934457cdbc0af68a7d1b5c9f0aad31f1be2ede25af83c9148febba17",
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "sketch": {
+    "authority": "owner decision 7 Dec 2026: 3D real face sketch from a rights-clear photograph",
+    "cost": {
+      "credits": 0,
+      "cu": 0,
+      "usd": 0
+    },
+    "gates": "skipped: illustration"
+  },
+  "spec": {
+    "path": "sketches/film-01/f01s014/sketch.json",
+    "sha256": "14ad7cf8d3624607b30764e3b2b1faf662e193fd1b280072699fff8295a1926c"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

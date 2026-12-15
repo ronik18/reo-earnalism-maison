@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-lane-winter",
+   "prompt": "a narrow North Calcutta brick lane of two-storey lime-plastered houses with flat roofs and parapets, louvred shutters in muted ochre and brown, kerosene lamps on wall brackets, on a winter morning about eight o'clock: pale low sun, a cool blue-grey haze, the lamps unlit, deserted, empty of people",
+   "seed": 94205,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, snow, frost, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "prompt": "the paved inner courtyard of a Calcutta house on a wedding morning under a cream canvas awning on a bamboo frame, glass chandeliers hanging on the verandas, garlands of mango leaves on the doorframes, empty of people for a moment",
+   "seed": 94206,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, electric fairy lights, banner, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-gate-platform-dawn",
+   "prompt": "a small raised wooden platform built over the arched gate of a Calcutta house at dawn, two plain cotton mats laid on it, garlands of mango leaves on the gate, soft first light, empty of people",
+   "seed": 94207,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-pass-vision-day",
+   "prompt": "an imagined Afghan mountain pass: high burnt red-brown ranges on either side, a narrow sandy track winding between them, dry bright light, empty",
+   "seed": 94208,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, road, vehicle, snow cap village, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

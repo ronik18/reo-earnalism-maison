@@ -1,0 +1,71 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s005",
+  "f01s006"
+ ],
+ "items": [
+  {
+   "key": "f01s005-11-t6",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71900,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man in the white chadar keeps his palms joined in namaskar at his chest and gives a slow, deep bow of greeting toward the young lad, then straightens up with a warm smile; the lad grins and bows his head back. The old man at the right stays perfectly still, both hands resting on his single bamboo stick. His joined hands stay still and together. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t6-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t6",
+   "seed": 71901,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man, palms still joined at his chest, slowly turns his head toward the old man with the bamboo stick and nods twice with a warm smile; the old man with the stick nods back slowly. The young lad stands still. Hands stay still and together. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t7",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71910,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man in the white chadar keeps his palms joined in namaskar at his chest and gives a slow, deep bow of greeting toward the young lad, then straightens up with a warm smile; the lad grins and bows his head back. The old man at the right stays perfectly still, both hands resting on his single bamboo stick. His joined hands stay still and together. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t7-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t7",
+   "seed": 71911,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man, palms still joined at his chest, slowly turns his head toward the old man with the bamboo stick and nods twice with a warm smile; the old man with the stick nods back slowly. The young lad stands still. Hands stay still and together. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s006-5-t4",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71950,
+   "width": 896,
+   "height": 512,
+   "prompt": "The old man holds the small striped rug out in front of his chest by its two top corners, one hand on each corner, and gives it two gentle shakes so it ripples softly and a little dust puffs into the sunlight; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. The clothes on the line sway slightly in the breeze. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s006-5-t5",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71960,
+   "width": 896,
+   "height": 512,
+   "prompt": "The old man holds the small striped rug out in front of his chest by its two top corners, one hand on each corner, and gives it two gentle shakes so it ripples softly and a little dust puffs into the sunlight; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. The clothes on the line sway slightly in the breeze. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-kailas-room-day",
+   "prompt": "Kailas babu's small rented front room in daylight, empty of people: plain bare whitewashed walls with nothing on them, red-oxide floor, a low wooden chouki divan with a white sheet, a wooden clothes rack with folded white clothes, an unlit brass hookah on a stand, an iron-barred window, everything spotless",
+   "seed": 93201,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, candle, lit candle, candle flame, burning lamp, lit lamp, oil lamp flame, fire, calendar, poster, framed picture, wall text, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "prompt": "the flat open lime-plastered roof terrace of Kailas babu's lodging under open sky, seen from above at a high angle, the flat roof floor in the foreground, a low waist-high parapet wall running around the edge, a cotton clothes line strung between two short bamboo posts with a plain quilt, a plain white pillow cover and a small striped satranchi rug airing in the sun, neighbouring flat roofs beyond, empty of people",
+   "seed": 93202,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, candle, lit candle, candle flame, burning lamp, lit lamp, oil lamp flame, fire, sloped roof, pitched roof, tiled roof, verandah, awning, canopy, roof overhead, ceiling, pattern on the pillow, face on the pillow, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-inner-room-night",
+   "prompt": "a small inner room of the lodging at night, empty of people: a wooden takhtaposh plank bed, empty and neatly made with a thin mat, a closed wooden shuttered window, a small brass lamp with a low flame on a wall niche, a plain wall",
+   "seed": 93203,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, person in bed, figure at the window, open window, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta brick lane at midday, deserted and empty of people, shuttered houses with flat roofs and parapets, plain unmarked walls, an empty closed black carriage drawn by a pair of two brown horses standing side by side in harness, waiting with no driver and no passengers at an arched wooden doorway, harsh midday sun",
+   "seed": 93204,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, onlooker, figure at a window, figure in a doorway, figure on a balcony, sleeping figure, portrait painting, statue, animal, dog, cat, bird, cow, monkey, coachman, driver, passenger, rider, single horse, one horse, candle, lit candle, candle flame, burning lamp, lit lamp, oil lamp flame, fire, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

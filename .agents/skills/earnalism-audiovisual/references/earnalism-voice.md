@@ -554,6 +554,34 @@ now Eleven v4, passages of 15–30 s, and `voicecheck` with only failures regene
 passage import is built (Task 13, see "Current standard"); the route above stays as written for
 `eleven_v3`, one take per scene. In either case a take's own pauses are re-set by `retime`.
 
+**12 Dec 2026: spoken forms and retimed takes (owner narration fixes).** Use the spoken form only when the owner
+asks for a word to be said differently from the edition. Record it in `specs/spoken-forms.json` (`eav.spoken-forms/1`).
+Each entry is `{scene, take_id, book, spoken, caption?, why}`; `why` cites the owner's words.
+
+`eleven reserve --spoken-forms specs/spoken-forms.json` sends the spoken text. The ledger row records the change:
+`spoken.forms`, `forms_sha256`, `sent_script_sha256` and `sent_chars`. The row's `script_sha256` stays that of the
+tagged book script. `eleven spoken --take <id>` prints the text that is sent.
+
+A form with `caption` changes the film captions only once the take in use was generated with that form. Until then
+the captions keep the edition's words. The edition itself and the take scripts are never edited.
+
+A pause the owner asks for, with no change to the words, can be added to the approved take for free:
+1. Render the take in use with `eav.retime.retime`.
+2. Write `<take_id>.wav` and `<take_id>.retime.json` (`eav.take-retime/1`: take_id, source_audio_sha256, plan
+   `[[start_s, end_s, target_s]]`, why) next to the other redo audio.
+3. Run `import-take --manifest ... --redo-of <job>`. It re-renders the take, compares it sample for sample, and files
+   it as a redo of the same generation with 0 credits and a `derived` record.
+
+A take can also be cut at recorded points (root's cut_at decision, $0), for example when the slicer had exactly as
+many silences as boundaries and had to use all of them. The take audio does not change.
+1. Put `<take_id>.cuts.json` (`eav.take-cuts/1`) next to the take. It holds take_id, the audio_sha256 of that file,
+   cuts `[{after: "<unit_key>#<segment>", at_s}]` and why.
+2. Each cut must fall in a quiet frame by the slicer's own rule. Measure the pause first; never cut inside a word.
+3. Run `import-take --manifest ... --redo-of <job>`. With the take in use's own file it re-slices that take: the same
+   generation, 0 credits, `derived` method `eav.take.slice_take`, and boundary method `override`.
+
+Every route above changes the take set digest. scene-voice then waits for the owner's full listen and a new approval.
+
 ## Never
 
 - Add, drop, repeat or reorder words. Stage directions are never spoken.
@@ -630,3 +658,22 @@ single-voice lines of at least 40 characters; the rate tests judge lines of at l
 - **What it is not.** The score is signal-level: it cannot hear a mispronounced, wrong or repeated
   word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the owner's listen of the
   first package stays the final approval, and every other dimension stays `unassessed`.
+
+## Pause edits inside an ElevenLabs take (14 Dec 2026)
+
+Inside a take the units abut sample for sample, so a sentence end that the voice ran on keeps its short pause
+in the track. Take manifests are hash-pinned and are never edited; the fix is
+`narration/pause-edits.json` (`{"schema": "eav.pause-edits/1", "edits": {"<unit>": {"add_ms": N, "reason":
+"..."}}}`), which the take track (`jobunits.take_track`, through `cli._measured_track`) reads on every build.
+Each edit adds `add_ms` (40–1500) of room tone after the unit, at the level of the quiet frames round the cut
+(`jobunits.edit_floor_db`: the 5th percentile of 10 ms frames over 0.3 s either side, clamped −80 to −45 dBFS;
+a plain RMS of the cut reads the speech decay, and a higher percentile reads a breath in the pause), so the pause grows
+without a change of floor. It is refused unless the unit's gap is
+`take` and its text ends a sentence (`।?!॥.` after closing quotes); a run that does not end a sentence is
+never split. A bad edit stops the build, and a pause-edits file on a non-take job stops it too. Provenance
+records the file's sha256 and the edits used under `take_track.pause_edits`.
+
+Find candidates with a pause audit of the review mix (Kabuliwala `quality/pause-audit-20261214`): list every
+sentence end, check the cut lands on the real sentence end by speech time, and skip any whose cut is uncertain
+(more than about 0.3 s off) or that the owner already accepted. Aim for about 0.6 s after `।`, less inside a
+quotation that runs on. The owner's listen stays the approval.

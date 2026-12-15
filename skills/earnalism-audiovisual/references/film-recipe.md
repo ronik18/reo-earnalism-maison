@@ -66,7 +66,7 @@ scene; the owner approves the reference scene and each finished film (owner deci
    R2's 6 s density and 12 s ceiling, R3 and R12 (one Wan shot per scene) are unchanged. A stretch over 6 s inside one
    unpunctuated clause becomes the scene's single Wan shot (chained clips, each with its own `actions`). For an input
    whose beats leave a stretch over 6 s, `plan-shots` prints the exact stretches and the legal cut times; the
-   deterministic search is `shotplan.r1_min`. Shots with `split: "position"` rows are checked by the reviewer.
+   deterministic search is `shotplan.r1_min`. Shots with `split: "position"` rows are checked by the reviewer. A clause with no 0.15 s pause that no plan can cut within R1 and R12 is root's call under the standing delegation (references/autonomy.md; the owner granted the first ones in person): a scene's input may carry `breath_min {seconds (0.05-0.15), reason}` (who allowed it and how the shorter pauses were measured; `software/scripts/grant_breath.py` writes it), which lets those pauses be cut on for that scene only; the plan records it and the standard stays 0.15 s for every other scene. A shot may also carry `cut_at` (seconds): the cut before it then sits at that time instead of the middle of the measured pause, which must contain it (no word is cut); use it only where the middle leaves the shot before a few milliseconds over R1 and a pause longer than 0.15 s allows an earlier cut.
 1. Narration for the scene is imported and re-timed (section 5). Then `scene-timing --film N --scene <id>`
    measures it: each retimed passage's pauses are mapped in order to its punctuation (`retime.clauses`), placed
    on the scene by the join's recorded offsets, and written to `film/film-NN/shots/<scene>.timing.json`
@@ -75,7 +75,7 @@ scene; the owner approves the reference scene and each finished film (owner deci
    into the input's `timing`); nothing is guessed.
 2. Write the planner input `film/film-NN/shots/<scene>.input.json`: `spine` (one sentence),
    `fidelity` (the reviewer's R7 note), `motifs` (R8), `shots` (`beats: [first, last]`, `subject`, `framing`,
-   `motion` `wan|glide|static`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match`,
+   `motion` `wan|glide|static|hosted|sketch`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match` (`slide`, opt-in, below),
    `bible_refs`, `camera` for glides, `wan_res` `1280x704|896x512` for Wan, `actions` for a Wan shot over 6 s,
    `sound`, `plants`) and `peak {shot, at}`. Without its own `timing` the input uses the `scene-timing` file
    (its `length_s` too: the last shot runs into the tail, captions end with the words), and the approval
@@ -110,10 +110,10 @@ command claims it.
 | **R3** Peak | One marked peak per scene at 70–85% of the way through, a planted preceding shot that motivates it, at least 4 s on screen, a mark in the sound (silence or a synced effect) | `plan-shots` (position, length, plant); `cue` silences the music there and `qc peak_silence` checks it |
 | **R4** Sound matches picture | Every visible sound source is heard; day/night ambience matches; each scene ends with a J- or L-cut into the next | `qc sound_on_picture` (every sfx a shot lists has a placed entry over that shot); the join leaves a 2 s room-tone tail. **Not enforced:** day/night match and the J/L-cut itself (reviewer only) |
 | **R5** Captions | On by default, muxed as a track (burned-in on request); ≤ 2 lines, ≤ 42 characters per line, 1–7 s per cue, ≤ 15 characters per second for Bengali | `film --shots` writes them within the limits; `qc captions` re-checks the written file |
-| **R6** Character lock | Every on-screen person has a bible entry and an anchor still; automatic check of eye colour/count, mole, jewellery, sari border | `plan-shots` (bible refs exist); the still gate checks eye count, hands, anachronisms and DINOv2 similarity to the anchor; the `identity` gate (`qc`, `film --shots`) enforces earring size and torso red against the bible's `anchor_file` and the scene's other shots. **Not enforced:** eye colour, mole, jewellery other than earring size, sari border (reviewer only, at full size; the identity sheet shows ears and torso) |
+| **R6** Character lock | Every on-screen person has a bible entry and an anchor still; automatic check of eye colour/count, mole, jewellery, sari border | `plan-shots` (bible refs exist); the still gate checks eye count, hands, anachronisms and DINOv2 similarity to the anchor; the `identity` gate (`qc`, `film --shots`) enforces earring size and torso red against the bible's `anchor_file` and the scene's other shots. `eav identity-film --root <title>` rolls the per-scene identity reports up over the whole film (`qc/identity-film.json`): a scene where half or more of a character's judged shots are off the anchor on earring size or torso red is named (a whole scene drifting together is only `review` in its own gate), a scene whose median anchor cosine is a robust outlier among at least four is listed as an advisory face drift, and scenes with no judged shot are listed. Verdict `pass`, `review` or `not_run`, never `fail`: advice for the reviewer, not a gate. **Not enforced:** eye colour, mole, jewellery other than earring size, sari border, age and build (reviewer only, at full size; the identity sheet shows ears and torso) |
 | **R7** Fidelity | No frame contradicts the current or neighbouring scene's text (a "shut carriage" has no open window) | reviewer only: the `fidelity` note, `R7?` flag when absent |
-| **R8** Motifs | Each scene reuses at least one earlier motif, changed (the empty bed, the birdcage, the slats) | reviewer only: `motifs`, `R8?` flag when absent |
-| **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming the author only, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure lives off-screen (Maison's title page and player, and each media file's metadata) | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `film --shots --title --author` makes the cards (`--narrator` is still accepted, never rendered, and prints a notice); every film mp4 carries `comment` and `description` = "Illustrations and narration are AI-generated (Earnalism)." |
+| **R8** Motifs | Each scene reuses at least one earlier motif, changed (the empty bed, the birdcage, the slats) | `plan-shots` flags `R8?` when a scene declares no `motifs`; `retention` warns when a scene after the first declares none or none an earlier scene declared (`retention.motif_chain`, advice only). Whether the motif is *changed* is reviewer only |
+| **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming the author only, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure lives off-screen (Maison's title page and player, and each media file's metadata) | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `retention` also warns (advice) when the cold-open line lands after the first 10 s (`retention.hook_window`; the 30 s `cold_open` rule stays the gate); `film --shots --title --author` makes the cards (`--narrator` is still accepted, never rendered, and prints a notice); every film mp4 carries `comment` and `description` = "Illustrations and narration are AI-generated (Earnalism)." |
 | **R10** Audio and safety | Master −16 LUFS ±1, true peak ≤ −1.5 dBTP; ≤ 3 flashes a second; luminance jumps over 25% only on a deliberate cut | `film --shots` and `qc` (loudness, true peak, flashes against the planned cuts) |
 | **R11** Paper edit first | Each scene's AV script, shot list and compute budget approved with a stopwatch pass before generation | `plan-shots --approve`; jobs declaring `"scene"`, `cue` and `film --shots` refuse unapproved scenes |
 | **R12** Cheap film (owner, 29 Nov 2026, "C plus B") | A film is mostly slow camera glides over stills; Wan clips only for a scene's key beat(s), so a scene costs about US$1–2 | `plan-shots`: more `motion: "wan"` shots than the limit is a refusal that names the shots and the limit. The limit is `rates.json` `film_max_wan_shots_per_scene` (owner-set), else 1; the title's `orchestrate.json` `max_wan_shots_per_scene` may only lower it (a higher value is refused). Only the owner may allow more, at approval (below). Not applied to a plan that is already approved |
@@ -140,8 +140,10 @@ continuations) have no such record and are not re-judged: the limit applies at t
 any `plan-shots` run, refused or not, rewrites `<scene>.json` and so drops an existing approval (a plan, once
 approved, is re-run only to be changed); a re-plan of scene 14 needs the override or a lower count.
 
-Layer grades (present, memory and imagined each with its own grade) are **not built**: nothing grades by
-layer and Wan shots are not graded; the reviewer checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are
+Layer grades: each shot is colour-graded by its `layer` after it is rendered (`film.render_shot`, filters in
+`references/layer-grades.json`): present is the house look and is left alone, memory is muted and warm, imagined is
+cooler and lifted. The looks are the implementer's defaults, not yet reviewed by the owner; changing a filter
+re-renders that layer's cached shots. The grade applies to still, glide and Wan shots alike; the reviewer still checks the light. `plan-shots` also prints advice-only `L1?`–`L7?` lines from recurring reviewer findings (`software/eav/shotlint.py`; never a refusal): L1 dissolve only between layers and a layer change needs one; L2 more than one layer flip per 12 s; L3 a lettered object (ledger, petition, cheque…) with no plain/unlettered qualifier; L4 the same camera move three shots running, or fewer than 3 distinct moves in 8+ glides; L5 a visible flame with no flame sound; L6 a person word with empty `bible_refs`; L7 neighbouring shots whose subjects overlap by half or more. The `?`-suffixed codes (`R7?`, `R8?`) are
 reviewer flags, never refusals. Every enforced rule is a refusal: do not rewrite the plan's numbers to pass,
 change the shot.
 
@@ -286,8 +288,9 @@ nothing is guessed.
   family (tonic, onset rate, pulse, low end; a stem's role is its item's `role`, else the word in its key);
   then `cue --film N --scene <id> --stems <job> --fx fx.json` writes `audio/<scene>.mix.wav` and `.mix.json`.
 - The cue places stems at the plan's cut times, high-passed at 90 Hz, **music silent for 0.4 s on the
-  peak** (recorded; `qc` requires the music bus below −80 dBFS there), ducked 80 ms attack / 400 ms
-  hold / 800 ms release, scaled so voice sits **17 dB over the music** in speech (refused outside
+  peak** (recorded; `qc` requires the music bus below −80 dBFS there), ducked **smoothly** (it looks ahead: the score is
+  fully down as a word starts after a 0.25 s raised-cosine fall, stays down across pauses under 1 s, and recovers over
+  1.4 s; looped stems crossfade 1.5 s at the wrap; `film-quality` warns, unscored, when the score swells in a short pause), scaled so voice sits **17 dB over the music** in speech (refused outside
   16–18 dB), stereo throughout, −16 LUFS, ≤ −1.5 dBTP. No fade on the scene's end: the film's last
   scene fades in assembly. **Never borrow another scene's cue or slice a stem to fill a gap**: a scene
   without its own cue is not mixed.
@@ -403,6 +406,53 @@ for the exact still it was made from (same image sha256; its job must record Dep
 own notebook name it); a glide still with no matching map still refuses at assembly. Licences and provenance go
 into `jobs/<adopted job>/adoption.json`; the stills get a recorded pick. The same adoption again changes nothing.
 
+Hosted clips (the vidIQ route, owner-approved 7 Dec 2026 for MiniMax H3 768p and Veo 3.1 Lite/Fast 720p; the model terms are still to be recorded by the owner): a `hosted` shot's clip is imported by `import-hosted`, never by `adopt` (`adopt` still binds its start still): [hosted clips](hosted-clips.md).
+
+### Sketch shots
+
+Owner decision, 7 Dec 2026: "Sketch has to be a 3D real face sketch". A real person may be shown as a realistic pencil
+portrait **drawn on screen** from a rights-clear photograph, labelled on screen `<NAME> / pencil illustration`; never
+an invented face, never a photograph shown as a drawing. Put `"motion": "sketch", "sketch": {"person": "<bible id or
+plain name>", "label": "NAME|pencil illustration"}` on a shot of the planner input: no picked still, no `camera`, no
+`wan_res` or `hosted_res`. It is approved only by `plan-shots --approve --by --reviewer`, which records
+`approved.sketch_shots`; `require_approved` refuses a stored plan whose sketch shots differ from that list. It is never a
+Wan, Colab or Modal job item, R12 does not count it, it costs 0 CU, 0 credits and US$0, and R1/R2 hold it to the
+ordinary limit (6 s). Root draws the clip LOCALLY: `python3 software/scripts/sketch_reveal.py PHOTO.jpg s1.mp4 --photo
+--seconds <shot + 1 s> --label "NAME|pencil illustration" --seed 7` (1280x720; keep the label inside the 48 px x 27 px
+overscan the encoder crops), then `eav import-sketch --root R --spec sketch.json` (0 CU, no network, never run by
+`orchestrate`; the scene state before it is `sketch_import`, waiting on the operator):
+
+```
+{"schema": "eav.sketch-clips/1", "scene": "<scene id>",
+ "clips": [{"shot": 1, "person": "...", "label": "NAME|pencil illustration", "seed": 7, "file": "s1.mp4",
+            "sha256": "<of the mp4>", "key"?: "<scene>-1s",
+            "photo": {"title": "...", "author": "...", "source_url": "https://...", "licence": "CC0",
+                      "retrieved_at": "2026-12-07T05:00:00Z", "sha256": "<of the source photo file>"}}]}
+```
+
+Hard refusals (nothing written): a licence other than `CC0`, `CC0 1.0`, `Public domain` or `PDM` (CC BY and the like
+need an on-screen credit, and no attribution is drawn); a label without the `pencil illustration` line, or a person or
+label other than the approved plan's; a size other than 1280x720; a measured fps outside 23.5–60.5; a clip that does not
+cover its shot plus `shotplan.CHAIN_MARGIN` frame at 24 fps by its measured fps (the reveal holds its last frame about
+1.2 s; a longer shot is re-planned or redrawn, never looped or frozen); a sha256 mismatch; a `file` that is not a
+relative path inside the spec's folder (no `..`, no symlink); a shot that is not a sketch shot of the approved plan.
+There is **no motion gate, face gate or identity gate** (an illustration is not a photographic face; the adoption
+records `"gates": "skipped: illustration"`, `qc` lists the clip in the cut's media without judging it, and `shot-score`
+scores a sketch take on its review, sync and technical checks only). The import writes the adoption like a hosted clip
+(`jobs/<id>/adoption.json`, an adopted `film_clips` job; a copy at `film_clips/<id>/clips/<key>.mp4` that `film --shots`
+re-hashes before it renders), one `decisions.jsonl` row (kind `sketch`, facts only) and a row per photo in
+`film/film-NN/sketch-rights.json` (title, author, source_url, licence, retrieved_at, sha256) for the rights sign-off. A
+CC0 or public-domain photo needs no on-screen credit, so the end card adds none. Derived languages import their own
+sketch clip (the label is in the picture).
+
+| motion | picture | made by | gates | cost |
+|---|---|---|---|---|
+| `glide` | picked still + depth map | `eav glide` (local) | still gate | stills job |
+| `static` | picked still | local encode | still gate | stills job |
+| `wan` | Wan 2.2 clip chain | `job film_clips` | motion, face, identity | CU (R12 limit) |
+| `hosted` | one vidIQ clip from the picked still | `import-hosted` | motion, face, drift, identity | vidIQ credits |
+| `sketch` | one pencil-portrait clip from a CC0/PD photo | `sketch_reveal.py --photo`, `import-sketch` | none (illustration) | 0 |
+
 ## 9. Assembly (`film --film N --shots --logo … --end-card … --title T --author A [--burn]`)
 
 Every scene needs its **approved** plan (`film/film-NN/shots/<scene>.json`) and its scene mix. Each
@@ -412,7 +462,9 @@ shot, its input files and the code version, so a rerun re-renders only what chan
 film for one shot). The cut also writes `timing.json` (clause timing on the film's timeline, as section 14) and
 `film.episodes.json` (each episode's names, start/end markers and recap, measured on the cut; `bundle-film`
 carries it, checked against `contracts/film-episodes.schema.json`). A Wan shot with several takes needs `film/film-NN/clip-picks.json`
-(`{"<scene>/<n>": "<take's last key>"}`). A still whose `gate.json` is a certain fail is refused
+(`{"<scene>/<n>": "<take's last key>"}`). A Wan take that holds still before it acts (qc `new_info` over its
+first seconds) can play from later in its chain: `film/film-NN/clip-in.json` `{"<scene>/<n>": seconds}` (root's
+call, logged) skips that much of the chain's start; the rest must still cover the shot, or film stops. A still whose `gate.json` is a certain fail is refused
 unless a pick/override records a reason.
 
 `assemble_shots` joins at 24 fps with one xfade per transition (dissolve 0.8 s; a cut or match is a
@@ -427,6 +479,23 @@ changes). Captions follow R5: a cue over 15 cps may start up to 0.3 s early and 
 to 1.0 s late, then merge with a neighbour if still too fast; **no merge crosses a chapter heading**
 (a fast unit before a heading may extend up to 1.5 s into the chapter-break pause). Master −16 LUFS,
 true peak ≤ **−1.5 dBTP**, 1.6 s end-of-picture fade.
+
+Two opt-in capabilities (C4, C5 of [sekalnama-study.md](sekalnama-study.md); a plan that uses neither keeps its exact
+shot cache keys and filter graph, pinned by `tests/test_callouts.py`):
+
+- **Slide.** `transition_in: "slide"` joins a shot to the one before it with ffmpeg `xfade=transition=slideleft` over
+  `film.SLIDE_S` = 0.6 s (a hard vertical edge; the new picture pushes the old one off to the left), laid out by
+  `edit_lengths` exactly as a dissolve is (centred on the planned cut, limited to half the shorter shot, 14 frames at 24
+  fps). Use it between sets; the advisory lint `L1?` still reads a layer change as wanting a dissolve. qc's hitch gate
+  was checked on slides over flat, blob and gradient pictures and passes them.
+- **Callouts.** A shot may carry `callouts: [{"text", "at", "dur", "pos"}]`: `text` one line of at most 24 characters,
+  `at` and `dur` seconds from the shot's start (the label must lie inside the shot; `dur` at least 1 s; at most 3 a
+  shot), `pos` `upper-left|upper-right|lower-left|lower-right`. The one default style: a rounded label with a dark red
+  fill, a gold border and white text, in the caption fonts (`eav/callouts.py`). Rule **R14** (hard) keeps the box inside
+  the 5 % title-safe area and clear of both caption bands and the logo, and refuses two labels that overlap in time and
+  place; the render re-measures the real text and refuses a label that would leave the area. `film --shots` draws them
+  with the picture (both the plain and the `--burn` rendition), under the burned captions. The callouts are part of
+  the shot's cache key (so a changed label re-renders that shot's clip) and of no other shot's.
 
 One scene alone (a reference scene): `status --scene <ID>` walks only that scene's route, and `film --shots
 --scene <ID>` assembles it into `film/film-NN/film-NN-<ID>.mp4` (its own `scene_film` artifact; `qc` checks it
@@ -562,7 +631,12 @@ The record also pins the gate's code: `code_sha256` is the sha256 of `facegate.p
 `identitygate.py`. A gate
 reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal that
 record, the labels file is unchanged and the gate's source still has that sha256; any change to the gate's code
-needs `calibrate --record` again. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
+needs `calibrate --record` again. When the labelled files are no longer anywhere (the owner's local tree lost them, 7 Dec 2026), a
+gate edit that does not touch detection is carried over instead: `scripts/gate_equivalence.py --old-commit <sha the record pins> --out M.json MEDIA...`
+runs the old and the current face gate on real clips and stills in both modes and `calibrate --gate face --carry-over M.json` appends
+one link to the record's `carried_over` chain, only when every compared verdict is identical (`pairs` > 0; the old and new code shas
+must be the record's and the gate's). The verdicts then say `calibration_basis: carried_over`; the labelled result, `calibrated_on` and
+`code_sha256` stay what was measured, and any later edit breaks the chain until it is carried again or re-recorded. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
 (12a's performed motion goes to review), tn 3, fn 0; the grids kept the current values (motion `spike_rel` 7 would
 miss take 3). Identity (29 Nov, YuNet and SFace at their pinned sha256; anchor `film-01/stills/f01s013-3.png`, the
 mother's face box `[909, 87, 172, 210]`): set A (shot 7 still, shot 10 take 13s, the owner-rejected shot 11
@@ -643,7 +717,36 @@ python3 -m eav.cli retouch <key> --root <title root> --film N \
     --region x,y,w,h[:ellipse|rect] [--region ...] --reason "<what is removed>"
 ```
 
-- Coordinates are the still's own pixels; `ellipse` is the default shape. Each region is at most
+Map and chart lettering (garbled labels the image model invents on a map, a chart or paper) is the
+second use. Use `:text`, not `:rect`:
+
+```
+python3 -m eav.cli retouch <key> --root <title root> --film N \
+    --region x,y,w,h:text [--region ...] --reason "map lettering removed"
+```
+
+- `:ink` masks only the dark glyph strokes inside the box (found against a local closing of the
+  luminance, with a threshold that adapts to the paper grain); rivers, route lines, coastlines and
+  the paper are left alone. `:text` is `ink`, and falls back to the whole box when more than 20% of
+  the box is still dark after the ink mask (red or blue lettering, or letters joined to a line).
+  A `:rect` fill over a label leaves a smudge and cuts through the map lines nearby; keep `:rect`
+  for a defect that is not lettering. An ink/text box may be at most 12% of the image; the 3% and
+  6% limits count the pixels actually masked, so one call can carry many label boxes. A box with
+  no stroke is allowed as long as another box in the call has some.
+- Work from the **original pick**: `retouch-undo` the older links, then retouch once with every
+  label box (a call that would mask more than about 5% is split into a chain). Look at the result
+  at full size and run a residual scan (a detector for dark clusters, numbered boxes on a contact
+  sheet): label boxes you missed are added as new `:text` regions, never painted by hand.
+- The residual scan is `python3 scripts/lettering_scan.py --out DIR still.png ...` (in `software/`): it
+  writes numbered contact sheets with a 100 px grid and `boxes.json`. View every sheet, pick the labels
+  that are still large, and retouch them. `:text` decides "red or joined to a line" by the share of the
+  box that stays dark, so keep a box tight around a red word (a loose box falls below the 20% limit and
+  the word stays); a word rotated about 45 degrees is larger than a letter group (60x200 px) and is
+  skipped by `:ink`: use `:rect` with a tight box on flat paper.
+- Left on purpose: tiny fine print, labels lying on a route line, real printed props (a book cover,
+  a compass rose, a poster) and anything the shot needs to be readable.
+
+- Coordinates are the still's own pixels; `ellipse` is the default shape (`rect`, `ink`, `text` too). Each region is at most
   3% of the image and all of them at most 6%; the CLI refuses a region outside the image, a larger
   one, and an empty reason. Use it **only** for small defects; never to change a character, a face,
   clothing, a pose or the composition (that is a new prompt and a stills job for that key).
@@ -661,6 +764,10 @@ python3 -m eav.cli retouch <key> --root <title root> --film N \
   `retouch-undo <key> --root ... --film N --reason "..."` retires the newest (kept on record); the
   key falls back to the retouch before it, else to the import. A retouched file that no longer
   matches its recorded sha256 stops `film`.
+- `--job <stills job id>` (on `retouch` and `retouch-undo`) works on that job's file instead of the key's
+  newest import. Use it when the film's pick for the key is from an older job (the film takes the scene's
+  picked file): `retouch` on the newest import then never reaches the film. Check with a preview or
+  `status`; a retouch whose source job the film picks is not reported stale.
 - Look at the retouched still before the film uses it. `status` lists the retouched keys; the film
   artifact's `stills_by_key` gives a retouched key as `{job_id, retouch: {path, sha256, n, reason,
   source_path, source_sha256, ...}}` and `retouched_keys` lists them.

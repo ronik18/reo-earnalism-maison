@@ -413,8 +413,9 @@ def _r_shot_span(c, d):
 
 def _r_clips_gate(c, d):
     scores, _ = _scores(c)
-    takes = {k: s for k, s in scores.items() if s.get("kind") == "film_clips"}
-    wan = [s for s in c.meta.get("shot_spans") or [] if s.get("motion") == "wan"]
+    # shotplan.GATED_CLIP_MOTIONS: a sketch clip is an illustration with no motion gate (owner decision 7 Dec 2026)
+    takes = {k: s for k, s in scores.items() if s.get("kind") == "film_clips" and not s.get("illustration")}
+    wan = [s for s in c.meta.get("shot_spans") or [] if s.get("motion") in ("wan", "hosted")]   # both are gated film_clips takes
     if not takes:
         if wan:
             return c.item(d, "not_run", f"{len(wan)} Wan shot(s) in the cut have no shot score, so no motion gate state")
@@ -873,7 +874,8 @@ def _r_period(c, d):
 def _r_factcheck(c, d):
     want = "the reviewer's factcheck.json bound to the current scripts, every claim supported"
     ad = (c.rec.data.get("source") or {}).get("adapter") or {}
-    p = Path(str(ad.get("input_path") or "")).parent / "factcheck.json"
+    from . import sourcerights
+    p = sourcerights.resolve_stored(str(ad.get("input_path") or ""), c.rec.root).parent / "factcheck.json"
     doc = _json_file(p) if ad.get("input_path") else None
     if not isinstance(doc, dict):
         return c.item(d, "fail", f"no factcheck.json beside the series outline ({p})", want)

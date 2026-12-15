@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "22ea0724386b6c627f38adab5a8acd8ccbf761b9a3715a6e34cedaef81270ce4",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-17",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 4,
+      "identity": 3,
+      "story": 4
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 2,
+      "story": 1
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "reaching left hand on the doorpost is slightly elongated at the forearm, with a studded cuff; fingers read correctly, a look only"
+    },
+    "B": {
+      "period": "hard-hatted figure in modern work clothes standing in the lane at right, overhead wires and a wall switch box by the door",
+      "identity": "collared modern button shirt, left of frame, unlike a dhoti-era costume",
+      "story": "bright dry hazy day, no rain-dark lane, no hand on the doorpost"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the hard-hat figure and wall switch were mere downscale artefacts and a dry day were acceptable"
+}

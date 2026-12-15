@@ -1,0 +1,34 @@
+{
+  "advisories": {
+    "f01s003-2": {
+      "candidate": 3,
+      "why": "gate needs review: possible anachronism: modern high-rise building"
+    },
+    "f01s003-5": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: electric cable, gas cylinder, modern high-rise building, spotlight"
+    },
+    "f01s003-6": {
+      "candidate": 3,
+      "why": "gate needs review: possible anachronism: modern high-rise building"
+    }
+  },
+  "choices": {
+    "f01s003-2": {
+      "candidate": 3,
+      "file": "stills/stills-a5edeb91/f01s003-2--c3.png",
+      "sha256": "f6b7ce96c411257d7b677b9cfaba08f4a6d2661d2c40b8cd7f7cfa6a5286d3b6"
+    },
+    "f01s003-5": {
+      "candidate": 2,
+      "file": "stills/stills-a5edeb91/f01s003-5--c2.png",
+      "sha256": "ea6cdf5324fce61dceafd6d0e15ecd939e2483683c36bdbd75be62f23b057a51"
+    },
+    "f01s003-6": {
+      "candidate": 3,
+      "file": "stills/stills-a5edeb91/f01s003-6--c3.png",
+      "sha256": "45c7d0ce96d3954950d2b6d8013283a107aec5d9e5e2a06aeb4514846341242b"
+    }
+  },
+  "job_id": "stills-a5edeb91"
+}

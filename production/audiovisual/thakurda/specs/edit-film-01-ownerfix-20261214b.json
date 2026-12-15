@@ -1,0 +1,16 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s019-8",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s019-8--c1.png"},
+   "refs": [],
+   "instruction": "Remove the headless figure in the middle of the picture, the white shirt with crossed arms and the purple shawl over one shoulder standing in front of the dark doorway, so there is no body there at all; the dark wooden door, its frame and the plain lane wall show plainly where the figure was; keep the old man with white hair and beard in the left foreground, the grey-bearded old man and the black-bearded man in the grey shawl on the right, their faces, eyes and clothes, the overhead wires and the warm hazy sunlit lane exactly as they are",
+   "negative": "headless body, body without head, extra person, crossed arms, purple shawl, floating clothes, empty shirt, missing head, deformed person, text, letters, watermark, signature",
+   "seed": 61645,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

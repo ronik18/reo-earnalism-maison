@@ -1,0 +1,168 @@
+{
+  "binding": {
+    "clips": {
+      "10": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "vidIQ/veo-3.1-lite",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+            "read_on": "2026-12-07",
+            "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 145,
+        "source": {
+          "job_id": "job_e22a6a5f-2897-4c65-8227-03d7ec97458d",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite",
+          "origin": "hosted",
+          "provider": "vidIQ",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s001-10h.mp4",
+            "frames": 192,
+            "key": "f01s001-10h",
+            "motion_gate": "gated on adoption",
+            "sha256": "5783c1f787627275411a506122d279757d1643ede61ef8bb36acd69425854ecc"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "10": {
+        "credit_unit": "vidIQ credits",
+        "credits": 80,
+        "file": "f01s001-10.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0126,
+            "last_hist": 0.0452,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": true,
+            "expect_no_face": false,
+            "faces_found": 0,
+            "needs_review": true,
+            "notes": [
+              "REVIEW not judged: frames 0-190 (96 samples); a character is expected (shot plan) but no eye on a face was judged in 96 of 96 sampled frame(s): look at them on the sheet"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "job_e22a6a5f-2897-4c65-8227-03d7ec97458d",
+        "key": "f01s001-10h",
+        "model": "veo-3.1-lite",
+        "needs_frames": 145,
+        "prompt": "The soldier crouched in the trench stays turned away from camera, a white plume of breath rises and fades, fine snow drifts past, a faint wind moves the wool of his coat. Static locked-off camera, flat illustrated style kept exactly as the first frame.",
+        "provider": "vidIQ",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-09T19:16:05Z",
+        "sha256": "5783c1f787627275411a506122d279757d1643ede61ef8bb36acd69425854ecc",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "a0855b15ecca68e2e82db107a65cf5fbedee8b6469cf74759d214faa7cd75b9c",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+          "read_on": "2026-12-07",
+          "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+        },
+        "vidiq_job_id": "job_e22a6a5f-2897-4c65-8227-03d7ec97458d"
+      }
+    }
+  },
+  "files": {
+    "clips/f01s001-10h.mp4": "5783c1f787627275411a506122d279757d1643ede61ef8bb36acd69425854ecc"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 80,
+      "import_credits": {
+        "vidIQ": 80
+      },
+      "month_cap": 3600,
+      "month_credits_after": {
+        "2026-12": 80
+      },
+      "providers": {},
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 80
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s001-10h",
+        "model": "veo-3.1-lite",
+        "shot": 10,
+        "source_job": "job_e22a6a5f-2897-4c65-8227-03d7ec97458d",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s001"
+  },
+  "job_id": "adopt-f01s001-hosted-50e9e60aee",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s001-10h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "6154d492ccd5669c6f7a3f34a1d761c0991c8ae9b28c4928c98df2f1b0e91f0c",
+  "scene": "f01s001",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s001/hosted.json",
+    "sha256": "9135926b7e8712aeb5dd69ea1adb0114cd8f9d803517e5f61129379205204461"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

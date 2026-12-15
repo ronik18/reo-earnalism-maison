@@ -88,6 +88,32 @@ narration was imported. `job narration --reel N` is refused once shots are plann
 3. Build and import the new reel narration, run a fresh `reel N --plan-shots`, build the
    keyframes and the clip batches again from the new `shots.json`.
 
+### The $0 route: the film's own narration and still shots (root, 12 Dec 2026)
+
+For a Short cut from the film without any generation (no Colab, Modal or ElevenLabs):
+
+1. `reel N --script reel-N.json` with lines that are exactly a span of whole sentences of the film's narration
+   (the hook, `lines[0]`, still at most 8 words, so the span starts on a short sentence).
+2. `reel N --excerpt-of <film narration job> --span <first unit_key>..<last unit_key>` files those units' WAVs
+   (the takes the film uses, redone units included) byte for byte as reel-N narration: 0 credits, the parent's
+   engine and model, and a manifest `excerpt` block with the parent job, the span and every source path and sha256.
+   It refuses a span that does not start after and end on a sentence end, or whose words differ from the script's.
+   The first and last unit become track edges (silence trimmed to the speech, room tone under it).
+3. `reel N --plan-shots` measures it like any reel narration (60 or 120 s +- 3 s, R20 and R27 unchanged).
+4. `reel N --still-shots shots-stills.json` renders planned shots locally at 1080x1920, one shot length each
+   (121 frames), from stills the record holds (a picked portrait outpaint, a touchup crop, a film still):
+   ```json
+   {"shots": [{"id": "shot-01", "source": "<title root>/edit/<job>/<key>--c2.png", "move": {"type": "glide", "zoom": 0.04}},
+              {"id": "shot-02", "source": "<a landscape still>", "move": {"type": "pan", "x0": 0.2, "x1": 0.6}}]}
+   ```
+   `glide` is a flat push-in of a 9:16 still (`eav.glide.render`, `size` 1080x1920; optional `pan_x`, `pan_y`,
+   `ease`); `pan` slides a 9:16 window at the full height of a landscape still from `x0` to `x1` (fractions of the
+   travel; `eav.glide.pan_window`). Each shot is a `reel_clip` of `job_kind` `reel_still` with its source path, sha256
+   and artifact, the move, `generated_motion: false` and the plan and narration it is bound to; it is never a Wan
+   import. A shot held by a `reel_clips` batch is refused, and a re-render needs `--replace`.
+5. `reel N --score ...` assembles as before (the reel records `picture: reel_still`). Review every shot at full
+   size (references/anomaly-review.md) before anything is pushed.
+
 ## Pictures
 
 1. Keyframes (`job stills --reel N`): one FLUX still per shot from the title's world
@@ -194,7 +220,8 @@ AI-generated (Earnalism)."), never into the picture.
 ## Caption (written by `reel N --script`)
 
 Title-case hook plus one emoji, then the spoken script, then about five hashtags that
-always include `#earnalism #learnalism #theearnalism`, then the closing line "AI-generated
+always include `#earnalism #learnalism`, plus `#theearnalism` only while
+contracts/public-site.json makes the website public (`site.tags`), then the closing line "AI-generated
 visuals and narration." (added unless the caption already carries it). No engagement bait.
 
 ## Review the reel

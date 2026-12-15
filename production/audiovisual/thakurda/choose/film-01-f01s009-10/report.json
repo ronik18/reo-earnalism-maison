@@ -1,0 +1,38 @@
+{
+  "applied": {
+    "recorded": true,
+    "why": "recorded in clip-picks.json as a root-autonomous pick"
+  },
+  "candidates": [
+    {
+      "eligible": true,
+      "key": "f01s009-10-c1",
+      "label": null,
+      "level": null,
+      "score": null,
+      "why": null
+    }
+  ],
+  "decided_at": "2026-12-07T17:03:08+00:00",
+  "kind": "clip",
+  "margin": null,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "only one eligible candidate (f01s009-10-c1); no review needed"
+  ],
+  "request_sha256": null,
+  "reviewers": [],
+  "reviews": [],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s009-10",
+  "scores": {},
+  "status": "only_eligible",
+  "winner": "f01s009-10-c1",
+  "winner_label": null
+}

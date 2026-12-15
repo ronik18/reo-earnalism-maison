@@ -9,9 +9,17 @@ imported still with OpenCV (Apache-2.0), on the CPU, with no model and no random
   {"op": "recolor", "box": [...], "from": {"hue": [h0, h1], "sat_min": s}, "to": "#F4F1EA"}
   {"op": "fill", "box": [...], "sample": [x, y]}
   {"op": "clone", "box": [...], "from": [dx, dy]}
+  {"op": "patch", "box": [...], "file": "touchup/patches/<name>.png", "sha256": "<hex>"}   (set the box to a
+      hand-composited image of exactly the box's size, kept in the title and hash-checked; for a repaint the
+      other ops cannot express, such as moving an object. The patch file is part of the job's evidence.)
   {"op": "bridge", "box": [...], "slope": s}   (repaint the box by blending the column just left of
       it into the column just right of it along lines of the given slope (dy/dx, -1..1), so a sloped
       wall edge, skirting or floor line runs straight through where an object was)
+  {"op": "heal", "box": [...]}   (redraw the selection with retouch's fill: harmonic from its edge plus texture
+      sampled from a ring of untouched pixels, seeded from the image's own sha256, so it is deterministic; for
+      removing an object from a plain ground, such as a frame on a wall or a figure in an empty plate. Retouch's
+      small-defect rule holds: one heal selection at most 3% of the image, an item's heal selections at most 6%.
+      No op-specific keys.)
 
 Boxes are source pixel coordinates, x1/y1 exclusive. Every op may narrow its box with
 "mask": "box" (default) | "ellipse" (inscribed) | "color" ("target": "#RRGGBB", "tol": RGB
@@ -20,7 +28,14 @@ pixels outside every box stay byte-identical. Hues are degrees 0-360 (h0 > h1 wr
 red); saturation (chroma: max - min channel) and lightness are 0-1. recolor keeps each
 pixel's Lab lightness by default; "lightness": "shade" puts the target's lightness under the pixels' own shading instead (a
 coloured sari edge to white without leaving a grey stripe).
+
+An item may also carry "crop": {"box": [x0, y0, x1, y1], "size": [w, h]} (12 Dec 2026): after its ops (which may
+then be empty) the box is cut out and scaled with Lanczos to w x h, for a 9:16 subject crop of a close-up that will
+not outpaint. The box's aspect must match the size's within 1%, and the scale may not exceed 4x. The mask is cropped
+and scaled the same way (nearest).
 """
+from pathlib import Path
+
 import numpy as np
 
 try:
@@ -28,14 +43,18 @@ try:
 except ImportError:  # pragma: no cover - reported by apply()
     cv2 = None
 
-OPS = ("inpaint", "recolor", "fill", "clone", "bridge")
+OPS = ("inpaint", "recolor", "fill", "clone", "bridge", "patch", "heal")
 MASKS = ("box", "ellipse", "color", "line")
 RADIUS = (3, 15)
 FEATHER = (0, 20)
 DEFAULT_FEATHER = 3
 MAX_OPS = 40
+CROP_MAX_SCALE = 4.0
+CROP_ASPECT_TOL = 0.01
+CROP_MAX_SIDE = 4096
 _OP_KEYS = {"inpaint": {"radius", "method"}, "recolor": {"from", "to", "lightness"},
-            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}}
+            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}, "patch": {"file", "sha256"},
+            "heal": set()}
 _COMMON = {"op", "box", "mask", "target", "tol", "grow", "feather", "line", "width", "note"}
 
 
@@ -66,11 +85,44 @@ def _hex(v, what):
         raise ValueError(f"{what} must be a #RRGGBB colour, not {v!r}") from None
 
 
-def validate_ops(ops, size) -> list:
+def validate_crop(crop, size) -> dict:
+    """Check an item's crop {"box": [x0, y0, x1, y1], "size": [w, h]} against an image size (w, h)."""
+    w, h = size
+    if not isinstance(crop, dict):
+        raise ValueError('crop must be {"box": [x0, y0, x1, y1], "size": [w, h]}')
+    extra = set(crop) - {"box", "size", "note"}
+    if extra:
+        raise ValueError(f"crop: unknown field(s) {', '.join(sorted(extra))}")
+    box, out = crop.get("box"), crop.get("size")
+    if not (isinstance(box, list) and len(box) == 4 and all(_int(v) for v in box)):
+        raise ValueError("crop box must be [x0, y0, x1, y1] integers")
+    x0, y0, x1, y1 = box
+    if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):
+        raise ValueError(f"crop box {box} is not inside the {w}x{h} image")
+    if not (isinstance(out, list) and len(out) == 2 and all(_int(v) and 0 < v <= CROP_MAX_SIDE for v in out)):
+        raise ValueError(f"crop size must be [w, h] integers from 1 to {CROP_MAX_SIDE}")
+    bw, bh = x1 - x0, y1 - y0
+    if abs((bw / bh) / (out[0] / out[1]) - 1) > CROP_ASPECT_TOL:
+        raise ValueError(f"crop box {bw}x{bh} does not have the aspect of size {out[0]}x{out[1]} "
+                         f"(within {CROP_ASPECT_TOL:.0%})")
+    if out[0] / bw > CROP_MAX_SCALE:
+        raise ValueError(f"crop box {bw}x{bh} would upscale more than {CROP_MAX_SCALE:g}x to {out[0]}x{out[1]}")
+    return crop
+
+
+def _crop(arr: np.ndarray, crop, resample) -> np.ndarray:
+    from PIL import Image
+    x0, y0, x1, y1 = crop["box"]
+    im = Image.fromarray(np.ascontiguousarray(arr[y0:y1, x0:x1]))
+    return np.asarray(im.resize(tuple(crop["size"]), resample))
+
+
+def validate_ops(ops, size, allow_empty=False) -> list:
     """Check an op list against an image size (w, h); returns the ops unchanged or raises."""
     w, h = size
-    if not isinstance(ops, list) or not 1 <= len(ops) <= MAX_OPS:
-        raise ValueError(f"ops must be a list of 1 to {MAX_OPS} ops")
+    low = 0 if allow_empty else 1
+    if not isinstance(ops, list) or not low <= len(ops) <= MAX_OPS:
+        raise ValueError(f"ops must be a list of {low} to {MAX_OPS} ops")
     for i, op in enumerate(ops):
         where = f"op {i + 1}"
         if not isinstance(op, dict) or op.get("op") not in OPS:
@@ -140,6 +192,14 @@ def validate_ops(ops, size) -> list:
                 raise ValueError(f"{where}: bridge slope must be a number -1 to 1 (dy per dx)")
             if not (x0 >= 1 and x1 < w):
                 raise ValueError(f"{where}: a bridge box needs a column of pixels on each side (x0 >= 1, x1 < {w})")
+        elif kind == "patch":
+            f, digest = op.get("file"), op.get("sha256")
+            if not (isinstance(f, str) and f and not f.startswith("/") and ".." not in Path(f).parts
+                    and f.endswith(".png")):
+                raise ValueError(f"{where}: patch file must be a relative .png path inside the title")
+            if not (isinstance(digest, str) and len(digest) == 64
+                    and all(c in "0123456789abcdef" for c in digest)):
+                raise ValueError(f"{where}: patch sha256 must be 64 lowercase hex characters")
         elif kind == "clone":
             d = op.get("from")
             if not (isinstance(d, list) and len(d) == 2 and all(_int(v) for v in d)) or d == [0, 0]:
@@ -224,8 +284,77 @@ def _recolor_target(img, op, hard):
     return edited, sel
 
 
-def _edited(img, op, hard):
+def _patch(img, op, root):
+    """The box replaced by the recorded patch image (hash-checked, exactly the box's size)."""
+    import hashlib
+    from PIL import Image
+    if root is None:
+        raise ValueError("a patch op needs the title root to find its file")
+    path = Path(root) / op["file"]
+    if not path.is_file():
+        raise ValueError(f"patch file {op['file']} is not in the title")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != op["sha256"]:
+        raise ValueError(f"patch file {op['file']} differs from the sha256 in the op")
+    x0, y0, x1, y1 = op["box"]
+    with Image.open(path) as im:
+        patch = np.asarray(im.convert("RGB"))
+    if patch.shape[:2] != (y1 - y0, x1 - x0):
+        raise ValueError(f"patch {op['file']} is {patch.shape[1]}x{patch.shape[0]}, the box is {x1 - x0}x{y1 - y0}")
+    out = img.copy()
+    out[y0:y1, x0:x1] = patch
+    return out
+
+
+def _heal(img, hard) -> np.ndarray:
+    """The selection redrawn by retouch.fill_mask (the image is RGB uint8); the seed is the image's own sha256, so
+    the same picture and boxes always heal to the same pixels."""
+    import hashlib
+    from . import retouch
+    seed = retouch.seed_from_sha(hashlib.sha256(np.ascontiguousarray(img).tobytes()).hexdigest())
+    out, _ = retouch.fill_mask(img, hard, seed)
+    return out
+
+
+def _heal_limits(hard, used, op_no) -> int:
+    """Retouch's small-defect rule for heal: a selection of at most MAX_REGION_FRAC of the image and at most
+    MAX_TOTAL_FRAC for all of an item's heal selections together; returns the heal pixels counted so far."""
+    from . import retouch
+    area, n = hard.size, int(hard.sum())
+    if n > retouch.MAX_REGION_FRAC * area:
+        raise ValueError(f"op {op_no} (heal) selects {n} px, {100 * n / area:.2f}% of the image; heal is for small "
+                         f"defects only (at most {100 * retouch.MAX_REGION_FRAC:g}% per op)")
+    if used + n > retouch.MAX_TOTAL_FRAC * area:
+        raise ValueError(f"the heal ops select {used + n} px together, {100 * (used + n) / area:.2f}% of the image; "
+                         f"heal is for small defects only (at most {100 * retouch.MAX_TOTAL_FRAC:g}% in all)")
+    return used + n
+
+
+class HealRefused(ValueError):
+    """A heal op whose ground is not one a harmonic fill can reproduce (patchgate.heal_eligibility): nothing was drawn.
+    `report` is the eligibility report, `op_no` the op's number from 1."""
+
+    def __init__(self, op_no: int, report: dict):
+        from . import patchgate
+        super().__init__(patchgate.refusal(op_no, report))
+        self.op_no, self.report = op_no, report
+
+
+def _heal_eligible(img, hard, op_no) -> dict:
+    """The eligibility report of a heal of `hard` in `img` (the picture as the ops before it left it); HealRefused when
+    it is not eligible. Runs before the fill, so a refused heal costs nothing and changes nothing."""
+    from . import patchgate, retouch
+    report = patchgate.heal_eligibility(img, hard, retouch.FEATHER_PX)
+    if report["verdict"] != "eligible":
+        raise HealRefused(op_no, report)
+    return report
+
+
+def _edited(img, op, hard, root=None):
     kind = op["op"]
+    if kind == "heal":
+        return _heal(img, hard), hard
+    if kind == "patch":
+        return _patch(img, op, root), hard
     if kind == "inpaint":
         flag = cv2.INPAINT_TELEA if op.get("method", "telea") == "telea" else cv2.INPAINT_NS
         return cv2.inpaint(img, hard.astype(np.uint8) * 255, op["radius"], flag), hard
@@ -272,20 +401,37 @@ def _bridge(img, op) -> np.ndarray:
     return out
 
 
-def apply(img: np.ndarray, ops: list):
+def apply(img: np.ndarray, ops: list, root=None, crop=None, heal_reports: list = None):
     """Apply ops in order to an RGB uint8 image; returns (edited image, mask uint8 0-255).
 
     Each op reads the result of the ops before it. The mask is the maximum feathered weight
-    of every op (review only; it never enters the film)."""
+    of every op (review only; it never enters the film). With a crop, the ops may be empty
+    (or None) and both results are then cut to the crop box and scaled to its size.
+
+    A heal op is drawn only on ground it can reproduce (flat, evenly lit, low texture around the selection:
+    patchgate.heal_eligibility); otherwise HealRefused (a ValueError) before any pixel of that op is drawn, and the
+    caller keeps the source. `heal_reports`, when a list, receives {"op": n, "measures", "thresholds"} per heal drawn."""
     _need_cv2()
     if img.dtype != np.uint8 or img.ndim != 3 or img.shape[2] != 3:
         raise ValueError("touchup works on RGB uint8 images")
-    validate_ops(ops, (img.shape[1], img.shape[0]))
+    size = (img.shape[1], img.shape[0])
+    if crop is not None:
+        validate_crop(crop, size)
+        ops = [] if ops is None else ops
+    validate_ops(ops, size, allow_empty=crop is not None)
     out = np.ascontiguousarray(img.copy())
     weight = np.zeros(img.shape[:2], np.float32)
-    for op in ops:
+    healed = 0
+    for i, op in enumerate(ops):
         hard = _hard(out, op)
-        edited, sel = _edited(out, op, hard)
+        if op["op"] == "heal":
+            healed = _heal_limits(hard, healed, i + 1)
+            if not hard.any():
+                continue
+            report = _heal_eligible(out, hard, i + 1)
+            if heal_reports is not None:
+                heal_reports.append({"op": i + 1, "measures": report["measures"], "thresholds": report["thresholds"]})
+        edited, sel = _edited(out, op, hard, root)
         a = _alpha(sel, op.get("feather", DEFAULT_FEATHER))
         if not a.any():
             continue
@@ -296,4 +442,8 @@ def apply(img: np.ndarray, ops: list):
         region = np.where(a > 0, np.clip(np.rint(mixed), 0, 255), cur).astype(np.uint8)
         out[y0:y1, x0:x1] = region
         weight[y0:y1, x0:x1] = np.maximum(weight[y0:y1, x0:x1], a[..., 0])
-    return out, np.rint(weight * 255).astype(np.uint8)
+    mask = np.rint(weight * 255).astype(np.uint8)
+    if crop is not None:
+        from PIL import Image
+        return _crop(out, crop, Image.LANCZOS), _crop(mask, crop, Image.NEAREST)
+    return out, mask

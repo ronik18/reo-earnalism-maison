@@ -1,0 +1,29 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "618f2da071ad72fd86aaa5dfc868a49187448156740ea5f550b56c0f4dfbdfc2",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-18",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 1, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 3},
+    "C": {"composition": 4, "anatomy": 2, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the threshold object is a single bell-shaped bollard, not a pair of pumps",
+      "period": "two motor scooters parked in the lane, one right of centre and one far left; a modern object",
+      "story": "one bollard instead of a pair of old pumps; no shoes on the threshold"
+    },
+    "B": {
+      "anatomy": "the two threshold objects are cross-topped finials on bases, not shoes; shapes read as chess pieces or crosses",
+      "period": "stray scrawled lettering lower right of the wall and left edge; a boxy air-conditioner-like unit on the upper left balcony; the crosses are out of world"
+    },
+    "C": {
+      "anatomy": "the threshold holds four bell objects (three small at left, one large at right), not a pair, and none reads as footwear",
+      "story": "the pumps are not shown as shoes; the objects are ambiguous bells"
+    }
+  },
+  "runner_up_wins_if": "B would win if its two cross-topped objects were accepted as the pair of pumps and the scrawled text were only wall texture"
+}

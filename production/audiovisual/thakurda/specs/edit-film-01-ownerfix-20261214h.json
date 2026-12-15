@@ -1,0 +1,12 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s021-6",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s021-6--c1.png"},
+   "instruction": "Remove the detached hand and the small silver bottle floating in the air on the right beside the pillar, so only the plain brown wall, the carved pillar and the warm light show in that place; the old servant's left arm stays hidden behind his white chadar at his side; keep his face, his grey hair and white beard, his right hand resting on his chest, his white dhoti and chadar, the doorway, the lattice window and the wooden cabinet exactly as they are",
+   "negative": "floating hand, detached hand, disembodied hand, hand without arm, missing wrist, floating bottle, extra hand, extra fingers, two thumbs, twisted hand, distorted face, text, letters, watermark, signature",
+   "seed": 61821, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0
+  }
+ ]
+}

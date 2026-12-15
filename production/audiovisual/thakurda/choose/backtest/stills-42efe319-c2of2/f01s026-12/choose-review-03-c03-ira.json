@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "07800bc191ee1b9b281d1ba480903ee5a934d961d91e68ef389090dc67ad5c64",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-12",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a wall lamp with a glowing shade at upper left reads as a modern sconce, and a framed script placard is stray lettering"
+    },
+    "B": {
+      "anatomy": "her hands in the lower centre merge into a cluster of overlapping fingers over the knee",
+      "identity": "a red bindi and sleeveless blouse, no long plait, against a faded cotton sari",
+      "story": "brows are knit and the look is wistful, not a face shining with delight"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's lamp and placard were judged fatal for the period and its tighter, brighter close framing were accepted despite the worried brows and the finger cluster"
+}

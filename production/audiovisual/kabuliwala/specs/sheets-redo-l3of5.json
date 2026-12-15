@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-study-day",
+   "prompt": "the narrator's small front study in bright clear daylight, a closed room with four plain whitewashed walls and nothing hung on them, a smooth polished red-oxide cement floor, a plain teak writing table with a small round glass inkpot, a slim wooden dip pen lying flat beside it and a neat stack of blank cream pages, an empty cane-backed chair, a knee-high two-tier wooden shelf standing on the floor holding plain dark cloth-bound books, one iron-barred window with vertical iron bars and a wooden shutter folded open, through the bars only the plain sunlit lime-plastered wall of the house across the narrow lane, sunlight from the window laying bar-shaped light on the red floor, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "seed": 97210,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, fountain pen, ballpoint pen, wooden floorboards, plank floor, wall shelf, bracket shelf, glass window, sash window, street view, cobbled street, pitched roofs, open wall, portrait painting, calendar, poster, framed picture, open book with writing, lamp, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "plate-street-door-day",
+   "prompt": "the front of the narrator's two-storey lime-plastered house in a North Calcutta lane in bright clear daylight: an arched street door of plain dark teak planks with both leaves shut, a plain empty wooden bench against the wall beside the door, an iron-barred window with no glass and ochre louvred wooden shutters folded open, lime-plastered walls in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, the wall rising straight out of the red brick paving of the narrow lane, one low stone doorstep, a flat roof with a plain parapet against clear blue sky, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "seed": 97220,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, kerb, raised pavement, sidewalk, cobblestones, letterbox, stable door, shop awning, half-timbered gallery, European street, Middle-Eastern arches, downpipe, drain grating, open door, half-open door, glass door panel, curtain, house number, nameplate, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta lane at clear midday, paved with red bricks laid in a herringbone pattern, two-storey houses on both sides, lime-plastered walls in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, arched wooden doors shut, flat roofs edged with plain parapet walls, the roofline of parapets against a strip of open clear blue sky, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, deserted, empty of people",
+   "seed": 97230,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, kerb, raised pavement, sidewalk, cobblestones, letterbox, stable door, shop awning, half-timbered gallery, European street, Middle-Eastern arches, downpipe, drain grating, shop sign, cart, wall lantern, wall lamp, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "plate-inner-courtyard-day",
+   "prompt": "the inner courtyard of a Calcutta house in soft bright daylight: a small square paved courtyard open to the sky, in its centre a tulsi platform, a waist-high square whitewashed brick pedestal with a small green holy basil bush growing from its top, a round brass water pot with a narrow neck standing on the paving beside it, two-storey lime-plastered walls in cream and pale ochre around the courtyard, an upper veranda behind a plain masonry railing on slim round white pillars, brown louvred wooden shutters, one doorway hung with a plain white cotton curtain, plain closed wooden doors, a square of clear sky overhead, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "seed": 97240,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, timber gallery, half-timbered, carved brackets, overhanging wooden balcony, potted plant instead of the tulsi platform, kettle, spout, wall lantern, green shutters, pitched roof, roof tiles, chair, table, dusk, night, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}

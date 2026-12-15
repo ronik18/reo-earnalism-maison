@@ -1,0 +1,56 @@
+{
+  "art_dir": "../clip-sources",
+  "scenes": [
+    "f01s001",
+    "f01s002",
+    "f01s003",
+    "f01s004",
+    "f01s005",
+    "f01s006",
+    "f01s007",
+    "f01s008",
+    "f01s009"
+  ],
+  "items": [
+    {
+      "key": "f01s007-3",
+      "shot": 3,
+      "image": "f01s007-3.png",
+      "continue_from": null,
+      "seed": 71712,
+      "width": 896,
+      "height": 512,
+      "prompt": "Hot haze shimmers over the flat fields below the Girnar hills while a thin veil of dust drifts slowly across the pale walled hill-fort. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s007-3-c1",
+      "shot": 3,
+      "image": null,
+      "continue_from": "f01s007-3",
+      "seed": 71713,
+      "width": 896,
+      "height": 512,
+      "prompt": "A dark-green truck on the flat fields below the Girnar hills rolls slowly along a field edge toward the pale walled hill-fort, a thin plume of dust rising behind it. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s007-3-t2",
+      "shot": 3,
+      "image": "f01s007-3.png",
+      "continue_from": null,
+      "seed": 71714,
+      "width": 896,
+      "height": 512,
+      "prompt": "Hot haze shimmers over the flat fields below the Girnar hills while a thin veil of dust drifts slowly across the pale walled hill-fort. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s007-3-t2-c1",
+      "shot": 3,
+      "image": null,
+      "continue_from": "f01s007-3-t2",
+      "seed": 71715,
+      "width": 896,
+      "height": 512,
+      "prompt": "A dark-green truck on the flat fields below the Girnar hills rolls slowly along a field edge toward the pale walled hill-fort, a thin plume of dust rising behind it. Static locked-off camera, smooth natural motion."
+    }
+  ]
+}

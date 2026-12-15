@@ -127,6 +127,13 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
   `grow` px) or `line` (`line` [x0, y0, x1, y1] + `width`: a stick, wire or pole). `feather` (default 3 px) blends each edit inside its box; every pixel outside all
   boxes stays byte-identical. Hues are degrees (h0 > h1 wraps through red), `sat_min` is chroma
   0-1. `recolor` keeps lightness; `"lightness": "shade"` lifts to the target and keeps folds.
+- Crop (12 Dec 2026): an item may add `"crop": {"box": [x0, y0, x1, y1], "size": [720, 1280]}`
+  and leave `ops` out. After any ops, the box is cut out and scaled with Lanczos to the size; the
+  box's aspect must match the size within 1%, and the scale may not exceed 4x. Use it for a Short's
+  9:16 subject crop of a close-up that will not outpaint (an outpaint pads a close-up with blur).
+  A crop is never scene-bound: it is a Short's still, picked by job (`pick --job <ID>`), and the
+  film keeps its landscape still. Check the crop at size: the face whole, both eyes inside the frame,
+  and no baked letterbox band. An extreme close-up whose crop loses an eye becomes a pan or a cut.
 - Output: `touchup/<ID>/<key>--c1.png` plus `<key>--mask.png`; the record holds the spec, the ops
   and the sha256 of every source and output. Open both at full size: the defect must be gone,
   the repair invisible (no smear, seam or colour patch) and faces intact. Then `pick --job <ID>`;
@@ -146,6 +153,16 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
   ffmpeg (`select=eq(n\,N)`) to a lossless PNG kept as `jobs/<ID>/<key>.frame-N.png`; the record holds the take,
   its sha256, N and the frame's sha256 (a derivation of the take; licence inherited only from the take's verified
   model). Then `pick` and `film --shots` as above (a reason in `picks/gate-overrides.json`, face-gated).
+- **Heal** (15 Dec 2026): `{"op": "heal", "box": [x0, y0, x1, y1]}` (any `mask`, no op-specific keys) redraws the
+  selection with retouch's fill: harmonic from its edge plus texture sampled from a ring of untouched pixels, seeded
+  from the image's own sha256, so the same picture and boxes always heal the same way. For removing an object from a
+  flat, evenly lit, low-texture ground only (a frame on a bare wall). The ground just outside the selection is
+  measured before anything is drawn (`patchgate.heal_eligibility`: flatness, boundary contrast, texture); a heal across
+  a light edge, a doorway, a glow or wood grain is refused with what was measured, the source stays as it was, and the
+  fix goes to a masked edit. Retouch's small-defect rule holds too: one heal
+  selection at most 3% of the image, an item's heal selections at most 6% together. Reference sheets and plates of a
+  reference-v1 title use it through `touchup --refs` (keys `anchor-*`/`plate-*`, sources of imported `refs` jobs, no
+  `scene` or `crop`; [reference pipeline](reference-pipeline.md), Fixing a near-miss sheet or plate).
 - Not for composition, scale, time of day, wrong characters or anatomy: regenerate those.
   Child characters: only restore the story's described dress and bare skin (model-licences.md).
 
@@ -184,7 +201,8 @@ images (for example a correct still of the same character or setting).
   instruction (it is allowed in `negative`), and every instruction ends with the builder's "Keep
   everything else unchanged: the same 2D animated feature-film illustration style, …".
 - Runs: the notebook checks the GPU, model access and the card licence (apache-2.0 only), installs
-  the pinned diffusers and refuses one without `QwenImageEditPlusPipeline`, then loads the
+  the pinned diffusers and refuses one without `QwenImageEditPlusPipeline` or
+  `QwenImageEditInpaintPipeline`, then loads the
   transformer by total VRAM: bf16 from 70 GiB (A100 80 GB), 8-bit LLM.int8 from 30 GiB (A100
   40 GB), else 4-bit NF4 (L4; the first NF4 run came out grainy and washed, so NF4 is the last
   resort). Both quantized loads keep `img_in`, `txt_in`, `time_text_embed`, `norm_out` and
@@ -192,6 +210,34 @@ images (for example a correct still of the same character or setting).
   model CPU offload, VAE decode in float32 (rules out decode banding). It edits at about one megapixel at the source's aspect ratio and
   writes `<key>--c1.png` … `<key>--cN.png` resized back to exactly the source's size; it prints the
   GPU, precision, the modules kept bf16 and seconds per image.
+- **Portrait canvas (outpaint).** An item may add `"canvas": {"width": 720, "height": 1280, "mode":
+  "outpaint"}` (portrait 9:16 within 1%, multiples of 16, 512x896 to one megapixel) to turn a
+  landscape pick into a native 9:16 picture. The cell trims baked letterbox bars off the source
+  (rows/columns from each edge with luminance mean < 10 and std < 6, at most 15% per edge), scales
+  it to the canvas width and centres it, and fills the bands above and below with a blurred
+  continuation of the band's own edge colour (never darkened). `QwenImageEditInpaintPipeline`,
+  built from the already loaded 2511 components (one load; the prompt is embedded in 2511's Edit
+  Plus format, refs included), repaints only the mask (white = repaint): both bands plus 48 px
+  into the band, strength 1.0, about one megapixel, resized to the canvas. The trimmed source is
+  pasted back over the band with a 64 px feather, so the middle stays the picked still. Import
+  checks the canvas size and records per output `canvas`, `trim` and `seam_score` (row-jump and
+  across-the-blend change at the band edges, each against the picture's own median; above 8.0 sets
+  `seam_flag` and lists the file in the import's `seam_flagged`). The first run (2026-12-12, an
+  edit pass over a darkened pad, 24 px feather, no trim) scored 1.2 to 289; the clean takes
+  (f01s012-3, -7) 5.7 to 7.2. A flag is a full-size look, not a hold; the score misses a cut that
+  runs vertically in a few blocks (f01s012-5--c1 scored 2.5).
+- **Mask** (15 Dec 2026). An item may add `"mask": {"boxes": [[x0, y0, x1, y1], ...], "grow": 16, "feather": 12}`
+  (source pixels, x1/y1 exclusive; 1-12 boxes inside the source; `grow` 0-64 px, `feather` 0-48 px; not with
+  `"canvas"`). The cell repaints only the boxes grown by `grow` with the same inpaint pipeline (strength 1.0, the
+  instruction and negative in the Edit Plus format with the source and refs, true CFG), resizes the result back to the
+  source size and pastes it inside the grown boxes over the source, with a linear ramp of `feather` px outside them:
+  every pixel farther out is the source's own. The grown boxes may cover at most 25% of the source (wider is a
+  whole-image edit). The manifest records each masked item's boxes, grow, feather and changed-pixel share; the import
+  check's `mask_outside` verifies the source is untouched beyond the ramp (exactly, every channel, as decoded; a
+  size, mode or format change fails), and `pick`, the check line and the reference freeze refuse a candidate that
+  does not pass it, with no override and one `mask_leak` ledger row. A masked edit narrows any edit (a film still on any pipeline); on reference-v1 it is the route for an anchor
+  sheet's face, facial hair, prop or clothing (`job edit --refs`, [reference pipeline](reference-pipeline.md), Fixing a
+  near-miss sheet or plate).
 - Review each candidate at full size (faithfulness, identity against the refs, nothing else
   changed, the child-depiction rule of `model-licences.md`), then `pick --job <edit job>` exactly
   as for stills. `film` patches only the pick, as `<key>.png`.

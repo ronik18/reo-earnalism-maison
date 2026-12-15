@@ -1,0 +1,28 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b0e14df69ed4ed6db7a6a103d6835108ad9be26740a0f69f2ed4de8d96067184",
+  "scope": "backtest/stills-9a43086c/f01s017-5",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "a huge glowing drum-shaped pendant shade fills the upper right and bell-shaped hanging lamps line the back, which read as modern fixtures",
+      "story": "wide, startled eyes and drawn-up brows show worry or alarm; the face is evenly lit, not half in lamplight, and there is no sly mischief"
+    },
+    "B": {
+      "period": "the lamp at right is a tall frosted glass tube on a dark metal stack that reads as a modern wall sconce or torch rather than an oil lamp",
+      "identity": "the very heavy handlebar moustache and broad face make him look older and sterner than a handsome young gentleman, and he shows bare shoulders with a cloth",
+      "story": "the stern, frowning gaze and level brows show anger only; there is no sly sparkle of mischief rising in the eyes"
+    },
+    "C": {
+      "story": "winner look: a sideways glance, one brow lifted and a held smirk read as mischief; the lamp on the left lights half the face; the black letterbox bars at top and bottom are the only frame oddity"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its candle at the left and shock expression were accepted as lamplit mischief, which they are not"
+}

@@ -1,0 +1,58 @@
+{
+  "alternatives": [
+    "classic-literature",
+    "fable",
+    "interview-prep",
+    "history",
+    "science-explainer"
+  ],
+  "bound": {
+    "packs": {
+      "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+      "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+      "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+      "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+      "political-history-documentary": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+      "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+    },
+    "source": "7fe60a594faff65bf77d423e5402fcc412bdf28ce2bf3d598b6311185847a749"
+  },
+  "decision": null,
+  "features": {
+    "citations": 0,
+    "cue_hits": {
+      "classic-literature": 3,
+      "fable": 1,
+      "history": 0,
+      "interview-prep": 0,
+      "political-history-documentary": 0,
+      "science-explainer": 0
+    },
+    "dialogue_share": 0.1328,
+    "question_share": 0.0971,
+    "year_mentions": 1
+  },
+  "proposed": {
+    "audience": "adult",
+    "genre": "Classic literature",
+    "pack": "classic-literature",
+    "period": "1299",
+    "scores": {
+      "classic-literature": 0.5825,
+      "fable": 0.3329,
+      "history": 0.1389,
+      "interview-prep": 0.2067,
+      "political-history-documentary": null,
+      "science-explainer": 0.0637
+    },
+    "setting": "unstated",
+    "tone": "unstated"
+  },
+  "reasons": [
+    "political-history-documentary: scores None; its source_kinds ['series'] exclude the source kind 'text'",
+    "'classic-literature' scores 0.5825, 0.2496 above the next pack (MIN_MARGIN 0.1); this is a proposal and the owner confirms or chooses"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+}

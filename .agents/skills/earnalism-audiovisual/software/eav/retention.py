@@ -26,6 +26,7 @@ SCHEMA = "eav.retention-plan/1"
 INPUT_SCHEMA = "eav.retention-input/1"
 DIR = Path("make") / "retention"
 COLD_OPEN_MAX_S = 30.0
+HOOK_WINDOW_S = 10.0   # advice: the strongest line lands inside the opening seconds a scrolling viewer decides in
 REHOOK_MAX_S = 180.0
 CHAPTER_S = (180.0, 360.0)
 LOOP_REUSE_MAX = 2
@@ -47,7 +48,8 @@ def timeline(shot_plans) -> list:
     out, t0 = [], 0.0
     for sp in shot_plans:
         for s in sp.get("shots") or []:
-            asset = s.get("asset") or (f"wan:{_norm(s.get('subject')).casefold()}" if s.get("motion") == "wan" else None)
+            asset = s.get("asset") or (f"{s['motion']}:{_norm(s.get('subject')).casefold()}"
+                                       if s.get("motion") in ("wan", "hosted", "sketch") else None)   # a clip shot (shotplan.CLIP_MOTIONS)
             out.append({"scene": sp["scene_id"], "n": s["n"], "start": round(t0 + s["start"], 3),
                         "end": round(t0 + s["end"], 3), "motion": s.get("motion"), "asset": asset})
         t0 += float(sp["seconds"])
@@ -57,7 +59,7 @@ def timeline(shot_plans) -> list:
 def load_shot_plans(shots_dir) -> list:
     """The scene shot plans of one film (`<scene>.json`, not the planner inputs), in scene-id order."""
     d = Path(shots_dir)
-    files = sorted(p for p in d.glob("*.json") if not p.name.endswith(".input.json")) if d.is_dir() else []
+    files = sorted(p for p in d.glob("*.json") if not p.name.endswith((".input.json", ".timing.json"))) if d.is_dir() else []
     return [json.loads(p.read_text(encoding="utf-8")) for p in files]
 
 
@@ -178,6 +180,59 @@ def read(root, target):
     return doc if isinstance(doc, dict) and doc.get("schema") == SCHEMA else None
 
 
+PARALLAX_MIN_SHARE = 0.6   # house target (reference benchmark SoRVrgoNmwM moves every still): a warning, not a gate
+
+
+def parallax_share(shot_plans) -> dict:
+    """How much of the picture moves in depth. Over the film's still shots (motion glide or static; Wan clips move on
+    their own, hosted and sketch clips likewise: none counts here): `layered` are glides with a depth map (camera.flat not set), `flat` are single-layer glides (faces,
+    close-ups) and `static` do not move. `share` is layered / still shots; `ok` when it reaches PARALLAX_MIN_SHARE."""
+    layered = flat = static = 0
+    for sp in shot_plans:
+        for s in sp.get("shots") or []:
+            m = s.get("motion")
+            if m == "glide":
+                if (s.get("camera") or {}).get("flat"):
+                    flat += 1
+                else:
+                    layered += 1
+            elif m == "static":
+                static += 1
+    n = layered + flat + static
+    share = round(layered / n, 3) if n else None
+    return {"still_shots": n, "layered": layered, "flat": flat, "static": static, "share": share,
+            "ok": share is None or share >= PARALLAX_MIN_SHARE}
+
+
+def motif_chain(shot_plans) -> dict:
+    """R8 across the film: every scene after the first should reuse a motif an earlier scene declared (case and spacing
+    ignored). `unchained` lists the scene ids that declare motifs none of which an earlier scene declared; `undeclared`
+    those that declare none. The first scene only seeds the set. Advice only: whether a motif is *changed* is the
+    reviewer's call, this checks only that the thread is there."""
+    seen, unchained, undeclared, n = set(), [], [], 0
+    for i, sp in enumerate(shot_plans):
+        mine = {" ".join(str(m).lower().split()) for m in (sp.get("motifs") or []) if str(m).strip()}
+        sid = sp.get("scene_id") or str(i + 1)
+        if i:
+            n += 1
+            if not mine:
+                undeclared.append(sid)
+            elif not mine & seen:
+                unchained.append(sid)
+        seen |= mine
+    return {"scenes_checked": n, "unchained": unchained, "undeclared": undeclared,
+            "ok": not unchained and not undeclared}
+
+
+def hook_window(doc, window_s=HOOK_WINDOW_S) -> dict:
+    """Advice stricter than the cold_open rule (30 s): is the cold-open line inside the first `window_s` seconds?
+    {at_s, line, window_s, ok}; at_s None when the plan has no cold open. A house target, observed and unproven."""
+    co = next((b for b in doc.get("beats", []) if b.get("kind") == "cold_open"), None)
+    at = None if co is None else float(co["at_s"])
+    return {"at_s": at, "line": None if co is None else co.get("line"), "window_s": window_s,
+            "ok": at is not None and at <= window_s + 1e-9}
+
+
 def cmd_retention(args):
     from .packaging import film_id
     target = film_id(args.film)
@@ -186,8 +241,22 @@ def cmd_retention(args):
         raise ValueError(f"the input is for {inp.get('film')}, not {target}")
     inp["film"] = target
     shots_dir = Path(args.shots_dir) if args.shots_dir else Path(args.root) / "film" / target / "shots"
-    doc = plan(inp, load_shot_plans(shots_dir), loop_reuse_max=args.loop_reuse_max)
+    plans = load_shot_plans(shots_dir)
+    doc = plan(inp, plans, loop_reuse_max=args.loop_reuse_max)
     p = write(args.root, doc)
+    px = parallax_share(plans)
+    if not px["ok"]:   # advice only: the depth move is a house target, not a fail
+        print(f"warn  parallax: {px['layered']} of {px['still_shots']} still shots move in depth "
+              f"({px['share']:.0%}; target {PARALLAX_MIN_SHARE:.0%}): add layered glides with depth maps")
+    hw = hook_window(doc)
+    if not hw["ok"] and hw["at_s"] is not None:   # advice only: the 30 s cold_open rule above is the gate
+        print(f"warn  hook: the cold-open line lands at {hw['at_s']:g} s (house target: inside the first "
+              f"{hw['window_s']:g} s): open on the strongest line or move it forward")
+    mc = motif_chain(plans)
+    if not mc["ok"]:   # advice only: the reviewer judges whether a reused motif is changed
+        print(f"warn  motifs (R8): {len(mc['unchained'])} scene(s) declare no motif an earlier scene had"
+              f"{' (' + ', '.join(map(str, mc['unchained'])) + ')' if mc['unchained'] else ''}, "
+              f"{len(mc['undeclared'])} declare none{' (' + ', '.join(map(str, mc['undeclared'])) + ')' if mc['undeclared'] else ''}")
     for f in doc["findings"]:
         print(f"{f['status']:4}  {f['rule']}: {f['detail']}")
     print(f"Wrote {p} ({len(doc['beats'])} beats over {doc['duration_s']:g} s).")

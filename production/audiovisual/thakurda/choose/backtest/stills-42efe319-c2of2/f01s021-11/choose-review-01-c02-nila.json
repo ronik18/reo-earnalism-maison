@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f14133e804fa811a495a19348185ddc1de35515fce135a4999a4fda389cee166",
+  "scope": "backtest/stills-42efe319-c2of2/f01s021-11",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the friend is a black void under the hat with no face, and the hat brim floats off the head; Kailas's one visible hand is a large splayed shape that melts into the sleeve, lower centre",
+      "identity": "Kailas wears a dark purple robe with a bare grey head, not a white jamajora and white pagri; the friend is cloaked in brown, not a top-hatted Englishman",
+      "story": "the friend stands at the window rather than sitting on the shawl-covered chouki, and Kailas's hands are not joined and his head is not dipped"
+    },
+    "B": {
+      "identity": "Kailas is in a beige shirt with a bare grey head, not a white jamajora and pagri; he is in profile rather than seen fully from behind",
+      "composition": "winner look: thin black letterbox bars at top and bottom; the friend's face, hat and joined hands are clean and he sits on the chouki by the barred window as described"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its faceless dark friend were accepted as a deliberate silhouette and the purple robe were judged acceptable costume for Kailas"
+}

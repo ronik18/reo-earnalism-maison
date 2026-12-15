@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4f53a6d74e2722c02b5f33810daab502c05182480da506462c1ff3126c3db93e",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-8",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "look only: three men where two were asked, but all gaze up at the rain and one fingers his chin"
+    },
+    "B": {
+      "anatomy": "right man crouched knee and dhoti folds merge with a shin and bare feet at lower centre, limbs hard to separate",
+      "period": "scattered scribble-like marks and glyph fragments across the wall behind both men",
+      "story": "the two men look at each other, not at the rain; no chadar being twisted"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the two-person count outweighed the gaze and the wall marks were dismissed as plaster"
+}

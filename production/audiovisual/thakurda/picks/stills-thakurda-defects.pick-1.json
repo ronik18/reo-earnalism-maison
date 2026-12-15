@@ -1,0 +1,43 @@
+{
+  "advisories": {
+    "f01s019-12": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s021-11": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s023-11": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s025-8": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s019-12": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-defects/f01s019-12--c1.png",
+      "sha256": "f425a33fa22aa00024c6025b3b108e203535fb2168e5be91db1c2464d2b69414"
+    },
+    "f01s021-11": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-defects/f01s021-11--c2.png",
+      "sha256": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931"
+    },
+    "f01s023-11": {
+      "candidate": 3,
+      "file": "stills/stills-thakurda-defects/f01s023-11--c3.png",
+      "sha256": "0afe84875481724c962258ec8d073da30006489babb725f558801be1267bec39"
+    },
+    "f01s025-8": {
+      "candidate": 2,
+      "file": "stills/stills-thakurda-defects/f01s025-8--c2.png",
+      "sha256": "4239326f59526976d816c0371fa5459b94e647dea18a0a106d15b0551d5c1038"
+    }
+  },
+  "job_id": "stills-thakurda-defects"
+}

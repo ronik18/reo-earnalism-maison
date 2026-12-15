@@ -65,7 +65,7 @@ class ChunkCliTests(unittest.TestCase):
         self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
         self.rates = self.d / "rates.json"
         self.set_rates(NARR, STILLS)
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         self.plan = json.loads((self.root / "plan.json").read_text())
         self.scenes = self.plan["plan"]["films"][0]["scenes"]

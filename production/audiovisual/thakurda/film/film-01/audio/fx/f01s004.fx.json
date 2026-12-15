@@ -1,0 +1,44 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 64.051,
+   "gain_db": -40.77,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/rain-and-wind.wav",
+   "sfx": "rain and wind",
+   "at": 35.773,
+   "start": 0.0,
+   "dur": 6.587,
+   "gain_db": -40.77,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/coins-clinking.wav",
+   "sfx": "coins clinking",
+   "at": 42.21,
+   "dur": 2.01,
+   "gain_db": -37.77,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/coins-clinking.wav",
+   "sfx": "coins clinking",
+   "at": 47.815,
+   "dur": 2.01,
+   "gain_db": -37.77,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

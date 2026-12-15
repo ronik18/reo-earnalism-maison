@@ -1,0 +1,66 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 1223175,
+      "path": "f01s009-11--c1.png",
+      "sha256": "dce8af61258d194faae990a7fdeed2d9a6e0461f0405eec9103ec32ee36aeffe"
+    },
+    {
+      "bytes": 1233019,
+      "path": "f01s009-11--c2.png",
+      "sha256": "2a8af1d00ac7cc34e840d06c18e4f1cea67eb2feec7db684b1f1a5ba1f5a9fcb"
+    },
+    {
+      "bytes": 1227090,
+      "path": "f01s009-11--c3.png",
+      "sha256": "5587d5c65f4a8fe0d440dbe94c960e3e38eb1b370cec3e0f0904fe5e24592796"
+    },
+    {
+      "bytes": 2160789,
+      "path": "inputs.zip",
+      "sha256": "88f21f7fe28d8da3e35d8ba1af665d2115220e339ff34f8350426aaf155d80e7"
+    },
+    {
+      "bytes": 1668,
+      "path": "manifest.json",
+      "sha256": "94520aa357784905d3acd434bf97dd514e9e102c0e6a69ad08e4a2090c05a4ae"
+    },
+    {
+      "bytes": 1758,
+      "path": "sessions.jsonl",
+      "sha256": "8efa4968adfd5ac1a29cc0a05586c06faa4ba2a5ea1d509ac2a7a6b5a7827cf2"
+    }
+  ],
+  "finished_at": "2026-12-13T20:55:49+00:00",
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 2160789,
+    "key": "media/sha256/88/88f21f7fe28d8da3e35d8ba1af665d2115220e339ff34f8350426aaf155d80e7.zip",
+    "sha256": "88f21f7fe28d8da3e35d8ba1af665d2115220e339ff34f8350426aaf155d80e7"
+  },
+  "job_id": "edit-thakurda-ownerfix-20261213r",
+  "modal_contacted_at": "2026-12-13T20:40:28+00:00",
+  "pending_run_id": "edit-thakurda-ownerfix-20261213r#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213r/run-1/",
+  "requested_at": "2026-12-13T20:26:38+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "um2dyyc7orxhgn",
+    "run_id": "edit-thakurda-ownerfix-20261213r#1",
+    "seconds": 910.987871347,
+    "status": "ok",
+    "usd": 0.5341931656704213
+  },
+  "running_at": "2026-12-13T20:40:09+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 910.987871347,
+  "status": "done",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 0.5341931656704213,
+  "worst_case_usd": 6.869586
+}

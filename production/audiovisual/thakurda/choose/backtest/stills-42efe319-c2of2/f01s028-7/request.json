@@ -1,0 +1,101 @@
+{
+  "bindings_sha256": "70333349daee754eaa7d49fbc01a3b1cf84cd4bf8e6f8fdbbe9788e33a526236",
+  "context": {
+    "narration": "আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে!",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "আমি গরীব— আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই—",
+        "position": "before",
+        "shot": 6,
+        "subject": "Kailas babu standing with one hand raised, palm open, in delighted wonder, laughing and speaking, his white head tilted back a little, in soft morning light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.04,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "বলিতে বলিতে বৃদ্ধের চক্ষু দিয়া জল পড়িতে লাগিল।",
+        "position": "after",
+        "shot": 8,
+        "subject": "Kailas babu's lined face in close-up, tears running down his cheeks into his white moustache while he smiles broadly, eyes shining, in soft morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s028",
+    "scene_narration": "সকলে উঠিয়া গেলে আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি প্রস্তাব করিলাম। বলিলাম, যদিও নয়নজোড়ের বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে না তথাপি— প্রস্তাবটা শেষ হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন— আমি গরীব— আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই— আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে! বলিতে বলিতে বৃদ্ধের চক্ষু দিয়া জল পড়িতে লাগিল। বৃদ্ধ, আজ এই প্রথম, তাঁহার মহিমান্বিত পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বিস্মৃত হইয়া স্বীকার করিলেন যে, তিনি গরীব, স্বীকার করিলেন যে, আমাকে লাভ করিয়া নয়নজোড় বংশের গৌরব হানি হয় নাই। আমি যখন বৃদ্ধকে অপদস্থ করিবার জন্য চক্রান্ত করিতেছিলাম তখন বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+    "scene_spine": "With the neighbours gone, the humbled narrator shyly offers himself as Kusum's husband, and the old man, weeping with joy, clasps him to his chest, admits for the first time that he is poor and that Nayanjor's honour is not lowered by the match, while the narrator remembers the plot he once laid against him.",
+    "shot": 7,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "push_in",
+        "pan_x": 0.0,
+        "zoom": 0.03
+      },
+      "framing": "close-up",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "a spare faded blue cotton sari with a narrow white border folded on a plank bed, a pair of thin glass bangles resting on top, a bar of soft light from a shuttered window across it",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      29.105,
+      34.129
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "da65fe3dd71bbb687b7aa9182746b13c6e196db31093a9f3924ebb65e401fd52",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-7",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

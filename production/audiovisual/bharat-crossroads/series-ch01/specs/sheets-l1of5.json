@@ -1,0 +1,42 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-soldier-y1962",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier of the early nineteen-sixties in a woollen greatcoat and knitted cap, a bolt-action rifle slung, heavy boots",
+      "seed": 140101,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-soldier-y1948",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier in mid-century kit and a greatcoat, a rifle slung",
+      "seed": 140102,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-soldier-unhelmet",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier in a pale blue helmet, a rifle slung",
+      "seed": 140103,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-fighter-y1947",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, an armed tribal fighter of 1947 with a rifle",
+      "seed": 140104,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}

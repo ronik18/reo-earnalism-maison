@@ -1,0 +1,16 @@
+{
+  "ineligible": [
+    {
+      "key": "2",
+      "level": "fail",
+      "why": "gate failed: a hand with no body or arm near its wrist"
+    }
+  ],
+  "kind": "still",
+  "labels": {
+    "A": "3",
+    "B": "1"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-10"
+}

@@ -12,6 +12,7 @@
       "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
       "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
       "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+      "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
       "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
     },
     "source": "d5feb9eb53d359a74057e5de9a39a4d6b757bdab8b67a87f2f53954bf1702350"
@@ -24,6 +25,7 @@
       "fable": 2,
       "history": 0,
       "interview-prep": 0,
+      "political-history-documentary": 0,
       "science-explainer": 1
     },
     "dialogue_share": 0.0121,
@@ -40,12 +42,14 @@
       "fable": 0.4545,
       "history": 0.0,
       "interview-prep": 0.2346,
+      "political-history-documentary": null,
       "science-explainer": 0.1583
     },
     "setting": "unstated",
     "tone": "unstated"
   },
   "reasons": [
+    "political-history-documentary: scores None; its source_kinds ['series'] exclude the source kind 'maison_export'",
     "no clear pack; the owner chooses (top 'fable' 0.4545 leads by 0.0606, under MIN_MARGIN 0.1)"
   ],
   "schema": "eav.treatment/1",

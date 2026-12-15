@@ -1,0 +1,39 @@
+{
+  "alternatives": [],
+  "bound": {
+    "cast": null,
+    "plan": "01452f29b8465a7e54544d66a5cae114857976702aa3fa43df987697d8aba610",
+    "roster": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+    "style_pack": "add9a66d6b7d83ed6cb4879c0ce21b6e5f6e0418db3f1402331f960b7118221e"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+    "en": {
+      "label": null,
+      "narrator": {
+        "label": "narrator",
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, decided by the owner for the English series (owner, 7 Dec 2026: \"We already decided the voice to be Magellan-Deep-Documentary-Narrator\")",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (as confirmed by the owner on 3 Dec 2026 for Library voices)",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (the same Voice Library professional-voice terms the owner confirmed on 3 Dec 2026 for the previous English narrator; owner to re-confirm for this voice)",
+          "recorded_by": "ElevenLabs Voice Library, voice CJlEMfhTiz6ruIfdcWB8 (Magellan - Deep Documentary Narrator), found by creative_list_voices on 7 Dec 2026"
+        },
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+        "voice_name": "Magellan - Deep Documentary Narrator",
+        "why": "the en narrator"
+      },
+      "reasons": [
+        "narrator-only: the roster has no en character voice"
+      ],
+      "speakers": {}
+    }
+  },
+  "reasons": [
+    "en: narrator-only: the roster has no en character voice"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+}

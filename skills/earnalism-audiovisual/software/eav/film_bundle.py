@@ -53,6 +53,16 @@ def probe(path) -> dict:
     return json.loads(out)
 
 
+SOFT_CAPTION_CODECS = ("mov_text",)   # film --shots muxes its captions as a soft track; the bundle ships film.vtt
+
+
+def soft_caption_only(info: dict) -> bool:
+    """True when the streams beyond the video and audio are soft caption tracks the bundle leaves out."""
+    extra = [s for s in info.get("streams", []) if s.get("codec_type") not in ("video", "audio")]
+    return bool(extra) and all(s.get("codec_type") == "subtitle" and s.get("codec_name") in SOFT_CAPTION_CODECS
+                               for s in extra)
+
+
 def check_streams(info: dict) -> None:
     kinds = [(s.get("codec_type"), s.get("codec_name")) for s in info.get("streams", [])]
     if sorted(kinds) != [("audio", "aac"), ("video", "h264")]:
@@ -117,7 +127,9 @@ def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None, 
         raise ValueError("the film MP4 is not faststart (moov must precede mdat); "
                          "reassemble it with -movflags +faststart")
     info = probe(mp4)
-    check_streams(info)
+    strip = soft_caption_only(info)
+    if not strip:
+        check_streams(info)
     vtt = srt_to_vtt(Path(srt).read_text(encoding="utf-8"))
     duration_ms = round(float(info["format"]["duration"]) * 1000)
     cues = None
@@ -125,7 +137,15 @@ def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None, 
         cues = _episodes_doc(episodes, unit_id, sha256_file(mp4), duration_ms)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(mp4, out / "film.mp4")
+    if strip:   # the soft caption track stays out: a stream copy of the one video and one audio stream
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-map", "0:v:0", "-map", "0:a:0", "-c", "copy",
+                        "-movflags", "+faststart", str(out / "film.mp4")], check=True)
+        check_streams(probe(out / "film.mp4"))
+        size = (out / "film.mp4").stat().st_size
+        if cues is not None:   # the cue list was measured on the master; it binds to the file the bundle ships
+            cues = {**cues, "mp4_sha256": sha256_file(out / "film.mp4")}
+    else:
+        shutil.copyfile(mp4, out / "film.mp4")
     (out / "film.vtt").write_text(vtt, encoding="utf-8")
     unit = {"unit_id": unit_id, "mp4": "film.mp4", "vtt": "film.vtt",
             "mp4_sha256": sha256_file(out / "film.mp4"), "vtt_sha256": sha256_file(out / "film.vtt"),

@@ -1,0 +1,20 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "103a8f22ee3d817b7da1a0777fd109c73717ff67b6622b4f0f6b1bb3a63177fc",
+  "scope": "film-01-f01s026-10",
+  "reviewer": "chitra",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "motion": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "B": {
+      "identity": "from segment 2 Kailas's kurta turns paler and greyer and his face softens compared with segment 1, so he looks like a different costume and tone against the anchor; Kusum's sari lightens at the same point",
+      "motion": "segment 1 frame 3 to 4: his arm shoots from lap to above his head in one step, then holds the raised pose across several frames (near freeze); segment 2 hand-to-chest gestures blur",
+      "story": "calm, hand-on-chest beaming; Kusum places her hands to her chest too but does not show cheering enthusiasm and Kailas does not look like he is inventing praise with energy"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's multi-hand blur (Kailas's gesturing hands in segment 1 frames 3-6 and segment 2 row 1) and Kusum's turn away from camera read as anatomy melt at film size, and B's kurta lightening were a sheet-colour artefact rather than real drift"
+}

@@ -1,0 +1,61 @@
+{
+  "advisories": {
+    "f01s009-12": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s009-8": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s010-2": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s012-8": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s014-11": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s014-6": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s009-12": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s009-12--c2.png",
+      "sha256": "4ad165c37cc142daa7a74faa2e7bf2a8bd0ce98b428baec19d7bc23559aa787f"
+    },
+    "f01s009-8": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s009-8--c1.png",
+      "sha256": "cc6539e5c0d8fd3309ac95511d9bc3e6a58b472b44a4682088c284bd04f02b44"
+    },
+    "f01s010-2": {
+      "candidate": 3,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s010-2--c3.png",
+      "sha256": "1c64221526d2a69f3110684c69b9ab7f226e4f872848d4e294e90b4e90280e9a"
+    },
+    "f01s012-8": {
+      "candidate": 3,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s012-8--c3.png",
+      "sha256": "4ba21968f1283bc724035f25e2cdca35b1f8fc6697f0cf30639f83ec5ca06e4f"
+    },
+    "f01s014-11": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s014-11--c2.png",
+      "sha256": "1cb05419e1bf4691b96eb5f8912d33faf72ec5a593da84f8c937672b446eb32b"
+    },
+    "f01s014-6": {
+      "candidate": 3,
+      "file": "stills/bharat-ch01-stills-f01-v3-c2of3/f01s014-6--c3.png",
+      "sha256": "d79b2f978fd4375096eb718eca24014f9644b1baaac1a572178cb23e57e35e5a"
+    }
+  },
+  "job_id": "bharat-ch01-stills-f01-v3-c2of3"
+}

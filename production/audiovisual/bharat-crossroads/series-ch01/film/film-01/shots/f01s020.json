@@ -1,0 +1,278 @@
+{
+  "scene_id": "f01s020",
+  "spine": "After 1962 the loss was felt as more than a military defeat: China's attack wounded Nehru's idea that free Asian nations could escape European power politics, and that felt betrayal outlived the battlefield as folklore.",
+  "seconds": 33.63,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 4.145,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "rows of empty wooden desks under a high ceiling in a government ministry hall, plain buff files stacked at each, tall windows, flat grey daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The emotional cost was not only institutional.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 4.145,
+      "end": 9.768,
+      "framing": "close-up",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "a realistic pencil portrait of Jawaharlal Nehru drawn on warm paper from a public-domain photograph",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Nehru had tied much of his public life to the belief that newly free Asian nations",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 3,
+      "start": 9.768,
+      "end": 13.588,
+      "framing": "insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a hand-inked fragment of a map of Asia on warm paper, ink-blue ridges in hachures, river lines and soft coast washes fading into blank paper at every edge, a ring of small brass weights resting along one edge, warm side light, flat artwork seen from directly above",
+      "bible_refs": [],
+      "sound": {
+        "vo": "could avoid the brutal habits of European power politics.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.588,
+      "end": 17.577,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "China’s attack did not merely defeat Indian formations;",
+        "sfx": [
+          "mountain wind"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 5,
+      "start": 17.577,
+      "end": 19.749,
+      "framing": "insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.03,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a hand-inked torn fragment of a map of Asia on warm paper, ink-blue ridge hachures and river lines fading into blank paper, torn along a long jagged line, the torn edges curling, one brass weight lying on its side, flat artwork seen from directly above",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it wounded an idea.",
+        "sfx": [
+          "mountain wind, fading"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 19.749,
+      "end": 25.581,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "an abandoned sandbagged post on a high Himalayan ridge at dusk, snow streaming over the parapet, a frayed rope lifting in the wind, empty rocky slopes falling away, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "That wound explains the lasting bitterness of 1962 in Indian memory.",
+        "sfx": [
+          "mountain wind"
+        ],
+        "music": "cold drone, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720",
+      "plants": [
+        5
+      ]
+    },
+    {
+      "n": 7,
+      "start": 25.581,
+      "end": 29.377,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a staff-college sand table seen from above, a carved model of a mountain ridge with small plain wooden blocks for units, a wooden pointer laid across it, flat window daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Military defeat alone can be studied. Betrayal,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 29.377,
+      "end": 31.93,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an old storyteller seen from behind seated on a stone ledge beside a lantern in a Himalayan foothill village at dusk, two listeners beside him, warm lantern glow against a blue evening",
+      "bible_refs": [
+        "hill_storyteller"
+      ],
+      "sound": {
+        "vo": "once felt, becomes folklore.",
+        "sfx": [
+          "lantern flame"
+        ],
+        "music": "lament"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 31.93,
+      "end": 33.63,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass hurricane lantern glowing on a stone ledge, its warm flame filling the frame centre, the blue evening beyond going dark",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "lantern flame"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 6,
+    "at": 24.82
+  },
+  "motifs": [
+    "the Atlas Table (warm paper, ink-blue lines, brass lamp), the film's spine, now carrying a hand-inked map fragment of Asia (ridges, rivers, no frontier line) and then a changed, torn fragment",
+    "the 1962 ridge in cold blue-grey, now an abandoned sandbagged post with snow streaming over it (no soldier, no weapon in use)",
+    "Nehru as a pencil sketch drawn on screen (the film's only way to show him), here on his belief in a free Asia"
+  ],
+  "fidelity": "Checked against f01s020's text and the neighbouring scenes f01s019 (the nation's pulse changes after 1962, Krishna Menon resigns, defence spending rises) and f01s021 (a fair verdict cannot reduce Nehru to 1962): no frame claims more than the book says; the war is shown only as a distant column walking (shot 4) and an empty post (shot 6), no combat, no casualties, no Chinese soldiers; Nehru appears only as the pencil sketch (shot 2); the 'idea' is a hand-inked map fragment of Asia (shot 3: ridges, rivers, coast washes, no frontier line) and a CHANGED, torn fragment in shot 5 ('it wounded an idea'), never claimed to be the same sheet; 'Military defeat alone can be studied' is a sand table, 'Betrayal ... becomes folklore' villagers round a storyteller seen from behind (no faces); no lettering or numerals anywhere (maps unlettered, files plain). Light: flat grey ministry hall (1) and warm map (3) (shot 2 is the sketch), cold blue-grey ridge (4-7), warm lantern dusk (8-tail) handing to f01s021's warm Atlas Table. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's own measured breaths); split-row words are placed at an even rate, so pictures may sit up to about 1 s off their words. Peak at 24.9 s (73%) on 'in Indian memory' inside the hosted ridge shot, planted by the torn map (shot 5); the music drops to silence there and only the wind remains (music mood words per shot: low drone, cold drone on the ridge, lament for the village). Review fix 10 Dec 2026 (autonomous): shot 5's sfx 'paper tearing' removed (the map is already torn and nothing tears on screen); the ridge wind from shot 4 fades under the torn map.",
+  "breath_min": {
+    "seconds": 0.08,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 9.72565-9.80881 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 31.63,
+  "compute": {
+    "stills": 8,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 2,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:50:38+00:00",
+    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
+    "plan_sha256": "034a6af872c0946d9d5530f6c5e46103ea629d9797c52e328ffa1766f86725f2",
+    "input_sha256": "218dda2665006f2dd7e05d1755d2ba9221700745eeff73f6f2130d6c0201d6ee",
+    "wan_shots": [],
+    "hosted_shots": [
+      4,
+      6
+    ],
+    "sketch_shots": [
+      2
+    ]
+  }
+}

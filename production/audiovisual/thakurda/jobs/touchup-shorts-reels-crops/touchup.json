@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "crop": {
+        "box": [
+          262,
+          0,
+          600,
+          601
+        ],
+        "note": "two neighbours to the chest; excludes Kailas (beard) and a doubtful hand below y 615; pixels identical to the retouch (its lettering fix lies at x>=991)",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-3",
+      "source": {
+        "file": "f01s011-3--c1.png",
+        "job": "stills-ed96d9b7-c2of4"
+      }
+    },
+    {
+      "crop": {
+        "box": [
+          690,
+          35,
+          1052,
+          678
+        ],
+        "note": "inside the baked letterbox; right of the seated figure; above a stray object at y>=681",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-2",
+      "source": {
+        "file": "f01s011-2--c1.png",
+        "job": "stills-42efe319-c1of2"
+      }
+    },
+    {
+      "crop": {
+        "box": [
+          880,
+          61,
+          1245,
+          709
+        ],
+        "note": "the roof lamp inside the baked letterbox; excludes the overhead wires left of x 700",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s025-9",
+      "source": {
+        "file": "f01s025-9--c1.png",
+        "job": "stills-ed96d9b7-c4of4"
+      }
+    }
+  ],
+  "note": "Thakurda Shorts (reel-1 f01s011, reel-2 f01s025) 9:16 subject crops, 12 Dec 2026: bar-free and anomaly-free portrait windows of the scenes' landscape film stills for the $0 still route. No scene: the film keeps its landscape stills."
+}

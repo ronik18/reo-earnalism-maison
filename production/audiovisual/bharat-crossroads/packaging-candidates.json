@@ -1,0 +1,72 @@
+{
+  "schema": "eav.packaging-candidates/0",
+  "note": "Drafted by root (sonnet writer, independent review). Candidates only: the owner picks with packaging-pick. No vidIQ call was made, no scoring beyond check_title.",
+  "film": 14,
+  "candidates": [
+    {
+      "title": "Pokhran-II: Vajpayee's Deterrent, and Pakistan's Reciprocal Tests",
+      "mechanism": "contrast",
+      "true_to_film": "The chapter says Pokhran-II gave India overt deterrent status but triggered Pakistan's reciprocal tests at Chagai.",
+      "check": [
+        {
+          "check": "title_length",
+          "status": "pass",
+          "detail": "65 visible characters, band 10-70 (en)"
+        }
+      ],
+      "chars": 65
+    },
+    {
+      "title": "The Lahore Bus, Then Kargil: Vajpayee, Peace and a Mountain War",
+      "mechanism": "contrast",
+      "true_to_film": "The chapter pairs the February 1999 bus to Lahore and the Lahore Declaration with the spring 1999 intrusion in the Kargil sector.",
+      "check": [
+        {
+          "check": "title_length",
+          "status": "pass",
+          "detail": "63 visible characters, band 10-70 (en)"
+        }
+      ],
+      "chars": 63
+    },
+    {
+      "title": "Kandahar and the Hostage Dilemma: Vajpayee's Painful Choice, 1999",
+      "mechanism": "event-first",
+      "true_to_film": "The chapter's Kandahar passage recounts the IC-814 hijacking, the release of three militants, and the hostage dilemma, calling it one of the most painful concessions.",
+      "check": [
+        {
+          "check": "title_length",
+          "status": "pass",
+          "detail": "65 visible characters, band 10-70 (en)"
+        }
+      ],
+      "chars": 65
+    },
+    {
+      "title": "Operation Parakram: Prudence, Pressure or No Usable Options? Vajpayee",
+      "mechanism": "question",
+      "true_to_film": "The chapter's Parakram passage: the verdict remains disputed between prudence, pressure and a lack of usable military options.",
+      "check": [
+        {
+          "check": "title_length",
+          "status": "pass",
+          "detail": "69 visible characters, band 10-70 (en)"
+        }
+      ],
+      "chars": 69
+    },
+    {
+      "title": "Pokhran to Islamabad: Vajpayee's Test, Talk, Fight, Mobilise, Talk",
+      "mechanism": "event-first arc",
+      "true_to_film": "The chapter's closing arc: test, talk, fight, mobilise, talk again, ending with the 2003 peace gesture and the 2004 Islamabad statement.",
+      "check": [
+        {
+          "check": "title_length",
+          "status": "pass",
+          "detail": "66 visible characters, band 10-70 (en)"
+        }
+      ],
+      "chars": 66
+    }
+  ]
+}

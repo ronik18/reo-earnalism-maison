@@ -1,0 +1,19 @@
+{
+  "schema": "earnalism.narrator-pick/1",
+  "series": "Bharat at the Crossroads",
+  "language": "en",
+  "picked_by": "owner",
+  "picked_on": "2026-12-07",
+  "quote": "For \"Bharat\", I want to go with Magellan-Deep-Documentary-Narrator voice.",
+  "engine": "elevenlabs",
+  "model": "eleven_v4",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "audition_clip": "narrator-audition-20261207/Magellan-Deep-Documentary-Narrator.mp3",
+  "audition_clip_sha256": "5ed7cf723f2f15241a21bd2c232451a1f4d820e72a8916657d5a1279e5be058c",
+  "audition_generation_id": "PZQoS6o1lb5LRFhSdlzD",
+  "open": [
+    "Not word-checked by speech-to-text (the README said to do that for the picked voice): run voicecheck on the first real take before the film uses it.",
+    "Spending past this audition (the film's narration takes) stays within the US$10-per-title cap and needs the takes plan."
+  ]
+}

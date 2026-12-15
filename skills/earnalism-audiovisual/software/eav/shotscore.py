@@ -8,13 +8,16 @@ hand-off, never a call.
   period     15  clean 15, review 8, certain detection 0. A take inherits its start still's OWLv2 verdict and takes the
                  lower of it and the review's finding; no finding on a take is `review`.
   anatomy    15  facegate (`not_run:faces` is BLOCKED), hands (a still: the stills gate; a take: root's review, no finding
-                 is `review`) and, on a take only, the motion gate; split evenly, pass full, review half, fail 0.
+                 is `review`) and, on a take only, the motion gate and the outline gate (eav/edgegate.py: outline loss,
+                 flicker, smear, fade); split evenly, pass full, review half, fail 0.
   technical  15  sharpness, enlargement (not applicable to a take) and crop loss against film_quality's thresholds.
   sync       15  the in-cut sits in a narration pause (cut 10); its caption cues sit on their clauses (captions 5).
   adherence  20  match 20, partial 10, contradicts 0; only from root's review. Unreviewed is unmeasured.
 
 A component not applicable (identity with empty bible_refs, enlargement on a take, the motion gate on a still) is left
-out and the total scaled to 100. A component that could not be measured makes the shot `review`: never a pass, never a
+out and the total scaled to 100. A sketch take (a pencil illustration drawn from a photograph, owner decision 7 Dec
+2026) has no identity, face or motion gate and no start still: identity is not applicable, anatomy is its hands finding
+only and period is the review's finding only. A component that could not be measured makes the shot `review`: never a pass, never a
 trigger for a paid redo. The score decides what to redo; it never replaces a gate.
 
 Verdicts: pass; retime (points lost only in sync); reframe (only in crop or enlargement); repair_anchor (blocked);
@@ -97,9 +100,10 @@ def score_shot(inputs: dict) -> dict:
     takes, media, hook the caller passed."""
     kind = inputs.get("kind") if inputs.get("kind") in KINDS else "stills"
     take = kind == "film_clips"
+    illus = take and bool(inputs.get("illustration"))   # a sketch take: no identity, face or motion gate, no start still
     flags, comps = [], {}
     # identity: not applicable only from the plan (empty bible_refs); no face found is the gate's review
-    if not inputs.get("bible_refs"):
+    if not inputs.get("bible_refs") or illus:
         comps["identity"] = {"points": 0.0, "max": 0.0, "state": "not_applicable", "checks": {}}
     else:
         comps["identity"] = _component(_checks({"identity": 20.0}, {"identity": inputs.get("identity")}))
@@ -111,13 +115,17 @@ def score_shot(inputs: dict) -> dict:
         rev = "review"   # no period finding on a take: never clean
         flags.append("period: the review recorded no period finding on this take")
     low = min((s for s in (owl, rev) if s in FACTOR), key=lambda s: FACTOR[s]) if owl in FACTOR else None
+    if illus:   # no start still, so no OWLv2 verdict: the review's period finding alone
+        low = rev
     comps["period"] = _component(_checks({"period": 15.0}, {"period": low}, {"period": PERIOD_REVIEW_POINTS}))
     # anatomy
     anat = dict(inputs.get("anatomy") or {})
     if take and _state(anat.get("hands")) is None:
         anat["hands"] = "review"   # MediaPipe hands do not run on takes: no review finding counts as review
         flags.append("anatomy: no hands finding on this take (hands are judged by the review)")
-    names = ANATOMY_CHECKS[kind]
+    names = ("hands",) if illus else ANATOMY_CHECKS[kind]
+    if take and "edges" in anat and not illus:   # the outline gate (owner 9 Dec 2026); the pipeline always supplies it
+        names = names + ("edges",)
     comps["anatomy"] = _component(_checks(_split(15.0, names), anat))
     # technical (enlargement is not applicable to a take: the plan's approved wan_res decides it)
     names = TECHNICAL_CHECKS[kind]
@@ -161,6 +169,8 @@ def score_shot(inputs: dict) -> dict:
         for n, c in comps.items()}, "status": status, "verdict": verdict, "unmeasured": unmeasured, "blocked": blocked,
         "flags": flags, "notes": str((adh or {}).get("notes") or "") if isinstance(adh, dict) else "",
         "inputs_sha256": dict(inputs.get("inputs_sha256") or {})}
+    if illus:
+        out["illustration"] = True
     for k in ("scene", "shot", "take", "takes", "media", "hook", "advisory"):
         if k in inputs:
             out[k] = inputs[k]
@@ -628,6 +638,23 @@ def motion_state(rec, clip, overrides):
     return "review" if gate.get("needs_review") else "pass"
 
 
+EDGES_CAN_FAIL = False   # the outline gate is uncalibrated (survey of 60 takes of a Bengali pilot: 20% fail, mostly figures leaving
+#                          a grid cell): a gate fail is a review for a person until labelled clips calibrate it
+
+
+def edges_state(clip, overrides):
+    """The outline gate's verdict of one clip (its recorded edges.json when it names this clip, else gated now).
+    A gate `fail` only forces a redo once EDGES_CAN_FAIL is set; until then it is a `review`: the shot is not
+    passed, the sheet is looked at, nothing is regenerated on an uncalibrated measurement."""
+    from . import edgegate
+    try:
+        res = edgegate.gate_clip(clip)
+    except Exception:
+        return None
+    st = edgegate.state(res)
+    return "review" if (st == "fail" and (clip.stem in overrides or not EDGES_CAN_FAIL)) else st
+
+
 def still_gate(rec, entry, key, overrides) -> dict:
     """{owl, hands, advisory, sha256} of a still's stills gate.json: the OWLv2 period verdict and the hands check
     (None where the paid job never gated this still), the DINOv2 anchor cosine kept as advisory."""
@@ -713,7 +740,7 @@ def gather(rec, film) -> dict:
         stills, why = stills_of_scene(rec, t, sid)
         takes = {}
         for s in sp.get("shots") or []:
-            if s.get("motion") == "wan":
+            if s.get("motion") in ("wan", "hosted", "sketch"):   # shotplan.CLIP_MOTIONS: hosted and sketch clips are film_clips takes too
                 if clip_items is None:
                     clip_items = cli._film_clip_items(rec, t)
                 takes[s["n"]] = takes_of_shot(rec, t, sid, s["n"], clip_items)
@@ -833,6 +860,8 @@ def score_film(rec, film, only=None, size=None) -> dict:
                 groups[n] = {"shot_n": n, "refs": list(by_n[n].get("bible_refs") or []), "media": [
                     {"key": key, "kind": "still", "path": cli._root_path(rec, m["path"]), "sha256": m["sha256"]}]}
         for n, takes in g["takes"].items():
+            if by_n[n].get("motion") == "sketch":   # an illustration is not judged against a photographic anchor
+                continue
             for j, tk in enumerate(takes, 1):
                 groups[1000 * n + j] = {"shot_n": n, "refs": list(by_n[n].get("bible_refs") or []), "media": [
                     {"key": k, "kind": "clip", "path": cli._root_path(rec, f), "sha256": _sha256_file(f)}
@@ -876,16 +905,29 @@ def score_film(rec, film, only=None, size=None) -> dict:
             per_take = {}
             for j, tk in enumerate(takes, 1):
                 rv = adherence.find_review(rec.root, f"{sid}-{n}", tk["end"], tk["sha256"], plan_sha)
+                if shot.get("motion") == "sketch":   # no face, motion or identity gate, no start still
+                    parts = {"illustration": True, "identity": None, "period": {"owl": None, "review": rv["period"] if rv else None},
+                             "anatomy": {"hands": rv["hands"] if rv else None},
+                             "technical": technical(clip_stats.get(tk["sha256"]), med_c, "film_clips"),
+                             "sync": _sync(shot, timing, length), "adherence": _review_state(rv),
+                             "inputs_sha256": {"media": tk["sha256"], "plan_line": plan_sha,
+                                               **({"review": _sha_text(json.dumps(rv, sort_keys=True))} if rv else {})},
+                             "scene": sid, "shot": n, "take": tk["end"], "hook": bool(rv and rv["hook"]),
+                             "media": {"path": [cli._root_path(rec, f) for f in tk["files"]]}}
+                    per_take[tk["end"]] = (tk, _score_one(f"{sid}-{n}", "film_clips", tk["job_id"],
+                                                          list(shot.get("bible_refs") or []), parts))
+                    continue
                 faces = face_state(rec, sid, [{"key": k, "path": f} for k, f in zip(tk["chain"], tk["files"])],
                                    cli._expects_face(shot), face_dir)
                 motion = _worst_of([motion_state(rec, f, overrides) for f in tk["files"]])
+                edges = _worst_of([edges_state(f, overrides) for f in tk["files"]])
                 owl = start_still_owl(rec, t, tk["job_id"], tk["items"][0], index, overrides)
                 st = clip_stats.get(tk["sha256"])
                 parts = {"identity": ({"state": {"not_run": "not_run:identity"}.get(ident.get(1000 * n + j), ident.get(1000 * n + j))}
                                       if shot.get("bible_refs") else None),
                          "period": {"owl": owl, "review": rv["period"] if rv else None},
                          "anatomy": {"faces": "not_run:faces" if faces == "not_run" else faces, "motion": motion,
-                                     "hands": rv["hands"] if rv else None},
+                                     "edges": edges, "hands": rv["hands"] if rv else None},
                          "technical": technical(st, med_c, "film_clips"), "sync": _sync(shot, timing, length),
                          "adherence": _review_state(rv),
                          "inputs_sha256": {"media": tk["sha256"], "plan_line": plan_sha,

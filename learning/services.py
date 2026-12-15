@@ -103,17 +103,20 @@ def track_detail(user,track_id):
 def _certificate_name(value):
     name=' '.join(str(value or '').split())
     if not 1<=len(name)<=100 or any(ord(c)<32 or 0x7f<=ord(c)<0xa0 for c in name):
-        raise DomainError('validation_error','Enter the name to show on the certificate (up to 100 characters).',422)
+        raise DomainError('validation_error','Enter the name to show on the badge (up to 100 characters).',422)
     return name
 
 
 @transaction.atomic
 def issue_certificate(user,track_id,display_name):
-    """One certificate per member and track, only after every current lesson is complete."""
+    """One completion badge per member and track, only after every current lesson is complete.
+
+    The function, model and error-code names keep the older 'certificate' wording as stable technical
+    identifiers; members only ever see 'badge'."""
     track=_track(user,track_id)
     if not getattr(user,'is_authenticated',False):raise DomainError('authentication_required','Sign in to continue.',401)
     if getattr(user,'guardian_managed',False):
-        raise DomainError('certificate_unavailable','Certificates are not offered for accounts managed by a parent or guardian.',403)
+        raise DomainError('certificate_unavailable','Badges are not offered for accounts managed by a parent or guardian.',403)
     name=_certificate_name(display_name)
     from django.contrib.auth import get_user_model
     get_user_model().objects.select_for_update().get(pk=user.pk)
@@ -128,13 +131,13 @@ def issue_certificate(user,track_id,display_name):
 
 def withdraw_certificate(user,certificate_id):
     deleted,_=Certificate.objects.filter(pk=certificate_id,user=user).delete() if getattr(user,'is_authenticated',False) else (0,None)
-    if not deleted:raise DomainError('not_found','Certificate not found.',404)
+    if not deleted:raise DomainError('not_found','Badge not found.',404)
 
 
 def certificate_public(certificate_id):
-    """Public verification view: the chosen name, the track and the date; nothing else."""
+    """Public badge view: the chosen name, the track and the date; nothing else."""
     try:cert=Certificate.objects.select_related('track').get(pk=certificate_id,user__is_active=True)
-    except (Certificate.DoesNotExist,ValueError,ValidationError):raise DomainError('not_found','Certificate not found.',404)
+    except (Certificate.DoesNotExist,ValueError,ValidationError):raise DomainError('not_found','Badge not found.',404)
     return {'certificate_id':str(cert.id),'display_name':cert.display_name,'track_id':str(cert.track_id),
             'track_title':cert.track.title,'track_locale':cert.track.locale,'lessons_completed':cert.lessons_completed,
             'issued_at':cert.issued_at,'owner_id':cert.user_id}

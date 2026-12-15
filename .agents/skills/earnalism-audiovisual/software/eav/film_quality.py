@@ -61,6 +61,7 @@ INTEL_WINDOW_S = 1.0    # measured per window of this length
 INTEL_MIN_VOICED_S = 0.2  # holding at least this much speech
 INTEL_ZERO_SHARE = 0.10   # intelligibility loses all its points at 10% of speech windows masked
 JUMP_WINDOW_S = 3.0     # mix level compared between adjacent windows of this length
+JUMP_MIN_FRAMES = 50    # a window's speech (or pause) level counts when it has at least this many 10 ms frames
 JUMP_DB = 8.0           # a level change larger than this between them, away from a scene cut
 JUMP_ZERO_SHARE = 0.05  # jumps lose all their points at 5% of window pairs
 TP_MAX = -1.0           # true peak ceiling of the delivered film (cli TP_MAX)
@@ -68,6 +69,119 @@ TP_ZERO_DB = 0.0        # true peak loses all its points at 0 dBTP (linear from 
 LUFS_TOL = 1.0          # integrated loudness within this of the delivery target (cli LUFS_TOL)
 LUFS_ZERO_DEV = 3.0     # loudness loses all its points this far off the target
 ANALYSIS_WIDTH = 480    # frames are downscaled to this width for black/freeze detection
+
+JOIN_STEP_DB = 6.0      # the bed (score + ambience) changing more than this across a scene join is audible
+JOIN_WINDOW_S = 0.4
+
+
+def join_steps(power, join_times_s) -> list:
+    """[(time_s, dB step)] where the film's level 0.4 s after a scene join differs from 0.4 s before it by more than
+    JOIN_STEP_DB. `power` is 10 ms frame power from the film's start; a warning only: not scored."""
+    import numpy as np
+    w, out = int(JOIN_WINDOW_S * 100), []
+    for t in join_times_s:
+        i = int(round(t * 100))
+        if i - w < 0 or i + w > len(power):
+            continue
+        before, after = float(np.mean(power[i - w:i])), float(np.mean(power[i:i + w]))
+        step = float(10 * np.log10(max(after, 1e-12) / max(before, 1e-12)))
+        if abs(step) > JOIN_STEP_DB:
+            out.append((round(t, 2), round(step, 1)))
+    return out
+
+
+def level_steps(power, voiced=None) -> list:
+    """[(k, dB step or None)] for each pair of adjacent JUMP_WINDOW_S windows k and k+1 of the 10 ms frame `power`.
+    With a `voiced` mask (narration speech frames on the same timeline) only the SPEECH frames are compared, and only
+    when both windows hold at least JUMP_MIN_FRAMES of them. Two readings of the whole window failed on a Bengali pilot
+    film-01 (8 Dec 2026): speech next to a pause moved a window 8-12 dB (7 false jumps), and the pause frames alone
+    swing 10-18 dB by design (the score swells when the duck releases; foley and ambience come and go) while the speech
+    frames stay within 1-2 dB of -14 dB. A step in the bed under a pause is the pumping advice's business, not this
+    gate's. Without a mask the whole-window level is compared. None where nothing was comparable."""
+    import numpy as np
+    win = int(JUMP_WINDOW_S * 100)
+    mask = None
+    if voiced is not None:
+        mask = np.zeros(len(power), bool)
+        mask[:min(len(power), len(voiced))] = np.asarray(voiced)[:len(power)]
+
+    def level(a):
+        seg = power[a:a + win]
+        if mask is None:
+            return float(_db(seg.mean()))
+        m = mask[a:a + win]
+        return float(_db(seg[m].mean())) if m.sum() >= JUMP_MIN_FRAMES else None
+
+    wins = [level(a) for a in range(0, len(power) - win + 1, win)]
+    return [(k, (wins[k + 1] - wins[k]) if wins[k] is not None and wins[k + 1] is not None else None)
+            for k in range(len(wins) - 1)]
+
+
+ALIGN_MAX_S = 0.05      # the mix chain may delay the voice against narration.wav by up to this (limiter look-ahead, filters)
+ALIGN_CHUNK_S = 20.0    # the lag is read from chunks of this length at 25, 50 and 75% of the film
+ALIGN_MIN_CORR = 0.5    # a chunk whose best normalised correlation is lower says nothing about the lag
+
+
+def mix_lag(narr, mix) -> tuple:
+    """(lag in samples, normalised correlation) of `mix` against `narr`: how many samples later the narration
+    sits in the mix, the median over three chunks (FFT cross-correlation, +-ALIGN_MAX_S). The residual method fits
+    the narration inside the mix with ONE gain, so a constant delay of a few ms (the mix chain's latency) leaves the
+    voice itself in the residual and reads as music (a Bengali pilot's film-01, 8 Dec 2026: 5.0 ms read as speech -16.6 dB over
+    music, 0.0 of 5 points; aligned it is +15.9 dB). Returns (0, 0.0) when no chunk correlates."""
+    import numpy as np
+    n = min(len(narr), len(mix))
+    size, reach = min(int(ALIGN_CHUNK_S * SR), n), int(ALIGN_MAX_S * SR)
+    lags, corrs = [], []
+    for frac in (0.25, 0.5, 0.75):
+        a0 = int(n * frac) - size // 2
+        if a0 < 0 or a0 + size > n or size < 2 * reach:
+            continue
+        a, b = narr[a0:a0 + size].astype(np.float64), mix[a0:a0 + size].astype(np.float64)
+        na, nb = float(np.sqrt((a * a).sum())), float(np.sqrt((b * b).sum()))
+        if na < 1e-9 or nb < 1e-9:
+            continue
+        m = 1 << (2 * size - 1).bit_length()
+        c = np.fft.irfft(np.fft.rfft(b, m) * np.conj(np.fft.rfft(a, m)), m)
+        c = np.concatenate([c[-reach:], c[:reach + 1]])   # lags -reach .. +reach
+        k = int(np.argmax(c))
+        if c[k] / (na * nb) >= ALIGN_MIN_CORR:
+            lags.append(k - reach)
+            corrs.append(float(c[k] / (na * nb)))
+    if not lags:
+        return 0, 0.0
+    return int(np.median(lags)), float(np.median(corrs))
+
+
+PUMP_RISE_DB = 3.0      # the music rising this much in a gap under PUMP_GAP_S, then falling again, is a pump
+PUMP_GAP_S = 1.6      # the duck bridges every pause up to this (cue.DUCK_BRIDGE_S)
+
+
+def pumping_events(music_p, narr_p) -> list:
+    """Times (s) where the music bus swells in a short pause between words and drops again when speech resumes: the
+    breathing a smooth mix does not have. Inputs are 10 ms frame powers. A warning only: not scored."""
+    import numpy as np
+    n = min(len(music_p), len(narr_p))
+    voiced = _db(narr_p[:n]) > VOICED_DB
+    lvl = _db(np.convolve(music_p[:n], np.ones(10) / 10, mode="same"))   # 100 ms smoothing
+    events, i, gap_max = [], 0, int(PUMP_GAP_S * 100)
+    while i < n:
+        if voiced[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and not voiced[j]:
+            j += 1
+        if 0 < i and j < n and (j - i) <= gap_max:   # a short gap with speech on both sides
+            before = float(np.median(lvl[max(0, i - 30):i]))
+            after = float(np.median(lvl[j:j + 30]))
+            peak = float(lvl[i:j].max())
+            # a swell that falls back when speech resumes; a score that merely enters in a pause, or returns after
+            # the peak silence (the level before is the floor), is not a pump
+            if before > -100.0 and peak - before >= PUMP_RISE_DB and peak - after >= PUMP_RISE_DB / 2:
+                events.append(round(i / 100, 2))
+        i = j
+    return events
+
 BLACK_MIN_S = 0.25      # black frames lasting this long (ffmpeg blackdetect d)
 BLACK_PIX_TH = 0.10     # blackdetect pixel threshold (ffmpeg default)
 FREEZE_NOISE = 0.001    # freezedetect noise (n): zoompan stills always move, so a freeze is a defect
@@ -288,6 +402,7 @@ def _shot_limit(motion) -> float:
     """Longest a shot may run (shotplan R1/R2): a Wan shot up to SHOT_HARD_S, any other (glide, static) only
     GAP_S (R1: never more than 6 s with no new shot or Wan beat; R2's 8 s needs a Wan beat, so it never
     loosens that)."""
+    # a hosted or sketch shot is held to the ordinary limit like a glide: R1 refuses one over GAP_S (one clip covers it alone)
     return _shotplan.SHOT_HARD_S if motion == "wan" else min(_shotplan.GAP_S, _shotplan.SHOT_MAX_S)
 
 
@@ -437,14 +552,33 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
     if narr_p is None or mix is None:
         skip("mix", "intelligibility", "needs narration.wav and mix.wav")
     else:
+        lag = 0
         if stem is not None and stem.is_file():  # the ducked score as mixed (same gain as narration)
             music_p, method = _frame_power(at_film_start(_pcm(stem))), "score stem"
             speech_p = narr_p
         else:  # mix = gain x (narration + score): the residual after the fitted narration is music
             n = min(len(narr), len(mix))
-            g = float(np.dot(mix[:n], narr[:n]) / max(1e-12, float(np.dot(narr[:n], narr[:n]))))
-            music_p, method = _frame_power(mix[:n] - g * narr[:n]), "mix residual"
-            speech_p = _frame_power(g * narr[:n])
+            # one lag and one gain per scene: a scene the peak limiter never touched has no look-ahead delay, the
+            # others are 5 ms late, and every scene is mastered to its own loudness (a Bengali pilot's film-01, 8 Dec 2026)
+            bounds = [0] + [int(round(c * SR)) for _, c in cuts if 0 < int(round(c * SR)) < n] + [n]
+            music_parts, speech_parts, lags = [], [], []
+            for lo, hi in zip(bounds, bounds[1:]):
+                nn, mm = narr[lo:hi], mix[lo:hi]
+                lag, _ = mix_lag(nn, mm)
+                lags.append(lag)
+                if lag >= 0:
+                    x, y, pad = nn[:len(nn) - lag], mm[lag:], lag
+                else:
+                    x, y, pad = nn[-lag:], mm[:len(mm) + lag], -lag
+                m_ = min(len(x), len(y))
+                x, y = x[:m_], y[:m_]
+                g = float(np.dot(y, x) / max(1e-12, float(np.dot(x, x))))
+                music_parts.append(np.concatenate([y - g * x, np.zeros(hi - lo - m_, np.float32)]))
+                speech_parts.append(np.concatenate([g * x, np.zeros(hi - lo - m_, np.float32)]))
+            lag = int(np.median(lags)) if lags else 0
+            music_p, method = _frame_power(np.concatenate(music_parts)), "mix residual"
+            speech_p = _frame_power(np.concatenate(speech_parts))
+            narr_p = _frame_power(narr[:n])   # voiced/pause frames on the same (narration) timeline
         n = min(len(speech_p), len(music_p))
         voiced = _db(narr_p[:n]) > VOICED_DB
         win, need = int(INTEL_WINDOW_S * 100), int(INTEL_MIN_VOICED_S * 100)
@@ -474,26 +608,35 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
                  "remix")
         if counted:
             put("mix", "intelligibility", _loss(masked / counted, INTEL_ZERO_SHARE),
-                {"method": method, "windows": counted, "masked": masked,
+                {"method": method, "lag_ms": round(lag * 1000 / SR, 2) if method == "mix residual" else 0.0,
+                 "windows": counted, "masked": masked,
                  "min_speech_over_music_db": round(worst, 1)})
         else:
             skip("mix", "intelligibility", "no voiced narration found")
+        for t, st in join_steps(music_p, [c for _, c in cuts])[:3]:   # the bed alone, not the voice: advice only
+            find("mix", t, f"the score/ambience steps {st:+.1f} dB across the scene join at {t:.1f} s: "
+                           "carry the score or ambience through the join", "listen")
+        pumps = pumping_events(music_p, narr_p)
+        if pumps:   # a warning, not scored: the owner's ear decides
+            find("mix", pumps[0], f"the score swells and drops in {len(pumps)} short pauses between words "
+                                  f"(first at {pumps[0]:.1f} s): smooth the duck", "listen")
     # level jumps are measured on the picture (after the title card, before the credits)
     jump_src = mix_raw if mix_raw is not None else _pcm(film_mp4)[int(lead * SR): int(total * SR)]
     p = _frame_power(jump_src)
     win = int(JUMP_WINDOW_S * 100)
-    levels = [float(_db(p[a:a + win].mean())) for a in range(0, len(p) - win + 1, win)]
+    voiced_all = (_db(narr_p[int(lead * 100):]) > VOICED_DB) if narr_p is not None else None
     pairs, jumps = 0, 0
-    for k in range(len(levels) - 1):
+    for k, step in level_steps(p, voiced_all):
         a_s, b_s = lead + k * JUMP_WINDOW_S, lead + (k + 2) * JUMP_WINDOW_S
         if any(a_s <= c <= b_s for _, c in cuts):
             continue
+        if step is None:
+            continue
         pairs += 1
-        if abs(levels[k + 1] - levels[k]) > JUMP_DB:
+        if abs(step) > JUMP_DB:
             jumps += 1
             at_s = lead + (k + 1) * JUMP_WINDOW_S
-            find("mix", at_s, f"mix level jumps {levels[k + 1] - levels[k]:+.1f} dB at {at_s:.1f} s "
-                              "(no scene change)", "remix")
+            find("mix", at_s, f"mix level jumps {step:+.1f} dB at {at_s:.1f} s (no scene change)", "remix")
     put("mix", "jumps", _loss(jumps / pairs, JUMP_ZERO_SHARE) if pairs else 0.0,
         {"pairs": pairs, "jumps": jumps, "source": "mix.wav" if mix is not None else "film audio"})
     loud = loud_job.result()

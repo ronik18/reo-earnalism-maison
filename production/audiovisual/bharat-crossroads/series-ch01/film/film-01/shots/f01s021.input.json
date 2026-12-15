@@ -1,0 +1,373 @@
+{
+ "spine": "A fair verdict weighs Nehru's lasting diplomatic habits and the India he left: survived, integrated, parliamentary, heard beyond its power, and its own camp.",
+ "fidelity": "Checked against f01s021's text and the neighbours f01s020 (the wound of 1962) and f01s022 (his ledger, item by item): each listed habit and legacy gets a literal, non-partisan picture (conference room, threads of alliances with one pin apart, a lone compass, top-down stacks of plain papers on a bare table (shot 5), a distant column of trucks and soldiers on a dusty open plain for 'force ... where deemed necessary' (no place named, no combat), an assembly hall for international legitimacy, a close crop of map paper with a dry pen and an ink blot for unresolved disputes (no border or frontier line drawn anywhere), a train at dawn for having survived Partition (no violence shown), the princely patchwork as ochre and teal washes joined by thin lines on a paper crop (no outline of India), Parliament's colonnade); no generated faces, no named person on screen; no lettering or numerals (maps, papers and ledger plain). Light: warm Atlas Table opens and closes the scene (meets f01s020's lantern and f01s022's ledger), daylight documentary inserts between. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's measured breaths), even-rate word placement in split rows (up to about 1 s). Peak at 37.4 s (81%) as the colonnade pigeons lift on 'spoken beyond its material power' (start of the clause; was 36.0 s on 'built parliamentary institutions'), hosted, planted by the train (survival) and the joined map; music silence, pigeons' wings mark it.",
+ "motifs": [
+  "the Atlas Table, now holding a brass balance scale with level pans (a fair verdict), the scale that tips in f01s022",
+  "a hand-inked map fragment (ridges, rivers, coast washes fading into blank paper; never a frontier line) that returns at the Atlas Table, and a paper-crop patchwork of princely territories joined by thin lines (a CHANGED picture each time, changed from the torn fragment in f01s020)",
+  "the brass compass (strategic autonomy) introduced here, standing on India at the end"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a brass balance scale with two empty pans hanging level, standing on a hand-inked map fragment on the Atlas Table, a broad wooden desk under a brass desk light, ink-blue ridge hachures and coast washes fading into blank paper, brass, muted teal and ochre",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a long polished conference table in a high-ceilinged New Delhi ministry room, rows of empty leather chairs and plain blotters, tall shuttered windows letting in morning light, mid-century",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "an unlettered hand-inked world map on warm paper, red and blue threads stretched between brass pins across distant continents, one brass pin standing apart outside the threads, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a single brass ship's compass standing alone on warm paper, its needle steady, soft warm side light, deep shadow around it",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "top-down close view of two neat stacks of plain unlettered papers facing each other across a bare wooden table, two capped fountain pens laid parallel, soft afternoon light",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "a column of Army trucks and soldiers seen from far behind on a dusty road across a dry open plain, ochre dust and haze",
+   "framing": "wide",
+   "motion": "hosted",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "distant truck engines"
+    ],
+    "music": "tense drone"
+   },
+   "hosted_res": "1280x720"
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a vast assembly hall seen from the back rows, curved tiers of delegates' desks, distant seated delegates far below, tall walls of gold and teal, mid-century",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "murmur of a large hall"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a close crop of hand-inked map paper, soft ridge hachures and river lines fading into blank paper, a dry dip pen resting across the blank part, one small ink blot beside it, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a steam train crossing a wide flat plain at dawn, a long trail of white smoke, the sun rising low and gold behind it, fields stretching to the horizon",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "steam train"
+    ],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a close crop of warm paper washed in a patchwork of many small ochre and teal patches, thin ink-blue lines joining them, the edges ending in blank paper, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "subject": "the long circular colonnade of Parliament House in New Delhi in early morning sun, pale sandstone columns receding in a curve, three large pigeons lifting from the lawn in the foreground",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pigeons' wings"
+    ],
+    "music": "low drone, silence at the peak"
+   },
+   "plants": [
+    9,
+    10
+   ]
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a hand-inked map fragment alone at the centre of the desk, ridge hachures and river lines fading into blank paper, two large folded plain maps pushed to opposite edges, a brass compass standing at its centre, a broad wooden desk under a brass desk light, brass, muted teal and ochre",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "lamplight across the desk falling on a closed plain cloth-bound ledger at its edge, the brass compass in soft focus behind",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 11,
+  "at": 37.36
+ },
+ "timing": [
+  {
+   "end": 4.947,
+   "start": 0.85,
+   "text": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure"
+  },
+  {
+   "start": 5.538,
+   "end": 8.595,
+   "text": "created diplomatic habits that endured:",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 9.098,
+   "end": 11.189,
+   "text": "suspicion of alliance entanglement,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 13.601,
+   "start": 11.674,
+   "text": "belief in strategic autonomy,"
+  },
+  {
+   "end": 16.841,
+   "start": 13.977,
+   "text": "preference for negotiated settlement where possible,"
+  },
+  {
+   "end": 21.909,
+   "start": 17.198,
+   "text": "willingness to use force for territorial consolidation where deemed necessary,"
+  },
+  {
+   "end": 25.273,
+   "start": 22.379,
+   "text": "and investment in international legitimacy."
+  },
+  {
+   "end": 27.977,
+   "start": 25.893,
+   "text": "He left unresolved disputes,"
+  },
+  {
+   "end": 32.075,
+   "start": 28.44,
+   "text": "but he also left an India that had survived Partition,"
+  },
+  {
+   "end": 34.524,
+   "start": 32.571,
+   "text": "integrated most princely states,"
+  },
+  {
+   "end": 36.896,
+   "start": 35.011,
+   "text": "built parliamentary institutions,"
+  },
+  {
+   "end": 39.455,
+   "start": 37.321,
+   "text": "spoken beyond its material power,"
+  },
+  {
+   "end": 44.395,
+   "start": 39.815,
+   "text": "and begun to define itself as neither camp follower nor hermit state."
+  }
+ ],
+ "length_s": 46.395
+}

@@ -1,0 +1,78 @@
+{
+ "input_zip_sha256": "b66d0a158ba204a2e0779d581b7be26d126798bb644bc0ddb9f3ed8fae40bf6d",
+ "job_id": "music-f01s022-vcsl",
+ "kind": "music",
+ "model": {
+  "kit": {
+   "collection": "Versilian Community Sample Library",
+   "licence": "CC0-1.0",
+   "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+  },
+  "model": "eav-compose-vcsl/1",
+  "route": "local",
+  "seed": 743548109
+ },
+ "outputs": {
+  "f01s022-drone-743548109.wav": "7d00be0d68b0e33e655a217f61e0fc28b4155440945ae99a9770b5fd14fea0e8",
+  "f01s022-phrase-743548111.wav": "3495fd31b65d03036d79e9c080f48d0854c30e35ac17f46f65d52b67affdba7e",
+  "f01s022-solo-743548110.wav": "726372b16c53fc6e2902002ddcac227677a3c495dde48e316bbc50cf9b45ec44",
+  "licences.json": "7b05892419a75318b25a80560a006672269d97bd1c03a0f3cb208ca6675f10b4"
+ },
+ "packages": {
+  "numpy": "2.5.3"
+ },
+ "samples": [
+  {
+   "file": "harp-C5.wav",
+   "licence": "CC0-1.0",
+   "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517"
+  },
+  {
+   "file": "harp-D4.wav",
+   "licence": "CC0-1.0",
+   "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+  },
+  {
+   "file": "harp-F4.wav",
+   "licence": "CC0-1.0",
+   "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+  },
+  {
+   "file": "piano-Asharp2.wav",
+   "licence": "CC0-1.0",
+   "sha256": "6653569508248cff83cffb5ab5448a37ada4e007036d947eaaf6c562c719db8b"
+  },
+  {
+   "file": "piano-D4.wav",
+   "licence": "CC0-1.0",
+   "sha256": "1cff98cc70bbc9fdfc284cd30cc55450ed68a0cd6fc383b254f6c471fac1914e"
+  },
+  {
+   "file": "piano-E2.wav",
+   "licence": "CC0-1.0",
+   "sha256": "9fca1df9661fc3ea3cc32b5e5e605672a7d63bea56d5f04ca33e1d2eebf34b89"
+  },
+  {
+   "file": "piano-E3.wav",
+   "licence": "CC0-1.0",
+   "sha256": "3986177d766ad67acaeb8d0d53114c4380dea65bc1632938dc597006e5123771"
+  },
+  {
+   "file": "piano-E4.wav",
+   "licence": "CC0-1.0",
+   "sha256": "2bbea3d9e280e7b87605eaa01853b9e81c8ce21eae1db61cfb6fa33b94ca449f"
+  },
+  {
+   "file": "piano-Fsharp2.wav",
+   "licence": "CC0-1.0",
+   "sha256": "b2f0d5b6e58a9e05879cf2da90240cd3aa4e8c565e488d77ed5718d430cb59b6"
+  },
+  {
+   "file": "piano-Gsharp3.wav",
+   "licence": "CC0-1.0",
+   "sha256": "a812c31c7f474ee603a7a3eb83e6e285ee87878344ce9a372bd00730281852c5"
+  }
+ ],
+ "schema": "earnalism.audiovisual-outputs.v1",
+ "status": "COMPLETE"
+}

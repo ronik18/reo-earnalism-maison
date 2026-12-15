@@ -1,0 +1,863 @@
+{
+ "schema": "earnalism.kabuliwala.preproduction-scenes.draft/1",
+ "status": "DRAFT, nothing approved. Proposed scene split for film-01; eav plan will regenerate it from the Maison export.",
+ "method": "Computed with eav.scenes.plan_film (the same pure function `eav plan` runs; wpm 120, 30-90 s scenes, a scene closes at a paragraph end once it reaches 30 s) on the intake source with positional anchors p01-p69. No scene splits a paragraph, so the English AI translation maps 1:1 by paragraph index. The real plan uses Maison anchor ids; the split is identical as long as the imported edition keeps these 69 paragraphs and their text.",
+ "bn_source": {
+  "path": "library/intake/kabuliwala/source.json",
+  "sha256": "491d30c155c24e662076e3abcb396de275cbb1816b0ce665d17c519cb9f8c820",
+  "paragraphs": 69,
+  "chars": 15012
+ },
+ "en_source": {
+  "path": "/tmp/claude-0/-home-user-reo-earnalism-maison/003be0f2-5053-5579-8db4-26cf3d2f164a/scratchpad/kw-en/kabuliwala-en.source.json",
+  "paragraphs": 69,
+  "chars": 17558,
+  "label": "AI translation (draft, not yet reviewed or imported as translations[en])"
+ },
+ "totals": {
+  "scenes": 28,
+  "bn_est_seconds_eav": 1172.0,
+  "en_est_seconds_eav": 1648.5
+ },
+ "scenes": [
+  {
+   "scene_id": "f01s001",
+   "bn_paragraphs": [
+    1,
+    1
+   ],
+   "en_paragraphs": [
+    1,
+    1
+   ],
+   "bn_chars": 449,
+   "en_chars": 462,
+   "bn_est_seconds_eav": 40.5,
+   "en_est_seconds_eav": 44.0,
+   "keyframes_eav": 3,
+   "beat": "The narrator introduces Mini, his five-year-old chatterbox, whom only he cannot bear to silence.",
+   "location": "study",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator",
+    "mini_child",
+    "mother"
+   ],
+   "mood": "calm (warm, wry)",
+   "music_cue": "solo esraj and tanpura, light and playful, D dorian ~70 bpm; one motif for Mini (a skipping bansuri figure) introduced here",
+   "wan_peak_candidate": null,
+   "notes": "Mother seen only at the edge (she 'often silences her'); keep the scene in the study.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s002",
+   "bn_paragraphs": [
+    2,
+    3
+   ],
+   "en_paragraphs": [
+    2,
+    3
+   ],
+   "bn_chars": 402,
+   "en_chars": 530,
+   "bn_est_seconds_eav": 32.5,
+   "en_est_seconds_eav": 49.0,
+   "keyframes_eav": 3,
+   "beat": "Mini bursts in on chapter seventeen of his novel: Ramdayal the doorkeeper says 'kauwa' for crow; Bhola says an elephant in the sky sprays the rain.",
+   "location": "study",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator",
+    "mini_child"
+   ],
+   "mood": "happy",
+   "music_cue": "Mini's motif on bansuri over a soft drone, light pizzicato on sitar",
+   "wan_peak_candidate": null,
+   "notes": "Bhola's elephant can be an imagined cloud elephant (no person). Ramdayal and Bhola are undrawn.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s003",
+   "bn_paragraphs": [
+    4,
+    6
+   ],
+   "en_paragraphs": [
+    4,
+    6
+   ],
+   "bn_chars": 495,
+   "en_chars": 523,
+   "bn_est_seconds_eav": 39.5,
+   "en_est_seconds_eav": 48.5,
+   "keyframes_eav": 3,
+   "beat": "'What is Ma to you?' He sends her to play; she plays agdum-bagdum at his feet while his novel's hero leaps from a prison window into the river.",
+   "location": "study / novel_vision",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator",
+    "mini_child"
+   ],
+   "mood": "happy (comic)",
+   "music_cue": "playful bansuri, a mock-heroic swell under the novel's leap (brief, ironic)",
+   "wan_peak_candidate": "novel_vision: two tiny figures leap from the moonlit tower window toward the river (no faces; 896x512 is enough)",
+   "notes": "The novel vision is an imagined layer: dissolve in and out (L1/L2).",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s004",
+   "bn_paragraphs": [
+    7,
+    8
+   ],
+   "en_paragraphs": [
+    7,
+    8
+   ],
+   "bn_chars": 483,
+   "en_chars": 560,
+   "bn_est_seconds_eav": 36.5,
+   "en_est_seconds_eav": 53.0,
+   "keyframes_eav": 3,
+   "beat": "Mini runs to the window shouting 'Kabuliwala, O Kabuliwala!': a tall Afghan in loose clothes and turban, bag on shoulder, grape boxes in hand, strolls down the lane.",
+   "location": "study window / lane",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mini_child",
+    "rahamat",
+    "narrator"
+   ],
+   "mood": "surprise",
+   "music_cue": "lane ambience bed; a low rubab-like plucked figure (sarod) enters with Rahamat: his motif",
+   "wan_peak_candidate": "Rahamat walks slowly down the lane, bag swaying (one slow walk, every figure already in frame; wide, so legs read small)",
+   "notes": "First sight of Rahamat: dignified, warm, never ominous, even though the narrator jokes about an 'apad' arriving.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s005",
+   "bn_paragraphs": [
+    9,
+    10
+   ],
+   "en_paragraphs": [
+    9,
+    10
+   ],
+   "bn_chars": 516,
+   "en_chars": 629,
+   "bn_est_seconds_eav": 40.0,
+   "en_est_seconds_eav": 56.5,
+   "keyframes_eav": 3,
+   "beat": "At his smile Mini flees to the inner rooms, sure the bag holds children like her; Rahamat salaams and the narrator feels bound to buy something.",
+   "location": "street_door / study",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "rahamat",
+    "narrator",
+    "mini_child"
+   ],
+   "mood": "happy (comic)",
+   "music_cue": "Rahamat's sarod motif warm, Mini's bansuri scurrying away",
+   "wan_peak_candidate": null,
+   "notes": "Mini's fear of the bag is told, not drawn: no children inside a bag on screen.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s006",
+   "bn_paragraphs": [
+    11,
+    13
+   ],
+   "en_paragraphs": [
+    11,
+    13
+   ],
+   "bn_chars": 557,
+   "en_chars": 638,
+   "bn_est_seconds_eav": 43.0,
+   "en_est_seconds_eav": 58.5,
+   "keyframes_eav": 3,
+   "beat": "Something is bought; frontier talk (Abdur Rahman, Russians, English). 'Babu, where is your larki?' Mini is fetched, clings to her father's knee and refuses his raisins and apricots.",
+   "location": "study",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator",
+    "rahamat",
+    "mini_child"
+   ],
+   "mood": "calm (wary)",
+   "music_cue": "conversation bed; Mini's motif hesitant",
+   "wan_peak_candidate": "Rahamat holds out a palm of raisins and apricots, Mini edges behind her father's knee (two figures, no touch)",
+   "notes": "No maps for the frontier talk (lettering): the two men talking, dried fruit on the table.",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s007",
+   "bn_paragraphs": [
+    14,
+    14
+   ],
+   "en_paragraphs": [
+    14,
+    14
+   ],
+   "bn_chars": 579,
+   "en_chars": 727,
+   "bn_est_seconds_eav": 42.5,
+   "en_est_seconds_eav": 70.5,
+   "keyframes_eav": 3,
+   "beat": "Days later: Mini chatters on the bench by the door, Rahamat sitting on the ground at her feet, listening and answering in broken Bengali; her little sari-end is full of nuts. The narrator gives him a half-rupee, which he pockets.",
+   "location": "street_door",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mini_child",
+    "rahamat",
+    "narrator"
+   ],
+   "mood": "happy",
+   "music_cue": "both motifs together for the first time, gentle",
+   "wan_peak_candidate": "Rahamat, seated on the ground, laughs and nods while Mini talks (medium, his gesture only)",
+   "notes": "Key friendship image: daylight, open doorway, father present at the end. No touching.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s008",
+   "bn_paragraphs": [
+    15,
+    20
+   ],
+   "en_paragraphs": [
+    15,
+    20
+   ],
+   "bn_chars": 431,
+   "en_chars": 520,
+   "bn_est_seconds_eav": 33.5,
+   "en_est_seconds_eav": 48.5,
+   "keyframes_eav": 3,
+   "beat": "At home, a sixteen-anna row over the half-rupee: the mother demands where Mini got it; 'I didn't ask, he gave it'; the narrator rescues her.",
+   "location": "inner_courtyard",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mother",
+    "mini_child",
+    "narrator"
+   ],
+   "mood": "anger (domestic, light)",
+   "music_cue": "short tense pizzicato, resolving warmly when the father steps in",
+   "wan_peak_candidate": null,
+   "notes": "The coin is blank-faced and small in frame.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s009",
+   "bn_paragraphs": [
+    21,
+    23
+   ],
+   "en_paragraphs": [
+    21,
+    23
+   ],
+   "bn_chars": 455,
+   "en_chars": 513,
+   "bn_est_seconds_eav": 33.5,
+   "en_est_seconds_eav": 44.5,
+   "keyframes_eav": 3,
+   "beat": "It is not their second meeting: he comes almost daily with pistachios and almonds. Their running joke: 'What's in your bag?' 'Haanti!' (an elephant).",
+   "location": "street_door",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mini_child",
+    "rahamat"
+   ],
+   "mood": "happy",
+   "music_cue": "light, bouncing; Rahamat's motif plays the 'haanti' as a low brass-like sarod drop",
+   "wan_peak_candidate": null,
+   "notes": "",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s010",
+   "bn_paragraphs": [
+    24,
+    25
+   ],
+   "en_paragraphs": [
+    24,
+    25
+   ],
+   "bn_chars": 358,
+   "en_chars": 415,
+   "bn_est_seconds_eav": 30.5,
+   "en_est_seconds_eav": 39.0,
+   "keyframes_eav": 3,
+   "beat": "The joke's subtle point is the elephant in the bag; the narrator enjoys an adult and a child laughing on an autumn morning. Second saying: 'Khokhi, you never go to your father-in-law's house!'",
+   "location": "street_door",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "rahamat",
+    "mini_child",
+    "narrator"
+   ],
+   "mood": "happy",
+   "music_cue": "warm, unhurried; the 'shoshurbari' phrase gets its own small figure (it returns three times)",
+   "wan_peak_candidate": "Rahamat throws back his head laughing, Mini laughing beside him (no touch)",
+   "notes": "Plant the 'father-in-law's house' motif: it pays off in f01s017 and f01s026.",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s011",
+   "bn_paragraphs": [
+    26,
+    27
+   ],
+   "en_paragraphs": [
+    26,
+    27
+   ],
+   "bn_chars": 440,
+   "en_chars": 537,
+   "bn_est_seconds_eav": 31.5,
+   "en_est_seconds_eav": 45.0,
+   "keyframes_eav": 3,
+   "beat": "Mini, raised in a modern household, does not know the word, so she asks back, 'Will you go to your father-in-law's house?'; Rahamat shakes a huge fist at an imaginary father-in-law: 'Me, I beat father-in-law!'",
+   "location": "street_door",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mini_child",
+    "rahamat"
+   ],
+   "mood": "happy (comic)",
+   "music_cue": "comic, a mock-fierce sarod flourish on the fist",
+   "wan_peak_candidate": "Rahamat raises one big fist in mock threat at the empty air, grinning (one slow gesture; hands at 1280x704; check fingers)",
+   "notes": "The fist is comedy, never menace: big grin, Mini laughing.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s012",
+   "bn_paragraphs": [
+    28,
+    29
+   ],
+   "en_paragraphs": [
+    28,
+    29
+   ],
+   "bn_chars": 1086,
+   "en_chars": 1408,
+   "bn_est_seconds_eav": 83.5,
+   "en_est_seconds_eav": 134.5,
+   "keyframes_eav": 6,
+   "beat": "Mini laughs at the plight of the unknown 'father-in-law'. Autumn: the stay-at-home narrator travels in his mind with the Kabuli's stories: red mountains, a narrow pass, laden camels, turbaned merchants with spears and old flintlocks.",
+   "location": "study / pass_vision",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator",
+    "rahamat",
+    "caravan"
+   ],
+   "mood": "calm (wonder)",
+   "music_cue": "open, spacious: drone and long bansuri over a slow hand-drum-free pulse; Rahamat's motif widened; the vision layer in a brighter mode (lydian colour)",
+   "wan_peak_candidate": "pass_vision: the camel caravan winds slowly through the red-brown pass (no faces; 896x512)",
+   "notes": "The longest scene (about 84 s, 1,088 characters): the paper edit may split the vision into several glides. Weapons are small, carried, never raised.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "896x512 (no faces or hands)"
+  },
+  {
+   "scene_id": "f01s013",
+   "bn_paragraphs": [
+    30,
+    31
+   ],
+   "en_paragraphs": [
+    30,
+    31
+   ],
+   "bn_chars": 752,
+   "en_chars": 811,
+   "bn_est_seconds_eav": 57.5,
+   "en_est_seconds_eav": 75.0,
+   "keyframes_eav": 4,
+   "beat": "Mini's mother fears every noise: drunks, thieves, snakes, malaria, 'goras'. She asks: don't children get stolen? Is there no slave trade in Kabul? Could a huge Kabuli not carry off a small child?",
+   "location": "inner_courtyard / study",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "mother",
+    "narrator"
+   ],
+   "mood": "fear (gently comic)",
+   "music_cue": "uneasy low drone with a nervous tremolo, undercut by the narrator's amusement",
+   "wan_peak_candidate": null,
+   "notes": "Her fears are hers: nothing she lists is drawn (no soldiers, no child-stealing). Show her face and the lane at the window.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s014",
+   "bn_paragraphs": [
+    32,
+    33
+   ],
+   "en_paragraphs": [
+    32,
+    33
+   ],
+   "bn_chars": 860,
+   "en_chars": 1023,
+   "bn_est_seconds_eav": 68.0,
+   "en_est_seconds_eav": 101.5,
+   "keyframes_eav": 5,
+   "beat": "The narrator cannot forbid Rahamat without cause. Each year in mid-Magh Rahamat goes home and is busy collecting debts, yet always visits Mini, sometimes at dusk: a tall loose-robed figure in a dark corner, until Mini runs laughing to him.",
+   "location": "study at dusk",
+   "time_of_day": "dusk (winter coming)",
+   "characters": [
+    "narrator",
+    "rahamat",
+    "mini_child"
+   ],
+   "mood": "calm turning warm",
+   "music_cue": "lamp-light hush; Rahamat's motif in the low register, then both motifs brighten",
+   "wan_peak_candidate": "Lamp-lit corner: Rahamat turns from the shadow with a smile as Mini runs in from the doorway (her run ends before him; no touch)",
+   "notes": "Rahamat's winter shawl appears here. The 'apprehension in the dark corner' is resolved by the laugh, not exaggerated.",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s015",
+   "bn_paragraphs": [
+    34,
+    34
+   ],
+   "en_paragraphs": [
+    34,
+    34
+   ],
+   "bn_chars": 442,
+   "en_chars": 547,
+   "bn_est_seconds_eav": 34.0,
+   "en_est_seconds_eav": 47.5,
+   "keyframes_eav": 3,
+   "beat": "A cold winter morning, about eight: the narrator corrects proofs, sun warming his feet under the table; the morning walkers are home. A commotion breaks out in the lane.",
+   "location": "study / winter_lane",
+   "time_of_day": "winter morning",
+   "characters": [
+    "narrator"
+   ],
+   "mood": "calm, then surprise",
+   "music_cue": "thin, cool sustained strings (esraj) and room tone; a cut to silence on the commotion",
+   "wan_peak_candidate": null,
+   "notes": "Proof sheets are blank cream (no lettering).",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s016",
+   "bn_paragraphs": [
+    35,
+    36
+   ],
+   "en_paragraphs": [
+    35,
+    36
+   ],
+   "bn_chars": 506,
+   "en_chars": 549,
+   "bn_est_seconds_eav": 36.5,
+   "en_est_seconds_eav": 50.5,
+   "keyframes_eav": 3,
+   "beat": "Two constables bring Rahamat along bound, boys trailing; blood on his clothes, a bloody knife in a constable's hand. A neighbour denied a debt for a Rampuri shawl; in the quarrel Rahamat stabbed him.",
+   "location": "winter_lane / street_door",
+   "time_of_day": "winter morning",
+   "characters": [
+    "rahamat",
+    "constables",
+    "lane_boys",
+    "narrator"
+   ],
+   "mood": "fear",
+   "music_cue": "low drone, no melody; ambience of the lane; music drops out under the account of the stabbing",
+   "wan_peak_candidate": "The constables lead Rahamat by the rope down the hazy lane toward the door (walk, wide; no knife, no blood)",
+   "notes": "OFF-SCREEN VIOLENCE: the knife, the blood and the stabbing are only heard in the narration; picture holds on the lane, the faces, the rope.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s017",
+   "bn_paragraphs": [
+    37,
+    40
+   ],
+   "en_paragraphs": [
+    37,
+    40
+   ],
+   "bn_chars": 505,
+   "en_chars": 553,
+   "bn_est_seconds_eav": 38.0,
+   "en_est_seconds_eav": 51.0,
+   "keyframes_eav": 3,
+   "beat": "Rahamat curses the liar, then Mini runs out calling 'Kabuliwala!'; his face lights up. No bag today, so she asks 'Will you go to your father-in-law's house?' 'That's where I'm going.' Seeing her unamused: 'I'd beat father-in-law, but my hands are tied.'",
+   "location": "street_door",
+   "time_of_day": "winter morning",
+   "characters": [
+    "rahamat",
+    "mini_child",
+    "constables",
+    "narrator"
+   ],
+   "mood": "sad (bittersweet)",
+   "music_cue": "the 'shoshurbari' figure returns, now in a minor colour; Rahamat's motif cracked",
+   "wan_peak_candidate": "Rahamat's grim face breaks into a smile as he lifts his bound wrists a little (medium; hands and rope at 1280x704)",
+   "notes": "Curses are not voiced as new words: the text only reports them. Constables in frame keep it an arrest, not a reunion.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s018",
+   "bn_paragraphs": [
+    41,
+    43
+   ],
+   "en_paragraphs": [
+    41,
+    43
+   ],
+   "bn_chars": 663,
+   "en_chars": 714,
+   "bn_est_seconds_eav": 53.5,
+   "en_est_seconds_eav": 67.5,
+   "keyframes_eav": 4,
+   "beat": "He is jailed for some years and forgotten. Fickle Mini forgets him too: first Nabi the groom, then girl friends; she no longer comes to her father's study.",
+   "location": "lane / street_door / study",
+   "time_of_day": "autumn mornings passing",
+   "characters": [
+    "narrator",
+    "mini_child"
+   ],
+   "mood": "sad (wry)",
+   "music_cue": "a slow passing-of-time cue: the bench empty, seasons turning; Mini's motif matures and moves away",
+   "wan_peak_candidate": null,
+   "notes": "Prison is never shown; time passes over the empty bench and the lane. Nabi and the girl friends are undrawn or seen from behind.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s019",
+   "bn_paragraphs": [
+    44,
+    45
+   ],
+   "en_paragraphs": [
+    44,
+    45
+   ],
+   "bn_chars": 468,
+   "en_chars": 562,
+   "bn_est_seconds_eav": 33.5,
+   "en_est_seconds_eav": 49.5,
+   "keyframes_eav": 3,
+   "beat": "Many years later, another autumn: Mini's marriage is arranged for the Puja holidays. The morning is beautiful; washed autumn sunlight like molten gold even on the crowded brick houses of the lane.",
+   "location": "lane / rooftops",
+   "time_of_day": "autumn morning",
+   "characters": [
+    "narrator"
+   ],
+   "mood": "calm (luminous, tender)",
+   "music_cue": "radiant but restrained: tanpura, santoor-like shimmer; a first hint of shehnai",
+   "wan_peak_candidate": null,
+   "notes": "The narrator's later look starts here.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s020",
+   "bn_paragraphs": [
+    46,
+    47
+   ],
+   "en_paragraphs": [
+    46,
+    47
+   ],
+   "bn_chars": 426,
+   "en_chars": 618,
+   "bn_est_seconds_eav": 33.5,
+   "en_est_seconds_eav": 58.0,
+   "keyframes_eav": 3,
+   "beat": "The shehnai plays raga Bhairavi from before dawn, as if weeping from his ribs; the courtyard fills with bustle: the awning raised on bamboo, chandeliers hung, shouts everywhere.",
+   "location": "gate_platform / wedding_courtyard",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "shehnai_players",
+    "wedding_household",
+    "narrator"
+   ],
+   "mood": "sad (Bhairavi ache under festivity)",
+   "music_cue": "a real Bhairavi shehnai phrase (licensed or VCSL-composed) over festive ambience; never drown the narration",
+   "wan_peak_candidate": "The cream canvas awning lifts and settles as workmen tie the bamboo frame (slow cloth motion; no faces near camera)",
+   "notes": "One of the score's anchor scenes: Bhairavi is named by the text.",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s021",
+   "bn_paragraphs": [
+    48,
+    52
+   ],
+   "en_paragraphs": [
+    48,
+    52
+   ],
+   "bn_chars": 533,
+   "en_chars": 563,
+   "bn_est_seconds_eav": 45.5,
+   "en_est_seconds_eav": 55.0,
+   "keyframes_eav": 4,
+   "beat": "At his accounts, the narrator looks up: Rahamat salaams. Unrecognised at first: no bag, no long hair, no vigour, until the smile. 'Released from jail last evening.' The word jars; he wishes the man gone on this auspicious day.",
+   "location": "study",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "narrator",
+    "rahamat_after"
+   ],
+   "mood": "fear (unease)",
+   "music_cue": "the shehnai distant through the wall; Rahamat's motif returns thin and older",
+   "wan_peak_candidate": null,
+   "notes": "Identity: rahamat_after is a new anchor, deliberately unlike his younger self.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s022",
+   "bn_paragraphs": [
+    53,
+    55
+   ],
+   "en_paragraphs": [
+    53,
+    55
+   ],
+   "bn_chars": 644,
+   "en_chars": 685,
+   "bn_est_seconds_eav": 50.5,
+   "en_est_seconds_eav": 66.5,
+   "keyframes_eav": 4,
+   "beat": "'There's a ceremony today; go.' At the door he hesitates: 'May I not see Khokhi once?' He believes Mini is still the same child, and has begged grapes, raisins and almonds from a countryman, his own bag long gone.",
+   "location": "study door",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "narrator",
+    "rahamat_after"
+   ],
+   "mood": "sad",
+   "music_cue": "very spare: one held note, the shehnai far off",
+   "wan_peak_candidate": "Rahamat stops in the doorway and turns back, the small grape box in his hands (slow turn; medium)",
+   "notes": "",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s023",
+   "bn_paragraphs": [
+    56,
+    59
+   ],
+   "en_paragraphs": [
+    56,
+    59
+   ],
+   "bn_chars": 415,
+   "en_chars": 426,
+   "bn_est_seconds_eav": 35.0,
+   "en_est_seconds_eav": 43.0,
+   "keyframes_eav": 3,
+   "beat": "'No one can be seen today.' Hurt, he looks steadily at the narrator, says 'Babu, salaam' and leaves. A pang; then he returns of his own accord: 'These grapes and nuts are for Khokhi.'",
+   "location": "study door / study",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "narrator",
+    "rahamat_after"
+   ],
+   "mood": "sad",
+   "music_cue": "silence after 'Babu, salaam', then the motif softly on his return",
+   "wan_peak_candidate": null,
+   "notes": "",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s024",
+   "bn_paragraphs": [
+    60,
+    61
+   ],
+   "en_paragraphs": [
+    60,
+    61
+   ],
+   "bn_chars": 492,
+   "en_chars": 539,
+   "bn_est_seconds_eav": 44.0,
+   "en_est_seconds_eav": 55.5,
+   "keyframes_eav": 3,
+   "beat": "The narrator offers to pay; Rahamat grips his hand: 'You are kind, do not give me money. As you have a daughter, I have one at home; I bring dried fruit for your Khokhi remembering her face.' He draws a folded scrap of paper from inside his shirt and opens it on the table.",
+   "location": "study",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "narrator",
+    "rahamat_after"
+   ],
+   "mood": "sad (tender)",
+   "music_cue": "the score thins to a single bowed line under his speech",
+   "wan_peak_candidate": "Rahamat's broad hands slowly unfold the creased paper on the table (hands-only framing; check fingers; slow)",
+   "notes": "The grip on the narrator's hand is the one touch in the scene: adult to adult.",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s025",
+   "bn_paragraphs": [
+    62,
+    63
+   ],
+   "en_paragraphs": [
+    62,
+    63
+   ],
+   "bn_chars": 816,
+   "en_chars": 1011,
+   "bn_est_seconds_eav": 59.0,
+   "en_est_seconds_eav": 98.0,
+   "keyframes_eav": 4,
+   "beat": "A small soot handprint, not a photograph: the touch of his daughter's hand he carries to Calcutta every year. The narrator's eyes fill; father and father. He sends for Mini over the inner apartments' objections; she comes in red wedding silk with sandal paste, shy.",
+   "location": "study",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "narrator",
+    "rahamat_after",
+    "mini_bride"
+   ],
+   "mood": "sad (the turn)",
+   "music_cue": "the film's peak: music falls silent on the handprint (peak rest), then the shehnai motif re-enters softly as Mini appears",
+   "wan_peak_candidate": null,
+   "notes": "PEAK at about 70-85% of the scene on the handprint or 'he too a father'. The handprint is a hero insert: extra candidates, finger count reviewed by eye.",
+   "wan_tier": null,
+   "wan_res_suggestion": null
+  },
+  {
+   "scene_id": "f01s026",
+   "bn_paragraphs": [
+    64,
+    65
+   ],
+   "en_paragraphs": [
+    64,
+    65
+   ],
+   "bn_chars": 396,
+   "en_chars": 452,
+   "bn_est_seconds_eav": 31.000000000000004,
+   "en_est_seconds_eav": 39.5,
+   "keyframes_eav": 3,
+   "beat": "Rahamat falters, then laughs: 'Khokhi, you go to your father-in-law's house?' Now she understands; she blushes and turns away. The narrator remembers their first meeting; his heart aches.",
+   "location": "study",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "rahamat_after",
+    "mini_bride",
+    "narrator"
+   ],
+   "mood": "sad",
+   "music_cue": "the 'shoshurbari' figure, last time, unresolved",
+   "wan_peak_candidate": "Mini, eyes lowered, turns her face away (one slow turn; medium shot from the narrator's side)",
+   "notes": "Decorous framing only (depiction_rules.mini_bride).",
+   "wan_tier": "optional (glide in the US$10 plan; Colab CU or owner-funded)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s027",
+   "bn_paragraphs": [
+    66,
+    66
+   ],
+   "en_paragraphs": [
+    66,
+    66
+   ],
+   "bn_chars": 419,
+   "en_chars": 547,
+   "bn_est_seconds_eav": 33.5,
+   "en_est_seconds_eav": 52.5,
+   "keyframes_eav": 3,
+   "beat": "When Mini goes, Rahamat sighs and sits down on the floor: his own daughter too has grown in these eight years; he must meet her anew. The shehnai plays in the autumn sun; in a Calcutta lane he sees a desert mountain of Afghanistan.",
+   "location": "study / homeland_vision",
+   "time_of_day": "wedding morning",
+   "characters": [
+    "rahamat_after",
+    "narrator"
+   ],
+   "mood": "sad (longing)",
+   "music_cue": "shehnai Bhairavi and Rahamat's motif finally together; the vision opens wide",
+   "wan_peak_candidate": "Rahamat sinks slowly to sit on the floor, gaze far away (one slow movement; medium)",
+   "notes": "The homeland vision has no people: the daughter is never given a face.",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "1280x704 (faces or hands)"
+  },
+  {
+   "scene_id": "f01s028",
+   "bn_paragraphs": [
+    67,
+    69
+   ],
+   "en_paragraphs": [
+    67,
+    69
+   ],
+   "bn_chars": 424,
+   "en_chars": 496,
+   "bn_est_seconds_eav": 32.0,
+   "en_est_seconds_eav": 46.5,
+   "keyframes_eav": 3,
+   "beat": "The narrator gives him a banknote: 'Go home to your daughter; may your reunion bless my Mini.' The lights and the band are cut from the budget, the women grumble, but the auspicious lamps make the festival shine. (Dateline: Agrahayan 1299.)",
+   "location": "study / wedding_courtyard at dusk",
+   "time_of_day": "wedding day to dusk",
+   "characters": [
+    "narrator",
+    "rahamat_after"
+   ],
+   "mood": "happy (quiet, warm)",
+   "music_cue": "resolution: both motifs in the major, tanpura, then the lamps' glow; end sting",
+   "wan_peak_candidate": "Rows of small clay oil lamps flicker gold along the veranda at dusk (flame motion; no faces)",
+   "notes": "Electric light and the Fort band are absent by the text: show only oil lamps. Paragraph 69 is the dateline 'অগ্রহায়ণ ১২৯৯' / 'Agrahayan 1299': spoken by the narration unless Maison marks it otherwise; never drawn (numerals).",
+   "wan_tier": "core (first-pass Modal plan)",
+   "wan_res_suggestion": "896x512 (no faces or hands)"
+  }
+ ],
+ "wan_plan": {
+  "core": [
+   "f01s004",
+   "f01s007",
+   "f01s011",
+   "f01s012",
+   "f01s016",
+   "f01s017",
+   "f01s027",
+   "f01s028"
+  ],
+  "note": "R12 allows at most one Wan shot per scene (rates.json film_max_wan_shots_per_scene = 1). The US$10 plan in estimate.md funds 8 core beats as single ~5 s clips (a Wan shot planned at 5.0 s or less needs one 121-frame clip, not a two-clip chain); the 8 optional beats stay slow glides unless the owner funds them or the owner runs them on Colab. Mini is never the moving subject of a core Wan beat (identity drift risk on a child face)."
+ }
+}

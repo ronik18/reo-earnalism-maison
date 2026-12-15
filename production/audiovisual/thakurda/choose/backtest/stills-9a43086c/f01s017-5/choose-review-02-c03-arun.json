@@ -1,0 +1,43 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b0e14df69ed4ed6db7a6a103d6835108ad9be26740a0f69f2ed4de8d96067184",
+  "scope": "backtest/stills-9a43086c/f01s017-5",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "composition": "a huge glowing orange lampshade fills the upper right and pulls the eye from the face",
+      "period": "the oversized pendant shade and small bell-shaped hanging lamps read as electric fittings",
+      "story": "the brows are knit and the eyes wide with worry, with no sly sparkle of mischief"
+    },
+    "B": {
+      "period": "the lamp at right is a glowing glass tube on a banded post, closer to a modern light fixture than an oil or candle lamp",
+      "story": "the stare is stern and worried, with no sly mischief in the eyes"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its stronger face lighting counted for more than its stern, unplayful look and tube lamp"
+}

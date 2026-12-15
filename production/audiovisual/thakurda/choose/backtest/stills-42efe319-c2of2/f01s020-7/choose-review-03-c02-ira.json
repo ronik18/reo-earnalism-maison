@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "66d4aad0d24b415a034577ceb75ed6b482be6e122928dc4bf455b4ffe45670f6",
+  "scope": "backtest/stills-42efe319-c2of2/f01s020-7",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "stray sign lettering along the top-left edge (partial capital letters reading like a shop or hotel board) above the door panel"
+    },
+    "B": {
+      "composition": "front peon's head is sliced at the nose so his eyes are out of frame, a second turban crowds the badge's upper edge, and two more peons fill the left; the badge is crowded rather than the clear focal point",
+      "story": "the shot is one chest-height close-up of a single peon's badge plate; three further liveried men dilute it into a line-up"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's top-left lettering is judged a real stray-text defect that outweighs B's crowding, and the cropped faces in B are acceptable as a deliberate chest-up crop; B has a cleaner, text-free period read."
+}

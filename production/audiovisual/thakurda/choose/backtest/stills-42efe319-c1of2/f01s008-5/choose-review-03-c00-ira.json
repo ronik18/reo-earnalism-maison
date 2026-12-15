@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "94f946c75d495b5e93bcc3159902396ef953369eb62db08fd76bd480738657f9",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-5",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "composition": "a large smiling man fills the left third and pulls focus; the wide view of the crowded room from the doorway is lost",
+      "story": "only three seated backs and no white-sheeted chouki or standing men against the wall; the small figure sits on the floor with palms joined, not on a chouki"
+    },
+    "B": {
+      "composition": "a large smiling foreground man fills the left third and pulls focus from the room, which is not the wide view from the arched doorway",
+      "anatomy": "a pale crescent sliver floats in the canopy drape above the seated figure; a pair of legs and a hip at the lower left emerge from behind the foreground man's shoulder with no body",
+      "period": "a scribbled signature mark in the lower right corner and the floating crescent light sliver"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its stray crescent, the corner mark and the legs at left were judged smaller than A's thin crowd; B has more seated people and a bright room facing a white-haired figure, which carries 'many people gathering' better than A's three backs."
+}

@@ -1,0 +1,1952 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r2-06",
+  "edit-thakurda-batch-20261214-r2-07",
+  "edit-thakurda-batch-20261214-r2-08",
+  "edit-thakurda-batch-20261214-r2-09",
+  "stills-thakurda-batch20261214-f01s028-11-r1"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layers 2 and 6: full-size and zoomed crops of faces, chins, eyes, hands, edges and backgrounds, with per-region pixel diffs and skin-tone samples against the source; doubt is a defect. Hard canon from specs/world-bible.json (Kailas bald crown, white fringe only at the sides and back stopping at ear level, white brows, full white moustache, clean-shaven chin, no hat or mark except the f01s020-f01s023 pagri; narrator clean-shaven with a thin black moustache, cream panjabi, white dhoti, cream shawl; Kusum small black bindi, faded blue sari) enforced on every candidate, inherited faults marked inherited:true. The gate's face and hand checks did not run on f01s028-11, so its fingers were counted by eye",
+ "coordinates": "pixels in the 1344x768 candidate image, box = [x0,y0,x1,y1]; [0,0,0,0] means no defect",
+ "status": "complete",
+ "items": [
+  {
+   "key": "f01s023-11",
+   "leg": "edit-thakurda-batch-20261214-r2-06",
+   "source": "adopt-f01s023-stills-8076a74b80/f01s023-11--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "requested fixes made: chin and jaw below the moustache repainted in the warm cheek tone, no grey shadow, jaw its natural length; the squiggled placard is now a plain dark framed panel. Formal-day canon holds: white pagri, short white hair at the sides below it, white brows, full white moustache, clean chin; eyes one round pupil each; anxious soft smile kept",
+       "box": [
+        600,
+        300,
+        880,
+        500
+       ]
+      },
+      {
+       "what": "non-blocking: face lines a little softer than the source; placard panel slightly larger and shifted right of the old placard",
+       "box": [
+        780,
+        360,
+        880,
+        500
+       ]
+      },
+      {
+       "what": "inherited, unchanged in all three: interlaced steepled hands, thumbs hidden; the near hand shows four fingertips at the right and one tip of the far hand at the upper left; plausible, no extra digit, but check again in motion",
+       "box": [
+        590,
+        550,
+        780,
+        720
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "chin repainted warm, but the placard was not made plain: the old placard in the arch is gone and a new dark panel full of pseudo-script squiggles appears on the right wall beside the lantern (text-like marks)",
+       "box": [
+        1065,
+        385,
+        1210,
+        500
+       ]
+      },
+      {
+       "what": "inherited: interlaced steepled hands, thumbs hidden (as c1)",
+       "box": [
+        590,
+        550,
+        780,
+        720
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "face redrawn: wrinkles and the red-brown nose lost, younger smoother face, different nose and mouth, expression changed from anxious smile to bland; identity drift from the source",
+       "box": [
+        600,
+        150,
+        860,
+        480
+       ]
+      },
+      {
+       "what": "a new framed placard with a squiggle glyph appears on the right wall (text-like mark), besides the plain panel in the arch",
+       "box": [
+        1100,
+        390,
+        1215,
+        500
+       ]
+      },
+      {
+       "what": "inherited: interlaced steepled hands, thumbs hidden (as c1)",
+       "box": [
+        590,
+        550,
+        780,
+        720
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s023-15",
+   "leg": "edit-thakurda-batch-20261214-r2-06",
+   "source": "stills-ed96d9b7-c4of4/f01s023-15--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "pumps not separated: the left pump faces the camera while the right pump still lies in profile pointing right, its heel tucked behind the left shoe (same overlapping, mismatched pair as the source)",
+       "box": [
+        330,
+        470,
+        660,
+        600
+       ]
+      },
+      {
+       "what": "non-blocking: a new thin dark crack stroke on the floor in front of the shoes",
+       "box": [
+        505,
+        575,
+        545,
+        605
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "unchanged from the source: same overlapping pair, right pump in profile behind the left",
+       "box": [
+        330,
+        470,
+        660,
+        600
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "left pump redrawn a little apart, but the right pump is still in profile with its toe pointing right and its heel behind the left shoe; not two matching pumps side by side, toes to camera",
+       "box": [
+        330,
+        470,
+        680,
+        600
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "third failure of this text edit; edit from c3 (most separation): redraw only the right-hand pump so it matches the left one exactly, toe pointing straight toward the camera, standing under its own ankle with a clear gap of floor between the two shoes, both heels visible behind the toes; keep both legs, the dhoti hem, the red-oxide floor and the bar of light. If it fails again, regenerate the still with the feet together and toes forward rather than editing"
+   }
+  },
+  {
+   "key": "f01s025-4",
+   "leg": "edit-thakurda-batch-20261214-r2-06",
+   "source": "adopt-f01s025-stills-ff3043710c/f01s025-4--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "narrator seen from behind shows dark beard edges at both sides of the jaw below the ears (bible: clean-shaven with a thin moustache; beard on the narrator is on the review list)",
+       "box": [
+        640,
+        200,
+        735,
+        250
+       ]
+      },
+      {
+       "what": "panjabi ends at mid-thigh, not below the knee as asked",
+       "box": [
+        640,
+        250,
+        770,
+        430
+       ]
+      },
+      {
+       "what": "non-blocking: figure redrawn much smaller and deeper in the passage (framing change from the source's waist-up back view); shawl worn over both shoulders like a cape (bible: over one shoulder; source the same)",
+       "box": [
+        600,
+        130,
+        780,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: small curled hands, thumb and curled fingers, no extra digit visible at this size",
+       "box": [
+        565,
+        440,
+        815,
+        540
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "no cream shawl: the instruction and the bible give him a cream shawl over one shoulder",
+       "box": [
+        580,
+        190,
+        790,
+        480
+       ]
+      },
+      {
+       "what": "sleeves rolled up to the forearm (rolled sleeves were in the negative; a panjabi has full sleeves)",
+       "box": [
+        580,
+        330,
+        790,
+        480
+       ]
+      },
+      {
+       "what": "non-blocking: head clean (no jaw hair), panjabi to the knee, white dhoti and black pumps visible; figure redrawn smaller (framing change); small curled hands, no extra digit",
+       "box": [
+        560,
+        150,
+        810,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "dark beard edge visible below the left ear along the jaw from behind (narrator is clean-shaven)",
+       "box": [
+        630,
+        180,
+        680,
+        250
+       ]
+      },
+      {
+       "what": "sleeves end in turned-back cuffs at the elbow (rolled sleeves)",
+       "box": [
+        535,
+        470,
+        860,
+        560
+       ]
+      },
+      {
+       "what": "non-blocking: shawl, knee-length panjabi and dhoti present; small curled hands, no extra digit",
+       "box": [
+        535,
+        540,
+        860,
+        650
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "edit from c2 (cleanest head, full costume otherwise): drape a cream silk shawl over his left shoulder falling down his back, and make the panjabi sleeves full length to the wrist (not rolled); keep his clean head with no beard or sideburn hair, the long cream panjabi, white dhoti, black pumps, his stride, the arch, the door and the lantern"
+   }
+  },
+  {
+   "key": "f01s025-12",
+   "leg": "edit-thakurda-batch-20261214-r2-06",
+   "source": "adopt-f01s025-stills-ff3043710c/f01s025-12--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "coins now cool silver-grey with bright highlights and blank faces; balance, level beam, chains, both pans, blue cloth, desk and lamp unchanged",
+       "box": [
+        790,
+        420,
+        1100,
+        560
+       ]
+      },
+      {
+       "what": "non-blocking: coin heap slightly smaller and a few coins irregular in shape",
+       "box": [
+        800,
+        440,
+        1090,
+        540
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: the round metal tin at the right edge of the desk has a knurled rim whose engraved pattern reads faintly like lettering",
+       "box": [
+        1220,
+        600,
+        1344,
+        665
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "coins silver with raised rims and blank faces; rest unchanged",
+       "box": [
+        790,
+        420,
+        1100,
+        560
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: knurled tin rim at the right edge reads faintly like lettering",
+       "box": [
+        1220,
+        600,
+        1344,
+        665
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "coins silver with highlights and blank faces; the least global drift of the three (mean change 6.6 vs 7.8/8.1)",
+       "box": [
+        790,
+        420,
+        1100,
+        560
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: knurled tin rim at the right edge reads faintly like lettering; crop or paint out later if it shows in the take",
+       "box": [
+        1220,
+        600,
+        1344,
+        665
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s026-9",
+   "leg": "edit-thakurda-batch-20261214-r2-06",
+   "source": "adopt-f01s026-stills-213fbaedd7/f01s026-9--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the faint pseudo-script strokes on the wall just right of and below his ear are kept (text-like marks; the instruction's top-edge strokes are gone but this cluster stays)",
+       "box": [
+        885,
+        260,
+        940,
+        360
+       ],
+       "inherited": true
+      },
+      {
+       "what": "fringe is a flat pinkish-grey patch with no hair edge, reading as a patch rather than short white hair",
+       "box": [
+        835,
+        150,
+        895,
+        280
+       ]
+      },
+      {
+       "what": "unrequested: the small carved wooden wall ornament right of his head is removed",
+       "box": [
+        1020,
+        160,
+        1110,
+        270
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bald crown, fringe of white at the side and back, white eyebrows, full white moustache, clean chin; face, eyes and expression kept; top-edge strokes and the strokes beside the ear are gone",
+       "box": [
+        600,
+        40,
+        940,
+        440
+       ]
+      },
+      {
+       "what": "non-blocking: fringe a flat light-grey shape without strands; the small carved wall ornament right of his head is removed",
+       "box": [
+        835,
+        150,
+        895,
+        290
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: white top under the chadar is a wrap/robe rather than the bible's mirzai jacket",
+       "box": [
+        620,
+        330,
+        1010,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin drifted paler and greyer than the source over the whole head and neck",
+       "box": [
+        600,
+        40,
+        940,
+        440
+       ]
+      },
+      {
+       "what": "a white hair tuft continues below the ear onto the neck (canon: fringe stops at ear level)",
+       "box": [
+        840,
+        300,
+        880,
+        345
+       ]
+      },
+      {
+       "what": "moustache redrawn bushier and paler; expression softened",
+       "box": [
+        620,
+        240,
+        860,
+        330
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-1",
+   "leg": "edit-thakurda-batch-20261214-r2-07",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-1--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bald crown, white side/back fringe with strands, white brows, full white moustache, clean chin; ceiling cord removed and the wall is plain; Kusum unchanged",
+       "box": [
+        800,
+        90,
+        1080,
+        400
+       ]
+      },
+      {
+       "what": "non-blocking: back wall a little duller/greyer around his head than the warm source tone; mouth slightly redrawn",
+       "box": [
+        700,
+        0,
+        1100,
+        300
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: Kailas's hands on his knee are bunched; the left fist shows four fingers, the right hand two or three, the rest hidden behind the fist; plausible but recheck in motion",
+       "box": [
+        700,
+        510,
+        920,
+        670
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: Kusum has no small black bindi, wears black armbands rather than thin glass bangles, a sleeveless blouse and a teal sari (bible: faded blue cotton sari with a narrow white border)",
+       "box": [
+        300,
+        170,
+        680,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: blank pale square plaque on the right wall could read as a switch plate",
+       "box": [
+        1150,
+        360,
+        1220,
+        420
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas's face redrawn: rounder jaw, different eyes and mouth, worried look flattened (identity drift); window lattice redrawn and the sky warmed",
+       "box": [
+        800,
+        90,
+        1080,
+        400
+       ]
+      },
+      {
+       "what": "fringe flat light patch, no strands",
+       "box": [
+        960,
+        150,
+        1010,
+        250
+       ]
+      },
+      {
+       "what": "inherited: bunched hands, Kusum costume and bindi, wall plaque (as c1)",
+       "box": [
+        300,
+        170,
+        1220,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bald crown, white fringe at the side and back, white brows, full white moustache, clean chin, worried look and face closest to the source; cord removed; warm wall kept; least change overall",
+       "box": [
+        800,
+        90,
+        1080,
+        400
+       ]
+      },
+      {
+       "what": "non-blocking: fringe a flat grey-white shape without strands",
+       "box": [
+        960,
+        140,
+        1010,
+        250
+       ]
+      },
+      {
+       "what": "inherited, non-blocking: bunched hands on the knee (right hand two or three fingers visible)",
+       "box": [
+        700,
+        510,
+        920,
+        670
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: Kusum without a black bindi, black armbands for glass bangles, sleeveless blouse, teal sari",
+       "box": [
+        300,
+        170,
+        680,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: blank pale wall plaque, could read as a switch plate",
+       "box": [
+        1150,
+        360,
+        1220,
+        420
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-3",
+   "leg": "edit-thakurda-batch-20261214-r2-07",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-3--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin redrawn much darker than the bible's fair face, heavy side shading",
+       "box": [
+        440,
+        0,
+        740,
+        470
+       ]
+      },
+      {
+       "what": "framing changed: he now stands fully in the doorway gap rather than half hidden at the door edge",
+       "box": [
+        400,
+        0,
+        760,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: heavy glossy tear streams down both cheeks rather than brimming eyes",
+       "box": [
+        480,
+        180,
+        700,
+        430
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "young fair oval face, thin neat black moustache, cream silk panjabi collar and cream shawl, eyes bright and brimming with tears, lips pressed; still half hidden at the door edge; door and room kept",
+       "box": [
+        390,
+        0,
+        640,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: lips a shade redder than the skin; hair swept back rather than side-parted; tears run a little down the cheeks",
+       "box": [
+        400,
+        150,
+        640,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "reframed to a full-length figure standing in the doorway (the close half-hidden shot is gone)",
+       "box": [
+        480,
+        0,
+        820,
+        768
+       ]
+      },
+      {
+       "what": "white churidar trousers in place of the bible's white dhoti",
+       "box": [
+        480,
+        560,
+        700,
+        768
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-5",
+   "leg": "edit-thakurda-batch-20261214-r2-07",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-5--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin drifted paler over the whole figure (forehead about RGB 234,164,119 against 213,132,77; the hand on the chest peach)",
+       "box": [
+        530,
+        50,
+        850,
+        700
+       ]
+      },
+      {
+       "what": "unrequested: the grey chadar recoloured white (closer to the bible, but the instruction said keep it)",
+       "box": [
+        460,
+        320,
+        950,
+        730
+       ]
+      },
+      {
+       "what": "non-blocking: spectacles removed, eyes amber-brown, one pupil each; bald crown, white fringe, white brows, moustache, clean chin",
+       "box": [
+        560,
+        150,
+        800,
+        320
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "eyes redrawn vivid teal-blue: identity drift (every other Kailas still has dark brown eyes)",
+       "box": [
+        610,
+        190,
+        760,
+        240
+       ]
+      },
+      {
+       "what": "non-blocking: bald crown, white fringe both sides, white brows, full moustache, clean chin, happy smile; spectacles gone",
+       "box": [
+        530,
+        50,
+        800,
+        340
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "spectacles removed, eyes bright and smiling with one round pupil each; bald crown with white side/back fringe, white brows, full white moustache, clean chin; happy smile, chadar, hand on chest, candles and bars kept",
+       "box": [
+        530,
+        50,
+        800,
+        340
+       ]
+      },
+      {
+       "what": "non-blocking: irises a light grey-green (the source's eye colour behind the lenses) where neighbouring Kailas stills read dark brown; a hue shift to brown inside the iris is optional",
+       "box": [
+        630,
+        195,
+        750,
+        240
+       ]
+      },
+      {
+       "what": "inherited, unchanged as instructed: black letterbox bars top and bottom",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited: grey chadar and grey top where the bible gives a white mirzai and white chadar",
+       "box": [
+        460,
+        320,
+        950,
+        730
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: hand on the chest drawn as a fist with the thumb up, three knuckle lines; plausible",
+       "box": [
+        590,
+        480,
+        850,
+        680
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-7",
+   "leg": "edit-thakurda-batch-20261214-r2-07",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-7--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bindi now a small round black bindi; the cord loop beside the wall cupboard is gone and the cupboard is kept; face, plait, blue sari and the narrator unchanged",
+       "box": [
+        830,
+        400,
+        960,
+        520
+       ]
+      },
+      {
+       "what": "inherited: narrator in a grey-brown western shirt and dark trousers (bible: cream silk panjabi, white dhoti, cream shawl)",
+       "box": [
+        280,
+        140,
+        780,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: Kusum's clasped hands in her lap small, fingers not individually countable",
+       "box": [
+        880,
+        560,
+        960,
+        610
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the whole dark wall cupboard on the right wall is removed with the cord (lost scenery)",
+       "box": [
+        1240,
+        130,
+        1344,
+        380
+       ]
+      },
+      {
+       "what": "bindi enlarged to a big round dot (negative: large bindi)",
+       "box": [
+        870,
+        410,
+        915,
+        440
+       ]
+      },
+      {
+       "what": "inherited: narrator in a grey-brown western shirt",
+       "box": [
+        280,
+        140,
+        780,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "bindi enlarged to a big round dot rather than small",
+       "box": [
+        870,
+        410,
+        915,
+        440
+       ]
+      },
+      {
+       "what": "inherited: narrator in a grey-brown western shirt",
+       "box": [
+        280,
+        140,
+        780,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-9",
+   "leg": "edit-thakurda-batch-20261214-r2-07",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-9--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas's chadar still olive green; the instruction asked for a white chadar",
+       "box": [
+        960,
+        240,
+        1130,
+        480
+       ]
+      },
+      {
+       "what": "narrator's smile lost: thin moustache added, but the mouth now set in a worried line where the source smiled",
+       "box": [
+        330,
+        200,
+        480,
+        280
+       ]
+      },
+      {
+       "what": "non-blocking: Kailas canon head reached (bald crown, white fringe, white brows, full white moustache, clean chin), cheek blotch gone; cables removed and the drainpipe too; wall tally strokes gone; far house kept",
+       "box": [
+        960,
+        180,
+        1110,
+        330
+       ]
+      },
+      {
+       "what": "inherited: narrator in a grey western shirt with pocket (bible: cream silk panjabi)",
+       "box": [
+        130,
+        280,
+        800,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas has a full white beard below the moustache (canon: clean-shaven chin)",
+       "box": [
+        990,
+        240,
+        1070,
+        300
+       ]
+      },
+      {
+       "what": "Kailas's chadar still olive green",
+       "box": [
+        960,
+        240,
+        1130,
+        480
+       ]
+      },
+      {
+       "what": "the far house at the right is removed (lost scenery); the wall tally strokes left of his head are kept",
+       "box": [
+        1170,
+        0,
+        1344,
+        250
+       ]
+      },
+      {
+       "what": "inherited: narrator grey western shirt",
+       "box": [
+        130,
+        280,
+        800,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas keeps the full head of white hair (canon: bald crown)",
+       "box": [
+        960,
+        180,
+        1110,
+        240
+       ]
+      },
+      {
+       "what": "red-brown cheek blotch under the eye only partly removed",
+       "box": [
+        1040,
+        240,
+        1075,
+        280
+       ]
+      },
+      {
+       "what": "Kailas's chadar still olive green",
+       "box": [
+        960,
+        240,
+        1130,
+        480
+       ]
+      },
+      {
+       "what": "inherited: narrator grey western shirt",
+       "box": [
+        130,
+        280,
+        800,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "edit from c1: change only Kailas babu's olive-green chadar to a plain white cotton chadar over the same shoulder, and give the young man on the left back his gentle smile, mouth corners turned up under the thin black moustache; keep Kailas's bald head, white fringe, white brows, full white moustache and clean chin, both faces, the steps, the plain wall and the far house"
+   }
+  },
+  {
+   "key": "f01s027-11",
+   "leg": "edit-thakurda-batch-20261214-r2-08",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-11--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "narrator's skin drifted much paler over face and hand (cheek about RGB 188,123,74 against 150,93,59)",
+       "box": [
+        140,
+        150,
+        620,
+        640
+       ]
+      },
+      {
+       "what": "Kailas's face redrawn more realistically (different nose and mouth), a drift from the series look",
+       "box": [
+        790,
+        110,
+        1010,
+        360
+       ]
+      },
+      {
+       "what": "non-blocking: white mirzai and chadar, bald canon head; jaw band removed; scribble gone",
+       "box": [
+        740,
+        100,
+        1180,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "Kailas in a crisp white buttoned mirzai with a white chadar over one shoulder; bald crown, white fringe, white brows, full white moustache, clean chin; the narrator's jaw band repainted in his own skin tone; scribble in the corner gone; skin tones match the source",
+       "box": [
+        180,
+        100,
+        1180,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: the back fringe edge is a little ragged; chadar carries thin cream border stripes",
+       "box": [
+        960,
+        150,
+        1010,
+        260
+       ]
+      },
+      {
+       "what": "inherited: narrator in a grey-green western shirt and clean-shaven (bible: cream silk panjabi, thin black moustache)",
+       "box": [
+        60,
+        180,
+        560,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: Kailas's hand at his waist a closed fist, thumb on top, three knuckle lines",
+       "box": [
+        760,
+        540,
+        1000,
+        740
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "narrator's dark jaw band not removed; it is darker and longer than in the source",
+       "box": [
+        255,
+        330,
+        340,
+        420
+       ]
+      },
+      {
+       "what": "inherited: narrator grey-green western shirt, clean-shaven",
+       "box": [
+        60,
+        180,
+        560,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-15",
+   "leg": "edit-thakurda-batch-20261214-r2-08",
+   "source": "adopt-f01s027-stills-545df05a65/f01s027-15--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the right neighbour's raised hand holding the paper packet is gone: only one hand now rests on his knee and the packet (the bible's paper-wrapped packet of tobacco) is lost",
+       "box": [
+        740,
+        380,
+        900,
+        520
+       ]
+      },
+      {
+       "what": "non-blocking: wristwatch and the stray stool leg removed as asked; single cane stool kept",
+       "box": [
+        800,
+        480,
+        1000,
+        740
+       ]
+      },
+      {
+       "what": "inherited: middle neighbour in a pale green western collared shirt (bible: white cotton shirts and chadars)",
+       "box": [
+        400,
+        220,
+        640,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "packet and its hand gone, as c1",
+       "box": [
+        740,
+        380,
+        900,
+        520
+       ]
+      },
+      {
+       "what": "inherited: middle neighbour pale green shirt",
+       "box": [
+        400,
+        220,
+        640,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "packet and its hand gone, as c1",
+       "box": [
+        740,
+        380,
+        900,
+        520
+       ]
+      },
+      {
+       "what": "inherited: middle neighbour pale green shirt",
+       "box": [
+        400,
+        220,
+        640,
+        480
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "the edit dropped the packet in all three; redo on the source, not a candidate: remove only the gold wristwatch on the right neighbour's lower wrist so the wrist is bare skin, and remove the single thin bamboo stool leg standing on the floor behind his calf; his other hand stays raised in front of him holding the small paper-wrapped packet exactly as in the source, both his hands visible; keep the three men, the single cane stool and the room"
+   }
+  },
+  {
+   "key": "f01s028-3",
+   "leg": "edit-thakurda-batch-20261214-r2-08",
+   "source": "adopt-f01s028-stills-db67dad7af/f01s028-3--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bald crown, white side/back fringe, white brows, full white moustache, clean chin; crisp white mirzai with a stand collar in place of the grey jacket; head tilt and gentle look kept",
+       "box": [
+        520,
+        0,
+        1120,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: face less finely lined than the source; fringe a flat grey patch",
+       "box": [
+        540,
+        0,
+        1080,
+        640
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "canon head and white mirzai as c1",
+       "box": [
+        520,
+        0,
+        1120,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: head more upright and the look a little sterner than the source's gentle look; no fringe on the far side of the head",
+       "box": [
+        520,
+        0,
+        1080,
+        640
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "canon head (bald crown, white fringe both sides, white brows, full white moustache, clean chin) and white mirzai; gentle faint smile closest to the source; eyes one pupil each",
+       "box": [
+        520,
+        0,
+        1120,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: face lines softened; fringe a flat grey-white shape; no chadar (bible: white chadar over one shoulder)",
+       "box": [
+        540,
+        0,
+        1080,
+        640
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s028-6",
+   "leg": "edit-thakurda-batch-20261214-r2-08",
+   "source": "stills-ed96d9b7-c4of4/f01s028-6--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the doorway, its wooden frame and the pillar on the right are replaced by a flat black void (lost scenery, reads as a black bar)",
+       "box": [
+        1000,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "non-blocking: head reaches canon (bald crown, white fringe, white brows, full white moustache, clean chin), laugh and raised hand kept",
+       "box": [
+        480,
+        20,
+        880,
+        500
+       ]
+      },
+      {
+       "what": "inherited: grey jacket where the bible gives a white mirzai and chadar",
+       "box": [
+        160,
+        380,
+        1150,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white beard and goatee kept on the chin and jaw (canon: clean-shaven chin)",
+       "box": [
+        540,
+        320,
+        800,
+        480
+       ]
+      },
+      {
+       "what": "non-blocking: suited man removed, doorway empty, frame kept; bald crown, white fringe, white brows",
+       "box": [
+        1050,
+        40,
+        1300,
+        768
+       ]
+      },
+      {
+       "what": "inherited: grey jacket",
+       "box": [
+        160,
+        380,
+        1150,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white beard and goatee kept on the chin and jaw",
+       "box": [
+        540,
+        320,
+        800,
+        490
+       ]
+      },
+      {
+       "what": "non-blocking: suited man removed, doorway empty and frame kept; bald crown, white fringe, white brows; raised hand thumb plus four fingers, unchanged",
+       "box": [
+        40,
+        250,
+        1300,
+        768
+       ]
+      },
+      {
+       "what": "inherited: grey jacket",
+       "box": [
+        160,
+        380,
+        1150,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "edit from c3 (doorway already empty and kept): change only the lower face of the laughing old man: remove the white beard and goatee completely so his chin and jaw are smooth clean-shaven bare skin the same warm brown as his cheeks, keeping his full white moustache over the laughing open mouth; keep his bald head with the white fringe at the sides and back, white eyebrows, eyes, raised open hand, the empty doorway and its wooden frame"
+   }
+  },
+  {
+   "key": "f01s028-8",
+   "leg": "edit-thakurda-batch-20261214-r2-08",
+   "source": "stills/retouch/f01s028-8--c1-1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "a stray white water-drop shape sits on the bald crown (artifact; small and isolated in one flat skin area)",
+       "box": [
+        608,
+        68,
+        628,
+        92
+       ]
+      },
+      {
+       "what": "non-blocking: bald crown, white fringe, white brows, full white moustache, goatee gone, chin clean; skin tone kept; scribble and the yellow-coated passer-by removed, the cart kept",
+       "box": [
+        160,
+        20,
+        1344,
+        740
+       ]
+      },
+      {
+       "what": "non-blocking: tear streams are heavy and opaque white, one running down past the jaw",
+       "box": [
+        440,
+        200,
+        900,
+        620
+       ]
+      },
+      {
+       "what": "inherited: black letterbox bars top and bottom; dark jacket where the bible gives a white mirzai",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin drifted much paler (forehead about RGB 188,120,81 against 121,64,38)",
+       "box": [
+        160,
+        20,
+        880,
+        740
+       ]
+      },
+      {
+       "what": "the wooden cart at the right edge of the lane removed (lost scenery)",
+       "box": [
+        1260,
+        480,
+        1344,
+        620
+       ]
+      },
+      {
+       "what": "inherited: letterbox bars; dark jacket",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the dark skullcap is kept on his head (canon: bare bald crown)",
+       "box": [
+        300,
+        0,
+        700,
+        110
+       ]
+      },
+      {
+       "what": "skin drifted much paler",
+       "box": [
+        160,
+        20,
+        880,
+        740
+       ]
+      },
+      {
+       "what": "the cart at the right edge removed",
+       "box": [
+        1260,
+        480,
+        1344,
+        620
+       ]
+      },
+      {
+       "what": "inherited: letterbox bars; dark jacket",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "accept_with_note",
+    "what": "use c1 once the stray white drop on the crown (box 608,68,628,92) is painted out in the surrounding flat crown skin tone; a small isolated mark inside one flat area, so a local CPU paint-out suits it. Optionally thin the opaque tear streams later. Bars and dark jacket stay inherited"
+   }
+  },
+  {
+   "key": "f01s028-15",
+   "leg": "edit-thakurda-batch-20261214-r2-09",
+   "source": "adopt-f01s028-stills-db67dad7af/f01s028-15--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "face skin drifted paler and greyer than his hands (forehead about RGB 224,153,95 against hands 188,117,60 and source 193,100,43): a face/hand mismatch",
+       "box": [
+        560,
+        60,
+        780,
+        330
+       ]
+      },
+      {
+       "what": "non-blocking: bald crown, white fringe, white brows, full white moustache, clean chin, closed eyes, faint smile",
+       "box": [
+        560,
+        60,
+        780,
+        330
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "bald crown with white fringe at the side and back, white brows, a full white moustache in place of the thin one, clean chin, eyes closed with a faint hopeful smile, corners up; skin tone matches his hands; hands, divan and room unchanged",
+       "box": [
+        540,
+        60,
+        780,
+        330
+       ]
+      },
+      {
+       "what": "non-blocking: fringe a flat white shape without strands",
+       "box": [
+        555,
+        120,
+        600,
+        200
+       ]
+      },
+      {
+       "what": "inherited: cream western shirt with collar and buttons and cream trousers where the bible gives a white mirzai, chadar and dhoti",
+       "box": [
+        430,
+        280,
+        1000,
+        768
+       ],
+       "inherited": true
+      },
+      {
+       "what": "inherited, non-blocking: interlaced steepled fingers rather than palms joined; near hand three fingertips and the steeple tips visible, plausible",
+       "box": [
+        580,
+        440,
+        800,
+        620
+       ],
+       "inherited": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white hair continues below the ear down the neck to the collar on the near side (canon: fringe stops at ear level)",
+       "box": [
+        520,
+        200,
+        560,
+        300
+       ]
+      },
+      {
+       "what": "face paler than the hands",
+       "box": [
+        560,
+        60,
+        780,
+        330
+       ]
+      },
+      {
+       "what": "inherited: western shirt and trousers; interlaced fingers",
+       "box": [
+        430,
+        280,
+        1000,
+        768
+       ],
+       "inherited": true
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s028-11",
+   "leg": "stills-thakurda-batch20261214-f01s028-11-r1",
+   "source": "new still (FLUX, specs/stills-film-01-r2-f01s028-11-r1.json); replaces stills-ed96d9b7-c4of4/f01s028-11--c1.png, flagged by the owner for bad hands; gate.json: face and hand checks did not run (model not loaded), so the finger counts below are by eye at full size and 2-6x crops",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "his left hand (viewer's right) has six digits: a thumb on the outer side plus five curled fingertips with nails at about x 734, 765, 783, 829 and 887",
+       "box": [
+        700,
+        280,
+        1010,
+        620
+       ]
+      },
+      {
+       "what": "hands held up and cupped over the lap between the knees, fingers curled, rather than lying open on the knees",
+       "box": [
+        320,
+        280,
+        1010,
+        620
+       ]
+      },
+      {
+       "what": "jacket khaki-tan with dark buttons (bible: crisp white cotton mirzai); wrists a darker hairy brown than the palms",
+       "box": [
+        180,
+        0,
+        1100,
+        360
+       ]
+      },
+      {
+       "what": "non-blocking: his right hand (viewer's left) is correct: thumb outside plus four fingers; style more hatched and detailed than the soft cel neighbours",
+       "box": [
+        320,
+        280,
+        640,
+        620
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "his left hand (viewer's right) has six digits: thumb at the outer edge plus five fingertips with nails at about x 777, 803, 837, 886 and 954",
+       "box": [
+        760,
+        210,
+        1150,
+        610
+       ]
+      },
+      {
+       "what": "hands held up in front of the lap, cupped with fingers curled, not lying open on the knees",
+       "box": [
+        180,
+        210,
+        1150,
+        610
+       ]
+      },
+      {
+       "what": "shirt light grey-beige with buttons rather than a crisp white mirzai",
+       "box": [
+        110,
+        0,
+        1300,
+        380
+       ]
+      },
+      {
+       "what": "non-blocking: his right hand (viewer's left) correct: thumb plus four fingers; white dhoti correct",
+       "box": [
+        180,
+        210,
+        560,
+        610
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "both hands doubtful: under the three nailed fingertips of each hand sit two more small fingertip lobes, reading as five or six fingers beside the thumb",
+       "box": [
+        260,
+        430,
+        1100,
+        660
+       ]
+      },
+      {
+       "what": "a dark striped garment and a brown belt-like strap show at the chest opening (modern-looking, off costume); jacket beige-tan, not white",
+       "box": [
+        860,
+        0,
+        990,
+        160
+       ]
+      },
+      {
+       "what": "non-blocking: hands rest in the lap, cupped, fingers curled rather than open",
+       "box": [
+        240,
+        240,
+        1140,
+        660
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "edit from c2 (its right hand and dhoti are already correct): on his left hand at the viewer's right, remove the extra curled fingertip so that hand shows one thumb on the outer edge and four slim fingers, matching the other hand; lower both hands so they lie open and relaxed, palms up, fingers gently straightened, resting on the knees of the white dhoti; change the grey-beige shirt to a crisp white cotton mirzai jacket with a white chadar over one shoulder; keep the light-brown thin wrinkled hands, the white dhoti and the warm morning light. If the count is wrong again, regenerate with a new seed and flatter open palms, fingers slightly spread, rather than cupped curled fingers, which is where the extra digits come from"
+   }
+  }
+ ],
+ "pass_rate": 0.588,
+ "summary": {
+  "pass_rate": 0.588,
+  "items": 17,
+  "items_with_pick": 10,
+  "edit_items": 16,
+  "edit_items_with_pick": 10,
+  "crown_count": 0,
+  "hat_count": 1,
+  "forehead_mark_count": 0,
+  "beard_count": 7,
+  "beard_breakdown": {
+   "kailas_full_beard": [
+    "f01s027-9 c2",
+    "f01s028-6 c2",
+    "f01s028-6 c3"
+   ],
+   "kailas_hair_below_ear_rim": [
+    "f01s026-9 c3",
+    "f01s028-15 c3"
+   ],
+   "narrator_jaw_beard_from_behind": [
+    "f01s025-4 c1",
+    "f01s025-4 c3"
+   ]
+  },
+  "extra_finger_count": 3,
+  "inherited_fault_items": [
+   "f01s023-11",
+   "f01s025-12",
+   "f01s026-9",
+   "f01s027-1",
+   "f01s027-5",
+   "f01s027-7",
+   "f01s027-9",
+   "f01s027-11",
+   "f01s027-15",
+   "f01s028-6",
+   "f01s028-8",
+   "f01s028-15"
+  ],
+  "per_leg": {
+   "edit-thakurda-batch-20261214-r2-06": {
+    "items": 5,
+    "picks": 3
+   },
+   "edit-thakurda-batch-20261214-r2-07": {
+    "items": 5,
+    "picks": 4
+   },
+   "edit-thakurda-batch-20261214-r2-08": {
+    "items": 5,
+    "picks": 2
+   },
+   "edit-thakurda-batch-20261214-r2-09": {
+    "items": 1,
+    "picks": 1
+   },
+   "stills-thakurda-batch20261214-f01s028-11-r1": {
+    "items": 1,
+    "picks": 0
+   }
+  },
+  "note": "Ten of seventeen items have a passing candidate: f01s023-11 c1, f01s025-12 c3, f01s026-9 c2, f01s027-1 c3, f01s027-3 c2, f01s027-5 c3, f01s027-7 c1, f01s027-11 c2, f01s028-3 c3 and f01s028-15 c2 (ten of the sixteen edits). No crown, tiara or Kailas forehead mark anywhere; the one hat is the skullcap kept in f01s028-8 c3. Beards: Kailas full beards in f01s027-9 c2 and f01s028-6 c2/c3 (the f01s028-6 beard has now survived two rounds), white hair running below the ear in f01s026-9 c3 and f01s028-15 c3, and a jaw beard on the narrator seen from behind in f01s025-4 c1/c3. Recurring problems: skin drifting paler (f01s026-9 c3, f01s027-5 c1, f01s027-11 c1, f01s028-8 c2/c3, f01s028-15 c1/c3), unrequested scenery loss (wall cupboard f01s027-7 c2, far house f01s027-9 c2, cart f01s028-8 c2/c3, a black void over the doorway f01s028-6 c1, a carved wall ornament f01s026-9 c1/c2), a needed prop dropped with its hand (the paper packet in all three f01s027-15 candidates), new pseudo-script panels (f01s023-11 c2/c3), and a requested recolour ignored in all three (the olive chadar in f01s027-9). The f01s023-15 shoes failed for the third time; edit once more from c3 or regenerate. The new FLUX still f01s028-11 fails: c1 and c2 each have one hand with a thumb and five fingers, c3's curled fingers show extra tip lobes, and all three cup the hands over the lap in a tan or grey jacket rather than laying them open on the knees in a white mirzai; edit from c2 or regenerate with flatter open palms. Inherited faults listed for root: Kusum without her black bindi and in black armbands and a teal sari (f01s027-1), the narrator in western shirts in f01s027-7/-9/-11 and clean-shaven in f01s027-11, grey or dark jackets where the bible gives Kailas a white mirzai (f01s027-5, f01s028-6, f01s028-8, f01s028-15), letterbox bars (f01s027-5, f01s028-8), a pale green shirt on a neighbour (f01s027-15), bunched or interlaced hands that read as plausible but need a motion check (f01s023-11, f01s027-1, f01s028-15), and a knurled tin rim that reads like lettering (f01s025-12)."
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "81bcc27f768c85f4c65a9c159352f92f5d120bf31ff28bcacd4110b500407387",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-10",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 2,
+      "story": 1
+    },
+    "C": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 1,
+      "story": 1
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "the narrator faces us in the doorway instead of being seen from behind; the bed is a Western spindle-rail bed, not a plank bed; no bar of light"
+    },
+    "B": {
+      "period": "a table lamp with a fabric shade and an electrical wall socket at left (about x330,y420 and x265,y550)",
+      "identity": "Kusum's sari is deep navy, not faded blue",
+      "story": "Kusum has her back to us and the narrator faces us: the reverse of the shot"
+    },
+    "C": {
+      "composition": "white rounded border around the frame; three figures scattered in a dark room",
+      "anatomy": "a long-haired woman seen from behind is a flat black block (about x720-830,y315-560); Kusum's folded arm is awkward",
+      "identity": "Kusum is in a headscarf, an unexplained extra woman, and a tiny narrator in a grey tee",
+      "story": "Kusum is not facing us before the bed with the narrator behind"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the lamp and socket were removable props and the reversed staging were acceptable"
+}

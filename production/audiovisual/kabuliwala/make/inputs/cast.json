@@ -1,0 +1,39 @@
+{
+  "alternatives": [],
+  "bound": {
+    "cast": null,
+    "plan": "3d56a9a05adcfa57eccf1e55fa622484d3ecf5d031f452c8eb84da60f2fbd05e",
+    "roster": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+    "style_pack": "add9a66d6b7d83ed6cb4879c0ce21b6e5f6e0418db3f1402331f960b7118221e"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+    "bn": {
+      "label": null,
+      "narrator": {
+        "label": "narrator",
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Subhajit"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+        "voice_name": "Subhajit – Grounded Bengali Storyteller",
+        "why": "the bn narrator"
+      },
+      "reasons": [
+        "narrator-only: the title has no cast of speakers in bn"
+      ],
+      "speakers": {}
+    }
+  },
+  "reasons": [
+    "bn: narrator-only: the title has no cast of speakers in bn"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+}

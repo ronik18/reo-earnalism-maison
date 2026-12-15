@@ -1,3 +1,6 @@
+# SUPERSEDED IN PART, 15 Dec 2026: the YPP gate (ypp_month; "1k subs + 4k hrs"), the long-form RPM and the Shorts lines
+# of S1 are out of date. Current figures and their evidence quality: docs/superpowers/specs/2026-12-15-revenue-model-9-lakh.md
+# (section 8) and the script beside it. Nothing below this note was changed; the printed results are the same.
 import random, statistics as st
 random.seed(7); N=20000
 T=random.triangular

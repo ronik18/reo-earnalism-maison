@@ -1,0 +1,159 @@
+{
+  "bed": "f01s001.bed.c215946e5a0d.wav",
+  "bed_sha256": "c215946e5a0d62d5ff163b25fee4db68f93cc3a20c613cd7d2169e194f8a7029",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 17.293,
+        "dur": 5.737,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "crowd murmur"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+        "sfx": "crowd murmur",
+        "start": 0.0
+      },
+      {
+        "at": 40.75,
+        "dur": 20.44,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "night crickets"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/night-crickets.wav",
+        "sfx": "night crickets",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 0.25,
+        "dur": 2.881,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "temple bell"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/temple-bell.wav",
+        "sfx": "temple bell"
+      },
+      {
+        "at": 30.249,
+        "dur": 1.563,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "cloth tearing"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/cloth-tearing.wav",
+        "sfx": "cloth tearing"
+      },
+      {
+        "at": 41.3,
+        "dur": 4.33,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "shehnai"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/shehnai.wav",
+        "sfx": "shehnai"
+      },
+      {
+        "at": 49.389,
+        "dur": 6.0,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lamps catching"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamps-catching.wav",
+        "sfx": "lamps catching"
+      },
+      {
+        "at": 55.762,
+        "dur": 2.146,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.66,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "silver threads falling"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/silver-threads-falling.wav",
+        "sfx": "silver threads falling"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "327a870b6d38015113c9a907383c4d373072be1cc0a7623eca649edfe6942970",
+    "83bd0e8aab4e9a7a56be3bda9c38a14b1a481ff0584d7f859a473bc6ad2a4723",
+    "0f43e0621972ab25607b60d31f72123b61090b2237dac22007b42203af8f063c",
+    "b973b94d1f97e3f73b3546d42c52ed70868bfe5abc7ce5e61718e111da47369b",
+    "0a1ba29494f6fd815bfe79bbfde368edd6802380fc4b61f1ddbe6f7543bee982",
+    "94826f569e00e68dba26f005d7830074ee804a75d1b41a903ae0c867e0c8d55e"
+  ],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 51.26,
+  "peak_limited_db": 0.0,
+  "scene": "f01s001",
+  "seconds": 61.19,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s001-drone-743548109",
+    "phrase": "f01s001-phrase-743548111",
+    "solo": "f01s001-solo-743548110"
+  },
+  "stems_job": "music-f01s001-arc",
+  "tail": "f01s001.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s001.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "48fa8879050fcee2a7e05774d38404eb7c39fb754d4d88ee74806d01a64c33df",
+  "voided_keep": []
+}

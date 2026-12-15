@@ -1,0 +1,575 @@
+{
+ "schema": "inventory of sfx names in approved Ch1 plans (read-only analysis, 8 Dec 2026)",
+ "total_listings": 155,
+ "unique_files_needed": 71,
+ "sounds": [
+  {
+   "file_stem": "pencil-on-paper.wav",
+   "uses": 14,
+   "scenes": 14,
+   "plan_names": [
+    "pencil on paper"
+   ]
+  },
+  {
+   "file_stem": "wind-on-the-ridge.wav",
+   "uses": 13,
+   "scenes": 1,
+   "plan_names": [
+    "wind on the ridge"
+   ]
+  },
+  {
+   "file_stem": "high-mountain-wind.wav",
+   "uses": 13,
+   "scenes": 4,
+   "plan_names": [
+    "high mountain wind"
+   ]
+  },
+  {
+   "file_stem": "wind.wav",
+   "uses": 12,
+   "scenes": 6,
+   "plan_names": [
+    "wind"
+   ]
+  },
+  {
+   "file_stem": "winter-wind.wav",
+   "uses": 5,
+   "scenes": 1,
+   "plan_names": [
+    "winter wind"
+   ]
+  },
+  {
+   "file_stem": "mountain-wind.wav",
+   "uses": 5,
+   "scenes": 4,
+   "plan_names": [
+    "mountain wind"
+   ]
+  },
+  {
+   "file_stem": "surf.wav",
+   "uses": 4,
+   "scenes": 1,
+   "plan_names": [
+    "surf"
+   ]
+  },
+  {
+   "file_stem": "room-murmur.wav",
+   "uses": 4,
+   "scenes": 2,
+   "plan_names": [
+    "room murmur"
+   ]
+  },
+  {
+   "file_stem": "hall-ambience.wav",
+   "uses": 3,
+   "scenes": 3,
+   "plan_names": [
+    "hall ambience"
+   ]
+  },
+  {
+   "file_stem": "evening-wind.wav",
+   "uses": 3,
+   "scenes": 2,
+   "plan_names": [
+    "evening wind"
+   ]
+  },
+  {
+   "file_stem": "water-lapping.wav",
+   "uses": 3,
+   "scenes": 3,
+   "plan_names": [
+    "water lapping"
+   ]
+  },
+  {
+   "file_stem": "quiet-room-tone.wav",
+   "uses": 3,
+   "scenes": 2,
+   "plan_names": [
+    "quiet room tone"
+   ]
+  },
+  {
+   "file_stem": "radio-static.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "radio static"
+   ]
+  },
+  {
+   "file_stem": "distant-crowd-murmur.wav",
+   "uses": 2,
+   "scenes": 1,
+   "plan_names": [
+    "distant crowd murmur"
+   ]
+  },
+  {
+   "file_stem": "rain-on-the-window.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "rain on the window"
+   ]
+  },
+  {
+   "file_stem": "oil-lamp-flame.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "oil lamp flame"
+   ]
+  },
+  {
+   "file_stem": "distant-truck-engines.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "distant truck engines"
+   ]
+  },
+  {
+   "file_stem": "rushing-water.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "rushing water"
+   ]
+  },
+  {
+   "file_stem": "flag-flapping.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "flag flapping"
+   ]
+  },
+  {
+   "file_stem": "truck-engines.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "truck engines"
+   ]
+  },
+  {
+   "file_stem": "distant-crowd.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "distant crowd"
+   ]
+  },
+  {
+   "file_stem": "high-wind.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "high wind"
+   ]
+  },
+  {
+   "file_stem": "lantern-flame.wav",
+   "uses": 2,
+   "scenes": 1,
+   "plan_names": [
+    "lantern flame"
+   ]
+  },
+  {
+   "file_stem": "murmur-of-a-large-hall.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "murmur of a large hall"
+   ]
+  },
+  {
+   "file_stem": "high-plateau-wind.wav",
+   "uses": 2,
+   "scenes": 2,
+   "plan_names": [
+    "high plateau wind"
+   ]
+  },
+  {
+   "file_stem": "wind-against-a-hut.wav",
+   "uses": 2,
+   "scenes": 1,
+   "plan_names": [
+    "wind against a hut"
+   ]
+  },
+  {
+   "file_stem": "flag-cloth-in-wind.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "flag cloth in wind"
+   ]
+  },
+  {
+   "file_stem": "oil-lamp-flames-flickering.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "oil lamp flames flickering"
+   ]
+  },
+  {
+   "file_stem": "footsteps-and-cart-wheels-on-dust.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "footsteps and cart wheels on dust"
+   ]
+  },
+  {
+   "file_stem": "church-bell.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "church bell"
+   ]
+  },
+  {
+   "file_stem": "distant-thunder.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "distant thunder"
+   ]
+  },
+  {
+   "file_stem": "aircraft-engines.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "aircraft engines"
+   ]
+  },
+  {
+   "file_stem": "engines-and-tyres-on-a-dirt-road.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "engines and tyres on a dirt road"
+   ]
+  },
+  {
+   "file_stem": "aircraft-engines-idling.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "aircraft engines idling"
+   ]
+  },
+  {
+   "file_stem": "sea-surf.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "sea surf"
+   ]
+  },
+  {
+   "file_stem": "footsteps-on-snow.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "footsteps on snow"
+   ]
+  },
+  {
+   "file_stem": "jeep-engine-ticking.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "jeep engine ticking"
+   ]
+  },
+  {
+   "file_stem": "yak-bells.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "yak bells"
+   ]
+  },
+  {
+   "file_stem": "snow-plume-hiss.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "snow plume hiss"
+   ]
+  },
+  {
+   "file_stem": "paper-flapping.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "paper flapping"
+   ]
+  },
+  {
+   "file_stem": "distant-ship-horn.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "distant ship horn"
+   ]
+  },
+  {
+   "file_stem": "aircraft-engines-overhead.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "aircraft engines overhead"
+   ]
+  },
+  {
+   "file_stem": "distant-tank-engine.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "distant tank engine"
+   ]
+  },
+  {
+   "file_stem": "ceiling-fan-hum.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "ceiling fan hum"
+   ]
+  },
+  {
+   "file_stem": "harbour-water.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "harbour water"
+   ]
+  },
+  {
+   "file_stem": "pen-nib-on-paper.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "pen nib on paper"
+   ]
+  },
+  {
+   "file_stem": "paper-rustle.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "paper rustle"
+   ]
+  },
+  {
+   "file_stem": "light-wind-on-stone.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "light wind on stone"
+   ]
+  },
+  {
+   "file_stem": "brush-on-paper.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "brush on paper"
+   ]
+  },
+  {
+   "file_stem": "rain.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "rain"
+   ]
+  },
+  {
+   "file_stem": "telephone-dial-tone.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "telephone dial tone"
+   ]
+  },
+  {
+   "file_stem": "radio-hiss.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "radio hiss"
+   ]
+  },
+  {
+   "file_stem": "siren.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "siren"
+   ]
+  },
+  {
+   "file_stem": "printing-press.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "printing press"
+   ]
+  },
+  {
+   "file_stem": "light-wind-across-the-apron.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "light wind across the apron"
+   ]
+  },
+  {
+   "file_stem": "crane-clank.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "crane clank"
+   ]
+  },
+  {
+   "file_stem": "paper-tearing.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "paper tearing"
+   ]
+  },
+  {
+   "file_stem": "mountain-wind-fading.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "mountain wind, fading"
+   ]
+  },
+  {
+   "file_stem": "steam-train.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "steam train"
+   ]
+  },
+  {
+   "file_stem": "pigeons-wings.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "pigeons' wings"
+   ]
+  },
+  {
+   "file_stem": "valley-wind.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "valley wind"
+   ]
+  },
+  {
+   "file_stem": "propeller-aircraft-idling.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "propeller aircraft idling"
+   ]
+  },
+  {
+   "file_stem": "running-water-faint.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "running water, faint"
+   ]
+  },
+  {
+   "file_stem": "quiet-footsteps.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "quiet footsteps"
+   ]
+  },
+  {
+   "file_stem": "hush-of-a-chamber.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "hush of a chamber"
+   ]
+  },
+  {
+   "file_stem": "car-door-closing.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "car door closing"
+   ]
+  },
+  {
+   "file_stem": "distant-crowd-cheering.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "distant crowd cheering"
+   ]
+  },
+  {
+   "file_stem": "morning-wind.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "morning wind"
+   ]
+  },
+  {
+   "file_stem": "hushed-crowd.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "hushed crowd"
+   ]
+  },
+  {
+   "file_stem": "river-flowing.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "river flowing"
+   ]
+  },
+  {
+   "file_stem": "paper-sliding-on-wood.wav",
+   "uses": 1,
+   "scenes": 1,
+   "plan_names": [
+    "paper sliding on wood"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-truck-engines.wav",
+   "sfx": "distant truck engines",
+   "at": 16.72,
+   "start": 0.0,
+   "dur": 29.675,
+   "gain_db": -48.45,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/murmur-of-a-large-hall.wav",
+   "sfx": "murmur of a large hall",
+   "at": 21.844,
+   "start": 0.0,
+   "dur": 4.139,
+   "gain_db": -48.45,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/steam-train.wav",
+   "sfx": "steam train",
+   "at": 27.909,
+   "start": 0.0,
+   "dur": 4.814,
+   "gain_db": -48.45,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pigeons-wings.wav",
+   "sfx": "pigeons' wings",
+   "at": 35.017,
+   "dur": 4.618,
+   "gain_db": -45.45,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

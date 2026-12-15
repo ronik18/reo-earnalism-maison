@@ -1,0 +1,44 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "351dda3defb0e7c089c75e5c0fe046b9fe6794e2d142b07014ea6bf29e28488f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-2",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "look only: one small seated figure at centre-left by the pillar breaks the deserted brief, but clay lamps blaze on balconies and floor"
+    },
+    "B": {
+      "period": "glowing glass-box lamps at lower left read as electric bulbs, and a clock face sits on the roof block at top centre"
+    },
+    "C": {
+      "period": "long dark overcoats on the figures and a glass-globe wall sconce at left read modern",
+      "story": "three or four people walk the courtyard, so it is not deserted, and the balcony lamps are sparse and dim"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its glass lamps and clock face were accepted as period lanterns and a standing figure counted less than A seated one"
+}

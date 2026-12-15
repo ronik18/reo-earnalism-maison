@@ -1,0 +1,25 @@
+{
+ "files": {
+  "item6-8d-f01s005-t03-candidate-r2-full-take.mp3": {
+   "bytes": 362403,
+   "key": "media/sha256/eb/eb6cf2c17650d8f1128765c30ea900b83309c0b9760de9b9d8ecdb1a0882bb19.mp3",
+   "sha256": "eb6cf2c17650d8f1128765c30ea900b83309c0b9760de9b9d8ecdb1a0882bb19"
+  },
+  "item6-8d-f01s005-t03-candidate-r2-line.wav": {
+   "bytes": 419028,
+   "key": "media/sha256/e7/e7985074e2c3e40c9e605575d6bcb5ac4a845ba053c043010f88f6d19a8d87c4.wav",
+   "sha256": "e7985074e2c3e40c9e605575d6bcb5ac4a845ba053c043010f88f6d19a8d87c4"
+  },
+  "item6-8d-f01s005-t03-original-line.wav": {
+   "bytes": 414618,
+   "key": "media/sha256/a7/a7445dcf6462e95e6c5cb8434b36a5b621ac5542b0fca3d209b4969f407a4894.wav",
+   "sha256": "a7445dcf6462e95e6c5cb8434b36a5b621ac5542b0fca3d209b4969f407a4894"
+  },
+  "item6-8d-f01s005-t03-original-then-candidate.mp3": {
+   "bytes": 257089,
+   "key": "media/sha256/3d/3decbd70c8ab6c8c49a1652557abc6264e95036a5f9c2784292de6e3fefd6a57.mp3",
+   "sha256": "3decbd70c8ab6c8c49a1652557abc6264e95036a5f9c2784292de6e3fefd6a57"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

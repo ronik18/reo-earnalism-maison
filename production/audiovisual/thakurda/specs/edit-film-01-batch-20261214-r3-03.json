@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s022-8",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-05",
+    "file": "f01s022-8--c1.png"
+   },
+   "instruction": "Change only the old man in the pagri on the right: remove the small white wisp of hair below his ear at the jaw angle, so the short white hair stops at ear level; make his grey pagri a white folded pagri and his grey shawl an old-fashioned white silk jamajora coat; keep his face, eyes, white eyebrows, white moustache, clean-shaven chin, the man in the top hat and the room exactly as they are. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, white fleck, long jowl, elongated chin, missing pagri, bare head, crown, king's crown, tiara, wisp below the ear, grey pagri, grey shawl",
+   "seed": 62950,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-13",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-05",
+    "file": "f01s022-13--c2.png"
+   },
+   "instruction": "Change only the small old man at the far doorway: his lapelled jacket, pocketed shirt and purple sash become a knee-length white silk jamajora coat, with no sash, over a white dhoti, and his face gets the lines of a gentle man of seventy; keep his white pagri, a little smaller and neater, his white eyebrows, white moustache, clean-shaven chin, his size and pose, the half-open door and the light. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, washed-out figure, translucent figure, faded outline, low contrast, bare head without the pagri, coloured turban, crown, king's crown, tiara, lapels, jacket, purple sash, pocketed shirt, young face",
+   "seed": 62970,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-5",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-05",
+    "file": "f01s023-5--c2.png"
+   },
+   "instruction": "Change only the light on her face and the colour of her sari: the hard bright orange stripe of light down the left side of her face, from forehead to neck, fades into soft warm shading that blends into the rest of her face with no hard edge; make the sari at her shoulder a faded blue with a narrow white border; keep her eyes, bindi, plait, expression, the window and the sheet. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "plait across the face, hair covering face, hand over face, extra hand, distorted face, extra fingers, fused fingers, floating hand, extra person, text, letters, watermark, signature, red bindi, large bindi, hard light bar, orange stripe on the face, mismatched catch-lights, grey crew-neck top, modern T-shirt, widow's white sari, copy of another picture, different room, different person, crown, king's crown, tiara, hat, hard light stripe, orange bar on the face, red sari, missing bindi",
+   "seed": 62980,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-15",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-06",
+    "file": "f01s023-15--c3.png"
+   },
+   "instruction": "Redraw only the right-hand black pump so it matches the left one exactly: its toe points straight toward the camera and it stands under its own ankle, with a clear gap of floor between the two shoes and both heels visible behind the toes; keep both legs, the dhoti hem, the red-oxide floor and the bar of light exactly as they are, and change nothing else.",
+   "negative": "fused shoes, shoe growing from shoe, merged shoes, extra shoe, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, shoe in profile, overlapping shoes, shoe behind shoe, mismatched shoes, hidden heel, one shoe, three shoes, extra foot, extra leg, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, crown, king's crown, tiara, hat, twisted foot, shoe pointing sideways",
+   "seed": 63030,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-4",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-06",
+    "file": "f01s025-4--c2.png"
+   },
+   "instruction": "Change only his costume: drape a cream silk shawl over his left shoulder, falling down his back, and make his panjabi sleeves full length to the wrist, not rolled; keep his clean bald head with the white fringe, no beard or sideburn hair, the long cream panjabi, white dhoti, black pumps, his stride, the arch, the door and the lantern. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "extra person, man in the background, missing arm, shapeless lump, stump, extra fingers, fused fingers, extra hand, floating hand, distorted face, text, letters, watermark, signature, belt, trousers, short-sleeved shirt, rolled sleeves, modern shirt, jeans, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, missing fingers, crown, king's crown, tiara, hat, short sleeves, beard, sideburns",
+   "seed": 63040,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

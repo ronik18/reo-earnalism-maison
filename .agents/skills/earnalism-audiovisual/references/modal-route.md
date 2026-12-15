@@ -1,12 +1,15 @@
 # Modal route (one route: the `modal-jobs` workflow)
 
+> 13 Dec 2026: the same route has a second backend, RunPod (`eav modal-request <job> --backend runpod`, the
+> runpod-jobs workflow): same requests, caps, ledger rows, R2 exchange, fetch, import and settle; see
+> [runpod-route.md](runpod-route.md). modal-jobs skips requests whose backend is runpod.
+
 Owner decision, 29 November 2026 (`docs/COORDINATION.md`; `docs/OWNER_TASKS.md` on the integration line): Modal is
 reached through **one route only**, the integration line's GitHub Actions workflow
 `.github/workflows/modal-jobs.yml`, which runs `eav modal-run --request` (`software/eav/modal_run.py`,
-`software/eav/modal_requests.py`). Spending authority (`docs/PENDING_VALIDATIONS.md`): approved up to US$100 a month;
-capped at **US$42.50 a month** (`modal_month_cap_usd` in rates.json, Modal's Starter limit), **shared by every
-Modal job of every title and session**, and **US$6 per title** (`modal_title_cap_usd`), **US$7** for atithi, samapti and megh-o-roudra
-(`modal_title_cap_usd_overrides` (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra only)). Nothing else is newly
+`software/eav/modal_requests.py`). Spending authority (`docs/PENDING_VALIDATIONS.md`): the caps in rates.json, which since the owner's 9 Dec 2026 "Consider no cap on modal." (rates.json `modal_month_cap_usd_source`) are the
+code ceiling, no cap in practice: **US$100000.00 a month** (`modal_month_cap_usd`), **shared by every
+Modal job of every title and session**, and **US$100000 per title** (`modal_title_cap_usd`); atithi, samapti, megh-o-roudra and thakurda carry the same US$100000 in `modal_title_cap_usd_overrides`, because an override below the title cap refuses every request. Modal's own workspace spend limit (Starter plan, US$42.50) is a provider setting only the owner can raise. Every job still goes through the modal-jobs workflow and is logged. Nothing else is newly
 authorized.
 
 Kinds (`modal_run.RUNNABLE_KINDS`): `narration` and `music` on an L4 and `stills` on an L40S (`GPU_FOR_KIND`, time
@@ -33,10 +36,19 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
    1.25; film_clips, retouch, edit: `usd_forecast` of the build manifest), all under the ledger
    lock; then it writes `production/audiovisual/modal-requests/<job_id>.json`. Root commits it with the ledger and
    pushes the integration branch.
-2. **Workflow**: lists only `requested` requests; per request, one at a time: check, mark `running` (with
+2. **Workflow**: lists only `requested` requests; per request, at most three at once (owner, 7 Dec 2026; it was one at
+   a time): check, mark `running` (with
    `running_at`) and push, probe R2, `modal-run --request` (the caps re-checked now, from the checkout's rates.json;
    `modal_contacted_at` written immediately before Modal is contacted), upload to the private R2 bucket, push back.
    Anything that fails before Modal was contacted ends the request `refused` (row released, reservation restored).
+   Since 12 Dec 2026 `modal-request` first stores the job's `inputs.zip` in the private R2 media store
+   (`media/sha256/<2 hex>/<sha256>.zip`, read back and compared before anything is reserved; a failure writes no
+   request and no row) and records `inputs: {key, sha256, bytes}` in the request and in the job folder's
+   `.media.json`; `inputs.zip` itself is gitignored ([production record](production-record.md#media-store-private-r2-by-sha256)).
+   The workflow's **Fetch the job inputs from R2** step (`eav modal-inputs <job_id> --root R`, with only the
+   CLOUDFLARE_R2_TOKEN secret, after the probe and before `modal-run`) puts it at the job's `inputs.zip` path and
+   verifies its sha256; a failure refuses the request before Modal is contacted (row released, reservation restored).
+   A request written before 12 Dec 2026 has no `inputs` record and runs on the checkout's file, as before.
 3. **Fetch and import** (session): `eav modal-fetch <job_id> --root R`, then `eav import` as usual.
 4. **Settle and reconcile**: `eav modal-settle <job_id> --root R --usd <billed> [--run <run_id>]` replaces a run's
    estimate with what Modal billed; `eav modal-reconcile --root R --usd <month to date> --month YYYY-MM` records the
@@ -46,23 +58,24 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
 
 | Guard | Where |
 |---|---|
-| **Month cap**, US$42.50, `modal_month_cap_usd` of rates.json, shared by all titles; missing or invalid (not a number, ≤ 0, over the approved US$100) refuses | `budget.modal_month_cap` / `modal_caps`, `Ledger.check_modal_month`; `cli._modal_caps` reads `--rates` or the rates.json beside the pinned ledger |
-| **Title cap**, US$6 over the title's whole life (keyed by edition), `modal_title_cap_usd` of rates.json, or the title slug's entry in `modal_title_cap_usd_overrides` (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra); missing, invalid or above the month cap refuses; an overrides value that is not a mapping, names an unknown slug (no `production/audiovisual/<slug>` folder with a record.json) or holds a bool, non-number, ≤ 0 or below `modal_title_cap_usd` refuses every request | `budget.modal_title_cap`, `Ledger.check_modal_title` / `modal_title_usd` |
+| **Month cap**, US$100000.00 (owner, 9 Dec 2026; US$100 from 8 Dec), `modal_month_cap_usd` of rates.json, shared by all titles; missing or invalid (not a number, ≤ 0, over the code ceiling US$100000, `budget.MODAL_APPROVED_CEILING_USD`) refuses | `budget.modal_month_cap` / `modal_caps`, `Ledger.check_modal_month`; `cli._modal_caps` reads `--rates` or the rates.json beside the pinned ledger |
+| **Title cap**, US$100000 over the title's whole life (keyed by edition; US$10 from 5 Dec 2026 until the owner's 9 Dec 2026 "Consider no cap on modal."), `modal_title_cap_usd` of rates.json, or the title slug's entry in `modal_title_cap_usd_overrides` (atithi, samapti, megh-o-roudra and thakurda: US$100000, equal to the title cap); missing, invalid or above the month cap refuses; an overrides value that is not a mapping, names an unknown slug (no `production/audiovisual/<slug>` folder with a record.json) or holds a bool, non-number, ≤ 0 or below `modal_title_cap_usd` refuses every request | `budget.modal_title_cap`, `Ledger.check_modal_title` / `modal_title_usd` |
 | **Fail-closed spend**: a month = the owner's latest bill (`modal-reconcile`) + every estimate or billed amount settled after its `recorded_at` (rows carry `settled_at`) + every open forecast (a `pending` row at its worst case, whatever the bill covers); a row without `settled_at` always counts; an unreadable bills file refuses every request and run | `Ledger.modal_spent` / `_modal_month`, `_bills`, `record_modal_bill` |
 | **Run-time re-check**: the request's own row excluded, the current month, the next month too when the run may spill into it; a cap passed, missing caps or an unreadable bills file refuse the request before Modal is contacted | `cli._requested_run`, `_check_spill` |
 | **Ledger lock** around every reserve, settle and mark: reserve, settle, move to Modal and its undo, every row write (record, finish, move, release, bill, replay), the bills file, and the request's whole check-and-reserve | `budget._locked`, `Ledger.locked`; `cli._reserve_modal`, `_requested_run` |
-| **Run once**: a `done` request is fetched and imported, never run again; a `requested` or `running` request is never requested again; the workflow lists only `requested`, marks `running` before the probe, runs one workflow at a time across all branches (`concurrency: modal-jobs`), one request at a time (`max-parallel: 1`), and only on the integration branch (`if: github.ref == ...`); the notebook folder's `COMPLETE` manifest stops a re-run on the volume | `cli._modal_job`, `cmd_modal_request`, `modal_requests.check`, `modal-jobs.yml`, `modal_run.run_cells` |
+| **Run once**: a `done` request is fetched and imported, never run again; a `requested` or `running` request is never requested again; the workflow lists only `requested`, marks `running` before the probe, runs one workflow at a time across all branches (`concurrency: modal-jobs`), at most three requests at once (`max-parallel: 3`, owner decision of 7 Dec 2026; it was 1) with `fail-fast: false` and no job-level concurrency group (GitHub cancels an older pending job of a group), and only on the integration branch (`if: github.ref == ...`); each leg checks out the branch head when it starts and pushes its request and ledger only through `.github/scripts/modal-publish.sh` (fetch, rebase, or on a conflict this job's own replay, `budget.Ledger.replay_job`; never forced), so parallel legs never overwrite each other's rows, and each leg's run-time re-check still counts the other open requests' pending worst-case rows; the notebook folder's `COMPLETE` manifest stops a re-run on the volume | `cli._modal_job`, `cmd_modal_request`, `modal_requests.check`, `modal-jobs.yml`, `modal_run.run_cells` |
 | **A lost status never resubmits blindly**: `modal-request --abandon` refuses a request with `modal_contacted_at`, and any request marked running less than `ABANDON_AFTER_S` (the job's 300-minute timeout + 30 minutes) ago; an abandoned request's `pending` row is kept at its worst case, and no new request of the job is accepted (no second pending row is ever written for a job) until the owner settles that row from the bill (`modal-settle --run`, 0 if nothing was billed) | `cli._abandon_request`, `modal_requests.ABANDON_AFTER_S`, `budget.Ledger.record_modal_spend` |
 | **A Modal restart never runs a job twice**: before the first cell the run writes a marker holding its run token (`RUN_MARKER_DIR/<job_id>.json` on the job volume, committed at once; beside the job folder, so the manifest and import never see it); Modal starting the same input again finds it, runs no cell, and the run ends `restarted` (its request `failed`). Its estimate is recorded unclipped (above the worst case if the wall clock says so), so the caps never undercount it. Every function sets `retries=0` | `modal_run.execute_remote`, `run_modal`, `budget.finish_modal_spend` |
 | **Re-run guard**: a job id settled on the ledger, or imported or collected in that title's record.json, is refused before anything is written, naming the next fix id | `cli._modal_job` → `_refuse_done` / `_already_done` |
 | **One runner at a time**: a job staged or uploaded for the Colab exchange is never requested on Modal, and `exchange-stage` refuses a job with a request file, a move to Modal or a Modal run; `supersede` refuses a job with an open request | `cli._modal_job`, `cmd_exchange_stage`, `_end_job` |
 | **Built bundle unchanged**: `inputs.zip` (and, for film_clips/retouch/edit, the notebook) must match the build manifest | `cli._modal_job`, `modal_run.plan` |
+| **Inputs from the store, verified**: the request's `inputs` sha256 equals the build manifest's at request time; the workflow fetches that object and checks sha256 and size before `modal-run`, whose own built-bundle check then runs on the fetched file | `cli.cmd_modal_request`, `cli.cmd_modal_inputs`, `mediastore.push_inputs` / `fetch_inputs`, `modal-jobs.yml` (step `inputs`) |
 | **"-r1 means a fix"**: a request id carrying `-rN` needs its earlier job on the ledger or in record.json | `cli._modal_job` → `_require_fix_base`, `budget.earlier_attempt` |
 | **Archived records** (`<id>~archived-colab-20261126`) count toward the caps and are never jobs or fixes | `budget.archived`, `modal_title_usd`, `cost_summary` |
 
 Every Modal figure on the ledger is an estimate (wall seconds x the GPU rate x `MODAL_OVERHEAD_FACTOR` 1.25) until
 `modal-settle` replaces it with the billed amount. The hard backstop on real spend is Modal's own workspace spend
-limit, which the owner sets to US$42.50 a month or less. Full step-by-step rules: [compute-budget.md](compute-budget.md#modal-runs-eav-modal-run).
+limit, which the owner sets to the month cap or less (Modal's own Starter workspace limit of US$42.50 is a provider setting only the owner can raise). Full step-by-step rules: [compute-budget.md](compute-budget.md#modal-runs-eav-modal-run).
 
 ## The retired HTTPS route (deleted 29 Nov 2026)
 
@@ -82,17 +95,17 @@ closed at its recorded forecast. `modal-reconcile` stays: it records the owner's
 
 ## Interface changes for the integration line
 
-- **rates.json needs `modal_title_cap_usd`** (6) beside `modal_month_cap_usd` (42.5) in
-  `production/audiovisual/rates.json` (and carries `modal_title_cap_usd_overrides`, `{"atithi": 7, "samapti": 7,
-  "megh-o-roudra": 7}`: owner, 29 Nov 2026, "Allow up to US$7"), and the `modal_usd_per_hour` table for film_clips, retouch and edit. Without a
-  valid cap every `modal-request` and every workflow run refuses (fail closed); the $30 and $6 code constants are gone.
+- **rates.json needs `modal_title_cap_usd`** (100000) beside `modal_month_cap_usd` (100000) in
+  `production/audiovisual/rates.json` (and carries `modal_title_cap_usd_overrides`, `{"atithi": 100000, "samapti": 100000,
+  "megh-o-roudra": 100000, "thakurda": 100000}`, each equal to the title cap since 9 Dec 2026), and the `modal_usd_per_hour` table for film_clips, retouch and edit. Without a
+  valid cap every `modal-request` and every workflow run refuses (fail closed); the old code constants are gone.
 - **`modal-request --abandon` is stricter**: refused until 330 minutes (`ABANDON_AFTER_S`: the 300-minute job timeout
   + 30) after the request was marked running, and the abandoned request's pending row is **kept** at its worst case
   (the job stays moved to Modal) until `modal-settle <job_id> --usd <billed, 0 if none> --run <run_id>`. A request the
   workflow refuses before contact still releases its row.
 - **The workflow only acts on the integration branch**: its `list` job has `if: github.ref ==
   'refs/heads/claude/wonderful-bardeen-s9k90x'`, so a copy of the file pushed on any other branch does nothing (the
-  shared `modal-jobs` concurrency group and `max-parallel: 1` are unchanged).
+  shared `modal-jobs` concurrency group is unchanged; `max-parallel` is 3 since the owner's decision of 7 Dec 2026).
 - **New request field `running_at`**: the mark-running step writes the UTC time with `status: running`; `--abandon`
   waits on it (older requests fall back to `requested_at`). Ledger rows also gain `settled_at`, which the bill rule
   reads (a row without it always counts).

@@ -1,0 +1,26 @@
+{
+ "scene": "f01s018",
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s018-15",
+   "shot": 15,
+   "image": "f01s018-15.png",
+   "continue_from": null,
+   "seed": 72860,
+   "width": 1280,
+   "height": 704,
+   "prompt": "his straight grave face slowly loosens as one corner of his mouth curls into a knowing sideways smile and his right eyebrow rises, head held still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s018-15-c1",
+   "shot": 15,
+   "image": null,
+   "continue_from": "f01s018-15",
+   "seed": 72861,
+   "width": 1280,
+   "height": 704,
+   "prompt": "his eyes slide slowly to one side and he gives one small slow nod, smile held, spectacles steady on his nose. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

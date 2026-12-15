@@ -1,0 +1,105 @@
+{
+  "bindings_sha256": "120b750a3d030e72005ae6afacca5bb169042d451216dc2ed0184b97549f8daa",
+  "context": {
+    "narration": "ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন—",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas",
+          "neighbours"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "সুখে দুঃখে প্রতিবেশীদের সহিত তাঁহার সম্পূর্ণ যোগ ছিল।",
+        "position": "before",
+        "shot": 10,
+        "subject": "Kailas babu at an arched lane doorway hung with marigold garlands, smiling warmly at three moustached neighbours in white dhotis standing in a loose row facing him, his joined palms raised at his chest, in warm midday light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "যেখানে যাহার যে কেহ আছে সকলেরই",
+        "position": "after",
+        "shot": 12,
+        "subject": "a sunlit brick lane with a row of open doorways, Kailas babu small in white at the far end, walking from one doorway to the next",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s005",
+    "scene_narration": "তখন বয়স অল্প ছিল সেই জন্য এইরূপ তর্ক করিতাম রাগ করিতাম— এখন বয়স বেশী হইয়াছে এখন মনে করি, ক্ষতি কি! আমার ত বিপুল বিষয় আছে, আমার কিসের অভাব? যাহার কিছু নাই, সে যদি অহঙ্কার করিয়া সুখী হয়, তাহাতে আমার ত শিকি পয়সার লোকসান নাই, বরং সে বেচারার সান্ত্বনা আছে। ইহাও দেখা গিয়াছে আমি ব্যতীত আর কেহ কৈলাস বাবুর উপর রাগ করিত না। কারণ, এত বড় নিরীহ লোক সচরাচর দেখা যায় না। ক্রিয়াকর্ম্মে সুখে দুঃখে প্রতিবেশীদের সহিত তাঁহার সম্পূর্ণ যোগ ছিল। ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন— যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত। এই জন্য কাহারও সহিত তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত; ভাল ত? শশি ভাল আছে? আমাদের বড় বাবু ভাল আছেন? মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি? তোমাদের রাখালের খবর কি? বাড়ির এঁয়ারা সকলে ভাল আছেন? ইত্যাদি।",
+    "scene_spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
+    "shot": 11,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "Kailas babu in white dhoti and chadar at the arched lane doorway, smiling, a young lad and an old man with a bamboo stick standing near him in warm midday light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      42.038,
+      49.309
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "df58f9f411822a9aabcc8c584103393969fc46b0536ceb1faae43f5c06eab71e",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-6aff4b67/f01s005-11",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

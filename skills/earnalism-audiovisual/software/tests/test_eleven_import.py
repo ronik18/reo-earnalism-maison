@@ -105,7 +105,7 @@ class _Title(unittest.TestCase):
         self.root = self.d / "titles" / "selfish-giant"
         src = self.d / "selfish-giant.json"
         src.write_text(json.dumps(SOURCE), encoding="utf-8")
-        self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         roster = copy.deepcopy(ROSTER)
         if self.ATEMPO is not None:
@@ -446,6 +446,18 @@ class RoundOneTest(_Title):
 
 
 class JobUnitsTest(_Title):
+    def test_status_with_a_parler_cast_beside_an_elevenlabs_narration(self):
+        """Regression (thakurda, 5 Dec 2026): `status` read cast_sha256 from an ElevenLabs narration summary, which has
+        none, and crashed whenever a Parler cast file was also valid. The cast file is reported as the next narration."""
+        from unittest import mock
+        self.imported()
+        job_cast = {"cast_sha256": "x" * 64, "narrator": {"speaker": "Arnav", "gender": "male", "slot": "primary"},
+                    "characters": {}, "segments": []}
+        with mock.patch.object(cli.cast, "job_cast", return_value=job_cast):
+            code, out = run("status", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("next film narration", out)
+
     def test_job_units_reads_manifest(self):
         rec, job_id, man = self.imported()
         job = cli._find(rec, job_id)

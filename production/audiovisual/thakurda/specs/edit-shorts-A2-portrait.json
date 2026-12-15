@@ -1,0 +1,100 @@
+{
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "f01s012-7",
+      "source": {
+        "job": "stills-ed96d9b7-c2of4",
+        "file": "f01s012-7--c1.png"
+      },
+      "refs": [],
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "mode": "outpaint"
+      },
+      "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the stone perched on the cliff ledge exactly as drawn in the middle; above it continue the sky above the cliff, below it continue the cliff face below the ledge. No new people or figures, no text, letters or lettering anywhere.",
+      "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+      "seed": 7307,
+      "candidates": 2,
+      "steps": 40,
+      "true_cfg_scale": 4.0
+    },
+    {
+      "key": "f01s012-8",
+      "source": {
+        "job": "stills-ed96d9b7-c2of4",
+        "file": "f01s012-8--c1.png"
+      },
+      "refs": [],
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "mode": "outpaint"
+      },
+      "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the boulder resting on the sand exactly as drawn in the middle; above it continue the sky and the far landscape, below it continue more sand in the foreground. No new people or figures, no text, letters or lettering anywhere.",
+      "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+      "seed": 7308,
+      "candidates": 2,
+      "steps": 40,
+      "true_cfg_scale": 4.0
+    },
+    {
+      "key": "f01s012-9",
+      "source": {
+        "job": "stills-ed96d9b7-c2of4",
+        "file": "f01s012-9--c1.png"
+      },
+      "refs": [],
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "mode": "outpaint"
+      },
+      "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the cracked boulder on the slope exactly as drawn in the middle; above it continue the sky above the slope, below it continue more of the slope below. No new people or figures, no text, letters or lettering anywhere.",
+      "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+      "seed": 7309,
+      "candidates": 2,
+      "steps": 40,
+      "true_cfg_scale": 4.0
+    },
+    {
+      "key": "f01s012-10",
+      "source": {
+        "job": "stills-thakurda-defects6",
+        "file": "f01s012-10--c2-3.png"
+      },
+      "refs": [],
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "mode": "outpaint"
+      },
+      "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the leaning rock and the small tree on the cliff exactly as drawn in the middle; above it continue the sky above the cliff, below it continue the cliff face below. No new people or figures, no text, letters or lettering anywhere.",
+      "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+      "seed": 7310,
+      "candidates": 2,
+      "steps": 40,
+      "true_cfg_scale": 4.0
+    },
+    {
+      "key": "f01s012-11",
+      "source": {
+        "job": "stills-ed96d9b7-c2of4",
+        "file": "f01s012-11--c1.png"
+      },
+      "refs": [],
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "mode": "outpaint"
+      },
+      "instruction": "Extend this scene upward and downward into a tall portrait frame, in the same flat cel style, line art and colours and in the same light: keep the boulder on the lip of the cliff exactly as drawn in the middle; above it continue the sky above the cliff, below it continue the cliff face below. No new people or figures, no text, letters or lettering anywhere.",
+      "negative": "text, letters, lettering, words, numbers, captions, subtitles, watermark, logo, signature, letterbox bars, black bars, white border, frame, blurred bands, new people, extra people, crowd, duplicated subject, second figure, extra fingers, extra limbs, changed face, photorealistic, 3D render, different art style, different lighting",
+      "seed": 7311,
+      "candidates": 2,
+      "steps": 40,
+      "true_cfg_scale": 4.0
+    }
+  ]
+}

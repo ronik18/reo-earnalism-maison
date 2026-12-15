@@ -10,15 +10,22 @@ Input (`scene` dict, merged with the plan.json scene fields `scene_id` and `text
   fidelity the reviewer's one-line R7 note (no frame contradicts this or the neighbouring scenes' text)
   motifs   motifs reused from earlier scenes, changed (R8)
   shots    [{beats: [first, last] (or "tail": the last shot only, the R4 tail after the words; the shot before it then
-             ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static, layer, transition_in,
-             bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
-             wan), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
+             ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static|hosted|sketch,
+             layer, transition_in, bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
+             wan), hosted_res (required for hosted: 1344x768, 1280x720 or 1920x1080), sketch: {person, label} (required for sketch: a
+             pencil portrait drawn on screen from a rights-clear photograph, label "NAME|pencil illustration"; no picked
+             still, camera, wan_res or hosted_res), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
   peak     {shot, at}: the shot that carries the peak and the second it lands on
   length_s optional: the scene's length when it runs past its last word (the R4 tail that `scene-timing` measures);
            the last shot ends there, captions still end with the words
   shots[].caption  optional: "top" or "bottom" (the default), where the burned-in captions sit while the shot is on
            screen; "top" for a shot whose action fills the bottom of the frame (a falling object), so no caption
            crosses it. Only the position changes: the caption text is the narration's, word for word.
+  shots[].transition_in  cut | dissolve | match | slide. "slide" (C5) is opt-in: an ffmpeg xfade slideleft of
+           film.SLIDE_S (0.6 s, a hard vertical edge, the overlap laid out exactly as a dissolve's); never used unless asked.
+  shots[].callouts  optional (C4, opt-in): [{text, at, dur, pos}], a rounded keyword label (eav/callouts.py): text one line
+           of at most 24 characters, at/dur seconds from the shot's start inside the shot (dur at least 1 s), pos upper-left |
+           upper-right | lower-left | lower-right; kept inside the title-safe area and clear of the caption bands (R14).
   shots[].actions  optional, wan shots only: one performed action text per clip of the shot's chain (the take and
            each continuation). R1 holds a wan shot to one action per 6 s, as qc's new_info measures it.
 `timing` is the measured narration, one entry per clause: [{start, end, text}] in seconds of the
@@ -28,7 +35,7 @@ Shots tile the beats in order; a cut
 falls in the middle of the pause between two beats, the first shot starts at 0 and the last ends
 where the narration ends.
 
-Rule codes returned by `validate`: R1, R2, R3 (hard), R13 (hard, only when `check` is given `shared`, the source
+Rule codes returned by `validate`: R1, R2, R3 (hard), R14 (hard, only for a shot that carries opt-in `callouts`), R13 (hard, only when `check` is given `shared`, the source
 language's picked media: a derived language's plan-shots proves the media cover its own timing),  R12 (hard, only when `check`/`validate` is given a wan_limit:
 the cheap-film limit on `motion: "wan"` shots per scene; plan-shots always passes it, `require_approved` never does, so
 an approved plan is not re-judged) and R11 (only with for_job=True). R7 and R8 are
@@ -43,10 +50,26 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-MOTIONS = ("wan", "glide", "static")
+from . import callouts as _callouts
+
+MOTIONS = ("wan", "glide", "static", "hosted", "sketch")
 WAN_RES = ("1280x704", "896x512")
+# `hosted` (owner, 7 Dec 2026, references/hosted-clips.md): a clip made on the vidIQ hosted route and imported by
+# `import-hosted`, from a picked still. It is NOT a Wan shot: never a Colab/Modal job item, never counted by R12 or priced
+# in CU. HOSTED_RES are the source sizes of the accepted hosted models (hosted.MODELS: MiniMax H3 768p 1344x768; Veo 3.1,
+# Veo 3.1 Lite/Fast, Seedance 2.5, Runway Gen-4.5, Canva and the local Blender render 720p 1280x720; Kling 4 1080p 1920x1080),
+# kept apart from WAN_RES; a hosted shot names its own in `hosted_res`, and hosted.vet_entry checks it against the model's.
+HOSTED_RES = ("1344x768", "1280x720", "1920x1080")
+# `sketch` (owner decision 7 Dec 2026, "3D real face sketch", references/film-recipe.md "Sketch shots"): a pencil portrait
+# drawn on screen, made LOCALLY by scripts/sketch_reveal.py --photo from a CC0/public-domain photograph and imported by
+# `import-sketch`. No picked still, no camera, never a Wan/Colab/Modal job item, never counted by R12, 0 CU, 0 credits,
+# 0 US$; approved only by plan-shots --approve (approved.sketch_shots). No motion gate, face gate or identity gate: an
+# illustration is not a photographic face.
+SKETCH_LABEL_LINE = "pencil illustration"   # the second line of every sketch's on-screen label
+CLIP_MOTIONS = ("wan", "hosted", "sketch")   # shots whose picture is an imported clip (film, qc and the review read their clips)
+GATED_CLIP_MOTIONS = ("wan", "hosted")   # clip shots the motion, face and identity gates judge (never a sketch)
 LAYERS = ("present", "memory", "imagined")
-TRANSITIONS = ("cut", "dissolve", "match")
+TRANSITIONS = ("cut", "dissolve", "match", "slide")   # "slide" (C5): an opt-in hard-edged xfade slideleft, film.SLIDE_S
 CAPTION_POSITIONS = ("bottom", "top")   # film.CAP_POSITIONS: where a shot's burned-in captions sit
 GAP_S = 6.0          # R1/R2: never more than 6 s of narration per shot-or-beat
 SHOT_MAX_S = 8.0     # R2: longest shot without a Wan beat
@@ -63,6 +86,7 @@ _PIXELS = {"1280x704": 1280 * 704, "896x512": 896 * 512}
 # clip's last frame, which assembly drops, so a chain of k clips plays 120 k + 1 frames. A shot's render length is
 # its span plus the halves of its transitions (film.edit_lengths; a dissolve is film.DISSOLVE_S, a cut one frame).
 CLIP_FRAMES, FPS, DISSOLVE_S = 121, 24, 0.8
+SLIDE_S = 0.6        # a "slide" transition_in (film.SLIDE_S): the same overlap logic as a dissolve, a shorter one
 # N1: a planned chain covers its shot's render length plus this many frames, so frame rounding between the plan
 # (render_frames) and assembly (film.edit_lengths) can never leave a chain one frame short.
 CHAIN_MARGIN = 1
@@ -70,6 +94,7 @@ _WORDS = re.compile(r"\s+")
 _MARKS = (",", ".", ";", ":", "!", "?", "\u0964", "\u0965", "\u2014", "\u2013", "\u2026")  # , . ; : ! ? । ॥ — – …
 _CLOSERS = " \"'\u201c\u201d\u2018\u2019)]"
 BREATH_MIN_S = 0.15  # an unpunctuated pause shorter than this is not a legal cut
+BREATH_FLOOR_S = 0.05   # the lowest a scene's recorded `breath_min` override may go (owner, 5 Dec 2026)
 
 
 class NotApproved(ValueError):
@@ -84,12 +109,12 @@ def _ends_punct(text: str) -> bool:
     return text.rstrip().rstrip(_CLOSERS).endswith(_MARKS)
 
 
-def beats(scene_text: str, timing: list) -> list:
+def beats(scene_text: str, timing: list, breath_min: float = BREATH_MIN_S) -> list:
     """The narration beats with their measured times: [{n, start, end, text, pause_after, kind}].
     `timing` must spell exactly the scene text (spacing aside). Each boundary between two timing entries is
     "punct" when the text before it ends with sentence or clause punctuation, otherwise "breath". A "punct"
     boundary is always a legal cut point; a "breath" boundary only when its measured pause is at least
-    BREATH_MIN_S, otherwise the two entries are merged into one beat. `kind` is the kind of the boundary that
+    `breath_min` (BREATH_MIN_S unless the scene records its own), otherwise the two entries are merged into one beat. `kind` is the kind of the boundary that
     ends the beat ("end" for the last beat); `pause_after` is the measured pause that follows it."""
     if not timing:
         raise ValueError("timing is empty: import the narration first")
@@ -104,7 +129,7 @@ def beats(scene_text: str, timing: list) -> list:
             gap = round(s - prev_end, 3)
             if _ends_punct(out[-1]["text"]):
                 out[-1].update(kind="punct", pause_after=gap)
-            elif gap >= BREATH_MIN_S - 1e-9:
+            elif gap >= breath_min - 1e-9:
                 out[-1].update(kind="breath", pause_after=gap)
             else:  # an unpunctuated gap too short to cut on: one beat
                 out[-1].update(end=float(e), text=out[-1]["text"] + " " + txt.strip())
@@ -117,6 +142,77 @@ def beats(scene_text: str, timing: list) -> list:
     if _words("".join(b["text"] for b in out)) != _words(scene_text):
         raise ValueError("timing words do not match the scene text: the shot plan never changes the book's words")
     return out
+
+
+def unheard_splits(scene: dict, timing: list) -> list:
+    """The cuts of a planner input that fall between two words with less than BREATH_MIN_S of measured silence (a
+    "breath" boundary allowed only by the scene's lowered breath_min): [{shot, at_s, pause_s, before, after}]. The
+    14 Dec 2026 re-map split word pairs this way (সকলেরই|কুশলসংবাদ, এতক্ষণ|তাহা) and they were approved unheard
+    (lesson 10): an approval lists them, and qc refuses the film until each is heard (`heard`) or moved."""
+    bm = scene.get("breath_min")
+    floor = BREATH_MIN_S if not isinstance(bm, dict) or not _num(bm.get("seconds")) else float(bm["seconds"])
+    bt = beats(scene["text"], timing, floor)
+    out = []
+    for i, si in enumerate(scene.get("shots") or [], 1):
+        b = si.get("beats") if isinstance(si, dict) else None
+        if i == 1 or not isinstance(b, list) or not b or not isinstance(b[0], int) or not 0 < b[0] < len(bt):
+            continue
+        prev = bt[b[0] - 1]
+        if prev["kind"] == "breath" and prev["pause_after"] < BREATH_MIN_S - 1e-9:
+            out.append({"shot": i, "at_s": round(bt[b[0]]["start"], 3), "pause_s": prev["pause_after"],
+                        "before": " ".join(prev["text"].split()[-2:]), "after": " ".join(bt[b[0]]["text"].split()[:2])})
+    return out
+
+
+HEARD_SCHEMA = "eav.heard-splits/1"
+
+
+def heard_path(film_dir, scene_id) -> Path:
+    return Path(film_dir) / "shots" / f"{scene_id}.heard.json"
+
+
+def unheard(film_dir, scene_id, sp=None) -> list:
+    """The approved plan's unheard_splits that no heard record of this plan (same plan_sha256 and at_s) covers."""
+    if sp is None:
+        p = paths(film_dir, scene_id)["plan"]
+        if not p.is_file():
+            return []
+        sp = json.loads(p.read_text(encoding="utf-8"))
+    splits = (sp.get("approved") or {}).get("unheard_splits") or []
+    if not splits:
+        return []
+    try:
+        doc = json.loads(heard_path(film_dir, scene_id).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {}
+    done = {(h.get("plan_sha256"), h.get("at_s")) for h in (doc.get("heard") or []) if isinstance(h, dict)
+            and h.get("by") and h.get("at")} if doc.get("schema") == HEARD_SCHEMA else set()
+    psha = sp["approved"].get("plan_sha256")
+    return [x for x in splits if (psha, x["at_s"]) not in done]
+
+
+def mark_heard(film_dir, scene_id, shot: int, by: str, at: str = None) -> dict:
+    """Record that `by` listened to the cut before `shot` of the approved plan and it holds (eav.heard-splits/1)."""
+    if not str(by or "").strip():
+        raise ValueError("a heard split names who listened (--by)")
+    p = paths(film_dir, scene_id)["plan"]
+    if not p.is_file():
+        raise ValueError(f"scene {scene_id} has no shot plan")
+    sp = json.loads(p.read_text(encoding="utf-8"))
+    split = next((x for x in (sp.get("approved") or {}).get("unheard_splits") or [] if x["shot"] == shot), None)
+    if split is None:
+        raise ValueError(f"shot {shot} of scene {scene_id} starts at no unheard split of the approved plan")
+    hp = heard_path(film_dir, scene_id)
+    try:
+        doc = json.loads(hp.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {"schema": HEARD_SCHEMA, "scene_id": scene_id, "heard": []}
+    row = {"plan_sha256": sp["approved"].get("plan_sha256"), "shot": shot, "at_s": split["at_s"],
+           "words": f"{split['before']} | {split['after']}", "by": by.strip(),
+           "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    doc.setdefault("heard", []).append(row)
+    hp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return row
 
 
 def _need(shot: dict, n: int, key: str, kind=str):
@@ -186,7 +282,8 @@ def render_frames(shots: list) -> dict:
     them out (a dissolve DISSOLVE_S, a cut a 1-frame xfade). The scene's own edges count its first shot's
     transition_in and, for the last shot, a dissolve into the next scene (the worst case; that is unknown here)."""
     shots = sorted(shots, key=lambda s: s["start"])
-    over = [(_f(DISSOLVE_S) if s.get("transition_in") == "dissolve" else 1) for s in shots] + [_f(DISSOLVE_S)]
+    over = [(_f(DISSOLVE_S) if s.get("transition_in") == "dissolve" else _f(SLIDE_S) if s.get("transition_in") == "slide"
+             else 1) for s in shots] + [_f(DISSOLVE_S)]
     out = {}
     for i, s in enumerate(shots):
         span = _f(s["end"]) - _f(s["start"])
@@ -200,9 +297,31 @@ def wan_clips_needed(sp: dict) -> dict:
     return {s["n"]: clips_for(need[s["n"]]) for s in sp.get("shots") or [] if s["motion"] == "wan"}
 
 
+def _cut(next_shot: dict, n: int, before: dict, after: dict) -> float:
+    """The cut time between two beats: the middle of the measured pause between them, unless the shot that starts
+    there records `cut_at` (a time inside that same pause, so no word is cut; used where the middle would leave
+    the shot before it a few milliseconds over R1)."""
+    mid = round((before["end"] + after["start"]) / 2, 3)
+    at = next_shot.get("cut_at")
+    if at is None:
+        return mid
+    if not _num(at) or not before["end"] - 1e-9 <= at <= after["start"] + 1e-9:
+        raise ValueError(f"shot {n} cut_at {at!r} must be a time inside the measured pause "
+                         f"{before['end']:g}-{after['start']:g} s that precedes it (no word is ever cut)")
+    return round(float(at), 3)
+
+
+
 def plan(scene: dict, timing: list, bible: dict) -> dict:
     """Lay the planner input out on the measured timing. Raises ValueError for input the layout cannot honour."""
-    bt = beats(scene["text"], timing)
+    bm = scene.get("breath_min")
+    if bm is not None:   # a scene's own recorded floor for cutting on a short measured pause (owner, 5 Dec 2026)
+        if (not isinstance(bm, dict) or not isinstance(bm.get("seconds"), (int, float)) or isinstance(bm.get("seconds"), bool)
+                or not BREATH_FLOOR_S - 1e-9 <= bm["seconds"] <= BREATH_MIN_S + 1e-9
+                or not isinstance(bm.get("reason"), str) or not bm["reason"].strip()):
+            raise ValueError(f"breath_min needs seconds between {BREATH_FLOOR_S:g} and {BREATH_MIN_S:g} and a reason "
+                             "(who allowed cutting on a shorter measured pause, and how the pauses were measured)")
+    bt = beats(scene["text"], timing, BREATH_MIN_S if bm is None else float(bm["seconds"]))
     chars = set((bible or {}).get("characters") or {})
     shots_in = scene.get("shots")
     if not isinstance(shots_in, list) or not shots_in:
@@ -215,7 +334,7 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     if tails and (not _num(total) or total < bt[-1]["end"] + TAIL_CUT_S + 1e-9):
         raise ValueError(f"a \"tail\" shot needs the scene's length_s past its last word plus {TAIL_CUT_S:g} s "
                          f"(the R4 tail; last word ends {bt[-1]['end']:g} s, length_s {total!r})")
-    shots, nxt = [], 0
+    shots, nxt, depicts_in = [], 0, {}
     for i, si in enumerate(shots_in, 1):
         b = si.get("beats")
         if b == "tail":
@@ -236,6 +355,23 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
             raise ValueError(f"shot {i} is a wan shot and needs wan_res {' or '.join(WAN_RES)}")
         if motion != "wan" and res is not None:
             raise ValueError(f"shot {i} is not a wan shot: wan_res must be absent")
+        hres = si.get("hosted_res")
+        if motion == "hosted" and hres not in HOSTED_RES:
+            raise ValueError(f"shot {i} is a hosted shot and needs hosted_res {' or '.join(HOSTED_RES)} (any other size "
+                             "or aspect ratio is refused)")
+        if motion != "hosted" and hres is not None:
+            raise ValueError(f"shot {i} is not a hosted shot: hosted_res must be absent")
+        mtool, mrole = si.get("motion_tool"), si.get("motion_role")   # reference-v1: motionplan.check judges them
+        for key, val in (("motion_tool", mtool), ("motion_role", mrole)):
+            if val is not None and (motion != "hosted" or not isinstance(val, str) or not val.strip()):
+                raise ValueError(f"shot {i}: {key} belongs to a hosted shot only and must be a non-empty string")
+        sk = si.get("sketch")
+        if motion == "sketch":
+            sk = sketch_spec(sk, i)
+            if si.get("camera") is not None:
+                raise ValueError(f"shot {i} is a sketch shot: camera must be absent (the drawing is the motion)")
+        elif sk is not None:
+            raise ValueError(f"shot {i} is not a sketch shot: sketch must be absent")
         if si.get("layer") not in LAYERS or si.get("transition_in") not in TRANSITIONS:
             raise ValueError(f"shot {i} needs layer ({'|'.join(LAYERS)}) and transition_in ({'|'.join(TRANSITIONS)})")
         refs = si.get("bible_refs")
@@ -253,14 +389,25 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
             shots[-1]["end"] = start
             end, vo = float(total), ""
         else:
-            start = 0.0 if i == 1 else round((bt[b[0] - 1]["end"] + bt[b[0]]["start"]) / 2, 3)
+            start = 0.0 if i == 1 else _cut(shots_in[i - 1], i, bt[b[0] - 1], bt[b[0]])
             last = b[1] == len(bt) - 1
-            end = bt[-1]["end"] if last else round((bt[b[1]]["end"] + bt[b[1] + 1]["start"]) / 2, 3)
+            if last:
+                end = bt[-1]["end"]
+            else:   # the next shot's own `cut_at` moves this boundary too: both sides of a cut agree
+                end = _cut(shots_in[i] if i < len(shots_in) else {}, i + 1, bt[b[1]], bt[b[1] + 1])
             vo = " ".join(x["text"] for x in bt[b[0]:b[1] + 1])
         shot = {"n": i, "start": start, "end": end, "framing": _need(si, i, "framing"), "camera": _camera(si, i),
                 "motion": motion, "wan_res": res, "subject": _need(si, i, "subject"), "bible_refs": list(refs),
                 "sound": {"vo": vo, "sfx": list(sound.get("sfx") or []), "music": sound.get("music")},
                 "layer": si["layer"], "transition_in": si["transition_in"]}
+        if motion == "hosted":   # only a hosted shot carries the key: every other plan keeps its exact shape
+            shot["hosted_res"] = hres
+            if mtool is not None:
+                shot["motion_tool"] = mtool.strip()
+            if mrole is not None:
+                shot["motion_role"] = mrole.strip()
+        if motion == "sketch":   # likewise only a sketch shot carries its person and label
+            shot["sketch"] = sk
         if si.get("plants"):
             shot["plants"] = list(si["plants"])
         cap = si.get("caption")
@@ -275,6 +422,10 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                 raise ValueError(f"shot {i} actions must be a list of action texts, and only on a wan shot (one "
                                  "performed action per clip of its chain: the take and each continuation)")
             shot["actions"] = [a.strip() for a in acts]
+        if si.get("callouts") is not None:   # C4, opt-in: only a shot that asks carries the key
+            shot["callouts"] = _callouts.clean(si["callouts"], i)
+        if isinstance(si.get("depicts"), list):   # advice data only (L13?): kept beside the shots, outside the plan hash and shot keys
+            depicts_in[str(i)] = list(si["depicts"])
         shots.append(shot)
     if nxt != len(bt):
         raise ValueError(f"shots end at beat {nxt - 1} but the narration has beats up to {len(bt) - 1}: beats must be covered")
@@ -284,17 +435,55 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
             raise ValueError(f"scene length_s {total!r} must be a number at least the last clause's end {seconds:g}")
         seconds = float(total)
         shots[-1]["end"] = seconds
+    for s in shots:   # the callouts' time and safe-area checks need each shot's final span
+        bad = _callouts.problems(s)
+        if bad:
+            raise ValueError(bad[0])
     wan = [s for s in shots if s["motion"] == "wan"]
     sp = {"scene_id": scene["scene_id"], "spine": scene.get("spine") or "",
           "seconds": seconds, "shots": shots, "peak": scene.get("peak"),
           "motifs": list(scene.get("motifs") or []), "fidelity": scene.get("fidelity") or ""}
+    if bm is not None:
+        sp["breath_min"] = {"seconds": float(bm["seconds"]), "reason": bm["reason"].strip()}
+    if depicts_in:   # only a plan whose input has `depicts` carries the key: every other plan keeps its exact shape
+        sp["depicts"] = depicts_in
     if total is not None:
         sp["speech_end"] = bt[-1]["end"]
     clips = wan_clips_needed(sp)   # continuations count (F15): each clip of a chain is generated
-    sp["compute"] = {"stills": len(shots), "wan_shots": len(wan), "wan_clips": sum(clips.values()),
+    sp["compute"] = {"stills": sum(1 for s in shots if s["motion"] != "sketch"), "wan_shots": len(wan),
+                     "wan_clips": sum(clips.values()),
                      "cu": round(sum(clips[s["n"]] * WAN_CU_1280 * _PIXELS[s["wan_res"]] / _PIXELS["1280x704"]
                                      for s in wan), 3)}
+    if any(s["motion"] == "hosted" for s in shots):   # credits, not CU: counted apart, never priced here
+        sp["compute"]["hosted_shots"] = sum(1 for s in shots if s["motion"] == "hosted")
+    if any(s["motion"] == "sketch" for s in shots):   # made locally: 0 CU, 0 credits, 0 US$
+        sp["compute"]["sketch_shots"] = sum(1 for s in shots if s["motion"] == "sketch")
     return sp
+
+
+def sketch_spec(sk, n) -> dict:
+    """A sketch shot's {"person", "label"}: person a bible id or a plain name, label "NAME|pencil illustration" (the
+    on-screen label drawn into the clip; an illustration is always labelled as one)."""
+    if not isinstance(sk, dict):
+        raise ValueError(f"shot {n} is a sketch shot and needs sketch {{\"person\", \"label\"}}")
+    person, label = sk.get("person"), sk.get("label")
+    if not isinstance(person, str) or not person.strip():
+        raise ValueError(f"shot {n} sketch needs \"person\" (a bible id or a plain name)")
+    if not sketch_label_ok(label):
+        raise ValueError(f"shot {n} sketch label {label!r} must be \"NAME|{SKETCH_LABEL_LINE}\" (the on-screen label "
+                         "names the person and says it is a pencil illustration)")
+    extra = sorted(set(sk) - {"person", "label"})
+    if extra:
+        raise ValueError(f"shot {n} sketch has unknown keys {extra} (only person and label)")
+    return {"person": person.strip(), "label": label.strip()}
+
+
+def sketch_label_ok(label) -> bool:
+    """`label` is "NAME|pencil illustration": a non-empty name line and the illustration line."""
+    if not isinstance(label, str):
+        return False
+    parts = [x.strip() for x in label.split("|")]
+    return len(parts) == 2 and bool(parts[0]) and parts[1].lower() == SKETCH_LABEL_LINE
 
 
 def long_stretches(sp: dict) -> list:
@@ -306,6 +495,16 @@ def long_stretches(sp: dict) -> list:
 def wan_shots(sp: dict) -> list:
     """The shot numbers whose motion is wan, in order."""
     return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "wan"]
+
+
+def hosted_shots(sp: dict) -> list:
+    """The shot numbers whose motion is hosted, in order."""
+    return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "hosted"]
+
+
+def sketch_shots(sp: dict) -> list:
+    """The shot numbers whose motion is sketch, in order."""
+    return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "sketch"]
 
 
 def _int_setting(value, name: str, where: str) -> int:
@@ -423,6 +622,8 @@ def check(sp: dict, for_job: bool = False, wan_limit: int = None, shared: dict =
         out.append(("R12", f"{len(wans)} wan shots (shots {', '.join(map(str, wans))}) exceed the film limit of {wan_limit} "
                            f"per scene; keep Wan for the key beat and make the other shots glide or static "
                            f"(cut to a new shot at least every {GAP_S:g} s so R1-R3 still hold)"))
+    for s in shots:   # R14 (C4): a shot's callouts are inside the shot, short, and inside the safe area
+        out += [("R14", m) for m in _callouts.problems(s)]
     if shared is not None:
         out += _r13(shots, shared)
     # soft: R7 needs the reviewer's fidelity note, R8 needs a declared motif
@@ -491,8 +692,9 @@ def input_sha256(path) -> str:
 
 def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str = None,
             timing_sha256: str = None, wan_limit: int = None, allow_wan_over: int = None, reason: str = None,
-            shared: dict = None) -> dict:
-    """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}. Refused when the two are the same
+            shared: dict = None, unheard_splits: list = None) -> dict:
+    """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}; `unheard_splits` (lesson 10) are
+    recorded in the approval when there are any, and qc refuses the film until each is heard. Refused when the two are the same
     person (owner decision 3: Claude plus an independent reviewer) or when a hard rule is violated. With a wan_limit
     (R12) a plan over it is refused unless the owner's override names the most Wan shots allowed (`allow_wan_over`, at
     least the plan's count) and a `reason`; both are recorded in the approval as wan_over."""
@@ -522,6 +724,12 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
                 **({"timing_sha256": timing_sha256} if timing_sha256 else {})}
     if wan_limit is not None:   # R12 binds the Wan shots approved: a stored plan with others is refused (require_approved)
         approved["wan_shots"] = wan_shots(sp)
+    if hosted_shots(sp):   # `hosted` is approved here and nowhere else: the approval names the shots (require_approved)
+        approved["hosted_shots"] = hosted_shots(sp)
+    if sketch_shots(sp):   # `sketch` likewise: approved here only, by name (require_approved)
+        approved["sketch_shots"] = sketch_shots(sp)
+    if unheard_splits:   # only a plan with such cuts carries the key: every other approval keeps its exact shape
+        approved["unheard_splits"] = list(unheard_splits)
     if over:
         approved["wan_over"] = {"limit": wan_limit, "allowed": allow_wan_over, "wan_shots": count, "by": by.strip(),
                                 "reason": reason.strip()}
@@ -547,6 +755,8 @@ def av_markdown(shotplan: dict) -> str:
             audio.append(f"Music: {s['sound']['music']}")
         cam = s["camera"]
         look = f"{s['motion']}" + (f" {s['wan_res']}" if s.get("wan_res") else "") + (
+            f" {s['hosted_res']}" if s.get("hosted_res") else "") + (
+            f" of {s['sketch']['person']} ({s['sketch']['label'].replace('|', ' / ')})" if s.get("sketch") else "") + (
             f", {cam['move']} zoom {cam['zoom']:g} pan {cam['pan_x']:g} ease {cam['ease']}" if s["motion"] == "glide" else "")
         vis = [f"{s['subject']} ({s['framing']})", f"{look}; {s['layer']}; in: {s['transition_in']}"]
         if s.get("bible_refs"):
@@ -562,6 +772,8 @@ def av_markdown(shotplan: dict) -> str:
         w = appr["wan_over"]
         lines.append(f"Owner override of the Wan limit ({w['wan_shots']} wan shots over a limit of {w['limit']}, up to "
                      f"{w['allowed']} allowed), recorded by {w['by']}: {w['reason']}")
+    from . import depicts   # C6: word-to-prop pairs for the reviewer, only when some shot has `depicts` data
+    lines += depicts.markdown_section(sp)
     return "\n".join(lines) + "\n"
 
 
@@ -601,6 +813,16 @@ def require_approved(film_dir, scene_id: str) -> dict:
     if rec is not None and wan_shots(sp) != rec:
         raise NotApproved(f"the stored shot plan of scene {scene_id} has Wan shots {wan_shots(sp)} but the approval covers "
                           f"{rec}; it was edited after approval (R12); re-approve: {hint}")
+    hosted = hosted_shots(sp)   # a hosted shot is approved only by name, with the plan hash: a hand edit never adds one
+    if hosted and (sp["approved"].get("hosted_shots") != hosted or not sp["approved"].get("plan_sha256")):
+        raise NotApproved(f"the stored shot plan of scene {scene_id} has hosted shots {hosted} but the approval covers "
+                          f"{sp['approved'].get('hosted_shots')} (and must record the plan hash); `hosted` is approved only "
+                          f"through plan-shots --approve; re-approve: {hint}")
+    sketch = sketch_shots(sp)   # likewise a sketch shot: approved only by name, with the plan hash
+    if sketch and (sp["approved"].get("sketch_shots") != sketch or not sp["approved"].get("plan_sha256")):
+        raise NotApproved(f"the stored shot plan of scene {scene_id} has sketch shots {sketch} but the approval covers "
+                          f"{sp['approved'].get('sketch_shots')} (and must record the plan hash); `sketch` is approved only "
+                          f"through plan-shots --approve; re-approve: {hint}")
     hard = [f"{c}: {m}" for c, m in check(sp) if not c.endswith("?")]
     if hard:
         raise NotApproved(f"the approved shot plan of scene {scene_id} now violates " + "; ".join(hard) + f"; re-approve: {hint}")

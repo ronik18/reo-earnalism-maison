@@ -1,0 +1,216 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s001",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 2.473,
+      "text": "প্রথম পরিচ্ছেদ।",
+      "split": "pause",
+      "unit_key": "f01s001-001"
+    },
+    {
+      "start": 2.473,
+      "end": 4.952,
+      "text": "নয়নজোড়ের জমিদারের এককালে",
+      "split": "pause",
+      "unit_key": "f01s001-002"
+    },
+    {
+      "start": 5.102,
+      "end": 8.008,
+      "text": "বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন।",
+      "split": "position",
+      "unit_key": "f01s001-002"
+    },
+    {
+      "start": 8.008,
+      "end": 12.683,
+      "text": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না।",
+      "split": "pause",
+      "unit_key": "f01s001-003"
+    },
+    {
+      "start": 12.683,
+      "end": 21.947,
+      "text": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়,",
+      "split": "pause",
+      "unit_key": "f01s001-004"
+    },
+    {
+      "start": 22.336,
+      "end": 27.96,
+      "text": "তখনও সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য",
+      "split": "pause",
+      "unit_key": "f01s001-004"
+    },
+    {
+      "start": 28.142,
+      "end": 29.608,
+      "text": "তপশ্চরণ করিতে হইত।",
+      "split": "position",
+      "unit_key": "f01s001-004"
+    },
+    {
+      "start": 30.39,
+      "end": 32.379,
+      "text": "আমাদের নয়নজোড়ের বাবুরা পাড়",
+      "split": "pause",
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 32.627,
+      "end": 35.541,
+      "text": "ছিঁড়িয়া ফেলিয়া ঢাকাই কাপড় পরিতেন,",
+      "split": "position",
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 35.931,
+      "end": 37.687,
+      "text": "কারণ পাড়ের কর্কশতায়",
+      "split": "pause",
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 37.921,
+      "end": 39.474,
+      "text": "তাঁহাদের সুকোমল",
+      "split": "position",
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 39.715,
+      "end": 41.05,
+      "text": "বাবুয়ানা ব্যথিত হইত।",
+      "split": "position",
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 41.05,
+      "end": 42.3,
+      "text": "তাঁহারা লক্ষ টাকা",
+      "split": "pause",
+      "unit_key": "f01s001-006"
+    },
+    {
+      "start": 42.477,
+      "end": 45.63,
+      "text": "দিয়া বিড়ালশাবকের বিবাহ দিতেন এবং কথিত আছে,",
+      "split": "position",
+      "unit_key": "f01s001-006"
+    },
+    {
+      "start": 45.63,
+      "end": 55.426,
+      "text": "একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা",
+      "split": "pause",
+      "unit_key": "f01s001-007"
+    },
+    {
+      "start": 55.598,
+      "end": 57.793,
+      "text": "রূপার জরি উপর হইতে বর্ষণ",
+      "split": "position",
+      "unit_key": "f01s001-007"
+    },
+    {
+      "start": 58.023,
+      "end": 59.19,
+      "text": "করাইয়াছিলেন।",
+      "split": "position",
+      "unit_key": "f01s001-007"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 4.952,
+      "end": 5.102,
+      "unit_key": "f01s001-002"
+    },
+    {
+      "start": 27.96,
+      "end": 28.142,
+      "unit_key": "f01s001-004"
+    },
+    {
+      "start": 32.379,
+      "end": 32.627,
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 37.687,
+      "end": 37.921,
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 39.474,
+      "end": 39.715,
+      "unit_key": "f01s001-005"
+    },
+    {
+      "start": 42.3,
+      "end": 42.477,
+      "unit_key": "f01s001-006"
+    },
+    {
+      "start": 55.426,
+      "end": 55.598,
+      "unit_key": "f01s001-007"
+    },
+    {
+      "start": 57.793,
+      "end": 58.023,
+      "unit_key": "f01s001-007"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s001-001",
+      "start": 0.85,
+      "end": 2.473
+    },
+    {
+      "unit_key": "f01s001-002",
+      "start": 2.473,
+      "end": 8.008
+    },
+    {
+      "unit_key": "f01s001-003",
+      "start": 8.008,
+      "end": 12.683
+    },
+    {
+      "unit_key": "f01s001-004",
+      "start": 12.683,
+      "end": 29.608
+    },
+    {
+      "unit_key": "f01s001-005",
+      "start": 30.39,
+      "end": 41.05
+    },
+    {
+      "unit_key": "f01s001-006",
+      "start": 41.05,
+      "end": 45.63
+    },
+    {
+      "unit_key": "f01s001-007",
+      "start": 45.63,
+      "end": 59.19
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 61.19,
+  "speech_start": 0.85,
+  "speech_end": 59.19,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "48fa8879050fcee2a7e05774d38404eb7c39fb754d4d88ee74806d01a64c33df",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

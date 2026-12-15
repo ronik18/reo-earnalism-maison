@@ -1,0 +1,241 @@
+{
+  "schema": "eav.series-factcheck/1",
+  "scripts_sha256": "e2151b35ea6dac9a9f2fd430f2cd787da635f632aea78ea76b28745c5848169c",
+  "by": "Claude Sonnet 5.5 subagent, independent AI reviewer for the story lines, plus a programmatic verbatim check of every cited paragraph (owner-directed autonomous review, 7 Dec 2026)",
+  "role": "reviewer",
+  "at": "2026-12-07",
+  "method": "Every cited paragraph was compared with series-ch01/chapters/01.txt (sha256 in manifest.json) programmatically after stripping the [1] marker; the two story lines were checked by an independent reviewer that did not write them against the chapter 1 and chapter 2 texts (series-ch01/story-review.md); the strict series-scaffold --verify is clean. 'supported' means the script says what the cited chapter says; no network or primary source was opened. Not a legal, defamation or sensitivity review. Updated 7 Dec 2026 after the owner approved four edits (\"1 yes, 2 yes\"): three attribution clauses (\"In India's account,\" before the Kashmir 1947 accession sentences and before \"Chinese forces attacked\"; \"As India and Pakistan each describe it,\" before \"India retained\") and a new closing teaser. Programmatic check: every cited paragraph equals a chapter paragraph once those clauses are removed. The clauses only attribute the existing claim; 'supported' on those paragraphs means the chapter's claim stands as attributed, not that the attribution was independently sourced.",
+  "claims": [
+    {
+      "anchor_index": 2,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 3,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 4,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 5,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 6,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 7,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 8,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 9,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 10,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 11,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 12,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 13,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 14,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 15,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 16,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 17,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 18,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 19,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 20,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 21,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 22,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 23,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 24,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 25,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 26,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 27,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 28,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 29,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 30,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 31,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 32,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 33,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 34,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 35,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 36,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 37,
+      "n": 1,
+      "verdict": "supported",
+      "note": "Script paragraph equals a paragraph of series-ch01/chapters/01.txt under claims.norm (checked programmatically); the chapter file is the manuscript chapter (manifest sha256). Supported as the chapter's own claim, not as an independently established fact."
+    }
+  ],
+  "story_blocks_reviewed": [
+    {
+      "anchor_index": 1,
+      "ok": true,
+      "note": "Introduction: restates only what chapter 1 says (midnight of 14-15 August 1947; the ridges of 1962; Nehru's trust in law and non-alignment as architecture; maps whose lines the terrain refused to honour). A question, no claim beyond the chapter. Independent review: PASS WITH NOTES (series-ch01/story-review.md)."
+    },
+    {
+      "anchor_index": 38,
+      "ok": true,
+      "note": "Closing: the next film's title and 'the bruise of 1962 had not healed' and 'the testing ground ... salt, heat, mirage' restate chapter 2; no date, count or schedule promise; 'Earnalism' is the channel name, not a claim. Independent review: PASS WITH NOTES; root then replaced 'its first test' with the chapter's 'the testing ground'."
+    }
+  ],
+  "owner_approved_edits": [
+    "episodes/01.md: 'In India's account,' added twice in the Kashmir 1947 paragraph and once before 'Chinese forces attacked'; 'As India and Pakistan each describe it,' before 'India retained'; closing teaser replaced by 'Next film: Lal Bahadur Shastri, the smaller, quieter man who inherits the unfinished accounts.'"
+  ]
+}

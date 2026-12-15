@@ -1,0 +1,480 @@
+{
+ "spine": "The narrator never thought Kailas babu's granddaughter beautiful or a bride, yet he took for granted that the old man would bring her to him as an offering to open his worship; Kailas babu did not, and let it be known that the babus of Nayanjor never advanced to beg of anyone, even if the girl stayed unmarried for ever.",
+ "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 15-16) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 39.45 s (79.6%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (42.4 s, 85.5%), is a 2.8 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+ "motifs": [
+  "Kailas babu's whitewashed lodging, chouki divan and arched doorway (f01s002, f01s005)",
+  "the lamps of Nayanjor in glory (f01s001, f01s002), here the lit courtyard of the babus who never begged",
+  "the narrator's iron-bound door and the offerings he expected (f01s015's worship, now unanswered)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "Kailas babu, thin and upright in white, seated on the low wooden chouki divan of his whitewashed room, and beside him his granddaughter Kusum in a faded blue cotton sari with a narrow white border, folding a white cloth, in soft afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    4
+   ],
+   "subject": "seen through the narrator's iron-barred window, Kusum in a faded blue cotton sari with a narrow white border carrying a brass water pot on her hip along the sunlit lane, three-quarter view, her face calm and unremarkable, the dark bars filling the foreground",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the narrator's calm indifferent face in close-up, turned slightly away, eyes level and unmoved, in soft afternoon light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    8
+   ],
+   "subject": "the narrator in a cream panjabi and shawl at the arched doorway of his house, seen from behind and the side, leaning slightly forward, head turned toward the small whitewashed lodging beside his house, in warm afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "at the narrator's heavy front door in a soft golden glow, Kusum with eyes lowered holding a brass tray of sweets and a marigold garland, and beside her Kailas babu in white with joined palms",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kailas",
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "subject": "the narrator with a complacent smile and chin lifted, three-quarter face lit from a window, in warm afternoon light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "the narrator's heavy iron-bound front door and its empty doorstep, the lane beyond quiet and empty, in warm afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "subject": "Kailas babu seated upright on his chouki divan in profile, head held high, both hands resting on his knees, a faint proud smile, gazing toward the window light, in soft afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "subject": "the grand columned courtyard of Nayanjor mansion in gold lamplight, a plump zamindar babu of old in white Dhaka muslin standing alone and upright on the marble steps, hands clasped behind him, the rows of clay lamps glowing below him",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "nayanjor_babus"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame",
+     "lane ambience"
+    ],
+    "music": "phrase"
+   },
+   "plants": [
+    8
+   ]
+  },
+  {
+   "beats": [
+    17,
+    18
+   ],
+   "subject": "Kusum's plain gentle oval face in close-up beside the shuttered window of the inner room, a long black plait over her shoulder, large dark eyes lowered, hands out of frame, in quiet golden light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    20
+   ],
+   "subject": "Kailas babu standing straight at the arched doorway of his lodging, one hand resting on the door frame, chin raised, looking firmly down the lane in golden late-afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the shut plain unlettered wooden door of Kailas babu's small whitewashed lodging in its arch, the last gold sunlight on the step",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 39.45
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 1.996,
+   "text": "পূর্ব্বেই বলিয়াছিলাম,",
+   "split": "pause",
+   "unit_key": "f01s016-001"
+  },
+  {
+   "start": 2.22,
+   "end": 4.768,
+   "text": "ঠাকুর্দ্দা মশায়ের একটি পৌত্রী ছিল।",
+   "split": "pause",
+   "unit_key": "f01s016-001"
+  },
+  {
+   "start": 4.768,
+   "end": 4.871,
+   "text": "তাহাকে",
+   "split": "pause",
+   "unit_key": "f01s016-002"
+  },
+  {
+   "start": 5.102,
+   "end": 6.628,
+   "text": "অনেকবার দেখিয়াছি",
+   "split": "position",
+   "unit_key": "f01s016-002"
+  },
+  {
+   "start": 6.825,
+   "end": 9.928,
+   "text": "কিন্তু কখনও রূপবতী বলিয়া ভ্রম হয় নাই।",
+   "split": "position",
+   "unit_key": "f01s016-002"
+  },
+  {
+   "start": 9.928,
+   "end": 14.693,
+   "text": "সুতরাং তাহাকে বিবাহ করিবার কল্পনাও আমার মনে উদিত হয় নাই।",
+   "split": "pause",
+   "unit_key": "f01s016-003"
+  },
+  {
+   "start": 14.693,
+   "end": 15.059,
+   "text": "কিন্তু",
+   "split": "pause",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 15.252,
+   "end": 18.649,
+   "text": "ইহা ঠিক করিয়া রাখিয়াছিলাম যে, কৈলাস বাবু,",
+   "split": "position",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 19.066,
+   "end": 20.0695,
+   "text": "লোকমারফৎ অথবা",
+   "split": "pause",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 20.2517,
+   "end": 25.516,
+   "text": "স্বয়ং পৌত্রীটিকে অর্ঘ্য দিবার মানসে আমার পূজার বোধন করিতে আসিবেন,",
+   "split": "position",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 26.177,
+   "end": 26.686,
+   "text": "কারণ,",
+   "split": "pause",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 27.012,
+   "end": 28.028,
+   "text": "আমি ভাল ছেলে।",
+   "split": "pause",
+   "unit_key": "f01s016-004"
+  },
+  {
+   "start": 28.932,
+   "end": 31.032,
+   "text": "কিন্তু তিনি তাহা করিলেন না।",
+   "split": "pause",
+   "unit_key": "f01s016-005"
+  },
+  {
+   "start": 31.032,
+   "end": 34.957,
+   "text": "শুনিতে পাইলাম, আমার কোন বন্ধুকে তিনি বলিয়াছিলেন,",
+   "split": "pause",
+   "unit_key": "f01s016-006"
+  },
+  {
+   "start": 35.152,
+   "end": 36.801,
+   "text": "নয়নজোড়ের বাবুরা কখনও",
+   "split": "pause",
+   "unit_key": "f01s016-006"
+  },
+  {
+   "start": 37.082,
+   "end": 39.367,
+   "text": "কোন বিষয়ে অগ্রসর হইয়া কাহারও",
+   "split": "position",
+   "unit_key": "f01s016-006"
+  },
+  {
+   "start": 39.533,
+   "end": 41.627,
+   "text": "নিকটে প্রার্থনা করে নাই—",
+   "split": "position",
+   "unit_key": "f01s016-006"
+  },
+  {
+   "start": 41.627,
+   "end": 42.153,
+   "text": "কন্যা যদি",
+   "split": "pause",
+   "unit_key": "f01s016-007"
+  },
+  {
+   "start": 42.361,
+   "end": 44.373,
+   "text": "চিরকুমারী হইয়া থাকে তথাপি সে",
+   "split": "position",
+   "unit_key": "f01s016-007"
+  },
+  {
+   "start": 44.551,
+   "end": 45.916,
+   "text": "কুলপ্রথা তিনি ভঙ্গ",
+   "split": "position",
+   "unit_key": "f01s016-007"
+  },
+  {
+   "start": 46.112,
+   "end": 47.572,
+   "text": "করিতে পারিবেন না।",
+   "split": "position",
+   "unit_key": "f01s016-007"
+  }
+ ],
+ "length_s": 49.572,
+ "breath_min": {
+  "seconds": 0.11,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'কৈলাস বাবু, লোকমারফৎ অথবা | স্বয়ং পৌত্রীটিকে অর্ঘ্য দিবার মানসে' between shot 4 (the narrator at his door) and shot 5 (Kusum at the door with the tray), inside the 14 Dec take's pause 19.95-20.25 s (measured gaps 19.953-20.059 and 20.070-20.252 s at -30 dB; 20.090-20.204 s = 0.114 s at -38 dB); R1 forbids one 6.45 s glide: cut on the measured pauses 20.0695-20.2517 s inside unpunctuated clauses, measured on voice/f01s016.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words. Root, 14 Dec 2026 (standing delegation; independent review, review/remap-20261214/plan-review.md): a second cut at the same 0.11 s, 'চিরকুমারী হইয়া থাকে তথাপি সে | কুলপ্রথা তিনি ভঙ্গ' between shot 10 (Kusum) and shot 11 (Kailas babu at his door), on the measured pause 44.373-44.551 s (0.178 s at -30 dB) inside that unpunctuated clause, so Kailas babu's refusal is no longer under Kusum's face."
+ }
+}

@@ -1,0 +1,166 @@
+{
+  "binding": {
+    "clips": {
+      "3": {
+        "frames": 96,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "vidIQ/veo-3.1-lite",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+            "read_on": "2026-12-07",
+            "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 68,
+        "source": {
+          "job_id": "job_2c5cfc0a-199d-4b7d-a60d-03867ffef5a4",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite",
+          "origin": "hosted",
+          "provider": "vidIQ",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s019-3h.mp4",
+            "frames": 96,
+            "key": "f01s019-3h",
+            "motion_gate": "gated on adoption",
+            "sha256": "8d6ffa6e9f78fa0186c7bd0aafb9309e6200c07d643d6313109762bc2b9ab6bd"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "3": {
+        "credit_unit": "vidIQ credits",
+        "credits": 40,
+        "file": "f01s019-3.mp4",
+        "film_frames_covered": 96,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0298,
+            "last_hist": 0.0918,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": true,
+            "expect_no_face": false,
+            "faces_found": 48,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "job_2c5cfc0a-199d-4b7d-a60d-03867ffef5a4",
+        "key": "f01s019-3h",
+        "model": "veo-3.1-lite",
+        "needs_frames": 68,
+        "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The tricolour flag on its pole lifts and ripples in a steady wind, the cloth folding in long soft waves; the saffron, white and green bands keep their order and the navy wheel at the centre of the white band stays a round wheel. The pole, the domed building and the pale sky stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+        "provider": "vidIQ",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T06:35:55Z",
+        "sha256": "8d6ffa6e9f78fa0186c7bd0aafb9309e6200c07d643d6313109762bc2b9ab6bd",
+        "source": {
+          "fps": 24.0,
+          "frames": 96,
+          "seconds": 4.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "2bf4d2eae21858caf9148259e4398793bb60d37d541f1661f350427fce459608",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+          "read_on": "2026-12-07",
+          "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+        },
+        "vidiq_job_id": "job_2c5cfc0a-199d-4b7d-a60d-03867ffef5a4"
+      }
+    }
+  },
+  "files": {
+    "clips/f01s019-3h.mp4": "8d6ffa6e9f78fa0186c7bd0aafb9309e6200c07d643d6313109762bc2b9ab6bd"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1620,
+      "import_credits": {
+        "vidIQ": 40
+      },
+      "month_cap": 3600,
+      "month_credits_after": {
+        "2026-12": 1620
+      },
+      "providers": {},
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 40
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s019-3h",
+        "model": "veo-3.1-lite",
+        "shot": 3,
+        "source_job": "job_2c5cfc0a-199d-4b7d-a60d-03867ffef5a4",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s019"
+  },
+  "job_id": "adopt-f01s019-hosted-576346c1e6",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s019-3h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "56261a7dfcbbefd455951bfb54767ac62202f6aa593fb58dc5bdaabe76026ea9",
+  "scene": "f01s019",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s019/hosted-cinema.json",
+    "sha256": "3234532eab80673dce5f3061bf8ea48049ba1d351b7fbb1f9de44460e371a052"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

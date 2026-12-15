@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b563a4cc677c54399109d64707c65b56efcae013c0ba92da88769bf76eae5f9a",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-19",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a round dial or gauge sits on the courtyard wall above the line, and small scribbled marks near the pot read as stray lettering; black letterbox bars top and bottom"
+    },
+    "B": {
+      "anatomy": "a pale ragged white shape hangs below the cloths on the line and melts into the back wall, centre of the frame",
+      "period": "stray lettering in the lower right corner, a placard with marks on the left door and a framed tablet on the right wall"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the stray corner text and the melting white shape below the line were removable by a crop or clean-up; its symmetric open doors, the brass pot as focal point and the line of cloths beyond are a stronger frame than A's cramped darker one."
+}

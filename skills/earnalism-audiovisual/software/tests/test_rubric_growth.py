@@ -68,7 +68,9 @@ def test_growth_items_read_the_artifacts(tmp_path):
     assert fx.item(rep, "story.chapter_cards")["status"] == "pass"
     assert fx.item(rep, "picture.packaging")["status"] == "pass"
     bench = fx.item(rep, "story.benchmark")
-    assert bench["status"] == "pass" and "8 of 8" in bench["measured"] and "not proven" in bench["measured"]
+    # this fixture has no shot plans or scene mixes, so parallax_depth and ambience_bed cannot be measured:
+    # a target not measured is never a pass
+    assert bench["status"] == "advisory" and "8 of 10" in bench["measured"] and "not proven" in bench["measured"]
     # a failing retention plan is advice, never a block
     retention.write(root, retention.plan(good_input(beats=[]), plans()))
     rep = fx.evaluate(root)

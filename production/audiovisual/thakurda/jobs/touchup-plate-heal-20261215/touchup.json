@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "key": "plate-narrator-house-day",
+      "ops": [
+        {
+          "box": [
+            698,
+            488,
+            854,
+            740
+          ],
+          "note": "empty gilt picture frame and its nail on the right wall",
+          "op": "heal"
+        }
+      ],
+      "source": {
+        "file": "plate-narrator-house-day--c1.png",
+        "job": "sheets-thakurda-redo-20261215-l4of4"
+      }
+    },
+    {
+      "key": "plate-nayanjor-glory-night",
+      "ops": [
+        {
+          "box": [
+            268,
+            824,
+            342,
+            982
+          ],
+          "note": "old bearded man between the columns",
+          "op": "heal"
+        },
+        {
+          "box": [
+            428,
+            838,
+            487,
+            980
+          ],
+          "note": "small bald figure beside the column",
+          "op": "heal"
+        }
+      ],
+      "source": {
+        "file": "plate-nayanjor-glory-night--c2.png",
+        "job": "sheets-thakurda-redo-20261215-l4of4"
+      }
+    },
+    {
+      "key": "plate-nayanjor-ruin-day",
+      "ops": [
+        {
+          "box": [
+            728,
+            852,
+            772,
+            1016
+          ],
+          "note": "lit candle on its stand",
+          "op": "heal"
+        },
+        {
+          "box": [
+            920,
+            832,
+            982,
+            1102
+          ],
+          "note": "lit lantern on its post",
+          "op": "heal"
+        }
+      ],
+      "source": {
+        "file": "plate-nayanjor-ruin-day--c2.png",
+        "job": "sheets-thakurda-redo-20261215-l4of4"
+      }
+    }
+  ],
+  "note": "Local heal (touchup --refs, op heal: retouch's harmonic + ring-texture fill, $0) of three near-miss plates of the 15 Dec redo. Boxes are source pixels [x0, y0, x1, y1], read off full-size crops with a 50 px grid. house-day: the frame straddles a sunlight edge at x~800; ruin-day: the lamps' warm pools are not local-fill material. Both are looked at full size after the heal; any that keeps its fault moves to the masked Qwen inpaint job."
+}

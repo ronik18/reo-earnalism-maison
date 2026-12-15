@@ -1,0 +1,114 @@
+{
+  "advisories": {
+    "f01s003-1": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s003-11": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: modern eyeglasses"
+    },
+    "f01s003-14": {
+      "candidate": 1,
+      "why": "gate needs review: a hand could not be judged attached or detached; possible anachronism: utility pole"
+    },
+    "f01s003-15": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: gas cylinder"
+    },
+    "f01s003-16": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: plastic"
+    },
+    "f01s003-18": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    },
+    "f01s003-3": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable"
+    },
+    "f01s003-7": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    }
+  },
+  "choices": {
+    "f01s003-1": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-1--c1.png",
+      "sha256": "93708bd2458df93de3bff18d080812db06ce7a17103da7c0c4751de0a894ca08"
+    },
+    "f01s003-10": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-10--c1.png",
+      "sha256": "799337b644d2d533095c738535846e17f585f9611f3d761009b37d2af5726ac5"
+    },
+    "f01s003-11": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-11--c1.png",
+      "sha256": "0f0eba6ce9f1f739f01f24c231e738818140d151d2ef8126f33c8b10a33d3b9e"
+    },
+    "f01s003-12": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-12--c1.png",
+      "sha256": "9865a31be808ffe7965aadd997122013af169a32809e358c207607890d45d4ed"
+    },
+    "f01s003-13": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-13--c1.png",
+      "sha256": "a4c6a981f1dcdc25558a50d025356507928d55804faaa5c41c9f6c11022d6737"
+    },
+    "f01s003-14": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-14--c1.png",
+      "sha256": "b6e4555b34c2119714c7506cf4f9da1d39db126037d5a8f66356c4a91d7296e1"
+    },
+    "f01s003-15": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-15--c1.png",
+      "sha256": "9786fe2e7b5e51a875b0beefe62ee8d3b89567e681c1d4607f3a8c8f82d9eff2"
+    },
+    "f01s003-16": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-16--c1.png",
+      "sha256": "6ff72e7dea5ca7718e589e0434dbad6e875af71d8acbdabdb8840a179c041e4a"
+    },
+    "f01s003-17": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-17--c1.png",
+      "sha256": "1094fe08d5fd6cacec212d95e295df245d9aef32bac813114827ad5951738799"
+    },
+    "f01s003-18": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-18--c1.png",
+      "sha256": "7da21e13ba5cf5c2d9657f2711ffafef9847c554bb28a6079b7ab191b8485fc0"
+    },
+    "f01s003-3": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-3--c1.png",
+      "sha256": "0c1937060557aac74aa74ae9431579e5743a3de01f20eeb25ddfb504f671b8aa"
+    },
+    "f01s003-4": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-4--c1.png",
+      "sha256": "8a726e0d64d11fa47b21e75f44114ffb45253e8739709c2daa748f2c2d95d4d0"
+    },
+    "f01s003-7": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-7--c1.png",
+      "sha256": "8efd9b168d30acf9f8c05ea8898c4b0ac656e44757a0d758aa75bcf549216e97"
+    },
+    "f01s003-8": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-8--c1.png",
+      "sha256": "ba12280fd453a3a6f2996c86f506f0f61f18b4c0d82bdb1b3643e1ba26974ae2"
+    },
+    "f01s003-9": {
+      "candidate": 1,
+      "file": "stills/stills-f0b285c2/f01s003-9--c1.png",
+      "sha256": "af59619ddf65e419d3eea88bc1021fbb25deb5e56daa63e027695472c27b7ad5"
+    }
+  },
+  "job_id": "stills-f0b285c2"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fa236122793902019b6ca327244d0d50a51d0cb8d44a185fdde721fd1851cae8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-8",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 3, "period": 1, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "a round street clock on a scrolled wrought-iron bracket mid frame reads as European rather than a Bengal lane; the lane doorways are not lit"
+    },
+    "B": {
+      "composition": "the window is a flat drawn rectangle with a wide empty tan border, so the view is small and the border dominates the frame",
+      "period": "three lines of garbled handwriting-like text run along the bottom edge ('olbety 26191', 'Coffeealzy', 'Earrino...')",
+      "story": "the picture shows a barred opening onto lit lamps; the brief wants one dark barred window with a bare sill at the end of a lane of lit doorways, and this window is not the dark one"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its stray text could be cropped away and its row of lit lamps were weighed above A's dark window with a bare sill"
+}

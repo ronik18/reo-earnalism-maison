@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "22ea0724386b6c627f38adab5a8acd8ccbf761b9a3715a6e34cedaef81270ce4",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-17",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "hand on the doorway edge has five readable fingers and the face profile is clean; thin black bars top and bottom of the frame are the only blemish"
+    },
+    "B": {
+      "period": "overhead cables across the lane, a small wall switch/socket on the table and wall at centre, and a hard-hat figure in the lane read as modern",
+      "identity": "plain collared shirt with a front placket does not match the old man's period garb",
+      "story": "hazy dry daylight, no rain-dark lane, and no hand on the doorpost; he looks down at the floor rather than out at the lane"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's letterbox bars made it unusable at film size"
+}

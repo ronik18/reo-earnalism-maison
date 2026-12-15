@@ -1,0 +1,85 @@
+{
+  "adapter": {
+    "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/rights/brand-trailer.json",
+    "id": "text",
+    "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/source/brand-trailer-en.md",
+    "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+    "version": "1"
+  },
+  "assets": [],
+  "clearance": {
+    "at": "2026-12-08T05:30:26Z",
+    "basis": "owned_original",
+    "by": "the owner (Earnalism)",
+    "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/rights/brand-trailer.json",
+    "evidence_sha256": "6308f9f479b5306400ded885c53f8a225aea8a6c22054590e5d095bfa41229a7",
+    "ignored_regions": [],
+    "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+    "policy_sha256": "009c26e276a01a4572e367babbc98b748dcda2c692733403f9c3c9eaeb2d583b",
+    "regions": [
+      "IN",
+      "US",
+      "GB",
+      "SG",
+      "PH",
+      "TH"
+    ],
+    "schema": "eav.source-clearance/1"
+  },
+  "content_sha256": "24dd5a4ccb52dc78810d5d78a6602547267a0af97f8ea4551f069900d6e70181",
+  "edition_id": "x-text-brand-trailer",
+  "language": "en",
+  "public_domain_evidence": false,
+  "revision_id": "r-babb6ca74931bbbc",
+  "rights": {},
+  "state": "adapted",
+  "timing_maps": [],
+  "units": [
+    {
+      "paragraphs": [
+        {
+          "anchor_id": "44fd6a6c-82be-5d44-be2b-0e19266f215c",
+          "kind": "paragraph",
+          "text": "Stories that teach. Learning that stays."
+        },
+        {
+          "anchor_id": "112c3d9f-4005-5037-a789-bcf4c64cf4a0",
+          "kind": "paragraph",
+          "text": "Classic Bengali and English stories, restored from their original editions."
+        },
+        {
+          "anchor_id": "884e5139-5564-5fed-9c8f-8111c981b200",
+          "kind": "paragraph",
+          "text": "Free to read, in Bengali or English."
+        },
+        {
+          "anchor_id": "5b15e969-6608-506c-84b4-6a773b672be7",
+          "kind": "paragraph",
+          "text": "Listen to narrated editions."
+        },
+        {
+          "anchor_id": "38856470-abbc-5deb-a2f5-5c819101f43f",
+          "kind": "paragraph",
+          "text": "Read Bengali and English, side by side."
+        },
+        {
+          "anchor_id": "1e1973c5-9925-55ca-9d59-1fb9dfde008f",
+          "kind": "paragraph",
+          "text": "Learn with tracks, quizzes and certificates."
+        },
+        {
+          "anchor_id": "c04c5f8d-6cdd-5287-81ad-4fe4766ee969",
+          "kind": "paragraph",
+          "text": "A growing library, plus science and curious facts."
+        },
+        {
+          "anchor_id": "f987c7f2-cb80-5272-9143-ebfbd79adb12",
+          "kind": "paragraph",
+          "text": "theearnalism. Start reading free."
+        }
+      ],
+      "title": "brand trailer en",
+      "unit_id": "f4643f1c-6213-5928-81a3-fa44bd1121b0"
+    }
+  ]
+}

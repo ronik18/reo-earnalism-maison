@@ -1,0 +1,47 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "7a1341811227dd790bedae0edc6505abd89e0c6bde5cf19839c98baa6e95a8d8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-2",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 1
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "eyes diverge and bulge, the right eye wall-eyed, upper centre face",
+      "period": "shirt chest pocket with a pen emblem, mid chest, and a shaded table lamp at far right",
+      "story": "the old man sits sunk in the divan, not half-risen, and the three neighbours face into the room rather than showing their backs leaving"
+    },
+    "B": {
+      "period": "stray scrawled lettering on the left wall (TURNEY EARNNII), a 30m mark and a framed sign at right",
+      "story": "only two neighbours, facing into the room; old man seated cross-legged, not half-risen"
+    },
+    "C": {
+      "period": "stray script lettering on the framed poster, upper left, and a photographic portrait on the wall",
+      "story": "close medium shot rather than wide, no lifted finger, neighbours approach facing the camera"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its wall lettering were removed or illegible background texture and a two-neighbour count were acceptable"
+}

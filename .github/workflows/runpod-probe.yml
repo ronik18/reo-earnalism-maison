@@ -1,0 +1,39 @@
+# Diagnoses refused RunPod pod creates (references/runpod-route.md): reads live Secure Cloud stock of the route's GPUs
+# and, on the first one in stock, tries the route's pod body and variants with one setting changed at a time,
+# terminating any pod made at once (a few seconds of one pod at most). Runs when this file or .github/runpod-probe.txt
+# changes on the branch (the pod probe only when the commit message says [pod-probe]). RUNPOD_API_KEY is the only secret, in the one step that needs it.
+name: RunPod probe
+on:
+  push:
+    branches: [claude/wonderful-bardeen-s9k90x]
+    paths: ['.github/workflows/runpod-probe.yml', '.github/runpod-probe.txt']
+permissions:
+  contents: read
+concurrency:
+  group: runpod-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/claude/wonderful-bardeen-s9k90x'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: claude/wonderful-bardeen-s9k90x
+          persist-credentials: false
+          sparse-checkout: skills/earnalism-audiovisual/software/eav
+          filter: blob:none
+      - name: Probe the proxy's answer to each User-Agent (free; no key, no pod)
+        run: |
+          set -euo pipefail
+          cd skills/earnalism-audiovisual/software
+          python3 -S -m eav.runpod_run probe-ua
+      - name: Probe RunPod stock and the pod body
+        if: contains(github.event.head_commit.message, '[pod-probe]')
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: |
+          set -euo pipefail
+          cd skills/earnalism-audiovisual/software
+          python3 -S -m eav.runpod_run probe

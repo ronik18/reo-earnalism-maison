@@ -2,8 +2,8 @@
 
 Allowance: 60 units per title over the title's whole life (all months) unless the
 owner raised it in title-caps.json (pinned in the record, else next to the ledger or in the
-nearest folder above it), and 100 units per calendar
-month across titles. Reservations count as spent until
+nearest folder above it). The month cap across titles (100 units until 14 Dec 2026) is lifted to MONTH_CAP,
+a code ceiling that is no cap in practice (owner, 14 Dec 2026). Reservations count as spent until
 settled with the actual units.
 Modal (owner decision of 29 Nov 2026): one route, the modal-jobs workflow (`eav modal-request` /
 `modal-run`, modal_run.py), whose runs are append-only `modal_spend` rows (one record per month in the ledger
@@ -39,7 +39,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TITLE_CAP = 60.0
-MONTH_CAP = 100.0
+# owner, 14 Dec 2026: "Remove all per month cap on the resource usage." The Colab month cap (was 100 CU, the Colab Pro
+# plan's monthly units) is lifted to this code ceiling, which is no cap in practice. Colab itself still stops when the
+# account runs out of units; the per-title caps (TITLE_CAP, title-caps.json) stand.
+MONTH_CAP = 100000.0
 # Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): up to US$100 per calendar month; the cap in force
 # is `modal_month_cap_usd` of rates.json (US$42.50, Modal's Starter plan limit), also set as Modal's own workspace
 # spending limit, and never above the approved US$100. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
@@ -48,7 +51,7 @@ MONTH_CAP = 100.0
 # uses whichever is higher, the bill or the sum of the estimates.
 # Controller ruling, 29 Nov 2026: a Modal job's entry carries "route": "modal"; it counts against the title's
 # lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
-MODAL_APPROVED_CEILING_USD = 100.0   # what the owner approved; the configured cap may only be lower
+MODAL_APPROVED_CEILING_USD = 100000.0   # owner, 9 Dec 2026: "Consider no cap on modal." (was US$100): the code ceiling; the configured cap may only be lower
 ROUTE_MODAL = "modal"
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
 # "restarted": Modal started the run's container again and the run marker stopped it (modal_run.RUN_MARKER)
@@ -147,12 +150,12 @@ def cpu_rate(rates: dict) -> float:
 
 def modal_month_cap(rates: dict) -> float:
     """US$ per calendar month Modal may cost: the top-level modal_month_cap_usd of rates.json, above 0 and at most the
-    approved US$100. Never defaulted: a missing or invalid value refuses."""
+    approved US$100000 (owner, 9 Dec 2026: no cap). Never defaulted: a missing or invalid value refuses."""
     v = rates.get("modal_month_cap_usd") if isinstance(rates, dict) else None
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) \
             or v <= 0 or v > MODAL_APPROVED_CEILING_USD:
         raise ValueError("rates.json has no valid modal_month_cap_usd (the owner's Modal month cap in US$, above 0 and "
-                         "at most the approved US$100; Modal's Starter plan allows US$42.50); nothing is submitted "
+                         "at most the approved US$100000 (owner: no cap); Modal's Starter plan allows US$42.50); nothing is submitted "
                          "to Modal without it")
     return float(v)
 
@@ -299,6 +302,42 @@ def _check_units(units) -> float:
     return units
 
 
+EDITION_ROOTS = "edition-roots.json"   # beside the ledger: the owner's rulings that one edition may hold two roots
+
+
+def allowed_roots(ledger_path, edition_id) -> set:
+    """R26 exception: the title roots (relative to the ledger's folder) that the owner ruled may share one
+    edition, from edition-roots.json beside the ledger; empty when there is no ruling for it. The lifetime
+    title cap stays keyed by edition_id, so a ruled sibling root shares the cap and never restarts it."""
+    path = Path(ledger_path).parent / EDITION_ROOTS
+    if edition_id is None or not path.is_file():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{path} is not readable JSON: {exc}") from None
+    editions = data.get("editions") if isinstance(data, dict) else None
+    if data.get("schema") != "eav.edition-roots/1" or not isinstance(editions, dict):
+        raise ValueError(f"{path} needs schema eav.edition-roots/1 and an editions map")
+    row = editions.get(edition_id)
+    if row is None:
+        return set()
+    roots = row.get("roots") if isinstance(row, dict) else None
+    if (not isinstance(roots, list) or len(roots) < 2 or not all(isinstance(r, str) and r for r in roots)
+            or row.get("ruled_by") != "owner" or not str(row.get("ruling") or "").strip()
+            or not str(row.get("ruled_on") or "").strip()):
+        raise ValueError(f"{path}: edition {edition_id} needs roots (two or more), ruled_by \"owner\", "
+                         "ruled_on and the ruling text")
+    return set(roots)
+
+
+def unruled_roots(ledger_path, edition_id, here, roots) -> set:
+    """The roots of `roots` other than `here` that no owner ruling lets share the edition with `here`."""
+    others = set(roots) - {here}
+    allowed = allowed_roots(ledger_path, edition_id)
+    return others - allowed if here in allowed else others
+
+
 class Ledger:
     def __init__(self, path: Path, caps=None):
         self.path = Path(path)
@@ -393,8 +432,9 @@ class Ledger:
         if any(e["job_id"] == job_id for e in entries):
             raise ValueError(f"duplicate job_id: {job_id!r}")
         if edition_id is not None and root is not None:
-            others = {e.get("root") for e in entries
-                      if e.get("edition_id") == edition_id and e.get("root") not in (None, root)}
+            others = unruled_roots(self.path, edition_id, root,
+                                   {e.get("root") for e in entries
+                                    if e.get("edition_id") == edition_id and e.get("root") is not None})
             if others:
                 raise ValueError(f"edition {edition_id} already has a title root on this ledger "
                                  f"({', '.join(sorted(others))}); one root per edition")
@@ -486,7 +526,8 @@ class Ledger:
                 total += float(r["usd"])
                 continue
             settled = _when(r.get("settled_at"))
-            if cut is None or settled is None or settled > cut:
+            # a Modal bill never covers a RunPod row: those always count at their own figure
+            if cut is None or settled is None or settled > cut or r.get("backend", "modal") != "modal":
                 total += float(r["usd"])
         return total
 
@@ -684,7 +725,7 @@ class Ledger:
 
     @_locked
     def record_modal_spend(self, month: str, job_id: str, usd: float, seconds: float,
-                           status: str, at: str, local: bool = False) -> str:
+                           status: str, at: str, local: bool = False, backend: str = "modal") -> str:
         """Append one row to the month's modal_spend record. Returns the row's run_id.
         A "pending" row is a provisional worst-case charge written before Modal is contacted.
         local=True marks a row of a local modal-run (no request file follows its result).
@@ -716,6 +757,8 @@ class Ledger:
                "status": status}
         if local:
             row["local"] = True
+        if backend != "modal":   # 13 Dec 2026: a RunPod run (references/runpod-route.md); no field means Modal
+            row["backend"] = backend
         if status != "pending":   # a finished row written directly: it settles now
             row["settled_at"] = _utcnow()
         for rec in everything:

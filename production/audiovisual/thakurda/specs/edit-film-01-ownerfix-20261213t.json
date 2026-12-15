@@ -1,0 +1,19 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s011-13",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s011-13--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the two raised hands and the two blank cards they hold: the hand with a card in front of the grey-haired man's chest on the left and the hand with a card beside the bald man's shoulder on the right, so both men's arms rest down at their sides below the bottom edge of the picture and their white dhoti cloth and shawl folds show plainly where the hands were; no hands are visible in the picture; keep the three men's faces, moustaches, eyes and expressions, the patterned wall, the window and the warm light exactly as they are",
+   "negative": "hand, hands, fingers, card, paper, box, holding, deformed hand, extra fingers, fused fingers, detached hand, floating hand, text, letters, watermark, signature",
+   "seed": 61621,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

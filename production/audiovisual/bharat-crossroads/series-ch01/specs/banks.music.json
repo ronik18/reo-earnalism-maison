@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "key": "neutral-drone-3522336342",
+      "role": "drone",
+      "prompt": "original instrumental ambient bed: sustained warm harmonium and low bowed cellos holding one long D drone, no melody, no drums, no percussion, no rhythmic pulse, no vocals, sustained bowed tones only, key of D dorian",
+      "seed": 3522336342,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "neutral-solo-3522336343",
+      "role": "solo",
+      "prompt": "original instrumental: a soft warm tenor saxophone melody, raga-Desh-like, patriotic and reflective, over sustained harmonium and quiet fingerpicked acoustic guitar, key of D dorian, 54 bpm, no drums, no percussion, no rhythmic pulse, no vocals",
+      "seed": 3522336343,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "neutral-phrase-3522336344",
+      "role": "phrase",
+      "prompt": "original instrumental: a slow dignified phrase for sustained bowed strings and breathy harmonium, raga-Desh-like, reflective, key of D dorian, no drums, no percussion, no rhythmic pulse, no vocals, long sustained tones",
+      "seed": 3522336344,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "awake-drone-3522336345",
+      "role": "drone",
+      "prompt": "original instrumental ambient bed: sustained bright harmonium and warm bowed strings holding one long D drone, hopeful, no melody, no drums, no percussion, no rhythmic pulse, no vocals, sustained tones only, key of D mixolydian",
+      "seed": 3522336345,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "awake-solo-3522336346",
+      "role": "solo",
+      "prompt": "original instrumental: an expressive, hopeful tenor saxophone melody, raga-Desh-like, patriotic and reflective, over fingerpicked acoustic guitar, harmonium and very soft tabla, key of D mixolydian, 66 bpm, no vocals",
+      "seed": 3522336346,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "awake-phrase-3522336347",
+      "role": "phrase",
+      "prompt": "original instrumental: a rising, dignified phrase for sustained bowed strings and breathy harmonium, patriotic and reflective, key of D mixolydian, no drums, no percussion, no rhythmic pulse, no vocals, long sustained tones",
+      "seed": 3522336347,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "grave-drone-3522336348",
+      "role": "drone",
+      "prompt": "original instrumental ambient bed: sustained dark harmonium and low bowed cellos holding one long D drone, sombre, no melody, no drums, no percussion, no rhythmic pulse, no vocals, sustained bowed tones only, key of D aeolian",
+      "seed": 3522336348,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "grave-solo-3522336349",
+      "role": "solo",
+      "prompt": "original instrumental: a slow, mournful tenor saxophone melody, raga-like, sparse, with a quiet acoustic guitar and sustained strings, key of D aeolian, 46 bpm, no drums, no percussion, no rhythmic pulse, no vocals",
+      "seed": 3522336349,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "grave-phrase-3522336350",
+      "role": "phrase",
+      "prompt": "original instrumental: a slow elegiac phrase for sustained bowed strings and breathy harmonium, key of D aeolian, no drums, no percussion, no rhythmic pulse, no vocals, long sustained tones",
+      "seed": 3522336350,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "tense-drone-3522336351",
+      "role": "drone",
+      "prompt": "original instrumental ambient bed: sustained low bowed strings and a dark harmonium holding one long D drone, uneasy, no melody, no drums, no percussion, no rhythmic pulse, no vocals, sustained tones only, key of D phrygian",
+      "seed": 3522336351,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "tense-solo-3522336352",
+      "role": "solo",
+      "prompt": "original instrumental: a sparse, restrained plucked acoustic guitar line over sustained low strings, uneasy and cold, key of D phrygian, 56 bpm, no drums, no percussion, no rhythmic pulse, no vocals",
+      "seed": 3522336352,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "tense-phrase-3522336353",
+      "role": "phrase",
+      "prompt": "original instrumental: a slow uneasy phrase for sustained bowed low strings and breathy harmonium, key of D phrygian, no drums, no percussion, no rhythmic pulse, no vocals, long sustained tones",
+      "seed": 3522336353,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    }
+  ]
+}

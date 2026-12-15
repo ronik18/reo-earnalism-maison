@@ -219,6 +219,10 @@ class WikisourceStructureTests(SimpleTestCase):
         got = _one('\ufeff{{কেন্দ্র|{{xx-larger|\ufeffমেঘ ও রৌদ্র।}}}}\n\n{{rule|3em}}\n\nএক।', title='মেঘ ও রৌদ্র')
         self.assertEqual(got, [{'kind': 'paragraph', 'text': 'এক।'}])
 
+    def test_bold_xx_larger_title_line_is_dropped(self):
+        got = _one("{{কেন্দ্র|{{xx-larger|'''কাবুলিওয়ালা'''}}}}\n\n{{gap}}এক।", title='কাবুলিওয়ালা')
+        self.assertEqual(got, [{'kind': 'paragraph', 'text': 'এক।'}])
+
     KC = ('{{কেন্দ্র|{{xxxx-larger|কথা-চতুষ্টয়।}}}}\n\n'
           '{{কেন্দ্র|[[File:কথা-চতুষ্টয় - রবীন্দ্রনাথ ঠাকুর (page 5 crop 1).jpg|150px]]}}\n\n'
           '{{কেন্দ্র|{{xx-larger|মধ্যবর্ত্তিনী।}}}}\n\n'

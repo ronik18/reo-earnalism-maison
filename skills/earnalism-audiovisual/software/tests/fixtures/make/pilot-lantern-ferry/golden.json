@@ -97,7 +97,7 @@
    "gate": null,
    "waiting_on": "owner",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": [
@@ -1161,7 +1161,7 @@
    "gate": null,
    "waiting_on": "owner",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1172,7 +1172,7 @@
    "gate": null,
    "waiting_on": "owner",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1673,7 +1673,7 @@
   "measured_quote_bounds_worst_case": true,
   "derived_episode_score_equals_source": true,
   "shotplan_reprice_reopens": 1,
-  "shotplan_total_over_cap_modal_share_within": true,
+  "shotplan_total_over_cap_modal_share_within": false,
   "text_source_carries_bn": false,
   "hidden_acts": "4 acts: 2 write another person's file, 2 write compute media",
   "make_writes_for_a_person": 6,

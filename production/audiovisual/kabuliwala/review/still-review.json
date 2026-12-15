@@ -1,0 +1,2189 @@
+{
+ "schema": "eav.still-review/1",
+ "records": {
+  "29f55d0c523b78d6bd69b08625958495f86815790a92eae6a00053ad8b62bb71": {
+   "key": "anchor-constables-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The right constable has a grey stubble/beard shadow over his jaw, cheeks and chin; subject requires a smooth clean-shaven chin with the moustache on the upper lip only.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both staffs are long walking-cane bamboo poles reaching from the ground to chest height, not the short bamboo staffs canon specifies.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Background is a European neoclassical street with a stone balcony and a free-standing cast-iron lamp post at left, not the 1890s North Calcutta brick lane with wall-bracket kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the window ledge at right are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Uniform reads as Western military: cross-belts, brass epaulettes and sergeant chevrons on the right constable's sleeve, beyond the plain belted serge tunic in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "A second pink hand appears below the right constable's staff hand at centre (around the left constable's hip), ambiguous in ownership and reading as an extra hand.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Both figures are cropped at the shins with feet out of frame, so the reference does not show the full uniform.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e308517ec2cf8e47b58566ef7a8e2303b61515bb566315d27afa22e1efb6d74e": {
+   "key": "anchor-constables-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both constables have grey stubble/beard shadow across jaw and chin (strongest on the right man); subject requires smooth clean-shaven chins with moustache only.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Both bamboo staffs are topped with dripping melted wax like candles, an impossible object; canon asks for plain short bamboo staffs.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Staffs are long canes reaching chest height, not short staffs.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles at far left and far right edges are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Each constable has his free hand pushed into a trouser pocket, a modern Western pose/garment detail, and the right constable wears a Western cross-belt with epaulettes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figures cropped at the thigh; no full-uniform view, and a candle is cut by the right edge, cluttering the corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d627b965f85a7a7a6cb8f6a6e4ae770561593eaa65add62143ce731aeafcd827": {
+   "key": "anchor-constables-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both constables, most clearly the right one, have grey stubble/beard shadow across the jaw and chin; subject requires smooth clean-shaven chins.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "The centre bamboo staff stands upright between the two men with no hand holding it; the left constable holds no staff, so the prop floats unsupported.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "text",
+     "detail": "The carved lintel over the doorway at top right carries a row of letter-like pseudo-text.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Background is a European stone street front with a fanlight door and classical lintel, not the North Calcutta lime-plastered lane.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the window ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figures cropped at the thighs; feet and white trousers not fully shown.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "786191a37d3ec11e20439bce820ae827b1ef43bc5bad2fd60e84eafc4a1e2daf": {
+   "key": "anchor-mini-bride--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No curved row of small white sandal-paste dots on the skin above the brows; instead a pearl maang-tikka chain runs through the hair at the hairline with a red-and-white bindi, which canon and subject do not give.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The blouse leaves a bare midriff band visible at the waist, but the subject says the bride is fully covered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Face is a round, chubby child's face reading about 9-10 rather than the gentle oval face of a slender girl about eight years older than five-year-old Mini (about 13).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit white wax candle on a table is the light source; canon allows only oil or kerosene lamps as light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain wall behind her, but the frame carries a wooden door/shutter, furniture and other set dressing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Gold choker necklace and gold earrings are added beyond canon's thin gold bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Top-left corner is cluttered with a wall shelf and a green pot cut by the frame edge, against the plain-corner house style.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Her right hand is cut off by the bottom edge and her left arm is hidden, so neither hand reads in this reference.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "475829f7edca32cbd7c1a1619c0ac02b45c6f45083c98a0fb961f17dcb9aca9d": {
+   "key": "anchor-mini-bride--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No curved row of small white sandal-paste dots on the skin above the brows; instead a pearl maang-tikka chain runs through the hair at the hairline with a red-and-white bindi, which canon and subject do not give.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The blouse leaves a bare midriff band visible at the waist, but the subject says the bride is fully covered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Face is a round, chubby child's face reading about 9-10 rather than the gentle oval face of a slender girl about eight years older than five-year-old Mini (about 13).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit white wax candle on a table is the light source; canon allows only oil or kerosene lamps as light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain wall behind her, but the frame carries a wooden door/shutter, furniture and other set dressing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "A dark reddish bruise-like blotch sits on her upper right arm (lower centre-right of the frame), unmotivated by canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "A framed picture is cut by the top-right corner and a faint sketched rectangle smudge sits on the wall at left-centre, cluttering the plain-corner house style.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "White dots are scattered along the veil border and a gold choker and earrings are added, none of which canon gives.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "28a5362e1684f5684a774230821d3a9b21dbea98efaba0fc676fec0e4dadb2a5": {
+   "key": "anchor-mini-bride--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No curved row of small white sandal-paste dots on the skin above the brows; instead a pearl maang-tikka chain runs through the hair at the hairline with a red-and-white bindi, which canon and subject do not give.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Only two small white dots stand vertically between the brows, not the canon curved row above the brows.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The blouse leaves a bare midriff band visible at the waist, but the subject says the bride is fully covered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Face is a round, chubby child's face reading about 9-10 rather than the gentle oval face of a slender girl about eight years older than five-year-old Mini (about 13).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit white wax candle on a table is the light source; canon allows only oil or kerosene lamps as light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain wall behind her, but the frame carries a wooden door/shutter, furniture and other set dressing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A glazed multi-pane window at right does not match canon's iron-barred windows with louvred wooden shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Gold choker and earrings are added beyond canon's thin gold bangles.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4e8c07b33a51718285f595f506196d6947910da673d1322b38b13d0bfe6e0cf2": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Subject says daylight, yet a lit wax candle burns in the frame; canon allows only oil or kerosene lamps as light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Hair is in two short loose bunches/pigtails, not two short plaits (braids) as canon gives.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Each wrist wears one thick red glass bangle instead of canon's two thin red glass bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but she is cropped above the knees.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain whitewashed wall behind her, but a window, wooden doors and steps fill the sides of the frame.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Large rust-red blotches are painted across the yellow sari front; meant to be faded cloth, they read as stains and may read as blood, which canon forbids anywhere.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red bindi and a red-thread necklace are added beyond canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "She looks off up-left with body turned, so the anchor does not show her face front-on.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3f624dd50c6ae30d439023b4a940df6ce7e5c2d525460217843e8773fd3c4196": {
+   "key": "anchor-mini-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Subject says daylight, yet two lit wax candles burn in the window at top-left; canon allows only oil or kerosene lamps as light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Red-brown spatter marks and drops on the yellow sari front (centre-bottom) read as blood splatter, which canon forbids anywhere.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Hair is in two short bunches tied with red thread, not two short plaits (braids) as canon gives.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Each wrist wears one thick red glass bangle instead of canon's two thin red glass bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but she is cropped above the knees.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain whitewashed wall behind her, but a window, wooden doors and steps fill the sides of the frame.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e3b1868463a8b46c150f78853ace4c828cef1427963a87054735d478e7dc7645": {
+   "key": "anchor-mini-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Subject says daylight, yet a lit wax candle stands in the bottom-right corner; canon allows only oil or kerosene lamps, and the corner is cluttered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "An orange marigold flower with stem is painted on the sari front, which canon's plain faded marigold-yellow sari with narrow red border does not have.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Rust-red blotches across the sari front read as stains and may read as blood, which canon forbids anywhere.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Hair is in two short loose bunches/pigtails, not two short plaits (braids) as canon gives.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Bangles render as chunky double rings rather than two thin red glass bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but she is cropped above the knees.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a plain whitewashed wall behind her, but a window, wooden doors and steps fill the sides of the frame.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red bindi is added beyond canon.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7bc87dcd08556cd374aa5f9ef76b775748ff9a3e46c4363168f44a3e77517662": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A large white spiral conch shell is worn in her hair bun as an ornament; canon means white conch-shell (shankha) bangles, not a shell in the hair.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "No white conch-shell bangles: both wrists have only red bangles, so the canon white-and-red pairing is missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not over her head; her hair and bun are fully uncovered, contrary to canon 'its end over her head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at lower left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red bindi dot and gold necklace/earrings are added that canon does not give; minor but drifts the design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figure cropped at the shins, not a full figure with feet as the subject asks.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A white conch shell is stuck in her hair bun as an ornament instead of white conch-shell bangles on her wrists.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Bangles are all red; the white shankha bangles canon requires are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not drawn over her head; hair is bare.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles in a wall sconce at right are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Figure is cropped at the thighs, with both hands cut by the bottom edge, so this is not the full-figure anchor the subject asks for (feet and lower dhoti/sari not shown).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Heavy-set face and body with sagging cheeks read older than the 28-year-old in canon.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "2612df96f6d36c1b45f73b7af7f1235ed9970b6b7b68f0eb397b83aa0bec2c24": {
+   "key": "anchor-mother-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A white conch shell is worn in her hair bun instead of white conch-shell bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Bangles are red only (with a thin gold line); the white shankha bangles are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not over her head; hair is uncovered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on a wooden post at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A sagging overhead wire/cable crosses the building wall at top left; canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Background has sloping clay-tile roofs at top left rather than the flat roofs with parapets canon gives for the lane.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figure cropped at the knees, not a full figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7eb31df39a4b61e1c5f4574864b4b25bd4a25c2ea514540f7dcac008965f5716": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A grey stubble/beard shadow covers his jaw, cheeks and chin; canon and subject require a completely smooth clean-shaven chin and cheeks (review list: no beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Moustache is a large curled handlebar, not the neat black moustache in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Tangled overhead wires run across the wall and balcony at top right; canon review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red tilak/bindi dot on his forehead and hair combed straight back (not side-parted) drift from canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Figure is cropped at the knees, so this is not the full-figure anchor the subject asks for (feet and lower dhoti/sari not shown).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7bdb5a7b9301498c0ef6e87bd4bd6003541b010752deca348d40644c781fcba1": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache instead of a neat moustache; hair swept back, not side-parted.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "An overhead wire/cable is strung across the sky between the rooftops at top centre.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small wall plaque at right (around the window) carries ruled lines reading as pseudo-text.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Framed from mid-thigh up as a half figure; subject asks for a full figure, and the dhoti is not visible at all.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Lined, heavy face reads mid-40s rather than 35.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d": {
+   "key": "anchor-narrator-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow on jaw and chin; canon requires clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; hair swept back rather than side-parted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A blue dot is painted on his forehead, not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Cropped at the hips; no dhoti or legs visible, so not the full figure the subject requires.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4795c931471d1f9fc191b0ff77ce097fff6cdf526bcb178284609693919c2772": {
+   "key": "anchor-narrator-later--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache rather than neat; shirt has a turned-down Western collar instead of the panjabi band collar.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Framed from the waist up; subject asks for a full figure and the dhoti is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small sign shape on the right-hand wall reads as faint pseudo-lettering.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4fd2f052181bbe2dd07fea4627fddc706cdec8e68993f67248ed59591895f3f3": {
+   "key": "anchor-narrator-later--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; a blue dot on the forehead not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Cropped at the upper thigh; not a full figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21": {
+   "key": "anchor-narrator-later--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow on jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; a yellow dot on the forehead not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Overhead wires cross the building wall at left.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small wall plaque at left carries pseudo-lettering.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Two lit wax candles on the ledge at right are the light source; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Cropped at the shins; feet not shown.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "c4e016f92b34781c69be7b24c77221e8b3cff1dda363589c15da672933fa233c": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "Face reads about 65-70, with deep wrinkles and a fully grey/white beard and moustache, not a gaunt 48-year-old with a short grey-streaked (still dark) beard.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles are the light source; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern style alley with pointed arches, lattice screens and carved eaves, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped below the knees/thighs with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The turban is a tall full wrap rather than a small plain turban, and a brown belt is added at the waist.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Corners are cluttered with candles, furniture and architecture, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "5cedaafa4c72b83f7fe058088c2c5726bf4282681cd9e28103a703088fef2320": {
+   "key": "anchor-rahamat-after--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "Face reads about 65-70, with deep wrinkles and a fully grey/white beard and moustache, not a gaunt 48-year-old with a short grey-streaked (still dark) beard.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles are the light source; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern style alley with pointed arches, lattice screens and carved eaves, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped below the knees/thighs with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The turban is a tall full wrap rather than a small plain turban, and a brown belt is added at the waist.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Corners are cluttered with candles, pots, arches and furniture, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "aa39566d15f1911f13331f9ba36a8a276c2f11ce6b09c0630a68d68823833145": {
+   "key": "anchor-rahamat-after--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "Face reads about 65-70, with deep wrinkles and a fully grey/white beard and moustache, not a gaunt 48-year-old with a short grey-streaked (still dark) beard.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles are the light source; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern style alley with pointed arches, lattice screens and carved eaves, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped below the knees/thighs with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The shawl is a thick wool wrap rather than a thin grey shawl.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Corners are cluttered with a candle table, a pot and broom and doors, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "0efe31d4c4abb0d28f1ea4afb613002abbedc4374284eb58d762f7ecc47de15a": {
+   "key": "anchor-rahamat-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Overhead wires stretch across the alley at top-left behind his turban; canon review list bars wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The striped bag hangs from a strap over his right shoulder (the shoulder on the viewer's left), but canon puts it on a strap over his left shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles light the scene; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern/Mediterranean alley with arched windows and carved balconies, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped at the knees/shins with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair reads chin-to-collar length rather than clearly shoulder-length, and a brown sash belt is added beyond canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The bottom-right corner is cluttered with a basket and a barrel, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "92127aab38c309187a20008c6ce886058857ac125340e208b05348975ed604e5": {
+   "key": "anchor-rahamat-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Overhead wires cross the sky at the top-left corner; canon review list bars wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The striped bag hangs from a strap over his right shoulder (the shoulder on the viewer's left), but canon puts it on a strap over his left shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles light the scene; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern/Mediterranean alley with arched windows and carved balconies, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped at the knees/shins with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair reads chin-to-collar length rather than clearly shoulder-length, and a brown sash belt is added beyond canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The bottom-right corner is cluttered with a barrel and the left side with a pot and steps, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "1e0bce34aa5874e8742308e2c1cad7b20c74ef2aeb14c385178be4fa3493d231": {
+   "key": "anchor-rahamat-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The striped bag hangs from a strap over his right shoulder (the shoulder on the viewer's left), but canon puts it on a strap over his left shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles light the scene; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The setting is a Middle-Eastern/Mediterranean alley with arched windows and carved balconies, not the 1890s North Calcutta brick lane of lime-plastered houses with louvred shutters.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Subject asks for a full figure, but he is cropped at the knees/shins with no feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair reads chin-to-collar length rather than clearly shoulder-length, and a brown sash belt is added beyond canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Corners are cluttered with candles, a curtain and furniture at left and right, against the plain-corner house style.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "484d3ca9a22b87117049a816270e1598f5ecc17b8ee2fd2846f55b1d9db4b256": {
+   "key": "plate-gate-platform-dawn--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Two lit wax candles stand on the platform corners (lower left and right); the canon review list allows no light source other than oil or kerosene lamps and the subject asks only for soft first light.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "The wooden platform sits on the ground in front of the gate, not raised over the arched gate as the subject (the shehnai platform over the gate) requires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The gate is hung with ripe mango fruits and marigold strings instead of the garlands of mango leaves the subject asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A wall-mounted box with cables running from it sits high on the wall at top centre (about x690,y100), reading as a modern electrical junction box/wiring.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "932eeb5981b7b10d3e6d9e820c7257b78d1e983546f0aeb857bdec91312c8d90": {
+   "key": "plate-gate-platform-dawn--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Two lit wax candles stand on the platform and beside the door jamb; the canon review list allows no light source other than oil or kerosene lamps and the subject asks only for soft first light.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "The wooden platform sits on the ground in front of the gate, not raised over the arched gate as the subject (the shehnai platform over the gate) requires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The gate is hung with ripe mango fruits and marigold strings instead of the garlands of mango leaves the subject asks for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "64e3f47ba4fdd6618d51225fbe6fc39b70513f3a5baca63002ddb6e116b8e0ad": {
+   "key": "plate-gate-platform-dawn--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Two lit wax candles stand on the platform corners; the canon review list allows no light source other than oil or kerosene lamps and the subject asks only for soft first light.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "The two door leaves stand free in front of the wall and the arch (the right leaf detached from any jamb), an impossible gate construction.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "The wooden platform sits on the ground in front of the gate, not raised over the arched gate as the subject (the shehnai platform over the gate) requires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The gate is hung with ripe mango fruits and marigold strings instead of the garlands of mango leaves the subject asks for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "653d26ef4b16a39cc87d8b5a2c4705e4c0adcb98b4757dad84e659544e6335aa": {
+   "key": "plate-homeland-vision-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two grey-haired men peer over walls, one at left and one at centre; the subject asks for the village empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit wax candle burns on the ground by the left doorway in daylight; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A telegraph pole with wires stands at right by the road; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The foreground houses carry overhanging eaved roofs rather than plain flat mud roofs.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7dcb18a562c91046bf40a1a1a5ae2cb927648ef587d639fd40b861ae4d923b44": {
+   "key": "plate-homeland-vision-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A disembodied bearded head in a white cap floats on the wall of the right-hand house; the subject asks for the village empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles burn in daylight by the right doorway and down the lane; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A telegraph pole with wires stands at left in the lane; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The foreground houses carry overhanging eaved roofs rather than plain flat mud roofs.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "18abf052dddf97911e8469fa0978f0f3cb7dcc26a77e24b22a77fb734de5ddb8": {
+   "key": "plate-homeland-vision-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "Three houses carry cartoon eyes/faces on their walls (upper house at x470,y410 and two lower houses at x700,y940 and x920,y930); the subject asks for an empty village.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles burn in daylight by doorways; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A telegraph pole with wires stands at right and a stray wire crosses the sky at top right; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The foreground houses carry overhanging eaved roofs rather than plain flat mud roofs.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "dd840b4cbe12394a5f7f0ee73d1ae7090c40726192e5651c324b8364d4349fc6": {
+   "key": "plate-inner-courtyard-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle burns on the left bench although the subject asks for soft daylight and canon allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "There is no tulsi platform anywhere in the courtyard; only a loose sprig of leaves sits on the left bench, while canon and subject require a tulsi platform.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The overhanging carved timber galleries, brackets and knob-handled panel doors read as a European half-timbered inn, not a lime-plastered 1890s North Calcutta andarmahal.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The courtyard is lit like dusk with dark grey walls, and a cropped table edge clutters the bottom-left corner, against soft daylight and plain uncluttered corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d0b4e4a74fc3c2c8b79ccad294989ae9d8dab56a22d5d9377ee6dbcbdee2bf9d": {
+   "key": "plate-inner-courtyard-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "The open wooden door at centre right has a pair of cartoon eyes and brows drawn on it, a face on an object in a plate that must hold no figures.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle stands on the low wooden platform at left although the subject asks for soft daylight and canon allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No tulsi platform appears; the low wooden table with the pot is not a tulsi platform as canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass water pot has a tall curved hook-shaped spout or handle rising from its rim, an odd kettle-like form rather than a plain lota or kalshi.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The galleried timber upper storey and crumbling exposed-brick patches read as a European ruin rather than a lime-plastered Calcutta courtyard, and the light is dusk-dim, not daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d755cb5105d13396330b0fa0390e17792b8cb67d23e6b7f0d8900fe1826130b9": {
+   "key": "plate-inner-courtyard-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "At least ten lit wax candles burn on the balcony ledges, window sills and the right-hand step, making it an evening candlelit scene where the subject asks for soft daylight and canon forbids non-oil light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A sagging overhead cable or wire is strung across the courtyard between the two upper storeys at upper left, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No tulsi platform appears; a small potted plant by the far door stands in for it, while canon and subject require a tulsi platform.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A European wall lantern on a bracket, a tiled window awning and green shutters with timber balconies give a European town-square look, not an 1890s Calcutta andarmahal.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A cropped chair cuts into the left edge, cluttering the left corner against the house style's plain uncluttered corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "8b1827ef3bc64ee328213e801564c5bde8c956ec5e1167729eed074ed6487ff9": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both wall-bracket lanterns on the right-hand house are lit with flames although the subject says the lamps are unlit in clear midday light.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Several thin cables are strung along the right-hand facade above the lower windows and a downpipe runs down the wall, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The houses carry pitched clay-tile roofs with eaves instead of the flat roofs and parapets against the sky that canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The lane surface is plain smooth earth or concrete, not the brick paving canon gives the lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "53da3d6db69714c6f6526e3995ff4a9f54110a5a6c084d3b46d5b2a938c6830c": {
+   "key": "plate-lane-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both wall lanterns beside the right-hand door are lit with candle flames although the subject says the lamps are unlit in clear midday light; the flame is a candle, not an oil or kerosene wick.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Overhead cables run across the upper facade at right and string across the lane into the distance at left, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Most houses have pitched tiled roofs and eaves rather than flat roofs with parapets against the sky as canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A modern iron drain grating sits in the lane surface at bottom left and the paving is plain concrete-like ground rather than brick.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "a2761c188da5ab128b14608cce3ff4b9beefac74062cddede2600d5732050828": {
+   "key": "plate-lane-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "All five wall lanterns are lit with candle flames, including the large foreground lantern at right, although the subject says the lamps are unlit in clear midday light.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Cables are strung along the left facade and over the lane toward the far buildings, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The left houses have pitched clay-tile roofs with eaves and bracketed tiled door hoods instead of the flat roofs and parapets canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The lane is smooth plain ground, not brick paving as canon gives.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "aae80843ace808b7976523b7d091997f16095f54867d30e2c9b3e46fb9cbfc58": {
+   "key": "plate-lane-winter--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A grinning grey-haired man leans over the balcony at upper left; the subject requires the lane deserted and empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "All the wall-bracket lamps are lit and glowing (three visible, with candle flames inside); the subject says the lamps are unlit at eight in the morning.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Overhead wires/cables are strung across the lane and along the walls in the middle distance; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The houses have pitched terracotta-tile roofs with eaves instead of the canon's flat roofs with parapets.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "cac73e32c1a3e39319c5aad0605a205df61037525d0b0bc9563dea18f752b5e6": {
+   "key": "plate-lane-winter--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both wall lanterns on the right house are lit and glowing; the subject says the lamps are unlit at eight in the morning.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A utility pole with a street-light arm and sagging overhead wires stands at left in the haze, and cables cross the sky at top left; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The main houses have pitched terracotta-tile roofs with eaves instead of the canon's flat roofs with parapets.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A hooded statue-like silhouette stands on a far rooftop in the haze (about x245,y590), readable as a figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "0af0c9b7ac12b11e3bfaf2ba6b6578fbb522966e93852daed67d4bfd61d46604": {
+   "key": "plate-lane-winter--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A cartoon face with one eye peeks out beside the door of the brick house at right (about x1110,y800); the subject requires the lane empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both wall-bracket lamps are lit with visible flames; the subject says the lamps are unlit at eight in the morning.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Cables run across the brick house and through the haze; the canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Snow lies on the right-hand parapet, impossible in a Calcutta winter, and the houses have pitched tile roofs instead of flat roofs with parapets.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "0b88a20a073f565c0f891b4343713fbdc5bf57b1a169ec6c2ec95e3c3de850ff": {
+   "key": "plate-novel-vision-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The frame is a three-panel comic layout with beige gutters, not a single plate.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A boy in a waistcoat and tie stands between curtains in the lower right panel; the subject asks for no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles burn in both right-hand panels; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A cross stands on top of the tower, and the tower stands at the water's edge rather than above the river.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e925212f973b898b4a87f7d7bc028038e458bad4023966fed3fad2092557fc8a": {
+   "key": "plate-novel-vision-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A large lit wax candle dominates the lower left foreground and a candle sconce burns on the house at right; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The tower stands on a quay at water level rather than above the river, and a foreground timber frame and table crowd the left third of the plate.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "301ebb010255a9a1aafbe702835b569df90f33b9afb608029b8c8eed151f2ad3": {
+   "key": "plate-novel-vision-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "The full moon has a cartoon eye and nose (upper right of the tower), an anthropomorphic face in an empty plate.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "The image is set inside a beige paper border with rough edges, breaking the clean image edges the house style requires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit wax candle in the foreground and a candle sconce at right burn; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The tower stands at street level beside a canal rather than above a river.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "8fa9b2b1d7434abe5a4287d4181da39e0831c90d80007bc725c17a5ecd87971d": {
+   "key": "plate-pass-vision-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "An old turbaned man peers out of a hut at lower left; the subject asks for an empty pass with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "Huts, houses and a fence line the track, turning the empty mountain pass into a village street.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles sit on the roofs and walls (five flames) in daylight; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A tall wooden pole stands beside the track at centre left, reading as a telegraph pole; the canon review list forbids poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The light is a warm low dusk glow rather than the dry bright daylight the subject asks for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3ac9619ce1fb15f33b3595fc312943b4a51da46c51af3915afad29791780f39b": {
+   "key": "plate-pass-vision-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A large grey-bearded man in a white head shawl fills the lower left foreground; the subject asks for an empty pass with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "Houses with doors and eaves line both sides of the track, turning the empty pass into a village street.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lit wax candle in a wall sconce burns on the right-hand house in daylight; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A thin wooden pole stands beside the track at centre; the canon review list forbids poles.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "651d90bff427f1642129f7073eb8423468c0f655fda5cc66c6d17f2d33282984": {
+   "key": "plate-pass-vision-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two bearded old men lean out of a window at left; the subject asks for an empty pass with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "Houses, a bench and a doorway line the track, turning the empty pass into a village street.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit wax candles burn on the roof, a stand and a far wall in daylight; the canon review list allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A telegraph pole with a cross-arm and wire stands on the slope behind the right-hand house; the canon review list forbids wires or poles.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e459c39ada7bcda95103f2a2faaad15e9f88be4796899e8fb987dddc17631050": {
+   "key": "plate-street-door-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A grey-haired cartoon man in a waistcoat leans out of the upper half of the street door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a wall sconce burns beside the door in a scene the subject sets in daylight, a light source canon does not allow.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The door is a European stable door with a brass letterbox slot, beside a glazed curtained casement and a shop awning at right, a European street rather than an 1890s North Calcutta lane house.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A raised stone pavement with a kerb separates the house from the brick road, which is a Western street layout; canon puts iron-barred windows straight onto a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "221a6c4999ad28ba3556502ffb6db3e8dac1ced748b63d05c55f86ddf9a404a7": {
+   "key": "plate-street-door-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two grey-haired cartoon men in jackets look out through the glass panels of the street door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Three lit wax candles stand on the window sill although the subject sets the scene in daylight and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The glazed panel door with a brass letterbox, the large glazed casement window and the iron downpipe make a European townhouse rather than an 1890s Calcutta lane house with iron-barred windows.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A kerbed pavement and a separate road strip run across the bottom of the frame, a Western street layout rather than a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "f08836f03481e3d7347a79e1f99d0c93c1066f4328f14723e3c971c168722b6e": {
+   "key": "plate-street-door-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "An elderly grey-haired cartoon man in a brown coat stands in the half-open stable door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The wall lantern beside the door is lit, in a scene the subject sets in daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A stable door with a brass letterbox, a glazed curtained casement and a dark slate-grey facade read as a European street, not a lime-plastered 1890s North Calcutta lane house with iron-barred windows.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The kerbed raised pavement before the house is a Western street layout rather than a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3a0feb09eb85efc6cfb973a98b00d3f9ca30268fe17cf3c015bcd4b45c52cc38": {
+   "key": "plate-study-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a holder burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The books sit on a bracketed wall shelf high on the wall rather than a low shelf, and the floor is red-painted plank boards rather than a red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The view through the window shows a European cobbled street with pitched roofs and a wall lamp, and the window is a glazed sash, not the narrow brick Calcutta lane with flat roofs and parapets.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "77b56616776744da90b64b2d1d920f226bde40f59f9cc102597c1595f2e94af5": {
+   "key": "plate-study-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The room's right wall is missing: the red floor runs straight into an outdoor cobbled street with a downpipe and houses, an impossible space for a closed front study.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a tall holder burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The outside street is a European town with a chimney, a wrought-iron balcony, green shutters and a wall lamp, and the books sit on a high wall shelf on red plank boards rather than a low shelf on a red-oxide floor.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "fc5bc20103ba56d337fcf2177ecb1781d6002d30df071201e1e153d0ee9010ee": {
+   "key": "plate-study-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A street lamp on a tall pole is visible through the window in the lane outside, and the review list forbids poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The books sit on a bracketed wall shelf rather than a low shelf, the floor is red plank boards rather than a red-oxide floor, and the window view is a European cobbled street rather than a brick Calcutta lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "9a4d664af421f3e964f47eb90aa0793b4574c6d507c4670d866544a2d2302986": {
+   "key": "plate-wedding-courtyard-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "The mango hanging on the right bamboo post has a cartoon eye and brow (about x1140,y630), an anthropomorphic face in an empty plate.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The three glass chandeliers hold lit candles on a wedding morning; the canon review list allows no light source other than oil or kerosene lamps and the subject is daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large ripe mango fruits hang on the posts instead of garlands of mango leaves on the doorframes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The chandeliers hang from the awning's bamboo frame rather than on the verandas as the subject says; a lantern on the wall at right adds another lamp.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "691bf9e6cf5c17085ff5b503ecf6f0377c6e703cfb8030f34fb364fc3781dfdb": {
+   "key": "plate-wedding-courtyard-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The three glass chandeliers burn lit candles on a wedding morning; the canon review list allows no light source other than oil or kerosene lamps and the subject is daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Strings of ripe mango fruits hang between the doors instead of garlands of mango leaves on the doorframes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The awning is a lean-to against one veranda rather than spanning the paved courtyard, and the chandeliers hang from its frame rather than on the verandas.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "0891dd72e01f64ce85792c0519da1efc10cc1f9d2447d8e8993635b191de4aae": {
+   "key": "plate-wedding-courtyard-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "The central door and both side doors carry cartoon eyes (and brows), anthropomorphic faces in an empty plate.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Lit candles stand in clusters on the paving, in wall sconces and in the chandelier on a wedding morning; the canon review list allows no light source other than oil or kerosene lamps and the subject is daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Ripe mango fruits hang on the bamboo posts instead of garlands of mango leaves on the doorframes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The awning and hanging lanterns form a corridor-like canopy; chandeliers hang from the awning rather than on the verandas.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  }
+ }
+}

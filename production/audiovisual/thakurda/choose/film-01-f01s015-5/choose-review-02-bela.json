@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f96bd8c4c7ad432313219c8d16ca0cf8a9cb14898c8f35f9a7380e35c7a9f513",
+  "scope": "film-01-f01s015-5",
+  "reviewer": "bela",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 3, "period": 3, "identity": 1, "motion": 2, "story": 1},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "composition": "narrator's back and head fill the lower centre of the whole clip and hide the focal subject; the two gentlemen are small and centred behind him, not left/right foreground",
+      "identity": "strip 1 frame 1 shows the narrator's face, frame 2 onward is the back of his head: he turns his back to camera, and the hair shape changes between frames",
+      "motion": "hard pop at strip 1 frame 1 to 2 (face to back of head); a fan-like orange object appears and vanishes in segment 2 beside the narrator's shoulder",
+      "story": "the shot needs the narrator facing us, seated on the dais and receiving worship; here his face is never seen, so the complacent pleasure is lost"
+    },
+    "B": {
+      "anatomy": "segment 2 hands clasped at chest change shape frame to frame, fingers blur together; face distorts on the late laughing frames",
+      "identity": "skin tone darkens and the jaw and face shift from the first frames to segment 2; white cuffs appear that the start frame lacks",
+      "motion": "expression morphs abruptly from a calm look to a wide laugh around the last frames of segment 1, with a face jump at the join into segment 2"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the back-of-head framing were accepted as an intended over-the-shoulder shot and B's face drift were judged worse"
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s019",
+ "clips": [
+  {
+   "shot": 14,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the picked still, static locked-off camera, motion as the plan names it",
+   "start_still_sha256": "f352975871ed59ecf343df915205bd42410a725ce6d30fce5a4c4a041aa5ce54",
+   "job_id": "job_f98de54c-9567-42e6-abe2-950839992cd2",
+   "credits": 60,
+   "file": "f01s019-14.mp4",
+   "sha256": "5ecf39cfeb7ab898745d3e60d417fe2da6e184f837ec8a2a109105f0a8178d8f",
+   "retrieved_at": "2026-12-09T19:16:05Z"
+  }
+ ]
+}

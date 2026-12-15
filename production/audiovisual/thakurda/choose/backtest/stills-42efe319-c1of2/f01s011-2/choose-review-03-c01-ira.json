@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "351dda3defb0e7c089c75e5c0fe046b9fe6794e2d142b07014ea6bf29e28488f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-2",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "period": "hanging yellow globe lamps that read as electric bulbs, and a clock face on the roof tower"
+    },
+    "C": {
+      "anatomy": "the man at lower left has a stiff, flat-footed stance and the figure on the steps blends into the dark pillar",
+      "identity": "men in long dark overcoat-like coats rather than period dress",
+      "story": "four people walk the courtyard where the brief says deserted and quiet"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's seated figure at the pillar is judged to break the deserted rule more than B's lone standing figure, and its clock and hanging globes are read as period lamps; B has the lamps on every balcony and step and the two staircases."
+}

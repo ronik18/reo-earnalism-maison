@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "ee1040e29b67cc6e9d2f3a22139318fab2746e33147b296bdd3ba284c7df6412",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-2",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "look only: the brass pot hangs on a shoulder strap behind her hip like a bag, but arm, hand and face read cleanly through the bars",
+      "period": "look only: a small plate with marks on the wall at upper left could read as a switch plate"
+    },
+    "B": {
+      "anatomy": "the brass pot floats separately to the right of her, touching no hand or hip, and her sleeve shows a white inner layer plus a blue cuff, centre left",
+      "story": "she stands facing the camera clutching her sari rather than walking the lane with the pot on her hip"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the floating pot were read as a pot on a wall niche and its calmer face were preferred to A walking pose"
+}

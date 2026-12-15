@@ -5,7 +5,7 @@
   "status": "chosen",
   "chosen_by": "owner (Earnalism)",
   "chosen_at": "2026-12-02",
-  "note": "Narrators approved by the owner on 30 Nov 2026 (Subhajit for Bengali, Sakshi for English; English tempo 1.08 on 1 Dec). Character voices chosen 2 Dec 2026 after the audition (production/audiovisual/elevenlabs-audition-20261201): male-1 Rahat (Kailash Babu), male-2 VALF; female-1 Israt, female-2 Girija, female-3 Indrani K (her pronunciation of 'patri' must be fixed and re-tested before she is used).",
+  "note": "Narrators approved by the owner on 30 Nov 2026 (Subhajit for Bengali, Sakshi for English; English tempo 1.08 on 1 Dec). Character voices chosen 2 Dec 2026 after the audition (production/audiovisual/elevenlabs-audition-20261201): male-1 Rahat (Kailash Babu), male-2 VALF; female-1 Israt, female-2 Girija, female-3 Indrani K (her pronunciation of 'patri' must be fixed and re-tested before she is used). 7 Dec 2026: the English narrator is now Magellan - Deep Documentary Narrator (owner decision for the English documentary series); Sakshi (XdbTvfQSkW1sgZYKdZdF, tempo 1.08, cps 10.4) was the English narrator before. Magellan's cps 14.0 is an estimate (a documentary pace) until its first take is measured.",
   "bn": {
     "narrator": {
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
@@ -105,22 +105,19 @@
   },
   "en": {
     "narrator": {
-      "voice_id": "XdbTvfQSkW1sgZYKdZdF",
-      "voice_name": "Sakshi – Warm Bedtime Storyteller",
+      "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+      "voice_name": "Magellan - Deep Documentary Narrator",
       "settings": {},
-      "post": {
-        "atempo": 1.08
-      },
-      "cps": 10.4,
+      "cps": 14.0,
       "traits": {
-        "age": "young",
-        "register": "gentle, soothing bedtime storyteller"
+        "age": "adult",
+        "register": "deep, grounded documentary narrator, calm authority, clear diction, unhurried"
       },
       "rights": {
-        "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
-        "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
-        "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
-        "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Sakshi"
+        "basis": "ElevenLabs Voice Library professional voice, decided by the owner for the English series (owner, 7 Dec 2026: \"We already decided the voice to be Magellan-Deep-Documentary-Narrator\")",
+        "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (the same Voice Library professional-voice terms the owner confirmed on 3 Dec 2026 for the previous English narrator; owner to re-confirm for this voice)",
+        "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (as confirmed by the owner on 3 Dec 2026 for Library voices)",
+        "recorded_by": "ElevenLabs Voice Library, voice CJlEMfhTiz6ruIfdcWB8 (Magellan - Deep Documentary Narrator), found by creative_list_voices on 7 Dec 2026"
       }
     },
     "male": [],

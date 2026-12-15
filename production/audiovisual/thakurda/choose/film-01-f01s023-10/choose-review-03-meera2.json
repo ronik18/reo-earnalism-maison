@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "2876f591c4246e0a6d40a85cda249ab93900348da73409659f2c24d99efcf61a",
+  "scope": "film-01-f01s023-10",
+  "reviewer": "meera2",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "motion": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "from segment 1 frames 9-12 the narrator drifts to centre and fills the frame, covering Kusum; the focal point becomes a black back of hair",
+      "anatomy": "segment 2 lower-left: a stray small face with open mouth and yellow cap pops up at the bottom edge beside the narrator, a duplicated or extra head; Kusum's body also slides and drops out of frame in segment 1 frames 7-11",
+      "identity": "the extra yellow-capped figure at lower left is not in the cast; Kusum turns to a different head angle and vanishes behind the narrator",
+      "motion": "Kusum lunges low and sideways rather than gliding, the narrator swells in size; the join frames are clean but segment 1 ends in an abrupt hide-out",
+      "story": "the narration needs Kusum facing us with flashing eyes; here she is hidden behind the narrator for most of the clip"
+    },
+    "B": {
+      "period": "a small glowing red and yellow object appears beside the narrator's hands near the bed from segment 1 frame 7 on and persists; it reads as an unexplained glow, last frame a yellow smear at the extended hand",
+      "motion": "almost static for 13 seconds of strip: only slight sway, no springing up or turn; the last frame jumps to a sudden arm extension",
+      "story": "Kusum stays small at left, side-on, no visible flash of anger or confrontation; the beat is barely acted"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the stray yellow-capped face at the bottom of segment 2 were a harmless sheet artefact or could be cropped or covered by the zoom, and root wants the more active confrontation (Kusum springing toward the narrator) rather than B's near-static, glow-marked take"
+}

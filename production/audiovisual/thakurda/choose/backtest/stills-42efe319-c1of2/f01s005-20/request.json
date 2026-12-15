@@ -1,0 +1,97 @@
+{
+  "bindings_sha256": "11f651c06671d70b211b85f48463720755a2902e0e6046412367e59a7c50fd99",
+  "context": {
+    "narration": "বাড়ির এঁয়ারা সকলে ভাল আছেন? ইত্যাদি।",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "তোমাদের রাখালের খবর কি?",
+        "position": "before",
+        "shot": 19,
+        "subject": "the open front door of a lane house, a brass water pot and washed white cloths on a line in the courtyard beyond, in warm midday light",
+        "transition_in": "cut"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.03
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "position": "after",
+        "shot": 21,
+        "subject": "the arched doorway of Kailas babu's lodging, empty, the sunlit lane still beyond it",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s005",
+    "scene_narration": "তখন বয়স অল্প ছিল সেই জন্য এইরূপ তর্ক করিতাম রাগ করিতাম— এখন বয়স বেশী হইয়াছে এখন মনে করি, ক্ষতি কি! আমার ত বিপুল বিষয় আছে, আমার কিসের অভাব? যাহার কিছু নাই, সে যদি অহঙ্কার করিয়া সুখী হয়, তাহাতে আমার ত শিকি পয়সার লোকসান নাই, বরং সে বেচারার সান্ত্বনা আছে। ইহাও দেখা গিয়াছে আমি ব্যতীত আর কেহ কৈলাস বাবুর উপর রাগ করিত না। কারণ, এত বড় নিরীহ লোক সচরাচর দেখা যায় না। ক্রিয়াকর্ম্মে সুখে দুঃখে প্রতিবেশীদের সহিত তাঁহার সম্পূর্ণ যোগ ছিল। ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন— যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত। এই জন্য কাহারও সহিত তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত; ভাল ত? শশি ভাল আছে? আমাদের বড় বাবু ভাল আছেন? মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি? তোমাদের রাখালের খবর কি? বাড়ির এঁয়ারা সকলে ভাল আছেন? ইত্যাদি।",
+    "scene_spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
+    "shot": 20,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "pull_out",
+        "pan_x": 0.0,
+        "zoom": -0.05,
+        "zoom0": 1.17
+      },
+      "framing": "wide",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kailas babu a small white figure walking away down the long sunlit lane, one hand raised as if still asking",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      83.106,
+      88.889
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "f1201d420d5ba43c146bf1af19557f1268b059cb8ae0d348b3feb7e25b2d16cd",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-20",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "anachronisms": [],
+ "anchor_similarity": null,
+ "eyes": 0,
+ "hands_detached": false,
+ "needs_review": true,
+ "notes": [
+  "face check did not run: model not loaded",
+  "hand check did not run: RuntimeError: hand model not loaded",
+  "period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+ ],
+ "pass": false
+}

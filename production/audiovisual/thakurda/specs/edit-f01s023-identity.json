@@ -1,0 +1,43 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s023-3",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s023-3--c3.png"
+   },
+   "refs": [
+    {
+     "job": "stills-8952ce07",
+     "file": "anchor-narrator-1--c3.png"
+    }
+   ],
+   "instruction": "Make the laughing young man the same man as in the reference picture: his fair oval face, a thin neat black moustache on his upper lip, black hair neatly side-parted, and a long cream silk panjabi shirt with a cream shawl over one shoulder instead of the dark brown shirt; keep his head tilted back, his eyes shut and his mouth open in loud laughter, the doorway, the warm lamp light and the shadow on the wall exactly as they are",
+   "negative": "bare upper lip, no moustache, beard, goatee, stubble, messy hair, dark brown shirt, different face, extra people, text, watermark",
+   "seed": 2321,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-11",
+   "source": {
+    "job": "stills-thakurda-defects",
+    "file": "f01s023-11--c3.png"
+   },
+   "refs": [
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-kailas-2--c3.png"
+    }
+   ],
+   "instruction": "Make the old man the same man as in the reference picture: a smooth clean-shaven chin (remove the small white goatee), a full white moustache, kind lined face with calm natural eyes of normal size, thick white eyebrows; keep his white folded pagri, his white jamajora coat, his gentle smile, his hands folded at his chest with five fingers each, the arched doorway, the two wall lamps and the room exactly as they are",
+   "negative": "goatee, beard, chin beard, stubble, bulging eyes, oversized eyes, rubber-hose cartoon, extra fingers, fused fingers, missing fingers, extra hands, different turban, text, watermark",
+   "seed": 2331,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

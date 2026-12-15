@@ -1,0 +1,55 @@
+{
+  "art_dir": "../clip-sources",
+  "scenes": [
+    "f01s010",
+    "f01s011",
+    "f01s012",
+    "f01s013",
+    "f01s014",
+    "f01s015",
+    "f01s016",
+    "f01s017"
+  ],
+  "items": [
+    {
+      "key": "f01s014-12",
+      "shot": 12,
+      "image": "f01s014-12.png",
+      "continue_from": null,
+      "seed": 72448,
+      "width": 896,
+      "height": 512,
+      "prompt": "Warm window daylight slowly brightens across the cream engineering drawing of the sluice gates while dust motes drift through the light above the brass compass and set squares. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s014-12-c1",
+      "shot": 12,
+      "image": null,
+      "continue_from": "f01s014-12",
+      "seed": 72449,
+      "width": 896,
+      "height": 512,
+      "prompt": "A gentle breath of air lifts the edge of the drawing and lets it settle back flat beside the celluloid set squares, the daylight steady. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s014-12-t2",
+      "shot": 12,
+      "image": "f01s014-12.png",
+      "continue_from": null,
+      "seed": 72450,
+      "width": 896,
+      "height": 512,
+      "prompt": "Warm window daylight slowly brightens across the cream engineering drawing of the sluice gates while dust motes drift through the light above the brass compass and set squares. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s014-12-t2-c1",
+      "shot": 12,
+      "image": null,
+      "continue_from": "f01s014-12-t2",
+      "seed": 72451,
+      "width": 896,
+      "height": 512,
+      "prompt": "A gentle breath of air lifts the edge of the drawing and lets it settle back flat beside the celluloid set squares, the daylight steady. Static locked-off camera, smooth natural motion."
+    }
+  ]
+}

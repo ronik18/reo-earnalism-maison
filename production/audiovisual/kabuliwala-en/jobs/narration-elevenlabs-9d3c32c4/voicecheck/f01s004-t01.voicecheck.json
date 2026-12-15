@@ -1,0 +1,63 @@
+{
+ "pass": null,
+ "failures": [],
+ "metrics": {
+  "duration_s": 45.36,
+  "speech_s": 38.88,
+  "empty": false,
+  "pitch_median_hz": 103.52976987724682,
+  "pitch_spread_st": 8.129749063316163,
+  "monotone_frac": 0.0,
+  "monotone_windows": 5,
+  "max_run_s": 5.432199999999998,
+  "rate": 4.320987654320987,
+  "tail_dbfs": -38.76046922854959,
+  "brightness_db": -27.186088982203405,
+  "jump_rate": 1.0030864197530864,
+  "click_rate": 0.0,
+  "zero_run_s": 0.0,
+  "true_peak_dbfs": -0.8569858554561173,
+  "clipped_samples": 0,
+  "level_dbfs": -17.748398117624937,
+  "words": {
+   "run": false,
+   "reason": "no Whisper transcript or no source text given"
+  }
+ },
+ "not_run": [
+  "words"
+ ],
+ "warnings": [
+  "tail"
+ ],
+ "warning_values": {
+  "tail": {
+   "measured": -38.7605,
+   "limit": -50.0,
+   "calibrated": false
+  }
+ },
+ "engine": "elevenlabs",
+ "flags": [
+  {
+   "code": "pitch_median",
+   "t_s": 13.5,
+   "value": 2.06
+  }
+ ],
+ "expected_s": 42.378,
+ "ran": [
+  "duration",
+  "pitch_median",
+  "pitch_spread",
+  "monotone",
+  "no_breath",
+  "tail",
+  "brightness",
+  "jumps",
+  "clicks",
+  "digital_zero",
+  "clipping",
+  "silent"
+ ]
+}

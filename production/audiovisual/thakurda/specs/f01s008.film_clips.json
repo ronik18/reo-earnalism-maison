@@ -1,0 +1,46 @@
+{
+ "scene": "f01s008",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s008-7",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71828,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7",
+   "seed": 71829,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71830,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7-t2",
+   "seed": 71831,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "binding": {
+    "clips": {
+      "3": {
+        "frames": 144,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "vidIQ/veo-3.1-lite",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+            "read_on": "2026-12-07",
+            "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 100,
+        "source": {
+          "job_id": "job_7e725555-aeca-4311-8a1e-b57e4c6bb98e",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite",
+          "origin": "hosted",
+          "provider": "vidIQ",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s003-3h.mp4",
+            "frames": 144,
+            "key": "f01s003-3h",
+            "motion_gate": "gated on adoption",
+            "sha256": "7d9b209107a43eddbd46afb68aacbd9e0558ece8e578f0a36a2c1c14dfd2c46f"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "3": {
+        "credit_unit": "vidIQ credits",
+        "credits": 60,
+        "file": "f01s003-3.mp4",
+        "film_frames_covered": 144,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0177,
+            "last_hist": 0.1014,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 8,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "job_7e725555-aeca-4311-8a1e-b57e4c6bb98e",
+        "key": "f01s003-3h",
+        "model": "veo-3.1-lite",
+        "needs_frames": 100,
+        "prompt": "Image-to-video of the picked still, static locked-off camera, motion as the plan names it",
+        "provider": "vidIQ",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-09T19:16:05Z",
+        "sha256": "7d9b209107a43eddbd46afb68aacbd9e0558ece8e578f0a36a2c1c14dfd2c46f",
+        "source": {
+          "fps": 24.0,
+          "frames": 144,
+          "seconds": 6.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "5468410bbd61c6c2d50221a7bb7ad733a579717c4dd0166349b14490756e0e52",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+          "read_on": "2026-12-07",
+          "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+        },
+        "vidiq_job_id": "job_7e725555-aeca-4311-8a1e-b57e4c6bb98e"
+      }
+    }
+  },
+  "files": {
+    "clips/f01s003-3h.mp4": "7d9b209107a43eddbd46afb68aacbd9e0558ece8e578f0a36a2c1c14dfd2c46f"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 180,
+      "import_credits": {
+        "vidIQ": 60
+      },
+      "month_cap": 3600,
+      "month_credits_after": {
+        "2026-12": 180
+      },
+      "providers": {},
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 60
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s003-3h",
+        "model": "veo-3.1-lite",
+        "shot": 3,
+        "source_job": "job_7e725555-aeca-4311-8a1e-b57e4c6bb98e",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s003"
+  },
+  "job_id": "adopt-f01s003-hosted-c2d2ebc7b5",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s003-3h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "dcd805e4176b953b03fcc466619ee6044f427090f5385dca96394b352c686376",
+  "scene": "f01s003",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s003/hosted.json",
+    "sha256": "847cf2b71940286ff3ffc2fb322b110bef4f03a1894923f1fca7e89fb5957157"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

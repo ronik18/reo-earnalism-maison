@@ -1,16 +1,16 @@
 {
   "narration": {
     "s_per_step": 8.2,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 1,
     "decode_s": 900,
     "export_s": 120,
     "source": "MEASURED — Modal L4, GitHub run 45825344446 (বিচারক narration chunk narration-film-01-r3-c1of2-r1), 26 Nov 2026",
-    "basis": "54 voice units (batch 8, bf16, default attention) took 437.7 s of notebook time including model load: 8.1 s per unit, rounded up to 8.2. Units are now <= 200 characters (shorter than in that run), so this is conservative. decode_s 900 kept: the first Modal run spent ~915 s on image build, pip and model download before the clock; later runs reuse the cached weights. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
+    "basis": "54 voice units (batch 8, bf16, default attention) took 437.7 s of notebook time including model load: 8.1 s per unit, rounded up to 8.2. Units are now <= 200 characters (shorter than in that run), so this is conservative. decode_s 900 kept: the first Modal run spent ~915 s on image build, pip and model download before the clock; later runs reuse the cached weights. units_per_hour 3.2 is the Colab L4 rate MEASURED by the owner on 6 Dec 2026 (batch b1: balance 383.57 -> 372.14 = 11.43 CU over 12,762 s of job time, about 3.2 CU/h; was 1.94). Colab CU accounting only; Modal is capped in dollars."
   },
   "stills": {
     "s_per_step": 3.0,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 4,
     "decode_s": 900,
     "export_s": 120,
@@ -18,11 +18,11 @@
     "gate_s_per_still": 6,
     "gate_source": "ESTIMATE — the stills gate (pip install mediapipe, two MediaPipe files, OWLv2 + DINOv2 downloads and load: 300 s; face, hand, OWLv2 and DINOv2 per still: 6 s). Replace with measured values from the first gated run; forecast gate_s = gate_setup_s + gate_s_per_still x stills, added after the margin.",
     "source": "MEASURED — Modal L40S, run of stills-film-01-r4-c1of2 (বিচারক film stills chunk 1), 27 Nov 2026",
-    "basis": "39 stills (FLUX.1-schnell, 4 steps, guidance 0, 1344x768, enable_model_cpu_offload) took 519.9 s of notebook time including model load: 11.9 s per still including offload swaps, about 3.0 s per step at 4 steps. decode_s 900 and export_s 120 kept (the first run also paid image build, pip and weight download; later runs reuse the cached weights), so the forecast stays conservative. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
+    "basis": "39 stills (FLUX.1-schnell, 4 steps, guidance 0, 1344x768, enable_model_cpu_offload) took 519.9 s of notebook time including model load: 11.9 s per still including offload swaps, about 3.0 s per step at 4 steps. decode_s 900 and export_s 120 kept (the first run also paid image build, pip and weight download; later runs reuse the cached weights), so the forecast stays conservative. units_per_hour 3.2 is the Colab L4 rate MEASURED by the owner on 6 Dec 2026 (batch b1: balance 383.57 -> 372.14 = 11.43 CU over 12,762 s of job time, about 3.2 CU/h; was 1.94). Colab CU accounting only; Modal is capped in dollars."
   },
   "music": {
     "s_per_step": 3.0,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 60,
     "decode_s": 900,
     "export_s": 60,
@@ -31,18 +31,18 @@
   },
   "reel_clips": {
     "s_per_step": 31.0,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 24,
     "decode_s": 180,
     "export_s": 120,
     "takes": 1,
     "source": "MEASURED — skills/earnalism-video/software/WAN22_COLAB.md (l4-balanced-v2 end-to-end clip times)",
-    "basis": "Profile l4-balanced-v2 (512x896, 121 frames, 24 fps = 5.041667 s per clip, 24 steps, guidance 5). Since R20 the reel_clips forecast is clip_s x shots x 1.15 margin: clip_s 500 s is the measured end-to-end time per finished clip, rounded up from the slowest observation (476.34, 479.08, 484.71, 490.90, 495.04, 499.95 s). One batch holds at most 5 shots so it fits one Wan job's 2700 s wall. s_per_step 31.0, decode_s 180 and export_s 120 are the earlier step-based inputs, kept for the record and no longer used for reel_clips. takes 1: the wan22 batch contract allows one start per shot. units_per_hour 1.94 is the observed L4 session rate.",
+    "basis": "Profile l4-balanced-v2 (512x896, 121 frames, 24 fps = 5.041667 s per clip, 24 steps, guidance 5). Since R20 the reel_clips forecast is clip_s x shots x 1.15 margin: clip_s 500 s is the measured end-to-end time per finished clip, rounded up from the slowest observation (476.34, 479.08, 484.71, 490.90, 495.04, 499.95 s). One batch holds at most 5 shots so it fits one Wan job's 2700 s wall. s_per_step 31.0, decode_s 180 and export_s 120 are the earlier step-based inputs, kept for the record and no longer used for reel_clips. takes 1: the wan22 batch contract allows one start per shot. units_per_hour 3.2 is the Colab L4 rate MEASURED by the owner on 6 Dec 2026 (batch b1: balance 383.57 -> 372.14 = 11.43 CU over 12,762 s of job time, about 3.2 CU/h; was 1.94). Colab CU accounting only; Modal is capped in dollars.",
     "clip_s": 500.0
   },
   "retouch": {
     "s_per_step": 1.0,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 30,
     "decode_s": 900,
     "export_s": 120,
@@ -51,18 +51,27 @@
   },
   "edit": {
     "s_per_step": 10.0,
-    "units_per_hour": 1.94,
+    "units_per_hour": 3.2,
     "steps": 40,
     "decode_s": 1500,
     "export_s": 120,
     "source": "MEASURED 2026-11-26: ~400 s/image at 40 steps on L4 NF4 with offload (first run); A100 int8 assumed no faster until measured",
     "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download"
   },
+  "sheets": {
+    "s_per_step": 10.0,
+    "units_per_hour": 3.2,
+    "steps": 50,
+    "decode_s": 1500,
+    "export_s": 120,
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run",
+    "basis": "unmeasured; edit rate as forecast (14 Dec 2026)"
+  },
   "film_clips": {
     "clip_s_hd": 900,
     "clip_s_hd_a100": 215,
     "clip_s_sd": 435,
-    "units_per_hour_l4": 2.4,
+    "units_per_hour_l4": 3.2,
     "units_per_hour_a100": 4.5,
     "decode_s": 900,
     "export_s": 120,
@@ -75,16 +84,19 @@
   "film_max_wan_shots_per_scene_source": "owner, 29 Nov 2026 (\"Go with C plus B\"): films are mostly slow camera glides over stills with a Wan clip only for a scene's key beat, about US$1-2 a scene; plan-shots refuses a plan with more motion \"wan\" shots (R12) unless the owner overrides at that scene's approval (--allow-wan-over N --by --reason); a title's orchestrate.json max_wan_shots_per_scene may only lower this limit",
   "elevenlabs_monthly_credits": 441650,
   "elevenlabs_monthly_credits_source": "account_get_usage on 3 Dec 2026: tier creator, character_limit 441650, character_count 31718, annual billing, monthly refresh; supersedes docs/OWNER_TASKS.md 363,000",
-  "modal_month_cap_usd": 42.5,
-  "modal_month_cap_usd_source": "owner, 29 Nov 2026: approved US$100; Modal's Starter plan allows a workspace limit of at most US$42.50",
-  "modal_title_cap_usd": 6,
-  "modal_title_cap_usd_source": "owner, 29 Nov 2026: US$6 per title over the title's whole life, within the shared monthly cap (docs/OWNER_TASKS.md)",
+  "modal_month_cap_usd": 100000,
+  "modal_month_cap_usd_source": "owner, 8 Dec 2026: \"Ignore the US$42.50 month cap permanently from all places and get the Thakurda audiovisual fully ready\" - the repository month cap is lifted to the code ceiling of US$100 (the approved ceiling of 29 Nov 2026); Modal's own workspace spend limit (Starter plan, US$42.50) is a provider setting only the owner can change, and the per-title caps stand Owner, 9 Dec 2026: \"Consider no cap on modal.\" Root sets the repository ceilings (month, per-title, and every override) to the US$100000 code ceiling, which is no cap in practice; the Modal workspace's own spend limit is a provider setting only the owner can raise. Every job still goes through the modal-jobs workflow and is logged.",
+  "modal_title_cap_usd": 100000,
+  "modal_title_cap_usd_source": "owner, 5 Dec 2026: US$10 per title over its whole life, inside the US$42.50 month cap (the whole-film worst case of US$30.82 does not fit: a title's Modal work holds at US$10 and the rest runs on Colab or waits for the owner) Owner, 9 Dec 2026: \"Consider no cap on modal.\" Root sets the repository ceilings (month, per-title, and every override) to the US$100000 code ceiling, which is no cap in practice; the Modal workspace's own spend limit is a provider setting only the owner can raise. Every job still goes through the modal-jobs workflow and is logged.",
   "modal_title_cap_usd_overrides": {
-    "atithi": 7,
-    "samapti": 7,
-    "megh-o-roudra": 7
+    "atithi": 100000,
+    "samapti": 100000,
+    "megh-o-roudra": 100000,
+    "thakurda": 100000
   },
-  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026: \"Allow up to US$7\" for the three long titles atithi, samapti and megh-o-roudra only; every other title keeps modal_title_cap_usd. Keys are title slugs (production/audiovisual/<slug>); an unknown slug, a non-number or a cap below modal_title_cap_usd refuses every Modal request",
+  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs. Owner, 7 Dec 2026: thakurda US$20 (US$10 more than the title cap, still inside the US$42.50 month cap), for its remaining Wan clip jobs; raised to US$26 the same day (owner: \"Raise Thakurda's cap by US$6\"), then to US$34 (owner: \"Raise to US$34 and request both.\") so the three A100 take-1 jobs and the re-roll can all be reserved at once; the month cap still bounds the total Then to US$35.20 (owner, 7 Dec 2026: \"Raise Thakurda's cap by US$1.20 and request it.\") so the s15/5 and s26/10 re-roll (worst case US$3.60 against US$2.49 left) can be reserved. Then to US$35.80 (owner, 7 Dec 2026), then to US$39.70 (owner, 8 Dec 2026, in this chat: \"Yes, raise the Thakurda cap to US$39.70\", confirming the choice relayed by the orchestrating session) for one stills chunk of the continuity defects and one Wan re-take; then to US$48.00 (owner, 8 Dec 2026: \"unblock take3-2 (worst-case US$3.10) as well immediately\" and \"get the Thakurda audiovisual fully ready\"; spent and pending US$40.95 plus take3-2 US$3.10 plus one more retake of reserve); the month cap is lifted to US$100 (owner, 8 Dec 2026). Then to US$52.00 (owner, 8 Dec 2026: \"Raise the Modal monthly cap if needed for reroll.\", read by root as funding the f01s010-13 and f01s025-8 re-rolls: the month cap was already US$100 and not binding, the Thakurda title override was; spent and pending US$46.49 plus take9 worst case US$3.10 needs US$49.59). Owner, 9 Dec 2026: \"Consider no cap on modal.\" Root sets the repository ceilings (month, per-title, and every override) to the US$100000 code ceiling, which is no cap in practice; the Modal workspace's own spend limit is a provider setting only the owner can raise. Every job still goes through the modal-jobs workflow and is logged.",
+  "usd_inr": 92.75,
+  "usd_inr_source": "owner, 7 Dec 2026: 1 USD = 92.75 INR (for converting the owner's INR figures and bills; no cap is computed from it)",
   "modal_usd_per_hour": {
     "L4": {
       "usd_per_hour": 0.8,
@@ -112,5 +124,45 @@
     }
   },
   "eleven_redo_share": 0.15,
-  "eleven_redo_share_source": "Owner approval 3 Dec 2026: redo reserve = 15% of first-pass credits (owner message in the root session)."
+  "eleven_redo_share_source": "Owner approval 3 Dec 2026: redo reserve = 15% of first-pass credits (owner message in the root session).",
+  "runpod_measured": {
+    "edit": {
+      "usd_per_item": 0.12,
+      "s_per_item": 185,
+      "load_s": 200,
+      "usd_per_hour": 2.11,
+      "source": "MEASURED 14 Dec 2026 (Thakurda batch-20261214, RunPod A100 80GB PCIe): about 185 s per Qwen-Image-Edit-2511 candidate (145-227 s), about 200 s model load per job, about US$2.11 an hour, about US$0.12 per candidate with the load and pod start; an expected figure for the owner, never the reservation (the worst case stays the reservation)"
+    }
+  },
+  "runpod_usd_per_hour": {
+    "A100-80GB": {
+      "usd_per_hour": 2.2,
+      "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave A100 80GB Secure Cloud from US$1.64 (PCIe) to US$2.19 (SXM) an hour; a GPU whose live catalog price (GET /v2/catalog/gpus, price.secure) is above this is never taken"
+    },
+    "H100-80GB": {
+      "usd_per_hour": 3.0,
+      "source": "ceiling, not a price: owner, 13 Dec 2026 ('Yes, I need results ASAP'), approving H100 and H200 as fallbacks behind the A100 80 GB at a US$3.00 an hour ceiling after the first RunPod test found no A100 80 GB in stock; the live catalog price (GET /v2/catalog/gpus, price.secure) must be at or below this"
+    },
+    "H200": {
+      "usd_per_hour": 3.0,
+      "source": "ceiling, not a price: owner, 13 Dec 2026 ('Yes, I need results ASAP'), approving H100 and H200 as fallbacks behind the A100 80 GB at a US$3.00 an hour ceiling after the first RunPod test found no A100 80 GB in stock; the live catalog price (GET /v2/catalog/gpus, price.secure) must be at or below this"
+    },
+    "L40S": {
+      "usd_per_hour": 1.0,
+      "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave L40S Secure Cloud US$0.86 an hour; the live catalog price must be at or below this"
+    },
+    "L4": {
+      "usd_per_hour": 0.8,
+      "source": "ceiling, not a price: raised from US$0.60 to US$0.80 an hour by the owner, 14 Dec 2026 ('Raise the L4 cap to US$0.80 and run it'), equal to Modal's L4 rate, after no Secure Cloud L4 was listed at US$0.60 (workflow run 49324912139). Earlier: runpod.io/pricing listings seen in a 13 Dec 2026 web search gave no L4 figure; the live catalog price must be at or below this"
+    },
+    "disk_gb_hour": {
+      "usd_per_hour": 0.00014,
+      "source": "RunPod container disk US$0.10 per GB-month while the pod runs (runpod.io/pricing, Dec 2026) = US$0.000137 per GB-hour, rounded up"
+    },
+    "start_overhead": {
+      "seconds": 1500,
+      "source": "eav.runpod_run.PROVISION_S: pod start, image pull and the relay answering, billed from the create call"
+    }
+  },
+  "runpod_usd_per_hour_source": "owner, 13 Dec 2026: \"Yes, add RunPod and build the route\" (references/runpod-route.md). RunPod runs share the GPU route's caps (modal_month_cap_usd, modal_title_cap_usd and its overrides) and ledger rows; these ceilings only price the worst case and bound which GPUs a run may take. Root may lower a ceiling; raising one above a figure RunPod publishes is the owner's."
 }

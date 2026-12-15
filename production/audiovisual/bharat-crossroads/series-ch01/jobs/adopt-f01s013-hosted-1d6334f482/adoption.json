@@ -1,0 +1,179 @@
+{
+  "binding": {
+    "clips": {
+      "4": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/veo-3.1-lite-el",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 82,
+        "source": {
+          "job_id": "BywsOClsXrOLC1leCL0p",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite-el",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s013-4h.mp4",
+            "frames": 192,
+            "key": "f01s013-4h",
+            "motion_gate": "gated on adoption",
+            "sha256": "90811423be9a70dca685e30306de3ec4d362a47a272d57760527005727332e60"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "4": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 2424,
+        "file": "f01s013-4-el.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0182,
+            "last_hist": 0.1313,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 0,
+            "needs_review": false,
+            "notes": [
+              "NOT JUDGED: no eye on a face found (look at the sheet; with a character expected this is a review finding)"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "BywsOClsXrOLC1leCL0p",
+        "key": "f01s013-4h",
+        "model": "veo-3.1-lite-el",
+        "needs_frames": 82,
+        "prompt": "Image-to-video of the given still, locked-off wide: cargo ships move slowly along the canal at dawn, wakes spreading, a few tiny figures on the banks barely stir; the camera does not move; flat hand-drawn illustration look, no lettering, no close faces.",
+        "provider": "ElevenLabs",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T15:06:24Z",
+        "sha256": "90811423be9a70dca685e30306de3ec4d362a47a272d57760527005727332e60",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "864a9e07baac0fd517fc4037da30ba1c77775bafee6b36d3c6dd7000f6668c47",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s013-4h.mp4": "90811423be9a70dca685e30306de3ec4d362a47a272d57760527005727332e60"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1740,
+      "import_credits": {
+        "ElevenLabs": 2424
+      },
+      "month_cap": 3600,
+      "month_credits_after": {},
+      "providers": {
+        "ElevenLabs": {
+          "cap": {
+            "film": null,
+            "month": null
+          },
+          "checked": false,
+          "film_credits_after": 17240,
+          "month_credits_after": {
+            "2026-12": 17240
+          },
+          "reason": "unchecked: the owner has given no cap for this provider (references/hosted-policy.json provider_caps is null)",
+          "unit": "ElevenLabs credits"
+        }
+      },
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 2424
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s013-4h",
+        "model": "veo-3.1-lite-el",
+        "shot": 4,
+        "source_job": "BywsOClsXrOLC1leCL0p",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s013"
+  },
+  "job_id": "adopt-f01s013-hosted-1d6334f482",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s013-4h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "183c3a3e79c5c5c28897d0691b32c4c99a0fb65a9dfddce2c7c14e708a6998f3",
+  "scene": "f01s013",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s013/hosted-el.json",
+    "sha256": "107e2b5310b97353c42f915fe1b86aca631d079508c9e84e9c8368f05998801e"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

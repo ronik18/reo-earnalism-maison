@@ -261,7 +261,7 @@ def test_cli_film_estimate_is_read_only(parler_title):
     code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", t.prod_rates)   # in memory: no timing
     assert code == 0, out
     assert "1 candidate(s) per shot" in out and "US$" in out, out   # an approved Parler title: 1 (Task 8b)
-    assert "against the title's 60 CU" in out and "the month's 100 CU" in out, out
+    assert "against the title's 60 CU" in out and f"the month's {cli.budget.MONTH_CAP:g} CU" in out, out   # month cap lifted 14 Dec 2026
     assert "excludes music; a larger approved plan may cost more" in out, out   # PR #91 review M3
     assert _sha(record) == before and not (t.root / "film" / "film-01" / "voice").exists()
     assert run("scene-voice", "narration-x1", "--root", t.root, "--film", 1)[0] == 0

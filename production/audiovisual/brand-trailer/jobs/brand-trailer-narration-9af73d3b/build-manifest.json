@@ -1,0 +1,24 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1257,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/brand-trailer/brand-trailer-narration-9af73d3b",
+  "generation": {
+    "temperature": 0.91
+  },
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+  "job_id": "brand-trailer-narration-9af73d3b",
+  "kind": "narration",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "0c40342992a0dded9ec2a7c31273e033314960a0a5468ec34615232c89b4e5b3",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "brand-trailer"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "df58f9f411822a9aabcc8c584103393969fc46b0536ceb1faae43f5c06eab71e",
+  "scope": "backtest/stills-6aff4b67/f01s005-11",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "scribbled triangles and glyph-like marks across both side walls, and a utility-style wire and pole in the background lane",
+      "identity": "Kailas wears a collared short-sleeved shirt under the chadar, not a plain dhoti and chadar",
+      "story": "the figure standing near him is a grown, bare-chested man with a moustache, not a young lad"
+    },
+    "C": {
+      "identity": "Kailas has green eyes and a long-sleeved robe-like top, unlike the neighbouring shots' dhoti and chadar",
+      "story": "no young lad is present; the two companions are both old men, one bare-chested with a necklace"
+    }
+  },
+  "runner_up_wins_if": "C would win only if the cleaner arch setting and the placement of Kailas at the doorway outweighed the missing lad and green eyes"
+}

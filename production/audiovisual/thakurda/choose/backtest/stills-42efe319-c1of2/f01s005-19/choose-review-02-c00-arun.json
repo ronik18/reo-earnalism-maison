@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b563a4cc677c54399109d64707c65b56efcae013c0ba92da88769bf76eae5f9a",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-19",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 4, "anatomy": 3, "period": 2, "identity": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "a small round gauge-like dial on the courtyard wall and scribble marks beside the pot read as stray marks; minor"
+    },
+    "B": {
+      "period": "garbled stray lettering at the lower right corner of the floor, plus marked glyph tags on the door and the framed panel on the right wall",
+      "composition": "the pot is small and the heavy dark doors and walls dominate, with a cool grey courtyard instead of warm midday glow"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its stray lettering were a downscale artefact and its lit interior were preferred to A's black bars and flatter palette"
+}

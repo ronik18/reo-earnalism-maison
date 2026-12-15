@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c3d33d066f3bce787e5858b751cf84e0de2b63d1501636590e1b8a4498de953",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-5",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "iced cupcakes with cherries on the tray, lower centre, and a glass-shaded wall sconce and lever door handle at left",
+      "identity": "Kailas in a brown buttoned waistcoat with a collared shirt, bulging cartoon eyes, not plain white",
+      "story": "Kailas, not Kusum, carries the tray; she has no joined palms nor lowered eyes, and the garland sits on her"
+    },
+    "B": {
+      "period": "look only: a round disc fixture on the ceiling at top left may read as a ceiling lamp; sweets and candelabra suit the period",
+      "story": "roles are swapped, Kailas carries the tray while Kusum joins palms, and her eyes glance sideways rather than down"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its cupcakes and sconce were read as period sweets and a lamp, and its Kailas portrait were preferred"
+}

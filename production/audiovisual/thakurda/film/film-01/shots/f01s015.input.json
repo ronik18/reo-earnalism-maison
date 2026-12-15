@@ -1,0 +1,466 @@
+{
+ "spine": "Quoting the verse that another like him may be born in boundless time and a vast earth, but is doubtful in little Bengal, the narrator tells how the fathers of marriageable daughters flattered and worshipped him, how he took it as his due like a god's, and how a godlike feeling grew in him.",
+ "fidelity": "Applied the independent review. Shot 5 (Wan, 1280x704 for hands and faces): the stand-ins are now the new bible group 'suppliants' (two gentlemen of 50 and 58), not the 'neighbours' who humour Kailas; the narrator sits on a dais (also plants shot 8). Actions rewritten as two filmable gestures (both bow and straighten; the right man holds the garland out while the left keeps palms joined), garland and palms already in frame at start, no touching, no entering. Shot 2 is now the vast earth (mountains, plain, sea) so it contrasts with shot 3 little Bengal; I kept shots 2-3 in the present layer (the verse pictures, no dissolve) to avoid two layer flips in 10 s (L2). Peak stays shot 8 at 36.8 s (71.6 percent, window opens 36.0 s, margin 0.8 s): the only legal beat (shots 9-10 are under 4 s, shot 11 starts at 85.2 percent); I did not move it to the word 'devata' because only phrase-level timing exists here, so the margin is not proven to widen. The true centre, the godlike feeling at 43.83 s, lies just outside the window and is kept in shots 11-12. Peak picture differentiated from shots 11-12: eyes open and fixed ahead like a painted idol, hands on knees, trays at the dais foot. Shot 6 eyes open (eye gate, no repeated smile) and pull_out; shot 7 now many offerings and drift pan -0.05. Light unified to warm late-morning (bridges s014 pigeons at late morning and s016 afternoon, and fits the short shadows); shot 12 now shows a small figure and a wall shadow beside a chair, shot 11 has side rim light so the face stays readable. Shot 4 profile, complacent half-smile (no raised eyebrow). Shot 9 cool shade and a clean dark wick (no flame); shot 10 is the same clay figure as 9, closer. Fidelity correction: f01s014 ends on pigeons on the parapet, not the palm-leaf bundle.",
+ "motifs": [
+  "the narrator's high-ceilinged room and iron safe (f01s004, f01s005, f01s013), now an alcove of garlands",
+  "brass trays of food set out in rows (f01s002's funeral rites), here offered to the narrator",
+  "the narrator's roof and window over the lane (f01s014's last pigeon-and-parapet picture), now showing the vast sky and earth"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the narrator seen from behind on the flat roof of his house in a cream panjabi and shawl, hands clasped behind his back, looking out over the white rooftops and parapets of North Calcutta, in warm late-morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "a vast sweep of the earth from a great height: blue mountain ranges, a wide river plain and a shining sea at the far horizon under towering white clouds",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a small Bengal hamlet of thatched mud huts and banana trees around a still pond, tiny under an enormous sky, in hazy late-morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "the narrator's face in profile close-up, gazing far into the distance, a faint complacent half-smile, chin lifted, in warm late-morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "the narrator facing us, seated on a low raised gold-brocade cushioned dais; two Bengali gentlemen in white dhotis and chadars at left and right foreground, seen from behind and the side, the left with palms joined, the right holding a marigold garland across both outstretched hands; a brass tray of sweets on the floor before the dais, in warm late-morning light",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator",
+    "suppliants"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "wan_res": "1280x704",
+   "actions": [
+    "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.",
+    "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin."
+   ]
+  },
+  {
+   "beats": [
+    8,
+    10
+   ],
+   "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes open and gazing up at the ceiling, in warm late-morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    13
+   ],
+   "subject": "offerings set out on a bright red-oxide floor: a brass tray of sweets, a basket of mangoes, a clay pot of curd tied with cloth, a bunch of bananas on a leaf and a silver plate with a marigold garland, in warm late-morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "the narrator seated upright on a raised cushioned dais, a marigold garland round his neck, eyes open and fixed straight ahead like a painted idol, hands resting on his knees, brass trays at the foot of the dais, an alcove hung with garlands behind him, in warm late-morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    5
+   ]
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a household shrine alcove with a small painted clay image of a deity, its brass offering plate bare, dry marigold petals scattered and the small brass lamp with a dark clean wick, in cool shade",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "the same small painted clay image of a deity from the shrine alcove, closer, wide glaring eyes and a stern furrowed brow, in sharp side light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "the narrator seen from a low angle standing tall in a cream panjabi and shawl against a bright sky, chin high, the sun high at his side rim-lighting his hair and shoulders, a glow of bright sky around him",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "the narrator seen from behind, small at the lower edge in a cream panjabi, his enormous dark shadow climbing a whitewashed wall beside an empty teak chair, light through an iron-barred window",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "marigold petals scattered on the bright red-oxide floor in a bar of late-morning sunlight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 36.8
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.285,
+   "text": "কি জানি জন্মিতে পারে মম সমতুল,",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 3.522,
+   "end": 5.092,
+   "text": "অসীম সময় আছে,",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 5.249,
+   "end": 6.63,
+   "text": "বসুধা বিপুল।",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 6.63,
+   "end": 9.873,
+   "text": "কিন্তু বর্ত্তমান কালে এবং ক্ষুদ্র বঙ্গদেশে",
+   "split": "pause",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 10.221,
+   "end": 13.006,
+   "text": "সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে",
+   "split": "position",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 13.238,
+   "end": 14.25,
+   "text": "কি না সন্দেহ।",
+   "split": "position",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 14.25,
+   "end": 22.713,
+   "text": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে",
+   "split": "pause",
+   "unit_key": "f01s015-003"
+  },
+  {
+   "start": 23.211,
+   "end": 23.555,
+   "text": "লাগিল।",
+   "split": "position",
+   "unit_key": "f01s015-003"
+  },
+  {
+   "start": 23.555,
+   "end": 25.843,
+   "text": "কন্যা পছন্দ হউক বা না হউক,",
+   "split": "pause",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 26.239,
+   "end": 26.944,
+   "text": "এই পূজা আমার",
+   "split": "pause",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 27.165,
+   "end": 28.29,
+   "text": "মন্দ লাগিল না।",
+   "split": "position",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 29.111,
+   "end": 30.281,
+   "text": "ভাল ছেলে বলিয়া,",
+   "split": "pause",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 30.485,
+   "end": 30.659,
+   "text": "কন্যার",
+   "split": "pause",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 30.848,
+   "end": 32.6981,
+   "text": "পিতৃগণের এই পূজা আমার",
+   "split": "position",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 32.8012,
+   "end": 35.041,
+   "text": "উচিতপ্রাপ্য স্থির করিয়াছিলাম।",
+   "split": "position",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 35.041,
+   "end": 37.6387,
+   "text": "শাস্ত্রে পড়া যায়, দেবতা বর",
+   "split": "pause",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 37.876,
+   "end": 41.5336,
+   "text": "দিন্ আর না দিন্‌, যথাবিধি পূজা না পাইলে",
+   "split": "position",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 41.7128,
+   "end": 43.831,
+   "text": "বিষম ক্রুদ্ধ হইয়া উঠেন।",
+   "split": "position",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 43.831,
+   "end": 45.879,
+   "text": "নিয়মিত পূজা পাইয়া আমারও",
+   "split": "pause",
+   "unit_key": "f01s015-007"
+  },
+  {
+   "start": 46.031,
+   "end": 49.431,
+   "text": "মনে সেইরূপ অত্যুচ্চ দেবভাব জন্মিয়াছিল।",
+   "split": "position",
+   "unit_key": "f01s015-007"
+  }
+ ],
+ "length_s": 51.431,
+ "breath_min": {
+  "seconds": 0.1,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for three cuts the 14 Dec take runs together: 'কন্যার পিতৃগণের এই পূজা আমার | উচিতপ্রাপ্য স্থির করিয়াছিলাম' (shot 7 | 8; pause 32.49-32.80 s, measured gap 32.698-32.801 s = 0.103 s at -30 dB), 'শাস্ত্রে পড়া যায়, দেবতা বর | দিন্ আর না দিন্‌' (shot 8, the peak | 9; 37.639-37.876 s = 0.237 s at -30 dB, 37.769-37.873 s at -38 dB) and 'যথাবিধি পূজা না পাইলে | বিষম ক্রুদ্ধ হইয়া উঠেন' (shot 9 | 10; 41.534-41.713 s = 0.179 s at -30 dB, 41.619-41.706 s at -38 dB): cut on the measured pauses 32.6981-32.8012 s, 37.6387-37.876 s, 41.5336-41.7128 s inside unpunctuated clauses, measured on voice/f01s015.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

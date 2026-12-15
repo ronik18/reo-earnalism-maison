@@ -1,0 +1,18 @@
+{
+  "authority_created": false,
+  "compute": {
+    "cu": 0,
+    "gpu_seconds": 0
+  },
+  "inputs_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+  "job_id": "music-f01s015-arc",
+  "kind": "music",
+  "model": {
+    "repo": "eav-compose-vcsl/1",
+    "revision": "kit:b1e624aeb7ebb7a4032f2dcc99a25eb6fd13229331132c1aabc6e62993e12e32"
+  },
+  "route": "local",
+  "runner": "local",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

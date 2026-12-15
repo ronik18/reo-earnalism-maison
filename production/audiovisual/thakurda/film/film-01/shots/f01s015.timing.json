@@ -1,0 +1,206 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s015",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.285,
+      "text": "কি জানি জন্মিতে পারে মম সমতুল,",
+      "split": "pause",
+      "unit_key": "f01s015-001"
+    },
+    {
+      "start": 3.522,
+      "end": 5.092,
+      "text": "অসীম সময় আছে,",
+      "split": "pause",
+      "unit_key": "f01s015-001"
+    },
+    {
+      "start": 5.249,
+      "end": 6.63,
+      "text": "বসুধা বিপুল।",
+      "split": "pause",
+      "unit_key": "f01s015-001"
+    },
+    {
+      "start": 6.63,
+      "end": 9.873,
+      "text": "কিন্তু বর্ত্তমান কালে এবং ক্ষুদ্র বঙ্গদেশে",
+      "split": "pause",
+      "unit_key": "f01s015-002"
+    },
+    {
+      "start": 10.221,
+      "end": 13.006,
+      "text": "সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে",
+      "split": "position",
+      "unit_key": "f01s015-002"
+    },
+    {
+      "start": 13.238,
+      "end": 14.25,
+      "text": "কি না সন্দেহ।",
+      "split": "position",
+      "unit_key": "f01s015-002"
+    },
+    {
+      "start": 14.25,
+      "end": 22.713,
+      "text": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে",
+      "split": "pause",
+      "unit_key": "f01s015-003"
+    },
+    {
+      "start": 23.211,
+      "end": 23.555,
+      "text": "লাগিল।",
+      "split": "position",
+      "unit_key": "f01s015-003"
+    },
+    {
+      "start": 23.555,
+      "end": 25.843,
+      "text": "কন্যা পছন্দ হউক বা না হউক,",
+      "split": "pause",
+      "unit_key": "f01s015-004"
+    },
+    {
+      "start": 26.239,
+      "end": 26.944,
+      "text": "এই পূজা আমার",
+      "split": "pause",
+      "unit_key": "f01s015-004"
+    },
+    {
+      "start": 27.165,
+      "end": 28.29,
+      "text": "মন্দ লাগিল না।",
+      "split": "position",
+      "unit_key": "f01s015-004"
+    },
+    {
+      "start": 29.111,
+      "end": 30.281,
+      "text": "ভাল ছেলে বলিয়া,",
+      "split": "pause",
+      "unit_key": "f01s015-005"
+    },
+    {
+      "start": 30.485,
+      "end": 30.659,
+      "text": "কন্যার",
+      "split": "pause",
+      "unit_key": "f01s015-005"
+    },
+    {
+      "start": 30.848,
+      "end": 35.041,
+      "text": "পিতৃগণের এই পূজা আমার উচিতপ্রাপ্য স্থির করিয়াছিলাম।",
+      "split": "position",
+      "unit_key": "f01s015-005"
+    },
+    {
+      "start": 35.041,
+      "end": 43.831,
+      "text": "শাস্ত্রে পড়া যায়, দেবতা বর দিন্ আর না দিন্‌, যথাবিধি পূজা না পাইলে বিষম ক্রুদ্ধ হইয়া উঠেন।",
+      "split": "pause",
+      "unit_key": "f01s015-006"
+    },
+    {
+      "start": 43.831,
+      "end": 45.879,
+      "text": "নিয়মিত পূজা পাইয়া আমারও",
+      "split": "pause",
+      "unit_key": "f01s015-007"
+    },
+    {
+      "start": 46.031,
+      "end": 49.431,
+      "text": "মনে সেইরূপ অত্যুচ্চ দেবভাব জন্মিয়াছিল।",
+      "split": "position",
+      "unit_key": "f01s015-007"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 9.873,
+      "end": 10.221,
+      "unit_key": "f01s015-002"
+    },
+    {
+      "start": 13.006,
+      "end": 13.238,
+      "unit_key": "f01s015-002"
+    },
+    {
+      "start": 22.713,
+      "end": 23.211,
+      "unit_key": "f01s015-003"
+    },
+    {
+      "start": 26.944,
+      "end": 27.165,
+      "unit_key": "f01s015-004"
+    },
+    {
+      "start": 30.659,
+      "end": 30.848,
+      "unit_key": "f01s015-005"
+    },
+    {
+      "start": 45.879,
+      "end": 46.031,
+      "unit_key": "f01s015-007"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s015-001",
+      "start": 0.85,
+      "end": 6.63
+    },
+    {
+      "unit_key": "f01s015-002",
+      "start": 6.63,
+      "end": 14.25
+    },
+    {
+      "unit_key": "f01s015-003",
+      "start": 14.25,
+      "end": 23.555
+    },
+    {
+      "unit_key": "f01s015-004",
+      "start": 23.555,
+      "end": 28.29
+    },
+    {
+      "unit_key": "f01s015-005",
+      "start": 29.111,
+      "end": 35.041
+    },
+    {
+      "unit_key": "f01s015-006",
+      "start": 35.041,
+      "end": 43.831
+    },
+    {
+      "unit_key": "f01s015-007",
+      "start": 43.831,
+      "end": 49.431
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 51.431,
+  "speech_start": 0.85,
+  "speech_end": 49.431,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "185423c9bd91ed327e5084f98504a537b584295edf396e7324af3b1c283d8df1",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

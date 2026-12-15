@@ -29,7 +29,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 ## Spending: one route per provider
 
 - **Modal.** The only Modal route is the integration line's `modal-jobs.yml` workflow; Modal requests are committed only
-  on the integration line. Owner, 29 Nov 2026 (recorded in docs/OWNER_TASKS.md on the integration line): Modal is capped at **US$42.50 a month, shared by all sessions**, and **US$6 a title**. The
+  on the integration line. Owner, 29 Nov 2026 (recorded in docs/OWNER_TASKS.md on the integration line): Modal is capped at **US$42.50 a month, shared by all sessions**, and **US$6 a title** (US$10 from 5 Dec 2026, owner). The
   audiovisual lane's separate Modal HTTPS route (`modal_app.py`, `modal-deploy.yml`) is **retired, never deployed, and deleted**. Its
   guards (the month cap, run-once claims, the re-run guard and dollar settlement) move into `modal_run.py` in one
   reviewed change.
@@ -75,10 +75,10 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
 
 - **C: cheaper films.** Films are mostly slow camera glides over stills, with only a few animated (Wan) clips for key
   beats. Target cost is about US$1–2 a scene, or about US$20–40 a film.
-- **B: Modal plus free Colab.** Modal is used within its caps: US$42.50 a month shared, and US$6 a title. Everything
+- **B: Modal plus free Colab.** Modal is used within its caps: US$42.50 a month shared, and US$10 a title (owner, 5 Dec 2026). Everything
   beyond those caps is finished on Colab's free monthly allowance, through one batched Codex prompt at a time. `eav
   orchestrate` routes jobs this way.
-- **Owner gates are unchanged.** No title goes over its US$6 Modal cap without the owner's approval.
+- **Owner gates are unchanged.** No title goes over its US$10 Modal cap without the owner's approval.
 
 ## Film route for the live titles (owner, 30 Nov 2026: "C: Full films, approved Parler voice")
 

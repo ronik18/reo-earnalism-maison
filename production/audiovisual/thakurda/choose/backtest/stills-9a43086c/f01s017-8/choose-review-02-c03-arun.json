@@ -1,0 +1,33 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "3d100c3ebce20e57eedf5a4c1952821dfea3f581a995ffa6f57bd4cfb5ae904e",
+  "scope": "backtest/stills-9a43086c/f01s017-8",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "the pen is a slim black cylinder with a silver tip, closer to a modern marker or ballpoint than a dip pen or nib holder; loose paper sheets on a rounded modern-looking desk edge"
+    },
+    "B": {
+      "story": "he writes in a bound book with a nib pen, the sly grin clear, but the pen is not shown dipping into an inkwell; the gold fountain-style nib sits slightly late for the world"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its wider room view with the window and oil lamp mattered more than its modern-looking pen and the cramped face"
+}

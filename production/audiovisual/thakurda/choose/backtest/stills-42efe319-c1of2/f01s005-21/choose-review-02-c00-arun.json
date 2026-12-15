@@ -1,0 +1,21 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "56ee1bb9bc0fb089d75aca5a715fd4d7302d980cc8f8cee3ee451c9a6ca769c0",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-21",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 4, "anatomy": 3, "period": 3, "identity": 3, "story": 4}
+  },
+  "evidence": {
+    "A": {
+      "period": "the two large urns at the lower corners carry small cross-like stamped symbols, and the cluttered foreground furniture crowds the arch; buildings beyond look European"
+    },
+    "B": {
+      "composition": "the arch frames a long sunlit lane with a clear vanishing point and an empty threshold; the tiny plaque with a number on the right wall is the only text, and it is small"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its warmer interior clutter were preferred and B's number plaque and overhead cables counted as period faults"
+}

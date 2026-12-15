@@ -1,0 +1,72 @@
+{
+ "batch_id": "sheets-kabuliwala-20261215",
+ "title": "kabuliwala",
+ "budget_seconds": 36000,
+ "jobs": [
+  {
+   "job_id": "sheets-kabuliwala-20261215-l1of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "9d181b4794dc8ad3e61d24bc48cc168fd7908b667db9965dc61def643d78eb08",
+   "inputs_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-20261215-l1of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-20261215-l2of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "bbf9fcb41cdeb3bf32a5e4ab105ce7eeafc68d4f3129de0e1fb2a5c437fba4a6",
+   "inputs_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-20261215-l2of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-20261215-l3of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "7b297a4fa64a8073e6eab4a47d954dc4253b230fe9ae6ebe5372b042a4708a1e",
+   "inputs_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-20261215-l3of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-20261215-l4of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "c5bfcc0f0c7b09f81e4f6d11d01008c314dd06f3cfe3863e6a760ff6de49918a",
+   "inputs_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-20261215-l4of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-20261215-l5of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "81897af6075abddfa1a3159409513110ef0f8a890c8f63d695c83572b0ec7fc2",
+   "inputs_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+   "deadline_seconds": 5313,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-20261215-l5of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+  "bed": "f01s017.bed.da81d5b7758c.wav",
+  "bed_sha256": "da81d5b7758c6d09096a549cead1c7934242d5f0cba770b8f280043915edaa4f",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 36.85,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lane ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 11.52,
+        "dur": 2.82,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "distant thunder"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-thunder.wav",
+        "sfx": "distant thunder"
+      },
+      {
+        "at": 25.614,
+        "dur": 3.819,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "pen scratching"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/pen-scratching.wav",
+        "sfx": "pen scratching"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "ec59d1b97d18feae2c9f1f0bf6a239cc3f7d019fa041c461b0f4fa67c551293d",
+    "7d99914c472314e269977be87b9f9a77dfe4ccee1ea9bfd1da695caa826e5fa3"
+  ],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 28.0,
+  "peak_limited_db": 0.0,
+  "scene": "f01s017",
+  "seconds": 36.85,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s017-drone-743548109",
+    "phrase": "f01s017-phrase-743548111",
+    "solo": "f01s017-solo-743548110"
+  },
+  "stems_job": "music-f01s017-vcsl",
+  "tail": "f01s017.tail.wav",
+  "true_peak": -2.7,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s017.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "c5f11def97d5762aa732518143400e33e14db4625deeadab4a29850f5a9f4280",
+  "voided_keep": []
+}

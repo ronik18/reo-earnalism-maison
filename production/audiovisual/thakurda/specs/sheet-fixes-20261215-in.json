@@ -1,0 +1,244 @@
+{
+ "target": "refs",
+ "note": "Masked Qwen-Image-Edit inpaint (job edit --refs) of six near-miss anchor candidates of the 15 Dec redo (leg 1 of 2; plates in sheet-fixes-20261215-plates-in.json). Only the grown, feathered mask boxes are repainted; the source is pasted back elsewhere. source_faults are folded into each instruction; source_faults_later are carried to the sitting, except the babus' gold borders, which a sequenced local touchup (recolor to white) fixes on the pick. Three plates were first healed locally (touchup-plate-heal-20261215, $0); all three heals left visible smeared or grainy rectangles and were rejected at full-size review, so they are repainted here with masks. Chaprasi c3 is already clean.",
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l1of4",
+    "file": "anchor-narrator-default--c3.png"
+   },
+   "source_faults": [
+    "off-canon: A thick, curled handlebar moustache replaces the canon's thin, neat moustache, so he is off-model for the narrator",
+    "off-canon: His hair is swept back with no clear side parting; the panjabi sleeves are rolled to the elbow"
+   ],
+   "instruction": "Make his moustache a thin, neat, short black moustache that stays above the lip line; comb his black hair with a clear side parting on the left; roll his panjabi sleeves down to the wrists",
+   "negative": "handlebar moustache, curled moustache, thick moustache, beard, stubble, forehead dot, rolled sleeves",
+   "seed": 1501,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "off-canon: Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para"
+   ],
+   "mask": {
+    "boxes": [
+     [
+      612,
+      288,
+      712,
+      352
+     ],
+     [
+      592,
+      180,
+      770,
+      265
+     ],
+     [
+      540,
+      540,
+      632,
+      985
+     ],
+     [
+      778,
+      555,
+      882,
+      992
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-deputy-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l1of4",
+    "file": "anchor-deputy-default--c3.png"
+   },
+   "source_faults": [
+    "off-canon: Deputy has a thick grey moustache, which the prompt forbids ('no moustache'); his chin is clean-shaven",
+    "off-canon: No thick bushy side-whiskers; there are only small tufts of grey hair above the ears"
+   ],
+   "instruction": "Remove his moustache so the upper lip is bare, smooth skin; give him thick, bushy grey side-whiskers running from the ears down to the jaw line; his chin stays clean-shaven",
+   "negative": "moustache, beard, goatee, chin hair, stubble",
+   "seed": 1502,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "composition: 'Full figure' was asked for, but the frame cuts off his feet at the bottom edge",
+    "off-canon: Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para"
+   ],
+   "mask": {
+    "boxes": [
+     [
+      745,
+      262,
+      872,
+      324
+     ],
+     [
+      668,
+      212,
+      762,
+      342
+     ],
+     [
+      843,
+      212,
+      902,
+      342
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-father-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l1of4",
+    "file": "anchor-father-default--c3.png"
+   },
+   "source_faults": [
+    "off-canon: Father has a grey moustache; canon requires a completely clean-shaven face",
+    "off-canon: He holds a modern ballpoint-style pen with a pocket clip instead of a reed pen",
+    "off-canon: He wears a collared, buttoned waistcoat rather than a plain white vest"
+   ],
+   "instruction": "Remove his moustache so his face is completely clean-shaven with a bare upper lip; replace the pen in his hand with a thin brown reed pen (a cut bamboo kalam) with no clip and no metal; make his top a plain collarless white cotton vest with no buttons",
+   "negative": "moustache, beard, stubble, fountain pen, ballpoint pen, pen clip, metal nib, collar, buttons, waistcoat",
+   "seed": 1503,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      672,
+      365,
+      775,
+      420
+     ],
+     [
+      598,
+      628,
+      738,
+      718
+     ],
+     [
+      598,
+      440,
+      862,
+      890
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l1of4",
+    "file": "anchor-neighbours-default--c1.png"
+   },
+   "source_faults": [
+    "off-canon: The left man wears no chadar, only a brown waist sash; the prompt asks for chadars on all three"
+   ],
+   "instruction": "Drape a plain off-white cotton chadar over the left man's left shoulder, like the chadar the right man wears, and remove the brown sash at his waist",
+   "negative": "waist sash, belt, extra person, beard",
+   "seed": 1504,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "off-canon: The collared shirts with breast patch pockets and rolled sleeves read as later 20th-century wear",
+    "off-canon: Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para"
+   ],
+   "mask": {
+    "boxes": [
+     [
+      78,
+      615,
+      448,
+      1012
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l2of4",
+    "file": "anchor-nayanjorbabus-default--c3.png"
+   },
+   "source_faults": [
+    "off-canon: Right babu has a grey beard on chin and cheeks; prompt requires a smooth clean-shaven chin and cheeks (his beard is also grey while the others are black-haired).",
+    "off-canon: Left babu wears no chadar."
+   ],
+   "instruction": "Remove the right man's grey beard so his chin and cheeks are smooth clean-shaven skin, keeping his black moustache and oiled black hair; drape a plain white muslin chadar over the left man's shoulder and down his front",
+   "negative": "beard, grey hair, stubble, gold border, coloured border, stripe, jewellery on the chadar",
+   "seed": 1505,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      878,
+      268,
+      1022,
+      402
+     ],
+     [
+      58,
+      298,
+      282,
+      722
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   },
+   "source_faults_later": [
+    "off-canon: Middle and right dhotis/chadars carry broad gold borders; canon specifies borderless muslin."
+   ]
+  },
+  {
+   "key": "anchor-suppliants-default",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l2of4",
+    "file": "anchor-suppliants-default--c1.png"
+   },
+   "source_faults": [
+    "off-canon: Left gentleman has a grey beard/stubble on chin and jaw; prompt requires a smooth clean-shaven chin and cheeks."
+   ],
+   "instruction": "Remove the grey stubble from the left man's chin and jaw so his chin and cheeks are smooth clean-shaven skin; keep his grey moustache",
+   "negative": "beard, stubble, chin hair, goatee",
+   "seed": 1506,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "other: Right man's ring is a large open loop sitting on the back of the hand; both men read nearer 65-70 than 50 and 58; street setting despite 'plain background'."
+   ],
+   "mask": {
+    "boxes": [
+     [
+      188,
+      282,
+      402,
+      372
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+  "bindings_sha256": "260016c6addd17eff6083b71a51c8d132fda1f1b3c82ea12e71a07fa5033fb9d",
+  "context": {
+    "narration": "আমি যে কাজটি করিয়াছি তাহার মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "flat": true,
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "কোথায় গেল আমার হাস্যাবেগ!",
+        "position": "before",
+        "shot": 1,
+        "subject": "the narrator, a handsome young Bengali gentleman, his laugh drained away, mouth closed and eyes wide and fixed, close on his stilled face in the small inner room, bars of flat midday light from a shuttered window",
+        "transition_in": "cut"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "তাহা আমার মাথায় আসে নাই—",
+        "position": "after",
+        "shot": 3,
+        "subject": "the old brass-bound wooden chest standing open and empty in the corner of the whitewashed room, its lid thrown back, only a plain folded white cloth lying in the bottom, on the red-oxide floor, in flat midday light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s024",
+    "scene_narration": "কোথায় গেল আমার হাস্যাবেগ! আমি যে কাজটি করিয়াছি তাহার মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ তাহা আমার মাথায় আসে নাই— হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে অত্যন্ত কঠিন আঘাত করিয়াছি; হঠাৎ আমার কৃত কার্য্যের বীভৎস নিষ্ঠুরতা আমার সম্মুখে দেদীপ্যমান হইয়া উঠিল— লজ্জায় এবং অনুতাপে পদাহত কুক্কুরের ন্যায় ঘর হইতে নিঃশব্দে বাহির হইয়া গেলাম। বৃদ্ধ আমার কাছে কি দোষ করিয়াছিল? তাহার নিরীহ অহঙ্কার ত কখন কোন প্রাণীকে আঘাত করে নাই। আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+    "scene_spine": "The narrator's laughter dies as he sees the blow he has dealt Kusum and her grandfather, and he slips out of the room in shame, asking what harm the old man's harmless pride ever did and why his own pride took so savage a shape.",
+    "shot": 2,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "pull_out",
+        "pan_x": 0.0,
+        "zoom": -0.05,
+        "zoom0": 1.17
+      },
+      "framing": "wide",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "a pair-horse carriage a tiny dark shape rolling away down the bright empty brick lane between shuttered houses, small and far, a little dust hanging behind its wheels, in flat white midday light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      3.157,
+      8.503
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "53ac9b8b5652d00d37a81e16d9141068f7cb5412a4d5e6c02702b2d6bfc346b3",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-2",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

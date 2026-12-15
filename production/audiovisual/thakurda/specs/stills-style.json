@@ -1,0 +1,16 @@
+{
+  "note": "Read by software/scripts/stills_specs.py: the place/palette tail and light of each still, set from the world bible. Order: first matching rule wins.",
+  "pack_tokens": 29,
+  "present": {"place": "Calcutta, 1890s.", "palette": "Faded ivory, old gold, muted indigo."},
+  "memory": {"place": "Bengal, 1890s.",
+             "grey": {"palette": "Grey-green and faded ivory.", "light": "Soft grey-green daylight.", "words": ["grey", "ruin", "empty", "daylight"]},
+             "gold": {"palette": "Warm gold and amber, old gold and ivory.", "light": "Glowing gold oil-lamp light."}},
+  "lights": [
+    {"words": ["dusk", "night", "lamp", "evening", "lantern"], "light": "Warm oil-lamp light, deep blue dusk."},
+    {"words": ["midday", "noon", "bright"], "light": "Bright flat white midday light."},
+    {"words": ["late-morning", "late morning"], "light": "Warm late-morning light."},
+    {"words": ["morning", "dawn"], "light": "Pale warm early-morning light."}
+  ],
+  "default_light": "Warm soft light.",
+  "size": [1344, 768]
+}

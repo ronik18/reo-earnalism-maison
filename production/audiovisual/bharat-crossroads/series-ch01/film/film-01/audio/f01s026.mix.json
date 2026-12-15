@@ -1,0 +1,90 @@
+{
+  "bed": "f01s026.bed.f0e715aae9d8.wav",
+  "bed_sha256": "f0e715aae9d832a4a2200122d9b04c99c46d68178e3af2bf8594a2d0add28307",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -49.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "evening wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/evening-wind.wav",
+        "sfx": "evening wind",
+        "start": 0.0
+      },
+      {
+        "at": 10.447,
+        "dur": 6.06,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind.wav",
+        "sfx": "mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 28.0,
+        "dur": 7.732,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -49.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "evening wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/evening-wind.wav",
+        "sfx": "evening wind",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "da0c5c0ccbecc4e2932a62afc4e080b0e13a48180696ed7072de4c40f85b66b1"
+  ],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 26.26,
+  "peak_limited_db": 6.44,
+  "scene": "f01s026",
+  "seconds": 35.732,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s026-drone-3522400260",
+    "phrase": "f01s026-phrase-3522400262",
+    "solo": "f01s026-solo-3522400261"
+  },
+  "stems_job": "music-f01s026",
+  "tail": "f01s026.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s026.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "ad637508e2b4361094ff2e55e9ea30afc1d42732f8b17a00dc9cf090c3cc13de",
+  "voided_keep": []
+}

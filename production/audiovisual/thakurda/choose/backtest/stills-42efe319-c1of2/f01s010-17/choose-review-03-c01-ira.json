@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "22ea0724386b6c627f38adab5a8acd8ccbf761b9a3715a6e34cedaef81270ce4",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-17",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "caricatured long nose and goatee with no white moustache, unlike Kailas babu elsewhere"
+    },
+    "B": {
+      "period": "overhead electric wires crossing the lane, a wall socket/switch plate on the house, a modern collared shirt and a worker in a modern cap and blue work clothes in the lane",
+      "identity": "collared modern shirt and no moustache; goatee only",
+      "story": "no hand on the doorpost, daylight haze rather than dark rain-lit lane, a passer-by in frame"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the period slips (wires, socket plate, modern shirt, workman) are counted as repairable in grade and A's candles on poles in the lane and hand against the wall inside are judged to break the doorpost beat; B has the smiling profile and open arch."
+}

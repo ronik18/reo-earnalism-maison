@@ -270,7 +270,7 @@ class SceneVoiceTests(unittest.TestCase):
 
     def init_and_plan(self):
         """test_expressive's title planned at 20 wpm: two scenes in film 1."""
-        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", test_expressive.TITLE)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--slug", test_expressive.TITLE)[0], 0)
         self.assertEqual(run("plan", "--root", self.root, "--wpm", 20)[0], 0)
         return cli._plan_units(json.loads((self.root / "plan.json").read_text()))
 

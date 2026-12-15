@@ -1,0 +1,42 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-crowd-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, one of a far-off crowd, a figure in a white cap and coat",
+      "seed": 140109,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-refugee-y1947",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a refugee of 1947 walking with a cloth bundle",
+      "seed": 140110,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-guard-ceremonial",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a palace guard of a princely state in a ceremonial turban",
+      "seed": 140111,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-trader-wool",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a Himalayan trader in heavy wool robes",
+      "seed": 140112,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}

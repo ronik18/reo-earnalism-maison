@@ -1,0 +1,51 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe5f0db2ab65bce15ce39f51cb3b3fb811fbcebf553b3c360f2a2a048373b1e0",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-8",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 1,
+      "story": 1
+    },
+    "C": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 1,
+      "story": 1
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a gooseneck tap and tumbler on a small stand at bottom centre (about x700,y700) look like modern plumbing",
+      "identity": "Kailas is in a tan robe with bare white hair, hand on chest, no white jamajora or pagri, not bowing",
+      "story": "the friend stands with a shawl over his shoulders; there is no chouki with a rumpled shawl beneath him"
+    },
+    "B": {
+      "composition": "black bars top and bottom; crowded cast",
+      "anatomy": "the bearded top-hatted man has blank white eyes (about x830,y235)",
+      "period": "printed signs and a scrawl at the right edge and a green board (about x1010,y215); double-breasted suit and tie",
+      "identity": "no white jamajora and pagri man; a boy in a cloak and a bearded man in a suit instead",
+      "story": "nobody rises from a chouki and no shawl is shown"
+    },
+    "C": {
+      "composition": "black bars top and bottom; four figures crowd the frame",
+      "identity": "four men, none in white jamajora and pagri, the old man wears a tall red cap",
+      "story": "no chouki and no one rising from it"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its crowded four-man staging counted as the friend rising with Kailas at one side"
+}

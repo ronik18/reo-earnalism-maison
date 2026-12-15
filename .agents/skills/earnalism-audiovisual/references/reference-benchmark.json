@@ -27,6 +27,12 @@
      "seen": "Aranyak's attention dip in a 3-minute montage; rubric implication: a re-hook before any 3-minute stretch"},
     {"id": "next_episode_pointer", "metric": "next_episode_pointer", "kind": "true",
      "source": "observed", "proven": false,
-     "seen": "an end line that points to the next video (Kurzgesagt, photons companion pointer)"}
+     "seen": "an end line that points to the next video (Kurzgesagt, photons companion pointer)"},
+    {"id": "parallax_depth", "metric": "parallax_share", "kind": "min", "min": 0.6, "unit": "share",
+     "source": "observed", "proven": false,
+     "seen": "Aranyak Part 2 (SoRVrgoNmwM): every still drifts or dissolves, 40 s without a cut (vidIQ walkthrough, owner's recording)"},
+    {"id": "ambience_bed", "metric": "ambience_share", "kind": "min", "min": 0.8, "unit": "share",
+     "source": "observed", "proven": false,
+     "seen": "Aranyak Part 2: a bed under the picture throughout, 5-7 dB dips but no further silence (owner's recording, 5 Dec 2026)"}
   ]
 }

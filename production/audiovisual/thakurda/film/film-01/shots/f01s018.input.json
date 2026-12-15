@@ -1,0 +1,653 @@
+{
+ "spine": "The neighbours' flatterers invent tall tales to please the old man: the retired deputy magistrate swears the Lieutenant-Governor asks after Nayanjor, Kailas babu glows and asks after the Governor's family in return, and the deputy privately knows the famous carriage will never be ready in any Governor's time.",
+ "fidelity": "Checked against the scene text and f01s017: no Lieutenant-Governor or Viceroy is drawn (the deputy's tale is shown by an empty chair of state, a palace front and Nayanjor's lit courtyard in the imagined layer; the governors who change are a row of top hats); the deputy babu is the bible's pensioned deputy magistrate (portly, spectacles, chapkan, cane) and is the only named speaker on screen; the neighbours are an unanchored group; Kailas babu is in everyday white dress (formal dress is only for f01s020-f01s022); the narrator does not appear; daylight only, soft morning, with the lit courtyard only inside the imagined layer; no lettering or numerals anywhere. The scene is habitual, told in the narrator's past tense, so it runs in the present layer with the deputy's tale and the carriage that never comes as imagined inserts; the stretches over 6 s inside one clause are listed in the report to the root. Review fixes: the Wan shot moved to shot 12 (the deputy's knowing smile, the 'কিন্তু… নিশ্চয় জানিতেন' turn, a face, so 1280x704) which keeps the peak shot whole and removes the R1 stretch there; peak moved to 54.8 s (83.6% of the rebuilt 65.56 s take of 14 Dec 2026) on the measured 54.80-55.00 pause, planted by the straight-faced shot 10;  lane ambience now runs on every shot as one bed with no on/off flicker (the sound mix should duck it under the imagined shots 4-6 and 13-14, the planner has no duck field); shots 1 and 15 no longer repeat f01s005 (new camera, pumps on the threshold); shot 7 moved to the doorway, beaming with clasped hands, so the head-back laugh stays for f01s019; shot 9 swapped the whitewashed wall for the blurred lane to avoid echoing f01s019 shot 2; hands, 'glinting', 'Government House' and 'four-horse' wording changed for FLUX prompt-ability; shots 10 and 11 camera changed to break the push/drift alternation. Shots 2, 8 and 11 (old numbering, 6.58, 6.43 and 6.06 s on the rebuilt take) are now two shots each on breath_min 0.07 s (root, 14 Dec 2026, review/remap-20261214/plan-review.md: the smallest -38 dB length of the three pauses) cut on the measured pauses 6.898-7.013, 36.292-36.546 and 46.644-46.786 s (-30 dB): 2a the neighbours in a loose row / 2b one speaker leaning toward the viewer; 8a the bow to the deputy / 8b Kailas leaning forward eagerly over the deputy's shoulder (the eager question; a different composition from the close face of the next shot); 11a Kailas at his doorway looking down the lane / 11b the wide lane with Kailas speaking and the deputy nodding. Word positions: 8 and 11 sit at 'sahit | jijnasa' and 'sighra | ekdin' (about 7 syllables per second on both sides); the pause in shot 2 falls after 'mithya' (on the rebuilt take the character-rate split puts it there too), estimated, not heard, so the picture changes may sit up to about 1 s off their words. Wan shot and peak are now shot 15 (peak 54.8 s unchanged, planted by shot 12, the straight-faced deputy); every later shot number moved. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+ "motifs": [
+  "Kailas babu's brass hookah and spotless white chadar in the whitewashed room (f01s005), now with the folded chadar left on the divan",
+  "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only the deputy's flattering picture of it",
+  "the arched doorway of Kailas babu's lodging (f01s005's closing shot), empty again, now waiting for a visitor"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "Kailas babu's brass hookah on its stand beside the low wooden chouki divan with a clean white sheet, a folded white chadar lying on the divan, a thin curl of smoke rising, in pale morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "three moustached neighbours in white dhotis and cotton shirts at a lane corner, standing a pace apart in a loose row, each turned slightly toward the next, sly pleased smiles, a whitewashed wall behind, in pale morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "one moustached neighbour in a white dhoti and cotton shirt leaning toward the viewer with a sly pleased smile, mouth open mid-sentence, two other neighbours softly blurred behind him, a whitewashed wall, in pale morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "subject": "the deputy babu, portly with round steel-rimmed spectacles, grey side-whiskers and a bald crown, in a black chapkan coat, both hands resting on the top of his walking cane planted before him, chin lifted pompously, mouth open mid-sentence, in the sunlit lane",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "an imagined grand hall of state, a tall carved armchair with a crimson velvet seat on a low dais under a canopy, empty, tall pillars and a polished floor, in golden hazy light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    9
+   ],
+   "subject": "an imagined broad white pillared front of a great Raja's palace with wide steps and carved arches and a plain unlettered pediment, its tall gate standing open and its steps empty, in golden hazy light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "an imagined great columned courtyard of the Nayanjor mansion glowing with rows of clay lamps, a tall gate beyond, in warm gold lamplight",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience",
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "subject": "Kailas babu beaming at the arched doorway of his lodging, hands clasped before him, deeply pleased, bright eyes, in soft morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "Kailas babu bowing politely with joined palms to the portly deputy babu who nods complacently on his cane, the two facing each other in the sunlit brick lane",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "Kailas babu leaning forward eagerly with lifted eyebrows and bright eyes, seen over the black-coated shoulder of the portly deputy babu, the sunlit lane behind him, in morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "subject": "Kailas babu's earnest lined face in three-quarter close-up, eyebrows lifted, bright eager eyes, asking a question, the sunlit lane softly blurred behind him, in soft morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "the portly deputy babu with round spectacles and grey side-whiskers nodding gravely on his cane with a perfectly straight face, seen from a low angle, in morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "Kailas babu at his arched doorway, chin lifted, eyes on the far end of the sunlit lane, one hand on the edge of the door-frame, hopeful bright eyes, in morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "the sunlit brick lane, Kailas babu at his arched doorway speaking eagerly with one hand lifted a little, the portly deputy babu below him in the lane seen from behind, nodding on his cane, in morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    20,
+    20
+   ],
+   "subject": "the deputy babu's round spectacled face in close-up, a small knowing sideways smile, one eyebrow raised, head still, in soft morning light",
+   "framing": "close-up",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "deputy"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "phrase"
+   },
+   "plants": [
+    12
+   ],
+   "wan_res": "1280x704",
+   "actions": [
+    "his straight grave face slowly loosens as one corner of his mouth curls into a knowing sideways smile and his right eyebrow rises, head held still",
+    "his eyes slide slowly to one side and he gives one small slow nod, smile held, spectacles steady on his nose"
+   ]
+  },
+  {
+   "beats": [
+    21,
+    21
+   ],
+   "subject": "an imagined old high-wheeled coach standing in a shuttered coach house, its long pole resting on the dusty floor, four leather traces lying slack beside it, plain unlettered lacquer, thick dust, one pale shaft of light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    22,
+    23
+   ],
+   "subject": "an imagined long wooden peg-rail hung with a row of black silk top hats one after another receding into the distance, in pale hazy light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the arched doorway of Kailas babu's lodging, a pair of old pumps set neatly on the threshold, otherwise empty, the sunlit lane still beyond it, in pale morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 15,
+  "at": 54.8
+ },
+ "breath_min": {
+  "seconds": 0.07,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 6.898-7.013 s, 36.292-36.546 s, 46.644-46.786 s inside unpunctuated clauses, measured on voice/f01s018.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.094,
+   "text": "পূর্ব্বেই বলিয়াছি,",
+   "split": "pause",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 2.347,
+   "end": 6.898,
+   "text": "বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা",
+   "split": "position",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 7.013,
+   "end": 8.795,
+   "text": "কথার সৃজন করিত।",
+   "split": "position",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 8.795,
+   "end": 12.685,
+   "text": "পাড়ার একজন পেন্সনভোগী ডেপুটি ম্যাজিষ্ট্রেট্‌ প্রায় বলিতেন,",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 13.287,
+   "end": 13.909,
+   "text": "ঠাকুর্দ্দা,",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 14.222,
+   "end": 16.223,
+   "text": "ছোটলাটের সঙ্গে যখনি দেখা",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 16.439,
+   "end": 18.936,
+   "text": "হয় তিনি নয়নজোড়ের বাবুদের খবর না",
+   "split": "position",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 19.73,
+   "end": 20.691,
+   "text": "নিয়ে ছাড়েন না—",
+   "split": "position",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 20.691,
+   "end": 23.115,
+   "text": "সাহেব বলেন, বাঙ্গলাদেশে, বর্দ্ধমানের",
+   "split": "pause",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 23.336,
+   "end": 24.593,
+   "text": "রাজা এবং নয়নজোড়ের",
+   "split": "position",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 24.774,
+   "end": 27.821,
+   "text": "বাবু, এই দুটি মাত্র যথার্থ বনেদী বংশ আছে।",
+   "split": "position",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 28.657,
+   "end": 30.875,
+   "text": "ঠাকুর্দ্দা ভারি খুসি হইতেন—",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 31.169,
+   "end": 31.362,
+   "text": "এবং",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 31.529,
+   "end": 36.292,
+   "text": "ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত",
+   "split": "position",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 36.546,
+   "end": 37.61,
+   "text": "জিজ্ঞাসা করিতেন—",
+   "split": "position",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 38.14,
+   "end": 39.418,
+   "text": "ছোটলাট সাহেব ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 39.418,
+   "end": 41.268,
+   "text": "তাঁর মেমসাহেব ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-005"
+  },
+  {
+   "start": 41.268,
+   "end": 44.388,
+   "text": "তাঁর পুত্রকন্যারা সকলেই ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-006"
+  },
+  {
+   "start": 45.201,
+   "end": 46.644,
+   "text": "সাহেবের সহিত শীঘ্র",
+   "split": "pause",
+   "unit_key": "f01s018-007"
+  },
+  {
+   "start": 46.786,
+   "end": 50.856,
+   "text": "একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন।",
+   "split": "position",
+   "unit_key": "f01s018-007"
+  },
+  {
+   "start": 50.856,
+   "end": 56.91,
+   "text": "কিন্তু ভূতপূর্ব্ব ডেপুটি নিশ্চয় জানিতেন, নয়নজোড়ের বিখ্যাত চৌঘুড়ি",
+   "split": "pause",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 57.061,
+   "end": 60.796,
+   "text": "প্রস্তুত হইয়া দ্বারে আসিতে আসিতে বিস্তর ছোট লাট",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 61.12,
+   "end": 62.113,
+   "text": "এবং বড় লাট বদল",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 62.396,
+   "end": 63.561,
+   "text": "হইয়া যাইবে!",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  }
+ ],
+ "length_s": 65.561
+}

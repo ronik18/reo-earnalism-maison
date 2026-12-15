@@ -1,0 +1,20 @@
+{
+ "files": {
+  "female-line.wav": {
+   "bytes": 386092,
+   "key": "media/sha256/58/58cbf3b9479506fb2725369a04a47d69cd629db9f98d6dce2cd8d0f7e9844b0f.wav",
+   "sha256": "58cbf3b9479506fb2725369a04a47d69cd629db9f98d6dce2cd8d0f7e9844b0f"
+  },
+  "male-line.wav": {
+   "bytes": 282668,
+   "key": "media/sha256/06/063396d7e8297af319203ae85e9fe4811c7ac60443b4f74f4984360f3e164609.wav",
+   "sha256": "063396d7e8297af319203ae85e9fe4811c7ac60443b4f74f4984360f3e164609"
+  },
+  "narration.wav": {
+   "bytes": 491564,
+   "key": "media/sha256/15/15fe85b389bf471162da4807ba6afc8a3f5bb7eb08b212e609bb69264971481e.wav",
+   "sha256": "15fe85b389bf471162da4807ba6afc8a3f5bb7eb08b212e609bb69264971481e"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

@@ -9,6 +9,8 @@ Account identity, bio and icon come from `SOCIAL_BRAND.md`. Hashtags follow the 
 
 Discovery tags rotate from the bank in `esm/hashtags.py`, and `esm` applies all of this. Every link is a tagged link from `posts.json`.
 
+While `contracts/public-site.json` hides the website, `#theearnalism` is dropped from every set (`esm` applies this through `eav.site.tags`).
+
 ## YouTube (primary when films exist)
 
 - Each film: the description and chapters come from `eav social`. The title follows the social-seo.md pattern. Add a custom thumbnail through the bridge `thumbnail` action.

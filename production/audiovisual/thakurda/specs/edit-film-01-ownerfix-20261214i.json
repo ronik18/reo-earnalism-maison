@@ -1,0 +1,47 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s021-3",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s021-3--c1.png"
+   },
+   "refs": [
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-friend-1--c3.png"
+    }
+   ],
+   "instruction": "Remove the old man standing at left with the sheet of paper entirely, so only the plain wall, the open doorway and the floor show where he stood; make the seated man at right the man in the reference picture: a long solemn face, a full black beard and moustache, a black silk top hat, a black Victorian frock coat with a high white collar and a grey cravat, grey trousers and white gloves, sitting upright and perfectly still with both gloved hands resting on his knees; keep the deep red shawl draped over his seat, the arched window, the wooden cabinet, the walls and the warm midday light exactly as they are",
+   "negative": "second person, old man, beard missing, side whiskers, grey coat, khaki coat, bare hands, extra fingers, extra hand, twisted hand, floating hand, distorted face, crossed eyes, blood, text, letters, watermark, signature",
+   "seed": 61831,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-4",
+   "source": {
+    "job": "adopt-f01s021-stills-283cc492c7",
+    "file": "f01s021-4--c1.png"
+   },
+   "refs": [
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-kailas-2--c3.png"
+    },
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-friend-1--c3.png"
+    }
+   ],
+   "instruction": "Make the old man standing at left the man in the first reference picture: a white folded pagri turban, a smooth clean-shaven chin with no beard, a white moustache, a kind lined face, and a white silk jamajora coat to the knee over a white dhoti in place of the grey shirt and brown cloth; he still holds the plain blank sheet of paper at chest height in both hands, its blank back toward the camera, reading from it; make the seated man at right the man in the second reference picture: a full black beard and moustache, a black silk top hat, a black Victorian frock coat with a high white collar and a grey cravat, white gloves, sitting still with his hands on his knees; keep the red shawl over the seat, the arched window, the cabinet, the walls and the warm midday light exactly as they are",
+   "negative": "beard on the old man, goatee, chin beard, grey shirt, side whiskers on the seated man, grey coat, khaki coat, writing on the paper, letters, text, extra fingers, two thumbs, extra hand, missing hand, twisted wrist, floating hand, distorted face, crossed eyes, blood, watermark, signature",
+   "seed": 61833,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

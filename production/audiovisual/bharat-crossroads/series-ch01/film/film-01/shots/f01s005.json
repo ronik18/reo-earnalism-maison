@@ -1,0 +1,415 @@
+{
+  "scene_id": "f01s005",
+  "spine": "The first storm is Kashmir: in India's account raiders entered, Hari Singh signed the Instrument of Accession, troops were flown in, war began, and India's reference to the UN placed Kashmir inside an international frame that Resolution 47 shaped.",
+  "seconds": 60.875,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.65,
+      "framing": "top-down",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The architect's ink drawing of a domed building on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, raindrops spotting the paper beside an open window, dark storm light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Yet architecture is tested not by drawings but by storms.",
+        "sfx": [
+          "rain on the window"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.65,
+      "end": 10.866,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "Storm clouds rolling over the snow peaks above the Kashmir Valley in autumn, the valley floor of poplars and paddy fields in shadow, shafts of light breaking through",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The first storm came almost immediately in Kashmir. In India's account,",
+        "sfx": [
+          "distant thunder"
+        ],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 3,
+      "start": 10.866,
+      "end": 13.065,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Chinar trees in red-gold autumn leaf along a Kashmir valley road under a grey sky",
+      "bible_refs": [],
+      "sound": {
+        "vo": "in October 1947,",
+        "sfx": [],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.065,
+      "end": 14.415,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Far away on a winding mountain road in Kashmir, a line of trucks and armed men seen from behind at great distance, dust in autumn light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "tribal fighters and",
+        "sfx": [],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 14.415,
+      "end": 19.519,
+      "framing": "top-down",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": -0.03,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A fragment of a map with ridges and valleys hand-inked on warm cream paper, edges fading to blank paper, ink-blue arrows drawn from the west along the valleys toward the centre, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Pakistani-supported forces entered Jammu and Kashmir. In India's account,",
+        "sfx": [],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 19.519,
+      "end": 22.167,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A Maharaja's lakeside palace in Srinagar of the mid-century, pale stone terraces stepping down to still water, chinar trees, misty autumn light, terraces deserted",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Maharaja Hari Singh, who had delayed",
+        "sfx": [],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 22.167,
+      "end": 27.523,
+      "framing": "head-and-shoulders portrait",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "Realistic graphite pencil portrait of Hari Singh drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
+      "bible_refs": [],
+      "sound": {
+        "vo": "choosing between India and Pakistan, signed the Instrument of Accession to India.",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "HARI SINGH",
+        "label": "HARI SINGH|pencil illustration"
+      }
+    },
+    {
+      "n": 8,
+      "start": 27.523,
+      "end": 30.348,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "A mid-century Dakota transport aircraft landing on a small dirt airstrip in a mountain valley, propellers turning, soldiers waiting far off beside the strip, autumn mountains behind",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Indian troops were flown into the Valley.",
+        "sfx": [
+          "aircraft engines"
+        ],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 9,
+      "start": 30.348,
+      "end": 35.445,
+      "framing": "wide from behind",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Soldiers in mid-century kit seen from behind climbing a rocky slope above a Kashmir valley, rifles slung, smoke rising far off in the valley, grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "A war began before either country had properly learned the habits of statehood.",
+        "sfx": [],
+        "music": "storm strings"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 35.445,
+      "end": 38.934,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The Security Council hall at Lake Success, a horseshoe council table with empty chairs and small microphones, tall windows, soft daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The Indian decision to take the matter to the United Nations",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 38.934,
+      "end": 44.718,
+      "framing": "top-down",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A brass frame around a blank cream patch with hachured ridges, plain unlettered paper, lying on the blue-grey baize of a council table under a single hanging light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "placed Kashmir inside an international frame from which it never fully emerged.",
+        "sfx": [],
+        "music": "low drone, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        10
+      ]
+    },
+    {
+      "n": 12,
+      "start": 44.718,
+      "end": 49.262,
+      "framing": "close-up insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A closed leather folder and a fountain pen on baize, on a council table, soft grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Security Council Resolution 47 of 1948 recommended the",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 49.262,
+      "end": 55.186,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": -0.03,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A mountain road in early winter, footprints and tyre tracks in snow leading to a pass, an empty road",
+      "bible_refs": [],
+      "sound": {
+        "vo": "withdrawal of tribesmen and Pakistani nationals who had entered the state to fight,",
+        "sfx": [
+          "wind"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 55.186,
+      "end": 59.175,
+      "framing": "medium",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A row of empty plain wooden ballot boxes on a long table in a village hall in Kashmir, morning light through a carved wooden lattice window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "followed by steps toward demilitarisation and a plebiscite.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 59.175,
+      "end": 60.875,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The tall windows of the empty council hall at Lake Success at dusk, pale light falling across the vacant chairs",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 11,
+    "at": 43.85
+  },
+  "motifs": [
+    "the architect's drawing from f01s004, now rained on ('tested not by drawings but by storms')",
+    "the ink line from f01s001-f01s002, now arrows on a Kashmir map and the map inside a brass frame",
+    "the Atlas Table map of f01s003 where Kashmir was bare paper, now the first map to be framed"
+  ],
+  "fidelity": "Checked against f01s005's text, f01s004's end (storm shadow over the drawing) and f01s006's opening (the UN, 'not simply a courtroom'). Sensitivity: every contested statement stays in the narration's attributed words ('In India's account'); the pictures add no claim: raiders only as distant trucks and figures from behind, the advance as unlabelled ink arrows on an Atlas Table map (the book's 'entered'), no flags or insignia, no casualties, no gore. Hari Singh appears only as his pencil sketch (shots 7, beats 'choosing between India and Pakistan, signed the Instrument of Accession to India') after his palace on his name; the Instrument is not shown as a legible document. Hosted shots: the storm over the valley (2) and the Dakota landing (8, 'flown into the Valley'). UN at Lake Success 1948 (shots 10-14), the peak (shot 11, 43.3 s) a Kashmir map inside a brass frame for 'an international frame', planted by the council table (shot 10). Resolution 47 as a blank-faced document; withdrawal as tracks leading away (no army named); plebiscite as empty ballot boxes. Autumn 1947 to winter 1948 light. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 38.331-38.627 and 47.762-48.090; the split 'the United Nations | placed' was moved one word from the even-rate guess; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shots 5 and 11 draw no Kashmir outline (hand-inked ridge-and-valley fragment with edges fading to blank paper; a brass frame around a blank cream patch with hachures); shot 12 is a closed folder and pen (no lettering); shot 13 shows tracks and an empty road, so withdrawal is only recommended, not shown as done. Tail dusk and f01s006's opener: now dusk (see f01s006).",
+  "breath_min": {
+    "seconds": 0.05,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 14.3691-14.4604 s, 22.1391-22.195 s, 38.8707-38.996 s, 49.0888-49.4352 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 58.875,
+  "compute": {
+    "stills": 14,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 2,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:49:18+00:00",
+    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
+    "plan_sha256": "e9f2f31f009842bdddb062251e2c318dcf917b6b76e3b7c5a0ebd3ff9cf85203",
+    "input_sha256": "43ae49d30f298a573cea7ff30e3b72a17d48b4b8a9aa73447ad386cc8728667e",
+    "wan_shots": [],
+    "hosted_shots": [
+      2,
+      8
+    ],
+    "sketch_shots": [
+      7
+    ]
+  }
+}

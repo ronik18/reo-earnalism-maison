@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f96bd8c4c7ad432313219c8d16ca0cf8a9cb14898c8f35f9a7380e35c7a9f513",
+  "scope": "film-01-f01s015-5",
+  "reviewer": "chitra",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 2, "period": 3, "identity": 2, "motion": 2, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "motion": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "narrator's dark back and head fill the lower-left foreground from frame 2 on; the face is never shown, the brief wants him facing us on the dais, and the two gentlemen stand in the background instead of the foreground flanks",
+      "anatomy": "segment 1 frame 1 shows a front face with large eyes; frame 2 has the same head turned to full back-of-head (a pop). In segment 2 the narrator's arm sweeps out and an orange marigold shape hovers over his shoulder, hard to read as a garland",
+      "identity": "frame 1 face (wide-eyed, pale) does not match the later back-of-head; the narrator is never identifiable against neighbouring close-ups",
+      "motion": "the pop from frontal face to back of head in the first two frames; the rest is a slow, stable drift",
+      "story": "the worship beat is carried by the white-clad man with joined palms and a garland, but the narrator receives it with his back to us, so the lazy complacency is lost"
+    },
+    "B": {
+      "identity": "skin tone darkens and the face sharpens from segment 1 into segment 2, the hairstyle changes from soft fringe to swept quiff, and cuffs appear; it reads as a different, more cunning young man than the neighbouring shots",
+      "motion": "segment 2 face morphs between expressions (squint, open mouth, wink) and the hands appear joined from nowhere at row 1 col 4; the join is clean but the face keeps morphing",
+      "story": "the narrator stays standing with a smirk and hands clasped; the two worshippers never move, no garland is offered and there is no dais or sweets tray, so the worship is not shown"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the narrator's face were not required on screen (a back-turned worship framing accepted as a deliberate over-the-shoulder choice) and the frame 1 to 2 pop were trimmed by the cut, so that its garland and joined-palms action outweighs B's identity drift and static worshippers"
+}

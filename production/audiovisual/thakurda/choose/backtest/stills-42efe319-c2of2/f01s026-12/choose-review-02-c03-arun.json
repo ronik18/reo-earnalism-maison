@@ -1,0 +1,33 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "07800bc191ee1b9b281d1ba480903ee5a934d961d91e68ef389090dc67ad5c64",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-12",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "glowing wall-bracket lamp at upper left and thin cables strung across the back wall read as electric fittings"
+    },
+    "B": {
+      "story": "brows are knitted upward in worry or pleading, not the shining delight the narration describes"
+    }
+  },
+  "runner_up_wins_if": "B would win if the worried brow were judged a minor expression note and A's wires and lamp a hard period failure"
+}

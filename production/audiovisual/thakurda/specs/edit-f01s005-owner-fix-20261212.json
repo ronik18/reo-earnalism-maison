@@ -1,0 +1,60 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s001-12",
+   "source": {"job": "stills-47b73594", "file": "f01s001-12--c1.png"},
+   "refs": [],
+   "instruction": "Turn this into the same courtyard a moment before the festival lamps are lit, in deep blue night: every clay lamp, wick, candle and hanging string of lights is unlit and dark, no flames anywhere, the moon hidden behind dark night clouds so the sky is deep blue-black, the balconies, arches, domes, stairs and pillars lit only by faint cool moonlight; the courtyard is empty, with no people anywhere; keep the architecture, the camera position and the composition exactly as they are",
+   "negative": "flames, lit lamps, candle light, glowing windows, golden light, bright moon, people, person, figure, man, woman, child, face, text, watermark, letters",
+   "seed": 41201,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s005-4",
+   "source": {"job": "stills-ed96d9b7-c1of4", "file": "f01s005-4--c1.png"},
+   "refs": [{"job": "stills-fafc74ea", "file": "anchor-kailas-2--c3.png"}],
+   "instruction": "Redraw the seated old man's grey-white hair as soft, neat hair whose whole outline is one clean, smooth, unbroken dark ink line, like every other outline in the picture, with no jagged, torn, ragged or cut-out edges around his head, ears or shoulders; give him the full white moustache and thick white eyebrows of the reference man, with a smooth clean-shaven chin; keep his face, his small contented smile, his pose seated on the divan, his cream shirt and brown shawl, the room and the light exactly as they are",
+   "negative": "jagged outline, ragged hair edge, torn edge, cut-out edge, halo, double outline, beard, goatee, stubble, black moustache, different face, extra people, extra fingers, text, watermark",
+   "seed": 41211,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s005-11",
+   "source": {"job": "stills-6aff4b67", "file": "f01s005-11--c3.png"},
+   "refs": [{"job": "stills-fafc74ea", "file": "anchor-kailas-2--c3.png"}],
+   "instruction": "Make the smiling old man in the white chadar the same man as in the reference picture: a smooth clean-shaven chin and cheeks (remove the white beard), a full white moustache, thick white eyebrows, his kind smile and white hair; he holds no stick: his two hands are joined palm to palm in a namaskar greeting in front of his chest, each hand with four fingers and a thumb, fingers straight and pressed together, clearly drawn with a clean dark outline; keep the young lad at the left, the old man with the bamboo stick at the right, the arched doorway, the wall and the warm midday light exactly as they are",
+   "negative": "beard, goatee, chin beard, stubble, stick in his hands, extra fingers, fused fingers, missing fingers, extra hands, extra arms, different face, extra people, text, watermark",
+   "seed": 41221,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s005-15",
+   "source": {"job": "stills-42efe319-c1of2", "file": "f01s005-15--c3.png"},
+   "refs": [{"job": "stills-fafc74ea", "file": "anchor-kailas-2--c3.png"}],
+   "instruction": "Give each of the four men standing in the arched doorway clear, natural, well-drawn eyes: two eyes each, the same size and shape, each with one round dark pupil, both eyes looking the same way toward the old man in front, with clean eyelids and eyebrows; make the smiling old man in front the same man as in the reference picture, with a smooth clean-shaven chin and a full white moustache; make the dark wooden door frame at the far left plain and unmarked; keep every man's pose, clothes and place, the open door, the arch and the light exactly as they are",
+   "negative": "crossed eyes, uneven eyes, missing pupils, double pupils, blank eyes, squint, beard on the old man in front, goatee, text, letters, writing, watermark, extra people",
+   "seed": 41231,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s005-20",
+   "source": {"job": "stills-42efe319-c1of2", "file": "f01s005-20--c3.png"},
+   "refs": [{"job": "stills-fafc74ea", "file": "anchor-kailas-2--c3.png"}],
+   "instruction": "Redraw the old man's white hair as soft, neat white hair whose whole outline is one clean, smooth, unbroken dark ink line, with no spiky, frayed, jagged or broken edges around his head; make him the same man as in the reference picture, with a smooth clean-shaven chin (remove the small white goatee), a full white moustache and calm natural eyes of normal size; keep his pose with one hand raised, his cream chadar and white dhoti, the corridor, the curtain, the stool and the patch of sunlight exactly as they are",
+   "negative": "spiky hair, frayed hair edge, jagged outline, broken outline, halo, goatee, beard, chin beard, stubble, bulging eyes, extra fingers, fused fingers, text, watermark",
+   "seed": 41241,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "advisories": {
+    "f01s002-1": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable, gas cylinder, spotlight"
+    }
+  },
+  "choices": {
+    "f01s002-1": {
+      "candidate": 1,
+      "file": "stills/stills-32209ec9/f01s002-1--c1.png",
+      "sha256": "cfa77d28810b1ae90f357cea19f761629a1e23b9447963d3d6c8f3aee38c7444"
+    },
+    "f01s002-13": {
+      "candidate": 1,
+      "file": "stills/stills-32209ec9/f01s002-13--c1.png",
+      "sha256": "3093b328f8641de34d25cffe0a2a83f84b4ad8dc04585f67441acdbf57d384bf"
+    }
+  },
+  "job_id": "stills-32209ec9"
+}

@@ -1,0 +1,102 @@
+{
+  "bindings_sha256": "074056e3c58896d9af2290b2e53f29e0cbef8dad76171c7883a5eecb83c4ecec",
+  "context": {
+    "narration": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে লাগিল।",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে কি না সন্দেহ।",
+        "position": "before",
+        "shot": 4,
+        "subject": "the narrator's face in profile close-up, gazing far into the distance, a faint complacent half-smile, chin lifted, in warm late-morning light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "কন্যা পছন্দ হউক বা না হউক, এই পূজা আমার মন্দ লাগিল না।",
+        "position": "after",
+        "shot": 6,
+        "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes open and gazing up at the ceiling, in warm late-morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s015",
+    "scene_narration": "কি জানি জন্মিতে পারে মম সমতুল, অসীম সময় আছে, বসুধা বিপুল। কিন্তু বর্ত্তমান কালে এবং ক্ষুদ্র বঙ্গদেশে সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে কি না সন্দেহ। কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে লাগিল। কন্যা পছন্দ হউক বা না হউক, এই পূজা আমার মন্দ লাগিল না। ভাল ছেলে বলিয়া, কন্যার পিতৃগণের এই পূজা আমার উচিতপ্রাপ্য স্থির করিয়াছিলাম। শাস্ত্রে পড়া যায়, দেবতা বর দিন্ আর না দিন্‌, যথাবিধি পূজা না পাইলে বিষম ক্রুদ্ধ হইয়া উঠেন। নিয়মিত পূজা পাইয়া আমারও মনে সেইরূপ অত্যুচ্চ দেবভাব জন্মিয়াছিল।",
+    "scene_spine": "Quoting the verse that another like him may be born in boundless time and a vast earth, but is doubtful in little Bengal, the narrator tells how the fathers of marriageable daughters flattered and worshipped him, how he took it as his due like a god's, and how a godlike feeling grew in him.",
+    "shot": 5,
+    "shot_intent": {
+      "bible_refs": [
+        "narrator",
+        "suppliants"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "the narrator facing us, seated on a low raised gold-brocade cushioned dais; two Bengali gentlemen in white dhotis and chadars at left and right foreground, seen from behind and the side, the left with palms joined, the right holding a marigold garland across both outstretched hands; a brass tray of sweets on the floor before the dais, in warm late-morning light",
+      "transition_in": "cut"
+    },
+    "what": "clip",
+    "window_s": [
+      14.25,
+      23.555
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "clip",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "f96bd8c4c7ad432313219c8d16ca0cf8a9cb14898c8f35f9a7380e35c7a9f513",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "motion": "motion naturalness: glide, no stutter or freeze, a clean join between segments",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "film-01-f01s015-5",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

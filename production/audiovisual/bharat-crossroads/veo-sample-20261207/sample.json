@@ -1,0 +1,72 @@
+{
+  "schema": "earnalism.hosted-clip-sample/1",
+  "date": "2026-12-07",
+  "purpose": "Owner-requested Veo evaluation sample of the first scene (cold open) of film 14; evaluation only, not the approved pipeline; no shot plan, no gates beyond a visual look",
+  "route": "vidIQ hosted video generation",
+  "credits_total": 640,
+  "balance_before": 5680,
+  "caps": "900 credits per film, 3600 per month (owner-approved hosted routing)",
+  "licence": "OPEN: model terms not recorded; owner to read and record before any use in a published film",
+  "clips": [
+    {
+      "file": "veo-sample-20261207/v1-desert-lite.mp4",
+      "vidiq_job": "job_e948e5ad-c9df-4bff-8d48-b6cd17d79fd5",
+      "model": "veo-3.1-lite",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 80,
+      "sha256": "d31b718eede43060a2ef7ef9bf0576b4d931178a2278499e2fe3e5fd2faa5f12",
+      "bytes": 4332591
+    },
+    {
+      "file": "veo-sample-20261207/v2-dials-lite.mp4",
+      "vidiq_job": "job_3b06d560-a6af-4311-b4c5-d4948fda97eb",
+      "model": "veo-3.1-lite",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 80,
+      "sha256": "a3b4ddbac143493772f7b4a17ca65ce43a3e8f8f7c44dcbf843561d06f1d4ba2",
+      "bytes": 2299924
+    },
+    {
+      "file": "veo-sample-20261207/v3-shaft-lite.mp4",
+      "vidiq_job": "job_a43f9267-2e77-4eea-a8ea-927def0460e4",
+      "model": "veo-3.1-lite",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 80,
+      "sha256": "191eeffff81539df43554317ebf25867ea21fe133ae2aed0692aa0e934fd7d47",
+      "bytes": 5556905
+    },
+    {
+      "file": "veo-sample-20261207/v4-radio-lite.mp4",
+      "vidiq_job": "job_73533203-7558-403e-866e-ed07ac779bd4",
+      "model": "veo-3.1-lite",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 80,
+      "sha256": "b0ef4eb0723e8aae766fcdd257eaf444afa0cf6f0e4a28b5833c6783555e855a",
+      "bytes": 1820587
+    },
+    {
+      "file": "veo-sample-20261207/v5-dawn-lite.mp4",
+      "vidiq_job": "job_b6415e48-922b-40ea-ace8-2301182880eb",
+      "model": "veo-3.1-lite",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 80,
+      "sha256": "6d242049cfe176c4a07c583fa5e1f8c23865281913e22aec0245fc98d906132c",
+      "bytes": 3685920
+    },
+    {
+      "file": "veo-sample-20261207/v3-shaft-fast.mp4",
+      "vidiq_job": "job_8482cbeb-e2d6-4e3b-ac53-595c181a91e0",
+      "model": "veo-3.1-fast",
+      "resolution": "720p",
+      "duration_s": 8,
+      "credits": 240,
+      "sha256": "e29b0bad09fb6eafa8de28c84f5d0650d9a82162304f89b6ec6bf4119d37427b",
+      "bytes": 8065562
+    }
+  ]
+}

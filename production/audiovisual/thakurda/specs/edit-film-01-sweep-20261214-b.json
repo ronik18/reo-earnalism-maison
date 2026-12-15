@@ -1,0 +1,94 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s027-17",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s027-17--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the black-bearded man whose face is pressed against the grinning man's cheek, and his long beard, so only the grinning man in front and the two men on the left remain, each with his own whole head; the wall shows plainly where the removed man was; keep the grinning man's face and the room exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "beard growing from another face, merged faces, jammed faces, extra head, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61708,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s028-11",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s028-11--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Redraw the old man's two hands holding the white cloth as two anatomically correct open hands, palms up, each with one thumb and four slim fingers, holding the cloth gently from below. Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; keep his face, eyes, expression and hair otherwise as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "stubby fingers, knuckle stack, inward thumbs, malformed hands, claw hands, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61709,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s027-13",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s027-13--c1.png"
+   },
+   "refs": [],
+   "instruction": "Redraw the young man's hands in front of his chest as two correct hands pressed together palm to palm in a namaskar, fingers straight and pointing up, thumbs against the chest; keep his bowed head, closed eyes, gentle smile, his kurta and the lit arch exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "lumpy fist, malformed hand, fused fingers, extra fingers, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61710,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s024-7",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s024-7--c1.png"
+   },
+   "refs": [],
+   "instruction": "Redraw the thin brown stray dog with four correct legs, two front legs under its chest and two hind legs, standing on the ground; keep its head, ears, tail, the cracked wall, the stones and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra leg, leg from the belly, missing leg, five legs, distorted dog, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61711,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-15",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-15--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the extra horses so that exactly two bay horses stand side by side in harness hitched to the front of the black carriage; keep the arched doorway, the open door, the lamp and the sunlit street as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "three horses, four horses, loose horses, unhitched carriage, extra horse, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61712,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-7",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s022-7--c3.png"
+   },
+   "refs": [],
+   "instruction": "Remove the loose horses standing apart in the courtyard, so the courtyard there is empty paving; keep the black carriage, the barred gate in the foreground, the building and the arched door exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "horse, loose horses, three horses, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61713,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

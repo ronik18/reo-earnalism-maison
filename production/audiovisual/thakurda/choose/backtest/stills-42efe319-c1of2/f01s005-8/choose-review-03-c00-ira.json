@@ -1,0 +1,31 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fa236122793902019b6ca327244d0d50a51d0cb8d44a185fdde721fd1851cae8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-8",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "period": "three lines of scrawled stray lettering run along the bottom edge below the sill ('olbery 26191', 'Coffeealzy', 'Earring...'), a clear defect for the whole frame",
+      "story": "the corridor is dim with lit lanterns at night, not the pale early-morning light; the sill is the bare one but the window frames an interior passage rather than a lane of lit doorways at its end"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its bottom-edge lettering could be cropped away and its barred window, bare sill and row of lit lanterns were judged a truer reading of 'one dark window at the end of a lane of lit doorways' than A's open, daylit lane; A is cleaner and carries the early-morning light."
+}

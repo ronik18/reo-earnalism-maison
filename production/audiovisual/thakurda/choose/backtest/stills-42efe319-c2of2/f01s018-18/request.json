@@ -1,0 +1,79 @@
+{
+  "bindings_sha256": "14102142dcc6299bdab26edca49328174867f10dfaf14bafcf08f759ec3c922c",
+  "context": {
+    "narration": "",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "wide",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "এবং বড় লাট বদল হইয়া যাইবে!",
+        "position": "before",
+        "shot": 17,
+        "subject": "an imagined long wooden peg-rail hung with a row of black silk top hats one after another receding into the distance, in pale hazy light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s018",
+    "scene_narration": "পূর্ব্বেই বলিয়াছি, বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা কথার সৃজন করিত। পাড়ার একজন পেন্সনভোগী ডেপুটি ম্যাজিষ্ট্রেট্‌ প্রায় বলিতেন, ঠাকুর্দ্দা, ছোটলাটের সঙ্গে যখনি দেখা হয় তিনি নয়নজোড়ের বাবুদের খবর না নিয়ে ছাড়েন না— সাহেব বলেন, বাঙ্গলাদেশে, বর্দ্ধমানের রাজা এবং নয়নজোড়ের বাবু, এই দুটি মাত্র যথার্থ বনেদী বংশ আছে। ঠাকুর্দ্দা ভারি খুসি হইতেন— এবং ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত জিজ্ঞাসা করিতেন— ছোটলাট সাহেব ভাল আছেন? তাঁর মেমসাহেব ভাল আছেন? তাঁর পুত্রকন্যারা সকলেই ভাল আছেন? সাহেবের সহিত শীঘ্র একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন। কিন্তু ভূতপূর্ব্ব ডেপুটি নিশ্চয় জানিতেন, নয়নজোড়ের বিখ্যাত চৌঘুড়ি প্রস্তুত হইয়া দ্বারে আসিতে আসিতে বিস্তর ছোট লাট এবং বড় লাট বদল হইয়া যাইবে!",
+    "scene_spine": "The neighbours' flatterers invent tall tales to please the old man: the retired deputy magistrate swears the Lieutenant-Governor asks after Nayanjor, Kailas babu glows and asks after the Governor's family in return, and the deputy privately knows the famous carriage will never be ready in any Governor's time.",
+    "shot": 18,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": -0.04,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the arched doorway of Kailas babu's lodging, a pair of old pumps set neatly on the threshold, otherwise empty, the sunlit lane still beyond it, in pale morning light",
+      "transition_in": "dissolve"
+    },
+    "what": "still",
+    "window_s": [
+      64.482,
+      66.182
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "618f2da071ad72fd86aaa5dfc868a49187448156740ea5f550b56c0f4dfbdfc2",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-18",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

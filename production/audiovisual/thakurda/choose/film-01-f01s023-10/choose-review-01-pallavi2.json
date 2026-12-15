@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "2876f591c4246e0a6d40a85cda249ab93900348da73409659f2c24d99efcf61a",
+  "scope": "film-01-f01s023-10",
+  "reviewer": "pallavi2",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "motion": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "Kusum drifts out of the lower-left of the frame by the end of segment 1; segment 2 is mostly the narrator's back with the speaker gone, so the focal point is lost.",
+      "anatomy": "Segment 1 late frames: Kusum's face and headcloth smear and tilt as she lunges. Segment 2 lower-left: a small distorted moustached face appears at the bottom edge, which reads as a duplicated or melting figure. Narrator's raised arm in the last frames ends in an unclear hand.",
+      "identity": "Kusum's headcloth and face change shape as she moves, and she shrinks to a different-looking figure. In segment 2 a stray figure at the bottom does not match anyone in the shot description.",
+      "motion": "Kusum's movement is jerky and ends by leaving the frame. The join frames are steady, but the figure vanishing and the new face appearing read as a pop.",
+      "story": "The shot needs Kusum facing us, tearful and flashing with anger, with a bar of light between them. Here she exits the frame and is replaced by the narrator's back and a flung arm."
+    },
+    "B": {
+      "story": "Kusum stays small at the left in near-profile and barely moves; there is no springing up or turn of anger toward us. The beat is only a calm hold, with the narrator's hand reaching out at the very end."
+    }
+  },
+  "runner_up_wins_if": "A would win only if its lunge were judged strong acting and the bottom-edge face were a downscale artefact; neither holds on this sheet."
+}

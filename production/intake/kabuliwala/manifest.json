@@ -1,0 +1,33 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "kabuliwala-golpo-20261211",
+ "work": {
+  "slug": "kabuliwala",
+  "title": "কাবুলিওয়ালা",
+  "creators": [
+   "রবীন্দ্রনাথ ঠাকুর"
+  ],
+  "house": "golpo"
+ },
+ "edition": {
+  "slug": "kabuliwala",
+  "language": "bn",
+  "title": "কাবুলিওয়ালা",
+  "description": "পাঁচ বছরের মিনি আর কাবুলের মেওয়াওয়ালা রহমতের বন্ধুত্বে ফুটে ওঠে এক পিতার স্নেহ, যা দেশ আর পরিচয়ের সীমা মানে না।"
+ },
+ "source": {
+  "sha256": "f1a0f0065309747654eab09dd569daac05fb2490a61646e0e538f73b6c9f4f82",
+  "bytes": 42473,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://bn.wikisource.org/wiki/গল্পগুচ্ছ_(প্রথম_খণ্ড)/কাবুলিওয়ালা",
+  "source_edition": "Bengali Wikisource text of Galpaguchchha as printed 1950 (pp. 184-194), first published in Sadhana, Agrahayan 1299 (1892); legacy library book-2e468c4990 chapter-001 sanitized content sha256 b0580e325d637dbd74661db1f98dbfff0ca27700d64a7f2420fc735629ce2337; the four leading furniture lines (author, collection title, edition and page note, title) omitted; the author's closing dateline kept.",
+  "rights_note": "RESEARCH NOTE, NOT CLEARANCE. Rabindranath Tagore died 1941; first published 1892. The legacy rights note records public domain for India (life plus 60) and the United States (published before 1931) only; GB, SG, PH and TH term evidence is not yet recorded. Wikisource transcription layer is CC BY-SA and needs attribution. Every active region needs exact-edition clearance before any offered format.",
+  "rights_evidence_refs": [
+   "earnalism-digital-library:content/books/book-2e468c4990/source-rights.md",
+   "reo-earnalism-maison:library/intake/candidates-20261124.json"
+  ]
+ }
+}

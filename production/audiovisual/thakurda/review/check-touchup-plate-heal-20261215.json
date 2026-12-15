@@ -1,0 +1,313 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "touchup-plate-heal-20261215",
+ "candidates": [
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c1.png",
+   "sha256": "1277de240b71831f98871f3ad50276c134447e6bf9403a462dfebc58538e9daa",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.10% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-narrator-house-day--mask",
+   "file": "plate-narrator-house-day--mask.png",
+   "sha256": "0f56fadde8dde5526142aa8833dbad46562fbd1bf49de7c8dbe82b888aabe83d",
+   "shot_found": false,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--mask.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "fail",
+     "detail": "black band: top 488 line(s), bottom 588 line(s), left 698 line(s), right 474 line(s)"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "fail:black_bands",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c1.png",
+   "sha256": "5b8efcc5d3fbb2c4080014b1363d65981df548af56203ab97b6190925be3639e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.70% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night--mask",
+   "file": "plate-nayanjor-glory-night--mask.png",
+   "sha256": "60a5b887c793bd0c04b6e1d3d9e09b9a93aa10fb0829e3cffd4288e55337988b",
+   "shot_found": false,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--mask.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "fail",
+     "detail": "black band: top 824 line(s), bottom 346 line(s), left 268 line(s), right 841 line(s)"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "fail:black_bands",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c1.png",
+   "sha256": "597ae57e3ac1ce5ae2a1ad8f07147e04a3e852fff8ff6edbeac6d3454eebc025",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day--mask",
+   "file": "plate-nayanjor-ruin-day--mask.png",
+   "sha256": "1e305238d3a9b06981c84b7b12fcc2116341e1d943099c584bc8a58bcd4b8af3",
+   "shot_found": false,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--mask.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "the still's shot was not found in the plan: this check needs it"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "fail",
+     "detail": "black band: top 832 line(s), bottom 226 line(s), left 728 line(s), right 346 line(s)"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "fail:black_bands",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

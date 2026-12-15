@@ -1,0 +1,439 @@
+{
+  "advisories": {
+    "f01s004-10": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-11": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-5": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-6": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-7": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-8": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s004-9": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-1": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-10": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-11": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-12": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-13": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-14": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-15": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-2": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-3": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-4": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-5": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-6": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-8": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-9": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-1": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-10": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-11": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-12": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-13": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-14": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-2": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-3": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-4": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-5": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-6": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-7": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-8": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s006-9": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-1": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-10": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-11": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-12": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-13": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-14": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-2": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-3": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-5": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-6": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-7": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-8": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s007-9": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s004-10": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-10--c2.png",
+      "sha256": "d6a46bf36ebba6a0de6cfaa990fd24e8f0e9fca5f89ebd91b8b59f333e27b34b"
+    },
+    "f01s004-11": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-11--c1.png",
+      "sha256": "bea1527bc9873772ef31c9acda8e3c19df803f1801bfa67b0a481d1cb1663e7c"
+    },
+    "f01s004-5": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-5--c2.png",
+      "sha256": "e0c3d617e6c45f1540e838d1308101fccd668b7c31532061b328a1124ae5f33b"
+    },
+    "f01s004-6": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-6--c1.png",
+      "sha256": "9578f76bca6ceefb3f41acceaf77e05f56c53a7406f644d59e259d572dec7c2d"
+    },
+    "f01s004-7": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-7--c2.png",
+      "sha256": "1616e16bac8e06d030ffc6c02d8efa2ceed92a6f52a7433710f382a41652227b"
+    },
+    "f01s004-8": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-8--c1.png",
+      "sha256": "81e563ea01aebf21b17336dac258f4368356646d950284ed7b8ef81674816134"
+    },
+    "f01s004-9": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s004-9--c2.png",
+      "sha256": "894709ad0e9aa5050cf86b75dcb82a7a379ad55495cba7fd92702a03f61a2b20"
+    },
+    "f01s005-1": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-1--c2.png",
+      "sha256": "de68abbf260ef05b798435ab712317d17942d26cc0b49f689afa94e81ca25a69"
+    },
+    "f01s005-10": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-10--c1.png",
+      "sha256": "b86948b610e077175de5a35610d29d5e3ff27f9fe42bdf9c470647ad3549b092"
+    },
+    "f01s005-11": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-11--c1.png",
+      "sha256": "29d700d34cd35fa9f820b40d8b899fbbb70316f0ef3123c0ccacbfc1c68bcbdf"
+    },
+    "f01s005-12": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-12--c2.png",
+      "sha256": "cbe7efc49d8bde21d15247364d34278053a0e72e06ce7ab9f0d61177ef833920"
+    },
+    "f01s005-13": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-13--c1.png",
+      "sha256": "cde033ed6ef2c589dbe6d8840cf43c9b9355e22d96993988e45c2b1068c677ba"
+    },
+    "f01s005-14": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-14--c1.png",
+      "sha256": "0341cfa6e720342568cfa188c31fe577b91a80209afa8873961e72e0663f8124"
+    },
+    "f01s005-15": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-15--c2.png",
+      "sha256": "1ec69421ca8ba482c3227001738421f3af71d194ac785613f023b300aaa53d25"
+    },
+    "f01s005-2": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-2--c1.png",
+      "sha256": "dee0c1b65d8a7632c0e7436a62b9c6fddc463fad61bfabf35206db2021ac4c74"
+    },
+    "f01s005-3": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-3--c1.png",
+      "sha256": "6ab86452567c7169b43b2bfff302a936130e55f349e93e7727ccf174035c9fa9"
+    },
+    "f01s005-4": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-4--c2.png",
+      "sha256": "7717cef63d56b0c315c5d30429c02224e81aa958d2032276d0e9da3a54bbec5e"
+    },
+    "f01s005-5": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-5--c2.png",
+      "sha256": "1edb23b5ab3dc8029fb0441042e188b3c6868705b9b644a948217f31a63dca46"
+    },
+    "f01s005-6": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-6--c1.png",
+      "sha256": "a6df9c0a4ae842c18a2c00fa1228d908d3e29920b095dc575c52b45e59e0c25f"
+    },
+    "f01s005-8": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-8--c2.png",
+      "sha256": "e983d89563119f4362bb19d06f6b0f1c9e9a29bc709e6acff9a797b6451a62fa"
+    },
+    "f01s005-9": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s005-9--c2.png",
+      "sha256": "bdfb39a97cfc02f4deb05871e961ba59497513ea3c1ab9c4f29a767450d3308a"
+    },
+    "f01s006-1": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-1--c2.png",
+      "sha256": "96edc5c70db4b0322c04f799adfd464ecc867b7647ad0cd50a90498d92feeb2e"
+    },
+    "f01s006-10": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-10--c1.png",
+      "sha256": "2560006b5c1d50dc4aff93f215aae1ea53f8de0ec3ffbf85c70d8bd1d68bdf4f"
+    },
+    "f01s006-11": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-11--c1.png",
+      "sha256": "c4d44ad4039b8f09f20b95f655135f616d512c5ee9ff355a8b433eda666afaa6"
+    },
+    "f01s006-12": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-12--c1.png",
+      "sha256": "c75be42564719d1842371855c74604a8cf5e2abe63ea60bfddcda0dcb74a8e4f"
+    },
+    "f01s006-13": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-13--c2.png",
+      "sha256": "70ae53fae14ba3a311214e2327bf8f74a1ace7b8cc7c8a234cd63a16e72448a8"
+    },
+    "f01s006-14": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-14--c1.png",
+      "sha256": "3d85e7c8bdc678375fc8d7ea71330b633a4e04cd2e9f43c8b8630885d0565b44"
+    },
+    "f01s006-2": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-2--c2.png",
+      "sha256": "c691a40acc24f24e7beb145f101574392d2300b8b7bb1c2926528143517814e5"
+    },
+    "f01s006-3": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-3--c1.png",
+      "sha256": "9cb2eb446fd67bc10dd2cba2270f86b1c96ad85208ba9e5512344d516eadb134"
+    },
+    "f01s006-4": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-4--c1.png",
+      "sha256": "a1e9a22ff03381bed93f1e2427634062ec8f8269ab48c1859ff59de7f753ef21"
+    },
+    "f01s006-5": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-5--c2.png",
+      "sha256": "2b688a6a27b25ad07440da3027aef957a2968d056d7f059bb68d50b9973e0518"
+    },
+    "f01s006-6": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-6--c2.png",
+      "sha256": "4837133ae60565b0ab7ce2f464cf07d8db50f02db3dbd473f90b8b3a331fd295"
+    },
+    "f01s006-7": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-7--c1.png",
+      "sha256": "cfded2985fa5c4870369a7be15913c626466cb240bc943cbfe0e17f8daf41dfa"
+    },
+    "f01s006-8": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-8--c2.png",
+      "sha256": "af468d4d9b5beade4e690e8d4d0a853ccaa286109c6353c5d704d43f09932cd0"
+    },
+    "f01s006-9": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s006-9--c2.png",
+      "sha256": "7fbf7025bda64c5292dadf83425c253b63370fd0ab4fb697b3a6edbb56edc533"
+    },
+    "f01s007-1": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-1--c2.png",
+      "sha256": "a26445f7bce8a1b053fd75eb065d1b5f92cbde790c15887a811cd13da2994612"
+    },
+    "f01s007-10": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-10--c2.png",
+      "sha256": "eda05073f4a6842cbc352def74a3792fe021e96188967de0899a5c5a7c1520d2"
+    },
+    "f01s007-11": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-11--c2.png",
+      "sha256": "7bfb105be092b4f9ec58ffaf707dca5825c7101a733eb470e2c3babce89f3e40"
+    },
+    "f01s007-12": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-12--c2.png",
+      "sha256": "1b40219491fb62b6473b41f4dacca58d8b5d2e5ddeee92acdc622c7e3e9b98f3"
+    },
+    "f01s007-13": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-13--c2.png",
+      "sha256": "88ec94885a914968cafbddc3aecd2dbf12de7bd97210d23304919ed5ecaa273f"
+    },
+    "f01s007-14": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-14--c1.png",
+      "sha256": "78b791cf5c1aeaa29dcfec0ea87b1db0a2583ff00245052f33a799ee7334e994"
+    },
+    "f01s007-2": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-2--c1.png",
+      "sha256": "86c6f1fc60973311661f15706617b40b2a533cecd32ba23be24b793e67bdecf5"
+    },
+    "f01s007-3": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-3--c1.png",
+      "sha256": "896460e15e171e8cfd029abc97166aba4ab26e8ba8a97c04cd0d211ad88790c7"
+    },
+    "f01s007-5": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-5--c1.png",
+      "sha256": "86a06f9612f207d9ca3668660c6c129c2a06622f05a5d1571ef0424c203628db"
+    },
+    "f01s007-6": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-6--c2.png",
+      "sha256": "f32a8d8fae136694e5a41c378fe7b6286fa422e6327516dff31ac50ad17ca775"
+    },
+    "f01s007-7": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-7--c2.png",
+      "sha256": "ac0209737cae0c8f393019b62b197ac01f29c361563851305d84a23cf3cc5a42"
+    },
+    "f01s007-8": {
+      "candidate": 2,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-8--c2.png",
+      "sha256": "866e02c0c9118dfa92a05de006e23c6d84be5325c3352f57b049ef3219dc4aee"
+    },
+    "f01s007-9": {
+      "candidate": 1,
+      "file": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-9--c1.png",
+      "sha256": "faf4815383d7ee85cf8389f92d5dd9eb4c1682e7aa43c0579c46a46cd94a80d6"
+    }
+  },
+  "job_id": "bharat-ch01-stills-f01-v2-c2of7"
+}

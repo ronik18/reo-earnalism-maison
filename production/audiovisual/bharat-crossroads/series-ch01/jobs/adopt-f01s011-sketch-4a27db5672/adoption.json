@@ -1,0 +1,130 @@
+{
+  "binding": {
+    "clips": {
+      "4": {
+        "frames": 115,
+        "licence": {
+          "licence": "Public domain",
+          "model": "sketch_reveal.py",
+          "photo": {
+            "author": "VOA",
+            "licence": "Public domain",
+            "retrieved_at": "2026-12-10T04:47:27Z",
+            "sha256": "b6bdec6b2d9d870c0c44799c436240ed535cef308dbaaa79ac976a9569d98936",
+            "source_url": "https://commons.wikimedia.org/wiki/File:The_14th_Dalai_Lama_with_Lillard_Hill_in_1959.jpg",
+            "title": "The 14th Dalai Lama with Lillard Hill in 1959.jpg"
+          }
+        },
+        "needs_frames": 93,
+        "source": {
+          "kind": "sketch_clips",
+          "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+          "origin": "sketch",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s011-4s.mp4",
+            "frames": 115,
+            "key": "f01s011-4s",
+            "motion_gate": "skipped: illustration",
+            "sha256": "986f95bd3a52310e15950c0368e2e7c0e2791829867fa17ee6a0fbab378725e6"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "sketch": {
+      "4": {
+        "cost": {
+          "credits": 0,
+          "cu": 0,
+          "usd": 0
+        },
+        "file": "s4.mp4",
+        "film_frames_covered": 115,
+        "gates": "skipped: illustration",
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "key": "f01s011-4s",
+        "label": "DALAI LAMA|pencil illustration",
+        "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+        "needs_frames": 93,
+        "person": "DALAI LAMA",
+        "photo": {
+          "author": "VOA",
+          "licence": "Public domain",
+          "retrieved_at": "2026-12-10T04:47:27Z",
+          "sha256": "b6bdec6b2d9d870c0c44799c436240ed535cef308dbaaa79ac976a9569d98936",
+          "source_url": "https://commons.wikimedia.org/wiki/File:The_14th_Dalai_Lama_with_Lillard_Hill_in_1959.jpg",
+          "title": "The 14th Dalai Lama with Lillard Hill in 1959.jpg"
+        },
+        "seed": 7,
+        "sha256": "986f95bd3a52310e15950c0368e2e7c0e2791829867fa17ee6a0fbab378725e6",
+        "source": {
+          "fps": 24.0,
+          "frames": 115,
+          "seconds": 4.791667,
+          "size": "1280x720"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s011-4s.mp4": "986f95bd3a52310e15950c0368e2e7c0e2791829867fa17ee6a0fbab378725e6"
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "key": "f01s011-4s",
+        "person": "DALAI LAMA",
+        "shot": 4,
+        "sketch": true,
+        "width": 1280
+      }
+    ],
+    "scene": "f01s011"
+  },
+  "job_id": "adopt-f01s011-sketch-4a27db5672",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "ebe90e976261b46aeedbd907c63e286d904dbdab366becbf3805d5e78710140f",
+  "scene": "f01s011",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "sketch": {
+    "authority": "owner decision 7 Dec 2026: 3D real face sketch from a rights-clear photograph",
+    "cost": {
+      "credits": 0,
+      "cu": 0,
+      "usd": 0
+    },
+    "gates": "skipped: illustration"
+  },
+  "spec": {
+    "path": "sketches/film-01/f01s011/sketch.json",
+    "sha256": "4b071edf42520a2b1254c1e2a01e6b089aface98bc8609c45fc6d7daa4227c17"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

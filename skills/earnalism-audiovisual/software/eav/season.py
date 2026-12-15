@@ -13,6 +13,13 @@ the next episode. The last episode's two Shorts both end on an open loop. `check
 Input (`eav.season-input/1`): {"schema", "title", "languages": [..], "episodes": [{"n", "title" or "titles": {lang: ..},
 "film": "film-NN"}], "slots": {lang: {"weekday", "time": "HH:MM", "tz", "start": "YYYY-MM-DD"}}, "shorts_after_days":
 [a, b]}; or `episodes_from_outline` takes the episodes of a series outline (`series.parse_outline`).
+
+Optional `release_order`: a permutation of 1..N, the order the episodes go out (default: 1..N, so nothing changes without
+it). Episode n's weekly slot is the position of n in release_order, so release dates and Shorts dates follow the
+release order while `n`, `next` and the chronological playlist `episodes` list stay as numbered. With it, every episode also
+carries `release_index` (its 1-based position) and `pointer_unreleased` (true when its `next` episode goes out later than it
+does, so a next-episode pointer would name something not yet public). The order is a hypothesis the owner and analytics
+revise; the planner only validates it (a repeat, an omission or an invented number is a ValueError).
 """
 import datetime as dt
 import json
@@ -60,8 +67,27 @@ def _first_date(slot, lang) -> dt.date:
     return start + dt.timedelta(days=(WEEKDAYS.index(wd) - start.weekday()) % 7)
 
 
+def _release_order(order, count) -> list:
+    """The validated release order (episode numbers, first released first). ValueError names the problem."""
+    if not isinstance(order, list):
+        raise ValueError("release_order must be a list of episode numbers")
+    if not all(isinstance(x, int) and not isinstance(x, bool) for x in order):
+        raise ValueError("release_order must hold whole episode numbers")
+    for i, x in enumerate(order):
+        if x in order[:i]:
+            raise ValueError(f"release_order repeats episode {x}")
+    invented = [x for x in order if not 1 <= x <= count]
+    if invented:
+        raise ValueError(f"release_order names episode {invented[0]}, which is not an episode (1..{count})")
+    omitted = [n for n in range(1, count + 1) if n not in order]
+    if omitted:
+        raise ValueError(f"release_order omits episode {omitted[0]}: it must list every episode 1..{count} once")
+    return order
+
+
 def plan(inp) -> dict:
-    """The eav.season/1 document. ValueError for episodes that are not numbered 1..N in order, or a missing slot."""
+    """The eav.season/1 document. ValueError for episodes that are not numbered 1..N in order, a missing slot or a
+    `release_order` that is not a permutation of 1..N."""
     if not isinstance(inp, dict) or inp.get("schema") != INPUT_SCHEMA:
         raise ValueError(f"the season input must be {INPUT_SCHEMA}")
     langs = inp.get("languages")
@@ -75,6 +101,8 @@ def plan(inp) -> dict:
     after = list(inp.get("shorts_after_days") or SHORTS_AFTER_DAYS)
     if len(after) != 2 or not all(isinstance(x, int) and 0 < x < 7 for x in after):
         raise ValueError("shorts_after_days must be two whole days inside the week (1-6)")
+    order = inp.get("release_order")
+    position = None if order is None else {n: i for i, n in enumerate(_release_order(order, len(eps)))}
     out = []
     for e in eps:
         n, titles = e["n"], _titles(e, langs)
@@ -82,14 +110,18 @@ def plan(inp) -> dict:
         nxt = None if last else n + 1
         rel = {}
         for lang in langs:
-            d = first[lang] + dt.timedelta(weeks=n - 1)
+            d = first[lang] + dt.timedelta(weeks=n - 1 if position is None else position[n])
             rel[lang] = {"date": d.isoformat(), "time": slots[lang]["time"], "tz": slots[lang]["tz"],
                          "shorts": [(d + dt.timedelta(days=k)).isoformat() for k in after]}
         shorts = [{"slot": s, "route": "reel", "native_vertical": True, "size": [reel.W, reel.H],
                    "ends_on": OPEN_LOOP if (s == "a" or last) else NEXT_EPISODE,
                    "links": {"film": n, "next": nxt}} for s in ("a", "b")]
-        out.append({"n": n, "film": e.get("film") or f"film-{n:02d}", "titles": titles, "next": nxt,
-                    "releases": rel, "shorts": shorts})
+        item = {"n": n, "film": e.get("film") or f"film-{n:02d}", "titles": titles, "next": nxt,
+                "releases": rel, "shorts": shorts}
+        if position is not None:
+            item["release_index"] = position[n] + 1
+            item["pointer_unreleased"] = nxt is not None and position[nxt] > position[n]
+        out.append(item)
     title = " ".join(str(inp.get("title") or "").split())
     if not title:
         raise ValueError("the season needs the book's title")

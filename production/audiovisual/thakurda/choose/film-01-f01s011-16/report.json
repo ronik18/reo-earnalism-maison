@@ -1,0 +1,46 @@
+{
+  "applied": {
+    "recorded": true,
+    "why": "recorded in clip-picks.json as a root-autonomous pick"
+  },
+  "candidates": [
+    {
+      "eligible": false,
+      "key": "f01s011-16-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s011-16: motion gate failed: periodic near-duplicate frames: 3 runs, spacing 4-5 frames (stutter); difference spike at frame 6 looks like motion, not an outlier: 5.5x the median; difference spike at frame 10 looks like motion, not an outlier: 4.8x the median; difference spike at frame 14 looks like motion, not an outlier: 4.7x the median; difference spike at frame 18 looks like motion, not an outlier: 5.2x the median; difference spike at frame 23 looks like motion, not an outlier: 4.0x the median; borderline isolated jump at frame 46: 7.8 = 4.2x the median, under the clear-fail level (6x and 3); borderline isolated jump at frame 114: 8.5 = 4.7x the median, under the clear-fail level (6x and 3)"
+    },
+    {
+      "eligible": true,
+      "key": "f01s011-16-t2-c1",
+      "label": null,
+      "level": null,
+      "score": null,
+      "why": null
+    }
+  ],
+  "decided_at": "2026-12-07T17:03:12+00:00",
+  "kind": "clip",
+  "margin": null,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "only one eligible candidate (f01s011-16-t2-c1); no review needed"
+  ],
+  "request_sha256": null,
+  "reviewers": [],
+  "reviews": [],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s011-16",
+  "scores": {},
+  "status": "only_eligible",
+  "winner": "f01s011-16-t2-c1",
+  "winner_label": null
+}

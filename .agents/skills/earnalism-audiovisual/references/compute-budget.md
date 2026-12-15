@@ -1,7 +1,8 @@
 # Compute budget
 
-Standing owner allowance: a **per-title lifetime cap** (every month counts) and **100 CU per calendar
-month** across all titles. The default title cap is 60 CU; a title can have its own cap in
+Standing owner allowance: a **per-title lifetime cap** (every month counts). The month cap across all titles
+(100 CU until 14 Dec 2026) is lifted to the code ceiling `budget.MONTH_CAP` (owner, 14 Dec 2026: "Remove all per
+month cap on the resource usage"); Colab itself still stops when the account's units run out. The default title cap is 60 CU; a title can have its own cap in
 `title-caps.json` beside the ledger (`production/audiovisual/title-caps.json`, a JSON object of
 title slug → units; every value a finite number above 0). `init` pins that file in `record.json` (`title_caps`,
 or `--title-caps <file>`); a root whose ledger has none beside it (a scratch or test root inside a title's tree)
@@ -32,11 +33,11 @@ then forecasts use the Colab L4 rates, and a forecast is never lowered. `rates.j
 pinned value):
 
 ```json
-{"narration":  {"s_per_step": 9.0,  "units_per_hour": 1.94, "steps": 1,  "decode_s": 300, "export_s": 60},
- "stills":     {"s_per_step": 2.5,  "units_per_hour": 1.94, "steps": 4,  "decode_s": 240, "export_s": 60},
- "retouch":    {"s_per_step": 1.0,  "units_per_hour": 1.94, "steps": 30, "decode_s": 900, "export_s": 120},
- "edit":       {"s_per_step": 3.75, "units_per_hour": 1.94, "steps": 40, "decode_s": 1500, "export_s": 120},
- "reel_clips": {"clip_s": 500, "units_per_hour": 1.94, "steps": 24}}
+{"narration":  {"s_per_step": 9.0,  "units_per_hour": 3.2, "steps": 1,  "decode_s": 300, "export_s": 60},
+ "stills":     {"s_per_step": 2.5,  "units_per_hour": 3.2, "steps": 4,  "decode_s": 240, "export_s": 60},
+ "retouch":    {"s_per_step": 1.0,  "units_per_hour": 3.2, "steps": 30, "decode_s": 900, "export_s": 120},
+ "edit":       {"s_per_step": 3.75, "units_per_hour": 3.2, "steps": 40, "decode_s": 1500, "export_s": 120},
+ "reel_clips": {"clip_s": 500, "units_per_hour": 3.2, "steps": 24}}
 ```
 
 `retouch` (SDXL inpainting 0.1, 30 pinned steps, one item per candidate image) has no measured
@@ -66,7 +67,7 @@ refuses a batch that cannot.
 Numbers above are the shape, not measurements to copy. Known observations (L4,
 `earnalism-video/software/WAN22_COLAB.md`): Wan `l4-balanced-v2` steady denoising about
 11.3–11.5 s/step, about 480–500 s per finished clip end to end; full 704×1280/50 steps
-about 31 s/step; an L4 session showed about 1.94 CU/hour. For narration, one "step" is one
+about 31 s/step; the L4 batch b1 (6 Dec 2026) measured about 3.2 CU/hour (earlier estimate 1.94). For narration, one "step" is one
 voice unit (`items` = number of units).
 
 Planning size per title (pre-cinematic reels): narration ~2–10 CU, stills ~3–5 CU, ACE-Step cues
@@ -260,7 +261,13 @@ the owner if they are right).
 - The month is always the current UTC month; there is no flag to choose another one.
 - Reservations count as spent until settled. One writer at a time.
 - The title cap is keyed by the export's `edition_id` (entries also carry the title root);
-  `init` refuses a second title root for an edition already on the ledger.
+  `init` and every reservation refuse a second title root for an edition already on the ledger,
+  unless the owner ruled otherwise in `edition-roots.json` beside the ledger
+  (`{"schema": "eav.edition-roots/1", "editions": {"<edition_id>": {"roots": ["<root>", "<root>"],
+  "ruled_by": "owner", "ruled_on": "<date>", "ruling": "<the owner's words>"}}}`). Only the roots it
+  names may share the edition, and they share one lifetime title cap (it never restarts). Root
+  records the owner's ruling there only on the owner's explicit instruction, and logs it in the
+  title's decisions.jsonl; a malformed file refuses.
 - A built job that will never run (replaced before its Colab run) is released only with
   `supersede <job_id> --root <root> --reason "..."`: it settles the reservation at 0 and
   records `job/superseded`; imported jobs, settled entries and jobs with a Modal run (any Modal
@@ -299,7 +306,7 @@ dollars abandoned.
 Never: lower steps, resolution or frames of a prepared job; write a `compute` block;
 split a job to slip under a cap; shrink a measured rate; edit, delete or reset the ledger; run on another account;
 buy units; retry a failed job past its forecast; point a title at a fresh ledger. For Modal also
-never: run past or raise the US$42.50 month or US$6 title cap, skip or delete the pending row, run `reel_clips` on Modal,
+never: run past the US$10 title cap or raise it without the owner (the US$42.50 month cap was lifted to US$100 by the owner on 8 Dec 2026; see AGENTS.md), skip or delete the pending row, run `reel_clips` on Modal,
 or rebuild a whole group when one closed chunk needs `--replace-chunk`.
 
 ## Actuals
@@ -315,11 +322,11 @@ variable `GITHUB_ACTIONS` is `true`: Modal runs only through the modal-jobs work
 `eav modal-request` and pushed to the integration branch.
 
 Modal is capped in dollars only (owner decisions of 26 and 29 November 2026), both figures read from
-`production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$42.50 per UTC calendar month**
-(`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$6.00 per title over the
+`production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$100 per UTC calendar month**
+(`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$10.00 per title over the
 title's whole life** (`modal_title_cap_usd`, the dollar value of the 60 CU title cap at $0.10/CU; keyed like the CU
 title cap, by `edition_id`), except where `modal_title_cap_usd_overrides` names the title's slug: owner, 29 Nov
-2026, "Allow up to US$7" for the three long titles atithi, samapti and megh-o-roudra only (US$7.00 each). The
+2026, "Allow up to US$7" for the three long titles atithi, samapti and megh-o-roudra (set to US$10.00 each on 5 Dec 2026, equal to the title cap). The
 overrides fail closed: a value that is not a mapping, a key that is not an existing `production/audiovisual/<slug>`
 title folder, or a cap that is a bool, not a number, ≤ 0 or below `modal_title_cap_usd` refuses every request and
 run, for every title. A missing or invalid figure (not a number, ≤ 0, a month cap over the approved US$100, a
@@ -350,15 +357,15 @@ bound and Modal does not bill as GPU time); a larger wall-clock figure is kept o
 pending row(s), else its one finished row still holding an estimate, or the row `--run` names
 (pending or finished). The row keeps its first estimate as `estimated_usd` and records
 `billed: true`; the caps always read the rows. Because the ledger is an estimate, it is not a hard
-dollar stop: **the owner keeps the Modal workspace spend limit at US$42.50 a month or less.** That
+dollar stop: **the owner keeps the Modal workspace spend limit at the month cap or less** (Modal's own Starter workspace limit of US$42.50 is a provider setting only the owner can raise). That
 limit is the hard backstop; without it, hold every Modal request.
 
 - Before contacting Modal, `modal-run` forecasts the worst case the function timeout allows,
   `(DEADLINE_SECONDS + 900) x USD_PER_S[GPU_FOR_KIND[kind]] x MODAL_OVERHEAD_FACTOR` (film_clips, retouch and
   edit: `modal_run.usd_forecast` of the build manifest, the longer hard stop + 900 s at the dearer GPU plus 4 cores
   and 48 GiB, x 1.25, from `modal_usd_per_hour`), and refuses (exit 3, naming spent, forecast and
-  remaining) if the month's spend plus that exceeds the month cap (US$42.50), or the title's lifetime Modal spend
-  (every month, pending rows included) plus that exceeds the title cap (US$6.00). Hold and ask the owner; never run
+  remaining) if the month's spend plus that exceeds the month cap, or the title's lifetime Modal spend
+  (every month, pending rows included) plus that exceeds the title cap (US$10.00). Hold and ask the owner; never run
   past either. A run that may still be going in the next UTC month (start + timeout + 1800 s of
   image build and queue) is checked against that month's cap too, and if it ends there its row
   moves there (a run is never invisible to the month it spent in).
@@ -400,7 +407,7 @@ limit is the hard backstop; without it, hold every Modal request.
   Colab-only jobs still need `--units`.
 - `status` prints the Colab CU per title and month (including Colab work on jobs that moved to
   Modal) and
-  `modal: $X.XX of $42.50 this month (all titles: the latest bill, what settled after it and every open
+  `modal: $X.XX of $100 this month (all titles: the latest bill, what settled after it and every open
   forecast); title: $Y.YY of $6.00 (UTC month YYYY-MM; ...)`.
 - Narration, stills, music, film_clips, retouch and edit run on Modal (the last three on the GPU their
   build manifest prefers, A100 first with its L4 fallback, refused past the 3-hour function timeout:
@@ -479,7 +486,7 @@ Modal function as an in-memory secret (never written, printed or recorded). A ga
    nothing), one workflow run at a time across all branches (concurrency group `modal-jobs`) and one
    request at a time; it lists only `requested` requests and marks each `running` (with
    `running_at`) before the probe, so a request is never run twice. The hard backstop is the Modal
-   workspace spend limit, kept by the owner at US$42.50 a month or less.
+   workspace spend limit, kept by the owner at the month cap or less (Modal's own Starter workspace limit of US$42.50 is a provider setting only the owner can raise).
 3. **Fetch** (in the session, after pulling the branch): `eav modal-fetch <job_id> --root <title
    root> [--into <dir>]` lists and downloads every object under the request's prefix through
    api.cloudflare.com (the session proxy supplies the credential), refuses a missing, extra or
@@ -521,5 +528,5 @@ It is read-only and reports Modal spent against the month cap, ElevenLabs credit
 cap and it is before day 20. A film `fits` only when its `film-estimate` figure (passed as `--forecast`) is within the title cap and within the month's
 remaining room; a title with no estimate is listed as `no film estimate`. The report never enforces anything: the ledger reserve stays the only enforcer.
 
-Queue order: Bengali classics as serial parts first; Aesop volumes after, as free reach content. Revenue valve: film budget above US$42.50 only after the
+Queue order: Bengali classics as serial parts first; Aesop volumes after, as free reach content. Revenue valve: film budget above the month cap only after the
 owner raises Modal's workspace limit, and only while it is at most 25% of last month's net Pass revenue.

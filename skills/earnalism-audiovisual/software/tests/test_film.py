@@ -365,6 +365,20 @@ class ShotFilmTests(unittest.TestCase):
         self.assertEqual(probe(out, "v:0", "r_frame_rate"), "24/1")
         self.assertAlmostEqual(float(probe(out, "a:0", "duration")), 59 / 24, delta=0.06)
 
+    def test_assemble_shots_staged_join_matches_the_unstaged_frames(self):
+        clips = self._clips(5)
+        audio = self.d / "a.wav"
+        m.sine_wav(audio, 5.0)
+        lens, trans = [1.0] * 5, [0.5, 0.0, 0.25, 0.0]
+        plain = film.assemble_shots(clips, lens, trans, audio, self.d / "plain.mp4")
+        old, film.STAGE_INPUTS = film.STAGE_INPUTS, 2     # segments of 2, 2 and 1 clips
+        try:
+            staged = film.assemble_shots(clips, lens, trans, audio, self.d / "staged.mp4")
+        finally:
+            film.STAGE_INPUTS = old
+        self.assertEqual(staged["frames"], plain["frames"])
+        self.assertEqual(frame_count(self.d / "staged.mp4"), frame_count(self.d / "plain.mp4"))
+
     def test_assemble_shots_refuses_inconsistent_inputs(self):
         clips, audio = self._clips(), self.d / "a.wav"
         m.sine_wav(audio, 3.0)
@@ -667,6 +681,113 @@ class ShotFilmTests(unittest.TestCase):
             film.render_shot({"n": 2, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}},
                              {"clips": []}, self.d / "cache")
 
+    def test_wan_clip_in_skips_the_chain_start_and_still_must_cover_the_shot(self):
+        a, b = self.d / "i1.mp4", self.d / "i2.mp4"
+        lavfi_clip(a, 1, size="1280x704")
+        lavfi_clip(b, 1, size="1280x704")
+        shot = {"n": 2, "scene_id": "s", "motion": "wan", "wan_res": "1280x704", "seconds": 1.25,
+                "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}}
+        plain = film.render_shot(shot, {"clips": [a, b]}, self.d / "cache")
+        late = film.render_shot({**shot, "clip_in": 0.5}, {"clips": [a, b]}, self.d / "cache")
+        self.assertEqual(frame_count(late), 30)
+        self.assertNotEqual(plain, late)              # the in-point is part of the cache key
+        self.assertEqual(film.clip_in_frames({"clip_in": 0.5}), 12)
+        self.assertEqual(film.clip_in_frames({}), 0)
+        with self.assertRaisesRegex(ValueError, "continuation"):   # 47 frames less 18 skipped cannot cover 30
+            film.render_shot({**shot, "clip_in": 0.75}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "clip_in"):
+            film.render_shot({**shot, "clip_in": -1}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "wan shot only"):
+            film.render_shot({"n": 1, "scene_id": "s", "motion": "static", "seconds": 1.0, "clip_in": 0.5,
+                              "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}},
+                             {"image": self._image()}, self.d / "cache")
+
+    def test_pumping_clip_is_deflickered_and_a_clean_one_keeps_its_cache_key(self):
+        flick, steady = self.d / "flick.mp4", self.d / "steady.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x606060:s=128x72:r=24:d=3",
+                        "-vf", "eq=brightness='0.18*sin(n*2.3)':eval=frame,format=yuv420p", "-c:v", "libx264", str(flick)], check=True)
+        lavfi_clip(steady, 3, size="128x72")
+        self.assertTrue(film.clip_pumps(flick))
+        self.assertFalse(film.clip_pumps(steady))
+        shot = {"n": 1, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}}
+        k_flick = film._shot_key(shot, {"clips": [flick]}, 24)
+        real = film.clip_pumps
+        try:
+            film.clip_pumps = lambda p: False
+            k_plain = film._shot_key(shot, {"clips": [flick]}, 24)
+        finally:
+            film.clip_pumps = real
+        self.assertNotEqual(k_flick, k_plain)   # a pumping clip renders again with deflicker
+        k_steady = film._shot_key(shot, {"clips": [steady]}, 24)
+        film.clip_pumps = lambda p: False
+        try:
+            self.assertEqual(k_steady, film._shot_key(shot, {"clips": [steady]}, 24))   # a clean clip: the earlier key
+        finally:
+            film.clip_pumps = real
+
+    def test_clip_with_baked_in_bars_is_cropped_and_keeps_a_distinct_cache_key(self):
+        barred, clean = self.d / "barred.mp4", self.d / "clean2.mp4"
+        # 1280x704 picture with 40 black rows on top and 50 at the bottom (a Wan take started from a barred still)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1280x614:r=24:d=1",
+                        "-vf", "pad=1280:704:0:40:black,format=yuv420p", "-c:v", "libx264", "-crf", "12", str(barred)],
+                       check=True)
+        lavfi_clip(clean, 1, size="1280x704")
+        top, bottom = film.clip_bands(barred)
+        self.assertTrue(38 <= top <= 40 and 49 <= bottom <= 50, (top, bottom))
+        self.assertEqual(film.clip_bands(clean), (0, 0))
+        shot = {"n": 1, "scene_id": "s", "motion": "wan", "wan_res": "1280x704", "seconds": 0.5, "camera": {}}
+        self.assertNotEqual(film._shot_key(shot, {"clips": [barred]}, 24), film._shot_key(shot, {"clips": [clean]}, 24))
+        out = film.render_shot(shot, {"clips": [barred]}, self.d / "cache")
+        self.assertEqual((probe(out, "v:0", "width"), probe(out, "v:0", "height")), (1920, 1080))
+        from eav import qc
+        self.assertEqual(qc.black_bars(out), [])   # no bar survives in the rendered shot
+
+    def test_remux_audio_borrows_the_other_renditions_audio_without_re_encoding(self):
+        a, b, out = self.d / "a.mp4", self.d / "b.mp4", self.d / "out.mp4"
+        for path, f in ((a, 220), (b, 880)):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=128x72:r=24:d=1",
+                            "-f", "lavfi", "-i", f"sine=frequency={f}:duration=1", "-c:v", "libx264", "-c:a", "aac",
+                            "-shortest", str(path)], check=True)
+        film.remux_audio(a, b, out)
+        self.assertEqual(probe(out, "v:0", "codec_name"), "h264")
+        self.assertEqual(hashlib.sha256(subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-map", "0:a", "-c", "copy", "-f", "adts", "-"], capture_output=True).stdout).hexdigest(),
+                         hashlib.sha256(subprocess.run(["ffmpeg", "-v", "error", "-i", str(b), "-map", "0:a", "-c", "copy", "-f", "adts", "-"], capture_output=True).stdout).hexdigest())
+
+    def test_still_band_finds_letterbox_rows_and_ignores_side_walls_and_dark_pictures(self):
+        import numpy as np
+        def save(name, arr):
+            Image.fromarray(arr.astype("uint8")).convert("RGB").save(self.d / name)
+            return self.d / name
+        pic = np.full((768, 1344), 120.0)
+        top = pic.copy(); top[:40] = 0
+        side = pic.copy(); side[:, -200:] = 0
+        dark = np.full((768, 1344), 20.0); dark[::2] = 30   # a dark painted picture: no flat black rows
+        self.assertEqual(film.still_band(save("t.png", top)), 40)
+        self.assertEqual(film.still_band(save("s.png", side)), 0)
+        self.assertEqual(film.still_band(save("d.png", dark)), 0)
+        thin = pic.copy(); thin[:8] = 0
+        self.assertEqual(film.still_band(save("n.png", thin)), 0)   # under 2% of the height
+
+    def test_trim_still_bands_writes_a_copy_and_cuts_the_depth_map_alike(self):
+        import os
+        import numpy as np
+        pic = np.full((768, 1344), 120.0); pic[:40] = 0; pic[-30:] = 0
+        depth = np.tile(np.linspace(0, 255, 768)[:, None], (1, 1344))
+        src, dst, dsrc = self.d / "orig.png", self.d / "film.png", self.d / "orig.depth.png"
+        Image.fromarray(pic.astype("uint8")).convert("RGB").save(src)
+        Image.fromarray(depth.astype("uint8")).save(dsrc)
+        before = hashlib.sha256(src.read_bytes()).hexdigest()
+        out, dout = self.d / "trim" / "t.png", self.d / "trim" / "t.depth.png"
+        self.assertEqual(film.trim_still_bands(src, out, dsrc, dout), {"top": 40, "bottom": 30})
+        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), before)   # the pick is untouched
+        self.assertEqual(Image.open(out).size, (1344, 768))
+        self.assertEqual(Image.open(dout).size, (1344, 768))
+        self.assertEqual(film.still_band(out), 0)
+        d = np.asarray(Image.open(dout).convert("L")).astype(float)
+        self.assertGreater(d[0].mean(), depth[0].mean() + 10)   # cut from the same rows: the top of the depth map moved down
+        self.assertEqual(film.trim_still_bands(out, self.d / "none.png"), {})   # nothing left to trim, nothing written
+        self.assertFalse((self.d / "none.png").exists())
+
     # ---------------------------------------------------------------- picking the Wan clip of a shot
     def test_pick_wan_clips_follows_continuations_and_refuses_ambiguity(self):
         items = [{"key": "s1-6", "shot": 6}, {"key": "s1-6x", "shot": 6, "continue_from": "s1-6"},
@@ -937,7 +1058,7 @@ class IdentityFilmTests(unittest.TestCase):
         self.addCleanup(p.stop)
 
     def init_and_plan(self):
-        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(_run("plan", "--root", self.root)[0], 0)
 
     def person(self, path, **kw):
@@ -1240,3 +1361,47 @@ class FilmLabelCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LogoGlowTests(unittest.TestCase):
+    """Critique round 4 (12 Dec 2026): the 50 % ivory overlay behind the lockup read as a grey smoky scrim on
+    bright frames. The light is now lighten-only and luma-only: it never darkens a pixel nor shifts its colour."""
+
+    def _render(self, rgb, size=(640, 360)):
+        W, H = size
+        lw, mg = int(W * film.LOGO_WIDTH_FRAC), int(W * film.LOGO_MARGIN_FRAC)
+        lh = int(lw * film.LOGO_ASPECT)
+        with tempfile.TemporaryDirectory() as td:
+            box = film._logo_glow_parts(W, H, lw, lh, mg, td)
+            graph = ";".join(film._logo_glow_graph("0:v", 1, "o", box))
+            out = Path(td) / "o.rgb"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                            "color=c=0x%02X%02X%02X:s=%dx%d:d=1:r=4,format=yuv420p" % (*rgb, W, H),
+                            "-loop", "1", "-framerate", "4", "-i", str(box[0]), "-filter_complex", graph,
+                            "-map", "[o]", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", str(out)],
+                           check=True)
+            import numpy as np
+            img = np.frombuffer(out.read_bytes(), np.uint8).reshape(H, W, 3).astype(int)
+        return img, (W - mg - lw // 2, mg + lh // 2)
+
+    def test_bright_frame_is_never_darkened_or_tinted(self):
+        img, (cx, cy) = self._render((250, 244, 230))   # brighter than the ivory: must be left as it is
+        corner = img[img.shape[0] - 5, 5]
+        centre = img[cy, cx]
+        self.assertTrue(all(abs(int(c) - int(k)) <= 2 for c, k in zip(centre, corner)), (centre, corner))
+
+    def test_dark_frame_is_lifted_without_a_box(self):
+        img, (cx, cy) = self._render((40, 36, 30))
+        corner, centre = img[img.shape[0] - 5, 5], img[cy, cx]
+        self.assertGreater(centre.mean(), corner.mean() + 40)      # the light is there
+        x0 = film._logo_glow_parts(640, 360, int(640 * film.LOGO_WIDTH_FRAC), int(int(640 * film.LOGO_WIDTH_FRAC)
+                                   * film.LOGO_ASPECT), int(640 * film.LOGO_MARGIN_FRAC), tempfile.mkdtemp())[1]
+        edge = img[cy, max(0, x0 - 2):x0 + 2].mean(axis=1)          # no step at the crop box's left edge
+        self.assertLess(abs(edge.max() - edge.min()), 4)
+
+    def test_mid_frame_keeps_its_hue(self):
+        img, (cx, cy) = self._render((200, 150, 90))
+        corner, centre = img[img.shape[0] - 5, 5], img[cy, cx]
+        self.assertGreaterEqual(centre.mean(), corner.mean())       # lighter or equal, never darker
+        # warm stays warm: R > G > B ordering kept
+        self.assertTrue(centre[0] > centre[1] > centre[2], centre)

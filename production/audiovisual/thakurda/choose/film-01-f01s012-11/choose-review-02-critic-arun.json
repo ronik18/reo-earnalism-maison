@@ -1,0 +1,49 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "67bd038b6b7f5b84c21e6f86cdcb143b455f031ecd7ef1b9e83f596b55869b21",
+  "scope": "film-01-f01s012-11",
+  "reviewer": "critic-arun",
+  "role": "critic",
+  "winner": "D",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 1, "story": 2},
+    "B": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 1, "story": 1},
+    "C": {"composition": 3, "anatomy": 2, "period": 4, "identity": 2, "motion": 1, "story": 3},
+    "D": {"composition": 3, "anatomy": 3, "period": 4, "identity": 3, "motion": 3, "story": 3},
+    "E": {"composition": 2, "anatomy": 1, "period": 2, "identity": 2, "motion": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "segment 1 end and join: a huge second boulder fills the top of frame, hierarchy collapses; final frames show a flat slab",
+      "anatomy": "segment 1 row 2: a second boulder with pitted dot-holes face appears under the first; the boulder later morphs into a flat pale slab in segment 2 row 2",
+      "identity": "the grey boulder with root becomes a different pale layered slab by the end",
+      "motion": "boulder pops from small to frame-filling between segment 1 last frame and segment 2; shape morphs in the last row",
+      "story": "the boulder is not pushed off a slope and falling; it duplicates and flattens, so the temptation to topple it is not carried"
+    },
+    "B": {
+      "composition": "segment 1 row 2: boulder is gone and tiny debris floats in empty sky, no focal point",
+      "anatomy": "boulder shatters into fragments, then a small fragment reassembles into a boulder; the root and tree vanish from segment 1 row 2",
+      "identity": "the root-bearing boulder is lost; the boulder in segment 2 is a different, smooth black object with no root",
+      "motion": "fragments fly upward into the sky then pop back; the join shows a tiny speck, not continuous motion",
+      "story": "the boulder explodes and flies up instead of toppling down the slope"
+    },
+    "C": {
+      "anatomy": "segment 1 row 2, frame 4: the boulder vanishes between frames and a new boulder appears low at the bottom; root and tree stay standing alone",
+      "identity": "the tree is left standing and a different boulder rolls in; the root bond to the boulder is not kept",
+      "motion": "hard pop between the boulder on the lip and the new boulder below; the boulder then swells to fill the frame"
+    },
+    "D": {
+      "anatomy": "boulder faceting shifts slightly across segment 2, but no melting, duplication or fusion",
+      "motion": "clean join, glide from the lip into a tumble with dust; the boulder re-sits at ledge height in segment 2 row 1 but reads as one object"
+    },
+    "E": {
+      "composition": "from segment 1 row 2 the boulder swells to cover most of the frame and stays there; the slope below is never seen",
+      "anatomy": "the boulder face carries slot or window-like openings, upper right, and the last frames show crenellated structure on top",
+      "period": "slot-shaped openings and a tower-like top read as built architecture, a stray element on a natural boulder",
+      "identity": "the boulder turns into a different, giant pitted block; the root and tree are gone",
+      "motion": "a camera lunge then a near-static frame; the last row slides and reshapes the block",
+      "story": "the boulder never visibly tips or falls and the slope is not in view"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its boulder swap were a hidden cut that the film's own cut at this shot covers, and the tree left behind were acceptable"
+}

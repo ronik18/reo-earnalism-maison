@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    "f01s021"
+  ],
+  "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+  "min_vram_gib": 30,
+  "gpu_fallback": "none",
+  "items": [
+    {
+      "key": "f01s021-3-t2",
+      "shot": 3,
+      "image": "f01s021-3.png",
+      "continue_from": null,
+      "seed": 73114,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu holds the blank sheet at chest height, his head dipping slightly in time as he reads; the friend sits perfectly still. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s021-3-t2-c1",
+      "shot": 3,
+      "image": null,
+      "continue_from": "f01s021-3-t2",
+      "seed": 73115,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu's right hand opens outward in one slow sweep, the other hand still holding the sheet, then he bows his head and shoulders low. Static locked-off camera, smooth natural motion."
+    }
+  ]
+}

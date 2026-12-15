@@ -1,0 +1,32 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "81bcc27f768c85f4c65a9c159352f92f5d120bf31ff28bcacd4110b500407387",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-10",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2},
+    "C": {"composition": 2, "anatomy": 2, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "winner look: Kusum faces us in a blue sari before the bed with one bar of warm light behind; the narrator in cream is small in the doorway and faces us instead of showing his back",
+      "anatomy": "winner look: Kusum's face, eyes, earring and both arms are clean; the narrator is tiny but whole"
+    },
+    "B": {
+      "anatomy": "the girl's head is oversized with a flat black hair cap and thin neck seen from behind; the ears are small tabs, centre top",
+      "period": "an electric-style table lamp with a fabric shade and a wall socket or switch plate on the left wall",
+      "identity": "Kusum is seen only from behind, so her face and age cannot be read; the sari is a deep navy, not faded blue",
+      "story": "the figures are reversed: Kusum should face us and the narrator should be seen from behind, but here the narrator faces us at the bed"
+    },
+    "C": {
+      "composition": "a heavy dark vignette with a rounded border, and the three figures are scattered with no single focal point",
+      "anatomy": "the long-haired figure has a shapeless torso under a curtain of hair, and the scarfed woman's crossed arm is a stiff bent tube, lower left",
+      "identity": "the woman at lower left wears a dark sari and headscarf, not a faded blue sari, and the long-haired figure is not the narrator in a cream panjabi",
+      "story": "Kusum is not facing us in the middle, and the narrator is a boy in the doorway rather than a cream-clad figure from behind"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its back view of Kusum were accepted as the staging and the lamp and socket were judged harmless"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "981e4911b36d996f674b5020efa8817de10834355a5c59ca0487eccfe88cafde",
+  "scope": "film-01-f01s021-3",
+  "reviewer": "meera2",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "motion": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "composition": "Last third of segment 2: Kailas lunges across the frame into the seated friend, both heads and the paper pile up in the centre; the shot loses its left/right split.",
+      "anatomy": "Segment 2, final two strip rows: Kailas's head and torso overlap the friend's shoulder and hat; the hat tilts almost horizontal and the two bodies read as fused, with the paper pressed against Kailas's face.",
+      "identity": "Late segment 2: the friend's face disappears under the tilted hat and Kailas's face goes behind the paper, so neither reads as the described characters.",
+      "motion": "Segment 2 swings from near-static to a sudden large lunge and hat tilt within a few frames; the join itself is clean.",
+      "story": "A humble speech is read, but here the old man crowds and nearly climbs onto the friend; this is not the composed delivery the narration describes."
+    },
+    "B": {
+      "anatomy": "Segment 2 arm-extension frames: Kailas's arm looks long, but the hand and paper hold together and the later bow is intact. Treated as acceptable, not a defect."
+    }
+  },
+  "runner_up_wins_if": "A would win only if its late lunge toward the friend were accepted as an intentional over-eager reading of the speech and the overlap of bodies were a sheet artefact. I do not expect that, so B leads."
+}

@@ -1,0 +1,101 @@
+{
+  "bindings_sha256": "2ebefbc0a4c894eb58cd2eacea5fcb0afc66e8b94cb23d460d27aa832138473d",
+  "context": {
+    "narration": "ঠাকুর্দ্দা অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.04,
+          "zoom": 0.03
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "দাদা মশায়, কাল লাট সাহেব তোমাকে কি বল্লেন?",
+        "position": "before",
+        "shot": 9,
+        "subject": "Kailas babu, thin and upright in his everyday white dhoti and chadar, seated on the low chouki of his whitewashed room, his head lifting and his eyes brightening, soft pale-gold early-morning light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "গুণানুবাদ বসাইতেছিলেন।",
+        "position": "after",
+        "shot": 11,
+        "subject": "the narrator in close-up, his face in profile, brow drawn, lips parted, listening with a bemused tender look, soft pale-gold early-morning light on his cheek",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s026",
+    "scene_narration": "সমস্ত রাত্রি নিদ্রা হইল না। পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া চোরের ন্যায় চুপি চুপি ঠাকুর্দ্দার বাসায় গিয়া প্রবেশ করিলাম-ইচ্ছা ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব। চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময় অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম। বালিকা সুমিষ্ট সস্নেহ স্বরে জিজ্ঞাসা করিতেছিল, দাদা মশায়, কাল লাট সাহেব তোমাকে কি বল্লেন? ঠাকুর্দ্দা অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক গুণানুবাদ বসাইতেছিলেন। বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।",
+    "scene_spine": "Sleepless, the narrator carries the old man's stolen treasures at dawn to his lodging like a thief and, unable to find the servant, overhears Kusum tenderly asking her grandfather what the Lat sahib said and Kailas babu happily inventing the governor's praise of Nayanjor while she cheers.",
+    "shot": 10,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "kusum"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "Kailas babu in his white dhoti and chadar seated on the low chouki of his whitewashed room, beaming, his right hand resting open on his knee, Kusum in her faded blue sari seated beside him on the edge of the chouki, her face turned up to him, her hands resting in her lap, soft pale-gold early-morning light",
+      "transition_in": "cut"
+    },
+    "what": "clip",
+    "window_s": [
+      38.593,
+      47.044
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "clip",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "103a8f22ee3d817b7da1a0777fd109c73717ff67b6622b4f0f6b1bb3a63177fc",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "motion": "motion naturalness: glide, no stutter or freeze, a clean join between segments",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "film-01-f01s026-10",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

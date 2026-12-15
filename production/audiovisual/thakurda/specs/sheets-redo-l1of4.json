@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "prompt": "the narrator, a handsome 25-year-old Bengali man, a fair oval face, completely smooth clean-shaven chin, cheeks and jaw, a thin neat black moustache on the upper lip only, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps, standing alone, full figure",
+   "seed": 93104,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-deputy-default",
+   "prompt": "the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, a bare smooth clean-shaven chin and a bare clean-shaven upper lip with no moustache, thick bushy grey side-whiskers on the cheeks in front of the ears only, a bald head, small round steel-rimmed spectacles, a black alpaca chapkan coat buttoned over a white dhoti, holding a walking cane, standing alone, full figure",
+   "seed": 93107,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, moustache, mustache, hair on the upper lip, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-father-default",
+   "prompt": "the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd face, completely clean-shaven with a bare upper lip and bare chin, no moustache, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, holding a closed plain red cloth ledger and a reed pen, standing alone indoors against a plain whitewashed wall",
+   "seed": 93109,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, moustache, mustache, hair on the upper lip, pole, post, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "prompt": "three Bengali neighbourhood men of 30 to 60 standing together, each with a moustache on the upper lip and a smooth clean-shaven chin and cheeks, in white dhotis, white cotton shirts and chadars, one holding a small plain brown paper packet tied with string, plain whitewashed wall behind them",
+   "seed": 93110,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, smoking, pipe, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

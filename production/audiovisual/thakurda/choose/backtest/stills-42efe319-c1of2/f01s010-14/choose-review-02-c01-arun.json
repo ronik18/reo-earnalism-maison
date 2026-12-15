@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "9df7c1d0f336afebb85b170c75694305b74e698e59d83841aeb8e6a630d0aa7f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-14",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "plain rectangular wall switch plate and a boxy glowing lamp shade at left read as modern fittings",
+      "story": "eyes look straight at the viewer, not lowered; lips are parted with the smile open rather than closed-lip"
+    },
+    "B": {
+      "period": "stray signboard lettering 'RDNEL YOREE' at upper left, and a partial figure cut at the left edge"
+    },
+    "C": {
+      "period": "a vague standing shadow figure on the pale wall at right is odd but not anachronistic"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its signboard lettering were removed or read as a blurred period shop sign"
+}

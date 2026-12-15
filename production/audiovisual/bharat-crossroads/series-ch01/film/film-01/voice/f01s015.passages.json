@@ -1,0 +1,76 @@
+{
+  "cps": 13.0,
+  "credits": 16685.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 76.092,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8225,
+      28.8259,
+      52.5244
+    ],
+    "passages": 3,
+    "seams": [
+      {
+        "at": 28.55,
+        "length_s": 0.551
+      },
+      {
+        "at": 52.09,
+        "length_s": 0.869
+      }
+    ],
+    "speech_end": 74.092,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s015-p01",
+      "plain": "Goa posed the opposite problem. Portugal refused to leave. India argued that European colonial possession on the subcontinent had become an anachronism after independence. Diplomatic efforts failed. Operation Vijay was swift. Portugal’s rule collapsed. At the UN, a Western-backed draft resolution called for ceasefire, withdrawal of Indian forces, and resumption of negotiations.",
+      "retimed": "film/film-01/voice/passages/f01s015-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "0d3e5599de0d1b7edfad8c02453304b9bb0090cdf80769c8f81b0a136ded82d8",
+      "script": "film/film-01/voice/passages/scripts/f01s015-p01.txt",
+      "script_sha256": "db3b72200d89bfd7d7ab3dfdf41c1bbd89feb86215eccc3b58c5bd804fb8c1fb",
+      "take": "film/film-01/voice/passages/takes/f01s015-p01.mp3",
+      "take_sha256": "386284c484c63177baf996dd012e6c4471411752f0f0ad1eaef2acc1f0f2c327",
+      "voicecheck": "film/film-01/voice/passages/f01s015-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s015-p02",
+      "plain": "The Soviet Union vetoed it. Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir accepted Soviet protection at the UN over Goa. The leader of non-alignment used great-power veto when it suited India’s anti-colonial claim. But statesmen often live inside contradictions that pamphleteers can avoid.",
+      "retimed": "film/film-01/voice/passages/f01s015-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "ee59bcbb36bd3ee1b9f15f0fc6d1a79ea7fc57146f646b1e43e9636982e7fb55",
+      "script": "film/film-01/voice/passages/scripts/f01s015-p02.txt",
+      "script_sha256": "f3095631a616fd294eee26b3e94c156109ae78fb706942f608bb00081a5b4c7f",
+      "take": "film/film-01/voice/passages/takes/f01s015-p02.mp3",
+      "take_sha256": "99dbcf84f57321845eab377c5ddfaa231fa91105a927d139617bb66a4ebbbfe2",
+      "voicecheck": "film/film-01/voice/passages/f01s015-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s015-p03",
+      "plain": "Nehru’s argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation. Western governments, especially those allied to Portugal, were not persuaded. Many Indians were. The liberation of Goa gave the country an emotional satisfaction that legal caution alone could not have supplied.",
+      "retimed": "film/film-01/voice/passages/f01s015-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "9858a45386760bb870a2642354b434e9b778e5ba2e842b0ebc73bf4928192b67",
+      "script": "film/film-01/voice/passages/scripts/f01s015-p03.txt",
+      "script_sha256": "50180b5cf3f994f9b1c710240fcbf6103f34990713c108fc402afaaf735aab38",
+      "take": "film/film-01/voice/passages/takes/f01s015-p03.mp3",
+      "take_sha256": "2afa2b9e31cad7fed7d46d593ec329f8a946c0e3934f964d81883f9bc422beec",
+      "voicecheck": "film/film-01/voice/passages/f01s015-p03.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s015",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "6bc1ec13c219f37266be892819fd0edd2cb938ce57f9562db1ca866b5f0c9ad1"
+}

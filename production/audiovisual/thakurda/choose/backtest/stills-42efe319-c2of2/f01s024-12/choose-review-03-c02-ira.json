@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c8c0d879d92af71437cdaae622e3fdc986389a7f4726131eb0cb90a0e48922c6",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-12",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 1, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "composition": "the window sits left of centre and the right half of the frame is an empty dark brown wall with only a dangling wire and wire basket at the lower right; weak balance",
+      "story": "the glare outside is near-white midday, not low late-afternoon light; the shutter is thrown wide open on the right, not half closed"
+    },
+    "B": {
+      "anatomy": "the shutter bends like cloth into the opening and its lower edge passes through the bars; the iron bars wobble and lean, so the window frame and shutter are melted rather than rigid",
+      "story": "the outside is a flat white glare, midday not low late-afternoon light"
+    },
+    "C": {
+      "period": "a bishop-like turned finial or chess-piece ornament stands on the sill at lower right with no function; a small wall box with a slot on the neighbouring house reads as a modern letterbox or meter"
+    }
+  },
+  "runner_up_wins_if": "A would win only if C's sill ornament and slotted wall box are judged hard period faults and A's flat right half and white sky are seen as acceptable; A has the cleanest period read, a lantern and a plainly rigid window, with no object anomalies."
+}

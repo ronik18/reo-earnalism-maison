@@ -1,0 +1,30 @@
+{
+ "scenes": [
+  "f01s023"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s023-10-t4",
+   "shot": 10,
+   "image": "f01s023-10-r2.png",
+   "continue_from": null,
+   "seed": 75306,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum lifts her chin, her fists clenched, and walks across the room toward the narrator, her sari swaying, the narrator stepping back a pace. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s023-10-t4-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10-t4",
+   "seed": 75307,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum speaks fiercely with one arm lifted toward the narrator, her shoulders shaking, then turns away and wipes her cheek with the end of her sari. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}

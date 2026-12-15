@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from eav import adopt as adopt_mod
 from eav import cli, facegate, film, shotplan, touchup
 from eav.record import Record
 from tests import test_cli
@@ -309,6 +310,20 @@ class AdoptTests(unittest.TestCase):
         code, out = self.adopt()
         self.assertEqual(code, 2, out)
         self.assertIn("plan-shots", out)
+
+    def test_a_hosted_shot_is_not_bound_by_adopt_clips(self):
+        """Owner-approved hosted route (7 Dec 2026): a hosted shot's clip comes only through `import-hosted` (terms, credit
+        caps, gates); `adopt` refuses it and names the command. Wan shots are unchanged (the tests above)."""
+        sp = shotplan.require_approved(self.root / "film" / "film-01", self.sid)
+        shots = {1: {"n": 1, "motion": "hosted"}}
+        with self.assertRaises(adopt_mod.Refused) as e:
+            cli._adopt_clips(Record.load(self.root), {"clips": {"1": {"job": "x", "takes": ["k"]}}}, self.d, self.sid,
+                             sp, shots, lambda job: None)
+        self.assertIn("import-hosted", str(e.exception))
+        with self.assertRaises(adopt_mod.Refused) as e:     # a glide shot still says it is not a wan shot
+            cli._adopt_clips(Record.load(self.root), {"clips": {"1": {"job": "x", "takes": ["k"]}}}, self.d, self.sid,
+                             sp, {1: {"n": 1, "motion": "glide"}}, lambda job: None)
+        self.assertIn("not a wan shot", str(e.exception))
 
     # ------------------------------------------------------------------ still touch-ups bound to a shot
     def dotted_job(self, model):

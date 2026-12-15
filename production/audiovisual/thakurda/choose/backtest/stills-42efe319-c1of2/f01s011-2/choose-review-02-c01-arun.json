@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "351dda3defb0e7c089c75e5c0fe046b9fe6794e2d142b07014ea6bf29e28488f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-2",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 4},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "B": {
+      "period": "a small clock face on the tower at top centre and a few hanging yellow lamps at mid frame read slightly like electric bulbs, but nothing is clearly modern",
+      "story": "one small man stands at the steps at centre, so the courtyard is nearly deserted; lamps sit on balconies, steps and floor as the shot asks"
+    },
+    "C": {
+      "period": "three walkers wear long dark overcoats that read as modern trench coats, at centre and lower left",
+      "story": "three people cross the courtyard so it is not deserted, and the light is dim amber rather than ablaze with gold"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's clock tower and hanging lamps were judged anachronistic"
+}

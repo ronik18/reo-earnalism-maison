@@ -1,0 +1,35 @@
+{
+ "files": {
+  "v1-desert-lite.mp4": {
+   "bytes": 4332591,
+   "key": "media/sha256/d3/d31b718eede43060a2ef7ef9bf0576b4d931178a2278499e2fe3e5fd2faa5f12.mp4",
+   "sha256": "d31b718eede43060a2ef7ef9bf0576b4d931178a2278499e2fe3e5fd2faa5f12"
+  },
+  "v2-dials-lite.mp4": {
+   "bytes": 2299924,
+   "key": "media/sha256/a3/a3b4ddbac143493772f7b4a17ca65ce43a3e8f8f7c44dcbf843561d06f1d4ba2.mp4",
+   "sha256": "a3b4ddbac143493772f7b4a17ca65ce43a3e8f8f7c44dcbf843561d06f1d4ba2"
+  },
+  "v3-shaft-fast.mp4": {
+   "bytes": 8065562,
+   "key": "media/sha256/e2/e29b0bad09fb6eafa8de28c84f5d0650d9a82162304f89b6ec6bf4119d37427b.mp4",
+   "sha256": "e29b0bad09fb6eafa8de28c84f5d0650d9a82162304f89b6ec6bf4119d37427b"
+  },
+  "v3-shaft-lite.mp4": {
+   "bytes": 5556905,
+   "key": "media/sha256/19/191eeffff81539df43554317ebf25867ea21fe133ae2aed0692aa0e934fd7d47.mp4",
+   "sha256": "191eeffff81539df43554317ebf25867ea21fe133ae2aed0692aa0e934fd7d47"
+  },
+  "v4-radio-lite.mp4": {
+   "bytes": 1820587,
+   "key": "media/sha256/b0/b0ef4eb0723e8aae766fcdd257eaf444afa0cf6f0e4a28b5833c6783555e855a.mp4",
+   "sha256": "b0ef4eb0723e8aae766fcdd257eaf444afa0cf6f0e4a28b5833c6783555e855a"
+  },
+  "v5-dawn-lite.mp4": {
+   "bytes": 3685920,
+   "key": "media/sha256/6d/6d242049cfe176c4a07c583fa5e1f8c23865281913e22aec0245fc98d906132c.mp4",
+   "sha256": "6d242049cfe176c4a07c583fa5e1f8c23865281913e22aec0245fc98d906132c"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

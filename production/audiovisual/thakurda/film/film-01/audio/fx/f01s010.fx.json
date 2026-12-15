@@ -1,0 +1,35 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/hookah-bubbling.wav",
+   "sfx": "hookah bubbling",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 6.125,
+   "gain_db": -40.63,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/rain-and-wind.wav",
+   "sfx": "rain and wind",
+   "at": 29.76,
+   "start": 0.0,
+   "dur": 56.805,
+   "gain_db": -40.63,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/light-rain-drip.wav",
+   "sfx": "light rain drip",
+   "at": 84.565,
+   "start": 0.0,
+   "dur": 2.0,
+   "gain_db": -40.63,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

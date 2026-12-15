@@ -1,0 +1,35 @@
+{
+ "files": {
+  "mix.score-ducked.wav": {
+   "bytes": 23187186,
+   "key": "media/sha256/e9/e9c866ddf6bec24d3c3666ee437e220ec6bd87629092d85463c041c7c13e6042.wav",
+   "sha256": "e9c866ddf6bec24d3c3666ee437e220ec6bd87629092d85463c041c7c13e6042"
+  },
+  "mix.wav": {
+   "bytes": 11593614,
+   "key": "media/sha256/ca/ca30efd1d915b7d666c258046b5a3115c1a3b71fe64496e6c730f506580b8e97.wav",
+   "sha256": "ca30efd1d915b7d666c258046b5a3115c1a3b71fe64496e6c730f506580b8e97"
+  },
+  "narration-padded.wav": {
+   "bytes": 5796846,
+   "key": "media/sha256/44/4410356ab8eb728e1df30ab0516eb2d7c80d23fdc11f50bf87f3a133151a17dd.wav",
+   "sha256": "4410356ab8eb728e1df30ab0516eb2d7c80d23fdc11f50bf87f3a133151a17dd"
+  },
+  "narration.wav": {
+   "bytes": 5748842,
+   "key": "media/sha256/c4/c427cf4e1cda6bc9c191d540679011f5b873a20788fe7d72cd867ea9edd9b468.wav",
+   "sha256": "c427cf4e1cda6bc9c191d540679011f5b873a20788fe7d72cd867ea9edd9b468"
+  },
+  "reel-1.mp4": {
+   "bytes": 16053461,
+   "key": "media/sha256/fb/fb7c3326e04f653d1ac603d6c6b0055048f527f22fd1fd9839fdcde082a0f134.mp4",
+   "sha256": "fb7c3326e04f653d1ac603d6c6b0055048f527f22fd1fd9839fdcde082a0f134"
+  },
+  "score-cut.wav": {
+   "bytes": 11593614,
+   "key": "media/sha256/74/74fe041f625973af2129d13063b0b9b74c6e8cc4512e65fbde2d42777d2ddc3d.wav",
+   "sha256": "74fe041f625973af2129d13063b0b9b74c6e8cc4512e65fbde2d42777d2ddc3d"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

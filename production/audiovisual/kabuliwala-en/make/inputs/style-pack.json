@@ -1,0 +1,161 @@
+{
+  "alternatives": [],
+  "bound": {
+    "treatment": "7b87d93f6a1090fe4c1c205d4874018192efe115a62bcf072ffae9cf8553e273"
+  },
+  "decision": null,
+  "proposed": {
+    "definition": {
+      "classifier": {
+        "cues": {
+          "bn": [
+            "বলিল",
+            "কহিলেন",
+            "তিনি",
+            "বাবু"
+          ],
+          "en": [
+            "said he",
+            "replied",
+            "she said",
+            "chapter",
+            "madam"
+          ]
+        },
+        "features": {
+          "citations": 0.0,
+          "cue_hits": 0.3,
+          "dialogue_share": 0.5,
+          "question_share": 0.0,
+          "year_mentions": 0.0
+        },
+        "source_kinds": [
+          "maison_export",
+          "text",
+          "series"
+        ]
+      },
+      "id": "classic-literature",
+      "label": "Classic literature",
+      "pacing": {
+        "pauses": {
+          "comma": 0.3,
+          "paragraph": 1.2,
+          "sentence": 0.6
+        },
+        "shot_seconds_hint": [
+          3.5,
+          6.0
+        ],
+        "transitions": [
+          "cut",
+          "dissolve",
+          "match"
+        ]
+      },
+      "schema": "eav.style-pack/1",
+      "score": {
+        "anchor": "quiet piano and harp, reflective, a single recurring motif",
+        "edges": {
+          "cliffhanger_sting_s": 2.5,
+          "end_sting_s": 4.5,
+          "recap_bed_s": 12.5
+        },
+        "palette": {
+          "anger": {
+            "instrumentation": "low piano and drone",
+            "mode": "phrygian",
+            "tempo_bpm": 78,
+            "tonic": "E"
+          },
+          "calm": {
+            "instrumentation": "solo piano over soft drone",
+            "mode": "dorian",
+            "tempo_bpm": 60,
+            "tonic": "D"
+          },
+          "disgust": {
+            "instrumentation": "muted solo piano",
+            "mode": "phrygian",
+            "tempo_bpm": 66,
+            "tonic": "D"
+          },
+          "fear": {
+            "instrumentation": "sparse harp and drone",
+            "mode": "locrian",
+            "tempo_bpm": 56,
+            "tonic": "B"
+          },
+          "happy": {
+            "instrumentation": "piano phrases with harp",
+            "mode": "ionian",
+            "tempo_bpm": 88,
+            "tonic": "C"
+          },
+          "sad": {
+            "instrumentation": "slow solo piano",
+            "mode": "aeolian",
+            "tempo_bpm": 54,
+            "tonic": "A"
+          },
+          "surprise": {
+            "instrumentation": "piano phrase with harp",
+            "mode": "lydian",
+            "tempo_bpm": 96,
+            "tonic": "F"
+          }
+        },
+        "route": "vcsl"
+      },
+      "version": "1",
+      "visual": {
+        "anchors": {
+          "framing": "cinematic medium shots with depth",
+          "light": "candle-warm side light",
+          "palette": "umber, slate, amber",
+          "texture": "fine cloth and aged wood"
+        },
+        "prompt_prefix": "Period interior and street scenes, candle-warm amber light, deep umber and slate palette, cinematic medium framing, fine cloth and wood texture."
+      },
+      "voices": {
+        "narrator": {
+          "bn": [
+            "storyteller",
+            "measured",
+            "warm"
+          ],
+          "en": [
+            "storyteller",
+            "measured",
+            "warm"
+          ]
+        },
+        "roles": {
+          "antagonist": [
+            "cold",
+            "low"
+          ],
+          "child": [
+            "young"
+          ],
+          "elder": [
+            "measured elder"
+          ],
+          "protagonist": [
+            "earnest",
+            "adult"
+          ]
+        }
+      }
+    },
+    "pack": "classic-literature",
+    "path": "references/style-packs/classic-literature.json",
+    "sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581"
+  },
+  "reasons": [
+    "the style pack follows the proposed treatment (classic-literature); the owner confirms both in one step"
+  ],
+  "schema": "eav.style-pack-choice/1",
+  "status": "proposal",
+  "version": "1"
+}

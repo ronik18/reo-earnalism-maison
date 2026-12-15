@@ -1,0 +1,90 @@
+{
+  "bindings_sha256": "8c662869dbd755bed342156ed8bed5774f8861e73ce38692a7fc824c04fdc184",
+  "context": {
+    "narration": "হইতে সম্পূর্ণ বিপরীত। আমার",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.03,
+          "zoom": 0.03
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "আমরা তাঁহার কলিকাতার প্রতিবেশী। আমাদের ইতিহাসটা তাঁহাদের",
+        "position": "before",
+        "shot": 5,
+        "subject": "two houses side by side in a North Calcutta lane at midday: Kailas babu's small whitewashed lodging and, next to it, a large plain solid house with high windows",
+        "transition_in": "cut"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "wide",
+        "layer": "memory",
+        "motion": "glide",
+        "narration": "পিতা নিজের চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন।",
+        "position": "after",
+        "shot": 7,
+        "subject": "a counting-room with stacked cloth-bound ledgers with unmarked spines, a brass weighing scale and a bare teak table in clear morning light, no one present",
+        "transition_in": "dissolve"
+      }
+    ],
+    "scene": "f01s003",
+    "scene_narration": "সেই জন্য নয়নজোড় ত্যাগ করিয়া পুত্রকে সঙ্গে লইয়া কৈলাস বাবু কলিকাতায় আসিয়া বাস করিলেন— পুত্রটিও একটি কন্যামাত্র রাখিয়া এই হতগৌরব সংসার পরিত্যাগ করিয়া পরলোকে গমন করিলেন। আমরা তাঁহার কলিকাতার প্রতিবেশী। আমাদের ইতিহাসটা তাঁহাদের হইতে সম্পূর্ণ বিপরীত। আমার পিতা নিজের চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন। তিনি কখনও হাঁটুর নিম্নে কাপড় পরিতেন না, কড়াক্রান্তির হিসাব রাখিতেন, এবং বাবু উপাধি লাভের জন্য তাঁহার লালসা ছিল না। সে জন্য আমি তাঁহার একমাত্র পুত্র তাঁহার নিকট কৃতজ্ঞ আছি। আমি যে লেখা পড়া শিখিয়াছি এবং নিজের প্রাণ ও মান রক্ষার উপযোগী যথেষ্ট অর্থ বিনা চেষ্টায় প্রাপ্ত হইয়াছি, ইহাই আমি পরম গৌরবের বিষয় বলিয়া জ্ঞান করি— শূন্য ভাণ্ডারে পৈতৃক বাবুয়ানার উজ্জ্বল ইতিহাসের অপেক্ষা লোহার সিন্দুকের মধ্যে পৈতৃক কোম্পানির কাগজ আমার নিকট অনেক বেশী মূল্যবান বলিয়া মনে হয়।",
+    "scene_spine": "Kailas babu left ruined Nayanjor for Calcutta, his son died leaving a daughter, and the narrator, a self-made man's son next door, proudly prefers his father's iron safe of Company paper to a bankrupt line of babus.",
+    "shot": 6,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": 0.04,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the plain high-windowed front of the narrator's solid house in clear daylight, its heavy iron-bound door shut, the corner of a black iron safe just visible through an open ground-floor window",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      21.062,
+      23.533
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "574e4566d7eab3b386685c1e13f13e876bedf0f8fb7bc3acb71fcd998106e507",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-a5edeb91/f01s003-6",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

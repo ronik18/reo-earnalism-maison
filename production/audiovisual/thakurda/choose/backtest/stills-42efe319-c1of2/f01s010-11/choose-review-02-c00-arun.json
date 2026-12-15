@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b181b9313622cee5a594cacf4b681f6297097b557e1aa422d560dc95f8227cfc",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-11",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "four men crowd the frame, none seated on a woven mat as the single moustached neighbour; the grave sympathy reads, the rain light is only a yellow wall with streaks"
+    },
+    "B": {
+      "period": "a grey metal machine with a tap-like spout and gauge sits on a green cabinet in the middle ground, reading as a modern appliance; the pen in the left man's hand is also modern",
+      "story": "three men, one half cropped at the right edge, standing and lounging; no single neighbour seated on a mat, and the light is warm lamp not soft grey rain"
+    },
+    "C": {
+      "period": "a blue-banded wristwatch shows on the second man's left wrist at the lower left centre",
+      "story": "four men, warm lamp glow and patterned wallpaper instead of soft grey rain light; no single seated neighbour on a woven mat"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its wristwatch were a plain bangle and its lamp-lit depth were weighed above A's rain-streaked flat wall"
+}

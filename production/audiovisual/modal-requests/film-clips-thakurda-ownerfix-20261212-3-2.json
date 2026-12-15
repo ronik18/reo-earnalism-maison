@@ -1,0 +1,19 @@
+{
+  "colab_units": 0.0,
+  "error": "withdrawn before push by the visual lane: root's scope note gives f01s021 shot 3 to the hosted-clips lane; f01s028-5 is requested again alone",
+  "finished_at": "2026-12-12T19:14:56+00:00",
+  "gpu": "A100-40GB",
+  "inputs": {
+    "bytes": 2087284,
+    "key": "media/sha256/a8/a8532e9275c0d4825dcab2e74e94f3257b81672d19ac0d219441ce244ffafcce.zip",
+    "sha256": "a8532e9275c0d4825dcab2e74e94f3257b81672d19ac0d219441ce244ffafcce"
+  },
+  "job_id": "film-clips-thakurda-ownerfix-20261212-3-2",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261212-3-2#1",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261212-3-2/run-1/",
+  "requested_at": "2026-12-12T19:13:19+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "refused",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 3.602872
+}

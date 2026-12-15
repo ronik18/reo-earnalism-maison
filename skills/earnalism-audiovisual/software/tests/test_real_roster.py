@@ -12,6 +12,7 @@ from eav import autocast, eleven, stylepacks
 ROSTER = Path(__file__).resolve().parents[2] / "references" / "voices-elevenlabs.json"
 FIX = Path(__file__).resolve().parent / "fixtures" / "stylepacks"
 CONFIRMED = "3 Dec 2026"
+EN_NARRATOR_DECIDED = "owner, 7 Dec 2026"   # "We already decided the voice to be Magellan-Deep-Documentary-Narrator"
 
 
 def _voices(roster):
@@ -30,10 +31,15 @@ def test_roster_rights_are_non_empty_and_name_the_owner_confirmation_date(roster
         assert set(v["rights"]) == set(eleven.RIGHTS_KEYS), where
         for k in eleven.RIGHTS_KEYS:
             assert v["rights"][k].strip(), f"{where}.rights.{k}"
+        # en.narrator is Magellan since the owner's decision of 7 Dec 2026 (60d6687): its basis names that decision,
+        # its licence and consent the Voice Library terms the owner confirmed on 3 Dec 2026
+        dates = {"basis": EN_NARRATOR_DECIDED} if where == "en.narrator" else {}
         for k in ("basis", "licence", "consent"):      # recorded_by names the workspace and voice, not a date
-            assert CONFIRMED in v["rights"][k], f"{where}.rights.{k}"
-        assert v["rights"]["recorded_by"].startswith("ElevenLabs Voice Library workspace ")
+            assert dates.get(k, CONFIRMED) in v["rights"][k], f"{where}.rights.{k}"
+        assert v["rights"]["recorded_by"].startswith("ElevenLabs Voice Library workspace " if where != "en.narrator"
+                                                     else "ElevenLabs Voice Library, voice "), where
         assert v["voice_name"].split(" ")[0] in v["rights"]["recorded_by"], where
+        assert v["voice_id"] in v["rights"]["recorded_by"] or where != "en.narrator", where
     eleven.check_roster_fields(roster)
 
 
@@ -44,7 +50,8 @@ def test_roster_traits_present_for_all_seven(roster):
             "bn.female-1": ("young", "warm, calm, expressive"),
             "bn.female-2": ("young", "dramatic, emotionally deep"),
             "bn.female-3": ("adult", None),
-            "en.narrator": ("young", "gentle, soothing bedtime storyteller")}
+            "en.narrator": ("adult", "deep, grounded documentary narrator, calm authority, clear diction, "
+                                     "unhurried")}   # Magellan (owner, 7 Dec 2026; 60d6687)
     got = dict(_voices(roster))
     assert set(got) == set(want)
     for where, (age, register) in want.items():

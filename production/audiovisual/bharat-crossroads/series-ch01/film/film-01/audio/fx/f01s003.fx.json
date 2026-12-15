@@ -1,0 +1,35 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+   "sfx": "footsteps and cart wheels on dust",
+   "at": 9.618,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -49.01,
+   "fin": 1.2,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+   "sfx": "footsteps and cart wheels on dust",
+   "at": 37.618,
+   "start": 0.0,
+   "dur": 14.42,
+   "gain_db": -49.01,
+   "fin": 2.0,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/church-bell.wav",
+   "sfx": "church bell",
+   "at": 41.707,
+   "dur": 3.935,
+   "gain_db": -46.01,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

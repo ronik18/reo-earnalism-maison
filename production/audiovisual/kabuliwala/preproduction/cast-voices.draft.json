@@ -1,0 +1,72 @@
+{
+  "draft_status": "DRAFT proposal, nothing approved, no voice generated, no credits spent. Becomes <title root>/specs/cast-voices.json (schema eav.cast-voices/1, same shape as production/audiovisual/thakurda/specs/cast-voices.json: cast_sha256, roster_sha256, speakers, title_slug) only after eav init, specs/cast.json and the owner's voice pick. Slots are labels of skills/earnalism-audiovisual/references/voices-elevenlabs.json (sha256 21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34 on 12 Dec 2026).",
+  "schema": "eav.cast-voices/1",
+  "title_slug": "kabuliwala",
+  "cast_sha256": null,
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "speakers": {
+    "রহমত": "male-1",
+    "মিনি": "female-1",
+    "মিনির মা": "female-2"
+  },
+  "proposal": {
+    "bn": {
+      "model": "eleven_v3, one tagged take per scene take and three frame scripts (title, author, closing), the route Thakurda used (eav/eleven.py MODEL; elevenlabs-ledger.json job narration-elevenlabs-4c5a4e84). The skill's newer Eleven v4 passage route (references/earnalism-voice.md, voice.json {\"model_id\": \"eleven_v4\"}) is the alternative; the owner chooses the route before split-takes or split-passages.",
+      "narrator": {
+        "slot": "narrator",
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+        "voice_name": "Subhajit – Grounded Bengali Storyteller",
+        "settings": {},
+        "reuse": "Thakurda's narrator, unchanged (same voice id, settings {} in every ledger row, 93 narrator takes). Suitable: the story is told in the first person by a Bengali father and writer, and Subhajit's warm, unhurried storyteller register fits the wry-tender tone. Measured roster rate 10.6 chars/s; Thakurda's settled scene audio ran about 11.4 chars/s of speech.",
+        "rule": "The narrator voices his own quoted lines too (paragraphs 5, 14, 50, 53, 56, 67), as Thakurda kept the teller's lines in the narrator voice."
+      },
+      "রহমত": {
+        "slot": "male-1",
+        "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+        "voice_name": "Rahat",
+        "why": "deep, confident, cinematic; the text gives Rahamat a voice 'deep as rumbling cloud' (মেঘমন্দ্রস্বরে, paragraph 29). Rahat also voiced Kailas babu in Thakurda; if the owner wants a different male voice across the Tagore series, male-2 VALF (713Bv3p3NNV0DJn7YgBo, warm and conversational) is the alternative. Audition both on one Rahamat line before the first take (an audition spends credits: owner approval).",
+        "lines": [12, 23, 25, 27, 39, 40, 51, 54, 57, 59, 60, 64],
+        "delivery": "Speak his broken Bengali exactly as Tagore spelled it (হাঁঁতি, খোখী, তোমি, সসুরবাড়ি, কখুনু, হামি সসুরকে মারবে, সিখানেই যাচ্ছে, মারিতাম, লড়কী): the spelling carries the foreignness, the voice adds none. Warm, slow, big-chested, a laugh under the joke lines (23, 25, 27, 39); on the wedding day (51-64) quieter, tired, formal and gentle. Never a put-on accent, never comic or menacing (references/series-sensitivity.json spirit; the owner's respectful-depiction rule).",
+        "emotions": {"23": "happy", "25": "happy", "27": "happy", "39": "happy", "40": "sad", "54": "sad", "57": "sad", "59": "sad", "60": "sad", "64": "happy"}
+      },
+      "মিনি": {
+        "slot": "female-1",
+        "voice_id": "bAflOx3qWJ0dSskWpOUH",
+        "voice_name": "Israt - Female Bangla Storyteller",
+        "why": "warm, calm, expressive adult voice, used for Kusum (a বালিকা) in Thakurda. Mini is five: her lines are performed lightly and quickly by this adult voice. No child voice is designed, cloned or imitated (adults-only service; no child data).",
+        "lines": [2, 3, 7, 17, 19, 22, 26, 38],
+        "delivery": "bright, quick, chattering (2, 3), a near-cry in 19, playful in 22, 26 and 38; never baby-talk."
+      },
+      "মিনির মা": {
+        "slot": "female-2",
+        "voice_id": "3DF5lO2rtqNp6A9emuj0",
+        "voice_name": "Girija - Captivating, Dramatic Narrator",
+        "why": "emotionally deep; carries the mother's anxiety (16, 18) and her three fearful questions (31) without parody.",
+        "lines": [16, 18, 31],
+        "delivery": "scolding but loving in 16 and 18; low, worried, earnest in 31."
+      },
+      "excluded": "female-3 Indrani K is not proposed (the roster notes her pronunciation of 'patri' must be fixed and re-tested before use). Mini as a bride has no lines.",
+      "narration_moods_draft": {"f01s013": "fear", "f01s016": "fear", "f01s017": "sad", "f01s018": "sad", "f01s021": "fear", "f01s022": "sad", "f01s023": "sad", "f01s024": "sad", "f01s025": "sad", "f01s026": "sad", "f01s027": "sad", "f01s028": "happy"},
+      "tone_draft": {"pace": "moderate", "expressivity": "slightly expressive", "atmosphere": "wry and tender, turning to quiet grief and grace", "rationale": "A first-person story: a father's amused account of his chatterbox daughter's friendship with an Afghan pedlar, turned by the arrest and, years later, by a soot handprint into the recognition that both men are fathers."}
+    },
+    "en": {
+      "lane": "derived language (references/languages.md): a child root langs/en of the Bengali title root, text only from the Maison export's translations[en] block, labelled 'AI translation' on every surface, its own ElevenLabs ledger, its own owner listen (G3) and watch (G5); the pictures are adopted from the Bengali root at 0 CU.",
+      "narrator": {
+        "slot": "narrator (en)",
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+        "voice_name": "Magellan - Deep Documentary Narrator",
+        "settings": {},
+        "why": "the current English narrator of the roster (owner decision 7 Dec 2026, chosen for the English documentary series); a male voice matches the first-person father. Its documentary register is calmer than a storyteller's: the owner may prefer Sakshi – Warm Bedtime Storyteller (XdbTvfQSkW1sgZYKdZdF, tempo 1.08, the English narrator before 7 Dec) for a story; that is the owner's pick, and Sakshi is no longer in the roster file, so choosing her means restoring her roster entry first. Roster cps 14.0 is an estimate until a first take is measured."
+      },
+      "characters": "The roster has no English character voices (voices-en.json is a Parler placeholder). Proposed first pass: single voice, the narrator reads every line with light character shading. A multi-voice English cast needs an English character audition (credits, owner approval).",
+      "rahamat_english": "The AI translation keeps his broken speech in the grammar ('Khokhi, you not ever go to your father-in-law's house!', 'Me, I beat father-in-law!', 'That is where I go now.', 'Hands are tied.'): read it as written, warm and slow, with no imitated Afghan or Pashto accent."
+    }
+  },
+  "owner_must_approve": [
+    "narration route for Bengali: eleven_v3 one-take scene takes (as Thakurda) or Eleven v4 passages",
+    "Bengali narrator Subhajit (reuse) and the character voices: Rahamat = Rahat or VALF, Mini = Israt, mother = Girija (or single-voice narration)",
+    "English narrator: Magellan (current roster) or Sakshi (restore), and single-voice English",
+    "the narration credits (audiobook.md and estimate.md: about 18,500 Bengali and 21,700 English including the 15% redo reserve)",
+    "any audition spend before the first takes"
+  ]
+}

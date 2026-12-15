@@ -1,0 +1,489 @@
+{
+ "spine": "Nayanjor's old babus won the title by a lavish, theatrical extravagance no one today would attempt: tearing the borders off their Dhaka muslin dhotis and chadars, marrying a kitten for a lakh of rupees, and lighting a thousand lamps to turn night into day.",
+ "fidelity": "Checked against the scene text only (neighbours f01s002 not yet reviewed): no person is drawn, so no character may appear; every image is an object, a place or a pair of hands; the festival is the text's reported hearsay ('kathito achhe') and is drawn as an imagined shot bracketed by the unlit courtyard; 1880s Bengal, oil lamps only, nothing modern and no lettering on any scroll or coin (blank or worn). Re-mapped 14 Dec 2026 on the rebuilt take (root, standing delegation; review/remap-20261214/plan-review.md): units 1-4 are the same audio as before, so shots 1-7 keep their cuts and words on the measured pauses 3.059-3.203, 17.544-17.643, 22.534-22.726 and 26.657-26.755 s; in the rebuilt units 5-7 every cut is on a measured pause (35.47-35.95, 40.65-41.46, 45.33-45.93, 48.966-49.313, 55.43-55.60, 57.79-58.02 s at -30 dB). The take has no pause at 'দিতেন | এবং', so the kitten's wedding (hosted shot 10) now carries 'এবং কথিত আছে,' too, and the unlit courtyard (shot 11) carries 'একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার'; the lamps flare (Wan shot 12, 6.37 s, 2 clips) from 'প্রতিজ্ঞা' to 'সাঁচ্চা', the silver shower (hosted 13) falls on 'রূপার জরি উপর হইতে বর্ষণ' and settles (hosted 14) on 'করাইয়াছিলেন।'. Each hosted clip keeps its length and picture and still covers its shot. Word positions inside the split rows are estimated (no word-level alignment), not heard.",
+ "motifs": [
+  "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
+  "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "the great pillared mansion of Nayanjor in the flat last light of late afternoon, shuttered arches and bare garland hooks, its oil lamps not yet lit, a gravel drive running up to the steps",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "temple bell"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "subject": "a carpeted divan in the mansion's hall with a silver albola hookah, a thread of smoke curling up beside bolsters of fine silk",
+   "framing": "medium shot",
+   "motion": "hosted",
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "hosted_res": "1344x768"
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the mansion's empty durbar hall in cool grey daylight from tall shuttered windows: gilded pillars, an unlit chandelier of cut glass, a long white-sheeted carpet laid for a gathering that has not yet begun",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the new age of titles: a rolled scroll sealed with red wax and a gilded ceremonial sash laid on a lacquered table, the scroll unlettered",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "a dancer's bare feet, anklets and whirling skirt on a lamplit marble floor, brass feast-dishes at the edge of the frame, the glitter of a title-hunter's feast",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a lamp-lit corner of the old mansion where a fine silk fan and a folded gilded sash lie neatly on a carved chest, waiting to be worn",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "the worn stone steps and threshold of the mansion at dusk, a pair of dust-grey sandals left at the door and a single lamp in the doorway, the toil of winning a title",
+   "framing": "medium shot",
+   "motion": "hosted",
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "hosted_res": "1344x768"
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "subject": "a pair of hands tearing the woven coloured border from a fine white Dhaka muslin dhoti in a lamplit chamber, the muslin floating soft as mist",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "cloth tearing"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    15
+   ],
+   "subject": "a heap of torn-off coloured borders on the chamber floor, a gold-ringed hand letting the last coarse strip fall beside the smooth muslin",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    17
+   ],
+   "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of blank silver coins beside it",
+   "framing": "medium shot",
+   "motion": "hosted",
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "shehnai",
+     "night crickets"
+    ],
+    "music": "phrase"
+   },
+   "hosted_res": "1344x768"
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "the mansion's courtyard in deep night, the ranks of clay lamp-stands still unlit under a black sky",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "night crickets"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "the courtyard, balconies and roof-edges of the mansion catching alight as countless clay lamps flare up row on row until the night glows gold as day",
+   "framing": "wide",
+   "motion": "wan",
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamps catching"
+    ],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold",
+    "the glow climbs the pillars and the whole mansion blazes like noon"
+   ],
+   "plants": [
+    11
+   ]
+  },
+  {
+   "beats": [
+    20,
+    20
+   ],
+   "subject": "a shower of silver zari threads falling like sunbeams through the lamplight over the stone courtyard, each strand catching the glow",
+   "framing": "wide",
+   "motion": "hosted",
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "silver threads falling"
+    ],
+    "music": "phrase"
+   },
+   "hosted_res": "1344x768"
+  },
+  {
+   "beats": [
+    21,
+    21
+   ],
+   "subject": "silver threads settling over the courtyard flagstones, a slow rain of glitter in lamplight",
+   "framing": "close-up",
+   "motion": "hosted",
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "hosted_res": "1344x768"
+  },
+  {
+   "beats": "tail",
+   "subject": "the courtyard late in the night, a many-wicked brass lamp guttering low on its last oil, silver threads lying on the stones around it",
+   "framing": "wide",
+   "motion": "hosted",
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "hosted_res": "1344x768"
+  }
+ ],
+ "peak": {
+  "shot": 12,
+  "at": 51.26
+ },
+ "breath_min": {
+  "seconds": 0.09,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.059-3.203 s, 17.544-17.643 s, 22.534-22.726 s, 26.657-26.755 s, 48.966-49.313 s inside unpunctuated clauses, measured on voice/f01s001.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.473,
+   "text": "প্রথম পরিচ্ছেদ।",
+   "split": "pause",
+   "unit_key": "f01s001-001"
+  },
+  {
+   "start": 2.473,
+   "end": 3.059,
+   "text": "নয়নজোড়ের",
+   "split": "pause",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 3.203,
+   "end": 4.952,
+   "text": "জমিদারের এককালে",
+   "split": "position",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 5.102,
+   "end": 8.008,
+   "text": "বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন।",
+   "split": "position",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 8.008,
+   "end": 12.683,
+   "text": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না।",
+   "split": "pause",
+   "unit_key": "f01s001-003"
+  },
+  {
+   "start": 12.683,
+   "end": 17.544,
+   "text": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে",
+   "split": "pause",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 17.643,
+   "end": 21.947,
+   "text": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়,",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 22.336,
+   "end": 22.534,
+   "text": "তখনও",
+   "split": "pause",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 22.726,
+   "end": 26.657,
+   "text": "সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 26.755,
+   "end": 27.96,
+   "text": "বিস্তর দুঃসাধ্য",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 28.142,
+   "end": 29.608,
+   "text": "তপশ্চরণ করিতে হইত।",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 30.39,
+   "end": 32.379,
+   "text": "আমাদের নয়নজোড়ের বাবুরা পাড়",
+   "split": "pause",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 32.627,
+   "end": 35.541,
+   "text": "ছিঁড়িয়া ফেলিয়া ঢাকাই কাপড় পরিতেন,",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 35.931,
+   "end": 37.687,
+   "text": "কারণ পাড়ের কর্কশতায়",
+   "split": "pause",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 37.921,
+   "end": 39.474,
+   "text": "তাঁহাদের সুকোমল",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 39.715,
+   "end": 41.05,
+   "text": "বাবুয়ানা ব্যথিত হইত।",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 41.05,
+   "end": 42.3,
+   "text": "তাঁহারা লক্ষ টাকা",
+   "split": "pause",
+   "unit_key": "f01s001-006"
+  },
+  {
+   "start": 42.477,
+   "end": 45.63,
+   "text": "দিয়া বিড়ালশাবকের বিবাহ দিতেন এবং কথিত আছে,",
+   "split": "position",
+   "unit_key": "f01s001-006"
+  },
+  {
+   "start": 45.63,
+   "end": 48.966,
+   "text": "একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার",
+   "split": "pause",
+   "unit_key": "f01s001-007"
+  },
+  {
+   "start": 49.313,
+   "end": 55.426,
+   "text": "প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা",
+   "split": "position",
+   "unit_key": "f01s001-007"
+  },
+  {
+   "start": 55.598,
+   "end": 57.793,
+   "text": "রূপার জরি উপর হইতে বর্ষণ",
+   "split": "position",
+   "unit_key": "f01s001-007"
+  },
+  {
+   "start": 58.023,
+   "end": 59.19,
+   "text": "করাইয়াছিলেন।",
+   "split": "position",
+   "unit_key": "f01s001-007"
+  }
+ ],
+ "length_s": 61.19
+}

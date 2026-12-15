@@ -1,0 +1,299 @@
+{
+ "spine": "The pattern of Nehru's statecraft becomes visible: law and force, non-alignment and Soviet shielding, Asian fraternity and war with China, Kashmir's moral case and UN stalemate; principles had to cross terrain.",
+ "fidelity": "Checked against the f01s016 text and the neighbours f01s015 (Goa, Soviet veto) and f01s017 ('The terrain in 1962 was cruel'). No person is drawn: Nehru is represented by objects (a law volume, an empty study chair with a single rose, his known emblem, no face); 'faced war with China' is the China-coded celadon cup cracked on its side AND the brass tumbler tipped over beside it, tea spreading between them: both casualties, neither a winner, no combat; Kashmir is the still lake and mountains, no claim; the UN stalemate is dusty plain dossiers. The two cups (celadon and brass, both overturned at shot 6) are a neutral metaphor for 'Asian fraternity' and carry no lettering or flags. Peak (shot 10, at 28.65 s = 84.8%, inside the window by 0.05 s) on 'It suffered because principles had to cross terrain': the hosted shot of wind-driven snow streaming off a Himalayan crest, planted by shot 1's atlas map whose slate and frost-white ink ridgelines it makes real; it hands directly to f01s017's wide cold ridges. Opens on the atlas table at dusk-to-day after f01s015's tail on the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "motifs": [
+  "the Atlas Table map (f01s014-f01s015), now with three brass pins standing in the Indus, Goa and Kashmir",
+  "the dossier objects, now dusty UN dossiers in red tape and a law volume beside a steel helmet",
+  "the cold blue-grey ridge (the film's 1962 material, f01s014's Kashmir ridgeline), now alive with wind-driven snow at the peak"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "the hand-inked unlettered map of the subcontinent on the atlas table, three brass map pins standing in a river basin, a coastal enclave and a mountain valley, fine ink ridgelines across the north washed cold slate and frost-white, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a heavy plain leather-bound law volume lying open with blank cream leaves on a writing desk, a fountain pen across it, warm daylight",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a steel army helmet and a webbing belt resting on a plain wooden writing desk beside a closed plain leather-bound law volume, cool side light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a hand-inked world map on warm paper with two great blocs, one washed in muted teal and one in ochre, the subcontinent left in plain warm paper between them, brass dividers at the edge, unlettered",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "two cups side by side on a white tablecloth, a pale green celadon porcelain teacup and a polished brass tumbler, soft morning light",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "the pale green celadon teacup cracked and lying on its side and the polished brass tumbler tipped over beside it, tea spreading across the white tablecloth between them, cool light",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the still water of Dal Lake at dawn with a moored wooden shikara, snow mountains beyond, thin mist on the water, soft cool light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "water lapping"
+    ],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a thick bundle of plain dossiers tied in faded red tape on a cold archive shelf, dust on the top folder, grey window light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "cold drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "an empty wooden study chair before a writing desk with neatly stacked plain papers and a single red rose in a slim ceramic vase, quiet evening light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a Himalayan ridge crest at dawn, wind-driven snow streaming off the knife-edge in long plumes, layered blue-grey ranges behind, cold blue-grey light, slate and frost-white palette",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high wind"
+    ],
+    "music": "cold drone, silence at the peak"
+   },
+   "plants": [
+    1
+   ]
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 28.83
+ },
+ "timing": [
+  {
+   "end": 1.384,
+   "start": 0.85,
+   "text": "Still,"
+  },
+  {
+   "end": 3.559,
+   "start": 1.829,
+   "text": "the pattern was becoming visible."
+  },
+  {
+   "end": 5.479,
+   "start": 4.069,
+   "text": "Nehru trusted law,"
+  },
+  {
+   "end": 8.511,
+   "start": 6.007,
+   "text": "but not always enough to forgo force."
+  },
+  {
+   "end": 13.503,
+   "start": 8.912,
+   "text": "He distrusted military blocs, but accepted Soviet diplomatic shielding."
+  },
+  {
+   "end": 15.904,
+   "start": 13.97,
+   "text": "He believed in Asian fraternity,"
+  },
+  {
+   "end": 18.163,
+   "start": 16.477,
+   "text": "but faced war with China."
+  },
+  {
+   "end": 21.836,
+   "start": 18.716,
+   "text": "He wanted Kashmir’s future to be morally defensible,"
+  },
+  {
+   "end": 24.979,
+   "start": 22.229,
+   "text": "but the UN process hardened into stalemate."
+  },
+  {
+   "end": 28.404,
+   "start": 25.545,
+   "text": "His career did not fail because it lacked principles."
+  },
+  {
+   "end": 31.945,
+   "start": 28.822,
+   "text": "It suffered because principles had to cross terrain."
+  }
+ ],
+ "length_s": 33.945
+}

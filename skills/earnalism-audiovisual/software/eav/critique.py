@@ -30,7 +30,7 @@ import re
 import uuid
 from pathlib import Path
 
-from . import orchestrate, rubric
+from . import lessons_registry, orchestrate, rubric
 
 SCHEMA = "eav.critique/1"
 REQUEST_SCHEMA = "eav.critique-request/1"
@@ -666,6 +666,7 @@ def build_report(entries, stop, last) -> dict:
             "verdict": last["verdict"],
             "cost": {"est_cu": round(sum(e["cost"]["est_cu"] or 0.0 for e in entries), 3), "est_usd": 0.0},
             "remaining": remaining,
+            "lessons_owed": lessons_registry.owed([x["id"] for x in last["findings"] if x["status"] == "fail"]),
             "note": "met is a proposal for the owner's G5 watch, never an approval; the critique never waives, posts, "
                     "spends past a cap or edits a creative input"}
 
@@ -690,6 +691,8 @@ def cmd_critique(args):
         for e in rep["rounds"]:
             print(f"round {e['round']}: {e['verdict']}, {len(e['findings'])} finding(s), {len(e['fixes'])} fix "
                   f"command(s) run, est {e['cost']['est_cu']:g} CU")
+        if rep.get("lessons_owed"):
+            print(f"Lessons owed (no gated lesson in references/lessons-registry.json covers): {', '.join(rep['lessons_owed'])}")
         print(f"Stopped: {rep['stop']['reason']}: {rep['stop']['detail']}")
         print(f"Wrote {report_path(root)}.")
         print(f"Next: {_next(root, film, rep['stop'])}")

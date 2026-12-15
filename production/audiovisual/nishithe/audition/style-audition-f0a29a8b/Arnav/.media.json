@@ -1,0 +1,15 @@
+{
+ "files": {
+  "style-calm.wav": {
+   "bytes": 848940,
+   "key": "media/sha256/48/48cc433a7924566a1cd9cd8eee25bee6b673e5eaae819929f64ae0d3b6299547.wav",
+   "sha256": "48cc433a7924566a1cd9cd8eee25bee6b673e5eaae819929f64ae0d3b6299547"
+  },
+  "style-sad.wav": {
+   "bytes": 1047596,
+   "key": "media/sha256/90/90c0580fc736b71c4d40ad0c1a500a8e06a7fdcb62908cc45bcd173e20d02ccd.wav",
+   "sha256": "90c0580fc736b71c4d40ad0c1a500a8e06a7fdcb62908cc45bcd173e20d02ccd"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

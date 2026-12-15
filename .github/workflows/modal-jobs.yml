@@ -2,8 +2,10 @@
 # on the GPU their build manifest prefers, at most 3 hours each) on a GitHub-hosted runner, which can
 # reach Modal; the Claude session cannot. A request is written by `eav modal-request` (it checks the
 # Modal dollar caps and records the worst-case pending row on the ledger first) and pushed by root.
-# Per request (one matrix job each, one at a time, each with its own 300-minute timeout): check the
-# request file, mark it running, probe R2, run on Modal (caps re-checked for the current UTC month;
+# Per request (one matrix job each, at most three at once (owner, 7 Dec 2026; it was one), each with
+# its own 300-minute timeout): check the
+# request file, mark it running, probe R2, fetch inputs.zip from the private R2 media store (12 Dec
+# 2026; older requests use the checkout's file), run on Modal (caps re-checked for the current UTC month;
 # `modal_contacted_at` is written into the request immediately before Modal is contacted), upload
 # the outputs to the private R2 bucket, push the result back. Any failure before Modal was contacted
 # (install, an invalid request, mark, probe, or modal-run before contact) ends the request `refused`:
@@ -25,7 +27,7 @@
 # A month's spend is the owner's latest bill (`eav modal-reconcile`) + every estimate settled after it
 # + every open forecast; estimates (wall seconds x the GPU rate x 1.25) are reconciled per run with
 # `eav modal-settle`. Run once: only `requested` requests are listed, one workflow run at a time across
-# all branches (the concurrency group), one request at a time, and only from the branch below; a
+# all branches (the concurrency group), at most three requests at a time, and only from the branch below; a
 # `running` request is never listed again (a lost result is abandoned with `eav modal-request
 # --abandon` only after the job timeout, its pending row still counted). The hard backstop is the
 # Modal workspace spend limit, which the owner sets
@@ -55,6 +57,10 @@ jobs:
         with:
           ref: claude/wonderful-bardeen-s9k90x
           persist-credentials: false
+          # the list step reads only the request files; a full tip checkout (several GB of job inputs) outran this
+          # job's 5-minute limit on 6 Dec 2026 and cancelled the run before Modal was contacted
+          sparse-checkout: production/audiovisual/modal-requests
+          filter: blob:none
       - id: ls
         run: |
           set -euo pipefail
@@ -68,8 +74,9 @@ jobs:
               except (OSError, ValueError) as e:
                   print(f"::warning::{p}: unreadable request ({e}); skipped", file=sys.stderr)
                   continue
-              if not isinstance(d, dict) or d.get("status") != "requested":
-                  continue
+              if not isinstance(d, dict) or d.get("status") != "requested" or d.get("backend") == "runpod":
+                  continue  # a "backend": "runpod" request is run by runpod-jobs (13 Dec 2026); any other is run (or
+                            # refused as invalid) here
               if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", stem) or ".." in stem:
                   print(f"::warning::{p}: the file name is not a job id; skipped", file=sys.stderr)
                   continue
@@ -84,7 +91,13 @@ jobs:
       contents: write  # push the request result and ledger back
     timeout-minutes: 300  # per matrix job, i.e. per request
     strategy:
-      max-parallel: 1
+      # Owner, 7 Dec 2026: up to three requests run at once (it was 1). Each leg checks out the branch
+      # head when it starts and pushes only through modal-publish.sh (fetch, rebase or this job's own
+      # replay, never forced), so parallel legs never overwrite each other's request or ledger rows;
+      # the run-time cap re-check still counts the other open requests' pending worst-case rows. No
+      # job-level concurrency group: GitHub keeps one pending job per group and cancels the older one.
+      # fail-fast false: one leg's failure never cancels another leg (which may have contacted Modal).
+      max-parallel: 3
       fail-fast: false
       matrix:
         job_id: ${{ fromJSON(needs.list.outputs.requests) }}
@@ -114,8 +127,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           check="$(cd "$SW" && python3 -S -m eav.modal_requests check "$GITHUB_WORKSPACE/$REQ" --workspace "$GITHUB_WORKSPACE")"
           field() { python3 -S -c 'import json, sys; v = json.loads(sys.argv[1])[sys.argv[2]]; print("; ".join(v) if isinstance(v, list) else ("" if v is None else v))' "$check" "$1"; }
-          if [ "$(field status)" != requested ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"
+          backend="$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1])).get("backend"))' "$REQ")"
+          if [ "$(field status)" != requested ] || [ "$backend" = runpod ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"  # not open, or runpod-jobs runs it
             exit 0
           fi
           if [ -n "$(field errors)" ]; then
@@ -142,9 +156,24 @@ jobs:
           set -euo pipefail
           cd "$SW"
           python3 -m eav.cli r2-probe "$JOB_ID" --root "$ROOT"
+      - name: Fetch the job inputs from R2
+        # 12 Dec 2026: inputs.zip is gitignored and lives in the private R2 media store; modal-request
+        # recorded it in the request (inputs: key, sha256, bytes). This puts it at the job's inputs.zip
+        # path and verifies its sha256; a request without that record uses the checkout's file as before.
+        # On failure the request is refused before Modal is contacted.
+        id: inputs
+        if: steps.probe.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli modal-inputs "$JOB_ID" --root "$ROOT"
       - name: Run on Modal
         id: modal
-        if: steps.probe.outcome == 'success'
+        if: steps.inputs.outcome == 'success'
         continue-on-error: true
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
@@ -163,7 +192,7 @@ jobs:
         if: always() && steps.start.outputs.go != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} probe=${{ steps.probe.outcome }} modal=${{ steps.modal.outcome }}
+          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} probe=${{ steps.probe.outcome }} inputs=${{ steps.inputs.outcome }} modal=${{ steps.modal.outcome }}
         run: |
           set -euo pipefail
           git config user.name "eav modal-jobs"

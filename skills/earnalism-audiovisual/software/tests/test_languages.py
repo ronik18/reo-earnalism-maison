@@ -251,7 +251,7 @@ def test_normalise_is_generic_over_decimal_digits():
 
 def test_narrator_cps_equal_frozen(tmp_path, monkeypatch):
     assert eleven.narrator_cps("bn") == 10.6 == eleven.CPS
-    assert eleven.narrator_cps("en") == 10.4
+    assert eleven.narrator_cps("en") == 14.0   # Magellan, the English narrator (owner, 7 Dec 2026; 60d6687)
     assert eleven.narrator_cps() == 10.6
     roster = json.loads(eleven.ROSTER.read_text("utf-8"))
     for mutate in (lambda r: r["en"]["narrator"].pop("cps"), lambda r: r["en"]["narrator"].update(cps=0),
@@ -271,7 +271,7 @@ def test_narrator_cps_equal_frozen(tmp_path, monkeypatch):
 
 
 def test_makequote_follows_the_roster_function(tmp_path, monkeypatch):
-    assert makequote._narrator_cps("en") == (10.4, "voices-elevenlabs.json en narrator cps")
+    assert makequote._narrator_cps("en") == (14.0, "voices-elevenlabs.json en narrator cps")   # Magellan (7 Dec 2026)
     assert makequote._narrator_cps("bn")[0] == 10.6
     r = json.loads(eleven.ROSTER.read_text("utf-8"))
     del r["en"]["narrator"]["cps"]

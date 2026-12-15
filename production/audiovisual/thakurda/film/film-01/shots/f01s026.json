@@ -1,0 +1,384 @@
+{
+  "scene_id": "f01s026",
+  "spine": "Sleepless, the narrator carries the old man's stolen treasures at dawn to his lodging like a thief and, unable to find the servant, overhears Kusum tenderly asking her grandfather what the Lat sahib said and Kailas babu happily inventing the governor's praise of Nayanjor while she cheers.",
+  "seconds": 55.603,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.25,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, seen from behind sitting on the edge of his bed with his head bowed, a brass lamp burning low beside him, the dark of night beyond",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সমস্ত রাত্রি নিদ্রা হইল না।",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.25,
+      "end": 8.695,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a plain arched house doorway at first light, the narrator in his cream shawl seen from behind stepping over its threshold, a bulky white cloth bundle held against his chest, a sleeping brick lane beyond",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.695,
+      "end": 12.944,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a narrow brick lane in pale first light of dawn, the narrator a small cream-shawled figure far down it, creeping along the plastered wall, head low, glancing back over his shoulder, a bulky white bundle at his chest",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "চোরের ন্যায় চুপি চুপি ঠাকুর্দ্দার বাসায় গিয়া",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 12.944,
+      "end": 14.53,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from behind in his cream shawl, one foot over the worn threshold of the arched lodging doorway, the white bundle held to his chest, pale first light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "প্রবেশ করিলাম-ইচ্ছা",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 14.53,
+      "end": 20.025,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, standing close beside a small shut wooden side door of the lodging, holding the bulky white cloth bundle ready in both arms as if to pass it quietly through, in pale first light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 20.025,
+      "end": 24.669,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the empty whitewashed outer room of the lodging, a cotton cloth hanging from a wooden clothes rack and a brass water pot on the red-oxide floor, an open doorway at one side, soft pale-gold early-morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময়",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 24.669,
+      "end": 30.22,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman, seen from behind standing still in the whitewashed outer room of the lodging, the white bundle held to his chest, his head turned toward a half-open inner door, a slit of soft pale-gold early-morning light across the red-oxide floor",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 30.22,
+      "end": 34.583,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum, a slender young woman in a faded blue cotton sari with a small black bindi, her face in close-up in three-quarter view, eyes lifted and to the left, speaking with a sweet tender smile, soft pale-gold early-morning light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "বালিকা সুমিষ্ট সস্নেহ স্বরে জিজ্ঞাসা করিতেছিল,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 34.583,
+      "end": 38.593,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu, thin and upright in his everyday white dhoti and chadar, seated on the low chouki of his whitewashed room, his head lifting and his eyes brightening, soft pale-gold early-morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "দাদা মশায়, কাল লাট সাহেব তোমাকে কি বল্লেন?",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 38.593,
+      "end": 47.044,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "1280x704",
+      "subject": "Kailas babu in his white dhoti and chadar seated on the low chouki of his whitewashed room, beaming, his right hand resting open on his knee, Kusum in her faded blue sari seated beside him on the edge of the chouki, her face turned up to him, her hands resting in her lap, soft pale-gold early-morning light",
+      "bible_refs": [
+        "kailas",
+        "kusum"
+      ],
+      "sound": {
+        "vo": "ঠাকুর্দ্দা অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক",
+        "sfx": [
+          "soft hand claps"
+        ],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        9
+      ],
+      "actions": [
+        "Kailas babu lifts his right hand in a grand sweeping arc as he speaks, his chin lifted; Kusum tilts her head and widens her shining eyes",
+        "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly"
+      ]
+    },
+    {
+      "n": 11,
+      "start": 47.044,
+      "end": 49.258,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator in close-up, his face in profile, brow drawn, lips parted, listening with a bemused tender look, soft pale-gold early-morning light on his cheek",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "গুণানুবাদ বসাইতেছিলেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 49.258,
+      "end": 53.903,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum in her faded blue sari seated on the edge of the low chouki, her glass bangles catching the light, her hands resting in her lap, her face lifted and shining with delight, soft pale-gold early-morning light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 53.903,
+      "end": 55.603,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a floor-level close view of the narrator's polished black pumps and the hem of his white dhoti standing still on the red-oxide floor beside a worn threshold, the lowest folds of a white cloth bundle hanging near his feet, the frame ending at his ankles, soft pale-gold early-morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 10,
+    "at": 43.0
+  },
+  "motifs": [
+    "Kailas babu's whitewashed room, white chadar and chouki (f01s005), now the room where he happily tells his tale",
+    "the narrator's lamp at night (f01s004, f01s017), now burning low through a sleepless night",
+    "the saved finery of Nayanjor (f01s007) now carried back wrapped in white cloth, a thief's bundle"
+  ],
+  "fidelity": "Checked against the scene text, f01s025 (ends at the narrator's low lamp at night) and f01s027 as now planned (opens on Kailas and Kusum seated together on the chouki, the narrator holding the bundle in the whitewashed outer room until he lays it before Kusum): night lamplight for shot 1, pale first light for the lane and doorway (2-5), soft pale-gold early-morning light from 6 on, so f01s027's pale light follows without a warm/pale flip; lane ambience carried through the four outdoor shots (2-5); the whitewashed outer room of the bible replaces the earlier verandah, passage and plank door; the narrator is drawn from behind or in profile in his bible dress, Kusum and Kailas babu in everyday dress (Kailas back in everyday white); the servant is never seen; the voices heard through the door are shown by Kusum and the old man in the Wan shot; the stolen valuables are one plain white cloth bundle, nothing named is drawn separately; no lettering. Applied from review: shot 13 no longer sets the bundle down (it is laid before Kusum only in f01s027 shot 8), it now ends on the narrator's pumps with the bundle held low; shot 4 shows the narrator from behind instead of a bare shadow; shot 10 states where hands rest, Kusum sits beside him on the chouki (as f01s027 shot 1), her clap carries the sfx; shot 11 is now the narrator's listening profile instead of a repeat of shot 7; shot 12 hands rest in the lap. R1: beat 1 (3.25-12.57 s) is cut in two at the measured pause 8.63-8.76 s on the owner's breath_min grant (5 Dec 2026, 0.13 s, the pause being only 0.13 s): shot 2 the narrator slipping out of his house's doorway at first light with the bundle at his chest (\"next dawn, taking all the old man's stolen valuables\"), shot 3 creeping along the lane wall (\"like a thief, stealthily to Thakurda's lodging\"); the split-row word position was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Other limits: the cut at 14.53 s sits in a 0.166 s breath but splits 'ইচ্ছা | ছিল', a position-matched split to check by ear; the peak (43.0 s, 77% of the scene) is the invented praise, and the clap may land a moment after the mark since the second Wan clip starts near 43.6 s; Nayanjor himself is not shown (a 2.2 s imagined shot would cost two layer flips). Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "breath_min": {
+    "seconds": 0.13,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 8.63-8.76 s inside unpunctuated clauses, measured on voice/f01s026.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 53.603,
+  "compute": {
+    "stills": 13,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 1.2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:08:59+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "b6de9942a06971da300c20f6c093aab2ab9d657b676c00d253fa3c2e7f479ac0",
+    "input_sha256": "ded1023a532228a788fc61f4faf8d6062e4d1a7dafad9fdc349203d36ad25e85",
+    "wan_shots": [
+      10
+    ]
+  }
+}

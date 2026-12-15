@@ -1,0 +1,82 @@
+{
+  "colab_units": 0.0,
+  "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
+  "files": [
+    {
+      "bytes": 89,
+      "path": "done.json",
+      "sha256": "683516381e57d2a75d30f60d0eaf159ec298512ae71f42b878de477647b6daf2"
+    },
+    {
+      "bytes": 791438,
+      "path": "f01s014-9-r12.last-depth.png",
+      "sha256": "6a940d68d97df296f5d35b1bd6906e97b5df3425c847efdb0b185b434f3a5cff"
+    },
+    {
+      "bytes": 892500,
+      "path": "f01s014-9-r12.last.png",
+      "sha256": "46fbebfa5a33aa7b2392e51f08f98b5a4caec7f8435cd691c292dd0c44b6d896"
+    },
+    {
+      "bytes": 21383017,
+      "path": "f01s014-9-r12.mp4",
+      "sha256": "c349f167448951f6a29562b074e64301aa442737ab0a2eee292b4715ef2eec2e"
+    },
+    {
+      "bytes": 896908,
+      "path": "f01s014-9.depth.png",
+      "sha256": "f1bf14eacc5d6555576e8946f736d66a7a9a7900ca09efe1e43df55f2e0a7fd4"
+    },
+    {
+      "bytes": 877804,
+      "path": "f01s017-5.depth.png",
+      "sha256": "b6c4b257d01140cb39b77999b09a10ecec0a5cdbe1904088b788379d383c2d6f"
+    },
+    {
+      "bytes": 740166,
+      "path": "f01s022-11.depth.png",
+      "sha256": "43ede55a741db335f073b8c62f79588bea8b39b3a9c404fad6c5577e7310c7de"
+    },
+    {
+      "bytes": 671791,
+      "path": "f01s024-6.depth.png",
+      "sha256": "f0e7b1f2b227e80c79401590ebf1bf22699b57237e3ff636026e7f9164e51da6"
+    },
+    {
+      "bytes": 3871890,
+      "path": "inputs.zip",
+      "sha256": "e1d1a55da0adc17bee3d2f9f914303d6591ee0cede82aa9659214a5a3aa6480d"
+    },
+    {
+      "bytes": 694,
+      "path": "sessions.jsonl",
+      "sha256": "ed9cee363df4268302a29992a3c904c7f32f92c8cc41066fc9177ec5109943e8"
+    }
+  ],
+  "finished_at": "2026-12-12T19:40:46+00:00",
+  "gpu": "A100-40GB",
+  "inputs": {
+    "bytes": 3871890,
+    "key": "media/sha256/e1/e1d1a55da0adc17bee3d2f9f914303d6591ee0cede82aa9659214a5a3aa6480d.zip",
+    "sha256": "e1d1a55da0adc17bee3d2f9f914303d6591ee0cede82aa9659214a5a3aa6480d"
+  },
+  "job_id": "film-clips-thakurda-ownerfix-20261212-6",
+  "modal_contacted_at": "2026-12-12T19:34:43+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261212-6#1",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261212-6/run-1/",
+  "requested_at": "2026-12-12T19:26:57+00:00",
+  "run": {
+    "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
+    "run_id": "film-clips-thakurda-ownerfix-20261212-6#1",
+    "seconds": 334.83623188300004,
+    "status": "restarted",
+    "usd": 0.9296426972614279
+  },
+  "running_at": "2026-12-12T19:34:25+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 334.83623188300004,
+  "status": "failed",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 0.9296426972614279,
+  "worst_case_usd": 5.113433
+}

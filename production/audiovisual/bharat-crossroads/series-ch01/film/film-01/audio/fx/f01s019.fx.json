@@ -1,0 +1,74 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/flag-flapping.wav",
+   "sfx": "flag flapping",
+   "at": 9.339,
+   "start": 0.0,
+   "dur": 3.438,
+   "gain_db": -48.77,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/printing-press.wav",
+   "sfx": "printing press",
+   "at": 23.476,
+   "start": 0.0,
+   "dur": 4.56,
+   "gain_db": -48.77,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/truck-engines.wav",
+   "sfx": "truck engines",
+   "at": 50.756,
+   "start": 0.0,
+   "dur": 5.109,
+   "gain_db": -48.77,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/light-wind-across-the-apron.wav",
+   "sfx": "light wind across the apron",
+   "at": 55.165,
+   "start": 0.0,
+   "dur": 2.749,
+   "gain_db": -48.77,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+   "sfx": "wind",
+   "at": 57.214,
+   "start": 0.0,
+   "dur": 10.137,
+   "gain_db": -48.77,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/siren.wav",
+   "sfx": "siren",
+   "at": 12.627,
+   "dur": 3.316,
+   "gain_db": -45.77,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/crane-clank.wav",
+   "sfx": "crane clank",
+   "at": 57.764,
+   "dur": 4.493,
+   "gain_db": -45.77,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

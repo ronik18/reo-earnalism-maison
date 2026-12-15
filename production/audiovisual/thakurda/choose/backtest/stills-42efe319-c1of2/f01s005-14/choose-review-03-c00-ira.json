@@ -1,0 +1,40 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "bc5c0c21bc1bd1c7f63cb903d1868e79fed464e8f129cc38809500cb824b534b",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-14",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "identity": "the chadar is a grey-green drape, not the white chadar of the anchor and neighbours; the sleeve reads as a short tunic arm"
+    },
+    "C": {
+      "story": "he stands facing the camera inside a dim hall, not approaching a neighbour's doorstep at an angle in midday light; no neighbour or doorstep is visible"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its grey-green chadar were a lighting cast that grading can fix; its side-on approach, raised hand and doorstep with a neighbour in the shade fit the shot better than C's frontal hall."
+}

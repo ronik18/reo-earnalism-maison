@@ -177,13 +177,17 @@ def _write(path: Path, x: np.ndarray, rate: int):
         w.writeframes(np.ascontiguousarray(x).astype("<i2").tobytes())
 
 
-def slice_take(audio, units: list, out_dir) -> dict:
+def slice_take(audio, units: list, out_dir, cuts: dict = None) -> dict:
     """Write <unit_key>.wav for every unit into out_dir; joined, they are the decoded take.
 
     units: the plan's voice units of this scene, in order ({"unit_key", "text"}). The n-1 cuts
     sit at the midpoints of detected silences, each the nearest (in total) to its character-
     proportional expected time, monotonic, one per silence; without enough silences the rest
-    are estimated (quietest 20 ms frame within +-400 ms) and listed in "estimated"."""
+    are estimated (quietest 20 ms frame within +-400 ms) and listed in "estimated".
+    cuts: {unit_key before the cut: seconds}, a recorded cut-point decision (eleven_import's <take_id>.cuts.json)
+    that replaces that boundary's computed cut. Each must fall in a quiet frame by this module's own silence
+    rule (FRAME_S frame below the take's loudest by SILENCE_REL_DB), so no cut lands in a sounding word, and the
+    cuts stay strictly increasing; the boundary records method "override". ValueError otherwise."""
     if not units:
         raise ValueError("no units for this take")
     x, rate = decode(audio)
@@ -191,22 +195,36 @@ def slice_take(audio, units: list, out_dir) -> dict:
     hop = max(1, int(round(FRAME_S * rate)))
     if n < hop * 2:
         raise ValueError(f"{audio} is empty")
-    sil, s0, s1 = _silences(_frame_db(x, hop), hop, rate)
+    db = _frame_db(x, hop)
+    sil, s0, s1 = _silences(db, hop, rate)
     chars = [len(u["text"]) for u in units]
     total = sum(chars) or 1
     cum = np.cumsum(chars)[:-1]
     expected = [s0 + (s1 - s0) * c / total for c in cum]
     mids = [(a + b) // 2 for a, b in sil]
     picks = _assign(expected, mids, allow_skip=len(mids) < len(expected))
-    cuts = [mids[p] if p is not None else None for p in picks]
+    overrides, cuts = cuts, [mids[p] if p is not None else None for p in picks]
     for i, c in enumerate(cuts):
         if c is None:
             lo = cuts[i - 1] if i else 0
             hi = next((c2 for c2 in cuts[i + 1:] if c2 is not None), n)
             cuts[i] = _estimate(x, rate, int(round(expected[i])), lo, hi)
+    over = {}
+    for after, at in (overrides or {}).items():
+        i = next((k for k, u in enumerate(units[:-1]) if u["unit_key"] == after), None)
+        if i is None:
+            raise ValueError(f"cut override after {after!r}: not a boundary of this take "
+                             f"({', '.join(u['unit_key'] for u in units[:-1]) or 'it has none'})")
+        c = int(round(float(at) * rate))
+        f = c // hop
+        if not 0 < c < n or f >= len(db) or db[f] >= db.max() - SILENCE_REL_DB:
+            raise ValueError(f"cut override after {after} at {float(at):.3f} s is not in a quiet frame of the take "
+                             f"(needs below {db.max() - SILENCE_REL_DB:.1f} dB)")
+        cuts[i], over[i] = c, True
     edges = [0] + cuts + [n]
     if any(b <= a for a, b in zip(edges, edges[1:])):
-        raise ValueError("the take is too short for its units")
+        raise ValueError("the take is too short for its units" if not over else
+                         "the cuts (overrides included) are not strictly increasing")
     out_dir = Path(out_dir)
     rows = []
     for u, a, b in zip(units, edges, edges[1:]):
@@ -216,8 +234,10 @@ def slice_take(audio, units: list, out_dir) -> dict:
     for i, c in enumerate(cuts):
         b = {"after": units[i]["unit_key"], "before": units[i + 1]["unit_key"],
              "at_s": round(c / rate, 4), "expected_s": round(expected[i] / rate, 4),
-             "method": "silence" if picks[i] is not None else "estimated"}
-        if picks[i] is not None:
+             "method": "override" if i in over else "silence" if picks[i] is not None else "estimated"}
+        if i in over:
+            b["override_s"] = round(float(overrides[units[i]["unit_key"]]), 4)
+        elif picks[i] is not None:
             a_, b_ = sil[picks[i]]
             b["silence_s"] = [round(a_ / rate, 4), round(b_ / rate, 4)]
         bounds.append(b)

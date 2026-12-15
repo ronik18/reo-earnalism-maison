@@ -1,0 +1,118 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s018-9",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s018-9--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Remove the walking cane that stands upright in the air between the two men, so there is no cane anywhere in the picture; the stout man keeps his hand on his chest. Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; keep his face, eyes, expression and hair otherwise as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "floating cane, cane in the air, stick, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61701,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-13",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s018-13--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Remove the bare arm and hand that rise from the bottom right edge and hold the door frame, so the dark door frame and the sunlit lane show plainly there; the old man keeps only his own body and shawl. Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; keep his face, eyes, expression and hair otherwise as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "bare arm, detached arm, hand on door frame, arm from frame edge, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61702,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-6",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-6--c1.png"
+   },
+   "refs": [],
+   "instruction": "Turn the young black-haired man in the foreground so his whole head is seen from behind, matching his shoulders and back: the back of his black hair and the back of his neck, no face, no eyes, no nose; keep the smiling old man beside him, the round window grille and the room exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "face on the back of the head, face over the back, eyes on the back, twisted neck, reversed head, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61703,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-6",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s021-6--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Remove the floating hand holding the small glass perfume bottle on the right, with the bottle, so the pillar and the room behind show plainly; the old man keeps his own right hand on his chest and his other arm at his side; keep his white cloth draped over his shoulder. Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; keep his face, eyes, expression and hair otherwise as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "floating hand, detached hand, perfume bottle in the air, extra hand, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61704,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-5",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-5--c1.png"
+   },
+   "refs": [],
+   "instruction": "Lay the young woman's long black plait back over her shoulder behind her head so it no longer runs down the middle of her face; her whole face, both eyes, nose and mouth show clearly; remove the hand in front of her face, so the pale sheet shows there; keep her eyes, the bed, the shuttered window and the warm light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "plait across the face, hair covering face, hand over face, extra hand, distorted face, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61705,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-7",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-7--c1-1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the loose black hair end and the dark loop hanging over the young woman's forearm at the lower right, so her arm and her blue cloth show plainly; her one plait stays down her back with its red tie; remove the small scribble in the bottom-left corner; keep her face, earrings, the candle, the tray and the bed exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "second plait, loose hair end, hair on the arm, scribble, signature, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61706,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-4",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s025-4--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the half-hidden man standing behind the arch on the right, so the lit passage there is empty; give the young man walking away from us two complete arms hanging at his sides under his shawl, both sleeves joined cleanly to his shoulders; keep the carved arch, the door, the lantern and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, man in the background, missing arm, shapeless lump, stump, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61707,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

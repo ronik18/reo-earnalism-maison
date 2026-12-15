@@ -1,0 +1,893 @@
+{
+ "scenes": [
+  "f01s001",
+  "f01s002",
+  "f01s003",
+  "f01s004",
+  "f01s005",
+  "f01s006",
+  "f01s007",
+  "f01s008",
+  "f01s009",
+  "f01s010",
+  "f01s011",
+  "f01s012",
+  "f01s013",
+  "f01s014",
+  "f01s015",
+  "f01s016",
+  "f01s019",
+  "f01s020",
+  "f01s021",
+  "f01s022",
+  "f01s023",
+  "f01s024",
+  "f01s025",
+  "f01s026",
+  "f01s027",
+  "f01s028"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s001-12",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 71148,
+   "width": 896,
+   "height": 512,
+   "prompt": "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12",
+   "seed": 71149,
+   "width": 896,
+   "height": 512,
+   "prompt": "the glow climbs the pillars and the whole mansion blazes like noon. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-t2",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 71150,
+   "width": 896,
+   "height": 512,
+   "prompt": "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-t2-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t2",
+   "seed": 71151,
+   "width": 896,
+   "height": 512,
+   "prompt": "the glow climbs the pillars and the whole mansion blazes like noon. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 71236,
+   "width": 896,
+   "height": 512,
+   "prompt": "lamps blaze up row on row across the courtyard around the rows of brass trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9",
+   "seed": 71237,
+   "width": 896,
+   "height": 512,
+   "prompt": "the blaze reaches its fullest, every lamp burning at once over the set trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t2",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 71238,
+   "width": 896,
+   "height": 512,
+   "prompt": "lamps blaze up row on row across the courtyard around the rows of brass trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t2-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9-t2",
+   "seed": 71239,
+   "width": 896,
+   "height": 512,
+   "prompt": "the blaze reaches its fullest, every lamp burning at once over the set trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s004-11",
+   "shot": 11,
+   "image": "f01s004-11.png",
+   "continue_from": null,
+   "seed": 71444,
+   "width": 896,
+   "height": 512,
+   "prompt": "wind and rain batter the shuttered window while the brass lamp's flame leans but stays lit. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s004-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s004-11",
+   "seed": 71445,
+   "width": 896,
+   "height": 512,
+   "prompt": "the wind drops, the shutters swing open on clear morning light and the lamp burns straight and steady. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s004-11-t2",
+   "shot": 11,
+   "image": "f01s004-11.png",
+   "continue_from": null,
+   "seed": 71446,
+   "width": 896,
+   "height": 512,
+   "prompt": "wind and rain batter the shuttered window while the brass lamp's flame leans but stays lit. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s004-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s004-11-t2",
+   "seed": 71447,
+   "width": 896,
+   "height": 512,
+   "prompt": "the wind drops, the shutters swing open on clear morning light and the lamp burns straight and steady. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71544,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu bends slightly toward the young lad, smiling, and rests a hand lightly on the lad's shoulder; the lad grins. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11",
+   "seed": 71545,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu turns to the old man and joins his palms in namaskar; the old man nods and smiles. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-t2",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71546,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu bends slightly toward the young lad, smiling, and rests a hand lightly on the lad's shoulder; the lad grins. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t2",
+   "seed": 71547,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu turns to the old man and joins his palms in namaskar; the old man nods and smiles. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s006-5",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71620,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s006-5-t2",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71622,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71704,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1",
+   "seed": 71705,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71706,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1-t2",
+   "seed": 71707,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71828,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7",
+   "seed": 71829,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71830,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7-t2",
+   "seed": 71831,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71940,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10",
+   "seed": 71941,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71942,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10-t2",
+   "seed": 71943,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72052,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13",
+   "seed": 72053,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72054,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t2",
+   "seed": 72055,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72164,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16",
+   "seed": 72165,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72166,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16-t2",
+   "seed": 72167,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s012-11",
+   "shot": 11,
+   "image": "f01s012-11.png",
+   "continue_from": null,
+   "seed": 72244,
+   "width": 896,
+   "height": 512,
+   "prompt": "The boulder rocks on the lip, then tips forward over the edge and begins to roll, loose pebbles skittering ahead of it.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s012-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s012-11",
+   "seed": 72245,
+   "width": 896,
+   "height": 512,
+   "prompt": "The boulder tumbles down the steep slope, bouncing, dust and pebbles streaming behind it, then settles at the bottom.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s012-11-t2",
+   "shot": 11,
+   "image": "f01s012-11.png",
+   "continue_from": null,
+   "seed": 72246,
+   "width": 896,
+   "height": 512,
+   "prompt": "The boulder rocks on the lip, then tips forward over the edge and begins to roll, loose pebbles skittering ahead of it.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s012-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s012-11-t2",
+   "seed": 72247,
+   "width": 896,
+   "height": 512,
+   "prompt": "The boulder tumbles down the steep slope, bouncing, dust and pebbles streaming behind it, then settles at the bottom.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 72436,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beam trembles and settles, coin pan low, sheet pan high; he looks at it without expression, the camera does not move.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9",
+   "seed": 72437,
+   "width": 1280,
+   "height": 704,
+   "prompt": "His right hand lifts the folded sheet straight up out of the high pan; the empty pan bobs once and settles; he lowers the sheet beside the stack.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-t2",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 72438,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beam trembles and settles, coin pan low, sheet pan high; he looks at it without expression, the camera does not move.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-t2-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-t2",
+   "seed": 72439,
+   "width": 1280,
+   "height": 704,
+   "prompt": "His right hand lifts the folded sheet straight up out of the high pan; the empty pan bobs once and settles; he lowers the sheet beside the stack.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5",
+   "shot": 5,
+   "image": "f01s015-5.png",
+   "continue_from": null,
+   "seed": 72520,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s015-5",
+   "seed": 72521,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-t2",
+   "shot": 5,
+   "image": "f01s015-5.png",
+   "continue_from": null,
+   "seed": 72522,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-t2-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s015-5-t2",
+   "seed": 72523,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 73048,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12",
+   "seed": 73049,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-t2",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 73050,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-t2-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12-t2",
+   "seed": 73051,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3",
+   "shot": 3,
+   "image": "f01s021-3.png",
+   "continue_from": null,
+   "seed": 73112,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu holds the blank sheet at chest height, his head dipping slightly in time as he reads; the friend sits perfectly still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3-c1",
+   "shot": 3,
+   "image": null,
+   "continue_from": "f01s021-3",
+   "seed": 73113,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's right hand opens outward in one slow sweep, the other hand still holding the sheet, then he bows his head and shoulders low. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3-t2",
+   "shot": 3,
+   "image": "f01s021-3.png",
+   "continue_from": null,
+   "seed": 73114,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu holds the blank sheet at chest height, his head dipping slightly in time as he reads; the friend sits perfectly still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s021-3-t2-c1",
+   "shot": 3,
+   "image": null,
+   "continue_from": "f01s021-3-t2",
+   "seed": 73115,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's right hand opens outward in one slow sweep, the other hand still holding the sheet, then he bows his head and shoulders low. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 73244,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11",
+   "seed": 73245,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-t2",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 73246,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11-t2",
+   "seed": 73247,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 73340,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10",
+   "seed": 73341,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-t2",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 73342,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10-t2",
+   "seed": 73343,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 73424,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6",
+   "seed": 73425,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-t2",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 73426,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-t2-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6-t2",
+   "seed": 73427,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s025-8",
+   "shot": 8,
+   "image": "f01s025-8.png",
+   "continue_from": null,
+   "seed": 73532,
+   "width": 1280,
+   "height": 704,
+   "prompt": "she smooths the folded white chadar flat with one palm. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s025-8-c1",
+   "shot": 8,
+   "image": null,
+   "continue_from": "f01s025-8",
+   "seed": 73533,
+   "width": 1280,
+   "height": 704,
+   "prompt": "she lifts her eyes to the lamp beside her and the flame sways. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s025-8-t2",
+   "shot": 8,
+   "image": "f01s025-8.png",
+   "continue_from": null,
+   "seed": 73534,
+   "width": 1280,
+   "height": 704,
+   "prompt": "she smooths the folded white chadar flat with one palm. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s025-8-t2-c1",
+   "shot": 8,
+   "image": null,
+   "continue_from": "f01s025-8-t2",
+   "seed": 73535,
+   "width": 1280,
+   "height": 704,
+   "prompt": "she lifts her eyes to the lamp beside her and the flame sways. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10",
+   "shot": 10,
+   "image": "f01s026-10.png",
+   "continue_from": null,
+   "seed": 73640,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts his right hand in a grand sweeping arc as he speaks, his chin lifted; Kusum tilts her head and widens her shining eyes. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10",
+   "seed": 73641,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-t2",
+   "shot": 10,
+   "image": "f01s026-10.png",
+   "continue_from": null,
+   "seed": 73642,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts his right hand in a grand sweeping arc as he speaks, his chin lifted; Kusum tilts her head and widens her shining eyes. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10-t2",
+   "seed": 73643,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s027-14",
+   "shot": 14,
+   "image": "f01s027-14.png",
+   "continue_from": null,
+   "seed": 73756,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu, beaming, sweeps one arm wide as if describing a grand scene while the narrator seated beside him listens with a gentle smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s027-14-c1",
+   "shot": 14,
+   "image": null,
+   "continue_from": "f01s027-14",
+   "seed": 73757,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the narrator nods, smiles and lifts one open hand as if adding a detail to the tale, and Kailas babu throws back his head laughing and nods eagerly. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s027-14-t2",
+   "shot": 14,
+   "image": "f01s027-14.png",
+   "continue_from": null,
+   "seed": 73758,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu, beaming, sweeps one arm wide as if describing a grand scene while the narrator seated beside him listens with a gentle smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s027-14-t2-c1",
+   "shot": 14,
+   "image": null,
+   "continue_from": "f01s027-14-t2",
+   "seed": 73759,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the narrator nods, smiles and lifts one open hand as if adding a detail to the tale, and Kailas babu throws back his head laughing and nods eagerly. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 73820,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's face breaks into joy; he rises from the edge of the divan, feet on the floor, and folds both arms around the narrator's back, chin over the narrator's shoulder, eyes shining. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5",
+   "seed": 73821,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu throws his head back in a joyful laugh, eyes shining, the narrator's bowed head against his shoulder. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-t2",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 73822,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's face breaks into joy; he rises from the edge of the divan, feet on the floor, and folds both arms around the narrator's back, chin over the narrator's shoulder, eyes shining. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-t2-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t2",
+   "seed": 73823,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu throws his head back in a joyful laugh, eyes shining, the narrator's bowed head against his shoulder. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

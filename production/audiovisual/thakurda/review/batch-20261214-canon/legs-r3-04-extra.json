@@ -1,0 +1,992 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r3-04",
+  "stills-thakurda-batch20261214-f01s028-11-r2",
+  "film-clips-thakurda-f01s023-10-t4"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layers 2, 3 and 6: full-size and zoomed crops (1.1-4x) of faces, chins, eyes, hands, edges and backgrounds, per-cell difference maps and skin-tone samples against the source, edge-row scans for black strips, and frame-by-frame video crops; doubt is a defect. Canon from production/audiovisual/thakurda/specs/world-bible.json (Kailas: bald smooth crown, short white fringe at the sides and back stopping at ear level, white brows, full white moustache, clean-shaven chin and jaw, white mirzai and chadar, no hat or mark; narrator: handsome 25-year-old, thin black moustache, cream panjabi and shawl; Kusum: plain oval face, small black bindi, single black plait, thin glass bangles, faded blue sari; neighbours: moustached, white dhotis, shirts and chadars). Every canon fault is listed and faults already in the source are marked inherited: true. Pick rule (root's ruling): requested fix done cleanly, nothing regressed, no Kailas head-canon fault and no anatomy fault; inherited costume, prop, background and other-character faults do not block",
+ "coordinates": "pixels in the 1344x768 image, box = [x0,y0,x1,y1]; [0,0,0,0] means no defect; the Wan item uses 1280x704 video pixels",
+ "status": "complete",
+ "pass_rate": 0.4,
+ "items": [
+  {
+   "key": "f01s027-9",
+   "source": "edit/edit-thakurda-batch-20261214-r2-07/f01s027-9--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: chadar now plain white over the same shoulder; narrator smiles, mouth corners up under the thin black moustache, eyes, face and hair otherwise kept; Kailas head canon (bald smooth crown, short white fringe at the side stopping at ear level, white brows, full white moustache, clean chin), skin tones kept, steps, wall and far house kept",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "what": "non-blocking: the narrator's brows stay raised and worried as in the source, so the smile sits under an anxious brow",
+       "box": [
+        330,
+        130,
+        520,
+        190
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: the narrator wears a grey western collared shirt with a breast pocket; bible: long cream silk panjabi with a cream shawl",
+       "box": [
+        130,
+        290,
+        790,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: Kailas wears a light grey kurta with rolled sleeves; bible: crisp white cotton mirzai jacket",
+       "box": [
+        960,
+        290,
+        1160,
+        480
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged from the source: Kailas's hands curled into loose fists on his knees, digits not individually drawn at this size; no extra or fused digit visible",
+       "box": [
+        985,
+        430,
+        1085,
+        500
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the narrator's whole face is redrawn, not only the mouth: eyes become small almond eyes with different lids and brows, face shape and moustache shape changed (identity drift against the source)",
+       "box": [
+        320,
+        120,
+        530,
+        320
+       ]
+      },
+      {
+       "what": "Kailas's face softened and smeared: the line work of the eyes, cheeks and moustache is blurred against the source",
+       "box": [
+        985,
+        200,
+        1080,
+        310
+       ]
+      },
+      {
+       "what": "chadar turned white as asked and the smile is there; head canon otherwise holds",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "what": "inherited: the narrator wears a grey western collared shirt with a breast pocket; bible: long cream silk panjabi with a cream shawl",
+       "box": [
+        130,
+        290,
+        790,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: Kailas wears a light grey kurta with rolled sleeves; bible: crisp white cotton mirzai jacket",
+       "box": [
+        960,
+        290,
+        1160,
+        480
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged from the source: Kailas's hands curled into loose fists on his knees, digits not individually drawn at this size; no extra or fused digit visible",
+       "box": [
+        985,
+        430,
+        1085,
+        500
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "another person changed: a large white chadar is added over the narrator's shoulder and chest (not requested)",
+       "box": [
+        283,
+        292,
+        656,
+        768
+       ]
+      },
+      {
+       "what": "the narrator's eyes and brows redrawn as in c2 (identity drift)",
+       "box": [
+        320,
+        120,
+        530,
+        320
+       ]
+      },
+      {
+       "what": "the whole frame shifts warmer and lighter (mean RGB 130/93/57 against the source's 121/82/46)",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "inherited: the narrator wears a grey western collared shirt with a breast pocket; bible: long cream silk panjabi with a cream shawl",
+       "box": [
+        130,
+        290,
+        790,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: Kailas wears a light grey kurta with rolled sleeves; bible: crisp white cotton mirzai jacket",
+       "box": [
+        960,
+        290,
+        1160,
+        480
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged from the source: Kailas's hands curled into loose fists on his knees, digits not individually drawn at this size; no extra or fused digit visible",
+       "box": [
+        985,
+        430,
+        1085,
+        500
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s027-15",
+   "source": "stills/adopt-f01s027-stills-545df05a65/f01s027-15--c1.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: the gold wristwatch is gone (bare skin on the lower wrist) and the thin stool leg behind his calf is gone; his raised hand still holds the paper packet (thumb behind it, four fingers wrapped in front), both his hands visible; single cane stool, three faces and skin tones kept",
+       "box": [
+        950,
+        485,
+        985,
+        525
+       ]
+      },
+      {
+       "what": "non-blocking: slightly more redraw than c2 (mean difference 12.2): the middle neighbour's pupils a touch smaller",
+       "box": [
+        490,
+        250,
+        550,
+        290
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: the middle neighbour wears a pale grey-green western collared shirt and trousers-like dhoti; bible: white cotton shirts and chadars",
+       "box": [
+        413,
+        220,
+        627,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: the right neighbour's chadar is beige rather than white",
+       "box": [
+        960,
+        280,
+        1150,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged: the middle neighbour's hands are closed fists on his knees and the left neighbour's hand drapes over his knee; counts plausible (thumb hidden, four finger lines), no extra digit",
+       "box": [
+        440,
+        470,
+        640,
+        640
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: watch removed (bare wrist), stray stool leg removed, packet and both hands kept exactly, faces, skin tones, stool and room kept; the least drift of the three (mean difference 10.4)",
+       "box": [
+        950,
+        485,
+        985,
+        525
+       ]
+      },
+      {
+       "what": "inherited: the middle neighbour wears a pale grey-green western collared shirt and trousers-like dhoti; bible: white cotton shirts and chadars",
+       "box": [
+        413,
+        220,
+        627,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: the right neighbour's chadar is beige rather than white",
+       "box": [
+        960,
+        280,
+        1150,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged: the middle neighbour's hands are closed fists on his knees and the left neighbour's hand drapes over his knee; counts plausible (thumb hidden, four finger lines), no extra digit",
+       "box": [
+        440,
+        470,
+        640,
+        640
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the single thin bamboo stool leg behind his calf is still there (the second requested removal not done)",
+       "box": [
+        855,
+        585,
+        875,
+        640
+       ]
+      },
+      {
+       "what": "watch removed and packet kept",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "what": "inherited: the middle neighbour wears a pale grey-green western collared shirt and trousers-like dhoti; bible: white cotton shirts and chadars",
+       "box": [
+        413,
+        220,
+        627,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited: the right neighbour's chadar is beige rather than white",
+       "box": [
+        960,
+        280,
+        1150,
+        560
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited, unchanged: the middle neighbour's hands are closed fists on his knees and the left neighbour's hand drapes over his knee; counts plausible (thumb hidden, four finger lines), no extra digit",
+       "box": [
+        440,
+        470,
+        640,
+        640
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s028-6",
+   "source": "edit/edit-thakurda-batch-20261214-r2-08/f01s028-6--c3.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "age drift: forehead lines, crow's feet and cheek wrinkles are wiped out, so the lined 70-year-old face reads about fifty; the open laugh shrinks to a smaller smile",
+       "box": [
+        520,
+        70,
+        850,
+        470
+       ]
+      },
+      {
+       "what": "skin drifted paler: forehead 168/96/48 and neck 161/91/47 against the source's 143/80/40 and 134/74/36",
+       "box": [
+        520,
+        70,
+        850,
+        560
+       ]
+      },
+      {
+       "what": "non-blocking: the beard and goatee are gone, chin clean, full white moustache kept, doorway kept, raised hand thumb plus four fingers",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: grey wrap jacket; bible: crisp white cotton mirzai and a white chadar over one shoulder",
+       "box": [
+        180,
+        420,
+        1190,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "lost scenery: the inside of the open doorway at the right becomes a flat pure-black void (97% of its pixels below 8; the source shows a dim brown interior)",
+       "box": [
+        1059,
+        19,
+        1155,
+        698
+       ]
+      },
+      {
+       "what": "non-blocking: the requested fix is clean: beard and goatee gone, chin and jaw smooth bare skin the same warm brown as the cheeks, full white moustache over the laughing open mouth, bald crown, white fringe at the side stopping at ear level, white brows, eyes one pupil each, lines and skin tone kept, raised hand thumb plus four fingers",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: grey wrap jacket; bible: crisp white cotton mirzai and a white chadar over one shoulder",
+       "box": [
+        180,
+        420,
+        1190,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the full white moustache is removed: bare upper lip over the laughing mouth (canon: full white moustache)",
+       "box": [
+        560,
+        300,
+        740,
+        360
+       ]
+      },
+      {
+       "what": "non-blocking: beard gone and chin clean, lines kept, doorway kept",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: grey wrap jacket; bible: crisp white cotton mirzai and a white chadar over one shoulder",
+       "box": [
+        180,
+        420,
+        1190,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "from": "c2",
+    "what": "Edit from c2. Change only two things: fill the flat black opening of the doorway at the right with the dim warm-brown empty interior of the room beyond, in soft shadow, matching the door frame and the wall around it; and change his grey wrap jacket to a crisp white cotton mirzai jacket with a neatly folded white chadar over one shoulder. Keep his face exactly: bald head with the white fringe at the sides and back, white eyebrows, eyes, the lines on his forehead and cheeks, the full white moustache over the laughing open mouth, the smooth clean-shaven chin and jaw, his warm brown skin and his raised open hand; keep the door frame and the rest of the room. Note for root: the doorway alone can also be restored by pasting the source's pixels for x 1040-1170 onto c2 (the region did not change in the requested edit and does not touch the figure), which needs no GPU job; the jacket is an inherited costume fault and does not block a pick by the ruling"
+   }
+  },
+  {
+   "key": "f01s028-11",
+   "source": "stills/stills-thakurda-batch20261214-f01s028-11-r1/f01s028-11--c2.png",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the hands lie flat on the knees palms DOWN, backs of the hands up; the instruction and the shot ask for open empty hands palms up",
+       "box": [
+        270,
+        320,
+        1110,
+        630
+       ]
+      },
+      {
+       "what": "skin drifted much paler: hands a light yellow-tan (median 199/143/90) against the source's 114/62/37 and Kailas's warm-brown face in the neighbouring shot (about 142/81/41)",
+       "box": [
+        270,
+        320,
+        1110,
+        630
+       ]
+      },
+      {
+       "what": "dark grey patches inside both sleeve openings at the wrists",
+       "box": [
+        265,
+        390,
+        300,
+        455
+       ]
+      },
+      {
+       "what": "non-blocking: digit count correct at full size: viewer's-left hand thumb on the inner side plus four fingers, viewer's-right hand thumb plus four fingers; white mirzai and white chadar now as the bible",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      },
+      {
+       "what": "inherited: the dhoti is beige-tan rather than white",
+       "box": [
+        0,
+        330,
+        1344,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "pose not changed: both hands still cupped in the lap with curled fingers, not lying open with straightened fingers on the knees",
+       "box": [
+        173,
+        205,
+        1147,
+        619
+       ]
+      },
+      {
+       "what": "skin paler than the source (median 163/118/78 against 114/62/37)",
+       "box": [
+        173,
+        205,
+        1147,
+        619
+       ]
+      },
+      {
+       "what": "no chadar over the shoulder (asked for); the shirt is now a white mirzai",
+       "box": [
+        0,
+        0,
+        1344,
+        330
+       ]
+      },
+      {
+       "what": "non-blocking: digit count now right: each hand thumb plus four fingers (the extra fingertip is gone)",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "pose not changed: hands still cupped with curled fingers, held in the lap",
+       "box": [
+        173,
+        205,
+        1147,
+        619
+       ]
+      },
+      {
+       "what": "skin paler than the source (median 186/139/91)",
+       "box": [
+        173,
+        205,
+        1147,
+        619
+       ]
+      },
+      {
+       "what": "non-blocking: each hand thumb plus four fingers; white mirzai with a folded chadar band",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "accept_with_note",
+    "what": "Drop this edit line: three rounds have not produced open palms-up hands and the edits drift the skin paler. Use the new text-to-image still f01s028-11@stills-r2 c3 (see that item), which is the best image for the shot"
+   }
+  },
+  {
+   "key": "f01s028-11@stills-r2",
+   "kind": "text_to_image",
+   "spec": "specs/stills-film-01-r2-f01s028-11-r2.json",
+   "job": "stills-thakurda-batch20261214-f01s028-11-r2",
+   "gate_note": "the still gate's face and hand checks did not run (model not loaded); digits were counted by eye at full size and at 1.25x",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "extra limb: a brown arm-like band runs down from the centre of the chest to the wrist of the viewer's-right hand, so that hand reads as attached to a third forearm",
+       "box": [
+        833,
+        0,
+        1040,
+        293
+       ]
+      },
+      {
+       "what": "hands lie palms DOWN, backs up; the prompt asks palms up",
+       "box": [
+        240,
+        250,
+        1140,
+        620
+       ]
+      },
+      {
+       "what": "the garment is a grey shirt, not a white mirzai",
+       "box": [
+        100,
+        0,
+        1250,
+        500
+       ]
+      },
+      {
+       "what": "non-blocking: each hand thumb on the inner side plus four fingers",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "viewer's-left hand has a thumb and only three fingers (a finger missing)",
+       "box": [
+        215,
+        160,
+        600,
+        660
+       ]
+      },
+      {
+       "what": "viewer's-right hand has a thumb and five fingers (six digits)",
+       "box": [
+        820,
+        100,
+        1140,
+        660
+       ]
+      },
+      {
+       "what": "both hands are chimeras: palm creases, knuckle backs and fingernails show on the same side, the thumbs sit where a palms-up hand would have them while the fingers are drawn from the back",
+       "box": [
+        215,
+        100,
+        1140,
+        660
+       ]
+      },
+      {
+       "what": "the garment is a brown-taupe shirt, not a white mirzai",
+       "box": [
+        100,
+        0,
+        1250,
+        230
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands lie palms DOWN, backs up, open and empty on the knees; the prompt and every earlier spec for this shot ask for palms up (a story-telling difference: resting hands rather than empty upturned hands)",
+       "box": [
+        330,
+        220,
+        1150,
+        640
+       ]
+      },
+      {
+       "what": "black letterbox strips: rows 0-9 and 758-767 are black across the full width; crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "solid black patches inside both sleeve openings at the wrists (read as black cuff linings)",
+       "box": [
+        213,
+        300,
+        313,
+        400
+       ]
+      },
+      {
+       "what": "matching black patch inside the right sleeve opening",
+       "box": [
+        1073,
+        280,
+        1200,
+        387
+       ]
+      },
+      {
+       "what": "non-blocking: anatomy clean at full size: viewer's-left hand thumb on the inner side plus four fingers with nails, viewer's-right hand thumb plus four fingers; thin, veined, wrinkled warm-brown hands (median 122/58/38, matching Kailas's face); cream-white mirzai sleeves; white dhoti; no lettering",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "best_for_shot": {
+    "image": "stills/stills-thakurda-batch20261214-f01s028-11-r2/f01s028-11--c3.png",
+    "why": "the only image across the r3-04 edits and these stills with correct anatomy on both hands, the canon warm-brown skin, thin wrinkled hands, white mirzai sleeves and a white dhoti; its faults are the palms-down pose, croppable letterbox strips and the black sleeve linings"
+   },
+   "rerequest": {
+    "tag": "accept_with_note",
+    "what": "Take c3: crop rows 10-757 (crop 0,10,1344,758) and Lanczos-scale to 1344x768 to remove the letterbox strips; record in decisions.jsonl that the shot is accepted with the hands palms down (open, empty, resting on the knees) instead of palms up, and that the black sleeve linings are accepted. If palms up is required, regenerate from text rather than editing (three edit rounds failed): a new seed, a top-down view of the lap, 'both hands turned over, palms facing up, the backs of the hands resting on the knees, fingers straight, no fingernails visible', and count digits again at full size"
+   }
+  },
+  {
+   "key": "f01s023-10@wan-t4",
+   "kind": "wan_take",
+   "clips": {
+    "t4": "film_clips/film-clips-thakurda-f01s023-10-t4/clips/f01s023-10-t4.mp4",
+    "c1": "film_clips/film-clips-thakurda-f01s023-10-t4/clips/f01s023-10-t4-c1.mp4",
+    "start_image": "clip-sources/f01s023-10-r2.png"
+   },
+   "coordinates": "pixels in the 1280x704 video frame; frames are 0-based decoder indices at 24 fps",
+   "checked": "t4 every 6 frames (0-120) plus every frame 7-17 at the turn; c1 every 3 frames from 1 to 118 plus every frame 0-8; faces and hands cropped at 1.4-3x",
+   "t4_has_fault": true,
+   "t4": {
+    "verdict": "fail",
+    "defects": [
+     {
+      "what": "frames 10-11: Kusum's face morphs as she turns away: the bindi vanishes, the eye smears into a doubled blob and the nose and mouth dissolve into a ghosted second face (cross-fade morph); frames 8 and 12 are clean",
+      "box": [
+       430,
+       100,
+       600,
+       300
+      ]
+     },
+     {
+      "what": "frames 48-120: the narrator's face degrades: from 48-54 the moustache frays and slides to one side with the mouth twisted; from 60 the moustache is a pale grey squiggle, the mouth is gone and the eyes are unequal (one round and dark, one heavy-lidded); worst at 96-120 as he steps forward (identity drift from the bible's handsome face with a thin black moustache)",
+      "box": [
+       690,
+       120,
+       870,
+       260
+      ]
+     },
+     {
+      "what": "frames 12-120: Kusum's raised right fist is a smooth mitten with no finger divisions or thumb drawn (review: reads as a simplified fist from behind, but no digit can be counted)",
+      "box": [
+       540,
+       250,
+       640,
+       400
+      ],
+      "blocking": false
+     },
+     {
+      "what": "non-blocking continuity: at frame 0 her plait lies over the front of her right shoulder; from frame 18 it hangs down the middle of her back",
+      "box": [
+       330,
+       60,
+       560,
+       560
+      ],
+      "blocking": false
+     },
+     {
+      "what": "inherited from the start image: the narrator faces the camera (prompt: seen from behind); Kusum wears a chunky silver link bracelet rather than thin glass bangles; the sari is teal rather than faded blue",
+      "box": [
+       540,
+       330,
+       900,
+       704
+      ],
+      "inherited": true,
+      "blocking": false
+     }
+    ]
+   },
+   "c1": {
+    "verdict": "fail",
+    "defects": [
+     {
+      "what": "frames 1-4: carries t4's last-frame faults unchanged: the narrator's degraded face and Kusum's mitten fist",
+      "box": [
+       540,
+       120,
+       870,
+       400
+      ]
+     },
+     {
+      "what": "frames 5-25: first new fault: the top of the raised fist smears into dark blotches and strokes (5-7), then the fist reshapes every few frames with half-formed finger shapes; the bangle changes shape",
+      "box": [
+       540,
+       200,
+       660,
+       360
+      ]
+     },
+     {
+      "what": "frames 28-40: the hand melts while opening: a claw of fused tips (28), fanned smeared fingers (31), an open hand with fused fingers and a stray stub digit (34-37), a thumb fused with a pointing finger (40)",
+      "box": [
+       520,
+       200,
+       680,
+       360
+      ]
+     },
+     {
+      "what": "frames 43-94: the hand on the bed edge is a mitten blob without digits; the bangle appears and disappears",
+      "box": [
+       540,
+       380,
+       720,
+       560
+      ]
+     },
+     {
+      "what": "frames 97-103: as Kusum turns back, her face profile melts into a white glowing smear from the eye down the cheek",
+      "box": [
+       430,
+       80,
+       620,
+       330
+      ]
+     },
+     {
+      "what": "frames 106-118: severe face distortion: a black hole of a mouth, oversized staring eyes that differ from each other, a white streak at the ear, the bindi turned into a red scribble on the forehead (118), and the hand at her mouth a smeared blob without digits while the other arm reaches out",
+      "box": [
+       440,
+       60,
+       900,
+       500
+      ]
+     },
+     {
+      "what": "throughout: the narrator's face keeps the crooked grey moustache and unequal eyes from t4",
+      "box": [
+       640,
+       100,
+       880,
+       300
+      ]
+     }
+    ]
+   },
+   "first_fault_frame_c1": 1,
+   "first_new_fault_frame_c1": 5,
+   "note": "c1 frame 1 already shows the faults t4 ends with (the narrator's degraded face from about t4 frame 48 on, the mitten fist), so the strict first fault is c1 frame 1. The first fault that c1 itself introduces is the fist smear at c1 frame 5 (frame 4 is clean; the every-3 sample shows it at 7). No usable c1 span exists on top of t4; a usable piece of t4 itself is frames 12-47 at most, and frames 0-9 before the turn morph; both still carry the fist mitten",
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "Regenerate the take, not a continuation: t4 fails at frames 10-11 (turn morph) and from about 48 (narrator face), so nothing after it can be trusted. Hold Kusum facing the camera with no turn and her hands lowered out of frame (the turn and the raised fist are where the face and hands melt), keep the narrator small and still in the doorway, breath_min up and a shorter take; or split the shot so one take holds one pose"
+   }
+  }
+ ],
+ "summary": {
+  "pass_rate": 0.4,
+  "items": 5,
+  "items_with_pick": 2,
+  "edit_items": 4,
+  "edit_items_with_pick": 2,
+  "edit_pass_rate": 0.5,
+  "video_items": 1,
+  "crown_count": 0,
+  "hat_count": 0,
+  "forehead_mark_count": 0,
+  "beard_count": 0,
+  "moustache_lost_count": 1,
+  "extra_finger_count": 1,
+  "missing_finger_count": 1,
+  "inherited_fault_items": [
+   "f01s027-9",
+   "f01s027-15",
+   "f01s028-6",
+   "f01s028-11",
+   "f01s023-10@wan-t4"
+  ],
+  "best_for_f01s028-11": "stills-r2 c3 (stills/stills-thakurda-batch20261214-f01s028-11-r2/f01s028-11--c3.png), accept with a crop and a note; none is a clean pass",
+  "per_leg": {
+   "edit-thakurda-batch-20261214-r3-04": {
+    "items": 4,
+    "picks": 2
+   },
+   "stills-thakurda-batch20261214-f01s028-11-r2": {
+    "items": 1,
+    "picks": 0
+   },
+   "film-clips-thakurda-f01s023-10-t4": {
+    "t4_fault": true,
+    "first_fault_frame_c1": 1,
+    "first_new_fault_frame_c1": 5
+   }
+  },
+  "note": "Two of the four r3-04 edits have a passing candidate: f01s027-9 c1 (white chadar and the narrator's smile back, Kailas head canon intact) and f01s027-15 c2 (watch and stray stool leg gone, packet and both hands kept; c1 also passes). No crown, hat, forehead mark or beard anywhere. f01s028-6 has no pick: c2 is the clean beard removal but turns the doorway into a flat black void (restore it by an edit from c2 or by pasting the source's unchanged doorway pixels), c1 smooths the face younger and paler, and c3 removes the moustache. f01s028-11 fails in all three edits: c1 lays the hands flat palms down in paler skin, c2 and c3 fix the digit count but keep the cupped curled pose. Of the new text-to-image stills, c1 has a third arm reaching to one hand, c2 has a hand with three fingers and one with five, and c3 has correct hands (thumb plus four fingers each), canon warm-brown skin and white sleeves but lies palms down, has 10-px black strips top and bottom and black sleeve linings; it is the best image for f01s028-11 and can be used with a crop and a recorded note, or the shot regenerated for palms up. The Wan take f01s023-10 t4 already fails (Kusum's face morphs at frames 10-11 during the turn; the narrator's face degrades from about frame 48), so c1 carries faults from its frame 1; its own first new fault is the raised fist smearing at frame 5, followed by melting fingers (28-40) and a badly distorted screaming face (97-118). Inherited faults for root: the narrator's grey western shirt (f01s027-9), Kailas's grey kurta (f01s027-9) and grey jacket (f01s028-6), a neighbour's green shirt and beige chadar (f01s027-15), a beige dhoti (f01s028-11 edits), and in the take the narrator facing the camera, Kusum's chunky bracelet and teal sari"
+ }
+}

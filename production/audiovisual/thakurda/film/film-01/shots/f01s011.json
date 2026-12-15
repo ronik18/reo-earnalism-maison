@@ -1,0 +1,586 @@
+{
+  "scene_id": "f01s011",
+  "spine": "The narrator believes Kailas babu knew that everyone saw through his Nayanjor pretence and that the mutual make-believe was only friendship, but young and irritated he could not bear the harmless pride, for the old man, wise in practical matters, had no sense of proportion about Nayanjor and swallowed every flattering exaggeration unsuspecting.",
+  "seconds": 86.004,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.866,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu, thin and upright, seated alone on the low chouki divan in his small bare whitewashed room, hands folded in his lap, a calm knowing look, a pale bar of sunlight after rain from the iron-barred window across the red-oxide floor",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "আমার বিশ্বাস, ঠাকুর্দ্দাও জানিতেন যে, সকলে তাঁহার অবস্থা জানে,",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.866,
+      "end": 11.075,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the great columned courtyard of Nayanjor glowing gold, ablaze with lit clay lamps on every balcony and step, the courtyard deserted and quiet",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এবং যখন তিনি ভূতপূর্ব্ব নয়নজোড়কে বর্ত্তমান বলিয়া ভান",
+        "sfx": [
+          "lamp flame",
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 3,
+      "start": 11.075,
+      "end": 14.134,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "three moustached neighbours in white dhotis nodding along with warm smiles, seen across the small whitewashed room in warm daylight",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "করিতেন এবং অন্য সকলেও তাহাতে যোগ",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 4,
+      "start": 14.134,
+      "end": 18.662,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's gentle lined face in close-up, eyes lowered, a quiet knowing half-smile under the white moustache, in soft daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "দিত তখন তিনি মনে মনে বুঝিতেন যে, পরস্পরের এই ছলনা",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 18.662,
+      "end": 22.119,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seated on his divan with three moustached neighbours on a mat before him, all four smiling warmly at one another, in warm daylight",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "কেবল পরস্পরের প্রতি সৌহার্দ্দ্যবশতঃ।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 22.119,
+      "end": 25.066,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's handsome young face in profile, a frown deepening between his brows, jaw tight, thin black moustache, daylight from a barred window on his cheek",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 25.066,
+      "end": 30.105,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a young man's fingers lifted mid-tap above a teak desk, a cream panjabi cuff, beside a brass inkstand, in clear daylight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র",
+        "sfx": [
+          "day room tone",
+          "fingers tapping wood"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 30.105,
+      "end": 35.786,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass balance tilted hard on a teak desk, the left pan sunk low holding one small clay pot, the right pan raised high holding a coil of iron chain, in clear daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 9,
+      "start": 35.786,
+      "end": 40.475,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu listening with sharp thoughtful eyes, brow slightly furrowed, head tilted attentively, in warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 10,
+      "start": 40.475,
+      "end": 45.126,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "three moustached neighbours bending earnestly toward seated Kailas babu, who raises one thoughtful finger to give his counsel, in warm daylight",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 45.126,
+      "end": 47.18,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu standing with his chin high and one arm swept wide, palm up, three moustached neighbours listening politely, in warm daylight",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "কিন্তু নয়নজোড়ের গৌরব",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 47.18,
+      "end": 52.826,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the old brass-bound wooden chest standing open in the swept whitewashed room, the lid thrown back, a cut-glass rose-water sprinkler and a small silver perfume box resting on folded white cloth inside, in warm daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 52.826,
+      "end": 56.992,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "three moustached neighbours in white dhotis sitting in a row with fond closed-lip amused smiles, eyes twinkling, in warm daylight",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 56.992,
+      "end": 60.598,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a moustached neighbour's face in close-up, lips pressed tight, eyes wide and politely blank, in warm daylight",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 60.598,
+      "end": 64.514,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a gigantic stretched dark shadow of a thin upright figure thrown up a plain whitewashed wall to the ceiling by a low shaft of golden afternoon sun from an open doorway, the bare floor below empty",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 16,
+      "start": 64.514,
+      "end": 72.626,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "1280x704",
+      "subject": "Kailas babu seated on his low divan at right, one moustached neighbour seated cross-legged on a mat at left facing him with a clear gap between them, both men's hands resting on their knees, both in frame, warm afternoon daylight",
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায়",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        15
+      ],
+      "actions": [
+        "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees",
+        "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees"
+      ]
+    },
+    {
+      "n": 17,
+      "start": 72.626,
+      "end": 76.804,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's face in close-up, eyes shining, a wide childlike smile, eyebrows lifted, in warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "অত্যুক্তি প্রয়োগ করিত, তিনি অকাতরে সমস্ত গ্রহণ করিতেন",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 18,
+      "start": 76.804,
+      "end": 79.626,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu dozing upright against a bolster on his divan, head tilted, hands folded on his stomach, a faint smile, afternoon sun on the red floor",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "এবং স্বপ্নেও সন্দেহ করিতেন না যে,",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 19,
+      "start": 79.626,
+      "end": 84.304,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman, seen from behind at his barred window with arms folded, looking across at the window of Kailas babu's lodging next door, in warm afternoon daylight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 20,
+      "start": 84.304,
+      "end": 86.004,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the iron-barred window of Kailas babu's small lodging standing ajar, a spotless white cloth drying on its sill, in warm afternoon daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "day room tone"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 16,
+    "at": 70.0
+  },
+  "motifs": [
+    "the narrator at his barred window looking next door (f01s004-f01s005), now tight-jawed and then seen from behind with folded arms",
+    "the brass balance (f01s003-f01s005), now tipped so that a single small pot outweighs a heap of chains",
+    "Nayanjor's courtyard of countless clay lamps (f01s001), now only Kailas babu's pretence of a living house",
+    "the brass-bound wooden chest of finery (f01s002, f01s009), now standing open"
+  ],
+  "fidelity": "Checked against the scene text, f01s010 and f01s012 (review fixes applied 5 Dec 2026): this is the narrator's reflection, so Kailas babu and the neighbours appear in the same everyday white dress as f01s008-f01s010; light resets from f01s010's grey rain to a pale bar of sunlight after rain (shot 1) and then warm afternoon daylight, with the day room tone under every present shot; the narrator appears three times in his bible dress (profile, hands, from behind at his window); the two imagined inserts (Nayanjor's courtyard ablaze with lit lamps and deserted, the tipped balance for 'stupidity outweighs a thousand graver faults') are bracketed by dissolves; the shadow in shot 15 carries no bible_refs so that only a shadow is drawn (the metaphor for his lost proportion); the exaggerating neighbour is one anonymous member of the neighbours group, and the neighbours bible line says three men, so group shots say three (four figures with Kailas babu) and the close-ups of one neighbour rest on a root decision about that count; shot 14 is a close-up of one blank-faced neighbour, shot 17 a close-up of Kailas babu so that the two-shot is not repeated; shot 18 shows him dozing upright against a bolster (no sheet); the long clause 'when other people, in jest or to please him ... exaggeration' (beat 18, 8.1 s, no punctuation inside) is the scene's one Wan shot at 1280x704 (faces, hands, climax): the neighbour spreads his arms then raises one arm high while Kailas babu beams, all figures in frame from the first frame; it is the peak at 70.0 s (81.4%), planted by the shadow (shot 15); the truer climax, Kailas babu's trusting acceptance (86-98%), lies outside the 70-85% window, so the in-window exaggeration beat is the peak; shot 20 ends on the barred window standing ajar with a white cloth on the sill, matched by f01s012 shot 2. TIMING CAVEAT: the cuts at 11.07 and 14.13 rest on position-split rows, so pictures may sit about 1 s off their words; the cuts at 25.07, 35.79, 45.13 and 52.83 sit on abutting unit rows with no measured pause. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "breath_min": {
+    "seconds": 0.11,
+    "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন | অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি' between shot 13 (the fond neighbours) and shot 14 (the neighbour holding back), inside the 14 Dec take's one pause in that clause (56.67-57.08 s; measured gaps 56.674-56.819 and 56.909-57.076 s at -30 dB, 56.960-57.074 s = 0.114 s at -38 dB): cut on the measured pauses 56.9088-57.076 s inside unpunctuated clauses, measured on voice/f01s011.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 84.004,
+  "compute": {
+    "stills": 20,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 1.2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:09:02+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "04e0393f3f6aa77cc13bc028bcf79f0154b5df1dbbfca9fc45ebec6b372f582f",
+    "input_sha256": "049a533a197626984a92bc29eca5382a60684ee71361d27b5a4e0868c36a9c82",
+    "wan_shots": [
+      16
+    ]
+  }
+}

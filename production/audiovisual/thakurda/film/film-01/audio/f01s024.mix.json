@@ -1,0 +1,93 @@
+{
+  "bed": "f01s024.bed.c6dc974ab6f6.wav",
+  "bed_sha256": "c6dc974ab6f6a559e573d36dbb3d723304c43ba5a02104d5eef57f11af3d9e74",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 48.13,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -42.78,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "soft sobbing"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/soft-sobbing.wav",
+        "sfx": "soft sobbing",
+        "start": 0.0
+      },
+      {
+        "at": 36.39,
+        "dur": 5.62,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -42.78,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "sparrow chirping"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/sparrow-chirping.wav",
+        "sfx": "sparrow chirping",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 3.275,
+        "dur": 5.745,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -39.78,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "carriage wheels"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/carriage-wheels.wav",
+        "sfx": "carriage wheels"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "5a84482b93ea31570f5ff52b1afcc7596a420fffe3342f5ea6cc276192f126b8",
+    "0fdd4cb4dab859eead7b671dcc8a87c05ee7d109465d0342850e23fe2e643ae6",
+    "6050acb8fe476d0d59ca297556ab5249c3438174cf2b84bc66bba0539fcc43ec",
+    "cbc05e66b2923f87c8190402d7c9ad7ea24ef3853928855005c81d8471c09f09"
+  ],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 38.9,
+  "peak_limited_db": 0.0,
+  "scene": "f01s024",
+  "seconds": 48.13,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s024-drone-743548109",
+    "phrase": "f01s024-phrase-743548111",
+    "solo": "f01s024-solo-743548110"
+  },
+  "stems_job": "music-f01s024-arc",
+  "tail": "f01s024.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s024.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "af1461f62498bbd198af2f38a41474a50d606becb13274b297f60eb48e133524",
+  "voided_keep": []
+}

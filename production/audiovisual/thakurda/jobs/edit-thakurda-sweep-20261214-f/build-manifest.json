@@ -1,0 +1,30 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 9223,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-sweep-20261214-f",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "d3f4648a1cd22c3ff11f3c234789c8ffc101e57b83f11d8e6a137c7d7476986c",
+  "job_id": "edit-thakurda-sweep-20261214-f",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "bb09028ca9cc3747a15f1e1d29ed636f6771f31df5ae722b72763e2f3d8ccc03",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

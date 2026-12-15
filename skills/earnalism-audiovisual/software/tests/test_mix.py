@@ -153,6 +153,41 @@ class AudiobookMasterTests(unittest.TestCase):
         for k in ("lufs", "true_peak", "lra"):
             self.assertAlmostEqual(info[k], got[k], delta=0.2)
 
+    def test_a_peaky_narration_reaches_the_target_by_limiting_only_its_peaks(self):
+        # kabuliwala-en (12 Dec 2026): a voice whose peaks sit high for its loudness came out at -19.4 LUFS,
+        # because two-pass linear loudnorm stops at the -3 dBTP pre-encode ceiling; a brief limiter takes only
+        # the overshoot so one linear gain reaches -18 LUFS
+        x = m.samples(self.narr).astype(np.float64)
+        x = x / 32768.0 if np.abs(x).max() > 1.5 else x
+        x = x * 0.5
+        for t in np.arange(1.0, 33.0, 2.0):   # one 2 ms click near full scale every 2 s
+            k = int(t * 48000)
+            x[k:k + 96] = 0.98
+        peaky = self.d / "peaky.wav"
+        retime.write(peaky, x.astype(np.float32))
+        info = mix.master_audiobook(peaky, {}, self.d / "peaky.mp3")
+        got = mix.measure(self.d / "peaky.mp3")
+        self.assertLessEqual(abs(got["lufs"] - (-18)), 1)
+        self.assertLessEqual(got["true_peak"], -2.0)
+        self.assertGreater(info["peak_limited_db"], 0.0)
+
+    def test_the_peak_limiter_leaves_room_for_one_linear_gain(self):
+        x = m.samples(self.narr).astype(np.float64)
+        x = (x / 32768.0 if np.abs(x).max() > 1.5 else x) * 0.5
+        x[48000:48096] = 0.98
+        pre = self.d / "pre.wav"
+        retime.write(pre, x.astype(np.float32))
+        before = mix.measure(pre)
+        cut = mix._limit_peaks_for_linear_gain(pre, -18.0, -3.0, margin_db=0.5)
+        after = mix.measure(pre)
+        self.assertGreater(cut, 0.0)
+        self.assertLessEqual(after["true_peak"] + (-18.0 - after["lufs"]), -3.0 + 0.2)
+        self.assertAlmostEqual(after["lufs"], before["lufs"], delta=0.2)   # only the click is touched
+
+    def test_a_narration_with_headroom_is_not_limited(self):
+        info, _ = self.master_part()
+        self.assertEqual(info["peak_limited_db"], 0.0)
+
     def test_flat_narration_misses_the_lra_gate(self):
         flat = self.d / "flat.wav"
         retime.write(flat, np.concatenate([_tone(2.7), _gap(0.3)] * 8))
@@ -396,12 +431,14 @@ class AudiobookMasterTests(unittest.TestCase):
         """DESIGN, not a defect: the outro cue plays the bed from its head, OUTRO_BED_BEFORE_S (2 s) before the
         closing word, so the opening motif returns quietly under it (a bookend). Measured on the bed stem with the
         marked bed: the chord is present in the 1.5 s before the closing word (>= 90 % of the tonal power) at
-        -41.0 dB rms, 3.8 dB under the opening's -37.1 dB (pinned within 1.5 dB)."""
+        -44.4 dB rms, 3.8 dB under the opening (pinned within 1.5 dB). It was -41.0 dB until 12 Dec 2026, when the
+        master read its mono voice 3 dB low (ffmpeg's -ac 2 upmix) and its encode gain lifted the beds 3 dB with it:
+        the beds sat about 21 LU under the voice instead of BED_UNDER_VOICE_LU (24)."""
         info, x = self.marked_master()
         c = info["closing_start_s"]
         self.assertGreater(self.head_power(x, c - 1.5, c), 0.9)
         level = m.rms_db(x[int((c - 1.5) * 48000):int(c * 48000)])
-        self.assertAlmostEqual(level, -41.0, delta=1.5)
+        self.assertAlmostEqual(level, -44.4, delta=1.5)
         opening = m.rms_db(x[int(0.2 * 48000):int(2.5 * 48000)])
         self.assertAlmostEqual(opening - level, 3.8, delta=1.5)
         self.assertLess(level, opening)                           # quiet: under the opening, not a second opening
@@ -434,6 +471,83 @@ class AudiobookMasterTests(unittest.TestCase):
         speech = (lvl(2.0, 2.8) + lvl(4.3, 5.2)) / 2
         for a, b in ((3.2, 3.5), (3.5, 3.9)):
             self.assertLess(abs(lvl(a, b) - speech), 3.0)
+
+
+def _square(seconds, freq, amp):
+    t = np.arange(int(seconds * 48000)) / 48000
+    return (amp * np.sign(np.sin(2 * np.pi * freq * t))).astype(np.float32)
+
+
+class AudiobookEncodeTests(unittest.TestCase):
+    """kabuliwala-en (12 Dec 2026): the master read its mono voice through ffmpeg's -ac 2 upmix (-3 dB per
+    channel), so its first encode pass measured 3 dB low; and the 64 kbps mp3 overshot the PCM true peak by more
+    than the 1 dB AUDIOBOOK_PRE_TP allowed, so the loop swung between a true peak over -2 dBTP and -19.7 LUFS."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_mono_chunks_keep_a_mono_files_level(self):
+        p = self.d / "mono.wav"
+        x = _tone(2.0, amp=0.5)
+        retime.write(p, x)
+        got = np.concatenate(list(mix._mono_chunks(p)))
+        self.assertEqual(len(got), len(x))
+        self.assertAlmostEqual(float(np.abs(got).max()), 0.5, delta=0.01)
+
+    def test_the_first_encode_pass_measures_the_real_level(self):
+        narr, out = self.d / "narration.wav", self.d / "out.mp3"
+        narration_fixture(narr)
+        seen = []
+        real = mix.measure
+
+        def spy(path):
+            r = real(path)
+            if Path(path) == out:
+                seen.append(r)
+            return r
+
+        with mock.patch.object(mix, "measure", side_effect=spy):
+            mix.master_audiobook(narr, {}, out)
+        self.assertLessEqual(abs(seen[0]["lufs"] - (-18.0)), 1.0)
+        self.assertEqual(len(seen), 1)   # a narration with headroom needs one encode
+
+    def test_an_mp3_that_overshoots_the_pcm_true_peak_still_meets_the_gate(self):
+        # a 20 ms 3 kHz square burst every 2 s (a hard consonant): the limiter holds it at the -3 dBTP pre-encode
+        # ceiling, the mp3 encode lifts it past the -2 dBTP gate, more than a gain inside -18 +-1 LUFS can take back.
+        # The old loop ended at true peak +0.5 dBTP; the measured overshoot dips the voice at those bursts only.
+        # The lift is the encoder's, and it is chaotic per burst shape: the earlier 4 kHz x 0.7 burst was lifted
+        # 2.4 dB by libmp3lame 3.100 (Ubuntu 24.04) but only 0.6 dB by 3.101~svn6525 (Ubuntu 26.04, the CI
+        # runner's ffmpeg 8.0.1-3ubuntu2), so that encode met the gate undipped and nothing was measured. This
+        # 3 kHz x 0.9 burst was measured on both builds: lifted 2.4 dB (3.100) and 1.5 dB (3.101).
+        narr, out = self.d / "bursts.wav", self.d / "bursts.mp3"
+        narration_fixture(narr)
+        x = retime.read(narr)
+        for t in np.arange(1.2, 33.0, 2.0):
+            k = int(t * 48000)
+            x[k:k + 960] += _square(0.02, 3000, 0.9)[:len(x[k:k + 960])]
+        retime.write(narr, x)
+        info = mix.master_audiobook(narr, {}, out)
+        got = mix.measure(out)
+        self.assertLessEqual(abs(got["lufs"] - (-18.0)), 1.0)
+        self.assertLessEqual(got["true_peak"], -2.0)
+        self.assertTrue(4.0 <= got["lra"] <= 8.0)
+        self.assertIsNotNone(info["encode_overshoot_db"], "this encoder build lifted the bursts by less than the "
+                             f"gate needs ({info}): the fixture no longer provokes the overshoot this test is about")
+        self.assertGreater(info["encode_overshoot_db"], 1.0)   # measured on the encode, not assumed
+        self.assertGreater(info["encode_dip_passes"], 0)   # dipped where the encode overshot, no extra limiting
+        self.assertAlmostEqual(info["voice_lufs"], -18.0, delta=0.6)   # the gain stayed: only the bursts moved
+
+    def test_the_encode_trim_stays_inside_the_loudness_window(self):
+        # over the true peak by 0.4 dB at -18.0 LUFS: trim to -18.5 (0.1 dB guard), never below -18.9
+        self.assertAlmostEqual(mix._encode_trim({"lufs": -18.0, "true_peak": -1.6}), -0.5, places=6)
+        # too quiet with room under the peak: up to the target
+        self.assertAlmostEqual(mix._encode_trim({"lufs": -19.4, "true_peak": -4.0}), 1.4, places=6)
+        # over by 1.5 dB: no gain inside the window can fix it, so the peaks must come down
+        self.assertIsNone(mix._encode_trim({"lufs": -18.0, "true_peak": -0.5}))
 
 
 class _Capture:

@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "981e4911b36d996f674b5020efa8817de10834355a5c59ca0487eccfe88cafde",
+  "scope": "film-01-f01s021-3",
+  "reviewer": "pallavi2",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 2, "period": 3, "identity": 3, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "motion": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "composition": "segment 2, last row: Kailas leans in until his head and the paper sit on the friend's lap/face; the two figures overlap and the friend's face is hidden under the tilted hat, so the shot loses its two-figure medium composition",
+      "anatomy": "segment 2, last row: Kailas's face merges with the paper and the friend's head/hat tilts and sinks into the torso, faces fused and unreadable",
+      "motion": "segment 2, second half: abrupt drift from standing to a stooped lunge toward the friend, with the friend's hat tilting inconsistently; a late slide rather than a glide",
+      "story": "a long humble speech read aloud is not shown; Kailas crowds the friend and peers into the paper, the friend no longer faces the viewer upright on the chouki"
+    },
+    "B": {
+      "composition": "segment 2: Kailas bows low at the end, shrinking him toward the lower left, but both figures stay separate and readable"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its close lean-in were read as an intended intimate beat and the friend's face stayed legible, which the sheet does not show"
+}

@@ -1,0 +1,368 @@
+{
+ "spine": "Abroad, Nehru made room for India between the blocs: in Korea India stayed out of combat but chaired the repatriation commission and supplied guards, the Nehruvian method of mediating within a world it could not command.",
+ "fidelity": "Checked against the f01s009 text and the neighbours f01s008 (the hard state at home, the instruments Gandhi distrusted) and f01s010 (China, Tibet, Panchsheel): no combat is shown for Korea (a camp-tent interior with a blanket, mug and unlit lantern, a distant column, the repatriation bridge, the empty commission table, guards from behind at a compound gate), matching \"did not join combat operations\"; the guards and prisoners are seen only from behind or far away, no faces, no nationality badges or flags with lettering; the commission table carries plain blank folders and five plain brass inkstands, no pennants or flags; Nehru is named but not drawn here (sketched in f01s008 and f01s010); no lettering or numerals in any still. The hosted shot 5 (prisoners crossing the bridge) is the beat whose point is motion: repatriation as a slow walk home. TIMING: rows split by grant_breath.py by position; \"but\" closes shot 4 (\"India did not join combat operations, but\") and shot 5 opens on \"it played\", and shot 2 runs to \"The\" of shot 3: pictures may sit up to about 1 s off their words. Peak at 28.53 s (76%), in the measured pause between \"useful to both sides,\" and \"not absorbed by either camp\", music silence and the still level balance (no sound effect); planted by shot 2 (the two washed landmasses with a wide strip of bare paper between) and shot 9 (the truce huts). The last shot hands f01s010 the northern mountain arc in cool shadow.",
+ "motifs": [
+  "the Atlas Table map (f01s008), now a coastline-only world map of two washed landmass groups with a wide strip of bare paper between",
+  "brass pins on the map (f01s008 force and pressure), now joined by an ink-blue mediating thread",
+  "soldiers seen only from behind (f01s008 airlift), now guards at a compound gate in Korean snow"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a large painted terrestrial globe in a brass meridian ring standing at the corner of the Atlas Table, ink-blue oceans and ochre continents in plain unlettered colour, warm morning light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "top-down view of a hand-inked world map in coastlines only on warm cream paper, the left landmasses washed teal, the right ochre, a wide strip of bare cream paper between the two washes, warm paper, ink-blue lines, brass, muted teal and ochre",
+   "framing": "top-down insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "bare snow-covered hills of Korea in winter under a low grey sky, a long column of soldiers in padded winter coats far away on a ridge road seen from behind, cold blue-grey light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "winter wind"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "inside a canvas tent in snow light: a folded blanket, an enamel mug and an unlit hurricane lantern on a plain wooden camp table, the tent flap open on a snowfield",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "winter wind"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a long line of prisoners of war in padded winter coats walking slowly away across a low wooden bridge over a frozen stream, seen from behind and far away, guards in greatcoats standing at the bridge end, light snow falling, cold blue-grey light",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "winter wind",
+     "footsteps on snow"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "a long conference table covered in green baize inside a wooden hut, rows of empty wooden chairs on both sides, plain blank folders squared at each place, five small plain brass inkstands, one at each place, pale winter window light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "winter wind"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "two sentries in greatcoats and berets with slung rifles seen from behind at the gate of a barbed-wire compound in the snow, wooden watchtower beyond, cold grey afternoon",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "winter wind"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the painted terrestrial globe in its brass meridian ring on the Atlas Table in warm afternoon light, a single ink-blue thread stretched over it between two brass pins on two continents",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "the low wooden conference huts of a truce village standing in snow, a lone army jeep parked outside, a thin line of smoke from a stovepipe, cold grey afternoon",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "jeep engine ticking"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "a brass balance scale standing on the Atlas Table with its beam perfectly level, two equal small heaps of plain unmarked brass weights in its two pans, an ink-blue fountain pen laid across the base between them, warm afternoon light, warm paper, ink-blue lines, brass, muted teal and ochre",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone, silence at the peak"
+   },
+   "plants": [
+    2,
+    9
+   ]
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a vast domed assembly chamber seen from a high gallery, curved rows of empty wooden desks descending toward a distant rostrum, one small plain desk far below catching a shaft of light, teal and ochre",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "hall ambience"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "top-down view of the hand-inked unlettered world map on the Atlas Table, a single ink-blue thread tied between brass pins across both washed blocs, the northern mountain arc above India falling into cool shadow, evening light",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12,
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 28.92
+ },
+ "length_s": 37.828,
+ "timing": [
+  {
+   "end": 1.495,
+   "start": 0.85,
+   "text": "Abroad,"
+  },
+  {
+   "end": 5.982,
+   "start": 1.931,
+   "text": "Nehru sought room for India in a world that demanded alignment."
+  },
+  {
+   "end": 9.043,
+   "start": 6.526,
+   "text": "The Korean War gave him one such opening."
+  },
+  {
+   "end": 12.011,
+   "start": 9.634,
+   "text": "India did not join combat operations,"
+  },
+  {
+   "end": 16.488,
+   "start": 12.312,
+   "text": "but it played a prominent diplomatic role in prisoner-of-war repatriation,"
+  },
+  {
+   "end": 19.711,
+   "start": 16.945,
+   "text": "chaired the Neutral Nations Repatriation Commission,"
+  },
+  {
+   "end": 21.746,
+   "start": 20.131,
+   "text": "and supplied guard personnel."
+  },
+  {
+   "end": 24.944,
+   "start": 22.283,
+   "text": "This was the Nehruvian method at its best:"
+  },
+  {
+   "start": 25.44,
+   "end": 26.814,
+   "text": "present at the crisis,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 28.692,
+   "start": 27.265,
+   "text": "useful to both sides,"
+  },
+  {
+   "end": 30.921,
+   "start": 29.152,
+   "text": "not absorbed by either camp."
+  },
+  {
+   "end": 33.745,
+   "start": 31.313,
+   "text": "India could not yet command the world,"
+  },
+  {
+   "end": 35.828,
+   "start": 34.176,
+   "text": "but it could mediate within it."
+  }
+ ]
+}

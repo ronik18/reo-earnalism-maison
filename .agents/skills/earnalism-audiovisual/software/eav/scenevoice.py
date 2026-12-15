@@ -209,7 +209,7 @@ def cut_candidates(timing: dict) -> list:
     (shotplan.beats: unit edges, matched clause pauses and breaths), speech_end + shotplan.TAIL_CUT_S (the tail cut,
     inside the R4 tail with no words) and length_s. No cut is ever placed mid-word or without a measured pause."""
     rows = timing["timing"]
-    bt = shotplan.beats(" ".join(r["text"] for r in rows), rows)
+    bt = shotplan.beats(" ".join(r["text"] for r in rows), rows, float(timing.get("breath_min_s") or shotplan.BREATH_MIN_S))
     speech_end = float(timing.get("speech_end", bt[-1]["end"]))
     length = float(timing.get("length_s", speech_end))
     out = {0.0, round(length, 3)}
@@ -246,7 +246,7 @@ def r1_min(cands: list, length: float, wan_limit: int = shotplan.WAN_LIMIT_DEFAU
                     break
                 if d <= shotplan.GAP_S + 1e-9:
                     motion, extra, w2 = "glide", 0, w
-                elif w < wan_limit:
+                elif w < wan_limit:   # this R1-minimum planner only ever forces Wan, never `hosted` (a per-shot owner-approved choice)
                     motion, extra, w2 = "wan", _wan_clips(c[j], c[j2]), w + 1
                 else:
                     continue

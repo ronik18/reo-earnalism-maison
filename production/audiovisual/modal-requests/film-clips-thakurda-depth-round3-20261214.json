@@ -1,0 +1,21 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "error": "the workflow stopped before RunPod was contacted (install=success start=success preflight=failure probe=skipped inputs=skipped runpod=skipped)",
+  "finished_at": "2026-12-14T15:37:11+00:00",
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 51047784,
+    "key": "media/sha256/a6/a6130e1d89ab6b6d41c88581da07f5f71aaa15e6f856eb65f5a5ffbc94a320be.zip",
+    "sha256": "a6130e1d89ab6b6d41c88581da07f5f71aaa15e6f856eb65f5a5ffbc94a320be"
+  },
+  "job_id": "film-clips-thakurda-depth-round3-20261214",
+  "pending_run_id": "film-clips-thakurda-depth-round3-20261214#1",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-round3-20261214/run-1/",
+  "requested_at": "2026-12-14T15:33:26+00:00",
+  "running_at": "2026-12-14T15:37:08+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "refused",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 5.126805
+}

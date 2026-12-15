@@ -1,0 +1,25 @@
+{
+  "advisories": {
+    "f01s012-18": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: electric cable"
+    },
+    "f01s020-4": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: air conditioner, modern high-rise building"
+    }
+  },
+  "choices": {
+    "f01s012-18": {
+      "candidate": 2,
+      "file": "stills/stills-491105ce/f01s012-18--c2.png",
+      "sha256": "ece6b15b7c749423890c2e59e50781fdcb8f6d2e119d5790618f54f10d091858"
+    },
+    "f01s020-4": {
+      "candidate": 2,
+      "file": "stills/stills-491105ce/f01s020-4--c2.png",
+      "sha256": "b9a192207a5d8be3878cfcaff977abd1953dab376c6808061f5b3aed5e462762"
+    }
+  },
+  "job_id": "stills-491105ce"
+}

@@ -1,0 +1,99 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s018-18",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s018-18--c3.png"
+   },
+   "refs": [],
+   "instruction": "Remove the two motor scooters parked in the lane on the right, so the old paved lane is empty there; keep the arched door, the open wooden door, the balconies, the bell-shaped post and the light exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "scooter, motorbike, motorcycle, bicycle, vehicle, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61718,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-1",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-1--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61759,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-2",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-2--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61760,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-5",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-5--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the small modern car on the rooftop, the telescope-like pole and the wires on it, so only old flat Calcutta rooftops with parapets remain; replace the tall modern buildings on the horizon with low old rooftops in haze; keep the drying cloth, the box, the wooden door and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "car, automobile, antenna, telescope, modern building, high-rise, skyscraper, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61717,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-6",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-6--c1.png"
+   },
+   "refs": [],
+   "instruction": "Turn the young black-haired man in the foreground so his whole head is seen from behind, matching his shoulders and back: the back of his black hair and the back of his neck, no face, no eyes, no nose; keep the smiling old man beside him, the round window grille and the room exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "face on the back of the head, face over the back, eyes on the back, twisted neck, reversed head, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61703,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-7",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-7--c1.png"
+   },
+   "refs": [],
+   "instruction": "Fix the horse-drawn carriage seen from behind: remove the horse head that looks back over the side of the carriage, and put one brown horse in front of the carriage, harnessed between two wooden shafts, pulling it away from us down the lane toward the bright arched gateway; we see the horse's back, its rump, tail and two raised ears above the carriage roof, facing away; keep the dark carriage with its small back window and the seated passenger's grey back, the empty sunlit lane, the shuttered houses on both sides, the arched gateway and the warm noon light exactly as they are",
+   "negative": "horse behind carriage, horse beside carriage, horse looking back, horse face toward camera, horse eyes, second horse head, two heads, horse inside carriage, floating head, text, letters, watermark, signature",
+   "seed": 61644,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

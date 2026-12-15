@@ -271,15 +271,19 @@ def _g1_text(spec, root, langs, res, err) -> tuple:
 
 
 
-def _text_path(spec, rad) -> str:
-    """The text to compare with the recorded adapter input: the one given now, else the one recorded at init."""
-    return spec["path"] if spec["kind"] != "maison_export" else str(rad.get("input_path"))
+def _text_path(spec, rad, root=None) -> str:
+    """The text to compare with the recorded adapter input: the one given now, else the one recorded at init (a
+    repo-relative record resolves in the checkout holding `root`)."""
+    from . import sourcerights
+    if spec["kind"] != "maison_export":
+        return spec["path"]
+    return str(sourcerights.resolve_stored(rad["input_path"], root)) if rad.get("input_path") else "None"
 
 
-def _text_now(spec, rad):
+def _text_now(spec, rad, root=None):
     """The sha256 of the input text now (None when it cannot be read: that reopens G1 as well)."""
     try:
-        return _input_sha(rad.get("id"), _text_path(spec, rad))
+        return _input_sha(rad.get("id"), _text_path(spec, rad, root))
     except (ValueError, OSError):
         return None
 
@@ -1164,10 +1168,10 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                       f"{cli.PROG} status --root {root}")
     g1_event = inits[-1]
     if rad is not None:   # an adapter source: G1 holds only while the owner's evidence and the exact text still hold
-        text_now = _text_now(spec, rad)
+        text_now = _text_now(spec, rad, root)
         if text_now != rad.get("input_sha256"):
             return finish("source", "waiting", OWNER, "G1", _changed_text(spec, root, langs, rec, rad, text_now))
-        reasons = cli._clearance_problems(rsrc) if isinstance(rsrc.get("clearance"), dict) \
+        reasons = cli._clearance_problems(rsrc, root) if isinstance(rsrc.get("clearance"), dict) \
             else ["the record holds no verified clearance"]
         if reasons:
             return finish("source", "waiting", OWNER, "G1",
@@ -1563,7 +1567,7 @@ def _stage_rewrite(root, spec) -> None:
     try:
         rec = Record.load(root)
         rad = rec.data["source"].get("adapter")
-        if not isinstance(rad, dict) or _text_now(spec, rad) == rad.get("input_sha256"):
+        if not isinstance(rad, dict) or _text_now(spec, rad, root) == rad.get("input_sha256"):
             return
         res = _rewrite(spec, rec, rad)
         if res is not None:

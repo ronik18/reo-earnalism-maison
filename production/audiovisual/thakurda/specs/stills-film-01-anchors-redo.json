@@ -1,0 +1,22 @@
+{
+ "purpose": "anchor redo: narrator (no detectable face in 2 of 3, third flagged) and deputy (hands, spectacles flag) from the first round; owner still picks",
+ "note": "no \"scene\": an anchor round is not shot-plan bound; the job builder appends the house style; positive-only wording; character lines word for word from specs/world-bible.json",
+ "items": [
+  {
+   "key": "anchor-narrator-1",
+   "prompt": "the narrator, a handsome 25-year-old Bengali man, fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, fine white dhoti, long cream silk panjabi, cream shawl over one shoulder, a heavy black iron safe softly behind him, proud confident half-smile, facing the viewer with the whole face clearly visible, chest-up portrait. Calcutta, 1890s, warm afternoon light.",
+   "seed": 9101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-deputy-1",
+   "prompt": "the deputy babu, a portly 62-year-old Bengali gentleman, round jowly face, clean-shaven chin, grey bushy side-whiskers, bald crown, small round steel-rimmed spectacles, black alpaca chapkan coat over a white dhoti, standing before an arched doorway, sly genial smile, facing the viewer, the whole face clearly visible, chest-up portrait with the hands out of frame. Calcutta, 1890s, warm late-afternoon light.",
+   "seed": 9201,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "batch_id": "sheets-sg-bharat-20261214",
+ "title": "the-selfish-giant",
+ "budget_seconds": 43200,
+ "jobs": [
+  {
+   "job_id": "sheets-selfish-giant-20261214-l1",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "2f612eab2e5f02f5df7b5d39c0ccce03595e54df2a91d3e0a876c3c8d8cedf8c",
+   "inputs_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "the-selfish-giant",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-20261214-l1",
+   "exchange": true,
+   "rel_root": "production/audiovisual/selfish-giant-ref"
+  },
+  {
+   "job_id": "sheets-selfish-giant-20261214-l2",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "44d9bebffe8be965b34288cd9b05ad703860beaceebe8695759192691f1150bf",
+   "inputs_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "the-selfish-giant",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-20261214-l2",
+   "exchange": true,
+   "rel_root": "production/audiovisual/selfish-giant-ref"
+  },
+  {
+   "job_id": "sheets-selfish-giant-20261214-l3",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "2abf16c55a4cf9a299acf6b20eec34f5bd4324fb70db7b3688c0097f0a4d2222",
+   "inputs_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+   "deadline_seconds": 3587,
+   "min_vram_gib": 70,
+   "title": "the-selfish-giant",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-20261214-l3",
+   "exchange": true,
+   "rel_root": "production/audiovisual/selfish-giant-ref"
+  },
+  {
+   "job_id": "bharat-ch01-sheets-l1of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "809dcf9370f8555e11cd65d7e0804a2f92cd104a90dd5e7a828bc31fa7bed537",
+   "inputs_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "bharat-crossroads-ch01",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-l1of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/bharat-crossroads/series-ch01"
+  },
+  {
+   "job_id": "bharat-ch01-sheets-l2of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "01b3c9742eae31ca3d6653de75c10a643dbe17d5c78cef75aba1c3441f9be2ac",
+   "inputs_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "bharat-crossroads-ch01",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-l2of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/bharat-crossroads/series-ch01"
+  },
+  {
+   "job_id": "bharat-ch01-sheets-l3of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "d78293ca54e18be6e7814c29a3a392accfd1e033620e7e0d9fdd67a4d21aa1b3",
+   "inputs_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "bharat-crossroads-ch01",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-l3of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/bharat-crossroads/series-ch01"
+  },
+  {
+   "job_id": "bharat-ch01-sheets-l4of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "3e52a6ab6e79781e2ef21ec3f381295d08776b75e36dee07dcc9b54a0fd69e65",
+   "inputs_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "bharat-crossroads-ch01",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-l4of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/bharat-crossroads/series-ch01"
+  },
+  {
+   "job_id": "bharat-ch01-sheets-l5of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "0b41f66de49c5d1f359ddf073e6a7c5c4a7e087d0b0506333619b08409e9f4e1",
+   "inputs_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+   "deadline_seconds": 7037,
+   "min_vram_gib": 70,
+   "title": "bharat-crossroads-ch01",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/bharat-crossroads/series-ch01"
+  }
+ ]
+}

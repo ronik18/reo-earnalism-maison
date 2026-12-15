@@ -1,0 +1,100 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-shorts-b-crops/f01s023-4--c1.png",
+      "candidate_sha256": "b4f9bad7fba36991280c052912a378d0b0e37055460b8664d727769267a24a19",
+      "crop": {
+        "box": [
+          494,
+          0,
+          926,
+          768
+        ],
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-4",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-b-crops/f01s023-4--mask.png",
+      "mask_sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b",
+      "ops": [],
+      "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+      "source_file": "f01s023-4--c1.png",
+      "source_job": "stills-ed96d9b7-c4of4",
+      "source_kind": "stills",
+      "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f"
+    },
+    {
+      "candidate": "touchup/touchup-shorts-b-crops/f01s023-6--c1.png",
+      "candidate_sha256": "e943027e7497639a5a476940b96f0aa84aa43e84338fb24fdfc9a10c767d0386",
+      "crop": {
+        "box": [
+          570,
+          38,
+          956,
+          726
+        ],
+        "note": "inside the still's baked letterbox",
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-6",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-b-crops/f01s023-6--mask.png",
+      "mask_sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b",
+      "ops": [],
+      "source": "stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png",
+      "source_file": "f01s023-6--c1.png",
+      "source_job": "stills-ed96d9b7-c4of4",
+      "source_kind": "stills",
+      "source_sha256": "42673706e1fcbdc1a13243eeff24b34647e145e143ccf6a1273ccdc31adb156a"
+    },
+    {
+      "candidate": "touchup/touchup-shorts-b-crops/f01s023-13--c1.png",
+      "candidate_sha256": "11325ac97db05ad384586021debaa4527e6da562a75cd25996e3ff40a5ca66b3",
+      "crop": {
+        "box": [
+          516,
+          0,
+          948,
+          768
+        ],
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-13",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-b-crops/f01s023-13--mask.png",
+      "mask_sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b",
+      "ops": [],
+      "source": "stills/stills-thakurda-continuity/f01s023-13--c1.png",
+      "source_file": "f01s023-13--c1.png",
+      "source_job": "stills-thakurda-continuity",
+      "source_kind": "stills",
+      "source_sha256": "56aabd1b3601359c3c99ee9c679c2b1791f5da826d74593a56e6637a18c49670"
+    }
+  ],
+  "job_id": "touchup-shorts-b-crops",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "1e6739856aa2dae0ad4e5467cc325b2976ff8dc9c1e9ac0435b05804a0baf7a1",
+  "target": "film-01"
+}

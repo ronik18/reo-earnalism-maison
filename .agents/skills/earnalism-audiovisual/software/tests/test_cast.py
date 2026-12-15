@@ -69,7 +69,7 @@ class CastTests(unittest.TestCase):
 
     # ---------------------------------------------------------------- helpers
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", TITLE)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--slug", TITLE)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         return cli._plan_units(json.loads((self.root / "plan.json").read_text()))
 

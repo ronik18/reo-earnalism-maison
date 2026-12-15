@@ -1,0 +1,296 @@
+{
+  "blocking_fails": [
+    "picture.shot_scores",
+    "motion.clips_gate",
+    "story.episodes",
+    "story.hook_recap",
+    "story.score_arc"
+  ],
+  "dimensions": {
+    "captions": {
+      "fails": 0,
+      "score": 100
+    },
+    "label": {
+      "fails": 0,
+      "score": 100
+    },
+    "motion": {
+      "fails": 1,
+      "score": 0
+    },
+    "picture": {
+      "fails": 1,
+      "score": 50
+    },
+    "sound": {
+      "fails": 0,
+      "score": 100
+    },
+    "story": {
+      "fails": 3,
+      "score": 0
+    }
+  },
+  "evidence": {
+    "captions": "17eb11762927f6e4b1da0ade108989ab8b7f8369aa1d3a4c8431036cfb26e5b6",
+    "film_score": "edf81e00696bac71c91847948e09765575e1f6229f3e50fbc2efce314e0e10ba",
+    "narration": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+    "qc": "c4f7904b3914d648013e67de8e00f681312a1ad9a70113b4c426bf7ade4bceb8"
+  },
+  "film": {
+    "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+    "path": "film/film-01/film-01.mp4"
+  },
+  "items": [
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "picture",
+      "fix": {
+        "text": "score the shots: python3 -m eav.cli shot-score --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1",
+        "who": "root"
+      },
+      "id": "picture.shot_scores",
+      "measured": "no shot score files of film-01 under quality/shots",
+      "status": "not_run",
+      "threshold": "every shot >= 75"
+    },
+    {
+      "blocking": true,
+      "cites": "quality/film-01.json sha256 edf81e00696b",
+      "dimension": "picture",
+      "fix": {
+        "text": "score the current cut, or fix its findings and rerun film: python3 -m eav.cli film-score film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "picture.film_score",
+      "measured": "94.6 (picture 22.76)",
+      "status": "pass",
+      "threshold": ">= 80"
+    },
+    {
+      "blocking": false,
+      "cites": "",
+      "dimension": "motion",
+      "fix": {
+        "text": "advice only: re-plan the shot lengths towards the style pack's pace: python3 -m eav.cli plan-shots --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "motion.shot_span",
+      "measured": "172 of 404 cut(s) outside it: f01s001-1 3.0 s, f01s001-7 3.5 s, f01s001-11 1.4 s, f01s001-12 6.9 s, f01s001-14 2.0 s and 167 more",
+      "status": "advisory",
+      "threshold": "each cut 3.5-6 s (the confirmed style pack's pace)"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "motion",
+      "fix": {
+        "text": "regenerate or retouch the failing take (the motion gate), then python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "motion.clips_gate",
+      "measured": "25 Wan shot(s) in the cut have no shot score, so no motion gate state",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "blocking": true,
+      "cites": "quality/accepted@2026-12-02T15:11:42.019885+00:00",
+      "dimension": "sound",
+      "fix": {
+        "text": "run the word check of the narration takes when an ASR rate is measured: python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda; until then the owner listens to the lines it would have checked",
+        "who": "operator"
+      },
+      "id": "sound.narration",
+      "measured": "score 74.1; words: 0 of 77 take(s) checked; NOT RUN on f01s001-t01, f01s001-t02, f01s002-t01, f01s002-t02, f01s003-t01 and 72 more",
+      "status": "advisory",
+      "threshold": ">= 80, every take's word check run and clean"
+    },
+    {
+      "blocking": true,
+      "cites": "film/film-01/film-01.mp4",
+      "dimension": "sound",
+      "fix": {
+        "text": "re-balance the scene mixes (cue) and rerun film: python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "sound.loudness",
+      "measured": "-15.9 LUFS",
+      "status": "pass",
+      "threshold": "-16 LUFS +- 1"
+    },
+    {
+      "blocking": true,
+      "cites": "film/film-01/film-01.mp4",
+      "dimension": "sound",
+      "fix": {
+        "text": "re-balance the scene mixes (cue) and rerun film: python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "sound.true_peak",
+      "measured": "-2.2 dBTP",
+      "status": "pass",
+      "threshold": "<= -1.5 dBTP"
+    },
+    {
+      "blocking": true,
+      "cites": "qc/report.json",
+      "dimension": "sound",
+      "fix": {
+        "text": "re-balance the scene mix (cue) and run qc: python3 -m eav.cli qc --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "sound.voice_margin",
+      "measured": "28 scene(s) within it",
+      "status": "pass",
+      "threshold": "voice over music 16-18 dB in every scene"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "story",
+      "fix": {
+        "text": "python3 -m eav.cli episodes --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --score",
+        "who": "root"
+      },
+      "id": "story.episodes",
+      "measured": "no episode score of film-01 (quality/episodes-01.json)",
+      "status": "not_run",
+      "threshold": "every episode >= 80"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "story",
+      "fix": {
+        "text": "plan the episodes with a recap on every episode after the first: python3 -m eav.cli episodes --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --plan",
+        "who": "operator"
+      },
+      "id": "story.hook_recap",
+      "measured": "film-01 has no film.episodes.json of this cut",
+      "status": "not_run",
+      "threshold": "a hook on every episode; a recap of 10-15 s on every episode after the first"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "story",
+      "fix": {
+        "text": "build the confirmed score arc's edge cues, then rerun film: python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "story.score_arc",
+      "measured": "the confirmed score arc has no edge cue to place: film-01 has no episodes plan",
+      "status": "not_run",
+      "threshold": ""
+    },
+    {
+      "blocking": false,
+      "cites": "make/critique/report.json",
+      "dimension": "story",
+      "fix": {
+        "text": "advice only (proposal; `met` is never an approval): rerun the critique loop and answer its judged items in critique-review-NN.json: python3 -m eav.cli critique-loop --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1",
+        "who": "root"
+      },
+      "id": "story.critique_expectations",
+      "measured": "verdict 'open' (stop: none recorded) after 1 round(s); not_run: captions.bengali_glyphs:judged:bengali_glyph_rendering, continuity.season:rubric_report, continuity.shorts_close_loop:judged:shorts_close_loop, labels.ai_licence:rubric_report, packaging.click_appeal:judged:title_thumbnail_appeal and 14 more",
+      "status": "advisory",
+      "threshold": "the critique loop's final verdict `met`, with no judged item not_run"
+    },
+    {
+      "blocking": true,
+      "cites": "quality/film-01.json",
+      "dimension": "captions",
+      "fix": {
+        "text": "re-time the narration or split the clause, then rerun film: python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "captions.accuracy",
+      "measured": "captions clean; every cue on its narration unit",
+      "status": "pass",
+      "threshold": "captions within film.captions' limits and every cue on its measured narration unit"
+    },
+    {
+      "blocking": true,
+      "cites": "film/film-01/film-01.vtt",
+      "dimension": "captions",
+      "fix": {
+        "text": "split or re-time the over-fast cue, then rerun film: python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "captions.cps",
+      "measured": "every cue is within the reading speed",
+      "status": "pass",
+      "threshold": "at most 15 characters/s (bn)"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "label",
+      "fix": {
+        "text": "rebuild the film from the child record, which carries the label: python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "label.ai_translation",
+      "measured": "the source language: the film carries no label and none is asked",
+      "status": "pass",
+      "threshold": "no label on the source"
+    },
+    {
+      "blocking": true,
+      "cites": "film/film-01/film-01.mp4",
+      "dimension": "label",
+      "fix": {
+        "text": "rebuild the film (its container metadata carries the AI disclosure): python3 -m eav.cli film --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --shots",
+        "who": "root"
+      },
+      "id": "label.disclosure",
+      "measured": "the AI disclosure is in the container metadata",
+      "status": "pass",
+      "threshold": "the container's comment and description say 'Illustrations and narration are AI-generated (Earnalism).'"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "label",
+      "fix": {
+        "text": "re-import the stem or still with its licence record, then rerun cue and film: python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "label.licences",
+      "measured": "84 stem(s) in 28 music job(s), the sounds and the stills carry a licence record ",
+      "status": "pass",
+      "threshold": "every stem, sound and still has a verified licence record"
+    },
+    {
+      "blocking": true,
+      "cites": "",
+      "dimension": "label",
+      "fix": {
+        "text": "correct the world bible, or the owner records a reason in picks/gate-overrides.json: python3 -m eav.cli lookbook-check --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "who": "root"
+      },
+      "id": "label.period",
+      "measured": "no period-wrong term (bengal-1880s)",
+      "status": "pass",
+      "threshold": "no period-wrong term in the world bible, or the owner's recorded reason for it"
+    }
+  ],
+  "label": null,
+  "lang": "bn",
+  "pack": {
+    "id": "classic-literature",
+    "sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+    "version": "1"
+  },
+  "role": "source",
+  "rubric": {
+    "sha256": "9e0d3dbbb35bc791b74c1826c0596752f5fea1ab238d5e3c712ca7b73fc5314f",
+    "version": "1"
+  },
+  "schema": "eav.rubric-report/1",
+  "target": "film-01",
+  "verdict": "blocked"
+}

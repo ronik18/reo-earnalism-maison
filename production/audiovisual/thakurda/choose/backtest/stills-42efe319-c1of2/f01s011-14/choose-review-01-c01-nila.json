@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "bf251d67f6a198206965ec9cdd7020dbfafd3bb69917680e783e020d19f67ad6",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-14",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 2,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 4
+    }
+  },
+  "evidence": {
+    "A": {
+      "composition": "the face is sliced by the right edge and four men crowd the left, so the close-up has no clear single focal point",
+      "anatomy": "a rope-like stem hangs from the mouth across the chin, lower right, and the face is oversized and skewed",
+      "story": "a group scene with a distorted, hard-staring face, not a single politely blank neighbour"
+    },
+    "C": {
+      "anatomy": "look only: eyes, nose and pressed lips read cleanly; faint cut-out halo outlines round the blurred men behind"
+    }
+  },
+  "runner_up_wins_if": "B would win only if C halo outlines or the draped head cloth were judged a worse defect than B thin black bar at the top edge and alarmed gaze"
+}

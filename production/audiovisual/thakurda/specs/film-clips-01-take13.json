@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s001"
+ ],
+ "items": [
+  {
+   "key": "f01s001-12-t6",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 76300,
+   "width": 896,
+   "height": 512,
+   "prompt": "A small flock of dark pigeons lifts from the roof edge and flies in a slow wide arc across the glowing full moon, wings beating steadily, while row after row of clay lamps flare into golden flame along the balconies below. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s001-12-t6-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t6",
+   "seed": 76301,
+   "width": 896,
+   "height": 512,
+   "prompt": "The pigeons glide on across the moon and away over the roofline into the night sky while a wave of golden light climbs the pillars and the whole mansion glows like noon. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}

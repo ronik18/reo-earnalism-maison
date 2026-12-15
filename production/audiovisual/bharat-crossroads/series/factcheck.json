@@ -1,0 +1,228 @@
+{
+  "schema": "eav.series-factcheck/1",
+  "scripts_sha256": "cf99d828c803044634b398fd47f90eb44900dd5fe5b3ae126174f4d96b9eb4d3",
+  "by": "Claude Sonnet 5.5, independent AI reviewer (owner-approved 2026-12-07)",
+  "role": "reviewer",
+  "at": "2026-12-07",
+  "method": "Every cited paragraph was compared with series/chapters/14.txt (sha256 93e535d1...; matches manifest.json) programmatically and by reading; all 31 chapter paragraphs were also found in source/manuscript-numbered.txt. The factual specifics were additionally compared with the reviewer's background knowledge; no network or primary source (UNSC text, KRC report, joint statements) was opened. 'supported' means the script says what the cited chapter says; evaluative or attributed passages are supported as the chapter's claims, not as independently established facts. This is not a legal, defamation or sensitivity review: those stay open for the owner.",
+  "claims": [
+    {
+      "anchor_index": 1,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Chapter heading line. Editorial: the adapter already emits the episode title as a heading, so this line and anchor 2 repeat headings (spoken twice unless trimmed); not a fact issue."
+    },
+    {
+      "anchor_index": 2,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Chapter title line; repeats the emitted episode heading (anchor 0). Editorial only."
+    },
+    {
+      "anchor_index": 3,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Narrative scene-setting; concrete claims (1974 'peaceful nuclear explosion', India's CTBT refusal, May 1998) match the chapter and the reviewer's background knowledge. Atmospheric detail (shafts, signals) is the chapter's own framing."
+    },
+    {
+      "anchor_index": 5,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. March 1998 return to office, the 13-day 1996 government and the BJP-led coalition are consistent with the chapter and the reviewer's background knowledge. 'Paradox' characterisations are the chapter's own descriptive judgement."
+    },
+    {
+      "anchor_index": 6,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Dates (11 and 13 May 1998), UNSC Resolution 1172 of 6 June 1998 and its content are as the chapter states and match the reviewer's recollection of the public record. Not re-checked against the resolution text (no network)."
+    },
+    {
+      "anchor_index": 8,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Supporters/critics positions are attributed as opinion in the chapter; Pakistan's Chagai tests in late May 1998 match the record. Stated as contested views, not as the script's own claim."
+    },
+    {
+      "anchor_index": 9,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Letter to President Clinton, its leak, Jaswant Singh-Strobe Talbott dialogue are as the chapter states and consistent with the public record; 'angered Beijing' is the chapter's claim."
+    },
+    {
+      "anchor_index": 10,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Short transition line."
+    },
+    {
+      "anchor_index": 11,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Bus to Lahore February 1999, Wagah crossing, meeting with Nawaz Sharif, the Lahore Declaration of 21 February 1999 and the accompanying MoU are as the chapter states and consistent with the public record."
+    },
+    {
+      "anchor_index": 12,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Interpretive paragraph (what Vajpayee 'understood', the purpose of Lahore) is the chapter author's judgement, supported as the chapter's claim, not as an independently established fact."
+    },
+    {
+      "anchor_index": 13,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Short transition line."
+    },
+    {
+      "anchor_index": 14,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Spring 1999 Kargil intrusion; the Kargil Review Committee quotation 'complete and total surprise' and the finding about no clear prior assessment are as the chapter states and match the reviewer's recollection of the KRC report."
+    },
+    {
+      "anchor_index": 16,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Geography, restraint on crossing the LoC and the stated Indian objective are as the chapter states; 'strategically important' is the chapter's judgement."
+    },
+    {
+      "anchor_index": 17,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Tololing, Tiger Hill, Nawaz Sharif's 4 July 1999 Washington visit and 'great cost' are as the chapter states and consistent with the record. 'Helped India diplomatically' is the chapter's judgement."
+    },
+    {
+      "anchor_index": 18,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Kargil as military and diplomatic success with institutional failures, and the Review Committee's follow-on reforms, as the chapter states. The 'indictment' and 'complacency behind it' framing is the chapter's evaluative judgement."
+    },
+    {
+      "anchor_index": 19,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Short transition line."
+    },
+    {
+      "anchor_index": 20,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. IC-814 hijack on 24 December 1999 from Kathmandu, landing at Kandahar under Taliban control, release of Masood Azhar, Ahmed Omar Saeed Sheikh and Mushtaq Ahmed Zargar, and Azhar's later founding of Jaish-e-Mohammed are as the chapter states and consistent with the public record. 'Linked to future attacks' is hedged in the chapter. Names real people and groups: sensitivity/legal read stays with the owner."
+    },
+    {
+      "anchor_index": 21,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Rubaiya Sayeed comparison, the hostage dilemma, and the critic/defender positions are attributed in the chapter as contested views, not asserted as fact. 'Strategically, Kandahar strengthened the perception...' is the chapter's judgement. Legal/sensitivity read stays with the owner."
+    },
+    {
+      "anchor_index": 22,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. July 2001 Agra summit with Musharraf, his Kargil-era army chief role and presidency after the 1999 coup (compressed but accurate), and the summit's failure over Kashmir and terrorism language are as the chapter states and consistent with the record."
+    },
+    {
+      "anchor_index": 23,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. 13 December 2001 Parliament attack, India's attribution to Lashkar-e-Taiba and Jaish-e-Mohammed (stated as India's blame, not as established fact), Operation Parakram and its roughly ten-month standoff are as the chapter states and consistent with the record. Names groups and a state: owner's legal/sensitivity read still open."
+    },
+    {
+      "anchor_index": 25,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Both camps on Parakram are given as 'some analysts / others', and the closing question is left open, as in the chapter. Supported as the chapter's balanced framing."
+    },
+    {
+      "anchor_index": 26,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. April 2003 Srinagar gesture, November 2003 ceasefire and the January 2004 Islamabad joint statement are as the chapter states and consistent with the record; Musharraf's assurance and Vajpayee's reply are paraphrased in the chapter, not quoted. Exact wording not re-checked against the statement."
+    },
+    {
+      "anchor_index": 27,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Interpretive summary of Vajpayee's Pakistan policy; the chapter author's judgement, supported as such."
+    },
+    {
+      "anchor_index": 28,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Impressionistic national-mood passage and the live-television observation are the chapter's own framing; no checkable figures. Supported as the chapter's claim, not independently established."
+    },
+    {
+      "anchor_index": 29,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Mixed-but-favourable economic ledger and the Golden Quadrilateral are as the chapter states and plausible against the public record; no figures are given. Evaluative."
+    },
+    {
+      "anchor_index": 30,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Defence Intelligence Agency and Integrated Defence Staff created in the early 2000s, the CDS recommendation remaining unrealised for a long time, are as the chapter states and consistent with the record. The Review Committee link is the chapter's account."
+    },
+    {
+      "anchor_index": 31,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Summary verdict paragraph restating earlier cited events plus the critics'/defenders' views, attributed as such. Evaluative."
+    },
+    {
+      "anchor_index": 33,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Gain-against-cost summary of the main episodes restating earlier cited events; 'one of the more stable openings' is the chapter's comparative judgement."
+    },
+    {
+      "anchor_index": 34,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Biographical/impressionistic paragraph (pauses, firmness and melancholy, poetry); the chapter's own characterisation, no checkable specifics beyond Vajpayee's poetry. Supported as the chapter's claim only."
+    },
+    {
+      "anchor_index": 35,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. May 2004 election defeat despite the 'India Shining' campaign is as the chapter states and consistent with the record; causal explanations are listed as factors the chapter says 'mattered'."
+    },
+    {
+      "anchor_index": 36,
+      "n": 14,
+      "verdict": "supported",
+      "note": "Script paragraph is word-for-word a paragraph of series/chapters/14.txt (checked programmatically after stripping the [14] marker) and that paragraph is present in source/manuscript-numbered.txt. Hand-over to Manmohan Singh; forward-looking framing, and the Mumbai line is metaphorical. No checkable specifics beyond Singh succeeding Vajpayee."
+    }
+  ],
+  "story_blocks_reviewed": [
+    {
+      "anchor_index": 4,
+      "ok": true,
+      "note": "Hook: lists three events the chapter covers (tests, Lahore bus, Kargil) and the 1998-2004 span. No claim beyond the chapter."
+    },
+    {
+      "anchor_index": 7,
+      "ok": true,
+      "note": "'The world answered the tests sharply' restates anchor 6 (the chapter says 'responded sharply'); the supporters/critics question is answered by the next paragraph (anchor 8)."
+    },
+    {
+      "anchor_index": 15,
+      "ok": true,
+      "note": "Restates the 'shock' of anchor 14 and signposts anchor 16 (geography, restraint on crossing the LoC). No new claim."
+    },
+    {
+      "anchor_index": 24,
+      "ok": true,
+      "note": "'Nearly ten months' and 'did not launch a full-scale war' are in anchor 23; the prudence/pressure/usable-options question is the chapter's own open question (anchor 25). No new claim."
+    },
+    {
+      "anchor_index": 32,
+      "ok": true,
+      "note": "Signposts anchor 33 (gain against cost, Pokhran to Parakram); the chapter does exactly that. No new claim."
+    },
+    {
+      "anchor_index": 37,
+      "ok": false,
+      "note": "OPEN FOR THE OWNER. Two parts the chapter does not support: (1) 'Next film: after Mumbai ...' is a promise about a film that does not exist yet and about a chapter this review did not see; chapter 14 says only that Mumbai 'still waited' for 'the next grammar of terror'; (2) the question carries the premise that 'the answer public rage expects may be the one terrorists desire', which is not in chapter 14. The first half (Singh inherits nuclear India and a tentative Pakistan opening) is supported by anchor 36. The verifier does not require story blocks, so this does not fail the file, but edit or confirm the teaser before it is spoken."
+    }
+  ]
+}

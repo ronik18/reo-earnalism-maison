@@ -34,3 +34,7 @@ the revids below were recorded on 28 November 2026 and re-fetched by id):
 - `kathamala-1877-index.json`: Index page (`নির্ঘণ্ট:কথামালা - ঈশ্বরচন্দ্র বিদ্যাসাগর (১৮৭৭).pdf`), revid 1900460; the Bengali source record.
 - `townsend-routledge-index.json`: Index page (`Index:Three hundred Aesop's fables (Townshend).djvu`), revid 11886800; its `oldid` is the Townsend `--source-ref` (ruling F2).
 - `townsend-routledge-work.json`: `action=parse&page=Three Hundred Æsop's Fables&prop=wikitext|revid`, revid 15954086; the contents list has 313 entries.
+
+Kabuliwala (fetched 12 December 2026, same client rules; current revisions, proofread quality as the API returned it, all level 4):
+
+- `kabuliwala-api-pages.json`: scan pages ১৮৮-১৯৮ of `গল্পগুচ্ছ (প্রথম খণ্ড).djvu` (Visva-Bharati, new edition Bhadra 1353 BS, reprint Chaitra 1357 BS), transcluded by the work page `গল্পগুচ্ছ (প্রথম খণ্ড)/কাবুলিওয়ালা` revid 1990818 (the `--source-ref` oldid). The Index page (revid 1712030) carries no publisher metadata; the edition comes from scan page ২ (revid 1984057).

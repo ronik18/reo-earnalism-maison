@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f916a6d67b12f02958130cbf2a4cdb8c498b32b4b1e354f441e368be7630710e",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-16",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "metal wall boxes with plates, a wall lamp and a tangle of overhead wire read as modern fittings, with a red shop sign carrying stray lettering in the lane"
+    },
+    "B": {
+      "period": "a heavy tangle of overhead cables and a green street sign with lettering look modern, and the wall carries a snowflake wallpaper pattern",
+      "story": "the garland hangs against a side wall and window rather than on the arched doorway itself, and the dim interior with white bars top and bottom leaves the lane only partly bright"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's stray seated boy and wall fittings were judged intrusive for a doorway that should be empty, and its deep arch framing and quiet empty lane were preferred to A's busier detail"
+}

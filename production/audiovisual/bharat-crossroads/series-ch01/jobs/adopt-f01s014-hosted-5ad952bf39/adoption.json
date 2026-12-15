@@ -1,0 +1,299 @@
+{
+  "binding": {
+    "clips": {
+      "7": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/veo-3.1-lite-el",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 71,
+        "source": {
+          "job_id": "yG71uZTkYV3vpT3WMPDn",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite-el",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s014-7h.mp4",
+            "frames": 192,
+            "key": "f01s014-7h",
+            "motion_gate": "gated on adoption",
+            "sha256": "868fb03d3f5f488661a8dc303d672d941a381b0bdbfaaacac70ddc1357054c6f"
+          }
+        ]
+      },
+      "8": {
+        "frames": 192,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/veo-3.1-lite-el",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 70,
+        "source": {
+          "job_id": "zHVdtIg17Hi9rriQwTYf",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite-el",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s014-8h.mp4",
+            "frames": 192,
+            "key": "f01s014-8h",
+            "motion_gate": "gated on adoption",
+            "sha256": "e70a33df6f25f1ade95b05d2dd4c8d7952a89d958072e91b3020e9d87faa5a49"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "7": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 2424,
+        "file": "f01s014-7-el.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0187,
+            "last_hist": 0.0633,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 0,
+            "needs_review": false,
+            "notes": [
+              "NOT JUDGED: no eye on a face found (look at the sheet; with a character expected this is a review finding)"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "yG71uZTkYV3vpT3WMPDn",
+        "key": "f01s014-7h",
+        "model": "veo-3.1-lite-el",
+        "needs_frames": 71,
+        "prompt": "Image-to-video of the given still, slow aerial glide forward: the braided river winds through barren mountains, light moving on the water; flat hand-drawn illustration look, no lettering, no people, no faces.",
+        "provider": "ElevenLabs",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T15:06:24Z",
+        "sha256": "868fb03d3f5f488661a8dc303d672d941a381b0bdbfaaacac70ddc1357054c6f",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "af573fe3f3d66e37bd4d9e365b5dc0ca848ee066e5fb5b85cc4c65baf339219d",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      },
+      "8": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 2424,
+        "file": "f01s014-8-el.mp4",
+        "film_frames_covered": 192,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0335,
+            "last_hist": 0.1036,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 16,
+            "needs_review": true,
+            "notes": [
+              "REVIEW double pupil: frames 38-38 (1 samples); two pupils in one eye: r 6.4 at (772,381) and r 3.6 at (794,375), 2.28x apart, sclera between 1.0",
+              "REVIEW double pupil: frames 46-46 (1 samples); two pupils in one eye: r 6.0 at (792,359) and r 6.0 at (771,380), 2.47x apart, sclera between 0.91"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "zHVdtIg17Hi9rriQwTYf",
+        "key": "f01s014-8h",
+        "model": "veo-3.1-lite-el",
+        "needs_frames": 70,
+        "prompt": "Image-to-video of the given still, locked-off: water pours through the row of iron sluice gates into the canal, spray and ripples; the camera does not move; flat hand-drawn illustration look, no lettering, no people, no faces.",
+        "provider": "ElevenLabs",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T15:06:24Z",
+        "sha256": "e70a33df6f25f1ade95b05d2dd4c8d7952a89d958072e91b3020e9d87faa5a49",
+        "source": {
+          "fps": 24.0,
+          "frames": 192,
+          "seconds": 8.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "e927203bb88b09011fd935032c4edf69cd3845f0d592d8a49af66d4626409515",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s014-7h.mp4": "868fb03d3f5f488661a8dc303d672d941a381b0bdbfaaacac70ddc1357054c6f",
+    "clips/f01s014-8h.mp4": "e70a33df6f25f1ade95b05d2dd4c8d7952a89d958072e91b3020e9d87faa5a49"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1740,
+      "import_credits": {
+        "ElevenLabs": 4848
+      },
+      "month_cap": 3600,
+      "month_credits_after": {},
+      "providers": {
+        "ElevenLabs": {
+          "cap": {
+            "film": null,
+            "month": null
+          },
+          "checked": false,
+          "film_credits_after": 22088,
+          "month_credits_after": {
+            "2026-12": 22088
+          },
+          "reason": "unchecked: the owner has given no cap for this provider (references/hosted-policy.json provider_caps is null)",
+          "unit": "ElevenLabs credits"
+        }
+      },
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 4848
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s014-7h",
+        "model": "veo-3.1-lite-el",
+        "shot": 7,
+        "source_job": "yG71uZTkYV3vpT3WMPDn",
+        "width": 1280
+      },
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s014-8h",
+        "model": "veo-3.1-lite-el",
+        "shot": 8,
+        "source_job": "zHVdtIg17Hi9rriQwTYf",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s014"
+  },
+  "job_id": "adopt-f01s014-hosted-5ad952bf39",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s014-7h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    },
+    "f01s014-8h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "70cb836d934457cdbc0af68a7d1b5c9f0aad31f1be2ede25af83c9148febba17",
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s014/hosted-el.json",
+    "sha256": "9b4653fa29f635da2a2b06113af8e2a073ca1ddb6b089ed2a0dd6e957646bcfa"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

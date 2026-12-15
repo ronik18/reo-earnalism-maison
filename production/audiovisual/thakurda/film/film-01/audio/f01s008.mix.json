@@ -1,0 +1,77 @@
+{
+  "bed": "f01s008.bed.9cce0801bcff.wav",
+  "bed_sha256": "9cce0801bcff26143f01c8de14d8d3ab68a74b985b53c0b219c5faecb748660b",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 18.863,
+        "dur": 23.081,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.94,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "crowd murmur"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+        "sfx": "crowd murmur",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 29.434,
+        "dur": 2.216,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.94,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "paper rustle"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/paper-rustle.wav",
+        "sfx": "paper rustle"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "351435da41e2fc6407a50454cf7a3e3b06ed407f3e5b7a385fcb2d749b1c3354",
+    "a34bc9dd511f03cebd231ebd89511f556c57e37ac7d5de7d82e9e84dde27e8bb",
+    "e39e70648c8ff65670f6add2d894cfcbb07b820ea050f89df486b56b95e51641",
+    "e9bdcd623556652a77a7e1a0ad3c8cb084238ec02f794eb6a964d37f940aa3bc",
+    "2c95eb31dc6cf3a5c1933782815d920885b83a8546c0ba3da2dc9d16a472325c"
+  ],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 33.2,
+  "peak_limited_db": 0.0,
+  "scene": "f01s008",
+  "seconds": 41.944,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s008-drone-743548109",
+    "phrase": "f01s008-phrase-743548111",
+    "solo": "f01s008-solo-743548110"
+  },
+  "stems_job": "music-f01s008-arc",
+  "tail": "f01s008.tail.wav",
+  "true_peak": -3.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s008.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "9344af50c9943ca931b118b882b16687426f59735d16aa154d5a8fd638105861",
+  "voided_keep": []
+}

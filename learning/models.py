@@ -125,10 +125,12 @@ class QuizAttempt(models.Model):
 
 
 class Certificate(models.Model):
-    """Completion certificate for one published track; its id is the public verification code.
+    """A member's completion BADGE for one published track; its id is the public share code.
 
-    Holds only the name the member typed for it. Shown at /<locale>/certificates/<id>/ to anyone
-    with the link; withdrawn (deleted) by its owner, and removed when the account is deleted.
+    Holds only the name the member typed for it. Shown at its public badge page to anyone with the
+    link; withdrawn (deleted) by its owner, and removed when the account is deleted. The class,
+    table (maison_certificate) and constraint names keep the older 'certificate' wording as stable
+    technical identifiers; no migration renames them and members never see them.
     """
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     user=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='certificates')

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-study-day",
+   "prompt": "the narrator's small front study on the lane: whitewashed walls, a red-oxide floor, a plain teak writing table with an inkpot, a dip pen and blank cream pages, a cane-backed chair, a low shelf of plain dark cloth-bound books, an iron-barred window with a wooden shutter onto the lane, daylight through the window, the chair empty, empty of people",
+   "seed": 94201,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, open book with writing, calendar, poster, framed picture, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-street-door-day",
+   "prompt": "the arched street door of the narrator's house with a plain wooden bench beside it, the brick lane in front, ochre louvred shutters, the bench empty, daylight, empty of people",
+   "seed": 94202,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, house number, nameplate, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta brick lane of two-storey lime-plastered houses with flat roofs and parapets, louvred shutters in muted ochre and brown, kerosene lamps on wall brackets, a clear sky above the parapets, the lamps unlit, clear midday light, deserted, empty of people",
+   "seed": 94203,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, shop sign, cart, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-inner-courtyard-day",
+   "prompt": "the inner apartments round a small paved courtyard, a tulsi platform, a brass water pot, a doorway curtained with a plain cotton cloth, soft daylight, empty of people",
+   "seed": 94204,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

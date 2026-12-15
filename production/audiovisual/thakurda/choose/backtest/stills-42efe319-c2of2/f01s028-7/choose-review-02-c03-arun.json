@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "da65fe3dd71bbb687b7aa9182746b13c6e196db31093a9f3924ebb65e401fd52",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-7",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "the sari is dark navy with a barely visible grey border, not a faded blue with a narrow white border; the bangles are brown loops, not glass"
+    },
+    "B": {
+      "story": "only one thick gold bangle, not a pair of thin glass ones, and the light comes from behind the sari rather than as a bar across it"
+    },
+    "C": {
+      "period": "a four-poster bed with posts and a chest of drawers with round knobs reads as a Western bedroom, not a plank bed",
+      "identity": "the sari is a bright saturated teal, not faded, and sits on a mattress with a pillow",
+      "story": "one ornate gold bangle instead of a pair of thin glass ones, and no bar of light across the sari"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its pair of bangles and light bar across the pillow mattered more than the sari's colour"
+}

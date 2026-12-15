@@ -1,0 +1,459 @@
+{
+  "categories": {
+    "consistency": 9.62,
+    "delivery": 6.67,
+    "mix": 19.59,
+    "pacing": 15.0,
+    "picture": 14.87,
+    "sync": 20.0
+  },
+  "checks": {
+    "consistency": {
+      "drift": {
+        "loss": 0.038,
+        "points": 9.62,
+        "value": {
+          "flagged": 3,
+          "median_delta_e": 21.88,
+          "pairs": 263
+        }
+      }
+    },
+    "delivery": {
+      "duration": {
+        "loss": 1.0,
+        "points": 0.0,
+        "value": {
+          "expected_s": 1295.315,
+          "film_s": 1321.827
+        }
+      },
+      "faststart": {
+        "loss": 0.0,
+        "points": 3.33,
+        "value": true
+      },
+      "format": {
+        "loss": 0.0,
+        "points": 3.33,
+        "value": {
+          "wrong": []
+        }
+      }
+    },
+    "mix": {
+      "intelligibility": {
+        "loss": 0.0826,
+        "points": 4.59,
+        "value": {
+          "lag_ms": 0.0,
+          "masked": 10,
+          "method": "mix residual",
+          "min_speech_over_music_db": 5.1,
+          "windows": 1210
+        }
+      },
+      "jumps": {
+        "loss": 0.0,
+        "points": 5.0,
+        "value": {
+          "jumps": 0,
+          "pairs": 371,
+          "source": "mix.wav"
+        }
+      },
+      "loudness": {
+        "loss": 0.0,
+        "points": 5.0,
+        "value": {
+          "lufs": -16.4,
+          "target": -16.0
+        }
+      },
+      "true_peak": {
+        "loss": 0.0,
+        "points": 5.0,
+        "value": -1.9
+      }
+    },
+    "pacing": {
+      "scene_change": {
+        "loss": 0.0,
+        "points": 7.5,
+        "value": {
+          "flagged": 0,
+          "scenes": 26
+        }
+      },
+      "still_span": {
+        "loss": 0.0,
+        "points": 7.5,
+        "value": {
+          "flagged": 0,
+          "shots": 344,
+          "span_s": {
+            "max": 6.8,
+            "median": 3.8,
+            "min": 0.9
+          }
+        }
+      }
+    },
+    "picture": {
+      "black": {
+        "loss": 0.3333,
+        "points": 3.33,
+        "value": {
+          "events": 1
+        }
+      },
+      "crop": {
+        "loss": 0.0,
+        "points": 5.0,
+        "value": {
+          "max_crop_loss": 0.016,
+          "over_cropped": 0
+        }
+      },
+      "freeze": {
+        "loss": 1.0,
+        "points": 0.0,
+        "value": {
+          "events": 7,
+          "exempt_static": 0
+        }
+      },
+      "resolution": {
+        "loss": 0.0,
+        "points": 5.0,
+        "value": {
+          "max_upscale": 1.429,
+          "upscaled": 0
+        }
+      },
+      "sharpness": {
+        "loss": 0.692,
+        "points": 1.54,
+        "value": {
+          "dark_smooth": 1,
+          "median": 148.9,
+          "soft": 20
+        }
+      }
+    },
+    "sync": {
+      "cues": {
+        "loss": 0.0,
+        "points": 10.0,
+        "value": {
+          "cues": 390,
+          "off": 0,
+          "units": 379
+        }
+      },
+      "cuts": {
+        "loss": 0.0,
+        "points": 10.0,
+        "value": {
+          "cuts": 25,
+          "off": 0
+        }
+      }
+    }
+  },
+  "delivery": "youtube",
+  "duration_s": 1321.827,
+  "elapsed_s": 320.0,
+  "film_path": "film/film-01/film-01.mp4",
+  "film_sha256": "66c5e3e807cb03fa29124ece38838ad1c0b483cbb519820cb6fc811576f90b9c",
+  "findings": [
+    {
+      "at_s": 18.57,
+      "category": "mix",
+      "detail": "the score swells and drops in 29 short pauses between words (first at 18.6 s): smooth the duck",
+      "fix": "listen"
+    },
+    {
+      "at_s": 72.92,
+      "category": "picture",
+      "detail": "dark still f01s001-19 (mean luminance 0.14 < 0.18) is smooth (0.33 x the film median): look whether it is soft or a night shot",
+      "fix": "listen"
+    },
+    {
+      "at_s": 72.92,
+      "category": "consistency",
+      "detail": "stills f01s001-18 -> f01s001-19 differ by 75.7 mean Lab (film median 21.9): possible look or character drift",
+      "fix": "listen"
+    },
+    {
+      "at_s": 77.0,
+      "category": "mix",
+      "detail": "music within 7.9 dB of speech (77.0-78.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 92.37,
+      "category": "picture",
+      "detail": "still f01s002-4 is soft (Laplacian variance 42, 0.28 x the film median)",
+      "fix": "regenerate_still:f01s002-4"
+    },
+    {
+      "at_s": 99.46,
+      "category": "picture",
+      "detail": "frozen video 99.46-102.00 s (2.54 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 105.58,
+      "category": "picture",
+      "detail": "still f01s002-7 is soft (Laplacian variance 43, 0.29 x the film median)",
+      "fix": "regenerate_still:f01s002-7"
+    },
+    {
+      "at_s": 117.55,
+      "category": "consistency",
+      "detail": "stills f01s002-8 -> f01s002-10 differ by 70.1 mean Lab (film median 21.9): possible look or character drift",
+      "fix": "listen"
+    },
+    {
+      "at_s": 123.0,
+      "category": "mix",
+      "detail": "music within 7.7 dB of speech (123.0-124.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 131.0,
+      "category": "mix",
+      "detail": "music within 5.1 dB of speech (131.0-132.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 175.0,
+      "category": "mix",
+      "detail": "music within 9.3 dB of speech (175.0-176.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 181.0,
+      "category": "mix",
+      "detail": "music within 6.8 dB of speech (181.0-182.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 207.74,
+      "category": "picture",
+      "detail": "still f01s004-9 is soft (Laplacian variance 41, 0.28 x the film median)",
+      "fix": "regenerate_still:f01s004-9"
+    },
+    {
+      "at_s": 214.97,
+      "category": "mix",
+      "detail": "the score/ambience steps -9.3 dB across the scene join at 215.0 s: carry the score or ambience through the join",
+      "fix": "listen"
+    },
+    {
+      "at_s": 327.03,
+      "category": "picture",
+      "detail": "still f01s006-14 is soft (Laplacian variance 51, 0.34 x the film median)",
+      "fix": "regenerate_still:f01s006-14"
+    },
+    {
+      "at_s": 329.56,
+      "category": "mix",
+      "detail": "the score/ambience steps -8.1 dB across the scene join at 329.6 s: carry the score or ambience through the join",
+      "fix": "listen"
+    },
+    {
+      "at_s": 387.21,
+      "category": "picture",
+      "detail": "frozen video 387.21-389.83 s (2.62 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 420.84,
+      "category": "picture",
+      "detail": "still f01s008-10 is soft (Laplacian variance 27, 0.18 x the film median)",
+      "fix": "regenerate_still:f01s008-10"
+    },
+    {
+      "at_s": 467.4,
+      "category": "picture",
+      "detail": "still f01s010-2 is soft (Laplacian variance 29, 0.19 x the film median)",
+      "fix": "regenerate_still:f01s010-2"
+    },
+    {
+      "at_s": 504.0,
+      "category": "mix",
+      "detail": "music within 8.0 dB of speech (504.0-505.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 545.92,
+      "category": "picture",
+      "detail": "still f01s011-11 is soft (Laplacian variance 31, 0.21 x the film median)",
+      "fix": "regenerate_still:f01s011-11"
+    },
+    {
+      "at_s": 591.67,
+      "category": "picture",
+      "detail": "still f01s012-10 is soft (Laplacian variance 37, 0.25 x the film median)",
+      "fix": "regenerate_still:f01s012-10"
+    },
+    {
+      "at_s": 606.85,
+      "category": "picture",
+      "detail": "still f01s012-13 is soft (Laplacian variance 19, 0.13 x the film median)",
+      "fix": "regenerate_still:f01s012-13"
+    },
+    {
+      "at_s": 609.39,
+      "category": "mix",
+      "detail": "the score/ambience steps -6.8 dB across the scene join at 609.4 s: carry the score or ambience through the join",
+      "fix": "listen"
+    },
+    {
+      "at_s": 619.75,
+      "category": "picture",
+      "detail": "frozen video 619.75-622.42 s (2.67 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 643.69,
+      "category": "picture",
+      "detail": "still f01s013-10 is soft (Laplacian variance 52, 0.35 x the film median)",
+      "fix": "regenerate_still:f01s013-10"
+    },
+    {
+      "at_s": 740.92,
+      "category": "picture",
+      "detail": "still f01s015-2 is soft (Laplacian variance 26, 0.17 x the film median)",
+      "fix": "regenerate_still:f01s015-2"
+    },
+    {
+      "at_s": 772.04,
+      "category": "picture",
+      "detail": "frozen video 772.04-774.58 s (2.54 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 817.73,
+      "category": "picture",
+      "detail": "still f01s016-2 is soft (Laplacian variance 49, 0.33 x the film median)",
+      "fix": "regenerate_still:f01s016-2"
+    },
+    {
+      "at_s": 827.65,
+      "category": "picture",
+      "detail": "still f01s016-5 is soft (Laplacian variance 45, 0.30 x the film median)",
+      "fix": "regenerate_still:f01s016-5"
+    },
+    {
+      "at_s": 897.0,
+      "category": "mix",
+      "detail": "music within 8.2 dB of speech (897.0-898.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 922.51,
+      "category": "picture",
+      "detail": "still f01s018-9 is soft (Laplacian variance 46, 0.31 x the film median)",
+      "fix": "regenerate_still:f01s018-9"
+    },
+    {
+      "at_s": 929.67,
+      "category": "picture",
+      "detail": "frozen video 929.67-932.71 s (3.04 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 932.06,
+      "category": "picture",
+      "detail": "still f01s018-12 is soft (Laplacian variance 47, 0.31 x the film median)",
+      "fix": "regenerate_still:f01s018-12"
+    },
+    {
+      "at_s": 939.0,
+      "category": "mix",
+      "detail": "music within 7.5 dB of speech (939.0-940.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1038.13,
+      "category": "picture",
+      "detail": "still f01s020-8 is soft (Laplacian variance 43, 0.29 x the film median)",
+      "fix": "regenerate_still:f01s020-8"
+    },
+    {
+      "at_s": 1040.68,
+      "category": "picture",
+      "detail": "still f01s020-9 is soft (Laplacian variance 35, 0.23 x the film median)",
+      "fix": "regenerate_still:f01s020-9"
+    },
+    {
+      "at_s": 1056.16,
+      "category": "picture",
+      "detail": "still f01s021-5 is soft (Laplacian variance 51, 0.34 x the film median)",
+      "fix": "regenerate_still:f01s021-5"
+    },
+    {
+      "at_s": 1093.91,
+      "category": "picture",
+      "detail": "still f01s022-2 is soft (Laplacian variance 29, 0.19 x the film median)",
+      "fix": "regenerate_still:f01s022-2"
+    },
+    {
+      "at_s": 1166.08,
+      "category": "consistency",
+      "detail": "stills f01s023-7 -> f01s023-8 differ by 72.1 mean Lab (film median 21.9): possible look or character drift",
+      "fix": "listen"
+    },
+    {
+      "at_s": 1189.92,
+      "category": "picture",
+      "detail": "frozen video 1189.92-1192.58 s (2.67 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 1198.0,
+      "category": "mix",
+      "detail": "music within 9.8 dB of speech (1198.0-1199.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1241.93,
+      "category": "picture",
+      "detail": "still f01s025-8 is soft (Laplacian variance 43, 0.29 x the film median)",
+      "fix": "regenerate_still:f01s025-8"
+    },
+    {
+      "at_s": 1249.0,
+      "category": "mix",
+      "detail": "music within 6.2 dB of speech (1249.0-1250.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1287.13,
+      "category": "picture",
+      "detail": "black frames 1287.13-1292.29 s (5.17 s)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": 1287.79,
+      "category": "picture",
+      "detail": "frozen video 1287.79-1292.29 s (4.50 s; stills always move)",
+      "fix": "rerender"
+    },
+    {
+      "at_s": null,
+      "category": "delivery",
+      "detail": "film is 1321.83 s, narration end + title, credits and END cards is 1295.32 s",
+      "fix": "rerender"
+    }
+  ],
+  "gate": 80.0,
+  "passed": true,
+  "schema": "eav.film_quality/1",
+  "score": 85.8,
+  "target": "film-01",
+  "unmeasured": []
+}

@@ -1,0 +1,416 @@
+{
+  "scene_id": "f01s013",
+  "spine": "1962 made the arguments clear only after men had died; before it Nehru's foreign policy had moments of stature, as at Suez, yet its guarded answer on Hungary left the charge of selective caution that still asks whether a postcolonial state can speak universally while calculating locally.",
+  "seconds": 58.631,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.737,
+      "framing": "top-down wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "top-down view of the hand-inked unlettered Himalayan map on the Atlas Table, a row of small black-headed pins now pressed along the high crest where its pencil hachures break off into bare paper, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The tragedy of 1962 was that many of these arguments became clear",
+        "sfx": [],
+        "music": "lament"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.737,
+      "end": 8.007,
+      "framing": "medium wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a row of steel helmets set side by side on a low stone wall along a snowy ridge, soft snow falling, first light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "only after men had died.",
+        "sfx": [
+          "high mountain wind"
+        ],
+        "music": "lament"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.007,
+      "end": 14.006,
+      "framing": "medium close",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "pencil illustration drawn line by line on warm cream paper from a public-domain photograph of the named person (a sketch shot drawn from the photograph itself), labelled on screen",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Before that humiliation, Nehru’s foreign policy had known moments of undeniable stature.",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 4,
+      "start": 14.006,
+      "end": 17.344,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "the Suez Canal at dawn seen from its desert bank, a line of cargo ships moving in file along the straight channel, warm ochre sand and a pale teal sky",
+      "bible_refs": [],
+      "sound": {
+        "vo": "During the Suez Crisis of 1956,",
+        "sfx": [
+          "distant ship horn"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 5,
+      "start": 17.344,
+      "end": 21.481,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "military transport aircraft flying low in formation over the Suez Canal and the harbour of Port Said, distant grey smoke rising from the harbour edge, warm hazy ochre light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "India opposed the Anglo-French-Israeli intervention in Egypt, aligning",
+        "sfx": [
+          "aircraft engines overhead"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 6,
+      "start": 21.481,
+      "end": 24.713,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a mid-century assembly hall seen from the side gallery: a lone speaker at a distant wooden rostrum seen from behind, rows of delegates from behind in shadow, warm afternoon light from tall windows, teal and ochre",
+      "bible_refs": [],
+      "sound": {
+        "vo": "its rhetoric with anti-colonial principle.",
+        "sfx": [
+          "hall ambience"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 24.713,
+      "end": 26.282,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the painted globe in its brass meridian ring on the Atlas Table with Africa and Europe facing the viewer, a single brass pin on the north-African coast, central Europe bare, cold winter light from a window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Yet the same year,",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 26.282,
+      "end": 30.725,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a wide cobbled boulevard in a central European city in late autumn under cold grey haze, the dark outline of a tank far down the street, tram rails and bare trees, the boulevard empty",
+      "bible_refs": [],
+      "sound": {
+        "vo": "India’s response to Soviet intervention in Hungary was more guarded,",
+        "sfx": [
+          "distant tank engine"
+        ],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 30.725,
+      "end": 35.148,
+      "framing": "medium close",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.12
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the brass balance scale on the Atlas Table with its beam tilted steeply, its left pan heaped with brass weights and resting on the table, its right pan raised high and empty, cold blue-grey light from the window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "creating the charge that non-alignment was not always equidistance",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 35.148,
+      "end": 41.022,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two brass pins on a plain unlettered hand-inked coastline map: one pressed deep into a north-eastern African coast, the other lying loose on its side beside central Europe, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "but sometimes selective caution. Nehru’s defenders saw the pressures of geography,",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 41.022,
+      "end": 45.025,
+      "framing": "top-down wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "top-down view of a plain unlettered hand-inked map in coastlines only on the Atlas Table, the landmasses on the left washed teal and those on the right washed ochre, a wide strip of bare cream paper between the two washes, each wash held down by a heavy brass weight, a cold blue-grey shading along the far northern edge of the strip",
+      "bible_refs": [],
+      "sound": {
+        "vo": "military weakness, and Cold War dependence.",
+        "sfx": [],
+        "music": "cold drone, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 12,
+      "start": 45.025,
+      "end": 48.072,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the circular sandstone colonnade of a parliament house in Delhi at dusk, long shadows dividing the columns into bright warm sides and dark cold sides, the walkway empty",
+      "bible_refs": [],
+      "sound": {
+        "vo": "His critics saw moral asymmetry.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 48.072,
+      "end": 52.016,
+      "framing": "deep wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long corridor of a Delhi ministry, a worn red runner carpet receding past rows of tall closed doors, a ceiling fan turning, thin dust in the light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The charge would follow India’s foreign policy for decades:",
+        "sfx": [
+          "ceiling fan hum"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 52.016,
+      "end": 56.931,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.12
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the Atlas Table at evening under a warm desk light: the painted globe and a plain blank fragment of hand-inked map, ridge hachures and river lines ending in blank paper, side by side, the ink-blue thread lying loose between them, muted teal and ochre",
+      "bible_refs": [],
+      "sound": {
+        "vo": "could a postcolonial state speak universally while calculating locally?",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 56.931,
+      "end": 58.631,
+      "framing": "top-down wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "top-down view of a hand-inked unlettered map of the Indus river system on warm paper, six ink-blue rivers fanning out of the mountains and catching the light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 11,
+    "at": 42.34
+  },
+  "motifs": [
+    "the Atlas Table map (f01s008-f01s012), now pinned along the crest for 1962 and then redrawn as the Indus rivers",
+    "the brass balance (f01s009, level), now with its beam tilted and a heavy pan resting low",
+    "the painted globe and the brass pins (f01s009), now one pin on the north-African coast and a loose pin beside central Europe",
+    "the 1950s assembly hall (f01s008), now seen from the side gallery"
+  ],
+  "fidelity": "Checked against the f01s013 text and the neighbours f01s012 (the disputed China legacy, the Henderson Brooks-Bhagat report) and f01s014 (the Indus Waters Treaty with Pakistan): 1962 is shown only as pins on the map and helmets resting on a ridge wall in falling snow (a memorial, no bodies, no combat, no figures for the dead, no claim beyond \"men had died\"); Nehru appears only as the labelled pencil sketch (shot 3, \"moments of undeniable stature\"); Suez is the canal and aircraft with distant smoke over the harbour (no fighting shown, no flags or national markings asked for); the globe shows Africa and Europe with one pin on the north-African coast; Hungary is an empty boulevard with a tank far away in silhouette (no people, no violence); the charge and its defence are objects on the Atlas Table (a balance with its beam steeply tilted and one heavy pan resting low; two brass pins on a coastline map, one pressed deep and one lying loose; the two washed landmass groups held down by weights with a strip of bare paper between); no living leader, no faces, no lettering or numerals. Palette: the cold blue-grey ridge opens the scene, the warm ochre of Suez for its one moment of stature, cold again for Hungary and the charge, warm desk light at the end. The hosted shot 5 (aircraft low over the canal) is the beat where motion is the point. TIMING: rows split by grant_breath.py by position (\"Before | that humiliation\", \"India opposed | the Anglo-French-Israeli\", \"aligning | its rhetoric\", \"The | charge\" straddle cuts): pictures may sit up to about 1 s off their words. breath_min 0.137 s for the cuts at 5.642-5.780 s and 21.605-21.970 s (see the note); cut_at keeps shots 3 and 11 within 6 s. Peak at 42.68 s (73%), on the 0.12 s pause inside \"military weakness, and Cold War dependence\", music silence; planted by shots 9 and 10 (the tilted balance, the loose pin). The tail hands f01s014 the Indus rivers on the map.",
+  "speech_end": 56.631,
+  "compute": {
+    "stills": 14,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 2,
+    "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T15:02:25+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "bb98d69142303fa38a5543bdd6747be3ab888f5166f31cb815557a88c088cf15",
+    "input_sha256": "d4e13435c58875d300da095f6b97adeb5b86ff04193201d49fb366ec13519019",
+    "wan_shots": [],
+    "hosted_shots": [
+      4,
+      5
+    ],
+    "sketch_shots": [
+      3
+    ]
+  }
+}

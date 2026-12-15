@@ -1,0 +1,87 @@
+{
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 176,
+      "path": "done.json",
+      "sha256": "756626007e3de71b94178a1381a9cb0956b2b9b34cf8055440a04546bdb9ce45"
+    },
+    {
+      "bytes": 772636,
+      "path": "f01s028-5-t5-c1.last-depth.png",
+      "sha256": "61187d2447e38ef343f90b87503c2729aa56894d9795f685c73b2a72d0efa984"
+    },
+    {
+      "bytes": 928598,
+      "path": "f01s028-5-t5-c1.last.png",
+      "sha256": "915c7dc9a43a22a99fa5e6c114b7d7964462fa500102189c312b42dc5d5e3c61"
+    },
+    {
+      "bytes": 24023509,
+      "path": "f01s028-5-t5-c1.mp4",
+      "sha256": "7b06299b65245bc4912e2bffa9d7a316f6815f2b9dc01c42b59ee6c80b5f62c1"
+    },
+    {
+      "bytes": 747518,
+      "path": "f01s028-5-t5.last-depth.png",
+      "sha256": "ee2e1783f3690c5d995e342ad8e273f29850fef177ae94b0dd2e5ac4f6c268b4"
+    },
+    {
+      "bytes": 884140,
+      "path": "f01s028-5-t5.last.png",
+      "sha256": "ac8876fc531624843670d7fc22b49ae9427d812fa667e1e1f8d9227b3aa85fd2"
+    },
+    {
+      "bytes": 23956826,
+      "path": "f01s028-5-t5.mp4",
+      "sha256": "295cb85da66636bd6dab0827a9437c5461c794a1315fb5f441572ab1e86958e7"
+    },
+    {
+      "bytes": 789086,
+      "path": "f01s028-5.depth.png",
+      "sha256": "ae7a2aaa3bce855fb54888989f9bf2404e4ee4473278634230f7be977335b5f6"
+    },
+    {
+      "bytes": 1035727,
+      "path": "inputs.zip",
+      "sha256": "582837cb225ca337617347273e128e7270ffd210da2b85918687b72de2af2109"
+    },
+    {
+      "bytes": 1917,
+      "path": "manifest.json",
+      "sha256": "82649c9769eb0bc121969453f01c07bf100b0aac59e11b82478e9edf977d4677"
+    },
+    {
+      "bytes": 1244,
+      "path": "sessions.jsonl",
+      "sha256": "af50094faeecf9c5081f244a0d92e7a3df14ce9fb88e88a3be0cad165f82029a"
+    }
+  ],
+  "finished_at": "2026-12-12T19:42:12+00:00",
+  "gpu": "A100-40GB",
+  "inputs": {
+    "bytes": 1035727,
+    "key": "media/sha256/58/582837cb225ca337617347273e128e7270ffd210da2b85918687b72de2af2109.zip",
+    "sha256": "582837cb225ca337617347273e128e7270ffd210da2b85918687b72de2af2109"
+  },
+  "job_id": "film-clips-thakurda-ownerfix-20261212-4",
+  "modal_contacted_at": "2026-12-12T19:33:34+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261212-4#1",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261212-4/run-1/",
+  "requested_at": "2026-12-12T19:15:14+00:00",
+  "run": {
+    "error": null,
+    "run_id": "film-clips-thakurda-ownerfix-20261212-4#1",
+    "seconds": 486.18796490200003,
+    "status": "ok",
+    "usd": 1.0801535873192112
+  },
+  "running_at": "2026-12-12T19:33:17+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 486.18796490200003,
+  "status": "done",
+  "title_root": "production/audiovisual/thakurda",
+  "usd": 1.0801535873192112,
+  "worst_case_usd": 3.098689
+}

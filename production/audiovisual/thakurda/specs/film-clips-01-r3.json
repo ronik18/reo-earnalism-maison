@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    "f01s017"
+  ],
+  "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+  "min_vram_gib": 30,
+  "gpu_fallback": "none",
+  "items": [
+    {
+      "key": "f01s017-8-t2",
+      "shot": 8,
+      "image": "f01s017-8.png",
+      "continue_from": null,
+      "seed": 72734,
+      "width": 896,
+      "height": 512,
+      "prompt": "he dips the pen in the inkwell and begins to write, lamplight on his sly smile. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s017-8-t2-c1",
+      "shot": 8,
+      "image": null,
+      "continue_from": "f01s017-8-t2",
+      "seed": 72735,
+      "width": 896,
+      "height": 512,
+      "prompt": "he pauses, reads the line back, and writes on with a flourish as the plan takes shape. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s017-8-t2-c2",
+      "shot": 8,
+      "image": null,
+      "continue_from": "f01s017-8-t2-c1",
+      "seed": 72741,
+      "width": 896,
+      "height": 512,
+      "prompt": "he pauses, reads the line back, and writes on with a flourish as the plan takes shape; the movement settles gently. Static locked-off camera, smooth natural motion."
+    }
+  ]
+}

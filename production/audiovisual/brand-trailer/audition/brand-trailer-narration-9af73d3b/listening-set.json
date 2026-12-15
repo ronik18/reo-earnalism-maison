@@ -1,0 +1,171 @@
+{
+  "choose": "2 male + 2 female, [primary, secondary], in /home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-en.json",
+  "from": "brand-trailer",
+  "job_id": "brand-trailer-narration-9af73d3b",
+  "passages": [
+    {
+      "end_s": 4.0,
+      "estimate_s": 1.92,
+      "language": "bn",
+      "passage": "line-01",
+      "speaker": "Riya",
+      "start_s": 0.3,
+      "text": "গল্পে শেখা, শেখায় গল্প।",
+      "unit_key": "line-01",
+      "voice": "bn_riya",
+      "window_s": 3.7
+    },
+    {
+      "end_s": 8.0,
+      "estimate_s": 2.99,
+      "language": "en",
+      "passage": "line-02",
+      "speaker": "Tisha",
+      "start_s": 4.3,
+      "text": "Stories that teach. Learning that stays.",
+      "unit_key": "line-02",
+      "voice": "en_tisha",
+      "window_s": 3.7
+    },
+    {
+      "end_s": 14.0,
+      "estimate_s": 5.38,
+      "language": "en",
+      "passage": "line-03",
+      "speaker": "Tisha",
+      "start_s": 8.3,
+      "text": "Classic Bengali and English stories, restored from their original editions.",
+      "unit_key": "line-03",
+      "voice": "en_tisha",
+      "window_s": 5.7
+    },
+    {
+      "end_s": 19.0,
+      "estimate_s": 3.1,
+      "language": "en",
+      "passage": "line-04",
+      "speaker": "Tisha",
+      "start_s": 14.3,
+      "text": "Free to read, in Bengali or English.",
+      "unit_key": "line-04",
+      "voice": "en_tisha",
+      "window_s": 4.7
+    },
+    {
+      "end_s": 24.0,
+      "estimate_s": 2.22,
+      "language": "en",
+      "passage": "line-05",
+      "speaker": "Tisha",
+      "start_s": 19.3,
+      "text": "Listen to narrated editions.",
+      "unit_key": "line-05",
+      "voice": "en_tisha",
+      "window_s": 4.7
+    },
+    {
+      "end_s": 29.0,
+      "estimate_s": 3.1,
+      "language": "en",
+      "passage": "line-06",
+      "speaker": "Tisha",
+      "start_s": 24.3,
+      "text": "Read Bengali and English, side by side.",
+      "unit_key": "line-06",
+      "voice": "en_tisha",
+      "window_s": 4.7
+    },
+    {
+      "end_s": 34.0,
+      "estimate_s": 3.3,
+      "language": "en",
+      "passage": "line-07",
+      "speaker": "Tisha",
+      "start_s": 29.3,
+      "text": "Learn with tracks, quizzes and certificates.",
+      "unit_key": "line-07",
+      "voice": "en_tisha",
+      "window_s": 4.7
+    },
+    {
+      "end_s": 38.0,
+      "estimate_s": 3.61,
+      "language": "en",
+      "passage": "line-08",
+      "speaker": "Tisha",
+      "start_s": 34.3,
+      "text": "A growing library, plus science and curious facts.",
+      "unit_key": "line-08",
+      "voice": "en_tisha",
+      "window_s": 3.7
+    },
+    {
+      "end_s": 42.0,
+      "estimate_s": 2.61,
+      "language": "en",
+      "passage": "line-09",
+      "speaker": "Tisha",
+      "start_s": 38.3,
+      "text": "theearnalism. Start reading free.",
+      "unit_key": "line-09",
+      "voice": "en_tisha",
+      "window_s": 3.7
+    }
+  ],
+  "speakers": {
+    "female": [
+      "Riya",
+      "Tisha"
+    ]
+  },
+  "stats": {
+    "Riya": {
+      "median_chars_per_s": 10.6,
+      "suspect": [],
+      "takes": {
+        "line-01": {
+          "chars_per_s": 10.6,
+          "seconds": 2.264
+        }
+      }
+    },
+    "Tisha": {
+      "median_chars_per_s": 11.9,
+      "suspect": [],
+      "takes": {
+        "line-02": {
+          "chars_per_s": 10.8,
+          "seconds": 3.704
+        },
+        "line-03": {
+          "chars_per_s": 14.52,
+          "seconds": 5.166
+        },
+        "line-04": {
+          "chars_per_s": 13.66,
+          "seconds": 2.635
+        },
+        "line-05": {
+          "chars_per_s": 11.06,
+          "seconds": 2.531
+        },
+        "line-06": {
+          "chars_per_s": 10.91,
+          "seconds": 3.576
+        },
+        "line-07": {
+          "chars_per_s": 11.02,
+          "seconds": 3.994
+        },
+        "line-08": {
+          "chars_per_s": 11.9,
+          "seconds": 4.203
+        },
+        "line-09": {
+          "chars_per_s": 13.04,
+          "seconds": 2.531
+        }
+      }
+    }
+  }
+}

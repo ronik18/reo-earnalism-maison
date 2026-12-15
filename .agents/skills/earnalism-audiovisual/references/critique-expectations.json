@@ -13,6 +13,8 @@
     {"id": "score.theme_fit", "dimension": "score", "how": "judged", "checks": ["judged:score_theme_fit"],
      "label": false, "blocking": true,
      "ask": "Does the background score fit the content theme and the mood of each scene, and does it change with the story rather than loop one bed?"},
+    {"id": "score.variety", "dimension": "score", "how": "machine", "checks": ["score_variety"], "label": false,
+     "blocking": true},
     {"id": "score.loudness", "dimension": "score", "how": "machine", "checks": ["rubric_report"],
      "label": false, "blocking": true,
      "thresholds": {"target": "film_quality.DELIVERY_LUFS", "tol": "film_quality.LUFS_TOL", "true_peak_max": "film.SHOT_TP_MAX"}},

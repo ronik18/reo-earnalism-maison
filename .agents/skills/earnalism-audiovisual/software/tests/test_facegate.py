@@ -136,6 +136,94 @@ class FaceGateStillTests(unittest.TestCase):
         self.assertEqual([f["kind"] for f in r["findings"]], ["not_judged"])
         self.assertFalse(facegate.check(wall)["needs_review"])           # nothing expected: noted, not a finding
 
+    def test_expect_no_face_fails_a_still_with_a_face(self):
+        r = facegate.gate(self.still("face.png", face()), self.d / "o", expect_no_face=True)
+        self.assertFalse(r["pass"])
+        self.assertGreaterEqual(r["faces_found"], 1)
+        self.assertTrue(r["expect_no_face"])
+        self.assertIn("a face was found where none is allowed", " ".join(r["notes"]))
+        self.assertFalse(r["needs_review"])
+
+    def test_expect_no_face_passes_a_map_like_image(self):
+        im = Image.new("RGB", (640, 360), WALL)
+        d = ImageDraw.Draw(im)
+        for i in range(0, 640, 40):
+            d.line([i, 0, 640 - i, 360], fill=OUTLINE, width=2)
+        d.rectangle([100, 80, 300, 220], outline=OUTLINE, width=3)
+        r = facegate.gate(self.still("map.png", im), self.d / "o", expect_no_face=True)
+        self.assertTrue(r["pass"], r["notes"])
+        self.assertEqual(r["faces_found"], 0)
+        self.assertTrue(r["expect_no_face"])
+        self.assertNotIn("NOT JUDGED", " ".join(r["notes"]))     # no face judged is what this mode wants
+
+    def test_back_of_head_silhouette_passes(self):
+        im = Image.new("RGB", (640, 360), (238, 232, 220))
+        ImageDraw.Draw(im).ellipse([240, 40, 400, 220], fill=(30, 24, 22))
+        r = facegate.gate(self.still("head.png", im), self.d / "o", expect_no_face=True)
+        self.assertTrue(r["pass"], r["notes"])
+        self.assertEqual(r["faces_found"], 0)
+
+    def test_unreadable_file_is_not_faceless(self):
+        bad = self.d / "empty.png"
+        bad.write_bytes(b"")
+        r = facegate.gate(bad, self.d / "o", expect_no_face=True)
+        self.assertFalse(r["pass"])
+        self.assertIn("could not be judged", " ".join(r["notes"]))
+        self.assertTrue(r["expect_no_face"])
+        self.assertFalse((self.d / "o" / "empty.faces.png").exists())
+
+    def _truncated(self, name="cut.png"):
+        """A real image with its tail cut off: non-empty, opens, cannot be decoded to the end."""
+        whole = self.still("whole.png", face())
+        bad = self.d / name
+        bad.write_bytes(whole.read_bytes()[:len(whole.read_bytes()) // 2])
+        self.assertGreater(bad.stat().st_size, 0)
+        return bad
+
+    def test_a_truncated_nonempty_image_is_not_faceless(self):
+        bad = self._truncated()
+        r = facegate.gate(bad, self.d / "o", expect_no_face=True)
+        self.assertFalse(r["pass"])
+        self.assertTrue(r["unreadable"])
+        self.assertEqual(r["sampled"], 0)
+        self.assertIn("could not be judged", " ".join(r["notes"]))
+        self.assertTrue(r["expect_no_face"])
+        self.assertFalse((self.d / "o" / "cut.faces.png").exists())
+        saved = json.loads((self.d / "o" / "cut.face.json").read_text(encoding="utf-8"))
+        self.assertTrue(saved["unreadable"] and saved["pass"] is False)
+
+    def test_an_unreadable_image_without_the_flag_raises_unavailable(self):
+        """With expect_no_face off the gate has no faceless verdict to fail: it cannot run, and says so (never a pass)."""
+        for bad in (self._truncated(), self.d / "empty.png"):
+            if not bad.exists():
+                bad.write_bytes(b"")
+            with self.assertRaises(facegate.Unavailable):
+                facegate.check(bad)
+            with self.assertRaises(facegate.Unavailable):
+                facegate.gate(bad, self.d / "o")
+            self.assertFalse((self.d / "o" / f"{bad.stem}.face.json").exists())
+
+    def test_both_expectations_raise(self):
+        p = self.still("face.png", face())
+        for fn in (facegate.check, facegate.gate):
+            with self.assertRaises(ValueError):
+                fn(p, expect_face=True, expect_no_face=True)
+        with self.assertRaises(ValueError):
+            facegate.judge([], "still", expect_face=True, expect_no_face=True)
+
+    def test_cache_not_reused_across_expect_no_face(self):
+        p = self.still("face.png", face())
+        out = self.d / "o"
+        first = facegate.gate(p, out)
+        self.assertTrue(first["pass"])
+        self.assertFalse(first["expect_no_face"])
+        second = facegate.gate(p, out, expect_no_face=True)          # same sha256: must be re-judged, not reused
+        self.assertFalse(second["pass"])
+        self.assertTrue(second["expect_no_face"])
+        third = facegate.gate(p, out)
+        self.assertTrue(third["pass"])
+        self.assertFalse(third["expect_no_face"])
+
     def test_pupil_pressed_into_the_corner_is_not_missing(self):
         r = facegate.check(self.still("side.png", face(dx=-20)))       # both pupils look hard left
         self.assertNotIn("missing_pupil", [f["kind"] for f in r["findings"]], r["notes"])
@@ -344,6 +432,58 @@ class FaceGateCliTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertIn("cannot run", out)
 
+    def test_facegate_command_expect_no_face(self):
+        face().save(self.d / "face.png")
+        Image.new("RGB", (320, 180), WALL).save(self.d / "wall.png")
+        code, out = self.run_cli("facegate", self.d / "face.png", "--out", self.d / "o1", "--expect-no-face")
+        self.assertEqual(code, 5, out)
+        self.assertIn("FAIL   face.png", out)
+        self.assertIn("faces_found=1", out)
+        code, out = self.run_cli("facegate", self.d / "wall.png", "--out", self.d / "o2", "--expect-no-face")
+        self.assertEqual(code, 0, out)
+        self.assertIn("faces_found=0", out)
+        code, out = self.run_cli("facegate", self.d / "wall.png", "--out", self.d / "o3", "--expect-face",
+                                 "--expect-no-face")
+        self.assertEqual(code, 2, out)
+
+    def test_facegate_command_notes_a_verdict_name_the_release_pack_will_not_read(self):
+        """Verdicts are named after the file's stem; into qc/faces/<scene> they must be <scene>-<n>, else a clear note."""
+        scene = self.d / "qc" / "faces" / "s1"
+        Image.new("RGB", (320, 180), WALL).save(self.d / "s1-1.png")
+        Image.new("RGB", (320, 180), WALL).save(self.d / "s1-2--c2.png")
+        Image.new("RGB", (320, 180), WALL).save(self.d / "other.png")
+        code, out = self.run_cli("facegate", self.d / "s1-1.png", "--out", scene, "--expect-no-face")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("NOTE", out)
+        code, out = self.run_cli("facegate", self.d / "s1-2--c2.png", self.d / "other.png", "--out", scene,
+                                 "--expect-no-face")
+        self.assertEqual(code, 0, out)                                   # a note, not a failure: the pack is the hold
+        self.assertIn("NOTE s1-2--c2.png: its verdict is named s1-2--c2.face.json", out)
+        self.assertIn("NOTE other.png: its verdict is named other.face.json", out)
+        self.assertIn("s1-<n>.face.json", out)
+        code, out = self.run_cli("facegate", self.d / "other.png", "--out", self.d / "elsewhere", "--expect-no-face")
+        self.assertNotIn("NOTE", out)                                    # not a qc/faces/<scene> folder: nothing to check
+        code, out = self.run_cli("facegate", self.d / "other.png", "--out", scene)
+        self.assertNotIn("NOTE", out)                                    # only for the faceless verdicts the pack reads
+
+    def test_facegate_command_unreadable_prints_no_face_count(self):
+        """An unreadable image fails, and the line says nothing was judged: it never reports faces_found=0."""
+        bad = self.d / "empty.png"
+        bad.write_bytes(b"")
+        code, out = self.run_cli("facegate", bad, "--out", self.d / "o1", "--expect-no-face")
+        self.assertEqual(code, 5, out)
+        self.assertIn("FAIL   empty.png", out)
+        self.assertIn("faces_found=n/a (unreadable", out)
+        self.assertNotIn("faces_found=0", out)
+
+    def test_facegate_command_unreadable_without_the_flag_is_not_run(self):
+        bad = self.d / "empty.png"
+        bad.write_bytes(b"")
+        code, out = self.run_cli("facegate", bad, "--out", self.d / "o1")
+        self.assertEqual(code, 5, out)
+        self.assertIn("NOT RUN empty.png", out)
+        self.assertNotIn("faces_found", out)
+
 
 def _shots_film(test, still_im, override=None, shot_extra=None, face_media=None, legacy=False):
     """A minimal shots film with one glide shot whose picked still is `still_im`, ready for qc. Its face media are
@@ -390,7 +530,7 @@ class FaceGateQcTests(unittest.TestCase):
         self.addCleanup(score_gate.stop)
 
     def init_and_plan(self):
-        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(_run("plan", "--root", self.root)[0], 0)
 
     def test_qc_fails_a_double_pupil_and_lists_it(self):
@@ -426,6 +566,30 @@ class FaceGateQcTests(unittest.TestCase):
         self.assertEqual(report["items"]["film-01"]["checks"]["faces"], "fail")
         self.assertEqual([(f["kind"], f["severity"]) for f in report["items"]["film-01"]["faces"]["flagged"]],
                          [("missing_pupil", "fail")])
+
+    def test_a_qc_rerun_keeps_the_faceless_declaration_of_an_earlier_facegate(self):
+        """`facegate --expect-no-face` declares a shot faceless; a later qc rewrites the same verdict file, and it must
+        still say expect_no_face (a plain verdict would hold the release pack). A shot never declared stays plain."""
+        _shots_film(self, Image.new("RGB", (320, 180), WALL))
+        verdict = self.root / "qc" / "faces" / "s1" / "s1-1.face.json"
+        _run("qc", "--root", self.root)
+        self.assertFalse(json.loads(verdict.read_text())["expect_no_face"])      # never declared: a plain verdict
+        code, out = _run("facegate", self.root / "film" / "film-01" / "stills" / "s1-1.png", "--out",
+                         verdict.parent, "--expect-no-face")
+        self.assertEqual(code, 0, out)
+        self.assertTrue(json.loads(verdict.read_text())["expect_no_face"])
+        _run("qc", "--root", self.root)
+        doc = json.loads(verdict.read_text())
+        self.assertTrue(doc["expect_no_face"] and doc["pass"] and doc["faces_found"] == 0, doc)
+
+    def test_a_qc_rerun_still_fails_a_declared_faceless_shot_that_shows_a_face(self):
+        _shots_film(self, face())
+        verdict = self.root / "qc" / "faces" / "s1" / "s1-1.face.json"
+        _run("facegate", self.root / "film" / "film-01" / "stills" / "s1-1.png", "--out", verdict.parent,
+             "--expect-no-face")
+        code, out = _run("qc", "--root", self.root)
+        doc = json.loads(verdict.read_text())
+        self.assertTrue(doc["expect_no_face"] and doc["pass"] is False and doc["faces_found"] == 1, doc)
 
     def test_qc_faces_review_is_advisory(self):
         _shots_film(self, face(glow=True))

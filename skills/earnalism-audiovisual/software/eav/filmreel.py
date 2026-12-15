@@ -10,7 +10,7 @@ the header, and the post text, name the label too. No logo, no network, no servi
 import re
 from pathlib import Path
 
-from . import film, promo, reel, trailer
+from . import film, promo, reel, site, trailer
 from .record import sha256_file
 
 _TS = re.compile(r"(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})")
@@ -137,7 +137,7 @@ def post_text(title, lines, label=None, language=None) -> str:
     body = [str(l).strip() for l in lines if str(l).strip()]
     if not body:
         raise ValueError("the post text needs the reel's caption lines")
-    text = title + "\n\n" + "\n".join(body) + "\n\n" + " ".join(reel.REQUIRED_TAGS)
+    text = title + "\n\n" + "\n".join(body) + "\n\n" + " ".join(site.tags(reel.REQUIRED_TAGS))
     if reel.CAPTION_DISCLOSURE.lower().rstrip(".") not in text.lower():
         text += "\n\n" + reel.CAPTION_DISCLOSURE
     if label is not None:

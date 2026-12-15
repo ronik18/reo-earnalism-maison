@@ -1,0 +1,920 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still review (read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-09",
+  "edit-thakurda-batch-20261214-10",
+  "edit-thakurda-batch-20261214-11",
+  "edit-thakurda-batch-20261214-12"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md",
+ "coordinates": "x0-x1 x y0-y1 in the 1344x768 still",
+ "pick_semantics": "pick = candidate to adopt in place of the source; rerequest = smallest follow-up still needed (null when the pick ships as is). A pick with a rerequest is an improvement that is not yet shippable.",
+ "followup_methods": {
+  "cpu_retouch": "local CPU retouch on the picked file: lettering, small marks, thin rods and cords, colour or tone matches, compositing a region back from the source, crops",
+  "gpu_edit": "needs a new GPU image edit (Qwen-Image-Edit or regeneration): new anatomy, hair or crown, costume, object geometry, removing objects over detailed areas"
+ },
+ "canon": "Kailas: bald crown with a fringe of short white hair at the sides and back, white eyebrows, full white moustache, smooth clean-shaven chin; anchor edit/edit-thakurda-ownerfix-20261212/f01s005-4--c1.png face_box 770,100,230,270; formal day f01s020-f01s023 (and f01s024 in the same dress): white pagri and white jamajora with short white hair at the sides and back",
+ "retouch_only_sources": [
+  {
+   "key": "f01s027-1",
+   "spec_source": "stills/stills-thakurda-identity-redo/f01s027-1--c3-1.png",
+   "reviewed_against": "stills/retouch/f01s027-1--c3-1.png"
+  },
+  {
+   "key": "f01s027-18",
+   "spec_source": "stills/stills-ed96d9b7-c4of4/f01s027-18--c1-1.png",
+   "reviewed_against": "stills/retouch/f01s027-18--c1-1.png"
+  },
+  {
+   "key": "f01s028-8",
+   "spec_source": "stills/stills-ed96d9b7-c4of4/f01s028-8--c1-1.png",
+   "reviewed_against": "stills/retouch/f01s028-8--c1-1.png"
+  }
+ ],
+ "items": [
+  {
+   "key": "f01s023-11",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Kailas (formal day, pagri): full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone; the pagri, jamajora coat, doorway and lanterns are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "white goatee removed and a full white moustache added; white pagri, white eyebrows and short white side hair kept, so the formal-day canon holds",
+      "the chin and jaw below the moustache are a desaturated grey-mauve (about RGB 189,134,103 against cheek 238,134,88) that reads as a stubble shadow, and the jaw is a little longer than in the source (600-720 x 330-440)",
+      "interlaced hands same as the source, fingers countable (560-760 x 520-700)",
+      "inherited: blurred framed placard on the back wall carries pseudo-script squiggles (760-850 x 395-480)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[CPU retouch] re-tint the chin and jaw below the moustache to the cheek skin tone (hue/saturation match inside a mask) (600-720 x 330-440). [CPU retouch] flatten the placard's pseudo-script into a plain dark panel (760-850 x 395-480).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "re-tint the chin and jaw below the moustache to the cheek skin tone (hue/saturation match inside a mask)",
+     "region": "600-720 x 330-440"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "flatten the placard's pseudo-script into a plain dark panel",
+     "region": "760-850 x 395-480"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The shot asks for a bow toward a far carriage seen from the lane; the source framing (close medium in the doorway) is a standing difference, not part of this fix."
+  },
+  {
+   "key": "f01s023-15",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Two separate black pumps side by side, one under each ankle, toes forward",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "shoes essentially unchanged: the left pump faces the camera while the right pump lies in profile pointing right and tucks behind it, heel hidden (330-660 x 470-600)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "unchanged from the source: same overlapping, mismatched pair (330-660 x 470-600)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "as c1: the right pump still in profile behind the left, not two separate shoes toes forward"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "[GPU edit] masked edit of the shoe box only: two matching black pumps side by side with a gap between them, both toes toward the camera, one under each ankle; keep legs, dhoti hem, floor and light beam (300-680 x 440-620).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked edit of the shoe box only: two matching black pumps side by side with a gap between them, both toes toward the camera, one under each ankle; keep legs, dhoti hem, floor and light beam",
+     "region": "300-680 x 440-620"
+    }
+   ],
+   "confidence": "high",
+   "notes": "All three candidates kept the source geometry; the edit needs a mask, not a whole-frame instruction."
+  },
+  {
+   "key": "f01s024-2",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Remove the horse behind the carriage and every overhead wire",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "horse and wires gone, but the carriage is pushed against the right wall and casts a huge dark rectangular shadow slab running to the bottom edge (930-1170 x 560-768)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "horse and wires gone; the carriage is enlarged to fill the lane centre (590-870 x 330-760), against the shot's 'tiny dark shape, small and far'"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "pass",
+     "defects": [
+      "horse and every wire gone; four-wheeled carriage seen from behind, big rear wheels and small front wheels, rear panel and hood clear, soft shadow on the bricks (900-1110 x 330-610)",
+      "minor scene drift, accepted: the left balcony and the right rain pipe were dropped (560-600 x 170-300, 800-830 x 160-260)"
+     ]
+    }
+   ],
+   "pick": "c3",
+   "rerequest": null,
+   "followups": [],
+   "confidence": "high",
+   "notes": "The far flat-roofed white block building is inherited and recurs in the lane shots."
+  },
+  {
+   "key": "f01s024-6",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Stray dog with four correct legs",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "pass",
+     "defects": [
+      "four legs: two front legs under the chest, two hind legs, all paws on the ground; head, ears, tail, cracked wall and stones kept",
+      "stands more upright than the shot's slinking dog with head hanging; accepted"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "four correct legs, but a new cream throat and chest blaze changes the dog's markings (640-720 x 380-560)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "review",
+     "defects": [
+      "four legs, but a spiky leftover shadow of the old pose stays at the wall foot (320-410 x 570-645); coat darker"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": null,
+   "followups": [],
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s025-4",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Remove the half-hidden man behind the arch; give the young man two complete arms",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "half-hidden man removed, passage empty (880-1000 x 280-768)",
+      "two complete arms with rolled sleeves below the shawl; hands below the frame edge",
+      "figure redrawn larger and right of centre (framing change)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "man removed; two arms with both hands visible, but both hands are cut by the bottom edge with curled, uncountable fingers (500-600 x 690-768, 830-930 x 690-768): doubt counts as a defect"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "[GPU edit] narrator costume to the bible: long cream silk panjabi and fine white dhoti under the cream shawl, no belt or trousers (430-900 x 330-768).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "narrator costume to the bible: long cream silk panjabi and fine white dhoti under the cream shawl, no belt or trousers",
+     "region": "430-900 x 330-768"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Inherited in both: the narrator wears a short-sleeved shirt, a belt and black trousers (bible: white dhoti, long cream silk panjabi, cream shawl)."
+  },
+  {
+   "key": "f01s025-12",
+   "job": "edit-thakurda-batch-20261214-09",
+   "instruction": "Correct beam balance: coins in one pan, folded blue cloth in the other",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "beam tilts with the right end lower while the right pan hangs higher: inconsistent physics (450-900 x 40-460)",
+      "coins gold, not the shot's silver rupees"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "level beam on a stand, but the left pan is empty: no coins anywhere (320-600 x 520-650)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "pass",
+     "defects": [
+      "one straight level beam on a central pivot, two identical pans on three chains each, blue cloth in the left pan, a heap of blank-faced coins in the right; a plain wooden base under the stand",
+      "coins are gold where the shot says silver rupee coins (800-1090 x 440-560)"
+     ]
+    }
+   ],
+   "pick": "c3",
+   "rerequest": "[CPU retouch] recolour the coin heap from gold to silver (desaturate and lift the highlights inside the coin mask) (800-1090 x 440-560).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "recolour the coin heap from gold to silver (desaturate and lift the highlights inside the coin mask)",
+     "region": "800-1090 x 440-560"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The shot text wants the coin pan lifted high and the cloth pan hanging low; the spec asked for a level beam. Root to choose; c3 follows the spec. The shaded candle lamp at left is a candle under a shade and is accepted."
+  },
+  {
+   "key": "f01s026-4",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Remove the faint printed word at top left",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "word removed, but the whole frame is reframed: figure moved right, the bright wall band at the left gone, image darker"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "the faint 'EARNALISM' wordmark at top left removed cleanly, wall plain (0-170 x 0-40); nothing else changed",
+      "inherited: a full-width dark strip about 8 px high along the bottom edge (0-1344 x 760-768) reads as a letterbox remnant"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[CPU retouch] replace the bottom 9 rows by extending the floor and door content downward (or crop 9 px and rescale) (0-1344 x 759-768).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "replace the bottom 9 rows by extending the floor and door content downward (or crop 9 px and rescale)",
+     "region": "0-1344 x 759-768"
+    }
+   ],
+   "confidence": "high",
+   "notes": "The removed text was a brand wordmark, not an in-world sign."
+  },
+  {
+   "key": "f01s026-9",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "full white moustache added, chin clean; lower lip shows below it",
+      "black eyebrows kept (canon: white) and the full head of white hair kept (canon: bald crown with a fringe of short white hair at the sides and back) (620-880 x 40-200)",
+      "inherited: faint tally-like strokes on the back wall (780-880 x 30-60)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "[GPU edit] masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with a short white fringe at the sides and back, white eyebrows; keep face, moustache and expression (600-900 x 30-220). [CPU retouch] paint out the faint wall strokes (780-880 x 30-60).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with a short white fringe at the sides and back, white eyebrows; keep face, moustache and expression",
+     "region": "600-900 x 30-220"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the faint wall strokes",
+     "region": "780-880 x 30-60"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Eyebrows alone could be recoloured on CPU, but the crown needs a GPU edit, so do both in that pass."
+  },
+  {
+   "key": "f01s027-1",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else (source only in stills/retouch/)",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "partial reference paste: Kailas replaced by the reference figure (tan shirt, maroon sash, smaller rounder face, new pose) while Kusum and the room are kept"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "goatee removed, chin clean, full white moustache, white eyebrows; Kusum, room and light unchanged",
+      "full head of white hair kept (off canon crown) (800-1000 x 100-200)",
+      "inherited: a thin dark cord hangs from a ceiling fitting down the back wall and reads as an electric wire (515-545 x 120-420)",
+      "inherited: a blank pale square plaque on the right wall could read as a switch plate (1150-1220 x 360-420); optional",
+      "inherited: Kailas's hands on his knee are bunched, fingers hard to count (680-900 x 520-660)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[GPU edit] masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side and back fringe (800-1010 x 90-220). [CPU retouch] paint out the hanging cord over the plain wall (515-545 x 120-420).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side and back fringe",
+     "region": "800-1010 x 90-220"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the hanging cord over the plain wall",
+     "region": "515-545 x 120-420"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Reviewed against stills/retouch/f01s027-1--c3-1.png (the spec names stills-thakurda-identity-redo/)."
+  },
+  {
+   "key": "f01s027-3",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Remove the small man in the grey suit in the background",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "man removed, but the background is redrawn: inner door frame and picture frame gone, brighter, contents shifted"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "grey-suited man removed cleanly; wall and picture frame continue behind (600-760 x 500-768)",
+      "inherited: narrator has a heavy drooping moustache and reads older than 25 (bible: 25, thin black moustache); dark blue-grey collar (bible: cream silk panjabi); the shot's tear-bright eyes are absent"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[GPU edit] narrator identity: thin black moustache, younger face, cream silk panjabi collar, eyes bright with tears (360-760 x 0-768).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "narrator identity: thin black moustache, younger face, cream silk panjabi collar, eyes bright with tears",
+     "region": "360-760 x 0-768"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "The removal ships; the follow-up is the inherited narrator identity, which differs shot to shot (see cross-cutting finding 3)."
+  },
+  {
+   "key": "f01s027-5",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Remove raised arm; canon face (moustache, white eyebrows, clean chin); keep spectacles",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "raised arm removed, right shoulder now draped with the chadar; moustache, white eyebrows, clean chin",
+      "messy full white hair with a receding forehead, not the bald crown; eyes downcast, the happy smile mostly hidden"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "raised arm removed cleanly, door panel and wall restored, chadar drape coherent; moustache, white eyebrows, clean chin, smile visible",
+      "full thick white hair kept (off canon crown) (520-760 x 40-160)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "head removed: a headless body in a tan shirt and white dhoti"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[GPU edit] remove the spectacles and redraw the eyes; bald crown with short white side fringe; text only, without the reference image (it was pasted whole in this batch) (520-780 x 30-320). [CPU retouch] remove the inherited black letterbox bars (rows 0-36 and 731-768) by a centre crop of rows 36-731 rescaled to 1344x768, or a GPU outpaint if the 10% reframe is unwanted (0-1344 x 0-36, 0-1344 x 731-768).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "remove the spectacles and redraw the eyes; bald crown with short white side fringe; text only, without the reference image (it was pasted whole in this batch)",
+     "region": "520-780 x 30-320"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "remove the inherited black letterbox bars (rows 0-36 and 731-768) by a centre crop of rows 36-731 rescaled to 1344x768, or a GPU outpaint if the 10% reframe is unwanted",
+     "region": "0-1344 x 0-36, 0-1344 x 731-768"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Spec conflict: the instruction says keep the round spectacles, but the bible review_list forbids spectacles on Kailas babu (they belong to the deputy). The chest hand in every candidate is a closed fist with no countable fingers (580-760 x 500-640), as in the source."
+  },
+  {
+   "key": "f01s027-7",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Person in the bed becomes slender young woman (~20) in faded blue sari with plait",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "adult woman, blue sari, long plait, cross-legged on the bed; larger and frontal, looking at the camera rather than the doorway",
+      "red bindi (bible: small black bindi)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "adult woman on the bed edge with feet down, plait in front; teal rather than faded blue sari; red bindi"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "pass",
+     "defects": [
+      "small adult figure cross-legged on the bed beyond, faded sky-blue sari, long plait, looking toward the doorway; matches the shot's 'a small figure'",
+      "red bindi where the bible has a small black bindi (880-930 x 430-480)",
+      "inherited: a thin pale cord loop hangs beside the wall cupboard at the right edge (1255-1280 x 290-420)"
+     ]
+    }
+   ],
+   "pick": "c3",
+   "rerequest": "[CPU retouch] recolour the bindi to black (880-930 x 430-480). [CPU retouch] paint out the cord loop (1255-1280 x 290-420). [GPU edit] optional, for shot fidelity: narrator costume to cream silk panjabi and cream shawl, and the white bundle held open in his arms (280-760 x 140-768).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "recolour the bindi to black",
+     "region": "880-930 x 430-480"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the cord loop",
+     "region": "1255-1280 x 290-420"
+    },
+    {
+     "method": "gpu_edit",
+     "action": "optional, for shot fidelity: narrator costume to cream silk panjabi and cream shawl, and the white bundle held open in his arms",
+     "region": "280-760 x 140-768"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Inherited: the narrator wears a brown western jacket and carries the bundle as a rolled bolster under one arm. No white sari border is visible on Kusum at this size."
+  },
+  {
+   "key": "f01s027-9",
+   "job": "edit-thakurda-batch-20261214-10",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "the full white beard is kept and thickened into a white bib below the moustache (980-1080 x 220-320)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "beard removed, chin clean, white moustache and white eyebrows",
+      "new: the narrator's black moustache is removed, leaving him clean-shaven (bible: thin black moustache) (300-460 x 200-270)",
+      "new red-brown blotch on Kailas's cheek under the eye (1025-1050 x 220-245)",
+      "full white hair kept (off canon crown)",
+      "inherited: black cables loop from the green drainpipe across the wall and over the far house: wires (1067-1180 x 0-200, 1230-1300 x 140-260)",
+      "inherited: narrator in a grey western shirt with pocket (bible: cream silk panjabi); Kailas's chadar olive green (bible: white)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[CPU retouch] composite the narrator's mouth and moustache back from the source (check alignment first) (300-460 x 200-270). [CPU retouch] match the cheek blotch to the surrounding skin (1025-1050 x 220-245). [CPU retouch] paint out the hanging cables over the flat wall and the hazy building (1067-1180 x 0-200, 1230-1300 x 140-260). [GPU edit] masked edit, text only, without the reference image (it was pasted whole in this batch): Kailas bald crown with white side fringe and a white chadar; optionally the narrator's panjabi (900-1100 x 180-560).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "composite the narrator's mouth and moustache back from the source (check alignment first)",
+     "region": "300-460 x 200-270"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "match the cheek blotch to the surrounding skin",
+     "region": "1025-1050 x 220-245"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the hanging cables over the flat wall and the hazy building",
+     "region": "1067-1180 x 0-200, 1230-1300 x 140-260"
+    },
+    {
+     "method": "gpu_edit",
+     "action": "masked edit, text only, without the reference image (it was pasted whole in this batch): Kailas bald crown with white side fringe and a white chadar; optionally the narrator's panjabi",
+     "region": "900-1100 x 180-560"
+    }
+   ],
+   "confidence": "low",
+   "notes": "c2 is better than the source (no beard on Kailas) but carries the most follow-ups in this set; root may prefer a regeneration."
+  },
+  {
+   "key": "f01s027-11",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "canon face reached: bald crown, white side fringe, white eyebrows, full white moustache, clean chin, pleased look",
+      "new: a dark beard-shadow band along the narrator's jaw (255-330 x 378-412)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "canon face reached as in c1",
+      "new: an orange-red blotch under Kailas's left eye (918-961 x 221-264)"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "[CPU retouch] fill the narrator's jaw band with his skin tone (255-330 x 378-412). [CPU retouch] paint out the signature-like 'MS An' scribble (1290-1344 x 715-765). [GPU edit] Kailas's dark brown robe to the white mirzai and white chadar (the shot says he stands in white) (720-1060 x 260-768).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "fill the narrator's jaw band with his skin tone",
+     "region": "255-330 x 378-412"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the signature-like 'MS An' scribble",
+     "region": "1290-1344 x 715-765"
+    },
+    {
+     "method": "gpu_edit",
+     "action": "Kailas's dark brown robe to the white mirzai and white chadar (the shot says he stands in white)",
+     "region": "720-1060 x 260-768"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Inherited in both: dark brown robe, the corner scribble, and the narrator reaching with one hand instead of bowing with joined palms, in a grey western shirt without the bible's thin moustache."
+  },
+  {
+   "key": "f01s027-13",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Young man's hands in a correct namaskar",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "correct namaskar, but the figure is reframed larger and to the right"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "two hands palm to palm, fingers straight up, thumbs to the chest, four fingers and thumb readable (700-800 x 400-720); profile, closed eyes, smile, cream panjabi and arch kept"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "figure turned to a frontal pose (the shot says profile) and a new chest pocket added"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "followups": [],
+   "confidence": "high",
+   "notes": "Inherited: no thin moustache on the narrator (see cross-cutting finding 3)."
+  },
+  {
+   "key": "f01s027-15",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Neighbour on the right on one single cane stool",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "second stool removed; he sits on one cane stool; the background wooden stool by the desk is also gone (acceptable)",
+      "a single leftover thin bamboo leg stands behind his calf with nothing above it (855-875 x 600-740)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "unchanged: the second stool is still under him"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "review",
+     "defects": [
+      "front stool kept, but a second stool's legs remain behind his calf (850-900 x 580-740)"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "[CPU retouch] paint out the leftover stool leg (thin rod over the floor) (855-875 x 600-740). [CPU retouch] paint out the gold wristwatch on the right neighbour's wrist (an anachronism) (955-985 x 480-525).",
+   "followups": [
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the leftover stool leg (thin rod over the floor)",
+     "region": "855-875 x 600-740"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "paint out the gold wristwatch on the right neighbour's wrist (an anachronism)",
+     "region": "955-985 x 480-525"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Inherited in all: a modern gold wristwatch on the right neighbour; only one of his feet is visible."
+  },
+  {
+   "key": "f01s027-17",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Remove the black-bearded man pressed against the grinning man's cheek",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "man removed but his human-shaped shadow stays on the wall (608-808 x 295-760); figure reframed"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "bearded man and beard removed, the wall shows plainly; the grinning man and the two men on the left kept, each with his own head"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "followups": [],
+   "confidence": "high",
+   "notes": "Inherited: the grinning neighbour is grey-haired and in three-quarter view (shot: younger, from the front); the full black beard on the background neighbour could be confused with the disguised friend."
+  },
+  {
+   "key": "f01s027-18",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Framed board becomes a plain dark picture with no letters (source only in stills/retouch/)",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "plain dark picture, but the frame is redrawn narrower and moved (175-265 x 85-290)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "plain dark framed picture in the board's place and perspective, no letters or scribbles (140-260 x 120-300)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "frame left as an empty pale panel; the instruction asked for a plain dark picture"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "followups": [],
+   "confidence": "high",
+   "notes": "Reviewed against stills/retouch/f01s027-18--c1-1.png. Inherited, not this fix: the hookah stands on the bed rather than on its stand, cane chairs instead of stools; the wall clock at the top edge has tick marks, no numerals."
+  },
+  {
+   "key": "f01s028-3",
+   "job": "edit-thakurda-batch-20261214-11",
+   "instruction": "Kailas close-up: full white moustache, clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "white eyebrows, full white moustache, clean chin",
+      "hair redrawn as a flat white mass with a notch at the top; its flat fill and the flat moustache do not match the finely lined face (520-900 x 0-230); still a full head of hair"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "style-matched full white moustache, goatee removed, chin clean",
+      "black eyebrows and the full white hair kept (off canon) (560-900 x 0-200)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[GPU edit] masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side and back fringe, white eyebrows; and the white mirzai in place of the grey jacket (520-1120 x 0-768).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side and back fringe, white eyebrows; and the white mirzai in place of the grey jacket",
+     "region": "520-1120 x 0-768"
+    }
+   ],
+   "confidence": "low",
+   "notes": "Close call: c1 has the canon eyebrows but a style seam in the hair; c2 is consistent in style and needs the head edit. Both wear a grey jacket over a dark shirt (bible: white mirzai)."
+  },
+  {
+   "key": "f01s028-6",
+   "job": "edit-thakurda-batch-20261214-12",
+   "instruction": "Remove the suited man in the doorway; Kailas moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone; the raised open palm, the hall and the doorway are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "[GPU edit] split the edit: (1) remove the suited man from the doorway, text only; (2) masked head edit text only, without the reference image (it was pasted whole in this batch): full white moustache, clean chin, white eyebrows, bald crown with white side fringe (1080-1150 x 290-590; 470-820 x 20-460).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "split the edit: (1) remove the suited man from the doorway, text only; (2) masked head edit text only, without the reference image (it was pasted whole in this batch): full white moustache, clean chin, white eyebrows, bald crown with white side fringe",
+     "region": "1080-1150 x 290-590; 470-820 x 20-460"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Source also has black eyebrows and a white goatee and beard."
+  },
+  {
+   "key": "f01s028-8",
+   "job": "edit-thakurda-batch-20261214-12",
+   "instruction": "Kailas close-up: full white moustache, clean chin (source only in stills/retouch/)",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone; the tearful close-up is gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "[GPU edit] masked chin and mouth edit, text only, without the reference image (it was pasted whole in this batch): remove the white goatee, smooth clean-shaven chin, keep the moustache and tears (430-760 x 420-700). [CPU retouch] after the GPU pass: paint out the signature-like scribble on the door post and the yellow-coated passer-by in the lane; remove the letterbox bars (855-920 x 630-675; 1185-1250 x 460-610; top and bottom bars).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked chin and mouth edit, text only, without the reference image (it was pasted whole in this batch): remove the white goatee, smooth clean-shaven chin, keep the moustache and tears",
+     "region": "430-760 x 420-700"
+    },
+    {
+     "method": "cpu_retouch",
+     "action": "after the GPU pass: paint out the signature-like scribble on the door post and the yellow-coated passer-by in the lane; remove the letterbox bars",
+     "region": "855-920 x 630-675; 1185-1250 x 460-610; top and bottom bars"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Reviewed against stills/retouch/f01s028-8--c1-1.png. Source also has a dark skullcap, a dark jacket and black letterbox bars."
+  },
+  {
+   "key": "f01s028-11",
+   "job": "edit-thakurda-batch-20261214-12",
+   "instruction": "Two correct palms-up hands holding the white cloth; Kailas moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "partial reference paste: the room is replaced by the reference room (carved side table, jug, divan) and the costume by a tan shirt with an olive shawl",
+      "hands hold the cloth up from the front with the palms toward the cloth, not palms up"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "[GPU edit] regenerate to the shot text rather than edit: a tight frame filled by two thin lined hands lying open and empty, palms up, on the knees of a white dhoti; no face, so no reference image is needed (full frame).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "regenerate to the shot text rather than edit: a tight frame filled by two thin lined hands lying open and empty, palms up, on the knees of a white dhoti; no face, so no reference image is needed",
+     "region": "full frame"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Spec conflict: the shot asks for empty open hands, palms up, in a tight frame; the spec asks for hands holding the cloth with the face in view."
+  },
+  {
+   "key": "f01s028-15",
+   "job": "edit-thakurda-batch-20261214-12",
+   "instruction": "Kailas seated: full white moustache, clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "grey stubble removed, chin clean, white eyebrows, white moustache (a thin crescent, smaller than full), eyes closed",
+      "mouth corners now turn down a little: the faint hopeful smile is lost (600-700 x 230-280)",
+      "full grey hair kept (off canon crown) (510-720 x 60-170)",
+      "inherited: fingers interlaced instead of palms joined at the chest (590-760 x 470-620)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "[GPU edit] masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side fringe, a fuller white moustache, the faint smile restored (500-780 x 40-340). [GPU edit] optional, for shot fidelity: palms joined at the chest (560-800 x 440-640).",
+   "followups": [
+    {
+     "method": "gpu_edit",
+     "action": "masked head edit, text only, without the reference image (it was pasted whole in this batch): bald crown with short white side fringe, a fuller white moustache, the faint smile restored",
+     "region": "500-780 x 40-340"
+    },
+    {
+     "method": "gpu_edit",
+     "action": "optional, for shot fidelity: palms joined at the chest",
+     "region": "560-800 x 440-640"
+    }
+   ],
+   "confidence": "medium",
+   "notes": null
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c3d33d066f3bce787e5858b751cf84e0de2b63d1501636590e1b8a4498de953",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-5",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "the sweets on the brass tray include a frosted cupcake with a cherry on top at centre, which is not a period sweet",
+      "story": "Kailas babu holds the tray instead of Kusum and nobody has joined palms; Kusum's eyes glance sideways rather than lowered"
+    },
+    "B": {
+      "story": "Kailas babu holds the tray and Kusum has the joined palms and garland, a swap of the shot's roles, and her eyes glance sideways, but tray of laddu-like sweets, marigold garland and joined palms are all present"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its cupcake were judged a harmless sweet and B's flat ceiling light at upper left a modern fitting"
+}

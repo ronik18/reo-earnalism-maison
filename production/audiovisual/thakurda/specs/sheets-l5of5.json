@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta brick lane at midday, shuttered houses with flat roofs and parapets, empty and asleep, a pair-horse carriage at Kailas babu's arched doorway, no people",
+   "seed": 92204,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-narrator-house-day",
+   "prompt": "the narrator's large plain house: a high-ceilinged room with a heavy black iron safe, ledgers, a teak desk, no people",
+   "seed": 92205,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "prompt": "Nayanjor mansion in its glory: a great columned courtyard lit by countless clay lamps in rows, silver zari threads raining down from the upper balconies like sunlight, no people",
+   "seed": 92206,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "prompt": "Nayanjor mansion fallen: shuttered columns, peeling plaster, banyan roots on the walls, an empty courtyard in grey-green daylight, no people",
+   "seed": 92207,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

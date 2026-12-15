@@ -1,0 +1,47 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4b687e2f25a7df981321317e8e53fe8fede7cdcc0f4d1808e27db9594088b506",
+  "scope": "backtest/stills-42efe319-c2of2/f01s015-5",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 1
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "left man wears a flat-shaded brown blazer-cut jacket that reads modern, with a pocket square on the right man",
+      "identity": "both gentlemen wear jackets and an achkan, not white dhotis and chadars, and the narrator is a back view only",
+      "story": "narrator is seen from behind, no marigold garland, no sweets tray and no dais; it does not show worship"
+    },
+    "B": {
+      "period": "narrator wears a plain collared shirt with a modern back yoke seam",
+      "identity": "the two gentlemen stand together at the right in achkans and one wears beads, not one each side in dhotis and chadars",
+      "story": "narrator is seen from behind, not facing us; no sweets tray on the floor and no dais, though one man holds the garland and palms are joined"
+    },
+    "C": {
+      "identity": "narrator wears a dark piped jacket and the men stand in belted coats, not dhotis and chadars, and the long marigold garland loops around the nearer man's neck and waist"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the narrator's back view is accepted for a seated figure facing away from us across the room, and C's frontal narrator with the garland looped round a man's neck and waist is read as a tangle; B has a clear garland in both hands, a joined-palms man and candelabra and books for a period room."
+}

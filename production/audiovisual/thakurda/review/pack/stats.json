@@ -1,0 +1,129 @@
+{
+ "film": "film-01",
+ "cut": "film/film-01/film-01.mp4 (assembled before this round's fixes: gates below describe that stale cut)",
+ "qc_run": "8 Dec 2026 on current code",
+ "duration_s": 1670.333,
+ "loudness": {
+  "lufs": -15.9,
+  "lra": 4.9,
+  "true_peak_dbtp": -2.2,
+  "lufs_target": "-16 +-1",
+  "true_peak_gate": "<= -1.5"
+ },
+ "checks": {
+  "black_bars": "fail",
+  "captions": "pass",
+  "digital_zero": "pass",
+  "flashes": "pass",
+  "hitches": "fail",
+  "holds": "pass",
+  "loudness": "pass",
+  "margin": "pass",
+  "new_info": "fail",
+  "peak_silence": "pass",
+  "sound_on_picture": "pass",
+  "true_peak": "pass"
+ },
+ "margin_residual_db_per_scene": {
+  "f01s001": 16.7,
+  "f01s002": 16.6,
+  "f01s003": 16.7,
+  "f01s004": 16.6,
+  "f01s005": 16.8,
+  "f01s006": 16.5,
+  "f01s007": 16.7,
+  "f01s008": 16.8,
+  "f01s009": 16.7,
+  "f01s010": 16.8,
+  "f01s011": 16.7,
+  "f01s012": 16.6,
+  "f01s013": 16.6,
+  "f01s014": 16.5,
+  "f01s015": 16.7,
+  "f01s016": 16.7,
+  "f01s017": 16.6,
+  "f01s018": 16.7,
+  "f01s019": 16.8,
+  "f01s020": 16.6,
+  "f01s021": 16.9,
+  "f01s022": 16.8,
+  "f01s023": 16.8,
+  "f01s024": 16.5,
+  "f01s025": 16.7,
+  "f01s026": 16.6,
+  "f01s027": 16.6,
+  "f01s028": 17.0
+ },
+ "margin_music_db_per_scene": {
+  "f01s001": 17.0,
+  "f01s002": 17.0,
+  "f01s003": 17.0,
+  "f01s004": 17.0,
+  "f01s005": 17.0,
+  "f01s006": 17.0,
+  "f01s007": 17.0,
+  "f01s008": 17.0,
+  "f01s009": 17.0,
+  "f01s010": 17.0,
+  "f01s011": 17.0,
+  "f01s012": 17.0,
+  "f01s013": 17.0,
+  "f01s014": 17.0,
+  "f01s015": 17.0,
+  "f01s016": 17.0,
+  "f01s017": 17.0,
+  "f01s018": 17.0,
+  "f01s019": 17.0,
+  "f01s020": 17.0,
+  "f01s021": 17.0,
+  "f01s022": 17.0,
+  "f01s023": 17.0,
+  "f01s024": 17.0,
+  "f01s025": 17.0,
+  "f01s026": 17.0,
+  "f01s027": 17.0,
+  "f01s028": 17.0
+ },
+ "black_bars_s": [
+  385.0,
+  393.5
+ ],
+ "hitches_s": [
+  100.292,
+  850.542,
+  850.708,
+  851.417,
+  1182.5
+ ],
+ "new_info_gaps_s": [
+  [
+   50.25,
+   57.0
+  ],
+  [
+   587.75,
+   597.25
+  ],
+  [
+   972.5,
+   979.0
+  ],
+  [
+   1205.75,
+   1213.25
+  ],
+  [
+   1343.25,
+   1350.0
+  ],
+  [
+   1609.75,
+   1616.5
+  ]
+ ],
+ "film_score": {
+  "accepted": false,
+  "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+  "score": 94.7
+ }
+}

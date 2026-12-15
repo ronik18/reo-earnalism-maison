@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "ee1040e29b67cc6e9d2f3a22139318fab2746e33147b296bdd3ba284c7df6412",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-2",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a small switch-plate-like panel with lettering at the upper left of the pillar, plus scribbled marks on that wall"
+    },
+    "B": {
+      "anatomy": "the brass pot floats at the right, detached from her and from the ground, and her near arm and hand fold oddly at the waist",
+      "story": "she stands facing us holding cloth; the brief wants her walking the lane with the pot carried on her hip, three-quarter view, calm face"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the wall panel and scribbles in A count as a hard period failure and the free pot is read as a pot set on a ledge in the lane, since B keeps the bars as the dominant foreground and a restrained, unremarkable face."
+}

@@ -8,6 +8,7 @@ The job folder it leaves behind is exactly what Colab would have written to Driv
 unchanged `eav import` accepts it. Nothing here touches the ledger, a record or any secret;
 Modal authentication comes from the environment the `modal` client reads.
 """
+import re
 import ast
 import hashlib
 import json
@@ -43,7 +44,7 @@ STARTUP_ALLOWANCE_S = 1800
 # film_clips, retouch and edit (ported from the retired HTTPS route, 29 Nov 2026): the GPU, the time limit and the
 # dollar forecast come from the job's build manifest (gpu_choice, watchdog_seconds, usd_forecast below), as they did
 # there; narration, stills and music keep GPU_FOR_KIND and DEADLINE_SECONDS + TIMEOUT_MARGIN_S.
-BUILD_GPU_KINDS = ("film_clips", "retouch", "edit")
+BUILD_GPU_KINDS = ("film_clips", "retouch", "edit", "sheets")   # sheets: reference-v1 Qwen-Image (14 Dec 2026)
 RUNNABLE_KINDS = ("narration", "stills", "music") + BUILD_GPU_KINDS
 # Hugging Face repos that need an accepted-terms read token; modal-run refuses them without HF_TOKEN.
 GATED_REPOS = {"ai4bharat/indic-parler-tts"}
@@ -66,6 +67,32 @@ FUNCTION_TIMEOUT_S = 3 * 3600   # the longest Modal function timeout this route 
 GPU_IMAGE_PACKAGES = ("torch", "torchvision", "torchaudio", "transformers", "accelerate", "huggingface_hub",
                       "safetensors", "sentencepiece", "protobuf", "numpy", "scipy", "pillow", "soundfile",
                       "imageio", "imageio-ffmpeg", "opencv-python-headless")   # what Colab has preinstalled
+
+
+# The narration notebook's own pip cell (templates/narration_cell.py.txt) installs these two layers after the Modal
+# function's process has imported huggingface_hub, so parler-tts' pins changed the library on disk under loaded modules
+# (ImportError: cannot import name 'refresh_xet_connection_info', a brand narration job, 8 Dec 2026), and sentencepiece 0.2.3
+# (protobuf-7 generated code) cannot load under the protobuf<7 pin (VersionError, same job, run 2). They go into the
+# image up front, in the same two steps and order, so that cell's pip install changes nothing.
+PARLER_TTS_PIN = "git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68"
+NARRATION_IMAGE_LAYERS = ((PARLER_TTS_PIN, "soundfile", "sentencepiece<0.2.3"), ("protobuf>=5.26,<7",))
+
+
+def image_layers(kind) -> tuple:
+    """The extra pip layers (each its own pip_install, in order) a kind's notebook would otherwise install itself."""
+    return NARRATION_IMAGE_LAYERS if kind == "narration" else ()
+
+
+def image_extras(build) -> tuple:
+    """Packages a built job's notebook installs in its pip cell, put in the Modal image up front, in the same pip
+    resolution as GPU_IMAGE_PACKAGES. The cells run inside the function's own process, which has already imported
+    huggingface_hub; a pip cell that upgraded huggingface_hub on disk left the process with old and new modules mixed
+    (ImportError: cannot import name '_httpx_follow_hub_redirects_with_backoff', 6 Dec 2026, three film_clips runs).
+    With the pins installed at image build the cell's pip install changes nothing."""
+    pin = build.get("diffusers") if isinstance(build, dict) else None
+    if isinstance(pin, str) and re.fullmatch(r"diffusers==[0-9][0-9A-Za-z.]*", pin):
+        return (pin, "ftfy")
+    return ()
 
 
 def usd_rates(rates: dict) -> dict:
@@ -542,8 +569,10 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     app = modal.App(APP_NAME)
     image = (modal.Image.debian_slim(python_version=remote_python_version())
              .apt_install("git", "ffmpeg", "libsndfile1")  # git: the cells pip-install from GitHub
-             .pip_install(*(GPU_IMAGE_PACKAGES if built else ("torch", "soundfile", "huggingface_hub")))
-             .env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
+             .pip_install(*(GPU_IMAGE_PACKAGES + image_extras(build) if built else ("torch", "soundfile", "huggingface_hub"))))
+    for layer in image_layers(config["KIND"]):  # a notebook's own pip steps, up front (see NARRATION_IMAGE_LAYERS)
+        image = image.pip_install(*layer)
+    image = (image.env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
              .add_local_python_source("eav"))
     volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
     sized = {"cpu": CPU_CORES, "memory": MEMORY_GIB * 1024} if built else {}

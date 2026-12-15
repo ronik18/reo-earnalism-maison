@@ -17,10 +17,14 @@ SRT = "1\n00:00:00,000 --> 00:00:01,500\nHello there.\n\n2\n00:00:01,500 --> 00:
 UNIT = str(uuid.uuid4())
 
 
-def make_mp4(path, faststart=True, vcodec="libx264", acodec="aac", audio=True):
+def make_mp4(path, faststart=True, vcodec="libx264", acodec="aac", audio=True, subtitle=None):
     args = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=1:r=10"]
     if audio:
         args += ["-f", "lavfi", "-i", "sine=frequency=220:d=1"]
+    if subtitle:   # the film --shots master carries its captions as a soft track too
+        srt = Path(path).with_suffix(".in.srt")
+        srt.write_text(SRT, encoding="utf-8")
+        args += ["-i", str(srt), "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:s", subtitle]
     args += ["-c:v", vcodec, "-pix_fmt", "yuv420p"]
     if audio:
         args += ["-c:a", acodec]
@@ -158,6 +162,34 @@ class BundleTests(unittest.TestCase):
             code, _ = run("bundle-film", "--root", str(root), "--film", "film-01",
                           "--unit-id", "nope", "--out", str(Path(t) / "b"))
             self.assertEqual(code, 2)
+
+    def test_soft_caption_track_is_left_out_of_the_bundle(self):
+        """The film --shots master carries its captions as a mov_text track; the bundle ships them as film.vtt and
+        film.mp4 as one H.264 and one AAC stream, a stream copy (same duration), hashed as written."""
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t, subtitle="mov_text")
+            src = root / "film" / "film-01" / "film-01.mp4"
+            b = Path(t) / "b"
+            code, out = run("bundle-film", "--root", str(root), "--film", "film-01",
+                            "--unit-id", UNIT, "--out", str(b))
+            self.assertEqual(code, 0, out)
+            kinds = sorted((s["codec_type"], s["codec_name"]) for s in film_bundle.probe(b / "film.mp4")["streams"])
+            self.assertEqual(kinds, [("audio", "aac"), ("video", "h264")])
+            self.assertTrue(film_bundle.is_faststart(b / "film.mp4"))
+            (u,) = json.loads((b / "film.json").read_text())["units"]
+            self.assertEqual(u["mp4_sha256"], sha(b / "film.mp4"))
+            self.assertNotEqual(u["mp4_sha256"], sha(src))
+            self.assertEqual(u["bytes"], (b / "film.mp4").stat().st_size)
+            self.assertAlmostEqual(u["duration_ms"], 1000, delta=150)
+
+    def test_other_extra_streams_still_refused(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t, subtitle="mov_text")
+            with mock.patch.object(film_bundle, "SOFT_CAPTION_CODECS", ()):
+                code, out = run("bundle-film", "--root", str(root), "--film", "film-01",
+                                "--unit-id", UNIT, "--out", str(Path(t) / "b"))
+            self.assertEqual(code, 2)
+            self.assertIn("stream", out)
 
     def test_refuses_over_one_gib(self):
         with tempfile.TemporaryDirectory() as t:

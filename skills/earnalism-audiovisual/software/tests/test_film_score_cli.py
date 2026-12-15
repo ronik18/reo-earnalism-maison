@@ -8,7 +8,7 @@ from unittest import mock
 
 import numpy as np
 
-from eav import cli, film, film_quality
+from eav import cli, film, film_quality, stillreview
 from eav.record import Record, sha256_file
 from tests import _media as m
 from tests.test_cli import RoundTwo, SOURCE, RATES, run
@@ -42,7 +42,7 @@ class FilmScoreCommandTests(unittest.TestCase):
         cls.tmp.cleanup()
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def setUp(self):
@@ -140,6 +140,9 @@ class FilmScoreCommandTests(unittest.TestCase):
         code, out = self.social("--accept-film-score", "61.5")
         self.assertEqual(code, 0, out)
         self.assertIn("accepted by the owner", out)
+        for f in (self.root / "social").iterdir():   # the public-site switch (contracts/public-site.json) is hidden
+            if f.suffix in (".txt", ".json"):
+                self.assertNotIn("earnalism.com", f.read_text(encoding="utf-8").lower(), f.name)
         acc = self.events("film_accepted")
         self.assertEqual(len(acc), 1)
         self.assertEqual((acc[0]["detail"]["score"], acc[0]["detail"]["film_sha256"], acc[0]["detail"]["command"]),
@@ -177,13 +180,14 @@ class ShotsCutScoreTests(unittest.TestCase):
         cls.tmp.cleanup()
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def setUp(self):
         (self.root / "record.json").write_text(self.record, encoding="utf-8")
         self.fdir = self.root / "film" / "film-01"
         self.mp4 = self.fdir / "film-01.mp4"
+        (self.root / "review" / "still-review.json").unlink(missing_ok=True)   # each test starts unreviewed
 
     def events(self, result):
         return [e for e in Record.load(self.root).data["events"] if e["stage"] == "quality" and e["result"] == result]
@@ -199,6 +203,121 @@ class ShotsCutScoreTests(unittest.TestCase):
         with mock.patch.object(film_quality, "score_film", return_value=fake):
             return run("film-score", "film-01", "--root", self.root)
 
+    def review(self, verdict="clean", defects=None, only=None):
+        """Sheet the cut and record one answer per item (all clean by default) through the CLI."""
+        out = self.d / f"sheet-{len(list(self.d.glob('sheet-*')))}"
+        code, text = run("still-review", "sheet", "--root", self.root, "--out", out, "--all")
+        self.assertEqual(code, 0, text)
+        items = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["items"]
+        answers = [{"key": i["key"], "sha256": i["sha256"], "verdict": verdict, "defects": defects or []}
+                   for i in items if only is None or i["key"] in only]
+        (out / "answers.json").write_text(json.dumps(answers), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "answers.json",
+                         "--reviewer", "test")
+        self.assertEqual(code, 0, text)
+        return items, out
+
+    def scored(self, score):
+        fake = {"schema": film_quality.SCHEMA, "score": score, "gate": 80.0, "passed": film_quality.passed(score),
+                "categories": {c: 0.0 for c in film_quality.WEIGHTS}, "checks": {}, "duration_s": 1.0,
+                "delivery": "youtube", "unmeasured": [], "elapsed_s": 0.1, "findings": []}
+        with mock.patch.object(film_quality, "score_film", return_value=fake):
+            return run("film-score", "film-01", "--root", self.root)
+
+    def test_an_unreviewed_cut_is_held_below_the_gate(self):
+        """Owner, 14 Dec 2026: a 94.6 score over a film full of hand, horse and beard defects. The measured signals
+        cannot see them, so a cut whose stills have no visual review never passes."""
+        code, out = self.scored(96.0)
+        self.assertEqual(code, 0, out)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["measured_score"], 96.0)
+        self.assertLess(res["score"], 80.0)
+        self.assertTrue(res["still_review"]["unreviewed"])
+        self.assertIn("not reviewed", res["still_review"]["blocked"][0])
+        self.assertIn("BLOCKED", out)
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 5, out)
+
+    def test_a_reviewed_clean_cut_keeps_its_measured_score(self):
+        items, out = self.review()
+        self.assertTrue(items)
+        self.assertTrue(all((out / i["picture"]).is_file() for i in items))
+        canon = (out / "canon.md").read_text(encoding="utf-8")
+        self.assertIn("severities", canon)
+        code, text = self.scored(96.0)
+        self.assertEqual(code, 0, text)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["score"], 96.0)
+        self.assertEqual(res["still_review"]["blocked"], [])
+        code, text = run("still-review", "sheet", "--root", self.root, "--out", self.d / "sheet-empty")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(json.loads((self.d / "sheet-empty" / "manifest.json").read_text())["items"], [])
+
+    def test_an_owner_flag_blocks_qc_until_rescored_and_survives_a_clean_review(self):
+        items, _ = self.review()
+        self.assertEqual(self.scored(96.0)[0], 0)
+        key = items[0]["key"]
+        code, out = run("still-review", "flag", "--root", self.root, "--key", key, "--kind", "extra_figure",
+                        "--detail", "Extra horse in middle", "--reviewer", "owner")
+        self.assertEqual(code, 0, out)
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 2, out)
+        self.assertIn("still review of film-01 changed", out)
+        self.scored(96.0)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["still_review"]["open"]["high"], 1)
+        self.assertLess(res["score"], 80.0)
+        self.assertTrue(any(f["fix"] == f"regenerate_still:{key}" for f in res["findings"]))
+        self.review(only=[key])                                    # a later clean review keeps the owner's flag
+        rec = json.loads((self.root / "review" / "still-review.json").read_text(encoding="utf-8"))
+        mine = [r for r in rec["records"].values() if r["key"] == key]
+        self.assertEqual(mine[0]["verdict"], "defect")
+        self.assertEqual(mine[0]["defects"][0]["source"], "owner")
+        code, out = run("still-review", "status", "--root", self.root)
+        self.assertIn("Extra horse in middle", out)
+
+    def test_a_motion_flag_on_a_glide_clears_only_when_its_camera_changes(self):
+        """Owner, 14 Dec 2026 (f01s027-4): a face edge torn by a parallax glide over a clean still. The fault is the
+        render's, so the flag is bound to the camera: the same still re-rendered flat clears it, a stale cut does not."""
+        items, _ = self.review()
+        key = items[0]["key"]
+        data = json.loads((self.root / "record.json").read_text(encoding="utf-8"))   # this test cut holds statics:
+        span = next(s for s in [a for a in data["artifacts"] if a["kind"] == "film"][-1]["meta"]["shot_spans"]
+                    if s.get("key") == key)                                          # render its first still as a glide
+        span.update(motion="glide", camera_sha256=stillreview.camera_sha({"move": "drift", "zoom": 0.03}))
+        (self.root / "record.json").write_text(json.dumps(data), encoding="utf-8")
+        art = self.art()
+        cams = stillreview.cameras_of(art)
+        code, out = run("still-review", "flag", "--root", self.root, "--key", key, "--kind", "motion",
+                        "--detail", "face edge breaks during the glide", "--reviewer", "owner")
+        self.assertEqual(code, 0, out)
+        review = stillreview.load(self.root)
+        d = [r for r in review["records"].values() if r["key"] == key][0]["defects"][0]
+        self.assertEqual(d["camera_sha256"], cams[key])
+        media = stillreview.media_of(art)
+        self.assertEqual(stillreview.evaluate(review, media, cams)["open"]["high"], 1)
+        self.assertEqual(stillreview.evaluate(review, media, {})["open"]["high"], 1)      # a cut without cameras
+        moved = {**cams, key: stillreview.camera_sha({"move": "drift", "flat": True})}
+        ev = stillreview.evaluate(review, media, moved)
+        self.assertEqual(ev["open"]["high"], 0)
+        self.assertEqual(ev["cleared"][0]["key"], key)
+        with self.assertRaises(ValueError):
+            stillreview.check_defect({"severity": "high", "kind": "motion", "detail": "x", "camera_sha256": "abc"})
+
+    def test_record_refuses_a_stale_sheet_and_a_defect_without_severity(self):
+        items, out = self.review()
+        bad = [{"key": items[0]["key"], "sha256": "0" * 64, "verdict": "clean", "defects": []}]
+        (out / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "bad.json", "--reviewer", "t")
+        self.assertEqual(code, 2, text)
+        self.assertIn("not a still or clip of the current film-01 cut", text)
+        bad = [{"key": items[0]["key"], "sha256": items[0]["sha256"], "verdict": "defect",
+                "defects": [{"kind": "hands", "detail": "six fingers"}]}]
+        (out / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "bad.json", "--reviewer", "t")
+        self.assertEqual(code, 2, text)
+        self.assertIn("severity", text)
+
     def test_the_cut_records_what_film_score_reads(self):
         meta = self.art()["meta"]
         timing = json.loads((self.fdir / "timing.json").read_text(encoding="utf-8"))["units"]
@@ -207,6 +326,7 @@ class ShotsCutScoreTests(unittest.TestCase):
         self.assertEqual(meta["timing_sha256"], sha256_file(self.fdir / "timing.json"))
         spans = meta["shot_spans"]
         self.assertEqual(spans[0]["start"], film.TITLE_S)
+        self.assertTrue(all(len(s.get("camera_sha256", "")) == 64 for s in spans if s["motion"] == "glide"), spans)
         self.assertEqual({s["motion"] for s in spans}, {"static"})
         self.assertTrue(all(s["key"] == f"{s['scene_id']}-{s['n']}" for s in spans))
         self.assertFalse((self.fdir / "narration.wav").exists())     # the fixture imports no scene voice: reported, not written
@@ -229,6 +349,7 @@ class ShotsCutScoreTests(unittest.TestCase):
         res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
         self.assertEqual(res["film_sha256"], sha256_file(self.mp4))
         self.assertNotIn("fps", res["checks"]["delivery"]["format"]["value"]["wrong"])   # scored at 24 fps
+        self.review()                                                # the cut's stills reviewed clean (eav.stillreview)
         code, out = self.low()
         self.assertEqual(code, 0, out)
         code, out = run("qc", "--root", self.root)

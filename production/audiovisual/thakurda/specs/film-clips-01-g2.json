@@ -1,0 +1,233 @@
+{
+ "scenes": [
+  "f01s006",
+  "f01s007",
+  "f01s008",
+  "f01s009",
+  "f01s010",
+  "f01s011"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s006-5",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71620,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s006-5-t2",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71622,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71704,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1",
+   "seed": 71705,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71706,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1-t2",
+   "seed": 71707,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71828,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7",
+   "seed": 71829,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2",
+   "shot": 7,
+   "image": "f01s008-7.png",
+   "continue_from": null,
+   "seed": 71830,
+   "width": 1280,
+   "height": 704,
+   "prompt": "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s008-7-t2-c1",
+   "shot": 7,
+   "image": null,
+   "continue_from": "f01s008-7-t2",
+   "seed": 71831,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, still smiling; the neighbour nods back. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71940,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10",
+   "seed": 71941,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71942,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10-t2",
+   "seed": 71943,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72052,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13",
+   "seed": 72053,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 72054,
+   "width": 1280,
+   "height": 704,
+   "prompt": "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s010-13-t2-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t2",
+   "seed": 72055,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, and lowers his gaze. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72164,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16",
+   "seed": 72165,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72166,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16-t2",
+   "seed": 72167,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

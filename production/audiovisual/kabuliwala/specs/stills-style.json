@@ -1,0 +1,54 @@
+{
+  "note": "Read by software/scripts/stills_specs.py: the place/palette tail and light of each still, set from the world bible (moved from world-bible.draft.json stills_style_draft, 12 Dec 2026). Order: first matching rule wins. pack_tokens is the confirmed classic-literature prompt_prefix (30 by the builder's estimator). stills_specs.py reads present and memory only: the winter and vision layers need its support before the scene stills of f01s012 and f01s015-f01s017 are built.",
+  "pack_tokens": 30,
+  "present": {
+    "place": "Calcutta, 1890s.",
+    "palette": "Warm autumn gold, apricot, faded indigo."
+  },
+  "winter": {
+    "place": "Calcutta, 1890s.",
+    "palette": "Cool blue-grey, ivory and pale gold.",
+    "light": "Pale low winter sun, cool haze."
+  },
+  "vision": {
+    "place": "Afghan mountains, 1890s.",
+    "palette": "Burnt red-brown, ochre, pale sky blue.",
+    "light": "Bright dry mountain sunlight."
+  },
+  "lights": [
+    {
+      "words": [
+        "dusk",
+        "evening",
+        "lamp",
+        "lantern"
+      ],
+      "light": "Warm oil-lamp light, deep blue dusk."
+    },
+    {
+      "words": [
+        "winter"
+      ],
+      "light": "Pale low winter sun, cool haze."
+    },
+    {
+      "words": [
+        "wedding",
+        "awning"
+      ],
+      "light": "Rich molten-gold morning sunlight."
+    },
+    {
+      "words": [
+        "morning",
+        "dawn"
+      ],
+      "light": "Soft gold autumn-morning light."
+    }
+  ],
+  "default_light": "Soft gold autumn-morning light.",
+  "size": [
+    1344,
+    768
+  ]
+}

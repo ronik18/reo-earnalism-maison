@@ -1,0 +1,427 @@
+{
+ "spine": "Kailas babu left ruined Nayanjor for Calcutta, his son died leaving a daughter, and the narrator, a self-made man's son next door, proudly prefers his father's iron safe of Company paper to a bankrupt line of babus.",
+ "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering or numerals anywhere (pages, spines and papers are unmarked); early-1890s Calcutta, oil lamps only.",
+ "motifs": [
+  "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
+  "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
+  "the brass balance (a title weighed against paper)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    2
+   ],
+   "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, his own long shadow and two sets of footprints in the dust",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a narrow North Calcutta brick lane of lime-plastered houses with flat roofs and louvred shutters in early morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a small pair of brass child's anklets lying on the whitewashed sill of an iron-barred window, morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "a single small clay lamp burning on the step of a whitewashed arched doorway in a Calcutta lane at dusk, a closed louvred shutter beside it",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "two houses side by side in a North Calcutta lane at midday: Kailas babu's small whitewashed lodging and, next to it, a large plain solid house with high windows",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "the plain high-windowed front of the narrator's solid house in clear daylight, its heavy iron-bound door shut, the corner of a black iron safe just visible through an open ground-floor window",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a counting-room with stacked cloth-bound ledgers with unmarked spines, a brass weighing scale and a bare teak table in clear morning light, no one present",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a short plain white dhoti hanging on a wooden rack beside a long fine pleated one, the short one's hem well above the long one's, in plain morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a single copper coin resting in one pan of a small brass balance on a bare teak table, the pan level, in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "a plain teak desk with only an inkwell, a ledger of ruled red-lined unmarked pages and a brass lamp, a bare hook on the wall behind it",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    17
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman in a fine white dhoti and cream panjabi, standing with his head slightly bowed before the plain desk, seen from behind in quiet gratitude",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    19
+   ],
+   "subject": "a wooden shelf of cloth-bound books with blank spines and a brass inkstand in the narrator's house, a lit lamp beside them",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    20,
+    20
+   ],
+   "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of plain unlettered paper tied in tape on its shelves, in steady lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    21,
+    21
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, his gaze level and his chin lifted in quiet pride",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    13
+   ]
+  },
+  {
+   "beats": [
+    22,
+    22
+   ],
+   "subject": "Nayanjor's shuttered storehouse in grey-green daylight, bare shelves and peeling plaster, a faded garland hanging from a nail",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    23,
+    23
+   ],
+   "subject": "the iron safe's shelf with folded sheets of plain unlettered paper tied in bundles with red tape, a brass lock beside them",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    24,
+    24
+   ],
+   "subject": "an old brass balance on the teak desk: one pan holding a faded gilded garland, the other holding a bundle of Company papers and sinking lower",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "a steady lamp flame on the plain teak desk, its light on an unmarked ledger",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 14,
+  "at": 52.6
+ }
+}

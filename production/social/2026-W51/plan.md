@@ -41,12 +41,10 @@ Featured: অতিথি (atithi), নিশীথে (nishithe), মেঘ ও
 “যে কোন দৃশ্য তাহার চোখের সম্মুখে আসে তাহার প্রতি তারাপদের সকৌতূহল দৃষ্টি ধাবিত হয়, যে কোন কাজ তাহার হাতের কাছে আসিয়া উপস্থিত হয়, তাহাতেই সে আপনি আকৃষ্ট হইয়া পড়ে।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=quote-01
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=quote-01
+Link: None
 Card: cards/atithi-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -57,12 +55,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “যে কোন দৃশ্য তাহার চোখের সম্মুখে আসে তাহার প্রতি তারাপদের সকৌতূহল দৃষ্টি ধাবিত হয়, যে কোন কাজ তাহার হাতের কাছে আসিয়া উপস্থিত হয়, তাহাতেই সে আপনি আকৃষ্ট হইয়া পড়ে।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=quote-02
+Link: None
 Card: cards/atithi-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -73,16 +69,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “যে কোন দৃশ্য তাহার চোখের সম্মুখে আসে তাহার প্রতি তারাপদের সকৌতূহল দৃষ্টি ধাবিত হয়, যে কোন কাজ তাহার হাতের কাছে আসিয়া উপস্থিত হয়, তাহাতেই সে আপনি আকৃষ্ট হইয়া পড়ে।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-quote-03
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-quote-03
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -91,16 +81,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 ```
 রবীন্দ্রনাথ ঠাকুরের «অতিথি» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=intro-04
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=intro-04
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -109,12 +93,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 ```
 রবীন্দ্রনাথ ঠাকুরের «নিশীথে» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=facebook&utm_campaign=nishithe&utm_content=intro-05
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=facebook&utm_campaign=nishithe&utm_content=intro-05
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -123,16 +105,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «নিশীথে» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=instagram&utm_campaign=nishithe&utm_content=threads-intro-06
-```
-
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=instagram&utm_campaign=nishithe&utm_content=threads-intro-06
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -140,11 +116,9 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «নিশীথে» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=whatsapp&utm_campaign=nishithe&utm_content=intro-07
 ```
 
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=whatsapp&utm_campaign=nishithe&utm_content=intro-07
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -153,16 +127,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «নিশীথে» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=x&utm_campaign=nishithe&utm_content=intro-08
-```
-
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=x&utm_campaign=nishithe&utm_content=intro-08
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -172,12 +140,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 “যখন সমস্ত আকাশ-রঙ্গভূমিতে মেঘ এবং রৌদ্র, দুইটি মাত্র অভিনেতা, আপন আপন অংশ অভিনয় করিতেছিল, তখন নিম্নে সংসার রঙ্গভূমিতে কত স্থানে কত অভিনয় চলিতেছিল তাহার আর সংখ্যা নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মেঘ ও রৌদ্র
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=facebook&utm_campaign=megh-o-roudra&utm_content=quote-09
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=facebook&utm_campaign=megh-o-roudra&utm_content=quote-09
+Link: None
 Card: cards/megh-o-roudra-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -188,12 +154,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 “যখন সমস্ত আকাশ-রঙ্গভূমিতে মেঘ এবং রৌদ্র, দুইটি মাত্র অভিনেতা, আপন আপন অংশ অভিনয় করিতেছিল, তখন নিম্নে সংসার রঙ্গভূমিতে কত স্থানে কত অভিনয় চলিতেছিল তাহার আর সংখ্যা নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মেঘ ও রৌদ্র
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=instagram&utm_campaign=megh-o-roudra&utm_content=quote-10
+Link: None
 Card: cards/megh-o-roudra-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -204,16 +168,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 “যখন সমস্ত আকাশ-রঙ্গভূমিতে মেঘ এবং রৌদ্র, দুইটি মাত্র অভিনেতা, আপন আপন অংশ অভিনয় করিতেছিল, তখন নিম্নে সংসার রঙ্গভূমিতে কত স্থানে কত অভিনয় চলিতেছিল তাহার আর সংখ্যা নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মেঘ ও রৌদ্র
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=instagram&utm_campaign=megh-o-roudra&utm_content=threads-quote-11
-```
-
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=instagram&utm_campaign=megh-o-roudra&utm_content=threads-quote-11
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -222,16 +180,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 ```
 রবীন্দ্রনাথ ঠাকুরের «মেঘ ও রৌদ্র» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=x&utm_campaign=megh-o-roudra&utm_content=intro-12
-```
-
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=x&utm_campaign=megh-o-roudra&utm_content=intro-12
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -240,12 +192,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 ```
 রবীন্দ্রনাথ ঠাকুরের «অতিথি» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=intro-13
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=intro-13
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -254,16 +204,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 ```
 রবীন্দ্রনাথ ঠাকুরের «অতিথি» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-intro-14
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-intro-14
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -271,11 +215,9 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «অতিথি» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=whatsapp&utm_campaign=atithi&utm_content=intro-15
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=whatsapp&utm_campaign=atithi&utm_content=intro-15
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -284,16 +226,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 ```
 রবীন্দ্রনাথ ঠাকুরের «অতিথি» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=intro-16
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=intro-16
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -303,12 +239,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “এমন সময় সেই জনমানবশূন্য নিঃশব্দ মরুভূমির মধ্যে গম্ভীরস্বরে কে তিনবার বলিয়া উঠিল—ও কে? ও কে? ও কে?”
 — রবীন্দ্রনাথ ঠাকুর, নিশীথে
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=facebook&utm_campaign=nishithe&utm_content=quote-17
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=facebook&utm_campaign=nishithe&utm_content=quote-17
+Link: None
 Card: cards/nishithe-2.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -319,12 +253,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 “এমন সময় সেই জনমানবশূন্য নিঃশব্দ মরুভূমির মধ্যে গম্ভীরস্বরে কে তিনবার বলিয়া উঠিল—ও কে? ও কে? ও কে?”
 — রবীন্দ্রনাথ ঠাকুর, নিশীথে
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=instagram&utm_campaign=nishithe&utm_content=quote-18
+Link: None
 Card: cards/nishithe-2.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -335,16 +267,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 “এমন সময় সেই জনমানবশূন্য নিঃশব্দ মরুভূমির মধ্যে গম্ভীরস্বরে কে তিনবার বলিয়া উঠিল—ও কে? ও কে? ও কে?”
 — রবীন্দ্রনাথ ঠাকুর, নিশীথে
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=instagram&utm_campaign=nishithe&utm_content=threads-quote-19
-```
-
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=instagram&utm_campaign=nishithe&utm_content=threads-quote-19
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -354,16 +280,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 “এমন সময় সেই জনমানবশূন্য নিঃশব্দ মরুভূমির মধ্যে গম্ভীরস্বরে কে তিনবার বলিয়া উঠিল—ও কে? ও কে? ও কে?”
 — রবীন্দ্রনাথ ঠাকুর, নিশীথে
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=x&utm_campaign=nishithe&utm_content=quote-20
-```
-
-Link: https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/?utm_source=x&utm_campaign=nishithe&utm_content=quote-20
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, নিশীথে golpo, নিশীথে রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -372,12 +292,10 @@ Search keywords (unverified): rabindranath tagore golpo, নিশীথে golp
 ```
 রবীন্দ্রনাথ ঠাকুরের «মেঘ ও রৌদ্র» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=facebook&utm_campaign=megh-o-roudra&utm_content=intro-21
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=facebook&utm_campaign=megh-o-roudra&utm_content=intro-21
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -386,16 +304,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 ```
 রবীন্দ্রনাথ ঠাকুরের «মেঘ ও রৌদ্র» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=instagram&utm_campaign=megh-o-roudra&utm_content=threads-intro-22
-```
-
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=instagram&utm_campaign=megh-o-roudra&utm_content=threads-intro-22
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -403,11 +315,9 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «মেঘ ও রৌদ্র» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=whatsapp&utm_campaign=megh-o-roudra&utm_content=intro-23
 ```
 
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=whatsapp&utm_campaign=megh-o-roudra&utm_content=intro-23
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -416,16 +326,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 ```
 রবীন্দ্রনাথ ঠাকুরের «মেঘ ও রৌদ্র» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=x&utm_campaign=megh-o-roudra&utm_content=intro-24
-```
-
-Link: https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/?utm_source=x&utm_campaign=megh-o-roudra&utm_content=intro-24
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ্র golpo, মেঘ ও রৌদ্র রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -435,12 +339,10 @@ Search keywords (unverified): rabindranath tagore golpo, মেঘ ও রৌদ
 “নন্দীগ্রাম কখন্ ছাড়াইয়া গেল, তারাপদ তাহার খোঁজ লইল না।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=quote-25
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=facebook&utm_campaign=atithi&utm_content=quote-25
+Link: None
 Card: cards/atithi-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -451,12 +353,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “নন্দীগ্রাম কখন্ ছাড়াইয়া গেল, তারাপদ তাহার খোঁজ লইল না।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=quote-26
+Link: None
 Card: cards/atithi-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -467,16 +367,10 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “নন্দীগ্রাম কখন্ ছাড়াইয়া গেল, তারাপদ তাহার খোঁজ লইল না।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-quote-27
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=instagram&utm_campaign=atithi&utm_content=threads-quote-27
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -486,15 +380,9 @@ Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, 
 “নন্দীগ্রাম কখন্ ছাড়াইয়া গেল, তারাপদ তাহার খোঁজ লইল না।”
 — রবীন্দ্রনাথ ঠাকুর, অতিথি
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=quote-28
-```
-
-Link: https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/?utm_source=x&utm_campaign=atithi&utm_content=quote-28
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, অতিথি golpo, অতিথি রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online

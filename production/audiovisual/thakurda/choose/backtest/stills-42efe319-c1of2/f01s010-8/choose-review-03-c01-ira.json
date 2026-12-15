@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4f53a6d74e2722c02b5f33810daab502c05182480da506462c1ff3126c3db93e",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-8",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "identity": "three neighbours on the step where the brief has two, and only the right-hand man has a clear moustache"
+    },
+    "B": {
+      "anatomy": "right-hand man shows three bare feet at lower centre and his legs and hem tangle into one another",
+      "period": "scatter of small doodle marks and glyph-like specks over the wall on both sides",
+      "story": "the two men look at each other, not politely out at the rain, and no chadar is being twisted"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the extra foot is a drawn-over hem fold, the wall specks are read as plaster texture, and the count of two with a rainy doorway behind is held to outweigh A's third neighbour."
+}

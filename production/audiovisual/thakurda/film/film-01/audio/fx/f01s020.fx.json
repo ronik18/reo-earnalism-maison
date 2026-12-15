@@ -1,0 +1,43 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/noon-hush-distant-crow-cicada.wav",
+   "sfx": "noon hush (distant crow, cicada)",
+   "at": 12.901,
+   "start": 0.0,
+   "dur": 51.435,
+   "gain_db": -41.33,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/carriage-wheels-and-hooves.wav",
+   "sfx": "carriage wheels and hooves",
+   "at": 21.831,
+   "dur": 4.43,
+   "gain_db": -38.33,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/hurried-footsteps-on-bare-floor.wav",
+   "sfx": "hurried footsteps on bare floor",
+   "at": 46.375,
+   "dur": 3.579,
+   "gain_db": -38.33,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-stamp-and-harness.wav",
+   "sfx": "horse stamp and harness",
+   "at": 62.886,
+   "dur": 1.45,
+   "gain_db": -38.33,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

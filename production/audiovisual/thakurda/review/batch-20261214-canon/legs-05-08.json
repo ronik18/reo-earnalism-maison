@@ -1,0 +1,742 @@
+{
+  "schema": "eav.batch-canon-review/1",
+  "reviewer": "independent still reviewer (legs 05-08)",
+  "date": "2026-12-14",
+  "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md",
+  "items": [
+    {
+      "key": "f01s020-2",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": [
+        "source close-up shows Kailas without moustache in a dark vest and red shawl, not the formal jamajora/pagri the bible sets for f01s020"
+      ]
+    },
+    {
+      "key": "f01s020-6",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "pass",
+          "defects": []
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "left horse lost its blond forelock (identity change, forehead ~(480,200))",
+            "new blank white rectangular plate on the green carriage hood ~(765,275): sign-like object"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "pass",
+          "defects": [
+            "minor: right horse gains a small poll buckle ~(900,165), harness detail only"
+          ]
+        }
+      ],
+      "pick": "c1",
+      "rerequest": null,
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s020-7",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "pass",
+          "defects": []
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": []
+        }
+      ],
+      "pick": "c1",
+      "rerequest": null,
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s020-8",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "figure redrawn at about 0.55x scale, now mid-ground (~x 1080-1220) instead of the close foreground figure",
+            "hands at sides small and soft, fingers not countable (left hand ~(630,710))"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": [
+            "note: figure redrawn at about 0.55x scale, mid-ground; arms and sleeves clean; left hand ~(645,680) reads as a relaxed hand, thumb forward, fingers curled; right hand partly behind the tunic"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "fail",
+          "defects": [
+            "moustache no longer visible (instruction keeps his moustache)",
+            "left hand has a white gap between fingers: malformed",
+            "location ~(630,590)"
+          ]
+        }
+      ],
+      "pick": "c2",
+      "rerequest": "follow-up touchup on c2 before ship: blank the framed picture on the right wall (~x 1180-1300, y 150-450): its squiggle lines read as pseudo-lettering",
+      "confidence": "medium",
+      "carried": [
+        "framed picture on the right wall carries pseudo-lettering lines in the source and in every candidate"
+      ]
+    },
+    {
+      "key": "f01s020-9",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s020-11",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference figure transplanted into the source doorway: tan shirt, red chadar, no pagri, seated pose on a sofa; the standing man in white is gone"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": [
+        "source shows only one bearded man in a skull cap; the shot plan (f01s020-11) needs Kailas in jamajora and pagri with Ganesh behind him: the source itself is off-plan and may need a regenerate rather than an edit"
+      ]
+    },
+    {
+      "key": "f01s020-13",
+      "job": "edit-thakurda-batch-20261214-05",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s020-15",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "two horses stand beside the carriage, the left one behind its front wheel ~(860-990,390-620): hitch to the carriage front is ambiguous",
+            "left horse legs partly merged behind the wheel; courtyard paving smoothed"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": [
+            "note: carriage now turned to face the camera with its front window; two horses hitched side by side with a pole bar ~(720-890,420-680); horses a little flatter in shading"
+          ]
+        }
+      ],
+      "pick": "c2",
+      "rerequest": null,
+      "confidence": "medium",
+      "carried": []
+    },
+    {
+      "key": "f01s021-3",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "room deleted: plain flat wall, arched window, cabinet and doorway gone; friend floats against a blank backdrop"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "left doorway removed (instruction keeps the open doorway where he stood)",
+            "red shawl moved off his seat onto the chair arm and back"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "pass",
+          "defects": [
+            "note: hat band grey ~(1030,150) where the anchor hat is plain black; gloves read as five-fingered; doorway redrawn as a door frame at left"
+          ]
+        }
+      ],
+      "pick": "c3",
+      "rerequest": null,
+      "confidence": "medium",
+      "carried": []
+    },
+    {
+      "key": "f01s021-4",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "pass",
+          "defects": [
+            "note: Kailas holds the sheet in one hand at lower-chest height (four fingers in front, thumb behind), the other hand is out of sight; the shot plan does not require both hands. Friend matches the anchor; shawl on his lap"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "friend hat becomes a flat wide-brimmed hat, not a top hat ~(1026,160)",
+            "friend in black trousers (bible: grey) and a purple cravat",
+            "Kailas skin shifted to an orange cast"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "fail",
+          "defects": [
+            "friend in black trousers (bible: grey), striped waistcoat",
+            "Kailas seen mostly from behind; lighter face tone than neighbours"
+          ]
+        }
+      ],
+      "pick": "c1",
+      "rerequest": null,
+      "confidence": "medium",
+      "carried": [
+        "the paper-holding hand is the source hand, unchanged"
+      ]
+    },
+    {
+      "key": "f01s021-6",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical; alternatively reframe: the shot plan is a close-up of the hands and the gold plate, so a crop that puts the chin out of frame also satisfies it",
+      "confidence": "high",
+      "carried": [
+        "source shows a goatee and a grey-white everyday kurta rather than the white silk sleeves of the plan"
+      ]
+    },
+    {
+      "key": "f01s021-7",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "pass",
+          "defects": [
+            "note: a thin strip of his left arm shows at his right edge ~(900-930,500-760), hanging at his side, no hand visible"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "carved pillar removed ~(870-930,100-760) (instruction keeps it)"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "fail",
+          "defects": [
+            "carved pillar removed and the wall reflowed; shelf/doorway behind changed"
+          ]
+        }
+      ],
+      "pick": "c1",
+      "rerequest": null,
+      "confidence": "high",
+      "carried": [
+        "Ganesh bare-chested with no shirt (bible: white cotton shirt and chadar on the day of the visit)",
+        "full white beard where the bible says grey stubble"
+      ]
+    },
+    {
+      "key": "f01s021-8",
+      "job": "edit-thakurda-batch-20261214-06",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s021-10",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s022-4",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "pass",
+          "defects": []
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": []
+        }
+      ],
+      "pick": "c1",
+      "rerequest": null,
+      "confidence": "high",
+      "carried": [
+        "cravat reads white/cream (bible grey); eyes look straight rather than cast sideways as the shot plan says"
+      ]
+    },
+    {
+      "key": "f01s022-5",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "goatee removed and moustache kept correctly, but a new pink blush disc on his left cheek ~(776,360): a mark that is not in the source or neighbours",
+            "iris colour changed from hazel to brown (instruction keeps his eyes)"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "pagri removed: bald head ~(450,80)",
+            "face reshaped (wider moustache, flatter features)"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "touchup on c1 with a mask on his left cheek only: remove the pink blush disc so the cheek matches the other cheek; optionally restore the source hazel irises",
+      "confidence": "medium",
+      "carried": [
+        "grey shawl in place of the white jamajora"
+      ]
+    },
+    {
+      "key": "f01s022-6",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "Kailas replaced by the reference face with a full white beard (the opposite of the fix); pagri and tilak gone; background replaced by the reference room"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": [
+        "Ganesh holds a red rose where the shot plan has a rose-water sprinkler"
+      ]
+    },
+    {
+      "key": "f01s022-7",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "horses removed but the courtyard paving slabs and the plaques by the arch wiped flat; arch panel simplified"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": []
+        }
+      ],
+      "pick": "c2",
+      "rerequest": "follow-up touchup on c2 before ship: blank the small glyph-like marks on the walls (plaque left of the arch ~(813,405), square mark ~(810,459), scribble behind the grille ~(157,71), square mark ~(428,200))",
+      "confidence": "medium",
+      "carried": [
+        "tiny glyph-like marks on the walls in the source and all candidates"
+      ]
+    },
+    {
+      "key": "f01s022-8",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "review",
+          "defects": [
+            "beard removed and white moustache kept, but a white fleck under the lower lip ~(870,448)",
+            "lower face redrawn as a long smooth jowl (chin shape changed)"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "touchup on c2 with a mask on the mouth and chin only: remove the white fleck below the lower lip and keep a natural, not elongated, clean-shaven chin",
+      "confidence": "medium",
+      "carried": [
+        "pagri grey rather than white; costume is a grey drape, not the jamajora"
+      ]
+    },
+    {
+      "key": "f01s022-12",
+      "job": "edit-thakurda-batch-20261214-07",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "re-staged as a small full-length figure; face, smile and chadar lost; plain kurta"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "face replaced with the reference-style round face and rosy cheek patches ~(618,278)/(764,278)",
+            "chadar removed",
+            "collared placket shirt reads modern"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "two masked inpaints on the source, no reference image: (1) mask over the hand on the chest only: white kurta and chadar there, arm out of frame; (2) mask over the chin and upper lip only: a full white moustache, a smooth clean-shaven chin",
+      "confidence": "high",
+      "carried": [
+        "no pagri although the bible puts Kailas in his pagri for f01s022"
+      ]
+    },
+    {
+      "key": "f01s022-13",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "reference leak: the whole picture is replaced by the reference still f01s005-4--c1 (bald seated old man in a tan shirt and red-brown chadar on an orange sofa, its room, pots and cabinet); source shot, framing, room, light, pagri/jamajora and pose all lost"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "goatee removed and moustache kept, but the whole figure is washed out: outline and white clothes lose contrast and the figure reads translucent orange ~(880-1000,280-760)",
+            "new red blush patches on both cheeks ~(907,353) and (954,353)"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "masked inpaint of the source with the mask over the upper lip, mouth and chin only (no reference image: the edit model copies f01s005-4--c1 wholesale); text-only: 'a full white moustache, a smooth clean-shaven chin', keep everything outside the mask pixel-identical",
+      "confidence": "high",
+      "carried": []
+    },
+    {
+      "key": "f01s023-1",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "short-sleeved shirt with bare forearms ~(365-455,670-745) and ~(820-910,670-745): not a long panjabi, reads modern"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "light changed: the warm passage turned cool white/blue; figure moved left"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "pass",
+          "defects": [
+            "note: door gains a knob escutcheon ~(370,500), period-plausible; earrings gone; long sleeves, arms down"
+          ]
+        }
+      ],
+      "pick": "c3",
+      "rerequest": "follow-up touchup on c3 before ship: blank the tick-like marks on the notices pinned on the right wall (~x 1090-1260, y 20-720)",
+      "confidence": "medium",
+      "carried": [
+        "notices on the right wall carry tick-like glyphs in the source and all candidates"
+      ]
+    },
+    {
+      "key": "f01s023-5",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "catch-lights mismatched: left eye lower right ~(875,195), right eye upper right ~(1035,170)",
+            "no bindi (bible: small black bindi) on the newly revealed face"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "review",
+          "defects": [
+            "no bindi on the newly revealed face",
+            "a hard orange light bar runs down the left side of her face ~(808-825,60-375)"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "fail",
+          "defects": [
+            "grey crew-neck top: reads as a modern T-shirt; sari gone",
+            "no bindi"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "touchup on c2 with a mask on the forehead centre only: add a small black bindi; soften the orange light bar on her face to match the window light",
+      "confidence": "medium",
+      "carried": [
+        "the shot plan is a close-up of her bangled hand gripping the mat, not her face"
+      ]
+    },
+    {
+      "key": "f01s023-7",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "most of the blue cloth over her lap removed and replaced by grey ~(1000-1240,600-760) (instruction keeps her blue cloth)",
+            "plait still hangs in front"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "pass",
+          "defects": [
+            "plait laid down her back with the red tie ~(898,560); loop and scribble gone; blue cloth kept"
+          ]
+        }
+      ],
+      "pick": "c2",
+      "rerequest": null,
+      "confidence": "medium",
+      "carried": [
+        "mismatched earrings: a large hoop on one side and a small drop on the other; the anchor has small earrings",
+        "no bindi (bible: small black bindi)"
+      ]
+    },
+    {
+      "key": "f01s023-9",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "fail",
+          "defects": [
+            "hair turned saturated navy blue (sampled RGB about 23,52,77) on both sides: reads as blue hair, bible says black"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "hair turned saturated navy blue (sampled RGB about 19,44,66): reads as blue hair"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "touchup on c2 (background man already removed cleanly) with a mask on the hair only: natural deep black hair, no blue tint, matching the anchor's black",
+      "confidence": "high",
+      "carried": [
+        "no bindi visible (the frame cuts at the brow, so this may be out of frame)"
+      ]
+    },
+    {
+      "key": "f01s023-10",
+      "job": "edit-thakurda-batch-20261214-08",
+      "candidates": [
+        {
+          "c": "c1",
+          "verdict": "review",
+          "defects": [
+            "hair gathered in a bun at the nape ~(398,300), not a single plait",
+            "eyes not tearful",
+            "hands cropped by the frame bottom: fists not shown",
+            "sari white border visible only at the sleeve; narrator good (thin moustache, cream panjabi, long dhoti)"
+          ]
+        },
+        {
+          "c": "c2",
+          "verdict": "fail",
+          "defects": [
+            "sari replaced by a plain blue frock with a white stripe ~(364-600,270-745)",
+            "hair bun, not plait"
+          ]
+        },
+        {
+          "c": "c3",
+          "verdict": "review",
+          "defects": [
+            "hair in a bun at the nape, not a single plait",
+            "eyes not tearful",
+            "narrator's dhoti reads as shorts with bare shins ~(830-855,440-480)"
+          ]
+        }
+      ],
+      "pick": null,
+      "rerequest": "touchup on c1: change her hair at the nape into a single long black plait over one shoulder and add tears on her lower lids; keep everything else",
+      "confidence": "medium",
+      "carried": []
+    }
+  ]
+}

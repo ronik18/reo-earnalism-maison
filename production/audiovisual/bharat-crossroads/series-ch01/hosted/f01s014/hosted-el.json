@@ -1,0 +1,32 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s014",
+ "clips": [
+  {
+   "shot": 7,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the given still, slow aerial glide forward: the braided river winds through barren mountains, light moving on the water; flat hand-drawn illustration look, no lettering, no people, no faces.",
+   "start_still_sha256": "af573fe3f3d66e37bd4d9e365b5dc0ca848ee066e5fb5b85cc4c65baf339219d",
+   "job_id": "yG71uZTkYV3vpT3WMPDn",
+   "credits": 2424,
+   "file": "f01s014-7-el.mp4",
+   "sha256": "868fb03d3f5f488661a8dc303d672d941a381b0bdbfaaacac70ddc1357054c6f",
+   "retrieved_at": "2026-12-10T15:06:24Z"
+  },
+  {
+   "shot": 8,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the given still, locked-off: water pours through the row of iron sluice gates into the canal, spray and ripples; the camera does not move; flat hand-drawn illustration look, no lettering, no people, no faces.",
+   "start_still_sha256": "e927203bb88b09011fd935032c4edf69cd3845f0d592d8a49af66d4626409515",
+   "job_id": "zHVdtIg17Hi9rriQwTYf",
+   "credits": 2424,
+   "file": "f01s014-8-el.mp4",
+   "sha256": "e70a33df6f25f1ade95b05d2dd4c8d7952a89d958072e91b3020e9d87faa5a49",
+   "retrieved_at": "2026-12-10T15:06:24Z"
+  }
+ ]
+}

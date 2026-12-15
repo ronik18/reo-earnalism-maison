@@ -1,0 +1,14 @@
+{
+ "schema": "eav.spoken-forms-global/1",
+ "lang": "bn",
+ "about": "The global Bengali spoken forms (spec 2026-12-14 section 3.5): an owner-corrected pronunciation becomes a rule for every later Bengali title (eav/spoken.py with_global, scan, promote). Seeded from production/audiovisual/thakurda/specs/spoken-forms.json with only the pronunciation-only forms whose takes the owner approved in production/audiovisual/thakurda/maison/narration-only-approval.json (12 Dec: f01s002-t01/t02, f01s005-t03; 13 Dec: f01s008-t01). Not seeded: readings that change words (f01s001-t01 'জমিদারের এককালে', f01s005-t03 'হয় নি?'), and the 13-14 Dec forms whose takes that approval does not yet cover.",
+ "ambiguous": ["কোন", "কখন"],
+ "ambiguous_about": "Words whose sense depends on context never become global forms (root ruling, 14 Dec 2026: কোন 'which' against কোনো 'some/any', কখন 'when' against কখনো 'ever'); they stay per-take forms, and so does any word built on one (কোনদিন, কখনও). Root extends this list.",
+ "two_words": [["কাল", "কালো"], ["বল", "বলো"], ["কর", "করো"], ["হল", "হলো"], ["মত", "মতো"], ["চল", "চলো"], ["ধর", "ধরো"], ["পড়", "পড়ো"]],
+ "two_words_about": "Pairs whose two spellings are both ordinary words (কাল 'time/tomorrow' against কালো 'black', বল 'ball/say' against বলো 'say!', কর against করো, হল 'hall/became' against হলো, মত 'opinion' against মতো 'like'): a form from one to the other changes the word heard, so it is refused unless the owner's approval names the pair (two_words_approved). Root extends this list.",
+ "forms": [
+  {"book": "তৈল", "spoken": "তৈলো", "source": "owner corrected: Thakurda feedback 12 Dec 2026 item 8b (pronunciation only); takes f01s002-t01/t02 approved 12 Dec 2026 ('Yes, approve the five narration takes for this rebuild.')", "date": "2026-12-12"},
+  {"book": "শুনে ছিলুম", "spoken": "শুনেছিলুম", "source": "owner corrected: Thakurda feedback 12 Dec 2026 items 6 and 8d (said as one word); take f01s005-t03 approved 12 Dec 2026 ('Yes, approve the five narration takes for this rebuild.')", "date": "2026-12-12"},
+  {"book": "গুরুতর", "spoken": "গুরুতরো", "source": "owner corrected: Thakurda, 13 Dec 2026 ('গুরুতর should be pronounced as গুরুতরো everywhere across the story'); take f01s008-t01 approved 13 Dec 2026 ('All approved. Do the needful.')", "date": "2026-12-13"}
+ ]
+}

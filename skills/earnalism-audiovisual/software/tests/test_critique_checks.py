@@ -208,3 +208,31 @@ def test_run_all_deterministic_and_pure(tmp_path):
 def test_malformed_input_is_not_run_not_a_pass(tmp_path):
     _write(tmp_path, f"film/{T}/shots/s1.json", "{not json")
     assert all(c["status"] == "not_run" for c in cc.run_all(tmp_path, 1, only=["shot_length_band", "loop_reuse"]))
+
+
+def _arc_facts(tonics_cue, tonics_arc=None):
+    facts = {"paths": {"cue_tonics": "specs", "score_arc": "make/inputs/score-arc.json"},
+             "cue_tonics": {f"s{i}": t for i, t in enumerate(tonics_cue)}}
+    if tonics_arc is not None:
+        facts["score_arc"] = {"scenes": {f"s{i}": {"palette": {"tonic": t}} for i, t in enumerate(tonics_arc)}}
+    return facts
+
+
+def test_score_variety_fails_one_key_under_scenes_with_different_arc_moods():
+    c = cc.score_variety(_arc_facts(["E"] * 28, ["D"] * 19 + ["E"] * 3 + ["C"] * 4 + ["A"] * 2))
+    assert c["status"] == "fail" and "25 of 28" in c["measured"]          # the Thakurda cut
+
+
+def test_score_variety_passes_when_each_scene_is_in_its_palette():
+    arc = ["D", "D", "E", "C", "A", "D", "D", "D"]
+    assert cc.score_variety(_arc_facts(arc, arc))["status"] == "pass"
+
+
+def test_score_variety_without_an_arc_fails_only_a_long_one_key_film():
+    assert cc.score_variety(_arc_facts(["E"] * 8))["status"] == "fail"
+    assert cc.score_variety(_arc_facts(["E"] * 7))["status"] == "pass"
+    assert cc.score_variety(_arc_facts(["E"] * 7 + ["D"]))["status"] == "pass"
+
+
+def test_score_variety_is_not_run_without_cue_specs():
+    assert cc.score_variety({"paths": {}})["status"] == "not_run"

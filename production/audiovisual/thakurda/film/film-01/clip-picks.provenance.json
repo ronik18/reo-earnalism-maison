@@ -1,0 +1,296 @@
+{
+  "f01s001/12": [
+    {
+      "at": "2026-12-08T14:00:12+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-c1",
+      "value": "f01s001-12-t4-c1"
+    },
+    {
+      "at": "2026-12-09T05:16:37+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-t4-c1",
+      "value": "f01s001-12-t3-c1"
+    },
+    {
+      "at": "2026-12-09T07:49:02+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-t3-c1",
+      "value": "f01s001-12-t5-c1"
+    },
+    {
+      "at": "2026-12-09T12:09:30+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-t5-c1",
+      "value": "f01s001-12-t6-c1"
+    },
+    {
+      "at": "2026-12-09T17:16:56+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-t6-c1",
+      "value": "f01s001-12-t7-c1"
+    },
+    {
+      "at": "2026-12-12T16:55:03+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s001-12-t7-c1",
+      "value": "f01s001-12-t12-c1"
+    }
+  ],
+  "f01s005/11": [
+    {
+      "at": "2026-12-12T19:35:31+00:00",
+      "backfilled_from": "decisions.jsonl 2026-12-12T19:35:31 (item 4 pick)",
+      "decided_by": "root-autonomous",
+      "previous": "f01s005-11-c1",
+      "value": "f01s005-11-t5-c1"
+    },
+    {
+      "at": "2026-12-13T16:01:48+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s005-11-t5-c1",
+      "value": "f01s005-11-t7-c1"
+    },
+    {
+      "at": "2026-12-13T20:38:20+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s005-11-t7-c1",
+      "value": "f01s005-11-t10-c1"
+    }
+  ],
+  "f01s006/5": [
+    {
+      "at": "2026-12-12T19:35:31+00:00",
+      "backfilled_from": "decisions.jsonl 2026-12-12T19:35:31 (f01s006/5 stays t2); commit 703b065",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s006-5-t2"
+    },
+    {
+      "at": "2026-12-13T16:01:48+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s006-5-t2",
+      "value": "f01s006-5-t5"
+    },
+    {
+      "at": "2026-12-13T20:23:13+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s006-5-t5",
+      "value": "f01s006-5-t8"
+    }
+  ],
+  "f01s009/10": [
+    {
+      "at": "2026-12-07T17:03:08+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s009-10-c1"
+    }
+  ],
+  "f01s010/13": [
+    {
+      "at": "2026-12-07T17:03:09+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s010-13-c1"
+    },
+    {
+      "at": "2026-12-08T13:38:20+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s010-13-c1",
+      "value": "f01s010-13-t3-c1"
+    },
+    {
+      "at": "2026-12-08T16:25:41+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s010-13-t3-c1",
+      "value": "f01s010-13-t4-c1"
+    },
+    {
+      "at": "2026-12-08T19:28:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s010-13-t4-c1",
+      "value": "f01s010-13-t5-c1"
+    }
+  ],
+  "f01s011/16": [
+    {
+      "at": "2026-12-07T17:03:12+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s011-16-t2-c1"
+    }
+  ],
+  "f01s012/11": [
+    {
+      "at": "2026-12-07T17:04:06+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s012-11-t8-c1"
+    }
+  ],
+  "f01s014/9": [
+    {
+      "at": "2026-12-07T18:27:54+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "provisional": true,
+      "reason": "provisional pick for the first full local assembly and qc run only; 14/9 will be re-rolled or replaced",
+      "value": "f01s014-9-c1"
+    },
+    {
+      "at": "2026-12-08T15:37:09+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s014-9-c1",
+      "value": "f01s014-9-t3-c1"
+    }
+  ],
+  "f01s015/5": [
+    {
+      "at": "2026-12-07T18:19:33+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s015-5-t2-c1"
+    }
+  ],
+  "f01s017/5": [
+    {
+      "at": "2026-12-07T17:03:15+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s017-5-t2-c1"
+    }
+  ],
+  "f01s017/8": [
+    {
+      "at": "2026-12-07T17:06:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s017-8-t2-c2"
+    }
+  ],
+  "f01s018/15": [
+    {
+      "at": "2026-12-07T19:35:28+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "reason": "single take (take 1, two clips); motion gate pass on both clips; contact sheets read by root: face and round wire spectacles stable, smile and eyebrow develop as planned, one slight head tilt, no morph",
+      "value": "f01s018-15-c1"
+    }
+  ],
+  "f01s020/12": [
+    {
+      "at": "2026-12-07T17:06:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s020-12-c1"
+    }
+  ],
+  "f01s021/3": [
+    {
+      "at": "2026-12-07T17:52:06+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s021-3-t2-c1"
+    },
+    {
+      "at": "2026-12-08T13:38:20+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s021-3-t2-c1",
+      "value": "f01s021-3-t3-c1"
+    }
+  ],
+  "f01s022/11": [
+    {
+      "at": "2026-12-07T17:03:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s022-11-c1"
+    }
+  ],
+  "f01s023/10": [
+    {
+      "at": "2026-12-07T17:52:07+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s023-10-t2-c1"
+    },
+    {
+      "at": "2026-12-08T13:38:20+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s023-10-t2-c1",
+      "value": "f01s023-10-t3-c1"
+    },
+    {
+      "at": "2026-12-14T15:30:58+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s023-10-t3-c1",
+      "value": null,
+      "reason": "Wan shot withdrawn: t3/t3-c1 and t4/t4-c1 were rejected for face distortion and ghosting (owner report 14 Dec; legs-r3-04-extra.json). Shot 10 is now a glide (plan-f01s023-shot10.md)."
+    }
+  ],
+  "f01s024/6": [
+    {
+      "at": "2026-12-07T17:06:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s024-6-c1"
+    }
+  ],
+  "f01s025/8": [
+    {
+      "at": "2026-12-07T17:06:16+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s025-8-c1"
+    },
+    {
+      "at": "2026-12-08T16:39:58+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s025-8-c1",
+      "value": "f01s025-8-t4-c1"
+    }
+  ],
+  "f01s026/10": [
+    {
+      "at": "2026-12-07T18:19:33+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s026-10-c1"
+    }
+  ],
+  "f01s027/14": [
+    {
+      "at": "2026-12-07T17:52:35+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s027-14-t3-c1"
+    },
+    {
+      "at": "2026-12-13T16:30:09+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s027-14-t3-c1",
+      "value": "f01s027-14-t4-c1"
+    }
+  ],
+  "f01s028/5": [
+    {
+      "at": "2026-12-07T17:03:17+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s028-5-c1"
+    },
+    {
+      "at": "2026-12-08T14:00:12+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s028-5-c1",
+      "value": "f01s028-5-t4-c1"
+    },
+    {
+      "at": "2026-12-13T17:08:48+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s028-5-t4-c1",
+      "value": "f01s028-5-t9-c1"
+    }
+  ]
+}

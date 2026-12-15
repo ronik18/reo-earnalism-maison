@@ -1,0 +1,28 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b181b9313622cee5a594cacf4b681f6297097b557e1aa422d560dc95f8227cfc",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-11",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "four moustached men crowd the frame, not one neighbour seated on a mat; the light is a flat yellow with rain streaks, not soft grey rain light; the right-hand man's grave brow does carry the sympathy"
+    },
+    "B": {
+      "period": "a grey metal machine with a spout and knobs stands on a cabinet in the middle of the room, an industrial or modern object",
+      "identity": "three men in the frame, not a single neighbour; the bearded man in the centre and the grey-haired man at left are extras",
+      "story": "the sympathetic neighbour is not alone on a mat, and the warm amber window light does not read as grey rain light"
+    },
+    "C": {
+      "identity": "four men, two of them grey-haired and bearded extras at left; the seated man at right wears dark trousers in place of white cloth",
+      "story": "no rain and no grey light, only golden lamp glow on patterned wallpaper; the neighbour is not alone or clearly seated on a mat"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its big foreground neighbour read as the single subject and its machine were mistaken for a lamp or kettle"
+}

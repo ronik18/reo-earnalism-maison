@@ -1,0 +1,24 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": ["f01s001", "f01s005"],
+ "items": [
+  {"key": "f01s001-12-t11", "shot": 12, "image": "f01s001-12.png", "continue_from": null, "seed": 78100, "width": 896, "height": 512,
+   "prompt": "In the dark, empty courtyard at night the clay lamps begin to catch fire one after another: small steady golden flames spring up row after row along the lower balcony rails, then along the upper balconies and the roof edges, each flame small and still, and warm golden light spreads across the arches and pillars. Slow, steady, continuous change; the empty courtyard stays empty. Static locked-off camera."},
+  {"key": "f01s001-12-t11-c1", "shot": 12, "image": null, "continue_from": "f01s001-12-t11", "seed": 78101, "width": 896, "height": 512,
+   "prompt": "Row upon row of clay lamps keep flaring into golden flame along every balcony, rail and roof edge until the whole mansion and the sky above it glow bright gold as day. Slow, steady, continuous change; the empty courtyard stays empty. Static locked-off camera."},
+  {"key": "f01s001-12-t12", "shot": 12, "image": "f01s001-12.png", "continue_from": null, "seed": 78200, "width": 896, "height": 512,
+   "prompt": "In the dark, empty courtyard at night the clay lamps begin to catch fire one after another: small steady golden flames spring up row after row along the lower balcony rails, then along the upper balconies and the roof edges, each flame small and still, and warm golden light spreads across the arches and pillars. Slow, steady, continuous change; the empty courtyard stays empty. Static locked-off camera."},
+  {"key": "f01s001-12-t12-c1", "shot": 12, "image": null, "continue_from": "f01s001-12-t12", "seed": 78201, "width": 896, "height": 512,
+   "prompt": "Row upon row of clay lamps keep flaring into golden flame along every balcony, rail and roof edge until the whole mansion and the sky above it glow bright gold as day. Slow, steady, continuous change; the empty courtyard stays empty. Static locked-off camera."},
+  {"key": "f01s005-11-t3", "shot": 11, "image": "f01s005-11.png", "continue_from": null, "seed": 71600, "width": 896, "height": 512,
+   "prompt": "Kailas babu, smiling warmly, keeps his palms joined in namaskar at his chest and gives a small, slow bow of greeting toward the young lad; the lad grins back at him. His joined hands stay still and together. Static locked-off camera, smooth gentle motion."},
+  {"key": "f01s005-11-t3-c1", "shot": 11, "image": null, "continue_from": "f01s005-11-t3", "seed": 71601, "width": 896, "height": 512,
+   "prompt": "Kailas babu turns his head toward the old man with the bamboo stick and nods with a warm smile, his palms still joined at his chest; the old man nods back and smiles. Static locked-off camera, smooth gentle motion."},
+  {"key": "f01s005-11-t4", "shot": 11, "image": "f01s005-11.png", "continue_from": null, "seed": 71700, "width": 896, "height": 512,
+   "prompt": "Kailas babu, smiling warmly, keeps his palms joined in namaskar at his chest and gives a small, slow bow of greeting toward the young lad; the lad grins back at him. His joined hands stay still and together. Static locked-off camera, smooth gentle motion."},
+  {"key": "f01s005-11-t4-c1", "shot": 11, "image": null, "continue_from": "f01s005-11-t4", "seed": 71701, "width": 896, "height": 512,
+   "prompt": "Kailas babu turns his head toward the old man with the bamboo stick and nods with a warm smile, his palms still joined at his chest; the old man nods back and smiles. Static locked-off camera, smooth gentle motion."}
+ ]
+}

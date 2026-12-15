@@ -1,0 +1,146 @@
+{
+  "binding": {
+    "clips": {},
+    "depth": {
+      "f01s021-10": {
+        "file": "f01s021-9.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "c494950f11ddc700a3ab266c4c58169d53f4ff6e9132129013ebf39fff11bc04",
+        "source": {
+          "job_id": "film-clips-thakurda-depth-redo7",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256"
+      },
+      "f01s021-11": {
+        "file": "f01s021-10.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "6c08f50b5e5832b559d86adcc6e727f60bce95a3a61541bc49fe970a7ee7b526",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "e513e5988f97f9dd84e4e1e6c54fa9b8049b03c705fa0514d1a6a398cd4bcdb9"
+      },
+      "f01s021-12": {
+        "file": "f01s021-11.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "fd2179924b1d472a4a3cdc444778dd1534697a1a200368c0e6992483e894c1fb",
+        "source": {
+          "job_id": "film-clips-thakurda-take7",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931"
+      },
+      "f01s021-5": {
+        "file": "f01s021-4.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "a746050f3cee316b0d3718da24d7610cd06f7fdadef94f4eafbd48f08f9a1d1d",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "913c59dc0a338d930d9d989ffbaa0cd58283d0c2b877c21b6c2128226c217809"
+      },
+      "f01s021-6": {
+        "file": "f01s021-5.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "19cce48442af9b14962188e65494cff95737a0b06367bd23dae573c3d23093bb",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "bc769ec886dd758384448051051544118b7355f016f5487cc7875d7348d8331b"
+      },
+      "f01s021-7": {
+        "file": "f01s021-6.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "aef572328046605bb8b86b6f02d6e7654f0bb72517a73a8d4d49e88fed0044d3",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8"
+      },
+      "f01s021-9": {
+        "file": "f01s021-8.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "8ab5e19c0ef1a518b8be3dfedb607555cd48aea5c75f65f549545e05967c14cb",
+        "source": {
+          "job_id": "film-clips-thakurda-depth-redo9",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8"
+      }
+    }
+  },
+  "files": {
+    "depth/f01s021-10.depth.png": "c494950f11ddc700a3ab266c4c58169d53f4ff6e9132129013ebf39fff11bc04",
+    "depth/f01s021-11.depth.png": "6c08f50b5e5832b559d86adcc6e727f60bce95a3a61541bc49fe970a7ee7b526",
+    "depth/f01s021-12.depth.png": "fd2179924b1d472a4a3cdc444778dd1534697a1a200368c0e6992483e894c1fb",
+    "depth/f01s021-5.depth.png": "a746050f3cee316b0d3718da24d7610cd06f7fdadef94f4eafbd48f08f9a1d1d",
+    "depth/f01s021-6.depth.png": "19cce48442af9b14962188e65494cff95737a0b06367bd23dae573c3d23093bb",
+    "depth/f01s021-7.depth.png": "aef572328046605bb8b86b6f02d6e7654f0bb72517a73a8d4d49e88fed0044d3",
+    "depth/f01s021-9.depth.png": "8ab5e19c0ef1a518b8be3dfedb607555cd48aea5c75f65f549545e05967c14cb"
+  },
+  "job": {
+    "depth_stills": {
+      "f01s021-10.png": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256",
+      "f01s021-11.png": "e513e5988f97f9dd84e4e1e6c54fa9b8049b03c705fa0514d1a6a398cd4bcdb9",
+      "f01s021-12.png": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931",
+      "f01s021-5.png": "913c59dc0a338d930d9d989ffbaa0cd58283d0c2b877c21b6c2128226c217809",
+      "f01s021-6.png": "bc769ec886dd758384448051051544118b7355f016f5487cc7875d7348d8331b",
+      "f01s021-7.png": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8",
+      "f01s021-9.png": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8"
+    },
+    "items": [],
+    "scene": "f01s021"
+  },
+  "job_id": "adopt-f01s021-clips-265e1f0714",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "6fab2af8e9a574aff1f30273f1122a2e9476bda84bc9cd1b9c499cbf523dd914",
+  "scene": "f01s021",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s021-split3-20261214.json",
+    "sha256": "328d398086e8171789ca04c5a06ab7740db480571da4066adc90f30a3f9447aa"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

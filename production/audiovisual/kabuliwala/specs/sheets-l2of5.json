@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "prompt": "the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, completely smooth clean-shaven chin and cheeks, the moustache on the upper lip only, standing alone, full figure",
+   "seed": 94105,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, stubble, goatee, chin hair, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-narrator-later",
+   "prompt": "the narrator, a 43-year-old Bengali writer, a calm oval face, a neat black moustache with grey at the temples, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder, completely smooth clean-shaven chin and cheeks, the moustache on the upper lip only, standing alone, full figure",
+   "seed": 94106,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, stubble, goatee, chin hair, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-mother-default",
+   "prompt": "Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, white conch-shell and red bangles, standing alone, full figure, plain whitewashed wall behind her",
+   "seed": 94107,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "bare head, bare shoulders, western clothes, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-constables-default",
+   "prompt": "two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs, standing side by side, each with a moustache on the upper lip and a smooth clean-shaven chin, seen at a middle distance",
+   "seed": 94108,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, stubble, goatee, chin hair, unshaven jaw, gun, rifle, sword, modern police uniform, cap, peaked hat, badge with writing, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "2876f591c4246e0a6d40a85cda249ab93900348da73409659f2c24d99efcf61a",
+  "scope": "film-01-f01s023-10",
+  "reviewer": "rohan2",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 1, "anatomy": 1, "period": 3, "identity": 2, "motion": 2, "story": 1},
+    "B": {"composition": 2, "anatomy": 3, "period": 3, "identity": 3, "motion": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "segment 1 lower row and segment 2: Kusum slides across and is swallowed behind the narrator's big black-hair back, which fills the centre; the focal girl is lost and the frame becomes a dark blob",
+      "anatomy": "segment 1 frames 9-11 and segment 2 lower row: a stray distorted face (yellow cap, open mouth) appears low left of the narrator and persists; Kusum's face warps to a different headscarfed face as she swells",
+      "identity": "Kusum changes face, scale and head covering mid-clip; narrator has long black hair like a woman's, not the described cream-panjabi man",
+      "motion": "segment 1 frames 8-11: Kusum jumps in scale and position rather than gliding; extra figure pops in at the bottom edge",
+      "story": "Kusum is meant to stand facing us with flashing eyes; she is hidden behind the narrator and never faces the camera"
+    },
+    "B": {
+      "composition": "both figures are small at far left and centre of a wide dark frame; Kusum is in near-profile at the left edge, so there is no readable focal confrontation at film size",
+      "motion": "nearly static for most of both segments, with only a small flicker of red/yellow bits on the bed and a late arm lift in the last frame of segment 2; reads close to a freeze but no jump at the join",
+      "story": "Kusum stands before the bed but does not turn to face us or show tear-filled anger; the moment is only blocked, not played"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its stray face at the bottom edge and Kusum's disappearance behind the narrator were removed, leaving the stronger arm gesture and action"
+}

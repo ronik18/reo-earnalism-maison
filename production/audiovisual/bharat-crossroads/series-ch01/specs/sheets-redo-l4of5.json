@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-rider-wool",
+   "prompt": "Three full-length views of the same rider seated astride the same dark brown pack mule, side by side with wide space between them on a plain pale cream ground, rider and mule both facing away from the viewer and seen only from behind: a straight back view, a back three-quarter view from behind the mule's left flank, and a back three-quarter view from behind its right flank; the rider is a man wrapped from head to knee in a heavy grey-brown wool blanket cloak with a wool hood over his head, seated in the saddle with his legs on either side of the mule, his feet in stirrups; the mule's long ears and head show ahead of him in every view and its four legs stand on the ground; the same rider and mule in all three views",
+   "seed": 96113,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, rider facing backwards, twisted neck, head turned around, standing man, man without a mount, horse ears on the rider, tail under the cloak, rider merged with the animal, headless mule, extra legs, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-storyteller-default",
+   "prompt": "Three views of the same old man seated alone on the same low flat stone ledge, side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; an old Himalayan foothill storyteller sitting on the ledge with his knees bent, thin white hair at the nape under a plain pale grey round woollen cap with a flat top, a plain undyed woollen shawl wrapped round his shoulders over a long cream cotton shirt, loose cotton trousers; the same old man, cap and shawl in all three views",
+   "seed": 96114,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, long beard, standing figure, flat cap, newsboy cap, European cap, Union Jack, church, lantern, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, listeners, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-villager-default",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; a mid-century Indian village man waiting in a queue to vote in 1952, a lean man of about forty seen only from behind, a plain white cotton turban wound round the head, a little black hair at the nape, a plain white long cotton kurta shirt to the knee, a white cotton dhoti, a folded brown woollen shawl over the left shoulder, bare feet; the same man, white turban, clothes and shawl in all three views",
+   "seed": 96115,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, bare head, cap, grey hair, different people, tricolour, star, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-bullock-cart",
+   "prompt": "Three full-length views of the same single bullock harnessed to the same small wooden cart, side by side with wide space between them on a plain pale cream ground: a front three-quarter view, a side view and a second side view facing the other way; each view shows one humped white zebu bullock of the Indian plains with a large rounded hump over its shoulders, a hanging dewlap, short upward-curving horns, its whole head, four legs and tail, a plain wooden yoke resting across its neck just in front of the hump, and two wooden shafts running from the yoke back to a small two-wheeled wooden cart with large spoked wheels standing behind it; the same bullock and cart in all three views",
+   "seed": 96116,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, headless, missing head, rear view, rump view, extra legs, missing legs, three legs, merged bodies, two animals joined, standing on two legs, human eyes, eyebrows, cartoon face, person, rider, extra animals, water buffalo, buffalo, black buffalo, swept-back horns, hornless, animal inside the cart, cart overlapping the animal, second bullock, church, bell tower, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

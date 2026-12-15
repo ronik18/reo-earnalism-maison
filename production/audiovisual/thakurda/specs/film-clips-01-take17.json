@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s001"
+ ],
+ "items": [
+  {
+   "key": "f01s001-12-t10",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 77700,
+   "width": 896,
+   "height": 512,
+   "prompt": "Six pigeons, seen as small flat black backlit silhouettes with no colour, beaks or feet visible, fly steadily from left to right across the face of the big glowing full moon at the same distance from the camera, wings beating in a regular rhythm, none approaching the camera or growing larger, crossing the bright disc clearly one after another; below, rows of clay lamps along the balconies burn with steady golden flame. Smooth, steady, continuous motion; the picture stays stable and well lit in every frame. Static locked-off camera."
+  },
+  {
+   "key": "f01s001-12-t10-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t10",
+   "seed": 77701,
+   "width": 896,
+   "height": 512,
+   "prompt": "The six small black silhouetted pigeons keep flying on to the right and out of the frame over the far roofline, staying the same small size and distance, while a soft wave of golden light climbs the pillars and the mansion glows warmly. Smooth, steady, continuous motion; the picture stays stable and well lit in every frame. Static locked-off camera."
+  }
+ ]
+}

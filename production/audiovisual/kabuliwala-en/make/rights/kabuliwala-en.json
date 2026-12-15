@@ -1,0 +1,41 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "public_domain",
+  "by": "the owner (file written by Claude on the owner's explicit instruction in chat, 12 Dec 2026)",
+  "quote": "Approve EN clearance",
+  "at": "2026-12-12T09:12:57Z",
+  "input_sha256": "a24eeed2c6bb81c51ab14c324a6c490e3dd674fbb11382e686860f614bb61782",
+  "regions": {
+    "IN": {
+      "status": "public_domain"
+    },
+    "US": {
+      "status": "public_domain"
+    },
+    "GB": {
+      "status": "public_domain"
+    },
+    "SG": {
+      "status": "public_domain"
+    },
+    "PH": {
+      "status": "public_domain"
+    },
+    "TH": {
+      "status": "public_domain"
+    }
+  },
+  "evidence": [
+    {
+      "path": "evidence-public-domain.txt",
+      "sha256": "fd797bd843c8513ae74acc8c3d7ee1a072aead8d64a435e505e6561a549a9330",
+      "ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_%28%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A5%E0%A6%AE_%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%29/%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BE&oldid=1990818"
+    },
+    {
+      "path": "evidence-translation.json",
+      "sha256": "48391aa47a26b9a6ec507c9e6d45160ee4ab5d33e87424a08885e97793521d94",
+      "ref": "library/intake/kabuliwala-en/translation.json (AI translation of the public-domain Bengali source, method ai, unedited)"
+    }
+  ],
+  "owner_approval": "Yes, write it"
+}

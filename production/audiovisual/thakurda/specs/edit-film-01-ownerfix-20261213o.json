@@ -1,0 +1,43 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s008-4",
+   "source": {
+    "job": "stills-42efe319-c1of2",
+    "file": "f01s008-4--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Remove the modern eyeglasses from the smiling old man in front, so his eyes are bare and warm; give him the same head as the man in the reference picture: the top of his head bald, smooth brown skin from his forehead over the crown, with neat short white hair only at the sides and back of his head around the ears; a full white moustache, white eyebrows and a smooth clean-shaven chin; dress him in a crisp plain white kurta with the brown shawl over his shoulder; keep the two neighbours on the right, the room, the doorway, the lamp and the warm light exactly as they are",
+   "negative": "full head of hair, hair on top of the head, grey hair on the crown, beard, goatee, stubble, missing moustache, eyeglasses, spectacles, glasses, extra face, floating face, face on the back, extra head, extra fingers, fused fingers, text, letters, watermark, signature",
+   "seed": 61551,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s008-5",
+   "source": {
+    "job": "stills-42efe319-c1of2",
+    "file": "f01s008-5--c2.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the smiling old man in the front left the same head as the man in the reference picture: the top of his head bald, smooth brown skin from his forehead over the crown, with neat short white hair only at the sides and back of his head around the ears; a full white moustache, white eyebrows and a smooth clean-shaven chin; dress him in a crisp plain white kurta instead of the brown shirt; keep his warm smile, the arched doorway, the old man sitting with palms joined in the back room, the three men seated on the mat and the warm light exactly as they are",
+   "negative": "full head of hair, hair on top of the head, grey hair on the crown, beard, goatee, stubble, missing moustache, eyeglasses, spectacles, glasses, extra face, floating face, face on the back, extra head, extra fingers, fused fingers, text, letters, watermark, signature",
+   "seed": 61561,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

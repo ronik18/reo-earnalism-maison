@@ -1,0 +1,30 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 11982,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-shorts-a-portrait",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "85b5b1b1df2064509e56092a47dc286d808432f5974c5d4f444763a3e9d3c448",
+  "job_id": "edit-thakurda-shorts-a-portrait",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "71ce45c33328c04e2b81979db2441e72440ee77658db576d22f057a9aa63c814",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

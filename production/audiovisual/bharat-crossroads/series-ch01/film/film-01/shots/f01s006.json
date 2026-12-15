@@ -1,0 +1,381 @@
+{
+  "scene_id": "f01s006",
+  "spine": "For Nehru the UN was a stage where power must answer to principle; critics call the reference an error, defenders a prudent choice, and the ceasefire line that left each side holding territory froze not peace but argument.",
+  "seconds": 53.728,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 4.665,
+      "framing": "high wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The horseshoe council table at Lake Success seen from the public gallery above, empty chairs and small microphones, pale dusk light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "For Nehru, the UN was not simply a courtroom.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 4.665,
+      "end": 8.862,
+      "framing": "wide from behind",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A tall assembly hall seen from the back of the gallery, rows of delegates from behind facing a high rostrum lit by a single pool of light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "It was a stage on which a newly independent nation could insist that power",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.862,
+      "end": 11.428,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A heavy leather-bound law book lying open on a lectern under a hanging light, its pages only soft unlettered grey lines",
+      "bible_refs": [],
+      "sound": {
+        "vo": "must answer to principle. For critics,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 11.428,
+      "end": 14.585,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A chessboard on a ministry table with a few carved wooden pieces, one piece lying on its side at the edge of the board, grey afternoon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "the reference to the UN became a strategic error:",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 14.585,
+      "end": 20.55,
+      "framing": "wide from behind",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Soldiers seen from behind on a snowy Kashmir ridge, halted beside a stone cairn with rifles grounded, looking down at a wide valley, grey winter light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "India had surrendered diplomatic initiative after gaining military traction.",
+        "sfx": [
+          "wind"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 20.55,
+      "end": 25.162,
+      "framing": "medium close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.02,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A battered mid-century field telephone and a leather map case lying on a rock above a snowy valley, a thin column of smoke rising far below",
+      "bible_refs": [],
+      "sound": {
+        "vo": "For defenders, it reflected both the facts of a dangerous war",
+        "sfx": [
+          "wind"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 25.162,
+      "end": 30.404,
+      "framing": "close-up",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "A small brass oil lamp burning steadily on a stone windowsill while a storm darkens the glass behind it, warm light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "and Nehru’s desire to prevent the dispute from consuming the fragile new state.",
+        "sfx": [
+          "oil lamp flame",
+          "rain on the window"
+        ],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 8,
+      "start": 30.404,
+      "end": 35.919,
+      "framing": "top-down",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Two sheets side by side on the atlas table, each showing only ridge hachures and a river with its own ink-blue line, paper edges fading blank, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The result contained both readings. As India and Pakistan each describe it,",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 35.919,
+      "end": 40.243,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The Kashmir Valley seen from high above in clear light, a lake and poplar-lined fields on the green valley floor, ringed by snow mountains, and beyond the green valley and snow ring, bare brown high-desert ridges to one side",
+      "bible_refs": [],
+      "sound": {
+        "vo": "India retained the Kashmir Valley, Jammu, and Ladakh.",
+        "sfx": [],
+        "music": "low drone, silence at the peak"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        8
+      ]
+    },
+    {
+      "n": 10,
+      "start": 40.243,
+      "end": 43.642,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A grey river in a rock gorge seen from the rim, spray, brown slopes, cold clear light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Pakistan retained territory that would later be",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 43.642,
+      "end": 47.615,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "The great snow peaks of the Karakoram above a high valley with stone-walled terraces and poplars far below, late golden light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "called Pakistan-administered Kashmir and Gilgit-Baltistan.",
+        "sfx": [],
+        "music": "low drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 47.615,
+      "end": 49.716,
+      "framing": "top-down",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true,
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "A single ink-blue line drawn across a fragment of hand-inked mountain map on warm cream paper, ridge hachures, edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, frost crystals forming along the line on the paper, cold blue light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The ceasefire line froze",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 49.716,
+      "end": 52.028,
+      "framing": "medium",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": -0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Two empty wooden chairs facing each other across a bare table in a cold grey room",
+      "bible_refs": [],
+      "sound": {
+        "vo": "not peace, but argument.",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 52.028,
+      "end": 53.728,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.03,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.15
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Cold grey dusk over the snow mountains of Kashmir, a thin column of smoke rising far off from a valley",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "cold drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 9,
+    "at": 38.31
+  },
+  "motifs": [
+    "the ink line, now drawn two ways on two maps, then frosted into the ceasefire line (from f01s001-f01s005)",
+    "the Lake Success council table from f01s005, now seen from the gallery",
+    "the ridge from f01s001, now a 1948 Kashmir ridge with soldiers halted",
+    "the reading light of the Atlas Table, now a small oil lamp against a storm"
+  ],
+  "fidelity": "Checked against f01s006's text, f01s005's end (the empty Lake Success hall at dusk) and f01s007's opening ('Even as Kashmir burned'). Each reading is pictured only as the narration attributes it: 'courtroom' and 'stage' as the council table and a hall seen from behind; the critics' view as a toppled chess piece (a metaphor, no claim); the defenders' 'dangerous war' as soldiers from behind and objects, no fighting; Nehru's desire as a small lamp in a storm (no sketch here, he was drawn in f01s001-f01s002). 'As India and Pakistan each describe it' is two maps with differently drawn lines (no names, no lettering, no coloured claim). The peak (shot 9, 38.35 s, in the pause after 'the Kashmir Valley') is the valley from above, planted by the two maps (shot 8); the territories Pakistan retained are landscapes only (a north-western gorge, the Karakoram above Gilgit), without boundaries drawn on them. The ceasefire line is a frosted ink line, then two empty chairs for 'argument'. Light: grey UN daylight, winter ridge, storm, lamplit table, clear valley, cold dusk in the tail. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 8.684-8.824, 24.945-25.137 and 43.609-43.770 (breath_min 0.14); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 8 shows two hachure-and-river sheets with no outline; shot 9 adds the high-desert ridges beyond the Valley for 'Jammu, and Ladakh'; shot 10 is a river gorge from the rim so shots 9-11 are not three snow-mountain wides; shot 1 opens in pale dusk light to continue f01s005's dusk tail (X4). Tail cold dusk then f01s007's warm lamplit table: deliberate, a cut from the cold ridge to the Atlas Table's light.",
+  "breath_min": {
+    "seconds": 0.11,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 8.7799-8.94381 s, 25.1046-25.2191 s, 43.5657-43.7184 s, 49.624-49.8087 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 51.728,
+  "compute": {
+    "stills": 14,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:50:37+00:00",
+    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
+    "plan_sha256": "a0d41f5781a21de24f50d0dafc8f8d795a6d2e4befa90e919ccf3efcebd56fac",
+    "input_sha256": "8c3d0dc4625feff0aee0187ad3a641cea5418aec5e5886509bf67e2092168411",
+    "wan_shots": [],
+    "hosted_shots": [
+      7
+    ]
+  }
+}

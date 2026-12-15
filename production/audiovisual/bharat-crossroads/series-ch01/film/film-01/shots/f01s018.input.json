@@ -1,0 +1,450 @@
+{
+ "spine": "After the defeat Nehru's public voice carried strain: in the Lok Sabha a weary, human sentence; in private, a starker shift, a letter to President Kennedy seeking assistance for resistance against the Chinese.",
+ "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Review fixes 10 Dec 2026 (autonomous): the shot 2/3 cut now sits in the 0.55 s pause 9.54-10.09 s (shot 3 cut_at 9.82 s: shot 2 beats [1,1] 3.98 s, shot 3 beats [2,3] 4.45 s) instead of the 0.05 s breath at 10.899 s, so 'he remarked with' opens the microphone shot; the 'anger, grief, and hindsight' run is stretched into the measured pauses (cuts 28.64, 29.58, 30.64, 32.00 s: shots 7-9 are 0.94, 1.06 and 1.36 s, were 0.79, 0.91, 1.38 s; shot 6 5.99 s) and kept as three shots, because merging two would renumber the shots after it and strand the redrawn Kennedy sketch (shot 11).",
+ "motifs": [
+  "the dossier objects, now a desk buried in plain files, a closed airmail envelope and a letter under a paperweight",
+  "the war-room relief map of f01s017, now with its pins pulled out in a small heap (hindsight)",
+  "the cold blue-grey ridge, now with a rifle and greatcoat at a sentry wall"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a wooden valve radio with a round amber-glowing glass dial, one thin pointer, an unmarked dial plate, on a wooden sideboard in a cold grey Delhi room with heavy curtains",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "radio hiss"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "the semicircular Lok Sabha chamber of the early nineteen-sixties seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "room murmur"
+    ],
+    "music": "cold drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "subject": "a single microphone on a brass stalk at the front bench, plain papers stacked beside it on the green leather, the chamber blurred behind",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "quiet room tone"
+    ],
+    "music": "cold drone"
+   },
+   "cut_at": 9.82
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a pavement news stand in Delhi with stacked evening newspapers folded with their backs to the camera, cold grey afternoon",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    7
+   ],
+   "subject": "a closed plain notebook, a fountain pen and a white khadi cap on the green leather bench, soft cold light",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a large office desk in South Block buried in stacks of plain buff files and telegram forms seen only as blank backs and folded edges, one empty chair, cold grey window light",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   },
+   "cut_at": 22.65
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "plain wooden placard boards raised above a dense throng, seen from behind, backs of the boards to camera, outside a sandstone gate in Delhi, cold light",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "distant crowd"
+    ],
+    "music": "tense drone"
+   },
+   "cut_at": 28.64
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a folded army greatcoat and a steel helmet laid on a plain wooden table, a marigold garland beside them, soft grey light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament"
+   },
+   "cut_at": 29.58
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "the plain unlettered mountain relief map on the war-room table, its red-headed pins pulled out and lying in a small heap at the edge, cold light",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "cold drone"
+   },
+   "cut_at": 30.64
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a closed plain airmail envelope with a striped edge border on a writing desk beside a fountain pen, cold evening light",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   },
+   "cut_at": 32.0
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "subject": "a realistic graphite pencil portrait drawn on screen on warm aged paper from a public-domain photograph, labelled as a pencil illustration",
+   "framing": "portrait, head and shoulders",
+   "motion": "sketch",
+   "sketch": {
+    "person": "JOHN F. KENNEDY",
+    "label": "JOHN F. KENNEDY|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "cold drone, silence at the peak"
+   },
+   "plants": [
+    10
+   ]
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "a folded letter of plain cream paper seen from its blank outer fold, under a brass paperweight on the desk, cold window light",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a rifle propped against a dry-stone sentry wall with a greatcoat hung over it on a cold blue-grey ridge at dusk, snow on the crest",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "cold drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "a study window at dusk, an empty wooden chair before the desk, cold blue light outside the pane",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 11,
+  "at": 38.4
+ },
+ "timing": [
+  {
+   "end": 5.498,
+   "start": 0.85,
+   "text": "Nehru’s public voice after the defeat carried strain beneath"
+  },
+  {
+   "start": 6.19,
+   "end": 9.577,
+   "text": "formality. In the Lok Sabha on 10 December 1962,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 10.873,
+   "start": 10.058,
+   "text": "he remarked with"
+  },
+  {
+   "start": 10.925,
+   "end": 14.206,
+   "text": "dry weariness that since the war began there was “no",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 14.335,
+   "end": 16.951,
+   "text": "lack of experts on military strategy” in the",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 17.166,
+   "end": 17.789,
+   "text": "country.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 20.163,
+   "start": 18.466,
+   "text": "It was a defensive sentence,"
+  },
+  {
+   "end": 22.347,
+   "start": 20.738,
+   "text": "but also a human one."
+  },
+  {
+   "end": 28.607,
+   "start": 22.967,
+   "text": "The prime minister who had once embodied national confidence was now surrounded by advice,"
+  },
+  {
+   "start": 28.859,
+   "end": 29.371,
+   "text": "anger,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 29.599,
+   "end": 30.136,
+   "text": "grief,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 31.519,
+   "start": 30.651,
+   "text": "and hindsight."
+  },
+  {
+   "end": 34.365,
+   "start": 32.02,
+   "text": "In private and diplomatic communication,"
+  },
+  {
+   "end": 36.151,
+   "start": 34.817,
+   "text": "the shift was starker."
+  },
+  {
+   "end": 39.911,
+   "start": 36.728,
+   "text": "In a letter to President John F. Kennedy during the crisis,"
+  },
+  {
+   "end": 44.34,
+   "start": 40.464,
+   "text": "Nehru stressed that assistance sought from the United States would"
+  },
+  {
+   "start": 44.482,
+   "end": 47.523,
+   "text": "be used “entirely for resistance against the Chinese.”",
+   "split": "position",
+   "unit_key": null
+  }
+ ],
+ "length_s": 49.523,
+ "breath_min": {
+  "seconds": 0.05,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 5.49806-6.19013 s, 10.8728-10.9252 s, 14.2056-14.3345 s, 16.9509-17.1664 s, 44.3403-44.4818 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+ }
+}

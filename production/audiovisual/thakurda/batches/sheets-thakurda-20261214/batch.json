@@ -1,0 +1,72 @@
+{
+ "batch_id": "sheets-thakurda-20261214",
+ "title": "thakurda",
+ "budget_seconds": 36000,
+ "jobs": [
+  {
+   "job_id": "sheets-thakurda-20261214-l1of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "9f7ba3300a17e0b8701d55908fa46c5b33fb3fb7d4a2d2c46c3a12d8d581ec94",
+   "inputs_sha256": "312aa7d8ccbbdde7d5ee0a28b6b7bdffe0c07542fa9d2b0653015bcc2c9022d2",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l1of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-20261214-l2of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "493e9ccaf8f3ca9435239581d14d045346dd89e21fbaee27c85fda509396b9a4",
+   "inputs_sha256": "91e52e439a41863d4d83b3a3dffa63f224a06df7274b1e6886e9e77a9ecedfdc",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l2of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-20261214-l3of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "73d2db8930af3bd0808eac63368dabbd8cf30da60e669b208c17963424bdb78a",
+   "inputs_sha256": "b51b3acfe561d15b9aec2d2cb473f6107ef303904e7eece6c8cfd4485862441c",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l3of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-20261214-l4of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "cc7d403bb8d281fecf89003c0f6a668beb6e3cba205d682864b0b61f6ea199de",
+   "inputs_sha256": "c9b744e61b501efb03084c263cdee87122b31551001281d9804fba5a70c0da85",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l4of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-20261214-l5of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "66f280bd3237848f8b3d42e15c03873ce2bd262d6de817e6efefd974bc9aa34d",
+   "inputs_sha256": "a3723421682214b19af9a3ed4cf4935614dbca4933e27f517516b73666c423f0",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-20261214-l5of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  }
+ ]
+}
