@@ -368416,6 +368416,2715 @@
       },
       "path": "jobs/bharat-ch01-sheets-l5of5/sheets.ipynb",
       "sha256": "0b41f66de49c5d1f359ddf073e6a7c5c4a7e087d0b0506333619b08409e9f4e1"
+    },
+    {
+      "bytes": 1510625,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c1.png",
+      "sha256": "943008ecb0d5671314e484c67306773799042d8d5e119f928c806974dba5e515"
+    },
+    {
+      "bytes": 1410046,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c2.png",
+      "sha256": "a2acc0e951cb954f6649e22b6fe3e03e4e8b3f07a6b1fdcd2c8dd070ea1c89cd"
+    },
+    {
+      "bytes": 1393038,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c3.png",
+      "sha256": "de41f36311a5efc5cb1534780cad7bb959582ecd58e6aebb10507f3a2feff690"
+    },
+    {
+      "bytes": 1487712,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c1.png",
+      "sha256": "bc593a48f308c0d51205ca5e4d364f8f575f209945263b84fdec3a609af97a9d"
+    },
+    {
+      "bytes": 1487515,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c2.png",
+      "sha256": "0ff8021c41e356f56dcd65e6229d5a69bf2ddb844d52f806773dea81da7725fe"
+    },
+    {
+      "bytes": 1396287,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c3.png",
+      "sha256": "a481eaee14e48bca90a50b88edf1338a2888aaf3b505cf862164bc6f403237d6"
+    },
+    {
+      "bytes": 1384403,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c1.png",
+      "sha256": "6faa240d4fb7459e676d212352d7b846187354c3ffba3d20fc843d7d82275d8d"
+    },
+    {
+      "bytes": 1427470,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c2.png",
+      "sha256": "42d4128be692fabd0ec20cdc1472ccb3265ce31f3819403977aaa23770999900"
+    },
+    {
+      "bytes": 1480105,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c3.png",
+      "sha256": "3f745a1bb940bd1f4c38fd50f47563ac0d97fdf9cc0c046eaab99c3998e90e02"
+    },
+    {
+      "bytes": 1328586,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c1.png",
+      "sha256": "c8d12f96b0eac384f3a52ae9814d7590b77afe26b053c853c5115bc0721f512f"
+    },
+    {
+      "bytes": 1402113,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c2.png",
+      "sha256": "5e3b7ffa722533aa46143994797ea796ba173286b109c06aa308463ce75be81d"
+    },
+    {
+      "bytes": 1394588,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c3.png",
+      "sha256": "a603434dbf437d394b58a6c30f118dc36fcc04c33994ea07cbf2a70d18660b1a"
+    },
+    {
+      "bytes": 1301111,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c1.png",
+      "sha256": "0c5b5fac55f7773e58db06fbd16c9f0b1b5ac470fd48733b54e389dc851436dc"
+    },
+    {
+      "bytes": 1353540,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c2.png",
+      "sha256": "555b75f4f744e1cc86533ea1fa9d8c24830f3b59957128d3de69aecff1e1409c"
+    },
+    {
+      "bytes": 1304495,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c3.png",
+      "sha256": "c89c78e8e37b60e02648809487ed5ec65ce00afff116e9fce3f2ba23f8069b81"
+    },
+    {
+      "bytes": 1401189,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c1.png",
+      "sha256": "d6583be985ed439756e9bb6f79adbddfa7cd7516e418a66792f1f2902b35a8ea"
+    },
+    {
+      "bytes": 1432126,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c2.png",
+      "sha256": "4f2bbd53f976a760a037d23c5863ccee06766c113a3e5c348a4fd034a5bf9c19"
+    },
+    {
+      "bytes": 1430960,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c3.png",
+      "sha256": "b12a2c8eb4574f12d9d7f2bdcf85ebc3d6011ac782cb8e5511321e5e750c8ac4"
+    },
+    {
+      "bytes": 1403248,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c1.png",
+      "sha256": "7e714231c741b5b9fe18d42d2aa092adc25fe3a9d9adef4eb1d58ab82c9f51d3"
+    },
+    {
+      "bytes": 1361079,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c2.png",
+      "sha256": "24c0f8e171c4bd9cd5cfcf2933f16a18683cd88ac2faac0e4bd4fbcc8b61aff8"
+    },
+    {
+      "bytes": 1361267,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c3.png",
+      "sha256": "57aafb25f368baa0b89648a134f7d0707d6ecb849f274d4c3f4f142cddf40723"
+    },
+    {
+      "bytes": 1432791,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c1.png",
+      "sha256": "d659731c4c59710749876861f2112db1e71c83fbc6b31cc5874ee3ad7bd1e79c"
+    },
+    {
+      "bytes": 1367877,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c2.png",
+      "sha256": "a9e5e7ed077e622cd83165cc6f7e97c796340bcfc1cf66c5412dd35c755125ff"
+    },
+    {
+      "bytes": 1491374,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c3.png",
+      "sha256": "1a86057e81afd5b678e4bf1f4ff34e1a3514b3eaea71e9ede7827442db6c1e28"
+    },
+    {
+      "bytes": 1507217,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c1.png",
+      "sha256": "c043e9963c020df0c53a0965c3c51b9d30cd849c723dcbcbbb20f44a3757c688"
+    },
+    {
+      "bytes": 1475208,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c2.png",
+      "sha256": "72bace422166a474df5c212f2dee2713deb349acd18157b64a3c06ebbeff1991"
+    },
+    {
+      "bytes": 1424769,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c3.png",
+      "sha256": "f2c3112e2cd022ff70e80226454dc238fe5b660340139f0401d29e7e1cff4a39"
+    },
+    {
+      "bytes": 1429392,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c1.png",
+      "sha256": "4f00b0eeb881caf240e94e0f675a5ba59b1f51f710b4d960b960a2e1739c11dc"
+    },
+    {
+      "bytes": 1350615,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c2.png",
+      "sha256": "1c009f58a70c42c7bbacd7a704d140e6054043b3bd978ccead943538597e3250"
+    },
+    {
+      "bytes": 1356089,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c3.png",
+      "sha256": "f1fbdb9e4f266cbfc4335bbf6708008f270e321376fb2fdde4f17bb05b9e1448"
+    },
+    {
+      "bytes": 1395624,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c1.png",
+      "sha256": "6cec5d3d588afd4a66b7073922264a92f5ea65772ab3fe9e7b4e6ab1a9024775"
+    },
+    {
+      "bytes": 1346820,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c2.png",
+      "sha256": "b6be84a441c130985b8a60bdaa284af287bd169015c668240449ffa66fa85c8c"
+    },
+    {
+      "bytes": 1346583,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c3.png",
+      "sha256": "934c9d033f18d3c45dc06c9d1cb5e2aa18d6feb157fec34e6d6074300f2e3353"
+    },
+    {
+      "bytes": 1347224,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c1.png",
+      "sha256": "64ca19a8403dc870ea008998c5afcd7474685e9cdbdb85c1f69d481b52ceaba9"
+    },
+    {
+      "bytes": 1343527,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c2.png",
+      "sha256": "6cd4063d4f2769af8e97eaedd3fbd67a680f784a001acd2db85b90efed0b99fb"
+    },
+    {
+      "bytes": 1347750,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c3.png",
+      "sha256": "3615307e304c1403ed58ff5703edde6e1ce1124a570dd7bb39c6b4eeaca9e3f5"
+    },
+    {
+      "bytes": 1433746,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c1.png",
+      "sha256": "f6c11d93cdebd8a9c947e3e1fe0da44fdc607d8739cf92a3e6ebcb37a43e5d76"
+    },
+    {
+      "bytes": 1443827,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c2.png",
+      "sha256": "012cadaee4db4c26e8a6cad394d827a09969adf909827353e81d9da7beb6df80"
+    },
+    {
+      "bytes": 1422681,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c3.png",
+      "sha256": "fb6eeae7827baf698006d8c4259186e64577e363b89740d6cd6bd0d049a4f81a"
+    },
+    {
+      "bytes": 1372876,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c1.png",
+      "sha256": "058c177f05a9d2f5821ecac5a4c0c16e19f5e596a32ec541750ddc33800d24db"
+    },
+    {
+      "bytes": 1386951,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c2.png",
+      "sha256": "5306de77677cc4224cf2e430d0a74253eb041d9c11bfa58b80a7fd8615ff630b"
+    },
+    {
+      "bytes": 1441150,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c3.png",
+      "sha256": "7cb455d28153be1b990d59d95f66c30b779f28de6b8c521b2a57b81924dcaa76"
+    },
+    {
+      "bytes": 1393037,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c1.png",
+      "sha256": "118c9b27fa8549c7f4f194920338eab79005a99a42c193c77042bf9b7fd5b6a6"
+    },
+    {
+      "bytes": 1403133,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c2.png",
+      "sha256": "bc820bcf7c8aa5d7f702c5ded519aab283e3db8abeea786648378f5c723de1a4"
+    },
+    {
+      "bytes": 1293640,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c3.png",
+      "sha256": "4b424ce3902e6d6375425e60d7b0dcc0813369777e96ac003e8b79f7299675a4"
+    },
+    {
+      "bytes": 1369122,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c1.png",
+      "sha256": "eff8bb64e8ea4a59bf3bdb3f6240788247b7477ba5b2e3e16b41a7213090d3bb"
+    },
+    {
+      "bytes": 1376488,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c2.png",
+      "sha256": "69b33cf8564210efcfc7f74909aa30746c90180995a60e4840ecf6a7e30f544c"
+    },
+    {
+      "bytes": 1320946,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c3.png",
+      "sha256": "3383fd0196a8582b0412fa1a61f4a971113f4a57468c108b0e9b52b1b3854968"
+    },
+    {
+      "bytes": 1400571,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c1.png",
+      "sha256": "f93d8e78256657bb45792194aa446e5b7405c7be352051bbbf68cc111cc4ad44"
+    },
+    {
+      "bytes": 1466564,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c2.png",
+      "sha256": "d6377d3cb87a2986fc88621819f27ec3d4aa8693abe2851ee16db410b7cd77e6"
+    },
+    {
+      "bytes": 1438799,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c3.png",
+      "sha256": "bac0354c3bd6d7e3ba36ca59fca850e2ba39ba99397cbf6dab0e16e86dc9c6bf"
+    },
+    {
+      "bytes": 1479665,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c1.png",
+      "sha256": "82b15e8c92f0a8570ec992219f844fa37f1e934721cf20396955f57bf9706b2b"
+    },
+    {
+      "bytes": 1414912,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c2.png",
+      "sha256": "877427d28f6787ee4546a662e194de9e14a7e52a2a96a90950ce633e1cb450a2"
+    },
+    {
+      "bytes": 1436077,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c3.png",
+      "sha256": "72c34cdb18745b3554633f0b431941593085286901455a1c240d63abe61d69a4"
+    },
+    {
+      "bytes": 1407954,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c1.png",
+      "sha256": "e33a1e2f5c4a097943fe7eac6486c4252465fcce3d429939f01d4ae4316bcaa9"
+    },
+    {
+      "bytes": 1455443,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c2.png",
+      "sha256": "d4175a369aad0fef290149994d4480f9162dfc03da84089c508a129df19d0810"
+    },
+    {
+      "bytes": 1447829,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c3.png",
+      "sha256": "abe2a03ceb0990d7d3bb1445808675629e388ddf1bcb97a98a5d78ccda381599"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -432005,6 +434714,432 @@
         "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:10:55.166626+00:00",
+      "detail": {
+        "actual_units": 3.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c1.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c2.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-fighter-y1947--c3.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c1.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c2.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-unhelmet--c3.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c1.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c2.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1948--c3.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c1.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c2.png",
+          "sheets/bharat-ch01-sheets-l1of5/anchor-soldier-y1962--c3.png"
+        ],
+        "input_zip_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 70.1,
+            "anchor-fighter-y1947--c2": 70.1,
+            "anchor-fighter-y1947--c3": 70.1,
+            "anchor-soldier-unhelmet--c1": 70.1,
+            "anchor-soldier-unhelmet--c2": 70.0,
+            "anchor-soldier-unhelmet--c3": 70.0,
+            "anchor-soldier-y1948--c1": 70.0,
+            "anchor-soldier-y1948--c2": 70.1,
+            "anchor-soldier-y1948--c3": 70.0,
+            "anchor-soldier-y1962--c1": 69.9,
+            "anchor-soldier-y1962--c2": 70.0,
+            "anchor-soldier-y1962--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:10:55.525680+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "members": [
+          "anchor-fighter-y1947--c1.png",
+          "anchor-fighter-y1947--c2.png",
+          "anchor-fighter-y1947--c3.png",
+          "anchor-soldier-unhelmet--c1.png",
+          "anchor-soldier-unhelmet--c2.png",
+          "anchor-soldier-unhelmet--c3.png",
+          "anchor-soldier-y1948--c1.png",
+          "anchor-soldier-y1948--c2.png",
+          "anchor-soldier-y1948--c3.png",
+          "anchor-soldier-y1962--c1.png",
+          "anchor-soldier-y1962--c2.png",
+          "anchor-soldier-y1962--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l1of5/outputs.tar",
+        "outputs_tar_sha256": "8ce4b42bd54a56283b8bb283bdddd0b8af37251ed8cae4680c2039b9228fccea"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:11:02.657182+00:00",
+      "detail": {
+        "actual_units": 3.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c1.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c2.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-delegate-default--c3.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c1.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c2.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-koreasoldier-padded--c3.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c1.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c2.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-member-default--c3.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c1.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c2.png",
+          "sheets/bharat-ch01-sheets-l2of5/anchor-troops-far--c3.png"
+        ],
+        "input_zip_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 70.0,
+            "anchor-delegate-default--c2": 70.0,
+            "anchor-delegate-default--c3": 70.1,
+            "anchor-koreasoldier-padded--c1": 70.1,
+            "anchor-koreasoldier-padded--c2": 70.1,
+            "anchor-koreasoldier-padded--c3": 70.1,
+            "anchor-member-default--c1": 70.1,
+            "anchor-member-default--c2": 70.1,
+            "anchor-member-default--c3": 70.1,
+            "anchor-troops-far--c1": 69.8,
+            "anchor-troops-far--c2": 70.0,
+            "anchor-troops-far--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:11:03.041326+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "members": [
+          "anchor-delegate-default--c1.png",
+          "anchor-delegate-default--c2.png",
+          "anchor-delegate-default--c3.png",
+          "anchor-koreasoldier-padded--c1.png",
+          "anchor-koreasoldier-padded--c2.png",
+          "anchor-koreasoldier-padded--c3.png",
+          "anchor-member-default--c1.png",
+          "anchor-member-default--c2.png",
+          "anchor-member-default--c3.png",
+          "anchor-troops-far--c1.png",
+          "anchor-troops-far--c2.png",
+          "anchor-troops-far--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l2of5/outputs.tar",
+        "outputs_tar_sha256": "6aae3701754fb3fafdda9699907b5738bff4783c28e55bffb68d18a776857be0"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:11:09.390382+00:00",
+      "detail": {
+        "actual_units": 3.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c1.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c2.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-crowd-default--c3.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c1.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c2.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-guard-ceremonial--c3.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c1.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c2.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-refugee-y1947--c3.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c1.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c2.png",
+          "sheets/bharat-ch01-sheets-l3of5/anchor-trader-wool--c3.png"
+        ],
+        "input_zip_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 69.8,
+            "anchor-crowd-default--c2": 70.1,
+            "anchor-crowd-default--c3": 70.1,
+            "anchor-guard-ceremonial--c1": 70.1,
+            "anchor-guard-ceremonial--c2": 70.0,
+            "anchor-guard-ceremonial--c3": 70.0,
+            "anchor-refugee-y1947--c1": 70.0,
+            "anchor-refugee-y1947--c2": 70.0,
+            "anchor-refugee-y1947--c3": 70.1,
+            "anchor-trader-wool--c1": 69.9,
+            "anchor-trader-wool--c2": 70.0,
+            "anchor-trader-wool--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:11:09.791558+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "members": [
+          "anchor-crowd-default--c1.png",
+          "anchor-crowd-default--c2.png",
+          "anchor-crowd-default--c3.png",
+          "anchor-guard-ceremonial--c1.png",
+          "anchor-guard-ceremonial--c2.png",
+          "anchor-guard-ceremonial--c3.png",
+          "anchor-refugee-y1947--c1.png",
+          "anchor-refugee-y1947--c2.png",
+          "anchor-refugee-y1947--c3.png",
+          "anchor-trader-wool--c1.png",
+          "anchor-trader-wool--c2.png",
+          "anchor-trader-wool--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l3of5/outputs.tar",
+        "outputs_tar_sha256": "021841c5453445c06fa63b61b7163089f247a0aa965fdddc926e7c136bb447df"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:11:15.963788+00:00",
+      "detail": {
+        "actual_units": 3.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c1.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c2.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-bullock-cart--c3.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c1.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c2.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-rider-wool--c3.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c1.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c2.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-storyteller-default--c3.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c1.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c2.png",
+          "sheets/bharat-ch01-sheets-l4of5/anchor-villager-default--c3.png"
+        ],
+        "input_zip_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 70.0,
+            "anchor-bullock-cart--c2": 70.0,
+            "anchor-bullock-cart--c3": 70.0,
+            "anchor-rider-wool--c1": 69.8,
+            "anchor-rider-wool--c2": 70.1,
+            "anchor-rider-wool--c3": 70.0,
+            "anchor-storyteller-default--c1": 70.1,
+            "anchor-storyteller-default--c2": 70.1,
+            "anchor-storyteller-default--c3": 70.1,
+            "anchor-villager-default--c1": 70.1,
+            "anchor-villager-default--c2": 70.1,
+            "anchor-villager-default--c3": 70.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:11:16.325594+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "members": [
+          "anchor-bullock-cart--c1.png",
+          "anchor-bullock-cart--c2.png",
+          "anchor-bullock-cart--c3.png",
+          "anchor-rider-wool--c1.png",
+          "anchor-rider-wool--c2.png",
+          "anchor-rider-wool--c3.png",
+          "anchor-storyteller-default--c1.png",
+          "anchor-storyteller-default--c2.png",
+          "anchor-storyteller-default--c3.png",
+          "anchor-villager-default--c1.png",
+          "anchor-villager-default--c2.png",
+          "anchor-villager-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l4of5/outputs.tar",
+        "outputs_tar_sha256": "5af5b97eaca506abd1eae8f2508f79cd916ea4e55e5f4cda08e20f42f257d774"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:11:22.150522+00:00",
+      "detail": {
+        "actual_units": 2.41,
+        "files": [
+          "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c1.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c2.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-mule-pack--c3.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c1.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c2.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-pigeon-default--c3.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c1.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c2.png",
+          "sheets/bharat-ch01-sheets-l5of5/anchor-yak-pack--c3.png"
+        ],
+        "input_zip_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 70.0,
+            "anchor-mule-pack--c2": 70.0,
+            "anchor-mule-pack--c3": 70.0,
+            "anchor-pigeon-default--c1": 70.0,
+            "anchor-pigeon-default--c2": 69.9,
+            "anchor-pigeon-default--c3": 69.9,
+            "anchor-yak-pack--c1": 69.7,
+            "anchor-yak-pack--c2": 70.0,
+            "anchor-yak-pack--c3": 70.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:11:22.605817+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "members": [
+          "anchor-mule-pack--c1.png",
+          "anchor-mule-pack--c2.png",
+          "anchor-mule-pack--c3.png",
+          "anchor-pigeon-default--c1.png",
+          "anchor-pigeon-default--c2.png",
+          "anchor-pigeon-default--c3.png",
+          "anchor-yak-pack--c1.png",
+          "anchor-yak-pack--c2.png",
+          "anchor-yak-pack--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5/outputs.tar",
+        "outputs_tar_sha256": "8337150fcec4b8f83331f3ce189a300be0b68ad74ea671ba41986c1e9f0ff3e6"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],

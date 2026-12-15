@@ -60,6 +60,1275 @@
       },
       "path": "jobs/sheets-selfish-giant-20261214-l3/sheets.ipynb",
       "sha256": "2abf16c55a4cf9a299acf6b20eec34f5bd4324fb70db7b3688c0097f0a4d2222"
+    },
+    {
+      "bytes": 1324038,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c1.png",
+      "sha256": "43b8643ebf6bd5bb5ed834994443b8369781aa8b5d6042014bfb1c6447a25625"
+    },
+    {
+      "bytes": 1291080,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c2.png",
+      "sha256": "6322ba38db9d677d69459080023800652e7e27d844501b7ab0ab34657a59a962"
+    },
+    {
+      "bytes": 1330180,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c3.png",
+      "sha256": "d5915fd96d18e52a6a42a6c27964203cfdb956d71f820b6b9a8b0e4a80757e50"
+    },
+    {
+      "bytes": 1387229,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c1.png",
+      "sha256": "e952bea2b26959a152fc8334f3cd6d593152a8ef5bccd0d8284c77867df86f6d"
+    },
+    {
+      "bytes": 1411803,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c2.png",
+      "sha256": "5eeb1ecee817d8229ba714f90609571be4175f66aa905ad872f7fe394006e06c"
+    },
+    {
+      "bytes": 1486317,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c3.png",
+      "sha256": "117c3859252c3acc4ee249302ec79ec0542147dd7aa60d50d5909bc76b03f146"
+    },
+    {
+      "bytes": 1289044,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c1.png",
+      "sha256": "6b71d3c77fe92c3b6a46d0062a06f394bc38d86322367aba3adfe406dc438e7e"
+    },
+    {
+      "bytes": 1340131,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c2.png",
+      "sha256": "a846ddb34c6b5c580d79594c82c83c779f55e31e13b5e76a451d4d29aa00a459"
+    },
+    {
+      "bytes": 1287248,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c3.png",
+      "sha256": "d6475c345e13389743eca994d5b0d33d428429fb8fb401b6a516196ea74e5c6e"
+    },
+    {
+      "bytes": 1281807,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c1.png",
+      "sha256": "f3fdc2ee155fd78cd0d3bf919e056b94cd047bf101b5afe29853b6ee7d182c9d"
+    },
+    {
+      "bytes": 1401462,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c2.png",
+      "sha256": "bdbb25670dda4cbf18183813cc2750501ff068ec8fdb0c7ef6e18923a8a1fc11"
+    },
+    {
+      "bytes": 1384826,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c3.png",
+      "sha256": "2b8c84823a7795e022c93bb95eb97886fc1a874681452b9c14584e931c5d049f"
+    },
+    {
+      "bytes": 1413712,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c1.png",
+      "sha256": "1fadc7d1626439192d0d95141abbf5d554dba77c9d305174c09310e74249e9c0"
+    },
+    {
+      "bytes": 1383512,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c2.png",
+      "sha256": "e50d64dc38175cd4859a0ef4a943381fcb760c48467f3d6ded8aab3b5c842a15"
+    },
+    {
+      "bytes": 1399569,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c3.png",
+      "sha256": "2f010f71ddfc922255099964030c7d5e9ae0fa71ddb9f5952233403b939312f0"
+    },
+    {
+      "bytes": 1996766,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c1.png",
+      "sha256": "a987ea63dd56758f5f2b9e5c852c1b822934647ac2dad1c429ef4e971985afe9"
+    },
+    {
+      "bytes": 1974194,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c2.png",
+      "sha256": "3aed526a0330c42f82c7bc40e1fdf5c296ba3858ab59657139893ac3b4b3b745"
+    },
+    {
+      "bytes": 1964307,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c3.png",
+      "sha256": "a4322e3d4ef870adc5e76a1220f3d7e2c70e1970c0d82068b85e2c42637f5b66"
+    },
+    {
+      "bytes": 1765711,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c1.png",
+      "sha256": "4083eab8cadf9838abb0ccda7a74066adb7c8462bd1e4b1df9fa4534eb4674ff"
+    },
+    {
+      "bytes": 1793669,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c2.png",
+      "sha256": "e933a06bda59e0c294a671c7a18898d7cf811b0d9e1b6e8233e10fc0067841f5"
+    },
+    {
+      "bytes": 1772746,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c3.png",
+      "sha256": "f5440ff23dabc84d5826d38db4854ba229ba6bc93d1974a635b694d29838bc02"
+    },
+    {
+      "bytes": 1792981,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c1.png",
+      "sha256": "b15e312f0bde43154f0729a09e407ac0ed722ac3fd705a1139213f5570d8efc6"
+    },
+    {
+      "bytes": 1740211,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c2.png",
+      "sha256": "49936d777ea53f274d2b0ae82cc8f99ac4e43ff0b1f52a43478586130d9c2bec"
+    },
+    {
+      "bytes": 1799153,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c3.png",
+      "sha256": "f10015d9660874355868cde368c8a2aa0fc3ec0bfd987502237c3065f0962e4c"
+    },
+    {
+      "bytes": 1564887,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 77.8,
+            "plate-castle-day--c2": 78.1,
+            "plate-castle-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c1.png",
+      "sha256": "e569b4c202a8f90f17861ff9d4428ebdf13d511bcc405d8959412e32eb89fa8d"
+    },
+    {
+      "bytes": 1568742,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 77.8,
+            "plate-castle-day--c2": 78.1,
+            "plate-castle-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c2.png",
+      "sha256": "367ae5576407b0bf7c6b393e1c045d8852e5845a0b6f98154541efeb57ce69e1"
+    },
+    {
+      "bytes": 1608717,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 77.8,
+            "plate-castle-day--c2": 78.1,
+            "plate-castle-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c3.png",
+      "sha256": "83ba4b0093e95624d5964b4feb1febb7b0b420036c0d6810ee37e90e6be77404"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -226,6 +1495,240 @@
         "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l3/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:10:44.756206+00:00",
+      "detail": {
+        "actual_units": 4.3,
+        "files": [
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-boy-default--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-children-default--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-old--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l1/anchor-giant-prime--c3.png"
+        ],
+        "input_zip_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 78.1,
+            "anchor-boy-default--c2": 78.1,
+            "anchor-boy-default--c3": 78.1,
+            "anchor-children-default--c1": 78.0,
+            "anchor-children-default--c2": 78.0,
+            "anchor-children-default--c3": 78.1,
+            "anchor-giant-old--c1": 78.1,
+            "anchor-giant-old--c2": 78.2,
+            "anchor-giant-old--c3": 78.0,
+            "anchor-giant-prime--c1": 81.2,
+            "anchor-giant-prime--c2": 77.9,
+            "anchor-giant-prime--c3": 78.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:10:44.775456+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "members": [
+          "anchor-boy-default--c1.png",
+          "anchor-boy-default--c2.png",
+          "anchor-boy-default--c3.png",
+          "anchor-children-default--c1.png",
+          "anchor-children-default--c2.png",
+          "anchor-children-default--c3.png",
+          "anchor-giant-old--c1.png",
+          "anchor-giant-old--c2.png",
+          "anchor-giant-old--c3.png",
+          "anchor-giant-prime--c1.png",
+          "anchor-giant-prime--c2.png",
+          "anchor-giant-prime--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l1/outputs.tar",
+        "outputs_tar_sha256": "5209abdf36d5b17b06d2681f978c2128f94471374c36153e11b09b358347f989"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:10:46.155779+00:00",
+      "detail": {
+        "actual_units": 3.57,
+        "files": [
+          "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l2/anchor-frost-default--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-autumn-day--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-spring-day--c3.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l2/plate-garden-winter-day--c3.png"
+        ],
+        "input_zip_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 77.9,
+            "anchor-frost-default--c2": 78.1,
+            "anchor-frost-default--c3": 78.1,
+            "plate-garden-autumn-day--c1": 78.3,
+            "plate-garden-autumn-day--c2": 78.2,
+            "plate-garden-autumn-day--c3": 78.2,
+            "plate-garden-spring-day--c1": 78.2,
+            "plate-garden-spring-day--c2": 78.3,
+            "plate-garden-spring-day--c3": 78.4,
+            "plate-garden-winter-day--c1": 78.2,
+            "plate-garden-winter-day--c2": 78.2,
+            "plate-garden-winter-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:10:46.174524+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "members": [
+          "anchor-frost-default--c1.png",
+          "anchor-frost-default--c2.png",
+          "anchor-frost-default--c3.png",
+          "manifest.json",
+          "plate-garden-autumn-day--c1.png",
+          "plate-garden-autumn-day--c2.png",
+          "plate-garden-autumn-day--c3.png",
+          "plate-garden-spring-day--c1.png",
+          "plate-garden-spring-day--c2.png",
+          "plate-garden-spring-day--c3.png",
+          "plate-garden-winter-day--c1.png",
+          "plate-garden-winter-day--c2.png",
+          "plate-garden-winter-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l2/outputs.tar",
+        "outputs_tar_sha256": "1891a8f5243218efc5f8e7de87af540991e94d4111ec0f121a00c547a7ce2d4f"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:10:47.567667+00:00",
+      "detail": {
+        "actual_units": 0.95,
+        "files": [
+          "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c1.png",
+          "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c2.png",
+          "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c3.png"
+        ],
+        "input_zip_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 77.8,
+            "plate-castle-day--c2": 78.1,
+            "plate-castle-day--c3": 78.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T05:10:47.587609+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "members": [
+          "manifest.json",
+          "plate-castle-day--c1.png",
+          "plate-castle-day--c2.png",
+          "plate-castle-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l3/outputs.tar",
+        "outputs_tar_sha256": "37bf7f1fef40eca19f2a4387d063708460c658d2e5dc5ee547bd2d59e06358f2"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],
