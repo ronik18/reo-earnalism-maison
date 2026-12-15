@@ -1,0 +1,166 @@
+# Reference fixes: independent architectural review (15 Dec 2026)
+
+Scope: commit `1afea299` ("eav: reference fixes - local heal for plates, masked inpaint for anchors"), its design note
+`2026-12-15-eav-reference-fixes-design.md`, and the branch state at `dc29142c`. Line numbers below are of `dc29142c`
+(the files as they stood before this review changed them), under `skills/earnalism-audiovisual/software/`.
+
+How this record was made: the findings F1 to F9 were established read-only (reading the diff, tracing call paths,
+reproducing the production heals, measuring the review records) before any file was changed. They were written out
+here while the fixes were made. F10 was found later, by a test of the fix for F3. Each finding says whether it is an
+**observed defect** (reproduced or seen in a production file), an **inferred risk** (follows from the code, not seen
+happening) or an **unverified hypothesis** (needs a measurement that was not available).
+
+What was not available: a GPU. No masked edit has ever been run on real hardware in this repository: the queued batch
+`edit-thakurda-reffix-20261215` (two legs) has its `inputs.zip` in the exchange and no `outputs.tar`. Everything
+below about the masked-edit route is therefore from code, CPU tests and the notebook's helper block, never from a run.
+
+## Evidence gathered
+
+| What | Result |
+|---|---|
+| The three rejected plate heals, reproduced | `touchup.apply` on the three real source plates with the recorded ops gives outputs whose sha256 equal the manifest's `candidate_sha256`, all three. The heal is deterministic, so the rejected pictures can be studied exactly. |
+| Why they failed, at full size | house-day: the fill is a smooth ramp across a soft sunlight edge. glory-night: two grainy dark rectangles across a doorway and a column. ruin-day: two soft pillars; the lamp glow is wider than the box, and shutters and steps run behind it. |
+| The same fill's history | 89 recorded `retouch` fills on Thakurda film stills: 74 kept, 15 undone by the reviewer. |
+| Output-side patch statistics | Sharpness and grain inside the fill against the ring, and contrast lost just inside the boundary, were measured on those 89 plus the 5 heal boxes. At the best setting they flag 22 of 74 kept fills and 8 of 15 undone ones. They do not separate accepted from rejected. |
+| Input-side ground measures | Flatness and local contrast of the band just outside the selection: at the chosen limits 0 of the 15 undone and 0 of the 5 rejected boxes are eligible, 10 of the 74 kept are. A further 13 control boxes that pass those two measures were healed on the real plates: 3 wiped wood grain or planks, which a third measure (texture) refuses. |
+| The check report of the heal job | `production/audiovisual/thakurda/review/check-touchup-plate-heal-20261215.json` has 6 rows for 3 candidates: the three `--mask.png` files were judged as candidates. |
+| Reviewer defects against the ledger | 186 still-review records hold 554 defects; 450 (81%) left no ledger row: `off-canon` 215, `object` 108, `composition` 78, `people` 16, `style` 13, `extra-figure` 10, `faces` 5, `other` 3, `face` 1, `geometry` 1. |
+| The queued GPU batch | Both `inputs.zip` exist in the exchange with the sha256 `batch.json` records; no outputs. |
+
+## Findings
+
+### F1. A masked fix can be frozen without its mask ever being checked (High, inferred risk)
+
+- Where: `eav/refsheets.py` `freeze` (145 to 186), `_clean_check` (109 to 133).
+- Root cause: reference candidates are frozen from the check line report alone. `mask_outside` lives in the import
+  check, and only `pick` reads the import check; reference candidates never go through `pick`.
+- Evidence: call trace. `freeze` -> `_recorded` -> `_clean_check` -> write. No import of `importcheck` in the module.
+- Impact: an anchor whose masked edit changed pixels outside the mask (or whose check never ran) can become the frozen
+  reference of a whole film. This is the guarantee the design note names as the point of the route.
+- Remediation: the freeze compares the very bytes being frozen with the source from the job's `inputs.zip`, exactly;
+  when the zip is not in the checkout, only a current import-check row for the same sha256 counts; otherwise no freeze.
+- Regression risk: a freeze on a checkout without the zip and without a current import-check report now stops. That is
+  intended; the message says how to recover.
+- Validation: `tests/test_fix_safety.py` `FreezeTests` (held, leaked with a forged clean report, zip absent, old report).
+
+### F2. A mask leak leaves no ledger row (Medium, observed defect)
+
+- Where: `eav/importcheck.py` `check_files` (148): rows are appended for `ref_paste` and `black_bands` only.
+  `eav/cli.py` `cmd_pick` (8545 to 8549): the refusal is a message.
+- Root cause: `mask_outside` was added as a verdict, not as a defect kind.
+- Evidence: reading; the taxonomy had no kind for it.
+- Impact: a repeated paste-back failure is invisible to the learning loop and to `film-score`'s owed-lessons hold.
+- Remediation: one `mask_leak` gate row per leaked candidate sha256, whichever stage sees it first (import, pick,
+  freeze), carrying candidate and source sha256, the mask's identity, pixel count, share, bounding box, distribution
+  around the mask, stage, model configuration, reason, recovery and disposition.
+- Regression risk: none for existing rows (append-only, new kind).
+- Validation: `ImportCheckLeakTests`, `PickTests`, `FreezeTests` (row content and idempotency).
+
+### F3. Review masks are judged as candidates (Medium, observed defect)
+
+- Where: `eav/checkline.py` `check_job` (620) lists the job folder through `eav/cli.py` `_stills_files` (8370 to 8373),
+  which returns every image file.
+- Evidence: the production check report above (6 rows for 3 candidates).
+- Impact: a mask can be reported "not clean" or, worse, reviewed and counted; reports are noisy and a mask's sha256 can
+  enter the still review. `pick` was safe only because it filters by `--cN`.
+- Remediation: one place lists a job folder and it never returns a review-only file: by name (`--mask`, `--overlay`,
+  `--diff`, `--compare`), by the record's kind (`touchup_mask`, `retouch_mask`), hidden and temporary files.
+- Regression risk: low; no caller wanted the masks (the film assembly already excluded them by other means).
+- Validation: `DiscoveryTests`.
+
+### F4. The mask check converts both pictures to RGB (Medium, inferred risk)
+
+- Where: `eav/importcheck.py` `mask_outside` (92).
+- Root cause: `convert("RGB")` on both sides before comparing.
+- Impact: a change of alpha, a dropped alpha channel, a palette or bit-depth change, or a lossy re-encode that happens
+  to round-trip are all invisible. The rule promised is "the source's pixels", and those are changes to them.
+- Remediation: compare as decoded; a different size, mode, bit depth or a non-PNG candidate fails. The builder also
+  refuses a masked item whose source is not an 8-bit RGB PNG, before any GPU time is spent.
+- Regression risk: a masked edit of an RGBA source now fails where it used to pass silently. None exists.
+- Validation: `FootprintTests`, `MaskOutsideTests`.
+
+### F5. `pick` fails open when the mask row is missing (High, inferred risk)
+
+- Where: `eav/cli.py` `cmd_pick` (8545 to 8546): blocks only on `verdict == "fail"`; `_import_check` (8619) trusts any
+  report on disk.
+- Root cause: the absence of a row is read as "not a masked edit".
+- Reproduction: a report written before the row existed, or one whose row lacks `mask_outside`, lets a leaked
+  candidate through (now a test: `PickTests.test_pick_does_not_trust_a_report_from_before_the_exact_check`).
+- Remediation: the masked items are read from `inputs.zip`; a masked candidate passes only with a passing row; a report
+  of an older `check_version` is run again; there is no override.
+- Validation: `PickTests` (three cases).
+
+### F6. The heal has no applicability check (High, observed defect)
+
+- Where: `eav/touchup.py` `_heal` (308), `_heal_limits` (318 to 329); `eav/retouch.py` `fill_mask` (323).
+- Root cause: a harmonic fill is determined by its boundary alone. It reproduces a flat or evenly graded ground and
+  nothing else; every edge, shadow line or glow that crosses the selection is smeared into it, and the ring texture is
+  single-pixel grain, which cannot draw a streak. The only limits were on size (3% of the picture per op, 6% in all),
+  which admits a 39,000-pixel box on a 1328 x 1328 plate.
+- Evidence: the three reproduced production heals; the calibration above.
+- Impact: three owner rejections, and a route that looks free but produces unusable plates.
+- Remediation: an eligibility measure on the band around the selection (flatness, boundary contrast, texture), run
+  before the fill; an ineligible heal is refused with what was measured, recorded once, and routed to a masked edit.
+  The check line replays recorded ops, so a heal made before the gate is flagged too.
+- Regression risk: the gate is strict (8 of 74 kept speck fills would be eligible). It governs the touch-up `heal` op;
+  the older `retouch` command keeps its own limits. A heal that used to be drawn may now be refused; the source stays.
+- Validation: `EligibilityTests`, `HealRefusalTests`, `TouchupGateTests`; on the real plates all 5 recorded boxes are
+  refused and the check line's replay of the real job fails all 3 candidates.
+
+### F7. The masked edit repaints at about one megapixel and scales back (Medium, unverified hypothesis)
+
+- Where: `eav/templates/edit_cell.py.txt` (366 to 367, 390): the whole source is resized to `edit_size`, inpainted,
+  resized back, and pasted inside the mask.
+- Concern: on a 1328 x 1328 sheet the repainted region is scaled up by about 1.3 and may read softer than the source
+  around it; a small box gets few latent tokens.
+- Status: not measured. A crop-and-stitch at native resolution is the candidate; it must be benchmarked on the queued
+  items before it replaces anything (`references/speed-cost-benchmarks.md`).
+
+### F8. The import check rebuilds the mask with today's helpers (Low, inferred risk)
+
+- Where: `eav/importcheck.py` `mask_outside` (93 to 94) executes the helper block of the current template.
+- Assessment: sound in the safe direction. If the notebook that ran used other helpers and changed more than today's
+  mask allows, the check fails. The risk is a false fail, never a false pass.
+- Remediation: the row records the sha256 of the helper block and of the rebuilt mask, so a drift is visible.
+
+### F9. Most reviewer defects are not learned (High for the learning loop, observed defect)
+
+- Where: `eav/cli.py` `_learn_review` (2512 to 2530): `make_row(..., strict=False)` returns `None` for a kind the
+  taxonomy does not hold and the kind is only printed.
+- Evidence: 450 of 554 recorded reviewer defects (81%) have no ledger row. `extra-figure` with a hyphen is not matched
+  by the alias "extra figure".
+- Remediation: taxonomy version 2 with a versioned reviewer-vocabulary map, separator-insensitive exact matching, a
+  retained and surfaced store for unclassified kinds, and an explicit field for a verified cause.
+
+### F10. `still-review --job` crashes on a touch-up job (Medium, observed defect; found during implementation)
+
+- Where: `eav/cli.py` `_job_review_media` (2497): `rec.root / job["inputs_zip"]` with `None` for a touch-up, a
+  `TypeError` outside the caught exceptions.
+- Impact: a healed plate can only be clean after a person's review record, and the command that takes that review
+  stopped with a traceback for exactly this kind of job.
+- Remediation: a touch-up's review words come from its manifest (source and op notes). Test: `DiscoveryTests`.
+
+### Observations that are not defects of this change
+
+- The edit cell recorded seconds per image but no peak VRAM (332). Added, with torch and CUDA versions.
+- `enable_model_cpu_offload()` is used on every card size (265, 274). On an 80 GB card that is avoidable overhead:
+  a benchmark-first candidate, not changed here.
+- `AGENTS.md` records the Modal month cap as lifted (8 Dec 2026, code ceiling US$100) while an earlier paragraph still
+  states US$42.50. The later amendment governs; the file is the owner's and was not edited.
+
+## The twelve aspects, in brief
+
+| Aspect | Verdict |
+|---|---|
+| Correctness of the two routes | Heal: wrong tool for all three recorded uses (F6). Masked edit: paste-back is correct by construction on CPU; unproven on GPU. |
+| Pixel preservation | The composite copies source pixels where the ramp is 0. The checks around it were incomplete (F1, F4, F5). |
+| Freeze rules | Sound for sheets; a gap for edit fixes (F1). |
+| Masks, coordinates, compositing | Box convention (x1, y1 exclusive), grow and feather agree between builder, cell and import check. No defect found. |
+| Candidate discovery | F3. |
+| QA | The check line had no notion of a local fix. Two detectors added (`heal_ground`, `fix_outside`). |
+| Defect recording | F2, F9. |
+| Reproducibility | Heal deterministic and reproduced. Masked edit: seeded, pinned diffusers, but unrun. |
+| Tests | The 357-line test file covers the happy paths; nothing tested a leak past `pick`, a stale report, a freeze of a leak, or an unsuitable ground. |
+| Security and operations | No new network or secret handling. `inputs.zip` is not in git, which is why the freeze needs the import-check fallback. |
+| Compatibility | Legacy edit jobs build byte-identical `job.json` and `inputs.zip`; only the notebook text changed (pinned hash updated). |
+| Documentation | The design note stated the outside-the-mask rule more strongly than the code enforced it. |
