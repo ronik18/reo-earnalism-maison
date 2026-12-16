@@ -32,7 +32,8 @@ SCENE = "f01s001"
 # before anything loads: only the GPU cell differs); job.json and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "f92932f803036087fa902a8d612b9313d5fc7916f364629531935ace1a8954ea"}
+                 # re-recorded 16 Dec (second time): the release in the GPU cell is now best-effort
+                 "notebook": "f882375d4bb42a222adc6c8f70f3768e34177e1f5f86443e6ad34444c08a8ca6"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import

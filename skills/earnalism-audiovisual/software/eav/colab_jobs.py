@@ -390,7 +390,7 @@ if _prev.get("job_id") == JOB_ID and _prev.get("status") == "COMPLETE":
 # loads: it empties the frames of every saved traceback (the kernel keeps them in more than one place, so all that
 # are alive are emptied, not a list of known holders), collects, and says what this session still holds.
 _RELEASE = '''import gc as _gc, sys as _sys, traceback as _traceback, types as _types
-for _saved in [_o for _o in _gc.get_objects() if isinstance(_o, _types.TracebackType)]:
+for _saved in [_o for _o in _gc.get_objects() if type(_o) is _types.TracebackType]:   # type(), not isinstance: isinstance wakes lazy objects
     _traceback.clear_frames(_saved)   # frames still running are left alone
 for _saved in ("last_traceback", "last_value", "last_type", "last_exc"):
     if getattr(_sys, _saved, None) is not None:
@@ -398,13 +398,16 @@ for _saved in ("last_traceback", "last_value", "last_type", "last_exc"):
 _saved = None
 _gc.collect()
 _torch = _sys.modules.get("torch")   # loaded only if something ran in this session before
-if _torch is not None and _torch.cuda.is_available():
-    _torch.cuda.empty_cache()
-    _held = _torch.cuda.memory_allocated() / 2 ** 30
-    print("GPU memory this session still holds from an earlier run: %.2f GiB" % _held)
-    if _held >= 1:
-        print("An earlier run in this session did not let go of its model. If this job runs out of memory: "
-              "Runtime -> Restart session, then Run all (the finished pictures are kept)")
+try:   # letting go is a courtesy to the job that follows: it must never stop that job
+    if _torch is not None and _torch.cuda.is_available():
+        _torch.cuda.empty_cache()
+        _held = _torch.cuda.memory_allocated() / 2 ** 30
+        print("GPU memory this session still holds from an earlier run: %.2f GiB" % _held)
+        if _held >= 1:
+            print("An earlier run in this session did not let go of its model. If this job runs out of memory: "
+                  "Runtime -> Restart session, then Run all (the finished pictures are kept)")
+except Exception as _e:
+    print("GPU memory held from an earlier run could not be read (%s); the job goes on" % type(_e).__name__)
 '''
 
 _GPU = _GUARD + '''import shutil, subprocess

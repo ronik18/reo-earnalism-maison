@@ -38,7 +38,7 @@
     "modal": "off by owner instruction of 15 Dec; caps US$10 a title, US$100 code ceiling"
   },
   "pilot_envelope_usd": {
-    "status": "named in the mandate; not usable until balances are verified and the owner's authorisation is explicit",
+    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read; Runway and Gemini balances are not readable until the keys are stored. Which managed GPU runtime may be used unattended is still the owner's to say.",
     "runway": {"cap": 50, "committed": 0, "estimated": 0, "actual": 0},
     "gemini": {"cap": 10, "committed": 0, "estimated": 0, "actual": 0},
     "managed_gpu": {"cap": 15, "committed": 0, "estimated": 0, "actual": 0},

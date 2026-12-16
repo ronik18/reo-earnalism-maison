@@ -88,6 +88,34 @@ class StoppedRunReleaseTests(unittest.TestCase):
         _run_release()
         self.assertEqual("torch" in sys.modules, had)
 
+    def test_the_release_does_not_wake_lazy_objects(self):
+        """CI, 16 Dec: isinstance() read a lazy settings object's __class__, which configured it and raised."""
+        class Lazy:
+            woken = False
+
+            @property
+            def __class__(self):
+                Lazy.woken = True
+                raise RuntimeError("woken")
+
+        keep = Lazy()
+        _run_release()   # must not raise
+        self.assertFalse(Lazy.woken)
+        del keep
+
+    def test_a_torch_that_cannot_empty_its_cache_does_not_stop_the_job(self):
+        """CI, 16 Dec: the Modal test doubles carry a torch with no empty_cache, and the release stopped the run."""
+        import types
+        real = sys.modules.get("torch")
+        sys.modules["torch"] = types.SimpleNamespace(cuda=types.SimpleNamespace(is_available=lambda: True))
+        try:
+            _run_release()   # must not raise
+        finally:
+            if real is None:
+                del sys.modules["torch"]
+            else:
+                sys.modules["torch"] = real
+
 
 if __name__ == "__main__":
     unittest.main()
