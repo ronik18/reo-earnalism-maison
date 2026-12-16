@@ -116,3 +116,5 @@ Update, 2026-12-16T15:33Z: three documentation findings from the supervisor's au
 
 Not taken as written: nothing.
 
+
+Update, 2026-12-16T16:10Z: the supervisor's final handoff addendum and its benchmark and Earth-map audit were read from the owner's Mac. They are private files; no account, balance or path detail is copied here. Read: the provisioning handoff (294 lines, sha256 `a6d6ddd7…97674d21`; it replaces `0289e9f9…f9699cd`; the lines added since the last receipt, 273 to 294, were read, the rest was read at the earlier receipt) and the audit (59 lines, sha256 `03535df4…e29de2a6`, read in full). Both checksums equal the ones the owner relayed. The audit's verdict is the supervisor's own: D2 corrections and the D4 real-map lane are tested and committed (`cbbaa8d7`, documentation `9fd21a57`); it is not a paid benchmark, a film acceptance or a Studio acceptance. Its note that the Mac's FFmpeg refuses an option the existing pipeline uses is an environment difference on that machine, not counted as a pass or a failure here, and no source was changed for it.

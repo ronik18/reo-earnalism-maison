@@ -1,11 +1,11 @@
-# Live status — 16 December 2026, 15:24 UTC
+# Live status — 16 December 2026, 16:10 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
 | State | Package | Note |
 |---|---|---|
 | Done | A0 discovery, register, checkpoints | committed |
-| Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed, then shown on a GPU not to free the model (see A4); stronger step implemented, GPU check pending; CI green on every head up to `10832d42` (read first-hand), `3ed86119` running when last read |
+| Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed, then shown on a GPU not to free the model (see A4); stronger step implemented, GPU check pending; CI green on every head up to `3ed86119` (read first-hand 16:06 UTC); `cbbaa8d7` and `9fd21a57` still running then, not called green. A whole-suite run on this machine stopped with the disk full (4 failed, 3247 passed): a resource failure, not repeated and not a pass; the affected tests and the four focused files passed afterwards (`VALIDATION_EVIDENCE.md`) |
 | Partially verified | A2 traceability rows for the mandate | 514 rows added, 546 in all; parses; sampled, not checked line by line |
 | Partially verified | A4 GPU validation | resume verified; placement measured on a 95 GiB card on 16 Dec; the first release step failed on a GPU (38.33 GiB left, second pass 77.46 GiB). A stronger step is implemented and unit-tested; its GPU check (job release3) is being run by one runner on the owner's Mac, restarted with the owner's approval at 14:25 UTC and still waiting for a card (both card types refused in every round so far) |
 | Partially verified | B2, B3, C1 revenue model, evidence register, backlog and 90-day calendar | script reruns; backlog source links not opened; scores are judgement |
