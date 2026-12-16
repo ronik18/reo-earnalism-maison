@@ -1371,6 +1371,1221 @@
       },
       "path": "jobs/sheets-selfish-giant-redo-20261215-l3of3/sheets.ipynb",
       "sha256": "a5abc00c1241d0f94e550a3391c9bd87f842691fa519bf77119ecfedee11cb51"
+    },
+    {
+      "bytes": 1307096,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c1.png",
+      "sha256": "2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c"
+    },
+    {
+      "bytes": 1299423,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c2.png",
+      "sha256": "e633e2624c5a8c5722e36a3eaf94e515b4152c6a031ae64b34dffbbf857ca6ec"
+    },
+    {
+      "bytes": 1311065,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c3.png",
+      "sha256": "01dff41288107a71f5f2aa352ce9c3410ecf000cd4194a2bc63b474eb68ece8d"
+    },
+    {
+      "bytes": 1346696,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c1.png",
+      "sha256": "73aa0dcd72167cd7d89bb7254210fb816ad4367ec97fd46e7bd71b62c8122c50"
+    },
+    {
+      "bytes": 1355278,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c2.png",
+      "sha256": "2f50051b6dd4d937115f50cf6eda55b95496974b5a81d34d860075e1833a1127"
+    },
+    {
+      "bytes": 1333712,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c3.png",
+      "sha256": "20f81872690174c52cdc1ec6228f5ce5fcdc186d6cfc49978b7794ec7a97867b"
+    },
+    {
+      "bytes": 1304359,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c1.png",
+      "sha256": "d369f083ff9c1af4d0434b8a3c5ceacca64288bff415d02f376b2207b408b6cd"
+    },
+    {
+      "bytes": 1245296,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c2.png",
+      "sha256": "d9e0a4cc4da8fce7b3a0f3f86cb4ab8a08dbaa78a275ff5191da444326304248"
+    },
+    {
+      "bytes": 1320849,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c3.png",
+      "sha256": "9d8a4e3054be36b6a1b7dd3d9156d5e55ed536be2aa9a4476d8b774f47b71899"
+    },
+    {
+      "bytes": 1323319,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c1.png",
+      "sha256": "feceefc6c5d8dfe7b77b9fbe9840127bc34795058a3cfabea851ffff2b073546"
+    },
+    {
+      "bytes": 1434291,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c2.png",
+      "sha256": "a5ff28d5d999aca90b25ee4ede37f811a86f54ef637c257f64ef20b8a6862761"
+    },
+    {
+      "bytes": 1423881,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c3.png",
+      "sha256": "1dd7e8d65aa5c16ab851f04f8341dcc00b7c6b3573a73e74044ccda64d615b96"
+    },
+    {
+      "bytes": 1293398,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c1.png",
+      "sha256": "33bcdb2d14cf4c4599660b473f73535118ba7914623fc07fb02870ee970aecfa"
+    },
+    {
+      "bytes": 1324416,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c2.png",
+      "sha256": "35a7a2ed9ddfa92a4bbdec27ab826460900b1949138b1d9d85601fa1c861e220"
+    },
+    {
+      "bytes": 1296141,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c3.png",
+      "sha256": "0caed3b24046b7514dbe281d6e7726af2d0a10649dc155619db1c26f4635ab46"
+    },
+    {
+      "bytes": 1726887,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c1.png",
+      "sha256": "b8a2a12afd4b16f5faaa01ce059c72a8d78f16f279feaf20933a32a946d08606"
+    },
+    {
+      "bytes": 1735038,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c2.png",
+      "sha256": "361133656809fbfd38756a0790073dba8a2679bb02728bab93e04b33a58f170d"
+    },
+    {
+      "bytes": 1743550,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c3.png",
+      "sha256": "df1c886c1e94ac3e0589aefb6d0c2c82e49da20f6d519d679041913a3ee61471"
+    },
+    {
+      "bytes": 1796767,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c1.png",
+      "sha256": "92e114d2d226adff6c4a0060905ac83ff734f96c292ce864e16c19d89e7ee08d"
+    },
+    {
+      "bytes": 1773606,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c2.png",
+      "sha256": "c73000bf430aa4b12aeb94374eba692c090a092aaee1cf36c7b8b7d560d0ee1a"
+    },
+    {
+      "bytes": 1762431,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c3.png",
+      "sha256": "c278fdfd48735806d14f02f25e20e1e4876d3540824580f861582c27250c0855"
+    },
+    {
+      "bytes": 1872056,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c1.png",
+      "sha256": "0c4b38a1e6a0c39898b01b9d4a63686fad7cdcbc2f45b375a00904b6c83914da"
+    },
+    {
+      "bytes": 1809546,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c2.png",
+      "sha256": "28ec79484dcf6fba2687185980a62eea3da7a770d0daaf6cc7b1528f6d92c442"
+    },
+    {
+      "bytes": 1868647,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c3.png",
+      "sha256": "170a011057ae6852a76cde4745ddb6e322024b8272bf3ec48edcd260b47cd00d"
+    },
+    {
+      "bytes": 1617931,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c1.png",
+      "sha256": "0cf3927341e53c0b8dd3c57c9ddabcb78c3b7924de9318e0a56338fc299af1fe"
+    },
+    {
+      "bytes": 1654501,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c2.png",
+      "sha256": "b64488bdba935deac20f8571e1e8efed0858aa4a8a3bd3adc5cff194713e3fd6"
+    },
+    {
+      "bytes": 1629603,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c3.png",
+      "sha256": "9dc021cd07104df52126fe01791e43611b3004c9de4ac663224e3e1c0a1cc3a0"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -1952,6 +3167,276 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:25:58.253926+00:00",
+      "detail": {
+        "actual_units": 2.32,
+        "files": [
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-prime--c3.png"
+        ],
+        "input_zip_sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-boy-default--c1": 49.1,
+            "anchor-boy-default--c2": 49.2,
+            "anchor-boy-default--c3": 49.1,
+            "anchor-giant-old--c1": 49.2,
+            "anchor-giant-old--c2": 49.2,
+            "anchor-giant-old--c3": 49.2,
+            "anchor-giant-prime--c1": 50.7,
+            "anchor-giant-prime--c2": 49.0,
+            "anchor-giant-prime--c3": 49.1
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:25:58.270211+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "members": [
+          "anchor-boy-default--c1.png",
+          "anchor-boy-default--c2.png",
+          "anchor-boy-default--c3.png",
+          "anchor-giant-old--c1.png",
+          "anchor-giant-old--c2.png",
+          "anchor-giant-old--c3.png",
+          "anchor-giant-prime--c1.png",
+          "anchor-giant-prime--c2.png",
+          "anchor-giant-prime--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l1of3/outputs.tar",
+        "outputs_tar_sha256": "763e00e789be077bed81d2ed8ef03e1443c941481abe0f11f1258abf64055cf2"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:26:06.616706+00:00",
+      "detail": {
+        "actual_units": 1.63,
+        "files": [
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-children-default--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/anchor-frost-default--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l2of3/plate-garden-spring-day--c3.png"
+        ],
+        "input_zip_sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-children-default--c1": 49.0,
+            "anchor-children-default--c2": 49.1,
+            "anchor-children-default--c3": 49.1,
+            "anchor-frost-default--c1": 49.2,
+            "anchor-frost-default--c2": 49.2,
+            "anchor-frost-default--c3": 49.2,
+            "plate-garden-spring-day--c1": 49.4,
+            "plate-garden-spring-day--c2": 49.4,
+            "plate-garden-spring-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:26:06.635362+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "members": [
+          "anchor-children-default--c1.png",
+          "anchor-children-default--c2.png",
+          "anchor-children-default--c3.png",
+          "anchor-frost-default--c1.png",
+          "anchor-frost-default--c2.png",
+          "anchor-frost-default--c3.png",
+          "manifest.json",
+          "plate-garden-spring-day--c1.png",
+          "plate-garden-spring-day--c2.png",
+          "plate-garden-spring-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l2of3/outputs.tar",
+        "outputs_tar_sha256": "246dbc57eb64c86f0801533996e34ea5b4ef554c8314ffcab55e826357701dc4"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:26:08.650204+00:00",
+      "detail": {
+        "actual_units": 1.63,
+        "files": [
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-castle-day--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-autumn-day--c3.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c1.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c2.png",
+          "sheets/sheets-selfish-giant-redo-20261215-l3of3/plate-garden-winter-day--c3.png"
+        ],
+        "input_zip_sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-castle-day--c1": 49.3,
+            "plate-castle-day--c2": 49.3,
+            "plate-castle-day--c3": 49.3,
+            "plate-garden-autumn-day--c1": 49.4,
+            "plate-garden-autumn-day--c2": 49.4,
+            "plate-garden-autumn-day--c3": 49.4,
+            "plate-garden-winter-day--c1": 49.4,
+            "plate-garden-winter-day--c2": 49.4,
+            "plate-garden-winter-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:26:08.667311+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "members": [
+          "manifest.json",
+          "plate-castle-day--c1.png",
+          "plate-castle-day--c2.png",
+          "plate-castle-day--c3.png",
+          "plate-garden-autumn-day--c1.png",
+          "plate-garden-autumn-day--c2.png",
+          "plate-garden-autumn-day--c3.png",
+          "plate-garden-winter-day--c1.png",
+          "plate-garden-winter-day--c2.png",
+          "plate-garden-winter-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l3of3/outputs.tar",
+        "outputs_tar_sha256": "7b66248142d03654936223eacf16960b2e64e3086458f76d7c3d6852343f0d3a"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:42:14.593406+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "89ea97b45ecf2662ccb01c2d0d2b476880e9e431488755902f98eafcfea43951",
+        "path": "review/still-review.json",
+        "reviewer": "independent-subagent-20261216",
+        "target": "sheets-selfish-giant-redo-20261215-l1of3"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:42:14.914339+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "f87661d78e7fb239a27b98047bc56b2d44d59718837f7ccee7a7c74b36c12e74",
+        "path": "review/still-review.json",
+        "reviewer": "independent-subagent-20261216",
+        "target": "sheets-selfish-giant-redo-20261215-l2of3"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:42:15.237943+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "8bc7219ef1e5ecd1623f913cb9c77ef89842662358db806126c1b19760e4ba96",
+        "path": "review/still-review.json",
+        "reviewer": "independent-subagent-20261216",
+        "target": "sheets-selfish-giant-redo-20261215-l3of3"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

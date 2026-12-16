@@ -24,11 +24,11 @@
  },
  "lint": [],
  "review_lines": [
-  "hands (seen 4x): count the fingers of every hand and check each hand joins its arm at the wrist",
+  "hands (seen 5x): count the fingers of every hand and check each hand joins its arm at the wrist",
   "extra_figure (seen 4x): count the people and animals against the shot's cast and stated animals",
   "lettering (seen 1x): look for any letter, number or sign; every surface must be plain",
-  "off_canon (seen 7x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
-  "prop_object (seen 2x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
+  "off_canon (seen 9x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
+  "prop_object (seen 6x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
   "composition (seen 8x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
   "style (seen 2x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
  ],
@@ -37,7 +37,7 @@
   {
    "id": null,
    "date": null,
-   "title": "hands: learned from 4 recorded defect(s)",
+   "title": "hands: learned from 5 recorded defect(s)",
    "what": "count the fingers of every hand and check each hand joins its arm at the wrist",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -45,7 +45,7 @@
    "status": "open",
    "defect_kind": "hands",
    "named_gate": "stills-gate",
-   "incidents": 4,
+   "incidents": 5,
    "basis": "symptom"
   },
   {
@@ -79,7 +79,7 @@
   {
    "id": null,
    "date": null,
-   "title": "off_canon: learned from 7 recorded defect(s)",
+   "title": "off_canon: learned from 9 recorded defect(s)",
    "what": "compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -87,13 +87,13 @@
    "status": "open",
    "defect_kind": "off_canon",
    "named_gate": null,
-   "incidents": 7,
+   "incidents": 9,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "prop_object: learned from 2 recorded defect(s)",
+   "title": "prop_object: learned from 6 recorded defect(s)",
    "what": "check each object the subject names: present, the stated count and form, nothing extra or malformed",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -101,7 +101,7 @@
    "status": "open",
    "defect_kind": "prop_object",
    "named_gate": null,
-   "incidents": 2,
+   "incidents": 6,
    "basis": "symptom"
   },
   {
@@ -135,11 +135,13 @@
  ],
  "basis": {
   "hands": {
-   "incidents": 4,
+   "incidents": 5,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 5
+   },
    "recurring": true
   },
   "extra_figure": {
@@ -161,23 +163,24 @@
    "recurring": false
   },
   "off_canon": {
-   "incidents": 7,
+   "incidents": 9,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 4,
-    "plate": 3
+    "anchor": 5,
+    "plate": 4
    },
    "recurring": true
   },
   "prop_object": {
-   "incidents": 2,
+   "incidents": 6,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 2
+    "anchor": 2,
+    "plate": 4
    },
    "recurring": true
   },

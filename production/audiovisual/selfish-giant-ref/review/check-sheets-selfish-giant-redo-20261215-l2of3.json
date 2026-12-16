@@ -1,0 +1,426 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-selfish-giant-redo-20261215-l2of3",
+ "candidates": [
+  {
+   "key": "anchor-children-default",
+   "file": "anchor-children-default--c1.png",
+   "sha256": "feceefc6c5d8dfe7b77b9fbe9840127bc34795058a3cfabea851ffff2b073546",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-children-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-children-default",
+   "file": "anchor-children-default--c2.png",
+   "sha256": "a5ff28d5d999aca90b25ee4ede37f811a86f54ef637c257f64ef20b8a6862761",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-children-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-children-default",
+   "file": "anchor-children-default--c3.png",
+   "sha256": "1dd7e8d65aa5c16ab851f04f8341dcc00b7c6b3573a73e74044ccda64d615b96",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-children-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-children-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.01% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-frost-default",
+   "file": "anchor-frost-default--c1.png",
+   "sha256": "33bcdb2d14cf4c4599660b473f73535118ba7914623fc07fb02870ee970aecfa",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-frost-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-frost-default",
+   "file": "anchor-frost-default--c2.png",
+   "sha256": "35a7a2ed9ddfa92a4bbdec27ab826460900b1949138b1d9d85601fa1c861e220",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-frost-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-frost-default",
+   "file": "anchor-frost-default--c3.png",
+   "sha256": "0caed3b24046b7514dbe281d6e7726af2d0a10649dc155619db1c26f4635ab46",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-frost-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-frost-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-garden-spring-day",
+   "file": "plate-garden-spring-day--c1.png",
+   "sha256": "b8a2a12afd4b16f5faaa01ce059c72a8d78f16f279feaf20933a32a946d08606",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-garden-spring-day",
+   "file": "plate-garden-spring-day--c2.png",
+   "sha256": "361133656809fbfd38756a0790073dba8a2679bb02728bab93e04b33a58f170d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-garden-spring-day",
+   "file": "plate-garden-spring-day--c3.png",
+   "sha256": "df1c886c1e94ac3e0589aefb6d0c2c82e49da20f6d519d679041913a3ee61471",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-garden-spring-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

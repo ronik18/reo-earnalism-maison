@@ -1,6 +1,33 @@
 {
  "schema": "eav.still-review/1",
  "records": {
+  "2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c": {
+   "key": "anchor-boy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The boy's right hand (left of picture) shows a thumb and only three fingers, so the hand has four digits.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The background is a room with a wooden door frame and a wall behind the boy, not the plain pale ground the brief asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The cheeks carry bright pink blush discs and freckles where the brief asks for pale round cheeks.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "43b8643ebf6bd5bb5ed834994443b8369781aa8b5d6042014bfb1c6447a25625": {
    "key": "anchor-boy-default--c1",
    "kind": "still",
@@ -42,6 +69,66 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "e633e2624c5a8c5722e36a3eaf94e515b4152c6a031ae64b34dffbbf857ca6ec": {
+   "key": "anchor-boy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The boy stands turned three-quarters to the right and his right hand (left of picture) is almost wholly hidden behind the smock, so the sheet does not show the figure square-on with both hands.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "other",
+     "detail": "The far foot (left of picture) is painted a clearly darker brown-pink than the other foot and the rest of his skin.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The background is a room with a wooden door frame and a wall behind the boy, not the plain pale ground the brief asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The cheeks carry bright pink blush discs and freckles where the brief asks for pale round cheeks.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
+  "01dff41288107a71f5f2aa352ce9c3410ecf000cd4194a2bc63b474eb68ece8d": {
+   "key": "anchor-boy-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The boy's right hand (left of picture) shows a thumb and only three fingers, so the hand has four digits.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The background is a room with a wooden door frame and a wall behind the boy, not the plain pale ground the brief asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The cheeks carry bright pink blush discs and freckles where the brief asks for pale round cheeks.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
   },
   "d5915fd96d18e52a6a42a6c27964203cfdb956d71f820b6b9a8b0e4a80757e50": {
    "key": "anchor-boy-default--c3",
@@ -85,6 +172,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "feceefc6c5d8dfe7b77b9fbe9840127bc34795058a3cfabea851ffff2b073546": {
+   "key": "anchor-children-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The first and second girls from the left are completely bald, with no hair at all, where the brief asks for plaited or loosely tied hair.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The far hand of each of the three girls is hidden behind her body, though the brief asks for all hands visible.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The boy on the far right wears an open jacket over a waistcoat and tie rather than a short buttoned jacket.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "5eeb1ecee817d8229ba714f90609571be4175f66aa905ad872f7fe394006e06c": {
    "key": "anchor-children-default--c2",
    "kind": "still",
@@ -106,6 +220,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "a5ff28d5d999aca90b25ee4ede37f811a86f54ef637c257f64ef20b8a6862761": {
+   "key": "anchor-children-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The first girl from the left is completely bald and the second girl has a bald scalp with two plaits hanging from behind her ears.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The far hand of each of the three girls is hidden behind her body, though the brief asks for all hands visible.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "117c3859252c3acc4ee249302ec79ec0542147dd7aa60d50d5909bc76b03f146": {
    "key": "anchor-children-default--c3",
    "kind": "still",
@@ -126,6 +261,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "1dd7e8d65aa5c16ab851f04f8341dcc00b7c6b3573a73e74044ccda64d615b96": {
+   "key": "anchor-children-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The first girl from the left is completely bald, with no hair at all, where the brief asks for plaited or loosely tied hair.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The far hand of each of the three girls is hidden behind her body, though the brief asks for all hands visible.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
   },
   "1fadc7d1626439192d0d95141abbf5d554dba77c9d305174c09310e74249e9c0": {
    "key": "anchor-frost-default--c1",
@@ -154,6 +310,66 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "33bcdb2d14cf4c4599660b473f73535118ba7914623fc07fb02870ee970aecfa": {
+   "key": "anchor-frost-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free hand (right of picture) has no separate fingers, only a mitten shape with one crease, and an unexplained grey hatched fragment sits at its fingertips.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The paintbrush is a staff taller than the sprite's shoulder with a fat bulb of bristles and a metal ferrule, not a slender fine-tipped brush with a tiny pointed tip.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The tunic is tied with a thick twisted rope rather than a thin cord, its hem is torn and ragged, and it ends at mid-thigh rather than the knee.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The skin is a pale pinkish lilac rather than pale silver.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
+  "35a7a2ed9ddfa92a4bbdec27ab826460900b1949138b1d9d85601fa1c861e220": {
+   "key": "anchor-frost-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free hand (right of picture) shows a thumb and only three fingers, so the hand has four digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The paintbrush is a staff as tall as the sprite's chin with a fat bulb of bristles and a metal ferrule, not a slender fine-tipped brush with a tiny pointed tip.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The lower end of the brush handle ends in a second black pointed tip resting on the ground.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "e50d64dc38175cd4859a0ef4a943381fcb760c48467f3d6ded8aab3b5c842a15": {
    "key": "anchor-frost-default--c2",
    "kind": "still",
@@ -180,6 +396,39 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "0caed3b24046b7514dbe281d6e7726af2d0a10649dc155619db1c26f4635ab46": {
+   "key": "anchor-frost-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free hand (right of picture) shows a thumb and at most three fingers, so the hand has four digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The paintbrush is a staff as tall as the sprite's chin with a fat bulb of bristles and a metal ferrule, not a slender fine-tipped brush with a tiny pointed tip.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The lower end of the brush handle ends in a second dark pointed tip resting on the ground.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The skin is a pale pinkish lilac rather than pale silver.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
   },
   "2f010f71ddfc922255099964030c7d5e9ae0fa71ddb9f5952233403b939312f0": {
    "key": "anchor-frost-default--c3",
@@ -229,6 +478,29 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "73aa0dcd72167cd7d89bb7254210fb816ad4367ec97fd46e7bd71b62c8122c50": {
+   "key": "anchor-giant-old--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The tunic sleeves are olive-khaki while the tunic body is brown, so the single brown woollen tunic of the brief reads as two garments.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
+  "2f50051b6dd4d937115f50cf6eda55b95496974b5a81d34d860075e1833a1127": {
+   "key": "anchor-giant-old--c2",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "a846ddb34c6b5c580d79594c82c83c779f55e31e13b5e76a451d4d29aa00a459": {
    "key": "anchor-giant-old--c2",
    "kind": "still",
@@ -250,6 +522,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "20f81872690174c52cdc1ec6228f5ce5fcdc186d6cfc49978b7794ec7a97867b": {
+   "key": "anchor-giant-old--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "On both open hands one finger is a flat unoutlined ghost shape tucked behind the others, so each hand shows a thumb, three drawn fingers and a malformed fourth.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The tunic sleeves are olive-khaki while the tunic body is brown, so the single brown woollen tunic of the brief reads as two garments.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "d6475c345e13389743eca994d5b0d33d428429fb8fb401b6a516196ea74e5c6e": {
    "key": "anchor-giant-old--c3",
    "kind": "still",
@@ -264,6 +557,33 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "d369f083ff9c1af4d0434b8a3c5ceacca64288bff415d02f376b2207b408b6cd": {
+   "key": "anchor-giant-prime--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Each hand shows a thumb, four fingers along the back and two or three extra round fingertip nubs stacked behind the index finger, so each hand has more than five digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Both hands are curled into claws and held away from the body, not open and relaxed at his sides as the brief asks.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Thick ribbed knitted cuffs with a ragged fringe sit above the boots, which the brief does not ask for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
   },
   "f3fdc2ee155fd78cd0d3bf919e056b94cd047bf101b5afe29853b6ee7d182c9d": {
    "key": "anchor-giant-prime--c1",
@@ -313,6 +633,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "d9e0a4cc4da8fce7b3a0f3f86cb4ab8a08dbaa78a275ff5191da444326304248": {
+   "key": "anchor-giant-prime--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Each hand shows a thumb, four fingers along the back and one more lit fingertip lump behind the index finger, so each hand reads as six digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Both hands are curled into claws and held away from the body, not open and relaxed at his sides as the brief asks.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Thick ribbed knitted cuffs sit above the boots, which the brief does not ask for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "2b8c84823a7795e022c93bb95eb97886fc1a874681452b9c14584e931c5d049f": {
    "key": "anchor-giant-prime--c3",
    "kind": "still",
@@ -339,6 +686,60 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "9d8a4e3054be36b6a1b7dd3d9156d5e55ed536be2aa9a4476d8b774f47b71899": {
+   "key": "anchor-giant-prime--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "On each hand a dark lumpy mass behind the index finger does not resolve into fingers and reads as extra curled fingertips beside the four already drawn.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Both hands are curled into claws and held away from the body, not open and relaxed at his sides as the brief asks.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Thick ribbed knitted cuffs sit above the boots, which the brief does not ask for.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
+  "92e114d2d226adff6c4a0060905ac83ff734f96c292ce864e16c19d89e7ee08d": {
+   "key": "plate-castle-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "The peach trees above the garden wall on the right carry enormous peaches, each fruit as big as a battlement stone or a castle window.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A clipped hedge frame with a trellis and a flower bed with red flowers stands against the outside of the wall at the right, where the brief asks for a plain grassy verge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The road runs straight to the castle door with the verge and flower bed between it and the wall, rather than along the foot of the wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
   },
   "e569b4c202a8f90f17861ff9d4428ebdf13d511bcc405d8959412e32eb89fa8d": {
    "key": "plate-castle-day--c1",
@@ -382,6 +783,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z"
   },
+  "c73000bf430aa4b12aeb94374eba692c090a092aaee1cf36c7b8b7d560d0ee1a": {
+   "key": "plate-castle-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "The peach trees above the garden wall on the right carry enormous peaches, the largest wider than a castle window and about half as wide as a tower.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A band of red-flowered plants grows along the top of the garden wall, which the brief does not ask for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The road runs straight to the castle door with a wide verge between it and the wall, rather than along the foot of the wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
+  },
   "83ba4b0093e95624d5964b4feb1febb7b0b420036c0d6810ee37e90e6be77404": {
    "key": "plate-castle-day--c3",
    "kind": "still",
@@ -402,6 +830,48 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z"
+  },
+  "c278fdfd48735806d14f02f25e20e1e4876d3540824580f861582c27250c0855": {
+   "key": "plate-castle-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The trees above the garden wall on the right carry oversized pink peaches, each fruit about as big as a castle window.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The trees above the wall are flat-topped and pine-like with olive and tan crowns and do not read as peach trees.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
+  },
+  "0c4b38a1e6a0c39898b01b9d4a63686fad7cdcbc2f45b375a00904b6c83914da": {
+   "key": "plate-garden-autumn-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The peaches on the near trees at both sides are far too big, each fruit about twice the width of its tree trunk, where the brief asks for natural small size.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The fallen leaves on the grass are large lobed maple-type leaves, not peach leaves.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
   },
   "a987ea63dd56758f5f2b9e5c852c1b822934647ac2dad1c429ef4e971985afe9": {
    "key": "plate-garden-autumn-day--c1",
@@ -430,6 +900,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "28ec79484dcf6fba2687185980a62eea3da7a770d0daaf6cc7b1528f6d92c442": {
+   "key": "plate-garden-autumn-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two grey-haired people look over the far garden wall on either side of the castle door, in a plate that must be empty.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A second crenellated tower stands behind the castle at the right, so the castle is not the only building in view.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The peaches on the near trees at both sides are far too big, each fruit about twice the width of its tree trunk, where the brief asks for natural small size.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
+  },
   "3aed526a0330c42f82c7bc40e1fdf5c296ba3858ab59657139893ac3b4b3b745": {
    "key": "plate-garden-autumn-day--c2",
    "kind": "still",
@@ -450,6 +947,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "170a011057ae6852a76cde4745ddb6e322024b8272bf3ec48edcd260b47cd00d": {
+   "key": "plate-garden-autumn-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The peaches on the near trees at both sides are too big, each fruit wider than its tree trunk, where the brief asks for natural small size.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The fallen leaves on the grass are large lobed maple-type leaves, not peach leaves.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
   },
   "a4322e3d4ef870adc5e76a1220f3d7e2c70e1970c0d82068b85e2c42637f5b66": {
    "key": "plate-garden-autumn-day--c3",
@@ -499,6 +1017,54 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "b8a2a12afd4b16f5faaa01ce059c72a8d78f16f279feaf20933a32a946d08606": {
+   "key": "plate-garden-spring-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Three enormous ripe peaches on leafy stems fill the bottom-left and bottom-right corners of this spring blossom plate, each fruit wider than the crowns of the mid-row trees.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Shiny white pearl beads are scattered through the blossom of the trees, a literal reading of pearl-white blossom.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Eleven trees are shown, five in the left row and six in the right, not twelve in two rows of six.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
+  "361133656809fbfd38756a0790073dba8a2679bb02728bab93e04b33a58f170d": {
+   "key": "plate-garden-spring-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A huge grey-haired, moustached man's head and shoulders rise above the castle keep between the two towers in a plate that must be empty.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Shiny white pearl beads are scattered through the blossom of the trees, a literal reading of pearl-white blossom.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "e933a06bda59e0c294a671c7a18898d7cf811b0d9e1b6e8233e10fc0067841f5": {
    "key": "plate-garden-spring-day--c2",
    "kind": "still",
@@ -526,6 +1092,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "df1c886c1e94ac3e0589aefb6d0c2c82e49da20f6d519d679041913a3ee61471": {
+   "key": "plate-garden-spring-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A huge grey-haired, moustached man's head and shoulders rise above the castle keep between the two towers in a plate that must be empty.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Shiny white pearl beads are scattered through the blossom of the trees, a literal reading of pearl-white blossom.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:14Z"
+  },
   "f5440ff23dabc84d5826d38db4854ba229ba6bc93d1974a635b694d29838bc02": {
    "key": "plate-garden-spring-day--c3",
    "kind": "still",
@@ -546,6 +1133,33 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "0cf3927341e53c0b8dd3c57c9ddabcb78c3b7924de9318e0a56338fc299af1fe": {
+   "key": "plate-garden-winter-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "About eighteen pink peaches hang on the bare snow-covered branches of the trees in both rows, though the brief says no fruit at all.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "other",
+     "detail": "A stray peach-coloured blob sits on the keep wall just under the battlements, left of centre.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Tufts of grass stand up through the snow across the foreground, though the brief has deep snow covering all the grass.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
   },
   "b15e312f0bde43154f0729a09e407ac0ed722ac3fd705a1139213f5570d8efc6": {
    "key": "plate-garden-winter-day--c1",
@@ -600,6 +1214,60 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "b64488bdba935deac20f8571e1e8efed0858aa4a8a3bd3adc5cff194713e3fd6": {
+   "key": "plate-garden-winter-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "More than thirty pink peaches or buds, with a few small leaves, sit on the bare snow-covered branches of the trees in both rows, though the brief says no leaves and no fruit at all.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Tufts of grass stand up through the snow across the foreground, though the brief has deep snow covering all the grass.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
+  },
+  "9dc021cd07104df52126fe01791e43611b3004c9de4ac663224e3e1c0a1cc3a0": {
+   "key": "plate-garden-winter-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "About twenty pink peaches hang on the bare snow-covered branches of the trees at both sides, though the brief says no fruit at all.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A second small crenellated tower stands behind the garden wall to the right of the castle, so the castle is not the only building in view.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A lone chimney-like stone block sticks up from the keep roof beside the right tower.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Tufts of grass stand up through the snow across the foreground, though the brief has deep snow covering all the grass.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-subagent-20261216",
+   "at": "2026-12-16T02:42:15Z"
   },
   "f10015d9660874355868cde368c8a2aa0fc3ec0bfd987502237c3065f0962e4c": {
    "key": "plate-garden-winter-day--c3",
