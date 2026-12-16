@@ -1,0 +1,24 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-garden-winter-day",
+   "prompt": "the same walled garden in deep winter, empty, silent and uninhabited: deep white snow covering all the grass, exactly twelve bare leafless trees, six in a straight row along the left wall and six in a straight row along the right wall, every tree completely bare: bare dark brown branches and thin bare twigs with nothing growing on them, no leaves, no buds, no blossom and no fruit, only a thin coat of white frost and snow lying along the top of each branch, painted silver by the frost; the high grey stone wall capped with snow; beyond the far wall stands a massive old castle of rough grey stone blocks with exactly two round towers topped by square-notched battlements, narrow plain arched slit windows and a tall square grey stone keep, the only building in view, its battlements capped with snow and the pale grey sky above it empty; slate-blue winter light",
+   "seed": 95302,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "peaches, fruit, pink fruit, round fruit, pink buds, red buds, swollen buds, berries, baubles, pink dots on the branches, coloured dots on the branches, leaves, green leaves, blossom, flowers, green grass, third tower, extra tower, second building, giant, giant's head peering over the castle, head above the battlements, old man, person, people, man, woman, child, human figure, face, human head, face in a tree, face on a building, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, snowman, house, manor house, cottage, farmhouse, dormer windows, chimneys, village, church, Gothic tracery window, church window, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-castle-day",
+   "prompt": "a massive old castle seen from the country road, empty and uninhabited: rough grey stone blocks, two round towers topped by square-notched battlements, narrow plain arched slit windows, a tall square grey stone keep and a heavy arched wooden door, the only building in view; beside it the long high grey stone wall of the garden, and just above the top of that wall, far off and small, the rounded green leafy tops of the garden's trees growing inside the wall, leaves only with no fruit showing; outside the wall a plain unmarked dusty dirt road scattered with hard stones runs along the foot of the wall, with a plain grassy verge between the road and the wall and nothing planted on it; soft diffused overcast daylight with soft shadows",
+   "seed": 95304,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "peaches, fruit, oversized fruit, giant peaches, saplings standing on top of the wall, trees on top of the wall, hedge, vine panel, trellis, flower beds outside the wall, garden gate, road markings, lane line, paving, hard cast shadows, church window, giant, giant's head peering over the castle, head above the battlements, person, people, man, woman, child, human figure, face, human head, face in a tree, face on a building, eyes, mouth, figure looking over the wall, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, cottage, chimneys, village, church, second building, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}
