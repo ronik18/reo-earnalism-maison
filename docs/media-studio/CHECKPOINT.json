@@ -1,7 +1,7 @@
 {
- "at": "2026-12-16T17:47Z",
+ "at": "2026-12-16T17:50Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "b2f844c2e1f4c31a3bc61f022a103405ca3b275f",
+ "last_verified_remote_commit_before_this_checkpoint": "fd0c9b12009a6a9d3c985239bb9f3b125a68c23e",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
@@ -9,7 +9,20 @@
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [],
+ "agents_running": [
+  {
+   "package": "A4",
+   "task": "offline build of a release-check variant with the interrupt and second pass inside the job (for the existing RunPod route); no network, no job, no GPU",
+   "model": "sonnet",
+   "started": "2026-12-16T17:50Z",
+   "writes": [
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+    "skills/earnalism-audiovisual/software/tests/",
+    "skills/earnalism-audiovisual/references/"
+   ],
+   "commit": "only by the principal, after an independent review and a mirror sync"
+  }
+ ],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 no-spend items; C2 second research pass (primary sources); A4 when the owner allows a GPU attempt",
  "next_step": "E2: the runtime is the EXISTING RunPod route (eav/runpod_run.py, runpod-jobs workflow, references/runpod-route.md). Do NOT build another adapter. On 16 Dec it was reviewed against nine failure modes and two fixes were made (strict pod list; the sweep in its own workflow runpod-sweep.yml, which takes effect on the default branch only after a merge, the owner's call). Still open before a first job under the programme: count the job against the US$15 pilot envelope in the provider ledger as well as the title ledger, and the owner's word. Four lower-priority notes are in references/runpod-route.md. A4: no job is staged (the release3 links expire at 18:59 UTC and the Mac runner ended without a card). The release check can be rebuilt so the interrupt and second pass happen inside the job (private exception caught in the cell, memory survey, second pass, 80 GB classes only) and requested with `eav modal-request ... --backend runpod`; only with the owner's word. C2: four draft briefs exist (Chicxulub, Antikythera, Tides, Sun as a black hole), each script-checked for quotations; none is a basis for a script; next is the second research pass for primary sources. D2: fixtures sealed, rubric written, rating tools built, BR-001 fixed (awaiting the supervisor's re-run). Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. Supervisor handoff acknowledged in supervision/CODEX_FINDINGS.md. Do not open the held-out objects before a recorded stage 3 start.",
