@@ -1,12 +1,10 @@
 {
-  "at": "2026-12-16T09:30Z",
+  "at": "2026-12-16T12:10Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "last_verified_remote_commit_before_this_checkpoint": "deae4fef0033fb4de12e8aec6be8edb78eefcfc5",
+  "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
   "worktrees": [],
-  "uncommitted_work": [
-    "two final reports, written but only in the session scratchpad: advancement-final-report.md and final-acceptance-report.md (to become docs/superpowers/specs/2026-12-16-eav-advancement-final-report.md and production/audiovisual/thakurda/prove/final-acceptance-report-20261216.md)"
-  ],
+  "uncommitted_work": [],
   "active_external_jobs": [
     {
       "what": "GPU placement and release-check runner on the owner's Mac",
@@ -21,8 +19,7 @@
     }
   ],
   "do_not_touch": [
-    "other sessions' runners on the owner's Mac",
-    "production/ files while a full test run is in progress"
+    "other sessions' runners on the owner's Mac"
   ],
   "agents_running": [
     {
@@ -32,8 +29,8 @@
     }
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
-  "next_package": "A1",
-  "next_step": "Read the end of the full regression log; rerun failing files alone; record the regression gate on Thakurda as not satisfied with the real numbers; copy the two reports in; commit, push, verify, refresh the pull-request text.",
+  "next_package": "B2+B3+C1 review when the agent reports",
+  "next_step": "Review the commercial and editorial folders against U5, U6, U7, U10; then G1 (flagship contract) and D4 (deterministic rendering lane).",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",

@@ -24,9 +24,9 @@
     },
     {
       "id": "A1",
-      "status": "RUNNING",
-      "waiting_on": "CI full run on the commit that fixes the release step (CI on deae4fef: 18 failed, 5320 passed, all 18 from that step)",
-      "next": "read the log summary; rerun failing files alone; record the regression gate as it is; copy the two reports in; refresh the PR text"
+      "status": "VALIDATION PENDING",
+      "evidence": "regression gate recorded not satisfied (prove/gates.jsonl); both final reports committed (799da1ac); PR #136 text updated; release-step fix 26a0e2a9 passes the affected files (429)",
+      "waiting_on": "CI full run on the fixed commits; a green run closes this package"
     },
     {
       "id": "A2",
@@ -117,7 +117,7 @@
     {
       "id": "E2",
       "status": "BLOCKED",
-      "blocked_by": "Runpod key and funded balance (owner chose Runpod on 16 Dec); host names to be confirmed from D1's evidence"
+      "blocked_by": "Runpod key and funded balance (host api.runpod.io allowed 16 Dec and answering); the toolkit already has Runpod code to reuse"
     },
     {
       "id": "F1",
@@ -191,7 +191,7 @@
   ],
   "completion_measures": {
     "functional_implementation": "audiovisual engine: tasks 1-12 per the title matrix; media-studio layers (editorial, routing, runtime, publishing, analytics): not built",
-    "regression_validation": "targeted 627 passed; full suite on the final tree running with failures showing",
+    "regression_validation": "deae4fef: local 15 failed of 5,354, CI 18 failed of 5,354, one cause; fixed in 26a0e2a9 (affected files 429 passed); CI full run on the fix not yet reported",
     "actual_gpu_execution": "edit resume VERIFIED 16 Dec; placement FAILED once and re-queued; release check NOT EXERCISED",
     "audiovisual_acceptance": "Thakurda Version 1 REJECTED (41 reasons); flagship not started",
     "infrastructure_deployment": "none",
