@@ -95,7 +95,11 @@ Each line: read via search summary; re-verify on the primary page before relying
   two systems are decoupled stays unverified.
 - **AI and inauthentic content.** Press only (Tubefilter 29 Jan 2026, TNW 15 Jun 2026, Engadget): labelled AI content
   is not penalised as such; templated mass production is. The monetisation side is in
-  `docs/superpowers/specs/2026-12-15-revenue-model-9-lakh.md`.
+  `docs/superpowers/specs/2026-12-15-revenue-model-9-lakh.md`; its section 9a (16 Dec 2026) carries an adversarial review's
+  less favourable figures, which are the ones to plan against until the channel has its own analytics.
+- **Failures and declines** (what this matrix of successes lacks): six failure patterns, four gaps and eight proposed
+  production requirements are in `docs/superpowers/specs/2026-12-16-competitor-failure-intelligence.md`. They are
+  proposals; none changes a rule here.
 
 ## 4. Instagram (no creator sample)
 
