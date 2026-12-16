@@ -107,7 +107,9 @@ run, and its measured figures are in `skills/earnalism-audiovisual/references/co
 - Regression risk: the gate is strict (8 of 74 kept speck fills would be eligible). It governs the touch-up `heal` op;
   the older `retouch` command keeps its own limits. A heal that used to be drawn may now be refused; the source stays.
 - Validation: `EligibilityTests`, `HealRefusalTests`, `TouchupGateTests`; on the real plates all 5 recorded boxes are
-  refused and the check line's replay of the real job fails all 3 candidates.
+  refused. That the check line's replay of the real job fails all 3 candidates is not in the record: the report on disk
+  (`production/audiovisual/thakurda/review/check-touchup-plate-heal-20261215.json`) predates the fix (6 rows, the mask
+  files judged as candidates, no `heal_ground` row) and was not written again; `TouchupGateTests` holds the behaviour.
 
 ### F7. The masked edit repaints at about one megapixel and scales back (Medium, unverified hypothesis)
 

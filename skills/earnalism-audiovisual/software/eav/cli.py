@@ -414,6 +414,12 @@ PASSAGES_SCHEMA = "earnalism.audiovisual-passages.v1"
 RETOUCH_DIR = "retouch"  # <root>/stills/retouch/<key>-<n>.png
 
 
+if __name__ == "__main__":
+    # Run as `python -m eav.cli` this module is `__main__`; a module that does `from . import cli` would load a second
+    # copy whose Stop main() does not catch (make, make-quote printed a traceback, 16 Dec 2026). One module, one Stop.
+    sys.modules.setdefault("eav.cli", sys.modules["__main__"])
+
+
 class Stop(Exception):
     def __init__(self, message, next_action, code=2):
         super().__init__(message)
@@ -4825,6 +4831,17 @@ def _pilot_first(rec, spec, items):
         print(f"Pilot {got['job']} passed {got['passed']} of {got['shots']} shots ({got['review']}): the batch may run.")
 
 
+def _brief_lint(rec, spec, job_id):
+    """After a sheets job is built: the brief rules over its spec (eav/sheetlint.py), printed as "brief-lint:" lines
+    and saved as jobs/<job>/brief-lint.json. Advisory: the job is built already and nothing here changes it or fails it."""
+    try:
+        from . import sheetlint
+        for line in sheetlint.advisory(spec, rec.root / "jobs" / job_id, root=rec.root):
+            print(line)
+    except Exception as e:   # noqa: BLE001 -- an advisory check never fails a build
+        print(f"brief-lint: not run ({e})")
+
+
 def _cmd_job(args):
     rec = _record(args.root)
     kind = args.kind
@@ -4951,6 +4968,8 @@ def _cmd_job(args):
     if result.get("rate_basis"):   # a forecast row is never shown as measured (L1 M1)
         b = result["rate_basis"]
         print(f"Rate basis: {b['basis']} ({b.get('note') or b.get('source')}); this forecast is not a measurement.")
+    if kind == "sheets":
+        _brief_lint(rec, spec, result["job_id"])
 
 
 def _print_cast(rec, spec, items):
@@ -8510,8 +8529,8 @@ def cmd_pick(args):
     paste_over = _reasons(getattr(args, "override_ref_paste", None), "--override-ref-paste")
     if paste_over and job["kind"] != "edit":
         raise Stop("--override-ref-paste goes with an edit job only", "Drop it")
-    checked = _import_check(rec, job) if job["kind"] == "edit" else {}
-    masked = _masked_stems(rec, job)
+    checked = _import_check(rec, job) if job["kind"] == "edit" else {}   # current check_version rows only, or a Stop
+    masked = _masked_stems(rec, job) or {}   # None (unknown here): the current rows above say which were masked
     banded = []
     for key in list(review_over) + list(fail_over) + list(paste_over):
         if key not in choices:
@@ -8635,8 +8654,24 @@ def cmd_pick(args):
                   "(film --shots ignores an edit pick until it is adopted)")
 
 
+def _warn_reference_precision(rec, job):
+    """At import and exchange-collect of a reference fix (an edit job of the title's sheets and plates): one WARNING
+    line when its manifest does not record a bf16 run (refsheets.precision_problem: no precision recorded, or a
+    quantized one). A warning, never a refusal: a quantized leg is imported on purpose, to compare (15 Dec 2026);
+    the freeze is what refuses it."""
+    from . import refsheets
+    row = next((j for j in _jobs(rec) if j["job_id"] == job["job_id"]), None)
+    if row is None or row["kind"] != "edit" or row["target"] != REFS_TARGET:
+        return
+    problem = refsheets.precision_problem(rec, job["job_id"])
+    if problem:
+        print(f"WARNING: reference fix {job['job_id']}: {problem}. It is imported all the same (to look at or to "
+              "compare); refpipe-freeze refuses every candidate of it.")
+
+
 def _print_import_check(rec, job):
     from . import importcheck
+    _warn_reference_precision(rec, job)
     try:
         rows = _import_check(rec, job).values()
     except Stop as e:
@@ -8663,24 +8698,35 @@ def _job_model(rec, job_id):
     return None
 
 
-def _masked_stems(rec, job) -> dict:
-    """{candidate stem: mask} of an edit job's masked items, read from its inputs.zip ({} for any other job, or when
-    the zip cannot be read: pick then still refuses an edit candidate that is not in the import check)."""
+def _masked_stems(rec, job):
+    """{candidate stem: mask} of an edit job's masked items ({} for any other job), read from its inputs.zip. The zip
+    is built for the run and is not kept in git, so a checkout may lack it: the job's own record then says which
+    candidates were masked (the mask_items of its run manifest's model block, which the importer copies onto every
+    candidate; the edit cell has listed them since its first masked edit). None when neither the zip nor the record
+    says: masked or not is then unknown, and no caller may pass a candidate on it (audit of 16 Dec 2026)."""
     from . import importcheck
     if job["kind"] != "edit":
         return {}
     try:
         return importcheck.masked_stems(rec.root / job["inputs_zip"])
     except (OSError, ValueError, KeyError, zipfile.BadZipFile):
-        return {}
+        model = _job_model(rec, job["job_id"])
+        if model is None:
+            return None
+        items = model.get("mask_items")
+        return dict(items) if isinstance(items, dict) else {}
 
 
 def _import_check(rec, job) -> dict:
-    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9), run now when the report is missing, or
-    when it predates the exact mask check (check_version) and the job has masked items."""
+    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9). Only a report of the current
+    check_version counts, for any edit job, whether or not this checkout holds its inputs.zip: an older report may hold
+    no mask row, or a pass from before the check was exact, and it cannot say that an item was not masked. A missing
+    or older report is run again now; where that cannot be done (the zip is built for the run and is not kept in git)
+    this stops, and the caller is never handed the older rows (audit of 16 Dec 2026: pick took a leaked candidate)."""
     from . import checkline, importcheck
     doc = importcheck.load(rec.root, job["job_id"])
-    if doc is not None and doc.get("check_version") != importcheck.CHECK_VERSION and _masked_stems(rec, job):
+    stale = doc is not None and doc.get("check_version") != importcheck.CHECK_VERSION
+    if stale:
         doc = None
     if doc is None:
         try:
@@ -8688,8 +8734,19 @@ def _import_check(rec, job) -> dict:
                                           _stills_files(rec, job["job_id"], "edit"), checkline.plan_resolver(rec.root),
                                           _job_model(rec, job["job_id"]))
         except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
-            raise Stop(f"the import check of {job['job_id']} cannot run: {e}",
-                       "Fix the job's inputs.zip or candidate files; a pick of an unchecked edit candidate is refused")
+            report = importcheck.report_path(rec.root, job["job_id"]).relative_to(rec.root).as_posix()
+            no_zip = not (rec.root / job["inputs_zip"]).is_file()
+            raise Stop(f"the import check of {job['job_id']} cannot run: {e}"
+                       + (f"; {report} is from before the exact mask check (it is not check version "
+                          f"{importcheck.CHECK_VERSION}) and is no verdict" if stale else f"; there is no {report}")
+                       + (f"; the job's {job['inputs_zip']} is not in this checkout (it is built for the run and is "
+                          "not kept in git)" if no_zip else ""),
+                       (f"Get a current check from the checkout that holds the zip (where the job was built, imported "
+                        f"or collected): there, {PROG} check-candidates --root <title root> --job {job['job_id']} "
+                        f"runs the import check again and writes {report}; bring that report here (it is kept in "
+                        "git), or put the zip back in its place and rerun"
+                        if no_zip else "Fix the job's inputs.zip or candidate files")
+                       + "; a pick of an unchecked edit candidate is refused")
     return importcheck.by_sha(doc)
 
 
@@ -13562,6 +13619,8 @@ SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", 
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
+ACCEPTANCE_PREFIXES = ("prove-", "measure-")   # acceptance records sit beside the film route: its Next: line is not theirs
+
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
@@ -14374,7 +14433,7 @@ def _parser():
 
 # The reference pipeline (owner, 14 Dec 2026) is built in lanes that each own one module; a lane's module defines
 # register(add, commands): add(name, **kw) makes a subcommand with --root, and commands maps its name to cmd(args).
-LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion")
+LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove")
 
 
 BUILD_NEXT = ("job", "supersede", "close")   # lesson 13: their "Next:" names the job this run built, else the newest open one
@@ -14426,7 +14485,7 @@ def main(argv=None) -> int:
         print(f"Next: fix the input it names, then rerun; {PROG} status --root {args.root}"
               if hasattr(args, "root") else "Next: fix the input it names, then rerun")
         return 2
-    if hasattr(args, "root") and args.command not in SELF_NEXT:
+    if hasattr(args, "root") and args.command not in SELF_NEXT and not args.command.startswith(ACCEPTANCE_PREFIXES):
         print(f"Next: {next_action(args.root, _route_scene(args), prefer=_built_now(args, before))}")
     return 0
 

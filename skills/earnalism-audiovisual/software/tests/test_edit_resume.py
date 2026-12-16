@@ -3,7 +3,9 @@
 The real cells of a built notebook run here in fresh globals, as a new Colab runtime would run them, against stand-ins
 for torch, diffusers, transformers, huggingface_hub and google.colab. No GPU and no model: these tests prove the journal
 and the manifest, never a picture."""
+import contextlib
 import importlib.metadata
+import io
 import json
 import shutil
 import sys
@@ -63,6 +65,9 @@ class Fakes:
     def __init__(self, vram_gib=80, revision="rev-1", gpu="Fake GPU 80"):
         self.vram_gib, self.revision, self.gpu = vram_gib, revision, gpu
         self.loads, self.calls, self.placed = [], [], []
+        # fault injection: on_inpaint(cell globals, seed) runs inside the masked inpaint call, before the cell pastes
+        # that item (ResumeCase.session sets `globals` to the namespace the cells run in)
+        self.on_inpaint, self.globals = None, None
 
     def modules(self):
         fakes = self
@@ -119,6 +124,8 @@ class Fakes:
 
             def __call__(self, image=None, generator=None, **kw):
                 fakes.calls.append(generator.seed)
+                if fakes.on_inpaint is not None:
+                    fakes.on_inpaint(fakes.globals, generator.seed)
                 return types.SimpleNamespace(images=Latents(generator.seed, image.size))
 
         class Sdxl:
@@ -221,6 +228,7 @@ class ResumeCase(unittest.TestCase):
     def session(self, fakes=None, stop_after=None, manifest=True):
         fakes = self.fakes = fakes or Fakes()
         g, started = {}, [0]
+        fakes.globals = g
         try:
             with patch.dict(sys.modules, fakes.modules()), patch("subprocess.run"), \
                     patch.object(importlib.metadata, "distribution",
@@ -316,8 +324,8 @@ class EditResumeTests(ResumeCase):
         self.assertNotIn("resumed_items", self.manifest()["model"])
 
     def test_a_picture_made_at_another_precision_or_revision_is_made_again(self):
-        """One manifest names one revision and one transformer precision (import reads the precision to refuse a
-        quantized reference fix), so a resumed session keeps only what was made the same way."""
+        """One manifest names one revision and one transformer precision (refpipe-freeze reads the precision and refuses
+        a reference edit that records no bf16 run), so a resumed session keeps only what was made the same way."""
         for name, second in (("precision", Fakes(vram_gib=40, gpu="Fake GPU 40")), ("revision", Fakes(revision="rev-2"))):
             with self.subTest(changed=name):
                 for p in self.drive.iterdir():
@@ -361,6 +369,52 @@ class EditResumeTests(ResumeCase):
         self.assertEqual(sorted(m["model"]["mask_items"]), ["f01s007-4--c1", "f01s007-4--c2"])
         for facts in m["model"]["mask_items"].values():
             self.assertEqual((facts["boxes"], facts["outside_px"]), (mask["boxes"], 0))
+
+    def test_a_masked_candidate_that_changed_a_pixel_outside_its_mask_is_never_written(self):
+        """The cell's own last check (audit of 16 Dec 2026: only a text-order test covered it). The second candidate's
+        paste comes back with one channel of one pixel changed far outside its mask: its file is never written, it
+        is not journaled as finished, and the manifest says how many pixels leaked and is not COMPLETE."""
+        mask = {"boxes": [[10, 10, 30, 30]], "grow": 2, "feather": 2}
+        self.load(self.build(te.item(candidates=2, mask=mask), job_id="edit-leaked"))
+        good, bad = "f01s007-4--c1", "f01s007-4--c2"
+
+        def leak_the_second(g, seed):
+            real = getattr(g["masked_paste"], "cell_own", g["masked_paste"])   # the cell's own paste, wrapped per item
+
+            def paste(generated, src, boxes, grow, feather):
+                out = np.asarray(real(generated, src, boxes, grow, feather)).copy()
+                if seed == 124:
+                    out[0, 0, 1] ^= 1   # the smallest change there is, more than grow + feather px from the box
+                return Image.fromarray(out)
+            paste.cell_own = real
+            g["masked_paste"] = paste
+
+        fakes = Fakes()
+        fakes.on_inpaint = leak_the_second
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            self.session(fakes)
+        self.assertEqual(fakes.calls, [123, 124])   # both were generated; only the paste of the second leaked
+        self.assertTrue((self.drive / (good + ".png")).is_file())
+        self.assertFalse((self.drive / (bad + ".png")).exists(), "a leaked candidate must never reach the disk")
+        self.assertEqual([p.name for p in self.drive.iterdir() if bad in p.name], [])   # under no other name either
+        self.assertIn(f"NOT WRITTEN: {bad} changed 1 pixel(s) outside its mask", said.getvalue())
+        self.assertNotIn(f"wrote {bad}", said.getvalue())
+        m = self.manifest()
+        self.assertEqual(m["status"], "INCOMPLETE")   # import refuses the folder: an expected candidate is missing
+        self.assertEqual(sorted(m["outputs"]), [good + ".png"])
+        items = m["model"]["mask_items"]
+        self.assertEqual((items[good]["outside_px"], items[bad]["outside_px"]), (0, 1))   # reported, with its count
+        self.assertEqual(items[bad]["boxes"], mask["boxes"])
+        self.assertEqual(sorted(m["model"]["seconds_per_image"]), [good])
+        self.assertEqual([r["key"] for r in self.rows() if r.get("file")], [good])   # never journaled as finished
+        # the source the candidate was compared with is unchanged, and a later session makes the item again
+        self.session()
+        self.assertEqual(self.fakes.calls, [124])
+        m = self.manifest()
+        self.assertEqual(m["status"], "COMPLETE")
+        self.assertEqual(m["model"]["mask_items"][bad]["outside_px"], 0)
+        self.assertTrue((self.drive / (bad + ".png")).is_file())
 
     # --- placement (a benchmark trial: the whole pipeline on the GPU instead of model CPU offload) ---
 

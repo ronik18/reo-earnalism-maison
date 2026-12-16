@@ -158,7 +158,7 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 **Status (15 Dec 2026): VALIDATED ON A GPU AT bf16 for execution and out-of-mask preservation; picture acceptance
 is LOW and the route is not yet a dependable fix.** Two batches of the same 18 candidates ran on real GPUs. On an
 NVIDIA L4 at 4-bit NF4 every candidate was exactly the source outside its mask and none was usable inside it. On an
-NVIDIA RTX PRO 6000 Blackwell (Colab's G4, 95.6 GiB) at bf16, the only precision a reference fix may be built for or
+NVIDIA RTX PRO 6000 Blackwell (Colab's G4, 95.0 GiB) at bf16, the only precision a reference fix may be built for or
 frozen from, all 18 were again exactly the source outside their masks (0 differing pixels, tolerance 0, in the notebook,
 at import and on the check line), the pictures are coherent and in style, and an independent still review accepted 2 of
 18 as clean (0 of 12 character anchors, 2 of 6 location plates). No candidate was picked or frozen. One batch per
@@ -290,7 +290,7 @@ capacity on every request that day; the G4 was granted at 19:53 UTC after seven 
 
 | Measure | Leg l1of2 (6 anchors, 12 candidates) | Leg l2of2 (3 plates, 6 candidates) |
 |---|---|---|
-| GPU, VRAM | NVIDIA RTX PRO 6000 Blackwell Server Edition, 95.6 GiB (176 GB RAM) | the same session |
+| GPU, VRAM | NVIDIA RTX PRO 6000 Blackwell Server Edition, 95.0 GiB (the run manifest's `vram_gib`; 176 GB RAM) | the same session |
 | Precision | transformer bf16, text encoder bf16, VAE decode float32, CPU offload | the same |
 | Libraries | diffusers 0.37.0, torch 2.14.1+cu130, CUDA 13.0, transformers 5.24.1, accelerate 1.16.0 | the same |
 | Seconds per image (40 steps, true CFG 4.0, 1328 px out) | mean 68.8, max 75.2 | mean 70.1, max 78.6 |
@@ -302,7 +302,7 @@ capacity on every request that day; the G4 was granted at 19:53 UTC after seven 
 | `mask_outside` (import check) | pass 12 of 12, 0 pixels, tolerance 0 | pass 6 of 6 |
 | `fix_outside` (check line, against the source on disk) | pass 12 of 12, max difference 0 | pass 6 of 6, max difference 0 |
 | Independent still review: clean | 0 of 12 | 2 of 6 (`plate-nayanjor-glory-night`, both candidates) |
-| Clean on the check line | 0 of 12 | 0 of 6: the two reviewed-clean plates still carry `unreviewed` detector rows (OpenCV and OCR were not installed where the check ran) |
+| Clean on the check line | 0 of 12 | 0 of 6: the two reviewed-clean plates still carry `unreviewed` detector rows (their hands and faces rows waited for a `<stem>.gate.json`, which only the stills notebook wrote at this run; OpenCV and OCR were also not installed where the check ran, and installing them would not have cleared those two rows) |
 | Picked or frozen | none | none |
 
 What the reviewer saw (one independent sub-agent per leg, every candidate opened beside its source; root's own look
@@ -325,8 +325,10 @@ agrees on the kind of fault and was more lenient on four candidates, so the revi
 70 s a candidate, but on this evidence it is a tool for removing a small object from a simple ground, not for changing
 a character's features. A character fix is better regenerated from a corrected brief. Open, each PROPOSED (not
 implemented): a mask that follows the thing being changed and its light or shadow instead of boxes; a second batch on
-other titles before any pass rate is stated; the detectors (OpenCV, OCR) installed where `check-candidates` runs, so a
-reviewed-clean candidate can become clean on the check line; and a run on an A100 80 GB, which this is not.
+other titles before any pass rate is stated; something that judges a reference candidate's hands and faces on the check
+line, whose two rows waited at this run for a `<stem>.gate.json` that only the stills notebook wrote, so that no sheet,
+edit or touch-up candidate could become clean there and installing the detectors (OpenCV, OCR) where `check-candidates`
+runs would not have cleared them (open at this run); and a run on an A100 80 GB, which this is not.
 
 ## 6. The toolkit commit in the build manifest
 
@@ -348,8 +350,9 @@ and no real `model_load_s` has been recorded yet.
   and `journal_facts` reads it back; both are in the clock cell every notebook shares.
 - **What a resumed session keeps.** A candidate whose file still has its logged sha256 AND was made with this session's
   model revision and, for an edit, transformer precision. Anything else is deleted and made again. One manifest names
-  one revision and one precision, and import reads the precision to refuse a quantized reference fix, so a session on
-  a smaller card never slips a quantized candidate into a bf16 manifest (or the reverse).
+  one revision and one precision, and `refpipe-freeze` reads the precision and refuses a reference edit whose manifest
+  does not record a bf16 run (import and `exchange-collect` take such a job with a warning line and refuse nothing), so a
+  session on a smaller card never slips a quantized candidate into a bf16 manifest (or the reverse).
 - **Retouch masks.** A mask is journaled like a candidate and kept when its file and mask revision match; the mask model
   is not loaded when every mask is kept. A mask that has to be made again takes its candidates with it, because a
   candidate is its source outside its own mask.

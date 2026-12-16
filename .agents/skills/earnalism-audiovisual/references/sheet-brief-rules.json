@@ -1,0 +1,129 @@
+{
+ "schema": "eav.sheet-brief-rules/1",
+ "version": 1,
+ "about": "The sheet brief rules (eav/sheetlint.py): wording in a reference sheet or plate brief that the still reviews show is drawn as a defect, checked before GPU time is spent (`sheet-lint --root R --spec SPEC.json`, and as advisory `brief-lint:` lines and jobs/<job>/brief-lint.json after a sheets job is built). A rule is exactly {id, scope, fields, pattern, predicts, level, why, instead, evidence, detail?}. `scope` is anchor (a character sheet, anchor-<name>-<state>) and/or plate (a location plate, plate-<location>-<tod>). `fields` are the brief fields it reads: prompt (the item's positive prompt; the negative prompt is never read) and/or style (the style line the builder adds: the confirmed style pack's prefix, on plates only). `pattern` is a regular expression searched with the case ignored and a word boundary on both sides. `predicts` is a kind of references/defect-kinds.json. `level` is advice (printed) or hard (`sheet-lint` exits 1); the loader refuses hard unless `evidence` shows 2 incidents or more in 2 titles or more: one title's experience never blocks. `evidence` is filled from the backtest, never by hand: `incidents` is the reviewed subject-rounds (one key of one job) where the rule fired on the brief and the review, at any severity, named the rule's own defect (a defect whose detail matches `detail`; without `detail`, a defect of the predicted kind), and `titles` is the number of titles with such an incident; a test keeps both equal to the saved backtest. `why` carries the counts and dates and says what could not be established; `instead` is what to write. The rules were written after the reviews they are counted on were read, so those counts are a fit check; references/calibration/sheet-lint-predictions-20261216.json records what the rules say about jobs not yet run, and a rule is raised to hard only after it has held on reviews made after it was written. To change a rule: edit it, raise `version`, add a line to `changes`, run the backtest again and copy its counts into `evidence`.",
+ "rules": [
+  {
+   "id": "back-view-on-sheet",
+   "scope": [
+    "anchor"
+   ],
+   "fields": [
+    "prompt"
+   ],
+   "pattern": "(?:seen|shown|viewed|drawn|pictured)\\s+(?:only\\s+|always\\s+)?from\\s+(?:behind|the\\s+back)|(?<!lit )from\\s+behind|back\\s+views?|rear\\s+views?|backs?\\s+to\\s+(?:us|the\\s+viewer|the\\s+camera)|faces?\\s+(?:is\\s+|are\\s+)?(?:never|not)\\s+(?:shown|seen|visible)|no\\s+faces?|faceless|face\\s+(?:hidden|turned\\s+away)",
+   "predicts": "off_canon",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The pattern matched 16 character sheet subject-rounds, all in one title (bharat-crossroads/series-ch01: 8 subjects in the first round and the same 8 after the prompt was rewritten). The review named a shown face, a profile or a front view on 16 of 16 (47 of 48 candidates) and recorded a high off_canon defect on 16 of 16. Rewriting the prompt did not cure it: 8 of 8 again. One title only, so the level is advice whatever the count.",
+   "instead": "Draw the figure front and three-quarter on the sheet, one figure per image; take facelessness from the shot's camera (backlight, distance, a crop at the shoulders), not from the sheet.",
+   "evidence": {
+    "incidents": 16,
+    "titles": 1
+   },
+   "detail": "faces?\\s+(?:is\\s+|are\\s+)?(?:shown|visible)|shows?\\s+(?:the\\s+|a\\s+|his\\s+|her\\s+)?(?:full\\s+)?faces?|profiles?|front\\s+views?|full\\s+faces?|no\\s+faces?|face\\s+(?:is\\s+)?never\\s+shown|face\\s+not\\s+hidden"
+  },
+  {
+   "id": "weapon-on-anchor",
+   "scope": [
+    "anchor"
+   ],
+   "fields": [
+    "prompt"
+   ],
+   "pattern": "rifles?|guns?|muskets?|pistols?|revolvers?|carbines?|firearms?|bayonets?|swords?|sabres?|daggers?|spears?|kni(?:fe|ves)|armed|lathis?|staves|batons?|truncheons?|(?:bamboo|wooden|long|short)\\s+(?:\\w+\\s+){0,2}(?:staffs?|poles?)",
+   "predicts": "prop_object",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The pattern matched 10 character sheet subject-rounds in 2 titles (bharat-crossroads/series-ch01: 4 subjects with a rifle, first round and rewrite; kabuliwala: 1 subject with bamboo staffs, first round and rewrite). The review named the weapon or staff on 10 of 10 (30 of 30 candidates): a rifle floating, missing in one view or held differently between views in the first round; an AK-type assault rifle for soldiers of 1948 and 1962 on 3 subjects after the rewrite; staffs drawn as full-height poles in both rounds. A high prop_object defect was recorded on 5 of 10, against 2 of the 74 character sheets the rule did not fire on. The evidence clears the floor for hard (2 incidents in 2 titles) and is kept at advice: the firearm evidence is one title's, the second title's is a staff of the wrong length, and the rules have not yet been scored on a job reviewed after they were written.",
+   "instead": "Draw the character without the weapon or staff on the sheet. Give the weapon its own prop reference and add it in the shot edit; where a shot can do without it, show kit and silhouette.",
+   "evidence": {
+    "incidents": 10,
+    "titles": 2
+   },
+   "detail": "rifles?|guns?|pistols?|muskets?|bayonets?|swords?|spears?|weapons?|lathis?|staffs?|staves|batons?|poles?|canes?"
+  },
+  {
+   "id": "light-source-word",
+   "scope": [
+    "anchor",
+    "plate"
+   ],
+   "fields": [
+    "prompt",
+    "style"
+   ],
+   "pattern": "(?:candle|lamp|lantern|fire|torch)-?(?:warm|lit|light|glow)|(?:candle|lamp|lantern|torch)\\s+(?:light|glow)",
+   "predicts": "prop_object",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The style line is not in a spec file (the builder adds the confirmed style pack's prefix), and a built job's own prompt (jobs/<job>/inputs.zip) is not kept in git; it could be read for 32 of the 122 subject-rounds. There the pattern matched the line 'candle-warm amber light' on the 4 plates of one job (thakurda, the sheets redo reviewed 15 Dec 2026): the review named a candle, lamp or flame on 4 of 4 (11 of 12 candidates) and recorded a high prop_object defect on 3 of 4. From the same reviews, not counted as incidents because the built line cannot be read back: kabuliwala's first round, on the same pack, had a candle named on 18 of 18 subjects (50 of 54 candidates); after the owner's style override of 15 Dec 2026 replaced that phrase (kabuliwala/style-override.json) 0 of 42 redo candidates had one; thakurda, with no override, had a candle named on 10 of 14 plate subject-rounds; the two titles on other packs had none in 168 candidates. No item prompt in the records uses such a word, so the prompt field is unproven.",
+   "instead": "Describe light by its direction and colour (warm amber light from the left, low sun through the window) and name no light source in a style or light line. A lamp or candle that must be in the picture is written as an object in that one brief.",
+   "evidence": {
+    "incidents": 4,
+    "titles": 1
+   },
+   "detail": "candles?|candlesticks?|lamps?|lanterns?|flames?|chandeliers?|sconces?"
+  },
+  {
+   "id": "meta-word",
+   "scope": [
+    "anchor",
+    "plate"
+   ],
+   "fields": [
+    "prompt"
+   ],
+   "pattern": "reference(?:\\s+sheets?)?|(?:character|model|turnaround|expression|pose)\\s+sheets?|sheets?\\s+of\\s+(?:views|poses|expressions)|turnarounds?|style|captions?|captioned|labels?|labell?ed|charts?|diagrams?",
+   "predicts": "lettering",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The pattern matched 19 character sheet subject-rounds, all the first round of one title (bharat-crossroads/series-ch01, reviewed 15 Dec 2026), each on the word 'reference'. The review recorded high lettering on 19 of 19 (57 of 57 candidates), against 7 of the 103 subject-rounds the rule did not fire on. Confounded: that round also carried the style pack's prefix on character sheets (maps, papers and ledgers; taken off character sheets on 15 Dec 2026), and the rewrite removed both at once, after which 1 of 19 had high lettering. 'views' was tried and not kept: it matched those 19 rewritten prompts. One title only, so advice.",
+   "instead": "Describe only what is in the picture: the figure, the clothes, the ground. Leave out every word about the document (reference, sheet, turnaround, style, caption, label, chart); lettering that is needed is drawn in code.",
+   "evidence": {
+    "incidents": 19,
+    "titles": 1
+   }
+  },
+  {
+   "id": "being-word-on-plate",
+   "scope": [
+    "plate"
+   ],
+   "fields": [
+    "prompt"
+   ],
+   "pattern": "(?:people|persons?|crowds?|folk|townsfolk|villagers?|m[ae]n|wom[ae]n|child|children|boys?|girls?|bab(?:y|ies)|figures?|someone|anyone|nobody|famil(?:y|ies)|servants?|soldiers?|guards?|merchants?|traders?|farmers?|beggars?|strangers?|neighbours?|pedestrians?|passers-?by|onlookers?|pilgrims?|worshippers?|priests?|monks?|giants?|kings?|queens?|narrators?|owners?|masters?|landlords?)(?:'s)?",
+   "predicts": "extra_figure",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The pattern matched 31 of the 38 plate subject-rounds, in 3 titles (most often 'empty of people', and places named after their owner). The review recorded a person, face or figure (extra_figure) on 18 of 31 at any severity and a high one on 17 of 31. It is not shown to discriminate: all 7 plates it did not fire on had a high extra_figure defect too, and the builder ends every plate prompt with 'No people, no animals, no lettering.' (colab_jobs.SHEETS_PLATE_CLAUSE), so the records hold no plate prompt free of a being word. Kept as advice on the reviews' reading of the cause (16 Dec 2026); the predictions test it.",
+   "instead": "Name no being in a plate brief, not even to rule one out ('empty of people' still says people) and not in the place's name (a walled garden, not its owner's garden). Say what is there (the chair empty, the doors shut, bare paving) and keep person words in the negative prompt.",
+   "evidence": {
+    "incidents": 18,
+    "titles": 3
+   }
+  },
+  {
+   "id": "facial-hair-on-anchor",
+   "scope": [
+    "anchor"
+   ],
+   "fields": [
+    "prompt"
+   ],
+   "pattern": "clean-?shaven|unshaven|beard(?:s|ed|less)?|moustach(?:e|es|ed|ioed)|mustach(?:e|es|ed)|stubble|goatees?|sideburns?|(?:side-?)?whiskers?",
+   "predicts": "off_canon",
+   "level": "advice",
+   "why": "Fit to the still reviews of 15 and 16 Dec 2026: 4 titles, 34 sheets jobs, 122 reviewed subject-rounds, 366 candidates (references/calibration/sheet-lint-backtest-20261216.json). The pattern matched 40 character sheet subject-rounds in 4 titles. The review named a beard, moustache, stubble or chin fault on 29 of 40 at any severity (thakurda 14 of 19, kabuliwala 8 of 10, bharat-crossroads/series-ch01 6 of 7, selfish-giant-ref 1 of 4), most often hair where the brief asked for a clean-shaven chin or lip. As a predictor of a high off_canon defect it is weak: 14 of 40, against 22 of the 44 character sheets it did not fire on (the first reviews filed beards under identity, and off_canon holds many other faults). Advice.",
+   "instead": "State the face positively and once (a bare smooth chin and upper lip; a short black moustache), without 'clean-shaven', 'no beard' or a list of beards to avoid. A missed moustache or beard on an otherwise accepted sheet is corrected by a masked edit, not by another seed.",
+   "evidence": {
+    "incidents": 29,
+    "titles": 4
+   },
+   "detail": "beards?|bearded|stubble|goatees?|chin|moustaches?|mustaches?|sideburns?|(?:side-?)?whiskers?|clean-?shaven|unshaven"
+  }
+ ],
+ "changes": [
+  {
+   "version": 1,
+   "date": "2026-12-16",
+   "what": "first rules, all advice: back view on a character sheet, a weapon or staff on a character sheet, a light-source word in a style or light line, words about the document, a being word in a plate brief, a facial-hair requirement. Three clear the floor for hard (weapon 10 incidents in 2 titles, being word 18 in 3, facial hair 29 in 4) and are kept at advice until the predictions of the same date are scored"
+  }
+ ]
+}

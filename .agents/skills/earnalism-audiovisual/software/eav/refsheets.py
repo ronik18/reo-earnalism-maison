@@ -194,18 +194,34 @@ def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
             "check_version": importcheck.CHECK_VERSION, "how": how}
 
 
-def _full_precision(record, job: str, fname: str) -> None:
-    """Refuse a reference fix whose edit job ran the transformer quantized (its manifest's transformer_precision is
-    recorded and is not bf16). Measured 15 Dec 2026: a masked reference-fix batch run 4-bit on an L4 kept every pixel
-    outside its masks and came out grainy inside them on 12 of 12 candidates; a frozen reference is canon for every shot
-    made from it. A job whose manifest records no precision (made before the cell recorded it) is not judged here."""
+def precision_problem(record, job: str):
+    """Why an edit job's candidates are not frozen as references, or None when its manifest records a bf16 run of the
+    transformer (the model block's transformer_precision, which the importer copies onto every candidate). Measured
+    15 Dec 2026: a masked reference-fix batch run 4-bit on an L4 kept every pixel outside its masks and came out grainy
+    inside them on 18 of 18 candidates; a frozen reference is canon for every shot made from it. Fail closed (audit of
+    16 Dec 2026): a manifest that records no precision (a notebook from before the cell recorded it, or a job the
+    record holds no manifest for) cannot be shown to be a bf16 run and is judged like a quantized one. For edit jobs
+    only: a sheets candidate frozen directly and a touch-up have no transformer precision to record. The freeze
+    refuses on it (`_full_precision`); import and exchange-collect print it as a warning and import all the same."""
     model = next((a["meta"].get("model") for a in record.data["artifacts"]
                   if a["meta"].get("job_id") == job and isinstance(a["meta"].get("model"), dict)), None)
     precision = (model or {}).get("transformer_precision")
-    if precision is not None and precision != "bf16":
-        raise RefStop(f"{job}/{fname}: the edit job ran the model at {precision} on {(model or {}).get('gpu')}, not "
-                      "bf16; a reference is frozen only from a bf16 run (a quantized run came out grainy inside the "
-                      "mask): build the fix again with \"min_vram_gib\": 70 and run it on a GPU with at least 70 GiB")
+    again = "build the fix again with \"min_vram_gib\": 70 and run it on a GPU with at least 70 GiB"
+    if precision is None:
+        return ("the edit job's manifest records no transformer precision (it ran on a notebook from before the cell "
+                "recorded it, or the record holds no manifest of the run), so it cannot be shown to be a bf16 run; a "
+                f"reference is frozen only from a bf16 run: {again}")
+    if precision != "bf16":
+        return (f"the edit job ran the model at {precision} on {(model or {}).get('gpu')}, not bf16; a reference is "
+                f"frozen only from a bf16 run (a quantized run came out grainy inside the mask): {again}")
+    return None
+
+
+def _full_precision(record, job: str, fname: str) -> None:
+    """Refuse a reference fix unless its edit job's manifest records a bf16 run (`precision_problem`)."""
+    problem = precision_problem(record, job)
+    if problem:
+        raise RefStop(f"{job}/{fname}: {problem}")
 
 
 def _attestation(by, quote) -> tuple:

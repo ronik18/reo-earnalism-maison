@@ -1,0 +1,132 @@
+# PROVE and MEASURE
+
+The production acceptance protocol. **PROVE** decides whether one version of a film is accepted against a contract that
+was written and frozen before the film was judged. **MEASURE** records what was observed after publication against
+hypotheses written before it. The code is `eav/prove.py`; the commands are in `eav/cli_prove.py`. Every file is under
+`<title root>/prove/`. Nothing here calls a network or a GPU, and nothing here spends.
+
+## When PROVE is mandatory
+
+After a significant architectural change to the skill (a new pipeline, a new model route, a new gate or review step, a
+change to how a film is assembled). The next real film made with the changed skill is proved. An ordinary film made
+with an unchanged skill does not need PROVE; its own gates (the quality rubric, `qc`, the owner's watch) apply as before.
+
+## The files
+
+| File | What it holds | Rule |
+|---|---|---|
+| `contract-v<N>.json` | audience, promise, requirements, rejection criteria, scenes, scorecard, gates, budget | a draft until frozen; a frozen contract is not edited |
+| `versions.json` | film versions `v1`, `v2`, ... with their sha256 | `v1` is the baseline; a registered version is immutable |
+| `tests.jsonl` | one row per test of a requirement | append-only; the latest row per test and version wins |
+| `defects.jsonl` | defects with timestamp, modality, severity, root cause | append-only; a resolution is a new row |
+| `scores.jsonl` | reviewer scorecards and what each reviewer inspected | append-only; the latest row per reviewer wins |
+| `gates.jsonl` | gate records | append-only; the latest row per gate wins |
+| `measure-plan.json`, `measure.jsonl` | hypotheses, then observations | the plan is written once; observations are appended |
+
+## The order
+
+1. **Contract.** `prove-init` writes the skeleton; fill in the audience, the promise, the requirements (each with an
+   area, a kind, a threshold and a procedure), the rejection criteria, the per-scene expectations and the budget.
+   `prove-check` lists every problem. A requirement of kind `hypothesis` (an unverified belief about the audience) can
+   never be mandatory. A difference the owner approved in advance goes in the requirement's `approved_deviations`
+   (`approved_by` must be `owner`); the list is part of the frozen hash, so a new one needs a new contract version.
+2. **Freeze.** `prove-freeze` writes the sha256 of the contract into it. From then on every command that reads the
+   contract recomputes the hash and refuses if the file changed.
+3. **Baseline v1.** `prove-version --version v1` registers the film as it stands, by its sha256
+   (`--predates-contract` when the film was made before the contract was written).
+4. **Independent review.** Reviewers who took no part in making the film inspect the whole rendered master and record
+   a scorecard (`prove-score`) that states what they inspected and what they could not.
+5. **Tests.** `prove-test` records one row per check: expected, actual, evidence, result. PASS or FAIL without the
+   actual result and evidence is refused; an evidence file must exist. A requirement with no test is NOT TESTED, never
+   passed. A negative test (`--negative`) gives the check a known-bad input and passes only if the check rejects it.
+   A PASS that relied on approved deviations names them (`--deviations D-01,D-02`) and is printed as
+   `PASS (2 approved deviations: D-01, D-02)`.
+   For a reading of a fixed text, `prove-exact-text --edition source.json --spoken film.srt --from S --to S
+   --requirement R-…` compares the captions with the edition letter for letter (spacing and punctuation are not
+   compared). Only the requirement's approved deviations may differ, each once and each present; `--test-id` records
+   the row and `--negative` removes one letter first and passes only if the check then fails.
+6. **Defects with root cause.** `prove-defect` records each defect with its place in the master, one root cause from
+   the fixed list (prompt construction, model configuration, assembly, quality gate, ...) and whether it is systemic.
+7. **Selective correction.** Fix only what the defects and failed tests name, within the contract's budget.
+8. **v2.** Register the corrected master as `v2`. `prove-resolve --status fixed` needs the version, the evidence and a
+   regression check. Tests do not carry over: `v2` is tested again.
+9. **Compare.** `prove-compare --a v1 --b v2` reports dimension changes, defects fixed, new defects and regressed
+   tests. `v2` is "superior" only with no regression and at least one improvement.
+10. **Verdict.** `prove-verdict` prints ACCEPTED, ACCEPTANCE PENDING or REJECTED with every reason.
+11. **Report.** `prove-report` writes all of it as one page, ending with what was not inspected.
+12. **Measure plan.** `measure-plan` fixes the hypotheses before publication (see MEASURE below).
+
+## The verdict
+
+ACCEPTED only when all of these hold: the contract is frozen and unchanged; every gate is satisfied; no mandatory
+requirement is FAIL or NOT TESTED; no rejection criterion has a FAIL test; no critical or high defect stands against
+the version; every scorecard dimension has a score and the weighted total of the dimension medians is at least the
+threshold; recorded spend is within the budget. REJECTED when a mandatory requirement fails, a rejection criterion is
+met or a critical defect is open. Otherwise ACCEPTANCE PENDING. **A high score never overrides a failed gate, a failed
+test or an open defect.**
+
+The default threshold of 90 is **uncalibrated**: it is a starting value, no set of films has been scored against it,
+and it does not predict audience performance.
+
+## Changing a contract
+
+`prove-new-version` copies the frozen contract to the next version as a draft. A draft that lowers the threshold,
+removes a mandatory requirement or makes it optional, removes a rejection criterion or a gate, or raises a budget
+figure is a relaxation. `prove-freeze` refuses a relaxation unless `--owner-quote` carries the owner's own words, and
+then records the words with the list of what was lowered. An AI never relaxes a contract on its own.
+
+## Two separate outcomes
+
+- **Product acceptance**: one film version is accepted against its contract (`prove-verdict`).
+- **Pipeline acceptance**: the changed skill is accepted. `prove-trace` validates a traceability file in which each
+  enhancement has its implementation paths, its evidence and one status: `VERIFIED IN REAL PRODUCTION` (needs evidence
+  under `production/`), `VERIFIED THROUGH SEPARATE TESTING` (needs a `tests/` file), `IMPLEMENTED — VALIDATION
+  PENDING`, `PARTIALLY VERIFIED`, `FAILED`, `NOT EXERCISED`, `BLOCKED`.
+
+One accepted film never proves the pipeline. A film can be accepted while enhancements stay NOT EXERCISED, and an
+enhancement can be verified by tests while the film is rejected.
+
+## What an AI reviewer can and cannot satisfy
+
+- An AI reviewer can read frames, compare text, run checks and record tests, defects and scores, each with evidence.
+- A reviewer scores a dimension it could not inspect as `null` and lists it under `not_inspected`. Audio that no
+  reviewer could hear stays listed as not inspected, the dimension has no score, and the verdict cannot be ACCEPTED
+  until someone who heard it scores it.
+- The gate "Factual and source verification" is about the world, not about the script. Captions that equal the
+  edition, or a script that equals its own manuscript, show fidelity, not truth: record them as text tests. The gate
+  is satisfied only by sources that someone other than the author opened, and for a reading of a fixed text by a
+  comparison of the edition with a second printed or public-domain text. An edition can be wrong, and a faithful
+  reading then passes every text check.
+- The gate "Human viewer acceptance" is the owner's. It is recorded as satisfied only with the owner's own words
+  (`prove-gate --owner-quote`). The same holds for accepting a critical defect and for relaxing a contract.
+- A reviewer's score is an opinion on record. It is not evidence of how viewers will respond.
+
+## Three kinds of success
+
+- **Engineering**: the tests pass, the gates hold, the run stayed within budget (tests, gates, `prove-trace`).
+- **Creative**: independent reviewers and the owner accept the film (scores, the human gate).
+- **Commercial**: published numbers over time (MEASURE).
+
+They are separate. Engineering and creative acceptance say nothing about commercial results.
+
+## MEASURE
+
+`measure-plan` writes, before publication, the hypotheses: each names a production decision, one metric, a direction
+(`up` or `down`) and what it is compared with (optionally a comparison value). Windows are fixed: 24h, 72h, 7d, 28d,
+90d. `measure-record` appends the owner's numbers for a window with their source (for example the YouTube Studio
+export file). `measure-verdict` returns **PENDING** until a 28d observation exists and at least 10 videos are published,
+and says what is missing. After that it returns **EVIDENCE AVAILABLE** with the observed number per hypothesis. It
+never reports a commercial result as achieved: one film's numbers are an observation, not proof of cause. The
+commercial verdict stays PENDING until real publication data exists.
+
+## Minimal invocation
+
+`PROVE <production requirement>` maps to these commands, each run as `python3 -m eav.cli <command> --root <title root>`:
+
+1. `prove-init --prompt "<production requirement>"`, write the contract, `prove-check`, `prove-freeze --by NAME`
+2. `prove-version --version v1 --film-sha256 H --by NAME`
+3. `prove-score`, `prove-test`, `prove-defect`, `prove-gate` for v1; `prove-verdict --version v1`
+4. correct, then `prove-version --version v2 ...`, `prove-resolve`, the tests again, `prove-compare --a v1 --b v2`
+5. `prove-verdict --version v2`, `prove-report --version v2 --out FILE`, `measure-plan --version v2 --hypotheses FILE`
+
+Exit codes: 0 done (`prove-verdict`: ACCEPTED only; `prove-compare`: superior only), 1 the check found problems, 2 refused.

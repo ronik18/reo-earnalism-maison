@@ -1,0 +1,628 @@
+{
+ "schema": "eav.sheet-lint-predictions/1",
+ "rules_version": "eav.sheet-brief-rules/1#1",
+ "commit": "81d49f4bb3b41c418bd0e3e90a902a6585e96dd6",
+ "note": "recorded before these jobs ran; compare with their still reviews",
+ "titles": [
+  "thakurda",
+  "bharat-crossroads/series-ch01",
+  "kabuliwala",
+  "selfish-giant-ref"
+ ],
+ "jobs": [
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo2-20261216-l1of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l1of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "030169bf48faf2077c04d48c7c445b98de7483c8b47a39c319ce887afbbb0710",
+   "style_line": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper, cloth-bound ledgers, flags and landmarks as named.",
+   "subjects": [
+    {
+     "key": "anchor-soldier-y1962",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "weapon-on-anchor",
+       "level": "advice",
+       "predicts": "prop_object",
+       "field": "prompt",
+       "match": "rifle"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-soldier-y1948",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "weapon-on-anchor",
+       "level": "advice",
+       "predicts": "prop_object",
+       "field": "prompt",
+       "match": "rifle"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-soldier-unhelmet",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "weapon-on-anchor",
+       "level": "advice",
+       "predicts": "prop_object",
+       "field": "prompt",
+       "match": "rifle"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-fighter-y1947",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view"
+      },
+      {
+       "rule": "weapon-on-anchor",
+       "level": "advice",
+       "predicts": "prop_object",
+       "field": "prompt",
+       "match": "armed, rifle"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    }
+   ],
+   "no_finding": [],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 4,
+    "no_finding": 0,
+    "by_rule": {
+     "weapon-on-anchor": 4,
+     "facial-hair-on-anchor": 4,
+     "back-view-on-sheet": 1
+    }
+   }
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo2-20261216-l2of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l2of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "d3d530b914b535a6f5f820978db8a958b2335d9624bdb08adc16df85e623c67c",
+   "style_line": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper, cloth-bound ledgers, flags and landmarks as named.",
+   "subjects": [
+    {
+     "key": "anchor-troops-far",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view"
+      }
+     ]
+    },
+    {
+     "key": "anchor-koreasoldier-padded",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-member-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-crowd-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view, seen from behind"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    }
+   ],
+   "no_finding": [],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 4,
+    "no_finding": 0,
+    "by_rule": {
+     "back-view-on-sheet": 3,
+     "facial-hair-on-anchor": 3
+    }
+   }
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo2-20261216-l3of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l3of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "82e4aa39fd0f6e00458419d17e90096197eb73b33f71f4ad72ff23e6da981d21",
+   "style_line": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper, cloth-bound ledgers, flags and landmarks as named.",
+   "subjects": [
+    {
+     "key": "anchor-refugee-y1947",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-rider-wool",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "seen from behind, from behind, rear view, back to the viewer"
+      }
+     ]
+    },
+    {
+     "key": "anchor-storyteller-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "seen from behind, backs to the viewer, rear view, from behind"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-villager-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "back-view-on-sheet",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "from behind, back to the viewer, rear view"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "clean-shaven"
+      }
+     ]
+    }
+   ],
+   "no_finding": [],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 4,
+    "no_finding": 0,
+    "by_rule": {
+     "back-view-on-sheet": 4,
+     "facial-hair-on-anchor": 3
+    }
+   }
+  },
+  {
+   "title": "bharat-crossroads/series-ch01",
+   "job": "bharat-ch01-sheets-redo2-20261216-l4of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l4of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "f2923cc14c3987aa057c9f42c4f9324a5acf3cad2f6d5a048fdd4f57dd77f81e",
+   "style_line": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper, cloth-bound ledgers, flags and landmarks as named.",
+   "subjects": [
+    {
+     "key": "anchor-bullock-cart",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-yak-pack",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-mule-pack",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-pigeon-default",
+     "scope": "anchor",
+     "predicted": []
+    }
+   ],
+   "no_finding": [
+    "anchor-bullock-cart",
+    "anchor-yak-pack",
+    "anchor-mule-pack",
+    "anchor-pigeon-default"
+   ],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 0,
+    "no_finding": 4,
+    "by_rule": {}
+   }
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo2-20261216-l1of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l1of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "6ad41b81744c4ad596f3450b053c605fbd239f00565a4e80ef0c2720fd16790d",
+   "style_line": "Period interior and street scenes, soft natural period light as each scene states it, deep umber and slate palette, cinematic medium framing, fine cloth and wood texture.",
+   "subjects": [
+    {
+     "key": "anchor-mini-default",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-mini-bride",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-rahamat-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "beard"
+      }
+     ]
+    },
+    {
+     "key": "anchor-rahamat-after",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "beard"
+      }
+     ]
+    }
+   ],
+   "no_finding": [
+    "anchor-mini-default",
+    "anchor-mini-bride"
+   ],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 2,
+    "no_finding": 2,
+    "by_rule": {
+     "facial-hair-on-anchor": 2
+    }
+   }
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo2-20261216-l2of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l2of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "b0d701cb8d1c5cf290cdeeaafa4f29f57f350bb1ac4705e076d0bdaf1d40231b",
+   "style_line": "Period interior and street scenes, soft natural period light as each scene states it, deep umber and slate palette, cinematic medium framing, fine cloth and wood texture.",
+   "subjects": [
+    {
+     "key": "anchor-narrator-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-narrator-later",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    },
+    {
+     "key": "anchor-mother-default",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "anchor-constables-default",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "weapon-on-anchor",
+       "level": "advice",
+       "predicts": "prop_object",
+       "field": "prompt",
+       "match": "baton"
+      },
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "moustache, clean-shaven"
+      }
+     ]
+    }
+   ],
+   "no_finding": [
+    "anchor-mother-default"
+   ],
+   "counts": {
+    "subjects": 4,
+    "with_a_finding": 3,
+    "no_finding": 1,
+    "by_rule": {
+     "facial-hair-on-anchor": 3,
+     "weapon-on-anchor": 1
+    }
+   }
+  },
+  {
+   "title": "kabuliwala",
+   "job": "sheets-kabuliwala-redo2-20261216-l4of4",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l4of4.json",
+   "spec_match": "file name",
+   "spec_sha256": "e303ac77b7cba2d6de97dfc8ee6872a3672e610c3948e26e9c9a41b6045395b3",
+   "style_line": "Period interior and street scenes, soft natural period light as each scene states it, deep umber and slate palette, cinematic medium framing, fine cloth and wood texture.",
+   "subjects": [
+    {
+     "key": "plate-homeland-vision-day",
+     "scope": "plate",
+     "predicted": [
+      {
+       "rule": "being-word-on-plate",
+       "level": "advice",
+       "predicts": "extra_figure",
+       "field": "prompt",
+       "match": "people"
+      }
+     ]
+    },
+    {
+     "key": "plate-novel-vision-night",
+     "scope": "plate",
+     "predicted": [
+      {
+       "rule": "being-word-on-plate",
+       "level": "advice",
+       "predicts": "extra_figure",
+       "field": "prompt",
+       "match": "people"
+      }
+     ]
+    }
+   ],
+   "no_finding": [],
+   "counts": {
+    "subjects": 2,
+    "with_a_finding": 2,
+    "no_finding": 0,
+    "by_rule": {
+     "being-word-on-plate": 2
+    }
+   }
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo2-20261216-l1of2",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l1of2.json",
+   "spec_match": "file name",
+   "spec_sha256": "c476b91748f962f36af486edb143812c3100b19966b123ffefbcc5b2ca511c33",
+   "style_line": null,
+   "subjects": [
+    {
+     "key": "anchor-giant-prime",
+     "scope": "anchor",
+     "predicted": [
+      {
+       "rule": "facial-hair-on-anchor",
+       "level": "advice",
+       "predicts": "off_canon",
+       "field": "prompt",
+       "match": "beard"
+      }
+     ]
+    },
+    {
+     "key": "anchor-children-default",
+     "scope": "anchor",
+     "predicted": []
+    },
+    {
+     "key": "plate-garden-spring-day",
+     "scope": "plate",
+     "predicted": []
+    }
+   ],
+   "no_finding": [
+    "anchor-children-default",
+    "plate-garden-spring-day"
+   ],
+   "counts": {
+    "subjects": 3,
+    "with_a_finding": 1,
+    "no_finding": 2,
+    "by_rule": {
+     "facial-hair-on-anchor": 1
+    }
+   }
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo2-20261216-l2of2",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-l2of2.json",
+   "spec_match": "file name",
+   "spec_sha256": "81d1fec726fb5b1e2655fcc0477e93a95e055d5888f210346a30d8e260b1f072",
+   "style_line": null,
+   "subjects": [
+    {
+     "key": "plate-garden-winter-day",
+     "scope": "plate",
+     "predicted": []
+    },
+    {
+     "key": "plate-castle-day",
+     "scope": "plate",
+     "predicted": []
+    }
+   ],
+   "no_finding": [
+    "plate-garden-winter-day",
+    "plate-castle-day"
+   ],
+   "counts": {
+    "subjects": 2,
+    "with_a_finding": 0,
+    "no_finding": 2,
+    "by_rule": {}
+   }
+  },
+  {
+   "title": "selfish-giant-ref",
+   "job": "sheets-selfish-giant-redo2-frost-20261216",
+   "status": "built, not imported",
+   "spec": "specs/sheets-redo2-frost.json",
+   "spec_match": "file name",
+   "spec_sha256": "217d39e1d04c68113726b7bfa25e9df481f81c7f5b63a753b15ff50d3ab009e1",
+   "style_line": null,
+   "subjects": [
+    {
+     "key": "anchor-frost-default",
+     "scope": "anchor",
+     "predicted": []
+    }
+   ],
+   "no_finding": [
+    "anchor-frost-default"
+   ],
+   "counts": {
+    "subjects": 1,
+    "with_a_finding": 0,
+    "no_finding": 1,
+    "by_rule": {}
+   }
+  }
+ ]
+}

@@ -11,7 +11,9 @@ flag for the still reviewer: it is never a pass, and only a review record of the
                 that did not run or a hand that could not be judged is unreviewed
   faces         the same gate.json's face check: a frontal face without two eyes, or more eyes than the shot's cast can
                 have (2 per bible character), is a fail; a face check that did not run or an expected face not found is
-                unreviewed
+                unreviewed. Sheet-aware (16 Dec 2026): a location plate fails on any face or hand found, and an anchor
+                sheet (one character in several views, or a group) has no eye bound. A reference candidate's gate.json
+                is written by `gate-candidates` (eav/sheetgate.py); one that names another picture is unreviewed
   identity      each anchor's face against the still's faces through identitygate's measures (ear jewellery and torso
                 colour relative to the face box); no anchor for a shot with a cast, or no weights, is unreviewed; a shot
                 without a cast passes
@@ -132,10 +134,20 @@ def _notes(doc, prefixes) -> list:
     return [str(n) for n in doc.get("notes") or [] if str(n).startswith(prefixes)]
 
 
+def _other_picture(path, doc) -> str:
+    """Why a gate verdict that names its picture (`image_sha256`, the sheet gate's) is not this picture's, else ""."""
+    want = doc.get("image_sha256")
+    if want is None or want == _sha(path):
+        return ""
+    return f"{Path(path).stem}.gate.json judged another picture (its image_sha256 is not this file's): gate it again"
+
+
 def detect_hands(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
+    if _other_picture(path, doc):
+        return _v("unreviewed", _other_picture(path, doc))
     if doc.get("hands_detached") is True:
         return _v("fail", "the stills gate found a hand with no body or arm near its wrist")
     n = _notes(doc, HAND_UNREVIEWED)
@@ -150,12 +162,20 @@ def detect_faces(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
+    if _other_picture(path, doc):
+        return _v("unreviewed", _other_picture(path, doc))
     bad = _notes(doc, FACE_FAIL)
     if bad:
         return _v("fail", "; ".join(bad))
     cast = len(shot.get("bible_refs") or [])
     eyes = doc.get("eyes")
-    if isinstance(eyes, int) and not isinstance(eyes, bool) and eyes > 2 * cast:
+    if shot.get("sheet") == "plate":   # a location plate shows no person: any face or hand found on it is one
+        found = [f"{doc[k]} {k}" for k in ("faces", "hands", "eyes")
+                 if isinstance(doc.get(k), int) and not isinstance(doc.get(k), bool) and doc[k] > 0]
+        if found:
+            return _v("fail", f"a location plate shows a person: the gate found {', '.join(found)}")
+    # an anchor sheet shows its one bible character once, in several views or as a group: the cast bounds no eye count
+    if shot.get("sheet") != "anchor" and isinstance(eyes, int) and not isinstance(eyes, bool) and eyes > 2 * cast:
         return _v("fail", f"{eyes} eye(s) found where the shot's cast of {cast} has at most {2 * cast}: an extra face")
     n = _notes(doc, FACE_UNREVIEWED)
     if n:
@@ -658,23 +678,40 @@ def _touchup_fix(root, job_id: str):
     return judge
 
 
-def _edit_fix(root, job_id: str, masked: dict):
-    """fix_detectors of an edit job: fix_outside is the import check's mask_outside row of the very file (`masked` is
-    {stem: mask} from the job's inputs.zip, so a masked item without a row is unreviewed, never passed over)."""
+def _edit_fix(root, job_id: str, masked):
+    """fix_detectors of an edit job: fix_outside is the mask_outside row the import check holds for the very file, and
+    only a report of the current check_version counts (an older one may hold no row, or a pass from before the check
+    was exact). `masked` is {stem: mask} of the job's masked items, from its inputs.zip or, in a checkout without the
+    zip, from the job's own record (cli._masked_stems); None when neither says. "Not a masked edit" is a pass only on
+    evidence: a current row of this very file whose item has no mask, or a job with no masked item at all. A masked
+    item without a current row, a file the current check never saw in a job with masked items, and any file when
+    masked or not is unknown are unreviewed, never passed over (audit of 16 Dec 2026)."""
     from . import importcheck
-    rows = importcheck.by_sha(importcheck.load(root, job_id))
+    doc = importcheck.load(root, job_id)
+    rows = importcheck.by_sha(doc) if (doc or {}).get("check_version") == importcheck.CHECK_VERSION else {}
+    how = (f"run the import check where jobs/{job_id}/inputs.zip is (check-candidates there writes "
+           f"review/import-check-{job_id}.json), or put the zip back, and check again")
 
     def judge(stem, path, sha):
-        leak = (rows.get(sha) or {}).get("mask_outside")
-        if leak is None and stem not in masked and not (rows.get(sha) or {}).get("masked"):
-            verdict = _v("pass", "not a masked edit")
-        elif leak is None:
-            verdict = _v("unreviewed", "a masked edit with no mask_outside row in the import check of this file")
-        else:
+        row = rows.get(sha)
+        leak = (row or {}).get("mask_outside")
+        if leak is not None:
             verdict = {**_v(leak.get("verdict") if leak.get("verdict") in ("pass", "fail") else "unreviewed",
                             _outside_words(leak)),
                        **{k: leak[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side", "mask")
                           if leak.get(k) is not None}}
+        elif (row or {}).get("masked") or (masked and stem in masked):
+            verdict = _v("unreviewed", "a masked edit with no mask_outside row in a current import check of this "
+                                       f"file: {how}")
+        elif row is not None or (masked is not None and not masked):
+            verdict = _v("pass", "not a masked edit")
+        elif masked is None:
+            verdict = _v("unreviewed", "whether this is a masked edit cannot be known here (no current import check "
+                                       "of this file, the job's inputs.zip cannot be read and its record holds no "
+                                       f"run manifest): {how}")
+        else:
+            verdict = _v("unreviewed", "the file is not in a current import check of this job, which has masked "
+                                       f"edits: {how}")
         return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict}
     return judge
 
@@ -732,6 +769,7 @@ def check_job(root, job_id: str) -> dict:
         try:   # the report is written at import; a job that came in without it (or with an older check) gets it here
             cli._import_check(rec, job)
         except cli.Stop:
-            pass   # it cannot run: every masked candidate then reads unreviewed below, which is never clean
+            pass   # it cannot run here (no inputs.zip in this checkout): _edit_fix then has no current row, takes the
+            # masked items from the job's own record, and reads unreviewed (never clean) for whatever neither covers
         fix = _edit_fix(rec.root, job_id, cli._masked_stems(rec, job))
     return check_files(root, files, plan_resolver(rec.root), job_id, fix)
