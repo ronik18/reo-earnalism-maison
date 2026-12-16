@@ -1,20 +1,18 @@
 {
- "at": "2026-12-16T17:13Z",
+ "at": "2026-12-16T17:14Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "1c5df7360c8bcc9fcf7bcc838472dbb644975ed4",
+ "last_verified_remote_commit_before_this_checkpoint": "a2e769d240cb2b223bc89e607fc11d314e139b6f",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
- "active_external_jobs": [
-  "A4 release-check runner on the owner's Mac (job edit-thakurda-reffix-release3-20261216), restarted with the owner's approval at 2026-12-16T14:25:30Z; asks for a G4 then an A100 high-memory card, up to 25 rounds; read its log only, never restart or duplicate it"
- ],
+ "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
- "next_step": "D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. E2: Runpod key stored and account read (idle, balance below the US$15 cap); next is the adapter through the provider ledger, offline-tested, then one first job put to the owner before it starts. A4: the Mac runner for job release3 was in its last round at 17:05 UTC with no card; read its end state; a new start needs the owner's word. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
+ "next_step": "D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. E2: Runpod key stored and account read (idle, balance below the US$15 cap); next is the adapter through the provider ledger, offline-tested, then one first job put to the owner before it starts. A4: the Mac runner for job release3 ended at 17:13 UTC without a card; no job ran; nothing is running on the Mac. A new attempt (Colab, or a first Runpod job once the adapter exists) needs the owner's word, and the job must be rebuilt because its signed links expire at 18:59 UTC. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
