@@ -28,11 +28,31 @@
   {
    "id": "R-STORY-01",
    "area": "story",
-   "text": "The film speaks the book's exact text: every unit of the cleared edition once, in order, nothing added inside the story.",
+   "text": "The film speaks the book's exact text: every unit of the cleared edition once, in order, nothing added inside the story, except the owner's approved spoken-word corrections listed here.",
    "kind": "objective",
    "mandatory": true,
-   "threshold": "0 units missing, repeated or reworded",
-   "procedure": "Compare the narration unit list and the caption sidecar with source.json (content_sha256 0da978c6...); eav qc captions and exact-text checks on the master."
+   "threshold": "0 units missing, repeated or reworded; 0 differences from the edition other than the listed approved deviations, each of which must appear exactly as approved",
+   "procedure": "Compare the caption sidecar's story cues with source.json (content_sha256 0da978c6...), letters and digits only; every difference must match one listed approved deviation, and every listed deviation must be found; eav qc captions and exact-text checks on the master.",
+   "approved_deviations": [
+    {
+     "id": "D-01",
+     "unit": "f01s001-t01",
+     "edition": "জমিদারের এককালে",
+     "spoken": "জমিদারেরা এককালে",
+     "approved_by": "owner",
+     "approved_at": "2026-12-12",
+     "evidence": "decisions.jsonl 2026-12-12T15:47:19 (item 8a) and 2026-12-12T19:28:25; owner feedback 12 Dec 2026 item a"
+    },
+    {
+     "id": "D-02",
+     "unit": "f01s005-t03",
+     "edition": "হয় নি?",
+     "spoken": "হয়নি তো?",
+     "approved_by": "owner",
+     "approved_at": "2026-12-12",
+     "evidence": "decisions.jsonl 2026-12-12T15:47:19 (item 8e) and 2026-12-12T19:28:25; owner feedback 12 Dec 2026 item e"
+    }
+   ]
   },
   {
    "id": "R-STORY-02",
@@ -741,7 +761,8 @@
  "notes": [
   "Version 1 (live cut j of 14 Dec 2026, sha256 8df59ffc...) was made before this contract; it is judged against it unchanged.",
   "The scorecard threshold of 90 is an uncalibrated starting value, not a predictor of audience performance.",
-  "Modal is at 0 on the owner's 15 Dec 2026 instruction to wait on Colab; RunPod spend is not authorised by this contract."
+  "Modal is at 0 on the owner's 15 Dec 2026 instruction to wait on Colab; RunPod spend is not authorised by this contract.",
+  "R-STORY-01 lists the owner's two spoken-word corrections of 12 Dec 2026 as approved deviations (owner, 16 Dec 2026: an explicitly approved change should not fail the test). The list is closed at freeze: a further deviation needs a new contract version."
  ],
  "frozen": null
 }
