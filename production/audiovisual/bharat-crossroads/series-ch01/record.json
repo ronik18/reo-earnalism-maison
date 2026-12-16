@@ -373904,6 +373904,62 @@
       },
       "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c3.png",
       "sha256": "374e06213a18e368d29da6fcdbba9fc82699e32cec172180d4958c9c7277447f"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/sheets.ipynb",
+      "sha256": "ae35f48c0b6ddc563ebcce34801f66cb73cef55f788e003ccc724668c3dd38df"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/sheets.ipynb",
+      "sha256": "9f2c951c6199dbe3497fdfefe010c335baea34347fa7b3edab6b72e02f87db8c"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/sheets.ipynb",
+      "sha256": "475d6efeb190fc27a512ca6624faf8081a3626026164ef656d67c11c51c04f82"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/sheets.ipynb",
+      "sha256": "9bcb34217b001b9bda530a8f893b7edf33eae2e56296fff3819569e879fd82fd"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -438222,9 +438278,9 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:26:14.711203+00:00",
+      "at": "2026-12-16T02:35:47.970579+00:00",
       "detail": {
-        "actual_units": 2.16,
+        "actual_units": 2.2,
         "files": [
           "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c1.png",
           "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c2.png",
@@ -438284,7 +438340,7 @@
       "stage": "import"
     },
     {
-      "at": "2026-12-16T02:26:15.114632+00:00",
+      "at": "2026-12-16T02:35:48.861133+00:00",
       "detail": {
         "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
         "members": [
@@ -438309,9 +438365,9 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:26:21.884812+00:00",
+      "at": "2026-12-16T02:35:55.886109+00:00",
       "detail": {
-        "actual_units": 2.15,
+        "actual_units": 2.19,
         "files": [
           "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c1.png",
           "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c2.png",
@@ -438371,7 +438427,7 @@
       "stage": "import"
     },
     {
-      "at": "2026-12-16T02:26:22.284945+00:00",
+      "at": "2026-12-16T02:35:56.336437+00:00",
       "detail": {
         "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
         "members": [
@@ -438396,9 +438452,9 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:26:29.181912+00:00",
+      "at": "2026-12-16T02:36:03.389655+00:00",
       "detail": {
-        "actual_units": 2.15,
+        "actual_units": 2.19,
         "files": [
           "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c1.png",
           "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c2.png",
@@ -438458,7 +438514,7 @@
       "stage": "import"
     },
     {
-      "at": "2026-12-16T02:26:29.585441+00:00",
+      "at": "2026-12-16T02:36:03.856372+00:00",
       "detail": {
         "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
         "members": [
@@ -438483,9 +438539,9 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:26:37.638541+00:00",
+      "at": "2026-12-16T02:36:10.769753+00:00",
       "detail": {
-        "actual_units": 2.16,
+        "actual_units": 2.2,
         "files": [
           "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c1.png",
           "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c2.png",
@@ -438545,7 +438601,7 @@
       "stage": "import"
     },
     {
-      "at": "2026-12-16T02:26:38.039822+00:00",
+      "at": "2026-12-16T02:36:11.243750+00:00",
       "detail": {
         "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
         "members": [
@@ -438570,9 +438626,9 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:26:43.412094+00:00",
+      "at": "2026-12-16T02:36:16.874935+00:00",
       "detail": {
-        "actual_units": 1.62,
+        "actual_units": 1.65,
         "files": [
           "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c1.png",
           "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c2.png",
@@ -438626,7 +438682,7 @@
       "stage": "import"
     },
     {
-      "at": "2026-12-16T02:26:43.829844+00:00",
+      "at": "2026-12-16T02:36:17.312116+00:00",
       "detail": {
         "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
         "members": [
@@ -438648,64 +438704,164 @@
       "stage": "job"
     },
     {
-      "at": "2026-12-16T02:42:15.739458+00:00",
+      "at": "2026-12-16T02:48:00.989779+00:00",
       "detail": {
         "items": 12,
-        "json_sha256": "17cbadb1c29762fc95e771fbe5166d26aac1c2960ff267ebeadcaabcd4c32517",
+        "json_sha256": "483c9b277f974894da840bbaf68325660deae6bb0c74cb65859919180d1add2b",
         "path": "review/still-review.json",
-        "reviewer": "independent-subagent-20261216",
+        "reviewer": "canon-subagent-bh-a-20261216",
         "target": "bharat-ch01-sheets-redo-20261215-l1of5"
       },
       "result": "still_review_recorded",
       "stage": "quality"
     },
     {
-      "at": "2026-12-16T02:42:16.671293+00:00",
+      "at": "2026-12-16T02:48:02.493259+00:00",
       "detail": {
         "items": 12,
-        "json_sha256": "a8be527525aa9511b9160d1bb98255a555bf9cfa7569a2bc3d81aa7f1123f630",
+        "json_sha256": "867001b788202da3103c9f500718d76de2515002094e9dd81c4fbda0c7ed1a67",
         "path": "review/still-review.json",
-        "reviewer": "independent-subagent-20261216",
+        "reviewer": "canon-subagent-bh-a-20261216",
         "target": "bharat-ch01-sheets-redo-20261215-l2of5"
       },
       "result": "still_review_recorded",
       "stage": "quality"
     },
     {
-      "at": "2026-12-16T02:42:17.660807+00:00",
+      "at": "2026-12-16T02:48:03.961442+00:00",
       "detail": {
         "items": 12,
-        "json_sha256": "155af3f03e3d8cc46e491992536d8a6c9138b88179c1e800cb508094f9d95842",
+        "json_sha256": "c9c70224f5d0e26861c88f9631129a7b7f6c6e6e0ddeb8b214d8852d3508121f",
         "path": "review/still-review.json",
-        "reviewer": "independent-subagent-20261216",
+        "reviewer": "canon-subagent-bh-b-20261216",
         "target": "bharat-ch01-sheets-redo-20261215-l3of5"
       },
       "result": "still_review_recorded",
       "stage": "quality"
     },
     {
-      "at": "2026-12-16T02:42:18.729283+00:00",
+      "at": "2026-12-16T02:48:05.881424+00:00",
       "detail": {
         "items": 12,
-        "json_sha256": "2758c346b4307a85181f16e5cf9f4d3d680049c46937b9013af07d7a96f82708",
+        "json_sha256": "fcc21f9704c1e773ec26619e58447ea038ff27f3231f5d76db1214e57f2d66f8",
         "path": "review/still-review.json",
-        "reviewer": "independent-subagent-20261216",
+        "reviewer": "canon-subagent-bh-b-20261216",
         "target": "bharat-ch01-sheets-redo-20261215-l4of5"
       },
       "result": "still_review_recorded",
       "stage": "quality"
     },
     {
-      "at": "2026-12-16T02:42:19.709745+00:00",
+      "at": "2026-12-16T02:48:07.459145+00:00",
       "detail": {
         "items": 9,
-        "json_sha256": "9319d712a084f16d29ac236c233898c63cb71aea87c34173dc7a7b7aa23d7954",
+        "json_sha256": "9a27f0697d63b83628274df3399e7f1de0be17848eb773da9b17eaecd83390db",
         "path": "review/still-review.json",
-        "reviewer": "independent-subagent-20261216",
+        "reviewer": "canon-subagent-bh-b-20261216",
         "target": "bharat-ch01-sheets-redo-20261215-l5of5"
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:54:42.154585+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:42.795509+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:44.924619+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:45.548231+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:47.427011+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:48.063732+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:50.155784+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:50.794054+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",

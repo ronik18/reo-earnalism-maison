@@ -21,8 +21,8 @@
      "detail": "anchor-boy-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -37,14 +37,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -68,8 +70,8 @@
      "detail": "anchor-boy-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -84,14 +86,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -115,8 +119,8 @@
      "detail": "anchor-boy-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -131,14 +135,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -162,8 +168,8 @@
      "detail": "anchor-giant-old: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -178,14 +184,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -209,8 +217,8 @@
      "detail": "anchor-giant-old: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -225,14 +233,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -256,8 +266,8 @@
      "detail": "anchor-giant-old: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -272,14 +282,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -303,8 +315,8 @@
      "detail": "anchor-giant-prime: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -320,6 +332,7 @@
     }
    },
    "flags": [
+    "extra_figure",
     "blood_red"
    ],
    "review": null,
@@ -328,7 +341,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "review:blood_red",
     "unreviewed:review"
@@ -353,8 +366,8 @@
      "detail": "anchor-giant-prime: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -370,6 +383,7 @@
     }
    },
    "flags": [
+    "extra_figure",
     "blood_red"
    ],
    "review": null,
@@ -378,7 +392,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "review:blood_red",
     "unreviewed:review"
@@ -403,8 +417,8 @@
      "detail": "anchor-giant-prime: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -420,6 +434,7 @@
     }
    },
    "flags": [
+    "extra_figure",
     "blood_red"
    ],
    "review": null,
@@ -428,7 +443,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "review:blood_red",
     "unreviewed:review"

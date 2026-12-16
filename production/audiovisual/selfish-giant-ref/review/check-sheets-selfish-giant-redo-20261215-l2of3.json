@@ -21,8 +21,8 @@
      "detail": "anchor-children-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "4 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -44,7 +44,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -68,8 +68,8 @@
      "detail": "anchor-children-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "5 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -91,7 +91,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -115,8 +115,8 @@
      "detail": "anchor-children-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "5 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -138,7 +138,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -162,8 +162,8 @@
      "detail": "anchor-frost-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -185,7 +185,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -209,8 +209,8 @@
      "detail": "anchor-frost-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -232,7 +232,7 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -256,8 +256,8 @@
      "detail": "anchor-frost-default: its character is not in the world bible"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -272,14 +272,16 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
     "unreviewed:identity",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -303,8 +305,8 @@
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -319,13 +321,15 @@
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "unreviewed:extra_figure",
+    "review:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -349,8 +353,8 @@
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -371,7 +375,7 @@
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]
@@ -395,8 +399,8 @@
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: /home/user/reo-earnalism-maison/production/audiovisual/models/yunet-ebafce4e3c11.onnx is missing: run python3 -m eav.cli fetch-models"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -417,7 +421,7 @@
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "unreviewed:extra_figure",
+    "fail:extra_figure",
     "unreviewed:lettering",
     "unreviewed:review"
    ]

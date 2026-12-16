@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-bullock-cart",
+   "prompt": "exactly three views of the same single bullock harnessed to the same small wooden cart, in three rows one above the other with wide empty space between them on a plain flat pale cream ground: top row a front three-quarter view with the bullock's head toward the viewer and turned to the left; middle row a side view with the bullock facing left and the cart behind it on the right; bottom row a side view with the bullock facing right and the cart behind it on the left; each view shows one humped white zebu bullock of the Indian plains, a male ox with a smooth flat belly, a large rounded hump over its shoulders, a hanging dewlap, short upward-curving horns, its whole head, four legs and tail; a straight plain wooden yoke beam lies across the top of its neck just in front of the hump, and two straight wooden shafts run from the ends of the yoke back along both sides of the bullock to a small two-wheeled wooden cart with large spoked wheels close behind it; the same bullock, yoke and cart, identical in every view",
+   "seed": 96216,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, udder, teats, cow, female, calf, padded collar, horse collar, neck collar, single diagonal shaft, cart detached from the animal, headless, rear view, rump view, three legs, two animals joined, standing on two legs, eyebrows, person, rider, water buffalo, black buffalo, swept-back horns, hornless, animal inside the cart, second bullock, church, extra legs, missing legs, merged bodies, human eyes, cartoon face, extra animals, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-yak-pack",
+   "prompt": "exactly three full-length views of the same single yak in one row, left to right, with wide space between them on a plain flat pale cream ground: left a front three-quarter view, head toward the viewer and turned to the left; centre a side view facing left; right a side view facing right; each view shows the whole animal with its head, four legs and tail; a black Himalayan yak with long shaggy black hair hanging to its knees, curved pale horns, a long bushy black tail hanging down; a wooden pack saddle roped on its back carries two firmly tied rectangular bales, one hanging on each side, each bale wrapped all over in plain brown cloth and tied with rope, a little raw white wool showing only at the bale ends, and two small closed brown cloth sacks of salt tied shut lying on top of the saddle; the same black yak and the same load, identical in every view",
+   "seed": 96217,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, rear view, rump view, two rows, stacked views, headless, three legs, two animals joined, standing on two legs, eyebrows, person, rider, grey yak, brown yak, bare white fleece, loose fluffy wool, open sack, loose salt, missing load, different loads, missing tail, ice, house, extra legs, missing legs, merged bodies, human eyes, cartoon face, extra animals, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-mule-pack",
+   "prompt": "exactly three full-length views of the same single pack mule in one row, left to right, with wide space between them on a plain flat pale cream ground: left a front three-quarter view, head toward the viewer and turned to the left; centre a side view facing left; right a side view facing right; each view shows the whole animal with its head, four legs and tail; a dark brown pack mule with long upright ears, a short thick neck, a short clipped mane standing upright along the neck like a stiff brush, a horse-like body and slim legs with small hooves, a wooden pack saddle on its back with two lashed canvas supply bundles strapped firmly on each side; the pack saddle and load sit on its back in the same place in every view; the same dark brown mule and the same load, identical in every view",
+   "seed": 96218,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, rear view, rump view, front view, two views, headless, three legs, two animals joined, standing on two legs, eyebrows, person, rider, riding saddle, stirrups, long mane, flowing mane, shaggy mane, llama, camel, missing pack, missing load, coat colour change, dog, extra legs, missing legs, merged bodies, human eyes, cartoon face, extra animals, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-pigeon-default",
+   "prompt": "exactly three full-length views of the same single pigeon in one row, left to right, with wide space between them on a plain flat pale cream ground: left a front three-quarter view, head toward the viewer and turned to the left; centre a side view facing left; right a side view facing right; each view shows the whole animal with its head, two legs and tail; a grey rock pigeon standing on the ground with a pale blue-grey body, a glossy green and purple neck, two dark bars across each folded wing, a dark tail band, a small dark beak, orange eyes and two separate red-pink feet, both feet visible side by side in every view; the same pigeon, identical in every view",
+   "seed": 96219,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, rear view, back view, headless, extra legs, one foot, hidden feet, merged feet, extra wings, merged birds, single wing bar, rocks, stones, pebbles, cat, flying bird, house, extra animals, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

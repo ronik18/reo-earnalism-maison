@@ -8,25 +8,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "Both views show a pink udder with teats under the belly between the hind legs, so the animal is a cow and not a bullock.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "object",
-     "detail": "There is no wooden yoke across the neck in front of the hump; the animal wears a leather horse collar with a ring, and one single shaft on the near side ends bluntly at the collar instead of two shafts running from a yoke.",
+     "kind": "anatomy",
+     "detail": "pink udder with teats under the belly in both views; a bullock is a castrated male",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, stacked one above the other and both facing left; the front three-quarter view and the side view facing the other way are missing.",
+     "kind": "missing",
+     "detail": "only two views, both facing left, stacked top and bottom; no front three-quarter view and no side view facing the other way",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "no wooden yoke across the neck before the hump: a padded neck collar with a single shaft passing diagonally across the body; the cart stands detached far behind the animal",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "hump is small and barely rises over the shoulders",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "f6c11d93cdebd8a9c947e3e1fe0da44fdc607d8739cf92a3e6ebcb37a43e5d76": {
@@ -110,25 +116,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "Both views show a long pink udder with a teat under the belly, so the animal is a cow and not a bullock.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "object",
-     "detail": "There is no wooden yoke across the neck in front of the hump; a dark leather collar circles the neck and one single shaft on the near side is tied to it, instead of two shafts running from a yoke.",
+     "kind": "anatomy",
+     "detail": "large pink udder with teat under the belly in both views; a bullock is a castrated male",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, stacked one above the other and both facing left; the front three-quarter view and the side view facing the other way are missing.",
+     "kind": "missing",
+     "detail": "only two views, both facing left; no front three-quarter view and no side view facing the other way",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "no yoke across the neck: a padded collar with a shaft running diagonally across the flank to the cart",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "7a2f431fd1ba46d4b2ec33cd73ba29619598c867f9ba3782e2d9110079b851ef": {
@@ -138,31 +144,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "Both views show a pink udder with teats under the belly in front of the hind legs, so the animal is a cow and not a bullock.",
+     "kind": "anatomy",
+     "detail": "pink udder with teats under the belly in both views; a bullock is a castrated male",
      "source": "review"
     },
     {
-     "severity": "high",
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "only two views, both facing left; no front three-quarter view and no side view facing the other way",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
      "kind": "object",
-     "detail": "There is no wooden yoke across the neck; a leather collar circles the neck and the shafts hang beside the body joined to the collar only by a thin rope.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The upper view has one shaft and a thin rope while the lower view has two shafts, so the harness differs between the two views of the same cart.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, stacked one above the other and both facing left; the front three-quarter view and the side view facing the other way are missing.",
+     "detail": "no yoke across the neck: neck collar with ropes and a shaft lashed across the shoulder; in the bottom view two shafts overlap confusingly",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "fb6eeae7827baf698006d8c4259186e64577e363b89740d6cd6bd0d049a4f81a": {
@@ -212,31 +212,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in full side profile (eye, nose, moustache and stubble) although the brief says the face is never shown.",
+     "kind": "faces",
+     "detail": "middle view is a left-facing profile with eye, nose and moustache fully shown; canon crowd_far and the subject require no face",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "identity",
-     "detail": "The middle figure wears a large wound turban instead of the white Gandhi cap worn by the left and right figures.",
+     "kind": "off_canon",
+     "detail": "middle view wears a wound white turban instead of the white Gandhi cap worn in the left and right views; headgear not the same man across views",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "left and right back views show the moustache tip and cheek edge past the ear (lost profile), so part of the face reads",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "all three back views have feet drawn in side profile pointing sideways (toes left/right) instead of heels toward the viewer",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "The background is tan with a dusty ground band and reddish streaks at the lower left, not a plain pale cream ground.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "anatomy",
-     "detail": "The left figure's feet are turned sideways with the toes showing while the body is seen straight from behind.",
+     "detail": "ground is not plain cream: textured floor with reddish smears along the bottom edge, lower left",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "c043e9963c020df0c53a0965c3c51b9d30cd849c723dcbcbbb20f44a3757c688": {
@@ -286,25 +292,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the face in full side profile and the left figure shows an eye, although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "all three views wear wound white turbans; the subject asks for a white cotton Gandhi cap",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "All three figures wear wound turbans instead of the white Gandhi cap of the brief.",
+     "kind": "faces",
+     "detail": "middle view is a left-facing profile with eye, nose and moustache; left and right views show eye and moustache in lost profile; canon requires no face",
      "source": "review"
     },
     {
      "severity": "medium",
      "kind": "composition",
-     "detail": "The background is a dark grey-brown gradient over a sandy ground, not a plain pale cream ground.",
+     "detail": "background is a dark grey-brown gradient, not a plain pale cream ground",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "feet in all three back views are drawn sideways in profile rather than heels toward the viewer",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "72bace422166a474df5c212f2dee2713deb349acd18157b64a3c06ebbeff1991": {
@@ -354,25 +366,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle and right figures show the face in side profile (eye, nose and moustache) and the left figure shows the moustache and cheek, although the face is never to be shown.",
+     "kind": "off_canon",
+     "detail": "all three views wear wound white turbans instead of the white Gandhi cap",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "All three figures wear wound turbans instead of the white Gandhi cap of the brief.",
+     "kind": "faces",
+     "detail": "middle and right views show the face in profile (eye, nose, moustache); left view shows moustache in lost profile; canon requires no face",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "feet in back views drawn sideways in profile, not heels toward the viewer",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "A sandy ground band with marks runs along the bottom instead of a plain ground.",
+     "detail": "textured sandy floor band along the bottom instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "f2c3112e2cd022ff70e80226454dc238fe5b660340139f0401d29e7e1cff4a39": {
@@ -450,25 +468,19 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The man has a grey moustache in all three views although the brief says completely clean-shaven with no moustache.",
+     "kind": "off_canon",
+     "detail": "grey moustache in all three views; subject says completely clean-shaven with no moustache",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The middle and right figures are both side profiles, so the three-quarter view asked for is missing.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "object",
-     "detail": "A pocket handkerchief shows in the breast pocket, which the brief does not ask for.",
+     "kind": "missing",
+     "detail": "no three-quarter view: centre and right figures are both left-facing profiles",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "27d0cf159e9c8c8e82a3410d0896d51b145b4e37a81de013e6219492e5361431": {
@@ -479,24 +491,18 @@
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "A beige floor band with a horizon line runs across the bottom instead of a plain pale cream ground.",
+     "detail": "faint floor band and wall line across the bottom (about y=1110) instead of a fully plain ground",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "The right figure is seen from behind his shoulder with only the head in profile, not a true side profile view.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "object",
-     "detail": "A white pocket square shows on the left and middle figures, which the brief does not ask for.",
+     "detail": "right profile: torso turned so the jacket back shows while the head is in profile",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "555b75f4f744e1cc86533ea1fa9d8c24830f3b59957128d3de69aecff1e1409c": {
@@ -534,31 +540,13 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The left figure has a grey moustache although the brief says completely clean-shaven with no moustache.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The moustache is on the left figure only, the middle figure is clean-shaven and the right figure has a grey smudge on the upper lip, so the three views are not the same face.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "composition",
-     "detail": "The right figure is seen from behind his shoulder, not a true side profile view.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "identity",
-     "detail": "The pocket square appears on the middle figure only.",
+     "kind": "off_canon",
+     "detail": "grey moustache in the front view and a faint grey moustache patch in the right profile; centre view clean-shaven, so the man is neither clean-shaven nor consistent",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "c89c78e8e37b60e02648809487ed5ec65ce00afff116e9fce3f2ba23f8069b81": {
@@ -630,31 +618,43 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in full side profile (eye, nose, moustache and beard) although the brief says all three views are from behind and the face is never shown.",
+     "kind": "off_canon",
+     "detail": "centre view shows the face in full left profile (eye, nose, full black beard) instead of a back three-quarter view; subject says the face is never shown",
      "source": "review"
     },
     {
      "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle not visible in the centre view (shawl covers the back, no barrel or stock); subject asks for the rifle in every view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "brown blanket shawl appears only in the centre view; left and right back views have none",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "no leather cartridge bandolier across the back in any view; left view has only a short cartridge strip on the waist belt at the left hip",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "loose turban end hanging down the back appears only in the centre view; left and right views have no tail",
+     "source": "review"
+    },
+    {
+     "severity": "low",
      "kind": "object",
-     "detail": "The rifle is missing from the middle figure, and on the left figure it is not on his back: the barrel rises from in front of the right shoulder and the butt hangs beside the left hip.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "There is no cartridge bandolier across the back in any view, only a short row of cartridges at the waist of the left figure, and the shawl and the hanging turban end appear only on the middle figure.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The right figure's turban has a black open hole at the crown, unlike the closed turbans of the other two views.",
+     "detail": "right view: black hole/gap drawn in the crown of the turban",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "3f46d3b9d1fb50d005c7f937a7aa3e9b8a920066d562ef89d02a0b8639bb416e": {
@@ -664,31 +664,49 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in full side profile (eye, nose, moustache and beard) although the brief says the face is never shown.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "off-canon",
-     "detail": "The right figure shows an eye and cheek at the left edge of the head, where the brief allows only the back of the head and one ear.",
+     "kind": "off_canon",
+     "detail": "centre view shows the face in left profile (eye, nose, full black beard); subject says the face is never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The middle figure has a full black beard while the left and right figures show a bare jaw with no beard.",
+     "kind": "off_canon",
+     "detail": "left and right views show a clean-shaven jaw while the centre view has a full black beard; not the same man",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The rifle is missing from the middle figure, the bandolier is on the right figure only, and the shawl and hanging turban end are on the middle figure only.",
+     "kind": "faces",
+     "detail": "right view (and slightly the left view) shows the eye and lashes at the side of the face; head not turned away",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle not visible in the centre view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "brown blanket shawl only in the centre view; absent in left and right views",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "cartridge bandolier appears only in the right view (strip along the rifle sling); absent in left and centre views",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "loose turban end down the back only in the centre view",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "a2acc0e951cb954f6649e22b6fe3e03e4e8b3f07a6b1fdcd2c8dd070ea1c89cd": {
@@ -738,25 +756,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face turned over his shoulder (eye, nose, moustache and beard) although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "centre view head turned to the right showing eye, nose, moustache and beard; subject says the face is never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The rifle is missing from the middle figure, and on the left figure only the muzzle shows above the shawl.",
+     "kind": "missing",
+     "detail": "rifle not visible in the centre view",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The bandolier is worn round the waist of the middle figure only instead of across the back in every view, the hanging turban end is on the middle figure only, and the right figure has no shawl.",
+     "kind": "missing",
+     "detail": "brown blanket shawl missing in the right view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "no cartridge bandolier across the back; centre view has a cartridge belt round the waist instead, left and right views none",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "loose turban end down the back only in the centre view",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "de41f36311a5efc5cb1534780cad7bb959582ecd58e6aebb10507f3a2feff690": {
@@ -846,25 +876,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The left figure has a full curly black beard although the brief says a clean-shaven chin.",
+     "kind": "off_canon",
+     "detail": "left (front) view has a full curly black beard; subject asks for a clean-shaven chin and the same face in every view (middle and right views are moustache only)",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The beard is on the left figure only; the middle and right figures have a moustache with grey stubble on the chin, and the right moustache is small and uncurled.",
+     "kind": "composition",
+     "detail": "front view head is turned to its right in three-quarter, so there is no true front view of the face",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "composition",
-     "detail": "A pink floor band runs along the bottom instead of a plain pale cream ground.",
+     "kind": "faces",
+     "detail": "grey stubble shading on chin and jaw in middle and right views",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "1c009f58a70c42c7bbacd7a704d140e6054043b3bd978ccead943538597e3250": {
@@ -907,20 +937,20 @@
    "verdict": "defect",
    "defects": [
     {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "A grey shaded patch covers the chin and jaw in all three views and reads as stubble or a short grey beard rather than a clean-shaven chin.",
+     "severity": "low",
+     "kind": "faces",
+     "detail": "grey shading on chin and jaw in all three views reads faintly as stubble against 'clean-shaven chin'",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "composition",
-     "detail": "A floor band with a horizon line and cast shadows runs along the bottom instead of a plain pale cream ground.",
+     "kind": "faces",
+     "detail": "front view eyes rolled upward, an odd expression for a model sheet",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "2279e042cc9d34f88e540f11a6124d82cb461238e82a57f459e0a13393a26488": {
@@ -930,31 +960,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The left figure has a full curly dark beard although the brief says a clean-shaven chin.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The beard is on the left figure only; the middle and right figures have a moustache with grey stubble on the chin.",
+     "kind": "off_canon",
+     "detail": "left view has a full curly black beard; subject asks for a clean-shaven chin; middle and right views are moustache only, so the face changes between views",
      "source": "review"
     },
     {
      "severity": "medium",
      "kind": "composition",
-     "detail": "There is no front view: the left and middle figures are both three-quarter views.",
+     "detail": "no true front view: the left figure stands in three-quarter facing left, nearly duplicating the middle view",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "composition",
-     "detail": "A floor band with a horizon line runs along the bottom instead of a plain pale cream ground.",
+     "kind": "faces",
+     "detail": "grey stubble shading on chin in middle and right views",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "f1fbdb9e4f266cbfc4335bbf6708008f270e321376fb2fdde4f17bb05b9e1448": {
@@ -998,31 +1022,31 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The cap differs between views: the left figure has large fur ear flaps down over the ears, the middle and right figures have a quilted peaked cap with bare ears and only a small fur tuft.",
+     "kind": "off_canon",
+     "detail": "coat reaches below the knee in all views, not mid-thigh; quilting is a puffer-like grid rather than horizontal bands",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches the shins instead of mid-thigh, has a black fur collar not in the brief, and the trousers are plain cloth, not quilted.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The figures stand on a band of snow instead of a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "cap differs: front view brown fur cap with ear flaps down, centre and right views a diamond-quilted visored cap with flaps up; not the same cap",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "The right figure is seen from behind his shoulder, not a true side profile view.",
+     "detail": "snow drift across the bottom instead of a plain cream ground",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "front view: viewer-left hand mostly hidden by the coat",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "d6583be985ed439756e9bb6f79adbddfa7cd7516e418a66792f1f2902b35a8ea": {
@@ -1060,31 +1084,37 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The cap differs between views: a peakless fur cap with flaps down on the left figure, a quilted peaked cap with bare ears on the middle and right figures.",
+     "kind": "off_canon",
+     "detail": "coat reaches the knee, not mid-thigh",
      "source": "review"
     },
     {
      "severity": "medium",
+     "kind": "off_canon",
+     "detail": "cap differs: front view fur ushanka, centre and right views a diamond-quilted visored cap; not the same cap",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "right figure is a back view, not the side profile asked for",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "ankle boots with leg wrappings read as leather rather than canvas boots",
+     "source": "review"
+    },
+    {
+     "severity": "low",
      "kind": "composition",
-     "detail": "The right figure is a full back view and the middle one a side profile, so the three-quarter view asked for is missing.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches the shins instead of mid-thigh, the trousers are plain not quilted, and he wears cloth puttees with leather-toed ankle boots instead of canvas boots.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The figures stand on a band of snow instead of a plain pale cream ground.",
+     "detail": "snow drift across the bottom instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "4f2bbd53f976a760a037d23c5863ccee06766c113a3e5c348a4fd034a5bf9c19": {
@@ -1156,37 +1186,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "identity",
-     "detail": "The middle figure is bare-headed with no cap at all, although the brief asks for the same cap in all three views.",
+     "kind": "off_canon",
+     "detail": "centre view is bare-headed with no cap; subject requires the same cap in all three views",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The cap on the left and right figures is a checked peaked cap with separate round ear muffs, and the lower half of the coat is diamond-quilted instead of stitched in horizontal bands.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches the shins instead of mid-thigh, and he wears cloth puttees with leather ankle boots instead of canvas boots.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The figures stand on a band of snow instead of a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "coat reaches the knee, not mid-thigh; lower half quilted in diamonds rather than horizontal bands",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "A yellow badge sits on the cap of the right figure only.",
+     "kind": "object",
+     "detail": "small yellow badge on the cap front in the right view (no lettering)",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "leather lace-up boots with puttees rather than canvas boots",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "snow drift across the bottom instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "5814df165a099225e89d4bb8bb955060720771382928afcecb363e1436dca014": {
@@ -1196,25 +1226,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle and right figures both show the man's face in side profile (eye, nose and moustache) although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "centre view shows the face in left profile (eye, nose, moustache); subject says the face is never shown",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "right view head turned so the eye, nose and moustache show in profile; should show only the back of the head and one ear",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The left figure wears a flat Gandhi cap while the middle and right figures wear a taller wrapped cap that looks like a small turban.",
+     "kind": "off_canon",
+     "detail": "cap is a round skull cap in the left view and a wrapped turban-like cap in centre/right views; not a Gandhi cap and not consistent",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The left figure's coat has a row of buttons down the middle of the back.",
+     "kind": "off_canon",
+     "detail": "coat buttons run down the centre of the back (left view); coat should button at the front",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "floor gradient band across the bottom",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "7e714231c741b5b9fe18d42d2aa092adc25fe3a9d9adef4eb1d58ab82c9f51d3": {
@@ -1286,37 +1328,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the face in full side profile, and the left and right figures each show an eye and moustache at the edge of the head, although the face is never to be shown.",
+     "kind": "off_canon",
+     "detail": "centre view shows the face in left profile (eye, nose, moustache); subject says the face is never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The headgear in all three views is wrapped in folds like a small turban rather than a plain Gandhi cap.",
+     "kind": "faces",
+     "detail": "left and right views show the moustache tip and cheek beyond the ear; head not turned fully away",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The middle figure's coat has a row of buttons down the back.",
+     "kind": "off_canon",
+     "detail": "cap is a wrapped turban-like cap in all views, not a white Gandhi cap",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "anatomy",
-     "detail": "The left figure's feet both point sideways to the right with the toes showing while the body is seen straight from behind.",
+     "kind": "off_canon",
+     "detail": "coat buttons run down the centre of the back in the centre view",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "A sandy floor band with a reddish smudge at the lower left replaces the plain pale cream ground.",
+     "detail": "floor band across the bottom",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "207f14ea96af9db2feb1387fd2760a62a23b1f2d9df8ffae3d3370d42d875aad": {
@@ -1326,31 +1368,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in side profile (eye, nose and moustache) although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "centre view shows the face in left profile (eye, nose, moustache); subject says the face is never shown",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "identity",
-     "detail": "The right figure has grey hair at the nape while the left and middle figures have the black hair the brief asks for.",
+     "kind": "off_canon",
+     "detail": "right view hair at the nape is grey/white while the left view is black; wrong hair, not the same man",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The left figure wears a flat Gandhi cap while the middle and right figures wear a wrapped cap that looks like a small turban.",
+     "kind": "off_canon",
+     "detail": "cap shape changes (rounded cap left, wrapped turban-like cap centre/right); not a Gandhi cap",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The left figure's coat has a row of buttons down the back.",
+     "kind": "off_canon",
+     "detail": "coat buttons run down the centre of the back in the left view",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "57aafb25f368baa0b89648a134f7d0707d6ecb849f274d4c3f4f142cddf40723": {
@@ -1393,32 +1435,32 @@
    "verdict": "defect",
    "defects": [
     {
-     "severity": "high",
-     "kind": "anatomy",
-     "detail": "The centre mule has only two legs and no hindquarters or tail; its body ends just behind the forelegs.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "identity",
-     "detail": "The load differs in every view: one bundle and a leather saddle in the left view, no saddle and no load in the centre view, and two large bundles on a wooden saddle in the right view.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "object",
-     "detail": "The left view has a leather riding saddle with a metal stirrup instead of a wooden pack saddle.",
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "middle mule carries no pack saddle and no load; subject asks for the load on its back in every view",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "There is no side view at all; the sheet shows two front three-quarter views and a rear view.",
+     "kind": "missing",
+     "detail": "views are front three-quarter, front and back; no side view and no opposite side view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "left view has a riding saddle with a metal stirrup instead of a wooden pack saddle; bundles not visible on its near side",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "mane is long and shaggy, not short and upright",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "f93d8e78256657bb45792194aa446e5b7405c7be352051bbbf68cc111cc4ad44": {
@@ -1468,31 +1510,19 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, a front three-quarter view and a straight rear view; the side view and the side view facing the other way are missing.",
+     "kind": "missing",
+     "detail": "only two views (front three-quarter and rear); no side view and no opposite side view",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "The mane is long and shaggy and falls down the neck instead of being short and upright, and the thin tufted tail makes the animal read as a donkey.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "object",
-     "detail": "The mule wears a halter with a long loose lead rope that the brief does not ask for.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "identity",
-     "detail": "The ears have black tips in the front view and none in the rear view.",
+     "kind": "off_canon",
+     "detail": "mane falls shaggy along the neck rather than short and upright",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "d6377d3cb87a2986fc88621819f27ec3d4aa8693abe2851ee16db410b7cd77e6": {
@@ -1542,31 +1572,19 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, a front three-quarter view and a straight rear view; the side view and the side view facing the other way are missing.",
+     "kind": "missing",
+     "detail": "only two views (front three-quarter and rear); no side view and no opposite side view",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "The mane is long and shaggy and falls down the neck instead of being short and upright, and the thin tufted tail makes the animal read as a donkey.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "object",
-     "detail": "The mule wears a halter with a long loose lead rope that the brief does not ask for.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "composition",
-     "detail": "Both views cast long shadows on a sandy floor instead of standing on a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "mane is shaggy rather than short and upright",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "bac0354c3bd6d7e3ba36ca59fca850e2ba39ba99397cbf6dab0e16e86dc9c6bf": {
@@ -1644,25 +1662,25 @@
    "defects": [
     {
      "severity": "medium",
+     "kind": "missing",
+     "detail": "third view is a rear view, not a side view facing the other way; first two views both face right",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rear view shows only one foot (left of tail); subject asks for both feet visible in every view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
      "kind": "composition",
-     "detail": "The third view on the right is a straight rear view, not a side view facing the other way, and the first two views both turn to the right.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The rear view on the right shows only one foot, where the brief asks for both feet visible in every view.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "Large grey rocks fill the bottom left and bottom right corners and pebbles lie on a sandy floor, where the brief asks for a plain pale cream ground with uncluttered corners.",
+     "detail": "grey rocks in the lower left and right corners and a painted ground; not a plain pale cream ground with clean corners",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "877427d28f6787ee4546a662e194de9e14a7e52a2a96a90950ce633e1cb450a2": {
@@ -1700,31 +1718,31 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The third view on the right is a rear view, not a side view facing the other way, and the first two views both face left.",
+     "kind": "missing",
+     "detail": "views are front three-quarter, three-quarter and rear, both first two facing left; no opposite side view",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "A mossy grey rock sits in the bottom left corner and another rock at the right edge on a sandy floor, where the brief asks for a plain pale cream ground with uncluttered corners.",
+     "kind": "off_canon",
+     "detail": "left view shows only one dark wing bar on the visible wing; subject asks for two bars on each folded wing",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "In the rear view the two feet only just peep out at each side of the tail, and the left view shows a single dark bar on the wing instead of two.",
+     "kind": "missing",
+     "detail": "rear view feet reduced to claw tips either side of the tail",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "anatomy",
-     "detail": "In the left and centre views one leg is dark red and the other pale pink on the same bird.",
+     "kind": "composition",
+     "detail": "rocks in lower-left and right edge on a painted ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "02cbcacd6a062895451730f442d8c538c51e824fa9c5f3c11c77b672fff9c230": {
@@ -1734,25 +1752,31 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The third view on the right is a straight rear view, not a side view facing the other way, and the first two views are nearly the same three-quarter pose both facing right.",
+     "kind": "missing",
+     "detail": "views are three-quarter, three-quarter and rear, first two both facing right; no opposite side view",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "In the rear view the feet are almost hidden, with only claw tips showing at each side of the tail, where the brief asks for both feet visible in every view.",
+     "kind": "anatomy",
+     "detail": "middle view: the two feet merge into one clump of toes with about five claws; second leg hidden",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "object",
-     "detail": "Grey stones lie in the bottom left corner and at the right edge on a sandy floor instead of a plain pale cream ground.",
+     "kind": "missing",
+     "detail": "rear view feet only as claw tips either side of the tail",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "small pebbles lower left and right on a painted ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "72c34cdb18745b3554633f0b431941593085286901455a1c240d63abe61d69a4": {
@@ -1790,37 +1814,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in side profile (eye, nose and beard) although the brief says the face is never shown.",
+     "kind": "faces",
+     "detail": "middle view is a left-facing profile with eye, nose and full black beard; subject requires the face never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The cloth bundle is on the right figure only, though the brief asks for it on his shoulder in every view.",
+     "kind": "missing",
+     "detail": "the cloth bundle on the right shoulder appears only in the right view; left and middle views carry nothing",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The turbans differ: the left and right ones are open at the crown with black hair showing and the right one is whiter, while the middle one is closed.",
+     "kind": "off_canon",
+     "detail": "left and right views show black hair poking out of an open-topped turban crown; the turban reads differently in each view (fawn, grey, cream)",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "The ground has cast shadows and sandy marks instead of being plain.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "off-canon",
-     "detail": "The kurta ends at mid-thigh rather than at the knee.",
+     "detail": "ground streaks and smudges along the bottom edge",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "6cec5d3d588afd4a66b7073922264a92f5ea65772ab3fe9e7b4e6ab1a9024775": {
@@ -1910,31 +1928,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle figure shows the man's face in side profile (eye, nose and beard) although the brief says the face is never shown.",
+     "kind": "faces",
+     "detail": "middle view shows eye, nose and black beard in profile; left and right views show beard edges; subject requires the face never shown",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "bundle on the right shoulder only in the right view; left and middle views carry nothing",
      "source": "review"
     },
     {
      "severity": "medium",
      "kind": "composition",
-     "detail": "The figures walk on a grey road between fields and trees, a full scene instead of a plain pale cream ground.",
+     "detail": "full landscape background (asphalt road, fields, trees) instead of a plain pale cream ground",
      "source": "review"
     },
     {
-     "severity": "medium",
+     "severity": "low",
      "kind": "object",
-     "detail": "The cloth bundle is on the right figure only, though the brief asks for it in every view.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The left figure's beard is grey while the middle and right figures have black beards.",
+     "detail": "modern-looking grey asphalt road surface for a 1947 Punjab country road",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "1f3013922e47cefbbda17efd1696ba98a0e42b5e0dbe3709d1dbe44d143b339c": {
@@ -1944,31 +1962,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The right figure shows the man's face in side profile (eye, nose and grey beard) although the brief says the face is never shown.",
+     "kind": "faces",
+     "detail": "right view turns to a right-facing profile with eye, nose and grey beard; left view shows beard edge; subject requires the face never shown",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "bundle on the right shoulder only in the right view; left and middle views carry nothing",
      "source": "review"
     },
     {
      "severity": "medium",
      "kind": "composition",
-     "detail": "The figures walk on a grey road between fields and trees, a full scene instead of a plain pale cream ground.",
+     "detail": "landscape background with asphalt road and fields instead of a plain pale cream ground",
      "source": "review"
     },
     {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "The cloth bundle is on the right figure only, though the brief asks for it in every view.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The beard is grey on the left and right figures and black on the middle one, and a hanging turban end appears on the middle figure only.",
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "left and middle turbans have an open crown showing black hair; turban tail hangs down the nape in the middle view only",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "934c9d033f18d3c45dc06c9d1cb5e2aa18d6feb157fec34e6d6074300f2e3353": {
@@ -2058,31 +2076,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The left and right views show the rider's face in profile (eye, nose and mouth) although the brief says rider and mule are seen only from behind.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "off-canon",
-     "detail": "In the left and right views the hood lies down on the shoulders and the head is bare with grey hair, where the brief asks for a wool hood over his head; only the centre view has the hood up.",
+     "kind": "faces",
+     "detail": "left and right riders have the hood down and turn to show face in profile (eye, nose, mouth, grey hair); subject requires both seen only from behind with hood over head",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "In the centre view the mule's head and long ears are hidden behind the rider, with only one ear tip showing at the left of the cloak.",
+     "kind": "missing",
+     "detail": "middle view: the mule's head is hidden behind the rider (only an ear tip shows); subject asks for ears and head ahead of him in every view",
      "source": "review"
     },
     {
-     "severity": "low",
-     "kind": "composition",
-     "detail": "The figures stand on a sandy floor with cast shadows instead of a plain pale cream ground.",
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "left and right mules twist their heads round toward the viewer instead of facing away",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "2427efc8d6d244f48a7c27f049aade84fbb5dd176268206b995e4981ec916053": {
@@ -2092,37 +2104,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The centre view shows the rider's whole face turned to the viewer, and the left and right views show his face in profile, although he must be seen only from behind.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
      "kind": "anatomy",
-     "detail": "In the centre view the rider's chest and rein-holding hand face the viewer while the mule under him is seen from behind, so he sits backwards on the saddle.",
+     "detail": "middle rider sits facing the viewer (face, chest and hands toward camera) while the mule is seen from behind: rider faces backward on the mule",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "In the left and right views the hood is down and the head is bare with brown hair, where the brief asks for a wool hood over his head.",
+     "kind": "faces",
+     "detail": "left and right riders have the hood down with face in profile; middle rider face shown frontally",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The mule's head is missing in the centre view and only one ear shows in the right view, where the brief asks for the ears and head ahead of him in every view.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "identity",
-     "detail": "The rider's trousers are blue in the left and right views and olive in the centre view.",
+     "kind": "missing",
+     "detail": "middle and right views: the mule's head is hidden (right shows one ear only)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "5306de77677cc4224cf2e430d0a74253eb041d9c11bfa58b80a7fd8615ff630b": {
@@ -2172,31 +2172,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The left view shows the saddled mule with no rider at all.",
+     "kind": "missing",
+     "detail": "left view has no rider at all: a riderless saddled mule",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The centre view shows the rider's whole face turned right round to the viewer over a back-facing body, and the right view shows part of his face in profile.",
+     "kind": "anatomy",
+     "detail": "middle rider faces the viewer while the mule is seen from behind: rider faces backward",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "middle face shown frontally, right rider face in profile",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The hood is a separate cream fleece hood that does not match the grey-brown blanket cloak.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "In the centre view the mule's head and ears are completely hidden behind the rider.",
+     "kind": "missing",
+     "detail": "middle view: mule's head not visible ahead of the rider",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "7cb455d28153be1b990d59d95f66c30b779f28de6b8c521b2a57b81924dcaa76": {
@@ -2247,36 +2247,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (about 1960); it is clearest on the right figure.",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar in all three views, not the short moustache of the brief.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all three views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "object",
-     "detail": "On the middle figure the rifle butt shows in front of the far hip while the magazine and grip show behind the back, so the parts do not line up as one rifle on his back.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "off-canon",
-     "detail": "The left figure's helmet has no chin strap while the other two views show one.",
+     "kind": "hands",
+     "detail": "left and centre views: viewer-left hand overlaps the rifle butt at hip level and reads as holding it; hands should be empty",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "There is no straight front view: the left figure is turned three-quarter like the middle one.",
+     "detail": "no true front view: left figure is a three-quarter view with eyes glancing aside",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "bc593a48f308c0d51205ca5e4d364f8f575f209945263b84fdec3a609af97a9d": {
@@ -2361,30 +2355,24 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (about 1960) in all three views.",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar on the left figure, not the short moustache of the brief.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all three views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The helmet carries a round badge on the left figure and a white patch on the right figure but nothing on the middle figure.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "off-canon",
-     "detail": "The middle and right figures have stubble shading on the jaw though the brief says clean-shaven.",
+     "kind": "object",
+     "detail": "round badge on the front and side of the helmet (no lettering)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "4325bb62be59919c4cef8ba7baf209bbbb628f8febd1bf41987e31bbd6184792": {
@@ -2395,30 +2383,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (about 1960) in all three views.",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The right figure is a full back view and the middle figure a side profile, so the three-quarter view asked for is missing.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in front and three-quarter views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar on the left figure, not the short moustache of the brief.",
+     "kind": "missing",
+     "detail": "right figure is a back view, not the side profile asked for",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "A green and black sleeve patch appears on the right figure and an orange shoulder stripe on the middle figure, neither on the other views.",
+     "kind": "object",
+     "detail": "green/black flag-like patch on the right sleeve in the back view (no lettering)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "a481eaee14e48bca90a50b88edf1338a2888aaf3b505cf862164bc6f403237d6": {
@@ -2497,30 +2485,36 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the middle and right figures is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1948).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The moustache changes shape between views: a wide curled handlebar on the left figure, a drooping one in the middle and a small one on the right.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "The middle figure's hand rests on a loose wooden rifle butt in front of the coat, so the hand is not empty and the rifle is not all on his back.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a neat moustache",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "A gold badge sits on the beret of the left and middle figures but not the right one.",
+     "kind": "object",
+     "detail": "loose rifle cartridges standing upright in front of the right belt pouch (left view)",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "no true front view: views read as three-quarter, profile, profile",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "small brass beret badge (no lettering)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "42d4128be692fabd0ec20cdc1472ccb3265ce31f3819403977aaa23770999900": {
@@ -2565,30 +2559,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the right figure is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1948).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The moustache is a curled handlebar on the left figure and a plain straight moustache on the other two, not the same shape in every view.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a neat moustache",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "A red and blue badge sits on the beret of the left figure only.",
+     "kind": "object",
+     "detail": "loose rifle cartridges standing in front of the belt pouches (left and centre views)",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "A row of loose brass cartridges hangs below the belt pouches instead of plain closed ammunition pouches.",
+     "kind": "object",
+     "detail": "coloured disc badge on the beret in the left view (no lettering)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "3f745a1bb940bd1f4c38fd50f47563ac0d97fdf9cc0c046eaab99c3998e90e02": {
@@ -2627,30 +2621,36 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the middle and right figures is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1948).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "lettering",
+     "detail": "left view beret badge carries a red pseudo-letter glyph resembling 'e'/'∂'",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The moustache is a curled handlebar on the left figure and a plain moustache on the other two, not the same shape in every view.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a neat moustache",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "composition",
-     "detail": "The ground is not plain: a sandy wash and faint hill shapes run behind the feet.",
+     "detail": "faint sandy ground band and shadow under the figures instead of a plain cream ground",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The left figure has a red and yellow beret badge, chest pockets and three oversized brass shells on the belt that the other two views do not have.",
+     "kind": "object",
+     "detail": "loose cartridges standing in front of the belt pouch (left view)",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "7a3c401993cded810bb458333c0262b2e9e56f8ac279bbc22c80b72108d36255": {
@@ -2661,30 +2661,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the right figure is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1962 Indian soldier).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The coat and trousers change colour: dark olive coat with olive trousers on the left figure, lighter khaki coat with pale tan trousers on the other two.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar on the left figure, not the short moustache of the brief.",
+     "kind": "off_canon",
+     "detail": "greatcoat colour differs: dark olive in the left view, lighter khaki in centre and right views; not the same coat",
      "source": "review"
     },
     {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "The middle figure's hand rests on a rifle butt in front of the coat, so the hand is not empty and the rifle is not all on his back.",
+     "severity": "low",
+     "kind": "composition",
+     "detail": "no true front view: views read as three-quarter, profile, profile",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "c8d12f96b0eac384f3a52ae9814d7590b77afe26b053c853c5115bc0721f512f": {
@@ -2763,30 +2763,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the right figure is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1962 Indian soldier).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "On the left figure the rifle hangs in front of the body under the arm with the hand on its butt, instead of across the back with empty hands.",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar on the left figure, not the short moustache of the brief.",
+     "kind": "hands",
+     "detail": "left view: hand at the viewer's right wraps around the rifle butt at the hip; hands should be empty",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The left figure's far sleeve and collar are a darker olive than the rest of the coat.",
+     "kind": "composition",
+     "detail": "no true front view: views read as three-quarter, profile, profile",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "a603434dbf437d394b58a6c30f118dc36fcc04c33994ea07cbf2a70d18660b1a": {
@@ -2831,30 +2831,30 @@
     {
      "severity": "high",
      "kind": "object",
-     "detail": "The slung rifle on the middle and right figures is an AK-pattern assault rifle with a curved magazine and pistol grip, not a bolt-action rifle, which is wrong for the year (1962 Indian soldier).",
+     "detail": "rifle in all three views is drawn as an AK-type assault rifle (curved box magazine, pistol grip, gas tube over the barrel), not the bolt-action rifle asked for; anachronistic for the period",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "large bushy handlebar moustache in all views instead of a short black moustache",
      "source": "review"
     },
     {
      "severity": "medium",
      "kind": "composition",
-     "detail": "The figures stand on a rocky ridge with snow mountains behind them instead of a plain pale cream ground.",
+     "detail": "snowy mountain range and rocky ridge drawn across the lower third instead of a plain pale cream ground",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The moustache is a large curled handlebar on the left figure, not the short moustache of the brief.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "composition",
-     "detail": "There is no straight front view: the left and middle figures are both three-quarter views.",
+     "kind": "missing",
+     "detail": "no front view: left and centre figures are both three-quarter views",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:15Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "118c9b27fa8549c7f4f194920338eab79005a99a42c193c77042bf9b7fd5b6a6": {
@@ -2904,37 +2904,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The centre and right views show the old man's face in profile (eye, nose and cheek) although the face must never be shown.",
+     "kind": "off_canon",
+     "detail": "middle and right views show the face in profile with a full white beard; canon hill_storyteller: no faces",
      "source": "review"
     },
     {
-     "severity": "high",
-     "kind": "off-canon",
-     "detail": "The centre and right views give him a white beard, which the brief does not ask for and the canon lists as off canon.",
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "left view has no shawl at all; middle and right shawls differ in colour and drape (pale hooded shawl vs dark brown fringed shawl)",
      "source": "review"
     },
     {
-     "severity": "high",
-     "kind": "identity",
-     "detail": "The left view has no shawl at all, the centre view has a pale wrap with a hood-like fold and the right view a darker fringed stole, and the trousers are darker in the centre view, so the three views are not the same man and shawl.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "off-canon",
-     "detail": "The cap is domed with a rolled brim rather than flat-topped.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
+     "severity": "medium",
      "kind": "composition",
-     "detail": "The ledge stands on sandy ground with cast shadows, a loose stone and a weed instead of a plain pale cream ground.",
+     "detail": "the three views sit side by side on one continuous stone ledge so they read as three men together, not one man seated alone; ground and ledge are painted, not a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "6aa0b14bf1c364c27b1816a967ae9236c1c3d79812ab125b7c7ed711450a0615": {
@@ -2944,25 +2932,19 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The right view shows the old man's face in full profile (eye, nose and mouth) where the brief asks for the head turned away with only the back of the head and one ear showing.",
+     "kind": "off_canon",
+     "detail": "right view turns the head to show face in profile with a full white beard; canon hill_storyteller: no faces",
      "source": "review"
     },
     {
-     "severity": "high",
-     "kind": "off-canon",
-     "detail": "The face in the right view has a white beard and moustache, which the brief does not ask for and the canon lists as off canon.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
+     "severity": "medium",
      "kind": "composition",
-     "detail": "The ledge stands on sandy ground with cast shadows and loose pebbles instead of a plain pale cream ground.",
+     "detail": "the three views sit on one continuous ledge with a sandy ground and pebbles, so they read as three men seated together rather than one man alone on a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "bc820bcf7c8aa5d7f702c5ded519aab283e3db8abeea786648378f5c723de1a4": {
@@ -3052,31 +3034,19 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The left and right views both show the old man's face in profile (eye, nose and cheek) although the face must never be shown.",
+     "kind": "off_canon",
+     "detail": "left and right views show the face in profile with a white beard and moustache; canon hill_storyteller: no faces",
      "source": "review"
     },
     {
-     "severity": "high",
-     "kind": "off-canon",
-     "detail": "Both of those faces have a white beard, which the brief does not ask for and the canon lists as off canon.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "off-canon",
-     "detail": "The cap is domed with a rolled brim rather than flat-topped.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
+     "severity": "medium",
      "kind": "composition",
-     "detail": "The ledge stands on sandy ground with cast shadows instead of a plain pale cream ground.",
+     "detail": "the three views share one continuous ledge and painted ground, reading as three men seated together rather than one man alone",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "64ca19a8403dc870ea008998c5afcd7474685e9cdbdb85c1f69d481b52ceaba9": {
@@ -3120,31 +3090,25 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The boots are dark brown on the left figure and pale tan on the other two, and the robe on the right figure is a redder maroon.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "Grey stubble shading covers the jaw and chin in all three views although the brief says a clean-shaven face.",
+     "kind": "off_canon",
+     "detail": "not the same man across views: left view has darker brown boots and brown trousers, middle and right views have light taupe boots and black trousers",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The sash end hangs at the front on the left and middle figures and at the back on the right figure.",
+     "kind": "faces",
+     "detail": "grey shading on chin and jaw in middle and right views reads faintly as stubble against 'clean-shaven'",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "The black hair is long enough to reach the collar, not short.",
+     "kind": "off_canon",
+     "detail": "robe hem ends at the knee rather than falling to the shins",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "6cd4063d4f2769af8e97eaedd3fbd67a680f784a001acd2db85b90efed0b99fb": {
@@ -3182,19 +3146,19 @@
    "defects": [
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The big sash knot with long ends at the hip of the left figure is missing on the middle figure and the ends reappear behind the hip on the right figure.",
+     "kind": "off_canon",
+     "detail": "robe hem ends around the knee/boot top rather than clearly at the shins",
      "source": "review"
     },
     {
      "severity": "low",
      "kind": "hands",
-     "detail": "The left figure's nearer hand shows a thumb and only three fingers.",
+     "detail": "front view right hand is half hidden in the sleeve and robe, only thumb and finger tips show",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "3615307e304c1403ed58ff5703edde6e1ce1124a570dd7bb39c6b4eeaca9e3f5": {
@@ -3238,25 +3202,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The man has a grey moustache in all three views, and a chin tuft on the right figure, although the brief says a clean-shaven face.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "identity",
-     "detail": "The left figure has a string of red and turquoise beads and a pale edge trim that the other views lack, and the right figure's collar is drawn like a hood.",
+     "kind": "off_canon",
+     "detail": "grey moustache and chin stubble in all three views; subject asks for a clean-shaven face",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The hanging sash ends show on the left figure only.",
+     "kind": "object",
+     "detail": "bead necklace in the front view is not asked for and is absent in the other views",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "robe hem ends at the knee rather than the shins",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:17Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:03Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "6c33cbe864dcd85bd1fca2268897ee1b176c69bd2f7800a9715e2c026b2f0903": {
@@ -3266,37 +3230,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The right figure shows the face in profile (eye and nose) although the brief says the face is never shown.",
+     "kind": "missing",
+     "detail": "canvas pack with rolled blanket shown only in the centre view; left view has no pack and right view only a small shoulder satchel at the hip",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The pack and blanket roll are on the middle figure only: the left figure has no pack and the right figure has a small side satchel instead.",
+     "kind": "faces",
+     "detail": "right view head turned so the eye and nose show; should show only the back of the head and one ear",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches below the knee instead of mid-thigh.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The figures stand on a snowfield with footprints instead of a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "coat reaches below the knee, not mid-thigh",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "identity",
-     "detail": "The left figure wears pale olive leg wraps and boots while the other two wear dark boots.",
+     "kind": "composition",
+     "detail": "snowfield ground instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "d659731c4c59710749876861f2112db1e71c83fbc6b31cc5874ee3ad7bd1e79c": {
@@ -3340,37 +3298,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "All three figures show part of the face with an eye visible, most of all the middle one, although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "right view wears a peaked service cap instead of the dark knitted woollen cap",
      "source": "review"
     },
     {
      "severity": "high",
-     "kind": "identity",
-     "detail": "The right figure wears a peaked officer's cap instead of the dark knitted cap of the other two.",
+     "kind": "missing",
+     "detail": "left view has no pack",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The left figure has no pack and a fur collar, while the other two have a pack and a hood.",
+     "kind": "faces",
+     "detail": "all three heads in profile with eye and nose visible; face not hidden",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches below the knee instead of mid-thigh.",
+     "kind": "off_canon",
+     "detail": "coat reaches the knee, not mid-thigh; brown fur collar only in the left view",
      "source": "review"
     },
     {
-     "severity": "medium",
+     "severity": "low",
      "kind": "composition",
-     "detail": "The figures stand on a snowfield instead of a plain pale cream ground.",
+     "detail": "snowfield ground instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "a9e5e7ed077e622cd83165cc6f7e97c796340bcfc1cf66c5412dd35c755125ff": {
@@ -3448,43 +3406,37 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "off-canon",
-     "detail": "The middle and right figures show the face in profile (eye, nose and mouth) although the brief says the face is never shown.",
+     "kind": "off_canon",
+     "detail": "centre view hair is grey/white with an older face while left and right views have brown hair; not the same man",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "left view has no pack",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The middle figure has grey hair and the right figure brown hair.",
+     "kind": "faces",
+     "detail": "centre and right views show eye and nose in profile; face not hidden",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The left figure has no pack or blanket roll, though the brief asks for the pack in every view.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The coat reaches below the knee instead of mid-thigh.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The figures stand on a snowfield instead of a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "coat reaches the knee, not mid-thigh",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "Orange shoulder tabs show on the epaulettes, which the brief does not ask for.",
+     "kind": "composition",
+     "detail": "snowfield ground instead of a plain cream ground",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:16Z",
+   "reviewer": "canon-subagent-bh-a-20261216",
+   "at": "2026-12-16T02:48:02Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "a43e25f92d427ac703003b0a6956bb8d0fc139412098809765ba4a15396a9452": {
@@ -3494,43 +3446,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The left view is a front three-quarter view showing the man's whole face with eyes and moustache, although all three views must be from behind with the face never shown.",
+     "kind": "faces",
+     "detail": "left view is a front three-quarter view with full face (eyes, nose, moustache); subject requires all three views from behind with the face never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "face",
-     "detail": "The right view shows a strip of his profile with the cheek and moustache.",
+     "kind": "off_canon",
+     "detail": "middle and right back views carry the shawl on the image-right shoulder, i.e. his right shoulder, not the left",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The shawl hangs over his right shoulder in the centre and right views, where the brief asks for the left shoulder.",
+     "kind": "composition",
+     "detail": "thin red horizontal line runs across the background at shoulder height behind all three figures",
      "source": "review"
     },
     {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "A thin red horizontal line runs across the background behind the figures at hip height.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "The turban in the right view is open at the crown with a black gap of hair showing, unlike the closed turban in the other two views.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "text",
-     "detail": "A faint pale watermark-like smudge sits in the bottom right corner.",
+     "severity": "low",
+     "kind": "faces",
+     "detail": "right view shows moustache tip past the ear",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "eff8bb64e8ea4a59bf3bdb3f6240788247b7477ba5b2e3e16b41a7213090d3bb": {
@@ -3574,25 +3514,25 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The centre and right views show the man's face in profile with eye, nose and moustache, and the left view shows his cheek and moustache tip, although the face must never be shown.",
-     "source": "review"
-    },
-    {
-     "severity": "high",
-     "kind": "identity",
-     "detail": "The shawl is wrapped round both shoulders in the left view, missing altogether in the centre view and hanging from the right shoulder in the right view, so the three views do not match.",
+     "kind": "faces",
+     "detail": "middle and right views turn to profile showing eye, nose and moustache; left view shows moustache tip; subject requires the face never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "The turban in the left view is open at the crown with a black gap of hair showing, unlike the closed turban in the other two views.",
+     "kind": "missing",
+     "detail": "middle view has no shawl at all",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "right view carries the shawl on his right shoulder (image right) instead of the left",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "69b33cf8564210efcfc7f74909aa30746c90180995a60e4840ecf6a7e30f544c": {
@@ -3664,37 +3604,31 @@
    "defects": [
     {
      "severity": "high",
-     "kind": "face",
-     "detail": "The right view shows the man's face in full profile with eye, nose and moustache, where the brief asks for the head turned away with only the back of the head and one ear showing.",
+     "kind": "faces",
+     "detail": "right view turns to profile showing eye, nose and moustache; subject requires the face never shown",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "identity",
-     "detail": "The shawl is a wide plain wrap draped across the whole back in the left view but a narrow folded stole with a striped border in the centre and right views.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "In the centre and right views the shawl hangs over his right shoulder, where the brief asks for the left shoulder.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "object",
-     "detail": "The turban in the centre view is open at the crown with a black gap of hair showing, unlike the closed turban in the other two views.",
+     "kind": "off_canon",
+     "detail": "middle and right views carry the shawl on his right shoulder (image right); only the left view has it on the left shoulder; shawl size and drape differ between views",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "composition",
-     "detail": "The figures stand on a sandy floor with grass tufts instead of a plain pale cream ground.",
+     "kind": "off_canon",
+     "detail": "middle view turban crown is open showing a black hole of hair",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "feet in back views splay sideways in profile; left view's left foot is a shapeless blob",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:18Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:05Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "27d6ec0619e4b96b3f457bb9522126fd3b80eea6f1db9d4937908418f4abea57": {
@@ -3704,37 +3638,25 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, a front three-quarter view and a rear view; the side view and the side view facing the other way are missing.",
+     "kind": "missing",
+     "detail": "only two views (front three-quarter and rear); no side view and no opposite side view",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The rear view on the right shows no head or horns, where the brief asks for the whole animal with its head in each view.",
+     "kind": "off_canon",
+     "detail": "wool bale is bare white fleece tied with rope, not raw white wool wrapped in brown cloth",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The wool bale on the flank is bare white fleece tied with rope, not wrapped in brown cloth.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
      "kind": "anatomy",
-     "detail": "The rear view has a faint oval outline drawn on the rump around the root of the tail.",
-     "source": "review"
-    },
-    {
-     "severity": "low",
-     "kind": "identity",
-     "detail": "The two sacks on top are both upright in the front view but one lies flat in the rear view.",
+     "detail": "rear view: no bushy tail visible, only a dark vertical slit shape",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "e33a1e2f5c4a097943fe7eac6486c4252465fcce3d429939f01d4ae4316bcaa9": {
@@ -3777,26 +3699,26 @@
    "verdict": "defect",
    "defects": [
     {
-     "severity": "high",
-     "kind": "identity",
-     "detail": "The load differs between the two views: the upper view carries a tan cloth bale with two small sacks on top, and the lower view carries two bare white wool rolls with no sacks.",
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "two side views stacked, both facing left; no front three-quarter view and no view facing the other way",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The sheet has only two views, stacked one above the other and both facing left; there is no front three-quarter view and no side view facing the other way.",
+     "kind": "off_canon",
+     "detail": "load differs between views: top has a brown cloth bale with two sacks on top, bottom has two bare white wool rolls and no salt sacks",
      "source": "review"
     },
     {
-     "severity": "medium",
-     "kind": "off-canon",
-     "detail": "The lower view has bare white wool that is not wrapped in brown cloth and no salt sacks, and in the upper view one sack is brown and the other white.",
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "only one bale visible per side and the wool is not wrapped in brown cloth in the bottom view",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "d4175a369aad0fef290149994d4480f9162dfc03da84089c508a129df19d0810": {
@@ -3834,31 +3756,25 @@
    "defects": [
     {
      "severity": "medium",
-     "kind": "object",
-     "detail": "An open bowl heaped with white salt sits on top of the load in the large upper view and is missing in the lower left view, and the salt sacks hang at the side of the bale instead of two tied sacks on top.",
+     "kind": "missing",
+     "detail": "views are side, three-quarter (both facing left) and rear; no side view facing the other way",
      "source": "review"
     },
     {
      "severity": "medium",
-     "kind": "composition",
-     "detail": "The views are not side by side at one size (one large view above two small ones), the two side views both face left, and the third is a rear view instead of a side view facing the other way.",
-     "source": "review"
-    },
-    {
-     "severity": "medium",
-     "kind": "composition",
-     "detail": "The rear view at the lower right shows no head or horns, where the brief asks for the whole animal with its head in each view.",
+     "kind": "off_canon",
+     "detail": "salt carried as an open pouch with white salt showing on top and sacks hanging at the rear corners, rather than two small tied sacks on top; wool is bare white fleece above a brown bale rather than wool wrapped in brown cloth",
      "source": "review"
     },
     {
      "severity": "low",
-     "kind": "off-canon",
-     "detail": "The white wool is heaped loose on top of the brown wrapped bale instead of being wrapped inside the brown cloth.",
+     "kind": "composition",
+     "detail": "layout is two rows (one view top, two bottom) rather than side by side",
      "source": "review"
     }
    ],
-   "reviewer": "independent-subagent-20261216",
-   "at": "2026-12-16T02:42:19Z",
+   "reviewer": "canon-subagent-bh-b-20261216",
+   "at": "2026-12-16T02:48:07Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "abe2a03ceb0990d7d3bb1445808675629e388ddf1bcb97a98a5d78ccda381599": {

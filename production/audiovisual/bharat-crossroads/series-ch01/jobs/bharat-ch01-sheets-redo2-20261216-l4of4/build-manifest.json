@@ -1,0 +1,39 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "65fbfcbd1b14f22f1fc1533b1088451ee6f44188",
+    "dirty": false
+  },
+  "deadline_seconds": 8763,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l4of4",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "6e38e5b9e40d94b8dff2a7f189868ff8b209a56bb85d3e2c19362603493635c9",
+  "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "9bcb34217b001b9bda530a8f893b7edf33eae2e56296fff3819569e879fd82fd",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-refugee-y1947",
+   "prompt": "exactly three views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, every view from behind, his back to the viewer and his head facing away like his body, so only the back of his head, neck and ears show: left a straight rear view; centre a rear view from behind and slightly to his left; right a rear view from behind and slightly to his right; standing upright, heels toward the viewer; an adult refugee of the 1947 Partition of Punjab, a grown clean-shaven man of about forty, a dusty off-white cotton kurta shirt to the knee, loose white cotton pyjama trousers, a faded fawn cloth turban wound closed over the whole top of his head, the same fawn turban in every view, worn leather sandals, a large cotton cloth bundle tied with a knot resting on top of his right shoulder, steadied by his right hand with five fingers; the bundle is carried the same way on the same right shoulder in all three views; the same man, turban, clothes and bundle, identical in every view",
+   "seed": 96210,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, child, boy, suspenders, breeches, European clothes, cap, open turban, hair showing through the turban, missing bundle, bundle on the left shoulder, road, asphalt, fields, trees, church, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-rider-wool",
+   "prompt": "exactly three views of the same rider seated astride the same dark brown pack mule, in one row, left to right, with wide empty space between them on a plain flat pale cream ground; in every view rider and mule both face away from the viewer and are seen from behind: on the left a rear three-quarter view from behind the mule's left hindquarter; in the centre a straight rear view; on the right a rear three-quarter view from behind the mule's right hindquarter; the mule's neck stretches forward and its head and both long ears show ahead of the rider, pointing away from the viewer, in every view; the rider sits facing forward the same way as the mule, his back to the viewer, a man wrapped from head to knee in a heavy grey-brown wool blanket cloak with its wool hood pulled up over his head and drawn forward, so only the back of the hood shows, his legs on either side of the mule and his feet in stirrups; the mule's four legs stand on the ground; the same rider, hooded cloak and mule, identical in every view",
+   "seed": 96213,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, hood down, bare head, grey hair, rider facing the viewer, rider facing backwards, twisted neck, riderless mule, empty saddle, standing man, rider merged with the animal, mule looking back, mule head turned toward the viewer, headless mule, hidden mule head, extra legs, extra fingers, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-storyteller-default",
+   "prompt": "exactly three views of the same group of three men, in one row, left to right, each group on its own short low flat stone ledge with wide empty space between the three groups on a plain flat pale cream ground; every view seen from behind, all three men with their backs to the viewer and their heads facing away, so only the backs of their heads show: on the left a straight rear view; in the centre a rear view from behind and slightly to the left; on the right a rear view from behind and slightly to the right; in each group an old Himalayan foothill storyteller sits in the middle with his knees bent, two village listeners sit close beside him, one on each side, facing the same way; the storyteller is clean-shaven, with thin white hair at the nape under a plain pale grey round woollen cap with a flat top, a plain undyed oatmeal woollen shawl wrapped round both shoulders and over his back, a long cream cotton shirt and loose cotton trousers; each listener is a clean-shaven village man with short black hair, a plain brown woollen shawl round his shoulders over a white cotton shirt; the same three men, cap and shawls, identical in every view",
+   "seed": 96214,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, white beard, long beard, moustache, standing figure, fourth person, extra listeners, one man alone, flat cap, newsboy cap, European cap, hood, missing shawl, different shawl colours, lantern, sand, pebbles, Union Jack, church, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-villager-default",
+   "prompt": "exactly three views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, every view from behind, his back to the viewer and his head facing away like his body, so only the back of his head, neck and ears show: left a straight rear view; centre a rear view from behind and slightly to his left; right a rear view from behind and slightly to his right; standing upright, heels toward the viewer; a mid-century Indian village man waiting in a queue to vote in 1952, a lean clean-shaven man of about forty, a plain white cotton turban wound closed over the whole top of his head, a little black hair at the nape, a plain white long cotton kurta shirt to the knee, a white cotton dhoti, a folded brown woollen shawl lying over his left shoulder, which is on the left side of the picture as we look at his back, the same shawl on the same shoulder in every view, bare feet with the heels toward the viewer; the same man, white turban, clothes and shawl, identical in every view",
+   "seed": 96215,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, bare head, cap, open turban, grey hair, shawl on the right shoulder, missing shawl, feet pointing sideways, horizontal line, red line, tricolour, star, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

@@ -13,10 +13,6 @@
    "positive": "only the named characters and the stated animals appear",
    "negative": "extra person, extra animal, duplicate figure"
   },
-  "identity": {
-   "positive": "each character matches the anchor's face, age, hair and marks",
-   "negative": "different face, changed age, changed features"
-  },
   "lettering": {
    "positive": "every surface is plain and unlettered",
    "negative": "text, letters, writing, signage, watermark"
@@ -32,22 +28,20 @@
  },
  "lint": [],
  "review_lines": [
-  "hands (seen 4x): count the fingers of every hand and check each hand joins its arm at the wrist",
+  "hands (seen 6x): count the fingers of every hand and check each hand joins its arm at the wrist",
   "limbs (seen 7x): check every arm and leg joins its own body and no limb is extra or missing",
-  "extra_figure (seen 1x): count the people and animals against the shot's cast and stated animals",
-  "identity (seen 18x): compare each face with its anchor: face, age, hair and marks",
+  "extra_figure (seen 14x): count the people and animals against the shot's cast and stated animals",
   "lettering (seen 19x): look for any letter, number or sign; every surface must be plain",
-  "off_canon (seen 19x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
-  "prop_object (seen 15x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
-  "composition (seen 19x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
-  "style (seen 5x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
+  "off_canon (seen 17x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
+  "prop_object (seen 8x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
+  "composition (seen 14x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge"
  ],
  "calibrate": [],
  "registry": [
   {
    "id": null,
    "date": null,
-   "title": "hands: learned from 4 recorded defect(s)",
+   "title": "hands: learned from 6 recorded defect(s)",
    "what": "count the fingers of every hand and check each hand joins its arm at the wrist",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -55,7 +49,7 @@
    "status": "open",
    "defect_kind": "hands",
    "named_gate": "stills-gate",
-   "incidents": 4,
+   "incidents": 6,
    "basis": "symptom"
   },
   {
@@ -75,7 +69,7 @@
   {
    "id": null,
    "date": null,
-   "title": "extra_figure: learned from 1 recorded defect(s)",
+   "title": "extra_figure: learned from 14 recorded defect(s)",
    "what": "count the people and animals against the shot's cast and stated animals",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -83,21 +77,7 @@
    "status": "open",
    "defect_kind": "extra_figure",
    "named_gate": "checkline",
-   "incidents": 1,
-   "basis": "symptom"
-  },
-  {
-   "id": null,
-   "date": null,
-   "title": "identity: learned from 18 recorded defect(s)",
-   "what": "compare each face with its anchor: face, age, hair and marks",
-   "evidence": "learning/defects.jsonl (eav learn)",
-   "covers": [],
-   "gate": null,
-   "status": "open",
-   "defect_kind": "identity",
-   "named_gate": "identitygate",
-   "incidents": 18,
+   "incidents": 14,
    "basis": "symptom"
   },
   {
@@ -117,7 +97,7 @@
   {
    "id": null,
    "date": null,
-   "title": "off_canon: learned from 19 recorded defect(s)",
+   "title": "off_canon: learned from 17 recorded defect(s)",
    "what": "compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -125,13 +105,13 @@
    "status": "open",
    "defect_kind": "off_canon",
    "named_gate": null,
-   "incidents": 19,
+   "incidents": 17,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "prop_object: learned from 15 recorded defect(s)",
+   "title": "prop_object: learned from 8 recorded defect(s)",
    "what": "check each object the subject names: present, the stated count and form, nothing extra or malformed",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -139,13 +119,13 @@
    "status": "open",
    "defect_kind": "prop_object",
    "named_gate": null,
-   "incidents": 15,
+   "incidents": 8,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "composition: learned from 19 recorded defect(s)",
+   "title": "composition: learned from 14 recorded defect(s)",
    "what": "check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -153,32 +133,18 @@
    "status": "open",
    "defect_kind": "composition",
    "named_gate": null,
-   "incidents": 19,
-   "basis": "symptom"
-  },
-  {
-   "id": null,
-   "date": null,
-   "title": "style: learned from 5 recorded defect(s)",
-   "what": "compare line, finish, light, corners and image edges with the title's frozen references and style pack",
-   "evidence": "learning/defects.jsonl (eav learn)",
-   "covers": [],
-   "gate": null,
-   "status": "open",
-   "defect_kind": "style",
-   "named_gate": null,
-   "incidents": 5,
+   "incidents": 14,
    "basis": "symptom"
   }
  ],
  "basis": {
   "hands": {
-   "incidents": 4,
+   "incidents": 6,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 1
+    "anchor": 4
    },
    "recurring": true
   },
@@ -193,23 +159,11 @@
    "recurring": true
   },
   "extra_figure": {
-   "incidents": 1,
+   "incidents": 14,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {
-    "anchor": 1
-   },
-   "recurring": false
-  },
-  "identity": {
-   "incidents": 18,
-   "basis": "symptom",
-   "verified_incidents": 0,
-   "causes": {},
-   "scopes": {
-    "anchor": 18
-   },
+   "scopes": {},
    "recurring": true
   },
   "lettering": {
@@ -223,42 +177,32 @@
    "recurring": true
   },
   "off_canon": {
-   "incidents": 19,
+   "incidents": 17,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 19
+    "anchor": 17
    },
    "recurring": true
   },
   "prop_object": {
-   "incidents": 15,
+   "incidents": 8,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 15
+    "anchor": 8
    },
    "recurring": true
   },
   "composition": {
-   "incidents": 19,
+   "incidents": 14,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 19
-   },
-   "recurring": true
-  },
-  "style": {
-   "incidents": 5,
-   "basis": "symptom",
-   "verified_incidents": 0,
-   "causes": {},
-   "scopes": {
-    "anchor": 5
+    "anchor": 14
    },
    "recurring": true
   }
