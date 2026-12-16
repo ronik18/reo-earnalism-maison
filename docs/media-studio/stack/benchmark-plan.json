@@ -16,22 +16,22 @@
  },
  "offers": [
   {
-   "id": "gen4.5@3s",
+   "id": "gen4.5@720p/3s",
    "candidate": "gen4.5",
    "pool": "runway",
    "usd": 0.36,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:78; 12 cr/s x 3 s; duration and resolution not stated on the price page"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:78; stack/runway-durations-firsthand.md; 12 cr/s x 3 s; duration 2-10 s and ratio 1280:720 documented"
   },
   {
-   "id": "gen4_turbo@3s",
+   "id": "gen4_turbo@720p/3s",
    "candidate": "gen4_turbo",
    "pool": "runway",
    "usd": 0.15,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:79; 5 cr/s x 3 s; older control; resolution not stated"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:79; stack/runway-durations-firsthand.md; 5 cr/s x 3 s; older control; duration 2-10 s and ratio 1280:720 documented"
   },
   {
    "id": "kling_4@720p/3s",
@@ -39,8 +39,8 @@
    "pool": "runway",
    "usd": 0.48,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:33; list price 15.7 cr/s x 3 s = 47.1, rounded up to 48 cr; 3 s only from a search excerpt"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:33; stack/runway-durations-firsthand.md; list price 15.7 cr/s x 3 s = 47.1, rounded up to 48 cr; duration 3-30 s documented"
   },
   {
    "id": "wan3@720p/3s",
@@ -48,8 +48,8 @@
    "pool": "runway",
    "usd": 0.3,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:48; 10 cr/s x 3 s; duration range only from a search excerpt"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:48; stack/runway-durations-firsthand.md; 10 cr/s x 3 s; duration 2-30 s documented"
   },
   {
    "id": "happywan@720p/3s",
@@ -57,80 +57,8 @@
    "pool": "runway",
    "usd": 0.3,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:42; 10 cr/s x 3 s, text or image input (input video is charged extra and is not used)"
-  },
-  {
-   "id": "hailuo3@768p/3s",
-   "candidate": "hailuo3",
-   "pool": "runway",
-   "usd": 0.32,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:75; 10 cr/s x 3 s + 2 cr for one start frame; 768p, not 720p; 3 s not stated; not yet in the ledger policy"
-  },
-  {
-   "id": "veo3.1_fast-noaudio@4s",
-   "candidate": "veo3.1_fast",
-   "pool": "runway",
-   "usd": 0.4,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:84; 10 cr/s x 4 s (planned at 4 s because 3 s is not stated anywhere first-hand)"
-  },
-  {
-   "id": "gemini_omni_flash_1.2@720p/3s",
-   "candidate": "gemini_omni_flash_1.2",
-   "pool": "runway",
-   "usd": 0.22,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:91; 7 cr/s x 3 s + 1 cr for one reference; not yet in the ledger policy"
-  },
-  {
-   "id": "gen4.5@5s",
-   "candidate": "gen4.5",
-   "pool": "runway",
-   "usd": 0.6,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:78; 12 cr/s x 5 s; resolution not stated"
-  },
-  {
-   "id": "gen4_turbo@5s",
-   "candidate": "gen4_turbo",
-   "pool": "runway",
-   "usd": 0.25,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:79; 5 cr/s x 5 s; older control; resolution not stated"
-  },
-  {
-   "id": "kling_4@720p/5s",
-   "candidate": "kling_4",
-   "pool": "runway",
-   "usd": 0.79,
-   "basis": "first-hand",
    "supported": "yes",
-   "source": "stack/runway-prices-firsthand.md:33; list price 15.7 cr/s x 5 s = 78.5, rounded up to 79 cr"
-  },
-  {
-   "id": "wan3@720p/5s",
-   "candidate": "wan3",
-   "pool": "runway",
-   "usd": 0.5,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:48; 10 cr/s x 5 s"
-  },
-  {
-   "id": "happywan@720p/5s",
-   "candidate": "happywan",
-   "pool": "runway",
-   "usd": 0.5,
-   "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:42; 10 cr/s x 5 s, no input video"
+   "source": "stack/runway-prices-firsthand.md:42; stack/runway-durations-firsthand.md; 10 cr/s x 3 s, text or image input (input video is charged extra and is not used); duration 2-45 s documented"
   },
   {
    "id": "hailuo3@768p/5s",
@@ -138,26 +66,98 @@
    "pool": "runway",
    "usd": 0.52,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:75; 10 cr/s x 5 s + 2 cr for one start frame; 768p, not 720p; not yet in the ledger policy"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:75; stack/runway-durations-firsthand.md; 10 cr/s x 5 s + 2 cr for one start frame; 768p, not 720p; 5 s is the documented minimum (3 s is not offered); not yet in the ledger policy"
   },
   {
-   "id": "veo3.1_fast-noaudio@5s",
+   "id": "veo3.1_fast-noaudio@720p/4s",
    "candidate": "veo3.1_fast",
    "pool": "runway",
-   "usd": 0.5,
+   "usd": 0.4,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:84; 10 cr/s x 5 s; 5 s not stated first-hand"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:84; stack/runway-durations-firsthand.md; 10 cr/s x 4 s with audio set to false (audio defaults to true and costs more); durations offered are 4, 6 and 8 s only"
   },
   {
-   "id": "gemini_omni_flash_1.2@720p/5s",
+   "id": "gemini_omni_flash_1.2@720p/3s",
    "candidate": "gemini_omni_flash_1.2",
    "pool": "runway",
-   "usd": 0.36,
+   "usd": 0.22,
    "basis": "first-hand",
-   "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:91; 7 cr/s x 5 s + 1 cr for one reference; not yet in the ledger policy"
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:91; stack/runway-durations-firsthand.md; 7 cr/s x 3 s + 1 cr for one reference; duration 3-15 s documented; not yet in the ledger policy"
+  },
+  {
+   "id": "gen4.5@720p/6s",
+   "candidate": "gen4.5",
+   "pool": "runway",
+   "usd": 0.72,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:78; stack/runway-durations-firsthand.md; 12 cr/s x 6 s"
+  },
+  {
+   "id": "gen4_turbo@720p/6s",
+   "candidate": "gen4_turbo",
+   "pool": "runway",
+   "usd": 0.3,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:79; stack/runway-durations-firsthand.md; 5 cr/s x 6 s; older control"
+  },
+  {
+   "id": "kling_4@720p/6s",
+   "candidate": "kling_4",
+   "pool": "runway",
+   "usd": 0.95,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:33; stack/runway-durations-firsthand.md; list price 15.7 cr/s x 6 s = 94.2, rounded up to 95 cr"
+  },
+  {
+   "id": "wan3@720p/6s",
+   "candidate": "wan3",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:48; stack/runway-durations-firsthand.md; 10 cr/s x 6 s"
+  },
+  {
+   "id": "happywan@720p/6s",
+   "candidate": "happywan",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:42; stack/runway-durations-firsthand.md; 10 cr/s x 6 s, no input video"
+  },
+  {
+   "id": "hailuo3@768p/6s",
+   "candidate": "hailuo3",
+   "pool": "runway",
+   "usd": 0.62,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:75; stack/runway-durations-firsthand.md; 10 cr/s x 6 s + 2 cr for one start frame; 768p, not 720p; not yet in the ledger policy"
+  },
+  {
+   "id": "veo3.1_fast-noaudio@720p/6s",
+   "candidate": "veo3.1_fast",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:84; stack/runway-durations-firsthand.md; 10 cr/s x 6 s with audio set to false"
+  },
+  {
+   "id": "gemini_omni_flash_1.2@720p/6s",
+   "candidate": "gemini_omni_flash_1.2",
+   "pool": "runway",
+   "usd": 0.43,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:91; stack/runway-durations-firsthand.md; 7 cr/s x 6 s + 1 cr for one reference; not yet in the ledger policy"
   },
   {
    "id": "gen4_image@1080p",
@@ -202,7 +202,7 @@
    "usd": 0.84,
    "basis": "first-hand",
    "supported": "unknown",
-   "source": "stack/runway-prices-firsthand.md:77; 28 cr/s x 3 s = 84 cr (the 56-credit minimum is 2 s)"
+   "source": "stack/runway-prices-firsthand.md:77; 28 cr/s x 3 s = 84 cr (the 56-credit minimum is 2 s); the request has no duration field, so the billed length follows the input clip, whose length limits were not read"
   },
   {
    "id": "wan2.2-ti2v-5b@720p/5s",
@@ -228,7 +228,7 @@
    "id": "stage1",
    "purpose": "screening",
    "caps": {
-    "runway": 21.0,
+    "runway": 22.0,
     "gemini": 0.0,
     "gpu": 0.0
    },
@@ -238,13 +238,13 @@
      "kind": "fixed",
      "fixtures": 6,
      "offers": [
-      "gen4.5@3s",
-      "gen4_turbo@3s",
+      "gen4.5@720p/3s",
+      "gen4_turbo@720p/3s",
       "kling_4@720p/3s",
       "wan3@720p/3s",
       "happywan@720p/3s",
-      "hailuo3@768p/3s",
-      "veo3.1_fast-noaudio@4s",
+      "hailuo3@768p/5s",
+      "veo3.1_fast-noaudio@720p/4s",
       "gemini_omni_flash_1.2@720p/3s"
      ],
      "rerolls": 0
@@ -276,7 +276,7 @@
    "id": "stage2",
    "purpose": "selection",
    "caps": {
-    "runway": 11.0,
+    "runway": 9.9,
     "gemini": 0.0,
     "gpu": 9.0
    },
@@ -289,14 +289,14 @@
      "compare": 3,
      "compare_min": 2,
      "eligible": [
-      "gen4.5@5s",
-      "gen4_turbo@5s",
-      "kling_4@720p/5s",
-      "wan3@720p/5s",
-      "happywan@720p/5s",
-      "hailuo3@768p/5s",
-      "veo3.1_fast-noaudio@5s",
-      "gemini_omni_flash_1.2@720p/5s"
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
      ],
      "rerolls": 0,
      "held_out": false
@@ -338,14 +338,14 @@
      "compare": 2,
      "compare_min": 2,
      "eligible": [
-      "gen4.5@5s",
-      "gen4_turbo@5s",
-      "kling_4@720p/5s",
-      "wan3@720p/5s",
-      "happywan@720p/5s",
-      "hailuo3@768p/5s",
-      "veo3.1_fast-noaudio@5s",
-      "gemini_omni_flash_1.2@720p/5s"
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
      ],
      "rerolls": 0,
      "held_out": true
@@ -356,7 +356,7 @@
    "id": "stage4",
    "purpose": "integration",
    "caps": {
-    "runway": 5.0,
+    "runway": 5.1,
     "gemini": 0.0,
     "gpu": 2.0
    },
@@ -369,14 +369,14 @@
      "compare": 1,
      "compare_min": 1,
      "eligible": [
-      "gen4.5@5s",
-      "gen4_turbo@5s",
-      "kling_4@720p/5s",
-      "wan3@720p/5s",
-      "happywan@720p/5s",
-      "hailuo3@768p/5s",
-      "veo3.1_fast-noaudio@5s",
-      "gemini_omni_flash_1.2@720p/5s"
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
      ],
      "rerolls": 1,
      "held_out": false

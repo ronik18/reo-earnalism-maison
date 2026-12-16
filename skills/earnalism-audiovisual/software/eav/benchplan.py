@@ -436,9 +436,23 @@ def sign_test_p(wins: int, losses: int) -> Fraction:
     return min(Fraction(1), Fraction(2 * sum(comb(n, k) for k in range(top, n + 1)), 2 ** n))
 
 
+def _alpha(alpha) -> Fraction:
+    """alpha as an exact fraction: a finite real number strictly between 0 and 1 (a bool is refused)."""
+    if isinstance(alpha, bool) or not isinstance(alpha, (int, float, Decimal, Fraction)):
+        raise ValueError("alpha must be a number strictly between 0 and 1")
+    if isinstance(alpha, (float, Decimal)) and not math.isfinite(alpha):
+        raise ValueError("alpha must be a finite number strictly between 0 and 1")
+    a = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))
+    if not 0 < a < 1:
+        raise ValueError("alpha must be strictly between 0 and 1")
+    return a
+
+
 def min_wins(n: int, alpha=0.05):
     """The fewest wins of n non-tied pairs whose two-sided sign-test p is below alpha, or None."""
-    a = Fraction(str(alpha))
+    if not _count(n):
+        raise ValueError("n must be a whole number of at least 0")
+    a = _alpha(alpha)
     for w in range((n + 1) // 2, n + 1):
         if sign_test_p(w, n - w) < a:
             return w
@@ -447,6 +461,10 @@ def min_wins(n: int, alpha=0.05):
 
 def wilson(k: int, n: int, z: float):
     """Wilson score interval for k of n at the normal quantile z; n = 0 gives (0, 1)."""
+    if not (_count(k) and _count(n)) or k > n:
+        raise ValueError("k and n must be whole numbers with 0 <= k <= n")
+    if isinstance(z, bool) or not isinstance(z, (int, float)) or not math.isfinite(z) or z <= 0:
+        raise ValueError("z must be a finite number above 0")
     if n == 0:
         return (0.0, 1.0)
     p, d = k / n, 1 + z * z / n
@@ -462,6 +480,11 @@ def verdict(wins, losses, ties, *, held_out, rater, alpha=0.05, min_pairs=8) -> 
         raise ValueError(f"rater must be one of {', '.join(RATERS)}")
     if not (_count(wins) and _count(losses) and _count(ties)):
         raise ValueError("wins, losses and ties must be whole numbers of at least 0")
+    if not isinstance(held_out, bool):
+        raise ValueError("held_out must be true or false")
+    if not _count(min_pairs, 1):
+        raise ValueError("min_pairs must be a whole number of at least 1")
+    a = _alpha(alpha)
     n = wins + losses
     p = sign_test_p(wins, losses)
     why = []
@@ -469,19 +492,29 @@ def verdict(wins, losses, ties, *, held_out, rater, alpha=0.05, min_pairs=8) -> 
         why.append("not held-out data: exploratory only")
     if n < min_pairs:
         why.append(f"too few non-tied pairs ({n}, at least {min_pairs} needed)")
-    if p >= Fraction(str(alpha)):
+    if p >= a:
         why.append(f"p {float(p):.6g} is not below alpha {alpha}")
     leader = "a" if wins > losses else "b" if losses > wins else None
+    if leader is None and not why:      # cannot happen with a valid alpha; kept so no input can name a tie clear
+        why.append("wins and losses are equal")
     lo, hi = wilson(wins, n, Z90)
     return {"verdict": "no_clear_difference" if why else "clear_difference",
             "reason": "; ".join(why) or "held-out data, enough non-tied pairs, p below alpha",
             "claim": CLAIMS[rater], "leader": leader, "wins": wins, "losses": losses, "n": n, "ties": ties,
-            "p": float(p), "alpha": alpha, "rater": rater, "held_out": bool(held_out), "wilson90": [lo, hi]}
+            "p": float(p), "alpha": alpha, "rater": rater, "held_out": held_out, "wilson90": [lo, hi]}
 
 
 def combine(human, model_assisted) -> dict:
     """Two arms, never pooled. Opposite leaders with either one clear: no clear difference. Otherwise the human
     verdict stands with the AI-assessed one attached; with no human verdict the AI-assessed one is returned as it is."""
+    for name, arm in (("human", human), ("model_assisted", model_assisted)):
+        if arm is None:
+            continue
+        if (not isinstance(arm, dict) or arm.get("verdict") not in ("clear_difference", "no_clear_difference")
+                or arm.get("leader") not in ("a", "b", None)
+                or (arm["verdict"] == "clear_difference" and arm["leader"] is None)):
+            raise ValueError(f"{name} must be a result of verdict(): a verdict, and a leader of a, b or none "
+                             "(a clear difference needs a leader)")
     if human is None and model_assisted is None:
         return {"verdict": "no_clear_difference", "reason": "no ratings", "leader": None, "claim": None,
                 "human": None, "model_assisted": None}
@@ -503,6 +536,12 @@ def combine(human, model_assisted) -> dict:
 
 def holm(pvalues: dict) -> dict:
     """Holm step-down adjusted p-values (never above 1, never below an earlier step)."""
+    if not isinstance(pvalues, dict):
+        raise ValueError("p-values must be given as a mapping of name to p")
+    for k, v in pvalues.items():
+        if (isinstance(v, bool) or not isinstance(v, (int, float, Decimal, Fraction))
+                or (isinstance(v, (float, Decimal)) and not math.isfinite(v)) or not 0 <= v <= 1):
+            raise ValueError(f"p-value for {k!r} must be a number from 0 to 1")
     order = sorted(pvalues, key=lambda k: (pvalues[k], str(k)))
     m, out, run = len(order), {}, 0
     for i, k in enumerate(order):
@@ -513,9 +552,9 @@ def holm(pvalues: dict) -> dict:
 
 def cost_per_accepted_second(generation_usd, correction_usd, accepted_seconds):
     """Dollars (rounded up to the micro-dollar) per accepted second; None when nothing was accepted."""
-    g, c, s = (Decimal(str(x)) for x in (generation_usd, correction_usd, accepted_seconds))
-    if g < 0 or c < 0 or s < 0:
-        raise ValueError("generation, correction and accepted seconds must not be negative")
+    g, c, s = (_money(x) for x in (generation_usd, correction_usd, accepted_seconds))
+    if g is None or c is None or s is None:
+        raise ValueError("generation, correction and accepted seconds must be finite numbers of at least 0")
     if s == 0:
         return None
     return ((g + c) / s).quantize(MICRO, rounding=ROUND_CEILING)

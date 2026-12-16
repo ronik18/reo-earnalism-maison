@@ -36,7 +36,9 @@ It is not a controller and keeps no state. Money is `Decimal`, never a float com
 ## Verdict
 `verdict --wins W --losses L [--ties T] --rater human|model-assisted [--held-out]`: exact two-sided sign test on non-tied
 pairs. `clear_difference` needs held-out data, at least `min_pairs` non-tied pairs and p below alpha, for either rater;
-anything else is `no_clear_difference` with the reason. Every verdict carries `claim`: "human preference" or
+anything else is `no_clear_difference` with the reason. Malformed input is refused with an error and no verdict: alpha must be a
+finite number strictly between 0 and 1, `min_pairs` a whole number of at least 1, `held_out` true or false; the other
+helpers (`min_wins`, `wilson`, `holm`, `combine`, `cost_per_accepted_second`) refuse out-of-range input the same way. Every verdict carries `claim`: "human preference" or
 "AI-assessed preference (not human preference)", a leader (a, b or none) and a 90% Wilson interval. `combine` never
 adds the two arms' counts: opposite leaders with either arm clear give no clear difference; otherwise the human verdict
 stands with the AI-assessed one attached; with no human verdict the AI-assessed one is returned labelled

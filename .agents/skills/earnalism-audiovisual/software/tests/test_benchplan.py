@@ -608,6 +608,101 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(bp.min_wins(8), 8)
 
 
+class InputDomains(unittest.TestCase):
+    """Malformed caller input must be refused, never turned into a verdict or a figure (supervisor finding C-031)."""
+
+    def test_the_reported_case_is_refused(self):
+        # verdict(0, 0, 0, held_out=True, alpha=2, min_pairs=-1) once returned clear_difference with no leader
+        with self.assertRaises(ValueError):
+            bp.verdict(0, 0, 0, held_out=True, rater="human", alpha=2, min_pairs=-1)
+
+    def test_verdict_refuses_alpha_outside_the_open_interval(self):
+        for bad in (0, 1, 2, -0.05, 1.0, 0.0, float("nan"), float("inf"), True, False, "0.05", None,
+                    Decimal("NaN"), Fraction(3, 2)):
+            with self.subTest(alpha=bad), self.assertRaises(ValueError):
+                bp.verdict(10, 0, 0, held_out=True, rater="human", alpha=bad)
+
+    def test_verdict_refuses_min_pairs_below_one_or_not_whole(self):
+        for bad in (0, -1, True, False, 8.0, "8", None):
+            with self.subTest(min_pairs=bad), self.assertRaises(ValueError):
+                bp.verdict(10, 0, 0, held_out=True, rater="human", min_pairs=bad)
+
+    def test_verdict_refuses_held_out_that_is_not_a_bool(self):
+        for bad in (1, 0, "yes", "no", None, [True]):
+            with self.subTest(held_out=bad), self.assertRaises(ValueError):
+                bp.verdict(10, 0, 0, held_out=bad, rater="human")
+
+    def test_no_valid_input_names_a_tie_or_an_empty_table_clear(self):
+        for alpha in (0.05, 0.5, 0.999999, Fraction(999, 1000)):
+            for n in range(0, 13):
+                for w in range(0, n + 1):
+                    r = bp.verdict(w, n - w, 0, held_out=True, rater="human", alpha=alpha, min_pairs=1)
+                    if r["verdict"] == "clear_difference":
+                        self.assertIsNotNone(r["leader"], (alpha, w, n))
+                        self.assertGreaterEqual(r["n"], 1)
+                        self.assertLess(r["p"], float(alpha))
+
+    def test_reviewed_defaults_are_unchanged(self):
+        import inspect
+        sig = inspect.signature(bp.verdict)
+        self.assertEqual(sig.parameters["alpha"].default, 0.05)
+        self.assertEqual(sig.parameters["min_pairs"].default, 8)
+        self.assertEqual(bp.verdict(8, 0, 0, held_out=True, rater="human")["verdict"], "clear_difference")
+        self.assertEqual(bp.verdict(7, 0, 0, held_out=True, rater="human")["verdict"], "no_clear_difference")
+
+    def test_accepted_alpha_types_agree(self):
+        ref = bp.verdict(9, 1, 0, held_out=True, rater="human", alpha=0.05)["verdict"]
+        for a in (Decimal("0.05"), Fraction(1, 20)):
+            self.assertEqual(bp.verdict(9, 1, 0, held_out=True, rater="human", alpha=a)["verdict"], ref)
+        self.assertEqual(bp.min_wins(10, Fraction(1, 20)), bp.min_wins(10, 0.05))
+
+    def test_min_wins_refuses_bad_input(self):
+        for n, alpha in ((-1, 0.05), (True, 0.05), (8.0, 0.05), (8, 0), (8, 1), (8, 2), (8, float("nan")), (8, True)):
+            with self.subTest(n=n, alpha=alpha), self.assertRaises(ValueError):
+                bp.min_wins(n, alpha)
+
+    def test_wilson_refuses_bad_input(self):
+        for k, n, z in ((5, 4, 1.6), (-1, 4, 1.6), (1, -4, 1.6), (True, 4, 1.6), (1.0, 4, 1.6), (1, 4, 0), (1, 4, -1.6),
+                        (1, 4, float("nan")), (1, 4, float("inf")), (1, 4, True), (1, 4, "1.6")):
+            with self.subTest(k=k, n=n, z=z), self.assertRaises(ValueError):
+                bp.wilson(k, n, z)
+
+    def test_holm_refuses_bad_p_values(self):
+        for bad in ({"a": -0.1}, {"a": 1.1}, {"a": float("nan")}, {"a": True}, {"a": "0.01"}, {"a": None}, [0.01, 0.02]):
+            with self.subTest(p=bad), self.assertRaises(ValueError):
+                bp.holm(bad)
+        self.assertEqual(bp.holm({}), {})
+        self.assertEqual(bp.holm({"a": 0, "b": 1}), {"a": 0, "b": 1})
+
+    def test_cost_refuses_bad_input(self):
+        for g, c, s in ((-1, 0, 10), (1, -1, 10), (1, 0, -10), (float("nan"), 0, 10), (1, 0, float("inf")),
+                        (True, 0, 10), ("1", 0, 10), (1, None, 10), (Decimal("Infinity"), 0, 10)):
+            with self.subTest(g=g, c=c, s=s), self.assertRaises(ValueError):
+                bp.cost_per_accepted_second(g, c, s)
+        self.assertIsNone(bp.cost_per_accepted_second(1, 0, 0))
+
+    def test_combine_refuses_a_hand_made_clear_verdict_without_a_leader(self):
+        ok = bp.verdict(10, 0, 0, held_out=True, rater="human")
+        for bad in ({"verdict": "clear_difference", "leader": None}, {"verdict": "win", "leader": "a"},
+                    {"verdict": "clear_difference", "leader": "c"}, {"leader": "a"}, "clear_difference", 1):
+            with self.subTest(arm=bad), self.assertRaises(ValueError):
+                bp.combine(bad, None)
+            with self.subTest(arm=bad, side="model"), self.assertRaises(ValueError):
+                bp.combine(ok, bad)
+
+    def test_cli_refuses_the_reported_flags_and_prints_no_verdict(self):
+        cases = (("--alpha", "2", "--min-pairs", "-1"), ("--alpha", "2"), ("--min-pairs", "0"), ("--alpha", "nan"),
+                 ("--alpha", "0"), ("--alpha", "1"))
+        for extra in cases:
+            buf = io.StringIO()
+            with self.subTest(extra=extra), redirect_stdout(buf):
+                rc = cli.main(["bench-plan", "verdict", "--wins", "0", "--losses", "0", "--rater", "human",
+                               "--held-out", *extra])
+            self.assertEqual(rc, 1, extra)
+            self.assertIn("FAIL", buf.getvalue())
+            self.assertNotIn("clear_difference", buf.getvalue())
+
+
 class Cli(unittest.TestCase):
     def run_cli(self, *argv):
         buf = io.StringIO()

@@ -1,0 +1,54 @@
+# Production briefs (editorial/briefs)
+
+A brief is a plan for one long film, written before any script. It says what the film is for, what it may claim, which
+source backs each claim, how it would be built, and what is still unknown. It is **not a script**, **not an accepted
+production** and **not a clearance**. Nothing in it is frozen or approved. Acceptance criteria are frozen elsewhere, before
+any costly generation (U11.4). Rights, publication and spending stay with the owner.
+
+## Fixed sections (every brief, this order; U11.3: every determination filled with a reason, or write what is missing
+and who decides)
+
+1 Status line. 2 Audience and narrative promise. 3 Pillar identity. 4 Duration and structure (beat table). 5 Camera,
+lighting, animation by lane. 6 Audio direction. 7 Fact table, then debated or uncertain list. 8 Visual evidence and rights.
+9 Deliverables and derivatives. 10 Acceptance. 11 Budget. 12 Open questions and owner decisions. 13 Sources not opened.
+
+## Fact classes (from `flagship/earth-stops/acceptance-contract-draft.md`; no second scheme)
+
+S sourced, D derived (arithmetic from S constants, rerun by script), P principle, M a named model, X unsupported
+(not spoken, not shown).
+
+## Source-status vocabulary (exactly one per fact row)
+
+| Status | Meaning |
+|---|---|
+| `opened` | Page fetched in the named session and the supporting passage read. Row quotes it (25 words or fewer) or paraphrases it with the figure. |
+| `lead, not opened` | Host refused, not on the allowed list, or not tried. Not usable in a script until opened. |
+| `conflict` | Two opened sources disagree. Both are given. No side is picked. |
+
+Wikipedia-only claims are marked "Wikipedia only" and not used for anything central. A figure from memory is
+`lead, not opened`. Open access does not make a figure free to reuse: record a licence only if its page was read, else
+"licence not read".
+
+## Other labels
+
+Chicxulub-type beats: established, modelled (name the paper), uncertain or debated. Forgotten Worlds elements: historical
+evidence, scholarly interpretation, artistic reconstruction (ours, labelled). Lanes: deterministic, premium, open-weight.
+
+Briefs: `chicxulub-first-24-hours.md` (target Thu 11 Feb 2027), `antikythera-mechanism.md` (target Thu 25 Feb 2027).
+Dates are calendar targets, not commitments.
+
+## Principal's review, 16 December 2026 (15:27 UTC)
+
+Checked by fetching the pages again and searching the fetched text for the exact words quoted in the fact tables:
+20 quoted passages on five pages, all found (Gulick 2019 and DePalma 2019 on pmc.ncbi.nlm.nih.gov; arXiv 2403.00040 and
+2203.15045; the Wikipedia page on the mechanism). The DePalma page does carry both "Montana" and "North Dakota", as row
+CX-26 says. Freeth 2021 (pmc PMC7955085) answered with a browser-check page on two tries, so its three sampled rows
+(AM-01, AM-02, AM-05) were not re-read here and rest on the worker's read; nothing was done to get past the check.
+The other rows were not sampled.
+
+State of both briefs: DRAFT, sample-checked, not accepted as the basis of a script. Before a script is written from
+either: open a primary source for every central figure that is Wikipedia only (listed in each brief's section 12 and 13),
+compute the class D figures by script, and settle the Short hooks flagged for replacement. Active per-title cap: AGENTS.md
+gives US$10 per title and says the title overrides in `rates.json` stand; a new title has no override, so US$10 applies
+until the owner says otherwise.
+

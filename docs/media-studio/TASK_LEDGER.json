@@ -75,10 +75,13 @@
     },
     {
       "id": "C2",
-      "status": "PENDING",
+      "status": "PARTIALLY VERIFIED",
       "depends_on": [
         "C1"
-      ]
+      ],
+      "note": "16 Dec: first two briefs drafted (Chicxulub: 33 fact rows, 26 opened, 6 conflicts, 1 lead; Antikythera: 28 rows, 26 opened, 2 conflicts, 11 Wikipedia only). Sources were opened on allowed hosts only. The principal fetched five of the pages again and found all 20 sampled quotations; one page answered with a browser check and its three rows were not re-read. DRAFT: not accepted as the basis of a script until primary sources replace the Wikipedia-only central figures and the class D figures are computed. Three more films of the quarter have no brief yet.",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "editorial/briefs/README.md, editorial/briefs/chicxulub-first-24-hours.md, editorial/briefs/antikythera-mechanism.md; VALIDATION_EVIDENCE.md row of 16 Dec 2026 (C2 briefs)"
     },
     {
       "id": "D1",
@@ -90,9 +93,9 @@
     {
       "id": "D2",
       "status": "BLOCKED",
-      "blocked_by": "the freeze gates of stack/benchmark-design.md section 13: fixtures and held-out seal not written; durations and resolutions per candidate not read first-hand; five candidate ids not in the ledger policy; editing and audio arms not fully specified; third-party terms unread; no owner go-ahead for a first paid stage (not requested); Runpod key missing; Gemini reviewer off by the owner",
-      "note": "16 Dec: design corrected without spend. Version 1 was reviewed by a second model (32 findings) and by the supervisor (six, C-025 to C-030); all accepted. Version 2 plans every stage at its worst case under the 85 percent line, admits a compared set only if its paired cells are funded whole, uses one rule for a clear difference (held-out fixtures, 8 non-tied pairs, exact sign test), separates the owner's ratings from AI ratings, and turns the Gemini arm off. The arithmetic is done by eav bench-plan check (eav/benchplan.py, 81 tests): plan arithmetic ok, runnable no. The Runway balance receipt exists (runway/balance-read-20261216.json). NOT RUN: no generation, no rating, no provider call.",
-      "evidence": "stack/benchmark-design.md (version 2), stack/benchmark-plan.json, stack/benchmark-plan-check.txt, stack/benchmark-design-review.md, stack/benchmark-design-disposition.md; tests/test_benchplan.py"
+      "blocked_by": "the freeze gates of stack/benchmark-design.md section 13: fixtures and held-out seal not written; image tiers and the edit model's input limits not read (video durations are read); five candidate ids not in the ledger policy; editing and audio arms not fully specified; third-party terms unread; no owner go-ahead for a first paid stage (not requested); Runpod key missing; Gemini reviewer off by the owner",
+      "note": "16 Dec: design corrected without spend. Version 1 was reviewed by a second model (32 findings) and by the supervisor (six, C-025 to C-030); all accepted. Version 2 plans every stage at its worst case under the 85 percent line, admits a compared set only if its paired cells are funded whole, uses one rule for a clear difference (held-out fixtures, 8 non-tied pairs, exact sign test), separates the owner's ratings from AI ratings, and turns the Gemini arm off. The arithmetic is done by eav bench-plan check (eav/benchplan.py, 81 tests): plan arithmetic ok, runnable no. The Runway balance receipt exists (runway/balance-read-20261216.json). NOT RUN: no generation, no rating, no provider call. Later on 16 Dec: the supervisor's audit of 3ed86119 found that verdict() accepted an out-of-range alpha and min_pairs (C-031); fixed with domain checks in every statistics helper, 94 tests. Durations of the eight video candidates read first-hand from the API reference: hailuo3 has no 3 s clip and veo3.1_fast no 5 s clip, so paired comparisons now use 6 s; stage caps 22 + 9.90 + 13 + 5.10; plan check arithmetic ok, runnable no, 7 gate lines.",
+      "evidence": "stack/benchmark-design.md (version 2), stack/benchmark-plan.json, stack/benchmark-plan-check.txt, stack/benchmark-design-review.md, stack/benchmark-design-disposition.md; tests/test_benchplan.py; stack/runway-durations-firsthand.md; supervision/CODEX_FINDINGS.md C-025 to C-031"
     },
     {
       "id": "D3",
@@ -104,7 +107,14 @@
     {
       "id": "D4",
       "status": "TESTED",
-      "note": "Blender 5.3.1 and Manim 0.22.1 render two test shots on this machine (no graphics card): 720p planet shot 8.6 s a frame, 1080p chart about 13 s in all. Stills seen by the principal. Open: a real Earth map (the test planet is procedural), an Eevee comparison, clouds that keep moving, setup snippet re-run from scratch."
+      "note": "Blender 5.3.1 and Manim 0.22.1 render on this machine without a graphics card. 16 Dec, second pass: shot A now uses a real NASA Blue Marble colour map (Commons 3840 px reduction, sha256 pinned, kept out of git), north up, west-to-east spin, a separate cloud shell that keeps moving after the ground stops; 144 frames at 1280x720 in 1,423.8 s on four CPUs; Eevee works headless (23.4 s a frame, two frames); setup snippet re-run from an empty folder. The principal fetched the map again (hash equal), sampled ten places for orientation, rendered four frames again (match within 0.006 of 255) and looked at the stills. NOT accepted for a film: the cloud shell is procedural and looks it; no real cloud data; no 1080p render; licence recorded as a United States public-domain notice plus NASA's usage text, publication clearance not given.",
+      "evidence": "render/README.md, render/assets.md, render/earth_spin.py, render/fetch_earth_map.py, render/evidence/; VALIDATION_EVIDENCE.md rows of 16 Dec 2026 (rendering lane); supervision/CODEX_FINDINGS.md C-032",
+      "open": [
+        "real cloud data under read terms, or render the film shot without the shell (decided in G2)",
+        "1080p render and a full Eevee comparison",
+        "NASA item page (host not allowed)",
+        "publication clearance: owner"
+      ]
     },
     {
       "id": "E1",

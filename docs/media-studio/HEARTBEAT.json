@@ -1,22 +1,20 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T15:10:24Z",
+  "heartbeat_at": "2026-12-16T15:30:05Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "10832d42f00e5b53dc6feaf2d3506630d81d2f62",
+  "head_when_written": "3ed8611922c27fc80b812cc6e2bd7abb6de340a2",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T15:10Z",
-  "next_package": "D4 acceptance when its worker reports; C2 briefs; D2 fixtures (no spend); A4 when the runner gets a card",
-  "next_step": "D2 design milestone is committed: version 2, plan, plan check, dispositions (R-01 to R-32, C-025 to C-030). Next no-spend steps of D2, in order: read each candidate's durations and resolutions first-hand (gate G2), write the 38 fixture records with the held-out text kept out of the public repository and only a hash committed, then the anonymiser, order seed and rating packet. D4: look at the worker's stills before accepting; its files are not committed until then. A4: when run.log on the Mac ends with RUNNER DONE read FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines; exchange-collect; decisions row; colab-profiles.md status; delete the two job files holding signed links. Links valid until 2026-12-16T18:59Z. S2: live reviewer BLOCKED by the owner. G1: contract draft. Runpod: owner stores the key.",
-  "agents_running": [
-    "D4 render lane: real Earth map, licence record, cloud shell, Eevee test (sonnet): writes only docs/media-studio/render/ (uncommitted while it runs)"
-  ],
+  "checkpoint_at": "2026-12-16T15:29Z",
+  "next_package": "D2 fixtures (no spend); C2 second research pass and the three remaining briefs; A4 when the runner gets a card",
+  "next_step": "D2 and D4 no-spend milestones are committed. D2: design version 2 with first-hand durations (comparisons at 6 s), plan and check output, verdict input validation (C-031, 94 tests). Next no-spend steps of D2, in order: write the 38 fixture records with the held-out text kept out of the public repository and only a hash committed; read image tiers and the edit model's input limits; then the anonymiser, order seed and rating packet. D4: TESTED with a real Earth map, not accepted for a film; open items are in TASK_LEDGER.json D4.open. C2: two draft briefs are committed and sample-checked; next is a second research pass (primary sources for the Wikipedia-only central figures, class D figures by script), then briefs for the three remaining films of the quarter. A4: when run.log on the Mac ends with RUNNER DONE read FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines (units from the difference; never write the balance into the repository); exchange-collect; decisions row; colab-profiles and lessons; delete the two job files holding signed links from the Mac folder. The signed links expire at 18:59 UTC; any new start on the Mac needs the owner's approval.",
+  "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 4,
-    "PARTIALLY VERIFIED": 5,
+    "PARTIALLY VERIFIED": 6,
     "RUNNING": 2,
     "BLOCKED": 5,
-    "PENDING": 10,
+    "PENDING": 9,
     "TESTED": 2
   },
   "packages": {
@@ -29,7 +27,7 @@
     "B2": "PARTIALLY VERIFIED",
     "B3": "PARTIALLY VERIFIED",
     "C1": "PARTIALLY VERIFIED",
-    "C2": "PENDING",
+    "C2": "PARTIALLY VERIFIED",
     "D1": "PARTIALLY VERIFIED",
     "D2": "BLOCKED",
     "D3": "PENDING",

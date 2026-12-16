@@ -12,6 +12,10 @@ own caps, could not fund its paired comparisons, called an AI rater "human", and
 - Prices are credits x US$0.01 from `runway-prices-firsthand.md` (the provider's documentation page, read 16 Dec 2026), at
   the worst case for the stated input. They were not read from the account's billing page. `evidence.md` is not used for
   any price (AD-13).
+- Durations and output sizes of the eight video candidates were read first-hand from the provider's API reference on
+  16 Dec 2026, 15:14 UTC (`runway-durations-firsthand.md`). Two offers this plan first assumed are not offered
+  (`hailuo3` at 3 s, `veo3.1_fast` at 5 s). The comparison length is now 6 s for every candidate and the stage figures
+  below are recomputed. "Documented" is what the page says; nothing was generated to test it.
 
 ## 1. What this benchmark can and cannot establish
 
@@ -35,7 +39,7 @@ commercial effect. A model that is never compared is reported INSUFFICIENT EVIDE
 
 | Pool (owner's envelope, AGENTS.md 16 Dec 2026) | Cap | Allocated to stages | State |
 |---|---|---|---|
-| Runway API credits | US$50 | 21 + 11 + 13 + 5 = 50 | authorised; funded balance read 16 Dec and covers the cap (figure not kept) |
+| Runway API credits | US$50 | 22 + 9.90 + 13 + 5.10 = 50 | authorised; funded balance read 16 Dec and covers the cap (figure not kept) |
 | Gemini API | US$10 | 0 | reviewer arm OFF: the owner has said no additional paid Gemini calls (section 9) |
 | Managed GPU (Runpod) | US$15 | 9 + 2 = 11 | authorised; no key stored, so the balance is unread and nothing can run |
 | All | US$75 | | |
@@ -85,15 +89,18 @@ nothing is bought.
 
 Screened (8), each at its 720p-class tier, no audio where a no-audio rate exists, at most one start frame or reference:
 `gen4.5`, `gen4_turbo` (older control), `kling_4`, `wan3`, `happywan`, `hailuo3` (768p), `veo3.1_fast`,
-`gemini_omni_flash_1.2`. Unit prices and their source lines are in the plan file.
+`gemini_omni_flash_1.2`. Unit prices and their source lines are in the plan file. Documented clip lengths differ:
+`hailuo3` starts at 5 s and `veo3.1_fast` offers 4, 6 or 8 s only, so the one whole-second length all eight share below
+8 s is 6 s. Paired comparisons use 6 s for every candidate, because unequal lengths would break the blinding and the
+fairness of a forced choice. Screening uses 3 s, or the candidate's documented minimum where that is longer.
 
 Left out, and why:
 
 | Candidate | Why it is not in the plan | Reported as |
 |---|---|---|
-| `seedance2_5` | US$1.50 for 5 s at 720p. Screening it adds US$5.40, which stage 1 cannot carry beside the eight. A pair with even the cheapest screened partner funds 5 cells in stage 2 (6 are the minimum) and 6 in stage 3 (8 are needed for a clear difference) | INSUFFICIENT EVIDENCE at this budget |
-| `veo3.1` | US$1.00 for 5 s without audio. Screening it adds US$4.80, which stage 1 cannot carry beside the eight. In stage 3 only a pair with one of the two cheapest candidates would fund 8 held-out cells. `veo3.1_fast` is screened; it is a different model and says nothing about this one | INSUFFICIENT EVIDENCE at this budget |
-| `kling_4_5` | No 720p tier (480p draft or 1080p at US$1.23 for 5 s), so it cannot join a same-tier comparison | INSUFFICIENT EVIDENCE at this budget |
+| `seedance2_5` | US$1.80 for 6 s at 720p; its shortest clip is 4 s. Screening it adds US$7.20, which stage 1 cannot carry beside the eight. A pair with even the cheapest screened partner (US$2.10 a cell) funds 4 cells in stage 2 (6 are the minimum) and 5 in stage 3 (8 are needed for a clear difference) | INSUFFICIENT EVIDENCE at this budget |
+| `veo3.1` | US$1.20 for 6 s without audio. Screening it (4 s clips) adds US$4.80, which stage 1 cannot carry beside the eight. In stage 3 its cheapest pair (US$1.50 a cell) funds 7 held-out cells, one short of a clear difference. `veo3.1_fast` is screened; it is a different model and says nothing about this one | INSUFFICIENT EVIDENCE at this budget |
+| `kling_4_5` | No 720p tier (480p draft or 1080p at US$1.48 for 6 s), so it cannot join a same-tier comparison | INSUFFICIENT EVIDENCE at this budget |
 | `pixverse_v7` and the other priced Runway models | Not in the reviewed candidate list. Adding one is a design change, made before the freeze or not at all | not assessed |
 | MiniMax H3 downloadable weights | Rejected by AD-10 (licence excludes the USA, UK, EU and Korea). The hosted `hailuo3` stays a candidate; whether the hosted route carries any of that licence is not established | rejected |
 | MAGI-2 | Not hosted on Runway; no public licence for the flagship | not assessed |
@@ -157,29 +164,35 @@ rater agent is given nothing but the review packet. "Blinded where feasible" (U1
 
 | Stage | Purpose | Runway cap | 85% line | Planned worst case | What it may claim |
 |---|---|---|---|---|---|
-| 1 | screening | 21 | 17.85 | 17.22 | nothing statistical |
-| 2 | selection | 11 | 9.35 | 6 to 12 paired cells, by the survivors' prices | exploratory only |
-| 3 | confirmation, held-out fixtures | 13 | 11.05 | 7 to 12 paired cells for the two finalists | the one confirming test |
-| 4 | one real scene | 5 | 4.25 | 3 or 4 shots with one re-roll each | integration, not preference |
+| 1 | screening | 22 | 18.70 | 18.42 | nothing statistical |
+| 2 | selection | 9.90 | 8.415 | 6 to 11 paired cells, by the survivors' prices | exploratory only |
+| 3 | confirmation, held-out fixtures | 13 | 11.05 | 6 to 12 paired cells for the two finalists | the one confirming test |
+| 4 | one real scene | 5.10 | 4.335 | 3 or 4 shots with one re-roll each | integration, not preference |
 
-Stage 1. Six screening fixtures x 8 candidates at 3 s (4 s for `veo3.1_fast`): US$15.18. Three editing fixtures x 4 image
-candidates: US$1.20. One `aleph2` edit: US$0.84. No re-rolls: a failed first take is the measurement. One rule removes a
+Stage 1. Six screening fixtures x 8 candidates at 3 s (5 s for `hailuo3` and 4 s for `veo3.1_fast`, their documented
+minimums): US$16.38. Three editing fixtures x 4 image candidates: US$1.20. One `aleph2` edit: US$0.84. Total US$18.42
+against a line of US$18.70. No re-rolls: a failed first take is the measurement. One rule removes a
 candidate: critical defects in 3 or more of its 6 clips, or it cannot take the fixture's reference or duration. At most
 three survive, ranked by first-pass acceptance, ties to the cheaper. The AI-blind arm judges against the written
 critical-defect list; the owner may overrule. Six clips cannot rank models reliably (a candidate with 60 percent true
 acceptance is ranked above one with 40 percent only about two times in three), so a survivor list is a cost control, not a finding.
+Screening clips are not all the same length, so they are judged one by one against the defect list and never side by side.
 
-Stage 2. The 12 comparison fixtures, 5 s. Up to three survivors, paired by fixture. Of the 56 possible sets of three, 33
-fund at least 6 cells; every pair funds at least 6. If the three survivors cannot fund 6 cells, the dearest is dropped
-by rule. Fixtures are taken in a seeded order balanced across the six categories. GPU pool: 12 Wan2.2 TI2V clips and a
+Stage 2. The 12 comparison fixtures, 6 s. Up to three survivors, paired by fixture. Of the 56 possible sets of three, only
+4 fund at least 6 cells (each is `gen4_turbo` and `gemini_omni_flash_1.2` with one of `wan3`, `happywan`, `veo3.1_fast` or
+`hailuo3`); of the 28 pairs, 23 do. The five pairs that do
+not are `kling_4` with `gen4.5`, `hailuo3`, `happywan`, `veo3.1_fast` or `wan3`. If the three survivors cannot fund 6
+cells, the dearest is dropped by rule; if the remaining pair cannot either, the stage reports INSUFFICIENT EVIDENCE for
+that pair and does not rank it. Fixtures are taken in a seeded order balanced across the six categories. GPU pool: 12 Wan2.2 TI2V clips and a
 four-clip pilot, US$7.20 against a line of US$7.65, when the GPU route is open. Output: two finalists. Everything from this stage
 is exploratory, because the finalists are chosen on it.
 
-Stage 3. The 12 held-out fixtures, two finalists, 5 s. 27 of the 28 possible pairs fund at least 8 cells; `gen4.5` with
-`kling_4` funds 7, which allows a statement of direction only. The conclusions of stage 2 and the analysis below are
+Stage 3. The 12 held-out fixtures, two finalists, 6 s. 23 of the 28 possible pairs fund at least 8 cells. `kling_4` with
+`gen4.5` funds 6, and `kling_4` with `hailuo3`, `happywan`, `veo3.1_fast` or `wan3` funds 7: for those five pairs the
+stage can state a direction only, never a clear difference. The conclusions of stage 2 and the analysis below are
 written down before the held-out set is opened and are not changed afterwards.
 
-Stage 4. One real scene of a title, 3 or 4 key shots of 5 s, one finalist, one re-roll allowed per shot. `kling_4` cannot
+Stage 4. One real scene of a title, 3 or 4 key shots of 6 s, one finalist, one re-roll allowed per shot. `kling_4` cannot
 fund three shots with re-rolls inside this stage. It starts only after the owner has approved that title's references,
 and its clips enter a published film only after that film's own rights, clearance and acceptance gates. It records real
 manual minutes, failures and the cost per accepted second.
@@ -242,7 +255,7 @@ this is cleared here: clearance is the owner's.
 | Plan arithmetic | checked by `eav bench-plan check`: no errors |
 | Plan frozen | NO: draft |
 | Prices first-hand | Runway yes (documentation page, not the billing page); GPU no |
-| Durations and resolutions per candidate | UNKNOWN for most: the price page does not state them. To be read from the provider's API reference first-hand |
+| Durations and resolutions per candidate | READ first-hand for the eight video candidates (`runway-durations-firsthand.md`); two assumed offers were not offered and are replaced. NOT read: image tiers, the input-length limits of `aleph2`, whether audio changes the price of `wan3` and `happywan`. Documented is not tested |
 | Candidate ids in the ledger policy | NO for five ids (section 4) |
 | Fixtures written, held-out set sealed, critical-defect list and rubric written | NO |
 | Anonymiser, order seed, rating packet, statistics on ratings | NOT BUILT (the plan check and the sign-test rules exist) |
