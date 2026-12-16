@@ -1,0 +1,13 @@
+{
+  "provider": "gemini",
+  "checks": [
+    {
+      "check": "models.list",
+      "ok": true,
+      "http_status": 200,
+      "date": "2026-12-16T10:43:51Z",
+      "model": "gemini-3.1-flash-lite",
+      "evidence": "docs/media-studio/gemini/models-list-20261216.json"
+    }
+  ]
+}

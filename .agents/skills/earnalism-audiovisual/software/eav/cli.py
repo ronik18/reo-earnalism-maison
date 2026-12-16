@@ -13670,7 +13670,7 @@ ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare")   # acceptance re
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
+            "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "edgegate": cmd_edgegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "sound-cues": cmd_sound_cues, "plan-shots": cmd_plan_shots, "heard": cmd_heard, "owner-sitting": cmd_owner_sitting, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
@@ -13841,6 +13841,39 @@ def _parser():
     s.add_argument("--title", help="the spoken title, exactly (default: the source's title)")
     s.add_argument("--author", help="the spoken author, exactly (required when the source names none)")
     s.add_argument("--closing", help="the spoken closing words, exactly (required; never defaulted)")
+    from . import provider_spend
+    sp = sub.add_parser("provider-spend", help="hosted-provider spend ledger (Gemini, Runway, Runpod): reserve the "
+                                              "worst case before a billable call, settle or release after; status")
+    spsub = sp.add_subparsers(dest="spend_command", required=True)
+
+    def spend(name, help):
+        s = spsub.add_parser(name, help=help)
+        s.add_argument("--ledger", default=str(provider_spend.DEFAULT_LEDGER))
+        s.add_argument("--policy", default=str(provider_spend.DEFAULT_POLICY))
+        return s
+    s = spend("reserve", "reserve one attempt's worst case (refused: exit 1, nothing written)")
+    for flag in ("provider", "project", "request-id", "model", "model-version", "candidate-sha256", "source-sha256"):
+        s.add_argument(f"--{flag}", required=True)
+    s.add_argument("--attempt", type=int, default=1)
+    s.add_argument("--request", required=True, help='JSON: {"input_tokens": {...}, "max_output_tokens": n, ...} '
+                                                    'or {"units": "..."}')
+    s.add_argument("--readiness", help="the provider's readiness receipt (default: beside the ledger)")
+    s.add_argument("--purpose", choices=provider_spend.PURPOSES, default="work",
+                   help="smoke: the policy's owner-authorised smoke allowance (default work: the full gate)")
+    s = spend("settle", "record an attempt's usage and/or displayed bill (outcome unknown keeps the worst case)")
+    s.add_argument("--key", required=True)
+    s.add_argument("--outcome", required=True, choices=provider_spend.OUTCOMES)
+    s.add_argument("--usage", help="JSON usage object")
+    s.add_argument("--gemini-usage-metadata", help="JSON usageMetadata from a Gemini response")
+    s.add_argument("--grounding-requests", type=int, default=0)
+    s.add_argument("--billed-usd")
+    s = spend("release", "free an attempt that was never sent")
+    s.add_argument("--key", required=True)
+    s.add_argument("--reason", required=True)
+    spend("status", "totals, open and unreconciled attempts, readiness, and the ledger's limitation")
+    s = spend("month", "record the provider's displayed spend outside this ledger (billing baseline) for a UTC month")
+    for flag in ("provider", "project", "month", "baseline-usd", "read-at", "source"):
+        s.add_argument(f"--{flag}", required=True)
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")

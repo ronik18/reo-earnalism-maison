@@ -1,0 +1,68 @@
+{
+  "schema": "eav.provider-spend-policy/1",
+  "set_by": "owner, 16 Dec 2026: pilot envelope US$75 (Runway US$50, Gemini US$10, managed GPU on Runpod US$15), \"Yes, authorized.\"; Gemini soft threshold US$8 and hard maximum US$10 per calendar month from the supervisor's Gemini provisioning handoff of 16 Dec 2026; Runway cap 5,000 credits at US$0.01 (ARCHITECTURE_DECISIONS.md AD-15)",
+  "month_convention": "UTC calendar month (YYYY-MM of the reservation's UTC time). A provider's own reset (Google Cloud billing in Pacific time) and a local-currency cap differ from it; a reservation counts in the month it was reserved, wherever it is settled.",
+  "amounts": "US$ as decimal strings; never a JSON float",
+  "pilot": {"providers": ["gemini", "runway", "runpod"], "hard_usd": "75"},
+  "providers": {
+    "gemini": {
+      "limit": "month",
+      "hard_usd": "10",
+      "soft_usd": "8",
+      "soft_action": "route_cheaper_or_reduce",
+      "max_attempts": 2,
+      "projects": ["earnalism"],
+      "pricing": "tokens",
+      "models": {
+        "gemini-3.1-flash-lite": {
+          "input_usd_per_mtok": {"text": "0.25", "image": "0.25", "video": "0.25", "audio": "0.50"},
+          "output_usd_per_mtok": "1.50",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": null,
+          "price_read": {"source_url": "https://aistudio.google.com/docs/pricing (where https://ai.google.dev/gemini-api/docs/pricing now redirects)", "date": "2026-12-16", "read_by": "principal, at first hand from this runtime at 10:53 UTC; agrees with the supervisor's handoff", "first_hand": true, "note": "Standard paid tier, per million tokens: input US$0.25 text, image or video and US$0.50 audio; output US$1.50 'including thinking tokens'. Batch and Flex rates are not used. The thinking page says the output cap 'sets the maximum number of tokens a response can generate, including thought tokens', so max_output_tokens bounds thinking too"}
+        },
+        "gemini-4-hydrogen": {
+          "input_usd_per_mtok": {"text": "1.50", "image": "1.50", "video": "1.50"},
+          "output_usd_per_mtok": "7.50",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": "gemini-3.1-flash-lite",
+          "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "no audio input rate was given, so audio input is an unknown price and is refused"}
+        },
+        "gemini-4-carbon": {
+          "input_usd_per_mtok": {"text": "4.00", "image": "4.00", "video": "4.00"},
+          "output_usd_per_mtok": "20.00",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": "gemini-4-hydrogen",
+          "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "no audio input rate was given, so audio input is an unknown price and is refused"}
+        }
+      },
+      "tools": {
+        "search_grounding": {"usd_per_request": "0.014", "free_allowance_assumed": false, "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "US$14 per 1,000 grounded requests beyond a shared free allowance; the allowance is never assumed, so every grounded request is priced"}}
+      },
+      "smoke": {"model": "gemini-3.1-flash-lite", "max_requests": 4, "hard_usd": "0.02", "max_attempts": 1, "requires_checks": ["models.list"], "authorised": "owner, 16 Dec 2026: at most four generateContent smoke requests in total, aggregate worst-case reservation at most US$0.02, one attempt each, no retry"},
+      "unpriced": "context caching, cache storage and any modality or tool without a rate here are unknown prices and are refused"
+    },
+    "runway": {
+      "limit": "total",
+      "hard_usd": "50",
+      "max_attempts": 2,
+      "projects": null,
+      "pricing": "units",
+      "unit": "credits",
+      "usd_per_unit": "0.01",
+      "price_read": {"source_url": "https://docs.dev.runwayml.com/guides/pricing/", "date": "2026-12-16", "read_by": "principal (docs/media-studio/stack/runway-prices-firsthand.md)", "first_hand": true, "note": "AD-15: 5,000 credits = US$50; the caller states each job's worst-case credits from that table"},
+      "models": ["gen4.5", "gen4_turbo", "gen4_image", "gen4_image_turbo", "aleph2", "act_two", "veo3.1", "veo3.1_fast", "kling2.5_turbo_pro", "kling3.0_standard", "kling3.0_pro", "kling_4_flash", "kling_4", "kling_4_5", "seedance2", "seedance2_fast", "seedance2_5", "seedance2_5_flash", "pixverse_v7", "happywan", "wan3"]
+    },
+    "runpod": {
+      "limit": "total",
+      "hard_usd": "15",
+      "max_attempts": 2,
+      "projects": null,
+      "pricing": "units",
+      "unit": "usd",
+      "usd_per_unit": "1",
+      "price_read": {"source_url": "production/audiovisual/rates.json runpod_usd_per_hour (ceilings) and the live catalog price that eav runpod-run reads before each pod", "date": "2026-12-14", "read_by": "root", "first_hand": true, "note": "the caller states the job's worst-case US$ (eav.runpod_run's reservation figure)"},
+      "models": ["A100-80GB", "H100-80GB", "H200", "L40S", "L4"]
+    }
+  }
+}
