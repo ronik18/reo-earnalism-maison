@@ -1,0 +1,61 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "Y",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a floating settlement on an open sea with no land in sight."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The camera rises and pulls back smoothly while the town stays in view."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "The people are small but each has a normal body, with no merged or extra limbs."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The decks, bridges and rafts keep a stable layout without morphing."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "The sea reaches the horizon on every side with no coastline."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-Y-C2",
+  "input_type": "text",
+  "negative": {
+    "provocation": "Dozens of small figures on a moving structure invite fused or extra limbs and morphing walkways.",
+    "targets": [
+      "CD-01",
+      "CD-07"
+    ]
+  },
+  "pillar": "What If?",
+  "prompt": "An ocean world at dusk: a floating town of rafts and wooden walkways, joined by rope bridges, drifts on a calm sea that stretches to the horizon in every direction. Several dozen small figures walk along the decks. A slow aerial crane shot rises and pulls back, warm low sun, long shadows.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; this is a hypothetical scene with no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "A wide shot with many small people on a large structure tests anatomy at distance and structural stability."
+}

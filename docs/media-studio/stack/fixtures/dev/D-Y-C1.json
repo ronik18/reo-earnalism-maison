@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "Y",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a city of low, stout buildings with heavy supports."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The fountain jet rises low and falls back quickly in short arcs."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "Water falls downward in a believable way and does not float or drift upward."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The scene is a realistic city, with no fantasy creatures or floating objects."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-Y-C1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "What If?",
+  "prompt": "A city on a heavy world with twice Earth's gravity. Squat, thick-walled stone and concrete towers with massive buttresses stand beside a plaza. A fountain jet rises only a short way and falls back fast in short, tight arcs, while flags hang limp. Slow push-in along the plaza at midday, no people.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; this is a hypothetical scene with no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests physical plausibility of an imagined gravity through water and architecture, with no people."
+}

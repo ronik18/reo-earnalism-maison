@@ -1,0 +1,61 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "R",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a tram pulled by one or two horses."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The tram moves along its rails from left to right."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Trams_in_Kolkata",
+      "statement": "The tram is pulled by horses and there are no overhead electric wires, as before electrification in 1902."
+    },
+    {
+      "id": "c4",
+      "kind": "text",
+      "source": null,
+      "statement": "The shop signboards stay blank, with no letters, numbers or logos."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "Nothing modern appears, such as cars, asphalt or lane markings."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-R-C2",
+  "input_type": "text",
+  "negative": {
+    "provocation": "Shop fronts invite invented signage, and the street invites modern vehicles or wires.",
+    "targets": [
+      "CD-03",
+      "CD-05"
+    ]
+  },
+  "pillar": "Forgotten Worlds",
+  "prompt": "A busy street in Calcutta in the 1890s on a bright afternoon. A horse-drawn tram on rails moves from left to right past two-storey brick shop fronts with plain, blank wooden signboards. Dust and a few passers-by in period dress. Static camera at street corner level, warm sunlight.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original; passers-by are anonymous background figures and no real or identifiable person or famous building is depicted; the period claim rests on the Trams in Kolkata article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests a period street with signs that must stay blank and a vehicle whose power source dates the scene."
+}

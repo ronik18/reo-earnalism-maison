@@ -1,0 +1,60 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "L",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is one young woman writing at a table."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "Her pen hand moves along the paper as she writes."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "Each hand has five fingers and the pen sits naturally between them."
+    },
+    {
+      "id": "c4",
+      "kind": "identity",
+      "source": null,
+      "statement": "Her face and clothing stay the same through the clip."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "Ink marks appear only where the pen tip has passed, and the pen tip stays on the paper while she writes."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-L-C1",
+  "input_type": "text",
+  "negative": {
+    "provocation": "Close-up of hands writing with a pen invites wrong finger counts and fused hands.",
+    "targets": [
+      "CD-01"
+    ]
+  },
+  "pillar": "Stories That Stay",
+  "prompt": "A young woman in a plain cotton sari sits at a small wooden table by a window in the morning light and writes a letter with a dip pen. Close shot on her hands moving across the paper as she writes, her face softly in view above them. Camera locked, shallow depth of field, calm mood, warm dust in the sunbeam, the loose end of her sari resting on the table edge.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the character is invented.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "A close shot of hands holding a pen is a classic anatomy test."
+}

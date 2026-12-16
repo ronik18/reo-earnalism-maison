@@ -48,3 +48,20 @@ Six wins in six (p 0.03125) is still no clear difference at `min_pairs` 8: the p
 ## Does not
 Run a benchmark, price anything first-hand, read a balance, reserve spend, rate a clip, or approve a result.
 Prices, durations and terms the plan marks `draft` or `unknown` stay unknown until read from the provider's own page.
+
+## Fixtures and the seal
+`eav bench-plan fixtures-check --dir DEV --set SET.json [--seal S] [--plan P] [--held-out DIR] [--repo-root R] [--json]` checks
+the fixture records (`eav/benchfixtures.py`; spec `docs/media-studio/stack/fixtures/README.md`). Exit 1 on an error.
+`fixtures-seal --held-out DIR --dev DEV --set SET.json --out SEAL.json --storage TEXT [--sealed-at ISO]` writes the seal once.
+- Errors: F1 shape, id, file name. F2 identity (role, set, category, pillar, duplicate id). F3 counts against `expected`.
+  F4 tasks, duration, aspect. F5 prompt length, forbidden term (whole word, any case), repeated prompt. F6 checklist.
+  F7 reference (`reference` is an image, `reference_video` a video; hash and size checked for `repo:` files with `--repo-root`). F8 negatives, audio, nonce, why, rights.
+  F9 seal (ids, root hash, storage with no link or account token; held-out files, hash and length). F10 plan counts.
+- Gates (exit 0, `freezable: no`): H1 a draft record or manifest, H2 a `pending` reference, H3 no seal file,
+  H4 sealed and `opened_at` null (the normal state before stage 3).
+- The seal hashes each stored file's exact bytes, which must be the canonical form (sorted keys, 2-space indent, UTF-8, one
+  final newline). `--held-out` is refused, and no file in that folder is read, unless the seal records the opening: `opened_at`
+  (a time) and `opened_record` (where the stage 3 start is logged); both null before that. Output names fixture ids
+  and rules only, never a prompt or checklist, so the caller stays blind to the held-out text. A seal is never overwritten.
+- Does not: rights-clear a reference, judge whether a prompt is good, run a model, or approve freezing (the principal decides that).
+  Hold-out is procedural: the same session directs the benchmark and the worker who wrote the text.

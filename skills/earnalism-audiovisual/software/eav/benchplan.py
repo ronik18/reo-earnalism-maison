@@ -577,9 +577,14 @@ def add_parsers(sub) -> None:
     v.add_argument("--held-out", action="store_true")
     v.add_argument("--alpha", type=float, default=0.05)
     v.add_argument("--min-pairs", type=int, default=8)
+    from . import benchfixtures
+    benchfixtures.add_parsers(bs)
 
 
 def cmd(args) -> int:
+    if args.bench_plan_command in ("fixtures-check", "fixtures-seal"):
+        from . import benchfixtures
+        return benchfixtures.cmd(args)
     if args.bench_plan_command == "verdict":
         try:
             r = verdict(args.wins, args.losses, args.ties, held_out=args.held_out, rater=args.rater,

@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "M",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a single neuron with cell body, dendrites and one long axon."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "One bright pulse travels along the axon in one steady pass."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Neuron",
+      "statement": "The pulse travels away from the cell body towards the far end of the axon, not backwards."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The camera tracks sideways with the pulse and the neuron keeps its shape."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-M-C2",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Science of Everything",
+  "prompt": "An illustration of one neuron against a deep indigo background: a rounded cell body on the left with branching dendrites, and a single long thin axon running to the right. A bright pulse of light travels along the axon from the cell body to its far end. Camera tracks slowly alongside at the pace of the pulse.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the signal direction rests on the Neuron article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests directed motion of a signal along a structure, where direction can be wrong."
+}

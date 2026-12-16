@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "M",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a group of red blood cells inside a vessel."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The cells drift along the vessel in one direction with smooth motion."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Red_blood_cell",
+      "statement": "Each red blood cell is a round biconcave disc, thinner in the middle, with no nucleus."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "No text, labels or scale bars appear."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-M-S1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Science of Everything",
+  "prompt": "Red blood cells flow through a narrow blood vessel, shown as a clean scientific illustration with soft translucent walls and warm red cells. The cells tumble gently towards the camera in a steady stream, shallow depth of field, even bright light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the cell shape rests on the Red blood cell article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "The shortest microscopic shot, where cell shape and flow direction can be judged in three seconds."
+}

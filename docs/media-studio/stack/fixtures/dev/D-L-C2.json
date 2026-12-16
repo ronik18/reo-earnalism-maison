@@ -1,0 +1,55 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "L",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is one giant: a man so large that the small sapling is tiny in his hands."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "He lifts the small sapling upright with his hands."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "His face reads as tender and his hands have normal fingers."
+    },
+    {
+      "id": "c4",
+      "kind": "identity",
+      "source": null,
+      "statement": "His beard, coat and build stay the same through the clip."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "The garden is walled, snowy and bare, with a single character."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-L-C2",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Stories That Stay",
+  "prompt": "A giant, twice the height of a man, with a grey beard and a thick wool coat, kneels in the snow of a high-walled winter garden among bare trees. He gently lifts a small bent sapling upright with both large hands, and his stern face softens into tenderness. Slow push-in from a low angle, pale winter light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the character is original.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests scale and a tender expression on a very large figure, not a realistic person."
+}
