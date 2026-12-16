@@ -438646,6 +438646,66 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:48:00.989779+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "483c9b277f974894da840bbaf68325660deae6bb0c74cb65859919180d1add2b",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-a-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:02.493259+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "867001b788202da3103c9f500718d76de2515002094e9dd81c4fbda0c7ed1a67",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-a-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:03.961442+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "c9c70224f5d0e26861c88f9631129a7b7f6c6e6e0ddeb8b214d8852d3508121f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:05.881424+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "fcc21f9704c1e773ec26619e58447ea038ff27f3231f5d76db1214e57f2d66f8",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l4of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:07.459145+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "9a27f0697d63b83628274df3399e7f1de0be17848eb773da9b17eaecd83390db",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../../allowance-ledger.json",
