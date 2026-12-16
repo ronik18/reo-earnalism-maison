@@ -49,8 +49,13 @@
       "tier_max_monthly_credit_spend": 50000,
       "daily_generations_used": 0,
       "cap_usd": 50,
-      "cap_in_credits": "not set until the credit price is read first-hand (docs/media-studio/stack/runway-prices-firsthand.md, in progress)",
-      "spent_usd": 0
+      "cap_in_credits": 5000,
+      "spent_usd": 0,
+      "credit_price_usd": 0.01,
+      "credit_price_source": "docs.dev.runwayml.com/guides/pricing/ read 16 Dec 2026 and spot-checked by the principal",
+      "balance_usd_computed": 100.0,
+      "cap_rule": "Pilot cap US$50 = 5,000 credits. Before every job: credits already spent + this job's worst case (including its retries and every concurrent job) must be at or under 5,000, else the job is not submitted. The other 5,000 credits in the account are not authorised.",
+      "spent_credits": 0
     }
   },
   "gpu": {
@@ -118,6 +123,13 @@
       "tokens": 186887,
       "tool_uses": 31,
       "minutes": 5.9
+    },
+    {
+      "package": "Runway prices first-hand",
+      "model": "Haiku",
+      "tokens": 152789,
+      "tool_uses": 12,
+      "minutes": 1.5
     }
   ]
 }
