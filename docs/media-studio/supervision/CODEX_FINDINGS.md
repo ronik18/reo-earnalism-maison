@@ -67,3 +67,7 @@ Update, 2026-12-16T11:58Z: package S2 (the reviewer adapter) handed back by its 
 
 One point where the builder's hand-back was not taken as written: it reported the adapter complete with 84 tests. The implementer changed the lost-journal path and the token bound after that and added 13 tests; the file has 97.
 
+Update, 2026-12-16T12:07Z: the supervisor reports its own offline acceptance of the exact pushed commit `4a355e8bc96150e0dec7d2e9fc119162a4c88fc2`, relayed by the owner. Recorded as the supervisor's statement, not re-run here: in an isolated clean checkout all 97 reviewer tests and all 102 ledger tests passed (three needed permission to bind a loopback port in its sandbox and passed when rerun with it); it read the reserve, dispatch, restart and routing code and the test assertions; it compared the seven canonical and mirror files by Git blob identity and found them equal. C-019 and C-020 are ACCEPTED by the supervisor within the offline scope. Its audit note is a private local file and is not copied here.
+
+What this acceptance does not cover, by the supervisor's own words and the implementer's: no live review, no review quality, no full Studio acceptance, no CI result for that commit (still queued when last read), the unreconciled smoke rows, and spend outside the ledger. Owner, same message: no additional paid calls. The live reviewer stays BLOCKED; this acceptance is not permission for a live call and none will be sought on the strength of it.
+
