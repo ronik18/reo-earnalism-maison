@@ -7,6 +7,7 @@ section 3. Checked by `eav bench-plan fixtures-check` (no network, no provider c
 |---|---|
 | `set.json` | The set manifest, schema `eav.benchmark-fixture-set/1`: expected counts, durations, pillars, defect ids, terms a prompt may not contain |
 | `critical-defects.md` | The closed list of critical defects CD-01 to CD-12 |
+| `rubric.md`, `rubric.json` | The rating rubric: what a rater is given, the 12 scored dimensions with their anchors, the pair question, and the rule that derives first-pass acceptance. Schema `eav.benchmark-rubric/1` |
 | `dev/<id>.json` | The 24 development fixtures, one record a file, schema `eav.benchmark-fixture/1` |
 | `held-out-seal.json` | The commitment to the 14 held-out fixtures, schema `eav.benchmark-seal/1`. Their text is NOT in this repository |
 | `fixtures-check.txt` | The checker's output on this folder with the seal and the plan, 16 Dec 2026 |
@@ -94,5 +95,7 @@ The separation is procedural, as in section 5 of the design.
 - References: two stills and one 3-second clip cut from the studio's own renders are in the private bucket with their
   hashes in the records. `D-E-3` has no reference yet (gate H2).
 - `fixtures-check.txt`: no errors; gates H4 (sealed, unopened), H1 (draft), H2 (one pending reference); `freezable: no`.
-- Not done: nothing was sent to a provider; the set is not frozen; the rubric wording, the anonymiser, the order seed
-  and the rating packet do not exist yet.
+- Rubric: written by the principal on 16 December (`rubric.md`, `rubric.json`), a draft; no anchor has been tried on a
+  real take. The AI-blind arm reads sampled frames and does not rate audio.
+- Not done: nothing was sent to a provider; the set is not frozen; the anonymiser, the order seed and the rating packet
+  do not exist yet.

@@ -149,6 +149,9 @@ Roles are kept apart:
 Limit, stated plainly: one session directs all of this, so the separation is procedural. It holds only as far as the
 rater agent is given nothing but the review packet. "Blinded where feasible" (U14.6) is the most that can be claimed.
 
+Two more limits of the AI-blind arm: it reads sampled frames, not playback, so its motion and coherence scores are
+labelled "from sampled frames"; and it cannot hear, so audio is rated by the owner only or not at all.
+
 ## 6. What is measured
 
 - Unit of analysis: one outcome per fixture, per comparison, per rater arm. Repeats inside an arm are reduced to one
@@ -156,7 +159,10 @@ rater agent is given nothing but the review packet. "Blinded where feasible" (U1
 - Take 1 decides preference and first-pass acceptance. A re-roll counts only for cost and for stage 4's production figure.
 - Judged on a written 1 to 5 rubric: cinematic quality, factual and visual accuracy against the fixture's checklist,
   reference fidelity, motion naturalness, temporal coherence, character consistency, emotional effectiveness, prompt adherence.
-- Counted: critical defects (a written list; a critical defect makes the clip unusable), first-pass acceptance.
+- Counted: critical defects (a written list, `fixtures/critical-defects.md`; a critical defect makes the clip unusable),
+  first-pass acceptance. Acceptance is derived by script, never judged: no critical defect marked present, and at least 3
+  on cinematic quality and on prompt adherence (audio: on fidelity to the request and on technical cleanliness). The
+  wording and anchors are in `fixtures/rubric.md`.
 - Operations: latency, peak VRAM and GPU seconds (open weights), billed amount from the provider's response, manual
   minutes and interventions, failures and recovery.
 - Cost per accepted second = (generation spend + correction spend) / accepted usable seconds. In stages 1 to 3 there is
@@ -260,7 +266,7 @@ this is cleared here: clearance is the owner's.
 | Prices first-hand | Runway yes (documentation page, not the billing page); GPU no |
 | Durations and resolutions per candidate | READ first-hand for the eight video candidates (`runway-durations-firsthand.md`); two assumed offers were not offered and are replaced. NOT read: image tiers, the input-length limits of `aleph2`, whether audio changes the price of `wan3` and `happywan`. Documented is not tested |
 | Candidate ids in the ledger policy | NO for five ids (section 4) |
-| Fixtures written, held-out set sealed, critical-defect list and rubric written | PARTLY: 24 development records written and checked, 14 held-out records sealed (16 Dec), critical-defect list written; all DRAFT, one reference pending (`D-E-3`), the Bengali line unread by a Bengali speaker, rubric wording not written |
+| Fixtures written, held-out set sealed, critical-defect list and rubric written | PARTLY: 24 development records written and checked, 14 held-out records sealed (16 Dec), critical-defect list and rubric written; all DRAFT, one reference pending (`D-E-3`), the Bengali line unread by a Bengali speaker, the rubric untried on a real take |
 | Anonymiser, order seed, rating packet, statistics on ratings | NOT BUILT (the plan check and the sign-test rules exist) |
 | Editing and audio arms fully specified | NO |
 | Owner's go-ahead for the first paid stage | NOT GIVEN and not requested here |
