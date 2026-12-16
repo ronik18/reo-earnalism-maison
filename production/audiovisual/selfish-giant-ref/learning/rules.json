@@ -29,7 +29,7 @@
  "lint": [],
  "review_lines": [
   "hands (seen 5x): count the fingers of every hand and check each hand joins its arm at the wrist",
-  "limbs (seen 1x): check every arm and leg joins its own body and no limb is extra or missing",
+  "limbs (seen 2x): check every arm and leg joins its own body and no limb is extra or missing",
   "extra_figure (seen 6x): count the people and animals against the shot's cast and stated animals",
   "lettering (seen 1x): look for any letter, number or sign; every surface must be plain",
   "off_canon (seen 9x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
@@ -56,7 +56,7 @@
   {
    "id": null,
    "date": null,
-   "title": "limbs: learned from 1 recorded defect(s)",
+   "title": "limbs: learned from 2 recorded defect(s)",
    "what": "check every arm and leg joins its own body and no limb is extra or missing",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -64,7 +64,7 @@
    "status": "open",
    "defect_kind": "limbs",
    "named_gate": null,
-   "incidents": 1,
+   "incidents": 2,
    "basis": "symptom"
   },
   {
@@ -159,19 +159,19 @@
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 2
+    "anchor": 3
    },
    "recurring": true
   },
   "limbs": {
-   "incidents": 1,
+   "incidents": 2,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 1
+    "anchor": 2
    },
-   "recurring": false
+   "recurring": true
   },
   "extra_figure": {
    "incidents": 6,

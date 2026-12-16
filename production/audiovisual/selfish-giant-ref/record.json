@@ -2745,6 +2745,20 @@
       },
       "path": "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c3.png",
       "sha256": "ce60f71a351e714e7938a54583e9649db739f21cd6fefbf3603900074fc1873a"
+    },
+    {
+      "bytes": 32606,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.484999999999999,
+        "inputs_zip": "jobs/sheets-selfish-giant-redo3-frost-20261216/inputs.zip",
+        "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-redo3-frost-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-redo3-frost-20261216/sheets.ipynb",
+      "sha256": "86b2ec0b565da093f65ed16a8727d5ec43a03a3d09cb51668e61fd1e41586796"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -3812,6 +3826,54 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T04:47:48.571667+00:00",
+      "detail": {
+        "forecast_units": 4.484999999999999,
+        "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T04:47:48.578084+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T04:47:49.953413+00:00",
+      "detail": {
+        "bytes": 5481,
+        "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+        "key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo3-frost-20261216/inputs.zip",
+        "sha256": "00cf1e1b06e360a6acbe49ff53beea02398d3376a12dbf30c25210ba02c77059"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T04:50:03.281083+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T04:49:01.524365+00:00",
+        "inputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo3-frost-20261216/inputs.zip",
+        "inputs_sha256": "00cf1e1b06e360a6acbe49ff53beea02398d3376a12dbf30c25210ba02c77059",
+        "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo3-frost-20261216/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
