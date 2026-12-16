@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-16T09:30Z",
+  "branch": "claude/wonderful-bardeen-s9k90x",
+  "last_verified_remote_commit_before_this_checkpoint": "deae4fef0033fb4de12e8aec6be8edb78eefcfc5",
+  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
+  "worktrees": [],
+  "uncommitted_work": [
+    "two final reports, written but only in the session scratchpad: advancement-final-report.md and final-acceptance-report.md (to become docs/superpowers/specs/2026-12-16-eav-advancement-final-report.md and production/audiovisual/thakurda/prove/final-acceptance-report-20261216.md)"
+  ],
+  "active_external_jobs": [
+    {"what": "GPU placement and release-check runner on the owner's Mac", "process": 9401, "log": "/Users/ronikbasak/eav-colab-cli/queue-placement-20261216.log", "stops_asking": "2026-12-16T23:40Z", "jobs": ["edit-thakurda-reffix-gpu-20261216", "edit-thakurda-reffix-release-20261216"], "units_already_spent_uncollected": 1.03}
+  ],
+  "do_not_touch": ["other sessions' runners on the owner's Mac", "production/ files while a full test run is in progress"],
+  "agents_running": [
+    {"package": "A2", "model": "haiku", "writes": "docs/media-studio/REQUIREMENTS_TRACEABILITY.csv (appends U rows)"},
+    {"package": "B2+B3+C1", "model": "sonnet", "writes": "docs/media-studio/commercial/, docs/media-studio/editorial/"},
+    {"package": "D1", "model": "sonnet", "writes": "docs/media-studio/stack/"}
+  ],
+  "agents_note": "Agents do not commit. On resume, check these folders: a file that exists but is not committed is unreviewed agent output.",
+  "next_package": "A1",
+  "next_step": "Read the end of the full regression log; rerun failing files alone; record the regression gate on Thakurda as not satisfied with the real numbers; copy the two reports in; commit, push, verify, refresh the pull-request text.",
+  "then": ["review and commit agent output for A2, B2/B3/C1 and D1", "A4 when the runner log says RUNNER FINISHED", "G1 flagship contract once C1 and the owner's references are in", "D4 deterministic rendering lane", "E1 runtime after AD-6 is checked against D1's findings", "D2 when the two keys and the pilot authorisation exist", "G3 when the sheets are approved by name"]
+}

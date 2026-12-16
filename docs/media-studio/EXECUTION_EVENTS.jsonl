@@ -1,0 +1,6 @@
+{"at":"2026-12-16T09:13Z","package":"WP-0","event":"capacity read","detail":"seven-day limit allowed, resets 2026-12-23T07:00Z, no overage; remaining percentages not reported","model":"principal"}
+{"at":"2026-12-16T09:16Z","package":"WP-0","event":"live checks","detail":"ElevenLabs, vidIQ, Hugging Face, Cloudinary, Colab balance, environment network read; Runway host not allowed and no key; vidIQ has no channel linked","model":"principal"}
+{"at":"2026-12-16T09:30Z","package":"WP-0","event":"checkpoint files written","detail":"docs/media-studio (13 files) and CLAUDE.md","model":"principal"}
+{"at":"2026-12-16T09:30Z","package":"WP-5","event":"blocked","detail":"master mandate text not received","model":"principal"}
+{"at":"2026-12-16T09:50Z","package":"A0","event":"mandate received and stored","detail":"MASTER_MANDATE.md U1-U34; source documents A, B, C not supplied","model":"principal"}
+{"at":"2026-12-16T10:00Z","package":"A2,B2,B3,C1,D1","event":"delegated","detail":"one haiku agent (traceability rows), two sonnet agents (commercial+editorial; stack evidence); each owns its own folder; none commits","model":"principal"}

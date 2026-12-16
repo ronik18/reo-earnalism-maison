@@ -1,0 +1,33 @@
+id,source,section,requirement,implementation,dependencies,model,acceptance,validation,evidence,status
+M,Consolidated master mandate,all,Stored verbatim; rows U1.x-U34.x below,docs/media-studio/MASTER_MANDATE.md,-,principal,text stored and decomposed,rows added per requirement,MASTER_MANDATE.md,IMPLEMENTED
+A-B-C,Source documents A B C,all,Not supplied: ids A1-A26 B1-B13 C1-C9 cannot be assigned; literal source coverage unverified,-,owner supplies the three documents,haiku,documents stored and rows cross-referenced,row-by-row comparison,PREREQUISITES.md row 2,BLOCKED
+EAV-1..12,Earlier prompts of this session,tasks 1-12 and enhancements,Preserved as assigned,skills/earnalism-audiovisual,-,mixed,per row of the existing matrix,prove-trace,production/audiovisual/thakurda/prove/traceability-20261216.json (29 rows),VALIDATED
+P-1,Provisioning,1,Discover existing infrastructure and access,PREREQUISITES.md,-,principal,every connected service listed with a live check,live calls 16 Dec,PREREQUISITES.md rows 3-27,VERIFIED
+P-2,Provisioning,2,Identify missing prerequisites,PREREQUISITES.md,M,principal,complete once the mandate is decomposed,review against mandate,PREREQUISITES.md,RUNNING
+P-3,Provisioning,3,Classify with the six statuses,PREREQUISITES.md,-,principal,each row has one status,read the register,PREREQUISITES.md,VERIFIED
+P-4,Provisioning,4,Existing means before any purchase,PREREQUISITES.md "Not recommended to buy now",-,principal,no purchase recommended without an analysis,review,PREREQUISITES.md,ACTIVE
+P-5,Provisioning,5,Step-by-step owner instructions,PREREQUISITES.md "Owner actions",-,principal,each action has where/what/cost/variable/check/blocks,review,PREREQUISITES.md,VERIFIED
+P-6,Provisioning,6,Configure and verify automatically,host proposal for Runway; live checks,P-1,principal,configuration done where tools allow,live calls,EXECUTION_EVENTS.jsonl,RUNNING
+P-7,Provisioning,7,Ask the owner only where required,PREREQUISITES.md,-,principal,four actions only,review,PREREQUISITES.md,ACTIVE
+P-8,Provisioning,8,Never ask for secrets in chat,CLAUDE.md rule 6,-,all,no secret in chat or repository,review of commits,CLAUDE.md,ACTIVE
+P-9,Provisioning,9,Verify credentials without showing them,live calls print status only,-,principal,status codes and balances only,live calls,PREREQUISITES.md evidence column,VERIFIED
+P-10,Provisioning,10,One onboarding checklist,PREREQUISITES.md "Owner actions",-,principal,single list,review,PREREQUISITES.md,VERIFIED
+P-11,Provisioning,11,Continue independent work,EXECUTION_PLAN.md,-,principal,unblocked packages proceed,ledger,TASK_LEDGER.json,ACTIVE
+P-12,Provisioning,12,Persistent register,PREREQUISITES.md,-,principal,file committed and kept current,git,docs/media-studio/PREREQUISITES.md,VERIFIED
+P-13,Provisioning,13,No automatic purchase,CLAUDE.md rule 8,-,all,no purchase made,ledger of spend,USAGE_BUDGET.json,ACTIVE
+P-14,Provisioning,14,Resume from the checkpoint,RESUME.md; CHECKPOINT.json,G-8,principal,a fresh session resumes without repeating work,first resumed session,RESUME.md,IMPLEMENTED
+G-1,Governance,1,Establish execution capacity,USAGE_BUDGET.json,-,principal,measurable values recorded; rest marked unknown,session report,USAGE_BUDGET.json,VERIFIED
+G-2,Governance,2,Persist requirements and traceability,MASTER_REQUIREMENTS.md; this file; CLAUDE.md,M,principal,all received text stored; mandate rows added,review,docs/media-studio,RUNNING
+G-3,Governance,3,Dependency-aware plan,EXECUTION_PLAN.md,M,principal,every requirement in a package,review,EXECUTION_PLAN.md,RUNNING
+G-4,Governance,4,Principal model used selectively,MODEL_ALLOCATION.yaml,-,principal,routine work not on the principal model,events log,MODEL_ALLOCATION.yaml,IMPLEMENTED
+G-5,Governance,5,Delegation by model tier,MODEL_ALLOCATION.yaml,-,principal,served model confirmed per agent,first delegated package,MODEL_ALLOCATION.yaml,IMPLEMENTED
+G-6,Governance,6,Measured usage and forecasts,USAGE_BUDGET.json,G-1,principal,package deltas recorded; three scenarios once the mandate is sized,session report before/after,USAGE_BUDGET.json,RUNNING
+G-7,Governance,7,Context and token economy,CLAUDE.md rules 2-4,-,all,no whole-document reloads; logs kept on disk,review,CLAUDE.md,ACTIVE
+G-8,Governance,8,Durable checkpoints,the twelve files in docs/media-studio,-,principal,files exist and are updated per transition,git,docs/media-studio,IMPLEMENTED
+G-9,Governance,9,Quota-aware routing,MODEL_ALLOCATION.yaml; USAGE_BUDGET.json,G-1,principal,reserve kept; owner's usage reading recorded,usage page reading,USAGE_BUDGET.json,IMPLEMENTED
+G-10,Governance,10,API credits kept separate,PREREQUISITES.md row 6,owner,no metered call without approval,review,PREREQUISITES.md,PENDING
+G-11,Governance,11,Continue through ordinary obstacles,EXECUTION_PLAN.md,-,all,no stop while an eligible package exists,events log,EXECUTION_EVENTS.jsonl,ACTIVE
+G-12,Governance,12,Durable continuation,RESUME.md; scheduled task (not yet created),M,principal,a scheduled run resumes from the checkpoint once,one validated firing,RESUME.md,PENDING
+G-13,Governance,13,Evidence-driven completion,TASK_LEDGER.json statuses; VALIDATION_EVIDENCE.md,-,all,no package VERIFIED without evidence,review,VALIDATION_EVIDENCE.md,ACTIVE
+G-14,Governance,14,Final independent acceptance,-,all packages,principal,every row checked against evidence,final review,-,PENDING
+G-15,Governance,15,Initial execution report,chat report 16 Dec; LIVE_STATUS.md,G-1,principal,ten items delivered,review,LIVE_STATUS.md,VERIFIED

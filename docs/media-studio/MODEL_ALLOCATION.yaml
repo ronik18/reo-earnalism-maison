@@ -1,0 +1,27 @@
+# Who does what. "principal" is the session's own model at high effort.
+# Sub-agents share the account's allowance: parallel agents are not extra capacity.
+principal:
+  effort: high          # xhigh or max only for a named hard problem, recorded in EXECUTION_EVENTS.jsonl
+  use_for:
+    - architecture and trade-off decisions
+    - acceptance contracts, verdicts and final acceptance
+    - safety, rights and commercial decisions
+    - defects two cheaper attempts could not resolve
+  reserve: keep 15-20% of the principal allowance for integration and final acceptance
+opus:
+  use_for: [hard debugging, difficult model integration, adversarial review, blind whole-film review]
+sonnet:
+  use_for: [implementation, API adapters, orchestration, tests, documentation, editorial plans, job collection, commits]
+haiku:
+  use_for: [file discovery, inventory, classification, extraction of requirements into rows, metadata, simple validation]
+scripts:
+  use_for: [test runs, media processing, job queues on the owner's Mac, signing, hashing, pixel checks, schedulers]
+rules:
+  - one owner per file set; a second agent on the same files only in its own worktree
+  - an agent's report is at most a short evidence list with file paths; raw logs stay on disk
+  - record the model an agent actually ran on; a mismatch is logged and the package re-routed
+  - at most two agents at once until the owner's usage reading says there is room
+  - no threshold is lowered to save tokens
+verified:
+  agent_tool_accepts_model: true      # tool schema, 16 Dec 2026
+  served_model_confirmed: false       # confirm on the first delegated package

@@ -1,0 +1,69 @@
+# Prerequisites register — Earnalism Autonomous Media Studio
+
+Checked 16 December 2026, about 09:20 UTC, from the cloud session and the owner's Mac.
+No key, token or account id is written here. "Verified" means a live call answered today.
+
+Status words: AVAILABLE AND VERIFIED · AVAILABLE — CONFIGURATION REQUIRED · MISSING — MANDATORY ·
+MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
+
+| # | Requirement | Status | Evidence (16 Dec) | Cost now | Owner action | Blocks |
+|---|---|---|---|---|---|---|
+| 1 | Consolidated master mandate text | AVAILABLE AND VERIFIED | Received 16 Dec, stored in `MASTER_MANDATE.md` | none | none | — |
+| 2 | Source documents A, B and C (text) | MISSING — OPTIONAL | Named in the mandate, not supplied | none | Send the three documents | Only the proof of literal source coverage |
+| 3 | Claude Code cloud session, principal model at high effort | AVAILABLE AND VERIFIED | Session reports configured and last-served model, effort high | subscription | none | — |
+| 4 | Weekly allowance, general and principal-model | AVAILABLE AND VERIFIED (limit), remaining share UNKNOWN | Limit type seven-day, status allowed, no overage in use, resets 23 Dec 2026 07:00 UTC. Remaining percentage, a separate principal-model allowance and any five-hour limit are not reported to the session | subscription | Read Settings → Usage when a figure is needed | — |
+| 5 | Sub-agents on cheaper models (three tiers) | AVAILABLE AND VERIFIED (capability) | The agent tool accepts a model and an effort per agent. The model actually served is confirmed on the first delegated package | subscription (shared allowance) | none | — |
+| 6 | Claude Platform API credits | DEFERRED UNTIL REQUIRED | No API key in the environment; balance cannot be read from here | unknown | Only if a metered workload is approved: create a key in the Console and add it as environment variable `ANTHROPIC_API_KEY` (readable by every session on the environment) | Metered API jobs only |
+| 7 | GitHub repository, work branch | AVAILABLE AND VERIFIED | Push and remote check today | none | none | — |
+| 8 | Cloud environment, limited network | AVAILABLE AND VERIFIED | Environment "reo-earnalism-maison", personal, 29 allowed hosts | none | Approve host additions when proposed | — |
+| 9 | Google Colab Pro+ | AVAILABLE AND VERIFIED | 731.80 units. Reached through the CLI on the owner's Mac. Large-memory cards refused all morning (HTTP 503); another session holds a G4 at 12.35 units an hour | subscription; units already bought | Keep the Mac awake while a queue runs | Large-memory GPU jobs wait for a card |
+| 10 | Owner's Mac attached to the session | AVAILABLE AND VERIFIED | Commands ran there today | none | none | Colab only |
+| 11 | Modal | DEFERRED UNTIL REQUIRED | Credential present. Owner said on 15 Dec "wait on colab" | US$10 a title, US$100 code ceiling | Say so to switch a job to Modal | — |
+| 12 | Cloudflare R2 private bucket | AVAILABLE AND VERIFIED | Job exchange used it today | existing plan | none | — |
+| 13 | Render (signed links) | AVAILABLE AND VERIFIED | One-off signing jobs ran today | existing plan | none | — |
+| 14 | Cloudinary | AVAILABLE AND VERIFIED | Usage call answered HTTP 200 | existing plan | none | — |
+| 15 | ElevenLabs (speech, sound, music, image, video through the connector) | AVAILABLE AND VERIFIED | Account reports tier "creator", annual, active; 82,772 of 441,650 credits left; resets 2 Jan 2027. The owner named the plan "Starter": the account says otherwise | subscription | none | Long narration is limited by the credits left |
+| 16 | Runway Developer API | AVAILABLE — CONFIGURATION REQUIRED | No key in the environment; the API host is not on the allowed list; the plug-in's own server is refused by the proxy | credits already bought (not readable yet) | See "Owner actions" 1 | Runway generation only |
+| 17 | vidIQ (research, titles, thumbnails, analytics) | AVAILABLE AND VERIFIED | 214 add-on credits; 0 of 6,000 plan credits until 6 Jan 2027 | subscription | none | Credit-priced calls until 6 Jan |
+| 18 | YouTube channel linked for analytics | AVAILABLE — CONFIGURATION REQUIRED | vidIQ reports no channel connected | none | See "Owner actions" 2 | Channel analytics and MEASURE mode |
+| 19 | YouTube upload / publication integration | DEFERRED UNTIL REQUIRED | Publishing needs the owner's approval each time; no upload path is configured | none | Decided when the first film is accepted | Publication only |
+| 20 | Hugging Face | AVAILABLE AND VERIFIED | Signed in, free tier, model download, jobs and inference scopes | none | none | — |
+| 21 | Google Drive, Gmail, Calendar connectors | AVAILABLE AND VERIFIED (Drive), others DEFERRED UNTIL REQUIRED | Drive used earlier this session | none | none | — |
+| 22 | Canva, Adobe, Figma connectors | DEFERRED UNTIL REQUIRED | Listed, not exercised | existing plans | none | — |
+| 23 | Media tools in the container (ffmpeg, Python toolkit, headless browser) | AVAILABLE AND VERIFIED | ffmpeg present; `eav` toolkit tests run here | none | none | — |
+| 24 | Scheduled continuation (cloud scheduled tasks) | AVAILABLE — CONFIGURATION REQUIRED | The tool is offered; a one-off reminder failed earlier in this session, so it is not yet validated | subscription allowance per run | none until the mandate is decomposed | Unattended continuation |
+| 25 | Instagram and other social accounts | DEFERRED UNTIL REQUIRED | Not connected; account settings stay with the owner | none | none | — |
+| 26 | Neon database | NOT REQUIRED | Website database, outside the media studio | — | none | — |
+| 27 | About 43 plug-in connectors that fail to connect | NOT REQUIRED | Refused by the network policy at start-up | token overhead every step | Optional: remove unused plug-ins to cut usage | — |
+| 28 | Gemini Developer API (a reviewer that can watch and hear a whole film) | MISSING — MANDATORY | No key in the environment. The session's own model cannot hear sound, so whole-film review with audio needs it | free tier to start; pilot cap US$10 | See "Owner actions" 5 | Whole-film review with sound; the benchmark's blind review |
+| 29 | YouTube Data API and YouTube Analytics API with the channel's consent | MISSING — MANDATORY | No project, client or consent exists here | none (quota is free) | See "Owner actions" 6 | Upload, scheduling, analytics, revenue reading |
+| 30 | Instagram publishing and insights API | DEFERRED UNTIL REQUIRED | Not connected. Needs a professional account, a linked Page, a Meta app and its review | none | After the YouTube loop works | Instagram publication only |
+| 31 | Unattended GPU runtime | AVAILABLE — CONFIGURATION REQUIRED | Colab needs the owner's Mac awake. Modal is already integrated behind the modal-jobs workflow; Runpod is not connected | pilot cap US$15 | See "Owner actions" 7 | Productions that must run with the Mac off |
+| 32 | Railway and MongoDB | DEFERRED UNTIL REQUIRED | Not connected to this environment; they serve the existing platform, which stays untouched | — | none | — |
+| 33 | Authorisation of the pilot envelope (Runway US$50, Gemini US$10, GPU US$15, US$75 in all) | AVAILABLE — CONFIGURATION REQUIRED | Named in the mandate as usable "only after verifying the funded balances and explicit authorisation" | up to US$75 | See "Owner actions" 7 | Every paid generation and benchmark run |
+| 34 | Standing publication authorisation | MISSING — MANDATORY | To be drafted in Phase F and approved by the owner | none | Approve the draft when it is ready | Any automated publication |
+| 35 | The visual references for the four pillars and the planetary flagship | MISSING — MANDATORY | "Previously supplied" in the mandate; not in this session or the repository | none | See "Owner actions" 8 | Reference-superiority comparisons |
+| 36 | Blender and Manim in the container | AVAILABLE — CONFIGURATION REQUIRED | Open source; installable from the allowed package sources; not yet installed | none | none | Deterministic rendering packages |
+
+## Owner actions (the whole list today)
+
+1. **Runway API key** — blocks Runway work only.
+   - Where: the Runway developer portal (dev.runwayml.com) → API Keys → create a key for this organisation. No purchase; the credits are already bought. Do not enable automatic recharge.
+   - Store it: session title bar → cloud environment menu → Edit → Network secrets → host `api.dev.runwayml.com`, header `Authorization`, value `Bearer ` followed by the key. If that section is not offered, add environment variable `RUNWAYML_API_SECRET` instead.
+   - Also approve the prompt that adds `api.dev.runwayml.com` to the allowed hosts.
+   - Check: a new session calls the organisation endpoint and reports the credit balance; the key is never shown.
+2. **Link the YouTube channel to vidIQ** — blocks analytics only. Where: app.vidiq.com, signed in with the account vidIQ already uses → connect channel → Google consent. Check: the channel list call returns the channel.
+3. **Send source documents A, B and C** if you want literal coverage proved (row 2). Optional.
+4. **Read the usage page once** (Settings → Usage) and tell the session the two remaining percentages, so routing can keep its reserve (row 4).
+5. **Gemini API key** — blocks whole-film review with sound.
+   - Where: Google AI Studio (aistudio.google.com) → API keys → create a key in a project used only for the media studio. Start on the free tier; turn on billing only when the session reports the free tier is not enough, and then with a budget alert at US$10.
+   - Store it: cloud environment → Edit → Network secrets → host `generativelanguage.googleapis.com`, header `x-goog-api-key`, value the key. Fallback: environment variable `GEMINI_API_KEY`.
+   - Check: a new session lists the models the key can use; the key is never shown.
+6. **YouTube API access** — blocks upload, analytics and revenue reading. Not needed until the publishing adapter exists (Phase F); the exact steps and a one-time consent script will be given then. Expect: a Google Cloud project used only for the media studio, the two APIs enabled, an OAuth client, and one consent with the channel's own account for upload, read, analytics and revenue-report scopes. Whether an unaudited project may publish publicly is being checked against the current official rules, because that review has a lead time.
+7. **Say in your own words** whether the pilot envelope is authorised now (Runway US$50, Gemini US$10, managed GPU US$15, US$75 in all), and whether unattended GPU jobs may use Modal within that US$15 (row 31, row 33).
+8. **Say where the visual references are** (a Drive folder name is enough) (row 35).
+9. **Approve the proposed Thakurda reference sheets by name** — `production/audiovisual/thakurda/review/freeze-proposal-20261216.md`.
+
+## Not recommended to buy now
+
+Nothing. Speech, sound and music are covered by ElevenLabs; GPU by Colab units already held; storage and signing by the existing Cloudflare and Render plans; research by vidIQ; motion by the Runway credits once the key is stored.

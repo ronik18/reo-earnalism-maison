@@ -1,0 +1,43 @@
+{
+  "updated": "2026-12-16T10:00Z",
+  "statuses": ["PENDING", "RUNNING", "IMPLEMENTED", "TESTED", "VALIDATED", "VERIFIED", "DEPLOYED", "ACTIVE", "PARTIALLY VERIFIED", "VALIDATION PENDING", "NOT EXERCISED", "BLOCKED", "FAILED", "NOT APPLICABLE"],
+  "packages": [
+    {"id": "A0", "status": "VERIFIED", "evidence": "docs/media-studio/PREREQUISITES.md"},
+    {"id": "A1", "status": "RUNNING", "waiting_on": "full regression suite on deae4fef (failures showing, not yet read)", "next": "read the log summary; rerun failing files alone; record the regression gate as it is; copy the two reports in; refresh the PR text"},
+    {"id": "A2", "status": "RUNNING", "model": "haiku", "files": ["docs/media-studio/REQUIREMENTS_TRACEABILITY.csv"]},
+    {"id": "A3", "status": "PENDING", "depends_on": ["A1"]},
+    {"id": "A4", "status": "RUNNING", "waiting_on": "large-memory Colab card; runner on the owner's Mac asks until 2026-12-16T23:40Z"},
+    {"id": "B1", "status": "BLOCKED", "blocked_by": "no channel linked for analytics; public figures can be gathered inside C1"},
+    {"id": "B2", "status": "RUNNING", "model": "sonnet", "files": ["docs/media-studio/commercial/"]},
+    {"id": "B3", "status": "RUNNING", "model": "sonnet", "files": ["docs/media-studio/commercial/"]},
+    {"id": "C1", "status": "RUNNING", "model": "sonnet", "files": ["docs/media-studio/editorial/"]},
+    {"id": "C2", "status": "PENDING", "depends_on": ["C1"]},
+    {"id": "D1", "status": "RUNNING", "model": "sonnet", "files": ["docs/media-studio/stack/"]},
+    {"id": "D2", "status": "BLOCKED", "blocked_by": "Runway key, Gemini key, owner's word on the pilot envelope; D1"},
+    {"id": "D3", "status": "PENDING", "depends_on": ["D2"]},
+    {"id": "D4", "status": "PENDING"},
+    {"id": "E1", "status": "PENDING", "depends_on": ["AD-6 validated"]},
+    {"id": "E2", "status": "BLOCKED", "blocked_by": "owner's word on unattended GPU (Modal within US$15, or Runpod)"},
+    {"id": "F1", "status": "BLOCKED", "blocked_by": "D1 findings; YouTube API consent"},
+    {"id": "F2", "status": "PENDING", "depends_on": ["F1"]},
+    {"id": "F3", "status": "PENDING", "depends_on": ["F1"]},
+    {"id": "F4", "status": "PENDING", "depends_on": ["F1"]},
+    {"id": "G1", "status": "PENDING", "depends_on": ["C1", "owner's visual references"]},
+    {"id": "G2", "status": "PENDING", "depends_on": ["G1", "D2", "D4"]},
+    {"id": "G3", "status": "BLOCKED", "blocked_by": "owner approval by name of the Thakurda reference sheets"},
+    {"id": "H1", "status": "PENDING", "depends_on": ["E1", "F1", "G2"]},
+    {"id": "I1", "status": "PENDING", "depends_on": ["H1", "F3"]},
+    {"id": "Z1", "status": "PENDING"}
+  ],
+  "completion_measures": {
+    "functional_implementation": "audiovisual engine: tasks 1-12 per the title matrix; media-studio layers (editorial, routing, runtime, publishing, analytics): not built",
+    "regression_validation": "targeted 627 passed; full suite on the final tree running with failures showing",
+    "actual_gpu_execution": "edit resume VERIFIED 16 Dec; placement FAILED once and re-queued; release check NOT EXERCISED",
+    "audiovisual_acceptance": "Thakurda Version 1 REJECTED (41 reasons); flagship not started",
+    "infrastructure_deployment": "none",
+    "publication_integration": "none",
+    "autonomous_operation": "not active",
+    "commercial_performance": "no publication evidence"
+  },
+  "weighted_completion": "not computed until A2 gives the row count; it will be verified rows over all rows, by measure"
+}
