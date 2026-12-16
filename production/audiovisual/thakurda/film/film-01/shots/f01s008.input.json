@@ -336,5 +336,10 @@
    "split": "pause",
    "unit_key": "f01s008-004"
   }
- ]
+ ],
+ "length_s": 41.944,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 34.4195-34.6289 s inside unpunctuated clauses, measured on voice/f01s008.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
 }

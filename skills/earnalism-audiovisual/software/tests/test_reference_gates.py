@@ -192,6 +192,61 @@ class ShotPlanTests(unittest.TestCase):
                                                                self.TIMING[1]], f))
             self.assertIsNone(cli._stale_timing(None, f))
 
+    SPLIT = [{"start": 0.0, "end": 0.5, "text": "The giant"}, {"start": 0.62, "end": 1.2, "text": "came home"},
+             {"start": 1.26, "end": 2.5, "text": "and saw them."}]
+    GRANT = {"seconds": 0.1, "reason": "cut on a measured pause"}
+
+    def test_rows_split_by_a_breath_grant_are_not_stale(self):
+        """The grant recipe (scripts/grant_breath.py) splits a timing-file row on a measured pause: accepted only
+        with the grant, and only when words, outer times, order and the gap all hold."""
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "x.timing.json"
+            f.write_text(json.dumps({"timing": self.TIMING}))
+            self.assertIsNone(cli._stale_timing(self.SPLIT, f, self.GRANT))
+            # no grant, or a malformed one: the count still stops it
+            for grant in (None, {}, {"seconds": "soon"}, "0.1"):
+                with self.subTest(grant=grant):
+                    self.assertIn("3 clauses embedded, 2 in the file", cli._stale_timing(self.SPLIT, f, grant))
+            # a grant never excuses an unsplit difference
+            moved = [dict(self.TIMING[0]), {**self.TIMING[1], "start": 1.3}]
+            self.assertIn("clause 2 start", cli._stale_timing(moved, f, self.GRANT))
+            self.assertIn("1 clauses embedded, 2 in the file", cli._stale_timing(self.TIMING[:1], f, self.GRANT))
+
+    def test_a_split_that_is_not_the_grants_split_still_stops(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "x.timing.json"
+            f.write_text(json.dumps({"timing": self.TIMING}))
+            a, b, c = self.SPLIT
+            cases = {
+                "do not join": [a, {**b, "text": "went home"}, c],                 # a word changed
+                "clause 1 start": [{**a, "start": 0.05}, b, c],                    # outer start moved
+                "clause 1 end": [a, {**b, "end": 1.1}, c],                         # outer end moved
+                "shorter than the breath_min grant of 0.1 s": [a, {**b, "start": 0.55}, c],   # gap under the grant
+                "end before they start": [{**a, "end": -0.2}, b, c],
+                "left over": [a, b, c, {"start": 2.6, "end": 3.0, "text": "again"}],
+                "clause 2 of the file": [a, b, {**c, "text": "and saw"}],          # words missing at the end
+            }
+            for want, rows in cases.items():
+                with self.subTest(want=want):
+                    self.assertIn(want, cli._stale_timing(rows, f, self.GRANT) or "")
+            # overlapping split rows (the second starts before the first ends) are a gap under the grant
+            self.assertIn("shorter than", cli._stale_timing([a, {**b, "start": 0.4}, c], f, self.GRANT))
+
+    def test_every_split_input_of_the_title_matches_its_timing_file(self):
+        """The Thakurda inputs granted before the check existed must pass it unchanged (24 scenes on 16 Dec 2026)."""
+        shots = Path(cli.__file__).resolve().parents[4] / "production/audiovisual/thakurda/film/film-01/shots"
+        if not shots.is_dir():
+            self.skipTest("the title's files are not in this checkout")
+        seen = 0
+        for p in sorted(shots.glob("*.input.json")):
+            d = json.loads(p.read_text())
+            tf = shots / (p.name.split(".")[0] + ".timing.json")
+            if d.get("timing") and d.get("breath_min") and tf.is_file():
+                seen += 1
+                with self.subTest(scene=p.name):
+                    self.assertIsNone(cli._stale_timing(d["timing"], tf, d["breath_min"]))
+        self.assertGreater(seen, 0)
+
 
 class PilotTests(unittest.TestCase):
     """Lesson 2: a batch past 20 candidates names a pilot that passed its canon review."""

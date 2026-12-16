@@ -11876,11 +11876,12 @@ def cmd_plan_shots(args):
                    "the owner allows more (--allow-wan-over)") from None
     inp = _json(paths["input"])
     timing_sha = None
-    stale = _stale_timing(inp.get("timing"), _timing_path(film_dir, args.scene))
+    stale = _stale_timing(inp.get("timing"), _timing_path(film_dir, args.scene), inp.get("breath_min"))
     if stale:   # lesson 5 (14 Dec): seven scenes linted clean on an embedded timing older than the timing file
         raise Stop(f"the planner input's embedded \"timing\" does not match {_timing_path(film_dir, args.scene).name}: "
                    f"{stale}", f"Remove \"timing\" from {paths['input']} (the timing file is then read), or "
-                   "replace it with the timing file's rows, and rerun plan-shots")
+                   "replace it with the timing file's rows, and rerun plan-shots. Rows that split a timing-file row on a "
+                   "measured pause are accepted only with the scene's \"breath_min\" grant (scripts/grant_breath.py)")
     if not inp.get("timing"):   # I6: the measured clause timing of scene-timing, its length_s included
         tf = _timing_path(film_dir, args.scene)
         if not tf.is_file():
@@ -11947,20 +11948,53 @@ def cmd_plan_shots(args):
     return 1 if hard else 0
 
 
-def _stale_timing(embedded, timing_file: Path):
+def _stale_timing(embedded, timing_file: Path, breath_min=None):
     """Lesson 5: why an input's embedded clause timing differs from the scene's timing file, else None. Compared row by
-    row: the words of each clause, and start and end within TIMING_MATCH_S. No embedded timing or no file: None."""
+    row: the words of each clause, and start and end within TIMING_MATCH_S. No embedded timing or no file: None.
+
+    One difference is allowed, and only when the input records a `breath_min` grant: the grant's own recipe
+    (scripts/grant_breath.py) splits a timing-file row on a measured pause, so several embedded rows may stand for one
+    file row. Their words joined must be the file row's words, the first must start and the last end where the file row
+    does, they must follow each other in time, and each split must leave a gap no shorter than the grant's seconds.
+    Anything else still stops."""
     if not embedded or not timing_file.is_file():
         return None
     current = _json(timing_file).get("timing") or []
-    if len(embedded) != len(current):
-        return f"{len(embedded)} clauses embedded, {len(current)} in the file"
-    for i, (a, b) in enumerate(zip(embedded, current), 1):
-        if str(a.get("text") or "").split() != str(b.get("text") or "").split():
-            return f"clause {i} reads {a.get('text')!r} embedded, {b.get('text')!r} in the file"
-        for k in ("start", "end"):
+    try:
+        grant = float(breath_min["seconds"]) if isinstance(breath_min, dict) else None
+    except (KeyError, TypeError, ValueError):
+        grant = None
+    if grant is None or len(embedded) <= len(current):
+        if len(embedded) != len(current):
+            return f"{len(embedded)} clauses embedded, {len(current)} in the file"
+        groups = [[a] for a in embedded]
+    else:
+        groups, j = [], 0
+        for i, b in enumerate(current, 1):
+            want, got, k = str(b.get("text") or "").split(), [], j
+            while k < len(embedded) and len(got) < len(want):
+                got += str(embedded[k].get("text") or "").split()
+                k += 1
+            if k == j or got != want:
+                return (f"clause {i} of the file reads {b.get('text')!r}; the embedded rows from row {j + 1} do not "
+                        "join to those words")
+            groups.append(embedded[j:k])
+            j = k
+        if j != len(embedded):
+            return f"{len(embedded) - j} embedded rows are left over after the file's {len(current)} clauses"
+    for i, (rows, b) in enumerate(zip(groups, current), 1):
+        if " ".join(str(a.get("text") or "") for a in rows).split() != str(b.get("text") or "").split():
+            return f"clause {i} reads {rows[0].get('text')!r} embedded, {b.get('text')!r} in the file"
+        for k, a in (("start", rows[0]), ("end", rows[-1])):
             if abs(float(a.get(k) or 0) - float(b.get(k) or 0)) > TIMING_MATCH_S:
                 return f"clause {i} {k} is {float(a.get(k) or 0):.3f} s embedded, {float(b.get(k) or 0):.3f} s in the file"
+        for a, c in zip(rows, rows[1:]):
+            gap = float(c.get("start") or 0) - float(a.get("end") or 0)
+            if float(a.get("end") or 0) < float(a.get("start") or 0) or float(c.get("end") or 0) < float(c.get("start") or 0):
+                return f"clause {i} is split into rows that end before they start"
+            if gap < grant - 1e-9:
+                return (f"clause {i} is split at {float(a.get('end') or 0):.3f} s on a gap of {gap:.3f} s, shorter than "
+                        f"the breath_min grant of {grant:g} s")
     return None
 
 
