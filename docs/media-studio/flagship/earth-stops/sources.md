@@ -1,0 +1,90 @@
+# Fact register: "What Would Happen If Earth Stopped Rotating?" (DRAFT)
+
+Status: DRAFT for principal review. Prepared 2026-12-16 by the G1 research pass.
+
+## Verification limit (read first)
+
+Every page fetch from this environment failed (`getaddrinfo ENOTFOUND` for nssdc.gsfc.nasa.gov,
+www.esri.com, www.jpl.nasa.gov, oceanservice.noaa.gov, arxiv.org, en.wikipedia.org). Nothing in this
+register was therefore `opened`. Every row marked `search-excerpt` was seen only in text returned by
+the web-search tool. In several cases the tool summarised a whole result set and did not tie a
+sentence to one page; those rows say so in `notes` and list candidate pages. No row is `opened`.
+Rows marked `not found` are claims we want to make or need to rule out for which no source text was seen
+(derived, or standard physics with no page located). Before any narration is recorded, every row the
+script uses must be re-read at its source from a host with network access.
+
+`read` values: `opened` | `search-excerpt` | `not found`. Scenario: S = sudden stop, G = gradual
+slowdown over years, A = already stopped (settled end state), R = real world today.
+Sub-rows `.1`, `.2` are separate sources for one claim. A claim is "two-source" only if two sub-rows are independent.
+
+## Register
+
+| id | claim | number | scenario | source title | publisher | URL | read | notes |
+|---|---|---|---|---|---|---|---|---|
+| F-01 | Earth's surface moves eastward at the equator at about 1,670 km/h (465 m/s). | 1,670 km/h; 465 m/s; equatorial circumference about 40,075 km; day 23.93 h | R, S | How Fast Does the Earth Rotate? | Universe Today | https://www.universetoday.com/26623/how-fast-does-the-earth-rotate/ | search-excerpt | Secondary source. Arithmetic checked below (A1). |
+| F-01.2 | Same, 1,674.7 km/h from a 23.93 h sidereal day. | 1,674.7 km/h | R | Earth's rotation | Wikipedia | https://en.wikipedia.org/wiki/Earth%27s_rotation | search-excerpt | Secondary. NASA factsheet lead https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html not reachable (not read). |
+| F-02 | One rotation relative to the stars (sidereal day) is 23 h 56 min 4 s. | 23 h 56 min 4 s | R | Geosynchronous orbit | Wikipedia | https://www.Wikipedia.com/wiki/Geosynchronous | search-excerpt | Also 23.93 h in F-01.2. Solar day (24 h) vs sidereal difference not separately sourced. |
+| F-03 | Rotation speed falls with latitude (roughly as cosine of latitude) and is about zero at the poles. | cos(latitude) | R, S | Earth's rotation | Wikipedia | https://en.wikipedia.org/wiki/Earth%27s_rotation | search-excerpt | Single secondary source; cosine geometry is standard. |
+| F-04 | In a sudden stop the air (and water) would keep moving east at its old speed over the stopped ground, giving winds above about 1,000 mph at the equator. | >1,000 mph (one source about 1,100 mph) | S | What would happen if Earth suddenly stopped spinning? | Live Science | https://www.livescience.com/what-if-earth-stopped-spinning.html | search-excerpt | Tool summarised the result set (Live Science, Space.com, IFLScience, Astronomy.com); the figure was not tied to one page. Figures are order-of-magnitude estimates, not a model. |
+| F-04.2 | Same: atmosphere keeps moving, momentum not a primary-physics derivation. | similar | S | What would happen if Earth suddenly stopped spinning? | Space.com | https://www.space.com/what-if-earth-stopped-spinning.html | search-excerpt | Physicists quoted in the excerpt: Louis Bloomfield (Univ. of Virginia), Rhett Allain (Southeastern Louisiana). |
+| F-05 | Oceans would keep sweeping east and slosh onto landmasses as a planet-wide tsunami. | none | S | What would happen if Earth suddenly stopped spinning? | Live Science / IFLScience | https://www.livescience.com/what-if-earth-stopped-spinning.html | search-excerpt | Qualitative only; no height or inland reach seen. Not a modelled result. |
+| F-06 | Spin slightly reduces effective gravity at the equator; after a stop gravity there would be marginally stronger. | "marginally" | S, A | not attributable | popular science pages in result set | n/a | not found | The excerpt was not tied to a page. Needs a primary source (geodesy text). |
+| F-07 | Earth's escape velocity (about 11.2 km/s) is far above the 0.465 km/s equatorial speed, so nothing is flung into space. | 11.2 km/s; ratio about 24 | S | not found | n/a | n/a | not found | 11.2 km/s is from general knowledge, not seen in a source. Ratio computed below (A1). Keep out of the script until sourced. |
+| F-08 | Sea level at the equator is about 21 km farther from Earth's centre than at the poles (equatorial bulge). | about 21 km (radius); about 43 km (diameter) | R, S, A | Earth's Shape | EBSCO Research Starters | https://ebsco.com/research-starters/science/earths-shape | search-excerpt | |
+| F-08.2 | Equatorial-polar diameter difference about 43 km, about 1/298 of equatorial diameter. | about 43 km; 1/298 | R | Equatorial bulge | Wikipedia | https://Www.Wikipedia.org/wiki/Equatorial_bulge | search-excerpt | 43/2 = 21.5 km, consistent with F-08. |
+| F-09 | WGS 84 inverse flattening is 298.257223563. | 298.257223563 | R | Figure of the Earth | Wikipedia | https://www.Wikipedia.org/wiki/Earth_model | search-excerpt | Needed for an accurate oblate-spheroid mesh. Primary: NGA/WGS 84 not read. |
+| F-10 | Centrifugal effect of rotation produces the bulge; as rotation slowed, the bulge shrank, though since 1998 it has grown, possibly from ocean mass redistribution. | none | R, G | Global Gravity summary notes (EOSC 450) | Univ. of British Columbia | https://www.eoas.ubc.ca/academics/courses/eosc450/ewExternalFiles/D1_GlobalGravity_SummaryNotes.pdf | search-excerpt | The 1998 remark was in the tool's summary, not attributed to the UBC page. |
+| F-11 | If rotation ceased, ocean water would migrate toward the poles, leaving two polar oceans and a single equatorial landmass; modelled by Witold Fraczek (Esri). | none (map) | G, A | What Would Happen If the Earth Stopped Spinning? (ArcUser, 2010) | Esri | https://www.esri.com/news/arcuser/0610/nospin.html | search-excerpt | Esri's article calls it a demonstration of GIS capability for an "extremely unlikely, yet intellectually fascinating" query and says the interaction of water inertia and falling centrifugal force would be "very complicated". |
+| F-11.2 | Same map reported by Gizmodo; one-day-equals-one-year and spherical planet noted. | none | A | This is what the Earth would look like if it stopped spinning | Gizmodo | https://gizmodo.com/this-is-what-the-earth-would-look-like-if-it-stopped-sp-5613101 | search-excerpt | Secondary, derived from Esri. Not independent. UCSB mirror: https://legacy.geog.ucsb.edu/what-would-happen-if-the-earth-stopped-spinning/ |
+| F-12 | In Esri's account the global ocean stays one body until rotation has slowed enough to separate it; the slowdown gradually splits it into two oceans. The model works on an ocean that can flow over an unchanged solid Earth. | none | G | same as F-11 | Esri | https://www.esri.com/news/arcuser/0610/nospin.html | search-excerpt | First sentence seen in excerpt. "Unchanged solid Earth" is our reading, not seen: not verified. Fraczek's ArcGIS method not found. |
+| F-13 | If rotation ceased while the planet kept orbiting with the same tilt, one day would last one year. | 1 year | A | same as F-11 | Esri | https://www.esri.com/news/arcuser/0610/nospin.html | search-excerpt | Second source: Gizmodo F-11.2 (not independent of Esri). |
+| F-14 | Consequently a given place would have roughly half a year of daylight and half a year of night; the pattern at high latitudes is complicated by axial tilt. | about 6 months / 6 months | A | derived from F-13 | n/a | n/a | not found | Derived by us. Tilt (about 23.4 degrees) not seen in a source. Climate temperatures for a stopped Earth: no quantified, verified source located. |
+| F-15 | On the Moon (very long day, no air or oceans) the equatorial surface reaches about 120 C by day and about -130 C by night. | 120 C; -130 C | A (analogy only) | What's the Temperature on the Moon? | Space.com | https://www.space.com/14725-moon-temperature-lunar-days-night.html | search-excerpt | Sources differ: ESA says 123 C by day; CSIRO about -173 C at night; NASA LRO says each lunar day/night lasts about 14 Earth days. Analogy only; Earth's air and oceans would change the result (inference, not sourced). NASA LRO: https://science.nasa.gov/wp-content/uploads/2024/01/lrolitho7temperaturevariation27may2014.pdf |
+| F-16 | Earth's rotation produces the Coriolis force that turns winds right in the northern and left in the southern hemisphere; it is zero at the equator and storms do not form within about 5 degrees of it. | 5 degrees | R, A | Hurricane FAQ D3 | NOAA AOML | https://www.aoml.noaa.gov/hrd/tcfaq/D3.html | search-excerpt | Zero-at-equator point came from Penn State (https://courses.ems.psu.edu/meteo7/node/1990) and a Sage entry, not NOAA text. Two institutional sources: good. |
+| F-17 | With no rotation the Coriolis force would vanish, so today's rotation-steered wind patterns could not persist in present form. | none | A | derived from F-16 | n/a | n/a | not found | Inference. No simulation of a non-rotating Earth atmosphere located. |
+| F-18 | The geodynamo needs a rotating, convecting conducting fluid; Coriolis force organises convection into columns aligned with the rotation axis. | none | S, G | Dynamo theory | Wikipedia | https://www.Wikipedia.com/wiki/Geodynamo | search-excerpt | Second: EBSCO https://www.ebsco.com/research-starters/science/earths-magnetic-field-origins (search-excerpt). |
+| F-19 | Without flow the field decays by diffusion on a timescale of about 30,000 years. | about 30,000 years | G, A | Fluid Dynamics of Earth's core | arXiv 1905.10416 | https://arxiv.org/pdf/1905.10416 | search-excerpt | This is decay with no flow at all, not "rotation stops". Popular pages (Discover) say weakening over thousands to millions of years and that the outcome is uncertain: sources disagree on timescale; none computes the stopped-rotation case. Whether the liquid core would keep spinning after a mantle stop: not found. |
+| F-20 | Venus rotates once in 243 Earth days and has no global magnetic field; slow spin is a proposed reason but not fully understood. | 243 days | A (analogy) | Venus Lithograph | NASA | https://www.nasa.gov/sites/default/files/files/Venus_Lithograph.pdf | search-excerpt | Disagreement: Rochester course page calls it a puzzle and says Venus may have an extremely weak field (https://www.pas.rochester.edu/~blackman/ast104/vfeatures.html); Space.com gives a weak-field figure. |
+| F-21 | The Moon's gravity gradient raises two tidal bulges (near and far side), giving roughly two high tides a day as spin carries coasts through them; the bulges would exist without spin. | about 2 per day | R, S | Astronomy 161: Tides | Ohio State University | https://www.astronomy.ohio-state.edu/thompson.1847/161/tides.html | search-excerpt | "Tide timetable on a stopped Earth follows the Moon's slow motion" is our inference (not found). NOAA tides lead https://oceanservice.noaa.gov/facts/tides.html not read. |
+| F-22 | Tidal friction transfers angular momentum from Earth's spin to the Moon's orbit; the Moon recedes about 3.8 cm per year; unimpeded, tides would end with Earth's day equal to the Moon's orbital period. | 38.30 +/- 0.09 mm/yr | G, R | The past and present Earth-Moon system | PMC / peer-reviewed | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4959131/ | search-excerpt | Endpoint statement from Wikipedia "Tidal acceleration" https://en.wikipedia.com/wiki/Tidal_drag. Disagreement: arXiv 2110.09037 finds the recession rate and length-of-day records do not fully agree. |
+| F-23 | Earth's day lengthens on average by about 2 ms per century (mean solar day longer than 86,400 s since about 1820); one tidal model gives 2.395 ms/century; melting ice adds about 1.33 ms/century since 2000. | about 2 ms/century; 2.395; 1.33 | R | NASA Explains Why June 30 Will Get Extra Second | NASA Goddard / JPL | https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second | search-excerpt | Individual days vary unpredictably. 1.33 figure from NPR https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change (search-excerpt); wording ("slowed by 1.33 ms per century since 2000") is ambiguous. NPR 2025 notes recent speeding up and possible negative leap seconds. |
+| F-24 | 27 leap seconds have been added to UTC, the latest on 31 December 2016; IERS decides them via Bulletin C. | 27; 31 Dec 2016 | R | Leap second | Wikipedia | https://Www.Wikipedia.org/wiki/Leap_second | search-excerpt | NIST caveat: slowing is not the main reason leap seconds exist (the second's definition does not match rotation). Leap seconds are not tied solely to slowing: do not say so. |
+| F-25 | Geostationary orbit is at 35,786 km altitude, period one sidereal day, speed about 3 km/s. | 35,786 km; about 3 km/s | R, S | Geostationary orbit | ESA | https://esa.int/ESA_Multimedia/Images/2020/03/Geostationary_orbit | search-excerpt | One archived page gives 35,785 km. |
+| F-26 | Satellites there are held by gravity, not by the ground; after a stop they would keep orbiting but no longer hover over one spot. | none | S, A | derived from F-25 | n/a | n/a | not found | Derived orbital mechanics; also sub-atmospheric winds do not reach that altitude (not sourced). |
+| F-27 | Earth's rotational kinetic energy is about 2.14e29 J (I = 8.04e37 kg m^2, omega = 7.292e-5 rad/s). | 2.14e29 J | S | Rotational energy | Wikipedia | https://en.wikipedia.org/wiki/Rotational_energy | search-excerpt | Second: arXiv 1606.03522 gives about 2e29 J https://arxiv.org/pdf/1606.03522. Our own arithmetic in A1 agrees. |
+| F-28 | That is about 340 million years of humanity's total primary energy use at the 2023 rate of about 620 EJ per year. | 620 EJ/yr; about 3.4e8 years | S | Statistical Review of World Energy 2024 | Energy Institute | https://energyinst.org/statistical-review | search-excerpt | 620 EJ seen in news and report summaries of the Review. Division is ours (A1). |
+| F-29 | Spin carries angular momentum (about 5.9e33 kg m^2/s); it is conserved, so a sudden stop would have to hand it to something; no natural process known that could do that. | 5.9e33 kg m^2/s | S | derived (L = I x omega) | n/a | n/a | not found | Conservation law is standard physics; no source page located. "No known process" is an absence claim; needs an expert reviewer or a source. |
+
+## Arithmetic (A1) - checked by script, 2026-12-16
+
+Constants as stated in the sources above: equatorial radius R = 6,378.137 km (consistent with the
+40,075 km circumference in F-01: 2 pi x 6,378 = 40,075), sidereal day T = 86,164.09 s (23 h 56 min 4.09 s, F-02),
+I = 8.04e37 kg m^2, 2023 energy 620 EJ.
+
+- Speed: v = 2 pi R / T = 40,075.0 km / 86,164.09 s = 0.4651 km/s = 465.1 m/s = 1,674.4 km/h (F-01 reports 1,670 to 1,675).
+- Angular speed: omega = 2 pi / T = 7.2921e-5 rad/s.
+- Energy: E = 1/2 I omega^2 = 0.5 x 8.04e37 x (7.2921e-5)^2 = 2.138e29 J (F-27: 2.14e29).
+- Angular momentum: L = I omega = 8.04e37 x 7.2921e-5 = 5.86e33 kg m^2/s.
+- Energy in years of world use: 2.138e29 J / (620e18 J per yr) = 3.45e8 years, so "about 340 million" is rounded down conservatively from 345 million.
+- Escape ratio: 11.186 km/s / 0.4651 km/s about 24 (needs a sourced escape velocity, F-07).
+
+## Claims popular videos make that we could NOT support
+
+| popular claim | why we will not make it |
+|---|---|
+| "Everyone is flung into space." | Rotation only adds a small speed relative to escape speed (F-07, unsourced number) and the reduction of effective gravity is slight (F-06); the hazard is air and water moving over stopped ground (F-04). |
+| "The magnetic field vanishes at once and radiation kills us." | Sources say the dynamo depends on rotation-organised flow (F-18) but decay timescales are thousands of years or more and disputed (F-19); the liquid core's response to a sudden mantle stop is not modelled in anything we found. |
+| "Winds of 1,000 mph everywhere." | Surface speed scales with cosine of latitude (F-03); the 1,000 mph is an equator estimate from popular pages, not a modelled field (F-04); friction and terrain would change it. |
+| "The oceans instantly flood the poles." | The poleward migration is a long adjustment (F-11, F-12); a sudden stop first sends water east (F-05). |
+| "One half freezes, the other half burns; Earth is uninhabitable." | No quantified, reviewed climate model located (F-14); Moon numbers (F-15) are an airless analogy only. |
+| "The Moon would crash or fly off." | No source found; the Moon's orbit is set by gravity and its own orbital momentum; Earth's spin change would act only through tides (F-22). Do not claim. |
+| "Earth is slowing and will stop soon." | About 2 ms per century (F-23); the tidal endpoint is a day as long as the Moon's month, not zero (F-22). |
+| "Leap seconds prove Earth is slowing down." | NIST says that is not the main reason (F-24). Recent years even show faster spins. |
+| "The Fraczek/Esri map is a prediction." | Esri frames it as a GIS demonstration of an extremely unlikely question and warns of complexity (F-11). Treat as an illustrative model. |
+| "The planet instantly becomes a sphere." | Only the ocean flows readily; Gizmodo's "spherical" end state (F-11.2) has no timescale and the solid Earth's response time was not found. |
+| "Gravity changes a lot." | Only marginally (F-06). |
+
+## Leads not opened
+
+- Backlog source leads: https://doi.org/10.1029/1999RG900016 (title and relevance unseen; not used) and NOAA tides page (above).
+- Not yet searched or located: a peer-reviewed treatment of tidal response and sea-level of a non-rotating Earth; a published general-circulation simulation of a slowly rotating Earth (e.g. slow-rotator climate studies); the USGS/NASA statement on geoid shape; IERS length-of-day series.
