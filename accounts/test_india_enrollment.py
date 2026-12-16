@@ -174,6 +174,8 @@ class IndiaEnrollmentTests(TestCase):
         self.assertTrue(reader.get('/api/v1/session').json()['authenticated'])
 
     def test_independent_ssr_and_api_share_ip_budget_when_emails_rotate(self):
+        from .test_security_p1 import freeze_rate_windows
+        freeze_rate_windows(self)  # the 31st request must fall in the hour window the first 30 filled
         RateLimitBucket.objects.all().delete()
         with patch('django.contrib.auth.authenticate',return_value=None):
             for number in range(30):

@@ -7,6 +7,9 @@ PASSWORD = {'password_purpose_consent': 'on', 'password_purpose_version': 'passw
 
 class SignInRateLimitMessageTests(TestCase):
     def test_sixth_attempt_in_window_says_wait(self):
+        # Rate limits count in fixed wall-clock windows; hold the limiter's clock so all six attempts share one.
+        from accounts.test_security_p1 import freeze_rate_windows
+        freeze_rate_windows(self)
         get_user_model().objects.create_user('limited@example.test', 'Original-Limited-Passphrase-47', is_verified=True)
         for _ in range(5):
             self.client.post('/en/sign-in/', {'email': 'limited@example.test', 'password': 'wrong-password-value', **PASSWORD})
