@@ -764,5 +764,9 @@
   "Modal is at 0 on the owner's 15 Dec 2026 instruction to wait on Colab; RunPod spend is not authorised by this contract.",
   "R-STORY-01 lists the owner's two spoken-word corrections of 12 Dec 2026 as approved deviations (owner, 16 Dec 2026: an explicitly approved change should not fail the test). The list is closed at freeze: a further deviation needs a new contract version."
  ],
- "frozen": null
+ "frozen": {
+  "at": "2026-12-16T04:41:34Z",
+  "by": "root (Claude session, 16 Dec 2026)",
+  "sha256": "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3"
+ }
 }
