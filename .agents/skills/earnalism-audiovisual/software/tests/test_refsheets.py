@@ -28,10 +28,11 @@ SCENE = "f01s001"
 # per-item resume itself (the intro sentence back to "finished items are kept", record_item's facts and journal_facts
 # in the clock cell, the edit cell's journal and model_load_s: cells 0, 8 and 10 differ); and on 16 Dec 2026 for the
 # edit cell's optional placement (job.json "placement": "gpu"; the default offload path is the same calls, only the
-# edit cell differs); job.json and inputs unchanged
+# edit cell differs); and the same day for the GPU cell's release of a stopped run's model (saved tracebacks emptied
+# before anything loads: only the GPU cell differs); job.json and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "80df95ff613e9bb36d03627e6114557c159af88e1d84dcf3f30be720cae04662"}
+                 "notebook": "f92932f803036087fa902a8d612b9313d5fc7916f364629531935ace1a8954ea"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import
@@ -506,6 +507,155 @@ class FreezeAttestationTests(RefBase):
             refsheets.freeze(self.root, pick, BY, QUOTE)
         self.assertIn("no check line report", str(caught.exception))
         self.assertFalse(refsheets.path(self.root).exists())
+
+
+class StaleCheckReportTests(RefBase):
+    def test_a_defect_recorded_after_the_check_report_stops_a_clean_freeze(self):
+        # final review, 16 Dec 2026: the stored report still says clean; the review record, read now, does not
+        from eav import stillreview
+        pick = {"anchor-giant-winter": self.pick("anchor-giant-winter", 2)}
+        review = stillreview.load(self.root)
+        stillreview.put(review, sha(self.files["anchor-giant-winter--c2.png"]), "anchor-giant-winter--c2", "still",
+                        "defect", [{"severity": "high", "kind": "hands", "detail": "six fingers", "source": "review"}],
+                        "reviewer two")
+        stillreview.save(self.root, review)
+        with self.assertRaises(refsheets.RefStop) as caught:
+            refsheets.freeze(self.root, pick, BY, QUOTE)
+        self.assertIn("after the check line report was written", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+        review["records"][sha(self.files["anchor-giant-winter--c2.png"])]["defects"] = [
+            {"severity": "low", "kind": "hair_edge", "detail": "soft outline", "source": "review"}]
+        stillreview.save(self.root, review)                  # a low defect is clean on the check line too
+        refsheets.freeze(self.root, pick, BY, QUOTE)
+        self.assertIn("anchor-giant-winter", refsheets.load(self.root)["anchors"])
+
+
+class OwnerSignOffTests(RefBase):
+    """Owner, 16 Dec 2026 ("No high defect, you sign off"): a sheet the check line does not call clean is frozen only
+    when a reviewer looked at this very picture, recorded no defect above medium, and the owner signs it off by name.
+    What the sign-off carries is listed and kept. Nothing else about a freeze changes."""
+    NAME, FILE = "anchor-giant-winter", "anchor-giant-winter--c1.png"
+
+    def reviewed(self, defects, verdict="defect", file=None):
+        from eav import stillreview
+        review = stillreview.load(self.root)
+        stillreview.put(review, sha(self.files[file or self.FILE]), "anchor-giant-winter--c1", "still", verdict,
+                        defects, "reviewer one")
+        stillreview.save(self.root, review)
+
+    def not_clean(self, *reasons):
+        check_report(self.root, SHEETS, self.files, clean=lambda n: n != self.FILE, reasons=list(reasons))
+
+    def freeze(self, signoff=(NAME,), **picks):
+        return refsheets.freeze(self.root, picks or {self.NAME: self.pick(self.NAME, 1)}, BY, QUOTE, signoff=signoff)
+
+    def medium(self, kind="costume"):
+        return {"severity": "medium", "kind": kind, "detail": "the shawl is grey, canon says brown", "source": "review"}
+
+    def test_a_reviewed_sheet_with_medium_defects_is_frozen_on_the_sign_off_and_they_are_kept(self):
+        self.reviewed([self.medium(), {"severity": "low", "kind": "hair_edge", "detail": "soft hair outline",
+                                       "source": "review"}])
+        self.not_clean("review:medium:costume", "fail:extra_figure", "unreviewed:hands")
+        with self.assertRaises(refsheets.RefStop) as caught:      # not named for sign-off: the old rule
+            self.freeze(signoff=())
+        self.assertIn("not clean", str(caught.exception))
+        self.assertIn("--signoff", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+        self.freeze()
+        entry = refsheets.load(self.root)["anchors"][self.NAME]
+        self.assertEqual([(d["severity"], d["kind"]) for d in entry["signed_off"]["defects"]],
+                         [("medium", "costume"), ("low", "hair_edge")])
+        self.assertEqual(entry["signed_off"]["machine"], ["fail:extra_figure", "unreviewed:hands"])
+        self.assertEqual(entry["signed_off"]["reviewer"], "reviewer one")
+        self.assertEqual((entry["by"], entry["quote"]), (BY, QUOTE))
+        ev = [e for e in Record.load(self.root).data["events"] if e["stage"] == "refs" and e["result"] == "frozen"]
+        self.assertEqual(list(ev[-1]["detail"]["signed_off"]), [self.NAME])
+
+    def test_a_high_critical_or_unknown_severity_is_never_signed_off(self):
+        for severity in ("high", "critical", "severe", None):
+            with self.subTest(severity=severity):
+                from eav import stillreview
+                review = stillreview.load(self.root)   # written by hand: put() refuses an unknown severity itself
+                review["records"][sha(self.files[self.FILE])] = {
+                    "key": "k", "kind": "still", "verdict": "defect", "reviewer": "reviewer one",
+                    "defects": [self.medium(), {"severity": severity, "kind": "hands", "detail": "six fingers"}]}
+                stillreview.save(self.root, review)
+                self.not_clean("review:medium:costume", f"review:{severity}:hands")
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("medium and low defects only", str(caught.exception))
+                self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_picture_nobody_reviewed_is_never_signed_off(self):
+        self.not_clean("unreviewed:review", "review:extra_figure")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("was not reviewed", str(caught.exception))
+        # a review of another picture of the same name is no review of this one
+        self.reviewed([self.medium()], file="anchor-giant-winter--c2.png")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("was not reviewed", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_check_report_older_than_the_review_is_run_again_first(self):
+        self.reviewed([self.medium()])
+        for stale in ("unreviewed:review", "review:extra_figure", "review:high:hands", "something else"):
+            with self.subTest(stale=stale):
+                self.not_clean("review:medium:costume", stale)
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("check-candidates", str(caught.exception))
+        self.not_clean()                                    # not clean, and nothing says why: fail closed
+        self.reviewed([], verdict="clean")
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze()
+        self.assertIn("says why", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_the_mask_and_heal_rows_take_no_sign_off(self):
+        self.reviewed([self.medium()])
+        for row in ("fail:fix_outside", "unreviewed:fix_outside", "fail:heal_ground"):
+            with self.subTest(row=row):
+                self.not_clean("review:medium:costume", row)
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze()
+                self.assertIn("take no sign-off", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_sign_off_is_of_a_pick_by_name_and_a_clean_pick_carries_nothing(self):
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze(signoff=("anchor-child-spring",))
+        self.assertIn("which the picks do not hold", str(caught.exception))
+        self.freeze()                                       # c1 is clean in RefBase's report
+        self.assertNotIn("signed_off", refsheets.load(self.root)["anchors"][self.NAME])
+        # one name signed off, the other pick of the same call still needs a clean candidate
+        self.reviewed([self.medium()], file="anchor-child-spring--c1.png")
+        check_report(self.root, SHEETS, self.files, clean=lambda n: n == self.FILE, reasons=["review:medium:costume"])
+        with self.assertRaises(refsheets.RefStop):
+            refsheets.freeze(self.root, {"anchor-child-spring": self.pick("anchor-child-spring", 1),
+                                         "plate-garden-spring": self.pick("plate-garden-spring", 2)},
+                             BY, QUOTE, signoff=("anchor-child-spring",))
+        self.assertNotIn("anchor-child-spring", refsheets.load(self.root)["anchors"])
+
+    def test_the_command_lists_what_the_sign_off_carries(self):
+        self.reviewed([self.medium()])
+        self.not_clean("review:medium:costume", "fail:lettering")
+        picks = self.tmp / "picks.json"
+        picks.write_text(json.dumps({self.NAME: self.pick(self.NAME, 1)}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cli.main(["refpipe-freeze", "--root", str(self.root), "--picks", str(picks), "--by", BY,
+                             "--quote", QUOTE])
+        self.assertEqual(code, 2, out.getvalue())
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cli.main(["refpipe-freeze", "--root", str(self.root), "--picks", str(picks), "--by", BY,
+                             "--quote", QUOTE, "--signoff", self.NAME])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertIn("frozen on the owner's sign-off, reviewed by reviewer one", out.getvalue())
+        self.assertIn("medium costume: the shawl is grey", out.getvalue())
+        self.assertIn("check line fail:lettering", out.getvalue())
 
 
 class BatchTests(unittest.TestCase):

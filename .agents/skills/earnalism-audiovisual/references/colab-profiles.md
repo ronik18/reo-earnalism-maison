@@ -122,9 +122,10 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
   runs past its reserved seconds, across any number of sessions.
 - **Per-item resume exists for:** narration, stills, music, sheets, edit and retouch (`progress.jsonl`: a finished item
   whose file is present with its logged sha256 is skipped) and film clips (`done.json`).
-- **Edit and retouch resume (15 Dec 2026). IMPLEMENTED — VALIDATION PENDING on a GPU.** A notebook built from that
-  date journals every finished candidate; a second "Run all" makes only the rest (section 7). It is proven by running
-  the built cells against stand-ins for the model (`tests/test_edit_resume.py`), not yet by a cut-off session on a GPU.
+- **Edit and retouch resume (15 Dec 2026). Edit: VERIFIED on a GPU (16 Dec 2026); retouch: IMPLEMENTED — VALIDATION
+  PENDING on a GPU.** A notebook built from that date journals every finished candidate; a second "Run all" makes
+  only the rest (section 7, with the GPU result). Retouch is proven only by running the built cells against stand-ins
+  for the model (`tests/test_edit_resume.py`).
   **Notebooks built earlier have no resume**: they start again at the first item, and their introduction says so only
   if they were built on 15 Dec (older ones wrongly say "finished items are kept"). A Drive-less run keeps its journal
   on the VM's own disk, so its resume helps only while that VM lives.
@@ -341,9 +342,41 @@ whatever the commit. Jobs built before that date have no `built_from`.
 
 ## 7. Edit and retouch: per-item resume and the model load seconds (15 Dec 2026)
 
-**Status: IMPLEMENTED — VALIDATION PENDING on a GPU.** The built cells run end to end against stand-ins for torch,
-diffusers and transformers (`tests/test_edit_resume.py`: 13 tests). No cut-off session on a real GPU has exercised them,
-and no real `model_load_s` has been recorded yet.
+**Status: edit VERIFIED on a GPU (16 Dec 2026, below); retouch IMPLEMENTED — VALIDATION PENDING on a GPU.** The built
+cells also run end to end against stand-ins for torch, diffusers and transformers (`tests/test_edit_resume.py`: 13
+tests).
+
+### Result of the interrupted run of 16 Dec 2026 (edit, 6 candidates, RTX PRO 6000 Blackwell 95 GiB, bf16)
+
+Job `edit-thakurda-reffix-resume-20261216` (three masked plates, two candidates each, 40 steps, true CFG 4.0, model
+CPU offload; the same items and seeds as `edit-thakurda-reffix-bf16-20261215-l2of2`), run without Drive as a `colab
+exec` file. A watcher interrupted the cells 25 s after the first candidate was journaled, as the Stop button does;
+the plain job file was then run again in the same session.
+
+| What | Measured |
+|---|---|
+| First pass | model loaded in 175.2 s (with the download); 1 candidate in 74.8 s; interrupted in the second |
+| Second pass | "1 candidates already done; 5 to make"; `model.resumed_items` names the kept one; 67.8–72.7 s per image; manifest COMPLETE, 2 sessions; upload HTTP 200 |
+| The six pictures | byte for byte the same files as the uninterrupted run of 15 Dec (same sha256, all six) |
+| Outside the mask | 0 pixels changed on all six (`mask_items.outside_px` and the import check) |
+| `model_load_s` | 1.2 in the second pass (the weights were on the VM's disk and in its page cache) |
+| Cost | 1.87 CU for both passes (Colab balance 744.19 to 742.32) |
+
+**What the run also showed: a stopped run kept its model on the card.** The second pass peaked at 77.67 GiB where an
+uninterrupted run takes 39.16, and the session still held 38.55 GiB after the job had finished. A whole-pipeline job
+run next in that session (`edit-thakurda-reffix-gpu-20261216`, placement "gpu") ran out of memory on the 95 GiB card
+and made nothing (1.03 CU). Cause: the kernel keeps the traceback of the interrupt (IPython's last execution result
+and its saved traceback; clearing `sys.last_*` and collecting does not free it), and the frames in that traceback
+hold the pipeline. On a 40 or 48 GB card the second "Run all" after a Stop would itself have run out of memory.
+
+**The remedy (16 Dec 2026): every GPU notebook lets go of a stopped run before anything loads.** The GPU cell empties
+the frames of every saved traceback, collects, and prints `GPU memory this session still holds from an earlier run:
+N GiB` (with a line of advice at 1 GiB or more). Status: VERIFIED THROUGH SEPARATE TESTING — the leak and its release
+are reproduced in IPython 7.34 (the line Colab runs) and 9.19, and `tests/test_stopped_run_release.py` holds a model
+only through saved tracebacks and requires the release to free it. On a GPU it is IMPLEMENTED — VALIDATION PENDING:
+job `edit-thakurda-reffix-release-20261216` (one plate, interrupted and run again; expected peak near 39 GiB) is
+queued behind the placement job. Notebooks built before 16 Dec do not have the release: after a Stop, use Runtime →
+Restart session before running them again.
 
 - **The journal.** Each finished candidate gets one `progress.jsonl` line: its file's sha256, the inputs' sha256, its
   seconds, and `facts` (how it was made and what the manifest says of it). `record_item(..., facts=...)` writes the line

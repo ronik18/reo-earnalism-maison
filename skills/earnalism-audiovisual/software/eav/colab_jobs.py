@@ -383,6 +383,30 @@ if _prev.get("job_id") == JOB_ID and _prev.get("status") == "COMPLETE":
                        "run is billed again; nothing was started)")
 '''
 
+# A run that was stopped (the Stop button, a dropped cell, an error) leaves its model on the card: the kernel keeps the
+# stop's traceback, and the frames in it hold the pipeline. A second Run all in the same session then loads a second
+# copy beside it (measured on Colab, 16 Dec 2026: 77.67 GiB at the peak where an uninterrupted run takes 39.16, and a
+# whole-pipeline job after it ran out of memory on a 95 GiB card). _RELEASE runs in the GPU cell, before anything
+# loads: it empties the frames of every saved traceback (the kernel keeps them in more than one place, so all that
+# are alive are emptied, not a list of known holders), collects, and says what this session still holds.
+_RELEASE = '''import gc as _gc, sys as _sys, traceback as _traceback, types as _types
+for _saved in [_o for _o in _gc.get_objects() if isinstance(_o, _types.TracebackType)]:
+    _traceback.clear_frames(_saved)   # frames still running are left alone
+for _saved in ("last_traceback", "last_value", "last_type", "last_exc"):
+    if getattr(_sys, _saved, None) is not None:
+        setattr(_sys, _saved, None)
+_saved = None
+_gc.collect()
+_torch = _sys.modules.get("torch")   # loaded only if something ran in this session before
+if _torch is not None and _torch.cuda.is_available():
+    _torch.cuda.empty_cache()
+    _held = _torch.cuda.memory_allocated() / 2 ** 30
+    print("GPU memory this session still holds from an earlier run: %.2f GiB" % _held)
+    if _held >= 1:
+        print("An earlier run in this session did not let go of its model. If this job runs out of memory: "
+              "Runtime -> Restart session, then Run all (the finished pictures are kept)")
+'''
+
 _GPU = _GUARD + '''import shutil, subprocess
 # A GPU first: a CPU-only runtime would install, download and then fail with a confusing CUDA error.
 _smi = shutil.which("nvidia-smi")
@@ -390,7 +414,7 @@ if not _smi or subprocess.run([_smi, "-L"], capture_output=True).returncode != 0
     raise RuntimeError("No GPU attached: Runtime -> Disconnect and delete runtime, then Runtime -> "
                        "Change runtime type -> A100 GPU (or L4), Save, Connect, and Run all again")
 print(subprocess.run([_smi, "-L"], capture_output=True, text=True).stdout.strip())
-_min_gib = globals().get("MIN_VRAM_GIB", 0)
+''' + _RELEASE + '''_min_gib = globals().get("MIN_VRAM_GIB", 0)
 _fb_gib = globals().get("FALLBACK_MIN_VRAM_GIB", 0)   # the L4 fallback's floor (0: the job has no fallback)
 GPU_SETTINGS = "preferred"
 if _min_gib:  # the job's spec min_vram_gib: refuse a smaller GPU before any install or download
