@@ -414,6 +414,58 @@ class EnvelopeTests(unittest.TestCase):
         self.assert_refused_uncontacted(code, out, "above the")
         self.assertEqual(self.provider_bytes(), before)
 
+    # -------------------------------------- the reservation must be this job's own (supervisor finding RP-001, P1)
+    def test_the_runner_refuses_an_open_reservation_of_another_job(self):
+        """An open, sufficient reservation of an unrelated job must not carry this request."""
+        self.made()
+        own = self.req()["provider_key"]
+        self.assertTrue(ps.release(self.plog, own, reason="t")["ok"])
+        r = ps.reserve(self.plog, self.policy, provider="runpod", project="earnalism", request_id="unrelated-job",
+                       attempt=1, model="L4", model_version="t", candidate_sha256=SHA, source_sha256=SHA,
+                       request={"units": "6.45"})
+        self.assertNotEqual(r["verdict"], "refused", r)
+        data = self.req()
+        data["provider_key"] = r["key"]
+        self.req_path.write_text(json.dumps(data))
+        before = self.provider_bytes()
+        code, out = self.run_request()
+        self.assert_refused_uncontacted(code, out, "is not this job's reservation")
+        self.assertEqual(self.provider_bytes(), before)
+        # the refused request must not free the other job's reservation afterwards either
+        self.assertFalse(cli._envelope_release_unstarted(self.req()))
+        self.assertEqual(cli._envelope_request(cli._record(self.root), self.job_id), (None, None))
+        self.assertEqual(self.provider_bytes(), before)
+        self.assertFalse(ps.read_states(self.plog, lock=False)[r["key"]]["released"])
+
+    def test_the_runner_refuses_a_reservation_bound_to_other_values(self):
+        """Provider, project, request id, the notebook's hash and the built inputs' hash are each bound."""
+        for field, value in (("provider", "gemini"), ("project", "another"), ("request_id", "unrelated-job"),
+                             ("candidate_sha256", "0" * 64), ("source_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                if not self.req_path.exists():
+                    self.made()
+                self.set_status("requested")
+                key = self.req()["provider_key"]
+                states = ps.read_states(self.plog, lock=False)
+                states[key] = {**states[key], "reserve": {**states[key]["reserve"], field: value}}
+                before = self.provider_bytes()
+                with mock.patch.object(ps, "read_states", return_value=states):
+                    code, out = self.run_request()
+                self.assert_refused_uncontacted(code, out, "is not this job's reservation")
+                self.assertIn(field, out)
+                self.assertEqual(self.provider_bytes(), before)
+
+    def test_the_runner_refuses_when_the_notebook_changed_after_the_reservation(self):
+        self.made()
+        nb = self.root / "jobs" / self.job_id / "narration.ipynb"
+        nb.write_text(nb.read_text() + "\n")
+        before = self.provider_bytes()
+        code, out = self.run_request()
+        self.assertEqual(code, 3, out)
+        self.assertEqual(self.req()["status"], "refused")
+        self.assertNotIn("modal_contacted_at", self.req())
+        self.assertEqual(self.provider_bytes(), before)
+
     def test_the_runner_runs_a_counted_request_and_writes_nothing_to_the_provider_ledger(self):
         self.made()
         before = self.provider_bytes()

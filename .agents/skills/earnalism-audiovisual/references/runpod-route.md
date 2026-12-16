@@ -231,8 +231,11 @@ unless the code runs under pytest or `EAV_PROVIDER_LEDGER_DRILL=1` is set; a dri
 The runner checks too, read-only: before `modal_contacted_at` is set, `eav modal-run --request` on a RunPod request
 refuses it (the request ends `refused`, never contacted, its title row released) unless it carries `provider_key`,
 that key is an open reservation in the provider ledger of the checkout (so the ledger must be committed with the
-request) and the run's worst case, rounded up to the cent, is not above the reserved amount (a ceiling raised
-between request and run needs a new request). A request made before this change that is still `requested` is
+request), the row is this job's own (provider runpod, project earnalism, request id = the job id, and the hashes
+of the notebook and of the built inputs as they are on the runner; an open reservation of another job, or a build
+changed after the request, carries nothing) and the run's worst case, rounded up to the cent, is not above the
+reserved amount (a ceiling raised between request and run needs a new request). A request whose key names another
+job's row releases, settles and bills nothing on the provider ledger either; each such command says so in one line. A request made before this change that is still `requested` is
 refused the same way and must be requested again; none exists today (every RunPod request on the branch is done,
 failed or refused).
 

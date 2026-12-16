@@ -48,8 +48,8 @@ provider, never reads a credential and never stores one.
   exist is released by the next `modal-fetch`, `supersede` or `modal-request`. A failed or unknown run keeps its worst
   case. `EAV_PROVIDER_LEDGER` / `EAV_PROVIDER_POLICY` (another ledger or policy) are refused outside pytest unless
   `EAV_PROVIDER_LEDGER_DRILL=1` is set, and a drill prints the file in use. The workflow's runner refuses, read-only, a
-  RunPod request whose key is not an open reservation in the committed ledger or whose worst case is above the
-  reserved amount. A released attempt still counts toward `max_attempts` (two refusals before any pod and the job id
+  RunPod request whose key is not an open reservation in the committed ledger, whose row is not the job's own
+  (provider, project, request id, notebook hash, built-inputs hash) or whose worst case is above the reserved amount. A released attempt still counts toward `max_attempts` (two refusals before any pod and the job id
   can no longer be requested: supersede and rebuild under a new id; changing that is the owner's policy decision); a
   refusal writes no request, title row or reservation, but an earlier refused request's reservation is released
   first and `inputs.zip` is already stored in R2 before the reserve. The tests need pytest (an autouse fixture keeps

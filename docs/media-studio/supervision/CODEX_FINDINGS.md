@@ -290,3 +290,32 @@ Not a supervisor finding. Recorded so the audit can evaluate it.
    lines are the whole difference. The hash was re-recorded with a dated comment, as on the three earlier changes to
    that cell the same day. The principal pushed the build without running that test file; the full suite was not run
    locally before the push.
+
+## Independent audit at `697e81f9`: RP-001 (received 2026-12-16, relayed by the owner)
+
+### RP-001 (P1): the runner accepted an open reservation of another job. ACCEPTED, fixed before any RunPod dispatch.
+
+Evaluation: the finding is correct. `_envelope_runner_refusal` looked the request's `provider_key` up in the ledger and
+checked only that the row was open and large enough. It never checked whose row it was, so a request file carrying
+another job's key (an edit by hand, or a copy) would have run on that job's reservation. Reproduced here before the
+fix, with a real temporary ledger and no provider call: three new tests gave 7 failures on the unfixed code (an
+unrelated job's open US$6.45 row accepted; a row altered in provider, project, request id, notebook hash or built-inputs
+hash accepted; a notebook changed after the request accepted). The supervisor's private reproduction file was not
+read: its folder could not be located from this session, and nothing of it is copied here.
+
+Correction (`eav/cli.py`, `tests/test_runpod_envelope.py`, `references/runpod-route.md`, `docs/media-studio/spend/README.md`, mirror):
+
+- The runner refuses, before `modal_contacted_at` and read-only, unless the reservation row is this job's own:
+  provider `runpod`, project `earnalism`, request id equal to the job id, key of the form `<job id>#<attempt>`,
+  `candidate_sha256` equal to the hash of the notebook on the runner and `source_sha256` equal to the built inputs'
+  hash. The refusal names the fields that differ. A matching reservation still runs (the existing pass test).
+- Found while fixing, not in the finding: a request refused this way would afterwards have released the other job's
+  open row (`_envelope_release_unstarted`), and `import` / `modal-settle` would have settled or billed it. A request
+  whose key is not its own now releases, settles and bills nothing on the provider ledger, and says so in one line.
+- Not changed: the US$15 hard limit, the attempt rule, the ledger's own format, the workflow files.
+- Tests: `tests/test_runpod_envelope.py` 33 passed, 7 subtests; with thirteen related files 870 passed, 73 subtests
+  (principal's run, 2026-12-16T20:48Z). The full suite was not run locally; CI runs it on the push.
+
+Acknowledged, not yet read: queue items CC-006 to CC-008 and ACT-018 (remaining-work forecasts) in the supervisor's
+private action queue. They are named in the owner's relay; the folder's location is not in this session's context
+after a context reset and two bounded searches of the Mac did not find it, so no disposition is claimed.

@@ -6546,6 +6546,16 @@ def _envelope_runner_refusal(args, rec, job, req):
         return f"{key} is not on the committed provider ledger of this checkout (commit the ledger with the request)"
     if st["released"] or st["settles"]:
         return f"{key} is not an open reservation on the provider ledger ({'released' if st['released'] else 'settled'})"
+    res = st["reserve"]   # the row must be this job's own: an open reservation of another job carries nothing
+    try:
+        want = {"provider": "runpod", "project": "earnalism", "request_id": args.job_id,
+                "candidate_sha256": sha256_file(job["notebook"]), "source_sha256": job["built_sha256"]}
+    except (OSError, KeyError) as e:
+        return f"the job's notebook or built inputs cannot be identified ({e})"
+    wrong = [k for k, v in want.items() if not v or res.get(k) != v]
+    if wrong or key.rpartition("#")[0] != args.job_id:
+        return (f"{key} is not this job's reservation: it differs in {', '.join(wrong) or 'its key'} (provider, "
+                "project, request id, the notebook's hash and the built inputs' hash must all be this job's)")
     try:
         worst = _ceil_cent(_plan_or_stop(args, _ledger(rec, args), job, "runpod")["worst_usd"])
     except Stop as e:
@@ -6625,7 +6635,20 @@ def _envelope_request(rec, job_id):
         req = None
     if req is None or modal_requests.backend(req) != "runpod":
         return None, None
+    if _envelope_foreign_key(req):
+        return None, None
     return req, req.get("provider_key")
+
+
+def _envelope_foreign_key(req) -> bool:
+    """True, with one printed line, when the request's provider key names another job's reservation (a request file
+    edited by hand): nothing on the provider ledger is released, settled or billed through such a key."""
+    key = req.get("provider_key")
+    if not key or key.rpartition("#")[0] == req.get("job_id"):
+        return False
+    print(f"Pilot envelope: request {req.get('job_id')} carries the provider key {key}, which is not its own; the "
+          "provider ledger is not touched through it. Tell the owner.")
+    return True
 
 
 def _envelope_release_unstarted(req) -> bool:
@@ -6634,6 +6657,8 @@ def _envelope_release_unstarted(req) -> bool:
     key = req.get("provider_key")
     if (not key or modal_requests.backend(req) != "runpod" or req.get("status") != modal_requests.REFUSED
             or req.get("modal_contacted_at") or str(req.get("error") or "").startswith("abandoned")):
+        return False
+    if _envelope_foreign_key(req):
         return False
     from . import provider_spend as ps
     ledger_path, _ = _envelope_paths()
