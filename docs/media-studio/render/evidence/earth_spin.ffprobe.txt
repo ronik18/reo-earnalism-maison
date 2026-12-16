@@ -1,0 +1,15 @@
+[STREAM]
+codec_name=h264
+profile=High
+width=1280
+height=720
+pix_fmt=yuv420p
+r_frame_rate=24/1
+duration=6.000000
+nb_read_frames=144
+[/STREAM]
+[FORMAT]
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=6.000000
+size=930251
+[/FORMAT]

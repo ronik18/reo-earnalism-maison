@@ -91,7 +91,7 @@
       "id": "D2",
       "status": "BLOCKED",
       "blocked_by": "Runway key, Gemini key (envelope authorised 16 Dec); D1",
-      "note": "16 Dec: Runway key verified, balance 10,000 credits; prices being read first-hand. Gemini key still not stored."
+      "note": "16 Dec: Runway key verified, balance 10,000 credits; prices being read first-hand. Gemini key still not stored. Gemini: partially provisioned per supervisor handoff; blocked by the readiness gate."
     },
     {
       "id": "D3",
@@ -115,7 +115,8 @@
     {
       "id": "E2",
       "status": "BLOCKED",
-      "blocked_by": "Runpod key and funded balance (host api.runpod.io allowed 16 Dec and answering); the toolkit already has Runpod code to reuse"
+      "blocked_by": "Runpod key and funded balance (host api.runpod.io allowed 16 Dec and answering); the toolkit already has Runpod code to reuse",
+      "note": "16 Dec: owner says Runpod is topped up; balance unreadable here until the key is stored in this environment."
     },
     {
       "id": "F1",
@@ -150,7 +151,7 @@
         "C1",
         "owner's visual references"
       ],
-      "note": "Pass 3 done: script v2, 1,484 words, 54 factual sentences (S 21, D 18, P 13, M 2), none unverified; register 77 rows, 49 opened; checker passes; five derived figures recomputed independently by the principal and agree. Independent review (Opus) running -> review-v2.md. Not accepted, contract not frozen; owner visual references still not located."
+      "note": "Script v2 reviewed independently (Opus): REVISE on facts (4 high, 12 medium, 15 low; all arithmetic correct, 30 quotations matched) and REVISE on story. Script v3 revision running (Sonnet) under the principal's decisions. Contract not frozen; owner visual references still not located."
     },
     {
       "id": "G2",
@@ -186,6 +187,11 @@
     {
       "id": "Z1",
       "status": "PENDING"
+    },
+    {
+      "id": "S1",
+      "status": "RUNNING",
+      "note": "Provider spend reservation ledger and readiness gates (Gemini US$8 soft / US$10 a month; Runway US$50; Runpod US$15; US$75 pilot total). Supervisor finding C-003, P0. Delegated (Opus): eav/provider_spend.py, tests, docs/media-studio/spend/README.md."
     }
   ],
   "completion_measures": {

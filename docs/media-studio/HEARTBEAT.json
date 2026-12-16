@@ -1,0 +1,61 @@
+{
+  "schema": "earnalism.media-studio.heartbeat/1",
+  "heartbeat_at": "2026-12-16T10:35:42Z",
+  "clock": "read from the machine clock when this file was written",
+  "branch": "claude/wonderful-bardeen-s9k90x",
+  "head_when_written": "48d4ea2b2c7a9d372e042612b31d085097695fd1",
+  "head_note": "the commit that carries this file is the child of head_when_written",
+  "checkpoint_at": "2026-12-16T10:35Z",
+  "next_package": "S1 (P0), G1 v3, D4 (all running)",
+  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, then a full-suite run through CI. When G1 v3 hands back: narrow re-review of the changed claims. When D4 hands back: look at stills. Owner: store the Gemini and Runpod keys in this environment (PREREQUISITES owner actions 5 and 7); Gemini stays blocked until models.list and a text smoke test are recorded from this runtime.",
+  "agents_running": [
+    "S1 provider spend ledger and readiness gates (Opus) -> eav/provider_spend.py, docs/media-studio/spend/",
+    "G1 script v3 revision after independent review (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
+  ],
+  "package_status_counts": {
+    "VERIFIED": 3,
+    "PARTIALLY VERIFIED": 5,
+    "RUNNING": 4,
+    "BLOCKED": 5,
+    "PENDING": 10
+  },
+  "packages": {
+    "A0": "VERIFIED",
+    "A1": "VERIFIED",
+    "A2": "PARTIALLY VERIFIED",
+    "A3": "VERIFIED",
+    "A4": "RUNNING",
+    "B1": "BLOCKED",
+    "B2": "PARTIALLY VERIFIED",
+    "B3": "PARTIALLY VERIFIED",
+    "C1": "PARTIALLY VERIFIED",
+    "C2": "PENDING",
+    "D1": "PARTIALLY VERIFIED",
+    "D2": "BLOCKED",
+    "D3": "PENDING",
+    "D4": "RUNNING",
+    "E1": "PENDING",
+    "E2": "BLOCKED",
+    "F1": "BLOCKED",
+    "F2": "PENDING",
+    "F3": "PENDING",
+    "F4": "PENDING",
+    "G1": "RUNNING",
+    "G2": "PENDING",
+    "G3": "BLOCKED",
+    "H1": "PENDING",
+    "I1": "PENDING",
+    "Z1": "PENDING",
+    "S1": "RUNNING"
+  },
+  "where_to_look": {
+    "status": "docs/media-studio/LIVE_STATUS.md",
+    "ledger": "docs/media-studio/TASK_LEDGER.json",
+    "events": "docs/media-studio/EXECUTION_EVENTS.jsonl",
+    "evidence": "docs/media-studio/VALIDATION_EVIDENCE.md",
+    "prerequisites": "docs/media-studio/PREREQUISITES.md",
+    "traceability": "docs/media-studio/REQUIREMENTS_TRACEABILITY.csv",
+    "supervisor_findings": "docs/media-studio/supervision/CODEX_FINDINGS.md"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T10:23Z",
+  "at": "2026-12-16T10:35Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -22,12 +22,13 @@
     "other sessions' runners on the owner's Mac"
   ],
   "agents_running": [
-    "G1 independent review of script v2 (Opus) -> docs/media-studio/flagship/earth-stops/review-v2.md",
+    "S1 provider spend ledger and readiness gates (Opus) -> eav/provider_spend.py, docs/media-studio/spend/",
+    "G1 script v3 revision after independent review (Sonnet) -> docs/media-studio/flagship/earth-stops/",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
-  "next_package": "G1 and D4 (running)",
-  "next_step": "When the review hands back: principal decides fixes and whether a script v3 is needed; then freeze the contract only after the owner locates the visual references. When D4 hands back: look at the stills, check ffprobe evidence. Then D2 (benchmark design review; Runway cap 5,000 credits; Gemini key still missing).",
+  "next_package": "S1 (P0), G1 v3, D4 (all running)",
+  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, then a full-suite run through CI. When G1 v3 hands back: narrow re-review of the changed claims. When D4 hands back: look at stills. Owner: store the Gemini and Runpod keys in this environment (PREREQUISITES owner actions 5 and 7); Gemini stays blocked until models.list and a text smoke test are recorded from this runtime.",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",
@@ -36,5 +37,6 @@
     "E1 runtime after AD-6 is checked against D1's findings",
     "D2 when the two keys and the pilot authorisation exist",
     "G3 when the sheets are approved by name"
-  ]
+  ],
+  "supervisor": "Codex audits and coordinates prerequisites; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json"
 }

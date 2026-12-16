@@ -24,9 +24,9 @@ class DayLength(Scene):
     def construct(self):
         # axes in log10 space: x = log10(rotation rate / today), y = log10(solar day in hours)
         x0, x1 = 0.0, math.log10(F_LOCK * 1.02)       # 1.0 -> just above lock
-        y0, y1 = math.log10(10), math.log10(2.0e5)    # 10 h -> 200,000 h
-        W, H = 10.6, 5.0
-        origin = np.array([-5.0, -2.55, 0])
+        y0, y1 = math.log10(10), math.log10(1.0e6)    # 10 h -> 1,000,000 h
+        W, H = 9.8, 4.7
+        origin = np.array([-4.2, -2.55, 0])
         def P(f, d_h):
             return origin + np.array([(math.log10(f) - x0) / (x1 - x0) * W,
                                       (math.log10(d_h) - y0) / (y1 - y0) * H, 0])
@@ -46,13 +46,13 @@ class DayLength(Scene):
             p = P(1, d_h)
             ticks.add(Line(p, p + LEFT * 0.12, color=axis_col),
                        txt(lab, 22, axis_col).next_to(p + LEFT * 0.12, LEFT, buff=0.1))
-        xlabel = txt("Rotation rate relative to today (log scale)", 26).move_to(origin + RIGHT * W / 2 + DOWN * 0.95)
-        ylabel = txt("Length of solar day (log scale)", 26).rotate(PI / 2).move_to(origin + LEFT * 1.55 + UP * H / 2)
+        xlabel = txt("Rotation rate relative to today (log scale)", 26).move_to(origin + RIGHT * W / 2 + DOWN * 1.05)
+        ylabel = txt("Length of solar day (log scale)", 26).rotate(PI / 2).move_to(origin + LEFT * 2.35 + UP * H / 2)
         # one-year reference
         yr = DashedLine(P(1, T_YEAR_H), P(F_LOCK * 1.02, T_YEAR_H), color="#e0a96d", stroke_width=2)
-        yr_lab = txt("1 year (365 days)", 22, "#e0a96d").next_to(P(1, T_YEAR_H), UP, buff=0.1, aligned_edge=LEFT)
-        note = txt("Tidally locked at 1/366 of today's spin: the day never ends", 22, "#e0a96d").move_to(P(0.03, 2.2e5) + UP * 0.0)
-        note.to_corner(DR, buff=0.5).shift(UP * 0.1)
+        yr_lab = txt("1 year (365 days)", 22, "#e0a96d").next_to(P(1, T_YEAR_H) + RIGHT * 0.3, UP, buff=0.1, aligned_edge=LEFT)
+        note = txt("At 1/366 of today's spin the planet is locked to the Sun: the day never ends", 24, "#e0a96d")
+        note.next_to(title, DOWN, buff=0.25)
 
         # curve: f from 1 down to just above F_LOCK, sampled densely in log f
         fs = [10 ** (x0 + (x1 - x0) * i / 400) for i in range(401)]
@@ -64,14 +64,15 @@ class DayLength(Scene):
         def readout_for(f):
             d = solar_day_h(f)
             s = f"{d:.0f} hours" if d < 100 else f"{d/24:.0f} days"
-            return f"rotation {f:.3f}x  ->  day {s}"
+            r = "today's rate" if f > 0.995 else f"1/{1/f:.0f} of today's rate"
+            return f"rotation {r}  ->  day {s}"
 
         tracker = ValueTracker(0.0)   # 0..1 progress along the curve
         def cur_idx():
             return min(400, int(tracker.get_value() * 400))
         marker.add_updater(lambda m: m.move_to(pts[cur_idx()]))
         def upd_read(m):
-            new = txt(readout_for(fs[cur_idx()]), 30, "#ffd166").move_to(origin + RIGHT * 6.1 + UP * 4.75)
+            new = txt(readout_for(fs[cur_idx()]), 26, "#ffd166").move_to(origin + RIGHT * 5.0 + UP * 3.75)
             m.become(new)
         readout.add_updater(upd_read)
         traced = always_redraw(lambda: VMobject(color="#5cc8ff", stroke_width=5).set_points_as_corners(pts[:cur_idx() + 2]))

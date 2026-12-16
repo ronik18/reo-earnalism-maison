@@ -53,3 +53,19 @@ Applies to the complete consolidated master mandate. Do not remove, weaken, sile
 - **G-15 Initial execution report.** Before consuming substantial premium-model capacity, provide a concise execution-readiness report containing: (1) available and unknown usage limits; (2) current repository and implementation state; (3) proposed model allocation; (4) critical path; (5) dependency-aware work-package plan; (6) measured initial usage evidence; (7) preliminary completion feasibility assessment; (8) checkpoint and continuation architecture; (9) required exceptional owner actions; (10) identified financial and operational constraints. This report is an execution checkpoint, not an approval request or final deliverable. Continue immediately with all authorised executable work.
 
 Final governing instruction: the objective is completion of the entire programme, not of a single conversational turn. Prefer one master instruction, intelligently delegated execution, persistent progress, safe model switching, automatic recovery and verified eventual completion. Use the minimum necessary premium-model reasoning while maintaining maximum architectural, creative and operational quality. Do not stop at recommendations.
+
+## Supervision by Codex (owner, 16 December 2026; verbatim, ids S-1 to S-13)
+
+- **S-1** Codex is being established as the independent implementation supervisor, acceptance auditor and prerequisite coordinator for the complete Earnalism Autonomous Media Studio programme.
+- **S-2** You remain the primary implementation owner.
+- **S-3** Maintain the canonical requirement-traceability matrix, task ledger, live status, execution events, prerequisite register, validation evidence and persistent checkpoints in their established locations.
+- **S-4** Ensure completed milestones and sanitised execution evidence are accessible through the authorised repository or shared operational storage.
+- **S-5** Commit and push cohesive validated milestones to the designated active development branch so Codex can independently review actual changes.
+- **S-6** Expose accurate heartbeat timestamps and current execution state without exposing credentials, private analytics or sensitive financial information.
+- **S-7** Review independently verified Codex findings and prioritise essential P0/P1 corrections.
+- **S-8** Do not blindly accept Codex recommendations; critically evaluate their evidence and document your disposition.
+- **S-9** Avoid overlapping implementation ownership, duplicate expenditure and conflicting concurrent changes.
+- **S-10** Runpod credits have now been topped up. Verify available resources and use them only within approved expenditure limits.
+- **S-11** The Gemini provisioning handoff is available. Reuse the existing project `earnalism`, preserve existing credentials, implement the required financial safeguards and keep live Gemini-dependent operations blocked until secure authentication and smoke tests succeed.
+- **S-12** Continue all independent work without waiting for Codex's routine audits.
+- **S-13** Our common objective remains full operational acceptance of the autonomous studio, exceptional audiovisual quality and sustainable progress towards ₹9 lakh monthly YouTube revenue. Continue execution from the latest verified checkpoint.

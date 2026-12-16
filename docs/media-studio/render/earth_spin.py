@@ -124,7 +124,7 @@ def angle(t):
     if t <= STEADY_S: return w0 * t
     u = t - STEADY_S
     return w0 * STEADY_S + w0 * (u - u * u / (2 * D))
-earth.rotation_mode = 'XYZ'
+earth.rotation_mode = 'ZYX'   # spin about the planet's own Z first, then tilt: axis stays fixed
 earth.rotation_euler[0] = math.radians(23.4)  # axial tilt
 for f in range(1, n_frames + 1):
     t = (f - 1) / FPS
