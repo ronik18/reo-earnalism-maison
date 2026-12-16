@@ -13673,7 +13673,6 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
             "gemini-review": lambda a: _growth("gemini_review", "cmd", a),
             "bench-plan": lambda a: _growth("benchplan", "cmd", a),
-            "runpod-job": lambda a: _growth("runpod_jobs", "cmd", a),
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "edgegate": cmd_edgegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "sound-cues": cmd_sound_cues, "plan-shots": cmd_plan_shots, "heard": cmd_heard, "owner-sitting": cmd_owner_sitting, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
@@ -13881,8 +13880,6 @@ def _parser():
     gemini_review.add_parsers(sub)
     from . import benchplan
     benchplan.add_parsers(sub)
-    from . import runpod_jobs
-    runpod_jobs.add_parsers(sub)
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
