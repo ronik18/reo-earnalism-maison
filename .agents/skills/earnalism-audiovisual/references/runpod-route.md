@@ -116,9 +116,13 @@ take an L4, or an L40S. The deadlines and hard stops are the build's own and are
 - **Pod cleanup, in three layers:**
   1. run_runpod's `finally` terminates its own pod;
   2. each leg's always() step runs `python3 -S -m eav.runpod_run sweep --run <run_id>`;
-  3. the sweep job, in every runpod-jobs run and every 15 minutes on the schedule, terminates any `eav-` pod 300 s
-     past the end written into its name (start + 1500 s + limit + 600 s). The schedule runs only from the workflow's
-     copy on the repository's default branch, so until this branch is merged there the push runs alone sweep;
+  3. the sweep, as a job in every runpod-jobs run and every 15 minutes from its own workflow (`runpod-sweep.yml`),
+     terminates any `eav-` pod 300 s past the end written into its name (start + 1500 s + limit + 600 s). Since
+     16 Dec 2026 the schedule has its own workflow and its own concurrency group: while it shared the `runpod-jobs`
+     group, a scheduled sweep could not start during a job run (up to 300 minutes a leg) and a newly queued sweep
+     could displace a waiting job run. A schedule runs only from the repository's default branch, so the separate
+     workflow takes effect when it is merged there; until then the default branch's older copy of runpod-jobs.yml
+     still carries the schedule, with that weakness;
   4. the relay ends the worker 300 s before that end and, at the end, asks RunPod to terminate its own pod with the
      pod's `RUNPOD_API_KEY` and `RUNPOD_POD_ID`, where RunPod gives a pod them (best effort, unverified).
 
@@ -162,3 +166,17 @@ Not verified:
 - The proxy's limits on 32 MB parts.
 
 The first paid test run is what checks these. If it fails on one of them, the fix is a constant in runpod_run.py.
+
+## The pod list is never assumed empty (16 Dec 2026)
+
+`Api.pods()` accepts one shape only, the one read from the live API on 16 Dec 2026 (an unbilled read):
+`{"pods": [...], "pagination": {"hasNextPage": false, ...}}`. An error body, another shape, an empty body, a missing
+paging field or a second page raises `RunPodError`. Before this, any 2xx answer without a `pods` list was read as "no
+pods", which would have told the duplicate check, the clean-up after an unknown create and the sweep that nothing
+exists. A second page is refused, not followed: the paging parameter has not been verified, and an account with more
+than one page of pods is outside what this route is for. Found by an independent read-only review of this route
+against nine failure modes; the two it rated as needing a fix before the next job are this one and the sweep's own
+workflow. Its lower-priority notes, not yet done: terminate before the cost read in the clean-up, keep the worst-case
+row when an unknown create is never confirmed terminated, handle SIGTERM in the runner, and give the result download
+loop an end check. None of this has been exercised by a real job since the change.
+

@@ -1,0 +1,33 @@
+# The scheduled sweep of the RunPod route (references/runpod-route.md), in its own workflow with its own concurrency
+# group. Every eav pod past the end written into its name is terminated: a pod a lost runner left behind. Until
+# 16 Dec 2026 this schedule lived in runpod-jobs.yml and shared its concurrency group, so a scheduled sweep could not
+# start while a job run (up to 300 minutes a leg) was in progress, and a newly queued sweep could displace a waiting
+# job run. A schedule runs only from the repository's default branch; the code it runs is the work branch's.
+# Secret: RUNPOD_API_KEY (list and terminate only). It lists and runs no request and spends nothing.
+name: RunPod sweep
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: runpod-sweep
+  cancel-in-progress: false
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: claude/wonderful-bardeen-s9k90x
+          persist-credentials: false
+          sparse-checkout: skills/earnalism-audiovisual/software/eav
+          filter: blob:none
+      - name: Terminate expired eav pods
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: |
+          set -euo pipefail
+          cd skills/earnalism-audiovisual/software
+          python3 -S -m eav.runpod_run sweep

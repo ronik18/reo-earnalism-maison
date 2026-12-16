@@ -194,6 +194,35 @@ class RunPodUnitTests(unittest.TestCase):
         self.assertEqual(runpod_run.sweep(api, now=lambda: 5000, run_id="b#1"), ["p2"])
         self.assertNotIn("p3", api.terminated)
 
+    def test_pod_list_is_never_assumed_empty(self):
+        """Only the whole list counts. An error body, another shape, an empty body, a missing paging field or a
+        second page raises: an empty list would tell the duplicate check, the clean-up and the sweep that no pod
+        exists."""
+        def api_for(body):
+            class Opener:
+                def open(self, req, timeout=None):
+                    class R:
+                        status = 200
+                        def read(self_):
+                            return body
+                        def __enter__(self_):
+                            return self_
+                        def __exit__(self_, *a):
+                            return False
+                    return R()
+            return runpod_run.Api("k", opener=Opener(), sleep=lambda s: None)
+        whole = {"pods": [{"id": "p1", "name": "eav-x"}], "pagination": {"hasNextPage": False, "nextCursor": None}}
+        self.assertEqual(api_for(json.dumps(whole).encode()).pods(), whole["pods"])
+        self.assertEqual(api_for(b'{"pods": [], "pagination": {"hasNextPage": false}}').pods(), [])
+        for bad in (b"", b"null", b'{"error": "internal"}', b'{"data": [{"id": "p1"}]}', b'[{"id": "p1"}]',
+                    b'{"pods": null, "pagination": {"hasNextPage": false}}', b'{"pods": ["p1"], "pagination": '
+                    b'{"hasNextPage": false}}', b'{"pods": []}', b'{"pods": [], "pagination": {"hasNextPage": true, '
+                    b'"nextCursor": "c"}}', b'{"pods": [], "pagination": {}}'):
+            with self.assertRaises(runpod_run.RunPodError, msg=bad):
+                api_for(bad).pods()
+        with self.assertRaises(runpod_run.RunPodError):       # the sweep fails loudly instead of reporting nothing
+            runpod_run.sweep(api_for(b'{"error": "internal"}'))
+
     def test_api_errors_never_carry_the_key(self):
         class Opener:
             def open(self, req, timeout=None):
@@ -573,9 +602,25 @@ class RunPodWorkflowTests(unittest.TestCase):
         self.assertIn("preflight=${{ steps.preflight.outcome }}", unstarted["env"]["OUTCOMES"])
 
     def test_the_schedule_only_sweeps(self):
-        self.assertTrue(self.flow[True]["schedule"])   # yaml reads the key `on` as True
+        """The schedule lives in runpod-sweep.yml with its own concurrency group: a long job run cannot keep a
+        scheduled sweep waiting, and a sweep cannot displace a waiting job run. It runs no request."""
+        import yaml
+        self.assertNotIn("schedule", self.flow[True])   # yaml reads the key `on` as True
         self.assertIn("github.event_name != 'schedule'", self.flow["jobs"]["list"]["if"])
         self.assertNotIn("needs", self.flow["jobs"]["sweep"])
+        text = _tmr.WORKFLOW.with_name("runpod-sweep.yml").read_text()
+        sweep = yaml.safe_load(text)
+        self.assertEqual(list(sweep[True]), ["schedule"])
+        self.assertTrue(sweep[True]["schedule"][0]["cron"])
+        self.assertEqual(sweep["concurrency"], {"group": "runpod-sweep", "cancel-in-progress": False})
+        self.assertNotEqual(sweep["concurrency"]["group"], self.flow["concurrency"]["group"])
+        self.assertEqual(list(sweep["jobs"]), ["sweep"])
+        self.assertEqual(sweep["permissions"], {"contents": "read"})
+        steps = sweep["jobs"]["sweep"]["steps"]
+        self.assertEqual(steps[-1]["run"].strip().splitlines()[-1].strip(), "python3 -S -m eav.runpod_run sweep")
+        self.assertEqual([k for st in steps for k in (st.get("env") or {})], ["RUNPOD_API_KEY"])
+        for word in ("modal-requests", "modal-run", "CLOUDFLARE", "HF_TOKEN", "git push"):
+            self.assertNotIn(word, text)
 
     def test_up_to_eight_legs_and_the_cleanup_always_runs(self):
         run_job = self.flow["jobs"]["run"]
