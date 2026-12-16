@@ -1,7 +1,7 @@
 {
- "at": "2026-12-16T11:59Z",
+ "at": "2026-12-16T12:05Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "73a13e01",
+ "last_verified_remote_commit_before_this_checkpoint": "4a355e8b",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
@@ -9,10 +9,12 @@
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [],
+ "agents_running": [
+  "G1 narrow independent review of script v5 (Opus) -> flagship/earth-stops/review-v5.md"
+ ],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
- "next_package": "A4 release-check rebuild, then the Runway readiness receipt and G1 independent review of script v5",
- "next_step": "S2 is TESTED offline and committed with this checkpoint (reviewer adapter, 97 tests; C-019 closed, C-020 fixed). No live review has been sent and none is authorised. A4: rebuild the release-check job from the fixed toolkit, stage it and queue a new Colab session through the runner on the owner's Mac. Runway: balance was read at 11:26 UTC and covers the cap; write spend/runway-readiness.json with sanitized evidence and a total baseline row. G1: independent review of script v5; contract stays draft. Gemini: the four smoke rows are unreconciled until the billed amount is read in the console. Runpod: owner stores the key. CI: read the results on the pushed heads.",
+ "next_package": "A4 release-check rebuild; G1 review-v5 disposition when the agent reports",
+ "next_step": "S2 is TESTED offline and pushed (4a355e8b); the owner declined a live review for now, so none is sent. Runway receipt and baseline are written; D2 still waits for the benchmark design review. A4: rebuild the release-check job from the fixed toolkit, stage it and queue a new Colab session through the runner on the owner's Mac. G1: read review-v5.md when the agent reports and decide; contract stays draft. Gemini: the four smoke rows are unreconciled until the billed amount is read in the console. Runpod: owner stores the key. CI: 4a355e8b was still queued at 12:03 UTC; four older heads passed.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",

@@ -463,17 +463,26 @@ def test_runway_and_runpod_gates(env):
 
 
 def test_no_receipt_is_shipped_without_its_evidence():
-    """A readiness receipt in the repository must point every check at an evidence file that exists there; runway
-    and runpod have none yet."""
+    """A readiness receipt in the repository must point every check at an evidence file that exists there, and a
+    balance receipt records that the balance was read and covers the cap, never the figure (the repository is
+    public). Runpod has none yet."""
     repo = SOFTWARE.parents[2]
-    for name in ("runway", "runpod"):
-        assert not (repo / "docs" / "media-studio" / "spend" / f"{name}-readiness.json").exists(), name
-    receipt = repo / "docs" / "media-studio" / "spend" / "gemini-readiness.json"
-    if receipt.exists():
-        doc = json.loads(receipt.read_text(encoding="utf-8"))
-        assert doc["provider"] == "gemini" and doc["checks"] and not ps.has_secret(receipt.read_text(encoding="utf-8"))
+    spend = repo / "docs" / "media-studio" / "spend"
+    assert not (spend / "runpod-readiness.json").exists()
+    for name, checks in (("gemini", ("models.list", "text_smoke")), ("runway", ("balance_read",))):
+        receipt = spend / f"{name}-readiness.json"
+        if not receipt.exists():
+            continue
+        text = receipt.read_text(encoding="utf-8")
+        doc = json.loads(text)
+        assert doc["provider"] == name and doc["checks"] and not ps.has_secret(text)
         for c in doc["checks"]:
-            assert c["check"] in ("models.list", "text_smoke") and (repo / c["evidence"]).is_file(), c
+            assert c["check"] in checks and (repo / c["evidence"]).is_file(), c
+            if c["check"] == "balance_read":
+                evidence = (repo / c["evidence"]).read_text(encoding="utf-8")
+                assert not any(ch.isdigit() for ch in c["balance"].replace("5,000", "")), c["balance"]
+                assert '"creditBalance":' not in evidence and json.loads(evidence)["covers_cap"] is True
+        assert ps.ready(name, receipt) == (True, "")
 
 
 # ---------------------------------------------------------------- 13: location and append-only

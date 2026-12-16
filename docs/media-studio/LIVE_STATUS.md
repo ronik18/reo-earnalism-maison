@@ -1,4 +1,4 @@
-# Live status — 16 December 2026, 11:59 UTC
+# Live status — 16 December 2026, 12:05 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -12,7 +12,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Partially verified | D1 stack evidence: prices, licences, platform API rules | 105 rows, many from search excerpts; prices to be read first-hand before spend |
 | Tested (offline) | S2 Gemini reviewer in the canonical CLI | `eav gemini-review`; 97 tests with a fake transport; every reservation holds the model's input ceiling; no live review sent, none authorised |
 | Blocked | B1 channel baseline | no channel linked for analytics |
-| Blocked | D2 benchmark | benchmark design review (D1); Runway receipt for the ledger. Gemini is ready for `gemini-3.1-flash-lite` inside the ledger |
+| Blocked | D2 benchmark | benchmark design review (D1). Runway balance read and receipt written (ledger open inside US$50); Gemini ready for `gemini-3.1-flash-lite` inside the ledger; no live review authorised (owner, 16 Dec: not now) |
 | Blocked | E2 unattended GPU | Runpod key and funded balance (Runpod chosen 16 Dec; host allowed) |
 | Blocked | F1 YouTube adapter | API consent |
 | Blocked | G3 Thakurda Version 2, one scene | owner approval of reference sheets by name |
