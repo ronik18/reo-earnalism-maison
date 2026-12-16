@@ -113,7 +113,6 @@ Opened inputs (NASA Earth Fact Sheet, F-01.3, F-02.2, F-06.3, F-07.2, F-08.3): e
 8. Escape ratio: 11.186 km/s / 0.46510 km/s = 24.05.
 9. Energy in years of world use: 2.137e29 J / (592.22e18 J per yr, our sum of Energy Institute 2024 lines, F-28.2) = 3.61e8 years; with the 2019 IEA-based 606 EJ the answer is 3.53e8 years. The pass-1 "340 million" (from an unopened 620 EJ) is replaced by "about 360 million" or "about 350 to 360 million".
 10. Day length on a non-rotating Earth (our inference, not a source statement): the Sun would appear to circle once per orbit, so a solar day would equal the 365.256-day sidereal year (F-13.2). Orbit period is opened; the equivalence is ours.
-11. Lunar day vs NOAA: the Moon's orbital period of 655.72 h sidereal rotation (NASA Moon sheet, F-15.2) is 27.3 days; Earth's NOAA lunar day is 24 h 50 min (F-21.2). Not used in the script.
 
 Where the script said otherwise, the opened source wins (see corrections above).
 
@@ -121,19 +120,19 @@ Where the script said otherwise, the opened source wins (see corrections above).
 
 | popular claim | why we will not make it |
 |---|---|
-| "Everyone is flung into space." | Rotation only adds a small speed relative to escape speed (F-07, unsourced number) and the reduction of effective gravity is slight (F-06); the hazard is air and water moving over stopped ground (F-04). |
-| "The magnetic field vanishes at once and radiation kills us." | Sources say the dynamo depends on rotation-organised flow (F-18) but decay timescales are thousands of years or more and disputed (F-19); the liquid core's response to a sudden mantle stop is not modelled in anything we found. |
-| "Winds of 1,000 mph everywhere." | Surface speed scales with cosine of latitude (F-03); the 1,000 mph is an equator estimate from popular pages, not a modelled field (F-04); friction and terrain would change it. |
+| "Everyone is flung into space." | Rotation only adds a small speed relative to escape speed (escape speed 11.186 km/s is 24 times the 0.465 km/s equatorial speed, F-07.2, A1) and the reduction of effective gravity is about 0.35% (F-06.2, A1); the hazard is air and water moving over stopped ground (F-04). |
+| "The magnetic field vanishes at once and radiation kills us." | Sources say the dynamo depends on rotation-organised flow (F-18.3) and a flowless field would diffuse away over about 30,000 years (F-19.2); whether and how fast the field changes after a stop is not established; the liquid core's response to a sudden mantle stop is not modelled in anything we found. |
+| "Winds of 1,000 mph everywhere." | Surface speed scales with cosine of latitude (F-03); the 1,000 mph is an equator estimate from popular pages (F-04, unopened); the opened arithmetic gives 1,040 mph as the ground speed at the equator, an initial difference only, no modelled field exists (F-04.3); friction and terrain would change it. |
 | "The oceans instantly flood the poles." | The poleward migration is a long adjustment (F-11, F-12); a sudden stop first sends water east (F-05). |
 | "One half freezes, the other half burns; Earth is uninhabitable." | No quantified, reviewed climate model located (F-14); Moon numbers (F-15.2: 95 K to 390 K at the equator) are an airless analogy only. |
 | "The Moon would crash or fly off." | No source found; the Moon's orbit is set by gravity and its own orbital momentum; Earth's spin change would act only through tides (F-22). Do not claim. |
-| "Earth is slowing and will stop soon." | About 2 ms per century (F-23); the tidal endpoint is a day as long as the Moon's month, not zero (F-22). |
-| "Leap seconds prove Earth is slowing down." | NIST says that is not the main reason (F-24). Recent years even show faster spins. |
+| "Earth is slowing and will stop soon." | Roughly 1.7 to 2.3 ms per century (F-23.3, F-23.4); the tidal endpoint is a day as long as the Moon's month, not zero (F-22). |
+| "Leap seconds prove Earth is slowing down." | NIST gives two reasons: the definition of the atomic second and the irregular, on average slowing, rotation (F-24.2); it does not rank them. Recent years even show faster spins (F-23.5). |
 | "The Fraczek/Esri map is a prediction." | Esri frames it as a GIS demonstration of an extremely unlikely question and warns of complexity (F-11). Treat as an illustrative model. |
 | "The planet instantly becomes a sphere." | Only the ocean flows readily; Gizmodo's "spherical" end state (F-11.2) has no timescale and the solid Earth's response time was not found. |
-| "Gravity changes a lot." | Only marginally (F-06). |
+| "Gravity changes a lot." | Only marginally (F-06.2: about 0.35% at the equator). |
 
 ## Leads not opened
 
-- Backlog source leads: https://doi.org/10.1029/1999RG900016 (title and relevance unseen; not used) and NOAA tides page (above).
+- Backlog source leads: https://doi.org/10.1029/1999RG900016 (title and relevance unseen; not used) NOAA tides pages now read (F-21.2).
 - Not yet searched or located: a peer-reviewed treatment of tidal response and sea-level of a non-rotating Earth; a published general-circulation simulation of a slowly rotating Earth (e.g. slow-rotator climate studies); the USGS/NASA statement on geoid shape; IERS length-of-day series.
