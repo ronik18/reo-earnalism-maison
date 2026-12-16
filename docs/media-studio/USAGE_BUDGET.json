@@ -24,29 +24,68 @@
     "context_used_before_last_compaction": 363353,
     "auto_compaction_at": 367000
   },
-  "wp0_measured": null,
-  "claude_platform_api": {"key_in_environment": false, "balance": "unknown", "metered_use_authorised": false},
+  "wp0_measured": "The session's own counters did not change between two reads inside one turn, so the principal's cost of package A0 could not be measured.",
+  "claude_platform_api": {
+    "key_in_environment": false,
+    "balance": "unknown",
+    "metered_use_authorised": false
+  },
   "external_generation": {
-    "elevenlabs": {"credits_left": 82772, "limit": 441650, "resets": "2027-01-02T03:59Z"},
-    "vidiq": {"credits_left": 214, "plan_credits": "0 of 6000 until 2027-01-06"},
-    "runway": {"balance": "unknown until the key is stored"}
+    "elevenlabs": {
+      "credits_left": 82772,
+      "limit": 441650,
+      "resets": "2027-01-02T03:59Z"
+    },
+    "vidiq": {
+      "credits_left": 214,
+      "plan_credits": "0 of 6000 until 2027-01-06"
+    },
+    "runway": {
+      "balance": "unknown until the key is stored"
+    }
   },
   "gpu": {
-    "colab_units": 731.80,
+    "colab_units": 731.8,
     "colab_note": "shared with another session, which holds a G4 at 12.35 units an hour at the time of reading",
     "thakurda_version_2_contract_units": 60,
     "modal": "off by owner instruction of 15 Dec; caps US$10 a title, US$100 code ceiling"
   },
   "pilot_envelope_usd": {
     "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read; Runway and Gemini balances are not readable until the keys are stored. Which managed GPU runtime may be used unattended is still the owner's to say.",
-    "runway": {"cap": 50, "committed": 0, "estimated": 0, "actual": 0},
-    "gemini": {"cap": 10, "committed": 0, "estimated": 0, "actual": 0},
-    "managed_gpu": {"cap": 15, "committed": 0, "estimated": 0, "actual": 0},
+    "runway": {
+      "cap": 50,
+      "committed": 0,
+      "estimated": 0,
+      "actual": 0
+    },
+    "gemini": {
+      "cap": 10,
+      "committed": 0,
+      "estimated": 0,
+      "actual": 0
+    },
+    "managed_gpu": {
+      "cap": 15,
+      "committed": 0,
+      "estimated": 0,
+      "actual": 0
+    },
     "aggregate_cap": 75
   },
   "policy": {
     "principal_reserve": "15-20% for integration and final acceptance",
     "parallel_agents_max": 2,
     "new_session_per_phase": true
-  }
+  },
+  "measured_packages": [
+    {
+      "package": "A2",
+      "model": "Haiku 5.5",
+      "agent_tokens": 270931,
+      "tool_uses": 12,
+      "minutes": 7.7,
+      "output": "514 traceability rows",
+      "principal_steps_to_review": 2
+    }
+  ]
 }

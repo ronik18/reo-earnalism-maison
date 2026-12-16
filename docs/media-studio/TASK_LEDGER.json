@@ -30,11 +30,10 @@
     },
     {
       "id": "A2",
-      "status": "RUNNING",
+      "status": "PARTIALLY VERIFIED",
       "model": "haiku",
-      "files": [
-        "docs/media-studio/REQUIREMENTS_TRACEABILITY.csv"
-      ]
+      "evidence": "514 U rows appended (546 in all); file parses, 11 fields, unique ids, every section U1-U34 present; six rows sampled by the principal. Not yet checked bullet by bullet against the mandate; some long lists were condensed into one row",
+      "served_model": "Haiku 5.5 (agent's own report)"
     },
     {
       "id": "A3",
@@ -201,5 +200,5 @@
     "autonomous_operation": "not active",
     "commercial_performance": "no publication evidence"
   },
-  "weighted_completion": "not computed until A2 gives the row count; it will be verified rows over all rows, by measure"
+  "weighted_completion": "546 rows: 9 VERIFIED, 8 ACTIVE (standing rules in force), the rest not yet verified. By row count 1.6% verified. Recomputed whenever rows change status."
 }
