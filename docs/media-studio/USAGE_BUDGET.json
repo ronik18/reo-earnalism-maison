@@ -130,6 +130,13 @@
       "tokens": 152789,
       "tool_uses": 12,
       "minutes": 1.5
+    },
+    {
+      "package": "A3 reference-fix re-verification",
+      "model": "Sonnet",
+      "tokens": 169939,
+      "tool_uses": 24,
+      "minutes": 2.5
     }
   ]
 }

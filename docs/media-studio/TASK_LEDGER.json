@@ -38,11 +38,11 @@
     },
     {
       "id": "A3",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "depends_on": [
         "A1"
       ],
-      "note": "Delegated (Sonnet): docs/media-studio/A3-reference-fix-verification.md"
+      "note": "Verification done and spot-checked by the principal: docs/media-studio/A3-reference-fix-verification.md. Findings: items 1, 2, 3 and 5 PARTIALLY VERIFIED, item 4 TESTED; 196 tests in 9 files pass. Open defects: visible patches not eliminated; no in-region patch detector; GPU proof of memory release and placement outstanding (A4); 109 of 376 ledger rows without a map rule."
     },
     {
       "id": "A4",
