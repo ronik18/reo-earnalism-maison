@@ -24,9 +24,10 @@
     },
     {
       "id": "A1",
-      "status": "VALIDATION PENDING",
+      "status": "VERIFIED",
       "evidence": "regression gate recorded not satisfied (prove/gates.jsonl); both final reports committed (799da1ac); PR #136 text updated; release-step fix 26a0e2a9 passes the affected files (429)",
-      "waiting_on": "CI full run on the fixed commits; a green run closes this package"
+      "waiting_on": "CI full run on the fixed commits; a green run closes this package",
+      "note": "CI full run on the fix commit 26a0e2a9: 5,340 passed, 16 skipped, 0 failed (job 153308474809; second job also passed); postgres-acceptance passed twice. The Thakurda regression gate stays not satisfied only for its GPU part (package A4)."
     },
     {
       "id": "A2",
@@ -37,10 +38,11 @@
     },
     {
       "id": "A3",
-      "status": "PENDING",
+      "status": "RUNNING",
       "depends_on": [
         "A1"
-      ]
+      ],
+      "note": "Delegated (Sonnet): docs/media-studio/A3-reference-fix-verification.md"
     },
     {
       "id": "A4",

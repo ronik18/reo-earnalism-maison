@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T10:04Z",
+  "at": "2026-12-16T10:06Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -24,7 +24,8 @@
   "agents_running": [
     "G1 pass 2: first-hand source re-read and script v1 (Sonnet) -> docs/media-studio/flagship/earth-stops/",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/",
-    "Runway prices first-hand (Haiku) -> docs/media-studio/stack/runway-prices-firsthand.md"
+    "Runway prices first-hand (Haiku) -> docs/media-studio/stack/runway-prices-firsthand.md",
+    "A3 reference-fix re-verification (Sonnet) -> docs/media-studio/A3-reference-fix-verification.md"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
   "next_package": "G1 and D4 (running)",
