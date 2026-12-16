@@ -84,10 +84,12 @@
    "evidence": [
     "skills/earnalism-audiovisual/software/tests/test_refsheets.py",
     "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
-    "production/audiovisual/thakurda/specs/freeze-proposal-20261216.picks.json"
+    "production/audiovisual/thakurda/specs/freeze-proposal-20261216.picks.json",
+    "production/audiovisual/thakurda/refs/refs.json",
+    "production/audiovisual/thakurda/specs/v2-f01s008/edit-spec.json"
    ],
-   "status": "IMPLEMENTED — VALIDATION PENDING",
-   "result": "No title has a frozen reference yet. The owner set the bar on 16 Dec 2026 (no high defect on record, the owner signs off by name); refpipe-freeze --signoff implements it and is tested. On Thakurda 51 of 138 candidates pass the freeze pre-check with a sign-off, covering 18 of 20 subjects; a proposal of 18 picks awaits the owner's approval by name. Two subjects (anchor-father-default, plate-kailas-roof-day) have no candidate that qualifies."
+   "status": "PARTIALLY VERIFIED",
+   "result": "Eighteen Thakurda reference sheets (12 anchors, 6 plates) were frozen on 16 Dec 2026 on the owner's approval by name, each with its listed defects; two subjects (anchor-father-default, plate-kailas-roof) have no qualifying candidate and stay open. Shots made from the frozen references: the first two jobs (scene f01s008, ten shots, 20 images) are built and staged, and no image exists yet, so the second half of the requirement is not shown."
   },
   {
    "id": "B5",
@@ -175,7 +177,7 @@
     "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json"
    ],
    "status": "PARTIALLY VERIFIED",
-   "result": "Edit resume verified on a GPU on 16 Dec 2026 (RTX PRO 6000 Blackwell, bf16): interrupted after the first candidate, the second pass kept it and made five; all six files equal the uninterrupted run byte for byte; 0 pixels outside the mask; 1.87 CU. The run exposed a defect: the stopped pass kept its model on the card (peak 77.67 GiB against 39.16), and the whole-pipeline placement job after it ran out of memory, so placement speed is not measured. The remedy (the GPU cell empties saved tracebacks) passes separate testing; its GPU check and the placement job are queued in a clean session. Retouch resume has not run on a GPU."
+   "result": "Edit resume verified on a GPU on 16 Dec 2026 (RTX PRO 6000 Blackwell, bf16): interrupted after the first candidate, the second pass kept it and made five; all six files equal the uninterrupted run byte for byte; 0 pixels outside the mask; 1.87 CU. The run exposed a defect: the stopped pass kept its model on the card (peak 77.67 GiB against 39.16), and the whole-pipeline placement job after it ran out of memory, so placement speed is not measured. The remedy (the GPU cell empties saved tracebacks) passes separate testing; its GPU check and the placement job are queued in a clean session. Retouch resume has not run on a GPU. Update 16 Dec 2026: the stopped-run release was then measured inside a job on a GPU (RunPod, A100 80 GB): 38.326 GiB held at the stop, 0.009 GiB after the release step (row stopped-run). Speed profiles on Colab's own cards remain unmeasured."
   },
   {
    "id": "G",
@@ -412,10 +414,14 @@
    "evidence": [
     "production/audiovisual/thakurda/prove/root-cause-v1.md",
     "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
-    "production/audiovisual/thakurda/review/source-comparison-bde56df5-4291-4a5d-820b-1816ff01d7f2.json"
+    "production/audiovisual/thakurda/review/source-comparison-bde56df5-4291-4a5d-820b-1816ff01d7f2.json",
+    "production/audiovisual/thakurda/film/film-01/shots/f01s008.json",
+    "production/audiovisual/thakurda/specs/v2-f01s008/plan-review-request.md",
+    "production/audiovisual/thakurda/specs/v2-f01s008/baseline.json",
+    "production/audiovisual/thakurda/jobs/edit-thakurda-v2-f01s008-20261216-l1of2/build-manifest.json"
    ],
-   "status": "BLOCKED",
-   "result": "Not made. The owner chose one scene first inside the contract's 60 Colab units (16 Dec 2026). The edition question is settled: the manuscript agrees with the published source letter for letter (D-137 stays an open note on later editions). Blocked on the owner's sign-off of the proposed reference sheets by name; then scene f01s027 (18 shots; forecast 9.5 to 116 units, expected 36) with a 6-shot pilot and a stop rule. A whole-film remake does not fit 60 units (forecast 111 to 2,551) and needs the owner's budget decision and a new contract version."
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "Not made yet; no longer blocked. The reference sheets were frozen on the owner's approval (16 Dec 2026). Scene f01s008 was chosen in place of f01s027 because it needs neither open reference subject. Its ten-shot plan passed an independent review after fixes and is approved; two edit jobs of ten images each are built from a clean tree (16.16 Colab units reserved) and staged. They run under the owner's standing GPU rule of 16 Dec 2026: Colab first, then RunPod inside the pilot envelope; RunPod use rests on that instruction, not on the frozen contract, whose budget names no RunPod spend. No Version 2 image exists and nothing is compared with Version 1 yet."
   }
  ]
 }
