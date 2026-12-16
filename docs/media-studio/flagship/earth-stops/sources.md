@@ -1,8 +1,25 @@
-# Fact register: "What Would Happen If Earth Stopped Rotating?" (DRAFT, pass 2)
+# Fact register: "What Would Happen If Earth Stopped Rotating?" (DRAFT, pass 3)
 
 Status: DRAFT for principal review. Pass 1 prepared 2026-12-16 (no page could be opened). Pass 2 prepared 2026-12-16 with network access to the allowed hosts; this file supersedes pass 1.
 
-## Pass 2 status (read first)
+## Pass 3 status (read first; the pass 2 section below is kept as it was)
+
+Pass 3 prepared 2026-12-16 after the principal's decision on what counts as a supported sentence (classes S sourced, D derived, P principle, M named model, X unsupported: see `acceptance-contract-draft.md`). Register rows after this pass: 77 (pass 2 had 63; 14 rows added: 8 `F-` sub-rows F-15.3, F-17.2, F-17.3, F-18.4, F-21.3, F-30, F-30.2, F-31 and 6 principle rows P-01 to P-06). By `read` value:
+
+| read | pass 2 (63 rows) | pass 3 (77 rows) |
+|---|---|---|
+| `opened` | 35 | 49 |
+| `search-excerpt` | 22 | 22 |
+| `not found` | 6 | 6 |
+
+- All 14 new rows are `opened` on allowed hosts (science.nasa.gov, nssdc.gsfc.nasa.gov, oceanservice.noaa.gov, en.wikipedia.org). The 28 rows that are still `search-excerpt` or `not found` are not used by `script-v2.md`; the script's checker (`check-script-v2.py`) fails if a tag points at a row that is not `opened`.
+- Principle rows P-01 to P-06 each hold an opened page, a verbatim quotation of at most 25 words, and one STEP sentence showing how the claim follows from the principle. A P-class sentence adds no magnitude: numbers come only from class D (arithmetic section A2).
+- New arithmetic is section A2 at the end of the register (starting speeds of air over stopped ground by latitude, solar day for a non-rotating Earth with a check on today's Earth, geostationary lap time, tide interval, constant-rate slowdown), with a python snippet that reruns it.
+- Esri / Fraczek (F-11, F-11.2, F-12, F-13) stay `search-excerpt` (www.esri.com HTTP 403, not retried): no sentence of v2 relies on them, there is no class-M ocean map, and no land-and-sea end state is stated as fact.
+- Wikipedia is a secondary source throughout; where a Wikipedia page cites a textbook or institution, the citation is named in the row and recorded as not opened.
+- The NOAA page that Wikipedia's Coriolis article cites (https://oceanservice.noaa.gov/facts/coriolis.html) returned a "Page Not Found" body with HTTP 200 and was not used.
+
+## Pass 2 status
 
 Register rows after this pass: 63 (pass 1 had 33; 30 rows added). By `read` value:
 
@@ -98,6 +115,20 @@ Corrections to pass 1 (the opened source wins; details in the A1 section and not
 | F-28 | That is about 340 million years of humanity's total primary energy use at the 2023 rate of about 620 EJ per year. | 620 EJ/yr; about 3.4e8 years | S | Statistical Review of World Energy 2024 | Energy Institute | https://energyinst.org/statistical-review | search-excerpt | 620 EJ seen in news and report summaries of the Review. Division is ours (A1). | Pass 2: 620 EJ not found on any opened page; see F-28.2 for the opened 2024 figure. |
 | F-28.2 | World total energy supply by fuel in 2024 (Energy Institute 2025, as tabulated on Wikipedia): coal 165.06, oil 199.05, gas 148.6, nuclear 30.74, hydro 16.03, renewables 32.74 EJ; the page also says that in 2019 total energy supply was 606 EJ. | sum 592.22 EJ (our sum); 606 EJ (2019) | S | World energy supply and consumption | Wikipedia (citing Energy Institute Statistical Review 2025; IEA for 2019) | https://en.wikipedia.org/wiki/World_energy_supply_and_consumption | opened | Fetched 2026-12-16. Table "Total energy supply by fuel in 2024 in exajoules (EI, 2025)" and sentence "In 2019 TES was 606 EJ". The page lists no 2024 total; 592.22 EJ is OUR sum of the six lines (percentages 27.9+33.6+25.1+5.19+2.71+5.53 = 100%). The 620 EJ / 2023 figure of F-28 was not seen on any opened page. EI report itself not opened. |
 | F-29 | Spin carries angular momentum (about 5.9e33 kg m^2/s); it is conserved, so a sudden stop would have to hand it to something; no natural process known that could do that. | 5.9e33 kg m^2/s | S | derived (L = I x omega) | n/a | n/a | not found | Conservation law is standard physics; no source page located. "No known process" is an absence claim; needs an expert reviewer or a source. |
+| F-15.3 | Moon orbit about Earth: revolution period 27.3217 days; synodic period 29.53 days. | 27.3217 d; 29.53 d | A (tides, A2.6) | Moon Fact Sheet | NASA NSSDCA | https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html | opened | Fetched 2026-12-16 (pass 3). Rows "Revolution period (days) 27.3217" and "Synodic period (days) 29.53" (orbital parameters for the orbit about the Earth). Used in A2.6 for the tide interval on a non-rotating Earth. |
+| F-17.2 | The basic structure of Earth's large-scale atmospheric circulation is determined by Earth's rotation rate and the difference in solar radiation between the equator and poles. | none | R | Atmosphere of Earth (Circulation) | Wikipedia | https://en.wikipedia.org/wiki/Atmosphere_of_Earth | opened | Fetched 2026-12-16 (pass 3). Page: "the basic structure remains fairly constant because it is determined by Earth's rotation rate and the difference in solar radiation between the equator and poles". Secondary; its reference [112] not opened. Says nothing about what a non-rotating Earth would do (F-17 stays `not found`). |
+| F-17.3 | The large-scale atmospheric circulation cells are fundamentally a property of Earth's size, rotation rate, heating and atmospheric depth. | none | R | Atmospheric circulation | Wikipedia | https://en.wikipedia.org/wiki/Atmospheric_circulation | opened | Fetched 2026-12-16 (pass 3). Page: "remain largely constant as they are, fundamentally, a property of Earth's size, rotation rate, heating and atmospheric depth, all of which change little". Secondary. Independent page from F-17.2 but the same encyclopaedia; no simulation of a non-rotating Earth. |
+| F-18.4 | The conductive fluid in the geodynamo is liquid iron in the outer core. | none | R | Dynamo theory | Wikipedia | https://en.wikipedia.org/wiki/Dynamo_theory | opened | Fetched 2026-12-16 (pass 3). Page: "The conductive fluid in the geodynamo is liquid iron in the outer core". Same page as F-18.3. |
+| F-21.3 | The Moon's gravitation acts upon the oceans and atmosphere, causing two bulges (near side: stronger pull; far side: attracted less than Earth's centre); other factors, including Earth's rotation and surface roughness, complicate the tidal effect. | 2 bulges | R | Basics of Space Flight, Chapter 3: Gravity & Mechanics (Gravity Gradients & Tidal Forces) | NASA Science | https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/ | opened | Fetched 2026-12-16 (pass 3), page last updated 16 Jan 2025. Page: "The Moon's gravitation acts upon the Earth's oceans and atmosphere, causing two bulges to form"; "Other factors, including Earth's rotation and surface roughness, complicate the tidal effect." Second institutional source beside NOAA (F-21.2). |
+| F-30 | The altitude of an orbit affects the time the orbit takes (the orbit period); a spacecraft in orbit is simply falling around Earth. | none | R | Basics of Space Flight, Chapter 3: Gravity & Mechanics (How Orbits Work) | NASA Science | https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/ | opened | Fetched 2026-12-16 (pass 3), page last updated 16 Jan 2025. Page: "The altitude affects the time an orbit takes, called the orbit period." Also: "Apart from any such rocket engine burns, they're just falling." Nothing on this page makes the orbit depend on Earth's spin. |
+| F-30.2 | Kepler's third law: the square of a planet's orbital period is directly proportional to the cube of the semi-major axis of its orbit; Newton showed Kepler's laws follow from gravitation. | none | R | Basics of Space Flight, Chapter 3 (Kepler's Laws) | NASA Science | https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/ | opened | Fetched 2026-12-16 (pass 3). Page: "The square of the orbital period of a planet is directly proportional to the cube of the semi-major axis of its orbit." Named law behind the A1 item 7 / A2.5 geostationary-radius arithmetic (stated by NASA for planets; the same law is used for Earth satellites with GM of Earth, NASA constant in A1). |
+| F-31 | For a prograde-rotating planet, sidereal days per orbital period = 1 + solar days per orbital period; so a solar day equals the orbital period when the planet does not rotate relative to the stars (our limit of the relation). | 1 + N | A | Sidereal time | Wikipedia | https://en.wikipedia.org/wiki/Sidereal_time | opened | Fetched 2026-12-16 (pass 3). Page: "number of sidereal days per orbital period = 1 + number of solar days per orbital period" and "length of solar day = length of sidereal day / (1 - length of sidereal day / orbital period)"; also "A sidereal day is one Earth rotation relative to the stars; a solar day is one Earth rotation relative to the Sun." Secondary. The zero-rotation limit is OUR reading of the formula (A2.4); the sign it gives (-1) only reverses the sense of the Sun's apparent drift. Check on today's Earth reproduces NASA's 24.0000 h (A2.4). |
+| P-01 | Inertia (Newton's first law): a body keeps its state of rest or uniform straight-line motion unless forces act on it. | none | S | Basics of Space Flight, Chapter 3: Newton's Principles of Mechanics (citing Newton, Principia) | NASA Science | https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/ | opened | Fetched 2026-12-16 (pass 3). Quote (16 words): "Every body continues in a state of rest, or of uniform motion in a straight line". The page names Newton's Principia as the origin; Wikipedia "Inertia" (https://en.wikipedia.org/wiki/Inertia, opened) says: "objects in motion to stay in motion and objects at rest to stay at rest, unless a force causes its velocity to change" (22 words). STEP: air and sea are bodies moving east with the ground; stopping the ground applies no force to them in that instant, so they start out moving east at the ground's old speed relative to the stopped ground; the size of that speed is class D (A2.1), and how friction and pressure then change it is NOT claimed. |
+| P-02 | Motion shared by everything around us cannot be felt (Galilean invariance); on Earth, winds are measured in the frame where Earth is stationary, so calm air moves with the ground. | none | S, R | Galilean invariance; Coriolis force | Wikipedia (citing Galileo, Dialogue Concerning the Two Chief World Systems) | https://en.wikipedia.org/wiki/Galilean_invariance ; https://en.wikipedia.org/wiki/Coriolis_force | opened | Fetched 2026-12-16 (pass 3). Quotes: "any observer below the deck would be unable to tell whether the ship was moving or stationary" (17 words; the page's account of Galileo's ship at constant velocity on a smooth sea) and "it is convenient to postulate a rotating frame of reference wherein the Earth is stationary" (15 words). STEP: wind speed (NASA F-04.3: 0 to 100 m/s) is air speed relative to the ground, so calm air shares the ground's motion, and a motion shared by observer and surroundings produces no sensation; the part of the rotation that can be felt is the small centripetal term, 0.0339 m/s2 = 0.35% of gravity (A2.2). The ship case is straight-line motion; Earth's turning adds only that small term. |
+| P-03 | Angular momentum is conserved when no net external torque acts. | none | S | Angular momentum | Wikipedia | https://en.wikipedia.org/wiki/Angular_momentum | opened | Fetched 2026-12-16 (pass 3). Quote (21 words): "the total angular momentum of a system upon which zero net external force and zero net external torque acts is constant". The page's reference list includes Taylor, Classical Mechanics (2005) and Moore, Six Ideas That Shaped Physics (2016); neither opened, and the register does not claim which is attached to this sentence. STEP: Earth's spin carries L = I x omega = 5.86e33 kg m2/s (A2.7); with no external torque L is constant, so removing it needs an outside body to take it up. No claim is made about whether Sun or Moon torques could do it. |
+| P-04 | The Coriolis effect, caused by Earth's rotation, deflects moving air and water (right in the northern, left in the southern hemisphere), is zero at the equator, and shapes large-scale winds and ocean currents. | none | R | Coriolis force | Wikipedia (its reference [2] is NOAA "What is the Coriolis effect?", 2023; that NOAA URL returned a "Page Not Found" page here and was not opened) | https://en.wikipedia.org/wiki/Coriolis_force | opened | Fetched 2026-12-16 (pass 3). Quotes: "Because of Earth's rotation, the moving object does not travel in a straight line relative to the Earth's surface" (19 words); "significantly influences large-scale circulation of winds and ocean currents" (9); "decreases to zero at the equator" (6, said of the horizontal deflection effect). STEP: the deflection arises because Earth rotates, so with no rotation the deflection is absent; combined with F-17.2/F-17.3 (circulation set by rotation rate and heating), changing the rotation changes the pattern, and what replaces it is NOT claimed. |
+| P-05 | Tidal bulges are produced by the Moon's (and Sun's) gravity acting across Earth (gravity gradient), not by Earth's spin; the bulges stay aligned with the Moon. | 2 bulges | R | What are tides? (NOAA); Gravity, Inertia, and the Two Bulges (NOAA tutorial); Chapter 3 Gravity Gradients & Tidal Forces (NASA) | NOAA National Ocean Service; NASA Science | https://oceanservice.noaa.gov/facts/tides.html ; https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html ; https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/ | opened | Fetched 2026-12-16 (pass 3). Quotes: NOAA "Tides are caused by gravitational pull of the moon and the sun" (12 words); NOAA tutorial "the two bulges stay aligned with the moon as the Earth rotates" (12; page credits Ross, D.A., 1995); NASA "The Moon's gravitation acts upon the Earth's oceans and atmosphere, causing two bulges to form" (15). STEP: the bulges exist because of the Moon's gravity gradient and follow the Moon; Earth's turning only carries coasts through them, so with no turning they would remain and a coast would meet one only as the Moon moves round the sky; the interval is class D (A2.6) and assumes the ocean can respond, which is not checked. |
+| P-06 | The shape the ocean surface takes is set by Earth's gravity together with Earth's rotation; the reference ellipsoid's equatorial bulge is caused by rotation. | none | R | Geoid; Equatorial bulge | Wikipedia (Geoid cites Torge, Geodesy, 5th ed., De Gruyter, 2023, p. 99, per its reference [1]) | https://en.wikipedia.org/wiki/Geoid ; https://en.wikipedia.org/wiki/Equatorial_bulge | opened | Fetched 2026-12-16 (pass 3). Quote (22 words): "the shape Earth would have if covered by an ocean responding to the gravity of Earth, including gravitational attraction and Earth's rotation". Also Equatorial bulge (F-10.2): "due to the centrifugal force exerted by the rotation about the body's axis". STEP: the sea's resting shape has a rotation term; remove that term and nothing holds the extra water at the equator, so the sea would tend to move toward the poles relative to the rock; the time the rock needs to relax toward a sphere, and the final arrangement of land and sea, are NOT computed or claimed. This is first-order reasoning: no model of it was opened. |
 
 ## Arithmetic (A1) - recomputed 2026-12-16 from opened constants
 
@@ -116,6 +147,85 @@ Opened inputs (NASA Earth Fact Sheet, F-01.3, F-02.2, F-06.3, F-07.2, F-08.3): e
 
 Where the script said otherwise, the opened source wins (see corrections above).
 
+## Arithmetic (A2) - pass 3, recomputed 2026-12-16 from opened constants (class D)
+
+Inputs, all from opened rows: NASA Earth Fact Sheet (F-01.3, F-02.2, F-06.3, F-07.2, F-08.3, F-13.2: equatorial radius 6,378.137 km, polar radius 6,356.752 km, sidereal rotation period 23.9345 h, sidereal orbit period 365.256 d, equatorial gravity 9.780 m/s2, escape velocity 11.186 km/s, I/(M R^2) = 0.3308, mass 5.9722e24 kg, GM = 3.986e14 m3/s2); NASA Moon Fact Sheet (F-15.3: revolution period 27.3217 d; F-15.2: 95 K to 390 K, 655.72 h); Energy Institute 2024 lines as summed in F-28.2 (592.22 EJ); day-lengthening 1.7 and 2.3 ms per century (F-23.3). Laws used, by name: v = omega R cos(latitude) (F-03); centripetal/centrifugal acceleration a = omega^2 R; E = 1/2 I omega^2 and L = I omega (F-27, P-03); Kepler's third law r^3 = GM (T / 2 pi)^2 (F-30.2); sidereal days per orbit = 1 + solar days per orbit (F-31).
+
+A2.1 Starting speed of air (and sea) relative to stopped ground, from inertia (P-01) and the ground's old speed v = omega R_e cos(latitude): 0 deg 465.1 m/s = 1,674 km/h = 1,040 mph; 30 deg 402.8 m/s = 1,450 km/h = 901 mph; 45 deg 328.9 m/s = 1,184 km/h = 736 mph; 60 deg 232.6 m/s = 837 km/h = 520 mph. Ratio to NASA's present-day maximum wind of 100 m/s (F-04.3): 4.65, 4.03, 3.29, 2.33. This is the speed the ground had, not a wind forecast: friction, terrain and pressure are not modelled. It replaces the popular "1,000 mph" figure (F-04, unopened); the 1,040 mph equator value is the same number, now derived.
+A2.2 Centrifugal (centripetal) acceleration at the equator: omega^2 R_e = 0.0339 m/s2 = 0.347% of NASA's 9.780 m/s2 (same as A1 item 5; Wikipedia F-06.2 quotes 0.0339).
+A2.3 Equatorial minus polar radius: 6,378.137 - 6,356.752 = 21.385 km (same as A1 item 6); diameter difference 42.77 km; 1/flattening 298.25.
+A2.4 Solar day for a given spin, from F-31: sidereal days per orbit N_sid = Y / T_sid; solar days per orbit = N_sid - 1; solar day = Y / (N_sid - 1). Check on today's Earth (T_sid = 86,164.09 s, Y = 365.256 d): N_sid = 366.256, solar days per orbit 365.256, solar day = 86,400.0 s = 24.0000 h, which equals NASA's "Length of day 24.0000 h" (F-02.2). Non-rotating limit: N_sid = 0, solar days per orbit = -1, so one solar day lasts one orbit, 365.256 days (the sign only reverses the Sun's apparent drift). With no tilt, a place faces the Sun for half of that: 182.6 days of light and 182.6 days of dark; the tilt (23.44 deg, F-13.2) is NOT worked out.
+A2.5 Geostationary orbit: r^3 = GM (T / 2 pi)^2 with T = 86,164.09 s gives r = 42,164.2 km, altitude 35,786.0 km, speed 3.075 km/s (matches Wikipedia F-25.2: 42,164, 35,786, 3.07). Its angular rate 7.2921e-5 rad/s = 15.04 deg/h is set by gravity and radius alone. Over a ground that no longer turns, the satellite laps the planet once every 23 h 56 min (23.93 h), passing over each equatorial place once per lap.
+A2.6 Tide interval on a non-rotating Earth (assumption: the water follows the Moon, P-05; the Sun's tides, the sea's response time and basin shapes ignored): the Moon goes round the sky once per revolution period, 27.3217 d (F-15.3); there are two bulges, so a place meets a high tide every 27.3217 / 2 = 13.66 d, about 13.7 d, against 12 h 25 min today (F-21.2).
+A2.7 Moment of inertia I = 0.3308 x 5.9722e24 x (6.378137e6)^2 = 8.037e37 kg m2; angular momentum L = I omega = 5.861e33 kg m2/s (A1 item 4; narration "about 5.9 times ten to the thirty-third"; unit kg m2/s).
+A2.8 Rotational energy E = 1/2 I omega^2 = 2.137e29 J; divided by 592.22e18 J per year = 3.61e8 years (A1 item 9). 592.22 EJ is our sum of the Energy Institute 2024 lines on Wikipedia (F-28.2).
+A2.9 Slowdown at a constant rate (arithmetic, not a forecast, since the rate is not constant): adding 86,400 s to the day length (doubling it) at 1.7 ms per century takes 86,400 / 0.0017 x 100 = 5.08e9 years; at 2.3 ms per century 3.76e9 years.
+A2.10 Escape speed over equatorial speed: 11.186 / 0.4651 = 24.05; equatorial speed over the 100 m/s present-day wind maximum: 4.65.
+A2.11 Moon conversions: 95 K = -178 C, 390 K = +117 C; 655.72 h = 27.32 d.
+
+Rerun (Python 3, standard library only; paste into a file and run; it printed the following on 2026-12-16):
+
+```python
+# A2: arithmetic for script-v2, from opened constants (NASA Earth/Moon fact sheets, F-01.3, F-02.2, F-08.3, F-13.2, F-22.3, F-23.3, F-23.4, F-28.2)
+from math import pi, cos, radians
+R_e = 6378.137e3        # m, NASA equatorial radius (F-01.3)
+R_p = 6356.752e3        # m, NASA polar radius (F-08.3)
+T_sid = 23.9345*3600    # s, NASA sidereal rotation period (F-02.2)  = 86,164.2 s
+T_sid_wp = 86164.09     # s, sidereal day used in A1 item 7
+Y = 365.256*86400       # s, NASA sidereal orbit period (F-13.2)
+GM = 3.986e14           # m3/s2, NASA (A1 header)
+I = 0.3308*5.9722e24*R_e**2  # kg m2, NASA factor (A1 header)
+g_eq = 9.780            # m/s2 NASA (F-06.3)
+w = 2*pi/T_sid
+print("omega = %.4e rad/s" % w)
+v_eq = w*R_e
+print("A2.1 speed of air relative to stopped ground = v_eq * cos(lat)")
+for lat in (0,30,45,60):
+    v = v_eq*cos(radians(lat))
+    print("  lat %2d: %6.1f m/s  %7.0f km/h  %6.0f mph  %.2f x NASA max wind 100 m/s" % (lat, v, v*3.6, v*2.23694, v/100))
+print("A2.2 centrifugal a = w^2 R_e = %.4f m/s2 ; share of NASA equatorial g = %.3f %%" % (w**2*R_e, 100*w**2*R_e/g_eq))
+print("A2.3 radius difference = %.3f km ; diameter %.3f km ; 1/f = %.2f" % ((R_e-R_p)/1e3, 2*(R_e-R_p)/1e3, R_e/(R_e-R_p)))
+# relation (F-31, Wikipedia "Sidereal time"): sidereal days per orbit = 1 + solar days per orbit (prograde spin)
+n_sid = Y/T_sid_wp
+n_sol = n_sid - 1
+print("A2.4 check on today's Earth: sidereal days per orbit %.4f -> solar days per orbit %.4f -> solar day = Y/%.4f = %.1f s = %.4f h (NASA 24.0000 h)" % (n_sid, n_sol, n_sol, Y/n_sol, Y/n_sol/3600))
+print("     no spin: sidereal days per orbit 0 -> solar days per orbit -1 -> |solar day| = Y = %.3f days (the minus sign only reverses the Sun's apparent drift); half = %.1f days" % (Y/86400, Y/86400/2))
+r = (GM*(T_sid_wp/(2*pi))**2)**(1/3)
+print("A2.5 geostationary r = %.1f km ; altitude = %.1f km ; speed = %.3f km/s ; angular rate = %.4e rad/s = %.3f deg/h ; one lap of a still ground every %.2f h = %d h %d min" % (r/1e3, (r-R_e)/1e3, (GM/r)**0.5/1e3, 2*pi/T_sid_wp, 360/(T_sid_wp/3600), T_sid_wp/3600, T_sid_wp//3600, (T_sid_wp%3600)/60))
+Tm = 27.3217
+print("A2.6 Moon revolution period (NASA) %.4f d ; two bulges -> a coast meets one every %.2f d (vs 12 h 25 min today, NOAA)" % (Tm, Tm/2))
+L = I*w
+print("A2.7 I = %.3e kg m2 ; L = I w = %.3e kg m2/s" % (I, L))
+E = 0.5*I*w**2
+EJ = 592.22e18
+print("A2.8 E = %.3e J ; / %.2f EJ per year = %.3e years" % (E, EJ/1e18, E/EJ))
+print("A2.9 constant-rate check: adding 86,400 s to the day at 1.7 ms/century = %.2e yr ; at 2.3 ms/century = %.2e yr" % (86400/0.0017*100, 86400/0.0023*100))
+print("A2.10 escape/equatorial speed = %.2f ; 465.10/100 = %.2f" % (11186/v_eq, v_eq/100))
+print("A2.11 NASA moon temps: %.0f C to %.0f C ; moon sidereal rotation 655.72 h = %.2f d" % (95-273.15, 390-273.15, 655.72/24))
+```
+
+```text
+omega = 7.2921e-05 rad/s
+A2.1 speed of air relative to stopped ground = v_eq * cos(lat)
+  lat  0:  465.1 m/s     1674 km/h    1040 mph  4.65 x NASA max wind 100 m/s
+  lat 30:  402.8 m/s     1450 km/h     901 mph  4.03 x NASA max wind 100 m/s
+  lat 45:  328.9 m/s     1184 km/h     736 mph  3.29 x NASA max wind 100 m/s
+  lat 60:  232.6 m/s      837 km/h     520 mph  2.33 x NASA max wind 100 m/s
+A2.2 centrifugal a = w^2 R_e = 0.0339 m/s2 ; share of NASA equatorial g = 0.347 %
+A2.3 radius difference = 21.385 km ; diameter 42.770 km ; 1/f = 298.25
+A2.4 check on today's Earth: sidereal days per orbit 366.2560 -> solar days per orbit 365.2560 -> solar day = Y/365.2560 = 86400.0 s = 24.0000 h (NASA 24.0000 h)
+     no spin: sidereal days per orbit 0 -> solar days per orbit -1 -> |solar day| = Y = 365.256 days (the minus sign only reverses the Sun's apparent drift); half = 182.6 days
+A2.5 geostationary r = 42164.2 km ; altitude = 35786.0 km ; speed = 3.075 km/s ; angular rate = 7.2921e-05 rad/s = 15.041 deg/h ; one lap of a still ground every 23.93 h = 23 h 56 min
+A2.6 Moon revolution period (NASA) 27.3217 d ; two bulges -> a coast meets one every 13.66 d (vs 12 h 25 min today, NOAA)
+A2.7 I = 8.037e+37 kg m2 ; L = I w = 5.861e+33 kg m2/s
+A2.8 E = 2.137e+29 J ; / 592.22 EJ per year = 3.608e+08 years
+A2.9 constant-rate check: adding 86,400 s to the day at 1.7 ms/century = 5.08e+09 yr ; at 2.3 ms/century = 3.76e+09 yr
+A2.10 escape/equatorial speed = 24.05 ; 465.10/100 = 4.65
+A2.11 NASA moon temps: -178 C to 117 C ; moon sidereal rotation 655.72 h = 27.32 d
+```
+
+Where the arithmetic and an opened source differ, the opened source wins and the difference is stated in the row notes.
+
 ## Claims popular videos make that we could NOT support
 
 | popular claim | why we will not make it |
@@ -131,6 +241,12 @@ Where the script said otherwise, the opened source wins (see corrections above).
 | "The Fraczek/Esri map is a prediction." | Esri frames it as a GIS demonstration of an extremely unlikely question and warns of complexity (F-11). Treat as an illustrative model. |
 | "The planet instantly becomes a sphere." | Only the ocean flows readily; Gizmodo's "spherical" end state (F-11.2) has no timescale and the solid Earth's response time was not found. |
 | "Gravity changes a lot." | Only marginally (F-06.2: about 0.35% at the equator). |
+| "A planet-wide tsunami would sweep the continents." | The sea would start out moving east over stopped ground (P-01), but no opened page gives a wave height, reach or timing (F-05 is `search-excerpt`). Cut in v2. |
+| "The Earth would become a megacontinent with two polar oceans" (Esri/Fraczek map). | The Esri page was refused (HTTP 403) and not opened; no land-and-sea end state is stated. v2 says only that the sea would tend to move toward the poles (P-06) and that the final arrangement has not been computed. |
+| "There is no natural process that could stop the spin." | An absence claim; no opened source (F-29 `not found`). Cut in v2; the film says it does not claim a way to make it happen. |
+| "Winds of more than 1,000 mph near the equator." | Only the starting speed of the air over stopped ground is stated, as arithmetic (A2.1: 1,674 km/h, 1,040 mph at the equator, less at higher latitudes), never as a wind forecast. |
+| "Water flows far more readily than rock." | No opened page; the rock's relaxation time was not found. Cut in v2. |
+| "The poles and the tropics would behave differently under a year-long day." | Not worked out; only the equatorial no-tilt half (183 days of light, 183 of dark) is stated, as arithmetic (A2.4). |
 
 ## Leads not opened
 
