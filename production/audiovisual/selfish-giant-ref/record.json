@@ -3800,6 +3800,18 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T04:45:19.288858+00:00",
+      "detail": {
+        "items": 3,
+        "json_sha256": "a53e710ba0dabc06a19652797ca60cb43e5b2e89a945c8ff3f46f73c72460a69",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+        "target": "sheets-selfish-giant-redo2-frost-20261216"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
