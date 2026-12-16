@@ -528880,6 +528880,44 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T21:26:02.424170+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "reason": "staged for Colab, no GPU after six answered allocation attempts (16 Dec 2026); a job uploaded for Colab is never sent to RunPod, so it is rebuilt under a new id from the same spec; never run",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T21:26:02.932537+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "reason": "staged for Colab, no GPU after six answered allocation attempts (16 Dec 2026); a job uploaded for Colab is never sent to RunPod, so it is rebuilt under a new id from the same spec; never run"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T21:26:04.109736+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "reason": "staged for Colab, no GPU after six answered allocation attempts (16 Dec 2026); a job uploaded for Colab is never sent to RunPod, so it is rebuilt under a new id from the same spec; never run",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T21:26:04.623165+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "reason": "staged for Colab, no GPU after six answered allocation attempts (16 Dec 2026); a job uploaded for Colab is never sent to RunPod, so it is rebuilt under a new id from the same spec; never run"
+      },
+      "result": "superseded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
