@@ -29,11 +29,6 @@
       "package": "B2+B3+C1",
       "model": "sonnet",
       "writes": "docs/media-studio/commercial/, docs/media-studio/editorial/"
-    },
-    {
-      "package": "D1",
-      "model": "sonnet",
-      "writes": "docs/media-studio/stack/"
     }
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",

@@ -26,5 +26,5 @@ verified:
   agent_tool_accepts_model: true      # tool schema, 16 Dec 2026
   served_model_confirmed:
     haiku: true                     # package A2, 16 Dec 2026, agent reported Haiku 5.5
-    sonnet: pending
+    sonnet: true                    # package D1, 16 Dec 2026, agent reported Sonnet 5.5
     opus: pending

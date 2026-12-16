@@ -86,11 +86,10 @@
     },
     {
       "id": "D1",
-      "status": "RUNNING",
+      "status": "PARTIALLY VERIFIED",
       "model": "sonnet",
-      "files": [
-        "docs/media-studio/stack/"
-      ]
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "docs/media-studio/stack/evidence.md (105 rows: 58 confirmed, 19 unverified, 28 confirmed with one unverified sub-item), model-manifest.yaml (50 candidates), benchmark-design.md (draft). Most official hosts refused page fetches from this environment, so many rows rest on search excerpts of official pages; prices must be read first-hand before any spend"
     },
     {
       "id": "D2",
@@ -123,7 +122,7 @@
     {
       "id": "F1",
       "status": "BLOCKED",
-      "blocked_by": "D1 findings; YouTube API consent"
+      "blocked_by": "YouTube API consent (per D1, the audit is no longer needed for public uploads at default quota; from a search excerpt, to confirm first-hand)"
     },
     {
       "id": "F2",
