@@ -28,7 +28,7 @@ ffmpeg -framerate 24 -i $R/frames/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 
 $R/venv/bin/manim -qh --fps 24 -r 1920,1080 --media_dir $R/manim_media -o day_length_chart.mp4 \
     docs/media-studio/render/day_length_chart.py DayLength
 ```
-Shot A options: `--map`, `--clouds` (optional cloud map, greyscale = cover), `--start-lon`, `--frames FIRST LAST`
+Shot A options: `--map`, `--clouds` (optional cloud map; its colour is converted to greyscale and used as cover; an alpha channel is not read), `--start-lon`, `--frames FIRST LAST`
 (single-frame checks), `--samples`, `--res W H`, `--engine`. Defaults (resolution, fps, duration, steady and
 brake times, spin rate, cloud decay, tilt, Sun and camera positions, samples) are at the top of `earth_spin.py`.
 
@@ -89,7 +89,7 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 - No real cloud map. None was found on Commons by title; a candidate (`Land ocean ice cloud hires.jpg`, clouds baked into the colour image, not a cloud-only layer) returned HTTP 429 twice and I stopped. `--clouds` works but was only tried on a synthetic image.
 - Colour map is 3840 px, not 4096 to 8192; the 21600 px original was not requested. No night-lights map.
 - NASA's own item page was not opened (host not allowed here); the Commons record is secondary. No legal review; non-US rights not assessed.
-- No 1080p render of shot A, no audio, no compositing, no colour grade; no render on any other machine. Shot A at 1280x720 has not been reviewed by a principal or the owner.
+- No 1080p render of shot A, no audio, no compositing, no colour grade; no render on any other machine. Shot A at 1280x720 has been looked at by the principal (stills, four frames rendered again; `assets.md` section 7) and judged tested, not accepted for a film. It has not been reviewed by the owner.
 - Eevee: only one frame was compared by eye and by mean difference; no full Eevee render.
 - The setup snippet was not tested on a truly cold machine (see above). Licence texts of installed packages were not audited.
-- Renders are not bit-reproducible across CPUs (Cycles denoiser). Nothing was committed or pushed by this package.
+- Renders are not bit-reproducible across CPUs (Cycles denoiser). The worker committed nothing; the principal committed this folder in `cbbaa8d7` after the checks in `assets.md` section 7.

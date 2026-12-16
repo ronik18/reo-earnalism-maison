@@ -8,7 +8,8 @@ Frames are written as PNG; encode with ffmpeg (see README.md).
 
 --map     equirectangular colour map (-180..+180 longitude left to right, north at the top).
           Without it the continents are procedural noise (fallback, not real geography).
---clouds  optional equirectangular cloud map (greyscale or alpha = cloud cover). Without it
+--clouds  optional equirectangular cloud map (colour converted to greyscale = cloud cover; an alpha
+          channel is NOT read). Without it
           the cloud shell uses procedural noise.
 --start-lon  longitude (deg east) at the point of the globe facing the camera on frame 1.
 

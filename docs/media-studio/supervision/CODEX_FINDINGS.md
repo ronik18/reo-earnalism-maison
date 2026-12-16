@@ -106,3 +106,13 @@ Update, 2026-12-16T15:24Z: two items from the supervisor's audit of the exact co
 
 Not taken as written: nothing. One addition to C-031: the validation was extended to `combine`, which the finding did not name, because a hand-made result passed to it could also carry a clear difference without a leader.
 
+Update, 2026-12-16T15:33Z: three documentation findings from the supervisor's audit of the exact commit `cbbaa8d7`, relayed by the owner. The same audit reports 94 tests and 80 sub-cases passing, the original invalid-verdict call now raising an error, and the plan figures reproduced; those are the supervisor's results, not re-run here.
+
+| id | date | source | finding or recommendation | priority | what was checked here | disposition | action and where |
+|---|---|---|---|---|---|---|---|
+| C-033 | 16 Dec 2026 | supervisor, relayed by the owner | `render/README.md` says shot A "has not been reviewed by a principal", while `assets.md` section 7 records the principal's review and four re-renders | P2 | True: the sentence was the worker's, written before the principal's checks, and was not updated when section 7 was added | ACCEPTED | README now says the principal looked at the stills and re-rendered four frames, judged it tested and not accepted for a film, and that the owner has not reviewed it |
+| C-034 | 16 Dec 2026 | same | README says "Nothing was committed or pushed by this package"; the folder is now committed | P2 | True since `cbbaa8d7` | ACCEPTED | README now says the worker committed nothing and the principal committed the folder in `cbbaa8d7` |
+| C-035 | 16 Dec 2026 | same | `earth_spin.py` advertises `--clouds` as "greyscale or alpha", but the shader only converts colour to greyscale and never reads alpha | P2 | True: the cloud branch connects the image's Color output to an RGB-to-BW node; no Alpha output is used anywhere in the file | ACCEPTED | The docstring and the README now say colour is converted to greyscale and alpha is not read. No behaviour changed and no alpha support was added |
+
+Not taken as written: nothing.
+
