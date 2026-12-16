@@ -7776,6 +7776,21 @@
     "root": "thakurda"
   },
   {
+    "job_id": "edit-thakurda-reffix-release-injob-20261216",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 3.4787500000000002,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 3.4787500000000002,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-16T18:12:22+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -10759,6 +10774,15 @@
         "status": "ok",
         "backend": "runpod",
         "settled_at": "2026-12-14T16:02:44.140169+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-reffix-release-injob-20261216#1",
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "usd": 6.4458909166666665,
+        "seconds": 0.0,
+        "at": "2026-12-16T18:12:22+00:00",
+        "status": "pending",
+        "backend": "runpod"
       }
     ]
   }

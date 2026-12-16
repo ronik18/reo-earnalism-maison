@@ -1,0 +1,15 @@
+{
+  "schema": "eav.provider-readiness/1",
+  "provider": "runpod",
+  "runtime": "cloud checkout",
+  "checks": [
+    {
+      "check": "balance_read",
+      "ok": true,
+      "http_status": 200,
+      "date": "2026-12-16T18:11:37Z",
+      "balance": "read; covers the job's US$6.45 worst-case reservation; below the US$15 cap; figure not recorded",
+      "evidence": "docs/media-studio/runpod/balance-read-20261216-1811.json"
+    }
+  ]
+}

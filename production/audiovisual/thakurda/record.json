@@ -479814,6 +479814,20 @@
       },
       "path": "jobs/edit-thakurda-reffix-release3-20261216/edit.ipynb",
       "sha256": "2d4223d8802f3b6ba0e66bbdb38f6f423069e97938cf7b00cf1a8cf7d37f14b7"
+    },
+    {
+      "bytes": 75387,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 3.4787500000000002,
+        "inputs_zip": "jobs/edit-thakurda-reffix-release-injob-20261216/inputs.zip",
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-release-injob-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-release-injob-20261216/edit.ipynb",
+      "sha256": "7665444ed8ab57b42a3146afcebb643d5f65ed464012b45310651973b0a8a81e"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -528187,6 +528201,26 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T18:11:24.481369+00:00",
+      "detail": {
+        "forecast_units": 3.4787500000000002,
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T18:11:25.002178+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
