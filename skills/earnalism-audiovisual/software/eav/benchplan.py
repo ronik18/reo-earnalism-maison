@@ -579,12 +579,17 @@ def add_parsers(sub) -> None:
     v.add_argument("--min-pairs", type=int, default=8)
     from . import benchfixtures
     benchfixtures.add_parsers(bs)
+    from . import benchrate
+    benchrate.add_parsers(bs)
 
 
 def cmd(args) -> int:
     if args.bench_plan_command in ("fixtures-check", "fixtures-seal"):
         from . import benchfixtures
         return benchfixtures.cmd(args)
+    if args.bench_plan_command in ("order-seed", "order", "anonymise", "ratings-check", "ratings-summary"):
+        from . import benchrate
+        return benchrate.cmd(args)
     if args.bench_plan_command == "verdict":
         try:
             r = verdict(args.wins, args.losses, args.ties, held_out=args.held_out, rater=args.rater,

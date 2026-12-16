@@ -178,6 +178,10 @@ on the four newest commits; the rubric on a real take; a Bengali speaker's read 
 
 ## 12. Prerequisites and credentials (names only, no values)
 
+Update, 2026-12-16T17:13Z: the Runpod row below is out of date. The owner stored the key; sign-in, an idle account and a balance
+below the US$15 cap were read without starting anything (`runpod/account-read-20261216.json`). E2 is now PENDING, not
+BLOCKED; the adapter is not built and no job has run.
+
 Full register: `PREREQUISITES.md`, 36 rows. Keys are injected by the session's network proxy; this session never reads them.
 
 | Service | Reachable from the cloud session | Note |

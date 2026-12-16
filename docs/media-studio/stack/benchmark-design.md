@@ -267,7 +267,7 @@ this is cleared here: clearance is the owner's.
 | Durations and resolutions per candidate | READ first-hand for the eight video candidates (`runway-durations-firsthand.md`); two assumed offers were not offered and are replaced. NOT read: image tiers, the input-length limits of `aleph2`, whether audio changes the price of `wan3` and `happywan`. Documented is not tested |
 | Candidate ids in the ledger policy | NO for five ids (section 4) |
 | Fixtures written, held-out set sealed, critical-defect list and rubric written | PARTLY: 24 development records written and checked, 14 held-out records sealed (16 Dec), critical-defect list and rubric written; all DRAFT, one reference pending (`D-E-3`), the Bengali line unread by a Bengali speaker, the rubric untried on a real take |
-| Anonymiser, order seed, rating packet, statistics on ratings | NOT BUILT (the plan check and the sign-test rules exist) |
+| Anonymiser, order seed, rating packet, statistics on ratings | BUILT AND TESTED on synthetic clips (16 Dec): `eav bench-plan order-seed`, `order`, `anonymise`, `ratings-check`, `ratings-summary`; 36 tests; dry run in `fixtures/dry-run/`. Not used on a real take. The owner's rating form and the AI-blind rater's instructions are not written |
 | Editing and audio arms fully specified | NO |
 | Owner's go-ahead for the first paid stage | NOT GIVEN and not requested here |
 | Runpod key and funded balance | NO |
@@ -280,5 +280,7 @@ this is cleared here: clearance is the owner's.
   Wilson interval, Holm and cost-per-accepted-second functions and their tests.
 - `fixtures/`: the fixture records, `eav bench-plan fixtures-check` and `fixtures-seal` (rules F1 to F10, gates H1 to H4)
   and the held-out seal.
-- Still to build without spend: the anonymiser and order seed, the rating packet for the AI-blind arm and an owner form,
-  the statistics on rating sheets, and a dry run on synthetic clips.
+- `eav bench-plan order-seed`, `order`, `anonymise`, `ratings-check`, `ratings-summary` (rules R1 to R11), with a dry run
+  on synthetic clips in `fixtures/dry-run/`.
+- Still to build without spend: the owner's rating form, the AI-blind rater's instructions, and the editing and audio
+  arms.

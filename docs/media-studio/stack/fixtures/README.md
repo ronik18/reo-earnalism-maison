@@ -97,5 +97,7 @@ The separation is procedural, as in section 5 of the design.
 - `fixtures-check.txt`: no errors; gates H4 (sealed, unopened), H1 (draft), H2 (one pending reference); `freezable: no`.
 - Rubric: written by the principal on 16 December (`rubric.md`, `rubric.json`), a draft; no anchor has been tried on a
   real take. The AI-blind arm reads sampled frames and does not rate audio.
-- Not done: nothing was sent to a provider; the set is not frozen; the anonymiser, the order seed and the rating packet
-  do not exist yet.
+- Rating tools: the order seed, anonymiser, rating checks and per-arm summary exist and are tested on synthetic clips
+  (`dry-run/`, each file headed SYNTHETIC); none has seen a real take.
+- Not done: nothing was sent to a provider; the set is not frozen; the owner's rating form and the AI-blind rater's
+  instructions are not written.

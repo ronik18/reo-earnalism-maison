@@ -1,24 +1,20 @@
 {
- "at": "2026-12-16T17:06Z",
+ "at": "2026-12-16T17:13Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "1c5df7360c8bcc9fcf7bcc838472dbb644975ed4",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": [
-  "the rating tools builder's files, unreviewed, until the principal has checked and committed them"
- ],
+ "uncommitted_work": [],
  "active_external_jobs": [
   "A4 release-check runner on the owner's Mac (job edit-thakurda-reffix-release3-20261216), restarted with the owner's approval at 2026-12-16T14:25:30Z; asks for a G4 then an A100 high-memory card, up to 25 rounds; read its log only, never restart or duplicate it"
  ],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [
-  "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit"
- ],
+ "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
- "next_step": "D2 fixtures: 24 development records and the checker are committed (72cb531a); the 14 held-out records are reviewed, sealed (root ca1432fb...a5eef28e, 16:43 UTC) and stored in the private bucket under exports/media-studio-benchmark/d2/held-out-v1/, read back with equal hashes; local copies deleted unread. Do not open the held-out objects or the writer's and reviewer's transcripts before a recorded stage 3 start. Next no-spend D2 items, in order: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; anonymiser and order seed; rating packet for the AI-blind arm and an owner form; statistics on rating sheets; a dry run on synthetic clips; the editing and audio arms (HO-E-1 and HO-A-1 are used by no stage yet). The set stays a draft until the owner approves the Thakurda sheets by name (reference of D-E-3) and a Bengali speaker reads D-A-2. The rubric is written (stack/fixtures/rubric.md, draft). A sanitised programme handoff for the coordinator is at docs/media-studio/CLAUDE_PROGRAMME_HANDOFF.md (16 Dec); no component was handed over by it.",
+ "next_step": "D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. E2: Runpod key stored and account read (idle, balance below the US$15 cap); next is the adapter through the provider ledger, offline-tested, then one first job put to the owner before it starts. A4: the Mac runner for job release3 was in its last round at 17:05 UTC with no card; read its end state; a new start needs the owner's word. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",

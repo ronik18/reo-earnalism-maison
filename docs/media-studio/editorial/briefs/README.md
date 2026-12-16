@@ -34,7 +34,8 @@ Wikipedia-only claims are marked "Wikipedia only" and not used for anything cent
 Chicxulub-type beats: established, modelled (name the paper), uncertain or debated. Forgotten Worlds elements: historical
 evidence, scholarly interpretation, artistic reconstruction (ours, labelled). Lanes: deterministic, premium, open-weight.
 
-Briefs: `chicxulub-first-24-hours.md` (target Thu 11 Feb 2027), `antikythera-mechanism.md` (target Thu 25 Feb 2027).
+Briefs: `chicxulub-first-24-hours.md` (target Thu 11 Feb 2027), `antikythera-mechanism.md` (target Thu 25 Feb 2027),
+`how-the-tides-work.md` (target Thu 25 Mar 2027).
 Dates are calendar targets, not commitments.
 
 ## Principal's review, 16 December 2026 (15:27 UTC)
@@ -52,3 +53,18 @@ compute the class D figures by script, and settle the Short hooks flagged for re
 gives US$10 per title and says the title overrides in `rates.json` stand; a new title has no override, so US$10 applies
 until the owner says otherwise.
 
+
+## Principal's review of the tides brief, 16 December 2026 (17:11 UTC)
+
+Written by a worker on a cheaper model; checked by the principal with a script, not by reading every row. Every page the
+fact table cites was fetched again (14 pages: NOAA's tides tutorial, NASA's Moon pages, the NSSDC fact sheets, five
+Wikipedia pages) and each quoted passage of 20 characters or more was searched on its page: 30 of 30 quotations found.
+Two further strings in quotation marks are the brief's own words, not quotations, and the brief says so. The four class D
+figures were recomputed from the constants in row TH-16 and agree: 178.7; 0.459 (0.388 at perigee, 0.539 at apogee);
+1.391; 0.0331.
+
+What the brief does not yet support, in its own words: no opened NOAA or NASA page says the "centrifugal" explanation
+of the far bulge is wrong (only Wikipedia does, and NOAA's own page uses a loose "inertia" wording), so the film's
+central correction needs a second, primary source before a script may say it. Amphidromic points, the 16 m figure for
+the Bay of Fundy and tidal friction rest on Wikipedia alone. The Moon's recession rate is recorded as a conflict between
+two NASA pages. State: DRAFT, sample-checked, not the basis of a script.

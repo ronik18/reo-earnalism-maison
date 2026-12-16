@@ -65,3 +65,25 @@ the fixture records (`eav/benchfixtures.py`; spec `docs/media-studio/stack/fixtu
   and rules only, never a prompt or checklist, so the caller stays blind to the held-out text. A seal is never overwritten.
 - Does not: rights-clear a reference, judge whether a prompt is good, run a model, or approve freezing (the principal decides that).
   Hold-out is procedural: the same session directs the benchmark and the worker who wrote the text.
+
+## Ratings
+`eav/benchrate.py`, under `eav bench-plan`. Offline; needs only `ffmpeg` and `ffprobe`. Spec: design sections 5, 6, 8 and
+`fixtures/rubric.json`. All order and naming use HMAC-SHA256 under a secret seed, never Python's `random`.
+- `order-seed --out F [--repo-root R]` writes 32 random bytes as hex to a NEW file (never overwrites, refuses a path inside
+  the repository) and prints only the seed's sha256. The seed and the key stay outside the repository.
+- `order --seed-file F --ids a,b --stage S --out order.json` gives the presentation order and `first_left` per fixture.
+  The seed never appears in the output.
+- `anonymise --takes takes.json --seed-file F --order order.json --out-dir D --key-out K [--repo-root R]` checks every
+  file's sha256 first, then writes review copies (video mp4 1280x720 24 fps, fitted and padded, never cropped, no audio,
+  metadata stripped; a `.wav` when the source has sound; stills as PNG; audio as WAV), a 12-frame sheet and an 8-frame strip
+  per video, and `D/packet.json` (no candidate name, path or hash). The key `K` maps review id to candidate and hashes.
+  Originals are never changed. Durations are measured on the originals; width and height in the packet are the copy's.
+- `ratings-check --packet --rubric --set --dir --ratings DIR` checks every sheet. Errors: R1 shape, R2 unknown id,
+  R3 checklist keys, R4 defect keys, R5 score keys, R6 score values (always, reference, speech, character), R7 AI-blind on
+  audio, R8 text over 200 characters, R9 blinding break without a note, R10 duplicate (arm, rater, take), R11 pair does not
+  match the packet. Gate G1: a held-out id has no record in `--dir`, so its checklist keys are not checked.
+- `ratings-summary ... --key K [--json]` runs the checks, refuses on any error, then reports per arm, never pooled:
+  one outcome per take by strict majority, acceptance derived from the rubric rule, per-candidate counts with a Wilson 90%
+  interval and the words "not tested", and pair counts through `verdict`. Development fixtures print "development
+  fixtures: not a finding" and never a verdict. Two arms are also compared without adding counts. No ranking is printed.
+- A synthetic dry run (test patterns, scripted sheets, no finding) is saved under `docs/media-studio/stack/fixtures/dry-run/`.

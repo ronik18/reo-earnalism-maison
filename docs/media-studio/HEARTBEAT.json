@@ -1,22 +1,20 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T17:06:58Z",
+  "heartbeat_at": "2026-12-16T17:13:35Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "36e1b8691f4c14262d393f5563e9d8a26e08ca21",
+  "head_when_written": "29882e8e30e18b1d1340dc0c2c7c2db1029f64c9",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T17:06Z",
+  "checkpoint_at": "2026-12-16T17:13Z",
   "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
-  "next_step": "D2 fixtures: 24 development records and the checker are committed (72cb531a); the 14 held-out records are reviewed, sealed (root ca1432fb...a5eef28e, 16:43 UTC) and stored in the private bucket under exports/media-studio-benchmark/d2/held-out-v1/, read back with equal hashes; local copies deleted unread. Do not open the held-out objects or the writer's and reviewer's transcripts before a recorded stage 3 start. Next no-spend D2 items, in order: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; anonymiser and order seed; rating packet for the AI-blind arm and an owner form; statistics on rating sheets; a dry run on synthetic clips; the editing and audio arms (HO-E-1 and HO-A-1 are used by no stage yet). The set stays a draft until the owner approves the Thakurda sheets by name (reference of D-E-3) and a Bengali speaker reads D-A-2. The rubric is written (stack/fixtures/rubric.md, draft). A sanitised programme handoff for the coordinator is at docs/media-studio/CLAUDE_PROGRAMME_HANDOFF.md (16 Dec); no component was handed over by it.",
-  "agents_running": [
-    "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit"
-  ],
+  "next_step": "D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. E2: Runpod key stored and account read (idle, balance below the US$15 cap); next is the adapter through the provider ledger, offline-tested, then one first job put to the owner before it starts. A4: the Mac runner for job release3 was in its last round at 17:05 UTC with no card; read its end state; a new start needs the owner's word. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
+  "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 4,
     "PARTIALLY VERIFIED": 6,
     "RUNNING": 2,
-    "BLOCKED": 5,
-    "PENDING": 9,
+    "BLOCKED": 4,
+    "PENDING": 10,
     "TESTED": 2
   },
   "packages": {
@@ -35,7 +33,7 @@
     "D3": "PENDING",
     "D4": "TESTED",
     "E1": "PENDING",
-    "E2": "BLOCKED",
+    "E2": "PENDING",
     "F1": "BLOCKED",
     "F2": "PENDING",
     "F3": "PENDING",

@@ -149,3 +149,8 @@ U23.11 restored to the mandate's wording. Every added or restored text was check
 words; two list entries had lost their numbering and were corrected by the principal from the mandate. Limits: a
 model's analysis; clause boundaries are a judgement; only the requirement column was compared; A2 stays PARTIALLY
 VERIFIED until an independent check, and literal coverage of documents A, B, C stays BLOCKED (IA-001).
+
+Update, 2026-12-16T17:13Z, IA-006: the owner stored the Runpod key as a network secret ("Done from my end"). Two read-only queries
+answered HTTP 200: the account is returned and idle (no pod, endpoint or volume, spend rate zero), 48 GPU types are
+listed, and the balance was read and is below the US$15 cap, so the balance is the working limit (figure not kept).
+No workload was started. Receipt `runpod/account-read-20261216.json`. Still open: the adapter, and any real job.
