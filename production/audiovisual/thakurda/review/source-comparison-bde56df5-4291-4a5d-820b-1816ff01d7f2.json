@@ -1,0 +1,23 @@
+{
+  "agrees": true,
+  "at": "2026-12-16T07:15:35+00:00",
+  "compared_with": {
+    "file": "page.html",
+    "name": "গল্প-দশক (Galpa-Dashak), Rabindranath Tagore, 1895 book; Bengali Wikisource transcription গল্প-দশক/ঠাকুর্দ্দা, revision 1624860 of 2021-08-09, 18 scan pages all validated",
+    "sha256": "4e7797731cdb1070268380e521ae13a21de283436bfeccfbbf2dfc6b2c8a75c3",
+    "url": "https://bn.wikisource.org/wiki/গল্প-দশক/ঠাকুর্দ্দা"
+  },
+  "manuscript": {
+    "file": "source.json",
+    "revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+    "sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac"
+  },
+  "result": {
+    "differences": [],
+    "found": true,
+    "manuscript_letters": 14841,
+    "outside_letters": 112,
+    "source_letters": 14953
+  },
+  "schema": "eav.source-comparison/1"
+}

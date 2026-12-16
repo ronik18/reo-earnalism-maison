@@ -1,0 +1,39 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "a09adebe0efe675ad25702f524fe699d65f91aae",
+    "dirty": true
+  },
+  "deadline_seconds": 7037,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-redo2-20261216-l1of2",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "8a6ddcf9149159dec2ec4241e51c76dfe8b10634910942528fd0da25ba568dba",
+  "job_id": "sheets-thakurda-redo2-20261216-l1of2",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "4e18f6f7ef3bf956986c0f20e221f334b39bef33b3719e552c78aa2400516063",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

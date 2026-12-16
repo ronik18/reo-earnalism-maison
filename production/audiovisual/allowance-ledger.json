@@ -7659,8 +7659,8 @@
     "job_id": "edit-thakurda-reffix-resume-20261216",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 5.7787500000000005,
-    "state": "reserved",
+    "units": 1.87,
+    "state": "settled",
     "forecast_units": 5.7787500000000005,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
@@ -7724,6 +7724,36 @@
     "forecast_units": 4.484999999999999,
     "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
     "root": "selfish-giant-ref"
+  },
+  {
+    "job_id": "sheets-thakurda-redo2-20261216-l1of2",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 8.7975,
+    "state": "reserved",
+    "forecast_units": 8.7975,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda"
+  },
+  {
+    "job_id": "sheets-thakurda-redo2-20261216-l2of2",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 6.64125,
+    "state": "reserved",
+    "forecast_units": 6.64125,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda"
+  },
+  {
+    "job_id": "edit-thakurda-reffix-release-20261216",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 3.4787500000000002,
+    "state": "reserved",
+    "forecast_units": 3.4787500000000002,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda"
   },
   {
     "modal_spend": "2026-11",

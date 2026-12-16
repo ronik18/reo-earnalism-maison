@@ -10,11 +10,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -25,8 +25,8 @@
      "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -41,15 +41,11 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "review:high:identity"
    ]
   },
   {
@@ -60,11 +56,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 2 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
      "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
     },
     "identity": {
      "verdict": "review",
@@ -75,8 +71,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -91,15 +87,12 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "review:medium:identity"
    ]
   },
   {
@@ -110,11 +103,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c3.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 2 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
      "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c3.gate.json beside the image: the stills gate never judged it"
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
     },
     "identity": {
      "verdict": "review",
@@ -125,8 +118,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -141,15 +134,12 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "review:medium:identity"
    ]
   },
   {
@@ -160,11 +150,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -175,8 +165,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -191,15 +181,10 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "clean",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "unreviewed:hands"
    ]
   },
   {
@@ -210,11 +195,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -225,8 +210,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -241,15 +226,10 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "clean",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "unreviewed:hands"
    ]
   },
   {
@@ -260,11 +240,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c3.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-friend-default--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -275,8 +255,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "pass",
@@ -291,15 +271,10 @@
     "identity",
     "extra_figure"
    ],
-   "review": null,
+   "review": "clean",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:review"
+    "unreviewed:hands"
    ]
   },
   {
@@ -310,11 +285,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -325,8 +300,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -342,16 +317,12 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
+    "review:high:extra_figure",
+    "review:medium:object"
    ]
   },
   {
@@ -361,12 +332,12 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -377,8 +348,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -394,17 +365,9 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
-   "clean": false,
-   "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
-   ]
+   "review": "defect",
+   "clean": true,
+   "reasons": []
   },
   {
    "key": "anchor-ganesh-everyday",
@@ -414,11 +377,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c3.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
      "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-everyday--c3.gate.json beside the image: the stills gate never judged it"
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
     },
     "identity": {
      "verdict": "review",
@@ -429,8 +392,8 @@
      "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -446,16 +409,12 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
+    "review:medium:extra_figure"
    ]
   },
   {
@@ -466,11 +425,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -481,8 +440,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -498,16 +457,10 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
+   "review": "clean",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
+    "unreviewed:hands"
    ]
   },
   {
@@ -518,11 +471,11 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -533,8 +486,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -550,16 +503,12 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
     "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
+    "review:high:extra_figure",
+    "review:medium:object"
    ]
   },
   {
@@ -569,12 +518,12 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-ganesh-formal--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
@@ -585,8 +534,8 @@
      "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
      "verdict": "review",
@@ -602,16 +551,10 @@
     "extra_figure",
     "blood_red"
    ],
-   "review": null,
+   "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "review:identity",
-    "review:extra_figure",
-    "unreviewed:lettering",
-    "review:blood_red",
-    "unreviewed:review"
+    "review:medium:extra_figure"
    ]
   }
  ]

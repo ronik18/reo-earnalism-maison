@@ -1,0 +1,24 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "plate-kailas-room-day",
+      "prompt": "a small rented front room of a modest North Calcutta lodging in bright midday daylight: plain bare whitewashed walls, a clean swept red-oxide floor, a low wide wooden platform bed of smooth plain boards covered with a flat white sheet, a free-standing wooden clothes rack of three rails with white cloths folded flat over the rails, a tall brass hookah on a brass stand with a small dark clay bowl on top and its hose coiled, cold and unused, one window with upright iron bars and a pale bright sky behind them, the door shut, everything neat and spare, cool even light from the window",
+      "seed": 94201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, candle, lit candle, candle flame, burning lamp, oil lamp, wall sconce, fire, carved lettering, inscription on the bed, headboard, coat hanger, hanging shirts, wall rail, wall shelf, bracket, calendar, poster, framed picture, vent grille, night sky, dark window, broken plaster, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-lane-day",
+      "prompt": "a narrow brick-paved lane of old North Calcutta under a high midday sun with short hard shadows, two-storey brick and lime-plaster houses close on both sides with flat roofs and plain parapets, tall wooden louvred window shutters all closed, plain unmarked walls, one arched wooden double door standing shut in the right-hand wall, bare paving, a clear pale sky above the roof line, the whole lane bare, bright and still",
+      "seed": 94204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, silhouette, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, candle, lit candle, candle flame, burning lamp, oil lamp, wall sconce, fire, horse, carriage, cart, rickshaw, bicycle, motor car, street light, lamp post, pitched roof, tiled roof, sloped eaves, awning, roller shutter, shop front, name board, drain grate, hanging rope, text, letters, writing, words, numbers, signage, watermark, logo, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, wristwatch, photograph, photorealistic, 3d render, blurry, low quality"
+    }
+  ]
+}

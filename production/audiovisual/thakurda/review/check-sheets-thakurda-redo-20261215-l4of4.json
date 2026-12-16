@@ -1,0 +1,413 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-redo-20261215-l4of4",
+ "candidates": [
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c1.png",
+   "sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.10% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c2.png",
+   "sha256": "f40407704577e6d9b89ea7f7c30e2a84cd3c6ad5270127bb59839e14d383e9d7",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.67% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c3.png",
+   "sha256": "5e59e9530939f5721e2301f5c2503995500148df7c66565a16315187903e4ca7",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.77% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c1.png",
+   "sha256": "b164af647f0cf5678b55e59499ad3117e8a73577dccdd3f7a9711d09b5fa0a4b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.59% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "review:high:people",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c2.png",
+   "sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "fail",
+     "detail": "OCR read 28 letter(s): 'r/*\\n, = river :\\nto! $8 &t ee es accaall '"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.70% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "fail:lettering",
+    "review:high:people"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c3.png",
+   "sha256": "f734c8edd98882ba56ca2161ee706a81ffd59cc5e25125ac7badad770c43e0f2",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "2 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.41% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "review:high:people"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c1.png",
+   "sha256": "bd61c0af2310a2a97d7e7857ecc87d30a6cf57baf06cf4a2199a45f5f801e2c0",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.26% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "review:high:people",
+    "review:high:off-canon"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c2.png",
+   "sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c3.png",
+   "sha256": "9ff938028cf1c1a8c733d53d88939ab0f36bdeb62e3280651f0bd4c06762ea35",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "fail",
+     "detail": "a location plate shows a person: the gate found 1 faces, 2 eyes"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "fail",
+     "detail": "OCR read 12 letter(s): '‘ =, | : >\\n\\nNe Tim ai, i\\n—— ag < “ig |'"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:faces",
+    "fail:extra_figure",
+    "fail:lettering",
+    "review:high:people",
+    "review:high:off-canon"
+   ]
+  }
+ ]
+}

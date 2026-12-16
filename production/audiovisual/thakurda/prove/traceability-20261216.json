@@ -1,0 +1,421 @@
+{
+ "schema": "eav.prove-traceability/1",
+ "date": "2026-12-16",
+ "rows": [
+  {
+   "id": "B1",
+   "requirement": "A masked edit changes no pixel outside its mask",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/importcheck.py",
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/cli.py",
+    "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py",
+    "skills/earnalism-audiovisual/software/tests/test_edit_resume.py",
+    "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-bf16-20261215-l1of2.json",
+    "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-resume-20261216.json"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Exact on 24 of 24 files where the check ran on real Colab output (18 on 15 Dec, 6 on 16 Dec). Pick and the check line refuse without the inputs or a current report; the freeze refuses a masked row with no comparison outside the mask, and an older report's failed mask row is no longer read as 'not a masked edit' (tests). No masked edit has been picked or frozen on a real title."
+  },
+  {
+   "id": "B2",
+   "requirement": "A healed plate is accepted only when the heal gate holds",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/patchgate.py",
+    "skills/earnalism-audiovisual/software/eav/touchup.py"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/review/check-touchup-plate-heal-20261215.json",
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py"
+   ],
+   "status": "VERIFIED IN REAL PRODUCTION",
+   "result": "Used on one title, one plate."
+  },
+  {
+   "id": "B3a",
+   "requirement": "A reference edit is frozen only from a full-precision (bf16) run",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/refsheets.py",
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_reference_fixes.py",
+    "production/audiovisual/thakurda/review/check-edit-thakurda-reffix-bf16-20261215-l1of2.json"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "The bf16 legs ran on real Colab on 15 Dec; the refusal at freeze is covered by tests only, because nothing has reached a freeze."
+  },
+  {
+   "id": "B3b",
+   "requirement": "The mask is previewed before the GPU is spent",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/cli_checkloop.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "Built and unit tested; no owner or reviewer has used the preview on a real job."
+  },
+  {
+   "id": "B4",
+   "requirement": "One check line per candidate; unreviewed is never clean",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/cli_checkloop.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_checkline.py",
+    "skills/earnalism-audiovisual/references/calibration/sheet-gate-backtest-20261216.json"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Runs on every reviewed candidate of four titles; 0 of 294 candidates are clean."
+  },
+  {
+   "id": "B4-freeze",
+   "requirement": "A reference is frozen and shots are made from it",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/refsheets.py",
+    "skills/earnalism-audiovisual/software/eav/cli_refpipe.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_refsheets.py",
+    "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
+    "production/audiovisual/thakurda/specs/freeze-proposal-20261216.picks.json"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "No title has a frozen reference yet. The owner set the bar on 16 Dec 2026 (no high defect on record, the owner signs off by name); refpipe-freeze --signoff implements it and is tested. On Thakurda 51 of 138 candidates pass the freeze pre-check with a sign-off, covering 18 of 20 subjects; a proposal of 18 picks awaits the owner's approval by name. Two subjects (anchor-father-default, plate-kailas-roof-day) have no candidate that qualifies."
+  },
+  {
+   "id": "B5",
+   "requirement": "A reviewed defect becomes a rule the next brief obeys",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/learnrules.py",
+    "skills/earnalism-audiovisual/software/eav/learn_ledger.py",
+    "skills/earnalism-audiovisual/software/eav/sheetlint.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_learning_consumers.py",
+    "skills/earnalism-audiovisual/software/tests/test_learnrules.py",
+    "skills/earnalism-audiovisual/references/calibration/sheet-lint-backtest-20261216.json"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Rules reach compose, approve and job (tests). For sheets the brief lint is advice only; its six rules were written after the reviews they were fitted on and its predictions are not scored yet. No cause is verified."
+  },
+  {
+   "id": "C",
+   "requirement": "Competitive and failure intelligence, observed separated from inferred",
+   "implementation": [
+    "docs/superpowers/specs/2026-12-16-competitor-failure-intelligence.md",
+    "skills/earnalism-audiovisual/references/audience-evidence.md"
+   ],
+   "evidence": [
+    "public third-party figures only"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "A document. Nothing in it is checked against Earnalism's own audience data, because there is none."
+  },
+  {
+   "id": "D",
+   "requirement": "Viewer-experience rubric and coverage",
+   "implementation": [
+    "skills/earnalism-audiovisual/references/viewer-experience.md",
+    "skills/earnalism-audiovisual/references/viewer-rubric.json",
+    "skills/earnalism-audiovisual/software/eav/viewer_coverage.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_viewer_rubric.py",
+    "skills/earnalism-audiovisual/software/tests/test_viewer_coverage.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "The tool is tested. Whether its dimensions predict what viewers do is not known."
+  },
+  {
+   "id": "E",
+   "requirement": "Adaptive routing by content and defect kind",
+   "implementation": [
+    "skills/earnalism-audiovisual/references/adaptive-pipeline.md",
+    "skills/earnalism-audiovisual/references/tool-routing.json"
+   ],
+   "evidence": [
+    "no routed fix has been compared with an unrouted one"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "Specified; register rows E02 and E10 hold the experiments."
+  },
+  {
+   "id": "F-code",
+   "requirement": "Jobs resume after an interruption without redoing finished work",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+    "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_edit_resume.py",
+    "skills/earnalism-audiovisual/software/tests/test_media_resume.py",
+    "skills/earnalism-audiovisual/software/tests/test_narration_resume.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Covered with fakes."
+  },
+  {
+   "id": "F-gpu",
+   "requirement": "Resume and speed measured on a real GPU",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+    "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-resume-20261216.json",
+    "skills/earnalism-audiovisual/references/colab-profiles.md",
+    "skills/earnalism-audiovisual/software/tests/test_stopped_run_release.py",
+    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Edit resume verified on a GPU on 16 Dec 2026 (RTX PRO 6000 Blackwell, bf16): interrupted after the first candidate, the second pass kept it and made five; all six files equal the uninterrupted run byte for byte; 0 pixels outside the mask; 1.87 CU. The run exposed a defect: the stopped pass kept its model on the card (peak 77.67 GiB against 39.16), and the whole-pipeline placement job after it ran out of memory, so placement speed is not measured. The remedy (the GPU cell empties saved tracebacks) passes separate testing; its GPU check and the placement job are queued in a clean session. Retouch resume has not run on a GPU."
+  },
+  {
+   "id": "G",
+   "requirement": "Colab as the execution layer with pinned profiles",
+   "implementation": [
+    "skills/earnalism-audiovisual/references/colab-profiles.md",
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/review/check-edit-thakurda-reffix-bf16-20261215-l1of2.json",
+    "skills/earnalism-audiovisual/software/tests/test_colab_jobs.py"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Real runs on 15 and 16 Dec. Only diffusers is pinned; the model revision floats. A stopped run's memory is released from 16 Dec builds on (GPU check pending)."
+  },
+  {
+   "id": "H",
+   "requirement": "Revenue model for the monthly target, as scenarios and never a promise",
+   "implementation": [
+    "docs/superpowers/specs/2026-12-15-revenue-model-9-lakh.md",
+    "docs/superpowers/specs/2026-12-16-revenue-model-adversarial-review.md"
+   ],
+   "evidence": [
+    "public third-party figures only"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "Arithmetic on assumed rates. The channel has no analytics; the commercial verdict is pending."
+  },
+  {
+   "id": "I",
+   "requirement": "Evidence-backed, reversible learning",
+   "implementation": [
+    "skills/earnalism-audiovisual/references/improvement-loop.md",
+    "skills/earnalism-audiovisual/software/eav/lessons_registry.py",
+    "skills/earnalism-audiovisual/references/advancement-register.json"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_lessons_registry.py",
+    "skills/earnalism-audiovisual/software/tests/test_advancement_register.py"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "The record and its tests exist. No experiment in the register has been run to its promote-or-retire test."
+  },
+  {
+   "id": "PROVE",
+   "requirement": "A film is accepted only against a contract frozen before production",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py",
+    "skills/earnalism-audiovisual/software/eav/cli_prove.py",
+    "skills/earnalism-audiovisual/references/prove.md"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/prove/report-v1.md",
+    "skills/earnalism-audiovisual/software/tests/test_prove.py"
+   ],
+   "status": "PARTIALLY VERIFIED",
+   "result": "Used on a real master: contract frozen, baseline registered, 48 test rows, 137 defects, verdict REJECTED. An independent review of the protocol on 16 Dec found 15 defects; those in the code are closed with tests (re-freeze at a lower standard, missed supersession changes, negative-only PASS, maker-only scoring, undeclared spend, deviation placement, closing high defects, evidence strings, untested rejection criteria) and two unsupported PASS rows were replaced by NOT TESTED. Not closed: an owner quote is recorded, not authenticated. The correction loop (a Version 2, its comparison, an ACCEPTED verdict) has run in tests only."
+  },
+  {
+   "id": "PROVE-text",
+   "requirement": "The spoken text equals the edition except for the owner's approved deviations",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py",
+    "skills/earnalism-audiovisual/software/eav/cli_prove.py"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/prove/evidence/v1-t-story-01.json",
+    "production/audiovisual/thakurda/prove/evidence/v1-t-story-01-neg.json",
+    "skills/earnalism-audiovisual/software/tests/test_prove.py"
+   ],
+   "status": "VERIFIED IN REAL PRODUCTION",
+   "result": "Passes on Version 1 with the two approved corrections and fails with one letter removed. R-STORY-01"
+  },
+  {
+   "id": "PROVE-verdict",
+   "requirement": "No score accepts a film with a failed gate or an open critical defect",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/prove/report-v1.md",
+    "skills/earnalism-audiovisual/software/tests/test_prove.py"
+   ],
+   "status": "VERIFIED IN REAL PRODUCTION",
+   "result": "Version 1 holds a film score of 94.5 from the older quality file and is REJECTED with 41 reasons."
+  },
+  {
+   "id": "MEASURE",
+   "requirement": "Post-publication observations at fixed windows; the commercial verdict stays pending without data",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_prove.py"
+   ],
+   "status": "NOT EXERCISED",
+   "result": "Nothing is published. The plan is written for the version that will be, not for a rejected one."
+  },
+  {
+   "id": "audit-fixes",
+   "requirement": "The fail-open paths the audit found are closed",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/cli.py",
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/refsheets.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py",
+    "skills/earnalism-audiovisual/software/tests/test_reference_fixes.py",
+    "skills/earnalism-audiovisual/software/tests/test_edit_resume.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Each probe is a test and each surviving mutant is now killed. The remaining fail-open path of B1 (a masked row with no comparison) is closed."
+  },
+  {
+   "id": "sheet-gate",
+   "requirement": "A local hands and faces verdict for reference sheets",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/sheetgate.py",
+    "skills/earnalism-audiovisual/software/eav/cli_refpipe.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/references/calibration/sheet-gate-backtest-20261216.json",
+    "skills/earnalism-audiovisual/software/tests/test_sheetgate.py"
+   ],
+   "status": "IMPLEMENTED — VALIDATION PENDING",
+   "result": "Backtest on 141 real candidates: no false fail, but 8 of 24 reviewer-high hands or face defects pass and only 9 of 78 anchors are judged. Advice beside a review; it does not make a freeze reachable. From 16 Dec the check line reads a sheet's verdict only from a file with the sheet-gate schema and this picture's sha256, and a verdict that could not judge is unreviewed, not clean."
+  },
+  {
+   "id": "yield",
+   "requirement": "Accepted output per compute unit, read from the records",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/yieldreport.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_yieldreport.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Run on one title's records: 114 candidates, 0 clean, 25.64 units."
+  },
+  {
+   "id": "cli",
+   "requirement": "A refusal is one STOP line, never a traceback",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/cli.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_cli_main_module.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Found by the cold start on the unseen title."
+  },
+  {
+   "id": "unseen",
+   "requirement": "The pipeline takes an unseen kind of title (a science explainer) from a prompt to a film",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/make.py",
+    "skills/earnalism-audiovisual/references/new-title-runbook.md"
+   ],
+   "evidence": [
+    "production/audiovisual/pilot-earth-rotation/prove/cold-start-report-20261216.md"
+   ],
+   "status": "FAILED",
+   "result": "Stopped at stage 1 of 9. The route has no draft mode for an original script, the fact-check gate checks shape only, and 0 of 16 claims were verified from an opened page. 22 friction points recorded; two fixed."
+  },
+  {
+   "id": "source-compare",
+   "requirement": "A manuscript is changed only after comparison with the real source text (owner, 16 Dec 2026)",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/sourcecompare.py",
+    "skills/earnalism-audiovisual/software/eav/cli.py",
+    "skills/earnalism-audiovisual/software/eav/cli_prove.py",
+    "skills/earnalism-audiovisual/references/production-record.md"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_sourcecompare.py",
+    "skills/earnalism-audiovisual/software/tests/test_rebase_source.py",
+    "production/audiovisual/thakurda/review/source-comparison-bde56df5-4291-4a5d-820b-1816ff01d7f2.json"
+   ],
+   "status": "VERIFIED IN REAL PRODUCTION",
+   "result": "source-compare on the real title: AGREES, 14,841 letters, 0 differences. rebase-source refuses without --against and refuses a changed reading that does not stand in the source (tests). No real rebase has been made under the rule."
+  },
+  {
+   "id": "signoff",
+   "requirement": "A sheet is frozen only with no high or critical defect on record and the owner's approval by name (owner, 16 Dec 2026)",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/refsheets.py",
+    "skills/earnalism-audiovisual/software/eav/cli_refpipe.py",
+    "skills/earnalism-audiovisual/references/reference-pipeline.md"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_refsheets.py",
+    "production/audiovisual/thakurda/review/freeze-proposal-20261216.md"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Seven tests: a high defect, an unreviewed sheet, a mask or heal failure and a stale report are refused; medium and low defects are listed at the freeze. No real freeze has used it yet."
+  },
+  {
+   "id": "stopped-run",
+   "requirement": "A stopped Colab run does not keep its model on the card",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_stopped_run_release.py",
+    "skills/earnalism-audiovisual/references/colab-profiles.md",
+    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "Found by the GPU run of 16 Dec (77.67 GiB against 39.16; a following job out of memory). Reproduced and released in IPython 7.34 and 9.19; 5 tests. The GPU check job is built, staged and queued; not yet run."
+  },
+  {
+   "id": "protocol-review",
+   "requirement": "The acceptance protocol itself survives an independent adversarial review",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py",
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/refsheets.py"
+   ],
+   "evidence": [
+    "skills/earnalism-audiovisual/software/tests/test_prove.py",
+    "skills/earnalism-audiovisual/software/tests/test_sheetgate.py",
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py"
+   ],
+   "status": "VERIFIED THROUGH SEPARATE TESTING",
+   "result": "15 findings on 16 Dec; 14 closed in code or records with tests, attack scripts re-run (all supersession trials refused, 600,000 exact-text fuzz trials with no wrong PASS). One limit stands: the tools cannot tell the owner's words from words typed as the owner's; the decision log is the audit."
+  },
+  {
+   "id": "V2",
+   "requirement": "A corrected Version 2 of the acceptance film that beats the baseline",
+   "implementation": [
+    "skills/earnalism-audiovisual/software/eav/prove.py"
+   ],
+   "evidence": [
+    "production/audiovisual/thakurda/prove/root-cause-v1.md",
+    "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
+    "production/audiovisual/thakurda/review/source-comparison-bde56df5-4291-4a5d-820b-1816ff01d7f2.json"
+   ],
+   "status": "BLOCKED",
+   "result": "Not made. The owner chose one scene first inside the contract's 60 Colab units (16 Dec 2026). The edition question is settled: the manuscript agrees with the published source letter for letter (D-137 stays an open note on later editions). Blocked on the owner's sign-off of the proposed reference sheets by name; then scene f01s027 (18 shots; forecast 9.5 to 116 units, expected 36) with a 6-shot pilot and a stop rule. A whole-film remake does not fit 60 units (forecast 111 to 2,551) and needs the owner's budget decision and a new contract version."
+  }
+ ]
+}

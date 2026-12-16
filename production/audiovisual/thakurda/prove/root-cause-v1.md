@@ -23,7 +23,7 @@ critical or high defect.
 | Creative decision | 6 | 0 | The opening is a greeting, not a hook; scene breaks are all the same length; four slow stretches |
 | Assembly | 5 | 0 | Logo and captions over faces; the end card's caption style |
 | Generation algorithm | 2 | 1 | Hands and a face deform inside two animated takes |
-| Source interpretation | 1 | 0 | Three probable transcription errors in the cleared edition, read faithfully (D-137) |
+| Source interpretation | 1 | 0 | Three words of the 1895 printing that a viewer hears as wrong (D-137) |
 | Sound (two of the rows above) | 2 | 0 | Speech sits 9.2 dB above the gaps, against 10 dB required |
 
 ## Why each class happened
@@ -46,11 +46,14 @@ film score samples frames and does not look for a principal who changes. A passi
 **4. Motion made things worse where it was used (generation algorithm).** Two of the animated takes deform hands
 and a face. The film spent US$70.85 on 23 animated shots out of 405.
 
-**5. The source was trusted without a second look (source interpretation).** The captions equal the cleared edition
-letter for letter, apart from the owner's two approved spoken corrections. But the edition itself seems to have at
-least three wrong words (5:30, 22:18, 27:22; the third reverses the meaning of the old man's line). The owner's first
-correction on 12 Dec was the same kind of error. No step compares the edition with a second text. This is not
-verified against a printed text: the public pages could not be reached from this session.
+**5. Three words a viewer hears as wrong (source interpretation, D-137).** A reviewer suspected three caption words
+(5:30, 22:18, 27:22; the third reverses the meaning of the old man's line). On the owner's instruction the edition was
+compared with its real source before anything was changed: it equals the validated Bengali Wikisource transcription
+of the 1895 book letter for letter (0 differences in 14,841 letters; `evidence/source-comparison-20261216.json`). So
+these are readings of that printing, not errors in this edition, and the manuscript stays as it is. The owner's two
+approved spoken corrections of 12 Dec are the same kind of case. What the pipeline lacked is the comparison itself:
+until today no step set the edition beside its source, so nobody could tell a faithful reading from a slip. Not done:
+the scan images were not viewed and no later edition was compared (those hosts are not reachable from this session).
 
 **6. Decisions nobody tested on a viewer (creative decision, storyboard, assembly).** The first 24 s are a title card
 and a welcome; the lead is not clear until 1:47 and the narrator's motive until 3:34. These were choices, not faults
@@ -61,8 +64,8 @@ of a tool.
 Selective shot fixes will not reach the contract: the identity and period defects are in every scene. A Version 2
 needs, in this order:
 
-1. The owner's reading of D-137 against a printed text, and a corrected edition if the words are wrong (the narration
-   of those lines would be re-recorded).
+1. The owner's decision on D-137: keep the 1895 readings, or speak a later edition's words at the three places
+   after that edition has been compared (the narration of those lines would be re-recorded).
 2. Frozen reference sheets for the three principals and the main rooms. This needs a GPU session (Colab has had no
    card free since 15 Dec) and the owner's decision on how clean a sheet must be to freeze.
 3. Shots made again from the frozen sheets, with period exclusions in every brief.
@@ -82,4 +85,4 @@ not possible without a budget decision by the owner. The thresholds are not lowe
 - Fail-closed fixes in pick, the check line and freeze.
 
 Still open in the skill: period exclusions in briefs and gate labels (experiment), a second-source comparison of the
-edition (adopted, not built), identity checking across shots in the film score (not built).
+edition as a command (done by hand today, not built), identity checking across shots in the film score (not built).

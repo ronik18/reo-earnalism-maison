@@ -14,7 +14,7 @@
 
 ## Tests
 
-PASS 8, FAIL 14, NOT TESTED 21 of 43 requirement(s) and rejection criterion(s). A requirement with no test is NOT TESTED.
+PASS 6, FAIL 14, NOT TESTED 23 of 43 requirement(s) and rejection criterion(s). A requirement with no test is NOT TESTED.
 
 TEST ID | REQUIREMENT | EXPECTED RESULT | ACTUAL RESULT | EVIDENCE | PASS/FAIL/NOT TESTED
 --- | --- | --- | --- | --- | ---
@@ -32,12 +32,12 @@ T-CONS-02 | R-CONS-02 | places and props stay the same within a scene | continui
 T-ANIM-01 | R-ANIM-01 | no morphing or tearing in motion | hands melt for about 1 s at 8:12; judged on 12 samples of 4 s only (48 s of 1,708 s) | prove/reviews/v1/visual-a.json | FAIL
 T-SND-01 | R-SND-01 | -16 LUFS within 1 LU; true peak -1.0 dBTP or lower; no digital silence inside the film | -16.0 LUFS; true peak -1.7 dBFS; three quiet stretches, none digital zero (lowest RMS -78.6 dB) | prove/evidence/v1-objective-20261216.json#M-02 | PASS
 T-SND-02 | R-SND-02 | speech over music passes in all 28 scenes; speech band 10 dB above the gaps | 9.2 dB against 10; the film's own mix record: 80 of 1,531 windows masked, worst speech over music -2.3 dB | prove/evidence/v1-objective-20261216.json#M-04 | FAIL
-T-CAP-01 | R-CAP-01 | every unit covered; 0 cues off by more than 0.5 s; 0 broken glyphs | all story text present (T-STORY-01); 0 of 507 cues off on the story master's sync check; reviewers saw no broken glyph in the sampled frames; cue offset on the live cut not measured separately | prove/evidence/v1-objective-20261216.json#M-08 | PASS
+T-CAP-01 | R-CAP-01 | every unit covered; 0 cues off by more than 0.5 s; 0 broken glyphs | not measured on this master: the '0 of 507 cues off' figure is the sync check of the story master, not of the live cut that is version 1, and glyphs were looked at only in sampled frames. This row replaces the PASS of 04:41 UTC, which the independent review of 16 Dec found unsupported. The story text of the captions is covered by T-STORY-01. | words: prove/evidence/v1-objective-20261216.json M-08 was read again; it holds no cue-offset measure of the live cut | NOT TESTED
 T-CAP-02 | R-CAP-02 | sidecar ends inside the master; hashes recorded | last cue ends 1707.08 s of 1707.652 s; SRT and VTT sha256 in the delivery manifest | prove/evidence/v1-objective-20261216.json#M-07 | PASS
 T-ACC-01 | R-ACC-01 | captions readable on a phone | judged readable on the sampled frames (two lines, high contrast) | prove/reviews/v1/viewer.json | PASS
 T-PLAT-01 | R-PLAT-01 | H.264 1920x1080 24 fps, AAC 48 kHz stereo, no black bars, plays to the end | as specified; full decode with 0 errors; no crop; 0 black events | prove/evidence/v1-objective-20261216.json#M-06 | PASS
 T-X-01 | X-01 | no open critical defect | 23 defect groups with a critical defect are open | prove/reviews/v1/consolidated.json | FAIL
-T-X-02 | X-02 | no book sentence changed | only the two approved deviations differ from the edition; a reviewer's suspicion at 5:30, 22:18 and 27:24 is not confirmed by the letter comparison | prove/evidence/v1-objective-20261216.json#M-01 | PASS
+T-X-02 | X-02 | no book sentence missing, repeated or changed in narration or captions | captions: only the two approved deviations differ from the edition, letter by letter (T-STORY-01). Narration: the audio was not transcribed or compared with the text, and nobody listened to the film, so a sentence missing, repeated or changed in the voice is not excluded. This row replaces the PASS of 04:41 UTC, which covered the captions only. | words: prove/evidence/v1-objective-20261216.json M-01 compares the caption file with the edition; no measure of the audio exists | NOT TESTED
 T-X-05 | X-05 | the master was inspected whole after its last change | nobody listened to it and nobody watched it play through; pictures sampled at 1 frame per 4 to 8 s | prove/reviews/v1/README.md | FAIL
 T-X-06 | X-06 | loudness and peak in spec | -16.0 LUFS, -1.7 dBFS | prove/evidence/v1-objective-20261216.json#M-02 | PASS
 T-X-08 | X-08 | no principal visibly a different person | the lead, the narrator and the girl are each many different people | prove/reviews/v1/consolidated.json | FAIL
@@ -63,7 +63,7 @@ T-X-04 | X-04 | criterion not met | not exercised in this run on Version 1 | not
 T-X-07 | X-07 | criterion not met | not exercised in this run on Version 1 | not tested | NOT TESTED
 T-X-09 | X-09 | criterion not met | not exercised in this run on Version 1 | not tested | NOT TESTED
 
-Per requirement: R-STORY-01 PASS (2 approved deviations: D-01, D-02) (mandatory); R-STORY-02 NOT TESTED (mandatory); R-STORY-03 FAIL; R-STORY-04 FAIL; R-FACT-01 NOT TESTED (mandatory); R-FACT-02 FAIL (mandatory); R-VIS-01 FAIL (mandatory); R-VIS-02 FAIL (mandatory); R-VIS-03 FAIL; R-VIS-04 FAIL (mandatory); R-CONS-01 FAIL (mandatory); R-CONS-02 FAIL; R-ANIM-01 FAIL (mandatory); R-ANIM-02 NOT TESTED; R-NAR-01 NOT TESTED (mandatory); R-NAR-02 NOT TESTED; R-SND-01 PASS (mandatory); R-SND-02 FAIL (mandatory); R-SND-03 NOT TESTED; R-CAP-01 PASS (mandatory); R-CAP-02 PASS (mandatory); R-ACC-01 PASS; R-ACC-02 NOT TESTED; R-PLAT-01 PASS (mandatory); R-PLAT-02 NOT TESTED (mandatory); R-PLAT-03 NOT TESTED (mandatory); R-PLAT-04 NOT TESTED; R-RIGHTS-01 NOT TESTED (mandatory); R-INT-01 NOT TESTED (mandatory); R-INT-02 NOT TESTED (mandatory); R-INT-03 NOT TESTED (mandatory); R-RES-01 NOT TESTED; R-COST-01 NOT TESTED (mandatory); R-AUD-01 NOT TESTED; X-01 FAIL; X-02 PASS; X-03 NOT TESTED; X-04 NOT TESTED; X-05 FAIL; X-06 PASS; X-07 NOT TESTED; X-08 FAIL; X-09 NOT TESTED.
+Per requirement: R-STORY-01 PASS (2 approved deviations: D-01, D-02) (mandatory); R-STORY-02 NOT TESTED (mandatory); R-STORY-03 FAIL; R-STORY-04 FAIL; R-FACT-01 NOT TESTED (mandatory); R-FACT-02 FAIL (mandatory); R-VIS-01 FAIL (mandatory); R-VIS-02 FAIL (mandatory); R-VIS-03 FAIL; R-VIS-04 FAIL (mandatory); R-CONS-01 FAIL (mandatory); R-CONS-02 FAIL; R-ANIM-01 FAIL (mandatory); R-ANIM-02 NOT TESTED; R-NAR-01 NOT TESTED (mandatory); R-NAR-02 NOT TESTED; R-SND-01 PASS (mandatory); R-SND-02 FAIL (mandatory); R-SND-03 NOT TESTED; R-CAP-01 NOT TESTED (mandatory); R-CAP-02 PASS (mandatory); R-ACC-01 PASS; R-ACC-02 NOT TESTED; R-PLAT-01 PASS (mandatory); R-PLAT-02 NOT TESTED (mandatory); R-PLAT-03 NOT TESTED (mandatory); R-PLAT-04 NOT TESTED; R-RIGHTS-01 NOT TESTED (mandatory); R-INT-01 NOT TESTED (mandatory); R-INT-02 NOT TESTED (mandatory); R-INT-03 NOT TESTED (mandatory); R-RES-01 NOT TESTED; R-COST-01 NOT TESTED (mandatory); R-AUD-01 NOT TESTED; X-01 FAIL; X-02 NOT TESTED; X-03 NOT TESTED; X-04 NOT TESTED; X-05 FAIL; X-06 PASS; X-07 NOT TESTED; X-08 FAIL; X-09 NOT TESTED.
 Negative tests passed, per area with a mandatory requirement: story yes; fact no; visual no; consistency no; animation no; narration no; sound no; captions no; platform no; rights no; integrity no; cost no.
 
 ## Defects by timestamp
@@ -204,7 +204,7 @@ Negative tests passed, per area with a mandatory requirement: story yes; fact no
 - no timestamp D-027 [critical, visual, found in v1] [identity; 2 reviewer row(s): visual-a#2, visual-a#17] Kailas Babu is a different man in almost every shot. Against his introduction at 1:44 (wild full white hair, walrus moustache, clean chin) he becomes: moustache plus goatee (2:24, 8:32, 11:20); bald with white moustache (5:20, 5:36, 6:24, 6:32, 7:20, 7:52, 8:24); full grey beard, realistic (title card, 5:44, 13:20); black eyebrows with short white beard (6:48, 7:36, 8:08, 9:20, 9:36); gold-rimmed Root cause: canonical_references, systemic. Status: open (stands against this version).
 - no timestamp D-031 [high, visual, found in v1] [style; 1 reviewer row(s): visual-a#7] There is no single house style. Flat cel cartoon, big-eyed Western caricature, anime, semi-realistic comic, painterly and photoreal 3D render alternate from shot to shot; photoreal renders alone are 11 of 107 sampled frames (about 10%), and no one style reaches half of the film. Root cause: canonical_references, systemic. Status: open (stands against this version).
 - no timestamp D-135 [high, audio, found in v1] Narration is masked by music in 80 of 1,531 windows (worst speech over music -2.3 dB); speech-band margin 9.2 dB against 10. The film score still passed at 94.5: the mix check costs at most 2.6 points Root cause: quality_gate, systemic. Status: open (stands against this version).
-- no timestamp D-137 [high, story, found in v1] The cleared edition itself appears to carry three transcription errors, and the film reads them faithfully (captions equal the edition letter for letter): 5:30 'কুশলসংবাদ জিজ্ঞাসা করিয়া হবে' (the sense needs 'তবে'); 22:18 'এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম' (the edition itself has 'গিয়া প্রবেশ করিলাম' a few lines later); 27:22 'আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই' (without 'না' the old man says he knew of this luck, the opposite of the scene). Not verified against a printed or second public-domain text: the public pages could not be reached from this session (404, rate limit, hosts not allowed). The owner's first approved correction (D-01) was the same kind of error. No step of the pipeline compares the edition with a second source, so a faithful reading of a flawed edition passes every text check. Root cause: source_interpretation, systemic. Status: open (stands against this version).
+- no timestamp D-137 [high, story, found in v1] The cleared edition itself appears to carry three transcription errors, and the film reads them faithfully (captions equal the edition letter for letter): 5:30 'কুশলসংবাদ জিজ্ঞাসা করিয়া হবে' (the sense needs 'তবে'); 22:18 'এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম' (the edition itself has 'গিয়া প্রবেশ করিলাম' a few lines later); 27:22 'আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই' (without 'না' the old man says he knew of this luck, the opposite of the scene). Not verified against a printed or second public-domain text: the public pages could not be reached from this session (404, rate limit, hosts not allowed). The owner's first approved correction (D-01) was the same kind of error. No step of the pipeline compares the edition with a second source, so a faithful reading of a flawed edition passes every text check. Root cause: source_interpretation, systemic. Status: open (stands against this version); reason Compared with the real source on the owner's instruction (16 Dec 2026): the cleared edition equals the validated Bengali Wikisource transcription of the 1895 book Galpa-Dashak letter for letter (0 differences in 14,841 letters; all 18 scan pages marked validated). The three words are therefore readings of that printing, not errors made in preparing this edition, and the manuscript is not changed. Still open for the owner: whether the film should speak a later edition's readings at these three places, as it does for the two approved corrections; no later edition could be reached from this session, and the scan images were not viewed. Evidence: prove/evidence/source-comparison-20261216.json.
 
 ## Scores
 
@@ -219,7 +219,7 @@ Negative tests passed, per area with a mandatory requirement: story yes; fact no
 - fact (Factual and source verification): not satisfied, prove/reviews/v1/consolidated.json: 27 defect groups show objects that could not exist in the story's time and place (electric bulb 12:48, radiator 8:08, wall sockets, a flat screen 3:36); T-FACT-02 FAIL (root (Claude session, 16 Dec 2026), 2026-12-16T04:42:50Z).
 - rights (Copyright and commercial-use compliance): not satisfied, the rights and clearance record of the music, effects, voice and pictures is the owner's and was not reviewed in this run; the text is public domain per source.json (root (Claude session, 16 Dec 2026), 2026-12-16T04:42:51Z).
 - pixels (Pixel preservation and freeze guarantees): not satisfied, not verified for this master: the shots touched up before 15 Dec 2026 have no out-of-mask comparison on record, and no masked edit made under the exact check is in this master (root (Claude session, 16 Dec 2026), 2026-12-16T04:42:51Z).
-- defects (No open critical audiovisual defect): not satisfied, prove/defects.jsonl: 136 defects open, 23 critical and 72 or more high; every one of the 28 scenes has a critical or high defect (root (Claude session, 16 Dec 2026), 2026-12-16T04:42:50Z).
+- defects (No open critical audiovisual defect): not satisfied, prove/defects.jsonl: 136 defects open, 23 critical, 73 high, 35 medium and 5 low (one more high is wontfix as a duplicate); every one of the 28 scenes has a critical or high defect. Corrects the count of the 04:42 UTC row ('72 or more high'). (root (Claude session, 16 Dec 2026), 2026-12-16T08:43:48Z).
 - inspected (Complete rendered master inspected): not satisfied, prove/reviews/v1/README.md: three reviewers saw sampled frames only (1 frame per 4 to 8 s and 48 s of motion); nobody listened to the film and nobody watched it play through (root (Claude session, 16 Dec 2026), 2026-12-16T04:42:51Z).
 - regression (Required regression and GPU tests passed): not satisfied, no record.
 - human (Human viewer acceptance, owner only): not satisfied, no record.
@@ -238,6 +238,7 @@ Negative tests passed, per area with a mandatory requirement: story yes; fact no
 - mandatory requirement R-ANIM-01 is FAIL
 - mandatory requirement R-NAR-01 is NOT TESTED
 - mandatory requirement R-SND-02 is FAIL
+- mandatory requirement R-CAP-01 is NOT TESTED
 - mandatory requirement R-PLAT-02 is NOT TESTED
 - mandatory requirement R-PLAT-03 is NOT TESTED
 - mandatory requirement R-RIGHTS-01 is NOT TESTED
@@ -246,8 +247,13 @@ Negative tests passed, per area with a mandatory requirement: story yes; fact no
 - mandatory requirement R-INT-03 is NOT TESTED
 - mandatory requirement R-COST-01 is NOT TESTED
 - rejection criterion X-01 has a FAIL test
+- rejection criterion X-02 is NOT TESTED: no test shows the film is free of it
+- rejection criterion X-03 is NOT TESTED: no test shows the film is free of it
+- rejection criterion X-04 is NOT TESTED: no test shows the film is free of it
 - rejection criterion X-05 has a FAIL test
+- rejection criterion X-07 is NOT TESTED: no test shows the film is free of it
 - rejection criterion X-08 has a FAIL test
+- rejection criterion X-09 is NOT TESTED: no test shows the film is free of it
 - gate fact (Factual and source verification) is not satisfied
 - gate rights (Copyright and commercial-use compliance) is not satisfied
 - gate pixels (Pixel preservation and freeze guarantees) is not satisfied
@@ -258,6 +264,12 @@ Negative tests passed, per area with a mandatory requirement: story yes; fact no
 - open critical defect(s): D-001, D-002, D-003, D-026, D-027, D-028, D-029, D-030, D-076, D-081, D-089, D-091, D-092, D-093, D-096, D-101, D-102, D-107, D-110, D-113, D-119, D-124, D-128
 - open high defect(s): D-004, D-005, D-006, D-007, D-008, D-009, D-010, D-011, D-012, D-013, D-014, D-018, D-031, D-032, D-033, D-034, D-035, D-036, D-037, D-038, D-039, D-040, D-041, D-042, D-043, D-044, D-045, D-046, D-047, D-048, D-049, D-050, D-051, D-052, D-053, D-072, D-073, D-075, D-079, D-082, D-083, D-084, D-085, D-086, D-087, D-088, D-094, D-095, D-097, D-098, D-099, D-103, D-104, D-105, D-106, D-108, D-109, D-111, D-112, D-114, D-115, D-116, D-117, D-120, D-122, D-123, D-126, D-127, D-129, D-131, D-132, D-135, D-137
 - dimension audio has no score: no reviewer inspected it
+- no independent reviewer inspected the whole master: acceptance needs a scorecard from a reviewer who took no part in making the film and went through the full master
+- spend colab_cu is not recorded for v1: the budget colab_cu_max 60 is not shown to hold
+- spend modal_usd is not recorded for v1: the budget modal_usd_max 0 is not shown to hold
+- spend hosted_credits is not recorded for v1: the budget hosted_credits_max 0 is not shown to hold
+- spend wall_hours is not recorded for v1: the budget wall_hours_max 96 is not shown to hold
+- Note: rejection criterion X-02 is NOT TESTED.
 - Note: rejection criterion X-03 is NOT TESTED.
 - Note: rejection criterion X-04 is NOT TESTED.
 - Note: rejection criterion X-07 is NOT TESTED.

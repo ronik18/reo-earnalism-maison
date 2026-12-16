@@ -9,43 +9,40 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.05% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:medium:object",
     "review:medium:object",
     "review:medium:object",
@@ -59,43 +56,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.95% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "blood_red"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:extra_figure",
     "review:high:extra_figure",
     "review:medium:object",
     "review:medium:object",
@@ -109,43 +104,42 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-inner-room-night--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "fail",
+     "detail": "a location plate shows a person: the gate found 1 faces, 2 eyes"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.18% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "blood_red"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:faces",
+    "fail:extra_figure",
     "review:high:extra_figure",
     "review:medium:object",
     "review:medium:object",
@@ -159,43 +153,40 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.10% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:extra_figure",
     "review:high:object",
     "review:high:object",
@@ -210,43 +201,40 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.15% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:object",
     "review:high:object",
     "review:medium:object",
@@ -260,43 +248,40 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-roof-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.20% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:extra_figure",
     "review:high:object",
     "review:high:object",
@@ -311,43 +296,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 11.47% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:object",
     "review:medium:object",
     "review:medium:object",
@@ -361,43 +344,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 15.12% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:text",
     "review:medium:object",
     "review:medium:object",
@@ -411,43 +392,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-kailas-room-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 12.19% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
     "review:high:text",
     "review:high:object",
     "review:medium:object"
@@ -460,28 +439,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "fail",
+     "detail": "a location plate shows a person: the gate found 1 hands"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 2 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.36% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -492,11 +471,8 @@
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:faces",
+    "fail:extra_figure",
     "review:high:extra_figure",
     "review:high:object",
     "review:medium:object",
@@ -510,43 +486,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "fail",
+     "detail": "OCR read 8 letter(s): 'Ya )) TU\\nNe \\\\ \\\\ i\\n\\na'"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.21% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:lettering",
     "review:high:object",
     "review:medium:extra_figure",
     "review:medium:object",
@@ -560,43 +534,41 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no plate-lane-day--c3.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
     },
     "identity": {
      "verdict": "pass",
      "detail": "a location plate: no character to compare"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "fail",
+     "detail": "OCR read 10 letter(s): 'INA Ant\\n\\n1 Vm Ah'"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.25% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
      "detail": "no black band at the edges"
     }
    },
-   "flags": [],
+   "flags": [
+    "extra_figure"
+   ],
    "review": "defect",
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:lettering",
     "review:medium:object",
     "review:medium:object",
     "review:medium:object"

@@ -1,0 +1,566 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-redo-20261215-l1of4",
+ "candidates": [
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c1.png",
+   "sha256": "526ae036147fd02c619a36b6edce06f1d683d086fd94878e6025a9acd2b12f98",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "profile face with 1 visible eye(s)"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.28% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:high:off-canon",
+    "review:medium:off-canon",
+    "review:medium:composition"
+   ]
+  },
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c2.png",
+   "sha256": "0dc5ebb7830f1767cacd4550e2ee90cc28f9372c0f23010fff8f4663f112c455",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.36% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:medium:composition"
+   ]
+  },
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c3.png",
+   "sha256": "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:medium:off-canon",
+    "review:medium:composition"
+   ]
+  },
+  {
+   "key": "anchor-father-default",
+   "file": "anchor-father-default--c1.png",
+   "sha256": "37c61c3f3abd4923339c97b5d61bf68ebe7501998525f54cd0fe47405a2dccce",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare father with the world bible's words (the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledg); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.65% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:high:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-father-default",
+   "file": "anchor-father-default--c2.png",
+   "sha256": "bc18bfc52ae0542102d82464859ff7743ee8605d443ec5d3359dcd8d1b28ad1e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare father with the world bible's words (the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledg); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.04% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:high:off-canon",
+    "review:medium:composition"
+   ]
+  },
+  {
+   "key": "anchor-father-default",
+   "file": "anchor-father-default--c3.png",
+   "sha256": "847b38a7cde1150c01261993f60700f2a2abb76eeadb8ca9381309c5f220e98a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare father with the world bible's words (the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledg); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.18% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:high:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c1.png",
+   "sha256": "7bbc2baf972d4e9926cf6b8694c8fe339c5774a115644bc71f29fe14bf6f9d58",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.11% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c2.png",
+   "sha256": "21523bfdc024d525c040553496566a412d4f0c4ac5fc74543fe8207c42acae29",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.06% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c3.png",
+   "sha256": "97eafd032a9d0f20f7dc25823158abcbb94c491c2fca677e6ea968b8bc286225",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "file": "anchor-neighbours-default--c1.png",
+   "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare neighbours with the world bible's words (three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.07% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "file": "anchor-neighbours-default--c2.png",
+   "sha256": "ba4a46d2e6eba7f94b907bf4d9df11b26a317d0a5adcf56c668a3cb4ad47c081",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare neighbours with the world bible's words (three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.99% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:off-canon",
+    "review:medium:off-canon"
+   ]
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "file": "anchor-neighbours-default--c3.png",
+   "sha256": "0f31bf7b4afb26fc4b95b95574b449b0b8a116471cd9d353e9fc0c2fa337487b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare neighbours with the world bible's words (three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.18% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:text",
+    "review:medium:off-canon"
+   ]
+  }
+ ]
+}

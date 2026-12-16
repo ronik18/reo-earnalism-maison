@@ -103,10 +103,10 @@
  "review_lines": [
   "hands (seen 9x): count the fingers of every hand and check each hand joins its arm at the wrist",
   "limbs (seen 3x): check every arm and leg joins its own body and no limb is extra or missing",
-  "extra_figure (seen 10x): count the people and animals against the shot's cast and stated animals",
+  "extra_figure (seen 12x): count the people and animals against the shot's cast and stated animals",
   "identity (seen 13x): compare each face with its anchor: face, age, hair and marks",
   "face_in_object (seen 1x): look for faces or figures hidden in coins, windows, fabric and wood grain",
-  "lettering (seen 7x): look for any letter, number or sign; every surface must be plain",
+  "lettering (seen 9x): look for any letter, number or sign; every surface must be plain",
   "blood_violence (seen 1x): look for blood, wounds, red stains on a body or floor and pointed weapons",
   "edge_tear (seen 10x): look at every outline and the background behind moving parts for tears or smears",
   "off_canon (seen 11x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
@@ -147,7 +147,7 @@
   {
    "id": null,
    "date": null,
-   "title": "extra_figure: learned from 10 recorded defect(s)",
+   "title": "extra_figure: learned from 12 recorded defect(s)",
    "what": "count the people and animals against the shot's cast and stated animals",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -155,7 +155,7 @@
    "status": "open",
    "defect_kind": "extra_figure",
    "named_gate": "checkline",
-   "incidents": 10,
+   "incidents": 12,
    "basis": "symptom"
   },
   {
@@ -189,7 +189,7 @@
   {
    "id": null,
    "date": null,
-   "title": "lettering: learned from 7 recorded defect(s)",
+   "title": "lettering: learned from 9 recorded defect(s)",
    "what": "look for any letter, number or sign; every surface must be plain",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -197,7 +197,7 @@
    "status": "open",
    "defect_kind": "lettering",
    "named_gate": "checkline",
-   "incidents": 7,
+   "incidents": 9,
    "basis": "symptom"
   },
   {
@@ -308,7 +308,7 @@
    "recurring": true
   },
   "extra_figure": {
-   "incidents": 10,
+   "incidents": 12,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
@@ -341,7 +341,7 @@
    "recurring": false
   },
   "lettering": {
-   "incidents": 7,
+   "incidents": 9,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
