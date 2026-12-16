@@ -10878,11 +10878,12 @@
       {
         "run_id": "edit-thakurda-v2-f01s008-round2a-20261216#1",
         "job_id": "edit-thakurda-v2-f01s008-round2a-20261216",
-        "usd": 9.8419145,
-        "seconds": 0.0,
+        "usd": 1.577419138936941,
+        "seconds": 2690.0563240989995,
         "at": "2026-12-16T22:49:41+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-16T23:38:05.287311+00:00"
       }
     ]
   }
