@@ -1,0 +1,118 @@
+{
+ "anchors": [
+  {
+   "name": "mini",
+   "state": "default",
+   "seed": 97210,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, laughing, facing us, a plain unmarked forehead with nothing on it, black hair in two short braided plaits tied with red thread, a small marigold-yellow cotton sari of one even colour with a narrow red border, its end over one shoulder, two thin red glass bangles on each wrist, bare feet, her whole body from head to feet in frame, behind her only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "bindi, red dot on forehead, forehead mark, tilak, thick bangle, wide bangle, necklace, earrings, makeup, loose hair, ponytail, frock, pattern on the sari, red stains, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "mini",
+   "state": "bride",
+   "seed": 97220,
+   "prompt": "Mini as a shy Bengali bride of thirteen, a gentle slim oval face with lowered eyes, a single curved row of tiny white sandal-paste dots arching across her forehead just above her eyebrows and nowhere else on her face, a red silk sari with a gold border covering her from neck to ankles, its end drawn over her head, a long-sleeved red blouse reaching down to the sari so no skin shows at her waist, thin gold bangles on her wrists and no other jewellery at all, bare earlobes, bare neck, both hands together in front of her, standing alone, her whole body in frame, behind her only a plain flat cream wall, soft morning daylight",
+   "negative": "necklace, choker, earrings, nose ring, maang tikka, forehead chain, bare midriff, bare waist, exposed stomach, dots on cheeks, bindi, groom, other people, glamour makeup, furniture, window, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "rahamat",
+   "state": "default",
+   "seed": 97230,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man with a kind sun-browned face, deep laugh lines and a warm smile, a full black beard, long thick black hair hanging down from under his turban to his shoulders on both sides of his neck, a large off-white turban with a hanging end, a long loose off-white shirt to the knees, wide off-white trousers, a brown wool waistcoat, brown leather sandals, a large striped brown-and-ochre woven cloth bag whose strap runs over his left shoulder and across his chest, the bag resting at his right hip, standing alone facing us, his whole body in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "short hair, hair hidden under the turban, cropped hair, strap over the right shoulder, menacing expression, caricature, weapon, knife, sash, street, lane, house, roof, sky, window, electric wire, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "rahamat",
+   "state": "after",
+   "seed": 97240,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Rahamat eight years later, a gaunt Afghan man of forty-eight with hollow sun-browned cheeks, a gentle tired smile, a short trimmed black beard clearly streaked with grey, short cropped hair, a small plain off-white turban wound low and tight on his head, much smaller than a large turban, a faded loose off-white shirt and loose trousers, a thin light grey cotton shawl over his shoulders, leather sandals, empty-handed, standing alone facing us, his whole body in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "large turban, tall turban, all-black beard, long hair, white beard, long beard, elderly, bag, menacing expression, caricature, street, lane, house, roof, sky, window, electric wire, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "narrator",
+   "state": "default",
+   "seed": 97250,
+   "width": 928,
+   "height": 1664,
+   "prompt": "the narrator, a youthful 35-year-old Bengali writer with a calm smooth oval face, a thin short black moustache that stays above his upper lip and stops before the corners of his mouth, a clean-shaven chin, black hair parted on the side, a long white cotton panjabi with a small round neckband and no collar points, a white dhoti to the ankles, a cream shawl over one shoulder, bare feet, standing alone facing us, his whole body from head to feet in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "thick moustache, bushy moustache, moustache past the mouth corners, beard, stubble, shirt collar, collar points, western shirt, flip-flops, rubber sandals, slippers, shoes, spectacles, bindi, wrinkles, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "narrator",
+   "state": "later",
+   "seed": 97260,
+   "width": 928,
+   "height": 1664,
+   "prompt": "the narrator eight years on, a 43-year-old Bengali writer with a calm oval face, a thin short black moustache that stays above his upper lip and stops before the corners of his mouth, grey hair at the temples, a clean-shaven chin, black hair parted on the side, a long white cotton panjabi with a small round neckband and no collar points, a white dhoti to the ankles, a cream shawl over one shoulder, bare feet, standing alone facing us, his whole body from head to feet in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "thick moustache, bushy moustache, moustache past the mouth corners, beard, stubble, shirt collar, collar points, western shirt, flip-flops, rubber sandals, slippers, shoes, spectacles, bindi, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "mother",
+   "state": "default",
+   "seed": 97270,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Mini's mother, a slim 28-year-old Bengali woman, a gentle anxious young oval face, a white cotton sari with a red border whose end is drawn up over her head like a veil and hides all her hair except the front hairline, a thin red line of sindoor in the parting at the front, on each wrist one wide smooth plain white bangle beside one red bangle, no other jewellery, bare feet, standing alone facing us, her whole body in frame, behind her only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "negative": "bare head, uncovered hair, visible bun, loose hair, seashell, ribbed shell, shell ornament, hair ornament, flower in the hair, necklace, earrings, bindi, middle-aged, window, door, furniture, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "name": "constables",
+   "state": "default",
+   "seed": 97280,
+   "width": 1136,
+   "height": 1472,
+   "prompt": "two Calcutta police constables of the 1890s standing side by side facing us, lean men of about 35, each with a thin short black moustache and a clean-shaven chin, flat-wound red turbans, plain dark blue serge tunics belted at the waist, white trousers, plain black shoes, each gripping in his right hand a short bamboo baton no longer than his forearm, held down by his side, both their whole bodies in frame, behind them only a plain flat whitewashed wall and brick paving, bright even daylight",
+   "negative": "long pole, tall staff, walking stick, long cane, lathi taller than the waist, staff in the left hand, gun, rifle, sword, peaked cap, badge with writing, epaulettes, medals, beard, stubble, thick moustache, street, balcony, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  }
+ ],
+ "plates": [
+  {
+   "location": "study",
+   "tod": "day",
+   "seed": 97310,
+   "prompt": "the narrator's small front study in bright clear daylight, four plain whitewashed walls with nothing hung on them, a smooth red-oxide cement floor, a plain teak writing table with a small round glass inkpot and, lying flat on the table beside the inkpot, a slim wooden dip pen, a neat stack of blank cream pages, an empty cane-backed chair, a knee-high two-tier wooden shelf on the floor holding plain dark cloth-bound books, one small iron-barred window seen straight on with its wooden shutter folded open, the window filled entirely by the blank sunlit cream wall of the house a few feet across the lane, one patch of bar-shaped sunlight on the floor falling straight from that window, empty of people",
+   "negative": "view down a lane, street view, sky through the window, pen standing in the inkpot, electric wire, glass window, fountain pen, wall shelf, wooden floorboards, picture frame, calendar, lamp, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "location": "street-door",
+   "tod": "day",
+   "seed": 97320,
+   "prompt": "the front of the narrator's two-storey lime-plastered house in a North Calcutta lane in bright clear daylight, seen straight on from across the lane: an arched street door of plain dark teak planks with both leaves shut, a plain empty wooden bench against the wall beside it, upper and lower windows that are open iron bars with ochre louvred wooden shutters folded back and no glass at all, cream and pale ochre lime-plastered walls with no plaque, sign or number, one low stone doorstep on the red brick paving, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a strip of clear blue sky, empty of people",
+   "negative": "electric wire, overhead cable, telegraph pole, power line, pitched roof, roof tiles, eaves, glass window panes, plaque, nameplate, house number, sign, open door, kerb, pavement, cobblestones, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "location": "lane",
+   "tod": "day",
+   "seed": 97330,
+   "prompt": "a narrow North Calcutta lane at clear midday seen at eye level, paved with red bricks in a herringbone pattern, two-storey lime-plastered houses close on both sides in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, arched wooden doors shut, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a clean empty strip of clear blue sky between the parapets with nothing crossing it, deserted, empty of people",
+   "negative": "electric wire, overhead cable, telegraph pole, power line, wires across the sky, pitched roof, roof tiles, eaves, wall lamp, wall lantern, glass window panes, kerb, pavement, cobblestones, shop sign, cart, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "location": "inner-courtyard",
+   "tod": "day",
+   "seed": 97340,
+   "prompt": "the inner courtyard of a Calcutta house in soft bright daylight: a small square paved courtyard open to the sky, in its centre a waist-high square whitewashed brick tulsi platform with a small green holy basil bush growing from its top, a single round brass water pot with a narrow neck standing alone on the paving a step away from the platform, two-storey cream and pale ochre lime-plastered walls all round, an upper veranda behind a plain masonry railing on slim round white pillars, brown louvred wooden shutters, one doorway hung with a plain white cotton curtain, plain closed wooden doors, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a square of clear sky overhead, empty of people",
+   "negative": "pot on the platform, two pots joined, vase, hanging lamp, light bulb, electric fitting, electric wire, pitched roof, roof tiles, eaves, timber gallery, carved brackets, potted plant, kettle, chair, table, dusk, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "location": "homeland-vision",
+   "tod": "day",
+   "seed": 97390,
+   "prompt": "an imagined Afghan hill village in a dry mountain valley at bright midday: small cube-shaped mud-brick houses stepped up a red-brown slope, each roof flat and ending flush with the walls like the top of a box, small closed plain wooden doors, blank smooth mud walls, a single apricot tree, a pale blue sky, dry bright sunlight, empty of people",
+   "negative": "overhanging roof, eaves, roof beams sticking out, log ends, pitched roof, roof tiles, electric wire, pole, power line, open doorway, car, modern building, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "location": "novel-vision",
+   "tod": "night",
+   "seed": 97400,
+   "prompt": "one single full-bleed storybook painting at night: one dark stone prison tower alone on a tall rocky cliff high above a wide river, its one small barred window high up and dark with no light inside, no other buildings anywhere, a plain round full moon as a smooth pale disc in the dark blue sky, the river far below catching the moonlight, lit only by moonlight, empty of people",
+   "negative": "lit window, glowing window, lamplight, warm light, houses, village, town, other buildings, electric wire, pole, man in the moon, face on the moon, panel borders, frame border, split image, church, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  }
+ ]
+}

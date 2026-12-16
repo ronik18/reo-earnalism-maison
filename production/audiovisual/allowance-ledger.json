@@ -7539,8 +7539,8 @@
     "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 3.8,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7549,8 +7549,8 @@
     "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 2.77,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7559,8 +7559,8 @@
     "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 3.06,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7569,8 +7569,8 @@
     "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 6.64125,
-    "state": "reserved",
+    "units": 1.54,
+    "state": "settled",
     "forecast_units": 6.64125,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7674,6 +7674,46 @@
     "forecast_units": 5.7787500000000005,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
+  },
+  {
+    "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+    "title": "the-selfish-giant",
+    "month": "2026-12",
+    "units": 4.484999999999999,
+    "state": "reserved",
+    "forecast_units": 4.484999999999999,
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "selfish-giant-ref"
+  },
+  {
+    "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 10.95375,
+    "state": "reserved",
+    "forecast_units": 10.95375,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala"
+  },
+  {
+    "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 10.95375,
+    "state": "reserved",
+    "forecast_units": 10.95375,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala"
+  },
+  {
+    "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 6.64125,
+    "state": "reserved",
+    "forecast_units": 6.64125,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala"
   },
   {
     "modal_spend": "2026-11",

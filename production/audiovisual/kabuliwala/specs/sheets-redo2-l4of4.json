@@ -1,0 +1,24 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-homeland-vision-day",
+   "prompt": "an imagined Afghan hill village in a dry mountain valley at bright midday: small cube-shaped mud-brick houses stepped up a red-brown slope, each roof flat and ending flush with the walls like the top of a box, small closed plain wooden doors, blank smooth mud walls, a single apricot tree, a pale blue sky, dry bright sunlight, empty of people",
+   "seed": 97390,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "overhanging roof, eaves, roof beams sticking out, log ends, pitched roof, roof tiles, electric wire, pole, power line, open doorway, car, modern building, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "key": "plate-novel-vision-night",
+   "prompt": "one single full-bleed storybook painting at night: one dark stone prison tower alone on a tall rocky cliff high above a wide river, its one small barred window high up and dark with no light inside, no other buildings anywhere, a plain round full moon as a smooth pale disc in the dark blue sky, the river far below catching the moonlight, lit only by moonlight, empty of people",
+   "seed": 97400,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "lit window, glowing window, lamplight, warm light, houses, village, town, other buildings, electric wire, pole, man in the moon, face on the moon, panel borders, frame border, split image, church, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  }
+ ]
+}
