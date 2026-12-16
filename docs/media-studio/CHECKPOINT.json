@@ -1,16 +1,23 @@
 {
- "at": "2026-12-16T18:55Z",
+ "at": "2026-12-16T19:10Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "88b0492b (workflow commit: runpod-jobs ... done)",
+ "last_verified_remote_commit_before_this_checkpoint": "149f8d03",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": [],
+ "uncommitted_work": "The worker's E2 changes, while it runs (see agents_running).",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [],
- "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
+ "agents_running": [
+  {
+   "task": "E2: make `modal-request --backend runpod` reserve, settle and release the pilot-envelope row in the provider ledger itself (brief in the session scratch; offline, no spend, no commit)",
+   "model_tier": "cheaper worker",
+   "started": "2026-12-16T19:10Z",
+   "files": "skills/earnalism-audiovisual/software/eav/cli.py, tests/test_runpod_envelope.py, references/runpod-route.md, docs/media-studio/spend/README.md and the mirror"
+  }
+ ],
+ "agents_note": "One worker is building the E2 envelope wiring in the working tree; its work is uncommitted until the principal has checked it and an independent review has run. If the session is lost, discard nothing: read `git status`, run the test files named in the brief, and review before committing.",
  "next_package": "D2 no-spend items; C2 second research pass; E2 remaining notes",
  "next_step": "A4 is VERIFIED with a stated limit: the release check ran on RunPod (A100 80 GB): 38.326 GiB held at the stop, 0.009 GiB after the release, second-pass peak 39.138 GiB; result in docs/media-studio/runpod/release-check-result-20261216.json. No GPU job is running and none is requested; do not start another without the owner's word. Owner items from this job: read the RunPod console bill for job edit-thakurda-reffix-release-injob-20261216 so the provider ledger row (key ...#1, counted US$0.31) can be reconciled; merge of runpod-sweep.yml to the default branch. E2: the runtime is the EXISTING RunPod route; do NOT build another adapter; open: modal-request writing the pilot-envelope reservation itself, four lower-priority route notes in references/runpod-route.md. C2: four draft briefs, script-checked; next is the second research pass for primary sources. D2: fixtures sealed, rubric written, rating tools built, BR-001 fixed (awaiting the supervisor's re-run); next no-spend items: image tiers and the edit model's input limits read first-hand, the five candidate ids for the ledger policy, the owner's rating form and the AI-blind rater's instructions, the editing and audio arms. CI: e409a0d0's skill-test job failed in runner setup (apt source 403), commented on the PR; re-run once if the head's run fails the same way. Do not open the held-out objects before a recorded stage 3 start.",
  "then": [

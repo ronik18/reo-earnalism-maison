@@ -1,14 +1,21 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T19:08:58Z",
+  "heartbeat_at": "2026-12-16T19:10:37Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "99df0ca88f933ae0b16e11bb197a47f2131053f2",
+  "head_when_written": "149f8d030403e24f3b6193fe1f6efb5be9e8ef21",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T18:55Z",
+  "checkpoint_at": "2026-12-16T19:10Z",
   "next_package": "D2 no-spend items; C2 second research pass; E2 remaining notes",
   "next_step": "A4 is VERIFIED with a stated limit: the release check ran on RunPod (A100 80 GB): 38.326 GiB held at the stop, 0.009 GiB after the release, second-pass peak 39.138 GiB; result in docs/media-studio/runpod/release-check-result-20261216.json. No GPU job is running and none is requested; do not start another without the owner's word. Owner items from this job: read the RunPod console bill for job edit-thakurda-reffix-release-injob-20261216 so the provider ledger row (key ...#1, counted US$0.31) can be reconciled; merge of runpod-sweep.yml to the default branch. E2: the runtime is the EXISTING RunPod route; do NOT build another adapter; open: modal-request writing the pilot-envelope reservation itself, four lower-priority route notes in references/runpod-route.md. C2: four draft briefs, script-checked; next is the second research pass for primary sources. D2: fixtures sealed, rubric written, rating tools built, BR-001 fixed (awaiting the supervisor's re-run); next no-spend items: image tiers and the edit model's input limits read first-hand, the five candidate ids for the ledger policy, the owner's rating form and the AI-blind rater's instructions, the editing and audio arms. CI: e409a0d0's skill-test job failed in runner setup (apt source 403), commented on the PR; re-run once if the head's run fails the same way. Do not open the held-out objects before a recorded stage 3 start.",
-  "agents_running": [],
+  "agents_running": [
+    {
+      "task": "E2: make `modal-request --backend runpod` reserve, settle and release the pilot-envelope row in the provider ledger itself (brief in the session scratch; offline, no spend, no commit)",
+      "model_tier": "cheaper worker",
+      "started": "2026-12-16T19:10Z",
+      "files": "skills/earnalism-audiovisual/software/eav/cli.py, tests/test_runpod_envelope.py, references/runpod-route.md, docs/media-studio/spend/README.md and the mirror"
+    }
+  ],
   "package_status_counts": {
     "VERIFIED": 5,
     "PARTIALLY VERIFIED": 7,
