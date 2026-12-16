@@ -1,0 +1,619 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-kabuliwala-redo-20261215-l1of5",
+ "candidates": [
+  {
+   "key": "anchor-mini-bride",
+   "file": "anchor-mini-bride--c1.png",
+   "sha256": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-bride: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 8.32% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-bride",
+   "file": "anchor-mini-bride--c2.png",
+   "sha256": "1a1311c34a480d1cb94bb9133694585f7830279371b00ae5fa7207ff7da2d6e7",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-bride: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 16.50% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-bride",
+   "file": "anchor-mini-bride--c3.png",
+   "sha256": "95e555d5230673caf5f0411865c015ab5605543dd060703e24c3837d964f7e92",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-bride--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-bride: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 10.18% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-default",
+   "file": "anchor-mini-default--c1.png",
+   "sha256": "e569cc55289fa0c52035f39ac24919266ae7cae201d9a53c4bbe45e6d7c3a294",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.03% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-default",
+   "file": "anchor-mini-default--c2.png",
+   "sha256": "c6f1b81f79bd2453f4ed7101ddceef296c708f5ae33f89e6de9ef392477fee60",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.60% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mini-default",
+   "file": "anchor-mini-default--c3.png",
+   "sha256": "773939c04c449a9640426a955093405637fc0a56846c88e8f0e5e28a91041868",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mini-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-mini-default: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.86% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "file": "anchor-rahamat-after--c1.png",
+   "sha256": "aca2d95afd5d0e7286349b56abea3f32373cdbd6f698eab12a6b8d93e61b6eab",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.03% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "file": "anchor-rahamat-after--c2.png",
+   "sha256": "b7c29d2fdd81111ff256ff23c7df3b69299fc6cd4623e27cbaf5083c72aab761",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.52% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "file": "anchor-rahamat-after--c3.png",
+   "sha256": "e3c247921ff17f96119994bad31cd1483d5f48b4b91882003bd2221927bdd512",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-after--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.21% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "file": "anchor-rahamat-default--c1.png",
+   "sha256": "2310ae30ad2c5610efd5fdc6fc2eade2e093482ec090aa6a30c359136929a4e4",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.25% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "file": "anchor-rahamat-default--c2.png",
+   "sha256": "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.15% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "file": "anchor-rahamat-default--c3.png",
+   "sha256": "147c74beb9408c453b779f04adac82b97272f873aad9ca77e50584be59be0a58",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-rahamat-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.50% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}
