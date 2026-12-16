@@ -222,9 +222,25 @@ allows two). The amount is the worst case rounded up to the cent, under the GPU 
 request file records the row as `provider_key`. A refusal (no balance receipt, no billing baseline, the US$15 hard
 limit, attempts used up, an earlier attempt still open) stops the command with the ledger's reasons and writes nothing:
 no request file, no title row, no provider row. If the title ledger or the request file fails afterwards, the
-reservation is released with a reason. Backend `modal` does not touch this ledger. The paths come from
-`EAV_PROVIDER_LEDGER` and `EAV_PROVIDER_POLICY` (default: the shared ledger and policy), which tests point at a
-temporary directory. Commit the provider ledger and its `.anchor` file with the request.
+reservation is released with a reason. Backend `modal` does not touch this ledger. Commit the provider ledger and its `.anchor` file with the request.
+
+Other ledger or policy files: `EAV_PROVIDER_LEDGER` and `EAV_PROVIDER_POLICY` (empty means the default) are refused
+unless the code runs under pytest or `EAV_PROVIDER_LEDGER_DRILL=1` is set; a drill prints `DRILL: provider ledger
+<path>, not the programme's ledger` on every command that uses it.
+
+The runner checks too, read-only: before `modal_contacted_at` is set, `eav modal-run --request` on a RunPod request
+refuses it (the request ends `refused`, never contacted, its title row released) unless it carries `provider_key`,
+that key is an open reservation in the provider ledger of the checkout (so the ledger must be committed with the
+request) and the run's worst case, rounded up to the cent, is not above the reserved amount (a ceiling raised
+between request and run needs a new request). A request made before this change that is still `requested` is
+refused the same way and must be requested again; none exists today (every RunPod request on the branch is done,
+failed or refused).
+
+Limits to know: a released attempt still counts toward `max_attempts` (two refusals before any pod and the job id can
+no longer be requested: supersede it and rebuild under a new id; changing that is a policy decision of the owner). A
+refusal writes no request file, title row or reservation, but an earlier refused request's reservation is released
+first, and `inputs.zip` is already stored in R2 (content-addressed) before the reserve. The tests rely on an autouse
+pytest fixture, so run the suite with pytest, not plain `python -m unittest`.
 
 Who settles it, and when:
 

@@ -4,6 +4,8 @@ never reached RunPod, keep the worst case in every ambiguous case (references/ru
 
 Offline: every test uses its own temporary provider ledger (EAV_PROVIDER_LEDGER); none reaches the real
 docs/media-studio/spend/provider-ledger.jsonl (tests/conftest.py points the variable at an empty one for every test)."""
+import contextlib
+import io
 import json
 import os
 import tempfile
@@ -12,7 +14,7 @@ from decimal import Decimal
 from pathlib import Path
 from unittest import mock
 
-from eav import cli, importer, modal_requests, provider_spend as ps, runpod_run
+from eav import cli, importer, modal_requests, modal_run, provider_spend as ps, runpod_run
 from tests import test_modal_requests as _tmr
 from tests.test_modal_run import run
 from tests.test_runpod import RATES
@@ -322,6 +324,153 @@ class EnvelopeTests(unittest.TestCase):
         self.assertNotIn("provider_key", self.req())
         self.assertEqual(self.provider_bytes().count(b'"row": "reserve"'), 0)
         self.assertEqual(self.reserve_rows(), [])
+
+
+    # ------------------------------------------------------------ the override is refused outside tests (P2)
+    def outside_tests(self, **extra):
+        env = {k: v for k, v in os.environ.items() if k != "PYTEST_CURRENT_TEST"}
+        env.update(extra)
+        return mock.patch.dict(os.environ, env, clear=True)
+
+    def test_an_override_is_refused_outside_tests_without_the_drill_variable(self):
+        before = (self.ledger_bytes(), self.provider_bytes())
+        with self.outside_tests():
+            code, out = self.request("--backend", "runpod")
+        self.assertEqual(code, 3, out)
+        self.assertIn("refused outside tests", out)
+        self.assertFalse(self.req_path.exists())
+        self.assertEqual((self.ledger_bytes(), self.provider_bytes()), before)
+
+    def test_an_override_with_the_drill_variable_names_the_file_in_use(self):
+        with self.outside_tests(EAV_PROVIDER_LEDGER_DRILL="1"):
+            code, out = self.request("--backend", "runpod")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count(f"DRILL: provider ledger {self.plog}, not the programme's ledger"), 1)
+        self.assertIn(self.key, self.states())
+
+    def test_empty_overrides_fall_back_to_the_defaults(self):
+        with self.outside_tests(EAV_PROVIDER_LEDGER="", EAV_PROVIDER_POLICY=""):
+            self.assertEqual(cli._envelope_paths(), (ps.DEFAULT_LEDGER, ps.DEFAULT_POLICY))
+
+    # ------------------------------------------------------------ the runner refuses an uncounted request (P2)
+    def run_request(self, fake=None):
+        fake = fake or mock.Mock(side_effect=AssertionError("RunPod must not be contacted"))
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), mock.patch.object(runpod_run, "run_runpod", fake):
+            self.set_status("running")
+            return run("modal-run", self.job_id, "--root", self.root, "--request")
+
+    def assert_refused_uncontacted(self, code, out, text):
+        self.assertEqual(code, 3, out)
+        self.assertIn(text, out)
+        req = self.req()
+        self.assertEqual(req["status"], "refused")
+        self.assertNotIn("modal_contacted_at", req)
+        self.assertEqual([r for r in cli.budget.Ledger(self.titles / "allowance-ledger.json")
+                          .modal_rows(job_id=self.job_id) if r["status"] == "pending"], [])
+
+    def test_the_runner_refuses_a_request_without_a_key(self):
+        self.made()
+        data = self.req()
+        del data["provider_key"]
+        self.req_path.write_text(json.dumps(data))
+        before = self.provider_bytes()
+        code, out = self.run_request()
+        self.assert_refused_uncontacted(code, out, "no provider ledger key")
+        self.assertEqual(self.provider_bytes(), before)
+
+    def runner_refuses_key(self, how):
+        self.made()
+        key = self.req()["provider_key"]
+        if how == "released":
+            self.assertTrue(ps.release(self.plog, key, reason="t")["ok"])
+        elif how == "settled":
+            self.assertTrue(ps.settle(self.plog, self.policy, key, outcome="failed", billed_usd="0")["ok"])
+        else:
+            data = self.req()
+            data["provider_key"] = "nothing-here#1"
+            self.req_path.write_text(json.dumps(data))
+        before = self.provider_bytes()
+        code, out = self.run_request()
+        self.assert_refused_uncontacted(code, out, "not on the committed provider ledger" if how == "unknown"
+                                        else "not an open reservation")
+        self.assertEqual(self.provider_bytes(), before)
+
+    def test_the_runner_refuses_a_released_key(self):
+        self.runner_refuses_key("released")
+
+    def test_the_runner_refuses_a_settled_key(self):
+        self.runner_refuses_key("settled")
+
+    def test_the_runner_refuses_a_key_missing_from_the_committed_ledger(self):
+        self.runner_refuses_key("unknown")
+
+    def test_the_runner_refuses_a_worst_case_above_the_reservation(self):
+        self.made()
+        rates = json.loads((self.titles / "rates.json").read_text())
+        rates["runpod_usd_per_hour"]["L40S"]["usd_per_hour"] *= 4   # a ceiling raised between request and run
+        (self.titles / "rates.json").write_text(json.dumps(rates))
+        before = self.provider_bytes()
+        code, out = self.run_request()
+        self.assert_refused_uncontacted(code, out, "above the")
+        self.assertEqual(self.provider_bytes(), before)
+
+    def test_the_runner_runs_a_counted_request_and_writes_nothing_to_the_provider_ledger(self):
+        self.made()
+        before = self.provider_bytes()
+
+        def fake(notebook, inputs_zip, download_dir, on_contact=None, run_id=None, **kw):
+            on_contact()
+            folder = Path(download_dir) / "job"
+            folder.mkdir(parents=True, exist_ok=True)
+            return {"seconds": 100.0, "usd": 0.02, "folder": folder, "status": "ok", "error": None,
+                    "pod_id": "abc", "gpu": "NVIDIA L4"}
+        code, out = self.run_request(fake)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(self.req()["modal_contacted_at"])
+        self.assertEqual(self.provider_bytes(), before)
+
+    # ------------------------------------------------------------ rounding and the bill messages (P3)
+    def test_the_cent_is_rounded_up_from_the_true_value(self):
+        self.assertEqual(cli._ceil_cent(6.4400004), Decimal("6.45"))
+        self.assertEqual(cli._ceil_cent(6.44), Decimal("6.44"))
+        self.assertEqual(cli._ceil_cent(0.0000001), Decimal("0.01"))
+        rec = cli._record(self.root)
+        import argparse
+        ledger = cli._ledger(rec, argparse.Namespace(rates=None, ledger=None, job_id=self.job_id))
+        job = cli._modal_job(rec, self.job_id, ledger)
+        args = argparse.Namespace(rates=None, ledger=None, job_id=self.job_id)
+        env = cli._envelope_reserve(args, rec, job, {**self.plan(), "worst_usd": 6.4400004})
+        self.assertEqual(env["units"], "6.45")
+        self.assertEqual(self.states()[self.key]["reserve"]["worst_case_usd"], "6.450000")
+
+    def say(self, fn, *a):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            fn(*a)
+        return buf.getvalue()
+
+    def test_a_bill_for_an_older_run_says_nothing_was_recorded(self):
+        self.made()
+        before = self.provider_bytes()
+        rec = cli._record(self.root)
+        out = self.say(cli._envelope_bill, rec, cli.budget.Ledger(self.titles / "allowance-ledger.json"),
+                       self.job_id, [f"{self.job_id}#9"], 0.1)
+        self.assertIn("nothing was recorded on the provider ledger", out)
+        self.assertIn("provider-spend settle --key", out)
+        self.assertEqual(self.provider_bytes(), before)
+
+    def test_a_refused_correction_of_a_reconciled_bill_says_the_ledgers_differ(self):
+        self.made()
+        self.finish("ok", 0.314)
+        self.assertEqual(self.import_it()[0], 0)
+        run_id = self.req()["pending_run_id"]
+        self.assertEqual(run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.29, "--run", run_id)[0], 0)
+        before = self.provider_bytes()
+        code, out = run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.35, "--run", run_id)
+        self.assertEqual(code, 0, out)
+        self.assertIn("NOT recorded", out)
+        self.assertIn("the two ledgers differ", out)
+        self.assertEqual(self.provider_bytes(), before)
 
 
 if __name__ == "__main__":

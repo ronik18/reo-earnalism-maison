@@ -6297,6 +6297,15 @@ def cmd_modal_run(args):
                        "contacted.",
                        "Add the HF_TOKEN repository secret, then make a new request", code=3)
         raise Stop(f"{why}. Modal was not contacted.", "Export HF_TOKEN, then rerun", code=3)
+    if args.request and backend == "runpod" and _open_request(rec, args.job_id):
+        why = _envelope_runner_refusal(args, rec, job, modal_requests.read_request(req_path))
+        if why:
+            ledger = _ledger(rec, args)
+            _refuse_request(ledger, req_path, why)
+            raise Stop(f"{why}. The request is refused, its pending row released and the job's CU reservation "
+                       f"restored{_restored(ledger, args.job_id)}; RunPod was not contacted.",
+                       f"Make a new request with {PROG} modal-request --backend runpod (it reserves the envelope)",
+                       code=3)
     if args.request:
         ledger, run_id, colab_units = _requested_run(args, rec, req_path, job)
     else:
@@ -6489,12 +6498,62 @@ def _runpod_preflight(rec, job, plan, path):
 ENVELOPE_LEDGER_ENV, ENVELOPE_POLICY_ENV = "EAV_PROVIDER_LEDGER", "EAV_PROVIDER_POLICY"
 
 
+_DRILL_SAID = [None]
+
+
+def _ceil_cent(x) -> Decimal:
+    """The true value rounded up to the cent (never through a six-place rounding first)."""
+    return Decimal(repr(float(x))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+
+
 def _envelope_paths():
     """(provider ledger, policy) of the pilot envelope: the shared defaults (provider_spend.DEFAULT_LEDGER and
-    DEFAULT_POLICY), or EAV_PROVIDER_LEDGER / EAV_PROVIDER_POLICY (tests and drills use a temporary directory)."""
+    DEFAULT_POLICY). EAV_PROVIDER_LEDGER / EAV_PROVIDER_POLICY (empty = default) are refused when they differ from the
+    defaults, unless the code runs under pytest (PYTEST_CURRENT_TEST) or EAV_PROVIDER_LEDGER_DRILL=1 is set; a drill
+    names the file in use on every command, so an exported variable can never quietly move a production reservation."""
     from . import provider_spend as ps
-    return (Path(os.environ.get(ENVELOPE_LEDGER_ENV) or ps.DEFAULT_LEDGER),
-            Path(os.environ.get(ENVELOPE_POLICY_ENV) or ps.DEFAULT_POLICY))
+    ledger = Path(os.environ.get(ENVELOPE_LEDGER_ENV) or ps.DEFAULT_LEDGER)
+    policy = Path(os.environ.get(ENVELOPE_POLICY_ENV) or ps.DEFAULT_POLICY)
+    if (ledger, policy) == (ps.DEFAULT_LEDGER, ps.DEFAULT_POLICY):
+        return ledger, policy
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return ledger, policy
+    if os.environ.get("EAV_PROVIDER_LEDGER_DRILL") != "1":
+        raise Stop(f"{ENVELOPE_LEDGER_ENV} or {ENVELOPE_POLICY_ENV} points the pilot envelope away from the programme's "
+                   "ledger and policy; that is refused outside tests. Nothing was reserved or written.",
+                   f"Unset them, or set EAV_PROVIDER_LEDGER_DRILL=1 for a drill", code=3)
+    if _DRILL_SAID[0] != (ledger, id(sys.stdout)):
+        _DRILL_SAID[0] = (ledger, id(sys.stdout))
+        print(f"DRILL: provider ledger {ledger}, not the programme's ledger")
+    return ledger, policy
+
+
+def _envelope_runner_refusal(args, rec, job, req):
+    """The runner's check, read-only (it never writes the provider ledger): a RunPod request runs only with a
+    provider_key that is an open reservation in this checkout's provider ledger, and a worst case (rounded up to the
+    cent) not above the reserved amount. Returns the reason to refuse, or None."""
+    from . import provider_spend as ps
+    key = req.get("provider_key")
+    if not key:
+        return ("the RunPod request carries no provider ledger key (made before the request counted the pilot "
+                "envelope), so the envelope has not counted it")
+    ledger_path, _ = _envelope_paths()
+    try:
+        st = ps.read_states(ledger_path, lock=False).get(key)
+    except ps.Refusal as e:
+        return f"the provider ledger cannot be read ({e})"
+    if st is None:
+        return f"{key} is not on the committed provider ledger of this checkout (commit the ledger with the request)"
+    if st["released"] or st["settles"]:
+        return f"{key} is not an open reservation on the provider ledger ({'released' if st['released'] else 'settled'})"
+    try:
+        worst = _ceil_cent(_plan_or_stop(args, _ledger(rec, args), job, "runpod")["worst_usd"])
+    except Stop as e:
+        return f"the run's worst case cannot be computed ({e.args[0] if e.args else e})"
+    reserved = Decimal(st["reserve"]["worst_case_usd"])
+    if worst > reserved:
+        return f"the run's worst case US${worst} is above the US${reserved} reserved as {key}"
+    return None
 
 
 def _envelope_open(ledger_path, key) -> bool:
@@ -6521,7 +6580,7 @@ def _envelope_reserve(args, rec, job, plan, old=None) -> dict:
         policy = ps.load_policy(policy_path)
         table = runpod_run.usd_rates(_modal_rates(args, _ledger(rec, args)))
         gpu = max(plan["gpus"], key=lambda c: table[c])   # the class whose ceiling prices the worst case
-        units = Decimal(str(round(plan["worst_usd"], 6))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+        units = _ceil_cent(plan["worst_usd"])
         done = [int(k.rpartition("#")[2]) for k in ps.read_states(ledger_path)
                 if k.rpartition("#")[0] == args.job_id and k.rpartition("#")[2].isdigit()]
         r = ps.reserve(ledger_path, policy, provider="runpod", project="earnalism", request_id=args.job_id,
@@ -6610,7 +6669,7 @@ def _envelope_settle_import(rec, job_id, ledger):
         if st["settles"] and st["settles"][-1]["outcome"] == "ok":
             print(f"Pilot envelope: {key} is already settled; nothing settled again.")
             return
-        units = Decimal(str(round(row["usd"], 6))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+        units = _ceil_cent(row["usd"])
         r = ps.settle(ledger_path, ps.load_policy(policy_path), key, outcome="ok", usage={"units": format(units, "f")})
     except (OSError, ValueError, ps.Refusal) as e:
         r = {"ok": False, "reasons": [str(e)]}
@@ -6623,7 +6682,13 @@ def _envelope_settle_import(rec, job_id, ledger):
 def _envelope_bill(rec, ledger, job_id, changed, usd):
     """modal-settle, RunPod request with a key: the console bill goes on the provider row (billed_usd)."""
     req, key = _envelope_request(rec, job_id)
-    if req is None or req.get("pending_run_id") not in changed:
+    if req is None:
+        return
+    if req.get("pending_run_id") not in changed:
+        print(f"Pilot envelope: the bill was entered for run {', '.join(changed)}, not this request's run "
+              f"{req.get('pending_run_id')}; nothing was recorded on the provider ledger"
+              + (f". If it belongs to {key}: {PROG} provider-spend settle --key {key} --outcome ok --billed-usd <billed>"
+                 if key else "."))
         return
     if not key:
         print(f"Request {job_id} was made before the request counted the pilot envelope (no provider ledger key): "
@@ -6638,7 +6703,11 @@ def _envelope_bill(rec, ledger, job_id, changed, usd):
     except (OSError, ValueError, ps.Refusal) as e:
         r = {"ok": False, "reasons": [str(e)]}
     print(f"Pilot envelope: {key} billed US${r['billed_usd']} recorded; it now counts US${r['counted_usd']}." if r["ok"]
-          else f"Pilot envelope: {key} bill NOT recorded ({'; '.join(r['reasons'])}).")
+          else f"Pilot envelope: {key} bill NOT recorded ({'; '.join(r['reasons'])})."
+          + (f" The provider ledger keeps the earlier reconciled bill and cannot be rewritten; the title ledger now holds "
+             f"US${usd:.4f}, so the two ledgers differ. Tell the owner: the correction is a decision of theirs, "
+             "recorded with the evidence in docs/media-studio/spend/README.md." if any("reconciled" in x for x in r["reasons"])
+             else ""))
 
 
 def _rates_doc(rec) -> dict:

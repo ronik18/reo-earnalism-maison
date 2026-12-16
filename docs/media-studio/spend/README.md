@@ -46,7 +46,14 @@ provider, never reads a credential and never stores one.
   the title ledger and the request file, and a refusal writes nothing. `eav import` settles the row at the recorded
   estimate, `eav modal-settle` records the console bill as `billed_usd`, and a request refused before any pod could
   exist is released by the next `modal-fetch`, `supersede` or `modal-request`. A failed or unknown run keeps its worst
-  case. Set `EAV_PROVIDER_LEDGER` / `EAV_PROVIDER_POLICY` to use another ledger or policy (tests do). Details:
+  case. `EAV_PROVIDER_LEDGER` / `EAV_PROVIDER_POLICY` (another ledger or policy) are refused outside pytest unless
+  `EAV_PROVIDER_LEDGER_DRILL=1` is set, and a drill prints the file in use. The workflow's runner refuses, read-only, a
+  RunPod request whose key is not an open reservation in the committed ledger or whose worst case is above the
+  reserved amount. A released attempt still counts toward `max_attempts` (two refusals before any pod and the job id
+  can no longer be requested: supersede and rebuild under a new id; changing that is the owner's policy decision); a
+  refusal writes no request, title row or reservation, but an earlier refused request's reservation is released
+  first and `inputs.zip` is already stored in R2 before the reserve. The tests need pytest (an autouse fixture keeps
+  them off this ledger), not plain `python -m unittest`. Details:
   `skills/earnalism-audiovisual/references/runpod-route.md`.
 - Smoke allowance (`--purpose smoke`, owner, 16 Dec 2026): Gemini's policy `smoke` block allows at most four
   `gemini-3.1-flash-lite` reservations (released ones excluded) whose counted sum stays at or under US$0.02, attempt 1

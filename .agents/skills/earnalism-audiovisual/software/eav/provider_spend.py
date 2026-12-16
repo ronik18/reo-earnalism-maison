@@ -647,10 +647,13 @@ def release(ledger, key, *, reason, now=None) -> dict:
     return {"ok": True, "reasons": [], "key": key}
 
 
-def read_states(ledger) -> dict:
+def read_states(ledger, lock=True) -> dict:
     """The ledger's attempts {key: {reserve, settles, released}}, read under its lock (a missing ledger is {}); Refusal
-    on a corrupt one. For callers that number attempts or look an attempt up before they reserve."""
+    on a corrupt one. For callers that number attempts or look an attempt up before they reserve. lock=False reads
+    without creating the lock file (a read-only checkout, the workflow runner)."""
     ledger = Path(ledger)
+    if not lock:
+        return _read(ledger)[0]
     with _locked(ledger):
         return _read(ledger)[0]
 
