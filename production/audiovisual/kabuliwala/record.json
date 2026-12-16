@@ -21229,6 +21229,54 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:34:41.371094+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "a9d1c13003c83fc442e2f4e8e2456bb80febfe7cc772d9a460594a69ecfe4a2f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-anchors-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:42.290378+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "02bf4e7d2d5d57b0121503a416d50c64033e96ce6abd50d5cbb0b3523a19ca24",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-anchors-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:43.161977+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "1de5418ebc79319ec8050ce11cec3f65c214fc1ce54cb35e5c1161e41b948605",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-plates-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:43.890569+00:00",
+      "detail": {
+        "items": 6,
+        "json_sha256": "f52d2b61e84a7cb1ff1b4cfadd8da54db2fad75f39a8a78a0d950560408b2e08",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-plates-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
