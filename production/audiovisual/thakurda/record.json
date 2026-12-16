@@ -479950,6 +479950,34 @@
       },
       "path": "edit/edit-thakurda-reffix-release-injob-20261216/plate-nayanjor-ruin-day--c1.png",
       "sha256": "6a2cc0fc5664691f41d61d8e1d7ebd27d72c4c22a5cadfed8238af8ac80d75bb"
+    },
+    {
+      "bytes": 64736,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.07875,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-20261216-l1of2/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-20261216-l1of2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-20261216-l1of2/edit.ipynb",
+      "sha256": "b3b468d426666c06632849477c1c632345713f72722f66fc29aaa7d04949d6bf"
+    },
+    {
+      "bytes": 64736,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.07875,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-20261216-l2of2/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-20261216-l2of2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-20261216-l2of2/edit.ipynb",
+      "sha256": "aa61171d4269d61acdf33de16c7b302a7cfd593ab75f2c6ed829e571f4c63793"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -528766,6 +528794,46 @@
       },
       "result": "frozen",
       "stage": "refs"
+    },
+    {
+      "at": "2026-12-16T20:48:48.851503+00:00",
+      "detail": {
+        "forecast_units": 8.07875,
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T20:48:49.374888+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T20:48:51.530740+00:00",
+      "detail": {
+        "forecast_units": 8.07875,
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T20:48:52.042591+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
