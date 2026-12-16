@@ -65,7 +65,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
    - Check: a new session reads the account balance and lists available GPU types; the key is never shown. No job is started until the balance has been read and the per-job cap is written down.
    - Also on 16 Dec: The Runway and Gemini hosts were allowed on 16 Dec and both answer; they refuse without a key, as expected.
 8. **Say where the visual references are** (a Drive folder name is enough) (row 35).
-9. **Approve the proposed Thakurda reference sheets by name** — `production/audiovisual/thakurda/review/freeze-proposal-20261216.md`.
+9. **Answered, 16 December 2026: "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism."** The eighteen sheets proposed in `production/audiovisual/thakurda/review/freeze-proposal-20261216.md` are frozen on that sign-off, with the defects the proposal lists. Two subjects had no qualifying candidate (`anchor-father-default`, `plate-kailas-roof-day`) and need a new round; nothing is needed from you for that.
 10. **Answered, 16 December 2026: "Full films on YouTube".** Full films are published on YouTube for all four pillars; this replaces the 24 November rule. `publishing.md` and `AGENTS.md` carry the decision. Each film still needs complete rights and clearance, a met acceptance contract, and your word or an approved standing publication authorisation before it goes out. Nothing further is needed from you on this item.
 
 ## Not recommended to buy now

@@ -178,8 +178,8 @@
     },
     {
       "id": "G3",
-      "status": "BLOCKED",
-      "blocked_by": "owner approval by name of the Thakurda reference sheets"
+      "status": "PENDING",
+      "note": "2026-12-16T19:36Z: unblocked. The owner approved the proposed reference sheets (\"Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.\"); eighteen are frozen (production/audiovisual/thakurda/refs/refs.json). Open before a scene is chosen: anchor-father-default and plate-kailas-roof-day have no qualifying candidate, so the first scene must not need them, or a new round runs first. GPU jobs follow the owner's standing instruction of 16 Dec (Colab first, six attempts 3.5 minutes apart, then RunPod). Limit set earlier by the owner: one scene first, inside 60 Colab units. Nothing of Version 2 is made yet."
     },
     {
       "id": "H1",

@@ -1,0 +1,429 @@
+{
+  "anchors": {
+    "anchor-chaprasi-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-redo-20261215-l2of4.json",
+      "file": "anchor-chaprasi-default--c3.png",
+      "job": "sheets-thakurda-redo-20261215-l2of4",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "a99cfbdb25e455ba560ce4094968e5fb50122de5d8cceffb59e755ff28b9c7c0",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:faces",
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T06:57:20Z",
+        "reviewer": "independent-reviewer-subagent"
+      }
+    },
+    "anchor-deputy-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l2of5.json",
+      "file": "anchor-deputy-default--c2.png",
+      "job": "sheets-thakurda-20261214-l2of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "5c17931ae7d5d1702daab05e7a50f7993dc4f93eec4a48ec88312b571239bcd4",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "No grey bushy side-whiskers on the cheeks, only a small grey tuft of hair at the ear; a moustache is added that canon does not state.",
+            "kind": "identity",
+            "severity": "medium"
+          },
+          {
+            "detail": "Lamp pole and overhead wires at the left background.",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [
+          "unreviewed:faces",
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:47Z",
+        "reviewer": "root + review sub-agent l2"
+      }
+    },
+    "anchor-friend-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l2of5.json",
+      "file": "anchor-friend-default--c1.png",
+      "job": "sheets-thakurda-20261214-l2of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "462841a5227e696014895dbb5c3ff34c3809fd545fac56d806d614064599a9cd",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:47Z",
+        "reviewer": "root + review sub-agent l2"
+      }
+    },
+    "anchor-ganesh-everyday": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l2of5.json",
+      "file": "anchor-ganesh-everyday--c2.png",
+      "job": "sheets-thakurda-20261214-l2of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "0cf858f917d4d4af5991448187809e1d5df449475e248066ff27fa3d65241724"
+    },
+    "anchor-ganesh-formal": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l2of5.json",
+      "file": "anchor-ganesh-formal--c1.png",
+      "job": "sheets-thakurda-20261214-l2of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "03ed6a2c2e239bb7f28656123d24ea4de63c46aef81f797d74f8b8233da93226",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:47Z",
+        "reviewer": "root + review sub-agent l2"
+      }
+    },
+    "anchor-kailas-everyday": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l1of5.json",
+      "file": "anchor-kailas-everyday--c2.png",
+      "job": "sheets-thakurda-20261214-l1of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "thin overhead wires across the lane at upper left (root's spot check)",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:46Z",
+        "reviewer": "root + review sub-agent l1"
+      }
+    },
+    "anchor-kailas-formal": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l1of5.json",
+      "file": "anchor-kailas-formal--c2.png",
+      "job": "sheets-thakurda-20261214-l1of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "82a43603689ab5de075e553780cbb9489faa7897d38205954224766bbeae7970",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:46Z",
+        "reviewer": "root + review sub-agent l1"
+      }
+    },
+    "anchor-kusum-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l1of5.json",
+      "file": "anchor-kusum-default--c3.png",
+      "job": "sheets-thakurda-20261214-l1of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "cc18c7cbe316b84770967a666a21e0df171696074de6b9b0d7ac4fb97a0e3b66",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:46Z",
+        "reviewer": "root + review sub-agent l1"
+      }
+    },
+    "anchor-narrator-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l1of5.json",
+      "file": "anchor-narrator-default--c3.png",
+      "job": "sheets-thakurda-20261214-l1of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "3c40769d79a4086b8411ab07d93e653e7e09fe025382b684387a030b8568be64",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "Grey stubble shading on chin and jaw; canon is clean-shaven with only a thin moustache.",
+            "kind": "identity",
+            "severity": "medium"
+          }
+        ],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:46Z",
+        "reviewer": "root + review sub-agent l1"
+      }
+    },
+    "anchor-nayanjorbabus-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l3of5.json",
+      "file": "anchor-nayanjorbabus-default--c1.png",
+      "job": "sheets-thakurda-20261214-l3of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "b2b7a255179bf8ae46d1683826dcf53761d2ff4259bb0d1677e58385c2cf1480",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "Left babu has a full white beard; canon gives curled moustaches only.",
+            "kind": "identity",
+            "severity": "medium"
+          },
+          {
+            "detail": "Both men are bare-chested with no sheer chadar worn over the body; dhotis are opaque, not sheer muslin.",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:48Z",
+        "reviewer": "root + review sub-agent l3"
+      }
+    },
+    "anchor-neighbours-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-redo-20261215-l1of4.json",
+      "file": "anchor-neighbours-default--c1.png",
+      "job": "sheets-thakurda-redo-20261215-l1of4",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "The left man wears no chadar, only a brown waist sash; the prompt asks for chadars on all three",
+            "kind": "off-canon",
+            "severity": "medium"
+          },
+          {
+            "detail": "The collared shirts with breast patch pockets and rolled sleeves read as later 20th-century wear",
+            "kind": "off-canon",
+            "severity": "low"
+          },
+          {
+            "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+            "kind": "off-canon",
+            "severity": "low"
+          }
+        ],
+        "machine": [],
+        "reviewed_at": "2026-12-15T06:57:05Z",
+        "reviewer": "independent-reviewer-subagent"
+      }
+    },
+    "anchor-suppliants-default": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l3of5.json",
+      "file": "anchor-suppliants-default--c1.png",
+      "job": "sheets-thakurda-20261214-l3of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "068125555c788c5c3fb8651039b3be31d4f93633bfcd8613f960444ed842990c",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "Right gentleman has a short grey beard; subject says no beards.",
+            "kind": "identity",
+            "severity": "medium"
+          },
+          {
+            "detail": "Right man's clasped hands are tangled, finger count unclear.",
+            "kind": "hands",
+            "severity": "medium"
+          }
+        ],
+        "machine": [
+          "unreviewed:hands"
+        ],
+        "reviewed_at": "2026-12-15T02:52:48Z",
+        "reviewer": "root + review sub-agent l3"
+      }
+    }
+  },
+  "plates": {
+    "plate-inner-room-night": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-redo-20261215-l3of4.json",
+      "file": "plate-inner-room-night--c1.png",
+      "job": "sheets-thakurda-redo-20261215-l3of4",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "open shutters with a glazed four-pane window showing black night rather than a closed wooden shuttered window, centre of the back wall",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "a wax candle in a brass candlestick on a wooden bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "a carved bed with turned posts, headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat, lower centre; a patterned rug in the lower right corner is not in the brief",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "the room reads as half outdoors rather than a small inner room: stone-flag paving, exposed stone blocks and a second doorway on the left edge, a heavy door on the right edge, so the wall is not plain",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "dark cable-like lines hanging down the wall in the upper left corner read as wires",
+            "kind": "object",
+            "severity": "low"
+          },
+          {
+            "detail": "the almond-shaped carved motif with a red centre on the headboard reads faintly as an eye",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [],
+        "reviewed_at": "2026-12-15T20:12:49Z",
+        "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+      }
+    },
+    "plate-kailas-room-day": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l4of5.json",
+      "file": "plate-kailas-room-day--c1.png",
+      "job": "sheets-thakurda-20261214-l4of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "The hookah is topped with a lit candle instead of a chillum, so it reads as a candlestick with a hose.",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "A thin wire runs across the upper wall near the ceiling; wall shelf with hanger rather than a proper alna rack.",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [],
+        "reviewed_at": "2026-12-15T02:52:49Z",
+        "reviewer": "root + review sub-agent l4"
+      }
+    },
+    "plate-lane-day": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-redo-20261215-l3of4.json",
+      "file": "plate-lane-day--c3.png",
+      "job": "sheets-thakurda-redo-20261215-l3of4",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "a lit candle on a wall bracket in a midday plate, left edge about a quarter of the way down",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "thin overhead wires strung between the houses, upper left (anachronistic; no pole is visible)",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "pitched tiled roofs and eaves rather than flat roofs with parapets on the houses at the left and centre",
+            "kind": "object",
+            "severity": "medium"
+          },
+          {
+            "detail": "the carriage body is open at the front and shows the seat, so it is not fully closed, centre",
+            "kind": "object",
+            "severity": "low"
+          }
+        ],
+        "machine": [
+          "fail:lettering"
+        ],
+        "reviewed_at": "2026-12-15T20:12:49Z",
+        "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+      }
+    },
+    "plate-narrator-house-day": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-edit-thakurda-reffix-bf16-20261215-l2of2.json",
+      "file": "plate-narrator-house-day--c2.png",
+      "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
+      "mask_check": {
+        "check_version": 2,
+        "how": "inputs.zip",
+        "mask_sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e",
+        "verdict": "pass"
+      },
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+            "kind": "object",
+            "severity": "medium"
+          }
+        ],
+        "machine": [],
+        "reviewed_at": "2026-12-15T20:24:43Z",
+        "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+      }
+    },
+    "plate-nayanjor-glory-night": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-edit-thakurda-reffix-bf16-20261215-l2of2.json",
+      "file": "plate-nayanjor-glory-night--c1.png",
+      "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
+      "mask_check": {
+        "check_version": 2,
+        "how": "inputs.zip",
+        "mask_sha256": "79622926946ffd89763b37de1094ec02c59da79d9f1ce92c9ea88924709ec8d5",
+        "verdict": "pass"
+      },
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4",
+      "signed_off": {
+        "defects": [],
+        "machine": [
+          "fail:lettering"
+        ],
+        "reviewed_at": "2026-12-15T20:24:43Z",
+        "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+      }
+    },
+    "plate-nayanjor-ruin-day": {
+      "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+      "check": "review/check-sheets-thakurda-20261214-l5of5.json",
+      "file": "plate-nayanjor-ruin-day--c1.png",
+      "job": "sheets-thakurda-20261214-l5of5",
+      "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+      "sha256": "de01e062612ed168cf87076da2ff33d37f3d4499238a77063446b3d4b8571e55",
+      "signed_off": {
+        "defects": [
+          {
+            "detail": "Lit candle glowing at the foreground pillar jars with grey-green daylight; otherwise empty and on canon.",
+            "kind": "composition",
+            "severity": "low"
+          }
+        ],
+        "machine": [
+          "fail:lettering"
+        ],
+        "reviewed_at": "2026-12-15T02:52:50Z",
+        "reviewer": "root + review sub-agent l5"
+      }
+    }
+  },
+  "schema": "eav.refs/1"
+}

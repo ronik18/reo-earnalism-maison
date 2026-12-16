@@ -1,9 +1,9 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T19:10:37Z",
+  "heartbeat_at": "2026-12-16T19:36:11Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "149f8d030403e24f3b6193fe1f6efb5be9e8ef21",
+  "head_when_written": "f0531120c87411bd524b0029998227f9e43c8ad7",
   "head_note": "the commit that carries this file is the child of head_when_written",
   "checkpoint_at": "2026-12-16T19:10Z",
   "next_package": "D2 no-spend items; C2 second research pass; E2 remaining notes",
@@ -19,8 +19,8 @@
   "package_status_counts": {
     "VERIFIED": 5,
     "PARTIALLY VERIFIED": 7,
-    "BLOCKED": 4,
-    "PENDING": 9,
+    "BLOCKED": 3,
+    "PENDING": 10,
     "TESTED": 2,
     "RUNNING": 1
   },
@@ -47,7 +47,7 @@
     "F4": "PENDING",
     "G1": "RUNNING",
     "G2": "PENDING",
-    "G3": "BLOCKED",
+    "G3": "PENDING",
     "H1": "PENDING",
     "I1": "PENDING",
     "Z1": "PENDING",

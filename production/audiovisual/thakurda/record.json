@@ -528468,6 +528468,304 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-16T19:35:31.088120+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-chaprasi-default",
+          "anchor-deputy-default",
+          "anchor-friend-default",
+          "anchor-ganesh-everyday",
+          "anchor-ganesh-formal",
+          "anchor-kailas-everyday",
+          "anchor-kailas-formal",
+          "anchor-kusum-default",
+          "anchor-narrator-default",
+          "anchor-nayanjorbabus-default",
+          "anchor-neighbours-default",
+          "anchor-suppliants-default",
+          "plate-inner-room-night",
+          "plate-kailas-room-day",
+          "plate-lane-day",
+          "plate-narrator-house-day",
+          "plate-nayanjor-glory-night",
+          "plate-nayanjor-ruin-day"
+        ],
+        "quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+        "sha256": "862cddd82c30bd31d3cd49061c3de035747082ae4466be56b18dfd3bc4246cba",
+        "signed_off": {
+          "anchor-chaprasi-default": {
+            "defects": [],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T06:57:20Z",
+            "reviewer": "independent-reviewer-subagent"
+          },
+          "anchor-deputy-default": {
+            "defects": [
+              {
+                "detail": "No grey bushy side-whiskers on the cheeks, only a small grey tuft of hair at the ear; a moustache is added that canon does not state.",
+                "kind": "identity",
+                "severity": "medium"
+              },
+              {
+                "detail": "Lamp pole and overhead wires at the left background.",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:47Z",
+            "reviewer": "root + review sub-agent l2"
+          },
+          "anchor-friend-default": {
+            "defects": [],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:47Z",
+            "reviewer": "root + review sub-agent l2"
+          },
+          "anchor-ganesh-formal": {
+            "defects": [],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:47Z",
+            "reviewer": "root + review sub-agent l2"
+          },
+          "anchor-kailas-everyday": {
+            "defects": [
+              {
+                "detail": "thin overhead wires across the lane at upper left (root's spot check)",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:46Z",
+            "reviewer": "root + review sub-agent l1"
+          },
+          "anchor-kailas-formal": {
+            "defects": [],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:46Z",
+            "reviewer": "root + review sub-agent l1"
+          },
+          "anchor-kusum-default": {
+            "defects": [],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:46Z",
+            "reviewer": "root + review sub-agent l1"
+          },
+          "anchor-narrator-default": {
+            "defects": [
+              {
+                "detail": "Grey stubble shading on chin and jaw; canon is clean-shaven with only a thin moustache.",
+                "kind": "identity",
+                "severity": "medium"
+              }
+            ],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:46Z",
+            "reviewer": "root + review sub-agent l1"
+          },
+          "anchor-nayanjorbabus-default": {
+            "defects": [
+              {
+                "detail": "Left babu has a full white beard; canon gives curled moustaches only.",
+                "kind": "identity",
+                "severity": "medium"
+              },
+              {
+                "detail": "Both men are bare-chested with no sheer chadar worn over the body; dhotis are opaque, not sheer muslin.",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:48Z",
+            "reviewer": "root + review sub-agent l3"
+          },
+          "anchor-neighbours-default": {
+            "defects": [
+              {
+                "detail": "The left man wears no chadar, only a brown waist sash; the prompt asks for chadars on all three",
+                "kind": "off-canon",
+                "severity": "medium"
+              },
+              {
+                "detail": "The collared shirts with breast patch pockets and rolled sleeves read as later 20th-century wear",
+                "kind": "off-canon",
+                "severity": "low"
+              },
+              {
+                "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [],
+            "reviewed_at": "2026-12-15T06:57:05Z",
+            "reviewer": "independent-reviewer-subagent"
+          },
+          "anchor-suppliants-default": {
+            "defects": [
+              {
+                "detail": "Right gentleman has a short grey beard; subject says no beards.",
+                "kind": "identity",
+                "severity": "medium"
+              },
+              {
+                "detail": "Right man's clasped hands are tangled, finger count unclear.",
+                "kind": "hands",
+                "severity": "medium"
+              }
+            ],
+            "machine": [
+              "unreviewed:hands"
+            ],
+            "reviewed_at": "2026-12-15T02:52:48Z",
+            "reviewer": "root + review sub-agent l3"
+          },
+          "plate-inner-room-night": {
+            "defects": [
+              {
+                "detail": "open shutters with a glazed four-pane window showing black night rather than a closed wooden shuttered window, centre of the back wall",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "a wax candle in a brass candlestick on a wooden bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "a carved bed with turned posts, headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat, lower centre; a patterned rug in the lower right corner is not in the brief",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "the room reads as half outdoors rather than a small inner room: stone-flag paving, exposed stone blocks and a second doorway on the left edge, a heavy door on the right edge, so the wall is not plain",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "dark cable-like lines hanging down the wall in the upper left corner read as wires",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "the almond-shaped carved motif with a red centre on the headboard reads faintly as an eye",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [],
+            "reviewed_at": "2026-12-15T20:12:49Z",
+            "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+          },
+          "plate-kailas-room-day": {
+            "defects": [
+              {
+                "detail": "The hookah is topped with a lit candle instead of a chillum, so it reads as a candlestick with a hose.",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "A thin wire runs across the upper wall near the ceiling; wall shelf with hanger rather than a proper alna rack.",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [],
+            "reviewed_at": "2026-12-15T02:52:49Z",
+            "reviewer": "root + review sub-agent l4"
+          },
+          "plate-lane-day": {
+            "defects": [
+              {
+                "detail": "a lit candle on a wall bracket in a midday plate, left edge about a quarter of the way down",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "thin overhead wires strung between the houses, upper left (anachronistic; no pole is visible)",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "pitched tiled roofs and eaves rather than flat roofs with parapets on the houses at the left and centre",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "the carriage body is open at the front and shows the seat, so it is not fully closed, centre",
+                "kind": "object",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:lettering"
+            ],
+            "reviewed_at": "2026-12-15T20:12:49Z",
+            "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+          },
+          "plate-narrator-house-day": {
+            "defects": [
+              {
+                "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+                "kind": "object",
+                "severity": "medium"
+              }
+            ],
+            "machine": [],
+            "reviewed_at": "2026-12-15T20:24:43Z",
+            "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+          },
+          "plate-nayanjor-glory-night": {
+            "defects": [],
+            "machine": [
+              "fail:lettering"
+            ],
+            "reviewed_at": "2026-12-15T20:24:43Z",
+            "reviewer": "independent sub-agent reviewer, 15 Dec 2026"
+          },
+          "plate-nayanjor-ruin-day": {
+            "defects": [
+              {
+                "detail": "Lit candle glowing at the foreground pillar jars with grey-green daylight; otherwise empty and on canon.",
+                "kind": "composition",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:lettering"
+            ],
+            "reviewed_at": "2026-12-15T02:52:50Z",
+            "reviewer": "root + review sub-agent l5"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
     }
   ],
   "ledger": "../allowance-ledger.json",
