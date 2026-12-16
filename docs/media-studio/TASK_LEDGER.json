@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:57Z",
+  "updated": "2026-12-16T17:06Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -33,7 +33,7 @@
       "id": "A2",
       "status": "PARTIALLY VERIFIED",
       "model": "haiku",
-      "evidence": "514 U rows appended (546 in all); file parses, 11 fields, unique ids, every section U1-U34 present; six rows sampled by the principal. Not yet checked bullet by bullet against the mandate; some long lists were condensed into one row",
+      "evidence": "591 mandate rows after 16 Dec: the first 514, plus 77 added from a bullet-by-bullet gap analysis by a second model (A2-gap-analysis.md: 492 clauses; 9 missing rows, 68 rows restoring condensed clauses in the mandate's own words) and 5 rows whose wording was restored. Every added or corrected text was checked by script to be the mandate's own words, and two list entries were corrected by the principal (lost numbering). Still a model's analysis, not the owner's confirmation; clause boundaries are a judgement; the three unsupplied source documents remain uncovered",
       "served_model": "Haiku 5.5 (agent's own report)"
     },
     {
@@ -220,5 +220,5 @@
     "autonomous_operation": "not active",
     "commercial_performance": "no publication evidence"
   },
-  "weighted_completion": "560 rows: 8 VERIFIED, 1 VALIDATED, 2 TESTED, 4 PARTIALLY VERIFIED, 17 ACTIVE (standing rules in force), 9 IMPLEMENTED, 5 RUNNING, 2 BLOCKED, 512 PENDING. By row count 1.4% verified. Recomputed whenever rows change status."
+  "weighted_completion": "637 rows: 8 VERIFIED, 1 VALIDATED, 2 TESTED, 4 PARTIALLY VERIFIED, 17 ACTIVE (standing rules in force), 9 IMPLEMENTED, 5 RUNNING, 2 BLOCKED, 589 PENDING. By row count 1.3% verified. Recomputed whenever rows change status."
 }

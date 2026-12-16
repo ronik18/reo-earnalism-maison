@@ -1,16 +1,15 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T17:05:51Z",
+  "heartbeat_at": "2026-12-16T17:06:58Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "64fc1d4169febabd695be86dea24571f845fe655",
+  "head_when_written": "36e1b8691f4c14262d393f5563e9d8a26e08ca21",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T17:01Z",
+  "checkpoint_at": "2026-12-16T17:06Z",
   "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
   "next_step": "D2 fixtures: 24 development records and the checker are committed (72cb531a); the 14 held-out records are reviewed, sealed (root ca1432fb...a5eef28e, 16:43 UTC) and stored in the private bucket under exports/media-studio-benchmark/d2/held-out-v1/, read back with equal hashes; local copies deleted unread. Do not open the held-out objects or the writer's and reviewer's transcripts before a recorded stage 3 start. Next no-spend D2 items, in order: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; anonymiser and order seed; rating packet for the AI-blind arm and an owner form; statistics on rating sheets; a dry run on synthetic clips; the editing and audio arms (HO-E-1 and HO-A-1 are used by no stage yet). The set stays a draft until the owner approves the Thakurda sheets by name (reference of D-E-3) and a Bengali speaker reads D-A-2. The rubric is written (stack/fixtures/rubric.md, draft). A sanitised programme handoff for the coordinator is at docs/media-studio/CLAUDE_PROGRAMME_HANDOFF.md (16 Dec); no component was handed over by it.",
   "agents_running": [
-    "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit",
-    "A2 gap analysis (Sonnet): reads MASTER_MANDATE.md and the matrix, writes only docs/media-studio/A2-gap-analysis.md; does not commit"
+    "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit"
   ],
   "package_status_counts": {
     "VERIFIED": 4,

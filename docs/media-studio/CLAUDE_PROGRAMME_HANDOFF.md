@@ -33,6 +33,10 @@ Mentioned but NOT received, inferred, or not accessible: section 17.
 
 ## 2. Requirements recognised by the implementation
 
+Update, 2026-12-16T17:06Z: after this page was written the matrix grew to 637 rows (591 for the mandate). A bullet-by-bullet gap
+analysis (`A2-gap-analysis.md`) added 77 rows in the mandate's own words and restored the wording of five. The counts
+below are those of the first writing.
+
 `REQUIREMENTS_TRACEABILITY.csv`: 560 rows after today's `R-1`. By source: Unified mandate 514, Governance 15,
 Provisioning 14, Supervision 13, one row each for the master mandate text, the unsupplied source documents A, B, C,
 the earlier audiovisual tasks 1 to 12, and this reconciliation.

@@ -141,3 +141,11 @@ None is P0. Each was checked against the repository before it was accepted.
 
 Not taken as written: IA-009 (not reproduced; evidence above). Nothing here authorised a payment, a key, a job, a merge
 or a publication, and none was made.
+
+Update, 2026-12-16T17:06Z, IA-002: the gap analysis is committed (`A2-gap-analysis.md`: 492 clauses, 400 covered, 79 condensed clause fragments,
+13 missing, 5 rows with altered meaning, none extra). The matrix now has 637 rows: 77 added in the mandate's own words
+(9 for missing clauses, 68 restoring condensed clauses beside their parent rows) and rows U1.18, U5.10, U20.7, U21.1 and
+U23.11 restored to the mandate's wording. Every added or restored text was checked by script to be the mandate's own
+words; two list entries had lost their numbering and were corrected by the principal from the mandate. Limits: a
+model's analysis; clause boundaries are a judgement; only the requirement column was compared; A2 stays PARTIALLY
+VERIFIED until an independent check, and literal coverage of documents A, B, C stays BLOCKED (IA-001).

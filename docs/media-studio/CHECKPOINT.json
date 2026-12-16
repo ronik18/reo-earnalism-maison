@@ -1,11 +1,11 @@
 {
- "at": "2026-12-16T17:01Z",
+ "at": "2026-12-16T17:06Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "1c5df7360c8bcc9fcf7bcc838472dbb644975ed4",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [
-  "the rating tools builder's files and A2-gap-analysis.md, unreviewed, until the principal has checked and committed them"
+  "the rating tools builder's files, unreviewed, until the principal has checked and committed them"
  ],
  "active_external_jobs": [
   "A4 release-check runner on the owner's Mac (job edit-thakurda-reffix-release3-20261216), restarted with the owner's approval at 2026-12-16T14:25:30Z; asks for a G4 then an A100 high-memory card, up to 25 rounds; read its log only, never restart or duplicate it"
@@ -14,8 +14,7 @@
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit",
-  "A2 gap analysis (Sonnet): reads MASTER_MANDATE.md and the matrix, writes only docs/media-studio/A2-gap-analysis.md; does not commit"
+  "D2 rating tools builder (Sonnet): eav/benchrate.py, tests/test_benchrate.py, a few wiring lines in eav/benchplan.py, a section of references/bench-plan.md, text outputs under stack/fixtures/dry-run/; brief in the session's scratch folder; it does not commit"
  ],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
