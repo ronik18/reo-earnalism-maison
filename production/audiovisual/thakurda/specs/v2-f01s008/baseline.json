@@ -1,0 +1,189 @@
+{
+  "schema": "v2-f01s008-v1-baseline/1",
+  "scene": "f01s008",
+  "basis": "Adopted Version 1 stills from record.json (stills_pick rows, latest per key), picks/*.json, clip-picks.json and decisions.jsonl row 428; defects from prove/defects.jsonl. The live cut's time of each shot is the scene start (462.8 s, derived from D-028 and D-029 at 492.0 s = the start of shot 7 and timing.json) plus the shot's own start; reviewers' times are approximate (their own words 'about'), so a defect cited by time only is mapped to the nearest shot and marked approximate.",
+  "defects_in_scene_not_tied_to_one_shot": [
+    {
+      "id": "D-043",
+      "severity": "high",
+      "line": "period: modern upholstered sofa and a lamp with a trailing cord, reported 460 to 500 s",
+      "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+    },
+    {
+      "id": "D-017",
+      "severity": "medium",
+      "line": "belongs to f01s009 (tobacco tasting), not this scene",
+      "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+    }
+  ],
+  "also_note": "Frozen-plate recorded defect that Version 2 inherits: a lit candle on the hookah (freeze proposal row 14, medium).",
+  "shots": {
+    "1": {
+      "master_s": [
+        462.8,
+        467.2
+      ],
+      "v1_still": {
+        "still": "stills/stills-ed96d9b7-c1of4/f01s008-1--c1.png",
+        "sha256": "d8ad9686ad1b92cf28c9833a0d93b64a1ebed482a6fe1bd3e6cf0259c4a2e83e",
+        "how": "FLUX.1-schnell still (stills job, picked 5 Dec 2026), on disk"
+      },
+      "v1_defects": []
+    },
+    "2": {
+      "master_s": [
+        467.2,
+        473.0
+      ],
+      "v1_still": {
+        "still": "stills/stills-ed96d9b7-c1of4/f01s008-2--c1.png",
+        "sha256": "766ab5fc13d8a2eb8493de4b5be3f3c03ca52cfb6b79d704adc2e6e785c337ef",
+        "how": "FLUX.1-schnell still, on disk"
+      },
+      "v1_defects": [
+        {
+          "id": "D-027",
+          "severity": "critical",
+          "line": "identity: Kailas babu is a different man in almost every shot; the list cites 7:52 (about this shot's end) as a bald man with a white moustache, a time that is approximate and may belong to shot 3",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        }
+      ]
+    },
+    "3": {
+      "master_s": [
+        473.0,
+        478.3
+      ],
+      "v1_still": {
+        "still": "stills/stills-thakurda-continuity/f01s008-3--c1.png",
+        "sha256": "bcfe1f6df971da4a65c0cf1f68fa4c80804769e95fb3d121bb0ff2c12de30c8a",
+        "how": "FLUX.1-schnell continuity still (picked 8 Dec 2026), on disk; a local retouch of it, stills/retouch/f01s008-3--c1-1.png (sha256 f7bcc8d4b75fc34e57e6b40e1f6201ea21b0e2eb310c3802eb7a0be28c9a7f7d), is also on disk; which of the two the live cut used is not stated in what I read"
+      },
+      "v1_defects": []
+    },
+    "4": {
+      "master_s": [
+        478.3,
+        482.0
+      ],
+      "v1_still": {
+        "still": "stills/adopt-f01s008-stills-9d677f4183/f01s008-4--c1.png",
+        "sha256": "c81f7753be2739903defcf97084d3e123d4b358ecbb957d56d06d844c99e1092",
+        "how": "adopted edit (edit-thakurda-ownerfix-20261213o, candidate 2, adopted 13 Dec 2026 as c1 of the adopt job); NOT on disk in this checkout (media store); pointer: jobs/adopt-f01s008-stills-9d677f4183/adoption.json, picks/adopt-f01s008-stills-9d677f4183.pick-1.json"
+      },
+      "v1_defects": []
+    },
+    "5": {
+      "master_s": [
+        482.0,
+        486.4
+      ],
+      "v1_still": {
+        "still": "stills/adopt-f01s008-stills-9d677f4183/f01s008-5--c1.png",
+        "sha256": "130856035b1f7aa3aef69742281970809c6dc6c2bb4a7a78cd5086c68d7cab05",
+        "how": "adopted edit (the same job, candidate 2); NOT on disk in this checkout (media store)"
+      },
+      "v1_defects": []
+    },
+    "6": {
+      "master_s": [
+        486.4,
+        492.0
+      ],
+      "v1_still": {
+        "still": "stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+        "sha256": "3784b57354e9d6da924c442857652d488253a0fbd47a3d27062715de6263a8cb",
+        "how": "FLUX.1-schnell still, on disk"
+      },
+      "v1_defects": [
+        {
+          "id": "D-001",
+          "severity": "critical",
+          "line": "Kailas babu is not one person across the film; its list cites 8:08 (full white beard) which falls in this shot's span, where the picture is the tobacco box: the reviewer's time is approximate, treat as shot 7 or the scene's neighbours",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        },
+        {
+          "id": "D-027",
+          "severity": "critical",
+          "line": "the same identity defect cites 8:08 (black eyebrows with a short white beard); same caveat",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        }
+      ]
+    },
+    "7": {
+      "master_s": [
+        492.0,
+        498.5
+      ],
+      "v1_still": {
+        "still": "clip-sources/f01s008-7.png",
+        "sha256": "de8f09a8a9aed77303dfbe5c0a1c3cdb1a046ec4571e101d5710400553942130",
+        "how": "Wan start still (stills-thakurda-ownerfix-20261212c candidate 1, picked 12 Dec 2026) and the adopted clip film-clips-243e17a2/-ae371122 take f01s008-7-t2-c1 (clip-picks.json: f01s008/7 = f01s008-7-t2-c1); on disk"
+      },
+      "v1_defects": [
+        {
+          "id": "D-028",
+          "severity": "critical",
+          "line": "anatomy: Kailas babu's hands are a melted, torn mass with no countable fingers while he holds a packet (master 8:12)",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        },
+        {
+          "id": "D-029",
+          "severity": "critical",
+          "line": "motion: in the animated take the hands erupt into a smeared, morphing shape for about a second (8:12 to 8:13) before the cut",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        },
+        {
+          "id": "D-066",
+          "severity": "medium",
+          "line": "lettering: the packet carries scribbled lettering",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        },
+        {
+          "id": "D-043",
+          "severity": "high",
+          "line": "period: Kailas babu on a modern upholstered sofa beside a lamp with a trailing electric cord (reported for 460 to 500 s, the whole scene; this shot shows him seated)",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        }
+      ]
+    },
+    "8": {
+      "master_s": [
+        498.5,
+        503.0
+      ],
+      "v1_still": {
+        "still": "stills/stills-ed96d9b7-c1of4/f01s008-8--c1.png",
+        "sha256": "2f878d0e469c69035ab1169fd6da86326c10268c34398eddc71482ce81cccaea",
+        "how": "FLUX.1-schnell still, on disk"
+      },
+      "v1_defects": [
+        {
+          "id": "D-001",
+          "severity": "critical",
+          "line": "identity: the list cites 8:20 (bald man with a moustache) and 8:24 (semi-realistic bearded faces), at the end of this shot, approximate",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        }
+      ]
+    },
+    "9": {
+      "master_s": [
+        503.0,
+        504.7
+      ],
+      "v1_still": {
+        "still": "stills/stills-ed96d9b7-c1of4/f01s008-9--c1.png",
+        "sha256": "20dcd049cc48ae6aa11da4a10b758583b342de56961ceab411a912733dbf4d69",
+        "how": "FLUX.1-schnell still, on disk"
+      },
+      "v1_defects": [
+        {
+          "id": "D-027",
+          "severity": "critical",
+          "line": "identity: cites 8:24 (bald with white moustache); the time falls at this shot's start or the next scene's first shot, approximate",
+          "recorded_in": "prove/defects.jsonl (Version 1, status open for all)"
+        }
+      ]
+    }
+  }
+}
