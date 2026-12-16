@@ -251,3 +251,11 @@ agree: the repository's Modal ceilings are the US$100000 code ceiling. Nothing w
 the skill text or at the provider. Unchanged: the provider's own workspace limit, the modal-jobs workflow and logging
 rule, and the pilot envelope, which does not include Modal and is not widened by this.
 
+Update, 2026-12-16T17:47Z, the existing RunPod route against the nine failure modes: reviewed read-only by an independent
+reviewer (route tests run first: 38 passed). Three modes do not apply; six apply in part. Two were fixed before any
+next job: the pod list is never assumed empty (`Api.pods()` raises unless the reply is a list of pods on a single,
+final page), and the scheduled sweep is its own workflow with its own concurrency group. The four lower-priority notes
+(terminate before the cost read in the clean-up; keep the worst-case row when an unknown create is never confirmed
+terminated; SIGTERM; an end check for the download loop) are listed in `references/runpod-route.md` and are open.
+`tests/test_runpod.py`: 39 passed, offline. No job was run; no spend; no provider change. The separate sweep workflow
+runs on schedule only once it is on the default branch, which needs the owner's merge.

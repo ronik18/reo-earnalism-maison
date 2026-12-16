@@ -35,7 +35,7 @@ Chicxulub-type beats: established, modelled (name the paper), uncertain or debat
 evidence, scholarly interpretation, artistic reconstruction (ours, labelled). Lanes: deterministic, premium, open-weight.
 
 Briefs: `chicxulub-first-24-hours.md` (target Thu 11 Feb 2027), `antikythera-mechanism.md` (target Thu 25 Feb 2027),
-`how-the-tides-work.md` (target Thu 25 Mar 2027).
+`how-the-tides-work.md` (target Thu 25 Mar 2027), `sun-as-black-hole.md` (no calendar target set yet).
 Dates are calendar targets, not commitments.
 
 ## Principal's review, 16 December 2026 (15:27 UTC)
@@ -68,3 +68,24 @@ of the far bulge is wrong (only Wikipedia does, and NOAA's own page uses a loose
 central correction needs a second, primary source before a script may say it. Amphidromic points, the 16 m figure for
 the Bay of Fundy and tidal friction rest on Wikipedia alone. The Moon's recession rate is recorded as a conflict between
 two NASA pages. State: DRAFT, sample-checked, not the basis of a script.
+
+
+## Principal's review of the black-hole brief, 16 December 2026 (17:46 UTC)
+
+Written by a worker on a cheaper model; checked by the principal with a script, not by reading every row. The check ran
+on the page texts the worker saved (28 files, outside the repository), not on fresh fetches. Each quoted passage of 20
+characters or more in an `opened` row was searched on the page the row names: 37 of 37 found (34 on the page in the
+source column; three on a second page that the row itself names, read by hand: NASA's Sun facts page, the IAU 2015 B3
+abstract and the Wikipedia page on Hawking radiation). The fact table has 41 rows: 29 opened, 8 lead, 1 lead not opened,
+3 conflict. The derived figures were recomputed from the constants in rows BH-01 to BH-03 and agree: Schwarzschild radius
+2.953 km; gravity at 1 au 5.930e-3 m/s^2; light time 499.0 s (8.317 min); horizon angular diameter 8.144 mas; Hawking
+temperature 6.170e-8 K; evaporation time 2.095e67 yr with the 5120 pi prefactor; tidal difference across 2 m of 5.308e8,
+5.308e5 and 530.8 m/s^2 at 10, 100 and 1000 km; mean density inside the horizon 1.843e19 kg/m^3.
+
+What the brief does not yet support, in its own words: no opened source gives how fast Earth's surface and oceans would
+cool, or covers photosynthesis (rows BH-17 to BH-19), so beat 07 cannot be scripted as it stands; the shell theorem,
+Birkhoff's theorem, the tidal comparison between stellar and supermassive holes and the lifetime prefactor rest on
+Wikipedia alone (BH-05, BH-09, BH-10, BH-28, BH-P1); three rows are recorded as conflicts (BH-12, BH-26, BH-29), one of
+them the evaporation time, where a second relation gives about 2.5e63 yr. Sixteen hosts refused through the session
+proxy and nothing was done to get past them (the brief's section 13). State: DRAFT, script-checked for quotations and
+arithmetic, not the basis of a script.
