@@ -479800,6 +479800,20 @@
       },
       "path": "edit/edit-thakurda-reffix-release2-20261216/plate-nayanjor-ruin-day--c2.png",
       "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5"
+    },
+    {
+      "bytes": 64300,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 3.4787500000000002,
+        "inputs_zip": "jobs/edit-thakurda-reffix-release3-20261216/inputs.zip",
+        "job_id": "edit-thakurda-reffix-release3-20261216",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-release3-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-release3-20261216/edit.ipynb",
+      "sha256": "2d4223d8802f3b6ba0e66bbdb38f6f423069e97938cf7b00cf1a8cf7d37f14b7"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -528129,6 +528143,49 @@
         "outputs_tar_sha256": "098a87ec11457ced2bf0cf82847b2425d79fdf4301473d62c7a19047c557080a"
       },
       "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T12:57:55.564536+00:00",
+      "detail": {
+        "forecast_units": 3.4787500000000002,
+        "job_id": "edit-thakurda-reffix-release3-20261216",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T12:57:56.064244+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-release3-20261216",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T12:58:43.928364+00:00",
+      "detail": {
+        "bytes": 1889201,
+        "job_id": "edit-thakurda-reffix-release3-20261216",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release3-20261216/inputs.zip",
+        "sha256": "48bd1a59d61698177cf9ce9ee402d8f75f9a3863aad20a83a0bb74c8024b5c5f"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T13:00:17.141152+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T18:59:00+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release3-20261216/inputs.zip",
+        "inputs_sha256": "48bd1a59d61698177cf9ce9ee402d8f75f9a3863aad20a83a0bb74c8024b5c5f",
+        "job_id": "edit-thakurda-reffix-release3-20261216",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release3-20261216/outputs.tar"
+      },
+      "result": "exchange_staged",
       "stage": "job"
     }
   ],

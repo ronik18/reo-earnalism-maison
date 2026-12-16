@@ -1,7 +1,7 @@
 {
- "at": "2026-12-16T12:57Z",
+ "at": "2026-12-16T14:23Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "6940ff4a",
+ "last_verified_remote_commit_before_this_checkpoint": "1e187d31",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
@@ -11,8 +11,8 @@
  ],
  "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
- "next_package": "A4 (build and run one confirmation job for the stronger release step), then D2 design review and D4",
- "next_step": "A4: release2 ran 16 Dec 12:30-12:36 UTC on a 95 GiB card and is collected (2 files, settled 1.47 CU, an estimate). Resume confirmed again; the 16 Dec release step did NOT free the stopped run's model (38.33 GiB still held, second pass peaked at 77.46 GiB). Cause found locally: the pipeline is a name in the cell's namespace, which a cell's frame keeps. Stronger release (empties every tensor still on the card) is in eav/colab_jobs.py with tests; NOT yet run on a GPU. Next: build a new job from the committed tree, stage, sign, run on the Mac from a new private folder (colab is on the Mac's PATH; read `colab usage` before and after for the units), collect. Scratch has the diagnostic probe (diag5/diag.py). The runner folder on the Mac keeps only run.log. S2: live reviewer BLOCKED (owner: no additional paid calls). G1: contract draft; open: Phobos comparison, unread Esri page, owner's references and approval. Runpod: owner stores the key. CI: 4a355e8b and later heads were queued when last read; 60428f52 green.",
+ "next_package": "A4 (run the staged confirmation job once the owner allows the restart), then D2 design review and D4",
+ "next_step": "A4: edit-thakurda-reffix-release3-20261216 is built from 1e187d31 and staged (links valid until 2026-12-16T18:59Z; after that sign again, colab-exchange.md step 2-3). Its files are in a private folder on the owner's Mac (job file, first-pass file, survey probe, runner) and in the session scratchpad (bundle5, clijob5, sign5). The runner was started 14:16 UTC, found no card in two tries, and was stopped by the principal to remove the H100 from its list; restarting it (edit one line of the runner, start it again) was refused by the session's safety check: ask the owner, do not work around it. No Colab session is allocated (checked 14:23 UTC). After a run: read run.log (FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines for the units), exchange-collect, decisions row, update colab-profiles.md status. S2: live reviewer BLOCKED (owner: no additional paid calls); CI green on 4a355e8b. G1: contract draft. Runpod: owner stores the key.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
