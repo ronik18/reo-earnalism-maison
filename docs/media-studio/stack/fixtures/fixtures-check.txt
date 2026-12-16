@@ -1,0 +1,11 @@
+fixtures found: 24
+  development screening: P=1 M=1 Y=1 R=1 L=1 X=1
+  development comparison: P=2 M=2 Y=2 R=2 L=2 X=2
+  development editing: 3 (video_edit 1), audio: 3
+  held-out sealed: P=2 M=2 Y=2 R=2 L=2 X=2 E=1 A=1
+  negatives: development 8 by category P=1 M=1 Y=1 R=1 L=1 X=1
+GATE H4: held-out text sealed and unopened (the normal state before stage 3); it is not read
+GATE H1: draft: the set manifest is draft and 24 of 24 records read are draft
+GATE H2: reference location is pending (D-E-3 reference)
+freezable: no
+Next: close the gates (final records, real references, the seal, its opening at stage 3), then check again

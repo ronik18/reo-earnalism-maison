@@ -59,7 +59,7 @@ Rules, enforced by the plan check:
 ElevenLabs audio would run on the existing subscription's credits, outside these pools; its balance is read first and
 nothing is bought.
 
-## 3. Fixtures: 38, none written yet
+## 3. Fixtures: 38 (24 development records written, 14 held-out records sealed; draft, not frozen)
 
 | Code | Category | Pillar | Screening (D) | Comparison (D) | Held out (HO) |
 |---|---|---|---|---|---|
@@ -75,6 +75,9 @@ nothing is bought.
 30 video fixtures (6 screening, 12 comparison, 12 held out), 4 editing, 4 audio: 38, inside "approximately 24-40"
 (U14.2). D is a development fixture, HO a held-out one.
 
+- Records, set manifest, critical-defect list and seal: `fixtures/` (its README is the contract and gives the state);
+  checked by `eav bench-plan fixtures-check`. The one video edit of stage 1 is `D-E-1`'s clip form, so editing stays at
+  three development fixtures. `HO-E-1` and `HO-A-1` are sealed but no stage uses them yet, and there is no audio arm.
 - A fixture is a frozen record: id, category, pillar, role, prompt, input type (text, one start frame, one reference),
   reference path and sha256, duration, aspect ratio, a short factual or visual checklist, and why it exists. Existing
   validated references are reused where the repository has them.
@@ -257,7 +260,7 @@ this is cleared here: clearance is the owner's.
 | Prices first-hand | Runway yes (documentation page, not the billing page); GPU no |
 | Durations and resolutions per candidate | READ first-hand for the eight video candidates (`runway-durations-firsthand.md`); two assumed offers were not offered and are replaced. NOT read: image tiers, the input-length limits of `aleph2`, whether audio changes the price of `wan3` and `happywan`. Documented is not tested |
 | Candidate ids in the ledger policy | NO for five ids (section 4) |
-| Fixtures written, held-out set sealed, critical-defect list and rubric written | NO |
+| Fixtures written, held-out set sealed, critical-defect list and rubric written | PARTLY: 24 development records written and checked, 14 held-out records sealed (16 Dec), critical-defect list written; all DRAFT, one reference pending (`D-E-3`), the Bengali line unread by a Bengali speaker, rubric wording not written |
 | Anonymiser, order seed, rating packet, statistics on ratings | NOT BUILT (the plan check and the sign-test rules exist) |
 | Editing and audio arms fully specified | NO |
 | Owner's go-ahead for the first paid stage | NOT GIVEN and not requested here |
@@ -269,6 +272,7 @@ this is cleared here: clearance is the owner's.
 
 - `benchmark-plan.json` and `eav bench-plan check` (rules E1 to E7, gates G1 to G4), with exact sign test, minimum wins,
   Wilson interval, Holm and cost-per-accepted-second functions and their tests.
-- Still to build without spend: the fixture records and their validator, the sealing commitment, the anonymiser and
-  order seed, the rating packet for the AI-blind arm and an owner form, the statistics on rating sheets, and a dry run on
-  synthetic clips.
+- `fixtures/`: the fixture records, `eav bench-plan fixtures-check` and `fixtures-seal` (rules F1 to F10, gates H1 to H4)
+  and the held-out seal.
+- Still to build without spend: the anonymiser and order seed, the rating packet for the AI-blind arm and an owner form,
+  the statistics on rating sheets, and a dry run on synthetic clips.

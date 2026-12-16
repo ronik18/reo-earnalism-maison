@@ -1,0 +1,151 @@
+{
+  "author_note": "written by a worker; the principal did not read the text",
+  "entries": [
+    {
+      "bytes": 1669,
+      "category": "A",
+      "id": "HO-A-1",
+      "set": "audio",
+      "sha256": "ac74f25751e03876c724622de8e404cfa98058ba61698bee61d40f21c53becf9",
+      "tasks": [
+        "audio"
+      ]
+    },
+    {
+      "bytes": 2443,
+      "category": "E",
+      "id": "HO-E-1",
+      "set": "editing",
+      "sha256": "38e245272b782193e2f836153ccfd4607176f0fe54cbe0692fa3ffeb43d139d3",
+      "tasks": [
+        "image_edit"
+      ]
+    },
+    {
+      "bytes": 1987,
+      "category": "L",
+      "id": "HO-L-1",
+      "set": "confirmation",
+      "sha256": "2610a843bc3496c85b8a61f90e7b89549004fbb54be9e132d519ac85b4edc474",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1848,
+      "category": "L",
+      "id": "HO-L-2",
+      "set": "confirmation",
+      "sha256": "d1d2aaa697ad474956f7d16fe1b7c36d7bc7124a360b071ac00aff754f3825fd",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1964,
+      "category": "M",
+      "id": "HO-M-1",
+      "set": "confirmation",
+      "sha256": "3cc94a48b5f80908f1ea162f6a55debc56300b42ec46213355dd10a89b6fcbc2",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1999,
+      "category": "M",
+      "id": "HO-M-2",
+      "set": "confirmation",
+      "sha256": "2de84de8cc5e5d4a46f257f435eaad773541b2cb524f5451e482178187f31d54",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 2204,
+      "category": "P",
+      "id": "HO-P-1",
+      "set": "confirmation",
+      "sha256": "1d0d7f71513d55eaa8d9d99b323bf09a095f0dd3feaf3a3ac8fb033d9eac6cee",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 2094,
+      "category": "P",
+      "id": "HO-P-2",
+      "set": "confirmation",
+      "sha256": "6a3205813755d46abd372eaa1c31fe42ccd17b91c9dcee99c0777436c25b9130",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 2151,
+      "category": "R",
+      "id": "HO-R-1",
+      "set": "confirmation",
+      "sha256": "606519161d99069f114a857604cf3af54743f9c020e2b135792365d88a8b8430",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1794,
+      "category": "R",
+      "id": "HO-R-2",
+      "set": "confirmation",
+      "sha256": "3fd3518eccd0f86c169c486723a3e4d5730fb2f647281e283251896909cedfb9",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1921,
+      "category": "X",
+      "id": "HO-X-1",
+      "set": "confirmation",
+      "sha256": "fab12e9894a212c64982e6964891f178b750a3ef04bb051d776a1bb97e6636b8",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 2243,
+      "category": "X",
+      "id": "HO-X-2",
+      "set": "confirmation",
+      "sha256": "a7ade51264c95615441856699908c6812f1c4b7a261b0ac08206ed6bf42c1ade",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 2126,
+      "category": "Y",
+      "id": "HO-Y-1",
+      "set": "confirmation",
+      "sha256": "98f6905b1688daafee719e6358855dec8e2e3f1f3c9b6c3242d61cdf68aa6556",
+      "tasks": [
+        "video"
+      ]
+    },
+    {
+      "bytes": 1710,
+      "category": "Y",
+      "id": "HO-Y-2",
+      "set": "confirmation",
+      "sha256": "a75570da72bd655092598ced9c7ba02b569452713814773f093d0279cc10fc3d",
+      "tasks": [
+        "video"
+      ]
+    }
+  ],
+  "opened_at": null,
+  "opened_record": null,
+  "root_sha256": "ca1432fb5421072e629d16dfde04efedd9fd48ec8876bc38216fdf84a5eef28e",
+  "schema": "eav.benchmark-seal/1",
+  "sealed_at": "2026-12-16T16:43:51Z",
+  "storage": "the private bucket, prefix exports/media-studio-benchmark/d2/held-out-v1/, one object per fixture id"
+}

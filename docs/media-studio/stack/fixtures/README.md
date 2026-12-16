@@ -9,6 +9,7 @@ section 3. Checked by `eav bench-plan fixtures-check` (no network, no provider c
 | `critical-defects.md` | The closed list of critical defects CD-01 to CD-12 |
 | `dev/<id>.json` | The 24 development fixtures, one record a file, schema `eav.benchmark-fixture/1` |
 | `held-out-seal.json` | The commitment to the 14 held-out fixtures, schema `eav.benchmark-seal/1`. Their text is NOT in this repository |
+| `fixtures-check.txt` | The checker's output on this folder with the seal and the plan, 16 Dec 2026 |
 
 ## Ids
 
@@ -71,3 +72,27 @@ The separation is procedural, as in section 5 of the design.
 - A reference that comes from a title (a character sheet) stays `pending`: no title reference is sent to a provider
   until the provider's terms are read and the owner has approved the sheets by name.
 - Aspect ratio is 16:9 only. Vertical fixtures for Shorts are not in this set.
+
+## State, 16 December 2026
+
+- Development set: 24 records, written by a worker and read record by record by the principal, who corrected four
+  (a checklist statement that contradicted its prompt, one that would have failed a correct clip, a provocation
+  sentence, an audio length). The ten pages cited by `factual` items were fetched again by the principal and each holds
+  the supporting words. `D-A-2` is Bengali written for this fixture: a Bengali speaker (the owner) has not yet read it.
+- Held-out set: 14 records, written by a second worker, reviewed three times by an independent reviewer on a different
+  model, with the principal seeing only ids, severities, rule numbers, counts and host names. First pass: 4 records had a
+  `factual` statement its cited page did not support, 7 had lesser findings. Second pass: one replaced record still had
+  an unsupported statement. Third pass: no open finding on any record; 7 of 7 factual sources support their statement
+  as worded; 9 records carry a negative, across seven categories.
+- Blinding break, recorded: the writer's first report named the subject of two records to the principal. Both records
+  were replaced with new subjects before sealing (one of them twice). The principal therefore knows two subjects that
+  are NOT in the set, and no subject that is.
+- Sealed at 2026-12-16T16:43:51Z, root `ca1432fb…a5eef28e`. Each of the 14 files was stored in the private bucket and
+  read back with an equal sha256; the reviewer's file is stored beside them (27,991 bytes, sha256 `ba27e662…e7579e9`).
+  The local copies and the writer's scripts were then deleted unread. The workers' own session transcripts still hold
+  the text on this machine until the session ends; the principal does not open them.
+- References: two stills and one 3-second clip cut from the studio's own renders are in the private bucket with their
+  hashes in the records. `D-E-3` has no reference yet (gate H2).
+- `fixtures-check.txt`: no errors; gates H4 (sealed, unopened), H1 (draft), H2 (one pending reference); `freezable: no`.
+- Not done: nothing was sent to a provider; the set is not frozen; the rubric wording, the anonymiser, the order seed
+  and the rating packet do not exist yet.

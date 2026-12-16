@@ -1,24 +1,20 @@
 {
- "at": "2026-12-16T16:36Z",
+ "at": "2026-12-16T16:50Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "e4f3ab52",
+ "last_verified_remote_commit_before_this_checkpoint": "72cb531a90974394d53105199cbb07cf15121c2d",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": [
-  "held-out seal (docs/media-studio/stack/fixtures/held-out-seal.json) not yet written: the 14 held-out records sit in the session's private scratch folder until reviewed, sealed and stored in the private bucket"
- ],
+ "uncommitted_work": [],
  "active_external_jobs": [
   "A4 release-check runner on the owner's Mac (job edit-thakurda-reffix-release3-20261216), restarted with the owner's approval at 2026-12-16T14:25:30Z; asks for a G4 then an A100 high-memory card, up to 25 rounds; read its log only, never restart or duplicate it"
  ],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [
-  "D2 held-out review (reads the private held-out folder, writes a private review file; no repository file)"
- ],
+ "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
- "next_step": "D2 fixtures: 24 development records written and reviewed by the principal, checker built (eav bench-plan fixtures-check / fixtures-seal). Next: read the independent review's severities for the 14 held-out records (never their text), have the writer fix them and replace the two whose subject its report named, seal, store in the private bucket under exports/media-studio-benchmark/d2/held-out-v1/, read back and compare hashes, delete the local copies, commit the seal. Then: image tiers and aleph2 input limits first-hand, five candidate ids for the ledger policy, anonymiser, order seed, rating packet, statistics on rating sheets, synthetic dry run.",
+ "next_step": "D2 fixtures: 24 development records and the checker are committed (72cb531a); the 14 held-out records are reviewed, sealed (root ca1432fb...a5eef28e, 16:43 UTC) and stored in the private bucket under exports/media-studio-benchmark/d2/held-out-v1/, read back with equal hashes; local copies deleted unread. Do not open the held-out objects or the writer's and reviewer's transcripts before a recorded stage 3 start. Next no-spend D2 items, in order: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; rubric wording; anonymiser and order seed; rating packet for the AI-blind arm and an owner form; statistics on rating sheets; a dry run on synthetic clips; the editing and audio arms (HO-E-1 and HO-A-1 are used by no stage yet). The set stays a draft until the owner approves the Thakurda sheets by name (reference of D-E-3) and a Bengali speaker reads D-A-2.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
