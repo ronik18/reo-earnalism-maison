@@ -235,6 +235,13 @@
       "tokens": 199899,
       "tool_uses": 34,
       "minutes": 4.6
+    },
+    {
+      "package": "G1 pass 7 (script v6, review-v5 low fixes)",
+      "model": "Sonnet",
+      "tokens": 164614,
+      "tool_uses": 19,
+      "minutes": 1.9
     }
   ]
 }

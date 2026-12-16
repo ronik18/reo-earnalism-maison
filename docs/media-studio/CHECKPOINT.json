@@ -1,7 +1,7 @@
 {
- "at": "2026-12-16T12:05Z",
+ "at": "2026-12-16T12:11Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "4a355e8b",
+ "last_verified_remote_commit_before_this_checkpoint": "9f15a14d",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
@@ -9,12 +9,10 @@
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [
-  "G1 narrow independent review of script v5 (Opus) -> flagship/earth-stops/review-v5.md"
- ],
+ "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
- "next_package": "A4 release-check rebuild; G1 review-v5 disposition when the agent reports",
- "next_step": "S2 is TESTED offline and pushed (4a355e8b); the owner declined a live review for now, so none is sent. Runway receipt and baseline are written; D2 still waits for the benchmark design review. A4: rebuild the release-check job from the fixed toolkit, stage it and queue a new Colab session through the runner on the owner's Mac. G1: read review-v5.md when the agent reports and decide; contract stays draft. Gemini: the four smoke rows are unreconciled until the billed amount is read in the console. Runpod: owner stores the key. CI: 4a355e8b was still queued at 12:03 UTC; four older heads passed.",
+ "next_package": "A4 (run the staged release-check job once the owner allows the Mac step), then D2 design review and D4",
+ "next_step": "A4: edit-thakurda-reffix-release2-20261216 is built from 969fad5d and staged; exchange valid until 2026-12-17T06:08Z; job files are in the session scratchpad (clijob4, bundle4), not on the Mac. The step that lists and uses the Colab runner folder on the owner's Mac was refused by the session's safety check: ask the owner, do not work around it. If the links expire, sign again (colab-exchange.md step 2-3). S2: pushed, independently checked offline by the supervisor; live reviewer BLOCKED (owner: no additional paid calls). G1: script v6 checked by the principal; contract draft; open items in review-v5-response.md. Runway: receipt and baseline written. Runpod: owner stores the key. CI: 4a355e8b and later heads were queued when last read.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
