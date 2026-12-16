@@ -1,0 +1,64 @@
+# Candidate manifest, package D1. Checked 2026-12-16. No winners selected.
+# status: candidate | in-use-in-toolkit | unverified
+# Details and URLs: evidence.md. Prices for Runway are credits x US$0.01.
+manifest_version: 1
+checked: 2026-12-16
+candidates:
+  # --- hosted video (Runway API) ---
+  - {id: gen4.5, role: hosted video, provider: Runway, access: runway-api, licence: "Runway terms: commercial use not restricted", price: "12 credits/s = $0.12/s, min 2 s", status: candidate}
+  - {id: gen4_turbo, role: hosted video, provider: Runway, access: runway-api, licence: "Runway terms", price: "5 credits/s = $0.05/s, min 10 credits", status: candidate}
+  - {id: aleph2, role: hosted video edit, provider: Runway, access: runway-api, licence: "Runway terms", price: "28 credits/s, min 56 credits", status: candidate}
+  - {id: veo3.1, role: hosted video, provider: Google via Runway, access: runway-api, licence: "Runway terms; third-party terms not found", price: "40 credits/s with audio, 20 without", status: candidate}
+  - {id: veo3.1_fast, role: hosted video, provider: Google via Runway, access: runway-api, licence: "Runway terms; third-party terms not found", price: "15 credits/s with audio, 10 without", status: candidate}
+  - {id: seedance2_5, role: hosted video, provider: ByteDance via Runway, access: runway-api, licence: "Runway terms; third-party terms not found", price: "20/30/68 credits/s at 480p/720p/1080p, min 80 credits", status: candidate}
+  - {id: seedance2_5_flash, role: hosted video, provider: ByteDance via Runway, access: runway-api, licence: "Runway terms", price: "per-second rate not captured, min 52 credits", status: unverified}
+  - {id: kling_4, role: hosted video, provider: Kuaishou via Runway, access: runway-api, licence: "Runway terms", price: "15.7 credits/s at 720p, 23.5 at 1080p (list price from 2026-12-01)", status: candidate}
+  - {id: kling_4_5, role: hosted video, provider: Kuaishou via Runway, access: runway-api, licence: "Runway terms", price: "6.6 credits/s 480p draft, 24.6 at 1080p", status: candidate}
+  - {id: wan3, role: hosted video, provider: Alibaba via Runway, access: runway-api, licence: "Runway terms; no open weights exist", price: "5/10/20 credits/s at 480p/720p/1080p", status: candidate}
+  - {id: wan3_prime, role: hosted video, provider: Alibaba via Runway, access: runway-api, licence: "Runway terms", price: "6.8/14/28 credits/s", status: candidate}
+  - {id: happywan, role: hosted video, provider: Alibaba via Runway, access: runway-api, licence: "Runway terms; no public weights or licence", price: "5/10/20 credits/s plus same per input-video second", status: candidate}
+  - {id: hailuo3, role: hosted video, provider: MiniMax (MiniMax H3) via Runway, access: runway-api, licence: "Runway terms", price: "10 credits/s at 768p, 15 at 2K", status: candidate}
+  - {id: gemini_omni_flash_1.2, role: hosted video, provider: Google via Runway, access: runway-api, licence: "Runway terms", price: "2 credits/s at 360p to 21 at 4K; 720p/1080p not captured", status: candidate}
+  - {id: gemini_omni_flash, role: hosted video, provider: Google via Runway, access: runway-api, licence: "Runway terms", price: "10 credits/s, 720p", status: candidate}
+  - {id: pixverse_v7, role: hosted video, provider: PixVerse via Runway, access: runway-api, licence: "Runway terms", price: "3.552 credits/s at 480p to 26.64 at 2K", status: candidate}
+  - {id: magi-2, role: hosted video, provider: Sand AI, access: "own invite-only API or resellers; not on Runway", licence: "flagship unpublished", price: unverified, status: unverified}
+  # --- Runway images ---
+  - {id: gen4_image, role: reference image, provider: Runway, access: runway-api, licence: "Runway terms", price: "5 credits 720p, 8 credits 1080p", status: candidate}
+  # --- Gemini API ---
+  - {id: gemini-4-hydrogen, role: film reviewer (video+audio in), provider: Google, access: gemini-api, licence: "Gemini API terms (paid tier data not used for training)", price: "$1.50 per 1M input tokens, $7.50 per 1M output", status: candidate}
+  - {id: gemini-4-neon, role: film reviewer, provider: Google, access: gemini-api, licence: "Gemini API terms", price: "$3.00 per 1M input, $15 per 1M output", status: candidate}
+  - {id: gemini-nano-banana-3, role: reference image, provider: Google, access: gemini-api, licence: "Gemini API terms", price: "about $0.0336 per 1K image, $0.113 per 4K", status: candidate}
+  - {id: gpt-image-2.6, role: reference image, provider: OpenAI via Runway, access: runway-api, licence: "not checked", price: "5 to 19 credits (excerpts conflict)", status: unverified}
+  # --- open-weight images ---
+  - {id: black-forest-labs/FLUX.2-klein-4B, role: reference image, provider: Black Forest Labs, access: self-host, licence: "Apache-2.0", price: "free; about 13 GB VRAM", status: candidate}
+  - {id: black-forest-labs/FLUX.2-klein-9B, role: reference image, provider: Black Forest Labs, access: self-host, licence: "FLUX non-commercial licence: not usable commercially", price: free, status: candidate}
+  - {id: black-forest-labs/FLUX.2-dev, role: reference image, provider: Black Forest Labs, access: self-host, licence: "FLUX non-commercial licence; commercial terms unclear", price: free, status: unverified}
+  - {id: black-forest-labs/FLUX.1-schnell, role: stills, provider: Black Forest Labs, access: "self-host (Modal L40S)", licence: "Apache-2.0", price: free, status: in-use-in-toolkit}
+  - {id: Qwen/Qwen-Image, role: stills and sheets, provider: Alibaba Qwen, access: self-host, licence: "Apache-2.0", price: free, status: in-use-in-toolkit}
+  - {id: Qwen/Qwen-Image-Edit-2511, role: masked and reference edit, provider: Alibaba Qwen, access: "self-host (Runpod A100 80GB)", licence: "Apache-2.0", price: "free; about $0.12 per candidate measured", status: in-use-in-toolkit}
+  - {id: diffusers/stable-diffusion-xl-1.0-inpainting-0.1, role: retouch, provider: community, access: self-host, licence: "CreativeML OpenRAIL++ (use restrictions)", price: free, status: in-use-in-toolkit}
+  # --- open-weight video ---
+  - {id: Wan-AI/Wan2.2-TI2V-5B, role: open video, provider: Alibaba Wan-AI, access: "self-host (Modal A100 or L4)", licence: "Apache-2.0", price: "free; 24 GB with offload, 80 GB without", status: in-use-in-toolkit}
+  - {id: Wan-AI/Wan2.2-I2V-A14B, role: open video, provider: Alibaba Wan-AI, access: self-host, licence: "Apache-2.0", price: "free; 80 GB", status: candidate}
+  - {id: Wan-AI/Wan2.2-Animate-2-14B, role: character animation, provider: Alibaba Wan-AI, access: self-host, licence: "Apache-2.0", price: "free; tuned for 8x A800", status: candidate}
+  - {id: minimaxai/minimax-h3, role: open video, provider: MiniMax, access: self-host, licence: "MiniMax H3 Community License: excludes EU, UK, Korea, USA; US$20M revenue cap; UI attribution; no use of outputs to train other models", price: "free; 33B parameters; VRAM not stated", status: candidate}
+  - {id: sand-ai/MAGI-2-preview, role: open video, provider: Sand AI, access: self-host, licence: "Apache-2.0", price: "free; 8 Hopper GPUs listed", status: candidate}
+  # --- audio ---
+  - {id: elevenlabs-creator-plan, role: narration, music and sound effects, provider: ElevenLabs, access: "app and api", licence: "paid-plan commercial licence", price: "public $22/month 121,000 credits; owner account shows 441,650", status: in-use-in-toolkit}
+  - {id: eleven_v3, role: narration, provider: ElevenLabs, access: api, licence: "paid-plan commercial licence", price: "$0.08 per 1,000 characters (API list)", status: candidate}
+  - {id: eleven-music, role: music, provider: ElevenLabs, access: api, licence: "commercial terms conflict between pages", price: "$0.15 per minute", status: unverified}
+  - {id: eleven-sound-effects, role: sound effects, provider: ElevenLabs, access: api, licence: "paid-plan commercial licence", price: "40 credits/s or 200 flat; $0.12 per minute", status: candidate}
+  - {id: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, role: narration, provider: Alibaba Qwen, access: "self-host (Modal L4)", licence: "Apache-2.0", price: free, status: in-use-in-toolkit}
+  - {id: ACE-Step/ACE-Step-v1-3.5B, role: music, provider: ACE-Step, access: self-host, licence: "Apache-2.0 (card silent on commercial use)", price: free, status: in-use-in-toolkit}
+  - {id: openai/whisper-large-v3, role: transcription, provider: OpenAI, access: self-host, licence: "MIT on GitHub, apache-2.0 on Hugging Face", price: "free; about 10 GB", status: candidate}
+  - {id: m-bain/whisperX, role: transcription and alignment, provider: community, access: self-host, licence: "BSD-2-Clause; diarization model CC-BY-4.0 with gated access", price: "free; under 8 GB", status: candidate}
+  # --- publishing and runtime ---
+  - {id: youtube-data-api-v3, role: publish, provider: Google, access: api-oauth, licence: "YouTube API Services Terms", price: "1 unit per upload (100 a day default); 10,000 units a day other calls", status: candidate}
+  - {id: youtube-analytics-api, role: revenue reporting, provider: Google, access: "api-oauth, monetary scope", licence: "YouTube API Services Terms", price: free, status: candidate}
+  - {id: instagram-content-publishing, role: publish, provider: Meta, access: api-oauth, licence: "Meta platform terms", price: free, status: unverified}
+  - {id: github-actions-schedule, role: scheduler, provider: GitHub, access: workflow, licence: "GitHub terms", price: "$12 a month included on Free plan (private repos)", status: candidate}
+  - {id: modal-gpu, role: managed GPU, provider: Modal, access: modal-jobs, licence: n/a, price: "L4 $0.74/h, L40S $1.99/h, A100 80GB $2.69/h", status: in-use-in-toolkit}
+  - {id: runpod-gpu, role: managed GPU, provider: Runpod, access: api, licence: n/a, price: "4090 $0.89/h, L40S $1.09/h, A100 PCIe 80GB $2.09/h", status: in-use-in-toolkit}
+  - {id: colab-pro-plus, role: interactive GPU, provider: Google, access: browser, licence: "Colab terms; unattended use not confirmed", price: "owned subscription", status: in-use-in-toolkit}
+  # --- strategic models named in U12, not researched in D1 ---
+  - {id: "Claude Fable 5.2 / Sonnet 5.5 / Haiku 5.5", role: strategy and scripting, provider: Anthropic, access: "not researched in D1", licence: unverified, price: unverified, status: unverified}
