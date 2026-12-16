@@ -2628,6 +2628,123 @@
       },
       "path": "jobs/sheets-selfish-giant-redo2-frost-20261216/sheets.ipynb",
       "sha256": "2bae4ed89a718c4cf661e4540b915edf5589c8a47b9e3f72b68064915b38c73a"
+    },
+    {
+      "bytes": 1370547,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "4cdd654376c3e9b8bb8f667198c66f96264156bc10fc7fe45e670c714b5d9a5e",
+        "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 51.0,
+            "anchor-frost-default--c2": 49.4,
+            "anchor-frost-default--c3": 49.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c1.png",
+      "sha256": "dc7acc16b2aef69da21401199a38f0ee712323297a787e2946b0ab78248c5d00"
+    },
+    {
+      "bytes": 1345851,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "4cdd654376c3e9b8bb8f667198c66f96264156bc10fc7fe45e670c714b5d9a5e",
+        "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 51.0,
+            "anchor-frost-default--c2": 49.4,
+            "anchor-frost-default--c3": 49.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c2.png",
+      "sha256": "8a7e7c2903e85561f3058b54178a57e073ab08bd42ca0721b0fa9b914b35b77c"
+    },
+    {
+      "bytes": 1328269,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "4cdd654376c3e9b8bb8f667198c66f96264156bc10fc7fe45e670c714b5d9a5e",
+        "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 51.0,
+            "anchor-frost-default--c2": 49.4,
+            "anchor-frost-default--c3": 49.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c3.png",
+      "sha256": "ce60f71a351e714e7938a54583e9649db739f21cd6fefbf3603900074fc1873a"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -3622,6 +3739,66 @@
         "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo2-frost-20261216/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T04:38:54.419915+00:00",
+      "detail": {
+        "actual_units": 1.66,
+        "files": [
+          "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c1.png",
+          "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c2.png",
+          "sheets/sheets-selfish-giant-redo2-frost-20261216/anchor-frost-default--c3.png"
+        ],
+        "input_zip_sha256": "4cdd654376c3e9b8bb8f667198c66f96264156bc10fc7fe45e670c714b5d9a5e",
+        "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-frost-default--c1": 51.0,
+            "anchor-frost-default--c2": 49.4,
+            "anchor-frost-default--c3": 49.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T04:38:54.440706+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo2-frost-20261216",
+        "members": [
+          "anchor-frost-default--c1.png",
+          "anchor-frost-default--c2.png",
+          "anchor-frost-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo2-frost-20261216/outputs.tar",
+        "outputs_tar_sha256": "c1e4dc5adf53a6ff3a2a3cbe667ec1110705eff1e90741e573c5aca99ff8a55d"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],
