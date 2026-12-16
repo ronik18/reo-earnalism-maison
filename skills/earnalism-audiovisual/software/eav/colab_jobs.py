@@ -82,6 +82,10 @@ EDIT_DEFAULT_CFG = 4.0
 EDIT_BF16_FROM_GIB = 70
 EDIT_INT8_FROM_GIB = 30
 EDIT_SKIP_MODULES = ("img_in", "txt_in", "time_text_embed", "norm_out", "proj_out")
+# Optional top-level spec "placement" of an edit job: "offload" (default: model CPU offload, one large part on the GPU at
+# a time) or "gpu" (the whole pipeline on the GPU). "gpu" is a BENCHMARK-FIRST trial (references/speed-cost-benchmarks.md,
+# candidate 2): it needs min_vram_gib EDIT_BF16_FROM_GIB or more and is used only when the transformer loads bf16.
+EDIT_PLACEMENTS = ("offload", "gpu")
 # Sheets (reference-v1, spec 2026-12-14 3.2): character anchor sheets and empty location plates from Qwen-Image, the
 # text-to-image sibling of the edit model (Apache-2.0), bf16 on an 80 GB GPU, 3 candidates each (<key>--c<N>.png).
 # The owner picks once and the picks are frozen by sha256 (refsheets.freeze); an edit then reads them as its plate
@@ -782,6 +786,18 @@ def min_vram_gib(spec: dict) -> int:
     if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= hi:
         raise ValueError(f"min_vram_gib must be an integer from {lo} to {hi} (GiB of GPU memory; "
                          f"30 needs an A100 40 GB, 70 an A100 80 GB), not {v!r}")
+    return v
+
+
+def edit_placement(spec: dict) -> str:
+    """An edit job's optional top-level placement (EDIT_PLACEMENTS; default "offload"). "gpu" keeps the whole pipeline
+    on the GPU, so it is built only for a GPU that loads the transformer bf16 (min_vram_gib EDIT_BF16_FROM_GIB or more)."""
+    v = spec.get("placement", EDIT_PLACEMENTS[0])
+    if v not in EDIT_PLACEMENTS:
+        raise ValueError(f"edit placement must be one of {', '.join(EDIT_PLACEMENTS)}, not {v!r}")
+    if v == "gpu" and min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
+        raise ValueError(f"edit placement \"gpu\" keeps the whole bf16 pipeline on the GPU: set \"min_vram_gib\": "
+                         f"{EDIT_BF16_FROM_GIB} or more in the spec, not {min_vram_gib(spec)}")
     return v
 
 
@@ -2294,7 +2310,9 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         _check_model(kind, spec, EDIT_REPO)
         items, members = _edit_items(record, spec)
         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
+        placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
         return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE,
+                            **({"placement": placement} if placement != EDIT_PLACEMENTS[0] else {}),
                             **({"pilot": pilot["job"]} if pilot.get("job") else {})},   # lesson 2: the batch's pilot
                 "files": members, "repo": EDIT_REPO, "revision": "resolved-at-run-time",
                 "steps": compute["steps"], "compute": compute, "diffusers": EDIT_DIFFUSERS,

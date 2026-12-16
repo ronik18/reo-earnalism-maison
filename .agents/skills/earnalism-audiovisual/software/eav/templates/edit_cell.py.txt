@@ -237,8 +237,11 @@ gpu = torch.cuda.get_device_properties(0)
 VRAM_GIB = gpu.total_memory / 2**30
 PRECISION = precision_for(VRAM_GIB, BF16_FROM_GIB, INT8_FROM_GIB)
 SKIPPED = kept_bf16(PRECISION, SKIP_MODULES)
-print("GPU", gpu.name, "%.1f GiB;" % VRAM_GIB, "transformer", PRECISION,
-      "; text encoder bf16; VAE decode float32; model CPU offload (one large part on the GPU at a time)")
+# Placement: model CPU offload unless the job asks for the whole pipeline on the GPU (job.json "placement": "gpu", a
+# benchmark trial) AND the transformer loads bf16 here; a quantized load always offloads.
+PLACEMENT = "gpu" if JOB.get("placement") == "gpu" and PRECISION == "bf16" else "offload"
+print("GPU", gpu.name, "%.1f GiB;" % VRAM_GIB, "transformer", PRECISION, "; text encoder bf16; VAE decode float32;",
+      "whole pipeline on the GPU" if PLACEMENT == "gpu" else "model CPU offload (one large part on the GPU at a time)")
 if SKIPPED:
     print("kept in bf16 (not quantized):", ", ".join(SKIPPED))
 if PRECISION != "bf16":
@@ -304,7 +307,10 @@ if todo:
     transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_REPO, subfolder="transformer", **kw)
     pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, transformer=transformer,
                                                      torch_dtype=torch.bfloat16)
-    pipe.enable_model_cpu_offload()
+    if PLACEMENT == "gpu":
+        pipe.to("cuda")
+    else:
+        pipe.enable_model_cpu_offload()
     pipe.set_progress_bar_config(disable=True)
     if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):
         # Canvas items (a true masked outpaint) and mask items (a repaint of boxes of the source) share it. QwenImageEditInpaintPipeline takes exactly the components loaded above
@@ -312,7 +318,8 @@ if todo:
         # twice; the transformer reads zero_cond_t from img_shapes in either pipeline. Its own offload hooks go on the
         # same modules (each pipeline re-installs them after every call).
         inpaint = QwenImageEditInpaintPipeline(**pipe.components)
-        inpaint.enable_model_cpu_offload()
+        if PLACEMENT != "gpu":   # on the GPU the shared components are already there; no hooks to install
+            inpaint.enable_model_cpu_offload()
         inpaint.set_progress_bar_config(disable=True)
     MODEL_LOAD_S = round(time.time() - _load_started, 1)
     print("model loaded in %.1f s (with any download of the weights in this session)" % MODEL_LOAD_S)
@@ -361,7 +368,7 @@ def decode_f32(latents, width, height):
             return pipe.image_processor.postprocess(image, output_type="pil")[0]
     finally:
         pipe.vae.to(torch.bfloat16)
-        pipe.maybe_free_model_hooks()  # offload the VAE again
+        pipe.maybe_free_model_hooks()  # offload the VAE again (nothing to do when the pipeline stays on the GPU)
 
 
 import diffusers
@@ -370,7 +377,8 @@ MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELIN
               "licences": LICENCES, "gpu": gpu.name, "vram_gib": round(VRAM_GIB, 1),
               "transformer_precision": PRECISION, "transformer_kept_bf16": SKIPPED,
               "text_encoder_precision": "bf16", "vae_decode": "float32",
-              "offload": "enable_model_cpu_offload", "output_size": "source size (LANCZOS)",
+              "offload": "none (whole pipeline on the GPU)" if PLACEMENT == "gpu" else "enable_model_cpu_offload",
+              "output_size": "source size (LANCZOS)",
               "torch": torch.__version__, "cuda": torch.version.cuda,
               "seconds_per_image": SECONDS, "peak_vram_gib": PEAK_VRAM, "model_load_s": MODEL_LOAD_S}
 if RESUMED:

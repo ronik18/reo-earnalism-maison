@@ -26,10 +26,12 @@ SCENE = "f01s001"
 # the cell's per-item peak VRAM and its own outside-the-mask count (review of the fixes), and once more that day for
 # the intro's "Disconnected?" sentence (an edit job has no per-item resume: the only cell that differs); then for the
 # per-item resume itself (the intro sentence back to "finished items are kept", record_item's facts and journal_facts
-# in the clock cell, the edit cell's journal and model_load_s: cells 0, 8 and 10 differ); job.json and inputs unchanged
+# in the clock cell, the edit cell's journal and model_load_s: cells 0, 8 and 10 differ); and on 16 Dec 2026 for the
+# edit cell's optional placement (job.json "placement": "gpu"; the default offload path is the same calls, only the
+# edit cell differs); job.json and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "b70565406a23d6cf38e3f3860f4a8a096b1ad571f921a3cc0c137a773d6e65a5"}
+                 "notebook": "80df95ff613e9bb36d03627e6114557c159af88e1d84dcf3f30be720cae04662"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import
