@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T21:44Z",
+ "at": "2026-12-16T22:54Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "26206dab",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -8,12 +8,12 @@
  "active_external_jobs": [
   {
    "provider": "runpod",
-   "route": "runpod-jobs workflow, run 49908975155",
-   "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+   "route": "runpod-jobs workflow, run 49925001474",
+   "job": "edit-thakurda-v2-f01s008-round2a-20261216",
    "title": "thakurda",
-   "requested": "2026-12-16T21:28Z",
+   "requested": "2026-12-16T22:54Z",
    "reserved_usd": 9.85,
-   "provider_ledger_key": "edit-thakurda-v2-f01s008-20261216b-l1of2#1",
+   "provider_ledger_key": "edit-thakurda-v2-f01s008-round2a-20261216#1",
    "on_loss": "read the workflow run; fetch and merge the branch; `modal-fetch` then `import` for the job (the import settles the row at the estimate); confirm in the run's log that the pod was terminated; the owner reads the console bill for `modal-settle`"
   }
  ],
@@ -23,7 +23,7 @@
  "agents_running": [],
  "agents_note": "No worker is running.",
  "next_package": "G3",
- "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots in two legs of ten candidates): the reviewed plan is approved and both legs are built (`-20261216b-l1of2`, `-l2of2`). Colab gave no A100 in six answered attempts on 16 Dec (20:58 to 21:24 UTC, HTTP 503 each), so leg 1 runs on RunPod under the owner's standing instruction. Next: (1) when the run ends, fetch and merge the result commit, `modal-fetch`, `import`, log forecast against settled cost in decisions.jsonl; (2) `check-candidates`, independent review of the ten pictures (watch light leaking from the plate's candle and dark window, the two neighbours' identities, hands); (3) fix leg 2's instructions if the review says so; (4) leg 2 only after leg 1 has settled, because one leg's worst case takes most of the US$15 managed-GPU part: six Colab attempts first, before any `exchange-stage` (colab-operations.md section 13), then RunPod; (5) pick, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json).",
+ "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots). Iteration 1: leg 1 (shots 1-5) ran on RunPod and was reviewed independently: 0 of 10 clean, the room of the plate lost in 9; only shot 2 c2 has no high defect. Its leg 2 was superseded unrun. Iteration 2: the seven people shots carry rewritten instructions that name the room (specs/v2-f01s008/edit-spec-r2.json, hand-edits-r2.json). The 14-candidate request was refused by the balance check before any pod; it is split: leg a (shots 1, 3, 4, 5, 7) is running on RunPod; leg b (shots 8, 9 and the reframes 6, 10; specs/v2-f01s008/edit-spec-r2b.json) is not built. Next: (1) when leg a ends, fetch and merge, `modal-fetch`, `import`, log forecast against settled cost; (2) `check-candidates`, `still-review sheet`, independent review against the plate and anchors, `still-review record`; (3) if the room now holds, build leg b with the same wording (fix what the review names first) and change the compose template in eav/refsheets.py with this evidence; if it does not, stop spending and take the two-pass route to the owner as a design question; (4) leg b: six Colab attempts before any staging, then RunPod, a leg of at most 11 candidates fits the balance the workflow read; (5) pick, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json). The contract allows three iterations.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
