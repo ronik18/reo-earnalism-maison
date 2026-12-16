@@ -1864,6 +1864,40 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40": {
+   "key": "f01s008-1--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu appears to stand in front of the chouki (its headboard and sheet are behind/below him) rather than sit on it as instructed.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A thin vertical black line (hanging wire or cord) runs from the top edge down the right-hand wall at about 85% across.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The chadar's end stripes are beige/tan rather than the canon's grey.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "Window is a plain square frame with thin bars and no visible plate-style shutter; wall is smudged grey streaks, only loosely matching the plate's whitewash.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "25ba7a6f36f5c22e7c7658c8ceef2a1fc07323993a1a76311caf8715bc314a9a": {
    "key": "f01s008-1--c2",
    "kind": "still",
@@ -1896,6 +1930,40 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524": {
+   "key": "f01s008-1--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both of his hands are in clear view resting on his knees, although the instruction says hands stay out of frame.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low slatted-top bench with plain curved legs and no carved headboard or sides, unlike the plate's chouki; the floor at bottom right is pale tan/orange-wood, not red-oxide.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Chadar end stripes are peach/orange rather than grey; kurta is cream rather than white.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Strong hard sun patch and shadow on the left wall and floor, more theatrical than plain daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74": {
@@ -1960,6 +2028,46 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "7c2ab7ae5e265d75c2b1672ad6bdcf1b0b68e5464a2b18f5191615d8aafbee99": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The barred window at top right shows pure black behind the bars (night window carried over from the plate) in a supposedly bright-daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "The young neighbour's hands are not resting in his lap but planted on the mat in front of his knees, long arms, fingers curled/merged into near-fists so five fingers cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The young neighbour's skin is much darker than the anchor's mid-brown; the elder's shirt has a standing collar with a two-button placket rather than the anchor's open collar and chest pocket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "Wall is a hard white-to-cream gradient on the left with an abrupt pale-blue wall at right, giving inconsistent light; the chouki at right edge shows only a bedpost, acceptable but different headboard from plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The elder's hands on his knees have long, elongated fingers; four fingers per hand are clear, thumbs not clearly readable.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "83c33741c17b726e6aceb2ebe1a6f6d04c3c7bcc6f0e533fe5851e081843f674": {
    "key": "f01s008-3--c1",
    "kind": "still",
@@ -2006,6 +2114,46 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "9a387ac0cdec00504e7e374986336b60cf2d5e71164622f735dc54bd01068462": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window above them is a solid black/dark-brown panel behind the grille, with no sky: night-window carried over, not daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window grille has fat bulbous bars in a lattice and a flat grey frame, unlike the plate's slim square-barred window with open shutter; no side wall, plain cream wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A small brown/grey object is cut off at the bottom right edge by the mat (unidentifiable).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The elder has an odd grey tuft/ponytail behind his neck not in the anchor; the young man's brown cloth is drawn as a long hanging sash rather than a tied waist cloth.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "All four hands on knees have long splayed fingers; the elder's right hand (viewer right) has a bumpy thumb edge; finger counts look like four plus an unclear thumb.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "b912b4e24f55cc2b12d2f411471b6269386930d426163cdf8b79e4e200647c6c": {
    "key": "f01s008-3--c2",
    "kind": "still",
@@ -2044,6 +2192,46 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "2c70e10b49115819e8df557dcb14ab43993353e503144b5e38dd2a230cfda37e": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the floor in front of the chouki is a black-moustached grey-haired neighbour in a cream kurta, not the bald, white-moustached old man.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground standing man has a large grey-white moustache and bald crown with cream chadar (the elder neighbour), not the specified grey-haired, curled black-moustached neighbour with beige maroon-bordered chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window shows near-black behind the bars (night window), wall is flat grey: not plain daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is drawn as a short plain bench/stool with a white sheet and no carved headboard; the seated man is on the floor, not on it.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's hands on the floor have long thin splayed fingers (about four each); not clearly five.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d": {
@@ -2126,6 +2314,86 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "d301a3acb35e7592ae7e04aacbb364dfb174036da3843d02fdfc2ec2ee883a3b": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the smiling man sitting on the chouki is a dark-grey-haired, black-moustached man in plain white kurta and trousers (a third neighbour or stranger), with hair, no white side tufts, not bald, no chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window at upper right is black behind the bars (night window carried over from the plate) in a daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The foreground neighbour's chadar is cream with no maroon border, and he is bald on the crown with a thick grey hair mass, differing from the anchor's grey short hair.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's hands are clasped between his knees, fingers interlocked and not countable.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "A small grey hair curl sticks out above the door frame behind the foreground man's head, reads as a stray mark.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "2f5553d420d8eb81a1e1d12f2339177f8d8e4ff1135f6760da3e8f14406b334d": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Faces of all five men are shown: both standing men are in profile/three-quarter with moustaches and visible features, and the seated men show their profiles, one with a moustache, although the instruction says their faces are not shown and they have backs to camera.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu's hands rest visibly in his lap holding a yellowish folded paper/cloth item, contrary to hands out of view and an unrequested object.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "One standing man has a tan cloth hanging down his chest like a sash from the shirt placket, and the two standing men are not distinct in costume; the men are not dressed like the three neighbours of picture 3 (no chadar, no chest pocket).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu is drawn small with a plain white kurta; his chadar with grey stripes is not visible.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "limbs",
+     "detail": "Kailas's left foot and the seated men's bare feet are drawn flat and one bare foot sits under the chouki edge with unclear toes.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c": {
    "key": "f01s008-5--c1",
    "kind": "still",
@@ -2172,6 +2440,46 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "17d830658b05ec7eba43c5e74bb771e526e8262023ddf75cf273a36906f45ee1": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Faces of the men are shown: both standing men face the camera/side with moustache and beard visible, and the three seated men are in profile with faces, beard and moustache visible, against the instruction that their backs are to camera and faces not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "One standing man wears a red-and-black checked scarf (plaid) round his neck and has a stubble beard; one seated figure has shoulder-length brown hair and a smooth face (reads as a woman or boy) and wears a pale blue-grey dhoti; the men are not the white-dressed neighbours.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Kailas babu holds a brown-paper packet tied with twine in both hands in clear view, contrary to hands out of view.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Ceiling is a flat taupe slab with no wooden beams as in the plate, and the window frame is skewed with a tilted top edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu wears black shoes on the floor and his moustache is thicker, shorter than the anchor's curled moustache.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "c82208f329f6baadc417ac2a89a70283052f027333dd892478a833b675a7ae22": {
    "key": "f01s008-5--c2",
    "kind": "still",
@@ -2216,6 +2524,86 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "971940d1f4a131fd37021b546399d7ec507f5685def9bdbda4bb7d5797df7d38": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the chouki is a grey-haired, curled-black-moustached neighbour with a beige chadar over his shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window is black behind a grey frame with bars (night window) in a daylight shot.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The bundle under the elder's arm is a smooth olive-green cloth pillow-like roll, not a thick brown-paper-wrapped tobacco bundle.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low plain table-bench with short legs and no carved headboard or sides, and the room wall has an odd recessed pale corner column; differs from the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The elder wears a cream kurta with standing collar and no cream chadar over his left shoulder; the seated man's brown chadar is a plain brown strap.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "1bb1750135ecb055f5040ad8e7c29caf3b425667f295062d9f925eeda2706e69": {
+   "key": "f01s008-7--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing: the man seated on the chouki is the young black-haired, thick-black-moustached neighbour, wearing a beige chadar he should not have; he is worried not smiling.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "light",
+     "detail": "The window is dark/black behind the bars with odd branching Y-shaped bars (malformed grille, night window).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The elder's bundle is a rounded tan object bound by a loop of rope, reading as a loaf, helmet or pot rather than a thick plain brown-paper-wrapped bundle of tobacco.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a low table with a white sheet, short turned legs and no headboard, unlike the plate's chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The seated man's left hand (viewer right) is a flat splayed hand on the sheet with unclear finger separation; the elder's gripping hand shows thumb and four fingers curled round the bundle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
