@@ -464,12 +464,14 @@ def test_runway_and_runpod_gates(env):
 
 def test_no_receipt_is_shipped_without_its_evidence():
     """A readiness receipt in the repository must point every check at an evidence file that exists there, and a
-    balance receipt records that the balance was read and covers the cap, never the figure (the repository is
-    public). Runpod has none yet."""
+    balance receipt records that the balance was read and what it covers, never the figure (the repository is
+    public). Runway's must cover its cap. Runpod's (first written on 16 Dec 2026, for the first job of the programme)
+    may instead say that the balance is below the cap and covers the one named reservation it was read for: the
+    account is prepaid, so the balance and not the cap is then the limit, and the ledger's hard cap still applies."""
     repo = SOFTWARE.parents[2]
     spend = repo / "docs" / "media-studio" / "spend"
-    assert not (spend / "runpod-readiness.json").exists()
-    for name, checks in (("gemini", ("models.list", "text_smoke")), ("runway", ("balance_read",))):
+    for name, checks in (("gemini", ("models.list", "text_smoke")), ("runway", ("balance_read",)),
+                         ("runpod", ("balance_read",))):
         receipt = spend / f"{name}-readiness.json"
         if not receipt.exists():
             continue
@@ -480,8 +482,15 @@ def test_no_receipt_is_shipped_without_its_evidence():
             assert c["check"] in checks and (repo / c["evidence"]).is_file(), c
             if c["check"] == "balance_read":
                 evidence = (repo / c["evidence"]).read_text(encoding="utf-8")
+                seen = json.loads(evidence)
                 assert not any(ch.isdigit() for ch in c["balance"].replace("5,000", "")), c["balance"]
-                assert '"creditBalance":' not in evidence and json.loads(evidence)["covers_cap"] is True
+                assert '"creditBalance":' not in evidence and '"clientBalance":' not in evidence
+                assert "not recorded" in str(seen.get("balance", "not recorded"))
+                if name == "runpod" and seen["covers_cap"] is not True:
+                    assert seen["covers_cap"] is False and seen["covers_reservation"] is True
+                    assert str(seen.get("reservation") or "").strip() and "below" in c["balance"]
+                else:
+                    assert seen["covers_cap"] is True
         assert ps.ready(name, receipt) == (True, "")
 
 

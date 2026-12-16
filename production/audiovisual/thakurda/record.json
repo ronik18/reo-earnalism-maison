@@ -479828,6 +479828,128 @@
       },
       "path": "jobs/edit-thakurda-reffix-release-injob-20261216/edit.ipynb",
       "sha256": "7665444ed8ab57b42a3146afcebb643d5f65ed464012b45310651973b0a8a81e"
+    },
+    {
+      "bytes": 1869967,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "458273da0118898cb7c446e722dd43da08c6291bc8bda809d58ef9626bcd0c03",
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0487,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 2.0,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-nayanjor-ruin-day--c1": 39.14
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "release_check_in_job": {
+            "held_after_release_gib": 0.009,
+            "held_limit_gib": 1,
+            "interrupt": "raised by this job's own per-step hook (the pipeline's callback_on_step_end) in the first candidate's call; no outside runner, no KeyboardInterrupt, no Stop button",
+            "interrupt_made_inside_job": true,
+            "readings": {
+              "after_release": {
+                "at": "after_release",
+                "nvidia_smi_used_mib": 543,
+                "torch_memory_allocated_bytes": 9568256,
+                "torch_memory_allocated_gib": 0.009,
+                "torch_memory_reserved_bytes": 23068672,
+                "torch_memory_reserved_gib": 0.021
+              },
+              "before_release": {
+                "at": "before_release",
+                "nvidia_smi_used_mib": 41207,
+                "torch_memory_allocated_bytes": 41152377856,
+                "torch_memory_allocated_gib": 38.326,
+                "torch_memory_reserved_bytes": 42662363136,
+                "torch_memory_reserved_gib": 39.732
+              }
+            },
+            "release_step": "the GPU cell's release step (_RELEASE), run unchanged",
+            "released": true,
+            "second_pass": {
+              "items_made": [
+                "plate-nayanjor-ruin-day--c1"
+              ],
+              "peak": {
+                "at": "second_pass_peak",
+                "torch_max_memory_allocated_bytes": 42023649280,
+                "torch_max_memory_allocated_gib": 39.138,
+                "torch_max_memory_reserved_bytes": 42666557440,
+                "torch_max_memory_reserved_gib": 39.736
+              },
+              "per_item_peak_vram_gib": {
+                "plate-nayanjor-ruin-day--c1": 39.14
+              },
+              "ran_in_full_through_the_edit_cell": true,
+              "reset_peak_memory_stats_before": true
+            },
+            "stop_after_steps_asked": 10,
+            "stop_exception": "_ReleaseCheckStop (a BaseException subclass private to this cell)",
+            "stopped_after_steps": 10,
+            "stopped_item": "plate-nayanjor-ruin-day--c1",
+            "verdict_rule": "the release step's own rule: memory still allocated after the release is 1 GiB or more means the stopped run was not let go. The second pass's peak is recorded here and in model.peak_vram_gib; code does not judge it (compare it with an uninterrupted run of the same candidate)"
+          },
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-nayanjor-ruin-day--c1": 153.3
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-release-injob-20261216/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "6a2cc0fc5664691f41d61d8e1d7ebd27d72c4c22a5cadfed8238af8ac80d75bb"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -528221,6 +528343,131 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T18:54:34.911716+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-reffix-release-injob-20261216/plate-nayanjor-ruin-day--c1.png"
+        ],
+        "input_zip_sha256": "458273da0118898cb7c446e722dd43da08c6291bc8bda809d58ef9626bcd0c03",
+        "job_id": "edit-thakurda-reffix-release-injob-20261216",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0487,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 2.0,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-nayanjor-ruin-day--c1": 39.14
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "release_check_in_job": {
+            "held_after_release_gib": 0.009,
+            "held_limit_gib": 1,
+            "interrupt": "raised by this job's own per-step hook (the pipeline's callback_on_step_end) in the first candidate's call; no outside runner, no KeyboardInterrupt, no Stop button",
+            "interrupt_made_inside_job": true,
+            "readings": {
+              "after_release": {
+                "at": "after_release",
+                "nvidia_smi_used_mib": 543,
+                "torch_memory_allocated_bytes": 9568256,
+                "torch_memory_allocated_gib": 0.009,
+                "torch_memory_reserved_bytes": 23068672,
+                "torch_memory_reserved_gib": 0.021
+              },
+              "before_release": {
+                "at": "before_release",
+                "nvidia_smi_used_mib": 41207,
+                "torch_memory_allocated_bytes": 41152377856,
+                "torch_memory_allocated_gib": 38.326,
+                "torch_memory_reserved_bytes": 42662363136,
+                "torch_memory_reserved_gib": 39.732
+              }
+            },
+            "release_step": "the GPU cell's release step (_RELEASE), run unchanged",
+            "released": true,
+            "second_pass": {
+              "items_made": [
+                "plate-nayanjor-ruin-day--c1"
+              ],
+              "peak": {
+                "at": "second_pass_peak",
+                "torch_max_memory_allocated_bytes": 42023649280,
+                "torch_max_memory_allocated_gib": 39.138,
+                "torch_max_memory_reserved_bytes": 42666557440,
+                "torch_max_memory_reserved_gib": 39.736
+              },
+              "per_item_peak_vram_gib": {
+                "plate-nayanjor-ruin-day--c1": 39.14
+              },
+              "ran_in_full_through_the_edit_cell": true,
+              "reset_peak_memory_stats_before": true
+            },
+            "stop_after_steps_asked": 10,
+            "stop_exception": "_ReleaseCheckStop (a BaseException subclass private to this cell)",
+            "stopped_after_steps": 10,
+            "stopped_item": "plate-nayanjor-ruin-day--c1",
+            "verdict_rule": "the release step's own rule: memory still allocated after the release is 1 GiB or more means the stopped run was not let go. The second pass's peak is recorded here and in model.peak_vram_gib; code does not judge it (compare it with an uninterrupted run of the same candidate)"
+          },
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-nayanjor-ruin-day--c1": 153.3
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -169,7 +169,7 @@ The first paid test run is what checks these. If it fails on one of them, the fi
 
 ## The stopped-run release check on this route (16 Dec 2026)
 
-**IMPLEMENTED, TESTED OFFLINE ONLY. NOT RUN ON A GPU.** The Colab check relied on an outside runner to interrupt a
+**Run once on a GPU, 16 Dec 2026** (result below). The Colab check relied on an outside runner to interrupt a
 notebook. A pod runs the notebook once and nobody can interrupt its kernel, so an edit job can carry the check inside
 itself: it stops itself with its own step hook, runs the release step, reads the memory, and makes every candidate in
 a second pass (colab-profiles.md section 7, "The release check built into the job").
@@ -197,5 +197,18 @@ than one page of pods is outside what this route is for. Found by an independent
 against nine failure modes; the two it rated as needing a fix before the next job are this one and the sweep's own
 workflow. Its lower-priority notes, not yet done: terminate before the cost read in the clean-up, keep the worst-case
 row when an unknown create is never confirmed terminated, handle SIGTERM in the runner, and give the result download
-loop an end check. None of this has been exercised by a real job since the change.
+loop an end check.
 
+## First job of the media-studio programme (16 Dec 2026)
+
+Job `edit-thakurda-reffix-release-injob-20261216` (the release check built into the job), on the owner's words "Run
+RunPod check" and "Allow 6.50 reserve". Worst-case reservation US$6.45; recorded estimate US$0.31 for 520 s from
+create to terminate on an NVIDIA A100 80GB PCIe; the pod was terminated and the account listed no pod afterwards.
+Result: measured on a GPU once, 16 Dec 2026: job `edit-thakurda-reffix-release-injob-20261216` on the RunPod route, NVIDIA A100 80GB PCIe (79.3 GiB), bf16. Stopped after 10 of 40 steps with 38.326 GiB allocated (nvidia-smi 41,207 MiB); after the release step 0.009 GiB allocated (nvidia-smi 543 MiB): `released: true`. The second pass made the candidate in full and peaked at 39.138 GiB allocated (39.736 reserved), against 39.16 GiB for an uninterrupted run and 77.46 to 77.67 GiB in the two failed Colab checks. 0 pixels changed outside the mask.
+
+What this run exercised of the 16 Dec route changes: the strict pod list (the duplicate check before the create, the
+workflow's sweep job) answered by the live service in the one accepted shape. The separate scheduled workflow
+`runpod-sweep.yml` was not exercised (it runs from the default branch only). The pilot envelope was counted by hand:
+a reserve row in `docs/media-studio/spend/provider-ledger.jsonl` before the request, settled at the recorded estimate
+afterwards; `modal-request` does not do this itself yet. The estimate is not the bill: the RunPod console bill is the
+owner's to read, and the provider ledger row stays unreconciled until it is entered.

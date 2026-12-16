@@ -37,8 +37,10 @@ provider, never reads a credential and never stores one.
 - Readiness is separate from money. `reserve` for `gemini` is refused with "authentication and smoke tests not
   recorded" until `gemini-readiness.json` beside the ledger records a successful authenticated `models.list` and a
   successful text smoke test from the target runtime, each with date, HTTP status 200 and model id. `runway` and
-  `runpod` need a `balance_read` receipt ("balance read not recorded"). No receipt is shipped, so every reservation
-  is refused today.
+  `runpod` need a `balance_read` receipt ("balance read not recorded"). Receipts exist since 16 Dec 2026 for all
+  three providers. Runway's says its balance covers the cap. Runpod's says its balance is below the US$15 cap and
+  covers the one reservation it was read for: the account is prepaid, so the balance is then the limit, it is read
+  again before each job, and the ledger's hard cap still applies. No receipt holds a balance figure.
 - Smoke allowance (`--purpose smoke`, owner, 16 Dec 2026): Gemini's policy `smoke` block allows at most four
   `gemini-3.1-flash-lite` reservations (released ones excluded) whose counted sum stays at or under US$0.02, attempt 1
   only, no grounding or caching. Its receipt needs only `models.list`; every other check (baseline, month and pilot

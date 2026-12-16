@@ -417,7 +417,7 @@ is Runtime → Restart session, then Run all (the finished pictures are kept).
 
 ### The release check built into the job (16 Dec 2026)
 
-**Status: IMPLEMENTED, TESTED OFFLINE WITH A STAND-IN TORCH. NOT RUN ON A GPU.** Nothing below is a memory result.
+**Status: Measured on a GPU once, 16 Dec 2026: job `edit-thakurda-reffix-release-injob-20261216` on the RunPod route, NVIDIA A100 80GB PCIe (79.3 GiB), bf16. Stopped after 10 of 40 steps with 38.326 GiB allocated (nvidia-smi 41,207 MiB); after the release step 0.009 GiB allocated (nvidia-smi 543 MiB): `released: true`. The second pass made the candidate in full and peaked at 39.138 GiB allocated (39.736 reserved), against 39.16 GiB for an uninterrupted run and 77.46 to 77.67 GiB in the two failed Colab checks. 0 pixels changed outside the mask.** One run, one card, one plate. It shows the release for a stop made inside the job between two denoising steps; the Colab case (an outside interrupt at an arbitrary point, the stopped run held by the kernel's saved error) was not run again with this release step.
 
 The Colab check needed an outside runner to interrupt the notebook and start it again. A RunPod pod cannot be
 interrupted from outside (one start per pod), so an edit job can now do both inside itself. Ask for it with a

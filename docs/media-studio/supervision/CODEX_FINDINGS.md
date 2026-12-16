@@ -259,3 +259,27 @@ final page), and the scheduled sweep is its own workflow with its own concurrenc
 terminated; SIGTERM; an end check for the download loop) are listed in `references/runpod-route.md` and are open.
 `tests/test_runpod.py`: 39 passed, offline. No job was run; no spend; no provider change. The separate sweep workflow
 runs on schedule only once it is on the default branch, which needs the owner's merge.
+
+## Self-report for audit (2026-12-16T18:57Z): first RunPod job of the programme, and a test the principal changed
+
+Not a supervisor finding. Recorded so the audit can evaluate it.
+
+1. One GPU job ran under the pilot envelope on the owner's words "Run RunPod check" and "Allow 6.50 reserve": the
+   stopped-run release check built into the job (`edit-thakurda-reffix-release-injob-20261216`), on the existing
+   RunPod route. Worst-case reservation US$6.45; recorded estimate US$0.31; pod terminated; account idle afterwards.
+   Result in `runpod/release-check-result-20261216.json`: released (38.326 GiB at the stop, 0.009 GiB after, second-pass
+   peak 39.138 GiB on an A100 80 GB). Stated limit: an in-job stop between two denoising steps, one run; the Colab
+   outside-interrupt case was not run again.
+2. The principal's first figure to the owner for the reservation (about US$5.30 to 5.80, ask US$6) was an estimate
+   and was low; it was corrected to US$6.45 (ask US$6.50) before anything was requested.
+3. `tests/test_provider_spend.py::test_no_receipt_is_shipped_without_its_evidence` pinned "Runpod has none yet" and
+   "covers the cap". A RunPod receipt now exists, and its balance is below the US$15 cap. The principal pushed the
+   receipt in commit `99c5ec70` without running that test file, so that head fails this one test; the next commit
+   fixes it. The test now accepts a RunPod receipt whose evidence says `covers_cap: false` and
+   `covers_reservation: true` with the reservation named, and still refuses any balance figure. Runway's rule is
+   unchanged. Reason: the account is prepaid, so with a balance under the cap the balance is the limit; the ledger's
+   US$15 hard cap is unchanged. This is a change to a test the principal wrote the code for; an independent look is
+   welcome.
+4. The pilot-envelope reservation was entered by hand (`provider-spend reserve`, then `settle` at the estimate);
+   `modal-request` does not do it. The row is unreconciled until the owner reads the console bill.
+
