@@ -14,6 +14,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from eav import benchfixtures as bf
 from eav import benchrate as br
 from eav import cli
 
@@ -387,8 +388,39 @@ def hand_packet():
          "pair": {"left": L1, "right": L2}},
         {"fixture_id": "D-A-1", "items": [{"review_id": A1, "task": "audio"}]},
         {"fixture_id": "D-A-3", "items": [{"review_id": A3, "task": "audio"}]},
-        {"fixture_id": "D-E-2", "items": [{"review_id": E2, "task": "image_edit"}]},
-        {"fixture_id": "HO-P-1", "items": [{"review_id": "r0000000000f1", "task": "video"}]}]}
+        {"fixture_id": "D-E-2", "items": [{"review_id": E2, "task": "image_edit"}]}]}
+
+
+PLAN = ROOT / "docs/media-studio/stack/benchmark-plan.json"
+HO_STAGE, HO_SEED = "stage3", "ab" * 32
+HO_VIDEO = ["HO-P-1", "HO-P-2", "HO-M-1", "HO-M-2", "HO-Y-1", "HO-Y-2", "HO-R-1", "HO-R-2", "HO-L-1", "HO-L-2",
+            "HO-X-1", "HO-X-2"]
+
+
+def held_out_envelope(folder, ids, stage=HO_STAGE, seed=HO_SEED):
+    """A SYNTHETIC held-out envelope, for the binding rules only: a development record stored under each held-out id,
+    a seal over those made-up records with an opening recorded, the real plan marked frozen, and an order file.
+    No real held-out text exists in the repository and none is read."""
+    setdoc = json.loads(SETJ.read_text())
+    folder.mkdir()
+    entries = []
+    for eid in bf.expected_held_out_ids(setdoc):
+        role, cat, code = bf.parse_id(eid)
+        rec = record("D-L-C1")
+        rec["id"], rec["role"] = eid, "held_out"
+        raw = bf.canonical_bytes(rec)
+        if eid in ids:
+            (folder / f"{eid}.json").write_bytes(raw)
+        entries.append({"id": eid, "category": cat, "set": bf.set_of(role, cat, code),
+                        "tasks": bf.expected_tasks(cat), "bytes": len(raw), "sha256": bf.sha256_hex(raw)})
+    seal = {"schema": bf.SEAL_SCHEMA, "sealed_at": "2026-01-01T00:00:00Z", "storage": "synthetic test storage",
+            "author_note": "synthetic test seal", "entries": entries, "root_sha256": bf._root(entries),
+            "opened_at": "2026-01-02T00:00:00Z", "opened_record": "synthetic test opening"}
+    plan = json.loads(PLAN.read_text())
+    plan["status"] = "frozen"
+    order = {"schema": br.ORDER_SCHEMA, "stage": stage, "seed_sha256": seed, "fixtures": list(ids),
+             "first_left": {i: True for i in ids}}
+    return {"seal": seal, "plan": plan, "order": order, "dir": folder}
 
 
 TASK_OF = {L1: ("video", "D-L-C1"), L2: ("video", "D-L-C1"), A1: ("audio", "D-A-1"), A3: ("audio", "D-A-3"),
@@ -402,6 +434,7 @@ class Sheets(unittest.TestCase):
         self.rubric = json.loads(RUBRIC.read_text())
         self.n = 0
         self.packet = hand_packet()
+        self.dir = DEV
 
     def put(self, doc, name=None):
         self.n += 1
@@ -412,7 +445,7 @@ class Sheets(unittest.TestCase):
         return take_sheet(self.rubric, rid, task, fid, **over)
 
     def check(self):
-        return br.check_ratings(self.packet, self.rubric, json.loads(SETJ.read_text()), DEV, self.tmp)
+        return br.check_ratings(self.packet, self.rubric, json.loads(SETJ.read_text()), self.dir, self.tmp)
 
     def rules(self):
         return sorted({e.split(":")[0] for e in self.check()["errors"]})
@@ -540,6 +573,8 @@ class TestRules(Sheets):
         self.assertEqual(self.rules(), ["R11", "R2"])
 
     def test_held_out_record_is_a_gate(self):
+        self.packet = {"schema": br.PACKET_SCHEMA, "stage": "t", "seed_sha256": "0" * 64, "fixtures": [
+            {"fixture_id": "HO-P-1", "items": [{"review_id": "r0000000000f1", "task": "video"}]}]}
         s = take_sheet(self.rubric, "r0000000000f1", "video", "D-L-C1")   # keys of a real record, id from the packet
         s["checklist"] = {"c1": "yes", "zz": "no"}                         # unchecked: no record for HO-P-1
         self.put(s)
@@ -573,8 +608,8 @@ class TestRules(Sheets):
 
 # ---------------------------------------------------------------- summary
 
-def key_for(entries):
-    return {"schema": br.KEY_SCHEMA, "stage": "t", "seed_sha256": "0" * 64,
+def key_for(entries, stage="t", seed="0" * 64):
+    return {"schema": br.KEY_SCHEMA, "stage": stage, "seed_sha256": seed,
             "entries": {rid: {"fixture_id": f, "candidate": c, "take": 1, "original_sha256": "1" * 64,
                               "review_sha256": "2" * 64} for rid, (f, c) in entries.items()}}
 
@@ -585,10 +620,19 @@ class TestSummary(Sheets):
         self.entries = {L1: ("D-L-C1", "cand_a"), L2: ("D-L-C1", "cand_b"), A1: ("D-A-1", "cand_a"),
                         A3: ("D-A-3", "cand_a"), E2: ("D-E-2", "cand_b")}
 
+        self.env = None
+
+    def key(self):
+        return key_for(self.entries, self.packet["stage"], self.packet["seed_sha256"])
+
     def summary(self):
         r = self.check()
         self.assertEqual(r["errors"], [])
-        s = br.summarise(r, key_for(self.entries), self.rubric)
+        binding = None
+        if r["role"] == "held_out":
+            binding = br.bind_held_out(r, json.loads(SETJ.read_text()), self.dir, seal=self.env["seal"],
+                                       plan=self.env["plan"], order=self.env["order"])
+        s = br.summarise(r, self.key(), self.rubric, binding)
         return s, br.render_summary(s)
 
     def test_acceptance_visual_branch(self):
@@ -613,7 +657,7 @@ class TestSummary(Sheets):
     def test_only_take_one_counts(self):
         self.put(self.take(L1))                              # take 1 of cand_a: accepted
         self.put(self.take(L2))                              # a re-roll of cand_a in this test's key
-        k = key_for({L1: ("D-L-C1", "cand_a"), L2: ("D-L-C1", "cand_a")})
+        k = key_for({**self.entries, L1: ("D-L-C1", "cand_a"), L2: ("D-L-C1", "cand_a")})
         k["entries"][L2]["take"] = 2
         r = self.check()
         self.assertEqual(r["errors"], [])
@@ -681,10 +725,10 @@ class TestSummary(Sheets):
 
     def test_development_pairs_never_clear(self):
         # eight pairs, all one way, but on development fixtures: no verdict word at all
-        pk = {"schema": br.PACKET_SCHEMA, "stage": "t", "seed_sha256": "0", "fixtures": []}
+        pk = {"schema": br.PACKET_SCHEMA, "stage": "t", "seed_sha256": "0" * 64, "fixtures": []}
         ent = {}
-        for i in range(1, 9):
-            fid = f"D-P-{i}"
+        dev_ids = [f"D-{c}-{k}" for c in "PMYR" for k in ("C1", "C2")]
+        for i, fid in enumerate(dev_ids, 1):
             l, r = f"r{i:012x}", f"r{i + 100:012x}"
             pk["fixtures"].append({"fixture_id": fid, "items": [{"review_id": l, "task": "video"},
                                                                  {"review_id": r, "task": "video"}],
@@ -697,19 +741,167 @@ class TestSummary(Sheets):
         self.assertIn("development fixtures: not a finding", text)
         self.assertEqual(s["arms"]["ai_blind"]["pairs"][0]["verdict"]["verdict"], "no_clear_difference")
 
-    def _held_out(self, wins_a, total=8, arm="ai_blind"):
-        pk = {"schema": br.PACKET_SCHEMA, "stage": "t", "seed_sha256": "0", "fixtures": []}
+    def _held_out(self, wins_a, total=8, arm="ai_blind", takes=True):
+        """Eight held-out pairs inside a valid synthetic envelope (see held_out_envelope)."""
+        ids = HO_VIDEO[:total]
+        pk = {"schema": br.PACKET_SCHEMA, "stage": HO_STAGE, "seed_sha256": HO_SEED, "fixtures": []}
         ent = {}
-        for i in range(1, total + 1):
-            fid = f"HO-P-{i}"
+        for i, fid in enumerate(ids, 1):
             l, r = f"r{i:012x}", f"r{i + 100:012x}"
             pk["fixtures"].append({"fixture_id": fid, "items": [{"review_id": l, "task": "video"},
                                                                  {"review_id": r, "task": "video"}],
                                    "pair": {"left": l, "right": r}})
             ent[l], ent[r] = (fid, "cand_a"), (fid, "cand_b")
             self.put(pair_sheet(fid, l, r, "left" if i <= wins_a else "right", arm=arm))
+            if takes:
+                self.put(take_sheet(self.rubric, l, "video", "D-L-C1", arm=arm))
+                self.put(take_sheet(self.rubric, r, "video", "D-L-C1", arm=arm))
+        if self.env is None:
+            self.env = held_out_envelope(self.tmp.parent / (self.tmp.name + "-held"), ids)
+            self.addCleanup(shutil.rmtree, self.env["dir"], True)
+            self.dir = self.env["dir"]
         self.packet, self.entries = pk, ent
         return self.summary()
+
+    def _held_out_cli(self, *extra, drop=()):
+        """Run the real command on the current held-out packet; returns (rc, out)."""
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        for name, doc in (("packet", self.packet), ("key", self.key()), ("seal", self.env["seal"]),
+                          ("plan", self.env["plan"]), ("order", self.env["order"])):
+            write(base / f"{name}.json", doc)
+        argv = ["ratings-summary", "--packet", str(base / "packet.json"), "--key", str(base / "key.json"),
+                "--rubric", str(RUBRIC), "--set", str(SETJ), "--dir", str(self.dir), "--ratings", str(self.tmp)]
+        for name in ("seal", "plan", "order"):
+            if name not in drop:
+                argv += [f"--{name}", str(base / f"{name}.json")]
+        return run_cli(*argv, *extra)
+
+    def assertNoFinding(self, rc, out, rule):
+        self.assertEqual(rc, 1, out)
+        self.assertIn(rule, out)
+        self.assertNotIn("CLEAR DIFFERENCE", out)
+        self.assertNotIn("clear_difference", out)
+        self.assertNotIn("Traceback", out)
+
+    def test_held_out_cli_valid_envelope_is_clear(self):
+        self._held_out(8)
+        rc, out = self._held_out_cli()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("CLEAR DIFFERENCE", out)
+        self.assertIn("held-out confirmation: stage stage3; seal root", out)
+        rc, out = self._held_out_cli("--json")
+        doc = json.loads(out)
+        self.assertEqual(doc["role"], "held_out")
+        self.assertEqual(doc["binding"]["seal_root_sha256"], self.env["seal"]["root_sha256"])
+
+    def test_b0_held_out_without_seal_plan_or_order(self):
+        self._held_out(8)
+        for name in ("seal", "plan", "order"):
+            self.assertNoFinding(*self._held_out_cli(drop=(name,)), "B0")
+        r = self.check()
+        with self.assertRaises(br.RateError):
+            br.summarise(r, self.key(), self.rubric)                       # the pure function refuses too
+        with self.assertRaises(br.RateError):
+            br.summarise(r, self.key(), self.rubric, {"held_out": True})   # a hand-made binding is not enough
+
+    def test_b2_unopened_or_altered_seal(self):
+        self._held_out(8)
+        self.env["seal"]["opened_at"] = self.env["seal"]["opened_record"] = None
+        self.assertNoFinding(*self._held_out_cli(), "B2")
+        self.env["seal"]["opened_at"], self.env["seal"]["opened_record"] = "2026-01-02T00:00:00Z", "x"
+        self.env["seal"]["root_sha256"] = "0" * 64
+        self.assertNoFinding(*self._held_out_cli(), "B2")
+
+    def test_b3_plan_not_frozen_or_stage_not_confirmation(self):
+        self._held_out(8)
+        self.env["plan"]["status"] = "draft"
+        self.assertNoFinding(*self._held_out_cli(), "B3")
+        self.env["plan"]["status"] = "frozen"
+        for stage in ("stage1", "screening", "t"):                         # a real non-confirmation stage, and names
+            self.packet["stage"] = self.env["order"]["stage"] = stage
+            self.assertNoFinding(*self._held_out_cli(), "B3")
+
+    def test_b4_order_for_another_seed_stage_or_fixtures(self):
+        self._held_out(8)
+        for k, v in (("seed_sha256", "cd" * 32), ("stage", "stage2"), ("fixtures", HO_VIDEO[:7])):
+            keep = self.env["order"][k]
+            self.env["order"][k] = v
+            self.assertNoFinding(*self._held_out_cli(), "B4")
+            self.env["order"][k] = keep
+
+    def test_b5_record_missing_or_not_the_sealed_one(self):
+        self._held_out(8)
+        f = self.dir / "HO-P-1.json"
+        f.write_bytes(f.read_bytes() + b" ")
+        self.assertNoFinding(*self._held_out_cli(), "B5")
+        f.unlink()
+        self.assertNoFinding(*self._held_out_cli(), "B5")
+
+    def test_b6_pair_without_take_sheets(self):
+        with self.assertRaises(br.RateError) as cm:
+            self._held_out(8, takes=False)
+        self.assertIn("B6", str(cm.exception))
+        self.assertNoFinding(*self._held_out_cli(), "B6")
+
+    def test_b1_key_of_another_packet(self):
+        self._held_out(8)
+        r = self.check()
+        for stage, seed in (("stage3", "cd" * 32), ("t", HO_SEED)):
+            with self.assertRaises(br.RateError) as cm:
+                br.summarise(r, key_for(self.entries, stage, seed), self.rubric)
+            self.assertIn("B1", str(cm.exception))
+        ent = dict(self.entries)
+        ent.pop(next(iter(ent)))
+        with self.assertRaises(br.RateError) as cm:
+            br.summarise(r, key_for(ent, HO_STAGE, HO_SEED), self.rubric)
+        self.assertIn("B1", str(cm.exception))
+
+    def test_packet_identity_is_checked_before_anything_is_claimed(self):
+        """The audit's envelope (BR-001): made-up HO ids, a one-character seed hash, a screening stage."""
+        self._held_out(8)
+        good = json.loads(json.dumps(self.packet))
+        cases = []
+        p = json.loads(json.dumps(good)); p["seed_sha256"] = "0"; cases.append((p, "P1"))
+        p = json.loads(json.dumps(good)); p["stage"] = "bad stage"; cases.append((p, "P1"))
+        p = json.loads(json.dumps(good)); p["fixtures"][2]["fixture_id"] = "HO-P-3"; cases.append((p, "P2"))
+        p = json.loads(json.dumps(good)); p["fixtures"][2]["fixture_id"] = "HO-Q-1"; cases.append((p, "P2"))
+        p = json.loads(json.dumps(good)); p["fixtures"][1]["fixture_id"] = "HO-P-1"; cases.append((p, "P3"))
+        p = json.loads(json.dumps(good))
+        p["fixtures"][1]["items"][0]["review_id"] = p["fixtures"][0]["items"][0]["review_id"]; cases.append((p, "P3"))
+        p = json.loads(json.dumps(good)); p["fixtures"][0]["items"][0]["review_id"] = "x1"; cases.append((p, "P3"))
+        p = json.loads(json.dumps(good)); p["fixtures"][0]["pair"]["right"] = p["fixtures"][0]["pair"]["left"]
+        cases.append((p, "P3"))
+        p = json.loads(json.dumps(good)); p["fixtures"][0]["fixture_id"] = "D-L-C1"; cases.append((p, "P4"))
+        for pk, rule in cases:
+            self.packet = pk
+            with self.assertRaises(br.RateError) as cm:
+                self.check()
+            self.assertIn(rule, str(cm.exception))
+            self.assertNoFinding(*self._held_out_cli(), rule)
+        self.packet = good
+        rc, out = self._held_out_cli()
+        self.assertEqual(rc, 0, out)
+
+    def test_audit_envelope_br001_is_refused(self):
+        """Eight pair-only sheets on HO-P-1..8 with stage 'screening' and seed hash '0': no finding, exit 1."""
+        pk = {"schema": br.PACKET_SCHEMA, "stage": "screening", "seed_sha256": "0", "fixtures": []}
+        ent = {}
+        for i in range(1, 9):
+            fid, l, r = f"HO-P-{i}", f"r{i:012x}", f"r{i + 100:012x}"
+            pk["fixtures"].append({"fixture_id": fid, "items": [{"review_id": l, "task": "video"},
+                                                                 {"review_id": r, "task": "video"}],
+                                   "pair": {"left": l, "right": r}})
+            ent[l], ent[r] = (fid, "cand_a"), (fid, "cand_b")
+            self.put(pair_sheet(fid, l, r, "left"))
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        write(base / "packet.json", pk)
+        write(base / "key.json", key_for(ent, "screening", "0"))
+        rc, out = run_cli("ratings-summary", "--packet", str(base / "packet.json"), "--key", str(base / "key.json"),
+                          "--rubric", str(RUBRIC), "--set", str(SETJ), "--dir", str(DEV), "--ratings", str(self.tmp))
+        self.assertNoFinding(rc, out, "P1")
+        self.assertIn("P2", out)
 
     def test_held_out_eight_of_eight_is_clear(self):
         s, text = self._held_out(8)
@@ -725,9 +917,11 @@ class TestSummary(Sheets):
 
     def test_arms_in_opposite_directions_block_a_clear_result(self):
         _, _ = self._held_out(8, arm="owner")
-        for i in range(1, 9):
+        for i, fid in enumerate(HO_VIDEO[:8], 1):
             l, r = f"r{i:012x}", f"r{i + 100:012x}"
-            self.put(pair_sheet(f"HO-P-{i}", l, r, "right", arm="ai_blind"))
+            self.put(pair_sheet(fid, l, r, "right", arm="ai_blind"))
+            self.put(take_sheet(self.rubric, l, "video", "D-L-C1", arm="ai_blind"))
+            self.put(take_sheet(self.rubric, r, "video", "D-L-C1", arm="ai_blind"))
         s, text = self.summary()
         self.assertEqual(s["arms"]["owner"]["pairs"][0]["verdict"]["verdict"], "clear_difference")
         self.assertEqual(s["across_arms"][0]["verdict"], "no_clear_difference")
@@ -736,7 +930,7 @@ class TestSummary(Sheets):
     def test_summary_refuses_on_errors(self):
         self.put(self.take(A1, arm="ai_blind"))
         write(self.tmp.parent / "pk-s.json", self.packet)
-        write(self.tmp.parent / "key-s.json", key_for(self.entries))
+        write(self.tmp.parent / "key-s.json", self.key())
         try:
             rc, out = run_cli("ratings-summary", "--packet", str(self.tmp.parent / "pk-s.json"), "--key",
                               str(self.tmp.parent / "key-s.json"), "--rubric", str(RUBRIC), "--set", str(SETJ),

@@ -154,3 +154,79 @@ Update, 2026-12-16T17:13Z, IA-006: the owner stored the Runpod key as a network 
 answered HTTP 200: the account is returned and idle (no pod, endpoint or volume, spend rate zero), 48 GPU types are
 listed, and the balance was read and is below the US$15 cap, so the balance is the working limit (figure not kept).
 No workload was started. Receipt `runpod/account-read-20261216.json`. Still open: the adapter, and any real job.
+
+## Unified coordination handoff: acknowledgement of access, ownership and protocol (2026-12-16T17:33Z)
+
+**Access (actual, not assumed).** The supervisor's private coordination folder on the owner's Mac was read through the
+Mac already attached to this session, read-only, between 17:23 and 17:33 UTC on 16 December 2026. Nothing was copied
+into this repository, nothing in that folder was written, and its balances, raw conversation recoveries and analytics
+were not opened. The private history's head at the time of reading was `08a88ccd`; the commit named in the handoff
+message, `1d212414`, is its ancestor (two commits earlier), so what was read is slightly newer than what was announced.
+
+| File read | Lines | sha256 |
+|---|---|---|
+| `PROGRAMME_CONTROL_CENTRE.md` | 67 | `9f258deb8573636a78814f4e00da42368889ac6d999b79564a05cbb5a0c0189d` |
+| `PROGRAMME_STATE.json` | 35 | `402831cc3b4cfcb785611fea762c05fd93deb42bc37da7baa580abfe95b47a1a` |
+| `OWNERSHIP_REGISTER.json` (package ids, field names, the F1 and release notes) | 433 | `ddc87658924ca4b17e893ef7eb5e664a8c542c25a4489693b370bc4b5e61477a` |
+| `CROSS_AGENT_ACTIONS.json` (id, responsible agent, priority, status and request of each action) | 633 | `f4f7033a6beaba681df2eae8ad1b0d50bf9b7a88a5a8d4f91a92691fd291e3bc` |
+| `COORDINATION_PROTOCOL.md` | 27 | `1522e5753f9c76c8672f18fb13f30ed27aa4a1d504dbca3ba0a2141fa236b898` |
+| `OWNER_EXCEPTION_CHECKLIST.md` | 15 | `7404b6248145e2ed293436b0a4391ec1a2e67f46aa64f78aa6837dda5292bb16` |
+| `PLATFORM_PREREQUISITE_REVIEW.md` | 11 | `b7c2721edc94266ecedc54bba89017b28d92d92d305866e61c136b2b4a01c282` |
+
+Also read in full: `CLAUDE_ACTION_QUEUE.md` and `BENCHRATE_AUDIT.md` as they stood at `08a88ccd`. Not read: the
+recovered conversation drafts, the instruction indexes, the generated requirement view, the financial reconciliation
+and the receipts files. Boundary: this access exists only while the owner's Mac is attached to the session; it is not
+a cloud path and nothing depends on it for continuation.
+
+**Ownership and protocol: acknowledged.** The matrix, task ledger and checkpoints in this folder stay the one
+implementation record, kept by this session. Codex owns its private coordination records (CX-01), the fixture audit
+(CX-02) and the clause audit (CX-03); it writes no file here. This session writes nothing in the private folder: its
+acknowledgements and dispositions are in this file, and Codex moves the action states on its side. F1 is not
+transferred; a second writer on any component needs an interface note and an acknowledgement here first. The action
+life cycle (open to closed, verification before closure, declined findings keep their reasons) is accepted. No merge,
+deployment, publication, purchase, key, project or provider change follows from any of this, and every further paid
+Gemini call stays blocked.
+
+**Discrepancies found while reading.**
+
+| # | What differs | Disposition |
+|---|---|---|
+| 1 | The message counts 19 actions; the file at `08a88ccd` holds 20 (ACT-015 was added by the 17:17 UTC cycle). 31 ownership records agree (28 packages and CX-01 to CX-03). | Routine drift between the message and the later commit; no action. |
+| 2 | The control centre's package counts (4 verified, 6 partially verified, 2 running, 5 blocked, 9 pending, 2 tested) are of an earlier cut. The ledger now reads 4 VERIFIED, 7 PARTIALLY VERIFIED, 2 TESTED, 1 RUNNING, 1 ACTIVE, 4 BLOCKED, 9 PENDING: A4 moved from RUNNING to PARTIALLY VERIFIED when its runner ended without a card, and E2 from BLOCKED through PENDING to ACTIVE when the Runpod key was stored and the adapter build began. | The ledger is the record; the private view follows it at its next cycle. |
+| 3 | ACT-005, S1 naming: **the handoff was wrong, the ledger is right.** `CLAUDE_PROGRAMME_HANDOFF.md` section 4 called S1 "Supervision set up". In the task ledger S1 is the provider spend ledger and readiness gates (commit `a729bc74`) and S2 the Gemini reviewer; the supervision set-up is not a package, it is rows S-1 to S-13 of the matrix. | ACCEPTED. The handoff row is corrected in this commit. The stale totals of the same action were already refreshed at 637 rows (`29882e8e`). |
+| 4 | ACT-006, Modal ceilings: three records differ. `AGENTS.md` (amendment of 8 December) gives a month ceiling of US$100 and says the per-title caps (US$10 and the overrides) stand. `production/audiovisual/rates.json`, `eav/budget.py` and `SKILL.md` give US$100000 for the month, the title and every override, citing a later owner sentence of 9 December 2026, "Consider no cap on modal.", which is logged in `production/audiovisual/thakurda/decisions.jsonl` (row of 2026-12-09T05:24) but was never added to `AGENTS.md`. That sentence was not given in this session; this session knows it only from those records. | NOT CHANGED, and not this session's to settle: nothing in code, rates, the skill text, `AGENTS.md` or at the provider is altered. Working rule until the owner confirms: `AGENTS.md` governs this programme, the mandate's pilot envelope does not include Modal at all, and this session starts no Modal job on the strength of the 9 December record. One owner question is added to the open list: should `AGENTS.md` carry the 9 December sentence, or do the 8 December figures stand? |
+| 5 | The platform review reads the current `videos.insert` reference as defaulting an omitted privacy setting to public, and distinguishes upload, search and general quota buckets. | ACCEPTED as a design requirement for F1, not yet re-read first-hand by this session: any private-upload test must send `status.privacyStatus` "private", include `status` in `part`, and verify the returned and the remote privacy before any claim. Recorded on F1 in the task ledger. The quota figures will be re-read first-hand when the F1 design is written; the ledger's existing note already marks the "no audit needed" statement as unconfirmed. |
+| 6 | Literal completeness of documents A, B and C: the supervisor says the newer owner requirement supersedes the earlier wording that treated the original export as optional. | ACCEPTED. `PREREQUISITES.md` does not call it optional in so many words, but IA-001 already stands as BLOCKED on the owner's export; nothing is marked complete from the consolidated mandate alone. |
+| 7 | ACT-009 (release check result). | Recorded: the runner ended at 17:13:29 UTC without a card, no job ran, no unit used (`b136f8c5`; decision row of 17:20 UTC). Ready for the supervisor's review. |
+
+### BR-001 / ACT-015 (P1): a held-out finding could be claimed from an unvalidated packet. ACCEPTED, fixed.
+
+Evaluation: the finding is correct. `summarise` decided "held-out" from the `HO-` prefix alone, `_packet_index`
+accepted any fixture id, stage and seed text, and the positive test pinned a clear result for an envelope that could
+not exist (HO-P-3 to HO-P-8 are not fixtures of the set). The arithmetic was right; the input domain was not guarded.
+
+Correction (`eav/benchrate.py`, `tests/test_benchrate.py`, `references/bench-plan.md`, mirror):
+
+- Packet identity, in `ratings-check` and `ratings-summary`: P1 shape, stage name and a 64-hex seed hash; P2 every
+  fixture id must be legal and, if held-out, one the set expects; P3 review ids well formed and unique, no fixture
+  twice, a pair must be two different takes of its fixture; P4 no mixing of development and held-out fixtures.
+- B1: the key must be the packet's own (stage, seed hash, every review id with its fixture).
+- A held-out packet is summarised only when bound: `--seal`, `--plan`, `--order` (B0 if one is absent); B2 a valid
+  seal that records its opening and lists every fixture; B3 a plan with no errors, status `frozen`, and the packet's
+  stage being its confirmation stage; B4 an order file with the same stage, seed hash and fixture list; B5 each record
+  in `--dir` byte-identical to the sealed record; B6 no pair counted without a take sheet for both sides in the same
+  arm. Every refusal exits 1 and prints no verdict word. The pure function refuses too, and a hand-made binding is not
+  accepted.
+- Two additions beyond the recommendation (P4 and B6), and one thing deliberately kept: `verdict`, `combine` and
+  `wilson` still work on plain counts, documented as arithmetic, not a finding.
+- Consequence, intended: the real plan is `draft` and the real seal is unopened, so no held-out summary can be
+  produced today by any input.
+
+Tests: the audit's own envelope is now a test (`test_audit_envelope_br001_is_refused`: exit 1, P1 and P2, no verdict
+word). The positive held-out tests run inside a valid synthetic envelope (made-up records stored under held-out ids, a
+seal over them with an opening, the plan marked frozen in memory, an order file); no real held-out text was read or
+exists in the repository. Run by the principal: `tests/test_benchrate.py`, `test_benchplan.py`,
+`test_benchfixtures.py`: 187 passed, 83 subtests (177 before); with `test_runpod_jobs.py`, `test_provider_spend.py`,
+`test_skill_files.py` and `test_make_pilot.py`: 282 passed. Not done: the saved synthetic dry-run texts were not
+regenerated (development packets print the same lines as before). Open for the supervisor: independent re-run.
+

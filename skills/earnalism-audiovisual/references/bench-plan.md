@@ -82,8 +82,22 @@ the fixture records (`eav/benchfixtures.py`; spec `docs/media-studio/stack/fixtu
   R3 checklist keys, R4 defect keys, R5 score keys, R6 score values (always, reference, speech, character), R7 AI-blind on
   audio, R8 text over 200 characters, R9 blinding break without a note, R10 duplicate (arm, rater, take), R11 pair does not
   match the packet. Gate G1: a held-out id has no record in `--dir`, so its checklist keys are not checked.
+  The packet itself is checked first, in both commands (exit 1): P1 shape, stage name, 64-hex seed hash; P2 a fixture id
+  that is not in this set (a development id must be legal, a held-out id must be one the set expects); P3 a malformed
+  or repeated review id, a fixture given twice, a pair that is not two different takes of its fixture; P4 development
+  and held-out fixtures in one packet.
 - `ratings-summary ... --key K [--json]` runs the checks, refuses on any error, then reports per arm, never pooled:
   one outcome per take by strict majority, acceptance derived from the rubric rule, per-candidate counts with a Wilson 90%
   interval and the words "not tested", and pair counts through `verdict`. Development fixtures print "development
   fixtures: not a finding" and never a verdict. Two arms are also compared without adding counts. No ranking is printed.
+  Only take 1 counts; a rated re-roll is listed, not counted. The key must be the packet's own (B1: same stage, same
+  seed hash, every review id with its fixture).
+- A held-out packet is summarised only when it is bound to what it claims, with `--seal S --plan P --order O`; an id
+  that starts with `HO-` proves nothing. Refusals (exit 1, no summary, no verdict word): B0 one of the three files not
+  given; B2 the seal is invalid, records no opening (`opened_at`, `opened_record`) or does not list a fixture; B3 the
+  plan has errors, is not `frozen`, or the packet's stage is not its confirmation stage; B4 the order file is for
+  another stage, seed or fixture list; B5 a record in `--dir` is missing or its bytes are not the sealed record;
+  B6 a pair is rated without a take sheet for both sides in the same arm. A bound summary prints the stage, the seal
+  root and the recorded opening. The helpers `verdict`, `combine` and `wilson` stay usable on plain counts: that is
+  arithmetic, not a finding.
 - A synthetic dry run (test patterns, scripted sheets, no finding) is saved under `docs/media-studio/stack/fixtures/dry-run/`.

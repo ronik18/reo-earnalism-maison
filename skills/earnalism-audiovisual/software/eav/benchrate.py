@@ -10,6 +10,15 @@ written outside the repository and is read only by `ratings-summary`.
 ERRORS (exit 1): R1 sheet shape, R2 unknown review id or fixture, R3 checklist keys, R4 defect keys, R5 score keys,
 R6 score values, R7 AI-blind arm on audio, R8 note or reason too long, R9 blinding break without a note,
 R10 duplicate sheet, R11 pair does not match the packet.
+PACKET (exit 1, both commands): P1 shape, stage name or seed hash; P2 a fixture id that is not in this set; P3 a review
+id that is malformed or repeated, a fixture given twice, or a pair that is not two different takes of its fixture;
+P4 development and held-out fixtures in one packet.
+BINDING (exit 1, `ratings-summary`): B1 the key does not belong to the packet. A held-out packet is summarised only
+when it is bound to the evidence it claims: B0 seal, plan or order not given; B2 the seal is invalid, unopened or does
+not list a fixture; B3 the plan has errors, is not frozen, or the packet's stage is not its confirmation stage; B4 the
+order file is for another stage, seed or fixture list; B5 a record in --dir is missing or is not the sealed record;
+B6 a pair is rated without a take sheet for both sides in the same arm. An id that merely starts with HO- proves
+nothing. The statistical helpers in benchplan stay usable on plain counts; that is arithmetic, not a finding.
 GATES (exit 0): G1 a fixture record is not available (held-out id), so its checklist keys are not checked.
 """
 import hashlib
@@ -21,6 +30,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from . import benchfixtures as bf
 from . import benchplan
 from .benchfixtures import ID_RE
 
@@ -37,6 +47,8 @@ ARM_LABEL = {"owner": "owner (one person's preference)",
 ARM_RATER = {"owner": "human", "ai_blind": "model-assisted"}
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REVIEW_ID = re.compile(r"^r[0-9a-f]{12}$")
+STAGE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,40}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 TAKE_KEYS = {"schema", "arm", "rater", "review_id", "checklist", "defects", "scores", "blinding_break"}
 TAKE_OPT = {"break_note", "note"}
 PAIR_KEYS = {"schema", "arm", "rater", "fixture_id", "left", "right", "choice"}
@@ -140,7 +152,7 @@ def make_seed(out, repo_root=None) -> str:
 
 
 def make_order(seed: bytes, ids, stage) -> dict:
-    if not isinstance(stage, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,40}", stage):
+    if not isinstance(stage, str) or not STAGE_RE.match(stage):
         raise RateError("the stage name must be 1 to 40 letters, digits, dot, dash or underscore")
     ids = list(ids)
     if not ids:
@@ -356,20 +368,68 @@ def anonymise(takes_path, seed_file, order_path, out_dir, key_out, repo_root=Non
 
 # ---------------------------------------------------------------- rating checks
 
-def _packet_index(packet):
-    items, pairs, fixture_of = {}, {}, {}
-    if packet.get("schema") != PACKET_SCHEMA or not isinstance(packet.get("fixtures"), list):
-        raise RateError(f"the packet schema must be {PACKET_SCHEMA}")
+def _short(x) -> str:
+    return repr(x)[:40]
+
+
+def _packet_index(packet, setdoc):
+    """Shape and identity of the packet (P1 to P4). Returns (items, pairs, fixture_of, role)."""
+    if (not isinstance(packet, dict) or packet.get("schema") != PACKET_SCHEMA
+            or not isinstance(packet.get("fixtures"), list)):
+        raise RateError(f"P1: the packet schema must be {PACKET_SCHEMA}")
+    try:
+        held_ids = set(bf.expected_held_out_ids(setdoc))
+    except (KeyError, TypeError, AttributeError):
+        raise RateError("the set manifest is malformed")
+    errs = []
+    if not (isinstance(packet.get("stage"), str) and STAGE_RE.match(packet["stage"])):
+        errs.append("P1: the packet has no valid stage name")
+    if not (isinstance(packet.get("seed_sha256"), str) and HEX64.match(packet["seed_sha256"])):
+        errs.append("P1: the packet's seed_sha256 is not 64 lowercase hex digits")
+    if not packet["fixtures"]:
+        errs.append("P1: the packet has no fixtures")
+    items, pairs, fixture_of, roles, fids = {}, {}, {}, set(), set()
     for fx in packet["fixtures"]:
         try:
-            for it in fx["items"]:
-                items[it["review_id"]] = it["task"]
-                fixture_of[it["review_id"]] = fx["fixture_id"]
+            fid, its = fx["fixture_id"], fx["items"]
+            parsed = bf.parse_id(fid)
+            if parsed is None or (parsed[0] == "held_out" and fid not in held_ids):
+                errs.append(f"P2: not a fixture of this set: {_short(fid)}")
+                continue
+            if fid in fids:
+                errs.append(f"P3: fixture given twice: {fid}")
+                continue
+            fids.add(fid)
+            roles.add(parsed[0])
+            if not isinstance(its, list) or not its:
+                raise TypeError
+            own = set()
+            for it in its:
+                rid, task = it["review_id"], it["task"]
+                if not (isinstance(rid, str) and REVIEW_ID.match(rid)):
+                    errs.append(f"P3: {fid}: not a review id: {_short(rid)}")
+                    continue
+                if rid in items:
+                    errs.append(f"P3: {fid}: review id appears twice in the packet: {rid}")
+                    continue
+                if task not in TASKS:
+                    errs.append(f"P1: {fid}: unknown task for {rid}")
+                    continue
+                items[rid], fixture_of[rid] = task, fid
+                own.add(rid)
             if "pair" in fx:
-                pairs[fx["fixture_id"]] = (fx["pair"]["left"], fx["pair"]["right"])
+                left, right = fx["pair"]["left"], fx["pair"]["right"]
+                if not (isinstance(left, str) and isinstance(right, str)) or left == right or not {left, right} <= own:
+                    errs.append(f"P3: {fid}: the pair is not two different takes of this fixture")
+                else:
+                    pairs[fid] = (left, right)
         except (KeyError, TypeError):
-            raise RateError("the packet is malformed")
-    return items, pairs, fixture_of
+            raise RateError("P1: the packet is malformed")
+    if len(roles) > 1:
+        errs.append("P4: the packet mixes development and held-out fixtures")
+    if errs:
+        raise RateError(*errs)
+    return items, pairs, fixture_of, roles.pop()
 
 
 def _dimensions(rubric):
@@ -406,7 +466,7 @@ def _keyset_msg(have, want, what):
 
 def check_ratings(packet, rubric, setdoc, dir_, ratings_dir) -> dict:
     """Validate every *.json sheet. Returns {errors, gates, take_sheets, pair_sheets, valid_takes, valid_pairs}."""
-    items, pairs, fixture_of = _packet_index(packet)
+    items, pairs, fixture_of, role = _packet_index(packet, setdoc)
     dims, defects_by_task, _ = _dimensions(rubric)
     defect_ids = set(setdoc.get("defect_ids", [])) if isinstance(setdoc, dict) else set()
     errors, gates, take_sheets, pair_sheets = [], [], [], []
@@ -462,7 +522,9 @@ def check_ratings(packet, rubric, setdoc, dir_, ratings_dir) -> dict:
         else:
             _check_pair(s, name, arm, rater, pairs, seen_pair, errors, pair_sheets)
     return {"errors": errors, "gates": gates, "take_sheets": take_sheets, "pair_sheets": pair_sheets,
-            "files": len(files), "pair_ids": pairs}
+            "files": len(files), "pair_ids": pairs, "role": role, "stage": packet["stage"],
+            "seed_sha256": packet["seed_sha256"], "fixture_of": fixture_of,
+            "fixture_ids": sorted(set(fixture_of.values()))}
 
 
 def _check_take(s, name, arm, rater, items, fixture_of, rec_for, dims, defects_by_task, defect_ids, seen, errors,
@@ -582,12 +644,92 @@ def _sheet_mean(sh):
     return sum(nums) / len(nums) if nums else None
 
 
-def summarise(check, key, rubric) -> dict:
-    """Per arm, never pooled. Outcomes are derived from the valid sheets only."""
+def _check_key(check, key):
+    """B1: the key must be the one written with this packet."""
+    if not isinstance(key, dict) or key.get("schema") != KEY_SCHEMA or not isinstance(key.get("entries"), dict):
+        raise RateError("B1: the key file is malformed")
+    if key.get("stage") != check["stage"] or key.get("seed_sha256") != check["seed_sha256"]:
+        raise RateError("B1: the key does not belong to this packet (stage or seed differs)")
+    for rid, fid in check["fixture_of"].items():
+        e = key["entries"].get(rid)
+        if (not isinstance(e, dict) or e.get("fixture_id") != fid or not isinstance(e.get("candidate"), str)
+                or not e["candidate"] or not isinstance(e.get("take"), int) or isinstance(e.get("take"), bool)):
+            raise RateError("B1: the key does not match the packet's review ids")
+    return key["entries"]
+
+
+def bind_held_out(check, setdoc, dir_, *, seal, plan, order) -> dict:
+    """B2 to B5: tie a held-out packet to the opened seal, the frozen plan's confirmation stage, the order file and the
+    sealed records. Raises RateError; returns the binding that `summarise` requires for a held-out packet."""
+    if check.get("role") != "held_out":
+        raise RateError("B0: this packet is not a held-out packet")
+    errs = []
+    entries = {}
+    if not isinstance(seal, dict):
+        errs.append("B2: the seal file is malformed")
+    else:
+        serr = []
+        good = bf._check_seal(seal, setdoc, serr)
+        errs += ["B2: " + m for m in serr]
+        if not (isinstance(seal.get("opened_at"), str) and bf.SEAL_TIME.match(seal["opened_at"])
+                and bf._str(seal.get("opened_record"))):
+            errs.append("B2: the seal records no opening (opened_at and opened_record): held-out ratings are not "
+                        "summarised before the recorded start of the confirmation stage")
+        entries = {e["id"]: e for e in good}
+    for fid in check["fixture_ids"]:
+        e = entries.get(fid)
+        if e is None:
+            if isinstance(seal, dict):
+                errs.append(f"B2: {fid} is not in the seal")
+            continue
+        f = Path(dir_) / f"{fid}.json"
+        try:
+            ok = f.is_file() and bf.sha256_hex(f.read_bytes()) == e.get("sha256")
+        except OSError:
+            ok = False
+        if not ok:
+            errs.append(f"B5: {fid}: the record in --dir is missing or is not the sealed record")
+    if not isinstance(plan, dict):
+        errs.append("B3: the plan file is malformed")
+    else:
+        try:
+            perr = benchplan.check(plan)["errors"]
+        except (KeyError, TypeError, AttributeError, ValueError):
+            perr = ["malformed"]
+        stages = plan.get("stages") if isinstance(plan.get("stages"), list) else []
+        mine = [st for st in stages if isinstance(st, dict) and st.get("id") == check["stage"]]
+        if perr:
+            errs.append(f"B3: the plan has {len(perr)} error(s); run bench-plan check")
+        elif plan.get("status") != "frozen":
+            errs.append("B3: the plan is not frozen")
+        if len(mine) != 1 or mine[0].get("purpose") != "confirmation":
+            errs.append("B3: the packet's stage is not the plan's confirmation stage")
+    of = order.get("fixtures") if isinstance(order, dict) else None
+    if (not isinstance(order, dict) or order.get("schema") != ORDER_SCHEMA or not isinstance(of, list)
+            or not all(isinstance(i, str) for i in of)):
+        errs.append("B4: the order file is malformed")
+    elif (order.get("stage") != check["stage"] or order.get("seed_sha256") != check["seed_sha256"]
+          or sorted(of) != check["fixture_ids"]):
+        errs.append("B4: the order file does not belong to this packet (stage, seed or fixtures differ)")
+    if errs:
+        raise RateError(*errs)
+    return {"held_out": True, "stage": check["stage"], "seed_sha256": check["seed_sha256"],
+            "fixture_ids": list(check["fixture_ids"]), "seal_root_sha256": seal["root_sha256"],
+            "opened_at": seal["opened_at"], "opened_record": seal["opened_record"]}
+
+
+def summarise(check, key, rubric, binding=None) -> dict:
+    """Per arm, never pooled. Outcomes are derived from the valid sheets only. A held-out packet needs the binding
+    from `bind_held_out`; without it nothing is summarised."""
     _, _, acc = _dimensions(rubric)
-    entries = key.get("entries") if isinstance(key, dict) else None
-    if not isinstance(entries, dict):
-        raise RateError("the key file is malformed")
+    entries = _check_key(check, key)
+    held = check["role"] == "held_out"
+    if held and not (isinstance(binding, dict) and binding.get("held_out") is True
+                     and binding.get("stage") == check["stage"]
+                     and binding.get("seed_sha256") == check["seed_sha256"]
+                     and binding.get("fixture_ids") == check["fixture_ids"]):
+        raise RateError("B0: a held-out packet is summarised only with the opened seal, the frozen plan and the "
+                        "order file (--seal, --plan, --order)")
     out = {}
     for arm in ARMS:
         takes_by = {}
@@ -600,11 +742,14 @@ def summarise(check, key, rubric) -> dict:
                 pairs_by.setdefault(sh["fixture_id"], []).append(sh["choice"])
         if not takes_by and not pairs_by:
             continue
+        if held:
+            for fid in sorted(pairs_by):
+                if not all(r in takes_by for r in check["pair_ids"][fid]):
+                    raise RateError(f"B6: {arm}: the pair on {fid} has no take sheet for both sides; a preference "
+                                    "is not counted without the checklist and defect check of each take")
         cands = {}
         rerolls = 0
         for rid, shs in sorted(takes_by.items()):
-            if rid not in entries:
-                raise RateError("a review id is missing from the key")
             if entries[rid].get("take") != 1:
                 # the design: take 1 decides acceptance and preference; a re-roll counts for cost only
                 rerolls += 1
@@ -630,8 +775,6 @@ def summarise(check, key, rubric) -> dict:
         by_pair = {}
         for fid, choices in sorted(pairs_by.items()):
             left_rid, right_rid = check["pair_ids"][fid]
-            if left_rid not in entries or right_rid not in entries:
-                raise RateError("a pair's review id is missing from the key")
             cl, cr = entries[left_rid]["candidate"], entries[right_rid]["candidate"]
             n = len(choices)
             nl, nr = choices.count("left"), choices.count("right")
@@ -645,7 +788,6 @@ def summarise(check, key, rubric) -> dict:
                 g["wins"][outcome] += 1
         pair_rows = []
         for (a, b), g in sorted(by_pair.items()):
-            held = all(i.startswith("HO-") for i in g["ids"])
             v = benchplan.verdict(g["wins"][a], g["wins"][b], g["ties"], held_out=held, rater=ARM_RATER[arm])
             pair_rows.append({"a": a, "b": b, "wins_a": g["wins"][a], "wins_b": g["wins"][b], "ties": g["ties"],
                               "fixtures": len(g["ids"]), "held_out": held, "verdict": v})
@@ -659,11 +801,17 @@ def summarise(check, key, rubric) -> dict:
                 if (po["a"], po["b"]) == (pa["a"], pa["b"]) and po["held_out"] and pa["held_out"]:
                     c = benchplan.combine(po["verdict"], pa["verdict"])
                     cross.append({"a": po["a"], "b": po["b"], "verdict": c["verdict"], "reason": c["reason"]})
-    return {"arms": out, "across_arms": cross}
+    return {"arms": out, "across_arms": cross, "role": check["role"],
+            "binding": ({k: binding[k] for k in ("stage", "seal_root_sha256", "opened_at", "opened_record")}
+                        if held else None)}
 
 
 def render_summary(s) -> str:
     L = []
+    if s.get("binding"):
+        b = s["binding"]
+        L += ["", f"held-out confirmation: stage {b['stage']}; seal root {b['seal_root_sha256']}; opened "
+                  f"{b['opened_at']} ({b['opened_record']})"]
     for arm in ARMS:
         a = s["arms"].get(arm)
         if not a:
@@ -733,6 +881,9 @@ def add_parsers(bs) -> None:
                                               "counts (arms never pooled; no ranking)")
     for f in ("packet", "key", "rubric", "set", "dir", "ratings"):
         c.add_argument(f"--{f}", required=True)
+    for f, h in (("seal", "the held-out seal, with its opening recorded"), ("plan", "the frozen benchmark plan"),
+                 ("order", "the order file the packet was made from")):
+        c.add_argument(f"--{f}", help=h + " (needed for a held-out packet)")
     c.add_argument("--json", action="store_true", help="one JSON document, keys sorted")
 
 
@@ -740,7 +891,7 @@ def _run_checks(args):
     packet = _load_json(args.packet, "the packet")
     rubric = _load_json(args.rubric, "the rubric")
     setdoc = _load_json(args.set, "the set manifest")
-    return check_ratings(packet, rubric, setdoc, args.dir, args.ratings), rubric
+    return check_ratings(packet, rubric, setdoc, args.dir, args.ratings), rubric, setdoc
 
 
 def cmd(args) -> int:
@@ -766,7 +917,7 @@ def cmd(args) -> int:
                   f"{r['pairs']} pair(s) in the packet")
             print("Next: give the rater the review folder and the rubric only; the key stays with the principal")
             return 0
-        res, rubric = _run_checks(args)
+        res, rubric, setdoc = _run_checks(args)
         if c == "ratings-check":
             print(render_check(res))
             print("Next: " + ("fix the errors, then check again" if res["errors"] else
@@ -776,7 +927,15 @@ def cmd(args) -> int:
             print(render_check(res))
             print("FAIL: the sheets have errors; no summary was made")
             return 1
-        s = summarise(res, _load_json(args.key, "the key file"), rubric)
+        binding = None
+        if res["role"] == "held_out":
+            if not (args.seal and args.plan and args.order):
+                raise RateError("B0: a held-out packet is summarised only with the opened seal, the frozen plan "
+                                "and the order file (--seal, --plan, --order); no summary was made")
+            binding = bind_held_out(res, setdoc, args.dir, seal=_load_json(args.seal, "the seal"),
+                                    plan=_load_json(args.plan, "the plan"),
+                                    order=_load_json(args.order, "the order file"))
+        s = summarise(res, _load_json(args.key, "the key file"), rubric, binding)
         if args.json:
             print(json.dumps({"checks": {"gates": res["gates"]}, **s}, sort_keys=True, indent=2))
         else:
