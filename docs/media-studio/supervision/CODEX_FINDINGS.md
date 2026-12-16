@@ -282,4 +282,11 @@ Not a supervisor finding. Recorded so the audit can evaluate it.
    welcome.
 4. The pilot-envelope reservation was entered by hand (`provider-spend reserve`, then `settle` at the estimate);
    `modal-request` does not do it. The row is unreconciled until the owner reads the console bill.
-
+5. Added 2026-12-16T19:08Z. A second pinned value changed, found by CI on `ea3d3d18` (1 failed, 5754 passed):
+   `tests/test_refsheets.py::LegacyTests::test_legacy_edit_items_unchanged`. The in-job release check added `STEP_HOOK`
+   to the edit cell (one assignment, and `**STEP_HOOK` on the two pipeline calls; empty in an ordinary job), so the
+   legacy fixture's notebook hash changed. Its `job.json` and `inputs.zip` hashes did not. Checked before re-recording:
+   with the edit cell of the commit before (`b962bbaf`) and everything else at head, the old hash returns, so the three
+   lines are the whole difference. The hash was re-recorded with a dated comment, as on the three earlier changes to
+   that cell the same day. The principal pushed the build without running that test file; the full suite was not run
+   locally before the push.

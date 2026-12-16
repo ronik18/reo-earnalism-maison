@@ -34,8 +34,10 @@ LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
                  # re-recorded 16 Dec (second time): the release in the GPU cell is now best-effort; and a third
                  # time that day: the release also empties the tensors still on the card (the GPU check showed
-                 # that emptying saved frames is not enough); only the GPU cell differs
-                 "notebook": "d3cee9f45d92d386a924822cc9a485ba4c3a156e0617080cd8a46d7f0bdf6938"}
+                 # that emptying saved frames is not enough); only the GPU cell differs. Re-recorded a fourth
+                 # time that day: the edit cell passes STEP_HOOK (empty in an ordinary job) to the two pipeline
+                 # calls for the in-job release check; with the cell of the commit before, the old hash returns
+                 "notebook": "e5dce31d3cb9d85b9371bad15598424464ce2e7494b00b1d808a32a0a7a0b9e6"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import
