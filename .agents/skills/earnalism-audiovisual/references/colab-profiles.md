@@ -369,14 +369,29 @@ and made nothing (1.03 CU). Cause: the kernel keeps the traceback of the interru
 and its saved traceback; clearing `sys.last_*` and collecting does not free it), and the frames in that traceback
 hold the pipeline. On a 40 or 48 GB card the second "Run all" after a Stop would itself have run out of memory.
 
-**The remedy (16 Dec 2026): every GPU notebook lets go of a stopped run before anything loads.** The GPU cell empties
-the frames of every saved traceback, collects, and prints `GPU memory this session still holds from an earlier run:
-N GiB` (with a line of advice at 1 GiB or more). Status: VERIFIED THROUGH SEPARATE TESTING — the leak and its release
-are reproduced in IPython 7.34 (the line Colab runs) and 9.19, and `tests/test_stopped_run_release.py` holds a model
-only through saved tracebacks and requires the release to free it. On a GPU it is IMPLEMENTED — VALIDATION PENDING:
-job `edit-thakurda-reffix-release-20261216` (one plate, interrupted and run again; expected peak near 39 GiB) is
-queued behind the placement job. Notebooks built before 16 Dec do not have the release: after a Stop, use Runtime →
-Restart session before running them again.
+**The remedy (16 Dec 2026): every GPU notebook lets go of a stopped run before anything loads.** The GPU cell runs
+two steps and then prints `GPU memory this session still holds from an earlier run: N GiB` (with a line of advice at
+1 GiB or more).
+
+1. It empties the frames of every saved traceback and collects. This frees a model that only frames' locals hold.
+2. If 1 GiB or more is still on the card, it empties every tensor that is on the card and prints `An earlier run in
+   this session was stopped with N GiB on the card; emptied K of its tensors`. Nothing of the new run is loaded at
+   that point, so a tensor on the card belongs to a stopped run. The emptied objects stay with whoever holds them.
+
+**Step 1 alone did not work on a GPU (second check, 16 Dec 2026, job `edit-thakurda-reffix-release2-20261216`).**
+One plate, interrupted 25 s into its second candidate and run again in the same session on the 95 GiB card: the
+release ran without an error, printed that 38.33 GiB was still held, and the second pass peaked at 77.46 GiB
+against 39.16 GiB for the first candidate. Resume itself worked (one candidate kept, one made, both files identical
+to the earlier runs' by sha256). Why step 1 fails: the pipeline is a plain name in the cell's namespace, a cell's
+frame keeps its globals whatever is cleared, and the kernel keeps the traceback in places a notebook cannot clear.
+The earlier test held the model only through a frame's local, which is why it passed.
+
+Status of step 2: VERIFIED THROUGH SEPARATE TESTING only. `tests/test_stopped_run_release.py` reproduces the real
+holder (a pipeline named in an exec'd cell namespace survives step 1) and requires step 2 to take its tensors off
+the card, with a stand-in torch; three of those four tests fail against the step-1-only release. On a GPU it is
+IMPLEMENTED, VALIDATION PENDING: whether `tensor.data = torch.empty(0)` frees a real CUDA tensor held this way has
+not been run. Until a GPU check passes, and for notebooks built before this change, the working remedy after a Stop
+is Runtime → Restart session, then Run all (the finished pictures are kept).
 
 - **The journal.** Each finished candidate gets one `progress.jsonl` line: its file's sha256, the inputs' sha256, its
   seconds, and `facts` (how it was made and what the manifest says of it). `record_item(..., facts=...)` writes the line

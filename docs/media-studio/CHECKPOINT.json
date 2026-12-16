@@ -1,20 +1,18 @@
 {
- "at": "2026-12-16T12:28Z",
+ "at": "2026-12-16T12:57Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "830696cf",
+ "last_verified_remote_commit_before_this_checkpoint": "6940ff4a",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
- "active_external_jobs": [
-  "release-check runner on the owner's Mac (started by this session 2026-12-16T12:24:38Z): folder ~/eav-release2-20261216, log run.log there, script run-release2.sh (asks Colab for a 70 GiB card up to 25 rounds, runs edit-thakurda-reffix-release2-20261216 twice in one session, always stops the session). Owner approved the Mac step ('Yes'); the older runner folder was not listed or used"
- ],
+ "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
- "next_package": "A4 (read the runner log; collect or close the job), then D2 design review and D4",
- "next_step": "A4: runner live on the Mac since 12:24:38Z (see active_external_jobs). When run.log ends with RUNNER DONE: read both passes, then exchange-collect (or close with the units used) and log decisions.jsonl. If it ends with 'no GPU', the reservation stays and the runner can be started again; exchange links valid until 2026-12-17T06:08Z, then sign again (colab-exchange.md step 2-3). The job files on the Mac hold signed links: delete the folder after the run. S2: live reviewer BLOCKED (owner: no additional paid calls). G1: primary paper read (F-35), script v6 line 114 reworded; contract draft; open: Phobos comparison, unread Esri page, owner's references and approval. Runpod: owner stores the key. CI: 4a355e8b and later heads were queued when last read; 60428f52 green.",
+ "next_package": "A4 (build and run one confirmation job for the stronger release step), then D2 design review and D4",
+ "next_step": "A4: release2 ran 16 Dec 12:30-12:36 UTC on a 95 GiB card and is collected (2 files, settled 1.47 CU, an estimate). Resume confirmed again; the 16 Dec release step did NOT free the stopped run's model (38.33 GiB still held, second pass peaked at 77.46 GiB). Cause found locally: the pipeline is a name in the cell's namespace, which a cell's frame keeps. Stronger release (empties every tensor still on the card) is in eav/colab_jobs.py with tests; NOT yet run on a GPU. Next: build a new job from the committed tree, stage, sign, run on the Mac from a new private folder (colab is on the Mac's PATH; read `colab usage` before and after for the units), collect. Scratch has the diagnostic probe (diag5/diag.py). The runner folder on the Mac keeps only run.log. S2: live reviewer BLOCKED (owner: no additional paid calls). G1: contract draft; open: Phobos comparison, unread Esri page, owner's references and approval. Runpod: owner stores the key. CI: 4a355e8b and later heads were queued when last read; 60428f52 green.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",

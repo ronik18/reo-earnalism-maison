@@ -479602,6 +479602,204 @@
       },
       "path": "jobs/edit-thakurda-reffix-release2-20261216/edit.ipynb",
       "sha256": "51221d18a46252d779dddc4a5ce30ce3775a2f7275a55d9eb4c7e0d8e0c2c154"
+    },
+    {
+      "bytes": 1869682,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "ee7f1df5db322a96e9b5456c527c37235dd0f7f008d6d0ea4cb55ebd0a48bacf",
+        "job_id": "edit-thakurda-reffix-release2-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 1.0,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-nayanjor-ruin-day--c1": 39.16,
+            "plate-nayanjor-ruin-day--c2": 77.46
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "resumed_items": {
+            "plate-nayanjor-ruin-day--c1": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+          },
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-nayanjor-ruin-day--c1": 75.9,
+            "plate-nayanjor-ruin-day--c2": 73.4
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-release2-20261216/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d"
+    },
+    {
+      "bytes": 1872477,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "ee7f1df5db322a96e9b5456c527c37235dd0f7f008d6d0ea4cb55ebd0a48bacf",
+        "job_id": "edit-thakurda-reffix-release2-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 1.0,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-nayanjor-ruin-day--c1": 39.16,
+            "plate-nayanjor-ruin-day--c2": 77.46
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "resumed_items": {
+            "plate-nayanjor-ruin-day--c1": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+          },
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-nayanjor-ruin-day--c1": 75.9,
+            "plate-nayanjor-ruin-day--c2": 73.4
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-release2-20261216/plate-nayanjor-ruin-day--c2.png",
+      "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -527813,6 +528011,124 @@
         "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release2-20261216/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T12:39:48.447089+00:00",
+      "detail": {
+        "actual_units": 1.47,
+        "files": [
+          "edit/edit-thakurda-reffix-release2-20261216/plate-nayanjor-ruin-day--c1.png",
+          "edit/edit-thakurda-reffix-release2-20261216/plate-nayanjor-ruin-day--c2.png"
+        ],
+        "input_zip_sha256": "ee7f1df5db322a96e9b5456c527c37235dd0f7f008d6d0ea4cb55ebd0a48bacf",
+        "job_id": "edit-thakurda-reffix-release2-20261216",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 1.0,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-nayanjor-ruin-day--c1": 39.16,
+            "plate-nayanjor-ruin-day--c2": 77.46
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "resumed_items": {
+            "plate-nayanjor-ruin-day--c1": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+          },
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-nayanjor-ruin-day--c1": 75.9,
+            "plate-nayanjor-ruin-day--c2": 73.4
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T12:39:48.984131+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-release2-20261216",
+        "members": [
+          "manifest.json",
+          "plate-nayanjor-ruin-day--c1.png",
+          "plate-nayanjor-ruin-day--c2.png"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release2-20261216/outputs.tar",
+        "outputs_tar_sha256": "098a87ec11457ced2bf0cf82847b2425d79fdf4301473d62c7a19047c557080a"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],

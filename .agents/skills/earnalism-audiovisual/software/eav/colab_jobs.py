@@ -383,12 +383,17 @@ if _prev.get("job_id") == JOB_ID and _prev.get("status") == "COMPLETE":
                        "run is billed again; nothing was started)")
 '''
 
-# A run that was stopped (the Stop button, a dropped cell, an error) leaves its model on the card: the kernel keeps the
-# stop's traceback, and the frames in it hold the pipeline. A second Run all in the same session then loads a second
-# copy beside it (measured on Colab, 16 Dec 2026: 77.67 GiB at the peak where an uninterrupted run takes 39.16, and a
-# whole-pipeline job after it ran out of memory on a 95 GiB card). _RELEASE runs in the GPU cell, before anything
-# loads: it empties the frames of every saved traceback (the kernel keeps them in more than one place, so all that
-# are alive are emptied, not a list of known holders), collects, and says what this session still holds.
+# A run that was stopped (the Stop button, a dropped cell, an error) leaves its model on the card. A second Run all in
+# the same session then loads a second copy beside it (measured on Colab, 16 Dec 2026: 77.67 GiB at the peak where an
+# uninterrupted run takes 39.16, and a whole-pipeline job after it ran out of memory on a 95 GiB card). _RELEASE runs
+# in the GPU cell, before anything loads, in two steps.
+# 1. It empties the frames of every saved traceback and collects. That frees a model only frames' locals hold.
+# 2. If the card still holds 1 GiB or more, it empties every tensor that is on the card. The second GPU check of
+#    16 Dec showed step 1 is not enough on a real session (38.33 GiB still held, second pass at 77.46 GiB): a cell's
+#    frame keeps its globals, where the pipeline is a plain name, and the kernel keeps the traceback in places that are
+#    not ours to clear. Step 2 does not need to know the holder: nothing of THIS run is loaded yet, so a tensor on the
+#    card belongs to a run that was stopped. The emptied objects stay with whoever holds them; using one afterwards
+#    fails loudly (wrong shape), it cannot give a wrong picture.
 _RELEASE = '''import gc as _gc, sys as _sys, traceback as _traceback, types as _types
 for _saved in [_o for _o in _gc.get_objects() if type(_o) is _types.TracebackType]:   # type(), not isinstance: isinstance wakes lazy objects
     _traceback.clear_frames(_saved)   # frames still running are left alone
@@ -402,6 +407,22 @@ try:   # letting go is a courtesy to the job that follows: it must never stop th
     if _torch is not None and _torch.cuda.is_available():
         _torch.cuda.empty_cache()
         _held = _torch.cuda.memory_allocated() / 2 ** 30
+        if _held >= 1:
+            _emptied = 0
+            for _o in _gc.get_objects():
+                if issubclass(type(_o), _torch.Tensor):   # type(), as above
+                    try:
+                        if _o.is_cuda:
+                            _o.data = _torch.empty(0, dtype=_o.dtype)
+                            _emptied += 1
+                    except Exception:   # a tensor that cannot be emptied keeps its memory; the line below says so
+                        pass
+            _o = None
+            _gc.collect()
+            _torch.cuda.empty_cache()
+            print("An earlier run in this session was stopped with %.2f GiB on the card; emptied %d of its tensors"
+                  % (_held, _emptied))
+            _held = _torch.cuda.memory_allocated() / 2 ** 30
         print("GPU memory this session still holds from an earlier run: %.2f GiB" % _held)
         if _held >= 1:
             print("An earlier run in this session did not let go of its model. If this job runs out of memory: "
