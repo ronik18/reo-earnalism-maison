@@ -7789,8 +7789,8 @@
     "runner": "modal",
     "moved_to_modal_at": "2026-12-16T18:12:22+00:00",
     "modal_runs_issued": 1,
-    "usd": 0.305046,
-    "cu_equivalent": 3.05
+    "usd": 0.3,
+    "cu_equivalent": 3.0
   },
   {
     "modal_spend": "2026-11",
@@ -10780,12 +10780,14 @@
       {
         "run_id": "edit-thakurda-reffix-release-injob-20261216#1",
         "job_id": "edit-thakurda-reffix-release-injob-20261216",
-        "usd": 0.3050463260967622,
+        "usd": 0.3,
         "seconds": 520.211640904,
         "at": "2026-12-16T18:12:22+00:00",
         "status": "ok",
         "backend": "runpod",
-        "settled_at": "2026-12-16T18:52:51.180514+00:00"
+        "settled_at": "2026-12-16T18:52:51.180514+00:00",
+        "estimated_usd": 0.3050463260967622,
+        "billed": true
       }
     ]
   }
