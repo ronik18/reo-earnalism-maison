@@ -649,6 +649,11 @@ class RunPodRequestTests(_tmr.ModalRequestTests):
         super().setUp()
         rates = json.loads((self.titles / "rates.json").read_text())
         (self.titles / "rates.json").write_text(json.dumps({**rates, **RATES}))
+        # modal-request --backend runpod counts the pilot envelope on the provider ledger (tests/test_runpod_envelope.py)
+        from tests.test_runpod_envelope import seed_envelope
+        _, patch = seed_envelope(self.d / "provider")
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def test_request_records_the_backend_and_its_worst_case(self):
         code, out = self.request("--backend", "runpod")

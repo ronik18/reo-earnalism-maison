@@ -647,6 +647,14 @@ def release(ledger, key, *, reason, now=None) -> dict:
     return {"ok": True, "reasons": [], "key": key}
 
 
+def read_states(ledger) -> dict:
+    """The ledger's attempts {key: {reserve, settles, released}}, read under its lock (a missing ledger is {}); Refusal
+    on a corrupt one. For callers that number attempts or look an attempt up before they reserve."""
+    ledger = Path(ledger)
+    with _locked(ledger):
+        return _read(ledger)[0]
+
+
 def record_month(ledger, policy, *, provider, project, month, baseline_usd, read_at, source, now=None) -> dict:
     """Record the provider's displayed spend outside this ledger for a UTC month (the billing baseline)."""
     ledger, now = Path(ledger), _utc(now)

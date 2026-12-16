@@ -371,6 +371,7 @@ import uuid
 import zipfile
 import zlib
 from datetime import datetime, timedelta, timezone
+from decimal import ROUND_CEILING, Decimal
 from pathlib import Path, PureWindowsPath
 
 from . import languages
@@ -5146,6 +5147,8 @@ def cmd_import(args):
     print(f"Imported {len(arts)} verified file(s) from {job['kind']} job {args.job_id}; "
           + ("composed locally, 0 CU and 0 US$ (no ledger row)." if local else
              f"{_settled_as(ledger, args.job_id, units)}."))
+    if not local:
+        _envelope_settle_import(rec, args.job_id, ledger)
     if job["kind"] == "edit":   # lessons 1 and 9: every edit candidate is checked at import, before any pick
         _print_import_check(rec, job)
     if job["kind"] == "stills":   # lesson 17: a gate that was intended but did not run is said at import
@@ -6379,6 +6382,7 @@ def cmd_modal_request(args):
                    "workflow refuses such a request", f"{PROG} status --root {rec.root}")
     job = _modal_job(rec, args.job_id, _ledger(rec, args))
     path = modal_requests.request_path(rec.root, args.job_id)
+    old = None
     if path.is_file():
         old = modal_requests.read_request(path)
         if old["status"] in modal_requests.OPEN:
@@ -6410,9 +6414,18 @@ def cmd_modal_request(args):
         raise Stop(f"{job['kind']} jobs cannot run on RunPod", f"{PROG} status --root {rec.root}")
     if job["kind"] in LEARN_KINDS:   # spec 3.5: `eav learn` before every generation request
         _learn_first(rec)
+    envelope = None
     if backend == "runpod":   # spec 3.7 / lesson 3 of 14 Dec: 17 jobs failed with "balance too low"
-        _runpod_preflight(rec, job, _plan_or_stop(args, _ledger(rec, args), job, backend), path)
-    ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units, backend=backend)
+        plan0 = _plan_or_stop(args, _ledger(rec, args), job, backend)
+        _runpod_preflight(rec, job, plan0, path)
+        # 16 Dec 2026: the pilot envelope (provider ledger) is counted by this command, before the title ledger's row
+        # and the request file; a refusal here writes nothing
+        envelope = _envelope_reserve(args, rec, job, plan0, old)
+    try:
+        ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units, backend=backend)
+    except BaseException:   # the title ledger refused or failed: the envelope row must not stay reserved
+        _envelope_undo(envelope, "the title ledger did not take the request")
+        raise
     try:
         modal_requests.write_request(path, {
             "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
@@ -6420,8 +6433,10 @@ def cmd_modal_request(args):
             "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
             "worst_case_usd": round(worst, 6),
             "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
+            **({"provider_key": envelope["key"]} if envelope else {}),
             "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
     except BaseException:  # no request file: the row it would carry must not stay pending
+        _envelope_undo(envelope, "the request file was not written")
         try:
             ledger.release_pending_modal(run_id)
             if ledger.undo_move_to_modal(args.job_id):
@@ -6435,6 +6450,9 @@ def cmd_modal_request(args):
     print(f"{name} request written: {path} (worst case {worst:.4f} USD pending on the ledger as "
           f"{run_id}; {colab_units:g} CU of Colab work kept on the Colab caps). {name} was not "
           "contacted.")
+    if envelope:
+        print(f"Pilot envelope: US${envelope['units']} reserved as {envelope['key']} on the provider ledger "
+              f"({envelope['ledger']}); commit it and its .anchor file with the request.")
     print(f"Then: commit {path} with the ledger {ledger.path} and push to {modal_requests.BRANCH}; "
           f"the {flow} workflow runs it; then {PROG} modal-fetch {args.job_id} --root {rec.root}")
 
@@ -6466,6 +6484,161 @@ def _runpod_preflight(rec, job, plan, path):
     if result["providers"]["runpod"]["status"] == "unread":
         print("RunPod balance unread in this session; the runpod-jobs workflow reads it (preflight-spend --require "
               "runpod --runpod-requests) and refuses the request before any pod if it does not cover the need.")
+
+
+ENVELOPE_LEDGER_ENV, ENVELOPE_POLICY_ENV = "EAV_PROVIDER_LEDGER", "EAV_PROVIDER_POLICY"
+
+
+def _envelope_paths():
+    """(provider ledger, policy) of the pilot envelope: the shared defaults (provider_spend.DEFAULT_LEDGER and
+    DEFAULT_POLICY), or EAV_PROVIDER_LEDGER / EAV_PROVIDER_POLICY (tests and drills use a temporary directory)."""
+    from . import provider_spend as ps
+    return (Path(os.environ.get(ENVELOPE_LEDGER_ENV) or ps.DEFAULT_LEDGER),
+            Path(os.environ.get(ENVELOPE_POLICY_ENV) or ps.DEFAULT_POLICY))
+
+
+def _envelope_open(ledger_path, key) -> bool:
+    """True when `key` is reserved on the provider ledger and neither settled nor released."""
+    from . import provider_spend as ps
+    try:
+        st = ps.read_states(ledger_path).get(key)
+    except ps.Refusal:
+        return False
+    return bool(st) and not st["released"] and not st["settles"]
+
+
+def _envelope_reserve(args, rec, job, plan, old=None) -> dict:
+    """RunPod only: reserve the job's worst case (rounded up to the cent, priced at the dearest GPU class of the
+    job) on the shared provider ledger (provider runpod, request id = the job id, the next attempt) before anything
+    else is written. A refusal (no receipt, no baseline, hard limit, attempts used up, an open earlier attempt)
+    stops with the ledger's reasons. An earlier request of this job that was refused before any pod could exist has
+    its open row released first (the attempt number it used stays used)."""
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    if old is not None:
+        _envelope_release_unstarted(old)
+    try:
+        policy = ps.load_policy(policy_path)
+        table = runpod_run.usd_rates(_modal_rates(args, _ledger(rec, args)))
+        gpu = max(plan["gpus"], key=lambda c: table[c])   # the class whose ceiling prices the worst case
+        units = Decimal(str(round(plan["worst_usd"], 6))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+        done = [int(k.rpartition("#")[2]) for k in ps.read_states(ledger_path)
+                if k.rpartition("#")[0] == args.job_id and k.rpartition("#")[2].isdigit()]
+        r = ps.reserve(ledger_path, policy, provider="runpod", project="earnalism", request_id=args.job_id,
+                       attempt=max(done, default=0) + 1, model=gpu,
+                       model_version=f"runpod secure cloud; classes {', '.join(plan['gpus'])}; worst case priced at "
+                                     "the dearest ceiling",
+                       candidate_sha256=sha256_file(job["notebook"]), source_sha256=job["built_sha256"],
+                       request={"units": format(units, "f")}, readiness=None)
+    except (OSError, ValueError, KeyError, ps.Refusal) as e:
+        raise Stop(f"not requested: the pilot envelope cannot be counted ({e}). Nothing was reserved or written.",
+                   f"Fix it, then rerun; see docs/media-studio/spend/README.md", code=3)
+    if r["verdict"] == "refused" or r.get("duplicate"):
+        why = "; ".join(r["reasons"]) or "this attempt was reserved already"
+        raise Stop(f"not requested: the pilot envelope (provider ledger) refused it: {why}. Nothing was reserved or "
+                   "written.", "Hold the job and ask the owner; never run a RunPod job the envelope has not counted",
+                   code=3)
+    return {"key": r["key"], "units": format(units, "f"), "ledger": ledger_path, "policy": policy_path}
+
+
+def _envelope_undo(envelope, why):
+    """The command failed after the envelope reservation and before any pod could exist: release it. Best effort;
+    the original error is what the operator sees."""
+    if not envelope:
+        return
+    from . import provider_spend as ps
+    try:
+        r = ps.release(envelope["ledger"], envelope["key"], reason=f"never sent: {why}")
+        print(f"Pilot envelope: {envelope['key']} released ({why})." if r["ok"] else
+              f"Pilot envelope: {envelope['key']} could not be released ({'; '.join(r['reasons'])}); release it with "
+              f"`{PROG} provider-spend release --key {envelope['key']} --reason \"<why>\"`.")
+    except Exception as e:
+        print(f"Pilot envelope: {envelope['key']} could not be released ({e}); it stays counted at its worst case.")
+
+
+def _envelope_request(rec, job_id):
+    """(request, key) of a RunPod request that carries a provider ledger key; (None, None) otherwise; (request, None)
+    for a RunPod request made before the envelope was counted by the request (no key)."""
+    path = modal_requests.request_path(rec.root, job_id)
+    try:
+        req = modal_requests.read_request(path) if path.is_file() else None
+    except (OSError, ValueError):
+        req = None
+    if req is None or modal_requests.backend(req) != "runpod":
+        return None, None
+    return req, req.get("provider_key")
+
+
+def _envelope_release_unstarted(req) -> bool:
+    """A request refused before any pod could exist (no modal_contacted_at, not an abandoned one) frees its open
+    provider row. Anything else stays counted at its worst case."""
+    key = req.get("provider_key")
+    if (not key or modal_requests.backend(req) != "runpod" or req.get("status") != modal_requests.REFUSED
+            or req.get("modal_contacted_at") or str(req.get("error") or "").startswith("abandoned")):
+        return False
+    from . import provider_spend as ps
+    ledger_path, _ = _envelope_paths()
+    if not _envelope_open(ledger_path, key):
+        return False
+    r = ps.release(ledger_path, key, reason="request refused before any pod could exist")
+    print(f"Pilot envelope: {key} released (the request was refused before RunPod was contacted)." if r["ok"] else
+          f"Pilot envelope: {key} could not be released: {'; '.join(r['reasons'])}")
+    return r["ok"]
+
+
+def _envelope_settle_import(rec, job_id, ledger):
+    """import, RunPod request with a key: settle the provider row at the run's recorded estimate (outcome ok, usage =
+    the estimate rounded up to the cent, not reconciled). A run that did not end ok keeps its worst case."""
+    req, key = _envelope_request(rec, job_id)
+    if req is None:
+        return
+    if not key:
+        print(f"Request {job_id} was made before the request counted the pilot envelope (no provider ledger key): "
+              "the provider ledger is not touched here.")
+        return
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    row = next((r for r in ledger.modal_rows(job_id=job_id) if r["run_id"] == req.get("pending_run_id")), None)
+    if row is None or row["status"] != "ok":
+        print(f"Pilot envelope: {key} stays counted at its worst case (the run did not end ok on the ledger).")
+        return
+    try:
+        st = ps.read_states(ledger_path).get(key)
+        if st is None or st["released"]:
+            print(f"Pilot envelope: {key} is {'released' if st else 'not on the provider ledger'}; nothing settled.")
+            return
+        if st["settles"] and st["settles"][-1]["outcome"] == "ok":
+            print(f"Pilot envelope: {key} is already settled; nothing settled again.")
+            return
+        units = Decimal(str(round(row["usd"], 6))).quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+        r = ps.settle(ledger_path, ps.load_policy(policy_path), key, outcome="ok", usage={"units": format(units, "f")})
+    except (OSError, ValueError, ps.Refusal) as e:
+        r = {"ok": False, "reasons": [str(e)]}
+    print(f"Pilot envelope: {key} settled at the recorded estimate US${r['counted_usd']} (not yet reconciled with the "
+          f"console bill; modal-settle records it)." if r["ok"] else
+          f"Pilot envelope: {key} was NOT settled ({'; '.join(r['reasons'])}); it stays counted at its worst case. "
+          f"Settle it: {PROG} provider-spend settle --key {key} --outcome ok --usage '{{\"units\": \"<US$>\"}}'")
+
+
+def _envelope_bill(rec, ledger, job_id, changed, usd):
+    """modal-settle, RunPod request with a key: the console bill goes on the provider row (billed_usd)."""
+    req, key = _envelope_request(rec, job_id)
+    if req is None or req.get("pending_run_id") not in changed:
+        return
+    if not key:
+        print(f"Request {job_id} was made before the request counted the pilot envelope (no provider ledger key): "
+              "the provider ledger is not touched here.")
+        return
+    from . import provider_spend as ps
+    ledger_path, policy_path = _envelope_paths()
+    row = next((r for r in ledger.modal_rows(job_id=job_id) if r["run_id"] == req["pending_run_id"]), None)
+    try:
+        r = ps.settle(ledger_path, ps.load_policy(policy_path), key,
+                      outcome="ok" if row and row["status"] == "ok" else "failed", billed_usd=format(Decimal(str(usd)), "f"))
+    except (OSError, ValueError, ps.Refusal) as e:
+        r = {"ok": False, "reasons": [str(e)]}
+    print(f"Pilot envelope: {key} billed US${r['billed_usd']} recorded; it now counts US${r['counted_usd']}." if r["ok"]
+          else f"Pilot envelope: {key} bill NOT recorded ({'; '.join(r['reasons'])}).")
 
 
 def _rates_doc(rec) -> dict:
@@ -6684,6 +6857,7 @@ def cmd_modal_fetch(args):
               "variant named in the workflow log: the request and the ledger rows of this run) "
               "before import.")
     if req["status"] == modal_requests.REFUSED:
+        _envelope_release_unstarted(req)
         raise Stop(f"request {args.job_id} was refused before Modal was contacted: {req.get('error')}",
                    f"Hold for the owner; then {PROG} modal-request {args.job_id} --root {rec.root} ...")
     if not req.get("files"):
@@ -6749,6 +6923,7 @@ def cmd_modal_settle(args):
                      if r.get("run_id") in changed})
     print(f"Reconciled Modal run(s) {', '.join(changed)} of job {args.job_id} at {args.usd:.4f} USD "
           f"billed (counts against the Modal dollar caps only, in {', '.join(months)}).")
+    _envelope_bill(rec, ledger, args.job_id, changed, args.usd)
 
 
 _ENDINGS = {"supersede": ("superseding", "superseded"), "close": ("closing", "closed")}
@@ -6863,6 +7038,9 @@ def _end_job(args, how, job_id=None):
         rec.event("job", final, {"job_id": job_id, "reason": reason})
         print(f"Superseded {job['kind']} job {job_id}: reservation of {entry['units']:.2f} CU "
               "released (settled at 0). Do not run its notebook.")
+        req, _ = _envelope_request(rec, job_id)
+        if req is not None:
+            _envelope_release_unstarted(req)
     else:
         detail = {"job_id": job_id, "units": units, "ran": True, "imported": False, "reason": reason}
         if ledger.is_modal_job(job_id):
@@ -6877,6 +7055,10 @@ def _end_job(args, how, job_id=None):
         rec.event("job", final, detail)
         print(f"Closed {job['kind']} job {job_id}: it ran but is not imported; {how_much}. "
               "Its outputs are not on record.")
+        req, key = _envelope_request(rec, job_id)
+        if key:
+            print(f"Pilot envelope: {key} stays counted at its worst case until the console bill is recorded "
+                  f"({PROG} modal-settle).")
 
 
 def _failed_on_modal(rec, ledger, job) -> bool:

@@ -41,6 +41,13 @@ provider, never reads a credential and never stores one.
   three providers. Runway's says its balance covers the cap. Runpod's says its balance is below the US$15 cap and
   covers the one reservation it was read for: the account is prepaid, so the balance is then the limit, it is read
   again before each job, and the ledger's hard cap still applies. No receipt holds a balance figure.
+- RunPod jobs are counted by `eav modal-request <job> --backend runpod` itself (owner's pilot envelope, 16 Dec 2026): it
+  reserves the job's worst case here (request id = the job id, next attempt, amount rounded up to the cent) before
+  the title ledger and the request file, and a refusal writes nothing. `eav import` settles the row at the recorded
+  estimate, `eav modal-settle` records the console bill as `billed_usd`, and a request refused before any pod could
+  exist is released by the next `modal-fetch`, `supersede` or `modal-request`. A failed or unknown run keeps its worst
+  case. Set `EAV_PROVIDER_LEDGER` / `EAV_PROVIDER_POLICY` to use another ledger or policy (tests do). Details:
+  `skills/earnalism-audiovisual/references/runpod-route.md`.
 - Smoke allowance (`--purpose smoke`, owner, 16 Dec 2026): Gemini's policy `smoke` block allows at most four
   `gemini-3.1-flash-lite` reservations (released ones excluded) whose counted sum stays at or under US$0.02, attempt 1
   only, no grounding or caching. Its receipt needs only `models.list`; every other check (baseline, month and pilot

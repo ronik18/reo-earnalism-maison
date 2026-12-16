@@ -208,7 +208,34 @@ Result: measured on a GPU once, 16 Dec 2026: job `edit-thakurda-reffix-release-i
 
 What this run exercised of the 16 Dec route changes: the strict pod list (the duplicate check before the create, the
 workflow's sweep job) answered by the live service in the one accepted shape. The separate scheduled workflow
-`runpod-sweep.yml` was not exercised (it runs from the default branch only). The pilot envelope was counted by hand:
-a reserve row in `docs/media-studio/spend/provider-ledger.jsonl` before the request, settled at the recorded estimate
-afterwards; `modal-request` does not do this itself yet. The estimate is not the bill: the RunPod console bill is the
-owner's to read, and the provider ledger row stays unreconciled until it is entered.
+`runpod-sweep.yml` was not exercised (it runs from the default branch only). The pilot envelope was counted by hand
+for this one job: a reserve row in `docs/media-studio/spend/provider-ledger.jsonl` before the request, settled at the
+recorded estimate afterwards. The estimate is not the bill: the RunPod console bill is the owner's to read, and the
+provider ledger row stays unreconciled until it is entered.
+
+## The request counts the pilot envelope itself (16 Dec 2026)
+
+`eav modal-request <job> --backend runpod` now reserves the job's worst case on the shared provider ledger
+(`docs/media-studio/spend/provider-ledger.jsonl`, provider `runpod`, project `earnalism`) before it touches the title
+ledger or writes the request file. Request id is the job id; the attempt is the next one for that job (the policy
+allows two). The amount is the worst case rounded up to the cent, under the GPU class whose ceiling prices it. The
+request file records the row as `provider_key`. A refusal (no balance receipt, no billing baseline, the US$15 hard
+limit, attempts used up, an earlier attempt still open) stops the command with the ledger's reasons and writes nothing:
+no request file, no title row, no provider row. If the title ledger or the request file fails afterwards, the
+reservation is released with a reason. Backend `modal` does not touch this ledger. The paths come from
+`EAV_PROVIDER_LEDGER` and `EAV_PROVIDER_POLICY` (default: the shared ledger and policy), which tests point at a
+temporary directory. Commit the provider ledger and its `.anchor` file with the request.
+
+Who settles it, and when:
+
+| step | command | provider ledger row |
+|---|---|---|
+| job finished ok, outputs imported | `eav import` | settled `ok`, usage = the title ledger's estimate rounded up to the cent, not reconciled |
+| console bill read | `eav modal-settle --usd <billed>` | `billed_usd` recorded (the bill replaces the estimate) |
+| request refused before any pod could exist (no `modal_contacted_at`, not abandoned) | the next `eav modal-fetch`, `eav supersede` or `eav modal-request` of that job | released |
+| failed run, unknown outcome, abandoned or contacted request, `eav close` | nothing | stays counted at its worst case until the bill is recorded |
+
+The workflow never writes the provider ledger: `eav modal-run --request` on the runner records the estimate on the
+title ledger only, and the refusals inside the workflow (R2 probe, inputs fetch, gated model) release the title row
+only; the provider row is then settled or released by the local commands above. A request made before this change has
+no `provider_key`; `import` and `modal-settle` skip the provider ledger for it and say so in one line.

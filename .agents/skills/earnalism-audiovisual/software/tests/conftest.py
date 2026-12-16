@@ -27,3 +27,13 @@ def _no_real_r2(monkeypatch):
     from eav import modal_requests
     monkeypatch.setattr(modal_requests, "default_opener", lambda: _NoR2())
     yield
+
+
+@pytest.fixture(autouse=True)
+def _no_real_provider_ledger(monkeypatch, tmp_path_factory):
+    """`modal-request --backend runpod` counts the pilot envelope on the provider ledger. No test may reach the real
+    docs/media-studio/spend/provider-ledger.jsonl: every test gets an empty temporary one (refuses, no receipt) unless
+    it points the variables at a seeded one (tests/test_runpod_envelope.py `seed_envelope`)."""
+    d = tmp_path_factory.mktemp("provider-ledger")
+    monkeypatch.setenv("EAV_PROVIDER_LEDGER", str(d / "provider-ledger.jsonl"))
+    yield
