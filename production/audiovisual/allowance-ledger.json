@@ -7843,16 +7843,15 @@
     "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.0,
+    "units": 10.37875,
     "state": "reserved",
     "forecast_units": 10.37875,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
-    "reserved_units": 10.37875,
-    "colab_units": 0.0,
-    "runner": "modal",
-    "moved_to_modal_at": "2026-12-16T22:43:58+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "released_runs": {
+      "edit-thakurda-v2-f01s008-round2-20261216#1": "2026-12"
+    }
   },
   {
     "modal_spend": "2026-11",
@@ -10860,15 +10859,6 @@
         "status": "ok",
         "backend": "runpod",
         "settled_at": "2026-12-16T22:13:09.555217+00:00"
-      },
-      {
-        "run_id": "edit-thakurda-v2-f01s008-round2-20261216#1",
-        "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
-        "usd": 11.541310916666665,
-        "seconds": 0.0,
-        "at": "2026-12-16T22:43:58+00:00",
-        "status": "pending",
-        "backend": "runpod"
       }
     ]
   }
