@@ -364,7 +364,7 @@ Until the channel has its own analytics, **plan against the review's figures, wh
 | What sets RPM | the film's language | the viewers' countries; a blended US$3.5 needs 60 to 87% of viewers in high-rate countries, which nothing yet shows for an Indian-history line |
 | Peer yardstick | the best reference channel (about 26,800 views a film a month) | the median of eleven reference channels (about 3,700), so the catalogue needed is roughly seven times larger |
 | Policy | a risk row | a gate in the arithmetic: YouTube's own not-monetisable examples include readings of material the channel did not write, and slideshows |
-| Cost | not modelled | US$1 to 5 of GPU for a stills film; US$148.83 on Modal for one cinematic film in the ledger |
+| Cost | not modelled | from the ledger: US$148.83 on Modal plus 103.73 Colab units for the one cinematic film (Thakurda); US$4.62 plus 53.24 units for one legacy stills film (Bicharak). The review's "US$1 to 5 for a stills film" is wrong: the twelve titles at US$0.89 to 2.71 have narration only and no film (found by a second reviewer, 16 Dec) |
 | Watch-hour gate | shown as views needed | add the base rate: a median new long-form upload gets a few hundred views in 30 days |
 | Full films on YouTube | assumed | `publishing.md` says full films are not posted to social platforms; the owner has to settle this first |
 | Kids risk | priced as a stress case | remove the cause instead of modelling it |

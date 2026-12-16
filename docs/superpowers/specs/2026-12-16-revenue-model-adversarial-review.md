@@ -13,6 +13,12 @@ Read first, and challenged rather than repeated (this session's checkout of the 
 `skills/earnalism-audiovisual/references/audience-evidence.md`, `distribution-strategy.md`, `growth-engine.md`,
 `publishing.md`, and `docs/superpowers/specs/2026-12-12-youtube-growth-strategy-design.md`.
 
+
+> **Correction, 16 Dec 2026 (second reviewer, checked against `production/audiovisual/allowance-ledger.json`):** the
+> statement that stills-and-narration films cost US$1 to 5 of GPU is wrong. The twelve titles at US$0.89 to 2.71 have
+> narration rows only; none has a film. The ledger's two films are Thakurda (US$148.83 plus 103.73 Colab units) and
+> Bicharak, a legacy stills film (US$4.62 plus 53.24 units). Break-even figures built on US$1 to 5 are therefore too low.
+
 ---
 
 ## 0. Headline

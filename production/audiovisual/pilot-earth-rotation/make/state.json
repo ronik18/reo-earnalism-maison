@@ -1,0 +1,135 @@
+{
+  "edition_id": "x-series-pilot-earth-rotation",
+  "gates": {
+    "G1": {
+      "evidence": null,
+      "standing": false,
+      "status": "waiting"
+    },
+    "G2": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G3": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G4": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G5": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G6": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    }
+  },
+  "inputs": {
+    "cast": null,
+    "score_arc": null,
+    "style_pack": null,
+    "treatment": null
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "label": null,
+      "lang": "en",
+      "role": "source"
+    }
+  ],
+  "mode": "real",
+  "quote": null,
+  "run_id": "07c555e1e7bd",
+  "schema": "eav.make-state/1",
+  "source": {
+    "adapter": {
+      "evidence_path": null,
+      "id": "series",
+      "input_path": "production/audiovisual/pilot-earth-rotation/outline.md",
+      "input_sha256": "b7f6347c183eba79bb85fb9673552bc2b894b1df2251e3db0aacd7a2fb30cd14",
+      "version": "1"
+    },
+    "kind": "series",
+    "language": "en",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/pilot-earth-rotation/outline.md",
+    "rights": {
+      "basis": null,
+      "public_domain_evidence": false
+    },
+    "sha256": "b7f6347c183eba79bb85fb9673552bc2b894b1df2251e3db0aacd7a2fb30cd14"
+  },
+  "stage": "source",
+  "stages": {
+    "film": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "init": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "narration": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "plan": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "publish": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "quote": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "source": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "waiting"
+    },
+    "voice_listen": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "watch": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    }
+  },
+  "title_slug": "pilot-earth-rotation",
+  "updated_at": "2026-12-16T04:13:31.153550+00:00",
+  "waiting": {
+    "gate": "G1",
+    "next": "The reviewer fact-checks every claim and writes /home/user/reo-earnalism-maison/production/audiovisual/pilot-earth-rotation/factcheck.json (schema eav.series-factcheck/1, scripts_sha256 b7f6347c183eba79bb85fb9673552bc2b894b1df2251e3db0aacd7a2fb30cd14, role reviewer, by, a verdict per citation; see references/sources.md), then re-run python3 -m eav.cli make /home/user/reo-earnalism-maison/production/audiovisual/pilot-earth-rotation/outline.md --series --root /home/user/reo-earnalism-maison/production/audiovisual/pilot-earth-rotation --langs en --slug pilot-earth-rotation --source-lang en (anchor 1 [1] is unclear; anchor 1 [2] is unclear; anchor 3 [1] is unclear; anchor 4 [2] is unclear; anchor 6 [3] is unclear; anchor 7 [12] is unclear; anchor 8 [3] is unclear; anchor 8 [4] is unclear; anchor 10 [6] is unclear; anchor 11 [5] is unclear; anchor 12 [11] is unclear; anchor 13 [6] is unclear; anchor 13 [10] is unclear; anchor 15 [7] is unclear; anchor 16 [8] is unclear; anchor 17 [9] is unclear)",
+    "on": "reviewer",
+    "stage": "source"
+  }
+}
