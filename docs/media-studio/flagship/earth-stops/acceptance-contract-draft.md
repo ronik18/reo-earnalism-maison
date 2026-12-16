@@ -33,7 +33,7 @@ A sentence that cannot be placed in S, D, P or M is cut or reworded; it is never
 | id | criterion | check |
 |---|---|---|
 | B1 | Globe shots: oblateness from WGS 84 flattening (F-09) unless exaggeration is labelled with its factor; rotation direction west-to-east; axis tilt only as sourced. | render parameters recorded; measure equatorial/polar ratio from a rendered frame. |
-| B2 | Map shots (shots 04, 11): land/sea data from a named licensed dataset; final-state map reproduces the equatorial-belt and two-polar-oceans structure; labelled "illustrative". | overlay against dataset, reviewer sign-off; caption present. |
+| B2 | No shot shows a final arrangement of land and sea for a stopped Earth as a map (the only published map, Esri's, has not been read at source, and we have not computed one). The water-moves-poleward idea is shown only as a cross-section labelled "schematic, not to scale", with the 21 km radius difference from the register. Any real-Earth map uses a named dataset whose licence is recorded. | reviewer checks every globe and map shot against this rule; caption present; dataset and licence in the rights record. |
 | B3 | Chart shots: axes labelled with units; values equal those in `sources.md`; y-axes not truncated deceptively. | check chart source data file against register. |
 | B4 | Direction continuity: after the stop, air and water move east relative to the ground in every shot. | frame-by-frame review of shots 06, 08. |
 | B5 | No generative shot contains legible text, flags, landmarks, or identifiable people. | frame sampling every 1 s plus OCR pass. |

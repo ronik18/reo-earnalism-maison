@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T10:12Z",
+  "at": "2026-12-16T10:23Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -22,12 +22,12 @@
     "other sessions' runners on the owner's Mac"
   ],
   "agents_running": [
-    "G1 pass 3: apply claim classes, script v2 (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "G1 independent review of script v2 (Opus) -> docs/media-studio/flagship/earth-stops/review-v2.md",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
   "next_package": "G1 and D4 (running)",
-  "next_step": "When agents hand back: principal review (sample source rows against the pages, look at render stills, check price arithmetic), record evidence, update ledger. Then D2: set the Runway cap in credits from the first-hand price and review stack/benchmark-design.md before any billable call. Gemini and Runpod keys still not stored.",
+  "next_step": "When the review hands back: principal decides fixes and whether a script v3 is needed; then freeze the contract only after the owner locates the visual references. When D4 hands back: look at the stills, check ffprobe evidence. Then D2 (benchmark design review; Runway cap 5,000 credits; Gemini key still missing).",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",

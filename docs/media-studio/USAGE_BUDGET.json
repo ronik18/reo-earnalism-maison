@@ -144,6 +144,13 @@
       "tokens": 210942,
       "tool_uses": 39,
       "minutes": 7.1
+    },
+    {
+      "package": "G1 pass 3 (claim classes, script v2)",
+      "model": "Sonnet",
+      "tokens": 274650,
+      "tool_uses": 45,
+      "minutes": 10.6
     }
   ]
 }
