@@ -1,40 +1,30 @@
 {
-  "at": "2026-12-16T11:02Z",
-  "branch": "claude/wonderful-bardeen-s9k90x",
-  "last_verified_remote_commit_before_this_checkpoint": "b4a6891c",
-  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
-  "worktrees": [],
-  "uncommitted_work": [],
-  "active_external_jobs": [
-    {
-      "what": "GPU placement and release-check runner on the owner's Mac",
-      "process": 9401,
-      "log": "/Users/ronikbasak/eav-colab-cli/queue-placement-20261216.log",
-      "stops_asking": "2026-12-16T23:40Z",
-      "jobs": [
-        "edit-thakurda-reffix-gpu-20261216",
-        "edit-thakurda-reffix-release-20261216"
-      ],
-      "units_already_spent_uncollected": 1.03
-    }
-  ],
-  "do_not_touch": [
-    "other sessions' runners on the owner's Mac"
-  ],
-  "agents_running": [
-    "G1 script v4: apply the review-v3 findings (Sonnet) -> flagship/earth-stops/script-v4.md"
-  ],
-  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
-  "next_package": "G1 (apply the v3 review fixes), then D2 preparation and the Runway receipt",
-  "next_step": "Apply the four medium and eleven low findings of review-v3.md to the script (delegate), then principal check. Write the Runway balance-read receipt for the ledger after a fresh read. D4: get a real Earth map from an allowed source. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; no further call is authorised by the smoke allowance (four of four used). Runpod: owner stores the key (PREREQUISITES owner action 7).",
-  "then": [
-    "review and commit agent output for A2, B2/B3/C1 and D1",
-    "A4 when the runner log says RUNNER FINISHED",
-    "G1 flagship contract once C1 and the owner's references are in",
-    "D4 deterministic rendering lane",
-    "E1 runtime after AD-6 is checked against D1's findings",
-    "D2 when the two keys and the pilot authorisation exist",
-    "G3 when the sheets are approved by name"
-  ],
-  "supervisor": "Codex audits and coordinates prerequisites; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json"
+ "at": "2026-12-16T11:38Z",
+ "branch": "claude/wonderful-bardeen-s9k90x",
+ "last_verified_remote_commit_before_this_checkpoint": "29b81f7f",
+ "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
+ "worktrees": [],
+ "uncommitted_work": [
+  "S2 toolkit files while the agent works (held until the principal has run the tests)"
+ ],
+ "active_external_jobs": [],
+ "do_not_touch": [
+  "other sessions' runners on the owner's Mac"
+ ],
+ "agents_running": [
+  "S2 Gemini reviewer adapter inside eav (Opus): eav/gemini_review.py, tests, reference; offline tests only, no provider call",
+  "G1 independent review of script v4 (Opus) -> flagship/earth-stops/review-v4.md"
+ ],
+ "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
+ "next_package": "S2 (accept, test, commit), then A4 release-check rebuild and G1 review-v4 disposition",
+ "next_step": "S2: when the agent hands back, run its tests and the mirror, title-literal, pilot and critique tests; update SKILL.md line 93 without changing the line count; commit and push. A4: the runner finished (card came at 10:54 UTC); placement job collected; rebuild the release-check job from the fixed toolkit, stage it and queue a new session. G1: read review-v4.md and decide. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; the smoke allowance is used up and no paid reviewer call is authorised yet. Runway receipt after a fresh balance read. Runpod: owner stores the key.",
+ "then": [
+  "review and commit agent output for A2, B2/B3/C1 and D1",
+  "G1 flagship contract once C1 and the owner's references are in",
+  "D4 deterministic rendering lane",
+  "E1 runtime after AD-6 is checked against D1's findings",
+  "D2 when the two keys and the pilot authorisation exist",
+  "G3 when the sheets are approved by name"
+ ],
+ "supervisor": "Codex audits and coordinates prerequisites; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json"
 }

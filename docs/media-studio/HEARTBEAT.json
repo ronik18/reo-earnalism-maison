@@ -1,15 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T11:19:20Z",
+  "heartbeat_at": "2026-12-16T11:25:37Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "4b698b48fe5c40d6457a4901c6c99a8171412b19",
+  "head_when_written": "29b81f7f9479596f6c6c6358e9602ed79d14b222",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T11:02Z",
-  "next_package": "G1 (apply the v3 review fixes), then D2 preparation and the Runway receipt",
-  "next_step": "Apply the four medium and eleven low findings of review-v3.md to the script (delegate), then principal check. Write the Runway balance-read receipt for the ledger after a fresh read. D4: get a real Earth map from an allowed source. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; no further call is authorised by the smoke allowance (four of four used). Runpod: owner stores the key (PREREQUISITES owner action 7).",
+  "checkpoint_at": "2026-12-16T11:38Z",
+  "next_package": "S2 (accept, test, commit), then A4 release-check rebuild and G1 review-v4 disposition",
+  "next_step": "S2: when the agent hands back, run its tests and the mirror, title-literal, pilot and critique tests; update SKILL.md line 93 without changing the line count; commit and push. A4: the runner finished (card came at 10:54 UTC); placement job collected; rebuild the release-check job from the fixed toolkit, stage it and queue a new session. G1: read review-v4.md and decide. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; the smoke allowance is used up and no paid reviewer call is authorised yet. Runway receipt after a fresh balance read. Runpod: owner stores the key.",
   "agents_running": [
-    "G1 script v4: apply the review-v3 findings (Sonnet) -> flagship/earth-stops/script-v4.md"
+    "S2 Gemini reviewer adapter inside eav (Opus): eav/gemini_review.py, tests, reference; offline tests only, no provider call",
+    "G1 independent review of script v4 (Opus) -> flagship/earth-stops/review-v4.md"
   ],
   "package_status_counts": {
     "VERIFIED": 4,

@@ -478556,6 +478556,1038 @@
       },
       "path": "jobs/edit-thakurda-reffix-release-20261216/edit.ipynb",
       "sha256": "4ae0d9d1fb9d28a1946311353c00b7acf682bebba95e96678e8cb6954ae82121"
+    },
+    {
+      "bytes": 1614524,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-narrator-house-day--c1.png",
+      "sha256": "40fe0ec09b6803b11f4cc32606c574ad3fc4e9c7b84917c958dd32c6317e0bcf"
+    },
+    {
+      "bytes": 1614417,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-narrator-house-day--c2.png",
+      "sha256": "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41"
+    },
+    {
+      "bytes": 1938023,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-glory-night--c1.png",
+      "sha256": "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4"
+    },
+    {
+      "bytes": 1938183,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-glory-night--c2.png",
+      "sha256": "9815370501b4d8b457c75cb3068a7190dbc3decdaf46d011114e079b09876704"
+    },
+    {
+      "bytes": 1869682,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d"
+    },
+    {
+      "bytes": 1872477,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-ruin-day--c2.png",
+      "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -526503,6 +527535,227 @@
         "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-release-20261216/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T11:23:19.593839+00:00",
+      "detail": {
+        "actual_units": 1.03,
+        "files": [
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-narrator-house-day--c1.png",
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-narrator-house-day--c2.png",
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-glory-night--c1.png",
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-glory-night--c2.png",
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-ruin-day--c1.png",
+          "edit/edit-thakurda-reffix-gpu-20261216/plate-nayanjor-ruin-day--c2.png"
+        ],
+        "input_zip_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "13.0",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0335,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.0334,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0317,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0316,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0485,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 180.4,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "plate-narrator-house-day--c1": 61.95,
+            "plate-narrator-house-day--c2": 61.95,
+            "plate-nayanjor-glory-night--c1": 61.95,
+            "plate-nayanjor-glory-night--c2": 61.95,
+            "plate-nayanjor-ruin-day--c1": 61.95,
+            "plate-nayanjor-ruin-day--c2": 61.95
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 56.4,
+            "plate-narrator-house-day--c2": 53.7,
+            "plate-nayanjor-glory-night--c1": 53.8,
+            "plate-nayanjor-glory-night--c2": 53.8,
+            "plate-nayanjor-ruin-day--c1": 53.8,
+            "plate-nayanjor-ruin-day--c2": 53.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.14.1+cu130",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T11:23:20.131424+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "members": [
+          "manifest.json",
+          "plate-narrator-house-day--c1.png",
+          "plate-narrator-house-day--c2.png",
+          "plate-nayanjor-glory-night--c1.png",
+          "plate-nayanjor-glory-night--c2.png",
+          "plate-nayanjor-ruin-day--c1.png",
+          "plate-nayanjor-ruin-day--c2.png"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-gpu-20261216/outputs.tar",
+        "outputs_tar_sha256": "f8af19789c3ce7c6faeb02e4a86aa2bd7476710271440c806ee05d93b1b4c5bd"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T11:23:34.864580+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-release-20261216",
+        "reason": "Ran 16 Dec 11:03 to 11:04 UTC in the placement session on an RTX PRO 6000 Blackwell 95 GiB card. Both passes stopped in the release step with ReferenceError (weakly-referenced object no longer exists) and the card still held 53.83 GiB afterwards. This job was built before the 16 Dec fix to the release step, which removes that fault, so the run does not test the fix. Nothing was imported. Units are the session's remainder after the placement job (2.07 in all).",
+        "units": 1.04
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T11:23:35.405731+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-reffix-release-20261216",
+        "ran": true,
+        "reason": "Ran 16 Dec 11:03 to 11:04 UTC in the placement session on an RTX PRO 6000 Blackwell 95 GiB card. Both passes stopped in the release step with ReferenceError (weakly-referenced object no longer exists) and the card still held 53.83 GiB afterwards. This job was built before the 16 Dec fix to the release step, which removes that fault, so the run does not test the fix. Nothing was imported. Units are the session's remainder after the placement job (2.07 in all).",
+        "units": 1.04
+      },
+      "result": "closed",
       "stage": "job"
     }
   ],

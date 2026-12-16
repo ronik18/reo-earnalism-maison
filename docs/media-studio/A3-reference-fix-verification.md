@@ -81,9 +81,11 @@ Real GPU evidence (recorded in `references/colab-profiles.md` sections 5 and 7, 
 - 15 Dec, RTX PRO 6000 Blackwell 95 GiB, bf16: 18 candidates, 0 pixels outside the mask in the notebook, at import and on the check line; 68.8 and 70.1 s per image; peak 39.16 GiB; 3.09 + 1.03 CU; independent review 2 of 18 clean; none picked or frozen.
 - 16 Dec, same card, edit resume after an interrupt (`edit-thakurda-reffix-resume-20261216`): six pictures byte-identical (same sha256) to the uninterrupted run, 0 pixels outside the mask, 1.87 CU. I saw the table in `colab-profiles.md` section 7 and the compute row 590; I did not re-hash the six files.
 - 16 Dec, placement "gpu" job `edit-thakurda-reffix-gpu-20261216`: CUDA out of memory, nothing made (row 591). Stated cause (a stopped run's traceback kept the model on the card) is the one the section 7 text gives. Re-queued, not run.
+- 16 Dec, 10:54 to 11:03 UTC, placement "gpu" job `edit-thakurda-reffix-gpu-20261216`, rerun in a clean session on the same card type, whole pipeline on the GPU: six candidates, mean 54.2 s per image (15 Dec: 68.8 and 70.1), 0 pixels outside the mask at import, and all six files have the same sha256 as the six of the resume job. The placement changes the time, not the picture. 1.03 CU for this run, 2.06 CU for the job with its failed first attempt (decisions row 598). Checked by the principal: the import-check file and the twelve hashes (decisions row 597).
+- 16 Dec, 11:03 UTC, release-check job `edit-thakurda-reffix-release-20261216`: FAILED in the release step in both passes (dead weak reference), card still holding 53.83 GiB. The job was built before the 16 Dec fix, so this is the old fault seen on a GPU, not a test of the fix. Closed at 1.04 CU.
 - Stopped-run release fix (commit 26a0e2a9): tested on CPU only. Section 7 states "IMPLEMENTED — VALIDATION PENDING" on a GPU; job `edit-thakurda-reffix-release-20261216` is queued. CI full suite on 26a0e2a9: 5,340 passed, 16 skipped, 0 failed (`docs/media-studio/VALIDATION_EVIDENCE.md` row of 16 Dec; I did not re-run the suite).
 
-Remaining: an A100 80 GB run has not happened; release step and placement need a large-memory card (A4). Picture acceptance stays LOW.
+Remaining: an A100 80 GB run has not happened (the card that came was the RTX PRO 6000 Blackwell again). Placement is measured. The release fix still needs a GPU run of a job rebuilt after the fix (A4). Picture acceptance stays LOW.
 
 ## Item 4. Structured defect logging for out-of-mask changes
 

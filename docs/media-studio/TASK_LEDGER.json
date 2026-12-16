@@ -47,8 +47,8 @@
     {
       "id": "A4",
       "status": "RUNNING",
-      "waiting_on": "large-memory Colab card; runner on the owner's Mac asks until 2026-12-16T23:40Z",
-      "note": "The release-check job staged on the owner's Mac was built before the 16 Dec fixes to the release step (exact type check, best-effort cache call); rebuild and restage it before trusting a release result."
+      "waiting_on": "a new large-memory Colab session for the rebuilt release-check job",
+      "note": "16 Dec 10:54 UTC: card allocated (RTX PRO 6000 Blackwell 95 GiB). Placement job done, collected and imported: six plates, 0 pixels outside the mask, files identical by sha256 to the resume job's, 54.2 s per image against about 69 s before; 2.06 CU with the failed first attempt. The release-check job (built before the 16 Dec fix) failed in the release step and is closed at 1.04 CU: that is the old fault, not a test of the fix. Open: rebuild the release-check job from the fixed toolkit, stage it, and run it in a new session. An A100 80 GB never came."
     },
     {
       "id": "B1",
@@ -151,7 +151,7 @@
         "C1",
         "owner's visual references"
       ],
-      "note": "Script v3 (1,338 words) re-reviewed by a second model: ACCEPT WITH FIXES, 0 high, 4 medium, 11 low (review-v3.md). Fixes not applied yet. Contract stays DRAFT; its open items stand."
+      "note": "Script v4 (1,332 words) answers review-v3; principal check done (one sentence cut, one reworded as an inference); checker exit 0. Independent review of v4 running. Contract stays DRAFT: Phobos comparison, the unread Esri page, the owner's visual references."
     },
     {
       "id": "G2",
