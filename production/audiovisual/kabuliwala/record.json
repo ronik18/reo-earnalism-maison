@@ -21394,6 +21394,75 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T03:40:50.579763+00:00",
+      "detail": {
+        "bytes": 19119,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/inputs.zip",
+        "sha256": "8f22f42843ead67ce4650e577001841dc601e04d907fa0a3d7cd6c6a0ac2495f"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:40:51.568840+00:00",
+      "detail": {
+        "bytes": 18672,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/inputs.zip",
+        "sha256": "5515b527c98fb02e526bc5559c76736719fc0cf63ecdb3dcb07f1eacf329aacf"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:40:52.642482+00:00",
+      "detail": {
+        "bytes": 9543,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/inputs.zip",
+        "sha256": "07acebb98a79eb8081d9ca7cd6307fd377b9382e58163d58ae9c3b9aeab14966"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.285908+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:41:58.431920+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/inputs.zip",
+        "inputs_sha256": "8f22f42843ead67ce4650e577001841dc601e04d907fa0a3d7cd6c6a0ac2495f",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.591354+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:41:09.900993+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/inputs.zip",
+        "inputs_sha256": "5515b527c98fb02e526bc5559c76736719fc0cf63ecdb3dcb07f1eacf329aacf",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.900884+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:42:08.626303+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/inputs.zip",
+        "inputs_sha256": "07acebb98a79eb8081d9ca7cd6307fd377b9382e58163d58ae9c3b9aeab14966",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
