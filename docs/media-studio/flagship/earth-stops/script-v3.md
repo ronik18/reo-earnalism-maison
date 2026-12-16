@@ -51,7 +51,7 @@ With no turning, the stars would stand still in the sky. [meta]
 Stop the turning, and the Sun would still move, because we still circle it: a little less than one degree eastward a day against the fixed stars. [F-32, A2.14, D]
 So it would rise in the west, set in the east, and take a whole year to do it. [F-13.2, F-31, A2.4, D]
 Run the same sum on today's Earth and you get exactly NASA's 24-hour day. [F-02.2, F-31, A2.4, D]
-Wherever you stood, the Sun would be up for about half the year and down for the other half, whatever the tilt. [F-13.2, A2.12, D]
+Almost anywhere you stood, the Sun would be up for about half the year and down for the other half. [F-13.2, A2.12, D]
 The Moon would race ahead of the Sun, round the sky once in about 27 days. [F-15.3, A2.15, D]
 How hot and how cold that world would get, no source we could open says. [unknown]
 The nearest real example is the Moon, which has almost no air: its day lasts about twenty-nine and a half of ours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius. [F-15.2, F-15.3, A2.11, D]
@@ -114,7 +114,7 @@ And in one to one and a half billion years, long before that, the Sun will likel
 
 ## Count block (produced by `check-script-v3.py --block`; rerun it from this folder after any edit)
 
-- Spoken words: 1,340 (required 1,300 to 1,400; 8.9 min at 150 words per minute, 8:56). Hook: 37 words. The stop begins after 75 words (about 30 s).
+- Spoken words: 1,338 (required 1,300 to 1,400; 8.9 min at 150 words per minute, 8:55). Hook: 37 words. The stop begins after 75 words (about 30 s).
 - Tagged sentences: 72; factual: 47; [meta] framing: 22; [unknown] not-modelled statements: 3 (cap 3).
 - Factual sentences by class: S sourced 14; D derived 20; P principle 11; M named model 2; X unsupported 0 (an X sentence is cut, never kept).
 - Checks passed by the script: every sentence ends in a tag; every `F-`/`P-` id in a tag is a row of `sources.md` with `read = opened`; every `A2.n` exists in `sources.md`; no `UNVERIFIED`; every factual sentence carries at least one id and a class letter; `[meta]` and `[unknown]` sentences carry no id; word range; at most three `[unknown]`; no "we have not worked out / computed" family; stop within 75 words; kilometres an hour only; every spoken digit group is in `sources.md` and every spoken number word is covered by the audited list in the script.
@@ -122,7 +122,7 @@ And in one to one and a half billion years, long before that, the Sun will likel
 Checker output (`python3 -I check-script-v3.py`, run from this folder, exit code 0):
 
 ```text
-spoken words: 1340
+spoken words: 1338
 tagged sentences: 72; factual: 47; meta: 22; unknown: 3
 factual by class: S 14, D 20, P 11, M 2
 words before case one begins: 75 (limit 75, about 30 s)

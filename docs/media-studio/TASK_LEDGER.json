@@ -90,8 +90,8 @@
     {
       "id": "D2",
       "status": "BLOCKED",
-      "blocked_by": "Runway key, Gemini key (envelope authorised 16 Dec); D1",
-      "note": "16 Dec: Runway key verified, balance read and covers the cap (figure not kept in the repository); prices being read first-hand. Gemini key still not stored. Gemini: partially provisioned per supervisor handoff; blocked by the readiness gate."
+      "blocked_by": "Gemini: owner's prepay approval, then the text smoke test; provider ledger S1; D1",
+      "note": "16 Dec: Runway key verified, balance read and covers the cap (figure not kept in the repository). Gemini: the owner stored an existing key; one models.list answered HTTP 200 at 10:43:51Z (71 models, three candidate ids present). No generation call; smoke tests and payment wait for the owner's prepay approval; the readiness gate stays closed."
     },
     {
       "id": "D3",
@@ -151,7 +151,7 @@
         "C1",
         "owner's visual references"
       ],
-      "note": "Script v2 reviewed independently (Opus): REVISE on facts (4 high, 12 medium, 15 low; all arithmetic correct, 30 quotations matched) and REVISE on story. Script v3 revision running (Sonnet) under the principal's decisions. Contract not frozen; owner visual references still not located."
+      "note": "Script v3 written (1,338 words, S14 D20 P11 M2, checker passes), every finding of the v2 review answered; principal read it and changed one sentence; two single-source sentences are open items in the contract draft. Narrow independent re-review running (second model). Contract stays DRAFT."
     },
     {
       "id": "G2",

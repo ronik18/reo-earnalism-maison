@@ -82,3 +82,11 @@ A sentence that cannot be placed in S, D, P or M is cut or reworded; it is never
 - Classify the comparison to references as BELOW / COMPARABLE TO / EXCEEDS / INSUFFICIENT EVIDENCE. No superiority claim without inspection evidence.
 
 DRAFT - NOT FROZEN.
+
+## Open items before this contract can be frozen (principal, 16 December 2026, script v3)
+
+1. "The rock keeps pace with a slow fade" rests on one Wikipedia passage (F-10.3). An institutional or primary source must be read at first hand, or the sentence is cut.
+2. "The Moon's tides would spin Earth back up" rests on one Wikipedia passage (P-07); NASA's Phobos page (F-22.5) supports only the inward spiral. Same rule.
+3. The independent re-review of script v3 (`review-v3.md`) must end without a high finding.
+4. The Esri page behind the end-state map was never opened; no such map is shown (gate B2).
+5. The owner has not yet said where the visual references are.

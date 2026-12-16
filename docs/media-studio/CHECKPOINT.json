@@ -1,10 +1,12 @@
 {
-  "at": "2026-12-16T10:35Z",
+  "at": "2026-12-16T10:49Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
+  "last_verified_remote_commit_before_this_checkpoint": "596ceabb",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
   "worktrees": [],
-  "uncommitted_work": [],
+  "uncommitted_work": [
+    "S1 toolkit files (eav/provider_spend.py, its test, provider-spend-policy.json, cli.py change, mirror copies, docs/media-studio/spend/): held until the principal has validated them, then committed as one milestone"
+  ],
   "active_external_jobs": [
     {
       "what": "GPU placement and release-check runner on the owner's Mac",
@@ -23,12 +25,12 @@
   ],
   "agents_running": [
     "S1 provider spend ledger and readiness gates (Opus) -> eav/provider_spend.py, docs/media-studio/spend/",
-    "G1 script v3 revision after independent review (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "G1 narrow independent re-review of script v3 (Opus) -> flagship/earth-stops/review-v3.md",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
-  "next_package": "S1 (P0), G1 v3, D4 (all running)",
-  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, then a full-suite run through CI. When G1 v3 hands back: narrow re-review of the changed claims. When D4 hands back: look at stills. Owner: store the Gemini and Runpod keys in this environment (PREREQUISITES owner actions 5 and 7); Gemini stays blocked until models.list and a text smoke test are recorded from this runtime.",
+  "next_package": "S1 (P0), G1 re-review, D4 (all running)",
+  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, commit as one milestone. When the v3 re-review hands back: fix findings; contract stays DRAFT until its open items close. When D4 hands back: look at stills. Gemini: sign-in verified by one models.list (HTTP 200, 16 Dec 10:43:51Z); every generation call and any payment wait for the owner's prepay approval. Runpod: owner stores the key (PREREQUISITES owner action 7).",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",

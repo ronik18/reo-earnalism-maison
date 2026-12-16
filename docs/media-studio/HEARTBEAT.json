@@ -1,16 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T10:43:14Z",
+  "heartbeat_at": "2026-12-16T10:49:18Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "961bad7318c6c3280c33dcfa8917c70bff5eb8c4",
+  "head_when_written": "596ceabbf3f01c2639497273b2caa88fa127f017",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T10:35Z",
-  "next_package": "S1 (P0), G1 v3, D4 (all running)",
-  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, then a full-suite run through CI. When G1 v3 hands back: narrow re-review of the changed claims. When D4 hands back: look at stills. Owner: store the Gemini and Runpod keys in this environment (PREREQUISITES owner actions 5 and 7); Gemini stays blocked until models.list and a text smoke test are recorded from this runtime.",
+  "checkpoint_at": "2026-12-16T10:49Z",
+  "next_package": "S1 (P0), G1 re-review, D4 (all running)",
+  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, commit as one milestone. When the v3 re-review hands back: fix findings; contract stays DRAFT until its open items close. When D4 hands back: look at stills. Gemini: sign-in verified by one models.list (HTTP 200, 16 Dec 10:43:51Z); every generation call and any payment wait for the owner's prepay approval. Runpod: owner stores the key (PREREQUISITES owner action 7).",
   "agents_running": [
     "S1 provider spend ledger and readiness gates (Opus) -> eav/provider_spend.py, docs/media-studio/spend/",
-    "G1 script v3 revision after independent review (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "G1 narrow independent re-review of script v3 (Opus) -> flagship/earth-stops/review-v3.md",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
   ],
   "package_status_counts": {
