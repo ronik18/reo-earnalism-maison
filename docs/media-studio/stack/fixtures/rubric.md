@@ -16,6 +16,7 @@ sets `blinding_break` to true, says in one line what gave it away, and still rat
 2. Checklist: answer every item `yes`, `no` or `unclear`, from the output alone.
 3. Critical defects: mark each defect that applies to the task `present`, `absent` or `unclear`. `unclear` is never
    counted as present.
+   Video and video edit: CD-01 to CD-11. Image edit: the same without CD-07. Audio: CD-10, CD-11 and CD-12.
 4. Scores: one whole number from 1 to 5 on every dimension that applies, `na` on the others. Whether a dimension applies
    is set by the rule in the table, not by the rater's taste.
 5. One note of at most 200 characters, optional.

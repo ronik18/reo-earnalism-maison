@@ -234,5 +234,50 @@
       "evidence": "sampled frames, not playback",
       "audio": "not rated"
     }
+  },
+  "defects_by_task": {
+    "video": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-07",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "video_edit": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-07",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "image_edit": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "audio": [
+      "CD-10",
+      "CD-11",
+      "CD-12"
+    ]
   }
 }
