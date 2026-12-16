@@ -111,7 +111,7 @@ The real Earth is doing something much gentler. [meta]
 NASA reported in 2015 that the average day was about two milliseconds longer than 86,400 seconds, and said scientists estimate it has not been exactly 86,400 seconds since around 1820. [F-23, S]
 NASA adds that, although Earth's spin is slowing on average, each individual day varies in an unpredictable way. [F-23, S]
 Tidal flows in the oceans are the main brake, and the Moon is the biggest influence on those tides. [F-22.6, F-21.5, S]
-In the ancient and medieval eclipse records, the day has grown longer by a little under two thousandths of a second a century, though other records give a lower figure. [F-23.8, F-23.7, S]
+In records reaching back to ancient eclipses, the day has grown longer by a little under two thousandths of a second a century, though a shorter modern record gives less. [F-35, F-23.8, F-23.7, S]
 Left alone, that braking would end only when a day matched a lengthened month, not at a standstill. [F-22.7, F-22.2, F-22.3, F-30.2, P]
 
 ## Count block (produced by `check-script-v6.py --block`; rerun it from this folder after any edit)

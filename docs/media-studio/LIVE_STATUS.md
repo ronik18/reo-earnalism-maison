@@ -7,7 +7,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Done | A0 discovery, register, checkpoints | committed |
 | Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed; waiting for a green CI run on the fix |
 | Partially verified | A2 traceability rows for the mandate | 514 rows added, 546 in all; parses; sampled, not checked line by line |
-| Partially verified | A4 GPU validation | resume verified; placement measured on a 95 GiB card on 16 Dec (six plates, identical to the resumed run); the release check ran from a job built before the fix and failed, so the fix is still unconfirmed on a GPU: job to rebuild and rerun |
+| Partially verified | A4 GPU validation | resume verified; placement measured on a 95 GiB card on 16 Dec (six plates, identical to the resumed run); the release check ran from a job built before the fix and failed, so the fix is still unconfirmed on a GPU: job rebuilt as release2; runner started on the owner's Mac 16 Dec 12:24 UTC, waiting for a card |
 | Partially verified | B2, B3, C1 revenue model, evidence register, backlog and 90-day calendar | script reruns; backlog source links not opened; scores are judgement |
 | Partially verified | D1 stack evidence: prices, licences, platform API rules | 105 rows, many from search excerpts; prices to be read first-hand before spend |
 | Tested (offline) | S2 Gemini reviewer in the canonical CLI | `eav gemini-review`; 97 tests with a fake transport; every reservation holds the model's input ceiling; independently checked offline by the supervisor on `4a355e8b`; live reviewer BLOCKED (owner, 16 Dec: no additional paid calls) |

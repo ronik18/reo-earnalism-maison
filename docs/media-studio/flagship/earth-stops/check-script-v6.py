@@ -136,7 +136,7 @@ NUMWORDS = [
     (r'two bulges', 'F-21.2'),
     (r'ten to the twenty-ninth', 'F-27, A2.8 (2.14e29 J)'),
     (r'two milliseconds', 'F-23 (86,400.002 s)'),
-    (r'two thousandths of a second', 'F-23.8 (1.78 ms/cy), F-23.3 (1.7), F-10.5'),
+    (r'two thousandths of a second', 'F-35 (1.78 ms/cy, first-hand), F-23.8 (1.78 ms/cy), F-23.3 (1.7), F-10.5'),
     (r'24-hour day', 'F-02.2 (24.0000 h)'),
     (r'half a year', 'A2.4, A2.12'),
     (r'only once a year', 'A2.4 (365.256 d)'),
