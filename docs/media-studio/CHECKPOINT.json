@@ -1,7 +1,7 @@
 {
- "at": "2026-12-16T17:14Z",
+ "at": "2026-12-16T17:22Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "a2e769d240cb2b223bc89e607fc11d314e139b6f",
+ "last_verified_remote_commit_before_this_checkpoint": "b136f8c51f8b8866fad907aa7cca9b35d60928b3",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": [],
@@ -9,7 +9,22 @@
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [],
+ "agents_running": [
+  {
+   "package": "E2",
+   "task": "Runpod job adapter, offline build only (eav/runpod_jobs.py, tests/test_runpod_jobs.py, references/runpod-jobs.md and mirror); no request to any Runpod host, live dispatch blocked in the build",
+   "model": "sonnet",
+   "started": "2026-12-16T17:22Z",
+   "writes": [
+    "skills/earnalism-audiovisual/software/eav/runpod_jobs.py",
+    "skills/earnalism-audiovisual/software/tests/test_runpod_jobs.py",
+    "skills/earnalism-audiovisual/references/runpod-jobs.md",
+    ".agents/skills/earnalism-audiovisual (mirror)",
+    "one wiring line in eav/cli.py"
+   ],
+   "commit": "only by the principal, after review and tests"
+  }
+ ],
  "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
  "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
  "next_step": "D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. E2: Runpod key stored and account read (idle, balance below the US$15 cap); next is the adapter through the provider ledger, offline-tested, then one first job put to the owner before it starts. A4: the Mac runner for job release3 ended at 17:13 UTC without a card; no job ran; nothing is running on the Mac. A new attempt (Colab, or a first Runpod job once the adapter exists) needs the owner's word, and the job must be rebuilt because its signed links expire at 18:59 UTC. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",

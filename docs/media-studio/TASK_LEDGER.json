@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T17:14Z",
+  "updated": "2026-12-16T17:22Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -126,8 +126,8 @@
     },
     {
       "id": "E2",
-      "status": "PENDING",
-      "note": "16 Dec: the owner stored the Runpod key; sign-in, an idle account, the GPU list and a balance below the US$15 cap were read without starting anything (runpod/account-read-20261216.json). Not built: the adapter through the provider ledger, its tests, and one real job. No Runpod job is started without the ledger reserving it inside the balance, and the first job is put to the owner first.",
+      "status": "ACTIVE",
+      "note": "16 Dec: the owner stored the Runpod key; sign-in, an idle account, the GPU list and a balance below the US$15 cap were read without starting anything (runpod/account-read-20261216.json). Not built: the adapter through the provider ledger, its tests, and one real job. No Runpod job is started without the ledger reserving it inside the balance, and the first job is put to the owner first. 2026-12-16T17:22Z: adapter build started offline by a worker (Sonnet); no Runpod request, no workload; live dispatch stays blocked until the owner approves a first job.",
       "evidence": "runpod/account-read-20261216.json"
     },
     {
