@@ -307,6 +307,45 @@
    "reviewer": "canon-subagent-sg-20261216",
    "at": "2026-12-16T02:47:59Z"
   },
+  "dc7acc16b2aef69da21401199a38f0ee712323297a787e2946b0ab78248c5d00": {
+   "key": "anchor-frost-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free left hand (viewer's right, about x 850-985, y 770-900) has six digits: a thumb on the left, four downward fingers, and a sixth finger splayed out horizontally to the right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
+  },
   "35a7a2ed9ddfa92a4bbdec27ab826460900b1949138b1d9d85601fa1c861e220": {
    "key": "anchor-frost-default--c2",
    "kind": "still",
@@ -333,6 +372,45 @@
    ],
    "reviewer": "canon-subagent-sg-20261216",
    "at": "2026-12-16T02:47:59Z"
+  },
+  "8a7e7c2903e85561f3058b54178a57e073ab08bd42ca0721b0fa9b914b35b77c": {
+   "key": "anchor-frost-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free left hand (viewer's right, about x 880-1000, y 790-870) shows only four digits, a thumb, two fingers and a grey-mauve shadowed finger stub under the palm, so a finger is missing or hidden and the hand is not the open five-fingered hand the brief asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
   },
   "e50d64dc38175cd4859a0ef4a943381fcb760c48467f3d6ded8aab3b5c842a15": {
    "key": "anchor-frost-default--c2",
@@ -414,6 +492,51 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "ce60f71a351e714e7938a54583e9649db739f21cd6fefbf3603900074fc1873a": {
+   "key": "anchor-frost-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "The front bare foot (the figure's left foot, about x 730-840, y 1235-1280) has only four toes, a big toe and three square toes with no little toe, so the foot is not anatomically right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Faint hatched lines on the nose bridge and under the figure's left eye read as small creases or bags, a slight age cue on a child-sized sprite.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
   },
   "6b71d3c77fe92c3b6a46d0062a06f394bc38d86322367aba3adfe406dc438e7e": {
    "key": "anchor-giant-old--c1",
