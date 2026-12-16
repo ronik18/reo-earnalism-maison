@@ -18,7 +18,7 @@
     "output_tokens": 3857399,
     "cache_write_tokens": 16284955,
     "cache_read_tokens": 689467895,
-    "reported_cost_figure_usd": 481.77,
+    "reported_cost_figure_usd": "figure not kept in the repository",
     "note": "The cost figure is what the session reports; how it maps onto the subscription allowance is not known from here. Cache reads dominate: each step re-reads the conversation.",
     "context_window_tokens": 400000,
     "context_used_before_last_compaction": 363353,
@@ -32,34 +32,34 @@
   },
   "external_generation": {
     "elevenlabs": {
-      "credits_left": 82772,
-      "limit": 441650,
+      "credits_left": "figure not kept in the repository",
+      "limit": "figure not kept in the repository",
       "resets": "2027-01-02T03:59Z"
     },
     "vidiq": {
-      "credits_left": 214,
-      "plan_credits": "0 of 6000 until 2027-01-06"
+      "credits_left": "figure not kept in the repository",
+      "plan_credits": "used up until 2027-01-06 (figure not kept in the repository)"
     },
     "runway": {
-      "balance": "unknown until the key is stored"
+      "balance": "read on 16 Dec 2026; covers the pilot cap (figure not kept in the repository)"
     },
     "runway_balance_read": {
       "at": "2026-12-16T10:04Z",
-      "credit_balance": 10000,
-      "tier_max_monthly_credit_spend": 50000,
+      "credit_balance": "figure not kept in the repository",
+      "tier_max_monthly_credit_spend": "figure not kept in the repository",
       "daily_generations_used": 0,
       "cap_usd": 50,
       "cap_in_credits": 5000,
       "spent_usd": 0,
       "credit_price_usd": 0.01,
       "credit_price_source": "docs.dev.runwayml.com/guides/pricing/ read 16 Dec 2026 and spot-checked by the principal",
-      "balance_usd_computed": 100.0,
-      "cap_rule": "Pilot cap US$50 = 5,000 credits. Before every job: credits already spent + this job's worst case (including its retries and every concurrent job) must be at or under 5,000, else the job is not submitted. The other 5,000 credits in the account are not authorised.",
+      "balance_usd_computed": "figure not kept in the repository",
+      "cap_rule": "Pilot cap US$50 = 5,000 credits. Before every job: credits already spent + this job's worst case (including its retries and every concurrent job) must be at or under 5,000, else the job is not submitted. Anything in the account beyond the cap is not authorised.",
       "spent_credits": 0
     }
   },
   "gpu": {
-    "colab_units": 731.8,
+    "colab_units": "figure not kept in the repository",
     "colab_note": "shared with another session, which holds a G4 at 12.35 units an hour at the time of reading",
     "thakurda_version_2_contract_units": 60,
     "modal": "off by owner instruction of 15 Dec; caps US$10 a title, US$100 code ceiling"
@@ -89,7 +89,8 @@
   "policy": {
     "principal_reserve": "15-20% for integration and final acceptance",
     "parallel_agents_max": 2,
-    "new_session_per_phase": true
+    "new_session_per_phase": true,
+    "figures_rule": "Owner, 16 Dec 2026: \"Keep figures out\". Account balances and the session usage-cost figure are not written to repository files (the repository is public). Caps, public prices, token counts per package and each job's logged cost stay."
   },
   "measured_packages": [
     {

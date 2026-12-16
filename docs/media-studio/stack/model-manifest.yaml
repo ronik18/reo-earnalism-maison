@@ -44,7 +44,7 @@ candidates:
   - {id: minimaxai/minimax-h3, role: open video, provider: MiniMax, access: self-host, licence: "MiniMax H3 Community License: excludes EU, UK, Korea, USA; US$20M revenue cap; UI attribution; no use of outputs to train other models", price: "free; 33B parameters; VRAM not stated", status: candidate}
   - {id: sand-ai/MAGI-2-preview, role: open video, provider: Sand AI, access: self-host, licence: "Apache-2.0", price: "free; 8 Hopper GPUs listed", status: candidate}
   # --- audio ---
-  - {id: elevenlabs-creator-plan, role: narration, music and sound effects, provider: ElevenLabs, access: "app and api", licence: "paid-plan commercial licence", price: "public $22/month 121,000 credits; owner account shows 441,650", status: in-use-in-toolkit}
+  - {id: elevenlabs-creator-plan, role: narration, music and sound effects, provider: ElevenLabs, access: "app and api", licence: "paid-plan commercial licence", price: "public $22/month 121,000 credits", status: in-use-in-toolkit}
   - {id: eleven_v3, role: narration, provider: ElevenLabs, access: api, licence: "paid-plan commercial licence", price: "$0.08 per 1,000 characters (API list)", status: candidate}
   - {id: eleven-music, role: music, provider: ElevenLabs, access: api, licence: "commercial terms conflict between pages", price: "$0.15 per minute", status: unverified}
   - {id: eleven-sound-effects, role: sound effects, provider: ElevenLabs, access: api, licence: "paid-plan commercial licence", price: "40 credits/s or 200 flat; $0.12 per minute", status: candidate}

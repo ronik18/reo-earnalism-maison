@@ -12,7 +12,7 @@ Only what was actually run. A prepared notebook, a mock or a plan is never liste
 | 16 Dec 2026 | Thakurda acceptance, Version 1 | REJECTED, 41 reasons; contract v1 frozen and unchanged | `production/audiovisual/thakurda/prove/report-v1.md` |
 | 16 Dec 2026 | Requirement traceability, tasks 1–12 | 29 rows, no problem | `production/audiovisual/thakurda/prove/traceability-20261216.json` |
 | 16 Dec 2026 | Service checks for the media studio | see register | `docs/media-studio/PREREQUISITES.md` |
-| 16 Dec 2026 | Runway key and balance | VERIFIED: organisation call HTTP 200, balance 10,000 credits, 0 generations today. Nothing generated, nothing spent | `PREREQUISITES.md` row 16; `USAGE_BUDGET.json` |
+| 16 Dec 2026 | Runway key and balance | VERIFIED: organisation call HTTP 200, balance read and covers the pilot cap (figure not kept in the repository), 0 generations today. Nothing generated, nothing spent | `PREREQUISITES.md` row 16; `USAGE_BUDGET.json` |
 | 16 Dec 2026 | Flagship research, pass 1 | PARTIALLY VERIFIED: 29 claims, 0 read at source (hosts were blocked), 6 not found; script v0 1,368 words; lane mix 55.2/23.1/21.7. Arithmetic for rotational energy rerun by script | `docs/media-studio/flagship/earth-stops/` |
 | 16 Dec 2026 | Database job failure on superseded commit `1eabc756` | NOT THIS CHANGE: 4 statement timeouts on small inserts inside 90 s; twin job on the same commit passed; no website code changed | pull request #136 comment |
 | 16 Dec 2026 | Full regression suite on the fix commit `26a0e2a9` (CI) | PASSED: 5,340 passed, 16 skipped, 0 failed, 27 min 58 s; database acceptance job passed twice | CI jobs 153308474809 and 153308421915; `production/audiovisual/thakurda/prove/gates.jsonl` (gate still not satisfied: GPU part) |

@@ -20,7 +20,7 @@ body = open('script-v3.md', encoding='utf-8').read()
 body = body[body.index('\n## HOOK'):]
 body = body.split('\n## Count block')[0]
 src = open('sources.md', encoding='utf-8').read()
-src_nocomma = re.sub(r'(?<=\d),(?=\d)', '', src)
+src_nocomma = re.sub(r'(?<=\d),(?=\d)', '', src[src.index('\n## Register'):])   # register and arithmetic only, not the status headers
 rows = {m.group(1): m.group(2) for m in re.finditer(r'^\| ((?:F|P)-\d+(?:\.\d+)?) \|.*?\| (opened|search-excerpt|not found) \|', src, re.M)}
 a2 = set(re.findall(r'^A2\.(\d+)\b', src, re.M))
 sent_re = re.compile(r'([^\[\]]+?)\s*\[([^\]]+)\]')
@@ -105,11 +105,11 @@ NUMWORDS = [
     (r'a whole year', 'A2.4 (365.256 d)'),
     (r'a day would last a year', 'A2.4'),
     (r'once in 23 hours', 'A2.5'),
-    (r'a spot', 'idiom'),
+    (r'360 million years', 'A2.8 (3.61e8 yr)'),
 ]
 IDIOM = [r'\bone (spot|turn|calculation|estimate|on the|of)\b', r'\bno one\b', r'\bone on the near side and one on the far\b',
          r'\bthree cases\b', r'\bcase (one|two|three)\b', r'\btwo kinds\b', r'\bone side\b', r'\bone (that|which)\b',
-         r'\bthe other half\b', r'\bone and\b', r'\bone to one\b']
+         r'\bthe other half\b', r'\bone and\b', r'\bone to one\b', r'\bmeet one\b', r'\bthird law\b']
 rest = low
 for pat, basis in NUMWORDS: rest = re.sub(pat, ' ', rest)
 for pat in IDIOM: rest = re.sub(pat, ' ', rest)

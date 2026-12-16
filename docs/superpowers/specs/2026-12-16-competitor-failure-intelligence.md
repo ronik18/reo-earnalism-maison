@@ -20,7 +20,7 @@ would alter an owner-approved plan goes to the owner.
   - **INF** (inferred): my explanation. Never a cause.
 - **Nothing was watched and no comment section was read.** Every statement below about what viewers say in comments is
   a journalist's or reviewer's report of comments (OBS-S), not my own reading.
-- **No paid vidIQ lookup was made.** `vidiq_balance` (free) returned 214 add-on credits, 0 renewable, and every research
+- **No paid vidIQ lookup was made.** `vidiq_balance` (free) returned a small add-on balance and no renewable credits (figure not kept in the repository), and every research
   tool states a cost of 5 credits per call with "quote total; await yes". The one-call balance test would therefore
   knowingly have spent non-refilling credits, and `audience-evidence.md` section 8 reserves paid lookups for the owner's
   yes. I made none. Consequence: **no Instagram account was sampled on the platform, and no comment thread was read.**
