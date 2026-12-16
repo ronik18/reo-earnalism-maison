@@ -1,0 +1,605 @@
+{
+ "reviewer": "viewer-story",
+ "scores": {
+  "story": 4,
+  "hook": 3,
+  "visual": 3,
+  "fact": 4,
+  "audio": null,
+  "animation": 4,
+  "originality": 4,
+  "accessibility": 6,
+  "platform": 4,
+  "ending": 5
+ },
+ "inspected": {
+  "frames": 727,
+  "audio_heard": false,
+  "full_master": false,
+  "not_inspected": [
+   "audio",
+   "narration voice, pronunciation, music and effects",
+   "motion between samples (only 12 sequences of 4 s at 3 fps = 48 s of 1707 s seen as motion)",
+   "every frame between the 4 s overview samples",
+   "the cleared source text (caption words compared with memory of the published story only)",
+   "title options, thumbnails, description and chapter list",
+   "the SRT sidecar (VTT read in full)",
+   "audio/ebur128.txt"
+  ]
+ },
+ "defects": [
+  {
+   "t_start": 107,
+   "t_end": 1685,
+   "modality": "visual",
+   "severity": "critical",
+   "description": "Kailas Babu is not one person. Face, hair, beard, skin tone, build and dress change at almost every cut: storybook man with huge moustache and yellow shirt (1:48), goateed man (2:24), bald man with moustache (4:52, 5:20, 6:36, 7:24, 8:20), full white beard (5:16, 8:08, 10:12), semi-realistic bearded faces (5:44, 8:24, 10:24, 18:48), turbaned thin man (19:52), bare-headed man in olive shirt and lungi during the reception (20:32), flat-vector bald man (27:12). A viewer cannot tell which old man is the hero.",
+   "evidence": "sheets/sheet-003.jpg 00:01:48; sheet-004 00:02:24; sheet-007 00:04:52, 00:05:16, 00:05:20; sheet-008 00:05:36, 00:05:44, 00:06:08; sheet-009 00:06:36, 00:06:52; sheet-011 00:08:08..00:08:36; sheet-012 00:09:12..00:09:28; sheet-013 00:09:40, 00:10:12; sheet-025 00:19:52; sheet-026 00:20:32; sheet-035 00:27:12",
+   "root_cause_guess": "No locked character reference; every shot generated independently from a text description, in several different models/styles."
+  },
+  {
+   "t_start": 936,
+   "t_end": 1575,
+   "modality": "visual",
+   "severity": "critical",
+   "description": "Kusum is at least eight different girls and three different ages: plain girl in white sari (15:36), girl with water pot (15:40), big-eyed doll with bindi and garland (15:56), glamorous long-haired woman (16:16), chibi small child lying on a bed (22:27), girl with bun and earrings (22:36), small child in blue sari (22:40), anime close-up (22:44), short-haired woman with lipstick and bare shoulder (23:24), veiled glamour faces (24:20, 25:20), adult woman of about thirty with lipstick (25:28), small girl (25:40), and a TODDLER in pink night clothes under a mosquito net (26:10) one minute before the narrator proposes marriage. The contract forbids both a glamorous Kusum and a child far below the story's marriageable age; the toddler shot also invites a hostile reading of the proposal.",
+   "evidence": "sheets/sheet-020.jpg 00:15:36, 00:15:40, 00:15:56; sheet-021 00:16:16; full/f-0169.jpg (stamped 00:22:24, caption 'হঠাৎ দেখি,'); sheet-029 00:22:36, 00:22:40, 00:22:44; seq/seq-1400.jpg frames 10-12; sheet-031 00:24:20; sheet-032 00:25:20, 00:25:28; sheet-033 00:25:40; full/f-0197.jpg (stamped 00:26:08, caption 'নিকট উপস্থিত হইলাম')",
+   "root_cause_guess": "No character reference for Kusum; prompts say 'girl/balika' and the model picks age and style at random."
+  },
+  {
+   "t_start": 1120,
+   "t_end": 1122.4,
+   "modality": "visual",
+   "severity": "critical",
+   "description": "Headless figure: the middle neighbour (arms crossed, purple shawl) has no head for the whole shot, about 2.3 s, in the centre of frame beside two normal men.",
+   "evidence": "seq/seq-1120.jpg frames 1-7 (18:40.0-18:42.0); sheets/sheet-024.jpg 00:18:40; frame extracted from the mp4 at t=1121 s",
+   "root_cause_guess": "Image-generation anatomy failure that passed review; shot is short and the head region is covered by the shawl colour."
+  },
+  {
+   "t_start": 1220,
+   "t_end": 1320,
+   "modality": "visual",
+   "severity": "critical",
+   "description": "The friend who plays the Lieutenant-Governor is two different men inside one scene: heavily bearded man in black frock coat (20:20, 21:12-21:44, title card 0:25, closing card 28:08) and a clean-shaven man with sideburns in a khaki jacket (0:04, 20:32-20:38). The comedy depends on recognising one disguised Bengali friend.",
+   "evidence": "sheets/sheet-026.jpg 00:20:20 vs 00:20:32, 00:20:36; sheet-027 00:21:12..00:21:28; open/open-001.jpg 00:00:04; full/f-0004.jpg (title card)",
+   "root_cause_guess": "No locked reference; two generations of the scene were mixed."
+  },
+  {
+   "t_start": 184,
+   "t_end": 1680,
+   "modality": "visual",
+   "severity": "high",
+   "description": "The narrator changes face and age: moustached man (3:04, 3:16), bug-eyed cartoon (3:44, 13:32), boy without moustache (13:28, 18:08, 25:04, 26:24), man with soul-patch beard (16:00), gaunt dark man (25:00). He is recognisable only as 'black hair, sometimes a moustache'.",
+   "evidence": "sheets/sheet-004.jpg 00:03:04; sheet-005 00:03:44; sheet-017 00:13:28, 00:13:32; sheet-021 00:16:00; sheet-023 00:18:08; sheet-032 00:25:00, 00:25:04; sheet-034 00:26:24",
+   "root_cause_guess": "No locked character reference."
+  },
+  {
+   "t_start": 1368,
+   "t_end": 1374,
+   "modality": "visual",
+   "severity": "high",
+   "description": "At the heart of the turn, while Kusum says 'what has my grandfather done to you', the picture shows two unknown women (one veiled in a dark sari, one with loose hip-length hair in a pale gown) and a man in a modern round-neck T-shirt in the doorway whose eyes are a black band. Nothing in the text has two women; the speaker is not identifiable.",
+   "evidence": "full/f-0172.jpg (stamped 00:22:48, caption 'আমার দাদামশায় তোমাদের কি করেছেন'); seq/seq-1365.jpg frames 10-12; sheets/sheet-029.jpg 00:22:48, 00:22:52",
+   "root_cause_guess": "Prompt lost the scene description; generic 'two women in a room' output accepted."
+  },
+  {
+   "t_start": 1347,
+   "t_end": 1348.5,
+   "modality": "visual",
+   "severity": "high",
+   "description": "'A girl lying face down on the cot, sobbing' is shown as a chibi small child lying on her back with open dry eyes looking at the ceiling: opposite posture, no weeping, children's-book style.",
+   "evidence": "full/f-0169.jpg (stamped 00:22:24); frame extracted from the mp4 at t=1347 s",
+   "root_cause_guess": "Off-model generation; posture word 'উপুড়' not carried into the prompt."
+  },
+  {
+   "t_start": 1404,
+   "t_end": 1411,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Shame beat: a tiny doll-like girl sits on a bench with a solid black band across her eyes (reads as a blindfold or a censor bar) while the narrator in the foreground appears to smile, under the caption 'the hideous cruelty of my deed blazed before me'. Expression contradicts the words; the girl's face is defective.",
+   "evidence": "frame extracted from the mp4 at t=1408 s; sheets/sheet-030.jpg 00:23:24, 00:23:28",
+   "root_cause_guess": "Generation defect (eye region) plus wrong expression; not caught at contact-sheet size."
+  },
+  {
+   "t_start": 996,
+   "t_end": 1002,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Narrator's mouth is malformed in the angry close-up: a smeared mass of tongue and teeth.",
+   "evidence": "frame extracted from the mp4 at t=1000 s; sheets/sheet-021.jpg 00:16:36, 00:16:40",
+   "root_cause_guess": "Animated take or still with broken mouth interior."
+  },
+  {
+   "t_start": 768,
+   "t_end": 773,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Bare electric light bulb in a wall fitting, in an 1890s Calcutta lodging (cracked-wall metaphor shot).",
+   "evidence": "frame extracted from the mp4 at t=770 s; sheets/sheet-017.jpg 00:12:48, 00:12:52",
+   "root_cause_guess": "Model default for 'dim room'; no period negative prompt/check."
+  },
+  {
+   "t_start": 136,
+   "t_end": 140,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Modern double electrical wall socket on the wall beside the chest.",
+   "evidence": "frame extracted from the mp4 at t=137 s; sheets/sheet-003.jpg 00:02:16",
+   "root_cause_guess": "Model default interior detail."
+  },
+  {
+   "t_start": 1204,
+   "t_end": 1214,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Reception hall shot: pencil-like scribbled lettering on both walls, a white wall socket plate at the skirting, and the man running to the door wears a white jacket, navy trousers and a peaked cap instead of the white jama-jora and pagri described ten seconds earlier and shown at 20:04. Contradicts 'Kailas Babu ran panting to the door'.",
+   "evidence": "full/f-0152.jpg (stamped 00:20:08); sheets/sheet-026.jpg 00:20:08, 00:20:12",
+   "root_cause_guess": "Shot generated without the character or costume reference; text-like artefacts not removed."
+  },
+  {
+   "t_start": 1503.3,
+   "t_end": 1504.2,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Stray lettering 'ARNALISM' cut off at the top-left edge of the picture.",
+   "evidence": "seq/seq-1500.jpg frames 11-12; frame extracted from the mp4 at t=1503.6 s",
+   "root_cause_guess": "A watermarked or logo-bearing source frame was scaled/cropped into the shot."
+  },
+  {
+   "t_start": 1283,
+   "t_end": 1291,
+   "modality": "visual",
+   "severity": "high",
+   "description": "Behind the false Lieutenant-Governor stand two more men in top hats and a figure in a veil wearing a black face mask over nose and mouth. The text has one impostor and his orderlies; the mask is a modern object.",
+   "evidence": "seq/seq-1290.jpg frames 1-3; frame extracted from the mp4 at t=1286 s; sheets/sheet-027.jpg 00:21:24, 00:21:28",
+   "root_cause_guess": "Model invented an entourage; no check for modern objects."
+  },
+  {
+   "t_start": 1235,
+   "t_end": 1238,
+   "modality": "visual",
+   "severity": "high",
+   "description": "While the caption says Kailas Babu read a long humble speech, the picture shows the impostor alone, standing and bowing over the chair, wearing one top hat and holding a second one. Kailas Babu is absent.",
+   "evidence": "frame extracted from the mp4 at t=1236 s; sheets/sheet-026.jpg 00:20:36",
+   "root_cause_guess": "Animated continuation of the 20:32 shot drifted (figure stood up, duplicated the hat)."
+  },
+  {
+   "t_start": 1632,
+   "t_end": 1639,
+   "modality": "visual",
+   "severity": "high",
+   "description": "'The old man clasped me to his breast' is shown as the old man sitting on a sofa while the narrator stands apart with his back turned. No embrace. The shot is also in a flat vector style unlike anything else in the film.",
+   "evidence": "full/f-0205.jpg (stamped 00:27:12); sheets/sheet-035.jpg 00:27:12, 00:27:16",
+   "root_cause_guess": "Fallback picture from a different generator; embrace was probably hard to generate cleanly."
+  },
+  {
+   "t_start": 0,
+   "t_end": 107,
+   "modality": "story",
+   "severity": "high",
+   "description": "Hook. 0:00-0:03 is a silent text card; 0:03-0:24 is a spoken 'Namaskar, welcome to this programme... today's story...' over four different old men; 0:24-0:29 has no words; the story then opens with 78 s of rooms and objects. No stake, question or promise is stated, and the first named, recognisable Kailas Babu arrives at 1:47.",
+   "evidence": "open/open-001.jpg .. open-010.jpg; vtt cues 0:03-0:24 and 0:29-1:47",
+   "root_cause_guess": "Opening written as a broadcast greeting, not as a hook; scene 1 illustrated literally sentence by sentence."
+  },
+  {
+   "t_start": 0,
+   "t_end": 1707,
+   "modality": "story",
+   "severity": "high",
+   "description": "Pace never changes with mood. The 27 scene breaks in the caption track are all 2.7-2.9 s (one is 2.3 s), including the breaks around Kusum's outburst (22:13.4->22:16.3 and 23:05.9->23:08.7), and the speaking rate is flat (5.9-6.9 base characters per speaking second in every two-minute window, 6.2 at 22:00). Pictures also change about every 4 s from start to end. The comedy, the weeping and the shame are cut identically.",
+   "evidence": "film-01-live-1080p-full.vtt (gap and rate measurement); sheets 026-031",
+   "root_cause_guess": "Assembly by formula: fixed inter-scene gap, one shot per caption group; no editorial pass on rhythm."
+  },
+  {
+   "t_start": 330,
+   "t_end": 1646,
+   "modality": "caption",
+   "severity": "high",
+   "description": "Caption words that look wrong against the published text (to be checked against the cleared source, since a changed word is a rejection criterion): 5:30 'জিজ্ঞাসা করিয়া হবে' (expected 'তবে'); 22:18 'ঘরের মধ্যে গিয়া প্রকাশ করিলাম' (expected 'প্রবেশ করিলাম'); 27:22-27:26 'আমার যে এমন সৌভাগ্য হবে তা / আমি জানতুম ভাই' (expected 'জানতুম না ভাই'; without the negation the old man says he knew this luck would come); 20:53 'নয়নজাড়ের'; 20:57 'হজুর'; 23:04 'কঁদিয়া'; 4:22 'পিরামি্ড্‌' (stray hasanta).",
+   "evidence": "film-01-live-1080p-full.vtt cues at 5:30, 22:18, 27:22-27:26, 20:53, 20:57, 23:04, 4:22",
+   "root_cause_guess": "OCR/transcription errors in the source text or in the caption build; I could not hear whether the voice says the same."
+  },
+  {
+   "t_start": 1344,
+   "t_end": 1347,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "The laughing narrator has fang-like teeth and hard orange bands across forehead and eyes; reads as a monster face rather than helpless laughter.",
+   "evidence": "frame extracted from the mp4 at t=1344 s; sheets/sheet-029.jpg 00:22:24",
+   "root_cause_guess": "Stylised lighting from the model; expression exaggerated."
+  },
+  {
+   "t_start": 1365,
+   "t_end": 1368,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Anime-style extreme close-up of two huge eyes for 'the sharp lightning of her great dark tearful eyes'; the eyes are dry, and a blurred short-haired figure in a modern collared shirt with a neck strap stands behind.",
+   "evidence": "seq/seq-1365.jpg frames 1-9",
+   "root_cause_guess": "Different style model; background figure hallucinated."
+  },
+  {
+   "t_start": 88,
+   "t_end": 90,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "On 'they made silver tinsel rain down', a young man in an East-Asian style cross-collar robe and a girl stand in a rainy lantern courtyard. Wrong culture and unrelated to the sentence.",
+   "evidence": "frame extracted from the mp4 at t=88 s; open/open-008.jpg 00:01:28, 00:01:29",
+   "root_cause_guess": "Filler shot; prompt not tied to the sentence."
+  },
+  {
+   "t_start": 504,
+   "t_end": 508,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Kailas Babu tastes the gift tobacco with a thin white cigarette-like stem in his lips; the text and the contract want a hookah.",
+   "evidence": "frame extracted from the mp4 at t=505 s; sheets/sheet-011.jpg 00:08:24",
+   "root_cause_guess": "Model default for 'old man smoking'."
+  },
+  {
+   "t_start": 95,
+   "t_end": 100,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Fabric-shaded table lamps that read as electric lamps appear in the 'babu' interiors and the narrator's study (1:35-1:39, 3:04, 3:08, 3:16, 4:00, 4:08, 13:44, 14:28).",
+   "evidence": "seq/seq-0095.jpg; sheets/sheet-004.jpg 00:03:04, 00:03:08; sheet-005 00:03:16; sheet-006 00:04:00",
+   "root_cause_guess": "No period lamp reference."
+  },
+  {
+   "t_start": 76,
+   "t_end": 1050,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Nayanjore is drawn as Rajput/Mughal palaces with chhatris and marble arcades (1:16-1:22, 2:00-2:07, 10:44, 17:20-17:28), and 'Calcutta' at 10:08 is a European roofscape of slate mansards; none reads as a Bengal zamindar house or 1890s north Calcutta.",
+   "evidence": "sheets/sheet-002.jpg 00:01:16, 00:01:20; sheet-003 00:02:00, 00:02:04; sheet-022 00:17:20; seq/seq-0610.jpg frames 1-7",
+   "root_cause_guess": "Generic 'Indian palace' and 'old city' prompts."
+  },
+  {
+   "t_start": 1084,
+   "t_end": 1087,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "'Many Lieutenant-Governors would come and go': an unreadable black mass of fused hats hanging from a rail.",
+   "evidence": "frame extracted from the mp4 at t=1084 s; sheets/sheet-023.jpg 00:18:04",
+   "root_cause_guess": "Abstract prompt produced a malformed object."
+  },
+  {
+   "t_start": 1124,
+   "t_end": 1152,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Six consecutive single shots of Kailas Babu (18:44-19:12) with four different faces; in three of them he smiles contentedly while the words list his anxieties ('he could think of nothing', 'he knows no English').",
+   "evidence": "sheets/sheet-024.jpg 00:18:44..00:19:08; sheet-025 00:19:12",
+   "root_cause_guess": "One generic 'happy old man' prompt reused; expression not matched to the line."
+  },
+  {
+   "t_start": 1652,
+   "t_end": 1656,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "'Tears began to fall from the old man's eyes' over a dry, smiling close-up.",
+   "evidence": "seq/seq-1650.jpg frames 6-12",
+   "root_cause_guess": "Expression not specified or not checked."
+  },
+  {
+   "t_start": 4,
+   "t_end": 24,
+   "modality": "story",
+   "severity": "medium",
+   "description": "The welcome montage shows the climax (the impostor on the shawl, the plate of gold, the servant with the rose-water sprinkler) before the story begins, with four different faces for the old man. It spoils the prank without setting it up and teaches the viewer at once that faces will not hold.",
+   "evidence": "open/open-001.jpg, open-002.jpg",
+   "root_cause_guess": "Cold open cut from available shots rather than designed."
+  },
+  {
+   "t_start": 29,
+   "t_end": 107,
+   "modality": "story",
+   "severity": "medium",
+   "description": "Sag 1: 78 s of rooms, lamps, cloth, a kitten and palaces with no person the viewer can follow.",
+   "evidence": "open/open-003.jpg .. open-009.jpg",
+   "root_cause_guess": "Literal illustration of an essay passage."
+  },
+  {
+   "t_start": 148,
+   "t_end": 167,
+   "modality": "story",
+   "severity": "medium",
+   "description": "Sag 2: five empty facades, windows and doors in a row while the son dies and the narrator introduces himself ('we are his Calcutta neighbours'). The narrator's entrance has no face.",
+   "evidence": "sheets/sheet-004.jpg 00:02:28..00:02:44",
+   "root_cause_guess": "No shot planned for the narrator's introduction."
+  },
+  {
+   "t_start": 167,
+   "t_end": 275,
+   "modality": "story",
+   "severity": "medium",
+   "description": "Sag 3: the narrator's father is praised for 108 s and never shown; from 3:58 to 4:35 there are nine still lifes in a row (scales, bowl, lamps, coins, hanging cloth).",
+   "evidence": "sheets/sheet-004.jpg 00:02:48..sheet-006 00:04:32",
+   "root_cause_guess": "Character with no reference was replaced by objects."
+  },
+  {
+   "t_start": 372,
+   "t_end": 456,
+   "modality": "story",
+   "severity": "medium",
+   "description": "Sag 4: 84 s inventory of folded cloth, shelves and empty rooms; Kailas Babu appears in five shots with four faces.",
+   "evidence": "sheets/sheet-008.jpg 00:06:12..sheet-010 00:07:36",
+   "root_cause_guess": "Literal illustration; no staging of the man doing these things."
+  },
+  {
+   "t_start": 468,
+   "t_end": 1612,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "Repeated compositions: at least 13 near-identical 'three moustached men in white' group shots (7:48, 8:12, 8:40, 9:04, 9:52, 10:48, 11:16, 11:28, 11:32, 17:04, 26:44, 26:48, 26:52) and 11 brass-scales still lifes (2:56, 3:28, 4:00, 4:44, 11:08, 13:52, 14:04, 14:28, 24:44, 27:08, 27:48).",
+   "evidence": "sheets 010-015, 018, 019, 022, 031, 034, 035",
+   "root_cause_guess": "Small prompt vocabulary for 'neighbours' and 'value/weighing'."
+  },
+  {
+   "t_start": 794,
+   "t_end": 935,
+   "modality": "story",
+   "severity": "medium",
+   "description": "Sag 5: 2 min 20 s of the narrator's self-praise alternates his changing close-up with scales and coins.",
+   "evidence": "sheets/sheet-017.jpg 00:13:16 .. sheet-020 00:15:32",
+   "root_cause_guess": "No visual development of the vanity theme beyond the first joke."
+  },
+  {
+   "t_start": 1032,
+   "t_end": 1086,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "The pensioner deputy magistrate is three different men (caricature with round glasses 17:12, stout bearded man 17:32, bald man 17:44, realistic man 17:52).",
+   "evidence": "sheets/sheet-022.jpg 00:17:12, 00:17:32; sheet-023 00:17:44, 00:17:52",
+   "root_cause_guess": "No reference for secondary characters."
+  },
+  {
+   "t_start": 29,
+   "t_end": 1685,
+   "modality": "packaging",
+   "severity": "medium",
+   "description": "Persistent logo with an Indian tricolour in the top-right corner sits on a grey gradient patch that visibly dulls that corner of every picture; the tagline under it is unreadable. The stated audience includes Bangladesh.",
+   "evidence": "every sheet from 00:00:29; full/f-0169.jpg, full/f-0172.jpg (grey patch clearly visible)",
+   "root_cause_guess": "Brand overlay composited with a scrim over the whole film."
+  },
+  {
+   "t_start": 1685,
+   "t_end": 1707,
+   "modality": "packaging",
+   "severity": "medium",
+   "description": "Ending package: 3 s after the last word a dark collage with a lightning storm appears (wrong mood for a quiet close), then a logo and a 12 s card with a mock English 'Subscribe' button and bell. No named next story, no end-screen layout for a suggested video, and the caption style changes to a heavy black outline.",
+   "evidence": "sheets/sheet-036.jpg 00:28:08..00:28:24; full/f-0213.jpg; frame extracted from the mp4 at t=1686 s",
+   "root_cause_guess": "Generic channel outro reused."
+  },
+  {
+   "t_start": 447,
+   "t_end": 1440,
+   "modality": "caption",
+   "severity": "medium",
+   "description": "Seven caption cues join the end of one sentence to the start of the next ('করিয়াছিলেন। কোন একটা উপলক্ষ উপস্থিত হইলে' 7:27, 'লাগিল। কন্যা পছন্দ হউক' 15:07, 'ছিল। তাহাকে অনেকবার' 15:41, 15:51, 18:20, 21:20, 23:59), and many lines break inside a phrase ('আমাদের নয়নজোড়ের বাবুরা পাড়' / 'ছিঁড়িয়া...').",
+   "evidence": "film-01-live-1080p-full.vtt",
+   "root_cause_guess": "Cues cut by duration or character count, not by clause."
+  },
+  {
+   "t_start": 1200,
+   "t_end": 1320,
+   "modality": "visual",
+   "severity": "medium",
+   "description": "The servant Ganesh is a different man in each appearance (8:48, 8:56, 20:00 with spectacles, 20:48 bare-chested, 21:32 in turban with tilak), and at 21:32 the turban is on the servant, not on Kailas Babu.",
+   "evidence": "sheets/sheet-012.jpg 00:08:48, 00:08:56; sheet-026 00:20:00; sheet-027 00:20:48, 00:21:32",
+   "root_cause_guess": "No reference for the servant."
+  },
+  {
+   "t_start": 600,
+   "t_end": 604,
+   "modality": "visual",
+   "severity": "low",
+   "description": "A metal appliance with pipes on a cabinet and a neighbour holding a green book and a black marker-like pen.",
+   "evidence": "frame extracted from the mp4 at t=601 s; sheets/sheet-013.jpg 00:10:00",
+   "root_cause_guess": "Model clutter."
+  },
+  {
+   "t_start": 804,
+   "t_end": 808,
+   "modality": "visual",
+   "severity": "low",
+   "description": "Modern capped fountain pen on the narrator's desk (13:24, and a pen again at 27:56).",
+   "evidence": "sheets/sheet-017.jpg 00:13:24; sheet-035 00:27:56",
+   "root_cause_guess": "Model default for 'desk'."
+  },
+  {
+   "t_start": 308,
+   "t_end": 313,
+   "modality": "visual",
+   "severity": "low",
+   "description": "A cloth on a bench for 8 s under 'so harmless a man is seldom seen'; unrelated.",
+   "evidence": "sheets/sheet-007.jpg 00:05:08, 00:05:12",
+   "root_cause_guess": "Filler."
+  },
+  {
+   "t_start": 1291,
+   "t_end": 1293,
+   "modality": "visual",
+   "severity": "low",
+   "description": "A large top hat floats beside Kailas Babu's turbaned head with no wearer.",
+   "evidence": "full/f-0162.jpg (stamped 00:21:28)",
+   "root_cause_guess": "Composited foreground object without a body."
+  },
+  {
+   "t_start": 29,
+   "t_end": 793,
+   "modality": "packaging",
+   "severity": "low",
+   "description": "Chapter one (0:29) and chapter two (13:12) are marked only by a caption line; there is no chapter card, and the turn (22:13) has no marker.",
+   "evidence": "sheets/sheet-001.jpg 00:00:28; sheet-017 00:13:12",
+   "root_cause_guess": "Not designed."
+  },
+  {
+   "t_start": 8,
+   "t_end": 1262,
+   "modality": "visual",
+   "severity": "low",
+   "description": "Cross-dissolves leave double-exposed ghost frames (0:08, 0:17, 0:41, 0:51, 12:08, 20:56).",
+   "evidence": "open/open-001.jpg 00:00:08; open-002 00:00:17; sheet-016 00:12:08; sheet-027 00:20:56",
+   "root_cause_guess": "Long dissolves between unrelated compositions."
+  }
+ ],
+ "requirements": {
+  "R-STORY-03": {
+   "result": "FAIL",
+   "evidence": "Read only 0:00-2:00. Who Kailas Babu is: partly answerable (1:47-1:59: 'our Kailas Chandra Ray Chowdhury, an extinguished babu of famous Nayanjore, born when the oil was at the bottom of the lamp'). Why the narrator finds him absurd: not answerable; the narrator is first mentioned at 2:40 ('we are his Calcutta neighbours') and his irritation is stated at 3:34-3:45. The welcome only says 'through a neighbour's eyes'. One of two questions answered."
+  },
+  "R-STORY-04": {
+   "result": "FAIL",
+   "evidence": "My scores are story 4 and ending 5 (threshold 8). Prank (19:33-22:13) has comic pictures (hat peg 21:20, loot 21:52) but the impostor is two men. Weeping (22:27-23:05): seven shots, six different girls, wrong posture at 22:27, two unknown women at 22:48. Shame (23:08-23:52): blindfold-band girl and smiling narrator at 23:28. Palette stays the same amber; cut rhythm about 4 s throughout; caption gaps 2.85 s at 22:13 and 2.87 s at 23:05, the same as every other scene break; speech rate flat."
+  },
+  "R-VIS-03": {
+   "result": "FAIL",
+   "evidence": "At least five drawing idioms: warm painterly backgrounds; thick-outline cartoon figures; semi-realistic wrinkled faces (5:44, 8:24, 10:24, 17:52, 18:48); bug-eyed rubber style (3:44, 13:32, 21:40); chibi/children's-book (1:10 kitten, 1:47, 22:27, 26:10); flat vector (0:25 card, 12:16-12:44, 27:12); anime glamour (16:16, 22:44, 24:20, 25:20). I marked more than 60 of roughly 430 sampled shots as off any majority style, about 15 percent against a 5 percent limit."
+  },
+  "R-VIS-04": {
+   "result": "FAIL",
+   "evidence": "70 cues sampled every 24 s from 0:32 to 28:04 against the frame at that time: 57 match, 11 generic (15.7 percent, limit 10), 2 contradict (20:08 man in navy trousers and cap for Kailas Babu in jama-jora and pagri; 26:08 Kusum as a toddler). Further contradictions outside the sample: 1:28, 20:36, 22:27, 22:48-22:54, 23:28, 27:12-27:19, 27:32."
+  },
+  "R-ACC-01": {
+   "result": "PASS",
+   "evidence": "Measured on 1280x720 frames of the master: caption line height including matra and descenders 30-37 px = 4.2-5.1 percent of frame height (full/f-0152, f-0197, f-0162); lowest caption edge 6.1-7.9 percent above the bottom edge, inside the 5 percent margin, also for two-line cues (full/f-0205). White text with dark halo; contrast holds on bright walls. Caveats: the logo tagline is unreadable at any size; the end-card caption uses a different heavy-outline style at the top of frame."
+  },
+  "R-PLAT-03": {
+   "result": "CANNOT JUDGE",
+   "evidence": "Title options, thumbnails and the chapter list were not in the material. Visible in the film: chapter one starts at 0:29.7 and chapter two at 13:12.3, each only as a caption line with no card; a 0:00 chapter would be the welcome (0:00-0:29); the turn (22:13 to 22:27) has no marker. Three chapters of 10 s or more are possible from these points."
+  },
+  "R-VIS-01": {
+   "result": "FAIL",
+   "evidence": "Not asked, observed: headless figure 18:40-18:42 (seq/seq-1120.jpg); malformed mouth 16:40; black band over a girl's eyes 23:28; black-banded face in doorway 22:51."
+  },
+  "R-VIS-02": {
+   "result": "FAIL",
+   "evidence": "Not asked, observed: stray lettering 'ARNALISM' 25:03 (seq/seq-1500.jpg frames 11-12); wall scribbles and socket 20:08 (full/f-0152.jpg); wall socket 2:16; electric bulb 12:48; face mask 21:26."
+  },
+  "R-CONS-01": {
+   "result": "FAIL",
+   "evidence": "Not asked, observed: Kailas Babu, the narrator, Kusum, the friend and the servant each change person between shots (see defects 1, 2, 4, 5 and the Ganesh row)."
+  },
+  "R-FACT-02": {
+   "result": "FAIL",
+   "evidence": "Not asked, observed in pictures only: electric bulb 12:48, wall sockets 2:16 and 20:08, T-shirt 22:51, face mask 21:26, East-Asian robe 1:28, cigarette-like stem 8:24, navy trousers and peaked cap 20:08."
+  },
+  "R-SCENE-f01s001": {
+   "result": "PASS",
+   "evidence": "0:29-1:29: lit mansion, hookahs, hall, festival lighting. Weak points: palace is Rajput/Mughal in look; 1:28 pair in East-Asian dress."
+  },
+  "R-SCENE-f01s002": {
+   "result": "FAIL",
+   "evidence": "1:32-1:47: many-wicked lamps shown (1:32, 1:40). Must-not-show electric light: the 1:35-1:39 room is lit by two fabric-shaded table lamps that read as electric (seq/seq-0095.jpg)."
+  },
+  "R-SCENE-f01s003": {
+   "result": "FAIL",
+   "evidence": "1:47-2:40: Kailas Babu and a modest Calcutta house are shown (1:48, 2:28, 2:40), but the old man at 2:24 is a different man from 1:48 (must-not-show)."
+  },
+  "R-SCENE-f01s004": {
+   "result": "FAIL",
+   "evidence": "2:40-4:35: Kailas Babu (3:52, alone, not talking) and the narrator (3:04, 3:16, 3:44, 3:56) never share a frame; 'Kailas Babu talking, the narrator listening' is not shown."
+  },
+  "R-SCENE-f01s005": {
+   "result": "FAIL",
+   "evidence": "4:38-5:03: only a back view of a young man (4:36-4:40) and objects; no older narrator looking back."
+  },
+  "R-SCENE-f01s006": {
+   "result": "PASS",
+   "evidence": "6:09-6:48: spotless clothes, bedding, alna, no disorder (6:08, 6:20, 6:28, 6:32)."
+  },
+  "R-SCENE-f01s007": {
+   "result": "PASS",
+   "evidence": "6:51-7:36: he pleats cloth alone (6:52-6:56), closed door at 7:04, no servant."
+  },
+  "R-SCENE-f01s008": {
+   "result": "PASS",
+   "evidence": "7:39-8:18: Kailas Babu with neighbours (7:48-7:56, 8:08-8:16); identity varies."
+  },
+  "R-SCENE-f01s009": {
+   "result": "FAIL",
+   "evidence": "8:21-9:11: neighbours and a hookah (9:08) are shown, but at 8:24 he smokes a thin cigarette-like stem (must-not-show cigarettes; the object is ambiguous but is not a hookah)."
+  },
+  "R-SCENE-f01s010": {
+   "result": "FAIL",
+   "evidence": "9:14-10:34: he smiles and men move off (9:12-9:20), but the old man at 9:20, 9:24 and 9:40 differs from scene 9's (8:20, 8:32) (must-not-show)."
+  },
+  "R-SCENE-f01s011": {
+   "result": "PASS",
+   "evidence": "10:37-11:58: Kailas Babu and neighbours (10:48, 10:56, 11:16-11:32)."
+  },
+  "R-SCENE-f01s012": {
+   "result": "PASS",
+   "evidence": "12:01-13:09: narrator apart and scornful (12:00, 12:56, 13:00); fort, bird and boulder images match."
+  },
+  "R-SCENE-f01s013": {
+   "result": "PASS",
+   "evidence": "13:12-13:54: young narrator (13:16, 13:28, 13:44); faces differ."
+  },
+  "R-SCENE-f01s014": {
+   "result": "PASS",
+   "evidence": "13:57-14:42: self-satisfied narrator (14:08, 14:16, 14:28)."
+  },
+  "R-SCENE-f01s015": {
+   "result": "PASS",
+   "evidence": "14:45-15:34: narrator worshipped (15:00-15:20)."
+  },
+  "R-SCENE-f01s016": {
+   "result": "FAIL",
+   "evidence": "15:37-16:23: an ordinary Kusum with Kailas Babu at 15:36, but a glamorous long-haired woman at 16:16 and a doll-like bindi figure at 15:56 (must-not-show glamorous Kusum)."
+  },
+  "R-SCENE-f01s017": {
+   "result": "PASS",
+   "evidence": "16:25-17:00: narrator angry (16:24, 16:36); mouth defect at 16:40."
+  },
+  "R-SCENE-f01s018": {
+   "result": "PASS",
+   "evidence": "17:03-18:06: neighbours and the deputy with Kailas Babu (17:04, 17:32)."
+  },
+  "R-SCENE-f01s019": {
+   "result": "PASS",
+   "evidence": "18:09-19:17: narrator and Kailas Babu aside in daylight (18:08, 18:28); no crowd. Contains the headless figure at 18:40."
+  },
+  "R-SCENE-f01s020": {
+   "result": "PASS",
+   "evidence": "19:20-20:22: Kailas Babu pleased (19:24) and dressed up (19:52)."
+  },
+  "R-SCENE-f01s021": {
+   "result": "PASS",
+   "evidence": "20:25-21:12: shawl on the seat (20:28), friend in English dress seated on it (20:32); no official escort."
+  },
+  "R-SCENE-f01s022": {
+   "result": "PASS",
+   "evidence": "21:15-22:13: tall hat kept on (21:16-21:44), plate offered (21:48). Extra hatted men and a masked figure at 21:24."
+  },
+  "R-SCENE-f01s023": {
+   "result": "FAIL",
+   "evidence": "22:16-23:05: laughter (22:24) and Kusum are shown, but faces are distorted (fanged laugh 22:24, black-banded face 22:51) and Kusum is six different girls."
+  },
+  "R-SCENE-f01s024": {
+   "result": "PASS",
+   "evidence": "23:08-23:52: ashamed narrator at 23:08 and leaving at 23:36; 23:28 shows him smiling."
+  },
+  "R-SCENE-f01s025": {
+   "result": "PASS",
+   "evidence": "23:55-24:48: Kusum shown quietly (24:00, 24:24); 24:20 is a glamour face."
+  },
+  "R-SCENE-f01s026": {
+   "result": "PASS",
+   "evidence": "24:51-25:20: night window (24:48), narrator carrying a bundle at first light (24:52-25:08)."
+  },
+  "R-SCENE-f01s027": {
+   "result": "FAIL",
+   "evidence": "25:20-26:17: Kusum with Kailas Babu (25:28, 25:44) and the moved narrator (25:52) are shown, but Kusum is an adult woman at 25:28 and a toddler at 26:10."
+  },
+  "R-SCENE-f01s028": {
+   "result": "PASS",
+   "evidence": "26:18-28:05: narrator bowed before Kailas Babu (27:00), quiet close on the old man (28:00), no wedding. The embrace at 27:12 is not shown."
+  }
+ },
+ "alignment": {
+  "matches": 57,
+  "generic": 11,
+  "contradicts": 2
+ }
+}

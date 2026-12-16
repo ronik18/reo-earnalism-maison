@@ -352,6 +352,30 @@ was available to this work, and the repository records no published film that co
 Change the values at the top of the script, run it, and paste the new output into a new dated document. Do not edit
 the tables in this one by hand.
 
+## 9a. Revision of 16 Dec 2026: an adversarial review disagrees in eight places
+
+An independent review, `docs/superpowers/specs/2026-12-16-revenue-model-adversarial-review.md`, re-derived the target
+and disagrees with this model as below. Sections 1 to 9 above are left as written, so the disagreement stays visible.
+Until the channel has its own analytics, **plan against the review's figures, which are the less favourable ones**.
+
+| Point | This model (15 Dec) | Review (16 Dec) |
+|---|---|---|
+| Views a month for the target | 3.8M to 7.4M in the baseline mixes | about 37M conservative, 11M baseline, 3.0M optimistic |
+| What sets RPM | the film's language | the viewers' countries; a blended US$3.5 needs 60 to 87% of viewers in high-rate countries, which nothing yet shows for an Indian-history line |
+| Peer yardstick | the best reference channel (about 26,800 views a film a month) | the median of eleven reference channels (about 3,700), so the catalogue needed is roughly seven times larger |
+| Policy | a risk row | a gate in the arithmetic: YouTube's own not-monetisable examples include readings of material the channel did not write, and slideshows |
+| Cost | not modelled | from the ledger: US$148.83 on Modal plus 103.73 Colab units for the one cinematic film (Thakurda); US$4.62 plus 53.24 units for one legacy stills film (Bicharak). The review's "US$1 to 5 for a stills film" is wrong: the twelve titles at US$0.89 to 2.71 have narration only and no film (found by a second reviewer, 16 Dec) |
+| Watch-hour gate | shown as views needed | add the base rate: a median new long-form upload gets a few hundred views in 30 days |
+| Full films on YouTube | assumed | `publishing.md` says full films are not posted to social platforms; the owner has to settle this first |
+| Kids risk | priced as a stress case | remove the cause instead of modelling it |
+
+The review also fixes one metric for the first ten uploads (qualified long-form watch hours per upload at day 28, with
+the share from high-rate countries) and eight kill criteria set before the first upload (its section 7.5). The post-
+publication `measure-plan` of the skill's PROVE and MEASURE protocol carries that metric. Platform rules in the review
+were read through search summaries on 16 Dec 2026 and need re-reading at the source before any decision rests on them.
+Failure patterns and differentiation: `docs/superpowers/specs/2026-12-16-competitor-failure-intelligence.md`.
+Nothing here is a forecast or a promise of revenue.
+
 ## 10. Sources
 
 None of these pages was opened directly unless it is a third-party site; official pages were read via search summary.

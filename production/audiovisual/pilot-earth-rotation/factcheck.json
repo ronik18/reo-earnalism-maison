@@ -1,0 +1,104 @@
+{
+  "schema": "eav.series-factcheck/1",
+  "scripts_sha256": "b7f6347c183eba79bb85fb9673552bc2b894b1df2251e3db0aacd7a2fb30cd14",
+  "by": "Claude (the script's author, fixture run of 2026-12-16; NOT an independent reviewer; no source page was opened)",
+  "role": "reviewer",
+  "claims": [
+    {
+      "anchor_index": 1,
+      "n": 1,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 1. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 1,
+      "n": 2,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 2. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 3,
+      "n": 1,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 1. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 4,
+      "n": 2,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 2. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 6,
+      "n": 3,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 3. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 7,
+      "n": 12,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search summary of this source agrees with the paragraph; see research/claims-ledger.json source 12. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 8,
+      "n": 3,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 3. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 8,
+      "n": 4,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search summary of this source agrees with the paragraph; see research/claims-ledger.json source 4. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 10,
+      "n": 6,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 6. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 11,
+      "n": 5,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 5. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 12,
+      "n": 11,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 11. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 13,
+      "n": 6,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 6. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 13,
+      "n": 10,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 10. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 15,
+      "n": 7,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search summary of this source agrees with the paragraph; see research/claims-ledger.json source 7. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 16,
+      "n": 8,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 8. A reviewer who opens the page decides."
+    },
+    {
+      "anchor_index": 17,
+      "n": 9,
+      "verdict": "unclear",
+      "note": "Page not opened (host refused by the session's network settings). The web-search quotation of this source agrees with the paragraph; see research/claims-ledger.json source 9. A reviewer who opens the page decides."
+    }
+  ]
+}
