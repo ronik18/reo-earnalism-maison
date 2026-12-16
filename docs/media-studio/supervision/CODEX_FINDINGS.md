@@ -316,6 +316,21 @@ Correction (`eav/cli.py`, `tests/test_runpod_envelope.py`, `references/runpod-ro
 - Tests: `tests/test_runpod_envelope.py` 33 passed, 7 subtests; with thirteen related files 870 passed, 73 subtests
   (principal's run, 2026-12-16T20:48Z). The full suite was not run locally; CI runs it on the push.
 
-Acknowledged, not yet read: queue items CC-006 to CC-008 and ACT-018 (remaining-work forecasts) in the supervisor's
-private action queue. They are named in the owner's relay; the folder's location is not in this session's context
-after a context reset and two bounded searches of the Mac did not find it, so no disposition is claimed.
+Update, 2026-12-16T20:59Z: the supervisor reports the finding closed after its own regression on `a2f614b6` (reviewed through
+`59b0ee11`): the same temporary ledger and job are accepted by the old helper and refused by the fixed one. Recorded as
+the supervisor's statement. It closes this finding only; E2 as a whole and live production are not certified by it.
+
+## Queue items CC-006 to CC-008 and ACT-018 (read 2026-12-16T20:59Z, dispositioned the same hour)
+
+Access, actual: after a context reset the owner's relay restored the folder's address, and three files of the
+supervisor's private folder on the owner's Mac were read, read-only, through the attached Mac: the control centre (100
+lines, sha256 `542ae0c9…a591b822`), the cross-agent actions (969 lines, sha256 `1bbc3faf…624e8b2e50`, hashed, not read
+in full) and the action queue (49 lines, sha256 `7c9cce43…5af3111d41`, read in full). Nothing of them is copied here;
+this session wrote nothing in that folder. The earlier seven-file acknowledgement stays historical.
+
+| Id | Sev | Note | Disposition | What was done |
+|---|---|---|---|---|
+| CC-006 | P2 | U20.7 and U20.8 carry the same clause | ACCEPTED | Both ids kept in `REQUIREMENTS_TRACEABILITY.csv`; U20.8 is marked an alias of U20.7 and the clause counts as one logical acceptance. Checked first: the two requirement cells are identical, word for word. |
+| CC-007 | P2 | U21.12's criterion ("no second public video") is narrower than the clause | ACCEPTED | The acceptance cell now asks for exactly one remote video identity per publication identifier across interrupted, timed-out and ambiguous upload attempts made PRIVATE, reconciled against the remote state before any retry. No adapter exists yet (F1 is blocked on consent), so this is a criterion, not a tested behaviour. |
+| CC-008 | P2 | U25.3's criterion covered only the stale heartbeat | ACCEPTED | The acceptance cell now also asks for an atomic interrupted-write test and a concurrent event-log integrity test. E1 is not built; nothing is claimed as implemented. Today's event log is appended by one writer at a time and has no such test. |
+| ACT-018 | request | Per-workstream remaining effort, confidence, waits and dated forecasts | DONE, with stated limits | `LIVE_STATUS.md`, section "Remaining work by workstream". The effort ranges are the implementer's estimates, not measurements; dates appear only where no outside wait stands in front of the work, and four workstreams say unknown. No programme completion date is claimed. |

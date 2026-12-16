@@ -1,4 +1,4 @@
-# Live status — 16 December 2026, 18:55 UTC
+# Live status — 16 December 2026, 20:59 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -15,7 +15,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Blocked | D2 benchmark | design corrected and machine-checked on 16 Dec without spend (version 2; `eav bench-plan check`: arithmetic ok, runnable no, 7 gate lines). Video durations read first-hand: comparisons at 6 s. Verdict input validation fixed after the supervisor's audit (C-031; 94 tests). Fixtures (16 Dec, no spend): 24 development records written and reviewed, 14 held-out records reviewed three times by a second model, sealed and stored outside the repository (the principal has not read them); `eav bench-plan fixtures-check`: no errors, 47 tests; the set is a draft, `freezable: no` (one reference waits on the owner's approval of the Thakurda sheets, the Bengali line is unread by a Bengali speaker). Rubric written (draft). Rating tools built and tested on synthetic clips (order seed, anonymiser, rating checks, per-arm summary; 36 tests). Not run. Still blocked by its freeze gates: image tiers and edit limits, five ledger ids, the editing and audio arms, terms, the owner's go-ahead for a first paid stage (not requested), the Runpod adapter; Gemini arm off |
 | Partially verified | E2 unattended GPU | Corrected 16 Dec: the skill already has an unattended RunPod route (`runpod-jobs` workflow, `eav/runpod_run.py`, since 13 Dec; 71 requests on record, 52 done, with no Mac involved). A second adapter built on 16 Dec was a duplicate and is withdrawn. The owner's key is also stored for this session; the account was read (idle; balance below the US$15 cap) without starting anything. The route was then checked against the nine failure modes found in review and two fixes were made (a pod list is never assumed empty; the scheduled sweep is its own workflow, effective on the default branch only after a merge); 39 route tests pass, offline only. Still open: counting these jobs against the US$15 pilot envelope, four lower-priority notes, and a first job under the programme, which needs the owner's word |
 | Blocked | F1 YouTube adapter | API consent |
-| Next | G3 Thakurda Version 2, one scene | unblocked 16 Dec: eighteen reference sheets frozen on the owner's approval; two subjects still need a new round; nothing of Version 2 is made yet |
+| Running | G3 Thakurda Version 2, one scene | scene f01s008: ten-shot plan independently reviewed (fit after fixes), fixes applied, plan approved; two edit jobs of ten images each built from a clean tree (8.08 Colab units reserved each) and staged for Colab; run under the owner's standing GPU rule (Colab first, six allocation attempts 3.5 minutes apart, then RunPod). No Version 2 image exists yet; two reference subjects still need a new round |
 | Tested (local CPU) | D4 render lane | real NASA Blue Marble map (hash pinned, kept out of git), north up, west-to-east spin, 144 frames at 720p on four CPUs; re-checked by the principal. Not accepted for a film: procedural clouds, no 1080p render, no publication clearance |
 | Partially verified | C2 first briefs | four draft briefs (Chicxulub, Antikythera, Tides, Sun as a black hole) with opened sources; quotations re-found by the principal (20 of 20 sampled in the first two; 30 of 30 in the third, with its four derived figures recomputed); none is yet a basis for a script (central figures or the central correction rest on Wikipedia alone); a fourth draft (the Sun as a black hole) was added and script-checked the same way (37 of 37 quotations, figures recomputed); it lacks an opened source for the cooling of Earth |
 | Done | A3 re-verification of the five reference-fix deficiencies | checked by evidence on 16 Dec; finding: none of the five is fully resolved (`A3-reference-fix-verification.md`); the open parts sit in A4 and G3 |
@@ -24,6 +24,27 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now (2026-12-16T19:10Z): one worker building the E2 envelope wiring (the RunPod request reserves the pilot envelope itself; offline, no spend); no GPU job. CI on the head is being read after a pinned notebook hash was re-recorded (149f8d03). The RunPod release-check job finished at 18:53 UTC: released (38.326 GiB at the stop, 0.009 GiB after, second-pass peak 39.138 GiB on an A100 80 GB); estimate US$0.31; pod terminated. Done on 16 Dec: provider spend ledger (S1, VERIFIED), Gemini smoke tests (four of four passed), rendering lane test shots (D4, TESTED), flagship script v6 (primary source read first-hand; contract still draft), Gemini reviewer adapter (S2, TESTED offline, CI green, not exercised live), ledger fix for incomplete usage (C-018), benchmark design version 2 with its plan check (D2, not run). Supervisor: Codex; findings and dispositions in `supervision/CODEX_FINDINGS.md` (C-001 to C-030).
+Running now (2026-12-16T20:59Z): Colab allocation attempts for the two f01s008 edit jobs, made one command at a time from the owner's Mac. The RunPod request now reserves the pilot envelope itself and the runner checks that the reservation is the job's own (supervisor finding RP-001, fixed in `a2f614b6`). No RunPod job has been requested since the 16 Dec release check.
 
 Owner actions: `PREREQUISITES.md`. Gemini provisioning is done and needs nothing more; a live review would need your own go-ahead and is not asked for. Still yours: the YouTube API consent, the channel link for analytics, where the visual references are, and approval of the Thakurda reference sheets by name.
+
+## Remaining work by workstream (requested by the owner through the supervisor, ACT-018; written 2026-12-16T20:59Z)
+
+Effort is the implementer's own estimate in working sessions of this kind (roughly half a day each), from the pace of
+the work so far. It is not measured against a plan, so every range is a judgement. A date is given only where no outside
+wait stands in front of the work; otherwise it says unknown and names the wait.
+
+| Workstream | Remaining | Effort | Confidence | Waits on | Forecast |
+|---|---|---|---|---|---|
+| A requirements and acceptance (A1, A2) | literal coverage against the original texts; close of the audiovisual upgrade after G3's result | 1 to 2 sessions | medium | one consolidated export of the original texts (owner); G3 | unknown until the texts arrive |
+| B commercial baseline (B1 to B3) | channel baseline; opening the backlog's source links | 1 session for the links; B1 half a session once linked | medium for the links | channel link and analytics consent (owner) | links: 18 Dec 2026; B1 unknown |
+| C editorial (C1, C2) | second research pass with primary sources for the four briefs | 1 to 2 sessions | medium | nothing outside | 18 Dec 2026 |
+| D stack and benchmark (D1 to D4) | D2 no-spend items; paid comparison stages; D3; a 1080p render with real cloud data | 1 session unpaid; paid stages 1 to 2 sessions | low for the paid part | owner's go-ahead for paid comparisons; publication clearance of the NASA material | unpaid part 18 Dec 2026; rest unknown |
+| E runtime (E1, E2) | E2: four route notes, first scheduled sweep observed; E1: state, event log, heartbeat with the integrity tests of CC-008 | E2 half to 1 session; E1 1 to 2 sessions | medium | nothing outside for the code; the sweep's first run is GitHub's schedule | E2 17 Dec 2026; E1 19 Dec 2026 |
+| F publication (F1 to F4) | adapter design, then build; standing publication authorisation | design 1 session; build 2 to 3 sessions after consent | low | YouTube API consent and the channel (owner); the owner's versioned authorisation | unknown |
+| G films (G1 to G3) | G3: run the two f01s008 jobs, review, compare with Version 1; then the other scenes; G1 flagship production | f01s008: half a session after a GPU is allocated; whole film unknown | medium for the scene; low for the film | a GPU (Colab or RunPod inside the pilot envelope); two open reference subjects; a Bengali listener; the owner's visual references for the flagship | f01s008 images 17 Dec 2026; film and flagship unknown |
+| H, I, Z learning, growth, final acceptance | everything | unknown | none | real publications and audience evidence | unknown |
+
+No programme completion date is supported by evidence today: publication, analytics and the commercial verdict all wait
+on consents and on films that do not exist yet.
+

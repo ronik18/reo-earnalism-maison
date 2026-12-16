@@ -528834,6 +528834,52 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T20:50:23.965420+00:00",
+      "detail": {
+        "bytes": 4712678,
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l1of2/inputs.zip",
+        "sha256": "230fb4875be1298655ab8250c7b30a530b9cc6b871d1143e0af67f6d57d60524"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T20:50:27.311869+00:00",
+      "detail": {
+        "bytes": 4710806,
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l2of2/inputs.zip",
+        "sha256": "e9c1b115b0f1f8eb97a01bf45dc049293da4979b4283300ee16fe63d4d99b39a"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T20:52:31.480971+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:51:35+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l1of2/inputs.zip",
+        "inputs_sha256": "230fb4875be1298655ab8250c7b30a530b9cc6b871d1143e0af67f6d57d60524",
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l1of2",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l1of2/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T20:52:32.472218+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:50:44.617770+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l2of2/inputs.zip",
+        "inputs_sha256": "e9c1b115b0f1f8eb97a01bf45dc049293da4979b4283300ee16fe63d4d99b39a",
+        "job_id": "edit-thakurda-v2-f01s008-20261216-l2of2",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-v2-f01s008-20261216-l2of2/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
