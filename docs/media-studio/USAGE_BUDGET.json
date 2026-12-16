@@ -200,6 +200,34 @@
       "tokens": 172502,
       "tool_uses": 16,
       "minutes": 4.0
+    },
+    {
+      "package": "G1 pass 5 (script v4 after re-review)",
+      "model": "Sonnet",
+      "tokens": 215209,
+      "tool_uses": 39,
+      "minutes": 8.0
+    },
+    {
+      "package": "G1 independent review of script v4",
+      "model": "Opus",
+      "tokens": 238739,
+      "tool_uses": 26,
+      "minutes": 5.8
+    },
+    {
+      "package": "G1 pass 6 (script v5 after review)",
+      "model": "Sonnet",
+      "tokens": 243614,
+      "tool_uses": 38,
+      "minutes": 7.1
+    },
+    {
+      "package": "S2 Gemini reviewer adapter",
+      "model": "Opus",
+      "tokens": 337971,
+      "tool_uses": 50,
+      "minutes": 29.3
     }
   ]
 }

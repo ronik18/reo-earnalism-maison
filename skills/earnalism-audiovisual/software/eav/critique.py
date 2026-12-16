@@ -20,7 +20,8 @@ each question's sha256. Without it a judged check is `not_run`, never a pass.
 `critique-loop` (or `critique --loop`): critique, apply only the allowlisted in-reserve fixes (through orchestrate's
 allowlist check, journal and lock, as subprocesses exactly like orchestrate runs them), critique again; it stops with a
 named reason (`STOPS`). It never approves, waives, posts, edits a creative input or spends past a cap: it never runs
-modal-request, eleven or any owner flag, and a `job` only with `--within-reserve`. `met` is a proposal for the owner's G5
+modal-request, eleven or any owner flag, and a `job` only with `--within-reserve`. A gemini-review result in
+round-NN/gemini-review/ is listed as `independent_review` (advisory rows only, never a finding or a verdict change). `met` is a proposal for the owner's G5
 watch, never an approval. `make` never runs this command (make.MAKE_ALLOWED is unchanged).
 """
 import fcntl
@@ -107,6 +108,11 @@ def request_path(root, n) -> Path:
 
 def review_path(root, n) -> Path:
     return round_dir(root, n) / f"critique-review-{int(n):02d}.json"
+
+
+def gemini_review_path(root, n) -> Path:
+    """`eav gemini-review run --out` folder's result for round NN (optional, advisory: gemini_review.advisory_checks)."""
+    return round_dir(root, n) / "gemini-review" / "result.json"
 
 
 def report_path(root) -> Path:
@@ -471,12 +477,17 @@ def evaluate(root, film=1, round_n=1, *, judge=False, expectations=None, checks_
     stops = ["met"] if met else sorted({f"needs_{x['fix']['kind']}" for x in findings if x["fix"]["kind"] in HUMAN}
                                        | ({"over_reserve_or_cap"} if any(x["fix"]["kind"] == "auto" and not
                                                                          x["fix"]["within_reserve"] for x in findings) else set()))
-    return {"schema": SCHEMA, "round": int(round_n), "target": f.target,
-            "film": {"path": (f.art or {}).get("path"), "mp4_sha256": f.mp4_sha256},
-            "findings": findings, "by_expectation": by_exp, "verdict": "met" if met else "open", "stops": stops,
-            "counts": {s: sum(1 for v in by_exp.values() if v["status"] == s) for s in ("pass", "fail", "not_run")},
-            "judge_request": asked.relative_to(root).as_posix() if asked else None,
-            "note": "a proposal for the owner's G5 watch, never an approval; nothing is waived, posted or spent"}
+    doc = {"schema": SCHEMA, "round": int(round_n), "target": f.target,
+           "film": {"path": (f.art or {}).get("path"), "mp4_sha256": f.mp4_sha256},
+           "findings": findings, "by_expectation": by_exp, "verdict": "met" if met else "open", "stops": stops,
+           "counts": {s: sum(1 for v in by_exp.values() if v["status"] == s) for s in ("pass", "fail", "not_run")},
+           "judge_request": asked.relative_to(root).as_posix() if asked else None,
+           "note": "a proposal for the owner's G5 watch, never an approval; nothing is waived, posted or spent"}
+    gr = gemini_review_path(root, round_n)
+    if gr.is_file():   # advisory only: listed beside the round, never a finding, a pass or a change of verdict
+        from . import gemini_review
+        doc["independent_review"] = gemini_review.advisory_checks(gr, f.mp4_sha256)
+    return doc
 
 
 def _journal(root, result, detail) -> None:
@@ -706,6 +717,8 @@ def cmd_critique(args):
           f"met, {len(doc['findings'])} finding(s)). Wrote {root / doc['path']} (sha256 {doc['sha256']}).")
     if doc["judge_request"]:
         print(f"Judge request for root: {root / doc['judge_request']}")
+    for c in doc.get("independent_review") or []:
+        print(f"advisory {c['id']}: {str(c['measured'])[:160]} ({c['status']}; never a pass or fail)")
     print("Next: " + (f"the owner watches {target_of(film)} (G5) with {doc['path']} attached; the critique approves nothing"
                       if doc["verdict"] == "met" else f"{_cli().PROG} critique-loop --root {root} --film {film}"))
     return 0

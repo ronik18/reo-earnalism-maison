@@ -1,24 +1,21 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T11:33:53Z",
+  "heartbeat_at": "2026-12-16T11:59:56Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "43a886b3bfbfad101e530d072a66b636de2f0b33",
+  "head_when_written": "73a13e0128af3815d67ddecc58f4a9ed8f044db7",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T11:25Z",
-  "next_package": "S2 (accept, test, commit), then A4 release-check rebuild and G1 review-v4 disposition",
-  "next_step": "S2: when the agent hands back, run its tests and the mirror, title-literal, pilot and critique tests; update SKILL.md line 93 without changing the line count; commit and push. A4: the runner finished (card came at 10:54 UTC); placement job collected; rebuild the release-check job from the fixed toolkit, stage it and queue a new session. G1: read review-v4.md and decide. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; the smoke allowance is used up and no paid reviewer call is authorised yet. Runway receipt after a fresh balance read. Runpod: owner stores the key.",
-  "agents_running": [
-    "S2 Gemini reviewer adapter inside eav (Opus): eav/gemini_review.py, tests, reference; offline tests only, no provider call",
-    "G1 independent review of script v4 (Opus) -> flagship/earth-stops/review-v4.md"
-  ],
+  "checkpoint_at": "2026-12-16T11:59Z",
+  "next_package": "A4 release-check rebuild, then the Runway readiness receipt and G1 independent review of script v5",
+  "next_step": "S2 is TESTED offline and committed with this checkpoint (reviewer adapter, 97 tests; C-019 closed, C-020 fixed). No live review has been sent and none is authorised. A4: rebuild the release-check job from the fixed toolkit, stage it and queue a new Colab session through the runner on the owner's Mac. Runway: balance was read at 11:26 UTC and covers the cap; write spend/runway-readiness.json with sanitized evidence and a total baseline row. G1: independent review of script v5; contract stays draft. Gemini: the four smoke rows are unreconciled until the billed amount is read in the console. Runpod: owner stores the key. CI: read the results on the pushed heads.",
+  "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 4,
     "PARTIALLY VERIFIED": 5,
     "RUNNING": 2,
     "BLOCKED": 5,
     "PENDING": 10,
-    "TESTED": 1
+    "TESTED": 2
   },
   "packages": {
     "A0": "VERIFIED",
@@ -47,7 +44,8 @@
     "H1": "PENDING",
     "I1": "PENDING",
     "Z1": "PENDING",
-    "S1": "VERIFIED"
+    "S1": "VERIFIED",
+    "S2": "TESTED"
   },
   "where_to_look": {
     "status": "docs/media-studio/LIVE_STATUS.md",

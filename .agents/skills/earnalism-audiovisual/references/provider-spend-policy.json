@@ -40,7 +40,26 @@
         "search_grounding": {"usd_per_request": "0.014", "free_allowance_assumed": false, "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "US$14 per 1,000 grounded requests beyond a shared free allowance; the allowance is never assumed, so every grounded request is priced"}}
       },
       "smoke": {"model": "gemini-3.1-flash-lite", "max_requests": 4, "hard_usd": "0.02", "max_attempts": 1, "requires_checks": ["models.list"], "authorised": "owner, 16 Dec 2026: at most four generateContent smoke requests in total, aggregate worst-case reservation at most US$0.02, one attempt each, no retry"},
-      "unpriced": "context caching, cache storage and any modality or tool without a rate here are unknown prices and are refused"
+      "unpriced": "context caching, cache storage and any modality or tool without a rate here are unknown prices and are refused",
+      "review": {
+        "purpose": "eav gemini-review (references/gemini-review.md): an independent, advisory reviewer; every request goes through this ledger as purpose work; limits here are checked before any reservation",
+        "default_model": "gemini-3.1-flash-lite",
+        "models": {
+          "gemini-3.1-flash-lite": {"ledger_model_version": "3.1-flash-lite-05-2026", "response_model_version": "gemini-3.1-flash-lite", "input_token_limit": 1048576, "limit_read": {"source_url": "https://aistudio.google.com/docs/tokens (section: Context windows)", "date": "2026-12-16", "read_by": "principal, at first hand from this runtime at 10:54 UTC", "first_hand": true, "note": "the page says Gemini 3 and 2.5 models 'Use separate input (1,048,576 tokens) and output (65,536 tokens) budgets'; this is the family statement, the model's own models.get value has not been read; every reservation holds this whole ceiling at the dearest input rate of the request's modalities, because no per-image or per-second count is a proven bound"}, "source": "the ledger version recorded by docs/media-studio/gemini/smoke_run.py from the models.list of 16 Dec 2026; the modelVersion every response reported in docs/media-studio/gemini/smoke-20261216.json"}
+        },
+        "max_media_bytes": 8000000,
+        "max_text_bytes": 400000,
+        "max_evidence_bytes_each": 24000,
+        "max_items": 40,
+        "max_output_tokens": 4096,
+        "economy_max_output_tokens": 1024,
+        "min_output_tokens_per_item": 24,
+        "timeout_s": 90,
+        "thinking_level": "minimal",
+        "media_resolution": "default",
+        "economy_media_resolution": "low",
+        "max_media_seconds": 120
+      }
     },
     "runway": {
       "limit": "total",

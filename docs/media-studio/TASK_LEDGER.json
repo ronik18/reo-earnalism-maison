@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T10:00Z",
+  "updated": "2026-12-16T11:59Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -192,6 +192,11 @@
       "id": "S1",
       "status": "VERIFIED",
       "note": "Provider spend ledger and readiness gates built, tested by the principal (67 tests) and used for the real Gemini smoke run of 16 Dec (four reservations, four settlements). Commit a729bc74. Open: Runway and Runpod balance-read receipts; reconciling the four smoke rows with the provider's bill."
+    },
+    {
+      "id": "S2",
+      "status": "TESTED",
+      "note": "Gemini reviewer inside the canonical CLI (eav gemini-review plan|run|check; eav/gemini_review.py; references/gemini-review.md), every request through the shared provider ledger, advisory rows in the critique round only. Tested offline by the principal with a fake transport and the real CLI, ledger and policy: 97 tests in tests/test_gemini_review.py. Supervisor findings C-019 (no dispatch on a duplicate, race or crash) closed and C-020 (token bound) fixed: every reservation holds the model's whole documented input ceiling at the dearest input rate plus the output cap. NOT EXERCISED live: no review request has been sent to the provider; the structured-output request shape is unproven; review quality is unmeasured. Open: owner go-ahead for a first live review; reconciliation of the four smoke rows."
     }
   ],
   "completion_measures": {
