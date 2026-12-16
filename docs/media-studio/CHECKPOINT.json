@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-16T11:00Z",
+  "at": "2026-12-16T11:02Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "last_verified_remote_commit_before_this_checkpoint": "a729bc74",
+  "last_verified_remote_commit_before_this_checkpoint": "b4a6891c",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
   "worktrees": [],
   "uncommitted_work": [],
@@ -21,7 +21,9 @@
   "do_not_touch": [
     "other sessions' runners on the owner's Mac"
   ],
-  "agents_running": [],
+  "agents_running": [
+    "G1 script v4: apply the review-v3 findings (Sonnet) -> flagship/earth-stops/script-v4.md"
+  ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
   "next_package": "G1 (apply the v3 review fixes), then D2 preparation and the Runway receipt",
   "next_step": "Apply the four medium and eleven low findings of review-v3.md to the script (delegate), then principal check. Write the Runway balance-read receipt for the ledger after a fresh read. D4: get a real Earth map from an allowed source. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; no further call is authorised by the smoke allowance (four of four used). Runpod: owner stores the key (PREREQUISITES owner action 7).",

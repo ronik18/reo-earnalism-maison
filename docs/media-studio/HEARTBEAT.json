@@ -1,14 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T11:01:40Z",
+  "heartbeat_at": "2026-12-16T11:02:22Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "fdc86a32967f6da778f074321aa03161ca747cf1",
+  "head_when_written": "b4a6891c1ef0b03671ab4e8ead0e33259fdce23f",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T11:00Z",
+  "checkpoint_at": "2026-12-16T11:02Z",
   "next_package": "G1 (apply the v3 review fixes), then D2 preparation and the Runway receipt",
   "next_step": "Apply the four medium and eleven low findings of review-v3.md to the script (delegate), then principal check. Write the Runway balance-read receipt for the ledger after a fresh read. D4: get a real Earth map from an allowed source. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; no further call is authorised by the smoke allowance (four of four used). Runpod: owner stores the key (PREREQUISITES owner action 7).",
-  "agents_running": [],
+  "agents_running": [
+    "G1 script v4: apply the review-v3 findings (Sonnet) -> flagship/earth-stops/script-v4.md"
+  ],
   "package_status_counts": {
     "VERIFIED": 4,
     "PARTIALLY VERIFIED": 5,
