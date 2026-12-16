@@ -1,0 +1,34 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "b08241403c2ffad65273c81c6922fc13f7c3d696",
+    "dirty": true
+  },
+  "deadline_seconds": 4623,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-reffix-gpu-20261216",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+  "job_id": "edit-thakurda-reffix-gpu-20261216",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "5dbc407d0812ae94d0b7cda140672d2640ae09267d24133952e3b9fd82b163d6",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

@@ -477436,6 +477436,34 @@
       },
       "path": "edit/edit-thakurda-reffix-bf16-20261215-l2of2/plate-nayanjor-ruin-day--c2.png",
       "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5"
+    },
+    {
+      "bytes": 61910,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-reffix-resume-20261216/inputs.zip",
+        "job_id": "edit-thakurda-reffix-resume-20261216",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-resume-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-resume-20261216/edit.ipynb",
+      "sha256": "2e9f45be1742ae1a533f03bc945a64bdea3dff8d7089c7c1e348197ba95c619a"
+    },
+    {
+      "bytes": 61895,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-reffix-gpu-20261216/inputs.zip",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-gpu-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-gpu-20261216/edit.ipynb",
+      "sha256": "5dbc407d0812ae94d0b7cda140672d2640ae09267d24133952e3b9fd82b163d6"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -525003,6 +525031,92 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:41:29.894245+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-reffix-resume-20261216",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:41:30.404074+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-resume-20261216",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:41:32.393261+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:41:32.980786+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:41:45.665450+00:00",
+      "detail": {
+        "bytes": 5478340,
+        "job_id": "edit-thakurda-reffix-resume-20261216",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-resume-20261216/inputs.zip",
+        "sha256": "2f1ca34b6020f2fef6fca729b2a19194af79833a971db838f178a89199275fe8"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:41:48.988869+00:00",
+      "detail": {
+        "bytes": 5478359,
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-gpu-20261216/inputs.zip",
+        "sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:43:35.671909+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:43:04+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-resume-20261216/inputs.zip",
+        "inputs_sha256": "2f1ca34b6020f2fef6fca729b2a19194af79833a971db838f178a89199275fe8",
+        "job_id": "edit-thakurda-reffix-resume-20261216",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-resume-20261216/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:43:37.020751+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:43:04+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-gpu-20261216/inputs.zip",
+        "inputs_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+        "job_id": "edit-thakurda-reffix-gpu-20261216",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-gpu-20261216/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",

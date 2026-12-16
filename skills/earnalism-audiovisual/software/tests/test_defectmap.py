@@ -132,6 +132,17 @@ def test_rules_use_scope_and_detail_and_the_first_match_decides():
                                                                          "map_version": v}
     assert c("Instruction", "anchor", "sleeves still rolled")["rule"] == "edit-instruction-missed"
     assert c("instruction", "plate", "the nail is still there")["kind"] == "off_canon"
+    # version 4: a face shown on a character sheet whose brief forbids it departs from the brief
+    for detail in ("The right view shows the rider's face in profile although the brief says rider and mule are seen "
+                   "only from behind.", "Both views show the old man's face although the face must never be shown."):
+        assert c("face", "anchor", detail) == {"kind": "off_canon", "rule": "face-shown-where-forbidden", "map_version": v}
+    for detail in ("right view shows the eye and lashes at the side of the face; head not turned away",
+                   "middle view is a left-facing profile; canon requires no face",
+                   "right view turns to profile showing eye, nose and moustache; subject requires the face never shown"):
+        assert c("faces", "anchor", detail)["rule"] == "face-shown-where-forbidden"
+    assert c("faces", "anchor", "grey stubble shading on chin and jaw in middle and right views")["rule"] == "face-other"
+    assert c("face", "anchor", "The right view shows a strip of his profile with the cheek.")["rule"] == "face-other"
+    assert c("face", "plate", "a face although the brief says the plate is empty")["rule"] == "face-other"   # anchors only
     # no rule: the taxonomy's exact match (separators folded), then its whole words, else nothing; never a substring
     for text in ("off-canon", "off_canon", "Off Canon"):
         assert c(text, "anchor", "x") == {"kind": "off_canon", "rule": "taxonomy-exact", "map_version": v}

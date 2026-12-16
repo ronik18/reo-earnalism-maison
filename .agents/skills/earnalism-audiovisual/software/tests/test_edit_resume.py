@@ -10,6 +10,7 @@ import sys
 import tempfile
 import types
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -47,6 +48,11 @@ class Latents:
         return self
 
 
+def job_json(job):
+    with zipfile.ZipFile(job["inputs_zip"]) as z:
+        return json.loads(z.read("job.json"))
+
+
 def picture(latents):
     return Image.new("RGB", latents.size, (latents.seed % 256, 40, 90))
 
@@ -56,7 +62,7 @@ class Fakes:
 
     def __init__(self, vram_gib=80, revision="rev-1", gpu="Fake GPU 80"):
         self.vram_gib, self.revision, self.gpu = vram_gib, revision, gpu
-        self.loads, self.calls = [], []
+        self.loads, self.calls, self.placed = [], [], []
 
     def modules(self):
         fakes = self
@@ -85,7 +91,11 @@ class Fakes:
                 return cls()
 
             def enable_model_cpu_offload(self):
-                pass
+                fakes.placed.append((type(self).__name__, "offload"))
+
+            def to(self, device):
+                fakes.placed.append((type(self).__name__, device))
+                return self
 
             def set_progress_bar_config(self, **kw):
                 pass
@@ -351,6 +361,46 @@ class EditResumeTests(ResumeCase):
         self.assertEqual(sorted(m["model"]["mask_items"]), ["f01s007-4--c1", "f01s007-4--c2"])
         for facts in m["model"]["mask_items"].values():
             self.assertEqual((facts["boxes"], facts["outside_px"]), (mask["boxes"], 0))
+
+    # --- placement (a benchmark trial: the whole pipeline on the GPU instead of model CPU offload) ---
+
+    def test_by_default_the_pipelines_offload_and_job_json_names_no_placement(self):
+        mask = {"boxes": [[10, 10, 30, 30]], "grow": 2, "feather": 2}
+        job = self.build(te.item(candidates=1, mask=mask), job_id="edit-default-placement")
+        self.assertNotIn("placement", job_json(job))
+        self.load(job)
+        self.session()
+        self.assertEqual(self.fakes.placed, [("Pipe", "offload"), ("Inpaint", "offload")])
+        self.assertEqual(self.manifest()["model"]["offload"], "enable_model_cpu_offload")
+
+    def test_placement_gpu_keeps_the_whole_pipeline_on_the_gpu(self):
+        mask = {"boxes": [[10, 10, 30, 30]], "grow": 2, "feather": 2}
+        job = self.build(te.item(candidates=2, mask=mask), job_id="edit-gpu-placement", placement="gpu",
+                         min_vram_gib=70)
+        self.assertEqual(job_json(job)["placement"], "gpu")
+        self.load(job)
+        self.session(stop_after=1)
+        self.session()   # a resume of such a job keeps what the first session made
+        self.assertEqual(self.fakes.calls, [124])
+        self.assertEqual(self.fakes.placed, [("Pipe", "cuda")], "no offload hooks on either pipeline")
+        m = self.manifest()
+        self.assertEqual((m["status"], m["model"]["offload"]), ("COMPLETE", "none (whole pipeline on the GPU)"))
+        for facts in m["model"]["mask_items"].values():
+            self.assertEqual(facts["outside_px"], 0)
+
+    def test_placement_gpu_falls_back_to_offload_when_the_transformer_is_quantized(self):
+        # MIN_VRAM_GIB stops a real run on such a GPU before this cell; the cell still never puts a quantized load there
+        job = self.build(te.item(candidates=1), job_id="edit-gpu-small", placement="gpu", min_vram_gib=70)
+        self.load(job)
+        self.session(Fakes(vram_gib=40, gpu="Fake GPU 40"))
+        self.assertEqual(self.fakes.placed, [("Pipe", "offload")])
+        self.assertEqual(self.manifest()["model"]["offload"], "enable_model_cpu_offload")
+
+    def test_placement_is_refused_when_unknown_or_built_for_a_small_gpu(self):
+        with self.assertRaisesRegex(ValueError, "placement must be one of offload, gpu"):
+            self.build(te.item(), job_id="edit-bad-placement", placement="cuda")
+        with self.assertRaisesRegex(ValueError, "min_vram_gib"):
+            self.build(te.item(), job_id="edit-gpu-no-floor", placement="gpu")
 
 
 class RetouchResumeTests(ResumeCase):
