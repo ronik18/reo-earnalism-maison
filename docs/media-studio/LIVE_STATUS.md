@@ -1,4 +1,4 @@
-# Live status — 16 December 2026, 16:50 UTC
+# Live status — 16 December 2026, 17:00 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -18,7 +18,9 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Blocked | G3 Thakurda Version 2, one scene | owner approval of reference sheets by name |
 | Tested (local CPU) | D4 render lane | real NASA Blue Marble map (hash pinned, kept out of git), north up, west-to-east spin, 144 frames at 720p on four CPUs; re-checked by the principal. Not accepted for a film: procedural clouds, no 1080p render, no publication clearance |
 | Partially verified | C2 first briefs | two draft briefs (Chicxulub, Antikythera) with opened sources; 20 of 20 sampled quotations found again by the principal; not yet a basis for a script (Wikipedia-only central figures, class D figures not computed); three films of the quarter still without a brief |
-| Pending | A3, D3, E1, F2–F4, G1, G2, H1, I1, Z1 | see plan |
+| Done | A3 re-verification of the five reference-fix deficiencies | checked by evidence on 16 Dec; finding: none of the five is fully resolved (`A3-reference-fix-verification.md`); the open parts sit in A4 and G3 |
+| Running | G1 flagship pre-production | script at draft version 6 after four independent reviews; sources read first-hand; direction manifest and acceptance contract are drafts, not frozen; waits on the owner's visual references. No shot produced |
+| Pending | D3, E1, F2–F4, G2, H1, I1, Z1 | see plan |
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.

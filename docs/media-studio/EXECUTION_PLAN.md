@@ -44,5 +44,9 @@ Longest waits outside the session: YouTube API consent and any audit (F1), the o
 
 ## Now
 
-Running at once, each with its own files: A2 (haiku), C1 with B2/B3 reuse (sonnet), D1 (sonnet).
-A1 resumes when the test run ends. G1 starts when C1's first pick and the owner's references are in.
+State of this section: 2026-12-16T17:00Z. The live list is `LIVE_STATUS.md`; the package states are in `TASK_LEDGER.json`.
+
+Running at once, each with its own files: D2 rating tools (sonnet builder), A2 bullet-by-bullet gap analysis (sonnet).
+Outside the session: one GPU runner on the owner's Mac for A4 (job release3).
+Next without spend: the rest of D2's freeze gates, C2 briefs, D4 open items, E1 design. G1's contract freezes when
+the owner's references are in.

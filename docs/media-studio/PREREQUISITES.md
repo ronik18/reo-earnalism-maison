@@ -43,7 +43,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
 | 33 | Authorisation of the pilot envelope (Runway US$50, Gemini US$10, GPU US$15, US$75 in all) | AVAILABLE AND VERIFIED (authorisation); Gemini and Runway balances read on 16 Dec (figures not kept), Runpod not yet | Owner, 16 Dec 2026: "Yes, authorized." Each part is used only after that provider's funded balance has been read | up to US$75 | none for the envelope; the runtime question in "Owner actions" 7 is still open | — |
 | 34 | Standing publication authorisation | MISSING — MANDATORY | To be drafted in Phase F and approved by the owner | none | Approve the draft when it is ready | Any automated publication |
 | 35 | The visual references for the four pillars and the planetary flagship | MISSING — MANDATORY | "Previously supplied" in the mandate; not in this session or the repository | none | See "Owner actions" 8 | Reference-superiority comparisons |
-| 36 | Blender and Manim in the container | AVAILABLE — CONFIGURATION REQUIRED | Open source; installable from the allowed package sources; not yet installed | none | none | Deterministic rendering packages |
+| 36 | Blender and Manim in the container | AVAILABLE AND VERIFIED in this session; CONFIGURATION REQUIRED for a new one | 16 Dec: Blender (the `bpy` wheel) and Manim were installed in the session's scratch environment and used for the two D4 test shots (`render/README.md`, evidence rows "Rendering lane" and "D4 render lane with a real Earth map"). The install is not persistent: the environment has no setup script, so a new container needs the lines of `render/setup-snippet.sh`, which have not been applied to any environment | none | none | Deterministic rendering packages |
 
 ## Owner actions (the whole list today)
 

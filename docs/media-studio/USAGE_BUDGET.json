@@ -78,24 +78,35 @@
     "modal": "off by owner instruction of 15 Dec; caps US$10 a title, US$100 code ceiling"
   },
   "pilot_envelope_usd": {
-    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read; Runway and Gemini balances are not readable until the keys are stored. Which managed GPU runtime may be used unattended is still the owner's to say.",
+    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read. Runway: key stored, balance read, covers the cap; no generation ordered. Gemini: key stored, prepaid by the owner, four authorised smoke requests made on 16 Dec; every further paid call is blocked by the owner. Managed GPU: Runpod named by the owner on 16 Dec; no key in this environment, balance unread. The authoritative record is spend/provider-ledger.jsonl; the figures below are a summary of it.",
     "runway": {
       "cap": 50,
       "committed": 0,
       "estimated": 0,
-      "actual": 0
+      "actual": 0,
+      "note": "no generation task created by the programme; ledger month row of 16 Dec",
+      "summary_of": "spend/provider-ledger.jsonl",
+      "summarised_at": "2026-12-16T17:00Z"
     },
     "gemini": {
       "cap": 10,
+      "software_limits": {
+        "soft": 8,
+        "hard_month": 10
+      },
       "committed": 0,
-      "estimated": 0,
-      "actual": 0
+      "estimated": 0.000407,
+      "actual": null,
+      "note": "estimated is the sum of the four settled smoke rows, computed from the usage the provider reported (0.000008 + 0.000285 + 0.000040 + 0.000074); no reservation is open. actual is null: the billed amount has not been read from the provider's console and the rows are marked reconciled false. Spend outside the ledger this month was taken as 0 on the owner's and the supervisor's word, not read first-hand.",
+      "summary_of": "spend/provider-ledger.jsonl",
+      "summarised_at": "2026-12-16T17:00Z"
     },
     "managed_gpu": {
       "cap": 15,
       "committed": 0,
       "estimated": 0,
-      "actual": 0
+      "actual": 0,
+      "note": "no job; no Runpod key in this environment, so nothing could be spent or read"
     },
     "aggregate_cap": 75
   },
