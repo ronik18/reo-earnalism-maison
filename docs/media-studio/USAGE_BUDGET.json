@@ -56,6 +56,19 @@
       "balance_usd_computed": "figure not kept in the repository",
       "cap_rule": "Pilot cap US$50 = 5,000 credits. Before every job: credits already spent + this job's worst case (including its retries and every concurrent job) must be at or under 5,000, else the job is not submitted. Anything in the account beyond the cap is not authorised.",
       "spent_credits": 0
+    },
+    "gemini": {
+      "smoke_tests_20261216": {
+        "requests": 4,
+        "reserved_usd": "0.002459",
+        "settled_from_usage_usd": "0.000407",
+        "billed_usd": "not read",
+        "cap_usd": "0.02"
+      },
+      "month_limits_usd": {
+        "soft": "8",
+        "hard": "10"
+      }
     }
   },
   "gpu": {
@@ -166,6 +179,27 @@
       "tokens": 313309,
       "tool_uses": 46,
       "minutes": 13.1
+    },
+    {
+      "package": "S1 provider spend ledger",
+      "model": "Opus",
+      "tokens": 242232,
+      "tool_uses": 39,
+      "minutes": 21.1
+    },
+    {
+      "package": "D4 render lane",
+      "model": "Sonnet",
+      "tokens": 173911,
+      "tool_uses": 48,
+      "minutes": 57.7
+    },
+    {
+      "package": "G1 re-review of script v3",
+      "model": "Opus",
+      "tokens": 172502,
+      "tool_uses": 16,
+      "minutes": 4.0
     }
   ]
 }

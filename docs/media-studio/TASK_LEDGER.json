@@ -90,8 +90,8 @@
     {
       "id": "D2",
       "status": "BLOCKED",
-      "blocked_by": "Gemini: owner's prepay approval, then the text smoke test; provider ledger S1; D1",
-      "note": "16 Dec: Runway key verified, balance read and covers the cap (figure not kept in the repository). Gemini: the owner stored an existing key; one models.list answered HTTP 200 at 10:43:51Z (71 models, three candidate ids present). No generation call; smoke tests and payment wait for the owner's prepay approval; the readiness gate stays closed."
+      "blocked_by": "D1 review of the benchmark design; Runway balance-read receipt in the ledger",
+      "note": "16 Dec: Gemini gate open for gemini-3.1-flash-lite (models.list plus four smoke tests passed, evidence gemini/smoke-20261216.json); provider ledger in place (S1). Runway key verified earlier; its receipt for the ledger is not written yet. Nothing billable beyond the four smoke calls has been sent."
     },
     {
       "id": "D3",
@@ -102,8 +102,8 @@
     },
     {
       "id": "D4",
-      "status": "RUNNING",
-      "note": "Blender and Manim install plus two test shots delegated (Sonnet agent) into docs/media-studio/render/; video stays in the scratchpad."
+      "status": "TESTED",
+      "note": "Blender 5.3.1 and Manim 0.22.1 render two test shots on this machine (no graphics card): 720p planet shot 8.6 s a frame, 1080p chart about 13 s in all. Stills seen by the principal. Open: a real Earth map (the test planet is procedural), an Eevee comparison, clouds that keep moving, setup snippet re-run from scratch."
     },
     {
       "id": "E1",
@@ -151,7 +151,7 @@
         "C1",
         "owner's visual references"
       ],
-      "note": "Script v3 written (1,338 words, S14 D20 P11 M2, checker passes), every finding of the v2 review answered; principal read it and changed one sentence; two single-source sentences are open items in the contract draft. Narrow independent re-review running (second model). Contract stays DRAFT."
+      "note": "Script v3 (1,338 words) re-reviewed by a second model: ACCEPT WITH FIXES, 0 high, 4 medium, 11 low (review-v3.md). Fixes not applied yet. Contract stays DRAFT; its open items stand."
     },
     {
       "id": "G2",
@@ -190,8 +190,8 @@
     },
     {
       "id": "S1",
-      "status": "RUNNING",
-      "note": "Provider spend reservation ledger and readiness gates (Gemini US$8 soft / US$10 a month; Runway US$50; Runpod US$15; US$75 pilot total). Supervisor finding C-003, P0. Delegated (Opus): eav/provider_spend.py, tests, docs/media-studio/spend/README.md."
+      "status": "VERIFIED",
+      "note": "Provider spend ledger and readiness gates built, tested by the principal (67 tests) and used for the real Gemini smoke run of 16 Dec (four reservations, four settlements). Commit a729bc74. Open: Runway and Runpod balance-read receipts; reconciling the four smoke rows with the provider's bill."
     }
   ],
   "completion_measures": {

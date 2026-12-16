@@ -8,6 +8,14 @@
       "date": "2026-12-16T10:43:51Z",
       "model": "gemini-3.1-flash-lite",
       "evidence": "docs/media-studio/gemini/models-list-20261216.json"
+    },
+    {
+      "check": "text_smoke",
+      "ok": true,
+      "http_status": 200,
+      "date": "2026-12-16T10:59:09Z",
+      "model": "gemini-3.1-flash-lite",
+      "evidence": "docs/media-studio/gemini/smoke-20261216.json"
     }
   ]
 }

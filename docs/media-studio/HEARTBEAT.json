@@ -1,24 +1,21 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T10:49:18Z",
+  "heartbeat_at": "2026-12-16T11:00:45Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "596ceabbf3f01c2639497273b2caa88fa127f017",
+  "head_when_written": "a729bc74db18cfa960dc3d0e1523b071d9f912b2",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T10:49Z",
-  "next_package": "S1 (P0), G1 re-review, D4 (all running)",
-  "next_step": "When S1 hands back: principal review of the ledger (race test, fail-closed cases), run its tests and the mirror test, commit as one milestone. When the v3 re-review hands back: fix findings; contract stays DRAFT until its open items close. When D4 hands back: look at stills. Gemini: sign-in verified by one models.list (HTTP 200, 16 Dec 10:43:51Z); every generation call and any payment wait for the owner's prepay approval. Runpod: owner stores the key (PREREQUISITES owner action 7).",
-  "agents_running": [
-    "S1 provider spend ledger and readiness gates (Opus) -> eav/provider_spend.py, docs/media-studio/spend/",
-    "G1 narrow independent re-review of script v3 (Opus) -> flagship/earth-stops/review-v3.md",
-    "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
-  ],
+  "checkpoint_at": "2026-12-16T11:00Z",
+  "next_package": "G1 (apply the v3 review fixes), then D2 preparation and the Runway receipt",
+  "next_step": "Apply the four medium and eleven low findings of review-v3.md to the script (delegate), then principal check. Write the Runway balance-read receipt for the ledger after a fresh read. D4: get a real Earth map from an allowed source. Gemini: gate open for gemini-3.1-flash-lite inside the ledger; no further call is authorised by the smoke allowance (four of four used). Runpod: owner stores the key (PREREQUISITES owner action 7).",
+  "agents_running": [],
   "package_status_counts": {
-    "VERIFIED": 3,
+    "VERIFIED": 4,
     "PARTIALLY VERIFIED": 5,
-    "RUNNING": 4,
+    "RUNNING": 2,
     "BLOCKED": 5,
-    "PENDING": 10
+    "PENDING": 10,
+    "TESTED": 1
   },
   "packages": {
     "A0": "VERIFIED",
@@ -34,7 +31,7 @@
     "D1": "PARTIALLY VERIFIED",
     "D2": "BLOCKED",
     "D3": "PENDING",
-    "D4": "RUNNING",
+    "D4": "TESTED",
     "E1": "PENDING",
     "E2": "BLOCKED",
     "F1": "BLOCKED",
@@ -47,7 +44,7 @@
     "H1": "PENDING",
     "I1": "PENDING",
     "Z1": "PENDING",
-    "S1": "RUNNING"
+    "S1": "VERIFIED"
   },
   "where_to_look": {
     "status": "docs/media-studio/LIVE_STATUS.md",

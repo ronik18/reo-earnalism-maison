@@ -26,3 +26,9 @@ DEFERRED (with the condition).
 | C-008 | 16 Dec 2026 | same | Do not restart or stop the GPU placement runner | P2 | Runner still cycling on the Mac (round 31 at 10:30 UTC, no card) | ACCEPTED | Left untouched |
 
 Update, 16 Dec 2026 10:43 UTC (C-001, C-007): the owner stored an existing key as a network secret and asked for exactly one `models.list` GET from this runtime. It answered HTTP 200 (71 models; the three candidate ids present). That is half of the readiness evidence C-007 asks for. The text smoke test has not been run and will not be until the owner approves prepayment, so Gemini is still not ready and the gate stays closed. Evidence: `VALIDATION_EVIDENCE.md`, `gemini/models-list-20261216.json`.
+
+Update, 16 Dec 2026 11:00 UTC:
+- C-003 (reservation ledger, P0): IMPLEMENTED and TESTED, commit `a729bc74`. Code `skills/earnalism-audiovisual/software/eav/provider_spend.py`; tests `software/tests/test_provider_spend.py` (67); policy `references/provider-spend-policy.json`; ledger `docs/media-studio/spend/provider-ledger.jsonl`. Runway and Runpod have no balance-read receipt yet, so their reservations are still refused.
+- C-005 (prices): the `gemini-3.1-flash-lite` rates were re-read first-hand and agree with the handoff; the other two models were not re-read and stay refused.
+- C-007 (no readiness claim without target-runtime evidence): met for `gemini-3.1-flash-lite`: one `models.list` and four smoke tests from this runtime, evidence `docs/media-studio/gemini/smoke-20261216.json`.
+- Billing and tax settings were not touched. The four smoke rows are settled from reported usage only; the billed amount is unread.
