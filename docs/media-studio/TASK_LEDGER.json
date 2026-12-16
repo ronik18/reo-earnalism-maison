@@ -99,7 +99,8 @@
     },
     {
       "id": "D4",
-      "status": "PENDING"
+      "status": "RUNNING",
+      "note": "Blender and Manim install plus two test shots delegated (Sonnet agent) into docs/media-studio/render/; video stays in the scratchpad."
     },
     {
       "id": "E1",
@@ -141,11 +142,12 @@
     },
     {
       "id": "G1",
-      "status": "PENDING",
+      "status": "RUNNING",
       "depends_on": [
         "C1",
         "owner's visual references"
-      ]
+      ],
+      "note": "Sources, script v0, direction manifest draft and acceptance-contract draft delegated (Sonnet agent) into docs/media-studio/flagship/earth-stops/. Contract is frozen only by the principal after review; owner visual references still not located."
     },
     {
       "id": "G2",
