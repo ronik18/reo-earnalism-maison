@@ -23,7 +23,7 @@ Capacity ramps from the fact that no film has been accepted yet: one film in mon
 | G1 first accepted film | by Mon 11 Jan 2027 | The flagship master has passed the production quality gates and the owner's own review; rights, fact and advertiser checks are recorded | Flagship moves; fallback for week 3 takes its slot; K9 review on 31 Jan |
 | G2 per-film release gate | each Tuesday before a Thursday film | Quality gates, exact-edition rights where a text is used, facts checked against the source leads, advertiser-suitability and not-made-for-kids check, AI disclosure on | That film moves; fallback used |
 | G3 channel readiness | by Mon 18 Jan | Channel exists and the owner has confirmed whether full films may go on YouTube (publishing.md lines 15-16 currently say they may not) | Review K1: the YouTube ad objective cannot be met by trailers alone |
-| G4 Partner Programme | not dated | 1,000 subscribers and 8,000 qualified long-form hours for new applicants from 1 Feb 2027 (reported; verify at the YouTube help page). The model says this is reached in months 5-9 on the baseline path, which is a requirement, not a forecast | No ad revenue until accepted |
+| G4 Partner Programme | not dated | 1,000 subscribers and 8,000 qualified long-form hours for new applicants from 1 Feb 2027 (reported; verify at the YouTube help page). The revenue model's trajectories need this at month 5 (optimistic), month 9 (baseline, paying from month 10) and not within year 1 (conservative); these are requirements of each pathway, not forecasts | No ad revenue until accepted |
 
 ## 3. Long-form schedule and derivatives
 
@@ -66,7 +66,7 @@ Shorts and Reels are derived from the long film named, with their own hook; each
 | Mon 18 Jan 2027 | Instagram Reel (trailer) | What If? | Same trailer, own score, 9:16 | What Would Happen If Earth Stopped Rotating? | Published only after G1 |
 | Mon 18 Jan 2027 | YouTube Short (trailer) | What If? | Trailer for the flagship: the question and a 20-second answer, no spoiler of the ending | What Would Happen If Earth Stopped Rotating? | Published only after G1 |
 | Thu 21 Jan 2027 | YouTube long-form | What If? | What Would Happen If Earth Stopped Rotating? | master | Thursday 19:30 IST; release gate G2 |
-| Fri 22 Jan 2027 | Instagram Reel | What If? | The first sixty seconds: wind and ground speed at the equator (about 1,670 km/h today) | What Would Happen If Earth Stopped Rotating? | Own score; links to the film from the profile |
+| Fri 22 Jan 2027 | Instagram Reel | What If? | Own edit of the key diagram from the carousel, 30 seconds: Seven things that change if the spin stops | What Would Happen If Earth Stopped Rotating? | Own score; links to the film from the profile |
 | Sat 23 Jan 2027 | YouTube Short | What If? | The first sixty seconds: wind and ground speed at the equator (about 1,670 km/h today) | What Would Happen If Earth Stopped Rotating? | Standalone; related-video link to the film |
 | Sun 24 Jan 2027 | Instagram carousel | What If? | Seven things that change if the spin stops (7 slides) | What Would Happen If Earth Stopped Rotating? |  |
 | Tue 26 Jan 2027 | YouTube Short | What If? | One sunrise a year: what a stopped Earth does to the day | What Would Happen If Earth Stopped Rotating? | Different hook from the first Short |
@@ -74,28 +74,28 @@ Shorts and Reels are derived from the long film named, with their own hook; each
 | Wed 03 Feb 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Wed 10 Feb 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Thu 11 Feb 2027 | YouTube long-form | Science of Everything | The First 24 Hours After Chicxulub | master | Thursday 19:30 IST; release gate G2 |
-| Fri 12 Feb 2027 | Instagram Reel | Science of Everything | Arrival order: light, shock, then sound | The First 24 Hours After Chicxulub | Own score; links to the film from the profile |
+| Fri 12 Feb 2027 | Instagram Reel | Science of Everything | Own edit of the key diagram from the carousel, 30 seconds: Hour 0 to hour 24 timeline | The First 24 Hours After Chicxulub | Own score; links to the film from the profile |
 | Sat 13 Feb 2027 | YouTube Short | Science of Everything | Arrival order: light, shock, then sound | The First 24 Hours After Chicxulub | Standalone; related-video link to the film |
 | Sun 14 Feb 2027 | Instagram carousel | Science of Everything | Hour 0 to hour 24 timeline (8 slides) | The First 24 Hours After Chicxulub |  |
 | Tue 16 Feb 2027 | YouTube Short | Science of Everything | What the rock layer in a cliff face records | The First 24 Hours After Chicxulub | Different hook from the first Short |
 | Wed 17 Feb 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Wed 24 Feb 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Thu 25 Feb 2027 | YouTube long-form | Forgotten Worlds | The Antikythera Mechanism: A Computer From 2,000 Years Ago | master | Thursday 19:30 IST; release gate G2 |
-| Fri 26 Feb 2027 | Instagram Reel | Forgotten Worlds | What the front dial showed | The Antikythera Mechanism: A Computer From 2,000 Years Ago | Own score; links to the film from the profile |
+| Fri 26 Feb 2027 | Instagram Reel | Forgotten Worlds | Own edit of the key diagram from the carousel, 30 seconds: Anatomy of the mechanism | The Antikythera Mechanism: A Computer From 2,000 Years Ago | Own score; links to the film from the profile |
 | Sat 27 Feb 2027 | YouTube Short | Forgotten Worlds | What the front dial showed | The Antikythera Mechanism: A Computer From 2,000 Years Ago | Standalone; related-video link to the film |
 | Sun 28 Feb 2027 | Instagram carousel | Forgotten Worlds | Anatomy of the mechanism (8 slides) | The Antikythera Mechanism: A Computer From 2,000 Years Ago |  |
 | Tue 02 Mar 2027 | YouTube Short | Forgotten Worlds | How X-rays read text inside a corroded lump | The Antikythera Mechanism: A Computer From 2,000 Years Ago | Different hook from the first Short |
 | Wed 03 Mar 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Wed 10 Mar 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Thu 11 Mar 2027 | YouTube long-form | What If? | What If the Sun Became a Black Hole of the Same Mass? | master | Thursday 19:30 IST; release gate G2 |
-| Fri 12 Mar 2027 | Instagram Reel | What If? | Would Earth fall in? No: orbits do not change | What If the Sun Became a Black Hole of the Same Mass? | Own score; links to the film from the profile |
+| Fri 12 Mar 2027 | Instagram Reel | What If? | Own edit of the key diagram from the carousel, 30 seconds: Same mass, same orbit: three myths corrected | What If the Sun Became a Black Hole of the Same Mass? | Own score; links to the film from the profile |
 | Sat 13 Mar 2027 | YouTube Short | What If? | Would Earth fall in? No: orbits do not change | What If the Sun Became a Black Hole of the Same Mass? | Standalone; related-video link to the film |
 | Sun 14 Mar 2027 | Instagram carousel | What If? | Same mass, same orbit: three myths corrected (6 slides) | What If the Sun Became a Black Hole of the Same Mass? |  |
 | Tue 16 Mar 2027 | YouTube Short | What If? | The Sun's Schwarzschild radius: about 3 km | What If the Sun Became a Black Hole of the Same Mass? | Different hook from the first Short |
 | Wed 17 Mar 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Wed 24 Mar 2027 | YouTube community post | (all) | Weekly question or poll tied to the latest film or the next topic vote | n/a | Only if the feature is available and worthwhile |
 | Thu 25 Mar 2027 | YouTube long-form | Science of Everything | How the Tides Work (and Why There Are Two) | master | Thursday 19:30 IST; release gate G2 |
-| Fri 26 Mar 2027 | Instagram Reel | Science of Everything | Why two tides a day, not one | How the Tides Work (and Why There Are Two) | Own score; links to the film from the profile |
+| Fri 26 Mar 2027 | Instagram Reel | Science of Everything | Own edit of the key diagram from the carousel, 30 seconds: Spring tide and neap tide | How the Tides Work (and Why There Are Two) | Own score; links to the film from the profile |
 | Sat 27 Mar 2027 | YouTube Short | Science of Everything | Why two tides a day, not one | How the Tides Work (and Why There Are Two) | Standalone; related-video link to the film |
 | Sun 28 Mar 2027 | Instagram carousel | Science of Everything | Spring tide and neap tide (6 slides) | How the Tides Work (and Why There Are Two) |  |
 | Tue 30 Mar 2027 | YouTube Short | Science of Everything | The Moon is moving away about 3.8 cm a year | How the Tides Work (and Why There Are Two) | Different hook from the first Short |
