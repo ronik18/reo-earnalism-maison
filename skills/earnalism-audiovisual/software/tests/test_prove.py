@@ -63,6 +63,8 @@ def all_scores(value) -> dict:
 
 
 DIMENSIONS = [d[0] for d in prove.DEFAULT_DIMENSIONS]
+# The cumulative spend a version is registered with: a budget figure with no recorded spend holds the verdict.
+SPENT = {"colab_cu": 0, "modal_usd": 0, "hosted_credits": 0, "wall_hours": 0}
 DEVIATION = {"id": "D-01", "unit": "s001-t01", "edition": "the old house", "spoken": "the old houses",
              "approved_by": "owner", "approved_at": "2026-12-12", "evidence": "decisions.jsonl 2026-12-12 item a"}
 DEVIATION_2 = {"id": "D-02", "expected": "was it not?", "actual": "was it not, then?", "approved_by": "owner",
@@ -93,7 +95,7 @@ class Base(unittest.TestCase):
         """Contract v1 frozen and film v1 registered under it."""
         put_contract(self.root, doc or contract())
         prove.freeze(self.root, 1, "root", NOW)
-        prove.register_version(self.root, "v1", sha(1), by="root", duration_s=240.0, now=NOW)
+        prove.register_version(self.root, "v1", sha(1), by="root", duration_s=240.0, spend=SPENT, now=NOW)
         return prove.load_contract(self.root, 1)
 
     def evidence(self, rel="review/sheet-v1.png") -> str:
@@ -102,16 +104,18 @@ class Base(unittest.TestCase):
         p.write_bytes(b"evidence")
         return rel
 
-    def accept_everything(self, version="v1", score=9.5, scores=None, inspected=None) -> None:
+    def accept_everything(self, version="v1", score=9.5, scores=None, inspected=None, independent=True,
+                          negative=False) -> None:
         """Every mandatory requirement and the rejection criterion PASS, every gate satisfied, one review."""
         ev = self.evidence(f"review/sheet-{version}.png")
         for n, rid in enumerate(("R-fact-1", "R-visual-1", "X-watermark"), 1):
-            prove.record_test(self.root, f"T-{n}", rid, version, "none found", "none found", ev, "PASS", "root", now=NOW)
+            prove.record_test(self.root, f"T-{n}", rid, version, "none found", "none found", ev, "PASS", "root",
+                              negative=negative, now=NOW)
         for gate in prove.load_contract(self.root)["gates"]:
             prove.record_gate(self.root, gate["id"], version, True, ev, "root",
                               owner_quote=OWNER if gate["owner_only"] else None, now=NOW)
         prove.record_score(self.root, version, "reviewer-a", scores or all_scores(score), dict(inspected or INSPECTED),
-                           independent=True, now=NOW)
+                           independent=independent, now=NOW)
 
 
 class ContractTests(Base):
@@ -269,6 +273,124 @@ class ContractTests(Base):
         self.refused("contract v1 changed after it was frozen", prove.governing, self.root)
 
 
+class RefreezeTests(Base):
+    """A frozen contract is frozen once. Taking its "frozen" block out by hand does not open it for a second freeze,
+    and each film version carries the sha256 of the contract it was registered under (review of 16 Dec 2026)."""
+
+    def unfreeze(self, version=1, change=None) -> None:
+        def by_hand(d):
+            d["frozen"] = None
+            if change:
+                change(d)
+        edit_contract(self.root, version, by_hand)
+
+    def test_a_contract_a_film_is_registered_under_is_not_frozen_again(self):
+        self.frozen()
+        self.accept_everything(score=5.0)
+        self.assertEqual(prove.verdict(self.root, "v1")["reasons"], ["median weighted score 50 is below the threshold 90"])
+        self.unfreeze(change=lambda d: d["scorecard"].update(threshold=10))
+        self.refused("film v1 is registered under it", prove.freeze, self.root, 1, "root", LATER)
+        self.refused("contract v1 cannot be frozen again", prove.freeze, self.root, 1, "root", LATER,
+                     owner_quote="Lower it to 10.")                # the owner's words go with a new version, not this
+        self.assertIsNone(prove.load_contract(self.root, 1)["frozen"])
+        self.refused("no frozen contract", prove.verdict, self.root, "v1")
+
+    def test_a_failing_requirement_is_not_dropped_by_a_second_freeze(self):
+        self.frozen()
+        self.accept_everything()
+        prove.record_test(self.root, "T-2", "R-visual-1", "v1", "0 frames", "3 frames", self.evidence(), "FAIL", "root", now=LATER)
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "REJECTED")
+        self.unfreeze(change=lambda d: d["requirements"].pop(1))
+        self.refused("contract v1 cannot be frozen again", prove.freeze, self.root, 1, "root", LATER)
+        self.refused("no frozen contract", prove.verdict, self.root, "v1")
+
+    def test_ledger_rows_show_that_a_contract_was_frozen(self):
+        put_contract(self.root, contract())
+        prove.register_version(self.root, "v1", sha(1), by="root", predates_contract=True, spend=SPENT, now=NOW)
+        prove.add_defect(self.root, "v1", "visual", "low", "A soft frame.", "assembly", "reviewer-a", now=NOW)
+        prove.freeze(self.root, 1, "root", NOW)      # a first freeze: a predating film and its defects do not stop it
+        self.assertEqual(prove.version_entry(self.root, "v1")["contract_sha256"], None)
+        prove.record_gate(self.root, "rights", "v1", False, "The music licence has not been read.", "root", now=NOW)
+        self.unfreeze(change=lambda d: d["gates"].pop(1))
+        self.refused("gates.jsonl", prove.freeze, self.root, 1, "root", LATER)
+        self.assertIsNone(prove.load_contract(self.root, 1)["frozen"])
+
+    def test_a_contract_a_later_one_supersedes_is_not_frozen_again(self):
+        put_contract(self.root, contract())
+        prove.freeze(self.root, 1, "root", NOW)
+        prove.new_version(self.root, "tighter", "root", LATER)
+        self.unfreeze(change=lambda d: d["scorecard"].update(threshold=10))
+        self.refused("contract v2 was written after it", prove.freeze, self.root, 1, "root", LATER)
+
+    def test_a_version_carries_the_sha256_of_the_contract_it_was_registered_under(self):
+        doc = self.frozen()
+        self.assertEqual(prove.version_entry(self.root, "v1")["contract_sha256"], doc["frozen"]["sha256"])
+        self.accept_everything(score=5.0)
+        ev = self.evidence()
+
+        def frozen_again_by_hand(d):
+            d["scorecard"]["threshold"] = 10
+            d["frozen"] = {"at": LATER, "by": "root", "sha256": prove.contract_sha256(d)}
+        edit_contract(self.root, 1, frozen_again_by_hand)
+        problems = prove.check_frozen(self.root, 1)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("contract v1 is not the contract film v1 was registered under", problems[0])
+        self.assertIn(doc["frozen"]["sha256"], problems[0])
+        for fn, args in ((prove.governing, ()), (prove.verdict, ("v1",)), (prove.test_summary, ("v1",)),
+                         (prove.report, ("v1",))):
+            self.refused("is not the contract film v1 was registered under", fn, self.root, *args)
+        self.refused("is not the contract film v1 was registered under", prove.record_test, self.root, "T-9",
+                     "R-fact-1", "v1", "e", "a", ev, "PASS", "root")
+        code, out = run("prove-check", "--root", self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("is not the contract film v1 was registered under", out)
+        code, out = run("prove-verdict", "--root", self.root, "--version", "v1")
+        self.assertEqual(code, 2, out)
+        self.assertNotIn("ACCEPTED", out)
+
+    def test_a_version_entry_without_the_contract_sha256_is_read_as_not_recorded(self):
+        self.frozen()
+        self.accept_everything()
+        path = prove.versions_path(self.root)
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        del doc["versions"][0]["contract_sha256"]              # an entry written before the field existed
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(prove.check_frozen(self.root, 1), [])
+        self.assertEqual(run("prove-check", "--root", self.root)[0], 0)
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "ACCEPTED")
+        doc["versions"][0]["contract_sha256"] = sha(9)         # present and different: a problem
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertIn("is not the contract film v1 was registered under", prove.check_frozen(self.root, 1)[0])
+        self.refused("is not the contract film v1 was registered under", prove.verdict, self.root, "v1")
+
+    def test_a_version_under_an_earlier_contract_still_reads_under_a_later_one(self):
+        self.frozen()
+        self.accept_everything()
+        prove.new_version(self.root, "tighter", "root", LATER)
+        edit_contract(self.root, 2, lambda d: d["scorecard"].update(threshold=92))
+        prove.freeze(self.root, 2, "root", LATER)              # ledger rows under v1 do not stop the freeze of v2
+        self.assertEqual(prove.check_frozen(self.root, 2), [])
+        self.assertEqual(prove.verdict(self.root, "v1")["contract_version"], 2)
+        prove.register_version(self.root, "v2", sha(2), by="root", spend=SPENT, now=LATER)
+        entries = prove.versions(self.root)
+        self.assertEqual([e["contract_version"] for e in entries], [1, 2])
+        self.assertEqual([e["contract_sha256"] for e in entries],
+                         [prove.load_contract(self.root, n)["frozen"]["sha256"] for n in (1, 2)])
+
+    def test_a_film_registered_under_a_contract_that_is_no_longer_frozen_stops_everything(self):
+        self.frozen()
+        prove.new_version(self.root, "tighter", "root", LATER)
+        edit_contract(self.root, 2, lambda d: d["scorecard"].update(threshold=95))
+        prove.freeze(self.root, 2, "root", LATER)
+        prove.register_version(self.root, "v2", sha(2), by="root", spend=SPENT, now=LATER)
+        self.assertEqual(prove.governing(self.root)["version"], 2)
+        self.unfreeze(2)                                       # v1 is frozen still and would govern
+        self.refused("contract v2 changed after it was frozen: a film version was registered under it and it is not "
+                     "frozen now", prove.governing, self.root)
+        self.refused("it is not frozen now", prove.verdict, self.root, "v1")
+        self.refused("film v2 is registered under it", prove.freeze, self.root, 2, "root", LATER)
+
+
 class SupersessionTests(Base):
     def test_new_version_copies_the_frozen_contract_unfrozen(self):
         self.refused("no frozen contract", prove.new_version, self.root, "tighter", "root", NOW)
@@ -302,6 +424,86 @@ class SupersessionTests(Base):
             "gate rights removed",
             "gate human is no longer owner-only",
             "budget modal_usd_max raised from 10 to 25"])
+
+    def test_every_change_to_an_existing_standard_is_named(self):
+        old, new = contract_with_deviations(), contract_with_deviations()
+        fact, visual, aud = new["requirements"]
+        fact.update(threshold="5 unsupported claims", procedure="skim the script")
+        fact["approved_deviations"] = [dict(DEVIATION_2, actual="was it not, though?"),
+                                       dict(DEVIATION, id="D-03", spoken="the older houses")]
+        visual.update(area="animation", kind="objective", text="Few frames show a malformed hand.")
+        aud["text"] = "Viewers stay."                               # not mandatory: free to change
+        aud["approved_deviations"] = [dict(DEVIATION, id="D-04")]   # but an approved deviation is never free
+        new["rejection_criteria"][0]["text"] = "A watermark larger than the frame."
+        new["scenes"][0]["must_not_show"] = []
+        new["scenes"].append({"scene": "s002", "must_show": ["the river"], "must_not_show": []})   # a new scene: free
+        dims = new["scorecard"]["dimensions"]
+        dims[0]["weight"], dims[1]["name"] = 20, "Opening"
+        del dims[-1]
+        new["gates"][0]["name"] = "Any file exists"
+        new["gates"][1]["owner_only"] = True
+        self.assertEqual(prove.validate_supersession(old, new), [
+            'scorecard dimension story changed: weight 15 -> 20',
+            'scorecard dimension hook changed: name "Hook and attention" -> "Opening"',
+            'scorecard dimension ending removed',
+            'mandatory requirement R-fact-1 changed: threshold "0 unsupported claims" -> "5 unsupported claims", '
+            'procedure "claims audit against the source" -> "skim the script"',
+            'requirement R-fact-1: approved deviation D-02 changed',
+            'requirement R-fact-1: approved deviation D-03 added',
+            'requirement R-fact-1: approved deviation D-01 removed',
+            'mandatory requirement R-visual-1 changed: area "visual" -> "animation", kind "subjective" -> "objective", '
+            'text "No frame shows a malformed hand." -> "Few frames show a malformed hand."',
+            'requirement R-aud-1: approved deviation D-04 added',
+            'rejection criterion X-watermark changed: text "A visible watermark in any frame." -> '
+            '"A watermark larger than the frame."',
+            'scene s001 changed: must_not_show ["overhead wires"] -> []',
+            'gate fact changed: name "Factual and source verification" -> "Any file exists"',
+            'gate rights turned owner-only'])
+        added = contract()
+        added["scenes"] = []
+        added["scorecard"]["dimensions"][0]["weight"] = 10
+        added["scorecard"]["dimensions"].append({"id": "pace", "name": "Pace", "weight": 5})
+        self.assertEqual(prove.validate_supersession(contract(), added), [
+            "scorecard dimension story changed: weight 15 -> 10", "scorecard dimension pace added",
+            "scene s001 removed"])
+
+    def test_no_change_to_an_existing_standard_freezes_without_the_owners_words(self):
+        def req(d, rid):
+            return next(r for r in d["requirements"] if r["id"] == rid)
+
+        def fewer_dimensions(d):
+            keep = [x for x in d["scorecard"]["dimensions"] if x["id"] in ("originality", "platform")]
+            keep[0]["weight"] = keep[1]["weight"] = 50
+            d["scorecard"]["dimensions"] = keep
+        changes = {
+            "approved deviation D-99 added": lambda d: req(d, "R-fact-1").update(approved_deviations=[
+                dict(DEVIATION, id="D-99", edition="did not know", spoken="knew")]),
+            "mandatory requirement R-visual-1 changed: threshold": lambda d: req(d, "R-visual-1").update(
+                threshold="at most 500 frames"),
+            "mandatory requirement R-visual-1 changed: procedure": lambda d: req(d, "R-visual-1").update(
+                procedure="glance at one frame"),
+            "mandatory requirement R-fact-1 changed: area": lambda d: req(d, "R-fact-1").update(
+                area="audience", kind="subjective"),
+            "rejection criterion X-watermark changed: text": lambda d: d["rejection_criteria"][0].update(
+                text="A watermark larger than the whole frame."),
+            "scene s001 removed": lambda d: d.update(scenes=[]),
+            "scorecard dimension story removed": fewer_dimensions,
+            "gate fact changed: name": lambda d: d["gates"][0].update(name="Any file exists"),
+        }
+        for named, change in changes.items():
+            with self.subTest(named):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                self.root = Path(tmp.name) / "title"
+                self.root.mkdir()
+                self._draft(change)
+                self.assertEqual(prove.validate_contract(prove.load_contract(self.root, 2)), [])
+                self.refused(named, prove.freeze, self.root, 2, "root", LATER)
+                self.assertIsNone(prove.load_contract(self.root, 2)["frozen"])
+                self.assertEqual(prove.governing(self.root)["version"], 1)
+                doc = prove.freeze(self.root, 2, "root", LATER, owner_quote="Yes, change it for this film.")
+                self.assertTrue(any(named in item for item in doc["frozen"]["relaxations"]), doc["frozen"])
+                self.assertEqual(prove.check_frozen(self.root, 2), [])
 
     def _draft(self, change):
         self.frozen()
@@ -361,6 +563,7 @@ class VersionTests(Base):
                                        duration_s=241.5, note="the film as it stood", now=NOW)
         self.assertEqual(first, {"version": "v1", "film_sha256": sha(1), "film_path": "masters/film-v1.mp4",
                                  "duration_s": 241.5, "registered_at": NOW, "by": "root", "contract_version": 1,
+                                 "contract_sha256": prove.load_contract(self.root, 1)["frozen"]["sha256"],
                                  "predates_contract": False, "manifest": [], "spend": {},
                                  "note": "the film as it stood"})
         self.refused("the same film as v1", prove.register_version, self.root, "v2", sha(1), by="root", now=LATER)
@@ -447,8 +650,8 @@ class TestLedgerTests(Base):
         ev = self.evidence()
         prove.record_test(self.root, "T-1", "R-fact-1", "v1", "e", "a", ev + "#frame-12", "PASS", "root", now=NOW)
         prove.record_test(self.root, "T-2", "R-visual-1", "v1", "e", "a",
-                          "Read all 48 frames of the contact sheet at full size; no hand has six fingers.", "PASS",
-                          "root", now=NOW)
+                          "words: Read all 48 frames of the contact sheet at full size; no hand has six fingers.",
+                          "PASS", "root", now=NOW)
         self.assertEqual(len(prove.tests(self.root, "v1")), 2)
 
     def test_not_tested_needs_a_reason(self):
@@ -513,6 +716,50 @@ class TestLedgerTests(Base):
         self.assertIn('R-fact-1 approved deviation D-01 (s001-t01): "the old house" is delivered as "the old houses"; '
                       "approved by owner on 2026-12-12", text)
         self.assertIn('R-fact-1 approved deviation D-02: "was it not?" is delivered as "was it not, then?"', text)
+
+    def test_negative_tests_alone_leave_a_requirement_not_tested(self):
+        self.frozen()
+        ev = self.evidence()
+        prove.record_test(self.root, "T-neg", "R-fact-1", "v1", "the check rejects a script with an invented date",
+                          "rejected", ev, "PASS", "root", negative=True, now=NOW)
+        prove.record_test(self.root, "T-xneg", "X-watermark", "v1", "the check rejects a watermarked frame",
+                          "rejected", ev, "PASS", "root", negative=True, now=NOW)
+        summary = prove.test_summary(self.root, "v1")
+        self.assertEqual(summary["requirements"]["R-fact-1"]["status"], "NOT TESTED")   # the film itself was not tested
+        self.assertEqual(summary["rejections"]["X-watermark"]["status"], "NOT TESTED")
+        self.assertEqual(summary["negative_coverage"]["fact"], True)
+        prove.record_test(self.root, "T-1", "R-fact-1", "v1", "0 claims", "0 claims", ev, "PASS", "root", now=NOW)
+        self.assertEqual(prove.test_summary(self.root, "v1")["requirements"]["R-fact-1"]["status"], "PASS")
+        prove.record_test(self.root, "T-neg", "R-fact-1", "v1", "the check rejects a script with an invented date",
+                          "the check let it through", ev, "FAIL", "root", negative=True, now=LATER)
+        self.assertEqual(prove.test_summary(self.root, "v1")["requirements"]["R-fact-1"]["status"], "FAIL")
+
+    def test_evidence_of_a_pass_is_a_file_under_the_root_or_marked_words(self):
+        self.frozen()
+        ev, other = self.evidence(), self.evidence("review/sheet-b.png")
+        outside = self.root.parent / "outside.png"
+        outside.write_bytes(b"x")
+
+        def record(evidence, result="PASS"):
+            return prove.record_test(self.root, "T-1", "R-fact-1", "v1", "e", "a", evidence, result, "root", now=NOW)
+        for bad, why in (("x y", "names no file"), ("looked at it again", "names no file"), ("checked", "names no file"),
+                         ("https://example.com/report", "names no file"),
+                         ("review/nothing.png (trust me)", "evidence not found: review/nothing.png"),
+                         (f"{ev} and review/nothing.png", "evidence not found: review/nothing.png"),
+                         ("words:", "evidence is empty"), ("words: see review/nothing.png", "evidence not found"),
+                         (str(outside), "evidence not found under the root")):
+            self.refused(why, record, bad)
+        self.assertFalse(prove.tests_path(self.root).exists())
+        for good in (ev, ev + "#frame-12", str(self.root / ev), f"{ev} and {other}", f"the sheet is {ev}.",
+                     f"{ev}: 27 groups read (12:48, 3:36); e.g. the audio/picture sync and/or the lamp",
+                     "words: Read all 48 frames of the contact sheet at full size.",
+                     "Words: https://example.com/report was opened and read in full"):
+            self.assertEqual(record(good)["evidence"], good)
+        self.assertEqual(record("looked at it again; two claims have no source line", "FAIL")["result"], "FAIL")
+        self.refused("evidence not found: review/nothing.png", record, "review/nothing.png shows two claims", "FAIL")
+        self.refused("names no file", prove.record_gate, self.root, "fact", "v1", True, "The claims audit was read.", "root")
+        self.assertEqual(prove.record_gate(self.root, "fact", "v1", True, "words: The claims audit was read in full.",
+                                           "root", now=NOW)["satisfied"], True)
 
     def test_negative_coverage_is_reported_per_mandatory_area(self):
         self.frozen()
@@ -592,6 +839,51 @@ class DefectTests(Base):
                                    owner_quote="Leave the lamp as it is.")
         self.assertEqual(row["resolution"], {"reason": "it is brief", "owner_quote": "Leave the lamp as it is.", "by": "root"})
         self.assertEqual(prove.open_defects(self.root, "v1"), [])
+
+
+    def test_a_high_defect_is_left_only_by_the_owner_or_as_a_duplicate_of_an_open_one(self):
+        self.frozen()
+        self.add()                                                           # D-001 high
+        self.add(severity="medium")                                          # D-002
+        self.add(description="The same lamp post, reported again.")          # D-003 high
+        why = {"reason": "the same finding as D-003"}
+        for status in ("accepted", "wontfix"):
+            self.refused("D-001 is high: only the owner", prove.resolve_defect, self.root, "D-001", status,
+                         {"reason": "fine as it is"}, "root", LATER)
+        self.refused("D-009 is not in the defect ledger", prove.resolve_defect, self.root, "D-001", "wontfix", why,
+                     "root", LATER, duplicate_of="D-009")
+        self.refused("a duplicate of itself", prove.resolve_defect, self.root, "D-001", "wontfix", why, "root",
+                     LATER, duplicate_of="D-001")
+        self.refused("D-002 is medium, less severe than high", prove.resolve_defect, self.root, "D-001", "wontfix", why,
+                     "root", LATER, duplicate_of="D-002")
+        self.refused("duplicate_of goes with wontfix", prove.resolve_defect, self.root, "D-001", "accepted", why,
+                     "root", LATER, duplicate_of="D-003")
+        self.assertEqual(len(prove._rows(prove.defects_path(self.root))), 3)
+        row = prove.resolve_defect(self.root, "D-001", "wontfix", why, "root", LATER, duplicate_of="D-003")
+        self.assertEqual(row["resolution"], {"reason": "the same finding as D-003", "duplicate_of": "D-003", "by": "root"})
+        self.assertEqual([d["id"] for d in prove.open_defects(self.root, "v1")], ["D-002", "D-003"])
+        self.refused("D-001 is wontfix, not open", prove.resolve_defect, self.root, "D-003", "wontfix",
+                     {"reason": "the same finding as D-001"}, "root", LATER, duplicate_of="D-001")
+        medium = prove.resolve_defect(self.root, "D-002", "wontfix",               # as the command line passes it
+                                      {"reason": "seen with D-003", "duplicate_of": "D-003"}, "root", LATER)
+        self.assertEqual(medium["resolution"]["duplicate_of"], "D-003")
+        prove.register_version(self.root, "v2", sha(2), by="root", spend=SPENT, now=LATER)
+        self.add(version="v2", t_start=None, t_end=None)                     # D-004 high, found only in v2
+        self.refused("D-004 was found in v2, after v1", prove.resolve_defect, self.root, "D-003", "wontfix", why,
+                     "root", LATER, duplicate_of="D-004")
+        row = prove.resolve_defect(self.root, "D-003", "accepted", {"reason": "it is brief"}, "root", LATER,
+                                   owner_quote="Leave the lamp post.")
+        self.assertEqual(row["resolution"]["owner_quote"], "Leave the lamp post.")
+        self.assertIn("duplicate_of D-003", prove.report(self.root, "v1"))
+
+    def test_a_row_written_before_the_rule_still_loads(self):
+        self.frozen()
+        first = self.add()
+        prove._append(prove.defects_path(self.root),               # a high defect left with a reason only, as it was
+                      dict(first, status="wontfix", resolution={"reason": "same finding as D-137", "by": "root"}, at=LATER))
+        self.assertEqual([(d["id"], d["status"]) for d in prove.defects(self.root)], [("D-001", "wontfix")])
+        self.assertEqual(prove.open_defects(self.root, "v1"), [])
+        self.assertIn("Status: wontfix", prove.report(self.root, "v1"))
 
 
 class ScoreAndGateTests(Base):
@@ -680,7 +972,117 @@ class ScoreAndGateTests(Base):
         self.assertEqual(len((self.root / "prove" / "gates.jsonl").read_text(encoding="utf-8").splitlines()), 3)
 
 
+    def test_a_satisfied_owner_gate_row_without_the_owners_words_does_not_count(self):
+        doc = self.frozen()
+        self.accept_everything()
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "ACCEPTED")
+        ev = self.evidence()
+        for quote in (None, "  "):                    # a row no command writes: appended by hand
+            prove._append(prove.gates_path(self.root), {"gate": "human", "version": "v1", "satisfied": True,
+                                                        "evidence": ev, "by": "root", "owner_quote": quote, "at": LATER})
+            self.assertFalse(prove.gate_status(self.root, doc, "v1")["human"]["satisfied"])
+            got = prove.verdict(self.root, "v1")
+            self.assertEqual((got["verdict"], got["reasons"]),
+                             ("ACCEPTANCE PENDING", ["gate human (Human viewer acceptance) is not satisfied"]))
+        prove._append(prove.gates_path(self.root), {"gate": "fact", "version": "v1", "satisfied": True, "evidence": ev,
+                                                    "by": "root", "owner_quote": None, "at": LATER})
+        self.assertTrue(prove.gate_status(self.root, doc, "v1")["fact"]["satisfied"])   # not the owner's gate
+
+
 class VerdictTests(Base):
+    def test_negative_tests_alone_do_not_accept_a_film(self):
+        self.frozen()
+        self.accept_everything(negative=True)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["reasons"]),
+                         ("ACCEPTANCE PENDING", ["mandatory requirement R-fact-1 is NOT TESTED",
+                                                 "mandatory requirement R-visual-1 is NOT TESTED",
+                                                 "rejection criterion X-watermark is NOT TESTED: no test shows the film is free of it"]))
+
+    def test_acceptance_needs_an_independent_reviewer_who_inspected_the_whole_master(self):
+        self.frozen()
+        self.accept_everything(independent=False)                       # the maker scores the whole master at 95
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["score"]), ("ACCEPTANCE PENDING", 95.0))
+        self.assertEqual(len(got["reasons"]), 1)
+        self.assertTrue(got["reasons"][0].startswith("no independent reviewer inspected the whole master"))
+        prove.record_score(self.root, "v1", "reviewer-b", all_scores(9.5), dict(INSPECTED, full_master=False),
+                           independent=True, now=LATER)                 # independent, but of samples only
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual(len(got["reasons"]), 1)
+        self.assertTrue(got["reasons"][0].startswith("no independent reviewer inspected the whole master"))
+        prove.record_score(self.root, "v1", "reviewer-b", all_scores(9.5), dict(INSPECTED), independent=True, now=LATER)
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "ACCEPTED")
+
+    def test_a_maker_who_inspected_nothing_cannot_score_a_film_to_acceptance(self):
+        doc = self.frozen()
+        self.accept_everything(independent=False, score=10,
+                               inspected={"frames": 0, "audio_heard": False, "full_master": False,
+                                          "not_inspected": ["everything"]})
+        card = prove.score_summary(self.root, doc, "v1")
+        self.assertEqual((card["unscored"], card["median"]), (["visual", "audio"], None))
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["score"]), ("ACCEPTANCE PENDING", None))
+        self.assertEqual(got["reasons"][:2], ["dimension visual has no score: no reviewer inspected it",
+                                              "dimension audio has no score: no reviewer inspected it"])
+        self.assertTrue(got["reasons"][2].startswith("no independent reviewer inspected the whole master"))
+        self.assertEqual(got["reasons"][3:], ["not inspected by any reviewer: everything"])
+
+    def test_what_no_reviewer_inspected_holds_the_verdict(self):
+        self.frozen()
+        self.accept_everything(inspected=dict(INSPECTED, not_inspected=["captions"]))
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["reasons"]),
+                         ("ACCEPTANCE PENDING", ["not inspected by any reviewer: captions"]))
+        prove.record_score(self.root, "v1", "reviewer-b", all_scores(9.5), dict(INSPECTED), now=LATER)
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "ACCEPTED")
+
+    def test_an_audio_score_from_a_reviewer_who_did_not_hear_it_is_no_score(self):
+        doc = self.frozen()
+        self.accept_everything(inspected=dict(INSPECTED, audio_heard=False))     # audio scored 9.5 without hearing it
+        card = prove.score_summary(self.root, doc, "v1")
+        self.assertEqual((card["dimension_medians"]["audio"], card["unscored"], card["not_inspected"]),
+                         (None, ["audio"], ["audio"]))
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["reasons"]),
+                         ("ACCEPTANCE PENDING", ["dimension audio has no score: no reviewer inspected it"]))
+        prove.record_score(self.root, "v1", "listener", dict(all_scores(None), audio=9),
+                           {"frames": 0, "audio_heard": True, "full_master": True,
+                            "not_inspected": [d for d in DIMENSIONS if d != "audio"]}, now=LATER)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["score"]), ("ACCEPTED", 94.5))
+
+    def test_iterations_are_counted_from_the_registered_versions(self):
+        doc = contract()
+        doc["budget"]["iterations_max"] = 1
+        self.frozen(doc)
+        for n in (2, 3):
+            prove.register_version(self.root, f"v{n}", sha(n), by="root", spend=SPENT, now=LATER)
+            self.accept_everything(f"v{n}")
+        self.assertEqual(prove.verdict(self.root, "v2")["verdict"], "ACCEPTED")      # one version after the baseline
+        got = prove.verdict(self.root, "v3")                                         # nothing was declared for it
+        self.assertEqual((got["verdict"], got["reasons"]),
+                         ("ACCEPTANCE PENDING", ["spend iterations 2 is over the budget iterations_max 1: v3 is 2 "
+                                                 "versions after the baseline"]))
+
+    def test_a_declared_iteration_count_above_the_counted_one_is_taken(self):
+        put_contract(self.root, contract())
+        prove.freeze(self.root, 1, "root", NOW)
+        prove.register_version(self.root, "v1", sha(1), by="root", spend=dict(SPENT, iterations=4), now=NOW)
+        self.accept_everything()
+        self.assertEqual(prove.verdict(self.root, "v1")["reasons"], ["spend iterations 4 is over the budget iterations_max 3"])
+
+    def test_a_budget_figure_with_no_recorded_spend_holds_the_verdict(self):
+        put_contract(self.root, contract())
+        prove.freeze(self.root, 1, "root", NOW)
+        prove.register_version(self.root, "v1", sha(1), by="root", spend={"modal_usd": 2}, now=NOW)
+        self.accept_everything()
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["reasons"]), ("ACCEPTANCE PENDING", [
+            "spend colab_cu is not recorded for v1: the budget colab_cu_max 100 is not shown to hold",
+            "spend hosted_credits is not recorded for v1: the budget hosted_credits_max 0 is not shown to hold",
+            "spend wall_hours is not recorded for v1: the budget wall_hours_max 24 is not shown to hold"]))
+
     def test_accepted_only_when_everything_holds(self):
         self.frozen()
         got = prove.verdict(self.root, "v1")
@@ -696,17 +1098,36 @@ class VerdictTests(Base):
     def test_a_requirement_with_no_test_blocks_acceptance(self):
         self.frozen()
         self.accept_everything()
-        prove.register_version(self.root, "v2", sha(2), by="root", now=LATER)
+        prove.register_version(self.root, "v2", sha(2), by="root", spend=SPENT, now=LATER)
         ev = self.evidence("review/sheet-v2.png")
         for gate in prove.load_contract(self.root)["gates"]:
             prove.record_gate(self.root, gate["id"], "v2", True, ev, "root",
                               owner_quote=OWNER if gate["owner_only"] else None, now=LATER)
-        prove.record_score(self.root, "v2", "reviewer-a", all_scores(9.8), dict(INSPECTED), now=LATER)
+        prove.record_score(self.root, "v2", "reviewer-a", all_scores(9.8), dict(INSPECTED), independent=True, now=LATER)
         prove.record_test(self.root, "T-1", "R-fact-1", "v2", "e", "a", ev, "PASS", "root", now=LATER)
         got = prove.verdict(self.root, "v2")                       # v1's tests do not carry over to v2
         self.assertEqual(got["verdict"], "ACCEPTANCE PENDING")
-        self.assertEqual(got["reasons"], ["mandatory requirement R-visual-1 is NOT TESTED"])
+        self.assertEqual(got["reasons"], ["mandatory requirement R-visual-1 is NOT TESTED",
+                                          "rejection criterion X-watermark is NOT TESTED: no test shows the film is free of it"])
         self.assertEqual(got["tests"]["rejections_not_tested"], ["X-watermark"])
+
+    def test_a_rejection_criterion_nobody_tested_holds_the_verdict(self):
+        self.frozen()
+        self.accept_everything()
+        self.assertEqual(prove.verdict(self.root, "v1")["verdict"], "ACCEPTED")
+        prove.register_version(self.root, "v2", sha(2), by="root", spend=SPENT, now=LATER)
+        ev = self.evidence("review/sheet-v2.png")
+        for gate in prove.load_contract(self.root)["gates"]:
+            prove.record_gate(self.root, gate["id"], "v2", True, ev, "root",
+                              owner_quote=OWNER if gate["owner_only"] else None, now=LATER)
+        prove.record_score(self.root, "v2", "reviewer-a", all_scores(9.8), dict(INSPECTED), independent=True, now=LATER)
+        for n, rid in enumerate(("R-fact-1", "R-visual-1"), 1):         # every requirement, but not the criterion
+            prove.record_test(self.root, f"T-{n}", rid, "v2", "e", "a", ev, "PASS", "root", now=LATER)
+        got = prove.verdict(self.root, "v2")
+        self.assertEqual((got["verdict"], got["reasons"]), ("ACCEPTANCE PENDING", ["rejection criterion X-watermark is NOT TESTED: no test shows the film is free of it"]))
+        prove.record_test(self.root, "T-3", "X-watermark", "v2", "no watermark", "none in 96 frames", ev, "PASS", "root",
+                          now=LATER)
+        self.assertEqual(prove.verdict(self.root, "v2")["verdict"], "ACCEPTED")
 
     def test_a_high_score_never_overrides_a_failed_gate(self):
         self.frozen()
@@ -765,7 +1186,8 @@ class VerdictTests(Base):
         prove.freeze(self.root, 1, "root", NOW)
         self.refused("spend key 'gpu' is not one of", prove.register_version, self.root, "v1", sha(1), by="root",
                      spend={"gpu": 1}, now=NOW)
-        prove.register_version(self.root, "v1", sha(1), by="root", spend={"modal_usd": 12.5, "iterations": 2}, now=NOW)
+        prove.register_version(self.root, "v1", sha(1), by="root", spend=dict(SPENT, modal_usd=12.5, iterations=2),
+                               now=NOW)
         self.accept_everything(score=8.9)
         got = prove.verdict(self.root, "v1")
         self.assertEqual(got["verdict"], "ACCEPTANCE PENDING")
@@ -1025,7 +1447,8 @@ class CliTests(Base):
 
         (r / "plan.json").write_text("{}", encoding="utf-8")
         self.assertEqual(run("prove-version", "--root", r, "--version", "v1", "--film-sha256", sha(1), "--duration", "240",
-                             "--manifest", "plan.json", "--note", "first cut", "--by", "root")[0], 0)
+                             "--manifest", "plan.json", "--note", "first cut", "--spend", self.write("spend.json", SPENT),
+                             "--by", "root")[0], 0)
         code, out = run("prove-version", "--root", r, "--version", "v1", "--film-sha256", sha(5), "--by", "root")
         self.assertEqual(code, 2)
         self.assertIn("v1 is immutable", out)
@@ -1227,12 +1650,84 @@ class ExactText(Base):
         got = prove.exact_text(EDITION, EDITION.replace("old house", "old houses"), self.DEVS)
         self.assertEqual((got["result"], got["approved_missing"]), ("FAIL", ["D-02"]))
 
-    def test_an_approved_deviation_is_allowed_once_not_wherever_its_words_recur(self):
+    def test_a_deviation_whose_words_recur_in_the_edition_has_no_known_place(self):
         twice = "Once the old house. Then the old house again."
-        self.assertEqual(prove.exact_text(twice, "Once the old houses. Then the old house again.", [DEVIATION])["result"], "PASS")
-        got = prove.exact_text(twice, "Once the old houses. Then the old houses again.", [DEVIATION])
-        self.assertEqual(got["result"], "FAIL")
+        first, second = "Once the old houses. Then the old house again.", "Once the old house. Then the old houses again."
+        for spoken in (first, second, "Once the old houses. Then the old houses again."):
+            got = prove.exact_text(twice, spoken, [DEVIATION])
+            self.assertEqual((got["result"], got["approved_found"], got["approved_missing"]), ("FAIL", [], ["D-01"]))
+            self.assertEqual(len(got["deviation_problems"]), 1)
+            self.assertIn("approved deviation D-01: its edition text occurs 2 times in the edition",
+                          got["deviation_problems"][0])
+        placed = dict(DEVIATION, edition="Once the old house", spoken="Once the old houses")   # more words: one place
+        got = prove.exact_text(twice, first, [placed])
+        self.assertEqual((got["result"], got["approved_found"], got["deviation_problems"]), ("PASS", ["D-01"], []))
+        got = prove.exact_text(twice, second, [placed])
+        self.assertEqual((got["result"], got["approved_missing"]), ("FAIL", ["D-01"]))
         self.assertEqual(len(got["other_differences"]), 1)
+        other = {"id": "D1", "edition": "ab", "spoken": "ac"}
+        self.assertEqual(prove.exact_text("ab q ab", "ab q ac", [other])["result"], "FAIL")    # the other occurrence
+        self.assertEqual(prove.exact_text("no no yes", "no yes", [{"id": "D1", "edition": "no", "spoken": "—"}])["result"], "FAIL")
+        self.assertEqual(prove.exact_text("aaa", "aba", [{"id": "D1", "edition": "aa", "spoken": "ab"}])["result"], "FAIL")
+        self.assertEqual(prove.exact_text("xx ab yy", "xx ac yy", [other])["deviation_problems"], [])
+
+    def test_a_deviation_needs_letters_in_the_edition_to_say_where_it_goes(self):
+        dash = {"id": "D-05", "edition": "—", "spoken": "uh"}
+        for spoken in ("aa bb uh cc", "uh aa bb cc", "aa bb cc"):
+            got = prove.exact_text("aa bb cc", spoken, [dash])
+            self.assertEqual((got["result"], got["approved_found"], got["approved_missing"]), ("FAIL", [], ["D-05"]))
+            self.assertIn("approved deviation D-05: the text asked for has no letter", got["deviation_problems"][0])
+        doc = contract_with_deviations()
+        doc["requirements"][0]["approved_deviations"][0]["edition"] = " — "
+        self.assertEqual(prove.validate_contract(doc), [
+            "requirement R-fact-1: approved deviation D-01: the text asked for has no letter or digit, so nothing "
+            "says where the delivered text goes"])
+
+    def test_overlapping_deviations_are_refused(self):
+        got = prove.exact_text("ac", "xab", [{"id": "D0", "edition": "c", "spoken": ""},
+                                             {"id": "D1", "edition": "ac", "spoken": "xab"}])
+        self.assertEqual((got["result"], got["approved_found"], got["approved_missing"]), ("FAIL", [], ["D0", "D1"]))
+        self.assertEqual(got["deviation_problems"], ["approved deviations D1 and D0 overlap in the edition"])
+        both = [{"id": "D1", "edition": "abc", "spoken": "aXc"}, {"id": "D2", "edition": "cde", "spoken": "cYe"}]
+        self.assertEqual(prove.exact_text("abcde", "aXcYe", both)["result"], "FAIL")
+        beside = [{"id": "D1", "edition": "ab", "spoken": "aX"}, {"id": "D2", "edition": "cd", "spoken": "cY"}]
+        got = prove.exact_text("abcd", "aXcY", beside)                # side by side is not overlapping
+        self.assertEqual((got["result"], got["approved_found"]), ("PASS", ["D1", "D2"]))
+        twice = [{"id": "D1", "edition": "ab", "spoken": "ax"}, {"id": "D1", "edition": "cd", "spoken": "cy"}]
+        got = prove.exact_text("ab cd", "ax cy", twice)
+        self.assertEqual((got["result"], got["deviation_problems"]), ("FAIL", ["approved deviation id D1 is used twice"]))
+
+    def test_a_pass_means_every_deviation_was_made_once_at_its_only_place(self):
+        import itertools
+        import random
+        rng = random.Random(16)
+        passes = 0
+        for _ in range(4000):
+            a = "".join(rng.choice("abc") for _ in range(rng.randint(0, 8)))
+            devs = [(f"D{i}", "".join(rng.choice("abc") for _ in range(rng.randint(0, 3))),
+                     "".join(rng.choice("abcx") for _ in range(rng.randint(0, 3)))) for i in range(rng.randint(0, 3))]
+            real = [d for d in devs if d[1] != d[2]]
+            made = a                                             # a text made from the edition by some of them, in turn
+            for _, e, s in rng.sample(real, len(real)):
+                at = [p for p in range(len(made) - len(e) + 1) if made[p:p + len(e)] == e]
+                if at and rng.random() < 0.8:
+                    p = rng.choice(at)
+                    made = made[:p] + s + made[p + len(e):]
+            b = made if rng.random() < 0.7 else "".join(rng.choice("abcx") for _ in range(rng.randint(0, 9)))
+            got = prove.exact_text(a, b, [{"id": i, "edition": e, "spoken": s} for i, e, s in devs])
+            if got["result"] != "PASS":
+                continue
+            passes += 1
+            places = [[p for p in range(len(a) - len(e) + 1) if a[p:p + len(e)] == e] for _, e, _ in real]
+            self.assertTrue(all(e and len(at) == 1 for (_, e, _), at in zip(real, places)), (a, b, devs))
+            spans = sorted((at[0], at[0] + len(e), s) for (_, e, s), at in zip(real, places))
+            self.assertTrue(all(x[1] <= y[0] for x, y in itertools.pairwise(spans)), (a, b, devs))
+            want = a
+            for p, q, s in reversed(spans):
+                want = want[:p] + s + want[q:]
+            self.assertEqual(b, want, (a, devs))
+            self.assertEqual(got["approved_found"], sorted(i for i, _, _ in real))
+        self.assertGreater(passes, 300)
 
     def test_caption_text_takes_the_cues_inside_the_window(self):
         self.assertEqual(prove.caption_text(SRT, 4, 15),

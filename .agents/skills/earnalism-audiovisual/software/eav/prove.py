@@ -5,10 +5,12 @@ the film was judged. MEASURE records what was observed after publication against
 file lives under `<title root>/prove/`:
 
   contract-v<N>.json   the acceptance contract (schema eav.prove-contract/1). A draft until `freeze` writes its
-                       "frozen" block with the sha256 of the rest of the document; after that it is not edited. A
-                       change is a new version (`new_version`), and a new version that lowers a standard is frozen only
-                       with the owner's own words, which are recorded beside the list of what was lowered.
-  versions.json        the film versions v1, v2, ... in order, each with its sha256; an entry is never changed.
+                       "frozen" block with the sha256 of the rest of the document; after that it is not edited and
+                       it is not frozen a second time. A change is a new version (`new_version`), and a new version
+                       that changes an existing standard is frozen only with the owner's own words, which are
+                       recorded beside the list of what was changed.
+  versions.json        the film versions v1, v2, ... in order, each with its sha256 and the sha256 of the contract
+                       it was registered under; an entry is never changed.
   tests.jsonl          the test ledger, one row per line.
   defects.jsonl        the defect ledger.
   scores.jsonl         the reviewer scorecards.
@@ -73,6 +75,12 @@ SPEND_KEYS = {"iterations": "iterations_max", "colab_cu": "colab_cu_max", "modal
 CONTRACT_KEYS = ("schema", "version", "title", "production_prompt", "audience", "promise", "journey", "requirements",
                  "rejection_criteria", "scenes", "scorecard", "gates", "budget", "notes", "supersedes", "frozen")
 REQUIREMENT_KEYS = ("id", "area", "text", "kind", "mandatory", "threshold", "procedure", "approved_deviations")
+# What a new contract version may not change in a requirement that stays mandatory without the owner's words.
+REQUIREMENT_TERMS = ("area", "kind", "text", "threshold", "procedure")
+# The ledgers a row reaches only under a frozen contract: a row in one of them shows that a contract was frozen.
+LEDGERS_UNDER_A_CONTRACT = ("tests.jsonl", "scores.jsonl", "gates.jsonl")
+# An evidence that is a description, not a file, starts with this word, so that nobody takes it for a file.
+EVIDENCE_WORDS = "words:"
 # An approved deviation: a difference from what the requirement asks that the owner approved before the freeze. It
 # names the text asked for ("edition" or "expected") and the text delivered ("spoken" or "actual").
 DEVIATION_KEYS = ("id", "unit", "edition", "expected", "spoken", "actual", "approved_by", "approved_at", "evidence")
@@ -212,24 +220,53 @@ def _append(path, row) -> dict:
     return row
 
 
-def _evidence_problem(root, evidence):
-    """None when the evidence is acceptable. Words (anything with a space) and links are taken as given. A single
-    token that looks like a file path (it has a "/" or ends in a dot extension; a "#anchor" is allowed after it) must
-    exist: under the root when it is relative."""
+def _path_tokens(text):
+    """The words of an evidence text as they would be read as paths: each without the punctuation of the sentence
+    around it and without its "#anchor". A link (it has "://") is not a path."""
+    for word in text.split():
+        token = word.lstrip("\"'`([{<").rstrip("\"'`)]}>,;:.").split("#", 1)[0]
+        if token and "://" not in token:
+            yield token
+
+
+def _evidence_problem(root, evidence, words_ok=False):
+    """None when the evidence is acceptable; otherwise the reason it is not.
+
+    The evidence of a claim (a PASS, a satisfied gate, a fixed defect) is one of two things. A file: a path that
+    exists under the root, alone ("review/sheet.png", "review/sheet.png#frame-12") or named in a sentence
+    ("review/a.json and review/b.json", "review/a.json: 27 groups read"). Or a description of what was inspected, which
+    starts with "words:" so that it is never taken for a file. Any other text is refused: a sentence with a space in
+    it is not evidence because it has a space in it.
+
+    In every evidence, a word written as a file must exist under the root: an evidence of one word that has a "/" or
+    ends in a dot extension, and in a sentence each word that ends in a dot extension of two letters or more (so
+    "e.g." and "audio/picture" stay words). A path that leaves the root is not found. `words_ok` is for a record
+    that claims nothing (a FAIL, a gate that is not satisfied): it may say what was seen in plain words, and the
+    files it names must still exist."""
     ev = _text(evidence)
     if not ev:
         return "the evidence is empty"
-    if any(c.isspace() for c in ev) or "://" in ev:
+    marked = ev.lower().startswith(EVIDENCE_WORDS)
+    body = ev[len(EVIDENCE_WORDS):].strip() if marked else ev
+    if not body:
+        return f"the evidence is empty after \"{EVIDENCE_WORDS}\": say what was inspected"
+    alone = len(body.split()) == 1
+    found = 0
+    for token in _path_tokens(body):
+        ext = _EXT.search(token)
+        if not ("/" in token or ext):
+            continue
+        full = _under(root, token)
+        if full is not None and full.exists():
+            found += 1
+        elif alone or (ext and len(ext.group()) > 2):
+            if full is None:
+                return f"evidence not found under the root: {token} leaves {root}"
+            return f"evidence not found: {token} is not under {root}"
+    if found or marked or words_ok:
         return None
-    path = ev.split("#", 1)[0]
-    if not path or not ("/" in path or _EXT.search(path)):
-        return None
-    if Path(path).is_absolute():
-        return None if Path(path).exists() else f"evidence not found: {ev}"
-    full = _under(root, path)
-    if full is None:
-        return f"evidence not found under the root: {ev} leaves {root}"
-    return None if full.exists() else f"evidence not found: {ev} is not under {root}"
+    return (f"the evidence names no file under the root: give the path of a file that exists under {root} (alone, "
+            f"as path#anchor, or in a sentence), or start a description of what was inspected with \"{EVIDENCE_WORDS}\"")
 
 
 def _need(value, what) -> str:
@@ -338,6 +375,10 @@ def _deviation_problems(where, requirement) -> list:
         for key in ("unit", "edition", "expected", "spoken", "actual"):
             if key in d and not isinstance(d[key], str):
                 problems.append(f"{this}: {key} must be a string")
+        asked = _text(d.get("edition")) or _text(d.get("expected"))
+        if asked and not letters(asked):
+            problems.append(f"{this}: the text asked for has no letter or digit, so nothing says where the delivered "
+                            "text goes")
     return problems
 
 
@@ -486,32 +527,95 @@ def contract_sha256(doc) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _shown(value) -> str:
+    """A value as it is written in a list of changes: JSON on one line, cut at 80 characters."""
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return text if len(text) <= 80 else text[:79] + "…"
+
+
+def _changes(was, now, keys=None) -> str:
+    """The keys whose values differ between two objects, each as `key old -> new`; "" when none does. Every key of
+    either object is compared unless `keys` names the ones to compare."""
+    keys = [k for k in dict.fromkeys(list(was) + list(now))] if keys is None else keys
+    return ", ".join(f"{k} {_shown(was.get(k))} -> {_shown(now.get(k))}" for k in keys if was.get(k) != now.get(k))
+
+
+def _by(items, key) -> dict:
+    return {x.get(key): x for x in items or [] if isinstance(x, dict)}
+
+
 def validate_supersession(old, new) -> list:
-    """Every way contract `new` asks for less than contract `old`, each naming the id: a lower threshold, a mandatory
-    requirement removed or no longer mandatory, a rejection criterion or a gate removed, a gate that stops being the
-    owner's, a budget figure raised. [] when no standard drops."""
+    """Every way contract `new` changes a standard of contract `old`, each naming the id. The owner's own words are
+    needed for all of them (`freeze`), so the list errs on the side of naming: the code cannot tell a reworded
+    threshold that asks for less from one that asks for more.
+
+    Named: a lower scorecard threshold; a scorecard dimension removed, added, renamed or re-weighted; a mandatory
+    requirement removed, no longer mandatory, or changed in its area, kind, text, threshold or procedure; an approved
+    deviation added to, changed in or removed from any requirement that stays; a rejection criterion removed or
+    changed; a scene removed or changed; a gate removed, renamed or changed in whether it is the owner's; a budget
+    figure raised.
+
+    Not named, because it only adds: a higher threshold, a new requirement, a new rejection criterion, a new scene, a
+    new gate, a lower budget figure, a requirement that becomes mandatory, and any change to a requirement that was
+    not mandatory (its approved deviations excepted). [] when nothing is named."""
     problems = []
     was, now = old["scorecard"]["threshold"], new["scorecard"]["threshold"]
     if now < was:
         problems.append(f"scorecard threshold lowered from {_g(was)} to {_g(now)}")
-    kept = {r.get("id"): r for r in new.get("requirements", [])}
+    was, now = _by(old["scorecard"].get("dimensions"), "id"), _by(new["scorecard"].get("dimensions"), "id")
+    for did, d in was.items():
+        if did not in now:
+            problems.append(f"scorecard dimension {did} removed")
+        elif d != now[did]:
+            problems.append(f"scorecard dimension {did} changed: {_changes(d, now[did])}")
+    problems += [f"scorecard dimension {did} added" for did in now if did not in was]
+
+    kept = _by(new.get("requirements"), "id")
     for r in old.get("requirements", []):
-        if not r.get("mandatory"):
+        rid, mine = r.get("id"), kept.get(r.get("id"))
+        if r.get("mandatory"):
+            if mine is None:
+                problems.append(f"mandatory requirement {rid} removed")
+            elif not mine.get("mandatory"):
+                problems.append(f"mandatory requirement {rid} turned non-mandatory")
+            elif _changes(r, mine, REQUIREMENT_TERMS):
+                problems.append(f"mandatory requirement {rid} changed: {_changes(r, mine, REQUIREMENT_TERMS)}")
+        if mine is None:
             continue
-        if r["id"] not in kept:
-            problems.append(f"mandatory requirement {r['id']} removed")
-        elif not kept[r["id"]].get("mandatory"):
-            problems.append(f"mandatory requirement {r['id']} turned non-mandatory")
-    kept = {x.get("id") for x in new.get("rejection_criteria", [])}
+        was, now = _by(r.get("approved_deviations"), "id"), _by(mine.get("approved_deviations"), "id")
+        problems += [f"requirement {rid}: approved deviation {did} {'changed' if did in was else 'added'}"
+                     for did, d in now.items() if was.get(did) != d]
+        problems += [f"requirement {rid}: approved deviation {did} removed" for did in was if did not in now]
+
+    kept = _by(new.get("rejection_criteria"), "id")
     for x in old.get("rejection_criteria", []):
         if x["id"] not in kept:
             problems.append(f"rejection criterion {x['id']} removed")
-    kept = {g.get("id"): g for g in new.get("gates", [])}
+        elif x != kept[x["id"]]:
+            problems.append(f"rejection criterion {x['id']} changed: {_changes(x, kept[x['id']])}")
+
+    kept = _by(new.get("scenes"), "scene")
+    for scene in old.get("scenes", []):
+        sid = scene.get("scene")
+        if sid not in kept:
+            problems.append(f"scene {sid} removed")
+        elif scene != kept[sid]:
+            problems.append(f"scene {sid} changed: {_changes(scene, kept[sid])}")
+
+    kept = _by(new.get("gates"), "id")
     for g in old.get("gates", []):
-        if g["id"] not in kept:
+        mine = kept.get(g["id"])
+        if mine is None:
             problems.append(f"gate {g['id']} removed")
-        elif g.get("owner_only") and not kept[g["id"]].get("owner_only"):
+            continue
+        if g.get("owner_only") and not mine.get("owner_only"):
             problems.append(f"gate {g['id']} is no longer owner-only")
+        elif g.get("owner_only") != mine.get("owner_only"):
+            problems.append(f"gate {g['id']} turned owner-only")
+        rest = _changes(g, mine, [k for k in dict.fromkeys(list(g) + list(mine)) if k != "owner_only"])
+        if rest:
+            problems.append(f"gate {g['id']} changed: {rest}")
+
     for key in BUDGET_KEYS:
         was, now = old["budget"].get(key), new["budget"].get(key)
         if _num(was) and _num(now) and now > was:
@@ -526,7 +630,9 @@ def _frozen_block(doc):
 
 def check_frozen(root, version) -> list:
     """Why contract `version` cannot be relied on, [] when it can: it must be frozen, its hash must still be the one
-    written at the freeze, every contract it supersedes must be unchanged too, and a standard it lowers must carry the
+    written at the freeze, it must be the contract each film version registered under it recorded (a version entry
+    carries that contract's sha256; an entry written before the field existed has none, which reads as "not recorded"
+    and is no problem), every contract it supersedes must be unchanged too, and a standard it changes must carry the
     owner's recorded words."""
     path = contract_path(root, version)
     if not path.is_file():
@@ -538,6 +644,12 @@ def check_frozen(root, version) -> list:
     problems = []
     if doc.get("version") != version or contract_sha256(doc) != frozen["sha256"]:
         problems.append(f"contract v{version} changed after it was frozen")
+    for entry in versions(root):
+        recorded = entry.get("contract_sha256")
+        if entry.get("contract_version") == version and recorded is not None and recorded != frozen["sha256"]:
+            problems.append(f"contract v{version} is not the contract film {entry.get('version')} was registered "
+                            f"under: versions.json records sha256 {recorded} and the contract is frozen as "
+                            f"{frozen['sha256']}; a frozen contract is not frozen again")
     if version > 1:
         supersedes = doc.get("supersedes")
         if not isinstance(supersedes, dict) or supersedes.get("version") != version - 1:
@@ -557,7 +669,8 @@ def check_frozen(root, version) -> list:
 
 
 def relaxations(root, doc) -> list:
-    """What a contract document asks less of than the contract it supersedes; [] for a first version."""
+    """What a contract document changes in the standards of the contract it supersedes (validate_supersession); [] for
+    a first version."""
     supersedes = doc.get("supersedes")
     if not isinstance(supersedes, dict) or not isinstance(supersedes.get("version"), int):
         return []
@@ -570,11 +683,34 @@ def relaxations(root, doc) -> list:
         return []                        # a document too broken to compare; validate_contract says how
 
 
+def _frozen_before(root, version) -> list:
+    """What shows that contract `version` was frozen before, as phrases; [] when nothing does. A film version is
+    registered under it or under a later contract; a later contract was written, which `new_version` does only from a
+    frozen one; or no contract is frozen now and a ledger that is written only under a frozen contract holds rows.
+    A film that predates the first contract and the defects found in it show nothing: they need no contract."""
+    shown = []
+    under = [str(v.get("version")) for v in versions(root)
+             if isinstance(v.get("contract_version"), int) and v["contract_version"] >= version]
+    if under:
+        shown.append(f"film {', '.join(under)} is registered under it")
+    later = [n for n in contract_versions(root) if n > version]
+    if later:
+        shown.append(f"contract v{later[0]} was written after it")
+    if _latest_frozen(root) is None:
+        held = [name for name in LEDGERS_UNDER_A_CONTRACT if _rows(prove_dir(root) / name)]
+        if held:
+            shown.append(f"{', '.join(held)} {'holds' if len(held) == 1 else 'hold'} rows, which are written only "
+                         "under a frozen contract, and no contract is frozen now")
+    return shown
+
+
 def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
     """Freeze a draft contract: validate it, then write its "frozen" block {at, by, sha256}. Refused when it is frozen
-    already or not valid. A contract that supersedes another and asks for less (validate_supersession) is refused
-    unless `owner_quote` holds the owner's own words; they are then recorded with the list under "frozen" as
-    "relaxations" and "owner_quote"."""
+    already or not valid. A contract is frozen once: when a film version, a later contract or a ledger row shows that
+    it was frozen before (_frozen_before), its "frozen" block was taken out by hand and it is not frozen again, with
+    or without the owner's words; the file is restored and a change is a new version. A contract that supersedes
+    another and changes one of its standards (validate_supersession) is refused unless `owner_quote` holds the owner's
+    own words; they are then recorded with the list under "frozen" as "relaxations" and "owner_quote"."""
     if version is None:
         on_disk = contract_versions(root)
         version = on_disk[-1] if on_disk else None
@@ -582,6 +718,11 @@ def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
     if doc.get("frozen"):
         raise Refused(f"contract v{version} is frozen already: a frozen contract is not changed; a change is a new "
                       "version (prove-new-version)")
+    before = _frozen_before(root, version)
+    if before:
+        raise Refused(f"contract v{version} cannot be frozen again: {'; '.join(before)}. It was frozen before and its "
+                      "\"frozen\" block is gone. Restore the file as it was frozen; a change is a new version "
+                      "(prove-new-version)")
     problems = validate_contract(doc)
     if doc.get("version") != version:
         problems.append(f"the file contract-v{version}.json says it is version {doc.get('version')!r}")
@@ -602,7 +743,8 @@ def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
         if lowered:
             if not _text(owner_quote):
                 raise Refused(f"contract v{version} relaxes v{version - 1}: " + "; ".join(lowered) + ". Only the "
-                              "owner's own words (owner_quote) allow a relaxation; nobody else relaxes a contract")
+                              "owner's own words (owner_quote) allow a change to a frozen standard; nobody else "
+                              "relaxes a contract")
             block["relaxations"] = lowered
             block["owner_quote"] = owner_quote.strip()
     doc["frozen"] = block
@@ -621,8 +763,9 @@ def _latest_frozen(root):
 
 def governing(root) -> dict:
     """The contract every ledger and the verdict read: the latest frozen one. Refused when no contract is frozen, when
-    it or a contract it supersedes changed after its freeze, or when a film version was registered under a later
-    contract that is not frozen now."""
+    it or a contract it supersedes changed after its freeze or is not the contract a film version recorded at its
+    registration (check_frozen), or when a film version was registered under a later contract that is not frozen
+    now."""
     n = _latest_frozen(root)
     if n is None:
         raise Refused(f"no frozen contract under {prove_dir(root)}: write it (prove-init), check it (prove-check) and "
@@ -690,8 +833,11 @@ def register_version(root, version, film_sha256, by=None, film_path=None, durati
     """Register film version `version` by its sha256. Ids run v1, v2, ... in order; v1 is the baseline. An id that is
     registered already with another sha256 is refused (a version is immutable); with the same sha256 the existing
     entry is returned and nothing is written. Each manifest path is relative to the root, must exist and is hashed
-    from disk. `spend` holds the acceptance run's cumulative spend up to this version, by the keys of SPEND_KEYS. A
-    version needs a frozen contract unless `predates_contract` says the film was made before one was written."""
+    from disk. `spend` holds the acceptance run's cumulative spend up to this version, by the keys of SPEND_KEYS;
+    give every figure the contract budgets, 0 included, since the verdict reads a figure that is not here as "not
+    recorded" (iterations are counted from the versions and need not be given). A version needs a frozen contract
+    unless `predates_contract` says the film was made before one was written. The entry carries the number and the
+    sha256 of the contract that governed the registration (both None when no contract was frozen yet)."""
     if not isinstance(version, str) or not _VID.match(version):
         raise Refused(f"version {version!r} is not of the form v1, v2, ...")
     if not isinstance(film_sha256, str) or not _SHA.match(film_sha256):
@@ -714,9 +860,10 @@ def register_version(root, version, film_sha256, by=None, film_path=None, durati
         if not predates_contract:
             raise Refused(f"no frozen contract under {prove_dir(root)}: freeze the contract first, or register the "
                           "film as one that predates it (predates_contract)")
-        contract_version = None
+        contract_version = contract_sha = None
     else:
-        contract_version = governing(root)["version"]
+        contract = governing(root)
+        contract_version, contract_sha = contract["version"], contract["frozen"]["sha256"]
     if film_path is not None:
         full = Path(film_path) if Path(film_path).is_absolute() else _under(root, film_path)
         if full is not None and full.is_file() and _file_sha256(full) != film_sha256:
@@ -739,7 +886,8 @@ def register_version(root, version, film_sha256, by=None, film_path=None, durati
             raise Refused(f"spend {key} {value!r} is not a number that is not negative")
     entry = {"version": version, "film_sha256": film_sha256, "film_path": film_path, "duration_s": duration_s,
              "registered_at": _at(now), "by": by, "contract_version": contract_version,
-             "predates_contract": bool(predates_contract), "manifest": listed, "spend": spend, "note": note or ""}
+             "contract_sha256": contract_sha, "predates_contract": bool(predates_contract), "manifest": listed,
+             "spend": spend, "note": note or ""}
     _write(versions_path(root), {"schema": VERSIONS_SCHEMA, "versions": existing + [entry]})
     return entry
 
@@ -770,11 +918,13 @@ def result_label(result, deviations=()) -> str:
 def record_test(root, test_id, requirement, version, expected, actual, evidence, result, by, negative=False,
                 now=None, deviations=None) -> dict:
     """Append one test row. The contract must be frozen and unchanged, the requirement one of its requirement or
-    rejection ids, the version registered. PASS and FAIL need what was actually seen and the evidence; an evidence
-    that is a file path must exist. NOT TESTED needs the reason in `actual`. `negative` marks a test that gave the
-    check a known-bad input: it passes when the check rejected it. `deviations` names the approved deviations of the
-    requirement that the result relied on; an id the frozen contract does not list for that requirement is refused,
-    so a difference nobody approved cannot be passed as one."""
+    rejection ids, the version registered. PASS and FAIL need what was actually seen and the evidence. The evidence
+    of a PASS is a file that exists under the root or a description that starts with "words:"; a FAIL may give it in
+    plain words; a file named in either must exist (_evidence_problem). NOT TESTED needs the reason in `actual`.
+    `negative` marks a test that gave the check a known-bad input: it passes when the check rejected it, and it says
+    nothing about the film, so negative tests alone never pass a requirement. `deviations` names the approved
+    deviations of the requirement that the result relied on; an id the frozen contract does not list for that
+    requirement is refused, so a difference nobody approved cannot be passed as one."""
     contract = governing(root)
     vid = version_entry(root, version)["version"]
     by_id = {r["id"]: r for r in contract["requirements"]}
@@ -806,7 +956,7 @@ def record_test(root, test_id, requirement, version, expected, actual, evidence,
             raise Refused(f"{test_id}: {result} needs the actual result that was seen")
         if not _text(evidence):
             raise Refused(f"{test_id}: {result} needs the evidence: a file under the root, or what was inspected")
-        problem = _evidence_problem(root, evidence)
+        problem = _evidence_problem(root, evidence, words_ok=result == "FAIL")
         if problem:
             raise Refused(f"{test_id}: {problem}")
     row = {"test_id": test_id, "requirement": requirement, "version": vid, "expected": expected, "actual": actual,
@@ -817,18 +967,21 @@ def record_test(root, test_id, requirement, version, expected, actual, evidence,
 
 
 def _status(rows) -> str:
-    """PASS when there is at least one test and every latest row is PASS; FAIL when any is FAIL; else NOT TESTED."""
+    """FAIL when any latest row is FAIL. PASS when every latest row is PASS and at least one of them is not a negative
+    test: a negative test shows that the check rejects a known-bad input, not that the film meets the requirement, so
+    negative rows alone are NOT TESTED. Otherwise NOT TESTED."""
     results = [r.get("result") for r in rows]
     if "FAIL" in results:
         return "FAIL"
-    return "PASS" if results and all(r == "PASS" for r in results) else "NOT TESTED"
+    tested = any(r.get("result") == "PASS" and not r.get("negative") for r in rows)
+    return "PASS" if tested and all(r == "PASS" for r in results) else "NOT TESTED"
 
 
 def test_summary(root, version) -> dict:
     """The state of every requirement and rejection criterion of the governing contract for one film version. A
-    requirement with no test row is NOT TESTED. Each requirement also carries the approved deviations the contract
-    lists for it and the ones its latest test rows relied on. `negative_coverage` says, for each area that has a
-    mandatory requirement, whether at least one negative test of that area passed."""
+    requirement with no test row, or with negative test rows only, is NOT TESTED. Each requirement also carries the
+    approved deviations the contract lists for it and the ones its latest test rows relied on. `negative_coverage`
+    says, for each area that has a mandatory requirement, whether at least one negative test of that area passed."""
     contract = governing(root)
     vid = version_entry(root, version)["version"]
     rows = tests(root, vid)
@@ -899,18 +1052,30 @@ def add_defect(root, version, modality, severity, description, root_cause, found
         "systemic": bool(systemic), "found_by": found_by, "status": "open", "resolution": None, "at": _at(now)})
 
 
-def resolve_defect(root, defect_id, status, resolution, by, now=None, owner_quote=None) -> dict:
+def resolve_defect(root, defect_id, status, resolution, by, now=None, owner_quote=None, duplicate_of=None) -> dict:
     """Append a new row for an existing defect with its new status; the earlier rows stay. "fixed" needs a resolution
-    {"fixed_in": a registered version later than the one the defect was found in, "evidence": not empty,
-    "regression_checked": true}. "accepted" and "wontfix" need {"reason"}, and for a critical defect the owner's own
-    words in `owner_quote`. "open" opens it again."""
-    current = {d["id"]: d for d in defects(root)}.get(defect_id)
+    {"fixed_in": a registered version later than the one the defect was found in, "evidence": a file under the root or
+    a description that starts with "words:", "regression_checked": true}. "accepted" and "wontfix" need {"reason"},
+    and for a critical or a high defect the owner's own words in `owner_quote`: the maker does not wave away what
+    holds the verdict. "open" opens it again.
+
+    One exception needs no quote: "wontfix" with `duplicate_of` (or resolution["duplicate_of"]), the id of another
+    defect that carries the same finding. That defect must be open, at least as severe, and found in the same version
+    or an earlier one, so the finding still stands wherever this one stood and is counted once. A row written before
+    this rule (a high defect left with a reason only) still loads as it is."""
+    ledger = {d["id"]: d for d in defects(root)}
+    current = ledger.get(defect_id)
     if current is None:
         raise Refused(f"{defect_id} is not in the defect ledger {defects_path(root)}")
     if status not in DEFECT_STATUSES:
         raise Refused(f"status {_one_of(status, DEFECT_STATUSES)}")
     by = _need(by, "who resolves the defect (by)")
     resolution = dict(resolution or {})
+    if duplicate_of is None:
+        duplicate_of = resolution.get("duplicate_of")
+    if duplicate_of is not None and status != "wontfix":
+        raise Refused(f"{defect_id}: duplicate_of goes with wontfix: a duplicate is left because another defect "
+                      f"carries the finding, not {status}")
     if status == "fixed":
         fixed_in = resolution.get("fixed_in")
         if not isinstance(fixed_in, str) or not _VID.match(fixed_in):
@@ -929,9 +1094,27 @@ def resolve_defect(root, defect_id, status, resolution, by, now=None, owner_quot
     elif status in ("accepted", "wontfix"):
         if not _text(resolution.get("reason")):
             raise Refused(f"{defect_id}: {status} needs a reason")
-        if current["severity"] == "critical" and not _text(owner_quote):
-            raise Refused(f"{defect_id} is critical: only the owner, in the owner's own words (owner_quote), leaves a "
-                          f"critical defect {status}")
+        severity = current["severity"]
+        if duplicate_of is not None:
+            other = ledger.get(duplicate_of)
+            if other is None:
+                raise Refused(f"{defect_id}: duplicate_of {duplicate_of} is not in the defect ledger {defects_path(root)}")
+            if duplicate_of == defect_id:
+                raise Refused(f"{defect_id} cannot be left as a duplicate of itself")
+            if other["status"] != "open":
+                raise Refused(f"{defect_id}: {duplicate_of} is {other['status']}, not open: a duplicate is left only "
+                              "while the defect that carries the finding stands")
+            if SEVERITIES.index(other["severity"]) > SEVERITIES.index(severity):
+                raise Refused(f"{defect_id}: {duplicate_of} is {other['severity']}, less severe than {severity}: the "
+                              "finding would count for less")
+            if _vnum(other["version"]) > _vnum(current["version"]):
+                raise Refused(f"{defect_id}: {duplicate_of} was found in {other['version']}, after "
+                              f"{current['version']}: the finding would no longer stand against {current['version']}")
+            resolution["duplicate_of"] = duplicate_of
+        elif severity in ("critical", "high") and not _text(owner_quote):
+            raise Refused(f"{defect_id} is {severity}: only the owner, in the owner's own words (owner_quote), leaves "
+                          f"a {severity} defect {status}; a duplicate of an open defect that is at least as severe "
+                          "is left as wontfix with duplicate_of")
         if _text(owner_quote):
             resolution["owner_quote"] = owner_quote.strip()
     resolution["by"] = by
@@ -1004,6 +1187,20 @@ def record_score(root, version, reviewer, scores, inspected, independent=False, 
                                        "notes": notes or "", "at": _at(now)})
 
 
+def _inspected(row, dimension) -> bool:
+    """Whether the reviewer of a scorecard row inspected a dimension, by what the row itself says: the dimension is
+    not in its not_inspected list, "audio" needs audio_heard and "visual" needs at least one frame read. A score for
+    a dimension the reviewer did not inspect is not a score of it."""
+    seen = row["inspected"]
+    if dimension in seen["not_inspected"]:
+        return False
+    if dimension == "audio":
+        return bool(seen["audio_heard"])
+    if dimension == "visual":
+        return seen["frames"] > 0
+    return True
+
+
 def _weighted(contract, values):
     """The 0-100 total of {dimension id: 0-10 score}: the sum of weight * score / 10. None when a score is missing."""
     dims = contract["scorecard"]["dimensions"]
@@ -1016,15 +1213,17 @@ def score_summary(root, contract, version) -> dict:
     """The scorecards of one film version against a contract's dimensions:
 
     reviewers           each reviewer's own weighted total (None when the reviewer left a dimension null)
-    dimension_medians   per dimension, the median over the reviewers who scored it (None when nobody did)
-    unscored            the dimensions nobody scored
+    dimension_medians   per dimension, the median over the reviewers who inspected it and scored it (_inspected; None
+                        when nobody did: an audio score from a reviewer who did not hear the film does not count)
+    unscored            the dimensions nobody who inspected them scored
     median              the weighted 0-100 total of the dimension medians; None while any dimension is unscored
     not_inspected       what no reviewer inspected: "visual" (no frame read), "audio" (nobody heard it), "full_master"
                         (nobody went through the whole master), and every item all reviewers list as not inspected"""
     vid = "v1" if version == "baseline" else version
     rows = scores(root, vid)
     dims = [d["id"] for d in contract["scorecard"]["dimensions"]]
-    medians = {d: _median([r["scores"][d] for r in rows if r["scores"].get(d) is not None]) for d in dims}
+    medians = {d: _median([r["scores"][d] for r in rows if r["scores"].get(d) is not None and _inspected(r, d)])
+               for d in dims}
     missing = []
     if not any(r["inspected"]["frames"] > 0 for r in rows):
         missing.append("visual")
@@ -1051,8 +1250,10 @@ def gates_path(root) -> Path:
 
 
 def record_gate(root, gate, version, satisfied, evidence, by, owner_quote=None, now=None) -> dict:
-    """Append one gate record. Evidence is always needed. A gate the contract marks owner_only is recorded as
-    satisfied only with the owner's own words in `owner_quote`; no reviewer and no tool satisfies it."""
+    """Append one gate record. Evidence is always needed: for a satisfied gate a file that exists under the root or
+    a description that starts with "words:"; a gate recorded as not satisfied may say why in plain words
+    (_evidence_problem). A gate the contract marks owner_only is recorded as satisfied only with the owner's own
+    words in `owner_quote`; no reviewer and no tool satisfies it."""
     contract = governing(root)
     vid = version_entry(root, version)["version"]
     known = {g["id"]: g for g in contract["gates"]}
@@ -1066,7 +1267,7 @@ def record_gate(root, gate, version, satisfied, evidence, by, owner_quote=None, 
                       "(owner_quote), satisfies it")
     if not _text(evidence):
         raise Refused(f"gate {gate} needs the evidence: a file under the root, or what was inspected")
-    problem = _evidence_problem(root, evidence)
+    problem = _evidence_problem(root, evidence, words_ok=not satisfied)
     if problem:
         raise Refused(f"gate {gate}: {problem}")
     return _append(gates_path(root), {"gate": gate, "version": vid, "satisfied": satisfied, "evidence": evidence,
@@ -1076,7 +1277,8 @@ def record_gate(root, gate, version, satisfied, evidence, by, owner_quote=None, 
 
 def gate_status(root, contract, version) -> dict:
     """Each gate of the contract for one film version, from its latest record; a gate with no record is not
-    satisfied."""
+    satisfied, and neither is an owner-only gate whose latest record carries no owner's words, however it got into
+    the ledger."""
     vid = "v1" if version == "baseline" else version
     latest = {}
     for row in _rows(gates_path(root)):
@@ -1095,22 +1297,41 @@ def gate_status(root, contract, version) -> dict:
 
 # ---- verdict and comparison ------------------------------------------------------------------------------------------
 
-def _over_budget(contract, entry) -> list:
+def _budget_reasons(contract, entry) -> list:
+    """Why a film version is not shown to be within the contract's budget, as verdict reasons; [] when it is.
+
+    Iterations are counted, not declared: film vN is N - 1 versions after the baseline, and a higher figure recorded
+    in the version's spend is taken instead. Every other figure of the budget is held against the cumulative spend
+    recorded with the version (SPEND_KEYS). A figure with no recorded spend is "not recorded": it is not over the
+    budget and it is not within it, so it holds the verdict until a version is registered with it."""
     out = []
-    for key, value in (entry.get("spend") or {}).items():
-        cap = contract["budget"].get(SPEND_KEYS.get(key))
-        if _num(value) and _num(cap) and value > cap:
-            out.append(f"spend {key} {_g(value)} is over the budget {SPEND_KEYS[key]} {_g(cap)}")
+    vid, spend, budget = entry["version"], entry.get("spend") or {}, contract["budget"]
+    made = _vnum(vid) - 1
+    for key, cap_key in SPEND_KEYS.items():
+        value, cap = spend.get(key), budget.get(cap_key)
+        counted = key == "iterations" and not (_num(value) and value > made)
+        if counted:
+            value = made
+        if not _num(value):
+            out.append(f"spend {key} is not recorded for {vid}: the budget {cap_key} {_g(cap)} is not shown to hold")
+        elif _num(cap) and value > cap:
+            out.append(f"spend {key} {_g(value)} is over the budget {cap_key} {_g(cap)}"
+                       + (f": {vid} is {made} version{'' if made == 1 else 's'} after the baseline" if counted else ""))
     return out
 
 
 def verdict(root, version) -> dict:
     """The acceptance verdict of one film version against the governing contract.
 
-    ACCEPTED only when all of these hold: the contract is frozen and unchanged (otherwise this is refused); every
-    gate's latest record is satisfied; no mandatory requirement is FAIL or NOT TESTED; no rejection criterion has a
-    FAIL test; no critical or high defect stands against the version; every scorecard dimension has a score and the
-    weighted total of the dimension medians is at least the threshold; the recorded spend is within the budget.
+    ACCEPTED only when all of these hold: the contract is frozen, unchanged and the one the film versions were
+    registered under (otherwise this is refused); every gate's latest record is satisfied; no mandatory requirement
+    is FAIL or NOT TESTED (negative tests alone are NOT TESTED); every rejection criterion has a PASS test (the film
+    was checked and is free of it) and none a FAIL test; no critical
+    or high defect stands against the version; every scorecard dimension has a score from a reviewer who inspected
+    it and the weighted total of the dimension medians is at least the threshold; at least one scorecard is from an
+    independent reviewer who inspected the whole master; nothing is listed as not inspected by every reviewer; the
+    version is within the iterations the budget allows, counted from the registered versions, and every other budget
+    figure has a recorded spend that is within it.
     REJECTED when a mandatory requirement is FAIL, a rejection criterion has a FAIL test or a critical defect is open.
     ACCEPTANCE PENDING otherwise. A score never makes up for a gate, a test or a defect."""
     contract = governing(root)
@@ -1128,6 +1349,8 @@ def verdict(root, version) -> dict:
         if x["status"] == "FAIL":
             reasons.append(f"rejection criterion {xid} has a FAIL test")
             rejected = True
+        elif x["status"] != "PASS":   # nobody looked: the film is not shown to be free of it
+            reasons.append(f"rejection criterion {xid} is NOT TESTED: no test shows the film is free of it")
     for gid, g in gates.items():
         if not g["satisfied"]:
             reasons.append(f"gate {gid} ({g['name']}) is not satisfied" + ("" if g["at"] else " (no record)"))
@@ -1145,7 +1368,13 @@ def verdict(root, version) -> dict:
         reasons += [f"dimension {d} has no score: no reviewer inspected it" for d in card["unscored"]]
         if card["median"] is not None and card["median"] < threshold:
             reasons.append(f"median weighted score {_g(card['median'])} is below the threshold {_g(threshold)}")
-    reasons += _over_budget(contract, entry)
+        whole = any(r["independent"] and r["inspected"]["full_master"] for r in card["reviewers"])
+        if not whole:
+            reasons.append("no independent reviewer inspected the whole master: acceptance needs a scorecard from a "
+                           "reviewer who took no part in making the film and went through the full master")
+        reasons += [f"not inspected by any reviewer: {item}" for item in card["not_inspected"]
+                    if item not in card["unscored"] and not (item == "full_master" and not whole)]
+    reasons += _budget_reasons(contract, entry)
     return {"verdict": "ACCEPTED" if not reasons else "REJECTED" if rejected else "ACCEPTANCE PENDING",
             "version": vid, "contract_version": contract["version"], "reasons": reasons, "score": card["median"],
             "threshold": threshold, "gates": gates,
@@ -1437,45 +1666,95 @@ def caption_text(srt, start=None, end=None) -> str:
     return " ".join(out)
 
 
+def _places(text, form) -> list:
+    """Every position at which `form` stands in `text`, overlapping ones included."""
+    out, at = [], text.find(form)
+    while at != -1:
+        out.append(at)
+        at = text.find(form, at + 1)
+    return out
+
+
+def _differences(made, spoken) -> list:
+    """The stretches in which two letter strings differ, as (start and end in `made`, start and end in `spoken`)."""
+    return [(i1, i2, j1, j2) for tag, i1, i2, j1, j2 in
+            difflib.SequenceMatcher(None, made, spoken, autojunk=False).get_opcodes() if tag != "equal"]
+
+
 def exact_text(edition, spoken, deviations=()) -> dict:
     """Compare what is spoken (or captioned) with the edition, letter for letter. The only differences allowed are the
-    contract's approved deviations, each exactly as approved and each present: the edition with those changes made at
-    the places the two texts differ must equal the spoken text. A difference no deviation explains, an approved
-    deviation that is not there, or one applied anywhere else fails. Returns {"result": "PASS"|"FAIL", "edition_letters",
-    "spoken_letters", "approved_found", "approved_missing", "other_differences"}."""
+    contract's approved deviations, each exactly as approved, each present and each at its one place: PASS means the
+    spoken text equals the edition with every approved deviation made once, where its edition text stands.
+
+    A deviation is placed by the letters it replaces, so one the code cannot place is refused, never guessed at. Each
+    of these is an entry in "deviation_problems" and fails the comparison whatever the spoken text is:
+      - its edition text has no letter or digit, so it could go anywhere;
+      - its edition text stands more than once in the edition, so the place is not known (write it with more of the
+        neighbouring words, in a new contract version, until it stands once);
+      - it overlaps another deviation in the edition, so one could be credited for the other;
+      - its id is used twice.
+    A deviation whose edition text is not in the edition at all cannot have been made and is listed as missing. One
+    whose two forms have the same letters changes nothing that is compared and is left out.
+
+    Returns {"result": "PASS"|"FAIL", "edition_letters", "spoken_letters", "approved_found", "approved_missing",
+    "other_differences", "deviation_problems"}. A deviation that is refused is listed under "approved_missing" too."""
     a, b = letters(edition), letters(spoken)
-    allowed = []
-    for d in deviations or ():
-        ed, sp = letters(d.get("edition") or d.get("expected") or ""), letters(d.get("spoken") or d.get("actual") or "")
-        if ed != sp:
-            allowed.append((d.get("id"), ed, sp))
-    blocks = [(i1, i2, j1, j2) for tag, i1, i2, j1, j2 in
-              difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if tag != "equal"]
-    places = {}                                   # (deviation id, position in the edition) -> (edition form, spoken form)
-    for i1, i2, j1, j2 in blocks:
-        hit = None
-        for did, ed, sp in allowed:
-            for p in range(max(0, i2 - len(ed)), i1 + 1):          # every place the edition form could cover the block
-                q = j1 - (i1 - p)
-                if a[p:p + len(ed)] == ed and q >= 0 and b[q:q + len(sp)] == sp and a[p:i1] == b[q:j1] \
-                        and not any(k[0] == did and k[1] != p for k in places):
-                    hit = (did, p, ed, sp)
-                    break
-            if hit:
-                break
-        if hit:
-            places[hit[:2]] = hit[2:]
-    made = a
-    for (did, p), (ed, sp) in sorted(places.items(), key=lambda kv: -kv[0][1]):
-        made = made[:p] + sp + made[p + len(ed):]
+    listed = [(d.get("id"), letters(d.get("edition") or d.get("expected") or ""),
+               letters(d.get("spoken") or d.get("actual") or "")) for d in deviations or ()]
+    listed = [d for d in listed if d[1] != d[2]]
+    twice = _twice([did for did, _, _ in listed])
+    problems = [f"approved deviation id {did} is used twice" for did in twice]
+    placed = []                                   # (position in the edition, id, edition form, spoken form)
+    for did, ed, sp in listed:
+        if did in twice:
+            continue
+        if not ed:
+            problems.append(f"approved deviation {did}: the text asked for has no letter or digit, so nothing says "
+                            "where the delivered text goes")
+            continue
+        at = _places(a, ed)
+        if len(at) > 1:
+            problems.append(f"approved deviation {did}: its edition text occurs {len(at)} times in the edition, so "
+                            "its place is not known; approve it with more of the neighbouring words until it occurs "
+                            "once")
+        elif at:
+            placed.append((at[0], did, ed, sp))
+    placed.sort(key=lambda t: t[0])
+    clash, end, last = [], -1, None
+    for p, did, ed, _ in placed:
+        if p < end:
+            problems.append(f"approved deviations {last} and {did} overlap in the edition")
+            clash += [last, did]
+        if p + len(ed) > end:
+            end, last = p + len(ed), did
+    placed = [t for t in placed if t[1] not in clash]
+
+    def made_with(chosen) -> str:
+        text = a
+        for p, _, ed, sp in reversed([t for t in placed if t[1] in chosen]):
+            text = text[:p] + sp + text[p + len(ed):]
+        return text
+
+    found = [did for _, did, _, _ in placed]
+    made = made_with(found)
+    if made != b:
+        # Not the expected text. For the record, say which deviations stand in the spoken text as approved: one is
+        # found when no difference lies in the place [q, r) its spoken form has in the expected text (for an approved
+        # omission, which has no letters there, when no difference lies at that point).
+        differ, shift, untouched = _differences(made, b), 0, []
+        for p, did, ed, sp in placed:
+            q, r = p + shift, p + shift + len(sp)
+            shift += len(sp) - len(ed)
+            if not any((i1 < r and i2 > q) or (q == r and i1 <= q <= i2) for i1, i2, _, _ in differ):
+                untouched.append(did)
+        found = untouched
+        made = made_with(found)
     other = [{"edition": made[i1:i2], "spoken": b[j1:j2], "near": b[max(0, j1 - 12):j2 + 12]}
-             for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, made, b, autojunk=False).get_opcodes()
-             if tag != "equal"]
-    found = sorted({did for did, _ in places})
-    missing = [did for did, _, _ in allowed if did not in found]
-    return {"result": "PASS" if not other and not missing else "FAIL", "edition_letters": len(a),
-            "spoken_letters": len(b), "approved_found": found, "approved_missing": missing,
-            "other_differences": other}
+             for i1, i2, j1, j2 in (_differences(made, b) if made != b else [])]
+    missing = list(dict.fromkeys(did for did, _, _ in listed if did not in found))
+    return {"result": "PASS" if not other and not missing and not problems else "FAIL", "edition_letters": len(a),
+            "spoken_letters": len(b), "approved_found": sorted(found, key=str), "approved_missing": missing,
+            "other_differences": other, "deviation_problems": problems}
 
 
 def one_letter_removed(text) -> str:
@@ -1567,7 +1846,8 @@ def report(root, version) -> str:
         span = f"{_clock(d['t_start'])}-{_clock(d['t_end'])}" if d["t_start"] is not None else "no timestamp"
         state = "stands against this version" if _open_at(d, number) else "does not stand against this version"
         resolution = d["resolution"] or {}
-        detail = ", ".join(f"{k} {resolution[k]}" for k in ("fixed_in", "evidence", "reason", "owner_quote") if resolution.get(k))
+        detail = ", ".join(f"{k} {resolution[k]}" for k in ("fixed_in", "evidence", "reason", "duplicate_of", "owner_quote")
+                           if resolution.get(k))
         lines.append(f"- {span} {d['id']} [{d['severity']}, {d['modality']}, found in {d['version']}"
                      + (f", scene {d['scene']}" if d["scene"] else "") + f"] {_cell(d['description'])} Root cause: "
                      f"{d['root_cause']}{', systemic' if d['systemic'] else ''}. Status: {d['status']} ({state})"
