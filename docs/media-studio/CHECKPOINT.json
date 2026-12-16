@@ -21,16 +21,10 @@
   "do_not_touch": [
     "other sessions' runners on the owner's Mac"
   ],
-  "agents_running": [
-    {
-      "package": "B2+B3+C1",
-      "model": "sonnet",
-      "writes": "docs/media-studio/commercial/, docs/media-studio/editorial/"
-    }
-  ],
+  "agents_running": [],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
-  "next_package": "B2+B3+C1 review when the agent reports",
-  "next_step": "Review the commercial and editorial folders against U5, U6, U7, U10; then G1 (flagship contract) and D4 (deterministic rendering lane).",
+  "next_package": "G1 and D4",
+  "next_step": "Owner decision needed first on where full films are published (see PREREQUISITES owner action 10). Then G1: flagship sources, script and frozen acceptance contract; D4: deterministic rendering lane (install Blender/Manim, one planetary test shot).",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",

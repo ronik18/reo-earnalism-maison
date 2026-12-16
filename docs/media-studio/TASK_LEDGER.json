@@ -55,27 +55,21 @@
     },
     {
       "id": "B2",
-      "status": "RUNNING",
-      "model": "sonnet",
-      "files": [
-        "docs/media-studio/commercial/"
-      ]
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "commercial/revenue-model.md, revenue_model.py (runs from revenue-inputs.json; rerun by the principal), every input labelled; all RPM figures are third-party estimates or assumptions; channel baseline missing"
     },
     {
       "id": "B3",
-      "status": "RUNNING",
-      "model": "sonnet",
-      "files": [
-        "docs/media-studio/commercial/"
-      ]
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "commercial/evidence-register.csv, 40 rows (earlier research reused and marked; fresh public figures for 10 channels read 16 Dec)"
     },
     {
       "id": "C1",
-      "status": "RUNNING",
-      "model": "sonnet",
-      "files": [
-        "docs/media-studio/editorial/"
-      ]
+      "status": "PARTIALLY VERIFIED",
+      "served_model": "Sonnet 5.5 (agent's own report)",
+      "evidence": "editorial/backlog.csv (62 topics: 55 ranked, 5 held, 2 failing a gate), calendar-90d.md (5 long films in Q1 2027, ramped), plans.md. Source links in the backlog are leads that were NOT opened (research hosts blocked); scores are the agent's judgement"
     },
     {
       "id": "C2",

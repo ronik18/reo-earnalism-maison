@@ -94,6 +94,14 @@
       "tool_uses": 77,
       "minutes": 9.6,
       "output": "stack evidence (105 rows), manifest (50 candidates), benchmark draft"
+    },
+    {
+      "package": "B2+B3+C1",
+      "model": "Sonnet 5.5",
+      "agent_tokens": 325142,
+      "tool_uses": 46,
+      "minutes": 14.9,
+      "output": "revenue model with script, 40 evidence rows, 62-topic backlog, 90-day calendar, plans"
     }
   ]
 }

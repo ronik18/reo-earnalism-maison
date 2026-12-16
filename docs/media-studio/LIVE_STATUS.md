@@ -8,7 +8,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed; waiting for a green CI run on the fix |
 | Partially verified | A2 traceability rows for the mandate | 514 rows added, 546 in all; parses; sampled, not checked line by line |
 | Running | A4 GPU validation | resume verified; placement and release check wait for a large-memory Colab card (asking until 23:40 UTC) |
-| Running | B2, B3, C1 revenue model, evidence register, backlog and 90-day calendar | mid-tier agent |
+| Partially verified | B2, B3, C1 revenue model, evidence register, backlog and 90-day calendar | script reruns; backlog source links not opened; scores are judgement |
 | Partially verified | D1 stack evidence: prices, licences, platform API rules | 105 rows, many from search excerpts; prices to be read first-hand before spend |
 | Blocked | B1 channel baseline | no channel linked for analytics |
 | Blocked | D2 benchmark | Runway key, Gemini key (envelope authorised 16 Dec) |
@@ -19,4 +19,4 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Owner actions: `PREREQUISITES.md`, nine items.
+Owner actions: `PREREQUISITES.md`, ten items. The first to answer: where full films are published (item 10).

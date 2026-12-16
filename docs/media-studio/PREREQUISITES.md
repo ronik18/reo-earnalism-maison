@@ -67,6 +67,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
    - Also on 16 Dec: The Runway and Gemini hosts were allowed on 16 Dec and both answer; they refuse without a key, as expected.
 8. **Say where the visual references are** (a Drive folder name is enough) (row 35).
 9. **Approve the proposed Thakurda reference sheets by name** — `production/audiovisual/thakurda/review/freeze-proposal-20261216.md`.
+10. **Decide where full films are published.** The skill's publishing rule records your decision of 24 November 2026: full films go only to the Maison site, and YouTube gets reels, Shorts and trailers. The mandate of 16 December makes long-form YouTube the principal revenue engine. Say whether the mandate replaces the earlier rule for all four pillars, or only for the three that are not book adaptations (Stories That Stay staying on Maison). Until you say, `publishing.md` is unchanged and no full film is prepared for YouTube upload.
 
 ## Not recommended to buy now
 
