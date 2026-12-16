@@ -415,6 +415,56 @@ is Runtime → Restart session, then Run all (the finished pictures are kept).
 - **A masked edit that leaked** (pixels changed outside its mask) is still never written, so it is never journaled and
   a resumed session tries it again.
 
+### The release check built into the job (16 Dec 2026)
+
+**Status: IMPLEMENTED, TESTED OFFLINE WITH A STAND-IN TORCH. NOT RUN ON A GPU.** Nothing below is a memory result.
+
+The Colab check needed an outside runner to interrupt the notebook and start it again. A RunPod pod cannot be
+interrupted from outside (one start per pod), so an edit job can now do both inside itself. Ask for it with a
+top-level spec key: `"release_check": {"stop_after_steps": N}` (N from 1 to one less than the fewest steps of any
+item; default 10). It needs `"min_vram_gib": 70` or more and no L4 fallback.
+
+What the job does:
+
+1. Pass one runs the ordinary edit cell for the first candidate with the pipeline's own per-step hook
+   (`callback_on_step_end`) set. After N denoising steps the hook raises `_ReleaseCheckStop`, a class private to the
+   job that inherits from `BaseException` (not `Exception`, `KeyboardInterrupt` or `SystemExit`).
+2. The job catches that class in one place. Any other exception fails the job as it does today.
+3. It reads `torch.cuda.memory_allocated()`, `torch.cuda.memory_reserved()` and the `nvidia-smi` used memory, runs the
+   GPU cell's release step unchanged, and reads the three again.
+4. It resets the peak counters and runs the ordinary edit cell again in full, without the hook. It keeps the largest
+   `max_memory_allocated` and `max_memory_reserved` seen over the whole second pass, even though the edit cell resets
+   the counters before each candidate.
+5. The readings go into `manifest.json` under `model.release_check_in_job` and into `progress.jsonl` as they are
+   taken, so a second pass that fails still leaves them. The block says `interrupt_made_inside_job: true`.
+
+The rule is the release step's own: memory still allocated after the release of 1 GiB or more means the stopped run
+was not let go (`released: false`). The second pass's peak is recorded, not judged by code. The earlier wording
+("peak near 39 GiB, not 77.67") has no number to test, so a person compares `peak_vram_gib` and the recorded peak
+with an uninterrupted run of the same candidate.
+
+The step hook was read in the diffusers 0.37.0 wheel on 16 Dec 2026 (the pinned version): both
+`QwenImageEditPlusPipeline` and `QwenImageEditInpaintPipeline` call `callback_on_step_end(self, i, t, callback_kwargs)`
+at the end of each denoising step and read `latents` and `prompt_embeds` back from what it returns, which is the
+shape the job's hook has. That is a reading of the source, not a run.
+
+Not known until a GPU run: whether the release step frees a real card, and whether the second model load fits the
+job's hard stop. The forecast reserves one extra image for pass one and no second model load.
+
+Three ways the job refuses to report a result it did not earn (from an independent review, 16 Dec 2026):
+- a pass one that reaches a second candidate without the stop ends there ("nothing was tested"), so a hook that is
+  never called costs one candidate, not all of them;
+- a card with less than 1 GiB allocated at the stop fails the job before the second pass, so "released" is never
+  reported for a card that held nothing;
+- `ran_in_full_through_the_edit_cell` is false when the second pass stopped early for time.
+
+What this check is not: the Colab runs were interrupted from outside at an arbitrary point and the stopped run was
+held by the notebook kernel's own records of the error. Here the stop always lands between two denoising steps and
+the stopped run is held by one name of the cell and the cell's globals. It exercises the same release step on a
+narrower case; the part of the step that clears the kernel's saved error is not exercised.
+
+Test file: `tests/test_release_check_in_job.py`.
+
 ## 8. PROPOSED (not implemented)
 
 | Proposal | Why it is not there | What it needs |

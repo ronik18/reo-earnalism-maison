@@ -167,6 +167,25 @@ Not verified:
 
 The first paid test run is what checks these. If it fails on one of them, the fix is a constant in runpod_run.py.
 
+## The stopped-run release check on this route (16 Dec 2026)
+
+**IMPLEMENTED, TESTED OFFLINE ONLY. NOT RUN ON A GPU.** The Colab check relied on an outside runner to interrupt a
+notebook. A pod runs the notebook once and nobody can interrupt its kernel, so an edit job can carry the check inside
+itself: it stops itself with its own step hook, runs the release step, reads the memory, and makes every candidate in
+a second pass (colab-profiles.md section 7, "The release check built into the job").
+
+- Spec: an edit spec with `"release_check": {"stop_after_steps": 10}` and `"min_vram_gib": 70`, built with
+  `python3 -m eav.cli job edit --root R --rates RATES --spec specs/<check>.json --job-id edit-<title>-release-check`
+  like any edit job (a reference fix also takes `--refs`). Nothing else changes on the route.
+- Request: `eav modal-request <job> --root R --colab-units 0 --backend runpod`, as for any job. The pass-one image
+  is added to the forecast.
+- **GPU classes cannot be limited to 80 GB.** An edit build that prefers an A100 may take the A100 80 GB, then the
+  H100 80 GB, then the H200 (141 GB), in `runpod_run.BIG_CLASSES`, whatever is in stock and under its price ceiling.
+  `min_vram_gib` sets a floor only. Nothing in the request, the build manifest or the spec sets a ceiling. A pod with an
+  H200 would hold the whole model with room to spare, so its memory result is not comparable with the 80 GB cards.
+  The manifest records the card (`model.gpu`, `model.vram_gib`); read it before using the result.
+- The result is in `manifest.json` under `model.release_check_in_job` after `modal-fetch` and `import`.
+
 ## The pod list is never assumed empty (16 Dec 2026)
 
 `Api.pods()` accepts one shape only, the one read from the live API on 16 Dec 2026 (an unbilled read):

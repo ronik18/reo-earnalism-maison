@@ -1,0 +1,168 @@
+# Edit, release-check variant (job.json "release_check"). The interrupt and the second pass happen INSIDE this job:
+# nobody outside stops it. It is built only when the spec asks for it; an ordinary edit job never contains this cell.
+#
+# What it does, in order:
+#   1. Pass one runs the normal edit cell (EDIT_SOURCE, the same text an ordinary edit job runs) with the pipeline's
+#      own per-step hook (callback_on_step_end) set. The hook raises a private exception after STOP_AFTER_STEPS
+#      denoising steps of the first candidate.
+#   2. That exception, and only that class, is caught in one place below. Anything else fails the job as usual.
+#   3. The exception is kept in a name of this cell (as a notebook kernel keeps a stopped cell's last error).
+#   4. Memory is read (torch allocated, torch reserved, nvidia-smi used). The GPU cell's release step runs, unchanged
+#      (RELEASE_SOURCE). Memory is read again.
+#   5. The peak counters are reset, the hook is removed and pass two runs the normal edit cell again, in full.
+#   6. The peaks of pass two are read. Every reading goes into the manifest ("model" > "release_check_in_job") and into
+#      progress.jsonl as it is taken, so a pass two that fails still leaves the readings behind.
+if RUN is not True:
+    raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
+import json, subprocess
+
+EDIT_SOURCE = EDIT_SOURCE_HERE
+RELEASE_SOURCE = RELEASE_SOURCE_HERE
+STOP_AFTER_STEPS = int(JOB["release_check"]["stop_after_steps"])
+# The release step's own rule (the GPU cell, _RELEASE): memory still held from the stopped run counts as "did not let
+# go" at 1 GiB or more. The same number, the same quantity (torch.cuda.memory_allocated), the same comparison.
+HELD_LIMIT_GIB = 1
+
+
+class _ReleaseCheckStop(BaseException):
+    """Raised by this cell's own step hook, and caught only by this cell. Not an Exception: a handler that catches
+    Exception cannot take it for an ordinary failure. Not KeyboardInterrupt or SystemExit either."""
+
+
+class _HookNeverFired(BaseException):
+    """Raised by this cell when pass one reaches a second candidate without the stop: the pipeline did not call the
+    step hook. Caught only by this cell, which then fails the job; it stops pass one from making every candidate."""
+
+
+_STEPS = {"seen": 0}
+
+
+def _stop_hook(pipeline, step_index, timestep, callback_kwargs):
+    """The diffusers per-step callback (callback_on_step_end): called at the end of every denoising step."""
+    _STEPS["seen"] = step_index + 1
+    if step_index + 1 >= STOP_AFTER_STEPS:
+        raise _ReleaseCheckStop("release check: stopped after %d denoising steps" % (step_index + 1))
+    return callback_kwargs
+
+
+def _smi_used_mib():
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=60)
+        return int(out.stdout.split()[0]) if out.returncode == 0 else None
+    except Exception:   # a reading that cannot be taken is recorded as null, never invented
+        return None
+
+
+def _reading(label):
+    import torch
+    allocated, reserved = int(torch.cuda.memory_allocated()), int(torch.cuda.memory_reserved())
+    row = {"at": label, "torch_memory_allocated_bytes": allocated, "torch_memory_reserved_bytes": reserved,
+           "torch_memory_allocated_gib": round(allocated / 2 ** 30, 3),
+           "torch_memory_reserved_gib": round(reserved / 2 ** 30, 3), "nvidia_smi_used_mib": _smi_used_mib()}
+    _append("progress.jsonl", {"release_check_reading": row, "interrupt_made_inside_job": True,
+                               "zip": INPUT_ZIP_SHA256})   # no "file": a resume never reads it as a picture
+    print("RELEASE-CHECK", json.dumps(row, sort_keys=True))
+    return row
+
+
+# --- pass one: the normal edit cell, stopped by the job's own hook ---
+import torch
+STEP_HOOK = {"callback_on_step_end": _stop_hook}
+RELEASE_CHECK_STOP = None
+_CANDIDATES_STARTED = {"n": 0}
+_reset_of_pass_one = torch.cuda.reset_peak_memory_stats
+
+
+def _reset_and_count():
+    """The edit cell resets the peak counter once before each candidate. The stop belongs inside the first candidate:
+    a second candidate starting in pass one means the hook was never called, and the pass ends here, not after every
+    candidate has been made and paid for."""
+    _CANDIDATES_STARTED["n"] += 1
+    if _CANDIDATES_STARTED["n"] > 1:
+        raise _HookNeverFired()
+    _reset_of_pass_one()
+
+
+torch.cuda.reset_peak_memory_stats = _reset_and_count
+try:
+    exec(compile(EDIT_SOURCE, "<eav edit cell, pass one>", "exec"), globals())
+except _ReleaseCheckStop as _stop:   # the one place the private exception is caught; nothing else is
+    RELEASE_CHECK_STOP = _stop       # kept here on purpose: the stopped run's frames stay reachable, as in a kernel
+except _HookNeverFired:              # this cell's own guard; the job fails just below
+    pass
+finally:
+    torch.cuda.reset_peak_memory_stats = _reset_of_pass_one
+if RELEASE_CHECK_STOP is None:
+    _append("progress.jsonl", {"release_check_reading": {"at": "pass_one_not_stopped", "steps_seen": _STEPS["seen"]},
+                               "interrupt_made_inside_job": False, "zip": INPUT_ZIP_SHA256})
+    raise RuntimeError("release check: pass one ended without reaching its stop after %d steps (%d seen); "
+                       "nothing was tested" % (STOP_AFTER_STEPS, _STEPS["seen"]))
+STOPPED_ITEM = globals()["todo"][0]["key"]
+print("release check: pass one stopped inside the job after %d steps of %s" % (_STEPS["seen"], STOPPED_ITEM))
+
+# --- the readings around the existing release step ---
+BEFORE_RELEASE = _reading("before_release")
+if BEFORE_RELEASE["torch_memory_allocated_bytes"] < HELD_LIMIT_GIB * 2 ** 30:
+    # Nothing of the stopped run is on the card, so a release could not be shown either way: fail here, before a second
+    # pass is paid for, and never report "released" for a card that held nothing.
+    raise RuntimeError("release check: only %.3f GiB was allocated on the card at the stop, under the %d GiB the rule "
+                       "counts as held; nothing was tested"
+                       % (BEFORE_RELEASE["torch_memory_allocated_gib"], HELD_LIMIT_GIB))
+exec(compile(RELEASE_SOURCE, "<release step of the GPU cell>", "exec"), {})
+AFTER_RELEASE = _reading("after_release")
+HELD_AFTER_RELEASE_GIB = AFTER_RELEASE["torch_memory_allocated_bytes"] / 2 ** 30
+
+# --- pass two: the normal edit cell, in full, no hook ---
+torch.cuda.reset_peak_memory_stats()
+STEP_HOOK = {}
+_PEAK = {"allocated": 0, "reserved": 0}
+_real_reset = torch.cuda.reset_peak_memory_stats
+
+
+def _reset_and_remember():
+    """The edit cell resets the peak counter before each candidate; keep the largest value seen before each reset."""
+    _PEAK["allocated"] = max(_PEAK["allocated"], int(torch.cuda.max_memory_allocated()))
+    _PEAK["reserved"] = max(_PEAK["reserved"], int(torch.cuda.max_memory_reserved()))
+    _real_reset()
+
+
+torch.cuda.reset_peak_memory_stats = _reset_and_remember
+try:
+    exec(compile(EDIT_SOURCE, "<eav edit cell, pass two>", "exec"), globals())
+finally:
+    torch.cuda.reset_peak_memory_stats = _real_reset
+_PEAK["allocated"] = max(_PEAK["allocated"], int(torch.cuda.max_memory_allocated()))
+_PEAK["reserved"] = max(_PEAK["reserved"], int(torch.cuda.max_memory_reserved()))
+RELEASE_CHECK_STOP = None
+
+SECOND_PASS_PEAK = {"at": "second_pass_peak", "torch_max_memory_allocated_bytes": _PEAK["allocated"],
+                    "torch_max_memory_reserved_bytes": _PEAK["reserved"],
+                    "torch_max_memory_allocated_gib": round(_PEAK["allocated"] / 2 ** 30, 3),
+                    "torch_max_memory_reserved_gib": round(_PEAK["reserved"] / 2 ** 30, 3)}
+_append("progress.jsonl", {"release_check_reading": SECOND_PASS_PEAK, "interrupt_made_inside_job": True,
+                           "zip": INPUT_ZIP_SHA256})
+print("RELEASE-CHECK", json.dumps(SECOND_PASS_PEAK, sort_keys=True))
+MODEL_INFO["release_check_in_job"] = {
+    "interrupt_made_inside_job": True,
+    "interrupt": ("raised by this job's own per-step hook (the pipeline's callback_on_step_end) in the first "
+                  "candidate's call; no outside runner, no KeyboardInterrupt, no Stop button"),
+    "stop_exception": "_ReleaseCheckStop (a BaseException subclass private to this cell)",
+    "stop_after_steps_asked": STOP_AFTER_STEPS,
+    "stopped_after_steps": _STEPS["seen"],
+    "stopped_item": STOPPED_ITEM,
+    "release_step": "the GPU cell's release step (_RELEASE), run unchanged",
+    "readings": {"before_release": BEFORE_RELEASE, "after_release": AFTER_RELEASE},
+    "second_pass": {"reset_peak_memory_stats_before": True, "peak": SECOND_PASS_PEAK,
+                    "ran_in_full_through_the_edit_cell": not globals().get("INCOMPLETE", False), "items_made": sorted(SECONDS),
+                    "per_item_peak_vram_gib": dict(PEAK_VRAM)},
+    "held_after_release_gib": round(HELD_AFTER_RELEASE_GIB, 3),
+    "held_limit_gib": HELD_LIMIT_GIB,
+    "released": not HELD_AFTER_RELEASE_GIB >= HELD_LIMIT_GIB,
+    "verdict_rule": ("the release step's own rule: memory still allocated after the release is 1 GiB or more means "
+                     "the stopped run was not let go. The second pass's peak is recorded here and in "
+                     "model.peak_vram_gib; code does not judge it (compare it with an uninterrupted run of the "
+                     "same candidate)"),
+}
+print("release check: held after the release %.3f GiB; released: %s"
+      % (HELD_AFTER_RELEASE_GIB, MODEL_INFO["release_check_in_job"]["released"]))

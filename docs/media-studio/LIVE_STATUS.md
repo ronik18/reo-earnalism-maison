@@ -1,4 +1,4 @@
-# Live status — 16 December 2026, 17:47 UTC
+# Live status — 16 December 2026, 18:09 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -24,6 +24,6 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now: nothing (no worker, no job; the A4 runner on the owner's Mac ended at 17:13 UTC without a card). Done on 16 Dec: provider spend ledger (S1, VERIFIED), Gemini smoke tests (four of four passed), rendering lane test shots (D4, TESTED), flagship script v6 (primary source read first-hand; contract still draft), Gemini reviewer adapter (S2, TESTED offline, CI green, not exercised live), ledger fix for incomplete usage (C-018), benchmark design version 2 with its plan check (D2, not run). Supervisor: Codex; findings and dispositions in `supervision/CODEX_FINDINGS.md` (C-001 to C-030).
+Running now: nothing (no worker, no job). A4: the release check is rebuilt to run inside one unattended RunPod job, reviewed and tested offline; the owner approved one job at US$3, the route's worst-case reservation is higher, and the request waits for the owner's word on that figure. Done on 16 Dec: provider spend ledger (S1, VERIFIED), Gemini smoke tests (four of four passed), rendering lane test shots (D4, TESTED), flagship script v6 (primary source read first-hand; contract still draft), Gemini reviewer adapter (S2, TESTED offline, CI green, not exercised live), ledger fix for incomplete usage (C-018), benchmark design version 2 with its plan check (D2, not run). Supervisor: Codex; findings and dispositions in `supervision/CODEX_FINDINGS.md` (C-001 to C-030).
 
 Owner actions: `PREREQUISITES.md`. Gemini provisioning is done and needs nothing more; a live review would need your own go-ahead and is not asked for. Still yours: the YouTube API consent, the channel link for analytics, where the visual references are, and approval of the Thakurda reference sheets by name.

@@ -86,6 +86,12 @@ EDIT_SKIP_MODULES = ("img_in", "txt_in", "time_text_embed", "norm_out", "proj_ou
 # a time) or "gpu" (the whole pipeline on the GPU). "gpu" is a BENCHMARK-FIRST trial (references/speed-cost-benchmarks.md,
 # candidate 2): it needs min_vram_gib EDIT_BF16_FROM_GIB or more and is used only when the transformer loads bf16.
 EDIT_PLACEMENTS = ("offload", "gpu")
+# Optional top-level spec "release_check" of an edit job: {"stop_after_steps": N}. The job then stops ITSELF after N denoising
+# steps of its first candidate (its own per-step hook raises a private exception that only the job catches), runs the
+# GPU cell's release step, and makes every candidate in a second pass, recording the memory readings in the manifest
+# (templates/edit_release_check_cell.py.txt). It replaces an outside runner that interrupted a notebook, which a RunPod
+# pod cannot be given. Default: 10 of the usual 40 steps.
+EDIT_RELEASE_CHECK_STOP_STEPS = 10
 # Sheets (reference-v1, spec 2026-12-14 3.2): character anchor sheets and empty location plates from Qwen-Image, the
 # text-to-image sibling of the edit model (Apache-2.0), bf16 on an 80 GB GPU, 3 candidates each (<key>--c<N>.png).
 # The owner picks once and the picks are frozen by sha256 (refsheets.freeze); an edit then reads them as its plate
@@ -849,6 +855,30 @@ def edit_placement(spec: dict) -> str:
     return v
 
 
+def edit_release_check(spec: dict):
+    """An edit job's optional top-level release_check ({"stop_after_steps": N}; None when the spec has none).
+    The check measures memory after a stopped run, so it is built only for a card that loads the transformer bf16
+    (min_vram_gib EDIT_BF16_FROM_GIB or more), with no L4 fallback, and N must be below every item's steps (a stop the
+    pipeline never reaches would test nothing)."""
+    if "release_check" not in spec:
+        return None
+    raw = spec["release_check"]
+    if not isinstance(raw, dict) or set(raw) - {"stop_after_steps"}:
+        raise ValueError("edit release_check must be an object with the one optional key stop_after_steps, "
+                         f"not {raw!r}")
+    n = raw.get("stop_after_steps", EDIT_RELEASE_CHECK_STOP_STEPS)
+    lowest = min((_edit_steps(i) for i in spec.get("items") or []), default=EDIT_DEFAULT_STEPS)
+    if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n < lowest:
+        raise ValueError(f"edit release_check stop_after_steps must be an integer from 1 to {lowest - 1} (below the "
+                         f"fewest steps of any item), not {n!r}")
+    if min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
+        raise ValueError(f"an edit release_check measures a bf16 run: set \"min_vram_gib\": {EDIT_BF16_FROM_GIB} or "
+                         f"more in the spec, not {min_vram_gib(spec)}")
+    if gpu_fallback("edit", spec) != "none":
+        raise ValueError("an edit release_check has no L4 fallback: its memory result would not be comparable")
+    return {"stop_after_steps": n}
+
+
 def gpu_fallback(kind: str, spec: dict) -> str:
     """The job's optional top-level gpu_fallback: "l4" runs a job that prefers an A100 on an L4 (22 GiB) with the
     L4's own settings and pace when no A100 is attached; "none" keeps the hard stop. Default "l4" for film_clips
@@ -954,8 +984,17 @@ def _template_cells(kind, template: Path) -> list:
     return [stills.rstrip("\n") + "\n", gate.replace("GATE_CONFIG_HERE", config, 1)]
 
 
+def _release_check_cells(template: Path) -> list:
+    """The edit job's generation cell for a release-check job: the wrapper cell that runs the ordinary edit cell
+    twice (templates/edit_release_check_cell.py.txt), with the edit cell's text and the GPU cell's release step
+    carried in as string literals, so both are the very text an ordinary edit job runs."""
+    wrapper = (_TEMPLATES / "edit_release_check_cell.py.txt").read_text(encoding="utf-8")
+    edit = _cell_source(template)
+    return [wrapper.replace("EDIT_SOURCE_HERE", repr(edit), 1).replace("RELEASE_SOURCE_HERE", repr(_RELEASE), 1)]
+
+
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
-              min_vram=0, clip_s=None, sfx=False, fallback=None) -> bytes:
+              min_vram=0, clip_s=None, sfx=False, fallback=None, release_check=None) -> bytes:
     retouch, edit, film, sheets = kind == "retouch", kind == "edit", kind == "film_clips", kind == "sheets"
     cpu = kind == "sfx"   # a CPU-only runtime: no GPU cell, no model access, no accelerator
     config = (_GUARD +
@@ -1027,6 +1066,12 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
                   f"runs in CU. A job longer than that stop finishes the clips that fit, writes an INCOMPLETE manifest "
                   f"and is continued with `job film_clips --resume`. A smaller GPU is refused before any "
                   f"download.\n")
+    if release_check:
+        intro += (f"\n**Release check inside the job:** this job stops ITSELF after {release_check['stop_after_steps']} "
+                  f"denoising steps of its first candidate (its own per-step hook raises a private exception), runs the "
+                  f"GPU cell's release step, reads the GPU memory, then makes every candidate in a second pass and "
+                  f"reads the peak. Nobody interrupts it. The readings are in `manifest.json` under "
+                  f"`model.release_check_in_job` and in `progress.jsonl`.\n")
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
     parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN),
              *([] if cpu else [("code", _GPU), ("code", _ACCESS)]),
@@ -1036,7 +1081,8 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              *([("code", _FILM_PREFLIGHT)] if film else []), ("code", _CLOCK),
              ("code", _VERIFY),
              *([("code", (_TEMPLATES / "sfx_cell.py.txt").read_text(encoding="utf-8"))] if film and sfx else []),
-             *[("code", t) for t in _template_cells(kind, template)],
+             *[("code", t) for t in (_release_check_cells(template) if release_check and edit
+                                     else _template_cells(kind, template))],
              ("code", _MANIFEST)]
     nb = {"nbformat": 4, "nbformat_minor": 5,
           "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
@@ -1160,8 +1206,10 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
     if isinstance(items, bool) or not isinstance(items, int) or items <= 0:
         raise ValueError(f"a {kind} job needs at least one item")
     if kind == "edit":  # steps x images is never below the job's real step total
-        steps = math.ceil(sum(_edit_steps(s) * _candidates(s, kind) for s in spec.get("items") or [])
-                          / items)
+        total = sum(_edit_steps(s) * _candidates(s, kind) for s in spec.get("items") or [])
+        if edit_release_check(spec):   # pass one runs part of one more image; reserve a whole one (never lower)
+            total += _edit_steps((spec.get("items") or [{}])[0])
+        steps = math.ceil(total / items)
     compute = {"kind": kind, "steps": steps, "items": items, "takes": 1}
     if kind != "reel_clips":
         compute.update(decode_s=rate["decode_s"], export_s=rate["export_s"])
@@ -2359,8 +2407,10 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         items, members = _edit_items(record, spec)
         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
         placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
+        release_check = edit_release_check(spec)   # likewise: only a job that asks for the in-job release check
         return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE,
                             **({"placement": placement} if placement != EDIT_PLACEMENTS[0] else {}),
+                            **({"release_check": release_check} if release_check else {}),
                             **({"pilot": pilot["job"]} if pilot.get("job") else {})},   # lesson 2: the batch's pilot
                 "files": members, "repo": EDIT_REPO, "revision": "resolved-at-run-time",
                 "steps": compute["steps"], "compute": compute, "diffusers": EDIT_DIFFUSERS,
@@ -2774,7 +2824,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     zip_sha = hashlib.sha256(archive).hexdigest()
     nb = _notebook(kind, job_id, title, zip_sha, plan["repo"], plan["revision"],
                    plan["steps"], _TEMPLATES / f"{kind}_cell.py.txt", deadline_s, min_vram, plan.get("clip_s"),
-                   sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"))
+                   sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"),
+                   release_check=plan["payload"].get("release_check"))
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": kind,
                 "title": title, "inputs_sha256": zip_sha,
                 "notebook_sha256": hashlib.sha256(nb).hexdigest(),

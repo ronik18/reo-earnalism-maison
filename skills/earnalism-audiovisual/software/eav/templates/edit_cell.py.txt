@@ -226,6 +226,10 @@ def changed_share(image, src):
 # --- end helpers
 
 
+# The pipelines' own per-step hook (callback_on_step_end), passed only when a caller sets STEP_HOOK in these globals before
+# this cell runs. Nothing sets it in an ordinary job; the release-check job (job.json "release_check") sets it for its
+# first pass only. With no hook, the pipelines are called exactly as before.
+STEP_HOOK = globals().get("STEP_HOOK") or {}
 import torch
 from diffusers import (BitsAndBytesConfig, QwenImageEditInpaintPipeline, QwenImageEditPlusPipeline,
                        QwenImageTransformer2DModel)
@@ -347,7 +351,7 @@ def outpaint(first, mask, refs, item, strength, gen):
                    negative_prompt_embeds=ne, negative_prompt_embeds_mask=nm,
                    true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0, strength=strength,
                    num_inference_steps=item["steps"], num_images_per_prompt=1, generator=gen,
-                   output_type="latent").images
+                   output_type="latent", **STEP_HOOK).images
 
 
 def decode_f32(latents, width, height):
@@ -430,7 +434,7 @@ for item in todo:
                            prompt=item["instruction"], negative_prompt=item["negative"],
                            true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
                            num_inference_steps=item["steps"], width=width, height=height,
-                           num_images_per_prompt=1, generator=gen, output_type="latent").images
+                           num_images_per_prompt=1, generator=gen, output_type="latent", **STEP_HOOK).images
     out = decode_f32(latents, width, height)
     if canvas:
         final = paste_back(fit_back(out, size), src, size, canvas["feather_px"])
