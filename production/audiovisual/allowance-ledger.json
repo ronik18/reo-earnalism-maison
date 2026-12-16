@@ -7817,7 +7817,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 8.07875,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -7825,15 +7825,27 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-16T21:26:20+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.499094,
+    "cu_equivalent": 14.99
   },
   {
     "job_id": "edit-thakurda-v2-f01s008-20261216b-l2of2",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 8.07875,
-    "state": "reserved",
+    "units": 0,
+    "state": "settled",
     "forecast_units": 8.07875,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda"
+  },
+  {
+    "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 10.37875,
+    "state": "reserved",
+    "forecast_units": 10.37875,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
   },

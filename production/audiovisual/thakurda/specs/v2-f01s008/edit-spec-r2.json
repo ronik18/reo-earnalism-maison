@@ -1,0 +1,120 @@
+{
+  "target": "film-01",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "f01s008-1",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-kailas-everyday"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Close-up of Kailas babu, the old man of picture 2, seated on the low wooden chouki with the white sheet: a gentle proud smile, chin raised, eyebrows high as he speaks grandly. Behind him the room of picture 1: its whitewashed wall and the iron-barred window with bright sky. Keep his face, white side hair, white moustache, skin tone, white kurta and striped white chadar exactly as in picture 2. Hands stay out of frame. He is alone. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 1332191082,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-3",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-neighbours-default"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Medium shot: two men of picture 2 sit side by side on a woven mat on the red-oxide floor, before the whitewashed wall and iron-barred window of picture 1: the young neighbour with short black hair, thick black moustache, white shirt with rolled sleeves and a brown cloth tied round his waist, and the elder neighbour with grey-white hair, large grey-white moustache and cream chadar. Both chuckle warmly with twinkling eyes and look the same way, toward the right edge of the frame, where the corner of the wooden chouki shows. Keep each face, hair and costume exactly as in picture 2. Hands rest in their laps; every visible hand has five fingers. Exactly two men. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 2051176055,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-4",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-kailas-everyday"
+        },
+        {
+          "ref": "anchor-neighbours-default"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Medium shot: in the foreground at left stands the neighbour of picture 3 with grey hair, curled black moustache, white shirt and beige chadar over his shoulder, seen from the side, grinning warmly, mouth open mid-greeting. Behind him at right Kailas babu, the old man of picture 2, sits on the low wooden chouki with the white sheet against the whitewashed wall of picture 1 and smiles kindly at him. The red-oxide floor and iron-barred window of picture 1 are in view. Keep each face, hair and costume exactly as in pictures 2 and 3. Hands rest at the side or in the lap; every visible hand has five fingers. Exactly two men. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 1788442679,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-5",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-kailas-everyday"
+        },
+        {
+          "ref": "anchor-neighbours-default"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; keep the room as drawn there, its whitewashed walls, red-oxide floor, iron-barred window and low wooden chouki with a white sheet, now by plain bright daylight with bright sky in the window. Wide shot at the framing of picture 1: Kailas babu, the old man of picture 2, small, with a white moustache, sits on the chouki facing the camera. Five men in white, dressed like the men of picture 3, have their backs to the camera and face him: three sit on a woven mat on the floor, two stand beside the left wall. Their faces are not shown. Keep Kailas babu's face, hair and costume exactly as in picture 2. Hands stay out of view. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, crown, king's crown, tiara, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 1498950260,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-7",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-kailas-everyday"
+        },
+        {
+          "ref": "anchor-neighbours-default"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Medium shot: at left stands the elder neighbour of picture 3 with grey-white hair, large grey-white moustache and cream chadar, in profile, a thick plain brown-paper-wrapped bundle of tobacco tucked under his arm. At right Kailas babu, the old man of picture 2, sits on the low wooden chouki with the white sheet, facing him; a clear gap between them; both smile. Behind them the whitewashed wall and iron-barred window of picture 1, below them its red-oxide floor. Keep each face, hair and costume exactly as in pictures 2 and 3. Every visible hand has five fingers. Exactly two men. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 184563751,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-8",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-kailas-everyday"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Medium shot of Kailas babu, the old man of picture 2, seated on the low wooden chouki with the white sheet, drawing himself up, eyebrows lifted, breaking into a pleased smile. Behind him the whitewashed wall and iron-barred window of picture 1 with bright sky; below, its red-oxide floor. Keep his face, white side hair, white moustache, skin tone, white kurta and striped white chadar exactly as in picture 2. Hands rest in his lap; every visible hand has five fingers. He is alone. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 703574076,
+      "candidates": 2
+    },
+    {
+      "key": "f01s008-9",
+      "source": {
+        "ref": "plate-kailas-room-day"
+      },
+      "refs": [
+        {
+          "ref": "anchor-neighbours-default"
+        }
+      ],
+      "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Close-up of the elder neighbour of picture 2, the man with grey-white hair, large grey-white moustache and cream chadar: speaking encouragingly, a warm coaxing smile. Behind him the whitewashed wall of the room of picture 1 and the edge of its iron-barred window with bright sky. Keep his face, hair and costume exactly as in picture 2. Hands stay out of frame. He is alone. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+      "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor",
+      "seed": 1528862316,
+      "candidates": 2
+    }
+  ]
+}

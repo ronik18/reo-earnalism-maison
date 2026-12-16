@@ -1824,6 +1824,400 @@
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "88e168cda67066ad8239b47fed3a1113efd86ec09c4f1f85f939483f59c17cdb": {
+   "key": "f01s008-1--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "Kailas has no moustache at all; the anchor has a full white moustache curled up at the ends, so the face is off canon.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a flat pale grey void; no wall, window, shelf, door or red floor of the plate's room is visible, so the place is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Light is flat grey studio tone, not recognisable bright daylight from the barred window; a dark blue patch sits in the bottom-left corner.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Face is lighter and more orange-brown and more caricatured (large bulbous nose, heavy eye bags) than the anchor; the chadar with grey stripes over the left shoulder is not visible.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Clasped hands on the right knee have overlapping fingers that are hard to count; the left hand has about four fingers visible and may be merged with the right.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "25ba7a6f36f5c22e7c7658c8ceef2a1fc07323993a1a76311caf8715bc314a9a": {
+   "key": "f01s008-1--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank peach-cream void; no wall, barred window, shelf, door or red floor of the plate room is shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A lavender-blue cloth in the bottom foreground replaces the plate's white sheet on the chouki; the chouki itself is not seen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Skin is much darker and redder than the anchor, and the white chadar with grey stripes over his left shoulder is missing; the kurta collar/buttons are only loosely like the anchor.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Right hand raised to the collar is a rounded fist-like blob with fingers merged into one mass and the thumb pressed against the neck; finger count is hard to read.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74": {
+   "key": "f01s008-2--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Room does not match the plate: chouki, shelf with clothes, left door and hookah are missing and the framing is mostly an empty wall; only the window, ceiling beam and right door remain.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The portrait hangs on the left side wall, not on the wall beside the window; it is brightly coloured, not faded, and shows a plump man in a plain white kurta with no turban or zamindar dress.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The window is a bright light-blue sky and a soft rectangular light patch falls on the floor; acceptable daylight, but the floor patch is a plain blur without window bars.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "60d8d8df758e87e24070b6e45af3b5bc870a6e410d7844db675d2ea181e48fb1": {
+   "key": "f01s008-2--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "drawing",
+     "detail": "The portrait frame straddles the wall corner: its left half is on the left wall but the corner line runs behind it, and it is drawn flat without perspective bend.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes shelf is missing; chouki, door and window are present but the chouki is smaller and different in proportion to the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "subject",
+     "detail": "The portrait is crisp and fully coloured, not faded; the plump moustached man wears a black coat and a dark cap, which reads as a zamindar only loosely.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "A dim window-bar light pattern on the floor is plausible daylight, but the floor shows tile seams not in the plate.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "83c33741c17b726e6aceb2ebe1a6f6d04c3c7bcc6f0e533fe5851e081843f674": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank white void with only a woven mat; no wall, chouki, window or red floor, so the room is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "The hookah is malformed: a brown lamp-like stem with a spike and curved pipe, no bowl or base, held in the two men's hands, unlike the plate's brass hookah.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Elder's two hands on the hookah do not match: one dark hand under the base and one pale pink hand with four stubby fingers at right, differing in skin tone and joining no clear arm; young man's hand is a tangle of fused fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both men face each other, not the chouki; the elder is seen from behind and the three-way story geometry is lost.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Elder neighbour wears a brown waist cloth that belongs to the young neighbour and has a smaller moustache than the large grey-white one in the anchor; collars and chest pockets of the shirts are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "limbs",
+     "detail": "Elder's lower body and legs merge into a large white shape; only one foot area is readable.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "b912b4e24f55cc2b12d2f411471b6269386930d426163cdf8b79e4e200647c6c": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Background is a blank white void with a round woven mat; no wall, chouki, window or red floor, so the room is not recognisable.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "Both men face each other, not toward the chouki, which is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The hookah is an olive-green brass flask with a thin spire and no bowl, not the plate's gold hookah; the hose ends loose in the elder's hand.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Young neighbour has short sleeves and no chest pocket, with a small teardrop at the collar, against rolled sleeves and a pocket in the anchor; elder's moustache is smaller than the anchor's.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Young man's left hand shows one long pointing finger with the others merged; hands near the hookah have four visible fingers each and touch the hookah awkwardly.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Scene is outdoors: blue sky, cream terrace blocks and a dome; it is not Kailas's room, and no window, chouki or red floor is visible.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu is missing; the second man is a black-haired, black-moustached laughing neighbour in a beige chadar leaning on the wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The grey-haired neighbour has the hair tied in a low bun and wears plain white without a beige chadar with maroon border; his moustache is only loosely curled.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The grey-haired man holds a brown-paper packet, an item not in the subject that belongs to the elder neighbour.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The man's right hand grips the wall edge with three or four overlapping fingers that are hard to count.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Scene is outdoors: blue sky and flat white rooftop parapets; it is not Kailas's room, and no window, chouki, red floor or shelf is visible.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The man in the lower left is not Kailas: he has a full head of grey hair, grey moustache and thick grey eyebrows, unlike Kailas's bald head with white tufts and full white moustache.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas is below and looking up at the neighbour, not smiling down kindly from his chouki over the neighbour's shoulder; the staging is reversed.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The neighbour wears an all-beige shirt rather than white with a beige chadar with maroon border; the curled moustache is a thick bar with little curl.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both men's hands on the parapet have four fingers visible with merged knuckles; right hand of the neighbour has a pointed pinky.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs, not along a side wall.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The small figure on the chouki has grey hair, a grey moustache and a cream chadar and a child-like head, not the bald Kailas with white tufts and white moustache.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "Back wall is a blank white void; the plate's window, shelf and carved chouki are missing; the chouki is replaced by a bed with a pillow and lavender sheet; the floor is brown tile, not red.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The seated men sit on small round cushion mats rather than one woven mat, and a pillow lies on the chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "limbs",
+     "detail": "The left standing man's bare feet at the door are crude with odd toes; his hands are partly merged at the cuff.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "The seated figures are drawn in a flatter, different style from the figure on the chouki; thin outlines of the right-hand man break at the shoulder.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "c82208f329f6baadc417ac2a89a70283052f027333dd892478a833b675a7ae22": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The two standing men show their faces in profile and are not seen only from behind; they stand against the door jambs rather than along a side wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "Back wall is a blank cream void; the plate's window, shelf and carved chouki are missing; the chouki is a plain mattress platform with a pale box-like shadow below, and the floor is bamboo slats, not red.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Door jambs at both sides are dark green-black, giving a night or shadowed look against plain daylight; overall light is dim.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas sits cross-legged in a toga-like draped white robe without the standing collar and two buttons; his chadar stripes are not seen; he is a bit small.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Both standing men wear a brown waist cloth; the right-hand man (elder) should have none.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "subject",
+     "detail": "Seated man on the right shows an ear and cheek in three-quarter view, so he is not strictly from behind.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
+   "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
    "key": "f01s019-11",
    "kind": "still",
