@@ -19,6 +19,6 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now: G1 pass 2 (first-hand sources, script v1), D4 (rendering lane), Runway price read. A3 is done: none of the five reference-fix deficiencies is fully resolved (four partially verified, one tested only). A1 is VERIFIED: the full suite passed on the fix commit (5,340 passed, 0 failed).
+Running now: G1 pass 3 (script v2 under the claim-class rule AD-16) and D4 (rendering lane). Runway price read and cap set (AD-15). A3 is done: none of the five reference-fix deficiencies is fully resolved (four partially verified, one tested only). A1 is VERIFIED: the full suite passed on the fix commit (5,340 passed, 0 failed).
 
 Owner actions: `PREREQUISITES.md`, ten items. Item 10 is answered: full films go on YouTube for all four pillars (AD-14). The three keys (Runway, Gemini, Runpod) are the next to act on.

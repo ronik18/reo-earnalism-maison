@@ -2,6 +2,20 @@
 
 Proposed by the research pass for principal review. Nothing here is accepted. Thresholds in square brackets are proposals to be confirmed or changed before freezing. The framework weights from MASTER_MANDATE.md U-section (visual 20, story 15, motion 15, factual 15, sound 15, clarity 10, originality 5, platform 5) are not restated here; this contract sets the pass/fail gates under them.
 
+## Principal decision, 16 December 2026: what counts as a supported sentence (replaces the wording of A1 and A3; still DRAFT, not frozen)
+
+A factual sentence of the narration may be recorded only if it falls in one of these classes, and its tag says which:
+
+| class | what it is | what the register must hold |
+|---|---|---|
+| S, sourced | A statement an institutional or primary page makes | The row is `opened`, with the page's own words quoted. Two independent sources where the film leans on it; one is enough for a reference constant from NASA, NIST or NOAA |
+| D, derived | Arithmetic or geometry from class-S constants using a named law | The constants' rows, the law by name, and the arithmetic written out and rerun by script |
+| P, principle | A qualitative consequence of a textbook principle (inertia, co-rotation, conservation of angular momentum, the Coriolis effect) | An `opened` page that states the principle itself, and one sentence in the register showing the step from principle to claim. The narration may not add a magnitude that class D has not computed |
+| M, a named model | One party's model or demonstration (for example the Esri ocean map) | The source `opened`, and the narration names it as one model and says what it leaves out |
+| X, unsupported | Anything else, including a popular estimate with no derivation | Not spoken and not shown |
+
+A sentence that cannot be placed in S, D, P or M is cut or reworded; it is never kept with a warning tag. Class-M material whose source has not been opened (Esri refuses requests from here) stays out until the source is read.
+
 ## A. Factual and source gates (blocking)
 
 | id | criterion | check |

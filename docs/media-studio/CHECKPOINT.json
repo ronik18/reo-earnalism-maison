@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T10:08Z",
+  "at": "2026-12-16T10:12Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -22,7 +22,7 @@
     "other sessions' runners on the owner's Mac"
   ],
   "agents_running": [
-    "G1 pass 2: first-hand source re-read and script v1 (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "G1 pass 3: apply claim classes, script v2 (Sonnet) -> docs/media-studio/flagship/earth-stops/",
     "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
