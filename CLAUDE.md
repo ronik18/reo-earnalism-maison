@@ -1,6 +1,9 @@
 # Execution contract (read this first, then stop reading until a task needs more)
 
-1. Standing owner rules are in `AGENTS.md`. They are binding and win over everything here.
+@AGENTS.md
+
+1. Standing owner rules are in `AGENTS.md` (imported above so they always load). They are
+   binding and win over everything here.
 2. The Earnalism Autonomous Media Studio programme keeps its state in `docs/media-studio/`.
    Start every session at `docs/media-studio/RESUME.md`, then `CHECKPOINT.json`, then take the
    next eligible package from `TASK_LEDGER.json`. Do not restart finished work.

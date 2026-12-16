@@ -12,8 +12,15 @@ Root/Integration owns provider mutations; this skill prepares and stages.
   GET after an entitlement check, never cached (`contracts/cache-policy.json`
   `private_r2_film`). Films built from stills and narration are small (the 21-minute
   বিচারক film-01 is about 13 MB), so adaptive streaming is not needed.
-- **YouTube and other social destinations get reels, Shorts and trailers**, each pointing to
-  the full film on Maison. Full films are not posted to social platforms.
+- **Full films are published on YouTube, for all four pillars** (owner decision,
+  16 December 2026: "Full films on YouTube"; this replaces the 24 November rule that kept
+  full films off social platforms). Long-form YouTube is the revenue engine of the
+  media-studio mandate (`docs/media-studio/MASTER_MANDATE.md`). A film still goes out only
+  when its rights and clearance are complete, its acceptance contract is met, and either the
+  owner says so or a standing publication authorisation approved by the owner covers it.
+  The Maison route above stays available.
+- **Instagram and other social destinations get reels, Shorts and trailers**, each pointing to
+  the full film on YouTube.
 - Maison's film delivery path (grant endpoint and player) is not built yet; until it is,
   films are produced, reviewed and archived but not offered on Maison.
 - Access defaults to `free`, matching the Reader offering.

@@ -753,13 +753,13 @@
    "source": "revenue research; red-team",
    "draft_class": "-",
    "redteam": "-",
-   "class": "DEFER",
-   "reason": "The publishing rule says full films are not posted to social platforms; the growth plan launches with three on YouTube. Every revenue row waits on this one sentence.",
-   "evidence": "references/publishing.md against references/distribution-strategy.md",
-   "test": "The owner's sentence",
+   "class": "ADOPT",
+   "reason": "Decided by the owner on 16 December 2026: \"Full films on YouTube\", for all four pillars. The publishing rule now says so; rights, clearance, acceptance and the publication authorisation still apply to every film.",
+   "evidence": "references/publishing.md; AGENTS.md owner decision of 16 December 2026",
+   "test": "Kill if the owner withdraws the decision; no full film has been published yet, so the rule itself is unexercised",
    "status": "NOT EXERCISED",
    "owner_decision": true,
-   "where": [],
+   "where": ["references/publishing.md"],
    "scores": null
   },
   {

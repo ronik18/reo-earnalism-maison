@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T12:10Z",
+  "at": "2026-12-16T13:20Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -24,7 +24,7 @@
   "agents_running": [],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
   "next_package": "G1 and D4",
-  "next_step": "Owner decision needed first on where full films are published (see PREREQUISITES owner action 10). Then G1: flagship sources, script and frozen acceptance contract; D4: deterministic rendering lane (install Blender/Manim, one planetary test shot).",
+  "next_step": "Owner decided on 16 Dec: full films on YouTube, all four pillars (AD-14). Next: G1 flagship sources, script and frozen acceptance contract (visual references still to be located by the owner); D4 deterministic rendering lane (install Blender/Manim, one planetary test shot).",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",
