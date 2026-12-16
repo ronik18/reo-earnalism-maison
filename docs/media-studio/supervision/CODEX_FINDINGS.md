@@ -245,3 +245,9 @@ the existing route plus what the programme still lacks (pilot-envelope accountin
 under the programme with the owner's word); the review's nine failure modes are to be checked against the existing
 route before its next job. No spend, no provider change.
 
+Update, 2026-12-16T17:38Z, discrepancy 4 (ACT-006, Modal ceilings): the owner answered the question in this session: "9 Dec no cap
+stands". `AGENTS.md` now carries the 9 December sentence and this confirmation as an amendment, so the three records
+agree: the repository's Modal ceilings are the US$100000 code ceiling. Nothing was changed in the rates file, the code,
+the skill text or at the provider. Unchanged: the provider's own workspace limit, the modal-jobs workflow and logging
+rule, and the pilot envelope, which does not include Modal and is not widened by this.
+
