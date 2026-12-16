@@ -24,7 +24,7 @@ decide, an open entry (LR-027, LR-029) and a checklist line below.
 | 2 | `refpipe-sheets-spec --input SHEETS_IN.json` then `job sheets --spec` (3 candidates per anchor or plate) | root |
 | 3 | `check-candidates --job <sheets job>` and `still-review sheet --job <sheets job>` (independent reviewer) | root |
 | 4 | The owner's one sitting: sheet picks, voice, pronunciation list, quote; root records it with `owner-sitting --quote "..." --by <owner>` | **owner** |
-| 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
+| 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line, or the owner's `--signoff NAME` of a reviewed candidate with no defect above medium, see "The owner's sign-off"); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
 | 6 | `plan-shots --approve` per scene (V2, V3, V4 hard; V1?, V3?, V4?, V5? advice; unheard splits listed), then `heard` for each split | root and a listener |
 | 7 | `refpipe-compose --shots` (learned guards applied), `refpipe-batches`; for any item edited from an existing still, the source canon pass first (`still-review sheet`/`record` over each source, section 6, S10); then the **pilot** edit job (section 4) | root and an independent reviewer |
 | 8 | `preflight-spend --runpod-requests`, then `modal-request --backend runpod` (spend facts printed) | spend: **owner's** authority |
@@ -281,6 +281,19 @@ What the code holds:
 - **Look at the masks before the run.** `mask-preview <job> --root <title>` writes each masked source with the region
   the model may repaint left bright (`review/mask-preview-<job>/`); a box is pixel coordinates typed by hand.
 - `refpipe-freeze` accepts a clean candidate of a sheets job, or of a touchup or edit job whose target is `refs`.
+- **The owner's sign-off (owner, 16 Dec 2026: "No high defect, you sign off").** A candidate the check line does not
+  call clean is frozen only when all of these hold: the owner names that sheet (`--signoff NAME`, once per name, with
+  the usual `--by` and `--quote`); a reviewer looked at that very picture (`review/still-review.json` holds a record
+  of its sha256); and the record holds no defect above medium (a high, critical or unknown severity is never signed
+  off). The freeze prints, and keeps in `refs.json` (`signed_off`) and in the record, the reviewer's medium and low
+  defects and the check line's own rows that did not pass (`fail:<detector>`, `unreviewed:<detector>`), so the owner
+  sees what the sign-off carries. A picture nobody reviewed is never frozen; a check report older than the review is
+  run again first; the mask, heal and precision rules take no sign-off. A name not signed off still needs a clean
+  candidate, and a clean candidate on which a reviewer has since recorded a medium or high defect is refused until the
+  check line is run again. `clean` itself is unchanged: a signed-off sheet is not called clean anywhere.
+- A reference sheet's hands and faces rows are read only from the sheet gate's own verdict of that very file
+  (`gate-candidates`: schema `eav.sheet-gate/1` and the file's sha256). A hand-written or notebook verdict is no gate
+  of a sheet, and a verdict that says it could not judge (`needs_review`) is unreviewed, never a pass.
 
 Review steps, as for a sheets candidate: open every `<key>--c1.png` (and a touchup's `<key>--mask.png`) at full size,
 `check-candidates --job <fix job>`, the independent canon review (`still-review sheet --job <fix job>`, then `record`),

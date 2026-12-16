@@ -781,6 +781,21 @@ class FreezeTests(MaskedEditBase):
                              BY, QUOTE, replace=True)
         self.assertIn("inputs.zip cannot be read", str(caught.exception))
 
+    def test_without_the_zip_a_masked_row_with_no_comparison_is_not_read_as_no_mask(self):
+        zip_path = self.built()
+        files = {"anchor-giant-winter--c1.png": png_of(self.good())}
+        paths = self.imported("edit-refs-1", files, **BF16_RUN)
+        check_report(self.root, "edit-refs-1", files)
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        zip_path.unlink()
+        for row in doc["candidates"]:      # a report that knows the item is masked and holds no comparison for it
+            row["mask_outside"], row["masked"] = None, True
+        importcheck.report_path(self.root, "edit-refs-1").write_text(json.dumps(doc))
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze("edit-refs-1")
+        self.assertIn("holds no comparison outside the mask", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
     def test_a_whole_image_edit_has_no_mask_to_hold(self):
         self.built("edit-refs-2", mask=None)
         files = {"anchor-giant-winter--c1.png": png_of(textured(seed=31))}
@@ -1009,6 +1024,21 @@ class CheckLineWithoutTheZipTests(MaskedEditBase):
                          {"anchor-giant-winter--c1.png": "pass", "anchor-giant-winter--c2.png": "fail"})
         # a file the current import check never saw, in a job with masked items: not judged, so not passed
         (paths["anchor-giant-winter--c1.png"]).write_bytes(png_of(self.good(seed=22)))
+        _, _, rows = self.rows()
+        fix = rows["anchor-giant-winter--c1.png"]["detections"]["fix_outside"]
+        self.assertEqual(fix["verdict"], "unreviewed", fix)
+
+    def test_an_older_reports_failed_mask_row_is_never_read_as_not_a_masked_edit(self):
+        # final review, 16 Dec 2026: the record's model block lists no mask, the zip is gone, and the only import check
+        # is an older one that failed this very file outside its mask: unreviewed, never "pass: not a masked edit"
+        zip_path = self.built()
+        files = {"anchor-giant-winter--c1.png": png_of(self.leaked())}
+        paths = self.imported("edit-refs-1", files)          # a record whose model block lists no masked item
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        self.assertEqual(doc["candidates"][0]["mask_outside"]["verdict"], "fail")
+        importcheck.report_path(self.root, "edit-refs-1").write_text(
+            json.dumps({k: v for k, v in doc.items() if k != "check_version"}))
+        zip_path.unlink()
         _, _, rows = self.rows()
         fix = rows["anchor-giant-winter--c1.png"]["detections"]["fix_outside"]
         self.assertEqual(fix["verdict"], "unreviewed", fix)

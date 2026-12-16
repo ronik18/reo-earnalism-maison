@@ -3,6 +3,8 @@
   python3 -m eav.cli init <source.json> --root <dir> [--slug <maison-edition-slug>]
   python3 -m eav.cli plan --root <dir>
   python3 -m eav.cli rebase-source <corrected export.json> --root <dir> --reason "<why>"
+                         [--against <saved real source text> --against-name "<which printing>"]
+                         (--against is needed when a word changes: every changed reading must stand in it)
                          (a corrected revision of the SAME edition: same language, units and paragraph
                           count per unit; maps plan anchors by position, refreshes plan text, keeps
                           scene ids and still keys; supersedes never-run film narration built from the
@@ -3537,6 +3539,40 @@ def _rebase_plan(plan, old_src, new_src, amap, umap, lang):
     return new_plan, changed_scenes, changed_units
 
 
+def _against_real_source(args, cur, new, cur_path, new_path) -> dict:
+    """Owner rule, 16 Dec 2026: a manuscript is corrected only after it is compared with the real source text. A
+    revision that changes a word needs --against <a saved copy of the printed or scan-backed text> and --against-name
+    <which printing it is>; every changed reading, with a few letters on each side, must stand in that text. A reading
+    the source does not have is refused whoever proposed it: a word that sounds wrong is not evidence. Returns the
+    comparison record (eav/sourcecompare.py); nothing is written here."""
+    from . import prove, sourcecompare
+    against, name = getattr(args, "against", None), (getattr(args, "against_name", None) or "").strip()
+    usage = (f'{PROG} rebase-source {new_path} --root {args.root} --reason "<why>" --against <saved real source text> '
+             '--against-name "<which printing: title, year, where it was read>"')
+    if not against or not name:
+        raise Stop("this revision changes the text, and a manuscript is corrected only against the real source text "
+                   "(owner, 16 Dec 2026): save the page or text of the printed or scan-backed source to a file and "
+                   "name it", usage)
+    if not Path(against).is_file():
+        raise Stop(f"{against} is not a file", usage)
+    try:
+        source = sourcecompare.source_text(against)
+    except (OSError, UnicodeDecodeError) as e:
+        raise Stop(f"{against} cannot be read as text ({type(e).__name__})", usage) from None
+    old_text, new_text = prove.edition_text(cur), prove.edition_text(new)
+    if not sourcecompare.compare(new_text, source)["found"]:
+        raise Stop(f"{against} does not hold this work: no run of 30 letters of the corrected text stands in it",
+                   "Save the right page of the real source and pass it with --against")
+    unsupported = sourcecompare.unsupported_changes(old_text, new_text, source)
+    if unsupported:
+        shown = "; ".join(f"{u['old']!r} -> {u['new']!r} near {u['near']!r}" for u in unsupported[:5])
+        raise Stop(f"{len(unsupported)} changed reading(s) are not in {name}: {shown}"
+                   + (" ..." if len(unsupported) > 5 else "") + "; nothing was changed",
+                   "Keep the edition as printed, or compare with the printing that has these readings and name it")
+    return sourcecompare.record(new_path, new_text, against, name, url=getattr(args, "against_url", None),
+                                changes=unsupported, now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
 def cmd_rebase_source(args):
     """Move this title root to a corrected revision of the same edition (references/
     production-record.md, "Correcting a published text"). Everything is checked before any write."""
@@ -3593,6 +3629,8 @@ def cmd_rebase_source(args):
         mapping.append({"unit": ui, "old_unit_id": ou["unit_id"], "new_unit_id": nu["unit_id"],
                         "paragraphs": paras})
 
+    comparison = _against_real_source(args, cur, new, cur_path, new_path) if changed else None
+
     plan_path = rec.root / "plan.json"
     new_plan, changed_scenes, changed_units = None, [], []
     if plan_path.is_file():
@@ -3646,6 +3684,11 @@ def cmd_rebase_source(args):
               "narration_stale": stale_text, "superseded_narration_jobs": superseded,
               "stale_narration_jobs": stale,
               "kept": "stills and music (text-independent: scene ids and still keys unchanged)"}
+    if comparison is not None:
+        cmp_path = _write_json(rec.root / "review" / f"source-comparison-{new_rev}.json", comparison)
+        detail["source_comparison"] = {"file": cmp_path.relative_to(rec.root).as_posix(),
+                                       "sha256": sha256_file(cmp_path),
+                                       "compared_with": comparison["compared_with"]}
     diff_path = _write_json(rec.root / "rebases" / f"{old_rev}-to-{new_rev}.json",
                             {"schema": "earnalism.audiovisual-source-rebase.v1", **detail})
     if new_plan is not None:
@@ -3684,6 +3727,9 @@ def cmd_rebase_source(args):
         print(f"Superseded never-run narration from the old text: {', '.join(superseded)}.")
     if stale:
         print(f"Imported narration now stale (film refuses it): {', '.join(stale)}.")
+    if comparison is not None:
+        print(f"Every changed reading stands in {comparison['compared_with']['name']} "
+              f"({detail['source_comparison']['file']}).")
     print("Stills and music kept: they are text-independent."
           + (" Narration is rebuilt from the corrected text." if stale_text else ""))
 
@@ -13619,7 +13665,7 @@ SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", 
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
-ACCEPTANCE_PREFIXES = ("prove-", "measure-")   # acceptance records sit beside the film route: its Next: line is not theirs
+ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -13701,6 +13747,10 @@ def _parser():
     s = add("rebase-source")
     s.add_argument("source", help="the corrected export of the same edition")
     s.add_argument("--reason", required=True, help="why the text was corrected (owner approval)")
+    s.add_argument("--against", help="a saved copy (text or HTML) of the real source text; needed when the revision "
+                                     "changes a word: every changed reading must stand in it")
+    s.add_argument("--against-name", help="which printing or transcription --against is (title, year, where read)")
+    s.add_argument("--against-url", help="where --against was read, for the record")
     s = add("job")
     s.add_argument("kind", choices=colab_jobs.KINDS)
     s.add_argument("--rates", required=True)

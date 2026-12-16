@@ -51,13 +51,21 @@ class RebaseSourceTests(unittest.TestCase):
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
         self.new = self.d / "source-r-2.json"
         self.new.write_text(json.dumps(corrected()), encoding="utf-8")
+        # the real source text the corrected revision is checked against (owner rule, 16 Dec 2026): a saved page of
+        # the printing, with a header and a footer that are not part of the work
+        self.printing = self.d / "printing-1888.html"
+        self.printing.write_text("<html><head><style>p{margin:0}</style></head><body><h1>The Happy Prince and Other "
+                                 "Tales</h1>" + "".join(f"<p>{p['text']}</p>" for u in corrected()["units"]
+                                                        for p in u["paragraphs"])
+                                 + "<p>Printed in London.</p></body></html>", encoding="utf-8")
 
     def init_and_plan(self):
         self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def rebase(self, path=None):
-        return run("rebase-source", path or self.new, "--root", self.root, "--reason", "scan fix")
+        return run("rebase-source", path or self.new, "--root", self.root, "--reason", "scan fix",
+                   "--against", self.printing, "--against-name", "The Happy Prince and Other Tales, 1888, saved page")
 
     def plan(self):
         return json.loads((self.root / "plan.json").read_text(encoding="utf-8"))
@@ -228,6 +236,78 @@ class RebaseSourceTests(unittest.TestCase):
                          before)
         self.assertFalse((self.root / "source-r-1.json").exists())
         return out
+
+    # --- the real source text (owner rule, 16 Dec 2026) -----------------------------------------
+
+    def state(self):
+        return ((self.root / "source.json").read_bytes(), (self.root / "record.json").read_bytes(),
+                (self.root / "plan.json").read_bytes(), sorted(p.name for p in self.root.rglob("*") if p.is_file()))
+
+    def test_a_text_change_is_refused_without_the_real_source_text(self):
+        self.init_and_plan()
+        before = self.state()
+        code, out = run("rebase-source", self.new, "--root", self.root, "--reason", "it sounds wrong")
+        self.assertEqual(code, 2, out)
+        self.assertIn("corrected only against the real source text", out)
+        self.assertIn("--against", out)
+        self.assertEqual(self.state(), before)
+        code, out = run("rebase-source", self.new, "--root", self.root, "--reason", "x", "--against", self.printing)
+        self.assertEqual(code, 2, out)              # a source nobody named cannot be checked again
+        self.assertEqual(self.state(), before)
+
+    def test_a_reading_the_real_source_does_not_have_is_refused(self):
+        self.init_and_plan()
+        before = self.state()
+        old = self.d / "printing-old.txt"           # the printing has the current words, not the proposed ones
+        old.write_text("\n".join(p["text"] for u in SOURCE["units"] for p in u["paragraphs"]), encoding="utf-8")
+        code, out = run("rebase-source", self.new, "--root", self.root, "--reason", "modernised",
+                        "--against", old, "--against-name", "first printing")
+        self.assertEqual(code, 2, out)
+        self.assertIn("changed reading(s) are not in first printing", out)
+        self.assertIn("nothing was changed", out)
+        self.assertEqual(self.state(), before)
+
+    def test_a_file_that_does_not_hold_the_work_is_refused(self):
+        self.init_and_plan()
+        before = self.state()
+        other = self.d / "other.txt"
+        other.write_text("An entirely different book about ships and the sea, with not a garden in it. " * 4,
+                         encoding="utf-8")
+        code, out = run("rebase-source", self.new, "--root", self.root, "--reason", "x",
+                        "--against", other, "--against-name", "another book")
+        self.assertEqual(code, 2, out)
+        self.assertIn("does not hold this work", out)
+        self.assertEqual(self.state(), before)
+        code, out = run("rebase-source", self.new, "--root", self.root, "--reason", "x",
+                        "--against", self.d / "missing.txt", "--against-name", "a file that is not there")
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.state(), before)
+
+    def test_the_comparison_is_kept_with_the_rebase(self):
+        self.init_and_plan()
+        code, out = self.rebase()
+        self.assertEqual(code, 0, out)
+        self.assertIn("Every changed reading stands in The Happy Prince and Other Tales, 1888, saved page", out)
+        kept = json.loads((self.root / "review" / "source-comparison-r-2.json").read_text(encoding="utf-8"))
+        self.assertEqual(kept["schema"], "eav.source-comparison/1")
+        self.assertTrue(kept["agrees"])
+        self.assertEqual(kept["unsupported_changes"], [])
+        self.assertEqual(kept["compared_with"]["file"], "printing-1888.html")
+        ev = [e for e in self.events() if e["stage"] == "rebase_source"][-1]["detail"]
+        self.assertEqual(ev["source_comparison"]["file"], "review/source-comparison-r-2.json")
+        self.assertEqual(ev["source_comparison"]["compared_with"]["sha256"], kept["compared_with"]["sha256"])
+
+    def test_a_revision_that_changes_no_word_needs_no_comparison(self):
+        self.init_and_plan()
+        same_words = corrected()
+        for n, (u, p) in enumerate(((u, p) for u in same_words["units"] for p in u["paragraphs"])):
+            p["text"] = [q for v in SOURCE["units"] for q in v["paragraphs"]][n]["text"]
+        path = self.d / "ids-only.json"
+        path.write_text(json.dumps(same_words), encoding="utf-8")
+        code, out = run("rebase-source", path, "--root", self.root, "--reason", "new anchor ids")
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 paragraph(s) changed", out)
+        self.assertFalse((self.root / "review" / "source-comparison-r-2.json").exists())
 
     def test_refuses_a_different_edition(self):
         self.init_and_plan()

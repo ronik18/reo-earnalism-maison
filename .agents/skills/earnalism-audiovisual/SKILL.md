@@ -134,7 +134,7 @@ Fix the cause (redo the still or take, `touchup`, `clip-touchup`, `edit`); a fai
 
 ## Correcting a published text
 
-An owner-approved correction (a new live revision of the **same** edition) never gets a second root: re-export it and run `rebase-source <corrected export.json> --root <dir> --reason "<owner approval>"` (same edition, language and unit and paragraph counts, else a new root; anchors mapped by position; never-run film narration from the old text superseded, imported film narration marked stale; stills and music kept), then `job narration` ([record](references/production-record.md), Correcting a published text).
+An owner-approved correction (a new live revision of the **same** edition) never gets a second root: re-export it and run `rebase-source <corrected export.json> --root <dir> --reason "<owner approval>" --against <saved real source text> --against-name "<which printing>"` (a changed word must stand in the real source, compared first with `source-compare`; same edition, language and unit and paragraph counts, else a new root; anchors mapped by position; never-run film narration from the old text superseded, imported film narration marked stale; stills and music kept), then `job narration` ([record](references/production-record.md), Correcting a published text).
 
 ## Stop conditions (exact behaviour)
 

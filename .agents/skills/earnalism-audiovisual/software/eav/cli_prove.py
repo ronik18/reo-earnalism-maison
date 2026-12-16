@@ -12,6 +12,8 @@ Every file is under <root>/prove/. A ledger is appended to; a frozen contract an
   prove-test         append a test row against a requirement or rejection criterion of the frozen contract
   prove-exact-text   compare a caption sidecar or transcript with the edition, letter for letter, allowing only the
                      requirement's approved deviations; with --test-id the result is recorded as a test row
+  source-compare     compare a title's edition (source.json, or --export) with a saved copy of the real source text
+                     and keep the record; a manuscript is corrected only after this (owner, 16 Dec 2026)
   prove-defect       append a defect with its timestamps, modality, severity and root cause
   prove-resolve      append a defect's new status: fixed (version, evidence, regression check), accepted, wontfix, open
   prove-score        append a reviewer's scorecard from a JSON file {"scores", "inspected", "notes"}
@@ -140,6 +142,47 @@ def cmd_prove_test(args) -> int:
 
 
 @_guard
+def cmd_source_compare(args) -> int:
+    """The edition beside the real source text, letter for letter (eav/sourcecompare.py). Exit 0 when they agree, 1 when
+    a reading differs or the work is not in the file. The record is written to <root>/review/source-comparison-
+    <revision>.json (or --out) and is never the clearance: rights stay with book production and the owner."""
+    from datetime import datetime, timezone
+
+    from . import sourcecompare
+    root = Path(args.root)
+    export = Path(args.export) if args.export else root / "source.json"
+    doc = _json(export)
+    name = (args.against_name or "").strip()
+    if not name:
+        raise prove.Refused("pass --against-name <which printing or transcription the file is: title, year, where it was "
+                            "read>; a comparison with an unnamed text cannot be repeated")
+    if not Path(args.against).is_file():
+        raise prove.Refused(f"{args.against} is not a file: save the page or text of the real source first")
+    try:
+        rec = sourcecompare.record(export, prove.edition_text(doc), args.against, name, url=args.against_url,
+                                   now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    except (OSError, UnicodeDecodeError) as e:
+        raise prove.Refused(f"{args.against} cannot be read as text ({type(e).__name__})") from None
+    rec["manuscript"]["revision_id"] = doc.get("revision_id")
+    got = rec["result"]
+    if not got["found"]:
+        print(f"source-compare: NOT FOUND: no run of 30 letters of the edition stands in {args.against}; "
+              "nothing was written")
+        return 1
+    print(f"source-compare: {'AGREES' if rec['agrees'] else 'DIFFERS'}: {got['manuscript_letters']} edition letters "
+          f"against {name}; differences: {len(got['differences'])}; {got['outside_letters']} letters of the file are "
+          "outside the work")
+    for d in got["differences"][:20]:
+        print(f"  - edition {d['manuscript']!r}, source {d['source']!r}, near {d['near']!r}")
+    out = Path(args.out) if args.out else root / "review" / f"source-comparison-{doc.get('revision_id') or 'export'}.json"
+    if out.exists() and not args.out:
+        raise prove.Refused(f"{out} exists: a kept comparison is not overwritten; pass --out <another file>")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rec, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"Wrote {out}.")
+    return 0 if rec["agrees"] else 1
+
+
 def cmd_prove_exact_text(args) -> int:
     def read(path):
         try:
@@ -164,6 +207,8 @@ def cmd_prove_exact_text(args) -> int:
                f"{', '.join(got['approved_missing']) or 'none'}; other differences: {len(got['other_differences'])}")
     print(f"prove-exact-text: {got['result']}" + (" on the text with one letter removed" if args.negative else "")
           + f": {summary}")
+    for problem in got.get("deviation_problems") or ():
+        print(f"  - approved deviation not usable: {problem}")
     for d in got["other_differences"][:20]:
         print(f"  - edition {d['edition']!r}, spoken {d['spoken']!r}, near {d['near']!r}")
     caught = got["result"] == "FAIL"
@@ -219,6 +264,8 @@ def cmd_prove_resolve(args) -> int:
         resolution["regression_checked"] = True
     if args.reason:
         resolution["reason"] = args.reason
+    if args.duplicate_of:
+        resolution["duplicate_of"] = args.duplicate_of
     row = prove.resolve_defect(args.root, args.id, args.status, resolution, args.by, owner_quote=args.owner_quote)
     print(f"prove-resolve: {row['id']} is {row['status']}"
           + (f" in {row['resolution']['fixed_in']}" if row["status"] == "fixed" else "")
@@ -387,7 +434,8 @@ def register(add, commands) -> None:
     s.add_argument("--predates-contract", action="store_true", help="the film was made before the contract was written")
     s.add_argument("--spend", metavar="JSONFILE",
                    help="the acceptance run's cumulative spend up to this version: {iterations, colab_cu, modal_usd, "
-                        "hosted_credits, wall_hours}; the verdict holds it against the contract's budget")
+                        "hosted_credits, wall_hours}; the verdict holds it against the contract's budget, and "
+                        "a budget figure with no recorded spend (0 included) keeps the verdict pending")
     s.add_argument("--note", help="one line about this version")
     s.add_argument("--by", required=True, help="who registers it")
     s = put("prove-test", cmd_prove_test,
@@ -398,7 +446,9 @@ def register(add, commands) -> None:
     s.add_argument("--version", required=True, help=version)
     s.add_argument("--expected", required=True, help="the expected result")
     s.add_argument("--actual", required=True, help="what was seen; for NOT TESTED, the reason it was not tested")
-    s.add_argument("--evidence", required=True, help="a file under the root (path or path#anchor), or what was inspected, in words")
+    s.add_argument("--evidence", required=True,
+                   help="a file under the root (path or path#anchor), or 'words:' followed by what was inspected; a "
+                        "PASS needs one of the two")
     s.add_argument("--result", required=True, help="PASS, FAIL or \"NOT TESTED\"")
     s.add_argument("--negative", action="store_true",
                    help="a negative test: the check was given a known-bad input and PASS means it rejected it")
@@ -406,6 +456,14 @@ def register(add, commands) -> None:
                    help="the approved deviations of the requirement that the result relied on, as the frozen contract "
                         "lists them; an id it does not list is refused")
     s.add_argument("--by", required=True, help="who ran the test")
+    s = put("source-compare", cmd_source_compare,
+            help="compare the title's edition with a saved copy of the real source text, letter for letter, and keep "
+                 "the record under review/; before any manuscript correction (rebase-source --against)")
+    s.add_argument("--export", help="the export to compare (default: the root's source.json)")
+    s.add_argument("--against", required=True, help="a saved copy (text or HTML) of the printed or scan-backed source")
+    s.add_argument("--against-name", required=True, help="which printing or transcription it is (title, year, where read)")
+    s.add_argument("--against-url", help="where it was read, for the record")
+    s.add_argument("--out", help="write the record here instead of review/source-comparison-<revision>.json")
     s = put("prove-exact-text", cmd_prove_exact_text,
             help="compare what is spoken or captioned with the edition, letter for letter (spacing and punctuation "
                  "are not compared); only the requirement's approved deviations may differ, each once and each "
@@ -436,14 +494,19 @@ def register(add, commands) -> None:
     s.add_argument("--systemic", action="store_true", help="the cause will recur in other films unless the skill changes")
     s = put("prove-resolve", cmd_prove_resolve,
             help="append a defect's new status (the earlier rows are kept): fixed needs --fixed-in, --evidence and "
-                 "--regression-checked; accepted or wontfix needs --reason, and on a critical defect --owner-quote")
+                 "--regression-checked; accepted or wontfix needs --reason, and on a critical or high defect "
+                 "--owner-quote (or, for wontfix, --duplicate-of an open defect at least as severe)")
     s.add_argument("--id", required=True, help="the defect id (D-001, ...)")
     s.add_argument("--status", required=True, help=", ".join(prove.DEFECT_STATUSES))
     s.add_argument("--fixed-in", help="the later version the fix is in")
-    s.add_argument("--evidence", help="what shows the defect is gone: a file under the root, or what was inspected")
+    s.add_argument("--evidence", help="what shows the defect is gone: a file under the root (path or path#anchor), or "
+                                      "'words:' followed by what was inspected")
     s.add_argument("--regression-checked", action="store_true", help="the fix was checked for what it may have broken")
     s.add_argument("--reason", help="why the defect is accepted or left")
-    s.add_argument("--owner-quote", help="the owner's own words; needed to accept or leave a critical defect")
+    s.add_argument("--owner-quote", help="the owner's own words; needed to accept or leave a critical or high defect")
+    s.add_argument("--duplicate-of", metavar="ID",
+                   help="with --status wontfix: the open defect, at least as severe, that carries the same finding; "
+                        "needs no --owner-quote")
     s.add_argument("--by", required=True, help="who resolves it")
     s = put("prove-score", cmd_prove_score,
             help="append a reviewer's scorecard to <root>/prove/scores.jsonl: every dimension 0-10, or null for a "
@@ -460,7 +523,8 @@ def register(add, commands) -> None:
     s.add_argument("--gate", required=True, help="a gate id of the contract")
     s.add_argument("--version", required=True, help=version)
     s.add_argument("--satisfied", required=True, choices=("yes", "no"))
-    s.add_argument("--evidence", required=True, help="a file under the root, or what was inspected")
+    s.add_argument("--evidence", required=True,
+                   help="a file under the root (path or path#anchor), or 'words:' followed by what was inspected")
     s.add_argument("--by", required=True, help="who records it")
     s.add_argument("--owner-quote", help="the owner's own words")
     s = put("prove-verdict", cmd_prove_verdict,

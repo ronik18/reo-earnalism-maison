@@ -259,10 +259,14 @@ def test_the_module_never_downloads():
 
 
 # ------------------------------------------------------------------------------------------------ the check line reads it
-def gate_file(p, **kw):
+def gate_file(p, notebook=False, **kw):
+    """A gate verdict beside the picture: the sheet gate's own (its schema and this file's sha256), or with `notebook`
+    the Colab notebook's, which carries neither and is the gate of a film still only."""
     doc = {"eyes": 0, "hands_detached": False, "anachronisms": [], "anchor_similarity": None, "pass": True,
-           "needs_review": False, "notes": [], **kw}
-    p.with_name(p.stem + ".gate.json").write_text(json.dumps(doc), encoding="utf-8")
+           "needs_review": False, "notes": [],
+           **({} if notebook else {"schema": sheetgate.SCHEMA, "image_sha256": sha(p.read_bytes())}), **kw}
+    p.with_name(p.stem + ".gate.json").write_text(json.dumps({k: v for k, v in doc.items() if v is not ...}),
+                                                  encoding="utf-8")
 
 
 ANCHOR_SHOT = {"sheet": "anchor", "key": "anchor-keeper-day", "subject": "reference anchor", "bible_refs": ["keeper"]}
@@ -276,7 +280,7 @@ def test_an_anchor_sheet_may_show_its_character_more_than_once(tmp_path):
     assert checkline.detect_faces(p, ANCHOR_SHOT)["verdict"] == "pass"
     # a film still keeps the bound: more eyes than its cast can have is an extra face (unchanged)
     still = write(tmp_path, "f01s003-4--c1.png", KEEPER)
-    gate_file(still, eyes=6)
+    gate_file(still, notebook=True, eyes=6)
     assert checkline.detect_faces(still, {"subject": "x", "bible_refs": ["keeper"]})["verdict"] == "fail"
     gate_file(p, eyes=3, faces=2, notes=["frontal face with 1 visible eye(s)"], **{"pass": False})
     assert checkline.detect_faces(p, ANCHOR_SHOT)["verdict"] == "fail"
@@ -302,8 +306,42 @@ def test_a_gate_verdict_of_another_picture_is_not_read(tmp_path):
     for fn in (checkline.detect_hands, checkline.detect_faces):
         v = fn(p, PLATE_SHOT)
         assert v["verdict"] == "unreviewed" and "another picture" in v["detail"]
-    gate_file(p, faces=0, hands=0)                      # the notebook's verdicts carry no sha256: read as before
+    gate_file(p, faces=0, hands=0)                      # gated again: this picture's verdict
     assert checkline.detect_hands(p, PLATE_SHOT)["verdict"] == "pass"
+
+
+def test_a_sheet_is_read_only_from_the_sheet_gates_own_verdict_of_this_file(tmp_path):
+    # final review, 16 Dec 2026: a hand-written {"pass": true}, the notebook's verdict (no schema, no sha256) and a
+    # sheet gate verdict that names no picture are no gate of a reference sheet
+    p = write(tmp_path, PLATE, YARD)
+    for doc in ({"pass": True}, {"pass": True, "schema": sheetgate.SCHEMA},
+                {"pass": True, "image_sha256": sha(p.read_bytes())}):
+        p.with_name(p.stem + ".gate.json").write_text(json.dumps(doc), encoding="utf-8")
+        for fn in (checkline.detect_hands, checkline.detect_faces):
+            assert fn(p, PLATE_SHOT)["verdict"] == "unreviewed", doc
+    gate_file(p, notebook=True, faces=0, hands=0)
+    assert checkline.detect_hands(p, PLATE_SHOT)["verdict"] == "unreviewed"
+    still = write(tmp_path, "f01s003-4--c1.png", KEEPER)   # a film still is read from the notebook's verdict, as before
+    gate_file(still, notebook=True, eyes=2)
+    assert checkline.detect_hands(still, {"subject": "x", "bible_refs": ["keeper"]})["verdict"] == "pass"
+
+
+def test_a_sheet_the_gate_could_not_judge_is_unreviewed_never_passed(tmp_path):
+    # final review, 16 Dec 2026: needs_review read as a pass when its note was not one of the known prefixes
+    p = write(tmp_path, ANCHOR, KEEPER)
+    rows = lambda: (checkline.detect_hands(p, ANCHOR_SHOT)["verdict"], checkline.detect_faces(p, ANCHOR_SHOT)["verdict"])
+    gate_file(p, eyes=1, faces=1, needs_review=True, notes=["profile face with 1 visible eye(s)"], **{"pass": False})
+    assert rows() == ("pass", "unreviewed")                 # the note is plainly the face check's
+    gate_file(p, eyes=2, faces=1, needs_review=True, notes=[], **{"pass": False})
+    assert rows() == ("unreviewed", "unreviewed")           # nothing says which check could not judge
+    gate_file(p, eyes=2, faces=1, needs_review=True, notes=["something new the gate may say one day"],
+              **{"pass": False})
+    assert rows() == ("unreviewed", "unreviewed")
+    gate_file(p, eyes=2, faces=1, needs_review=True, notes=["a hand could not be judged attached or detached: x"],
+              **{"pass": False})
+    assert rows() == ("unreviewed", "pass")
+    gate_file(p, eyes=2, faces=1)
+    assert rows() == ("pass", "pass")
 
 
 def test_what_the_gate_writes_is_what_the_check_line_reads(tmp_path):

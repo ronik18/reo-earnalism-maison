@@ -51,8 +51,23 @@ def cmd_freeze(args):
     if not (args.by or "").strip() or not (args.quote or "").strip():
         raise ValueError("pass --by <who picked> and --quote <the owner's own words choosing these picks>; a frozen "
                          "pick is the owner's and the record shows it")
-    out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()))
+    out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()),
+                           signoff=list(args.signoff or ()))
     print(f"Froze {len(picks)} reference(s) in {out}, picked by {args.by.strip()}: {', '.join(sorted(picks))}.")
+    frozen = refsheets.load(args.root)
+    for name in sorted(args.signoff or ()):   # what the owner's sign-off carries, said at the freeze
+        entry = next((sec[name] for sec in frozen.values() if isinstance(sec, dict) and name in sec), {})
+        carried = entry.get("signed_off")
+        if not carried:
+            print(f"  {name}: clean on the check line; the sign-off carries nothing.")
+            continue
+        print(f"  {name}: frozen on the owner's sign-off, reviewed by {carried.get('reviewer') or 'a reviewer'}, with "
+              f"{len(carried['defects'])} recorded defect(s) and {len(carried['machine'])} check line row(s) that did "
+              "not pass:")
+        for d in carried["defects"]:
+            print(f"    - {d.get('severity')} {d.get('kind')}: {d.get('detail') or ''}".rstrip(": "))
+        for m in carried["machine"]:
+            print(f"    - check line {m}")
     from .cli import REPO
     bound = refsheets.bind_bible(args.root, REPO)   # the bible names the frozen refs; the check line reads them there
     if bound:
@@ -169,6 +184,10 @@ def register(add, commands) -> None:
     s.add_argument("--by", help="who picked (required; recorded in refs.json and the record)")
     s.add_argument("--quote", help="the owner's own words choosing these picks (required; recorded)")
     s.add_argument("--replace", action="append", metavar="NAME", help="a frozen name the new pick may replace")
+    s.add_argument("--signoff", action="append", metavar="NAME",
+                   help="a pick the owner signs off by name although the check line does not call it clean: only a "
+                        "reviewed candidate with no defect above medium; its defects are listed and kept (owner, 16 "
+                        "Dec 2026). The mask and precision checks take no sign-off")
     s = add("refpipe-compose", help="reference-v1: shot rows to a Qwen-Image-Edit spec (plate source, anchor refs); "
                                     "with --pending and --after-job, the pass-2 spec of three-character shots")
     s.add_argument("--shots", help="[{key, subject, framing, location, tod, cast: [names]}]")

@@ -101,7 +101,9 @@ BLOOD_WORDS = ("blood", "bloody", "bloodied", "bloodstain", "bloodstained", "blo
 SEVERITIES = ("high", "medium", "low")
 NO_SHOT = "the still's shot was not found in the plan: this check needs it"
 HAND_UNREVIEWED = ("hand check did not run", "a hand could not be judged")
-FACE_UNREVIEWED = ("face check did not run", "a character is expected but no face was detected")
+FACE_UNREVIEWED = ("face check did not run", "a character is expected but no face was detected",
+                   "profile face with")   # the sheet gate's own "could not be judged" for a face in profile
+SHEET_GATE_SCHEMA = "eav.sheet-gate/1"    # sheetgate.SCHEMA: the only gate verdict a reference sheet is read from
 FACE_FAIL = ("frontal face with",)
 AUTHORITY = "standing delegation, owner, 5 Dec 2026"
 
@@ -142,15 +144,41 @@ def _other_picture(path, doc) -> str:
     return f"{Path(path).stem}.gate.json judged another picture (its image_sha256 is not this file's): gate it again"
 
 
+def _not_the_sheet_gate(path, shot, doc) -> str:
+    """Why this verdict is no gate of a reference sheet, else "". A sheet (shot["sheet"]) is read only from the sheet
+    gate's own verdict of this very file: its schema, and an image_sha256 that is this picture's. A hand-written
+    {"pass": true}, or a verdict that names no picture, is not one (final review, 16 Dec 2026)."""
+    if not (shot or {}).get("sheet"):
+        return ""
+    stem = Path(path).stem
+    if doc.get("schema") != SHEET_GATE_SCHEMA:
+        return f"{stem}.gate.json is not a sheet gate verdict ({SHEET_GATE_SCHEMA}): gate the sheet (gate-candidates)"
+    if doc.get("image_sha256") != _sha(path):
+        return f"{stem}.gate.json names no picture or another one (image_sha256 is not this file's): gate it again"
+    return ""
+
+
+def _could_not_judge(doc, mine, others) -> list:
+    """The notes that leave this check unjudged in a sheet gate verdict that says it could not judge (needs_review). The
+    verdict is one flag for the whole picture, so it stands for this check unless every note it gives is plainly the
+    other check's; with no note at all nothing says which check it was, and both are unreviewed."""
+    if doc.get("schema") != SHEET_GATE_SCHEMA or doc.get("needs_review") is not True:
+        return []
+    notes = [str(n) for n in doc.get("notes") or []]
+    if not notes:
+        return ["the sheet gate could not judge the picture and gave no reason"]
+    return [n for n in notes if n.startswith(mine) or not n.startswith(others)]
+
+
 def detect_hands(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
-    if _other_picture(path, doc):
-        return _v("unreviewed", _other_picture(path, doc))
+    if _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc):
+        return _v("unreviewed", _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc))
     if doc.get("hands_detached") is True:
         return _v("fail", "the stills gate found a hand with no body or arm near its wrist")
-    n = _notes(doc, HAND_UNREVIEWED)
+    n = _notes(doc, HAND_UNREVIEWED) or _could_not_judge(doc, HAND_UNREVIEWED, FACE_UNREVIEWED + FACE_FAIL)
     if n:
         return _v("unreviewed", "; ".join(n))
     return _v("pass", "the stills gate's hand check ran and found no detached hand")
@@ -162,8 +190,8 @@ def detect_faces(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
-    if _other_picture(path, doc):
-        return _v("unreviewed", _other_picture(path, doc))
+    if _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc):
+        return _v("unreviewed", _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc))
     bad = _notes(doc, FACE_FAIL)
     if bad:
         return _v("fail", "; ".join(bad))
@@ -177,7 +205,7 @@ def detect_faces(path, shot) -> dict:
     # an anchor sheet shows its one bible character once, in several views or as a group: the cast bounds no eye count
     if shot.get("sheet") != "anchor" and isinstance(eyes, int) and not isinstance(eyes, bool) and eyes > 2 * cast:
         return _v("fail", f"{eyes} eye(s) found where the shot's cast of {cast} has at most {2 * cast}: an extra face")
-    n = _notes(doc, FACE_UNREVIEWED)
+    n = _notes(doc, FACE_UNREVIEWED) or _could_not_judge(doc, FACE_UNREVIEWED, HAND_UNREVIEWED)
     if n:
         return _v("unreviewed", "; ".join(n))
     return _v("pass", f"the stills gate's face check ran: {eyes} eye(s) for a cast of {cast}")
@@ -689,6 +717,9 @@ def _edit_fix(root, job_id: str, masked):
     from . import importcheck
     doc = importcheck.load(root, job_id)
     rows = importcheck.by_sha(doc) if (doc or {}).get("check_version") == importcheck.CHECK_VERSION else {}
+    # an older report never passes a file, but its word that a file was a masked edit still stands: such a file is not
+    # "not a masked edit" because the job's record lists no mask (final review, 16 Dec 2026)
+    older = importcheck.by_sha(doc) if doc and not rows else {}
     how = (f"run the import check where jobs/{job_id}/inputs.zip is (check-candidates there writes "
            f"review/import-check-{job_id}.json), or put the zip back, and check again")
 
@@ -700,7 +731,8 @@ def _edit_fix(root, job_id: str, masked):
                             _outside_words(leak)),
                        **{k: leak[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side", "mask")
                           if leak.get(k) is not None}}
-        elif (row or {}).get("masked") or (masked and stem in masked):
+        elif (row or {}).get("masked") or (masked and stem in masked) \
+                or (older.get(sha) or {}).get("masked") or (older.get(sha) or {}).get("mask_outside") is not None:
             verdict = _v("unreviewed", "a masked edit with no mask_outside row in a current import check of this "
                                        f"file: {how}")
         elif row is not None or (masked is not None and not masked):
