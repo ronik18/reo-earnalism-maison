@@ -1,0 +1,114 @@
+{
+ "target": "refs",
+ "note": "Benchmark of speed-cost-benchmarks.md candidate 2 (16 Dec 2026): the same three masked plates, boxes, seeds, steps and CFG as sheet-fixes-20261215-bf16-plates-in.json (the baseline), with one thing changed: placement gpu (the whole pipeline on the GPU instead of model CPU offload). Benchmark outputs: not for picking.",
+ "items": [
+  {
+   "key": "plate-narrator-house-day",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l4of4",
+    "file": "plate-narrator-house-day--c1.png"
+   },
+   "source_faults": [
+    "off-canon: Prompt asks for bare plain walls with no pictures; an empty gilt-edged picture frame hangs on the right wall above the safe."
+   ],
+   "instruction": "Remove the empty picture frame and its nail from the right wall; continue the bare plain plastered wall behind it, keeping the warm sunlight patch and its sharp diagonal edge exactly where they are",
+   "negative": "picture frame, painting, nail, hook, poster, shelf, blur, smudge",
+   "seed": 1507,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "composition: The chair is pulled out and angled away from the desk, not pushed in as asked.",
+    "style: Light reads as low sunset/dusk raking across the room rather than daylight; Western double-hung sash window."
+   ],
+   "mask": {
+    "boxes": [
+     [
+      698,
+      488,
+      854,
+      740
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l4of4",
+    "file": "plate-nayanjor-glory-night--c2.png"
+   },
+   "source_faults": [
+    "people: Two figures (an old bearded man in a long tunic and a smaller bald figure) stand between the columns at lower left (about x290,y870 and x440,y880); the courtyard must be deserted."
+   ],
+   "instruction": "Remove both people standing between the columns; continue the empty stone floor, column bases and wall behind them so the lamp-lit courtyard is deserted",
+   "negative": "person, man, boy, figure, people, silhouette, shadow of a person, blur, smudge",
+   "seed": 1508,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "off-canon: Many lights are wax candles in or beside clay pots rather than clay oil lamps."
+   ],
+   "mask": {
+    "boxes": [
+     [
+      262,
+      816,
+      350,
+      990
+     ],
+     [
+      420,
+      830,
+      495,
+      988
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "source": {
+    "job": "sheets-thakurda-redo-20261215-l4of4",
+    "file": "plate-nayanjor-ruin-day--c2.png"
+   },
+   "source_faults": [
+    "off-canon: A lit candle on a stand and a lit lantern on a post stand by the columns, directly contradicting 'nothing lit, no lamps or candles'; their warm pools break the flat grey-green daylight."
+   ],
+   "instruction": "Remove the lit candle on its stand and the lit lantern on its post; continue the weathered stone step, floor and column base behind them in flat grey-green daylight with no warm glow",
+   "negative": "candle, lantern, lamp, flame, fire, warm glow, light pool, post, stand, blur, smudge",
+   "seed": 1509,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "source_faults_later": [
+    "off-canon: Banyan reads as a freestanding twisted tree with hanging aerial roots; few roots actually creep over the walls."
+   ],
+   "mask": {
+    "boxes": [
+     [
+      712,
+      830,
+      790,
+      1030
+     ],
+     [
+      900,
+      815,
+      1005,
+      1110
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  }
+ ],
+ "min_vram_gib": 70,
+ "placement": "gpu"
+}
