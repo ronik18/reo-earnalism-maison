@@ -1,14 +1,17 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T14:23:27Z",
+  "heartbeat_at": "2026-12-16T14:42:13Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "1e187d3102d3fb66b28b5391c86bbac9c14be846",
+  "head_when_written": "a5bfcd21811660ef9613ff96f6839b7ff9404d06",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T14:23Z",
-  "next_package": "A4 (run the staged confirmation job once the owner allows the restart), then D2 design review and D4",
-  "next_step": "A4: edit-thakurda-reffix-release3-20261216 is built from 1e187d31 and staged (links valid until 2026-12-16T18:59Z; after that sign again, colab-exchange.md step 2-3). Its files are in a private folder on the owner's Mac (job file, first-pass file, survey probe, runner) and in the session scratchpad (bundle5, clijob5, sign5). The runner was started 14:16 UTC, found no card in two tries, and was stopped by the principal to remove the H100 from its list; restarting it (edit one line of the runner, start it again) was refused by the session's safety check: ask the owner, do not work around it. No Colab session is allocated (checked 14:23 UTC). After a run: read run.log (FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines for the units), exchange-collect, decisions row, update colab-profiles.md status. S2: live reviewer BLOCKED (owner: no additional paid calls); CI green on 4a355e8b. G1: contract draft. Runpod: owner stores the key.",
-  "agents_running": [],
+  "checkpoint_at": "2026-12-16T14:42Z",
+  "next_package": "D2 design correction (no spend), D4 acceptance, then C2 briefs; A4 when the runner gets a card",
+  "next_step": "D2: the supervisor sent six findings on stack/benchmark-design.md (stage 1 and 3 over their caps, stage 2 cannot fund 8 paired fixtures at the dear prices, stage 3 rule conflicts with section 9, Gemini section out of date, stale authorisation and MiniMax text, watermark stripping). All six reproduced by the principal. Give them the next ids in supervision/CODEX_FINDINGS.md (C-025 on), merge with the opus review when it lands, correct the design, add a small deterministic plan check to the canonical toolkit with tests, no benchmark run and no paid call. D4: accept or reject the worker's output after looking at the stills. A4: when run.log on the Mac ends with RUNNER DONE read FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines; exchange-collect; decisions row; colab-profiles.md status; delete the two job files holding signed links. Links valid until 2026-12-16T18:59Z. S2: live reviewer BLOCKED by the owner; CI green on 4a355e8b. G1: contract draft. Runpod: owner stores the key.",
+  "agents_running": [
+    "D2 benchmark-design independent review (opus): writes only stack/benchmark-design-review.md",
+    "D4 render lane: real Earth map, licence record, cloud shell, Eevee test (sonnet): writes only render/"
+  ],
   "package_status_counts": {
     "VERIFIED": 4,
     "PARTIALLY VERIFIED": 5,
