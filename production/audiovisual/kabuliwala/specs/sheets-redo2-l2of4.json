@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "prompt": "the narrator, a youthful 35-year-old Bengali writer with a calm smooth oval face, a thin short black moustache that stays above his upper lip and stops before the corners of his mouth, a clean-shaven chin, black hair parted on the side, a long white cotton panjabi with a small round neckband and no collar points, a white dhoti to the ankles, a cream shawl over one shoulder, bare feet, standing alone facing us, his whole body from head to feet in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97250,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "thick moustache, bushy moustache, moustache past the mouth corners, beard, stubble, shirt collar, collar points, western shirt, flip-flops, rubber sandals, slippers, shoes, spectacles, bindi, wrinkles, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-narrator-later",
+   "prompt": "the narrator eight years on, a 43-year-old Bengali writer with a calm oval face, a thin short black moustache that stays above his upper lip and stops before the corners of his mouth, grey hair at the temples, a clean-shaven chin, black hair parted on the side, a long white cotton panjabi with a small round neckband and no collar points, a white dhoti to the ankles, a cream shawl over one shoulder, bare feet, standing alone facing us, his whole body from head to feet in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97260,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "thick moustache, bushy moustache, moustache past the mouth corners, beard, stubble, shirt collar, collar points, western shirt, flip-flops, rubber sandals, slippers, shoes, spectacles, bindi, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-mother-default",
+   "prompt": "Mini's mother, a slim 28-year-old Bengali woman, a gentle anxious young oval face, a white cotton sari with a red border whose end is drawn up over her head like a veil and hides all her hair except the front hairline, a thin red line of sindoor in the parting at the front, on each wrist one wide smooth plain white bangle beside one red bangle, no other jewellery, bare feet, standing alone facing us, her whole body in frame, behind her only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97270,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "bare head, uncovered hair, visible bun, loose hair, seashell, ribbed shell, shell ornament, hair ornament, flower in the hair, necklace, earrings, bindi, middle-aged, window, door, furniture, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-constables-default",
+   "prompt": "two Calcutta police constables of the 1890s standing side by side facing us, lean men of about 35, each with a thin short black moustache and a clean-shaven chin, flat-wound red turbans, plain dark blue serge tunics belted at the waist, white trousers, plain black shoes, each gripping in his right hand a short bamboo baton no longer than his forearm, held down by his side, both their whole bodies in frame, behind them only a plain flat whitewashed wall and brick paving, bright even daylight",
+   "seed": 97280,
+   "candidates": 3,
+   "width": 1136,
+   "height": 1472,
+   "negative": "long pole, tall staff, walking stick, long cane, lathi taller than the waist, staff in the left hand, gun, rifle, sword, peaked cap, badge with writing, epaulettes, medals, beard, stubble, thick moustache, street, balcony, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  }
+ ]
+}

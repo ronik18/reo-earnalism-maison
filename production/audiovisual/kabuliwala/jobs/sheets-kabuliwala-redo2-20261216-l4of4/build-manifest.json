@@ -1,0 +1,39 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "823957cd92ce9f68e4a312e3c9e0dc31399c5738",
+    "dirty": false
+  },
+  "deadline_seconds": 5313,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "07acebb98a79eb8081d9ca7cd6307fd377b9382e58163d58ae9c3b9aeab14966",
+  "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "3f0d9fb58f3b55f0c0ace804604cf4e2eeafaac6b90c40afaa624991304cbd81",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kabuliwala"
+}
