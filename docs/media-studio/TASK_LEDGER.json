@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:11Z",
+  "updated": "2026-12-16T16:57Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -212,13 +212,13 @@
   ],
   "completion_measures": {
     "functional_implementation": "audiovisual engine: tasks 1-12 per the title matrix; media-studio layers (editorial, routing, runtime, publishing, analytics): not built",
-    "regression_validation": "deae4fef: local 15 failed of 5,354, CI 18 failed of 5,354, one cause; fixed in 26a0e2a9 (affected files 429 passed); CI full run on the fix not yet reported",
-    "actual_gpu_execution": "edit resume VERIFIED 16 Dec; placement FAILED once and re-queued; release check NOT EXERCISED",
-    "audiovisual_acceptance": "Thakurda Version 1 REJECTED (41 reasons); flagship not started",
+    "regression_validation": "CI full suite green on 26a0e2a9, 4a355e8b, 3ed86119, cbbaa8d7, 9fd21a57 (read first-hand); the four newest commits still running at the time of writing; a whole-suite run on the cloud machine stopped with the disk full and is not a pass",
+    "actual_gpu_execution": "edit resume VERIFIED 16 Dec; placement measured on a 95 GiB card; stopped-run release FAILED on a GPU (job release2); stronger step awaits a card (job release3)",
+    "audiovisual_acceptance": "Thakurda Version 1 REJECTED (41 reasons); flagship script at draft v6, contract not frozen, no production",
     "infrastructure_deployment": "none",
     "publication_integration": "none",
     "autonomous_operation": "not active",
     "commercial_performance": "no publication evidence"
   },
-  "weighted_completion": "546 rows: 8 VERIFIED, 1 VALIDATED, 8 ACTIVE (standing rules in force), 6 IMPLEMENTED, 5 RUNNING, 1 BLOCKED, 517 PENDING. By row count 1.5% verified. Recomputed whenever rows change status."
+  "weighted_completion": "560 rows: 8 VERIFIED, 1 VALIDATED, 2 TESTED, 4 PARTIALLY VERIFIED, 17 ACTIVE (standing rules in force), 9 IMPLEMENTED, 5 RUNNING, 2 BLOCKED, 512 PENDING. By row count 1.4% verified. Recomputed whenever rows change status."
 }
