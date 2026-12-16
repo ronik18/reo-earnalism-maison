@@ -1,31 +1,29 @@
 {
- "at": "2026-12-16T19:43Z",
+ "at": "2026-12-16T21:44Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "26206dab",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "The worker's E2 changes, while it runs (see agents_running).",
- "active_external_jobs": [],
+ "uncommitted_work": "None at this checkpoint.",
+ "active_external_jobs": [
+  {
+   "provider": "runpod",
+   "route": "runpod-jobs workflow, run 49908975155",
+   "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+   "title": "thakurda",
+   "requested": "2026-12-16T21:28Z",
+   "reserved_usd": 9.85,
+   "provider_ledger_key": "edit-thakurda-v2-f01s008-20261216b-l1of2#1",
+   "on_loss": "read the workflow run; fetch and merge the branch; `modal-fetch` then `import` for the job (the import settles the row at the estimate); confirm in the run's log that the pod was terminated; the owner reads the console bill for `modal-settle`"
+  }
+ ],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
- "agents_running": [
-  {
-   "task": "E2: make `modal-request --backend runpod` reserve, settle and release the pilot-envelope row in the provider ledger itself (brief in the session scratch; offline, no spend, no commit)",
-   "model_tier": "cheaper worker",
-   "started": "2026-12-16T19:10Z",
-   "files": "skills/earnalism-audiovisual/software/eav/cli.py, tests/test_runpod_envelope.py, references/runpod-route.md, docs/media-studio/spend/README.md and the mirror"
-  },
-  {
-   "task": "G3: prepare Version 2 of Thakurda scene f01s008 up to, not including, the job build (appearance drafts from the frozen sheets, read-only plan check, compose rows, unit forecast and contract usage, Version 1 baseline per shot); no GPU, no spend, no commit",
-   "model_tier": "cheaper worker",
-   "started": "2026-12-16T19:43Z",
-   "files": "production/audiovisual/thakurda/specs/v2-f01s008/ only"
-  }
- ],
- "agents_note": "One worker is building the E2 envelope wiring in the working tree; its work is uncommitted until the principal has checked it and an independent review has run. If the session is lost, discard nothing: read `git status`, run the test files named in the brief, and review before committing.",
+ "agents_running": [],
+ "agents_note": "No worker is running.",
  "next_package": "G3",
- "next_step": "G3 (Thakurda Version 2, one scene): scene f01s008 chosen by the principal from a read-only inventory (9 shots, Kailas babu's room by day; anchors kailas and neighbours; plate kailas-room-day; needs neither open subject). Order: (1) wait for the E2 worker, test, review, commit its ledger change, so the tree is clean; (2) enter the owner's console bill of US$0.30 for job edit-thakurda-reffix-release-injob-20261216 in the provider ledger and the title ledger; (3) take the G3 prep worker's report, decide appearance texts and compose rows, get the plan approved after an independent review; (4) build the edit job from a clean tree; (5) run it under the owner's standing instruction of 16 Dec: Colab first, six allocation attempts 3.5 minutes apart, then RunPod (runpod-jobs workflow), caps unchanged; (6) import, check, independent review, pick, compare with Version 1 shot by shot. Note for the acceptance record: the frozen contract's budget note says RunPod spend is not authorised by the contract; the owner's later instruction authorises RunPod as the fallback, and any RunPod use is to be reported as such, not folded into the contract.",
+ "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots in two legs of ten candidates): the reviewed plan is approved and both legs are built (`-20261216b-l1of2`, `-l2of2`). Colab gave no A100 in six answered attempts on 16 Dec (20:58 to 21:24 UTC, HTTP 503 each), so leg 1 runs on RunPod under the owner's standing instruction. Next: (1) when the run ends, fetch and merge the result commit, `modal-fetch`, `import`, log forecast against settled cost in decisions.jsonl; (2) `check-candidates`, independent review of the ten pictures (watch light leaking from the plate's candle and dark window, the two neighbours' identities, hands); (3) fix leg 2's instructions if the review says so; (4) leg 2 only after leg 1 has settled, because one leg's worst case takes most of the US$15 managed-GPU part: six Colab attempts first, before any `exchange-stage` (colab-operations.md section 13), then RunPod; (5) pick, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json).",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",

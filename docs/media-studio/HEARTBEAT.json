@@ -1,34 +1,21 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T21:26:40Z",
+  "heartbeat_at": "2026-12-16T21:44:38Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "4d3375d38de344c4991919556fb94348aab05970",
+  "head_when_written": "c496d6136d20f18a9d2028b2cdc6fc669435a206",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T19:43Z",
+  "checkpoint_at": "2026-12-16T21:44Z",
   "next_package": "G3",
-  "next_step": "G3 (Thakurda Version 2, one scene): scene f01s008 chosen by the principal from a read-only inventory (9 shots, Kailas babu's room by day; anchors kailas and neighbours; plate kailas-room-day; needs neither open subject). Order: (1) wait for the E2 worker, test, review, commit its ledger change, so the tree is clean; (2) enter the owner's console bill of US$0.30 for job edit-thakurda-reffix-release-injob-20261216 in the provider ledger and the title ledger; (3) take the G3 prep worker's report, decide appearance texts and compose rows, get the plan approved after an independent review; (4) build the edit job from a clean tree; (5) run it under the owner's standing instruction of 16 Dec: Colab first, six allocation attempts 3.5 minutes apart, then RunPod (runpod-jobs workflow), caps unchanged; (6) import, check, independent review, pick, compare with Version 1 shot by shot. Note for the acceptance record: the frozen contract's budget note says RunPod spend is not authorised by the contract; the owner's later instruction authorises RunPod as the fallback, and any RunPod use is to be reported as such, not folded into the contract.",
-  "agents_running": [
-    {
-      "task": "E2: make `modal-request --backend runpod` reserve, settle and release the pilot-envelope row in the provider ledger itself (brief in the session scratch; offline, no spend, no commit)",
-      "model_tier": "cheaper worker",
-      "started": "2026-12-16T19:10Z",
-      "files": "skills/earnalism-audiovisual/software/eav/cli.py, tests/test_runpod_envelope.py, references/runpod-route.md, docs/media-studio/spend/README.md and the mirror"
-    },
-    {
-      "task": "G3: prepare Version 2 of Thakurda scene f01s008 up to, not including, the job build (appearance drafts from the frozen sheets, read-only plan check, compose rows, unit forecast and contract usage, Version 1 baseline per shot); no GPU, no spend, no commit",
-      "model_tier": "cheaper worker",
-      "started": "2026-12-16T19:43Z",
-      "files": "production/audiovisual/thakurda/specs/v2-f01s008/ only"
-    }
-  ],
+  "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots in two legs of ten candidates): the reviewed plan is approved and both legs are built (`-20261216b-l1of2`, `-l2of2`). Colab gave no A100 in six answered attempts on 16 Dec (20:58 to 21:24 UTC, HTTP 503 each), so leg 1 runs on RunPod under the owner's standing instruction. Next: (1) when the run ends, fetch and merge the result commit, `modal-fetch`, `import`, log forecast against settled cost in decisions.jsonl; (2) `check-candidates`, independent review of the ten pictures (watch light leaking from the plate's candle and dark window, the two neighbours' identities, hands); (3) fix leg 2's instructions if the review says so; (4) leg 2 only after leg 1 has settled, because one leg's worst case takes most of the US$15 managed-GPU part: six Colab attempts first, before any `exchange-stage` (colab-operations.md section 13), then RunPod; (5) pick, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json).",
+  "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 5,
     "PARTIALLY VERIFIED": 7,
     "BLOCKED": 3,
-    "PENDING": 10,
+    "PENDING": 9,
     "TESTED": 2,
-    "RUNNING": 1
+    "RUNNING": 2
   },
   "packages": {
     "A0": "VERIFIED",
@@ -53,7 +40,7 @@
     "F4": "PENDING",
     "G1": "RUNNING",
     "G2": "PENDING",
-    "G3": "PENDING",
+    "G3": "RUNNING",
     "H1": "PENDING",
     "I1": "PENDING",
     "Z1": "PENDING",
