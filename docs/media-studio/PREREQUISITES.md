@@ -23,7 +23,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
 | 13 | Render (signed links) | AVAILABLE AND VERIFIED | One-off signing jobs ran today | existing plan | none | — |
 | 14 | Cloudinary | AVAILABLE AND VERIFIED | Usage call answered HTTP 200 | existing plan | none | — |
 | 15 | ElevenLabs (speech, sound, music, image, video through the connector) | AVAILABLE AND VERIFIED | Account reports tier "creator", annual, active; 82,772 of 441,650 credits left; resets 2 Jan 2027. The owner named the plan "Starter": the account says otherwise | subscription | none | Long narration is limited by the credits left |
-| 16 | Runway Developer API | AVAILABLE — CONFIGURATION REQUIRED | No key in the environment; the API host is not on the allowed list; the plug-in's own server is refused by the proxy | credits already bought (not readable yet) | See "Owner actions" 1 | Runway generation only |
+| 16 | Runway Developer API | AVAILABLE AND VERIFIED | 16 Dec: key stored by the owner as a network secret; the organisation call answers HTTP 200; balance read: 10,000 credits; no generation run today; 3 concurrent generations per model; price documentation host allowed | credits already bought; pilot cap US$50 stands even though the balance may be worth more (credit price being read first-hand) | none | Runway generation only |
 | 17 | vidIQ (research, titles, thumbnails, analytics) | AVAILABLE AND VERIFIED | 214 add-on credits; 0 of 6,000 plan credits until 6 Jan 2027 | subscription | none | Credit-priced calls until 6 Jan |
 | 18 | YouTube channel linked for analytics | AVAILABLE — CONFIGURATION REQUIRED | vidIQ reports no channel connected | none | See "Owner actions" 2 | Channel analytics and MEASURE mode |
 | 19 | YouTube upload / publication integration | DEFERRED UNTIL REQUIRED | Publishing needs the owner's approval each time; no upload path is configured | none | Decided when the first film is accepted | Publication only |
@@ -47,7 +47,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
 
 ## Owner actions (the whole list today)
 
-1. **Runway API key** — blocks Runway work only.
+1. **Runway API key — DONE on 16 Dec** (stored and verified; kept below for the record).
    - Where: the Runway developer portal (dev.runwayml.com) → API Keys → create a key for this organisation. No purchase; the credits are already bought. Do not enable automatic recharge.
    - Store it: session title bar → cloud environment menu → Edit → Network secrets → host `api.dev.runwayml.com`, header `Authorization`, value `Bearer ` followed by the key. If that section is not offered, add environment variable `RUNWAYML_API_SECRET` instead.
    - Also approve the prompt that adds `api.dev.runwayml.com` to the allowed hosts.

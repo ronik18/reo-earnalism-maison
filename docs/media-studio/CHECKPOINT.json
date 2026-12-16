@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T09:53Z",
+  "at": "2026-12-16T10:04Z",
   "branch": "claude/wonderful-bardeen-s9k90x",
   "last_verified_remote_commit_before_this_checkpoint": "799da1ac",
   "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -22,12 +22,13 @@
     "other sessions' runners on the owner's Mac"
   ],
   "agents_running": [
-    "G1 flagship sources/script (Sonnet) -> docs/media-studio/flagship/earth-stops/",
-    "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/"
+    "G1 pass 2: first-hand source re-read and script v1 (Sonnet) -> docs/media-studio/flagship/earth-stops/",
+    "D4 deterministic render lane (Sonnet) -> docs/media-studio/render/",
+    "Runway prices first-hand (Haiku) -> docs/media-studio/stack/runway-prices-firsthand.md"
   ],
   "agents_note": "Agents do not commit. Their folders (commercial/, editorial/, stack/) may be committed while still in progress so that nothing is lost; a folder's content is reviewed only when its package in TASK_LEDGER.json has left RUNNING.",
   "next_package": "G1 and D4 (running)",
-  "next_step": "When the two agents hand back: review their folders (principal), look at the render stills, check a sample of source rows, record evidence in VALIDATION_EVIDENCE.md, update the ledger. If a session ends first, their folders are unreviewed drafts.",
+  "next_step": "When agents hand back: principal review (sample source rows against the pages, look at render stills, check price arithmetic), record evidence, update ledger. Then D2: set the Runway cap in credits from the first-hand price and review stack/benchmark-design.md before any billable call. Gemini and Runpod keys still not stored.",
   "then": [
     "review and commit agent output for A2, B2/B3/C1 and D1",
     "A4 when the runner log says RUNNER FINISHED",

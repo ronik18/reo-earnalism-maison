@@ -1,0 +1,18 @@
+# Open questions (DRAFT): Earth-stops flagship
+
+| id | question | why it matters | what would settle it |
+|---|---|---|---|
+| Q1 | None of the 29 claims is `opened`; every fetch failed (hosts outside the network allow-list: nssdc.gsfc.nasa.gov, esri.com, jpl.nasa.gov, noaa.gov oceanservice, arxiv.org, wikipedia.org). | The acceptance gate A1 needs `opened`. | Allow those hosts (and nasa.gov, esa.int, ncbi.nlm.nih.gov, springer.com, energyinst.org) in the session network settings, then re-read each cited row. |
+| Q2 | Exact wording and numbers of Esri's article (ocean stages, any stated sea-level change, whether the solid Earth is held fixed). | Beat 4 and shots 10-11 rest on it; "ocean flows over unchanged rock" is our reading (F-12). | Open the ArcUser article; find a second, independent peer-reviewed treatment of a non-rotating Earth's sea-level equilibrium. |
+| Q3 | Does a quantified, reviewed climate result exist for a non-rotating or one-year-day Earth (temperature extremes, atmosphere collapse or not)? | Beat 5 now says "we could not find a number". | Search climate literature for slowly rotating planets and tidally locked climate, e.g. general-circulation studies; ask a climate scientist. |
+| Q4 | Magnetic field: what would a sudden stop of the mantle do to a liquid core that keeps its angular momentum, and on what timescale does the field change? | Disputed and often overstated; the film avoids a verdict. | Peer-reviewed geodynamo paper, or a geophysicist's written opinion. Until then the script keeps "not established". |
+| Q5 | Which licensed topography/bathymetry dataset for shot 11 and its terms. | Rights record E2; map accuracy B2. | Choose e.g. a public-domain or CC dataset, read its licence page, record it. Not chosen here. |
+| Q6 | A sourced escape velocity and effective-gravity change (F-06, F-07). | The "you would not be flung into space" sentence. | A geodesy or planetary-science primary source. |
+| Q7 | Wind speed after a sudden stop: is there a modelled estimate rather than a popular-science figure? | F-04 (1,000 mph) is an estimate; script hedges. | A fluid-dynamics treatment or atmospheric scientist's quote with a stated method. |
+| Q8 | Tidal behaviour on a stopped Earth (period of tides, timing). | Beat 8's last sentence is our inference. | NOAA tides page read, plus a tidal-theory reference. |
+| Q9 | Is "no natural process known that could stop the spin" (F-29) acceptable as an absence claim? | Absence claims need an expert. | Expert reviewer or a published statement. |
+| Q10 | Which wording on the rate: NASA says about 2 ms/century, a tidal model gives 2.395, the lunar-recession and length-of-day records disagree (arXiv 2110.09037). The 1.33 ms/century melting-ice figure is ambiguously worded in the excerpt. | Beat 11. | Read NASA page, the arXiv paper and the NPR-cited study. |
+| Q11 | YouTube altered-or-synthetic-content disclosure: current policy text was not read. | E3 gate. | Read YouTube Help disclosure policy; log decision. |
+| Q12 | Real narration length: script is 1,368 words (about 9.1 min); manifest is 9:00 with 20 s spare, but narration pacing may exceed it. | Runtime D3. | Generate a test narration (needs the voice workflow; not done here) or recompute at the chosen voice's pace. |
+| Q13 | The backlog's source lead DOI 10.1029/1999RG900016 was never opened; its subject is unknown here. | Not used. | Resolve the DOI and decide whether it is relevant. |
+| Q14 | Whether to name Witold Fraczek and Esri on screen, and whether an attribution or permission applies to reproducing the map. | We do not copy the map; we build our own from public data; attribution still courteous. | Principal decision; rights check of Esri terms. |

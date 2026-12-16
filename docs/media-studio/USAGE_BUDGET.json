@@ -42,6 +42,15 @@
     },
     "runway": {
       "balance": "unknown until the key is stored"
+    },
+    "runway_balance_read": {
+      "at": "2026-12-16T10:04Z",
+      "credit_balance": 10000,
+      "tier_max_monthly_credit_spend": 50000,
+      "daily_generations_used": 0,
+      "cap_usd": 50,
+      "cap_in_credits": "not set until the credit price is read first-hand (docs/media-studio/stack/runway-prices-firsthand.md, in progress)",
+      "spent_usd": 0
     }
   },
   "gpu": {
@@ -102,6 +111,13 @@
       "tool_uses": 46,
       "minutes": 14.9,
       "output": "revenue model with script, 40 evidence rows, 62-topic backlog, 90-day calendar, plans"
+    },
+    {
+      "package": "G1 pass 1 (sources, script v0, manifest, contract draft)",
+      "model": "Sonnet",
+      "tokens": 186887,
+      "tool_uses": 31,
+      "minutes": 5.9
     }
   ]
 }

@@ -5,10 +5,13 @@ Only what was actually run. A prepared notebook, a mock or a plan is never liste
 | Date | What | Result | Where the evidence is |
 |---|---|---|---|
 | 16 Dec 2026 | Targeted tests, 17 files | 627 passed, 0 failed | pull request #136 text |
-| 16 Dec 2026 | Full regression suite on `deae4fef` | running; failures showing at 64%, not yet read | scratch log of the session; to be recorded in the title's regression gate |
+| 16 Dec 2026 | Full regression suite on `deae4fef` | FAILED: local 15 failed, 5,330 passed, 9 skipped; CI 18 failed, 5,320 passed. One cause (the new memory-release step), fixed in `26a0e2a9`; affected files then 429 passed. No clean full run on the fix yet (CI queued) | title regression gate `production/audiovisual/thakurda/prove/gates.jsonl`; pull request #136 |
 | 16 Dec 2026 | Colab GPU, edit resume after an interrupt | VERIFIED: six pictures byte-identical to the uninterrupted run, 0 pixels outside the mask, 1.87 units | `skills/earnalism-audiovisual/references/colab-profiles.md` §7 |
 | 16 Dec 2026 | Colab GPU, placement on the card | FAILED once (out of memory after a stopped run); re-queued | same file; title `decisions.jsonl` |
 | 16 Dec 2026 | Stopped-run memory release | VALIDATED on CPU by test (5 tests); not yet run on a GPU | `software/tests/test_stopped_run_release.py` |
 | 16 Dec 2026 | Thakurda acceptance, Version 1 | REJECTED, 41 reasons; contract v1 frozen and unchanged | `production/audiovisual/thakurda/prove/report-v1.md` |
 | 16 Dec 2026 | Requirement traceability, tasks 1–12 | 29 rows, no problem | `production/audiovisual/thakurda/prove/traceability-20261216.json` |
 | 16 Dec 2026 | Service checks for the media studio | see register | `docs/media-studio/PREREQUISITES.md` |
+| 16 Dec 2026 | Runway key and balance | VERIFIED: organisation call HTTP 200, balance 10,000 credits, 0 generations today. Nothing generated, nothing spent | `PREREQUISITES.md` row 16; `USAGE_BUDGET.json` |
+| 16 Dec 2026 | Flagship research, pass 1 | PARTIALLY VERIFIED: 29 claims, 0 read at source (hosts were blocked), 6 not found; script v0 1,368 words; lane mix 55.2/23.1/21.7. Arithmetic for rotational energy rerun by script | `docs/media-studio/flagship/earth-stops/` |
+| 16 Dec 2026 | Database job failure on superseded commit `1eabc756` | NOT THIS CHANGE: 4 statement timeouts on small inserts inside 90 s; twin job on the same commit passed; no website code changed | pull request #136 comment |
