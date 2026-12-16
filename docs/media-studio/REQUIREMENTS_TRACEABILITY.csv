@@ -25,7 +25,7 @@ G-6,Governance,6,Measured usage and forecasts,USAGE_BUDGET.json,G-1,principal,pa
 G-7,Governance,7,Context and token economy,CLAUDE.md rules 2-4,-,all,no whole-document reloads; logs kept on disk,review,CLAUDE.md,ACTIVE
 G-8,Governance,8,Durable checkpoints,the twelve files in docs/media-studio,-,principal,files exist and are updated per transition,git,docs/media-studio,IMPLEMENTED
 G-9,Governance,9,Quota-aware routing,MODEL_ALLOCATION.yaml; USAGE_BUDGET.json,G-1,principal,reserve kept; owner's usage reading recorded,usage page reading,USAGE_BUDGET.json,IMPLEMENTED
-G-10,Governance,10,API credits kept separate,PREREQUISITES.md row 6,owner,no metered call without approval,review,PREREQUISITES.md,PENDING
+G-10,Governance,10,API credits kept separate,PREREQUISITES.md row 6,owner,principal,no metered call without approval,review,PREREQUISITES.md,PENDING
 G-11,Governance,11,Continue through ordinary obstacles,EXECUTION_PLAN.md,-,all,no stop while an eligible package exists,events log,EXECUTION_EVENTS.jsonl,ACTIVE
 G-12,Governance,12,Durable continuation,RESUME.md; scheduled task (not yet created),M,principal,a scheduled run resumes from the checkpoint once,one validated firing,RESUME.md,PENDING
 G-13,Governance,13,Evidence-driven completion,TASK_LEDGER.json statuses; VALIDATION_EVIDENCE.md,-,all,no package VERIFIED without evidence,review,VALIDATION_EVIDENCE.md,ACTIVE
