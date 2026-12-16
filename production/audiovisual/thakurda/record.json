@@ -480670,6 +480670,20 @@
       },
       "path": "jobs/edit-thakurda-v2-f01s008-round2-20261216/edit.ipynb",
       "sha256": "6c55dc7a15dc55d95df14ef224dbf6d19c39e05ed3d5937291bc7136069f899e"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.07875,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round2a-20261216/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round2a-20261216",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round2a-20261216/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round2a-20261216/edit.ipynb",
+      "sha256": "17f51fc45e0c90882ba9305f0be19f1e17456f226af9098e35079301906b3b48"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -529773,6 +529787,45 @@
       "at": "2026-12-16T22:21:06.345474+00:00",
       "detail": {
         "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T22:49:19.564571+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
+        "reason": "never run: the RunPod balance check refused the 14-candidate request before any pod (the balance does not cover its worst-case need); the same items are rebuilt as two smaller legs",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T22:49:20.096675+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round2-20261216",
+        "reason": "never run: the RunPod balance check refused the 14-candidate request before any pod (the balance does not cover its worst-case need); the same items are rebuilt as two smaller legs"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T22:49:22.325862+00:00",
+      "detail": {
+        "forecast_units": 8.07875,
+        "job_id": "edit-thakurda-v2-f01s008-round2a-20261216",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T22:49:22.846253+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round2a-20261216",
         "kind": "edit",
         "target": "film-01"
       },
