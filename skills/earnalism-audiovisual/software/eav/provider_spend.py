@@ -19,6 +19,10 @@ Rules:
 - the same request id with the same inputs returns the first verdict and reserves once; with other inputs it refuses.
 - settle records usage priced from the policy (`usage_usd`) and the provider's displayed bill (`billed_usd`) apart;
   the higher known figure counts; with neither, or outcome unknown, the reservation's worst case counts.
+- usage has a known cost only when it is complete: input tokens (at least one) and an explicit output count (0 is
+  a real value), and for Gemini a usageMetadata whose counts are non-negative integers that add up to its
+  totalTokenCount. Missing, partial or inconsistent usage is never priced as zero: the worst case stays counted
+  (`usage_incomplete`) and the attempt cannot be retried until its cost is known.
 - money is decimal.Decimal, stored as strings rounded up to the micro-dollar; a JSON float anywhere in the ledger or
   the policy is corrupt.
 - month: the UTC calendar month of the reservation. A reservation counts in the month it was reserved, wherever it
@@ -204,39 +208,84 @@ def worst_case(policy, provider, model, request) -> Decimal:
     return total.quantize(USD_Q, rounding=ROUND_CEILING)
 
 
+def _token_count(v):
+    """A reported token count as a non-negative int, or None when it is not one (bool, float, string, negative)."""
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+
 def gemini_usage(meta: dict, grounding_requests=0) -> dict:
     """Gemini `usageMetadata` as a usage object: prompt tokens by modality (any not broken down, tool-use prompt
     tokens included, are `unattributed` and priced at the model's highest input rate), output = candidates +
-    thoughts, cachedContentTokenCount as cached_tokens (no rate: cost unknown)."""
-    meta = meta or {}
+    thoughts, cachedContentTokenCount as cached_tokens (no rate: cost unknown).
+    Fail closed: the object carries `incomplete` (a reason) and so has no known cost unless the metadata gives a
+    positive promptTokenCount and a totalTokenCount that equals prompt + candidates + thoughts + tool-use prompt
+    tokens, every count a non-negative integer. An absent candidatesTokenCount with a total that adds up is a
+    genuinely reported zero (a blocked answer), not a gap."""
+    why, m = None, meta if isinstance(meta, dict) else {}
+    if not isinstance(meta, dict) or not meta:
+        why = "no usage metadata"
+    fields = ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount", "toolUsePromptTokenCount",
+              "cachedContentTokenCount", "totalTokenCount")
+    n = {k: _token_count(m[k]) if k in m and m[k] is not None else 0 for k in fields}
+    bad = [k for k in fields if n[k] is None]
+    if bad and not why:
+        why = f"{', '.join(bad)} is not a non-negative integer"
+    n = {k: v or 0 for k, v in n.items()}
     inputs = {}
-    for d in meta.get("promptTokensDetails") or []:
+    details = m.get("promptTokensDetails") or []
+    for d in details if isinstance(details, list) else [None]:
+        c = _token_count(d.get("tokenCount", 0)) if isinstance(d, dict) else None
+        if c is None:
+            why = why or "promptTokensDetails holds an entry that is not a modality with a non-negative integer count"
+            continue
         mod = str(d.get("modality", "")).lower() or "unattributed"
-        inputs[mod] = inputs.get(mod, 0) + int(d.get("tokenCount") or 0)
-    rest = int(meta.get("promptTokenCount") or 0) - sum(inputs.values()) + int(meta.get("toolUsePromptTokenCount") or 0)
+        inputs[mod] = inputs.get(mod, 0) + c
+    if not why:
+        if m.get("promptTokenCount") is None or n["promptTokenCount"] <= 0:
+            why = "promptTokenCount is missing or zero"
+        elif m.get("totalTokenCount") is None:
+            why = "totalTokenCount is missing"
+        elif sum(inputs.values()) > n["promptTokenCount"]:
+            why = "promptTokensDetails add up to more than promptTokenCount"
+        elif n["promptTokenCount"] + n["candidatesTokenCount"] + n["thoughtsTokenCount"] \
+                + n["toolUsePromptTokenCount"] != n["totalTokenCount"]:
+            why = "the counts do not add up to totalTokenCount"
+    rest = n["promptTokenCount"] - sum(inputs.values()) + n["toolUsePromptTokenCount"]
     if rest > 0:
         inputs["unattributed"] = inputs.get("unattributed", 0) + rest
-    return {"input_tokens": inputs,
-            "output_tokens": int(meta.get("candidatesTokenCount") or 0) + int(meta.get("thoughtsTokenCount") or 0),
-            "grounding_requests": int(grounding_requests or 0),
-            "cached_tokens": int(meta.get("cachedContentTokenCount") or 0)}
+    usage = {"input_tokens": inputs, "output_tokens": n["candidatesTokenCount"] + n["thoughtsTokenCount"],
+             "grounding_requests": int(grounding_requests or 0), "cached_tokens": n["cachedContentTokenCount"]}
+    if why:
+        usage["incomplete"] = why
+    return usage
 
 
 def usage_cost(policy, provider, model, usage):
-    """Reported usage priced from the policy's rate table (Decimal), or None when any part has no rate."""
+    """Reported usage priced from the policy's rate table (Decimal), or None when the cost is not known: a part has
+    no rate, or the usage is incomplete. Token-priced usage is complete only with `input_tokens` (a mapping with
+    at least one token: a request that was sent has input) and an explicit `output_tokens` (0 is a real value);
+    an absent side is never priced as zero, and a usage object marked `incomplete` has no known cost."""
     try:
         pp = _provider_policy(policy, provider)
+        if usage.get("incomplete"):
+            return None
         if pp["pricing"] == "units":
             return worst_case(policy, provider, model, {"units": usage.get("units")})
         m = pp["models"][model]
         rates = {k: _amount(v, "rate") for k, v in (m.get("input_usd_per_mtok") or {}).items()}
-        total = Decimal(0)
-        for mod, n in (usage.get("input_tokens") or {}).items():
+        inputs = usage.get("input_tokens")
+        if not isinstance(inputs, dict) or not inputs or "output_tokens" not in usage:
+            return None
+        total, tokens_in = Decimal(0), 0
+        for mod, n in inputs.items():
             rate = max(rates.values()) if mod == "unattributed" and rates else rates.get(mod)
             if rate is None:
                 return None
+            tokens_in += _count(n, mod)
             total += _count(n, mod) * rate / MTOK
-        total += _count(usage.get("output_tokens", 0), "output") * _amount(m["output_usd_per_mtok"], "rate") / MTOK
+        if tokens_in <= 0:
+            return None
+        total += _count(usage["output_tokens"], "output") * _amount(m["output_usd_per_mtok"], "rate") / MTOK
         if _count(usage.get("cached_tokens", 0), "cached"):
             return None
         grounded = _count(usage.get("grounding_requests", 0), "grounding")
@@ -565,10 +614,16 @@ def settle(ledger, policy, key, *, outcome, usage=None, billed_usd=None, now=Non
         counted = max([worst, *known]) if outcome == "unknown" or not known else max(known)
         out.update(ok=True, counted_usd=_usd(counted), usage_usd=None if used is None else _usd(used),
                    billed_usd=None if billed is None else _usd(billed),
-                   reconciled=outcome != "unknown" and billed is not None)
+                   reconciled=outcome != "unknown" and billed is not None,
+                   usage_incomplete=usage is not None and used is None)
+        if out["usage_incomplete"]:
+            out["reasons"] = ["the usage given has no known cost (incomplete, or a part has no rate): "
+                              + ("the reservation's worst case stays counted" if billed is None else
+                                 "only the displayed bill is counted")]
         row = {"schema": SCHEMA, "row": "settle", "key": key, "outcome": outcome, "usage": usage,
                "usage_usd": out["usage_usd"], "billed_usd": out["billed_usd"], "counted_usd": out["counted_usd"],
-               "reconciled": out["reconciled"], "written_at": now.isoformat()}
+               "reconciled": out["reconciled"], "usage_incomplete": out["usage_incomplete"],
+               "written_at": now.isoformat()}
         try:
             _append(ledger, row)
         except Refusal as e:

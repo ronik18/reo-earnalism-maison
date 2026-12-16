@@ -294,7 +294,7 @@ def test_settle_with_a_secret_in_usage_is_refused(env):
 def test_gemini_usage_metadata_priced_and_billing_kept_apart(env):
     ledger, policy = env
     _gem(ledger, policy, "u", grounding_requests=1)
-    meta = {"promptTokenCount": 2000, "candidatesTokenCount": 300, "thoughtsTokenCount": 100,
+    meta = {"promptTokenCount": 2000, "candidatesTokenCount": 300, "thoughtsTokenCount": 100, "totalTokenCount": 2400,
             "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1500}, {"modality": "AUDIO", "tokenCount": 500}]}
     usage = ps.gemini_usage(meta, grounding_requests=1)
     cost = ps.usage_cost(policy, "gemini", "gemini-3.1-flash-lite", usage)
@@ -671,3 +671,120 @@ def test_concurrent_smoke_never_passes_four_or_two_cents(smoke_env, tmp_path, te
     rows = [r for r in _rows(ledger) if r["row"] == "reserve" and r.get("purpose") == "smoke"]
     assert len(rows) == ok_count <= 4
     assert sum(Decimal(r["worst_case_usd"]) for r in rows) <= Decimal("0.02")
+
+
+# ---------------------------------------------------------------- supervisor finding C-018: incomplete usage fails closed
+FLASH = "gemini-3.1-flash-lite"
+
+
+@pytest.mark.parametrize("usage", [
+    {},                                                        # nothing reported
+    {"input_tokens": {"text": 100}},                           # output absent: not priced as zero
+    {"output_tokens": 10},                                     # input absent
+    {"input_tokens": {}, "output_tokens": 10},                 # a sent request has input
+    {"input_tokens": {"text": 0}, "output_tokens": 10},
+    {"input_tokens": None, "output_tokens": 10},
+    {"input_tokens": {"text": 100}, "output_tokens": None},
+    {"input_tokens": {"text": 100}, "output_tokens": "10"},
+    {"input_tokens": {"text": 100}, "output_tokens": 10, "incomplete": "the counts do not add up"},
+])
+def test_incomplete_usage_has_no_known_cost(usage):
+    assert ps.usage_cost(_policy(), "gemini", FLASH, usage) is None
+
+
+def test_a_reported_zero_output_is_a_real_value():
+    policy = _policy()
+    assert ps.usage_cost(policy, "gemini", FLASH, {"input_tokens": {"text": 100}, "output_tokens": 0}) == \
+        Decimal("0.000025")
+    blocked = ps.gemini_usage({"promptTokenCount": 120, "totalTokenCount": 120,
+                               "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 120}]})
+    assert "incomplete" not in blocked and blocked["output_tokens"] == 0
+    assert ps.usage_cost(policy, "gemini", FLASH, blocked) == Decimal("0.00003")
+
+
+@pytest.mark.parametrize("meta, needle", [
+    (None, "no usage metadata"),
+    ({}, "no usage metadata"),
+    ("promptTokenCount: 5", "no usage metadata"),
+    ({"candidatesTokenCount": 5, "totalTokenCount": 5}, "promptTokenCount is missing"),
+    ({"promptTokenCount": 0, "totalTokenCount": 0}, "promptTokenCount is missing"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5}, "totalTokenCount is missing"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5, "totalTokenCount": 200}, "do not add up"),
+    ({"promptTokenCount": 100, "totalTokenCount": 105}, "do not add up"),          # the output went unreported
+    ({"promptTokenCount": "100", "candidatesTokenCount": 5, "totalTokenCount": 105}, "not a non-negative integer"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": -5, "totalTokenCount": 95}, "not a non-negative integer"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5.0, "totalTokenCount": 105}, "not a non-negative integer"),
+    ({"promptTokenCount": True, "totalTokenCount": 1}, "not a non-negative integer"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5, "totalTokenCount": 105,
+      "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 300}]}, "more than promptTokenCount"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5, "totalTokenCount": 105,
+      "promptTokensDetails": [{"modality": "TEXT", "tokenCount": "100"}]}, "promptTokensDetails"),
+    ({"promptTokenCount": 100, "candidatesTokenCount": 5, "totalTokenCount": 105,
+      "promptTokensDetails": "TEXT 100"}, "promptTokensDetails"),
+])
+def test_gemini_metadata_that_is_missing_or_inconsistent_is_marked_incomplete(meta, needle):
+    usage = ps.gemini_usage(meta)
+    assert needle in usage["incomplete"], usage
+    assert ps.usage_cost(_policy(), "gemini", FLASH, usage) is None
+
+
+def test_the_retained_smoke_receipts_are_complete_and_price_as_recorded():
+    """The four real responses of 16 Dec 2026 (docs/media-studio/gemini/smoke-20261216.json) still normalise as
+    complete and price to the figures settled then."""
+    doc = json.loads((ps.REPO / "docs" / "media-studio" / "gemini" / "smoke-20261216.json").read_text("utf-8"))
+    policy, total = _policy(), Decimal(0)
+    assert len(doc["results"]) == 4
+    for r in doc["results"]:
+        usage = ps.gemini_usage(r["usage_metadata"])
+        assert "incomplete" not in usage, r
+        total += ps.usage_cost(policy, "gemini", FLASH, usage)
+    assert total == Decimal("0.000407")
+
+
+@pytest.mark.parametrize("outcome", ["ok", "failed"])
+@pytest.mark.parametrize("usage", [{}, {"input_tokens": {"text": 100}}, {"output_tokens": 10}])
+def test_settling_with_incomplete_usage_keeps_the_worst_case_and_blocks_the_retry(env, outcome, usage):
+    ledger, policy = env
+    v = _gem(ledger, policy, "inc")
+    s = ps.settle(ledger, policy, "inc#1", outcome=outcome, usage=usage, now=DEC)
+    assert s["ok"] and s["usage_usd"] is None and s["usage_incomplete"] is True
+    assert s["counted_usd"] == v["worst_case_usd"] and any("worst case stays counted" in x for x in s["reasons"])
+    assert _rows(ledger)[-1]["usage_incomplete"] is True
+    st = ps.status(ledger, policy, now=DEC)
+    assert v["worst_case_usd"] in json.dumps(st)                   # still counted, not freed
+    again = _gem(ledger, policy, "inc", attempt=2)
+    assert again["verdict"] == "refused" and any("open or unreconciled" in x or "already succeeded" in x
+                                                 for x in again["reasons"])
+
+
+def test_incomplete_gemini_metadata_through_settle_and_the_bill_still_reconciles(env):
+    ledger, policy = env
+    v = _gem(ledger, policy, "g")
+    s = ps.settle(ledger, policy, "g#1", outcome="ok", usage=ps.gemini_usage({}), now=DEC)
+    assert s["usage_incomplete"] is True and s["counted_usd"] == v["worst_case_usd"] and s["reconciled"] is False
+    s = ps.settle(ledger, policy, "g#1", outcome="ok", usage=ps.gemini_usage({}), billed_usd="0.0004", now=DEC)
+    assert s["reconciled"] is True and Decimal(s["counted_usd"]) == Decimal("0.0004") and s["usage_usd"] is None
+
+
+def test_complete_usage_still_frees_the_reservation_down_to_its_cost(env):
+    ledger, policy = env
+    v = _gem(ledger, policy, "ok")
+    meta = {"promptTokenCount": 17, "candidatesTokenCount": 2, "totalTokenCount": 19,
+            "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 17}]}
+    s = ps.settle(ledger, policy, "ok#1", outcome="ok", usage=ps.gemini_usage(meta), now=DEC)
+    assert s["usage_incomplete"] is False and s["reasons"] == [] and s["usage_usd"] == "0.000008"
+    assert Decimal(s["counted_usd"]) < Decimal(v["worst_case_usd"])
+
+
+def test_cli_settle_with_empty_gemini_metadata_keeps_the_worst_case(env, capsys):
+    from eav import cli
+    ledger, policy = env
+    pol = ledger.parent / "policy.json"
+    pol.write_text(json.dumps(policy), encoding="utf-8")
+    v = _gem(ledger, policy, "cli")
+    capsys.readouterr()
+    rc = cli.main(["provider-spend", "settle", "--ledger", str(ledger), "--policy", str(pol), "--key", "cli#1",
+                   "--outcome", "ok", "--gemini-usage-metadata", "{}"])
+    out = json.loads(capsys.readouterr().out)
+    assert rc == 0 and out["usage_incomplete"] is True and out["counted_usd"] == v["worst_case_usd"]
+
