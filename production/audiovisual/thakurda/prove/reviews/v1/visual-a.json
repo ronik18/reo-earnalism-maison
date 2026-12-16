@@ -1,0 +1,1139 @@
+{
+ "reviewer": "visual-a",
+ "span": [
+  0,
+  856
+ ],
+ "scores": {
+  "story": null,
+  "hook": null,
+  "visual": 2,
+  "fact": 2,
+  "audio": null,
+  "animation": 3,
+  "originality": null,
+  "accessibility": 6,
+  "platform": null,
+  "ending": null
+ },
+ "inspected": {
+  "frames": 425,
+  "audio_heard": false,
+  "full_master": false,
+  "not_inspected": [
+   "audio",
+   "story",
+   "hook",
+   "originality",
+   "platform",
+   "ending",
+   "everything after 856 s (second half of the film)",
+   "frames between samples: about 20 of every 24 master frames per 4 s were never seen; only 5 short motion windows were checked frame by frame (95 s, 300 s, 610 s supplied; 487-496 s, 361-365 s, 594-598 s, 681-685 s, 785-789 s probed)",
+   "Kusum: she does not appear in 0-856 s (first named in the captions later), so her identity is not assessable here",
+   "hands and lower bodies hidden behind burned-in captions",
+   "the owner's known-issues list of 14 Dec (rejection criterion X-09): not supplied to this reviewer",
+   "caption text accuracy against the spoken audio",
+   "colour and legibility on a phone screen"
+  ]
+ },
+ "identity": {
+  "kailas_variants": 11,
+  "narrator_variants": 6,
+  "kusum_variants": 0,
+  "notes": "Kailas Babu: 11 feature-families after his introduction (full white hair + moustache; moustache + goatee; bald + moustache; full grey beard; black brows + short white beard; gold glasses; long-bearded sage with glasses; dark brows + white moustache; thin pale man in Western suit; stubble + garland; plus the clean-shaven old men of the hook, themselves 3-4 different men). Counting each distinct drawing gives about 25 different faces in 14 minutes. Narrator: 6 renderings, one of them (13:28, 13:44) a clean-shaven boy who is plainly another person. Kusum does not appear in this span (0 = not seen, not 'consistent'); the woman at 14:08 is the narrator's imagined bride. The Lieutenant-Governor friend has 2 faces (0:00 vs title card 0:24). Time note: frame stamps run about 4 s behind the caption file (content at stamp T is master time T+4 s); all t_start/t_end values are stamped times as instructed. frames = 107 full frames + 216 contact-sheet tiles + 36 supplied motion frames + 66 motion-probe frames cut from the supplied master; frames_clean and frames_with_defect count the 107 full frames only. A frame is 'clean' when it has no defect of its own; the logo haze box and the style mix affect every frame and are logged once each."
+ },
+ "frames_clean": 18,
+ "frames_with_defect": 89,
+ "defects": [
+  {
+   "t_start": 0,
+   "t_end": 16,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "The hook shows the old gentleman as three plainly different men in three consecutive shots (bald, big-nosed, clean-shaven; full white hair, clean-shaven, semi-realistic; dark-skinned with white turban and black brows); the contact sheet shows a fourth at 0:12 (bare-chested, white beard, holding a goblet). None of them matches the moustached Kailas Babu introduced at 1:44.",
+   "evidence": "full/f-0001.jpg at 0:00:00; full/f-0002.jpg at 0:00:08; full/f-0003.jpg at 0:00:16; sheets/sheet-001.jpg tile at 0:00:12",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 104,
+   "t_end": 800,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "Kailas Babu is a different man in almost every shot. Against his introduction at 1:44 (wild full white hair, walrus moustache, clean chin) he becomes: moustache plus goatee (2:24, 8:32, 11:20); bald with white moustache (5:20, 5:36, 6:24, 6:32, 7:20, 7:52, 8:24); full grey beard, realistic (title card, 5:44, 13:20); black eyebrows with short white beard (6:48, 7:36, 8:08, 9:20, 9:36); gold-rimmed glasses (6:08); long-bearded sage with glasses (10:16); dark brows, white moustache, once in a purple cap (10:48, 11:12, 11:44); thin pale man in a Western blazer or three-piece suit (9:12, 11:36); stubble and garland (5:12). Skin tone, eye colour (brown, teal, pale blue), build and age all move. Between 8:08 and 8:32 the contact sheet shows him change every 4 seconds. His dress is equally unstable: kurta, Western suit jacket, blazer, crew-neck T-shirt, khaki pocketed shirt, belted robe.",
+   "evidence": "full/f-0014.jpg at 0:01:44; full/f-0019.jpg at 0:02:24; full/f-0040.jpg at 0:05:12; full/f-0041.jpg at 0:05:20; full/f-0043.jpg at 0:05:36; full/f-0044.jpg at 0:05:44; full/f-0047.jpg at 0:06:08; full/f-0049.jpg at 0:06:24; full/f-0050.jpg at 0:06:32; full/f-0052.jpg at 0:06:48; full/f-0056.jpg at 0:07:20; full/f-0058.jpg at 0:07:36; full/f-0060.jpg at 0:07:52; full/f-0062.jpg at 0:08:08; full/f-0064.jpg at 0:08:24; full/f-0065.jpg at 0:08:32; full/f-0070.jpg at 0:09:12; full/f-0071.jpg at 0:09:20; full/f-0073.jpg at 0:09:36; full/f-0078.jpg at 0:10:16; full/f-0082.jpg at 0:10:48; full/f-0085.jpg at 0:11:12; full/f-0086.jpg at 0:11:20; full/f-0088.jpg at 0:11:36; full/f-0089.jpg at 0:11:44; full/f-0101.jpg at 0:13:20; sheets/sheet-011.jpg tiles 0:08:08-0:08:32",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 488,
+   "t_end": 488,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "critical",
+   "description": "Kailas Babu's hands are a melted, torn mass with no countable fingers while he holds a packet.",
+   "evidence": "full/f-0062.jpg at 0:08:08; probe of master 487-496 s at 2 fps (hand region)",
+   "root_cause_guess": "Image-to-video model lost the hand geometry; the take was accepted without a hand check."
+  },
+  {
+   "t_start": 488,
+   "t_end": 488,
+   "modality": "visual",
+   "kind": "motion",
+   "severity": "critical",
+   "description": "In the animated take the hands erupt into a smeared, morphing shape for about one second (master time about 8:12-8:13) before the cut; visible at normal speed.",
+   "evidence": "full/f-0062.jpg at 0:08:08; probe of master 487-496 s at 2 fps",
+   "root_cause_guess": "Image-to-video hand morph; no frame-by-frame review of animated takes."
+  },
+  {
+   "t_start": 808,
+   "t_end": 824,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "critical",
+   "description": "The narrator, moustached 16 s earlier and again afterwards, is a clean-shaven boyish youth holding a diploma (13:28) and standing in a white robe and black shoes (13:44) while the caption has him say he has passed his M.A.: plainly another, much younger person.",
+   "evidence": "full/f-0102.jpg at 0:13:28; full/f-0104.jpg at 0:13:44",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 0,
+   "t_end": 24,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "The friend in the tall hat (the false Lieutenant-Governor) is clean-shaven with sideburns, grey-green coat and red shawl in the opening shot but a full-black-bearded man in the title-card panel 24 s later.",
+   "evidence": "full/f-0001.jpg at 0:00:00; full/f-0004.jpg at 0:00:24",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 0,
+   "t_end": 848,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "high",
+   "description": "There is no single house style. Flat cel cartoon, big-eyed Western caricature, anime, semi-realistic comic, painterly and photoreal 3D render alternate from shot to shot; photoreal renders alone are 11 of 107 sampled frames (about 10%), and no one style reaches half of the film.",
+   "evidence": "photoreal: full/f-0006.jpg at 0:00:40, full/f-0013.jpg at 0:01:36, full/f-0015.jpg at 0:01:52, full/f-0017.jpg at 0:02:08, full/f-0027.jpg at 0:03:28, full/f-0036.jpg at 0:04:40, full/f-0038.jpg at 0:04:56, full/f-0051.jpg at 0:06:40, full/f-0055.jpg at 0:07:12, full/f-0061.jpg at 0:08:00, full/f-0103.jpg at 0:13:36; anime: full/f-0083.jpg at 0:10:56; caricature: full/f-0029.jpg at 0:03:44; kawaii cat: sheets/sheet-002.jpg tile at 0:01:12",
+   "root_cause_guess": "Shots came from several image models or checkpoints with no shared style reference; no style gate on the assembled cut."
+  },
+  {
+   "t_start": 32,
+   "t_end": 32,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "White modern light-switch plate on the wall; fabric-shaded table lamp; Middle-Eastern shisha with a detached hose ring instead of a Bengali hookah.",
+   "evidence": "full/f-0005.jpg at 0:00:32",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 64,
+   "t_end": 64,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Stray Latin letters 'EAN...' on the cloth hem at bottom right.",
+   "evidence": "full/f-0009.jpg at 0:01:04",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 72,
+   "t_end": 72,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Man in a modern peaked cap and uniform saluting at bottom left.",
+   "evidence": "full/f-0010.jpg at 0:01:12",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 80,
+   "t_end": 80,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Woman in a kimono-like East-Asian dress, Chinese paper lanterns, strings of fairy lights, modern slatted chair.",
+   "evidence": "full/f-0011.jpg at 0:01:20",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 120,
+   "t_end": 120,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Fabric-shaded lamps throughout, a blue-white electric-looking glow in the tower, men in long Western coats.",
+   "evidence": "full/f-0016.jpg at 0:02:00",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 124,
+   "t_end": 124,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Palace hung with strings of electric fairy lights.",
+   "evidence": "sheets/sheet-003.jpg tile at 0:02:04",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 144,
+   "t_end": 144,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "A miniature child with a staff stands beside Kailas Babu at about a quarter of adult scale: a scale error, not a distant figure.",
+   "evidence": "full/f-0019.jpg at 0:02:24",
+   "root_cause_guess": "Composition error of the image model; no scale check."
+  },
+  {
+   "t_start": 144,
+   "t_end": 144,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Fabric-shaded electric-style table lamp; Kailas Babu in a short-sleeved tunic with pockets.",
+   "evidence": "full/f-0019.jpg at 0:02:24",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 160,
+   "t_end": 160,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Mediterranean-looking street with a string-light wire, a wall street-lamp fed by a cable, utility cables and an electric meter box.",
+   "evidence": "full/f-0021.jpg at 0:02:40",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 192,
+   "t_end": 848,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "high",
+   "description": "The narrator has at least six renderings: round-faced with handlebar moustache and cream kurta (3:12); bulging-eyed cartoon in blue collared shirt and waistcoat (3:44); angular anime face with thin moustache, olive or teal shirt, green eyes (10:56, 12:56); softer face in cream kurta (13:04); quiff and yellow modern shirt (13:12, 14:00, 14:08); clean-shaven boy (13:28, 13:44, logged separately). 12:56, 13:04 and 13:12 are three consecutive shots with three faces and three shirts. The sheet adds a curled Dali-style moustache at 14:16.",
+   "evidence": "full/f-0025.jpg at 0:03:12; full/f-0029.jpg at 0:03:44; full/f-0083.jpg at 0:10:56; full/f-0098.jpg at 0:12:56; full/f-0099.jpg at 0:13:04; full/f-0100.jpg at 0:13:12; full/f-0106.jpg at 0:14:00; full/f-0107.jpg at 0:14:08; sheets/sheet-018.jpg tile at 0:14:16",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 192,
+   "t_end": 192,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "The narrator's clasped hands are fused into one malformed lump with no separable fingers.",
+   "evidence": "full/f-0025.jpg at 0:03:12",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 200,
+   "t_end": 200,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "CRT-like monitor or console with knobs and a cable at left; radio-like box with knobs on the right shelf.",
+   "evidence": "full/f-0026.jpg at 0:03:20",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 216,
+   "t_end": 216,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Bank room with a flat-panel monitor on the counter and an industrial electric pendant lamp (the same image is used in the title card).",
+   "evidence": "full/f-0028.jpg at 0:03:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 248,
+   "t_end": 248,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Modern apartment blocks and a pole outside the window; fabric-shaded lamp; rain streaks drawn inside the sill.",
+   "evidence": "full/f-0032.jpg at 0:04:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 272,
+   "t_end": 272,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Utility pole with crossarm and sagging wires, street lamps; garment on a modern wire hanger.",
+   "evidence": "full/f-0035.jpg at 0:04:32",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 296,
+   "t_end": 296,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Photoreal modern lounge with a curved designer chair and a floor lamp.",
+   "evidence": "full/f-0038.jpg at 0:04:56",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 320,
+   "t_end": 320,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "The child beside Kailas Babu has one blank white eye with no iris or pupil.",
+   "evidence": "full/f-0041.jpg at 0:05:20",
+   "root_cause_guess": "Small-face failure of the image model; not reviewed at full size."
+  },
+  {
+   "t_start": 336,
+   "t_end": 336,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas Babu in a Western grey suit jacket.",
+   "evidence": "full/f-0043.jpg at 0:05:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 352,
+   "t_end": 352,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Wall switch or socket plate; metal strut or antenna structure.",
+   "evidence": "full/f-0045.jpg at 0:05:52",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 360,
+   "t_end": 360,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Overhead power lines and an antenna pole above the lane; Kailas Babu in kurta-pajama.",
+   "evidence": "full/f-0046.jpg at 0:06:00",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 368,
+   "t_end": 368,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Modern coat hangers and T-shirts on a rail; Kailas Babu in a white blazer.",
+   "evidence": "full/f-0047.jpg at 0:06:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 392,
+   "t_end": 392,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Below Kailas Babu's clasped hands a second pair of hand-like forms shows above the caption (possible extra hands); the caption hides the rest, so the full extent is not assessable.",
+   "evidence": "full/f-0050.jpg at 0:06:32",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 440,
+   "t_end": 440,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "A note pinned on the wall carries legible Latin lettering 'BRAUM, HAR.' in a Bengali household.",
+   "evidence": "full/f-0056.jpg at 0:07:20",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 456,
+   "t_end": 456,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas Babu on a modern upholstered sofa beside a lamp with a trailing electric cord.",
+   "evidence": "full/f-0058.jpg at 0:07:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 488,
+   "t_end": 488,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Central-heating radiator on the wall; wristband or watch-like item on the young man.",
+   "evidence": "full/f-0062.jpg at 0:08:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 504,
+   "t_end": 504,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas Babu in a white crew-neck T-shirt.",
+   "evidence": "full/f-0064.jpg at 0:08:24",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 528,
+   "t_end": 528,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Gooseneck electric desk lamp and hanging cables in the servant's room.",
+   "evidence": "full/f-0067.jpg at 0:08:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 560,
+   "t_end": 560,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas Babu in a khaki shirt with a chest pocket holding pens; a visitor in a short-sleeved modern shirt.",
+   "evidence": "full/f-0071.jpg at 0:09:20",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 568,
+   "t_end": 568,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Men behind Kailas Babu in modern round black spectacles, pocketed coats, shirt and trousers.",
+   "evidence": "full/f-0072.jpg at 0:09:28",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 576,
+   "t_end": 576,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "high",
+   "description": "Kailas Babu's interlocked hands show seven or more fingers.",
+   "evidence": "full/f-0073.jpg at 0:09:36",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 584,
+   "t_end": 584,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Rainy European alley with overhead cables and a lidded metal dustbin.",
+   "evidence": "full/f-0074.jpg at 0:09:44",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 592,
+   "t_end": 592,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Neighbours in modern buttoned shirts, belt and trousers; electrical conduit running to the lamp.",
+   "evidence": "full/f-0075.jpg at 0:09:52",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 600,
+   "t_end": 600,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "A machine with a tap (modern appliance) on the table; a man holds a black torch- or marker-like cylinder; lanyard-like cord; rain streaks inside the room.",
+   "evidence": "full/f-0076.jpg at 0:10:00",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 608,
+   "t_end": 608,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Calcutta is shown as a European rooftop skyline: mansard roofs, chimney stacks, church crosses.",
+   "evidence": "full/f-0077.jpg at 0:10:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 616,
+   "t_end": 616,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "high",
+   "description": "Rain falls inside the room over Kailas Babu and the furniture (also on the motion sample at 10:10 and sheet tiles 10:12-10:20, 10:36-10:40).",
+   "evidence": "full/f-0078.jpg at 0:10:16; seq/seq-0610.jpg; sheets/sheet-013.jpg, sheets/sheet-014.jpg",
+   "root_cause_guess": "A rain overlay was applied to the whole scene, interiors included, instead of only to exterior shots."
+  },
+  {
+   "t_start": 624,
+   "t_end": 624,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Lane with many overhead wires, a TV antenna and a box like an air-conditioning unit.",
+   "evidence": "full/f-0079.jpg at 0:10:24",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 632,
+   "t_end": 632,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Shop signboard with pseudo-lettering; overhead wires; rain falls inside the archway.",
+   "evidence": "full/f-0080.jpg at 0:10:32",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 696,
+   "t_end": 696,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Kailas Babu in a Western cream three-piece suit with waistcoat.",
+   "evidence": "full/f-0088.jpg at 0:11:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 768,
+   "t_end": 768,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Bare electric incandescent bulb burning on the wall.",
+   "evidence": "full/f-0097.jpg at 0:12:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 812,
+   "t_end": 816,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "Narrator in a grey modern shirt with a drink glass and playing cards; man in a peaked cap outside; overhead wires (second tile is the first of sheets/sheet-018.jpg).",
+   "evidence": "sheets/sheet-017.jpg tile at 0:13:32-0:13:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 840,
+   "t_end": 840,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "high",
+   "description": "Street with signboards carrying text, printed photographic posters of people, overhead wires and men in modern shirts and trousers.",
+   "evidence": "full/f-0106.jpg at 0:14:00",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames. Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 856,
+   "t_end": 856,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "high",
+   "description": "A boy in a yellow T-shirt stands behind the narrator, who now has a curled Dali-style moustache.",
+   "evidence": "sheets/sheet-018.jpg tile at 0:14:16",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 0,
+   "t_end": 0,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "The old man's hand offering the paper shows three fingers and a thumb.",
+   "evidence": "full/f-0001.jpg at 0:00:00",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 8,
+   "t_end": 8,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Coins glow with an unexplained light.",
+   "evidence": "full/f-0002.jpg at 0:00:08",
+   "root_cause_guess": "Image-model 'magic glow' default."
+  },
+  {
+   "t_start": 32,
+   "t_end": 848,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "From 0:32 to the end of the span the channel logo with flag sits top right on a visible grey haze rectangle, obvious on every dark shot. The logo also alternates between two versions (with and without the tagline 'Where Learning Becomes Earning') from shot to shot.",
+   "evidence": "full/f-0010.jpg at 0:01:12; full/f-0020.jpg at 0:02:32; full/f-0038.jpg at 0:04:56; full/f-0064.jpg at 0:08:24; full/f-0083.jpg at 0:10:56; full/f-0097.jpg at 0:12:48; tagline version e.g. full/f-0014.jpg at 0:01:44, full/f-0031.jpg at 0:04:00",
+   "root_cause_guess": "Logo overlaid with a soft backing box at fixed opacity, and two logo files used in different render batches."
+  },
+  {
+   "t_start": 48,
+   "t_end": 48,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "East-Asian folding paper fan; lamp flame shaped like a bulb.",
+   "evidence": "full/f-0007.jpg at 0:00:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 48,
+   "t_end": 48,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Dancer's foot among guests in Western suits and gowns.",
+   "evidence": "sheets/sheet-002.jpg tile at 0:00:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 56,
+   "t_end": 64,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Hands tearing the cloth border are fingerless mitten shapes; dark brown at 0:56 and pale at 1:04 in the same action.",
+   "evidence": "full/f-0008.jpg at 0:00:56; full/f-0009.jpg at 0:01:04",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 72,
+   "t_end": 72,
+   "modality": "visual",
+   "kind": "style",
+   "severity": "medium",
+   "description": "A kawaii-style crowned cat, unlike anything else in the film.",
+   "evidence": "sheets/sheet-002.jpg tile at 0:01:12",
+   "root_cause_guess": "Different model/style for this shot."
+  },
+  {
+   "t_start": 88,
+   "t_end": 88,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "medium",
+   "description": "Scribbled pseudo-text on the wall and a labelled bottle; cables or pipes run along the walls; the lamp is an Arabian 'Aladdin' lamp holding candles.",
+   "evidence": "full/f-0012.jpg at 0:01:28",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 96,
+   "t_end": 96,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "European candelabra in place of a multi-wick brass lamp.",
+   "evidence": "full/f-0013.jpg at 0:01:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 104,
+   "t_end": 104,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Pipes or conduits on the wall behind Kailas Babu.",
+   "evidence": "full/f-0014.jpg at 0:01:44",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 128,
+   "t_end": 128,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Lamp flames drawn like glass bulbs.",
+   "evidence": "full/f-0017.jpg at 0:02:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 168,
+   "t_end": 168,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Hanging garments read as skirts or aprons; glowing rectangular wall sconce.",
+   "evidence": "full/f-0022.jpg at 0:02:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 176,
+   "t_end": 176,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern red pencils or pens on the desk.",
+   "evidence": "full/f-0023.jpg at 0:02:56",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 184,
+   "t_end": 184,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "medium",
+   "description": "Under first-person narration a grey-haired old man with black eyebrows sits behind books; the viewer cannot tell whether this is the narrator, his father or Kailas Babu. A dark blot sits on one eyebrow.",
+   "evidence": "full/f-0024.jpg at 0:03:04",
+   "root_cause_guess": "Prompt did not name who is on screen; no shot-to-narration check."
+  },
+  {
+   "t_start": 192,
+   "t_end": 192,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "medium",
+   "description": "Framed certificates with pseudo-text; fabric-shaded table lamp; safe with combination dial.",
+   "evidence": "full/f-0025.jpg at 0:03:12",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 208,
+   "t_end": 208,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Open page is a smear with no ruled lines or script.",
+   "evidence": "full/f-0027.jpg at 0:03:28",
+   "root_cause_guess": "Image-model texture failure."
+  },
+  {
+   "t_start": 232,
+   "t_end": 232,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Kailas Babu's clasped hands are fused; white sparkle specks float above his head.",
+   "evidence": "full/f-0030.jpg at 0:03:52",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 256,
+   "t_end": 256,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern leather drawstring bag.",
+   "evidence": "full/f-0033.jpg at 0:04:16",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 264,
+   "t_end": 264,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "A flame floats detached at the window with no lamp under it.",
+   "evidence": "full/f-0034.jpg at 0:04:24",
+   "root_cause_guess": "Image-model object error."
+  },
+  {
+   "t_start": 280,
+   "t_end": 280,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "A black band about 95 px high runs across the bottom of the frame and reads as a letterbox bar; the balance scale has no beam.",
+   "evidence": "full/f-0036.jpg at 0:04:40",
+   "root_cause_guess": "Source image of a different aspect ratio not cropped to fill."
+  },
+  {
+   "t_start": 304,
+   "t_end": 304,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "European lane with a street clock and box balconies.",
+   "evidence": "full/f-0039.jpg at 0:05:04",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 312,
+   "t_end": 312,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Neighbours in Rajasthani-style turbans and black beards (wrong region for Calcutta bhadralok); Kailas Babu with stubble and garland.",
+   "evidence": "full/f-0040.jpg at 0:05:12",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 344,
+   "t_end": 344,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Men in a modern open-collar shirt and a pocketed robe.",
+   "evidence": "full/f-0044.jpg at 0:05:44",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 344,
+   "t_end": 696,
+   "modality": "visual",
+   "kind": "caption",
+   "severity": "medium",
+   "description": "The channel logo sits on a principal's head: over hair at 5:44 and 10:48, across Kailas Babu's forehead at 11:36.",
+   "evidence": "full/f-0044.jpg at 0:05:44; full/f-0082.jpg at 0:10:48; full/f-0088.jpg at 0:11:36",
+   "root_cause_guess": "Fixed logo position with no safe-area check against faces."
+  },
+  {
+   "t_start": 360,
+   "t_end": 360,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Kailas Babu's waving hand, seen from behind, has thin twisted fingers of uneven length; the motion probe shows it stays that way through the take without morphing.",
+   "evidence": "full/f-0046.jpg at 0:06:00; probe of master 361-365 s at 3 fps",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 384,
+   "t_end": 384,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Grey appliance-like box with a slot; modern blocks outside.",
+   "evidence": "full/f-0049.jpg at 0:06:24",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 400,
+   "t_end": 400,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Photoreal architectural render of a room with a modern white sofa.",
+   "evidence": "full/f-0051.jpg at 0:06:40",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 408,
+   "t_end": 408,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Clawed hands and toes with too many digits at the bottom edge, partly under the caption (count not assessable).",
+   "evidence": "full/f-0052.jpg at 0:06:48",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 432,
+   "t_end": 432,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Crystal wine goblet shown as the rose-water sprinkler; gold dish with a flame.",
+   "evidence": "full/f-0055.jpg at 0:07:12",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 440,
+   "t_end": 440,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Jama drawn with a modern shirt collar and black buttons.",
+   "evidence": "sheets/sheet-010.jpg tile at 0:07:20",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 448,
+   "t_end": 448,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Shisha, cable-knit blanket, buttoned shirt.",
+   "evidence": "full/f-0057.jpg at 0:07:28",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 464,
+   "t_end": 464,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Ancestor portrait over a brick fireplace; diagonal red lines or wires across the wall.",
+   "evidence": "full/f-0059.jpg at 0:07:44",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 488,
+   "t_end": 488,
+   "modality": "visual",
+   "kind": "lettering",
+   "severity": "medium",
+   "description": "Packet in Kailas Babu's hands carries scribbled lettering.",
+   "evidence": "full/f-0062.jpg at 0:08:08",
+   "root_cause_guess": "Image-model pseudo-text artefact; no lettering scan of finished frames."
+  },
+  {
+   "t_start": 496,
+   "t_end": 496,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Shisha; wall box with pull cords.",
+   "evidence": "full/f-0063.jpg at 0:08:16",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 512,
+   "t_end": 512,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Robe with a belt strap and gold bangle on a pale blue-eyed Kailas Babu.",
+   "evidence": "full/f-0065.jpg at 0:08:32",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 528,
+   "t_end": 536,
+   "modality": "visual",
+   "kind": "continuity",
+   "severity": "medium",
+   "description": "The servant is a dark, clean-shaven, bare-chested man in a brown wrap in one shot and a bearded man in a white wrap, 3D-rendered, with pointed elf-like ears and diverging eyes in the next.",
+   "evidence": "full/f-0067.jpg at 0:08:48; full/f-0068.jpg at 0:08:56",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 536,
+   "t_end": 536,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Servant drawn with pointed elf-like ears and eyes pointing in different directions.",
+   "evidence": "full/f-0068.jpg at 0:08:56",
+   "root_cause_guess": "Different model/style for this shot; no face check."
+  },
+  {
+   "t_start": 536,
+   "t_end": 536,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern soft suitcase with a cord.",
+   "evidence": "full/f-0068.jpg at 0:08:56",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 552,
+   "t_end": 552,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Fused, blurred hands; the hookah hose appears to grow out of Kailas Babu's chest.",
+   "evidence": "full/f-0070.jpg at 0:09:12",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  },
+  {
+   "t_start": 576,
+   "t_end": 576,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "East-Asian folding fan.",
+   "evidence": "full/f-0073.jpg at 0:09:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 648,
+   "t_end": 648,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern armchair and fabric-shaded lamp.",
+   "evidence": "full/f-0082.jpg at 0:10:48",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 680,
+   "t_end": 680,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "A glowing halo sits behind a bystander's head; the channel logo is laid over Kailas Babu's raised hand; neighbours wear martial-arts-style wraps.",
+   "evidence": "full/f-0086.jpg at 0:11:20; probe of master 681-685 s at 3 fps",
+   "root_cause_guess": "Image-model glow default; logo position not checked against the picture."
+  },
+  {
+   "t_start": 712,
+   "t_end": 712,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Narrator in a modern yoked jacket.",
+   "evidence": "full/f-0090.jpg at 0:11:52",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 712,
+   "t_end": 712,
+   "modality": "visual",
+   "kind": "identity",
+   "severity": "medium",
+   "description": "A clean-shaven plump old man asleep in a pocketed shirt; if meant as Kailas Babu, yet another face.",
+   "evidence": "sheets/sheet-015.jpg tile at 0:11:52",
+   "root_cause_guess": "Each shot generated independently from a text prompt with no locked character reference (no reference sheet / identity adapter) and no check of the result against a model sheet."
+  },
+  {
+   "t_start": 736,
+   "t_end": 736,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "medium",
+   "description": "Tiny hunter holding a rifle about three times his body length.",
+   "evidence": "full/f-0093.jpg at 0:12:16",
+   "root_cause_guess": "Scale error of the image model."
+  },
+  {
+   "t_start": 744,
+   "t_end": 744,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "medium",
+   "description": "Incoherent picture: a giant rock and sand lie inside a room.",
+   "evidence": "full/f-0094.jpg at 0:12:24",
+   "root_cause_guess": "Prompt misread by the image model."
+  },
+  {
+   "t_start": 792,
+   "t_end": 792,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Narrator in a modern yellow buttoned shirt.",
+   "evidence": "full/f-0100.jpg at 0:13:12",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 800,
+   "t_end": 800,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Kailas Babu in a modern buttoned shirt behind a window grid.",
+   "evidence": "full/f-0101.jpg at 0:13:20",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 804,
+   "t_end": 804,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern fountain pen with a pocket clip.",
+   "evidence": "sheets/sheet-017.jpg tile at 0:13:24",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 816,
+   "t_end": 816,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Modern flat-cut keys on a split ring, photoreal.",
+   "evidence": "full/f-0103.jpg at 0:13:36",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 848,
+   "t_end": 848,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "medium",
+   "description": "Fabric-shaded table lamp; frame is a double exposure of the narrator and a woman with a stringed instrument (dissolve).",
+   "evidence": "full/f-0107.jpg at 0:14:08",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 24,
+   "t_end": 24,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Title-card collage has staggered black panels and includes the bank-room image with the flat-panel monitor.",
+   "evidence": "full/f-0004.jpg at 0:00:24",
+   "root_cause_guess": "Collage assembled from unreviewed shots."
+  },
+  {
+   "t_start": 88,
+   "t_end": 88,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Dissolve frames show double exposures (also at 4:00 and 10:28); acceptable if intended, not assessable from stills.",
+   "evidence": "sheets/sheet-002.jpg tile at 0:01:28",
+   "root_cause_guess": "Cross-dissolves between unrelated compositions."
+  },
+  {
+   "t_start": 640,
+   "t_end": 640,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Flames float on the balcony without lamps.",
+   "evidence": "full/f-0081.jpg at 0:10:40",
+   "root_cause_guess": "Image-model object error."
+  },
+  {
+   "t_start": 664,
+   "t_end": 664,
+   "modality": "visual",
+   "kind": "other",
+   "severity": "low",
+   "description": "Balance scale drawn with an impossible double beam.",
+   "evidence": "full/f-0084.jpg at 0:11:04",
+   "root_cause_guess": "Image-model object error."
+  },
+  {
+   "t_start": 720,
+   "t_end": 720,
+   "modality": "visual",
+   "kind": "period",
+   "severity": "low",
+   "description": "Adobe-style house with a wire across the wall.",
+   "evidence": "full/f-0091.jpg at 0:12:00",
+   "root_cause_guess": "Image model falling back on generic 'vintage interior / old town' priors; prompts did not exclude electricity, modern furniture and Western or East-Asian dress, and no period review was applied to the output."
+  },
+  {
+   "t_start": 784,
+   "t_end": 784,
+   "modality": "visual",
+   "kind": "anatomy",
+   "severity": "low",
+   "description": "The narrator's open palm has five digits but doubled ghost outlines at the fingertips; static through the take.",
+   "evidence": "full/f-0099.jpg at 0:13:04; probe of master 785-789 s at 3 fps",
+   "root_cause_guess": "Diffusion hand failure not caught by an anatomy check; hands also sit under the burned-in caption where nobody looked."
+  }
+ ],
+ "requirements": {
+  "R-VIS-01": {
+   "result": "FAIL",
+   "evidence": "1 critical (melted hands, full/f-0062.jpg at 0:08:08, confirmed as a morph on the master at about 8:12-8:13) and 5 high anatomy defects open: fused hands f-0025 0:03:12, blank eye f-0041 0:05:20, possible extra hands f-0050 0:06:32, 7+ fingers f-0073 0:09:36, miniature child f-0019 0:02:24. Threshold is 0."
+  },
+  "R-VIS-02": {
+   "result": "FAIL",
+   "evidence": "Legible stray Latin lettering at 0:01:04 (f-0009 'EAN') and 0:07:20 (f-0056 'BRAUM, HAR.'); signboards and posters at 0:10:32 and 0:14:00; modern objects, wires or poles in at least 30 of 107 frames, e.g. light switch f-0005 0:00:32, CRT console f-0026 0:03:20, flat-panel monitor f-0028 0:03:36, utility pole f-0035 0:04:32, radiator f-0062 0:08:08, electric bulb f-0097 0:12:48; glows at 0:00:08 and 0:11:20; logo haze box throughout. Threshold is 0."
+  },
+  "R-VIS-03": {
+   "result": "FAIL",
+   "evidence": "No baseline style exists: six rendering styles alternate. Photoreal renders alone are 11 of 107 sampled frames (about 10%) against a 5% limit; counting any departure from the most common flat-cartoon look, well over half the shots are off-style."
+  },
+  "R-FACT-02": {
+   "result": "FAIL",
+   "evidence": "1890s Calcutta is repeatedly shown with electricity (bulb 0:12:48, switch plates 0:00:32 and 0:05:52, power lines 0:04:32, 0:06:00, 0:10:24), electronics (0:03:20, 0:03:36), Western suits and T-shirts on Kailas Babu (0:05:36, 0:08:24, 0:11:36), East-Asian dress and lanterns (0:01:20), a European skyline captioned as Calcutta (0:10:08). 31 open high period defects. Threshold is 0."
+  },
+  "R-CONS-01": {
+   "result": "FAIL",
+   "evidence": "Kailas Babu appears as at least 11 different men (about 25 distinct drawings); narrator as 6, including a clean-shaven boy at 0:13:28 and 0:13:44; the hook alone shows 3-4 different old men in 20 s. Threshold is 0 shots. Kusum not in span: not assessable."
+  },
+  "R-CONS-02": {
+   "result": "FAIL",
+   "evidence": "Rain falls indoors at 0:10:16 (also 10:12-10:20, 10:36-10:40); the same tearing hands change from dark to pale between 0:00:56 and 0:01:04; the servant changes between 0:08:48 and 0:08:56; no room, house or lane recurs recognisably, so place continuity cannot be established at all."
+  },
+  "R-ANIM-01": {
+   "result": "FAIL",
+   "evidence": "One confirmed critical motion defect: hand morph smear lasting about 1 s at master time about 8:12-8:13 (stamped 0:08:08). The three supplied motion samples (95 s, 300 s, 610 s) and four further probes are free of morphing, but only eight short windows of 856 s were seen in motion, so other takes are not assessable."
+  }
+ }
+}
