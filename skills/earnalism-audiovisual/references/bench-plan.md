@@ -1,0 +1,48 @@
+# bench-plan: the model-benchmark plan, checked by arithmetic
+
+`eav bench-plan check --plan <file> [--json]` and `eav bench-plan verdict ...` (`eav/benchplan.py`). The benchmark
+design is a JSON plan, and a pure module does the sums that were once done by hand. It runs nothing, reserves nothing,
+reads no credential and makes no network or provider call. A plan with no errors is arithmetically sound, not
+authorised: spending still needs the owner's authorisation, a funded balance read and the `provider-spend` ledger.
+It is not a controller and keeps no state. Money is `Decimal`, never a float comparison.
+
+## Plan, schema `eav.benchmark-plan/1` (unknown keys are errors)
+- `status` draft | frozen; `pools` {runway, gemini, gpu: cap US$}; `total_cap`; `model_assisted` {enabled, authorised_by, note}.
+- `rules`: `plan_share` (a stage's planned worst case must fit under this share of each of its caps), `hard_stop_share`
+  (above plan_share, at most 1), `max_unit_quote`, `alpha`, `min_pairs_clear`.
+- `offers`: id, candidate, pool, usd, `basis` first-hand | draft | unknown (where the price comes from), `supported`
+  yes | no | unknown (is this duration or resolution an offer the provider documents), source (file and line).
+- `stages`: id, purpose screening | selection | confirmation | integration, `caps` per pool, `arms`.
+  A fixed arm runs every listed offer on every fixture (`fixtures`, `offers`, `rerolls`). A paired arm compares
+  whichever offers survived the stage before (`fixtures_available`, `min_paired_fixtures`, `compare`, `compare_min`
+  at least 1, `eligible`, `rerolls`, `held_out`); `compare` 1 is one chosen candidate (an integration run).
+
+## Errors (exit 1) and gates (exit 0, `runnable: no`)
+- E1 shape, unknown key, duplicate id, missing offer or pool. E2 pool caps must add up to `total_cap`; a pool's stage caps
+  must fit its cap. E3 an offer an arm uses is quoted above `max_unit_quote`.
+- E4 per stage and pool, fixed worst case = sum of fixtures x offer usd x (1 + rerolls) must be at most
+  `plan_share x cap` (every pool is reported, GPU too).
+- E5 a paired cell is one fixture rendered by every compared offer with its re-rolls, funded whole or not at all:
+  budget = `plan_share x cap` minus the stage's fixed worst case in that pool; cells = min(fixtures_available,
+  floor(budget / cell)). A set is admissible with at least `min_paired_fixtures` cells. Every subset of `compare`, down to
+  `compare_min`, is enumerated; two offers of one candidate are never one set. Error if none is admissible, if the
+  offers span pools, or if two paired arms share a pool in one stage (the budget would count twice).
+- E6 a confirmation stage needs a paired arm that is `held_out` with `fixtures_available` at least `min_pairs_clear`.
+  E7 model-assisted rating enabled with no `authorised_by`.
+- G1 not frozen. G2 a used offer whose basis is not first-hand or that is not documented as supported (listed).
+  G3 a candidate in no admissible set: INSUFFICIENT EVIDENCE, never a rank. G4 a confirmation set that funds fewer than
+  `min_pairs_clear` cells: direction only.
+
+## Verdict
+`verdict --wins W --losses L [--ties T] --rater human|model-assisted [--held-out]`: exact two-sided sign test on non-tied
+pairs. `clear_difference` needs held-out data, at least `min_pairs` non-tied pairs and p below alpha, for either rater;
+anything else is `no_clear_difference` with the reason. Every verdict carries `claim`: "human preference" or
+"AI-assessed preference (not human preference)", a leader (a, b or none) and a 90% Wilson interval. `combine` never
+adds the two arms' counts: opposite leaders with either arm clear give no clear difference; otherwise the human verdict
+stands with the AI-assessed one attached; with no human verdict the AI-assessed one is returned labelled
+`human_ratings: none`. Also: `min_wins`, `holm`, `cost_per_accepted_second` (None when nothing was accepted).
+Six wins in six (p 0.03125) is still no clear difference at `min_pairs` 8: the plan's own minimum decides.
+
+## Does not
+Run a benchmark, price anything first-hand, read a balance, reserve spend, rate a clip, or approve a result.
+Prices, durations and terms the plan marks `draft` or `unknown` stay unknown until read from the provider's own page.

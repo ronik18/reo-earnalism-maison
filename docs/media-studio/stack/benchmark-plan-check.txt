@@ -1,0 +1,54 @@
+stage stage1 (screening)
+  runway: fixed worst case 17.22, line 17.85, hard stop 19.95, cap 21.00
+  arm image-edit (fixed): 3 fixtures x gen4_image@1080p, gpt_image_2_6_flare@max, nano_banana_2.1@2K, nano_banana_3@2K, 0 re-rolls
+  arm video (fixed): 6 fixtures x gemini_omni_flash_1.2@720p/3s, gen4.5@3s, gen4_turbo@3s, hailuo3@768p/3s, happywan@720p/3s, kling_4@720p/3s, veo3.1_fast-noaudio@4s, wan3@720p/3s, 0 re-rolls
+  arm video-edit (fixed): 1 fixtures x aleph2@3s, 0 re-rolls
+stage stage2 (selection)
+  gpu: fixed worst case 7.20, line 7.65, hard stop 8.55, cap 9.00
+  runway: fixed worst case 0.00, line 9.35, hard stop 10.45, cap 11.00
+  arm open-weights (fixed): 12 fixtures x wan2.2-ti2v-5b@720p/5s, 0 re-rolls
+  arm open-weights-pilot (fixed): 4 fixtures x wan2.2-i2v-a14b@pilot, 0 re-rolls
+  arm video (paired, pool runway): budget 9.35, 12 fixtures available, 6 needed
+    sets of 3: 33 admissible, 23 not
+    sets of 2: 28 admissible, 0 not
+    cheapest admissible: gemini_omni_flash_1.2@720p/5s+gen4_turbo@5s cell 0.61, 12 cells
+    dearest admissible: gen4_turbo@5s+kling_4@720p/5s+wan3@720p/5s cell 1.54, 6 cells
+stage stage3 (confirmation)
+  runway: fixed worst case 0.00, line 11.05, hard stop 12.35, cap 13.00
+  arm video (paired, pool runway): budget 11.05, 12 fixtures available, 6 needed, held out
+    sets of 2: 28 admissible, 0 not
+    cheapest admissible: gemini_omni_flash_1.2@720p/5s+gen4_turbo@5s cell 0.61, 12 cells
+    dearest admissible: gen4.5@5s+kling_4@720p/5s cell 1.39, 7 cells
+stage stage4 (integration)
+  gpu: fixed worst case 0.00, line 1.70, hard stop 1.90, cap 2.00
+  runway: fixed worst case 0.00, line 4.25, hard stop 4.75, cap 5.00
+  arm shots (paired, pool runway): budget 4.25, 4 fixtures available, 3 needed
+    sets of 1: 7 admissible, 1 not
+    cheapest admissible: gen4_turbo@5s cell 0.50, 4 cells
+    dearest admissible: gen4.5@5s cell 1.20, 3 cells
+    never admissible: kling_4
+GATE G1: status is 'draft', not 'frozen'
+GATE G2: offer 'aleph2@3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gemini_omni_flash_1.2@720p/3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gemini_omni_flash_1.2@720p/5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gen4.5@3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gen4.5@5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gen4_turbo@3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gen4_turbo@5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'gpt_image_2_6_flare@max': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'hailuo3@768p/3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'hailuo3@768p/5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'happywan@720p/3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'happywan@720p/5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'kling_4@720p/3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'veo3.1_fast-noaudio@4s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'veo3.1_fast-noaudio@5s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'wan2.2-i2v-a14b@pilot': basis 'unknown' (not first-hand), supported 'unknown' (not documented as an offer)
+GATE G2: offer 'wan2.2-ti2v-5b@720p/5s': basis 'draft' (not first-hand), supported 'unknown' (not documented as an offer)
+GATE G2: offer 'wan3@720p/3s': supported 'unknown' (not documented as an offer)
+GATE G2: offer 'wan3@720p/5s': supported 'unknown' (not documented as an offer)
+GATE G3: stage 'stage4' arm 'shots': cannot be compared inside this budget: 'kling_4': report INSUFFICIENT EVIDENCE, never a rank
+GATE G4: stage 'stage3' arm 'video': direction only (fewer than 8 cells): gen4.5@5s+kling_4@720p/5s funds 7
+arithmetic: ok
+runnable: no
+Next: close the gates (a frozen plan, first-hand prices and documented offers), then check again

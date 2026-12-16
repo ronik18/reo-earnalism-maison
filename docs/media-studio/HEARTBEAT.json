@@ -1,16 +1,15 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T14:42:13Z",
+  "heartbeat_at": "2026-12-16T15:10:24Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "a5bfcd21811660ef9613ff96f6839b7ff9404d06",
+  "head_when_written": "10832d42f00e5b53dc6feaf2d3506630d81d2f62",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T14:42Z",
-  "next_package": "D2 design correction (no spend), D4 acceptance, then C2 briefs; A4 when the runner gets a card",
-  "next_step": "D2: the supervisor sent six findings on stack/benchmark-design.md (stage 1 and 3 over their caps, stage 2 cannot fund 8 paired fixtures at the dear prices, stage 3 rule conflicts with section 9, Gemini section out of date, stale authorisation and MiniMax text, watermark stripping). All six reproduced by the principal. Give them the next ids in supervision/CODEX_FINDINGS.md (C-025 on), merge with the opus review when it lands, correct the design, add a small deterministic plan check to the canonical toolkit with tests, no benchmark run and no paid call. D4: accept or reject the worker's output after looking at the stills. A4: when run.log on the Mac ends with RUNNER DONE read FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines; exchange-collect; decisions row; colab-profiles.md status; delete the two job files holding signed links. Links valid until 2026-12-16T18:59Z. S2: live reviewer BLOCKED by the owner; CI green on 4a355e8b. G1: contract draft. Runpod: owner stores the key.",
+  "checkpoint_at": "2026-12-16T15:10Z",
+  "next_package": "D4 acceptance when its worker reports; C2 briefs; D2 fixtures (no spend); A4 when the runner gets a card",
+  "next_step": "D2 design milestone is committed: version 2, plan, plan check, dispositions (R-01 to R-32, C-025 to C-030). Next no-spend steps of D2, in order: read each candidate's durations and resolutions first-hand (gate G2), write the 38 fixture records with the held-out text kept out of the public repository and only a hash committed, then the anonymiser, order seed and rating packet. D4: look at the worker's stills before accepting; its files are not committed until then. A4: when run.log on the Mac ends with RUNNER DONE read FIRST_EXIT, DIAG lines, 'emptied N of its tensors', 'still holds', SECOND_EXIT, USAGE lines; exchange-collect; decisions row; colab-profiles.md status; delete the two job files holding signed links. Links valid until 2026-12-16T18:59Z. S2: live reviewer BLOCKED by the owner. G1: contract draft. Runpod: owner stores the key.",
   "agents_running": [
-    "D2 benchmark-design independent review (opus): writes only stack/benchmark-design-review.md",
-    "D4 render lane: real Earth map, licence record, cloud shell, Eevee test (sonnet): writes only render/"
+    "D4 render lane: real Earth map, licence record, cloud shell, Eevee test (sonnet): writes only docs/media-studio/render/ (uncommitted while it runs)"
   ],
   "package_status_counts": {
     "VERIFIED": 4,

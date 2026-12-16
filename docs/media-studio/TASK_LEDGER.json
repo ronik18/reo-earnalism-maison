@@ -90,8 +90,9 @@
     {
       "id": "D2",
       "status": "BLOCKED",
-      "blocked_by": "D1 review of the benchmark design; Runway balance-read receipt in the ledger",
-      "note": "16 Dec: Gemini gate open for gemini-3.1-flash-lite (models.list plus four smoke tests passed, evidence gemini/smoke-20261216.json); provider ledger in place (S1). Runway key verified earlier; its receipt for the ledger is not written yet. Nothing billable beyond the four smoke calls has been sent."
+      "blocked_by": "the freeze gates of stack/benchmark-design.md section 13: fixtures and held-out seal not written; durations and resolutions per candidate not read first-hand; five candidate ids not in the ledger policy; editing and audio arms not fully specified; third-party terms unread; no owner go-ahead for a first paid stage (not requested); Runpod key missing; Gemini reviewer off by the owner",
+      "note": "16 Dec: design corrected without spend. Version 1 was reviewed by a second model (32 findings) and by the supervisor (six, C-025 to C-030); all accepted. Version 2 plans every stage at its worst case under the 85 percent line, admits a compared set only if its paired cells are funded whole, uses one rule for a clear difference (held-out fixtures, 8 non-tied pairs, exact sign test), separates the owner's ratings from AI ratings, and turns the Gemini arm off. The arithmetic is done by eav bench-plan check (eav/benchplan.py, 81 tests): plan arithmetic ok, runnable no. The Runway balance receipt exists (runway/balance-read-20261216.json). NOT RUN: no generation, no rating, no provider call.",
+      "evidence": "stack/benchmark-design.md (version 2), stack/benchmark-plan.json, stack/benchmark-plan-check.txt, stack/benchmark-design-review.md, stack/benchmark-design-disposition.md; tests/test_benchplan.py"
     },
     {
       "id": "D3",

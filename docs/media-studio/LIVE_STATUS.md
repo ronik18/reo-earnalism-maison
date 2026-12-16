@@ -1,18 +1,18 @@
-# Live status — 16 December 2026, 12:05 UTC
+# Live status — 16 December 2026, 15:10 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
 | State | Package | Note |
 |---|---|---|
 | Done | A0 discovery, register, checkpoints | committed |
-| Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed, then shown on a GPU not to free the model (see A4); stronger step implemented, GPU check pending; CI on the later heads still queued |
+| Validation pending | A1 close the audiovisual upgrade | gate recorded not satisfied, reports committed, release-step fix pushed, then shown on a GPU not to free the model (see A4); stronger step implemented, GPU check pending; CI green on every head up to `6940ff4a`, later heads running |
 | Partially verified | A2 traceability rows for the mandate | 514 rows added, 546 in all; parses; sampled, not checked line by line |
-| Partially verified | A4 GPU validation | resume verified; placement measured on a 95 GiB card on 16 Dec (six plates, identical to the resumed run); the release check ran from a job built before the fix and failed, so the fix is still unconfirmed on a GPU: release2 ran 16 Dec 12:30 UTC: resume confirmed again, but the release step left 38.33 GiB on the card (second pass 77.46 GiB). A stronger step is implemented and unit-tested; its GPU check (job release3) is staged and waits for the owner to allow the runner's restart |
+| Partially verified | A4 GPU validation | resume verified; placement measured on a 95 GiB card on 16 Dec; the first release step failed on a GPU (38.33 GiB left, second pass 77.46 GiB). A stronger step is implemented and unit-tested; its GPU check (job release3) is being run by one runner on the owner's Mac, restarted with the owner's approval at 14:25 UTC and still waiting for a card (both card types refused in every round so far) |
 | Partially verified | B2, B3, C1 revenue model, evidence register, backlog and 90-day calendar | script reruns; backlog source links not opened; scores are judgement |
 | Partially verified | D1 stack evidence: prices, licences, platform API rules | 105 rows, many from search excerpts; prices to be read first-hand before spend |
-| Tested (offline) | S2 Gemini reviewer in the canonical CLI | `eav gemini-review`; 97 tests with a fake transport; every reservation holds the model's input ceiling; independently checked offline by the supervisor on `4a355e8b`; live reviewer BLOCKED (owner, 16 Dec: no additional paid calls) |
+| Tested (offline) | S2 Gemini reviewer in the canonical CLI | `eav gemini-review`; 97 tests with a fake transport; every reservation holds the model's input ceiling; checked offline by the supervisor; CI green on its commit `4a355e8b` (read first-hand 14:38 UTC); live reviewer BLOCKED (owner, 16 Dec: no additional paid calls); review quality unverified |
 | Blocked | B1 channel baseline | no channel linked for analytics |
-| Blocked | D2 benchmark | benchmark design review (D1). Runway balance read and receipt written (ledger open inside US$50); Gemini ready for `gemini-3.1-flash-lite` inside the ledger; no live review authorised (owner, 16 Dec: not now) |
+| Blocked | D2 benchmark | design corrected and machine-checked on 16 Dec without spend (version 2; `eav bench-plan check`: arithmetic ok, runnable no). Not run. Blocked by its freeze gates: fixtures, first-hand durations, five ledger ids, terms, the owner's go-ahead for a first paid stage (not requested), Runpod key; Gemini arm off |
 | Blocked | E2 unattended GPU | Runpod key and funded balance (Runpod chosen 16 Dec; host allowed) |
 | Blocked | F1 YouTube adapter | API consent |
 | Blocked | G3 Thakurda Version 2, one scene | owner approval of reference sheets by name |
@@ -20,6 +20,6 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now: nothing in the background. Done on 16 Dec: provider spend ledger (S1, VERIFIED), Gemini smoke tests (four of four passed), rendering lane test shots (D4, TESTED), flagship script v5 (review-v4 fixes applied, checker passes; independent review of v5 not run, contract still draft), Gemini reviewer adapter (S2, TESTED offline, not exercised live), ledger fix for incomplete usage (C-018). Supervisor: Codex; findings and dispositions in `supervision/CODEX_FINDINGS.md`.
+Running now: the A4 release-check runner on the owner's Mac (read only, never restarted or duplicated); one worker on the render lane (D4: real Earth map, licence record, moving clouds, Eevee test). Done on 16 Dec: provider spend ledger (S1, VERIFIED), Gemini smoke tests (four of four passed), rendering lane test shots (D4, TESTED), flagship script v6 (primary source read first-hand; contract still draft), Gemini reviewer adapter (S2, TESTED offline, CI green, not exercised live), ledger fix for incomplete usage (C-018), benchmark design version 2 with its plan check (D2, not run). Supervisor: Codex; findings and dispositions in `supervision/CODEX_FINDINGS.md` (C-001 to C-030).
 
-Owner actions: `PREREQUISITES.md`, ten items. Item 10 is answered: full films go on YouTube for all four pillars (AD-14). Runway and Gemini keys are stored and answer; Gemini passed its smoke tests; the Runpod key is the next to store.
+Owner actions: `PREREQUISITES.md`. Gemini provisioning is done and needs nothing more; a live review would need your own go-ahead and is not asked for. Still yours: the Runpod key, the YouTube API consent, the channel link for analytics, where the visual references are, and approval of the Thakurda reference sheets by name.
