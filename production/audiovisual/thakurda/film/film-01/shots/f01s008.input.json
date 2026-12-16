@@ -1,10 +1,9 @@
 {
  "spine": "Kailas babu boasts of Nayanjor as a duty to his ancestors; the neighbourhood humours him, calls him Thakurdamashai, crowds his room, and, mindful of his poverty, keeps bringing him tobacco to try.",
- "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line. Version 2 paper edit (16 Dec 2026, reference-v1): shot 1 close-up with the subject reworded (learned rule L102); shot 5 shows the two standing men from behind (V2); shot 7 is a glide, drift 0.03 / -0.04, the bundle tucked under his arm, no Wan (the reference pipeline refuses Wan), and the beat is split at 34.524 s as the final replan says (specs/replan-reference-v1/final-replan.md): shot 7 to 34.52 s, new shot 8 the pleased smile of Kailas babu to 35.70 s, old shots 8 and 9 are now 9 and 10; the cut is estimated and not yet heard by a listener (an unheard split, open before any film cut); neighbours in shots 3, 4, 7 and 9 are named by the visible traits of the frozen neighbours sheet.",
+ "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line. Version 2 paper edit (16 Dec 2026, reference-v1): shot 1 close-up with the subject reworded (learned rule L102); shot 5 shows the two standing men from behind (V2); shot 7 is a glide, drift 0.03 / -0.04, the bundle tucked under his arm, no Wan (the reference pipeline refuses Wan), and the beat is split at 34.524 s as the final replan says (specs/replan-reference-v1/final-replan.md): shot 7 to 34.52 s, new shot 8 the pleased smile of Kailas babu to 35.70 s, old shots 8 and 9 are now 9 and 10; the cut is estimated and not yet heard by a listener (an unheard split, open before any film cut); neighbours in shots 3, 4, 7 and 9 are named by the visible traits of the frozen neighbours sheet; independent plan review 16 Dec 2026 fixes: plain bright daylight in every subject, the portrait hung beside the window, the man who brings the tobacco is the elder neighbour with the cream chadar and he is the one who speaks in shot 9.",
  "motifs": [
   "Kailas babu's brass hookah and white-sheeted chouki (f01s005-f01s007), now ready for the gift of tobacco",
-  "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
-  "the marigold garland on the arched doorway (f01s005), now draped over the ancestor's portrait"
+  "the neighbour's paper-wrapped tobacco packet tucked under his arm (f01s005), now held out to Kailas babu"
  ],
  "shots": [
   {
@@ -12,7 +11,7 @@
     0,
     0
    ],
-   "subject": "Kailas babu seated on the white-sheeted chouki, a gentle proud smile, chin raised, eyebrows high as he speaks grandly, in warm daylight",
+   "subject": "Kailas babu seated on the white-sheeted chouki, a gentle proud smile, chin raised, eyebrows high as he speaks grandly, in plain bright daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -36,7 +35,7 @@
     1,
     2
    ],
-   "subject": "a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the whitewashed wall above the white-sheeted chouki, a bar of warm daylight across it",
+   "subject": "a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the plain wall beside the window, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -58,7 +57,7 @@
     3,
     4
    ],
-   "subject": "the young neighbour with short black hair and the elder neighbour with the grey-white moustache, both in white dhotis and cotton shirts, seated on a woven mat, chuckling warmly with twinkling eyes, faces turned toward the chouki, in warm daylight",
+   "subject": "the young neighbour with short black hair, a thick black moustache and a brown cloth tied round his waist and the elder neighbour with the grey-white moustache and cream chadar, seated on a woven mat in white cotton shirts, chuckling warmly with twinkling eyes, faces turned toward the chouki, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -82,7 +81,7 @@
     5,
     5
    ],
-   "subject": "the black-moustached neighbour of about forty grinning warmly, mouth open mid-greeting, seen from behind his shoulder looking up at Kailas babu, who smiles down kindly from his chouki, in warm daylight",
+   "subject": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -107,7 +106,7 @@
     6,
     6
    ],
-   "subject": "seen from the arched doorway, a tight row of white-clad backs seated on the woven mat and two men from behind standing against the wall, facing a white-sheeted chouki at the far end where a small white-haired figure sits, in warm daylight",
+   "subject": "seen from the doorway, five white-clad men seen only from behind, three seated on the woven mat and two standing along the side wall, all facing the white-sheeted chouki where a small bald figure with a white moustache sits, in plain bright daylight",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -135,7 +134,7 @@
     7,
     7
    ],
-   "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding only a few dry brown shreds, in warm daylight",
+   "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding a little dry brown tobacco, in plain bright daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -159,7 +158,7 @@
     8,
     8
    ],
-   "subject": "the elder neighbour in a white dhoti and cotton shirt standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco tucked under his arm, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in warm daylight",
+   "subject": "the elder neighbour with the grey-white moustache and cream chadar standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco tucked under his arm, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "layer": "present",
@@ -189,7 +188,7 @@
     9,
     9
    ],
-   "subject": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in warm daylight",
+   "subject": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -215,7 +214,7 @@
     10,
     10
    ],
-   "subject": "the black-moustached neighbour of about forty in close-up, speaking encouragingly, a warm coaxing smile, in warm daylight",
+   "subject": "the elder neighbour with the grey-white moustache and cream chadar in close-up, speaking encouragingly, a warm coaxing smile, in plain bright daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -236,7 +235,7 @@
   },
   {
    "beats": "tail",
-   "subject": "a brass hookah on its stand beside the white-sheeted chouki, a small clay tobacco bowl on top of it, its coiled pipe laid ready, plain bright daylight at the window, in warm daylight",
+   "subject": "a brass hookah on its stand, a small open clay tobacco bowl sitting on its top, its coiled pipe laid ready on the floor, the barred window showing bright white daylight, in plain bright daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {

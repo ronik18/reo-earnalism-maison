@@ -1,32 +1,40 @@
-# Plan review request: scene f01s008, Version 2 (paper edits, nothing approved)
+# Plan review request: scene f01s008, Version 2, ten shots (paper edits, nothing approved)
 
-Reviewer: independent of the author. Read-only. Do not approve; report findings to the principal.
-Files: film/film-01/shots/f01s008.input.json (edited), f01s008.json (re-planned, unapproved), specs/world-bible.json,
-specs/v2-f01s008/ (rows.json, compose.json, edit-spec.json), specs/replan-reference-v1/final-replan.md and .json.
-Use `git diff` on the first and third files for before and after.
+Reviewer: independent of the author. Read-only. Do not approve; report to the principal.
+Files: film/film-01/shots/f01s008.input.json and f01s008.json (re-planned, unapproved), specs/world-bible.json,
+specs/v2-f01s008/ (rows.json, compose.json, edit-spec.json, baseline.json), specs/replan-reference-v1/final-replan.md/.json.
+`git diff` shows before and after. plan-shots (no --approve): no hard code; only advice lines (P?, L12?, L103?, L104?, L106?).
 
-1. Shot 1 (before: medium shot, "one hand lifted in a grand sweeping gesture"; after: close-up, "chin raised,
-   eyebrows high as he speaks grandly"). Check: the learned rule L102 (the word hand) no longer fires; the beat of the
-   line (a proud boast) still reads; the close-up keeps the face on the frozen kurta sheet.
-2. Shot 5 (before: "two men standing against the wall"; after: "two men from behind standing against the wall").
-   Check: V2 (more than 3 faces) clears; the small white-haired figure on the chouki still counts as one face.
-3. Shot 7 (before: Wan 1280x704 with two gesture actions, bundle "held at chest height"; after: glide, drift 0.03 /
-   -0.04, bundle "tucked under his arm", actions removed). Compare with the final replan, which rejected the shot and
-   split it at 34.524 s. It is deliberately NOT split. Reason: the cut rests on word positions estimated at an even rate
-   and no listener has heard it. Check this reasoning, and the consequence: plan-shots now reports R1, shot 7 holds 6.5 s
-   (29.18 to 35.70 s) with no legal cut and no Wan beat, a hard rule. Decide: split (listen first), or another remedy.
-4. Neighbours. The frozen sheet is three men; the bible text now names them by what shows: the young neighbour (black
-   hair, brown waist cloth, no chadar), the elder neighbour (grey-white moustache, cream chadar, holds the packet), the
-   black-moustached neighbour (about 45, curled black moustache, beige chadar with maroon border). Check shot 3 (young
-   plus elder), shots 4 and 8 ("about forty" = the black-moustached man, the nearest in age on the sheet) and shot 7
-   (the elder, who holds the packet on the sheet). Check the text does not promise three chadars.
-5. Hookah (shot 9). The plate shows a lit candle on the hookah and a dark window. Shot 9 now asks, in positive words,
-   for a small clay tobacco bowl on top and plain bright daylight at the window. "No candle, no flame" is not written:
-   a rows file has no negative field and naming the object risks drawing it. No other shot has a documented place for the
-   correction; check whether shots 5 and 7 can show the hookah or the window and what then follows.
-6. Bible. kailas everyday text now describes the kurta (formal text untouched). A `costume_states` list was added
-   for kailas only (everyday: f01s008; formal: f01s020 to f01s023), because lint S7 refuses the edit spec without it.
-   Check those scene lists and words.
-7. Timing is unchanged in every shot (starts and ends); confirm in f01s008.json against f01s008.timing.json.
-8. Unheard splits: none listed. Advice lines (P?, L12?, L103?) are not refusals; say whether any matters.
-Also read: compose guards dropped for length (compose.json guards), and the 900-character instruction on shot 7.
+1. Shot 1 (was medium shot, "one hand lifted in a grand sweeping gesture"; now close-up, "chin raised, eyebrows high as he
+   speaks grandly"). Check learned rule L102 stays clear and the boast still reads.
+2. Shot 5 (was "two men standing against the wall"; now "two men from behind standing against the wall"). Check V2 clears.
+3. Shots 7 and 8, against the final replan (lines 32 and 113): old shot 7 (Wan) is now a glide, drift 0.03 / -0.04, bundle
+   "tucked under his arm" (shot 7, to 34.52 s) plus a new shot 8, Kailas babu drawing himself up and smiling (34.52 to 35.70 s,
+   push_in 0.04), words from the replan. Peak stays in shot 7 (33.2 s). Check the beats [8,8] and [9,9] and the embedded
+   11 timing rows with the 0.15 s breath_min grant (cut inside the measured pause 34.4195-34.6289 s).
+   OPEN before any film cut: the cut falls between estimated word positions ("গিয়া / তাঁহাকে"), no listener has heard it
+   (`heard` not recorded, `qc` heard_splits would fail). Accepted for the stills of this proof only.
+4. Neighbours, named by the bible's traits every time: the young neighbour with short black hair, a thick black moustache and a
+   brown cloth tied round his waist; the elder neighbour with the grey-white moustache and cream chadar; the grey-haired
+   neighbour with the curled black moustache and beige chadar ("about forty" dropped). Shot 3 = young + elder; shot 4 = grey-haired;
+   shots 7 and 9 = the elder (the man who brings the tobacco is the one who speaks). The bible's neighbours "anchor" sentence now
+   says the group sheet anchor-neighbours-default anchors the three men together and no single face is anchored alone.
+5. Hookah (shot 10, was 9). The frozen plate shows a lit candle on the hookah and a dark window in a day plate (medium
+   recorded defect). Shot 10 now asks for a small open clay tobacco bowl on top and bright white daylight at the barred window.
+   The no-cast template was changed by hand to "lit by plain bright daylight" (see review fixes). OPEN: whether the candle and
+   dark window return in shot 10 and in any wide shot (5, 7) that sees them.
+6. Bible: kailas everyday text is the kurta (formal text untouched). `costume_states` was added for kailas only
+   (everyday f01s008; formal f01s020-f01s024), both marked partial; lint S7 needs the list to exist, and checks only listed scenes.
+7. Timing: every shot start and end unchanged except the split at 34.524 s; confirm in f01s008.json.
+8. Compose: 10 items, 2 candidates, 20 images, 900-character limit reached on shot 7; guards dropped for length (compose.json guards).
+
+## Review fixes applied (independent plan review, 16 Dec 2026; principal's decisions A to I)
+- A Light: every subject ends "in plain bright daylight" (input and rows.json); no "warm daylight" remains.
+- B Portrait (shot 2): "hung high on the plain wall beside the window"; hand edit: guard "add no living people, animals or
+  lettering", clause "no faces or figures on coins, windows or fabric" and negative "figures in fabric" dropped for this item only.
+  The negative still lists "faces on coins, faces in windows" and "extra people"; left as composed, flagged for the reviewer.
+- C, D, E, F Shots 3, 4, 5, 6, 7, 9 reworded as decided (traits, five men from behind, "a little dry brown tobacco").
+- G Motifs: the marigold garland on the portrait removed (the fidelity note rules out garlands); the packet is under his arm.
+- H Hand edits in specs/v2-f01s008/hand-edits.json (13 rows): "Keep the place exactly as in the plate, lit by plain bright
+  daylight" on items 2, 6, 10; "lit candle, flame, lamp, electric wire, sofa, cushion" appended to every negative; item 2 guard.
+  Longest instruction 892 of 900 characters (item 5); nothing shortened. Still 10 items, 20 images; plan-shots has no hard code.
