@@ -178,6 +178,8 @@ on the four newest commits; the rubric on a real take; a Bengali speaker's read 
 
 ## 12. Prerequisites and credentials (names only, no values)
 
+Correction, 2026-12-16T17:36Z: this handoff understated Runpod. The skill already has an unattended RunPod route (`eav/runpod_run.py`, the `runpod-jobs` workflow with a scheduled sweep, `references/runpod-route.md`; owner, 13 Dec 2026: "Yes, add RunPod and build the route"), with 71 requests on record (52 done, 17 failed, 2 refused; 13 and 14 Dec). So "any Runpod job" in section 9 is unexecuted only for the media-studio programme since 16 Dec, and E2 is that existing route plus the pilot-envelope accounting, not a new adapter. A duplicate adapter built on 16 Dec was withdrawn (`a08023fb`) after review.
+
 Update, 2026-12-16T17:13Z: the Runpod row below is out of date. The owner stored the key; sign-in, an idle account and a balance
 below the US$15 cap were read without starting anything (`runpod/account-read-20261216.json`). E2 is now PENDING, not
 BLOCKED; the adapter is not built and no job has run.

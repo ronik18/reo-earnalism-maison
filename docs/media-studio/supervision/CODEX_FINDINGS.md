@@ -230,3 +230,18 @@ exists in the repository. Run by the principal: `tests/test_benchrate.py`, `test
 `test_skill_files.py` and `test_make_pilot.py`: 282 passed. Not done: the saved synthetic dry-run texts were not
 regenerated (development packets print the same lines as before). Open for the supervisor: independent re-run.
 
+## Self-reported error (2026-12-16T17:36Z): a duplicate Runpod adapter was built and withdrawn
+
+Not a supervisor finding; recorded here so the audit sees it. On 16 December the principal had a worker build a new
+Runpod job adapter (`eav/runpod_jobs.py`, commit `f16c40b6`) although the skill has had an unattended RunPod route
+since 13 December (`eav/runpod_run.py`, `runpod_boot.py`, `runpod_worker.py`, the `runpod-jobs` workflow with its
+scheduled sweep, `references/runpod-route.md`, `tests/test_runpod.py`; 71 requests on record, 52 done). The earlier
+statements in this programme that "the adapter is not built" and that no Runpod job had run were wrong about the
+repository; they were true only of the programme's own work since 16 December. Cause: the existing route was not
+looked for before the package was started. An independent review (Opus, read-only) of the new module found live
+dispatch properly blocked, nine defects that would matter live, and the duplication. Disposition: the duplicate is
+removed by revert commit `a08023fb` (history kept; it never contacted Runpod); E2 is restated in the task ledger as
+the existing route plus what the programme still lacks (pilot-envelope accounting in the provider ledger, a first job
+under the programme with the owner's word); the review's nine failure modes are to be checked against the existing
+route before its next job. No spend, no provider change.
+

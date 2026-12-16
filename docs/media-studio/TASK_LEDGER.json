@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T17:33Z",
+  "updated": "2026-12-16T17:36Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -126,9 +126,9 @@
     },
     {
       "id": "E2",
-      "status": "ACTIVE",
-      "note": "16 Dec: the owner stored the Runpod key; sign-in, an idle account, the GPU list and a balance below the US$15 cap were read without starting anything (runpod/account-read-20261216.json). Not built: the adapter through the provider ledger, its tests, and one real job. No Runpod job is started without the ledger reserving it inside the balance, and the first job is put to the owner first. 2026-12-16T17:22Z: adapter build started offline by a worker (Sonnet); no Runpod request, no workload; live dispatch stays blocked until the owner approves a first job.",
-      "evidence": "runpod/account-read-20261216.json"
+      "status": "PARTIALLY VERIFIED",
+      "note": "CORRECTED 2026-12-16T17:36Z: the repository already has an unattended RunPod route, built on 13 Dec 2026 on the owner's words \"Yes, add RunPod and build the route\": eav/runpod_run.py, runpod_boot.py, runpod_worker.py, the runpod-jobs workflow (GitHub Actions, with a scheduled sweep that removes a pod a lost runner left), references/runpod-route.md and tests/test_runpod.py. It shares the GPU route's request files, title ledger and caps (rates.json), and 71 requests are on record with backend runpod (52 done, 17 failed, 2 refused), run on 13 and 14 Dec with no Mac involved. The principal lost sight of this route and had a second adapter built on 16 Dec (eav/runpod_jobs.py, f16c40b6); an independent review found nine defects that would matter live and noted the duplication; the duplicate was withdrawn by a revert commit (a08023fb) and was never able to contact Runpod. What E2 still lacks for the programme: the pilot envelope (US$15 managed GPU) is not yet counted for these jobs in the provider ledger beside the title ledger; no job has been run under the programme since the envelope was authorised on 16 Dec; the earlier runs are recorded evidence, not re-verified by this session; the nine failure modes from the review are to be checked against the existing route before its next job. 16 Dec: the owner also stored the key as a network secret for this session; sign-in, an idle account, the GPU list and a balance below the US$15 cap were read without starting anything.",
+      "evidence": "skills/earnalism-audiovisual/references/runpod-route.md; production/audiovisual/modal-requests/ (backend runpod); production/audiovisual/thakurda/decisions.jsonl (13 and 14 Dec); runpod/account-read-20261216.json"
     },
     {
       "id": "F1",

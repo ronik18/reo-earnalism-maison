@@ -1,30 +1,31 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-16T17:34:28Z",
+  "heartbeat_at": "2026-12-16T17:37:01Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "9fc48468db2fbf5b880c6cabdd1ad54a520bfedf",
+  "head_when_written": "a08023fbbc9ab741ce17a0a3b441a2154f9e20f8",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T17:34Z",
+  "checkpoint_at": "2026-12-16T17:36Z",
   "next_package": "D2 fixtures (no spend), in progress; then C2 second research pass; A4 when the runner gets a card",
-  "next_step": "Supervisor handoff acknowledged in supervision/CODEX_FINDINGS.md (access, ownership, seven discrepancies, BR-001 fixed). E2: adapter built offline and committed with live dispatch blocked; apply the independent review's findings; before any live use, verify the create, terminate and pod field names against Runpod's documentation (host not reachable from this session) and get the owner's word for a first job. D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. A4: the Mac runner for job release3 ended at 17:13 UTC without a card; no job ran; nothing is running on the Mac. A new attempt (Colab, or a first Runpod job once the adapter exists) needs the owner's word, and the job must be rebuilt because its signed links expire at 18:59 UTC. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
+  "next_step": "Supervisor handoff acknowledged in supervision/CODEX_FINDINGS.md (access, ownership, seven discrepancies, BR-001 fixed). E2: the runtime is the EXISTING RunPod route (eav/runpod_run.py, runpod-jobs workflow, references/runpod-route.md); the duplicate adapter of 16 Dec is withdrawn (a08023fb). Before the next RunPod job: check the existing route against the review's nine failure modes, count the job against the US$15 pilot envelope in the provider ledger as well as the title ledger, and get the owner's word. Do NOT build another adapter. D2: fixtures sealed, rubric written, rating tools built and tested on synthetic clips. Next no-spend D2 items: image tiers and the edit model's input limits read first-hand; the five candidate ids for the ledger policy; the owner's rating form and the AI-blind rater's instructions; the editing and audio arms. A4: the Mac runner for job release3 ended at 17:13 UTC without a card; no job ran; nothing is running on the Mac. A new attempt (Colab, or a first Runpod job once the adapter exists) needs the owner's word, and the job must be rebuilt because its signed links expire at 18:59 UTC. C2: three briefs drafted; the fourth (the Sun as a black hole) is next. A2: matrix at 637 rows after the gap analysis. Do not open the held-out objects before a recorded stage 3 start.",
   "agents_running": [
     {
-      "package": "E2",
-      "task": "independent adversarial review of the Runpod job adapter; read-only, no network, no repository write",
-      "model": "opus",
-      "started": "2026-12-16T17:30Z",
-      "writes": [],
-      "commit": "none"
+      "package": "C2",
+      "task": "fourth source brief, editorial/briefs/sun-as-black-hole.md; public pages only",
+      "model": "sonnet",
+      "started": "2026-12-16T17:38Z",
+      "writes": [
+        "docs/media-studio/editorial/briefs/sun-as-black-hole.md"
+      ],
+      "commit": "only by the principal, after the quotation check"
     }
   ],
   "package_status_counts": {
     "VERIFIED": 4,
-    "PARTIALLY VERIFIED": 7,
+    "PARTIALLY VERIFIED": 8,
     "BLOCKED": 4,
     "PENDING": 9,
     "TESTED": 2,
-    "ACTIVE": 1,
     "RUNNING": 1
   },
   "packages": {
@@ -43,7 +44,7 @@
     "D3": "PENDING",
     "D4": "TESTED",
     "E1": "PENDING",
-    "E2": "ACTIVE",
+    "E2": "PARTIALLY VERIFIED",
     "F1": "BLOCKED",
     "F2": "PENDING",
     "F3": "PENDING",
