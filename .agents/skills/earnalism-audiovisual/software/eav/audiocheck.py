@@ -43,6 +43,7 @@ THRESHOLD_KEYS = ("max_wer", "integrated_target", "integrated_tolerance", "max_t
 
 
 # ------------------------------------------------------------------ R-C1: word error rate
+_SIGN_MINUS, _SIGN_PLUS = "\ue000", "\ue001"   # private-use placeholders while punctuation is stripped
 _KEEP_SYMBOLS = {"%", "\u00b0"}   # kept as their own tokens: a unit symbol is not punctuation to drop silently
 
 
@@ -51,19 +52,27 @@ def normalise(text: str) -> list:
 
     Conservative reading, nothing equated that the contract does not name: NFKC then case-fold; apostrophes removed
     (don't -> dont); a comma between digits removed (1,000 -> 1000) and a decimal point between digits kept (3.8);
-    hyphens, dashes and slashes become spaces; a digit/letter boundary is split (5km -> 5 km); % degree and currency
-    signs stay as separate tokens; every other punctuation or symbol is dropped; whitespace collapses. Number words
-    and digits are NOT equated ("five" differs from "5"), nor are symbols and their spoken names ("%" vs "percent")."""
+    a leading decimal point gains its zero (.5 -> 0.5);
+    a minus or plus sign that starts a number (not preceded by a letter or digit: "-178", "+178", U+2212) is a sign
+    and stays on the number, so -178, +178 and 178 are three different words; any other hyphen, dash or slash
+    becomes a space (well-known -> well known, 3-4 -> 3 4); a digit/letter boundary is split (5km -> 5 km); % degree
+    and currency signs stay as separate tokens; combining marks (accents, Indic vowel signs and viramas, categories
+    Mn/Mc/Me) are part of their word and are kept; every other punctuation or symbol is dropped; whitespace
+    collapses. Number words and digits are NOT equated ("five" differs from "5"), nor are symbols and their spoken
+    names ("%" vs "percent", "-5" vs "minus 5")."""
     t = unicodedata.normalize("NFKC", str(text)).casefold()
     t = re.sub(r"[\u2018\u2019\u02bc'`]", "", t)
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
-    t = re.sub(r"[-\u2010-\u2015/\\]", " ", t)
+    t = re.sub(r"(?<![^\W_])\.(?=\d)", "0.", t)                      # a leading decimal point: .5 -> 0.5, on both sides
+    t = re.sub(r"(?<![^\W_])[-\u2212](?=\d)", _SIGN_MINUS, t)        # a sign, not a hyphen: nothing alphanumeric before it
+    t = re.sub(r"(?<![^\W_])\+(?=\d)", _SIGN_PLUS, t)
+    t = re.sub(r"[-\u2010-\u2015\u2212/\\]", " ", t)
     out = []
     for ch in t:
         cat = unicodedata.category(ch)
         if ch.isspace():
             out.append(" ")
-        elif ch.isalnum():
+        elif ch.isalnum() or cat[0] == "M" or ch in (_SIGN_MINUS, _SIGN_PLUS):
             out.append(ch)
         elif ch == "." :
             out.append(ch)    # resolved below: kept only between digits
@@ -74,7 +83,7 @@ def normalise(text: str) -> list:
     t = "".join(out)
     t = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", t)
     t = re.sub(r"(?<=\d)(?=[^\W\d_])|(?<=[^\W\d_])(?=\d)", " ", t)
-    return t.split()
+    return [w.replace(_SIGN_MINUS, "-").replace(_SIGN_PLUS, "+") for w in t.split()]
 
 
 def _words_of(hyp) -> list:
@@ -126,6 +135,38 @@ def word_error_rate(reference_text, hypothesis) -> dict:
     return {"rate": errors / n, "errors": errors, "reference_words": n, "hypothesis_words": m,
             "substitutions": counts["substitution"], "deletions": counts["deletion"],
             "insertions": counts["insertion"], "differences": ops}
+
+
+# ------------------------------------------------------------------ thresholds and parameters: refused before measuring
+_THRESHOLD_RANGES = {"max_wer": (0.0, 1.0), "integrated_target": (-70.0, 0.0), "integrated_tolerance": (0.0, 20.0),
+                     "max_true_peak": (-70.0, 0.0), "min_short_term": (-70.0, 0.0), "min_margin": (0.0, 70.0)}
+
+
+def _finite_in(name, value, lo, hi, lo_open=False) -> float:
+    """`value` as a float, refused (ValueError) unless it is a real finite number inside [lo, hi] (or (lo, hi])."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a number, got {value!r}")
+    v = float(value)
+    if v != v or v in (float("inf"), float("-inf")):
+        raise ValueError(f"{name} must be finite, got {value!r}")
+    if v > hi or v < lo or (lo_open and v == lo):
+        raise ValueError(f"{name} must be {'above' if lo_open else 'at least'} {lo} and at most {hi}, got {value!r}")
+    return v
+
+
+def check_threshold(key, value) -> float:
+    """A threshold is a comparison's fixed side: NaN, an infinity or a value outside the quantity's range would make
+    every comparison pass (or fail) whatever was measured, so it is refused before anything is measured."""
+    if key not in _THRESHOLD_RANGES:
+        raise ValueError(f"unknown threshold name: {key!r}")
+    lo, hi = _THRESHOLD_RANGES[key]
+    return _finite_in(key, value, lo, hi)
+
+
+def check_window_params(silence_db=-45.0, bridge_s=0.3, min_speech_fraction=0.5) -> None:
+    _finite_in("silence_db", silence_db, -120.0, 0.0)
+    _finite_in("bridge_s", bridge_s, 0.0, 10.0)
+    _finite_in("min_speech_fraction", min_speech_fraction, 0.0, 1.0)   # 0 = every window counts, 1 = fully speech only
 
 
 # ------------------------------------------------------------------ R-C2 / R-C3: stem measurements
@@ -217,6 +258,8 @@ def narration_short_term(narration_path, min_lufs, words=None, silence_db=-45.0,
                          min_speech_fraction=0.5) -> dict:
     """Short-term loudness of the narration stem over its speech windows: minimum, timestamps (window end, s) below
     `min_lufs`, pass when there is at least one speech window and none is below. No speech window -> not_run."""
+    min_lufs = check_threshold("min_short_term", min_lufs)
+    check_window_params(silence_db, bridge_s, min_speech_fraction)
     series = short_term_series(narration_path)
     spans = _spans(narration_path, words, silence_db, bridge_s)
     win = speech_windows(series, spans, min_speech_fraction)
@@ -234,6 +277,8 @@ def music_under_speech(narration_path, music_path, min_margin_lu, words=None, si
     """Over the narration's speech windows, margin = narration short-term minus music short-term (LU). Returns the
     minimum margin, the timestamps (window end, s) where it is below `min_margin_lu`, pass/fail. A music reading below
     ebur128's -70 floor is clamped to -70, which can only understate the margin."""
+    min_margin_lu = check_threshold("min_margin", min_margin_lu)
+    check_window_params(silence_db, bridge_s, min_speech_fraction)
     nar = {round(t / STEP_S): (t, s) for t, s in short_term_series(narration_path)}
     mus = {round(t / STEP_S): s for t, s in short_term_series(music_path)}
     spans = _spans(narration_path, words, silence_db, bridge_s)
@@ -251,6 +296,9 @@ def music_under_speech(narration_path, music_path, min_margin_lu, words=None, si
 
 def master_loudness(master_path, target, tolerance, max_true_peak) -> dict:
     """R-C2 master figures from mix.measure: integrated loudness within target +/- tolerance, true peak <= max."""
+    target = check_threshold("integrated_target", target)
+    tolerance = check_threshold("integrated_tolerance", tolerance)
+    max_true_peak = check_threshold("max_true_peak", max_true_peak)
     got = mix.measure(master_path)
     ok = abs(got["lufs"] - target) <= tolerance and got["true_peak"] <= max_true_peak
     return {"status": "pass" if ok else "fail", "integrated_lufs": got["lufs"], "true_peak_dbtp": got["true_peak"],
@@ -284,7 +332,12 @@ def run_audio_checks(master=None, narration=None, music=None, script=None, trans
                      use_word_timings=False, silence_db=-45.0, bridge_s=0.3, min_speech_fraction=0.5) -> dict:
     """All contract audio checks for a title. Missing input -> that check is "not_run" with the reason. A threshold
     needed by a check that can run but absent from `thresholds` raises ValueError naming it."""
-    th = dict(thresholds or {})
+    th = {k: (None if v is None else check_threshold(k, v)) for k, v in dict(thresholds or {}).items()
+          if k in _THRESHOLD_RANGES}
+    unknown = sorted(set(thresholds or {}) - set(_THRESHOLD_RANGES))
+    if unknown:
+        raise ValueError(f"unknown threshold name(s): {', '.join(unknown)}")
+    check_window_params(silence_db, bridge_s, min_speech_fraction)
     inputs = {k: v for k, v in (("master", master), ("narration", narration), ("music", music), ("script", script),
                                  ("transcript", transcript)) if v}
     missing = {k: str(v) for k, v in inputs.items() if not Path(v).is_file()}
@@ -315,7 +368,7 @@ def run_audio_checks(master=None, narration=None, music=None, script=None, trans
                 hyp = load_transcript(transcript)[0]
                 r = word_error_rate(Path(script).read_text(encoding="utf-8"), hyp)
                 r["threshold_max_wer"] = th["max_wer"]
-                r["status"] = "pass" if r["rate"] <= th["max_wer"] else "fail"
+                r["status"] = "pass" if r["rate"] <= th["max_wer"] else "fail"   # rate is a ratio of integers: never NaN
                 checks[name] = r
             elif name == "master_loudness":
                 checks[name] = master_loudness(master, th["integrated_target"], th["integrated_tolerance"], th["max_true_peak"])
@@ -330,7 +383,10 @@ def run_audio_checks(master=None, narration=None, music=None, script=None, trans
     return {"judged_by": JUDGED_BY, "contract_requirements": {"word_error_rate": "R-C1", "master_loudness": "R-C2",
                                                               "narration_short_term": "R-C2", "music_under_speech": "R-C3"},
             "inputs": {k: {"path": str(v), "sha256": None if k in missing else sha256_of(v)} for k, v in inputs.items()},
-            "thresholds": {k: th.get(k) for k in THRESHOLD_KEYS}, "checks": checks, "overall": overall,
+            "thresholds": {k: th.get(k) for k in THRESHOLD_KEYS},
+            "window_parameters": {"silence_db": silence_db, "bridge_s": bridge_s, "min_speech_fraction": min_speech_fraction,
+                                  "speech_from": "word timings" if words else "detected in the narration stem"},
+            "checks": checks, "overall": overall,
             "ran": sum(s != "not_run" for s in statuses), "failed": statuses.count("fail"),
             "not_run": statuses.count("not_run")}
 
@@ -379,6 +435,10 @@ def add_parsers(sub) -> None:
         s.add_argument(f"--{f}", type=float, help=h + " (overrides --contract)")
     s.add_argument("--min-speech-fraction", type=float, default=0.5,
                    help="share of a 3 s window that must be speech for it to count (default 0.5; 1.0 = fully speech only)")
+    s.add_argument("--silence-db", type=float, default=-45.0,
+                   help="level under which the narration stem counts as silence when speech is detected (default -45)")
+    s.add_argument("--bridge-s", type=float, default=0.3,
+                   help="gaps between speech spans up to this many seconds are bridged (default 0.3)")
     s.add_argument("--words-timing", action="store_true", help="take speech windows from the transcript's word start/end "
                                                               "times instead of detecting them in the narration stem")
     s.add_argument("--allow-missing", action="store_true", help="exit 0 although a check is not_run (the report still says so)")
@@ -394,11 +454,12 @@ def cmd(args) -> int:
             th[k] = v
     try:
         report = run_audio_checks(args.master, args.narration, args.music, args.script, args.transcript, th,
-                                  use_word_timings=args.words_timing, min_speech_fraction=args.min_speech_fraction)
+                                  use_word_timings=args.words_timing, silence_db=args.silence_db,
+                                  bridge_s=args.bridge_s, min_speech_fraction=args.min_speech_fraction)
     except ValueError as e:
         print(f"STOP: {e}")
-        print("Next: pass the named option(s) (e.g. --min-margin 12), or --contract <contract.json> whose R-C1..R-C3 "
-              "threshold text states them exactly once, then rerun")
+        print("Next: pass the named option(s) as finite numbers inside their range (e.g. --min-margin 12), or --contract "
+              "<contract.json> whose R-C1..R-C3 threshold text states them exactly once, then rerun")
         return 2
     text = json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     if args.out:

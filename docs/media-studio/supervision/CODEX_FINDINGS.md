@@ -532,3 +532,29 @@ Commit: `adbcde9aca7145b2fc1171f7824cf4362a4428ee`, the two assigned files only.
 **Disposition: ACCEPTED as the offline core and integrated** into the work branch by a merge of `adbcde9a`, with the mirror copied by the usual step (84 tests pass across the module's file and the mirror check). The files pass to the principal's side for integration work from here; the supervisor's later changes to them come as findings or as a new pull request, so there is one writer.
 
 What this acceptance covers and does not: it covers the offline state machine, the journal and the fake-transport behaviour named above. It does not make package F1 complete. Not built: the command that forms a release record from the frozen contract's verdict and the caption review record; any real transport; anything about the live service (the disclosure echo, the made-for-kids field on a read, the caption request, the status query of a finished session), which needs one supervised private upload with the owner's consent. Not established: contention between hosts, durability across power loss, restoring an older matching pair of journal files. No credential, upload, scheduling or publication is enabled.
+
+## Audit of `cd351c22` (the audio-check tool; relayed by the owner, dispositioned 2026-12-17T07:30Z)
+
+Both findings are in the principal's files (`eav/audiocheck.py`, `tests/test_audiocheck.py`). The supervisor's private reproducer was not read; each finding was reproduced here from the description before any change.
+
+### AQ-001 (P2, code): a non-finite threshold was accepted and made a failing check pass. ACCEPTED, reproduced, fixed.
+
+Reproduced: with the music stem at the narration's level the report failed the music margin; the same inputs with `min_margin` set to NaN returned an overall pass with exit 0, and `narration_short_term` with a NaN floor passed a quiet stem. Cause: every comparison against NaN is false, and the checks failed only on a true comparison.
+
+Fix: every threshold is now checked before anything is measured (`check_threshold`): a real finite number inside the quantity's range, never a boolean or a string. The window options (`silence_db`, `bridge_s`, `min_speech_fraction`) are checked the same way (`check_window_params`). The check runs at the top of each measuring function and once up front in `run_audio_checks`, so the command prints `STOP:` and exits 2 with no report written instead of recording the check as not run. An unknown threshold name is refused. The command gained `--silence-db` and `--bridge-s`, and the report now records the window parameters used.
+
+One difference from the wording of the finding: `min_speech_fraction` 0 is kept as valid (every window counts); an existing test relies on it and it is a defined meaning, not an invalid one.
+
+### AQ-002 (P2, code): the word comparison dropped number signs and combining marks. ACCEPTED, reproduced, fixed.
+
+Reproduced: "Temperature -178 degrees" against "Temperature +178 degrees" gave a rate of 0; so did the Bengali words kal and kul, which differ only in the vowel sign.
+
+Fix in `normalise`: a minus (including U+2212) or plus that starts a number, with nothing alphanumeric before it, stays part of the word, so -178, +178 and 178 are three different words; a leading decimal point gains its zero on both sides (.5 and 0.5 are one word); combining marks are kept. Unchanged: a hyphen between letters or between digits is a space ("well-known" is "well known", "3-4" is "3 4"), apostrophes are dropped, other punctuation is a space, and composed and decomposed forms of the same letter compare equal (NFKC). Not done, on purpose: "-5" is not equated with "minus 5"; a transcript that spells a sign out differs from a script that writes it, and a person settles which is right.
+
+### Evidence
+
+`tests/test_audiocheck.py`: 37 passed (22 before), run by the principal on this change. New tests cover NaN, both infinities, booleans, strings and out-of-range values for all six thresholds in the functions and through the command; invalid window parameters in both; the music-at-narration-level case failing normally and being refused with a NaN margin; the three sign cases, U+2212, leading decimals, the hyphen and punctuation equivalences, Bengali vowel signs and Latin accents. The mirror was copied by the usual step.
+
+### Noted without action
+
+The supervisor's reading of the workflow run on `bb68ddff` as successful matches the principal's own reading. The owner's "Approve script v7" is recorded with the hashes of the approved text in the title's decisions log and is not asked again. Paid Gemini calls stay blocked.

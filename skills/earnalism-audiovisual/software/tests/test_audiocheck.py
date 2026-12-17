@@ -303,3 +303,118 @@ def test_cli_without_thresholds_says_so_and_explicit_options_override(tmp_path, 
     rc, _ = _run(["--narration", t["narration"], "--contract", str(CONTRACT), "--min-short-term", "-10",
                   "--allow-missing"], capsys)
     assert rc == 1       # the explicit -10 overrides the contract's -18; the steady stem reads about -17
+
+
+# ------------------------------------------------------------------ supervisor findings AQ-001 and AQ-002
+def test_number_signs_are_words_and_change_the_rate():
+    wer = lambda a, b: ac.word_error_rate(a, b)["rate"]
+    assert wer("Temperature -178 degrees", "Temperature +178 degrees") == pytest.approx(1 / 3)
+    assert wer("Temperature -178 degrees", "Temperature 178 degrees") == pytest.approx(1 / 3)
+    assert wer("Temperature +178 degrees", "Temperature 178 degrees") == pytest.approx(1 / 3)
+    assert wer("Temperature \u2212178 degrees", "Temperature -178 degrees") == 0.0     # U+2212 is the same minus
+    assert ac.normalise("-0.5 and +.5, -.25") == ["-0.5", "and", "+0.5", "-0.25"]
+    assert ac.normalise(".5") == ac.normalise("0.5") == ["0.5"]
+
+
+def test_hyphen_and_punctuation_equivalence_is_kept():
+    wer = lambda a, b: ac.word_error_rate(a, b)["rate"]
+    assert wer("a well-known fact", "a well known fact") == 0.0
+    assert wer("pages 3-4", "pages 3 4") == 0.0                 # a hyphen between digits is a range, not a sign
+    assert wer("x-1 and a - 5", "x 1 and a 5") == 0.0
+    assert wer("Don't stop.", "dont stop") == 0.0
+    assert wer("1,674 km/h", "1674 km h") == 0.0
+
+
+def test_combining_marks_are_kept_so_different_words_differ():
+    wer = lambda a, b: ac.word_error_rate(a, b)["rate"]
+    assert wer("\u0995\u09be\u09b2", "\u0995\u09c1\u09b2") == 1.0            # Bengali kal / kul: only the vowel sign differs
+    assert wer("\u0995\u09be\u09b2", "\u0995\u09be\u09b2") == 0.0
+    assert wer("resume", "r\u00e9sum\u00e9") == 1.0                          # an accent is part of the word
+    assert wer("r\u00e9sum\u00e9", "re\u0301sume\u0301") == 0.0               # composed and decomposed forms are the same word
+
+
+BAD_NUMBERS = [float("nan"), float("inf"), float("-inf"), True, "12", None]
+
+
+@pytest.mark.parametrize("key", sorted(TH))
+def test_every_threshold_refuses_nonfinite_and_non_numbers(key):
+    for bad in BAD_NUMBERS:
+        with pytest.raises(ValueError):
+            ac.check_threshold(key, bad)
+    assert ac.check_threshold(key, TH[key]) == TH[key]
+
+
+def test_thresholds_out_of_their_domain_are_refused():
+    for key, bad in [("max_wer", -0.01), ("max_wer", 1.5), ("integrated_target", 3.0), ("integrated_tolerance", -1.0),
+                     ("max_true_peak", 0.5), ("min_short_term", 5.0), ("min_margin", -1.0), ("min_margin", 500.0)]:
+        with pytest.raises(ValueError):
+            ac.check_threshold(key, bad)
+    with pytest.raises(ValueError):
+        ac.check_threshold("no_such_threshold", 1.0)
+
+
+def test_sdk_functions_refuse_bad_thresholds_before_measuring(tmp_path):
+    missing = str(tmp_path / "does-not-exist.wav")           # refused on the threshold, never reaching the file
+    for bad in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError):
+            ac.narration_short_term(missing, bad)
+        with pytest.raises(ValueError):
+            ac.music_under_speech(missing, missing, bad)
+        with pytest.raises(ValueError):
+            ac.master_loudness(missing, bad, 1.0, -1.0)
+        with pytest.raises(ValueError):
+            ac.master_loudness(missing, -14.0, bad, -1.0)
+        with pytest.raises(ValueError):
+            ac.master_loudness(missing, -14.0, 1.0, bad)
+
+
+def test_a_quiet_stem_does_not_pass_on_a_nan_floor(tmp_path):
+    p = write(tmp_path / "n.wav", noise(10, -38))            # reads about -35 LUFS
+    r = ac.narration_short_term(p, -18.0)
+    assert r["status"] == "fail" and r["min_lufs"] == pytest.approx(-38 + K_OFFSET, abs=0.3)
+    with pytest.raises(ValueError):
+        ac.narration_short_term(p, float("nan"))
+
+
+def test_invalid_window_parameters_are_refused(tmp_path):
+    p = write(tmp_path / "n.wav", noise(10, -20))
+    for kw in ({"silence_db": float("nan")}, {"silence_db": 3.0}, {"silence_db": -500.0},
+               {"bridge_s": -0.1}, {"bridge_s": float("inf")}, {"bridge_s": 60.0},
+               {"min_speech_fraction": 1.5}, {"min_speech_fraction": float("nan")}, {"min_speech_fraction": float("inf")},
+               {"min_speech_fraction": -0.2}):
+        with pytest.raises(ValueError):
+            ac.narration_short_term(p, -18.0, **kw)
+        with pytest.raises(ValueError):
+            ac.music_under_speech(p, p, 12.0, **kw)
+    assert ac.narration_short_term(p, -18.0, min_speech_fraction=1.0)["status"] == "pass"
+
+
+def test_full_run_with_a_nan_margin_is_refused_not_passed(tmp_path):
+    inputs = _title(tmp_path, music_db=-20)                  # music as loud as the narration
+    rep = ac.run_audio_checks(**inputs, thresholds=TH)
+    assert rep["overall"] == "fail" and rep["checks"]["music_under_speech"]["status"] == "fail"
+    for key in TH:
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with pytest.raises(ValueError):
+                ac.run_audio_checks(**inputs, thresholds={**TH, key: bad})
+    with pytest.raises(ValueError):
+        ac.run_audio_checks(**inputs, thresholds={**TH, "made_up": 1.0})
+
+
+def test_cli_refuses_nonfinite_thresholds_and_bad_window_options(tmp_path, capsys):
+    t = _title(tmp_path, music_db=-20)
+    base = ["--master", t["master"], "--narration", t["narration"], "--music", t["music"], "--script", t["script"],
+            "--transcript", t["transcript"], "--contract", str(CONTRACT)]
+    rc, _ = _run(base, capsys)
+    assert rc == 1                                            # the real failure: music at the narration's level
+    out = tmp_path / "never.json"
+    for opt in ("--min-margin", "--min-short-term", "--max-wer", "--integrated-target", "--integrated-tolerance",
+                "--max-true-peak"):
+        for bad in ("nan", "inf", "-inf"):
+            rc, text = _run([*base, f"{opt}={bad}", "--out", str(out)], capsys)
+            assert rc == 2 and text.startswith("STOP:") and "Next:" in text, (opt, bad, text)
+            assert not out.exists()                           # no report is written for a refused run
+    for opt, bad in (("--silence-db", "nan"), ("--silence-db", "5"), ("--bridge-s", "-1"),
+                     ("--bridge-s", "inf"), ("--min-speech-fraction", "nan"), ("--min-speech-fraction", "2")):
+        rc, text = _run([*base, f"{opt}={bad}", "--allow-missing"], capsys)
+        assert rc == 2 and text.startswith("STOP:"), (opt, bad, text)

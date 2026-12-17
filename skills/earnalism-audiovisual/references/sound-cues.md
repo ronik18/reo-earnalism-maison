@@ -52,3 +52,8 @@ above -45 dBFS (or from the transcript's word times with `--words-timing`). Thre
 when each reads unambiguously, or from `--max-wer`, `--integrated-target`, `--integrated-tolerance`, `--max-true-peak`,
 `--min-short-term`, `--min-margin`. A missing input is `not_run`, never a pass: exit 0 needs every check that ran to pass
 and none skipped (`--allow-missing` accepts a partial report; a failure is never excused). It does not judge pronunciation or voice.
+A threshold or window option (`--silence-db`, `--bridge-s`, `--min-speech-fraction`) that is not a finite number inside its
+range is refused before anything is measured (`STOP:`, exit 2, no report): a NaN threshold would pass whatever was measured.
+In the word comparison a sign that starts a number is part of the word (-178, +178 and 178 are three words) and
+combining marks are kept, so words that differ only by a vowel sign or an accent differ; hyphens between words and
+punctuation still do not count.
