@@ -63,8 +63,8 @@ the ledger keeps its own). "Writer" is who changes the files; "check" is who ver
 The flagship's deterministic lane uses neither heal nor masked edits, so they are not on its critical path; they stay
 P0 for every film that repairs generated pictures. Open, in order: (a) no detector looks inside a repainted region for
 a visible patch (one was tried and rejected); (b) the out-of-mask ledger row has never been written by a real leak: a
-deliberate leak fixture through the real `import` closes it; (c) two rows of the 29-row matrix still say the GPU
-release check is "queued" although it ran on 16 Dec: the matrix is corrected; (d) heal: the gate avoids bad heals, it
+deliberate leak fixture through the real `import` closes it; (c) two rows of the 29-row matrix still said the GPU
+release check was "queued" although it ran on 16 Dec: corrected on 17 Dec, and the stopped-run row is now partial with its limit stated; (d) heal: the gate avoids bad heals, it
 does not make a patch invisible, and Thakurda's rejected heal plates stay rejected.
 
 **Necessary P1 and P2 inside this phase:** the freeze-readiness audit's findings (P1); correcting the stale statements
@@ -82,7 +82,7 @@ previews; Thakurda Version 2 (held, section 5).
 |---|---|
 | Branch and commit | `claude/wonderful-bardeen-s9k90x`; see `HEARTBEAT.json` for the head at the last milestone |
 | Requirements (`REQUIREMENTS_TRACEABILITY.csv`, 637 rows before this mandate's rows) | VERIFIED 8, VALIDATED 1, TESTED 2, PARTIALLY VERIFIED 6, IMPLEMENTED 9, ACTIVE 17 (standing rules), RUNNING 5, BLOCKED 1, PENDING 588 |
-| The 29-row audiovisual matrix | verified in real production 4; verified through separate testing 8; partially verified 10; implemented, validation pending 5; not exercised 1; failed 1 |
+| The 29-row audiovisual matrix | verified in real production 4; verified through separate testing 7; partially verified 11; implemented, validation pending 5; not exercised 1; failed 1 |
 | P0 items above | 13: IN_PROGRESS 5, NOT_STARTED 6, BLOCKED 2, VERIFIED 0 |
 | Tests | last full CI run read green: head `3a7c22d2`. Later heads: read separately, see `LIVE_STATUS.md` |
 | GPU proof | masked-edit resume and placement on real cards (16 Dec); stopped-run release measured on an A100 (16 Dec). No GPU work for the flagship |

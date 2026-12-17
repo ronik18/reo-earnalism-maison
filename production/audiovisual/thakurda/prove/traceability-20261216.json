@@ -174,10 +174,11 @@
     "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-resume-20261216.json",
     "skills/earnalism-audiovisual/references/colab-profiles.md",
     "skills/earnalism-audiovisual/software/tests/test_stopped_run_release.py",
-    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json"
+    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json",
+    "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-release-injob-20261216.json"
    ],
    "status": "PARTIALLY VERIFIED",
-   "result": "Edit resume verified on a GPU on 16 Dec 2026 (RTX PRO 6000 Blackwell, bf16): interrupted after the first candidate, the second pass kept it and made five; all six files equal the uninterrupted run byte for byte; 0 pixels outside the mask; 1.87 CU. The run exposed a defect: the stopped pass kept its model on the card (peak 77.67 GiB against 39.16), and the whole-pipeline placement job after it ran out of memory, so placement speed is not measured. The remedy (the GPU cell empties saved tracebacks) passes separate testing; its GPU check and the placement job are queued in a clean session. Retouch resume has not run on a GPU. Update 16 Dec 2026: the stopped-run release was then measured inside a job on a GPU (RunPod, A100 80 GB): 38.326 GiB held at the stop, 0.009 GiB after the release step (row stopped-run). Speed profiles on Colab's own cards remain unmeasured."
+   "result": "Edit resume verified on a GPU on 16 Dec 2026 (RTX PRO 6000 Blackwell, bf16): interrupted after the first candidate, the second pass kept it and made five; all six files equal the uninterrupted run byte for byte; 0 pixels outside the mask; 1.87 CU. The run exposed a defect: the stopped pass kept its model on the card (peak 77.67 GiB against 39.16), and the whole-pipeline placement job after it ran out of memory, so placement speed is not measured. The first remedy (the GPU cell empties saved tracebacks) passed separate testing and then failed on a GPU when the run was interrupted from outside (38.33 GiB left on the card); a stronger release step followed (row stopped-run). Placement was later measured on a 95 GiB card. Retouch resume has not run on a GPU. Update 16 Dec 2026: the stopped-run release was then measured inside a job on a GPU (RunPod, A100 80 GB): 38.326 GiB held at the stop, 0.009 GiB after the release step (row stopped-run). Speed profiles on Colab's own cards remain unmeasured."
   },
   {
    "id": "G",
@@ -384,10 +385,11 @@
    "evidence": [
     "skills/earnalism-audiovisual/software/tests/test_stopped_run_release.py",
     "skills/earnalism-audiovisual/references/colab-profiles.md",
-    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json"
+    "production/audiovisual/thakurda/jobs/edit-thakurda-reffix-release-20261216/build-manifest.json",
+    "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-release-injob-20261216.json"
    ],
-   "status": "VERIFIED THROUGH SEPARATE TESTING",
-   "result": "Found by the GPU run of 16 Dec (77.67 GiB against 39.16; a following job out of memory). Reproduced and released in IPython 7.34 and 9.19; 5 tests. The GPU check job is built, staged and queued; not yet run."
+   "status": "PARTIALLY VERIFIED",
+   "result": "Found by the GPU run of 16 Dec (77.67 GiB against 39.16; a following job out of memory). Reproduced and released in IPython 7.34 and 9.19; 5 tests. The first release step failed on a GPU under an outside interrupt (38.33 GiB left, second pass 77.46 GiB). The stronger step was measured on a GPU on 16 Dec 2026 inside a job (RunPod, A100 80 GB, run 49869011442): 38.326 GiB held at the stop, 0.009 GiB after the release step, second-pass peak 39.138 GiB against 39.16 uninterrupted, 0 pixels outside the mask. Limit: one stop, made inside the job between two denoising steps; the Colab outside-interrupt case has not been run again with the stronger step, which is why this row is partial."
   },
   {
    "id": "protocol-review",

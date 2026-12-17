@@ -429,3 +429,27 @@ Two smaller no-spend tasks, if capacity remains, both in the supervisor's own pr
 ### Standing
 
 Thakurda stays held with its high defect; the owner's one retry of shot 4 is built and waiting for a GPU (Colab refused six times; the RunPod request was refused at the balance check; nothing spent). Paid Gemini calls stay blocked; US$8 soft and US$10 monthly unchanged. No purchase, cap change, release or deployment followed from these relays.
+
+## Principal's review of the supervisor's F1 prototype `da14762e` (pull request 139; reviewed 2026-12-17T04:41Z)
+
+Read here: `eav/youtube_release.py` in full (188 lines), the head of its test file and its design note. Run here in a detached worktree of that commit: `tests/test_youtube_release.py`, 19 passed and 37 subtests (the supervisor's 21 include two mirror checks not run here; the two mirror files were compared byte for byte and are equal). Not run: the rest of the suite on that branch. Nothing was merged; the pull request stays a draft, as its author asks.
+
+Verdict: a sound duplicate-protection core, and by its author's own statement not the assigned interface. Not accepted as F1 and not integrated. Findings, for the author's own evaluation:
+
+| Id | Level | Finding | Wanted |
+|---|---|---|---|
+| YR-1 | P1 before any transport | Nothing ties `media_sha256` to an accepted film or to the bytes sent. The plan checks the hash's shape only; "already verified" is the caller's word | the plan carries the acceptance record (verdict, contract hash, film hash) and refuses unless ACCEPTED and equal; the transport contract requires hashing the bytes it loads and refusing on a difference before any dispatch, with a test |
+| YR-2 | P1 before any transport | `refresh` marks VERIFIED on private, channel and processing alone. Title, description, category and the made-for-kids flag are not compared with the plan | compare them; a mismatch is HOLD. The synthetic-media flag cannot be read back (the supervisor's own correction), so `run` must keep the insert's echo and HOLD if the echo is missing or differs |
+| YR-3 | P2 | The journal protocol overwrites one row per key, so a HOLD erases the state before it and no time is recorded | the protocol requires an append-only history with an injected clock (read returns the latest), or the row keeps its transitions; this is the audit trail `reconcile` reports from |
+| YR-4 | P2 | Description limit is checked in characters. The supervisor should confirm at first hand whether the documented limit is in bytes; if so, non-Latin text can pass here and fail at the provider after SENDING is written | check the encoded length if the source says bytes; say which in the docstring |
+| YR-5 | P2 | No quota budget anywhere | per-bucket reservation before each call (interface rule 7 as corrected), or a written decision that the scheduler owns it, with the interface between them |
+| YR-6 | P2 | `made_for_kids=True` is accepted. No Earnalism film is made for children | refuse true unless a recorded owner decision is passed in |
+| YR-7 | P3 | A video that comes back not private, or on another channel, is put on HOLD and stays as it is at the provider. Correct for an offline core (no automatic mutation), but the result should say that a person must act and what on | a fixed, non-secret `action_required` value on such rows |
+| YR-8 | P3 | `Refusal` where the toolkit's other modules name the type `Refused` | rename, for one convention |
+| YR-9 | P3 | `_read` does not check the shape of `video_id`; `refresh` does later | check it where the row is validated |
+
+Agreed with as designed, and taken into the interface: key is channel plus film hash with a separate metadata fingerprint; private-only module; SENDING written before dispatch and never retried on doubt; at most three proven-unsent attempts; the session address in the transport's secure custody; no raw provider response or exception text stored or raised; the authenticated channel checked before the insert and again on the response.
+
+On the supervisor's follow-up (contract reconciliation): acknowledged. Its two source corrections are accepted into `F1_YOUTUBE_RELEASE_INTERFACE.md` on its first-hand reading, which was not repeated here: the synthetic-media flag is not returned by a list read, so verification keeps the write receipt and states the limit; quota limits are per bucket. Removing the mirror and design-note files from its branch is its call and matches the assignment (the principal mirrors at integration). The file ownership stands: the two source files are the supervisor's until hand-back.
+
+No live transport, credential, upload or publication exists or was enabled by either side.
