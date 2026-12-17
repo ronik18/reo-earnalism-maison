@@ -2,6 +2,8 @@ import json
 import uuid
 from datetime import date, timedelta
 from io import StringIO
+from types import SimpleNamespace
+from unittest import mock
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -70,8 +72,12 @@ class DemandGateTest(TestCase):
 
     def test_window_excludes_older_days(self):
         old = title(500, 100, days_ago=14)
-        self.assertNotIn(old, self.rows(run()))
-        self.assertIn(old, self.rows(run('--days', '15')))
+        # The command reads date.today() itself. If midnight passed after the row was seeded, the row would be 15
+        # days old and fall outside the 15-day window too, so the command's day is held at the day of seeding.
+        seeded_on = FunnelDailyCount.objects.filter(title=old).first().day + timedelta(days=14)
+        with mock.patch('operations.management.commands.demand_gate.date', SimpleNamespace(today=lambda: seeded_on)):
+            self.assertNotIn(old, self.rows(run()))
+            self.assertIn(old, self.rows(run('--days', '15')))
 
     def test_zero_visits_gives_null_rate_not_error(self):
         t = uuid.uuid4()
