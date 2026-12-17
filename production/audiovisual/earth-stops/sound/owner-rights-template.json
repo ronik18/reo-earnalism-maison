@@ -1,0 +1,35 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "owned_original",
+  "by": "",
+  "quote": "",
+  "at": "",
+  "input_sha256": "9b2cd14cb7f235b3986c70748d4cb982e9fdbc6a26199fa500468f0cdd22c7db",
+  "regions": {
+    "IN": {
+      "status": "owned"
+    },
+    "US": {
+      "status": "owned"
+    },
+    "GB": {
+      "status": "owned"
+    },
+    "SG": {
+      "status": "owned"
+    },
+    "PH": {
+      "status": "owned"
+    },
+    "TH": {
+      "status": "owned"
+    }
+  },
+  "evidence": [
+    {
+      "path": "",
+      "sha256": "",
+      "ref": ""
+    }
+  ]
+}

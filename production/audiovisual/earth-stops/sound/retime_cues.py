@@ -8,6 +8,17 @@
                                        hard rule is broken; otherwise print what is stale or broken and exit 1
   python3 -I retime_cues.py --json     print every computed time as JSON (seconds), for a mixing script
   --timing FILE                        another timing file (default ../timing/timing-v1.json), e.g. after a re-take
+  --sheet FILE                         the sheet --write and --check act on (default cue-sheet-v2.md); version 3 is
+                                       python3 -I retime_cues.py --timing ../timing/timing-v4.json --sheet cue-sheet-v3.md
+                                       --against ../timing/timing-v1.json --write
+  --overrides FILE                     the timing file's overrides (default: timing-overrides-vN.json beside timing-vN.json,
+                                       timing-overrides.json for timing-v1.json); its "anchors" map a plan cue's word that a
+                                       later script no longer speaks to the word that took its place
+  --against FILE                       an earlier timing file; with it the sheet also holds a generated block "moved"
+                                       (what moved against that file). Without it the output is exactly what version 2 holds.
+
+A cue whose anchor word is no longer spoken (script v7.2 to v7.4 replaced sentences) and has no override is placed on the
+word at the plan's own position (0.4 s a word, the same nearest-offset rule) and listed as a NOTE; nothing is silent.
 
 Nothing is typed by hand: each cue is an anchor (a shot's first word, a manifest cue at its plan offset, the start or
 end of a measured pause, the end card) and its time is read from the timing file's word times. The same anchors
@@ -16,7 +27,7 @@ requires them to match the times printed in cue-sheet-v1.md, which proves the an
 
 Reads: timing/timing-v1.json (schema earth-stops.timing/1), docs/media-studio/flagship/earth-stops/check-manifest.py
 (only its table 2 cue rows, loaded as make_timing.py loads it), sound/cue-sheet-v1.md (--check only).
-Writes: only sound/cue-sheet-v2.md, only with --write, only between its retime markers. Standard library only.
+Writes: only the sheet named by --sheet (default sound/cue-sheet-v2.md), only with --write, only between its retime markers. Standard library only.
 """
 import argparse
 import contextlib
@@ -149,8 +160,17 @@ TICKS = [
 
 # ------------------------------------------------------------------ timing
 class Timing:
-    def __init__(self, path):
+    def __init__(self, path, overrides=None):
         self.path = Path(path)
+        self.fallbacks = {}               # (shot, offset) -> (anchor word, spoken word placed on)
+        self.anchor_map = {}
+        if overrides is None:
+            m = re.fullmatch(r"timing-v(\d+)\.json", self.path.name)
+            cand = self.path.parent / ("timing-overrides.json" if self.path.name == "timing-v1.json" else f"timing-overrides-v{m.group(1)}.json") if m else None
+            overrides = cand if cand is not None and cand.is_file() else None
+        self.overrides_name = None if overrides is None else Path(overrides).name
+        if overrides is not None:
+            self.anchor_map = (json.loads(Path(overrides).read_text(encoding="utf-8")).get("anchors") or {})
         raw = self.path.read_bytes()
         self.sha = hashlib.sha256(raw).hexdigest()
         d = json.loads(raw)
@@ -196,9 +216,13 @@ class Timing:
         if anchor == "t":
             return s["start_s"] + off
         w0, nw = s["first_word"] - 1, s["words"]
-        hits = [j for j in range(nw) if norm(self.text[w0 + j]) == norm(anchor)]
+        spoken = (self.anchor_map.get(str(n)) or {}).get(anchor, {}).get("word", anchor)
+        hits = [j for j in range(nw) if norm(self.text[w0 + j]) == norm(spoken)]
         if not hits:
-            raise KeyError(f"shot {n}: anchor word {anchor!r} is not in the shot's words")
+            # the script no longer speaks the anchor word and no override names its successor: the word at the plan's position
+            j = min(range(nw), key=lambda j: (abs(0.4 * j - off), j))
+            self.fallbacks[(n, off)] = (anchor, self.text[w0 + j])
+            return self.ws[w0 + j]
         j = min(hits, key=lambda j: (abs(0.4 * j - off), j))
         return self.ws[w0 + j]
 
@@ -361,6 +385,9 @@ def findings(T, R):
     for a, b in zip(R["music"], R["music"][1:]):
         if a["end"] > b["start"] + 1e-9:
             out.append(f"HARD {a['id']} ends at {mmss(a['end'])}, after {b['id']} starts at {mmss(b['start'])}.")
+    for (n, off), (anchor, word) in sorted(T.fallbacks.items()):
+        out.append(f"NOTE shot {n:02d} cue at plan offset {off:.1f} s: its anchor word {anchor!r} is no longer spoken and no override names "
+                   f"its successor; placed on {word!r}, the word at the plan's own position (0.4 s a word). Root may name the word in timing-overrides.")
     longest = max(R["music"], key=lambda c: c["length"])
     out.append(f"RULE longest music cue {longest['id']} {longest['length']:.2f} s; limit {MUSIC_MAX_S:.0f} s per `job music` item.")
     shortest = min(R["music"][:-1], key=lambda c: c["length"])
@@ -411,6 +438,36 @@ def blocks(R):
     return B
 
 
+def moved_block(R, P):
+    """What moved between two computations of the same sheet (P = the earlier one)."""
+    rows = []
+
+    def add(kind, ident, a, b):
+        if a is not None and b is not None:
+            rows.append((kind, ident, a, b))
+    for c0, c1 in zip(P["music"], R["music"]):
+        add("music in", c1["id"], c0["start"], c1["start"])
+        add("music out", c1["id"], c0["end"], c1["end"])
+    for p0, p1 in zip(P["pauses"], R["pauses"]):
+        add("pause start", p1["id"], p0["start"], p1["start"])
+    for s0, s1 in zip(P["silences"], R["silences"]):
+        add("silence start", s1["name"], s0["start"], s1["start"])
+    for w0, w1 in zip(P["whoosh"], R["whoosh"]):
+        add("whoosh", w1["pause"], w0["time"], w1["time"])
+    pt = {(t["shot"], tuple(t["offsets"])): t for t in P["ticks"]}
+    for t1 in R["ticks"]:
+        t0 = pt.get((t1["shot"], tuple(t1["offsets"])))
+        if t0:
+            add("tick", f"{t1['label']} (shot {t1['shot']:02d})", t0["time"], t1["time"])
+    head = ["Kind", "Item", "Earlier", "Now", "Moved"]
+    body = table(head, [[k, i, mmss(a), mmss(b), shift(b, a)] for k, i, a, b in rows])
+    mx = max(rows, key=lambda r: abs(r[3] - r[2]))
+    mn = [r for r in rows if abs(r[3] - r[2]) < 0.005]
+    summary = (f"{len(rows)} times compared; {len(mn)} unchanged; largest move {shift(mx[3], mx[2])} s ({mx[0]} {mx[1]}); "
+               f"master {P['basis']['master_s']:.2f} s to {R['basis']['master_s']:.2f} s ({shift(R['basis']['master_s'], P['basis']['master_s'])} s).")
+    return summary + "\n\n" + body
+
+
 def wrap(name, body):
     return f"<!-- retime:begin {name} -->\n{body}\n<!-- retime:end {name} -->"
 
@@ -442,42 +499,49 @@ def v1_selfcheck(T, R):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--timing", default=str(TIMING))
+    ap.add_argument("--sheet", default=str(SHEET))
+    ap.add_argument("--overrides", default=None)
+    ap.add_argument("--against", default=None)
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--write", action="store_true")
     g.add_argument("--check", action="store_true")
     g.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    T = Timing(a.timing)
+    T = Timing(a.timing, a.overrides)
+    sheet = Path(a.sheet)
     try:
         R = compute(T)
+        P = compute(Timing(a.against)) if a.against else None
     except KeyError as e:
         print(f"HARD anchor not found: {e}")
         return 1
     B = blocks(R)
+    if P is not None:
+        B["moved"] = moved_block(R, P)
     if a.json:
         print(json.dumps(R, indent=1, ensure_ascii=False))
         return 0
     if a.write:
-        if not SHEET.is_file():
-            print(f"{SHEET} does not exist: write its prose and the retime markers first")
+        if not sheet.is_file():
+            print(f"{sheet} does not exist: write its prose and the retime markers first")
             return 1
-        text = SHEET.read_text(encoding="utf-8")
+        text = sheet.read_text(encoding="utf-8")
         have = {m.group(1) for m in BLOCK.finditer(text)}
         if have != set(B):
-            print(f"{SHEET.name} has blocks {sorted(have)}, this script writes {sorted(B)}")
+            print(f"{sheet.name} has blocks {sorted(have)}, this script writes {sorted(B)}")
             return 1
-        SHEET.write_text(BLOCK.sub(lambda m: wrap(m.group(1), B[m.group(1)]), text), encoding="utf-8")
-        print(f"wrote {len(B)} blocks into {SHEET.name} from {T.path.name}")
+        sheet.write_text(BLOCK.sub(lambda m: wrap(m.group(1), B[m.group(1)]), text), encoding="utf-8")
+        print(f"wrote {len(B)} blocks into {sheet.name} from {T.path.name}")
         return 0
     if a.check:
         bad = []
-        if not SHEET.is_file():
-            print(f"{SHEET.name} is missing")
+        if not sheet.is_file():
+            print(f"{sheet.name} is missing")
             return 1
-        have = {m.group(1): m.group(2) for m in BLOCK.finditer(SHEET.read_text(encoding="utf-8"))}
+        have = {m.group(1): m.group(2) for m in BLOCK.finditer(sheet.read_text(encoding="utf-8"))}
         for name, body in B.items():
             if name not in have:
-                bad.append(f"block {name} is missing from {SHEET.name}")
+                bad.append(f"block {name} is missing from {sheet.name}")
             elif have[name] != body:
                 bad.append(f"block {name} is stale (the timing file or this script changed): rerun with --write")
         missing = v1_selfcheck(T, R)

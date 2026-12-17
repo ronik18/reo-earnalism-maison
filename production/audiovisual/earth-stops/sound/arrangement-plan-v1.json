@@ -1,0 +1,186 @@
+{
+ "schema": "earth-stops.arrangement-plan/1",
+ "tonic": "D",
+ "modes": {
+  "still": "dorian",
+  "dry": "dorian",
+  "round": "mixolydian",
+  "cold": "aeolian",
+  "deep": "aeolian",
+  "tide": "dorian",
+  "warm": "ionian"
+ },
+ "moods": [
+  "still",
+  "dry",
+  "round",
+  "cold",
+  "deep",
+  "tide",
+  "warm"
+ ],
+ "roles": [
+  "drone",
+  "solo",
+  "phrase"
+ ],
+ "level_db": {
+  "1": -10.0,
+  "2": -5.0,
+  "3": 0.0
+ },
+ "zero_db": -60.0,
+ "level_ramp_s": 1.5,
+ "floor_ramp_s": 0.4,
+ "crossfade_s": 1.0,
+ "edge_in_s": 0.3,
+ "edge_out_s": 0.3,
+ "stem_duration_s": {
+  "still": 36.0,
+  "dry": 80.0,
+  "round": 58.0,
+  "cold": 120.0,
+  "deep": 50.0,
+  "tide": 55.0,
+  "warm": 54.0
+ },
+ "reference_level_note": "each stem is brought to the bed reference level before its cue's roles and energy dB apply",
+ "cues": {
+  "M01": {
+   "mood": "still",
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -9.0
+   },
+   "in": 0.05,
+   "out": 0.05
+  },
+  "M02": {
+   "mood": "still",
+   "roles_db": {
+    "drone": 0.0
+   }
+  },
+  "M03": {
+   "mood": "dry",
+   "roles_db": {
+    "drone": 0.0,
+    "phrase": -4.0
+   }
+  },
+  "M04": {
+   "mood": "dry",
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -6.0
+   }
+  },
+  "M05": {
+   "mood": "round",
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -6.0
+   }
+  },
+  "M06": {
+   "mood": "cold",
+   "roles_db": {
+    "drone": 0.0,
+    "phrase": -4.0
+   }
+  },
+  "M07": {
+   "mood": "cold",
+   "roles_db": {
+    "drone": 0.0
+   }
+  },
+  "M08": {
+   "mood": "deep",
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -6.0
+   }
+  },
+  "M09": {
+   "mood": "tide",
+   "roles_db": {
+    "drone": 0.0,
+    "phrase": -4.0
+   }
+  },
+  "M10": {
+   "mood": "cold",
+   "roles_db": {
+    "drone": 0.0,
+    "phrase": -4.0
+   }
+  },
+  "M11": {
+   "mood": "cold",
+   "roles_db": {
+    "drone": 0.0
+   }
+  },
+  "M12": {
+   "mood": null,
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -6.0,
+    "phrase": -4.0
+   },
+   "segments": [
+    {
+     "mood": "dry",
+     "first_shot": 53,
+     "last_shot": 54
+    },
+    {
+     "mood": "round",
+     "first_shot": 55,
+     "last_shot": 55
+    },
+    {
+     "mood": "cold",
+     "first_shot": 56,
+     "last_shot": 57
+    }
+   ]
+  },
+  "M13": {
+   "mood": "warm",
+   "roles_db": {
+    "drone": 0.0,
+    "solo": -6.0,
+    "phrase": -4.0
+   }
+  },
+  "M14": {
+   "mood": "warm",
+   "roles_db": {
+    "drone": 0.0
+   }
+  }
+ },
+ "effects": {
+  "E1": {
+   "file": "interface-tick.wav",
+   "gain_db": 0.0
+  },
+  "E2": {
+   "file": "soft-whoosh.wav",
+   "gain_db": 0.0
+  },
+  "E3": {
+   "file": "low-drone.wav",
+   "gain_db": 0.0,
+   "used": false,
+   "why": "the stems bank has a drone role in every mood; E3 is only for a score with no drone (cue-sheet section 4)"
+  }
+ },
+ "end_card_tone": {
+  "cue": "M14",
+  "default": false,
+  "why": "the sheet calls it optional: silence or one soft tone, the owner hears both"
+ }
+}
