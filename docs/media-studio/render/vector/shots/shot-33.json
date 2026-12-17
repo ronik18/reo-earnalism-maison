@@ -1,0 +1,76 @@
+{
+  "shot": 33,
+  "template": "T3",
+  "duration": 12.8,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 33; table 1 duration 12.8 s (S38-S39, 32 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 3: no spin left",
+    "The weather",
+    "NOAA textbook picture",
+    "heated as today",
+    "textbook picture: no rotation, equator heated as today (NOAA)",
+    "a simple back-and-forth pattern"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "title": "The weather",
+    "noaa": "NOAA textbook picture",
+    "heated": "heated as today",
+    "full": "textbook picture: no rotation, equator heated as today (NOAA)",
+    "simple": "a simple back-and-forth pattern"
+  },
+  "params": {
+    "variant": "cell",
+    "layout": "two_column"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "next",
+      "action": "title",
+      "text": "title"
+    },
+    {
+      "t": 1.2,
+      "anchor": "noaa's",
+      "action": "noaa_label",
+      "text": "noaa"
+    },
+    {
+      "t": 3.6,
+      "anchor": "heated",
+      "action": "heat_band",
+      "text": "heated"
+    },
+    {
+      "t": 5.6,
+      "anchor": "without",
+      "action": "rotation_off",
+      "text": "full"
+    },
+    {
+      "t": 8.0,
+      "anchor": "circulate",
+      "action": "loop"
+    },
+    {
+      "t": 9.2,
+      "anchor": "poles",
+      "action": "pole_end"
+    },
+    {
+      "t": 10.4,
+      "anchor": "equator",
+      "action": "equator_end"
+    },
+    {
+      "t": 11.6,
+      "anchor": "simple",
+      "action": "simple_label",
+      "text": "simple"
+    }
+  ],
+  "notes": "The one circulation drawing the contract allows: a single cell on a quarter of a plain planet, up at the equator end, poleward aloft, down at the pole end, back along the surface; no other wind picture. The short label of the plan (1.2) is replaced by the full contract label at 5.6 ('no rotation'). The poles and equator ends are marked with rings, unlabelled (the plan gives them no text). The arrows run along a meridian (equator to pole), not east or west."
+}

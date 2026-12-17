@@ -1,18 +1,23 @@
 """Template builders T3, T4, T5, T6, T7, T9. Each reads its spec through Ctx (strings by key, cue times and
 parameters from JSON) and schedules animations; no on-screen text or number is written here.
-Geometry constants below are layout only (Manim units, frame 14.22 x 8, safe box |x|<=6.3, |y|<=3.5)."""
+Geometry constants below are layout only (Manim units, frame 14.22 x 8, safe box |x|<=6.3, |y|<=3.5). The layout
+grid (title line, main block, tag zone) is in tokens.py; every template fills the safe box (see kit.fill_report).
+A template with params.variant is dispatched to the variant builder of the same template."""
 from __future__ import annotations
 import math
+import re
 import numpy as np
-from manim import (Arc, Circle, Dot, Line, Polygon, Rectangle, RoundedRectangle, VGroup, Brace, Text, BOLD, NORMAL,
-                   UP, DOWN, LEFT, RIGHT, smooth, linear)
-from manim.utils.rate_functions import ease_in_out_sine
+from manim import (Arc, Circle, Dot, Line, Polygon, Rectangle, RoundedRectangle, VGroup, Brace, Text, Sector,
+                   VMobject, BOLD, NORMAL, UP, DOWN, LEFT, RIGHT, smooth, linear)
+from manim.utils.rate_functions import ease_in_out_sine, ease_out_sine
 
 import tokens as K
 import kit as kit
-from kit import Reveal, drive
+from kit import Reveal, Travel, drive
 
 TAU = 2 * math.pi
+INK, INK2, SKY, AMBER, SUN, LINEC, PANEL = K.INK, K.INK2, K.SKY, K.AMBER, K.SUN, K.LINE, K.PANEL
+SX, SY = K.SAFE_X, K.SAFE_Y
 
 
 def cues(ctx, action):
@@ -24,274 +29,729 @@ def one(ctx, action):
     assert len(cs) == 1, (action, len(cs))
     return cs[0]
 
-# ------------------------------------------------------------------ T3 Vector (shot 09)
 
-def _glyph(kind):
-    ink, fill = K.INK2, "#243044"
-    if kind == "car":
-        body = RoundedRectangle(corner_radius=0.14, width=1.7, height=0.5, fill_color=fill, fill_opacity=1,
-                                stroke_color=ink, stroke_width=4).shift(UP * 0.38)
-        cab = Polygon([-0.5, 0.63, 0], [-0.3, 1.0, 0], [0.4, 1.0, 0], [0.62, 0.63, 0], fill_color=fill,
-                      fill_opacity=1, stroke_color=ink, stroke_width=4)
-        w1 = Circle(0.2, fill_color=BG_FILL, fill_opacity=1, stroke_color=ink, stroke_width=4).move_to([-0.55, 0.16, 0])
-        w2 = w1.copy().move_to([0.55, 0.16, 0])
-        g = VGroup(cab, body, w1, w2)
-        g.move_to([0, g.height / 2, 0], aligned_edge=DOWN)
-        return g
-    if kind == "boulder":
-        pts = [[-0.62, 0, 0], [-0.72, 0.36, 0], [-0.4, 0.78, 0], [0.1, 0.9, 0], [0.55, 0.64, 0], [0.74, 0.2, 0],
-               [0.62, 0, 0]]
-        g = Polygon(*pts, fill_color=fill, fill_opacity=1, stroke_color=ink, stroke_width=4)
-        g.round_corners(0.16)
-        return VGroup(g)
-    if kind == "person":
-        head = Circle(0.19, fill_color=fill, fill_opacity=1, stroke_color=ink, stroke_width=4).move_to([0, 1.18, 0])
-        torso = RoundedRectangle(corner_radius=0.2, width=0.62, height=0.9, fill_color=fill, fill_opacity=1,
-                                 stroke_color=ink, stroke_width=4).move_to([0, 0.62, 0])
-        legs = VGroup(Line([-0.14, 0.17, 0], [-0.14, 0, 0], stroke_width=5, color=ink),
-                      Line([0.14, 0.17, 0], [0.14, 0, 0], stroke_width=5, color=ink))
-        return VGroup(torso, head, legs)
-    raise KeyError(kind)
+def keys(cue):
+    t = cue.get("text")
+    return [t] if isinstance(t, str) else list(t or [])
 
 
-BG_FILL = K.BG
-
-
-def build_T3(ctx):
-    P = ctx.spec.get("params", {})
-    slide = float(P.get("glyph_slide", 1.8))
-    alen = float(P.get("arrow_len", 1.7))
-    ground_y = -1.25
-    bar = kit.Rectangle(width=12.4, height=0.14, fill_color=K.LINE, fill_opacity=1, stroke_width=0).move_to([0, ground_y, 0])
-    # 'east' arrow under the bar, pointing right
-    east_arr = kit.arrow([3.0, -2.15, 0], [5.8, -2.15, 0], K.SKY)
-    east_lbl = ctx.text(one(ctx, "ground_bar")["text"], "label", K.SKY).next_to(east_arr, DOWN, buff=0.2)
-    east_lbl.align_to(east_arr, RIGHT)
-    c = one(ctx, "ground_bar")
-    ctx.show(bar, c["t"], run=0.7, rise=0.0, name="ground bar")
-    ctx.show(east_arr, c["t"], run=0.7, rise=0.0, name="east arrow")
-    ctx.show_text(east_lbl, c["t"], run=0.7, rise=0.0)
-    xs = {"car": -4.6, "boulder": -1.6, "person": 1.4}
-    groups = []
-    for cu in cues(ctx, "glyph_in"):
-        kind = cu["args"]["glyph"]
-        g = _glyph(kind)
-        g.move_to([xs[kind], ground_y + 0.07 + g.height / 2, 0])
-        top = g.get_top()[1]
-        arr = kit.arrow([xs[kind] + 0.2, 0.62, 0], [xs[kind] + 0.2 + alen, 0.62, 0], K.SKY)
-        arr.set_stroke(opacity=1)
-        grp = VGroup(g, arr)
-        ctx.mobs.append(g)
-        ctx.mobs.append(arr)
-        ctx.add(cu["t"], Reveal(g, run_time=0.6, rise=0.0))
-        groups.append((g, arr))
-    sl = one(ctx, "slide_all")
-    dur = float(sl.get("dur", 2.8))
-    base = {}
-    for g, arr in groups:
-        base[id(g)] = g.get_center().copy()
-        base[id(arr)] = arr.get_center().copy()
-        ctx.add(sl["t"], Reveal(arr, run_time=0.5, rise=0.0))
-        ctx.add(sl["t"], drive(g, (lambda m, a, b=base[id(g)]: m.move_to(b + RIGHT * slide * a)), dur, smooth))
-        ctx.add(sl["t"], drive(arr, (lambda m, a, b=base[id(arr)]: m.move_to(b + RIGHT * slide * a)), dur, smooth))
-    lab = one(ctx, "label")
-    lbl = ctx.text(lab["text"], "heading", K.INK).move_to([0, 1.65, 0])
-    ctx.show_text(lbl, lab["t"], run=0.7, rise=0.12)
-    # layout check for final positions
-    for g, arr in groups:
-        ctx.reg.append(kit.Reg(_Shifted(g, slide), sl["t"], None, "gfx", "glyph", True))
-        ctx.reg.append(kit.Reg(_Shifted(arr, slide), sl["t"], None, "gfx", "glyph arrow", True))
+class _Box:
+    """Final bounding box of something that moves (for the safe-box and fill checks)."""
+    def __init__(self, c, w, h):
+        self.c, self.w, self.h = np.array(c, dtype=float), w, h
+    def get_left(self): return self.c - np.array([self.w / 2, 0, 0])
+    def get_right(self): return self.c + np.array([self.w / 2, 0, 0])
+    def get_top(self): return self.c + np.array([0, self.h / 2, 0])
+    def get_bottom(self): return self.c - np.array([0, self.h / 2, 0])
 
 
 class _Shifted:
-    """Bounding box of a mobject after a final shift (for the safe-box check of moving items)."""
-    def __init__(self, m, dx):
-        self.m, self.dx = m, dx
+    """Bounding box of a mobject after a final shift."""
+    def __init__(self, m, dx=0.0, dy=0.0):
+        self.m, self.dx, self.dy = m, dx, dy
     def get_left(self): return self.m.get_left() + RIGHT * self.dx
     def get_right(self): return self.m.get_right() + RIGHT * self.dx
-    def get_top(self): return self.m.get_top()
-    def get_bottom(self): return self.m.get_bottom()
+    def get_top(self): return self.m.get_top() + UP * self.dy
+    def get_bottom(self): return self.m.get_bottom() + UP * self.dy
 
-# ------------------------------------------------------------------ T7 Comparison (shot 11)
+
+def final(ctx, box, t, name, kind="gfx", until=None):
+    ctx.reg.append(kit.Reg(box, float(t), until, kind, name, True))
+
+
+def slab(x0, x1, y, h, fill=LINEC, stroke=None, corner=0.0):
+    w = x1 - x0
+    if corner:
+        r = RoundedRectangle(corner_radius=min(corner, h / 2 - 0.01), width=w, height=h, fill_color=fill, fill_opacity=1,
+                             stroke_color=stroke or fill, stroke_width=K.STROKE["outline"] if stroke else 0)
+    else:
+        r = Rectangle(width=w, height=h, fill_color=fill, fill_opacity=1, stroke_color=stroke or fill,
+                      stroke_width=K.STROKE["outline"] if stroke else 0)
+    return r.move_to([(x0 + x1) / 2, y, 0])
+
+
+def mk_bar(ctx, t, x0, y, length, h, color, dur=1.0, name="bar"):
+    bar = kit.bar_h(x0, y, 1e-3, h, color)
+    ctx.mobs.append(bar)
+    ctx.add(t, drive(bar, kit.grow_h(bar, x0, y, length, h, color), dur, smooth))
+    ctx.reg.append(kit.Reg(kit.bar_h(x0, y, length, h, color), t, None, "gfx", name, True))
+    return bar
+
+
+def sci_text(ctx, key, fs, color, weight=BOLD):
+    """'2.14 x 10^29 J' typeset with a real superscript; the raw plan string is what is registered."""
+    raw = ctx.s[key]
+    m = re.match(r"^(.*?)\^(\d+)(.*)$", raw)
+    a = Text(m.group(1), font=K.FONT, font_size=fs, color=color, weight=weight)
+    e = Text(m.group(2), font=K.FONT, font_size=int(fs * 0.6), color=color, weight=weight)
+    b = Text(m.group(3), font=K.FONT, font_size=fs, color=color, weight=weight)
+    e.next_to(a, RIGHT, buff=0.03).align_to(a, UP).shift(UP * 0.0)
+    b.next_to(e, RIGHT, buff=0.06, aligned_edge=DOWN)
+    b.align_to(a, DOWN)
+    g = VGroup(a, e, b)
+    ctx.rendered.append(raw)
+    ctx.text_sizes.append((key, fs))
+    g._key = key
+    return g
+
+# ------------------------------------------------------------------ T3 Vector
+
+def _glyph(kind):
+    """Neutral pictogram standing on y = 0, centred on x = 0 (no faces)."""
+    ink, fill = INK2, "#243044"
+    sw = 5
+    if kind == "car":
+        body = RoundedRectangle(corner_radius=0.22, width=2.6, height=0.8, fill_color=fill, fill_opacity=1,
+                                stroke_color=ink, stroke_width=sw).move_to([0, 0.62, 0])
+        cab = Polygon([-0.75, 0.95, 0], [-0.42, 1.55, 0], [0.55, 1.55, 0], [0.98, 0.95, 0], fill_color=fill,
+                      fill_opacity=1, stroke_color=ink, stroke_width=sw)
+        win = Polygon([-0.52, 1.0, 0], [-0.3, 1.4, 0], [0.42, 1.4, 0], [0.74, 1.0, 0], fill_color=ink, fill_opacity=0.35,
+                      stroke_width=0)
+        w1 = Circle(0.34, fill_color=K.BG, fill_opacity=1, stroke_color=ink, stroke_width=sw).move_to([-0.8, 0.34, 0])
+        w2 = w1.copy().move_to([0.8, 0.34, 0])
+        return VGroup(cab, win, body, w1, w2)
+    if kind == "boulder":
+        pts = [[-0.95, 0, 0], [-1.05, 0.5, 0], [-0.6, 1.1, 0], [0.15, 1.3, 0], [0.8, 0.95, 0], [1.05, 0.3, 0], [0.9, 0, 0]]
+        g = Polygon(*pts, fill_color=fill, fill_opacity=1, stroke_color=ink, stroke_width=sw)
+        g.round_corners(0.22)
+        crack = VMobject(stroke_color=ink, stroke_width=3).set_stroke(opacity=0.6)
+        crack.set_points_as_corners([[-0.2, 0.9, 0], [0.0, 0.55, 0], [-0.15, 0.25, 0]])
+        return VGroup(g, crack)
+    if kind == "person":
+        head = Circle(0.26, fill_color=fill, fill_opacity=1, stroke_color=ink, stroke_width=sw).move_to([0, 1.76, 0])
+        torso = RoundedRectangle(corner_radius=0.24, width=0.74, height=0.95, fill_color=fill, fill_opacity=1,
+                                 stroke_color=ink, stroke_width=sw).move_to([0, 1.08, 0])
+        legs = VGroup(*[RoundedRectangle(corner_radius=0.09, width=0.26, height=0.66, fill_color=fill, fill_opacity=1,
+                                         stroke_color=ink, stroke_width=sw).move_to([dx, 0.33, 0]) for dx in (-0.17, 0.17)])
+        arms = VGroup(*[Line([sx * 0.4, 1.42, 0], [sx * 0.62, 0.78, 0], color=ink, stroke_width=sw + 2) for sx in (-1, 1)])
+        return VGroup(arms, legs, torso, head)
+    raise KeyError(kind)
+
+
+def build_T3(ctx):
+    v = ctx.spec.get("params", {}).get("variant")
+    if v:
+        return {"newton": t3_newton, "spin": t3_spin, "cell": t3_cell, "tiles": t3_tiles, "tides": t3_tides}[v](ctx)
+    P = ctx.spec.get("params", {})
+    slide = float(P.get("glyph_slide", 1.3))
+    alen = float(P.get("arrow_len", 1.3))
+    ground_y, gh = -0.85, 0.34
+    gs = float(P.get("glyph_scale", 1.25))
+    top = ground_y + gh / 2
+    gb = one(ctx, "ground_bar")
+    bar = slab(-SX, SX, ground_y, gh)
+    ctx.show(bar, gb["t"], run=0.6, rise=0.0, name="ground bar")
+    ea = kit.arrow([1.2, -1.85, 0], [5.9, -1.85, 0], SKY)
+    ctx.show(ea, gb["t"], run=0.6, rise=0.12, name="east arrow")
+    east_lbl = ctx.text(keys(gb)[0], "heading", SKY).move_to([3.55, -2.6, 0])
+    ctx.show_text(east_lbl, gb["t"] + 0.1, name="east")
+    xs = {"car": -4.55, "boulder": -0.45, "person": 3.2}
+    groups = []
+    for cu in cues(ctx, "glyph_in"):
+        kind = cu["args"]["glyph"]
+        g = _glyph(kind).scale(gs, about_point=[0, 0, 0])
+        g.move_to([xs[kind], top + g.height / 2, 0])
+        ctx.show(g, cu["t"], run=0.6, rise=0.25, name=kind)
+        front = g.get_right()[0] + 0.12
+        arr = kit.arrow([front, top + 0.8 * gs, 0], [front + alen, top + 0.8 * gs, 0], SKY)
+        ctx.mobs.append(arr)
+        arr.set_stroke(opacity=0)
+        arr.set_fill(SKY, opacity=0)
+        groups.append((g, arr, front))
+    sl = one(ctx, "slide_all")
+    dur = float(sl.get("dur", 2.8))
+    for g, arr, front in groups:
+        ctx.add(sl["t"], drive(arr, kit.grow_arrow(front, top + 0.8 * gs, alen), 0.5, smooth))
+        ctx.add(sl["t"] + 0.5, Travel(g, RIGHT * slide, dur - 0.5, smooth))
+        ctx.add(sl["t"] + 0.5, Travel(arr, RIGHT * slide, dur - 0.5, smooth))
+        final(ctx, _Shifted(g, slide), sl["t"], "glyph")
+        final(ctx, _Shifted(arr, slide), sl["t"], "glyph arrow")
+    lab = one(ctx, "label")
+    kit.title_line(ctx, keys(lab)[0], lab["t"], role="title")
+
+# ---- shot 06: Newton's first law
+
+def t3_newton(ctx):
+    tt = one(ctx, "title")
+    kit.title_line(ctx, keys(tt)[0], tt["t"], role="title")
+    # row 1: a block on a track
+    bk = one(ctx, "block")
+    track_y = 0.75
+    track = slab(-SX, SX, track_y - 0.05, 0.1)
+    ctx.show(track, bk["t"] - 0.0, run=0.5, rise=0.0, name="track")
+    bh = 0.9
+    block = RoundedRectangle(corner_radius=0.1, width=1.0, height=bh, fill_color=PANEL, fill_opacity=1, stroke_color=SKY,
+                             stroke_width=K.STROKE["outline"]).move_to([-5.3, track_y + bh / 2, 0])
+    my = track_y + bh / 2
+    sarr = kit.arrow([-4.7, my, 0], [-3.35, my, 0], SKY)
+    slbl = ctx.text(keys(bk)[0], "note", SKY).move_to([-4.0, my + 0.62, 0])
+    mover = VGroup(block, sarr, slbl)
+    ctx.show(mover, bk["t"], run=0.5, rise=0.0, until=None, name="block + speed arrow")
+    ctx.reg[-1].kind = "gfx"
+    ctx.reg.append(kit.Reg(slbl, bk["t"], None, "text", "east (block)", False))
+    ctx.add(bk["t"], Travel(mover, RIGHT * 6.1, 2.4, linear))
+    fc = one(ctx, "force")
+    stop_dx = 0.9
+    ctx.add(fc["t"], Travel(block, RIGHT * stop_dx, 0.9, ease_out_sine))
+    ctx.hide(sarr, fc["t"], 0.5)
+    ctx.hide(slbl, fc["t"], 0.5)
+    ctx.reg[-1].t1 = fc["t"] + 0.5
+    bx = -5.3 + 6.1 + stop_dx
+    farr = kit.arrow([bx + 0.5 + 1.45, my, 0], [bx + 0.5 + 0.2, my, 0], AMBER, tip=0.3)
+    ctx.show(farr, fc["t"], run=0.5, rise=0.0, slide=[0.4, 0, 0], name="force arrow")
+    final(ctx, _Box([bx, my, 0], 1.0, bh), bk["t"], "block final")
+    # row 2: stopped ground, air arrow above, sea arrow below, both carrying on east
+    ay, gy, sy_ = 0.1, -0.5, -1.1
+    ground = slab(-SX, SX, gy, 0.26)
+    air_t, sea_t = one(ctx, "air"), one(ctx, "sea")
+    ctx.show(ground, air_t["t"] - 0.4, run=0.5, rise=0.0, name="ground bar")
+    for cu, y in ((air_t, ay), (sea_t, sy_)):
+        lbl = kit.left_label(ctx, keys(cu)[0], cu["t"], -SX, y, role="label", color=INK, name=keys(cu)[0])
+        a = kit.arrow([-4.2, y, 0], [-4.1, y, 0], SKY)
+        ctx.mobs.append(a)
+        a.set_stroke(opacity=0)
+        ctx.add(cu["t"], drive(a, kit.grow_arrow(-4.2, y, 9.6), 1.0, smooth))
+        final(ctx, kit.arrow([-4.2, y, 0], [5.4, y, 0], SKY), cu["t"], "arrow " + keys(cu)[0])
+    # row 3: a bus brakes, the passenger dot keeps going east
+    bs, br = one(ctx, "bus"), one(ctx, "brake")
+    road_y = -2.75
+    road = slab(-SX, SX, road_y - 0.05, 0.1)
+    ctx.show(road, bs["t"], run=0.5, rise=0.0, name="road")
+    bw, bhh = 2.5, 0.95
+    bx0 = -4.6
+    body = RoundedRectangle(corner_radius=0.22, width=bw, height=bhh, fill_color=PANEL, fill_opacity=1, stroke_color=INK2,
+                            stroke_width=K.STROKE["outline"]).move_to([bx0, road_y + 0.3 + bhh / 2, 0])
+    wins = VGroup(*[Rectangle(width=0.5, height=0.32, fill_color=INK2, fill_opacity=0.35, stroke_width=0).move_to(
+        [bx0 - 0.85 + i * 0.85, road_y + 0.3 + bhh / 2 + 0.15, 0]) for i in range(3)])
+    wheels = VGroup(*[Circle(0.28, fill_color=K.BG, fill_opacity=1, stroke_color=INK2, stroke_width=K.STROKE["outline"]).move_to(
+        [bx0 + dx, road_y + 0.3, 0]) for dx in (-0.75, 0.75)])
+    bus = VGroup(body, wins, wheels)
+    bus_arrow = kit.arrow([bx0 + 1.45, road_y + 0.3 + bhh / 2, 0], [bx0 + 2.65, road_y + 0.3 + bhh / 2, 0], SKY)
+    dot = Dot([bx0 - 0.1, road_y + 0.3 + bhh / 2 - 0.12, 0], radius=0.17, color=SUN)
+    ctx.show(VGroup(bus, bus_arrow), bs["t"], run=0.5, rise=0.0, name="bus")
+    ctx.show(dot, bs["t"], run=0.5, rise=0.0, name="passenger dot")
+    run_dx = 4.4
+    ctx.add(bs["t"], Travel(bus, RIGHT * run_dx, br["t"] - bs["t"], linear))
+    ctx.add(bs["t"], Travel(bus_arrow, RIGHT * run_dx, br["t"] - bs["t"], linear))
+    ctx.add(bs["t"], Travel(dot, RIGHT * run_dx, br["t"] - bs["t"], linear))
+    ctx.hide(bus_arrow, br["t"], 0.35)
+    ctx.add(br["t"], Travel(bus, RIGHT * 0.45, 0.4, ease_out_sine))
+    ctx.add(br["t"], Travel(dot, RIGHT * 1.0, 0.4, ease_out_sine))
+    final(ctx, _Box([bx0 + run_dx + 0.45, road_y + 0.3 + bhh / 2 - 0.15, 0], bw, bhh + 0.6), bs["t"], "bus final")
+    bl = ctx.text(keys(bs)[0], "note", SKY).move_to([bx0 + 2.05, road_y - 0.0 + 0.0 + 0.05 - 0.0 + 0.0 - 0.0 + 0.0 - 0.0 + 0.0 - 0.0 + 0.0, 0])
+    bl.move_to([bx0 + 2.05, -2.45, 0])
+    ctx.reg.append(kit.Reg(bl, bs["t"], br["t"] + 0.35, "text", "east (bus)", False))
+    ctx.mobs.append(bl)
+    ctx.add(bs["t"], Reveal(bl, run_time=0.5, rise=0.0))
+    ctx.add(bs["t"], Travel(bl, RIGHT * run_dx, br["t"] - bs["t"], linear))
+    ctx.hide(bl, br["t"], 0.35)
+
+# ---- shot 14: the stop is not final
+
+def t3_spin(ctx):
+    gr = one(ctx, "ground")
+    nf, sv = one(ctx, "not_final"), one(ctx, "spin_label")
+    y_slab = -2.45
+    slb = slab(-SX, SX, y_slab, 0.84, fill=PANEL, stroke=LINEC, corner=0.12)
+    ctx.show(slb, gr["t"], run=0.6, rise=0.0, name="ground slab")
+    gl = kit.left_label(ctx, keys(gr)[0], gr["t"] + 0.1, -SX + 0.3, y_slab, role="note", color=INK2, name="ground: stopped")
+    hero = ctx.text(keys(nf)[0], "hero", AMBER, weight=BOLD).move_to([0, 2.4, 0])
+    ctx.show_text(hero, nf["t"], name="not final")
+    kit.title_line(ctx, keys(sv)[0], sv["t"], role="heading", y=1.55, name="spin cannot vanish")
+    rows = {"arrow_air": 0.55, "arrow_sea": -0.45, "arrow_core": -1.45}
+    for act, y in rows.items():
+        cu = one(ctx, act)
+        lab = kit.left_label(ctx, keys(cu)[0], cu["t"], -SX, y, role="label", name=keys(cu)[0])
+        a = kit.arrow([-3.3, y, 0], [-3.2, y, 0], SKY)
+        ctx.mobs.append(a)
+        a.set_stroke(opacity=0)
+        ctx.add(cu["t"], drive(a, kit.grow_arrow(-3.3, y, 9.0), 1.0, smooth))
+        final(ctx, kit.arrow([-3.3, y, 0], [5.7, y, 0], SKY), cu["t"], "arrow " + keys(cu)[0])
+    st, lb = one(ctx, "ground_arrow_start"), one(ctx, "ground_arrow_label")
+    ga = kit.arrow([-1.9, y_slab, 0], [-1.8, y_slab, 0], SKY)
+    ctx.mobs.append(ga)
+    ga.set_stroke(opacity=0)
+    ctx.add(st["t"], drive(ga, kit.grow_arrow(-1.9, y_slab, 2.9), lb["t"] - st["t"], smooth))
+    final(ctx, kit.arrow([-1.9, y_slab, 0], [1.0, y_slab, 0], SKY), st["t"], "ground arrow")
+    kit.left_label(ctx, keys(lb)[0], lb["t"], 1.4, y_slab, role="label", color=INK, name="spin is conserved")
+
+# ---- shot 33: the one textbook cell
+
+def t3_cell(ctx):
+    tt = one(ctx, "title")
+    kit.title_line(ctx, keys(tt)[0], tt["t"], role="title")
+    C = np.array([-6.0, -3.0, 0.0])
+    R = 4.6
+    def P(r, deg):
+        a = math.radians(deg)
+        return C + np.array([r * math.cos(a), r * math.sin(a), 0])
+    nl = one(ctx, "noaa_label")
+    sector = Sector(radius=R, start_angle=0, angle=math.pi / 2, fill_color="#16314A", fill_opacity=1,
+                    stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to(C, aligned_edge=DOWN + LEFT)
+    sector.shift(C - np.array([sector.get_left()[0], sector.get_bottom()[1], 0]))
+    ctx.show(sector, nl["t"], run=0.6, rise=0.0, name="planet quarter")
+    # short label, replaced by the full textbook label when rotation is switched off
+    short = ctx.text(keys(nl)[0], "note", INK, width=5.8)
+    short.move_to([0.45 + short.width / 2, 1.75 - short.height / 2, 0])
+    ro = one(ctx, "rotation_off")
+    ctx.show_text(short, nl["t"] + 0.2, until=ro["t"], name="NOAA textbook picture")
+    ctx.hide(short, ro["t"], 0.4)
+    full = ctx.text(keys(ro)[0], "note", INK, width=5.8)
+    full.move_to([0.45 + full.width / 2, 1.75 - full.height / 2, 0])
+    ctx.show_text(full, ro["t"] + 0.4, name="textbook label")
+    hb = one(ctx, "heat_band")
+    band = Arc(radius=R + 0.08, start_angle=0, angle=math.radians(30), color=AMBER, stroke_width=22).shift(C)
+    ctx.show(band, hb["t"], run=0.6, rise=0.0, name="heat band")
+    hl = ctx.text(keys(hb)[0], "label", AMBER)
+    hl.move_to([0.45 + hl.width / 2, -2.7, 0])
+    ctx.show_text(hl, hb["t"] + 0.2, name="heated as today")
+    # the single cell: up at the equator, poleward aloft, down at the pole, back along the surface
+    lp = one(ctx, "loop")
+    r_hi, r_lo = R + 0.85, R + 0.3
+    parts = VGroup()
+    up_arc = Arc(radius=r_hi, start_angle=math.radians(7), angle=math.radians(76), color=SKY, stroke_width=K.STROKE["arrow"]).shift(C)
+    up_arc.add_tip(tip_length=0.34)
+    back = Arc(radius=r_lo, start_angle=math.radians(83), angle=-math.radians(76), color=SKY, stroke_width=K.STROKE["arrow"]).shift(C)
+    back.add_tip(tip_length=0.34)
+    rise = kit.arrow(P(r_lo, 4.5), P(r_hi, 4.5), SKY, tip=0.3)
+    sink = kit.arrow(P(r_hi, 85.5), P(r_lo, 85.5), SKY, tip=0.3)
+    parts.add(up_arc, back, rise, sink)
+    ctx.show(parts, lp["t"], run=0.6, rise=0.0, name="cell loop")
+    pe, ee = one(ctx, "pole_end"), one(ctx, "equator_end")
+    cap = Arc(radius=R, start_angle=math.radians(72), angle=math.radians(18), color=INK, stroke_width=22).shift(C)
+    ctx.show(cap, pe["t"], run=0.5, rise=0.0, name="pole end")
+    ring_e = Circle(radius=0.42, color=AMBER, stroke_width=K.STROKE["line"]).move_to(P((r_hi + r_lo) / 2, 4.5))
+    ring_p = Circle(radius=0.42, color=INK, stroke_width=K.STROKE["line"]).move_to(P((r_hi + r_lo) / 2, 85.5))
+    ctx.show(ring_p, pe["t"], run=0.5, rise=0.0, name="pole ring")
+    ctx.show(ring_e, ee["t"], run=0.5, rise=0.0, name="equator ring")
+    sm = one(ctx, "simple_label")
+    sp = ctx.text(keys(sm)[0], "label", INK2, width=5.8)
+    sp.move_to([0.45 + sp.width / 2, -0.75 - sp.height / 2, 0])
+    ctx.show_text(sp, sm["t"], name="simple pattern")
+
+# ---- shot 35: four tiles on a plain card
+
+def t3_tiles(ctx):
+    kit.ambient_background(ctx, ctx.dur, seed=5)
+    hd = one(ctx, "heading")
+    kit.title_line(ctx, keys(hd)[0], hd["t"], role="title")
+    tiles = cues(ctx, "tile")
+    n = len(tiles)
+    tw, th, gap = 2.95, 1.7, 0.25
+    total = n * tw + (n - 1) * gap
+    x_first = -total / 2 + tw / 2
+    row_y = 1.0
+    made = []
+    for i, cu in enumerate(tiles):
+        x = x_first + i * (tw + gap)
+        txt = ctx.text(keys(cu)[0], "label", INK, width=tw - 0.4, weight=NORMAL, center=True)
+        box = RoundedRectangle(corner_radius=0.22, width=tw, height=th, fill_color=PANEL, fill_opacity=1, stroke_color=LINEC,
+                               stroke_width=K.STROKE["outline"])
+        g = VGroup(box, txt).move_to([x, row_y, 0])
+        txt.move_to(box.get_center())
+        ctx.show(g, cu["t"], run=0.6, rise=0.0, slide=[0.9, 0, 0], name="tile " + keys(cu)[0])
+        ctx.reg.append(kit.Reg(txt, cu["t"], None, "text", "tile text " + keys(cu)[0], True, content=False))
+        made.append((cu, g, x))
+    pm = one(ctx, "promote")
+    which = pm["args"]["tile"]
+    for cu, g, x in made:
+        if keys(cu)[0] != which:
+            ctx.dim(g, pm["t"], to=0.25, run=0.6)
+    sel = [m for m in made if keys(m[0])[0] == which][0]
+    g_sel = sel[1]
+    sc = 1.3
+    target = np.array([0.0, -1.1, 0.0])
+    def move(m, a, base=[None]):
+        if a <= 0:
+            return
+        if base[0] is None:
+            base[0] = m.copy()
+        m.become(base[0].copy().scale(1 + (sc - 1) * a).move_to(g_sel_c + (target - g_sel_c) * a))
+    g_sel_c = np.array([sel[2], row_y, 0.0])
+    ctx.add(pm["t"], drive(g_sel, move, 0.9, smooth))
+    final(ctx, _Box(target, tw * sc, th * sc), pm["t"], "promoted tile")
+    ln = one(ctx, "line")
+    kit.title_line(ctx, keys(ln)[0], ln["t"], role="label", y=-2.85, width=12.4, name="the line")
+
+# ---- shot 62: tides brake the spin (pole-on)
+
+def t3_tides(ctx):
+    ea = one(ctx, "earth")
+    C = np.array([-1.7, -0.35, 0.0])
+    R = 2.3
+    def P(r, deg):
+        a = math.radians(deg)
+        return C + np.array([r * math.cos(a), r * math.sin(a), 0])
+    disc = Circle(radius=R, fill_color=K.EARTH, fill_opacity=1, stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to(C)
+    pole = Dot(C, radius=0.09, color=INK)
+    meridian = VGroup(Line(C, P(R, 0), color=INK, stroke_width=K.STROKE["line"]), Dot(P(R * 0.8, 0), radius=0.16, color=INK))
+    spin = Arc(radius=R + 0.95, start_angle=math.radians(125), angle=math.radians(75), color=SKY, stroke_width=K.STROKE["arrow"]).shift(C)
+    spin.add_tip(tip_length=0.34)
+    ctx.show(VGroup(disc, pole, meridian, spin), ea["t"], run=0.6, rise=0.0, name="turning earth")
+    ctx.add(ea["t"], drive(meridian, lambda m, a: m.become(VGroup(
+        Line(C, P(R, 360 * a * 0.55), color=INK, stroke_width=K.STROKE["line"]),
+        Dot(P(R * 0.8, 360 * a * 0.55), radius=0.16, color=INK))), ctx.dur, linear))
+    ta = one(ctx, "tide_arrows")
+    arrows = VGroup()
+    for ang, d in ((38, -1), (-38, 1), (142, 1), (-142, -1)):      # flow runs toward the Moon axis (0 and 180 deg)
+        arc = Arc(radius=R + 0.32, start_angle=math.radians(ang), angle=math.radians(d * 26), color=SKY,
+                  stroke_width=K.STROKE["arrow"]).shift(C)
+        arc.add_tip(tip_length=0.3)
+        arrows.add(arc)
+    ctx.show(arrows, ta["t"], run=0.6, rise=0.0, name="tide-flow arrows")
+    br = one(ctx, "brake")
+    brake = Arc(radius=R + 0.95, start_angle=math.radians(235), angle=-math.radians(75), color=AMBER, stroke_width=K.STROKE["arrow"]).shift(C)
+    brake.add_tip(tip_length=0.34)
+    ctx.show(brake, br["t"], run=0.6, rise=0.0, name="brake arrow")
+    mo = one(ctx, "moon")
+    mc = np.array([4.6, -0.35, 0.0])
+    moon = Circle(radius=0.62, fill_color="#8E97A3", fill_opacity=1, stroke_color="#C9D0D8", stroke_width=K.STROKE["outline"]).move_to(mc)
+    link = kit.guide_line(C + RIGHT * (R + 0.9), mc + LEFT * 0.8, INK2, dashed=True, width=K.STROKE["thin"] + 1)
+    ctx.show(VGroup(moon, link), mo["t"], run=0.6, rise=0.0, name="moon marker")
+    bl = ctx.text(keys(mo)[0], "label", INK, width=3.4).move_to(mc + DOWN * 1.35)
+    ctx.show_text(bl, mo["t"] + 0.2, name="biggest influence")
+    lb = one(ctx, "label")
+    kit.title_line(ctx, keys(lb)[0], lb["t"], role="title", color=AMBER, weight=BOLD, y=2.4, x=2.2)
+
+
+# ------------------------------------------------------------------ T7 Comparison
 
 def build_T7(ctx):
+    v = ctx.spec.get("params", {}).get("variant")
+    if v:
+        return {"speeds": t7_speeds, "zoom": t7_zoom, "sum": t7_sum, "moon": t7_moon, "daybars": t7_daybars,
+                "timescale": t7_timescale, "line": t7_line}[v](ctx)
+    return t7_ratio(ctx)
+
+# ---- shot 11: escape speed against the equator's speed
+
+def t7_ratio(ctx):
     ch = ctx.spec["chart"]
     bars = {b["id"]: b for b in ch["bars"]}
     ratio = bars["escape"]["value"] / bars["ground"]["value"]
-    x0, Lmax, h = -5.7, 11.4, 0.62
-    y_long, y_short = 0.7, -1.7
+    x0, Lmax, h = -5.9, 11.8, 0.9
+    y_long, y_short = 0.75, -2.2
     t_title = one(ctx, "title")
-    title = ctx.text(t_title["text"], "title", K.INK).move_to([0, 2.35, 0])
-    ctx.show_text(title, t_title["t"], run=0.8, rise=0.15)
-    # long bar
+    kit.title_line(ctx, keys(t_title)[0], t_title["t"], role="title")
     bl = [c for c in cues(ctx, "bar") if c["args"]["bar"] == "escape"][0]
     bs = [c for c in cues(ctx, "bar") if c["args"]["bar"] == "ground"][0]
-    long_bar = kit.bar_h(x0, y_long, 1e-3, h, K.SKY)
-    ctx.mobs.append(long_bar)
-    long_lbl = ctx.text(bl["text"], "label", K.INK).move_to([x0, y_long + 0.62, 0], aligned_edge=LEFT)
-    long_lbl.move_to([x0 + long_lbl.width / 2, y_long + 0.62, 0])
-    ctx.show_text(long_lbl, bl["t"], run=0.5, rise=0.1)
-    ctx.add(bl["t"], drive(long_bar, kit.grow_h(long_bar, x0, y_long, Lmax, h, K.SKY), 1.4, smooth))
-    final_long = kit.bar_h(x0, y_long, Lmax, h, K.SKY)
-    ctx.reg.append(kit.Reg(final_long, bl["t"], None, "gfx", "long bar", True))
-    # zero rule: from the first bar, extended at 'align_zero'
+    kit.left_label(ctx, keys(bl)[0], bl["t"], x0, y_long + 0.85, name="escape speed")
+    mk_bar(ctx, bl["t"], x0, y_long, Lmax, h, SKY, 1.4, "escape bar")
     zr = one(ctx, "align_zero")
-    rule_top = y_long + h / 2 + 0.15
-    rule_bot_short = y_long - h / 2 - 0.15
-    rule_bot_full = y_short - h / 2 - 0.15
-    rule = kit.Line([x0, rule_top, 0], [x0, rule_bot_short, 0], color=K.INK2, stroke_width=K.STROKE["axis"])
-    ctx.show(rule, bl["t"], run=0.6, rise=0.0, name="zero rule")
-    rule2 = kit.Line([x0, rule_bot_short, 0], [x0, rule_bot_full, 0], color=K.INK2, stroke_width=K.STROKE["axis"])
-    ctx.show(rule2, zr["t"], run=0.9, rise=0.0, name="zero rule ext")
-    # bracket
+    rule = kit.Line([x0, y_long + h / 2 + 0.15, 0], [x0, y_long - h / 2 - 0.15, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    ctx.show(rule, bl["t"], run=0.5, rise=0.0, name="zero rule")
+    rule2 = kit.Line([x0, y_long - h / 2 - 0.15, 0], [x0, y_short - h / 2 - 0.15, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    ctx.show(rule2, zr["t"], run=0.6, rise=0.0, name="zero rule ext")
     bk = one(ctx, "bracket")
-    brace = Brace(final_long, DOWN, color=K.AMBER, buff=0.12).set_stroke(width=0)
-    ctx.show(brace, bk["t"], run=0.9, rise=0.0, name="brace")
-    ratio_lbl = ctx.text(bk["text"], "title", K.AMBER, weight=BOLD)
-    ratio_lbl.next_to(brace, DOWN, buff=0.14)
-    ctx.show_text(ratio_lbl, bk["t"] + 0.2, run=0.6, rise=0.1)
-    # short bar
+    kit.ratio_brace(ctx, bk["t"], x0, x0 + Lmax, y_long - h / 2, keys(bk)[0])
     short_len = Lmax / ratio
-    short_bar = kit.bar_h(x0, y_short, 1e-3, h, K.SKY)
-    ctx.mobs.append(short_bar)
-    short_lbl = ctx.text(bs["text"], "label", K.INK)
-    short_lbl.move_to([x0 + short_len + 0.35 + short_lbl.width / 2, y_short, 0])
-    ctx.show_text(short_lbl, bs["t"], run=0.5, rise=0.1)
-    ctx.add(bs["t"], drive(short_bar, kit.grow_h(short_bar, x0, y_short, short_len, h, K.SKY), 0.9, smooth))
-    ctx.reg.append(kit.Reg(kit.bar_h(x0, y_short, short_len, h, K.SKY), bs["t"], None, "gfx", "short bar", True))
+    mk_bar(ctx, bs["t"], x0, y_short, short_len, h, SKY, 0.8, "ground bar")
+    kit.left_label(ctx, keys(bs)[0], bs["t"], x0 + short_len + 0.35, y_short, name="ground speed")
+
+# ---- shot 10: two speeds from zero
+
+def t7_speeds(ctx):
+    ch = ctx.spec["chart"]
+    v = {b["id"]: b["value"] for b in ch["bars"]}
+    x0, L = -5.9, 11.8
+    unit = L / ch["axis_max"]
+    h = 0.8
+    y_eq, y_w, y_ax = 1.35, -1.85, -2.7
+    ax = one(ctx, "axis")
+    k_zero, k_unit = keys(ax)
+    axis = kit.Line([x0, y_ax, 0], [x0 + L, y_ax, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    ticks = VGroup(*[kit.Line([x, y_ax, 0], [x, y_ax - 0.18, 0], color=INK2, stroke_width=K.STROKE["axis"]) for x in (x0, x0 + L)])
+    ctx.show(VGroup(axis, ticks), ax["t"], run=0.6, rise=0.0, name="axis")
+    z = ctx.text(k_zero, "note", INK2).move_to([x0, y_ax - 0.55, 0])
+    ctx.show_text(z, ax["t"], name="axis zero")
+    kit.right_label(ctx, k_unit, ax["t"], x0 + L, y_ax - 0.55, role="note", color=INK2, name="axis unit")
+    rule = kit.Line([x0, y_eq + h / 2 + 0.1, 0], [x0, y_ax, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    ctx.show(rule, ax["t"], run=0.6, rise=0.0, name="zero rule")
+    bars = {c["args"]["bar"]: c for c in cues(ctx, "bar")}
+    ce, cw = bars["equator"], bars["wind"]
+    kit.left_label(ctx, keys(ce)[0], ce["t"], x0, y_eq + 0.85, name="equator label")
+    mk_bar(ctx, ce["t"], x0, y_eq, v["equator"] * unit, h, SKY, 1.4, "equator bar")
+    kit.left_label(ctx, keys(cw)[0], cw["t"], x0, y_w + 0.8, role="note", name="wind label", width=12.4)
+    mk_bar(ctx, cw["t"], x0, y_w, v["wind"] * unit, h, SKY, 1.0, "wind bar")
+    bk, cd, st = one(ctx, "bracket"), one(ctx, "card"), one(ctx, "strike")
+    br, bt = kit.ratio_brace(ctx, bk["t"], x0, x0 + v["equator"] * unit, y_eq - h / 2, keys(bk)[0], role="title", until=cd["t"] + 0.4)
+    mark = kit.guide_line([x0 + v["wind"] * unit, y_eq - h / 2, 0], [x0 + v["wind"] * unit, y_eq - h / 2 - 0.55, 0], AMBER, dashed=True,
+                          width=K.STROKE["line"])
+    ctx.show(mark, bk["t"], run=0.5, rise=0.0, until=cd["t"] + 0.4, name="100 m/s mark")
+    for m in (br, bt, mark):
+        ctx.hide(m, cd["t"], 0.3)
+    ct = ctx.text(keys(cd)[0], "title", INK, weight=NORMAL).move_to([0, 0.3, 0])
+    card = kit.pill(ct, 0.5, 0.26, PANEL, LINEC, radius=0.3, stroke_width=K.STROKE["outline"])
+    ctx.show(card, cd["t"] + 0.3, run=0.6, rise=0.2, name="card")
+    ctx.reg.append(kit.Reg(ct, cd["t"] + 0.3, None, "text", "card text", True))
+    sk = kit.strike(ct, "forecast", AMBER, K.STROKE["arrow"])
+    a, b = np.array(sk.get_start()), np.array(sk.get_end())
+    sk.set_stroke(opacity=0)
+    ctx.mobs.append(sk)
+    ctx.add(st["t"], drive(sk, lambda m, al: (m.put_start_and_end_on(a, a + (b - a) * max(al, 0.02)), m.set_stroke(AMBER, opacity=min(1, al * 10))), 0.5, smooth))
+    ctx.reg.append(kit.Reg(sk, st["t"], None, "gfx", "strike", True))
+
+# ---- shot 12: the weight rise on a zoomed axis
+
+def t7_zoom(ctx):
+    P = ctx.spec["params"]
+    rise, zmax = float(P["rise_percent"]), float(P["zoom_axis_percent"])
+    x0, L = -5.9, 11.8
+    fb, gl, wl, zm, rl = (one(ctx, a) for a in ("full_bar", "ground_label", "weight_label", "zoom", "rise_label"))
+    y_bar, h = 1.45, 0.8
+    mk_bar(ctx, fb["t"], x0, y_bar, L, h, SKY, 1.2, "weight bar")
+    ground = slab(x0, x0 + L, 0.85, 0.14)
+    ctx.show(ground, fb["t"] + 0.2, run=0.5, rise=0.0, name="ground line")
+    kit.left_label(ctx, keys(gl)[0], gl["t"], x0, 0.35, role="note", color=INK2, name="ground held still")
+    kit.left_label(ctx, keys(wl)[0], wl["t"], x0, y_bar + 0.95, name="weight label")
+    # zoom: a frame on the end of the bar, two connectors, a panel with its own labelled axis
+    fx, fw, fh = 5.55, 0.7, 1.3
+    frame = Rectangle(width=fw, height=fh, stroke_color=AMBER, stroke_width=K.STROKE["line"], fill_opacity=0).move_to([fx, y_bar, 0])
+    p_top, p_bot = -0.3, -3.05
+    panel = RoundedRectangle(corner_radius=0.15, width=11.8, height=p_top - p_bot, fill_color=PANEL, fill_opacity=1,
+                             stroke_color=AMBER, stroke_width=K.STROKE["outline"]).move_to([0, (p_top + p_bot) / 2, 0])
+    c1 = kit.guide_line([fx - fw / 2, y_bar - fh / 2, 0], [-5.9, p_top, 0], AMBER, dashed=True, width=K.STROKE["axis"], opacity=0.8)
+    c2 = kit.guide_line([fx + fw / 2, y_bar - fh / 2, 0], [5.9, p_top, 0], AMBER, dashed=True, width=K.STROKE["axis"], opacity=0.8)
+    ctx.show(VGroup(frame, c1, c2), zm["t"], run=0.6, rise=0.0, name="zoom frame")
+    ctx.show(panel, zm["t"] + 0.1, run=0.6, rise=0.0, name="zoom panel")
+    ax_y, ax0, axL = -2.15, -5.4, 10.8
+    axis = kit.Line([ax0, ax_y, 0], [ax0 + axL, ax_y, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    tk = VGroup(*[kit.Line([ax0 + axL * f, ax_y, 0], [ax0 + axL * f, ax_y - 0.16, 0], color=INK2, stroke_width=K.STROKE["axis"])
+                  for f in (0, 0.25, 0.5, 0.75, 1.0)])
+    ctx.show(VGroup(axis, tk), zm["t"] + 0.2, run=0.6, rise=0.0, name="zoom axis")
+    zl = ctx.text(keys(zm)[0], "note", INK2).move_to([0, -2.72, 0])
+    ctx.show_text(zl, zm["t"] + 0.2, name="zoomed label")
+    mk_bar(ctx, zm["t"] + 0.6, ax0, -1.45, axL * rise / zmax, 0.6, AMBER, 1.0, "rise bar")
+    kit.left_label(ctx, keys(rl)[0], rl["t"], ax0, -0.75, color=AMBER, name="third of a percent")
+
+# ---- shot 25: the check sum for today's Earth
+
+def t7_sum(ctx):
+    share = float(ctx.spec["params"]["drift_share"])
+    x0, L = -5.9, 11.8
+    L2 = L * share
+    L1 = L - L2
+    bd, bsn, sm, ck = (one(ctx, a) for a in ("bar_drift", "bar_spin", "sum_bar", "check"))
+    h = 0.75
+    y1, y2, y3 = 1.5, 0.05, -1.65
+    kit.right_label(ctx, keys(bd)[0], bd["t"], x0 + L, y1 + 0.78, name="the Sun's drift")
+    mk_bar(ctx, bd["t"], x0 + L1, y1, L2, h, SUN, 0.8, "drift bar")
+    kit.left_label(ctx, keys(bsn)[0], bsn["t"], x0, y2 + 0.78, name="today's spin")
+    mk_bar(ctx, bsn["t"], x0, y2, L1, h, SKY, 1.2, "spin bar")
+    mk_bar(ctx, sm["t"], x0, y3, L1, 0.95, SKY, 0.8, "sum bar spin part")
+    mk_bar(ctx, sm["t"] + 0.8, x0 + L1, y3, L2, 0.95, SUN, 0.4, "sum bar drift part")
+    kit.left_label(ctx, keys(sm)[0], sm["t"] + 0.2, x0, y3 - 0.95, name="24-hour day")
+    cm = kit.check_mark(x0 + 3.9, y3 - 1.0, 0.9, INK, K.STROKE["arrow"] + 2)
+    pts = cm.points.copy()
+    ctx.mobs.append(cm)
+    cm.set_stroke(opacity=0)
+    ctx.add(ck["t"], drive(cm, lambda m, a: (m.set_points(pts), m.pointwise_become_partial(VMobject().set_points(pts), 0, max(a, 0.01)),
+                                             m.set_stroke(INK, opacity=min(1, a * 10))), 0.6, smooth))
+    ctx.reg.append(kit.Reg(cm, ck["t"], None, "gfx", "check mark", True))
+
+# ---- shot 30: the Moon's long day and its temperatures
+
+def t7_moon(ctx):
+    tt, mo, cp, db, dl, tf, lmin, lmax = (one(ctx, a) for a in ("title", "moon", "caption", "day_bar", "day_label", "temp_frame",
+                                                                "label_min", "label_max"))
+    kit.title_line(ctx, keys(tt)[0], tt["t"], role="title")
+    mc = np.array([-4.2, 0.2, 0.0])
+    moon = Circle(radius=1.5, fill_color="#8E97A3", fill_opacity=1, stroke_color="#C9D0D8", stroke_width=K.STROKE["outline"]).move_to(mc)
+    ctx.show(moon, mo["t"], run=0.6, rise=0.0, name="Moon disc")
+    kit.title_line(ctx, keys(cp)[0], cp["t"], role="label", color=INK2, y=-1.85, width=3.8, name="almost no air")
+    ctx.reg[-1].mob.move_to([mc[0], -1.85, 0])
+    xl, L = -1.8, 7.7
+    mk_bar(ctx, db["t"], xl, 0.7, L, 0.8, SKY, 1.2, "day bar")
+    kit.left_label(ctx, keys(dl)[0], dl["t"], xl, 1.5, name="day label")
+    frame = slab(xl, xl + L, -1.2, 0.8, fill="#55627A", stroke=INK2)
+    ctx.show(frame, tf["t"], run=0.6, rise=0.0, name="temperature bar")
+    kit.left_label(ctx, keys(tf)[0], tf["t"] + 0.1, xl, -0.45, role="note", color=INK2, name="at the Moon's equator")
+    kit.left_label(ctx, keys(lmin)[0], lmin["t"], xl, -2.1, role="heading", color=INK, name="-178 C")
+    kit.right_label(ctx, keys(lmax)[0], lmax["t"], xl + L, -2.1, role="heading", color=INK, name="+117 C")
+
+# ---- shot 32: two day bars
+
+def t7_daybars(ctx):
+    ratio = float(ctx.spec["params"]["scale_ratio"])
+    bm, be, bk, tx, cp = (one(ctx, a) for a in ("bar_moon", "bar_earth", "bracket", "text", "caption"))
+    x0, L = -4.6, 10.5
+    h = 0.8
+    y_m, y_e = 1.3, -0.6
+    for y, col in ((y_m, "#8E97A3"), (y_e, K.EARTH)):
+        ic = Circle(radius=0.5, fill_color=col, fill_opacity=1, stroke_color="#C9D0D8" if col != K.EARTH else K.EARTH_EDGE,
+                    stroke_width=K.STROKE["outline"]).move_to([-5.55, y, 0])
+        ctx.show(ic, 0.0, run=0.6, rise=0.0, name="icon")
+    ml = L / ratio
+    mk_bar(ctx, bm["t"], x0, y_m, ml, h, SKY, 0.8, "Moon day bar")
+    kit.left_label(ctx, keys(bm)[0], bm["t"] + 0.2, x0 + ml + 0.3, y_m, name="Moon day")
+    mk_bar(ctx, be["t"], x0, y_e, L, h, SKY, 1.4, "Earth day bar")
+    kit.left_label(ctx, keys(be)[0], be["t"] + 0.3, x0, y_e + 0.8, name="a year")
+    kit.ratio_brace(ctx, bk["t"], x0, x0 + L, y_e - h / 2, keys(bk)[0])
+    kit.title_line(ctx, keys(tx)[0], tx["t"], role="title")
+    kit.title_line(ctx, keys(cp)[0], cp["t"], role="heading", color=INK2, y=-3.0, name="a sense of scale only")
+
+# ---- shot 39: the limiting-case timescale
+
+def t7_timescale(ctx):
+    tg, sr, wd, fl, mk = (one(ctx, a) for a in ("tag", "source", "words", "fill", "marker"))
+    x0, L = -5.9, 11.8
+    k_tag, k_zero = keys(tg)
+    ttxt = ctx.text(k_tag, "note", INK).move_to([0, 2.35, 0])
+    pl = kit.pill(ttxt, 0.45, 0.22, PANEL, AMBER, radius=0.3, stroke_width=K.STROKE["outline"])
+    ctx.show(pl, tg["t"], run=0.5, rise=0.0, name="limiting case tag")
+    ctx.reg.append(kit.Reg(ttxt, tg["t"], None, "text", "limiting case tag text", True))
+    y = -0.6
+    track = slab(x0, x0 + L, y, 0.9, fill=PANEL, stroke=LINEC)
+    ctx.show(track, tg["t"], run=0.5, rise=0.0, name="timescale track")
+    tk = VGroup(*[kit.Line([x, y - 0.45, 0], [x, y - 0.75, 0], color=INK2, stroke_width=K.STROKE["axis"]) for x in (x0, x0 + L)])
+    ctx.show(tk, tg["t"], run=0.5, rise=0.0, name="end ticks")
+    z = ctx.text(k_zero, "heading", INK).move_to([x0, y - 1.15, 0])
+    ctx.show_text(z, tg["t"], name="zero")
+    kit.left_label(ctx, keys(sr)[0], sr["t"], x0, -2.9, role="note", color=INK2, name="source")
+    w = ctx.text(keys(wd)[0], "title", INK).move_to([0, 0.95, 0])
+    ctx.show_text(w, wd["t"], name="no motion in the core")
+    dur = ctx.dur - fl["t"] - 0.1
+    mk_bar(ctx, fl["t"], x0, y, L, 0.9, SKY, dur, "timescale fill")
+    kit.right_label(ctx, keys(mk)[0], mk["t"], x0 + L, y - 1.15, role="heading", color=INK, name="30,000 years")
+
+# ---- shot 51: one line, no chart
+
+def t7_line(ctx):
+    q, le, en, eq, yr, wo, ra = (one(ctx, a) for a in ("question", "lead", "energy", "equals", "years", "world", "rate"))
+    kit.title_line(ctx, keys(q)[0], q["t"], role="title")
+    kit.title_line(ctx, keys(le)[0], le["t"], role="heading", color=INK2, y=1.4, name="lead")
+    A = sci_text(ctx, keys(en)[0], K.ROLE_SIZE["hero"], SKY)
+    A.move_to([0, 0.2, 0])
+    ctx.show_text(A, en["t"], name=keys(en)[0])
+    E = ctx.text(keys(eq)[0], "title", INK, fs=44)
+    Y = ctx.text(keys(yr)[0], "title", AMBER, fs=44, weight=BOLD)
+    gap = 0.45
+    x = -(E.width + gap + Y.width) / 2
+    for m, cu in ((E, eq), (Y, yr)):
+        m.move_to([x + m.width / 2, -0.95, 0])
+        x += m.width + gap
+        ctx.show_text(m, cu["t"], name=keys(cu)[0])
+    kit.title_line(ctx, keys(wo)[0], wo["t"], role="heading", color=INK, y=-1.95, name="world")
+    kit.title_line(ctx, keys(ra)[0], ra["t"], role="heading", color=INK, y=-2.7, name="rate")
 
 # ------------------------------------------------------------------ T5 Cross-section (shot 17)
 
 def build_T5(ctx):
     P = ctx.spec.get("params", {})
-    obl = float(P.get("oblateness_schematic", 0.86))   # schematic only, never shown as a number
-    cx, cy, a = -3.3, -0.35, 2.1
+    obl = float(P.get("oblateness_schematic", 0.92))   # schematic only, never shown as a number
+    cx, cy, a = -3.45, -0.35, 2.5
     b = a * obl
     sec = one(ctx, "section")
     body = Circle(radius=1, fill_color="#16314A", fill_opacity=1, stroke_color=K.EARTH_EDGE,
                   stroke_width=K.STROKE["line"]).stretch_to_fit_width(2 * a).stretch_to_fit_height(2 * b).move_to([cx, cy, 0])
-    core = Circle(radius=1, fill_color="#1F4768", fill_opacity=1, stroke_width=0).scale(0.9).stretch_to_fit_width(1.5).stretch_to_fit_height(1.4).move_to([cx, cy, 0])
-    axis = kit.guide_line([cx, cy - b - 0.45, 0], [cx, cy + b + 0.75, 0], K.LINE, dashed=True)
-    eq = kit.guide_line([cx - a, cy, 0], [cx + a, cy, 0], K.LINE, dashed=True, opacity=0.55)
-    grp = VGroup(body, core, axis, eq)
-    ctx.show(grp, sec["t"], run=0.9, rise=0.0, name="cross-section")
-    cap = ctx.text(sec["text"], "note", K.INK2).move_to([cx, cy - b - 0.75, 0])
-    ctx.show_text(cap, sec["t"] + 0.2, run=0.7, rise=0.0)
+    core = Circle(radius=1, fill_color="#1F4768", fill_opacity=1, stroke_width=0).stretch_to_fit_width(1.7).stretch_to_fit_height(1.6).move_to([cx, cy, 0])
+    axis = kit.guide_line([cx, cy - b - 0.35, 0], [cx, cy + b + 0.7, 0], LINEC, dashed=True)
+    eq = kit.guide_line([cx - a, cy, 0], [cx + a, cy, 0], LINEC, dashed=True, opacity=0.55)
+    ctx.show(VGroup(body, core, axis, eq), sec["t"], run=0.6, rise=0.0, name="cross-section")
+    cap = ctx.text(keys(sec)[0], "note", INK2).move_to([cx, cy - b - 0.62, 0])
+    ctx.show_text(cap, sec["t"] + 0.2, rise=0.0, name="schematic caption")
     cf = one(ctx, "arrow_centrifugal")
-    arr = kit.arrow([cx + a + 0.05, cy, 0], [cx + a + 1.15, cy, 0], K.SKY)
-    ctx.show(arr, cf["t"], run=0.8, rise=0.0, slide=[-0.35, 0, 0], name="centrifugal arrow")
+    arr = kit.arrow([cx + a + 0.08, cy, 0], [cx + a + 1.0, cy, 0], SKY)
+    ctx.show(arr, cf["t"], run=0.6, rise=0.0, slide=[-0.35, 0, 0], name="centrifugal arrow")
     sp = one(ctx, "arrow_spin")
-    arc = Arc(radius=0.7, start_angle=math.pi * 0.05, angle=math.pi * 1.45, color=K.SKY, stroke_width=K.STROKE["arrow"])
+    arc = Arc(radius=0.85, start_angle=math.pi * 0.05, angle=math.pi * 1.45, color=SKY, stroke_width=K.STROKE["arrow"])
     arc.stretch(0.32, 1)
-    arc.add_tip(tip_length=0.24)
-    arc.move_to([cx, cy + b + 0.42, 0])
-    ctx.show(arc, sp["t"], run=0.9, rise=0.0, name="spin arrow")
-    # timeline on the right
+    arc.add_tip(tip_length=0.28)
+    arc.move_to([cx, cy + b + 0.5, 0])
+    ctx.show(arc, sp["t"], run=0.6, rise=0.0, name="spin arrow")
     tl = one(ctx, "timeline")
-    x_a, x_b, y_l = 0.7, 6.1, -0.45
-    line = kit.Line([x_a, y_l, 0], [x_b, y_l, 0], color=K.LINE, stroke_width=K.STROKE["line"])
-    tip = kit.arrow([x_b - 0.6, y_l, 0], [x_b, y_l, 0], K.LINE, width=K.STROKE["line"], tip=0.22)
-    ctx.show(VGroup(line, tip), tl["t"], run=0.9, rise=0.0, slide=[1.2, 0, 0], name="timeline")
+    x_a, x_b, y_l = 0.7, 6.1, -0.2
+    line = kit.Line([x_a, y_l, 0], [x_b, y_l, 0], color=LINEC, stroke_width=K.STROKE["line"])
+    tip = kit.arrow([x_b - 0.7, y_l, 0], [x_b, y_l, 0], LINEC, width=K.STROKE["line"], tip=0.26)
+    ctx.show(VGroup(line, tip), tl["t"], run=0.6, rise=0.0, slide=[1.2, 0, 0], name="timeline")
     mk = one(ctx, "marker")
-    dot = Dot([x_a, y_l, 0], radius=0.13, color=K.AMBER)
-    stem = kit.Line([x_a, y_l, 0], [x_a, y_l + 0.45, 0], color=K.AMBER, stroke_width=K.STROKE["line"])
-    mlabel = ctx.text(mk["text"], "label", K.INK)
-    mlabel.move_to([x_a + mlabel.width / 2 - 0.1, y_l + 0.9, 0])
-    ctx.show(VGroup(dot, stem), mk["t"], run=0.6, rise=0.0, name="marker")
-    ctx.show_text(mlabel, mk["t"] + 0.1, run=0.7, rise=0.1)
+    dot = Dot([x_a, y_l, 0], radius=0.17, color=AMBER)
+    stem = kit.Line([x_a, y_l, 0], [x_a, y_l + 0.6, 0], color=AMBER, stroke_width=K.STROKE["line"])
+    ctx.show(VGroup(dot, stem), mk["t"], run=0.5, rise=0.0, name="marker")
+    kit.left_label(ctx, keys(mk)[0], mk["t"] + 0.1, x_a - 0.15, y_l + 1.05, role="note", color=INK, name="600 million years ago")
     tg = one(ctx, "tag")
-    ttxt = ctx.text(tg["text"], "note", K.INK2)
-    tpill = kit.pill(ttxt, 0.24, 0.12)
-    tpill.move_to([x_a + tpill.width / 2 - 0.1, y_l - 0.75, 0])
-    ctx.show(tpill, tg["t"], run=0.6, rise=0.1, name="estimate tag")
+    ttxt = ctx.text(keys(tg)[0], "note", INK2)
+    tpill = kit.pill(ttxt, 0.3, 0.14, stroke_width=3)
+    tpill.move_to([x_a - 0.15 + tpill.width / 2, y_l - 0.8, 0])
+    ctx.show(tpill, tg["t"], run=0.5, rise=0.15, name="estimate tag")
     ctx.reg.append(kit.Reg(ttxt, tg["t"], None, "text", "estimate tag text", True))
     lb = one(ctx, "label")
-    ltxt = ctx.text(lb["text"], "label", K.INK)
-    ltxt.move_to([x_a + ltxt.width / 2 - 0.1, y_l - 1.6, 0])
-    ctx.show_text(ltxt, lb["t"], run=0.8, rise=0.12)
+    kit.left_label(ctx, keys(lb)[0], lb["t"], x_a - 0.15, y_l - 1.75, role="label", color=INK, name="22-hour day")
 
 # ------------------------------------------------------------------ T6 Orbit (shot 21)
 
 def build_T6(ctx):
     P = ctx.spec.get("params", {})
-    th_s = math.radians(float(P.get("star_angle_deg", 10)))
-    delta = math.radians(float(P.get("sun_offset_deg", 26)))   # exaggerated, labelled in the picture
-    n_st, seed = int(P.get("n_stars", 26)), int(P.get("seed", 7))
-    C = np.array([-2.4, -0.45, 0.0])
-    R = 1.6
+    th_s = math.radians(float(P.get("star_angle_deg", 4)))
+    delta = math.radians(float(P.get("sun_offset_deg", 22)))   # exaggerated, labelled in the picture
+    n_st, seed = int(P.get("n_stars", 30)), int(P.get("seed", 7))
+    C = np.array([-2.6, -0.45, 0.0])
+    R = 2.2
     def pol(r, ang):
         return C + np.array([r * math.cos(ang), r * math.sin(ang), 0])
     tt = one(ctx, "title")
-    title = ctx.text(tt["text"], "title", K.INK)
-    title.move_to([-K.SAFE_X + title.width / 2, 2.45, 0])
-    ctx.show_text(title, tt["t"], run=0.8, rise=0.15)
+    kit.title_line(ctx, keys(tt)[0], tt["t"], role="title")
     es = one(ctx, "earth_and_stars")
     disc = Circle(radius=R, fill_color=K.EARTH, fill_opacity=1, stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to(C)
-    pole = Dot(C, radius=0.06, color=K.INK2)
-    ctx.show(VGroup(disc, pole), es["t"], run=0.9, rise=0.0, name="earth")
-    # invented star dots (no constellation): seeded scatter outside the disc and the label zone
+    pole = Dot(C, radius=0.08, color=INK2)
+    ctx.show(VGroup(disc, pole), es["t"], run=0.6, rise=0.0, name="earth")
     rng = np.random.default_rng(seed)
     stars = VGroup()
     tries = 0
-    while len(stars) < n_st and tries < 4000:
+    while len(stars) < n_st and tries < 6000:
         tries += 1
-        p = np.array([rng.uniform(-6.2, 6.2), rng.uniform(-3.4, 3.2), 0.0])
-        if np.linalg.norm(p - C) < R + 0.8:
+        p = np.array([rng.uniform(-6.2, 6.2), rng.uniform(-3.3, 3.0), 0.0])
+        if np.linalg.norm(p - C) < R + 0.9:
             continue
-        if p[0] > 1.0 and -0.9 < p[1] < 3.0:       # label and Sun zone
+        if p[0] > 0.3 and -0.9 < p[1] < 2.9:       # label, Sun and arc zone
             continue
-        if p[0] < -2.2 and p[1] > 2.0:              # title and tag zone
+        if p[0] < -3.2 and p[1] > 2.4:             # tag zone
             continue
-        if p[0] > 1.0 and p[1] < -0.95 and p[1] > -3.2:
+        if abs(p[0]) < 1.7 and p[1] > 1.9:         # title zone
             continue
         if any(np.linalg.norm(p - s.get_center()) < 0.8 for s in stars):
             continue
-        stars.add(Dot(p, radius=float(rng.uniform(0.03, 0.055)), color=K.INK2).set_opacity(0.75))
-    ctx.show(stars, es["t"], run=1.2, rise=0.0, name="star dots", safe=True)
-    star_end = pol(3.55, th_s)
-    star_line = kit.guide_line(pol(R + 0.1, th_s), star_end, K.INK2, dashed=True, width=2.5)
-    star_dot = Dot(star_end, radius=0.1, color=K.INK)
-    ctx.show(VGroup(star_line, star_dot), es["t"] + 0.2, run=0.9, rise=0.0, name="star line")
-    # mark: radial line + dot, driven by angle
-    mark = VGroup(Line(C, pol(R, th_s), color=K.INK, stroke_width=K.STROKE["line"]), Dot(pol(R, th_s), radius=0.12, color=K.INK))
+        stars.add(Dot(p, radius=float(rng.uniform(0.045, 0.075)), color=INK2).set_opacity(0.8))
+    ctx.show(stars, es["t"], run=0.6, rise=0.0, name="star dots", content=False)
+    star_end = pol(4.5, th_s)
+    star_line = kit.guide_line(pol(R + 0.1, th_s), star_end, INK2, dashed=True, width=K.STROKE["axis"])
+    star_dot = Dot(star_end, radius=0.13, color=INK)
+    ctx.show(VGroup(star_line, star_dot), es["t"] + 0.2, run=0.6, rise=0.0, name="star line")
+    mark = VGroup(Line(C, pol(R, th_s), color=INK, stroke_width=K.STROKE["line"]), Dot(pol(R, th_s), radius=0.15, color=INK))
     def set_angle(m, ang):
         m[0].put_start_and_end_on(C, pol(R, ang))
         m[1].move_to(pol(R, ang))
-    ctx.show(mark, es["t"] + 0.3, run=0.8, rise=0.0, name="mark")
+    ctx.show(mark, es["t"] + 0.3, run=0.5, rise=0.0, name="mark")
     tn = one(ctx, "turn")
     tdur = float(tn.get("dur", 2.0))
     ctx.add(tn["t"], drive(mark, lambda m, a: set_angle(m, th_s + TAU * a), tdur, ease_in_out_sine))
-    # labels
     ls = one(ctx, "label_star")
-    l_star = ctx.text(ls["text"], "label", K.INK)
+    l_star = ctx.text(keys(ls)[0], "label", INK)
     l_star.move_to(star_end + RIGHT * (0.3 + l_star.width / 2))
-    ctx.show_text(l_star, ls["t"], run=0.7, rise=0.1)
+    ctx.show_text(l_star, ls["t"], name="23 h 56 min")
     sl = one(ctx, "sun_line")
-    sun_end = pol(4.6, th_s + delta)
-    sun_line = kit.guide_line(pol(R + 0.1, th_s + delta), sun_end, K.SUN, width=3.5)
-    sun = VGroup(Circle(radius=0.26, fill_color=K.SUN, fill_opacity=1, stroke_width=0).move_to(sun_end))
+    sun_end = pol(5.4, th_s + delta)
+    sun_line = kit.guide_line(pol(R + 0.1, th_s + delta), sun_end, SUN, width=K.STROKE["line"])
+    sun = VGroup(Circle(radius=0.3, fill_color=SUN, fill_opacity=1, stroke_width=0).move_to(sun_end))
     for k in range(10):
         ang = k * TAU / 10
-        sun.add(Line(sun_end + 0.36 * np.array([math.cos(ang), math.sin(ang), 0]),
-                     sun_end + 0.52 * np.array([math.cos(ang), math.sin(ang), 0]), color=K.SUN, stroke_width=3.5))
-    arc_r = 3.0
-    ang_arc = Arc(radius=arc_r, start_angle=th_s, angle=delta, color=K.AMBER, stroke_width=K.STROKE["line"]).shift(C)
+        sun.add(Line(sun_end + 0.42 * np.array([math.cos(ang), math.sin(ang), 0]),
+                     sun_end + 0.62 * np.array([math.cos(ang), math.sin(ang), 0]), color=SUN, stroke_width=K.STROKE["line"]))
+    arc_r = 3.4
+    ang_arc = Arc(radius=arc_r, start_angle=th_s, angle=delta, color=AMBER, stroke_width=K.STROKE["line"]).shift(C)
     mid = pol(arc_r, th_s + delta / 2)
-    ang_txt = ctx.text(sl["text"], "note", K.AMBER)
-    ang_txt.move_to([2.0 + ang_txt.width / 2, 1.2, 0])
-    leader = kit.guide_line(mid, [1.9, 1.2, 0], K.AMBER, width=2)
-    ctx.show(VGroup(sun_line, sun), sl["t"], run=0.9, rise=0.0, name="sun line")
-    ctx.show(VGroup(ang_arc, leader), sl["t"] + 0.2, run=0.7, rise=0.0, name="angle arc")
-    ctx.show_text(ang_txt, sl["t"] + 0.2, run=0.7, rise=0.1)
+    ang_txt = ctx.text(keys(sl)[0], "note", AMBER)
+    ang_txt.move_to([1.85 + ang_txt.width / 2, 1.05, 0])
+    leader = kit.guide_line(mid, [1.8, 1.05, 0], AMBER, width=K.STROKE["thin"])
+    ctx.show(VGroup(sun_line, sun), sl["t"], run=0.6, rise=0.0, name="sun line")
+    ctx.show(VGroup(ang_arc, leader), sl["t"] + 0.2, run=0.6, rise=0.0, name="angle arc")
+    ctx.show_text(ang_txt, sl["t"] + 0.2, name="angle exaggerated")
     lsn = one(ctx, "label_sun")
-    l_sun = ctx.text(lsn["text"], "label", K.SUN)
-    l_sun.move_to(sun_end + RIGHT * (0.85 + l_sun.width / 2))
-    ctx.show_text(l_sun, lsn["t"], run=0.6, rise=0.1)
-    # second, shorter turn: the mark needs a further angle to meet the Sun line
+    l_sun = ctx.text(keys(lsn)[0], "label", SUN)
+    l_sun.move_to(sun_end + RIGHT * (0.95 + l_sun.width / 2))
+    ctx.show_text(l_sun, lsn["t"], name="24 h")
     mdur = max(0.1, lsn["t"] - sl["t"] - 0.1)
     ctx.add(sl["t"] + 0.1, drive(mark, lambda m, a: set_angle(m, th_s + TAU + delta * a), mdur, smooth))
-    # final-state boxes for the safe check
-    ctx.reg.append(kit.Reg(Circle(radius=R).move_to(C), 0, None, "gfx", "earth", True))
 
 # ------------------------------------------------------------------ T4 Chart (shot 60)
 
@@ -300,75 +760,72 @@ def build_T4(ctx):
     amax = float(ch["axis_max"])
     colour = {"amber": K.AMBER, "teal": K.TEAL}[ch.get("colour", "amber")]
     P = ctx.spec.get("params", {})
-    yr0, yr1 = P.get("timeline_years", [1820, 2015])
-    ax_x, y0, y_top = -5.3, -1.55, 1.85
+    ax_x, y0, y_top = -4.7, -1.95, 1.75
     unit = (y_top - y0) / amax
     ac = one(ctx, "axis_and_note")
-    keys = ac["text"]
-    axis_title = ctx.text(keys[0], "note", K.INK2).move_to([-K.SAFE_X + 0.0, 2.55, 0])
-    axis_title.move_to([-K.SAFE_X + axis_title.width / 2, 2.45, 0])
-    yaxis = kit.Line([ax_x, y0, 0], [ax_x, y_top + 0.2, 0], color=K.LINE, stroke_width=K.STROKE["axis"])
-    xaxis = kit.Line([ax_x, y0, 0], [-1.7, y0, 0], color=K.LINE, stroke_width=K.STROKE["axis"])
-    grp = VGroup(yaxis, xaxis)
+    ks = ac["text"]
+    axis_title = ctx.text(ks[0], "note", INK2)
+    axis_title.move_to([-SX + axis_title.width / 2, 2.35, 0])
+    xend = -0.4
+    yaxis = kit.Line([ax_x, y0, 0], [ax_x, y_top + 0.25, 0], color=LINEC, stroke_width=K.STROKE["axis"])
+    xaxis = kit.Line([ax_x, y0, 0], [xend, y0, 0], color=LINEC, stroke_width=K.STROKE["axis"])
     ticks = VGroup()
-    for i, k in enumerate(keys[1:5]):
+    for i, k in enumerate(ks[1:5]):
         y = y0 + i * unit
-        ticks.add(kit.Line([ax_x - 0.1, y, 0], [ax_x, y, 0], color=K.LINE, stroke_width=K.STROKE["axis"]))
+        ticks.add(kit.Line([ax_x - 0.14, y, 0], [ax_x, y, 0], color=LINEC, stroke_width=K.STROKE["axis"]))
         if i > 0:
-            ticks.add(kit.Line([ax_x, y, 0], [-1.7, y, 0], color=K.LINE, stroke_width=1.5).set_stroke(opacity=0.35))
-        tl = ctx.text(k, "note", K.INK2)
+            ticks.add(kit.Line([ax_x, y, 0], [xend, y, 0], color=LINEC, stroke_width=2).set_stroke(opacity=0.35))
+        tl = ctx.text(k, "note", INK2)
         tl.move_to([ax_x - 0.3 - tl.width / 2, y, 0])
-        ctx.show_text(tl, ac["t"], run=0.7, rise=0.0)
-    ctx.show(VGroup(grp, ticks), ac["t"], run=0.9, rise=0.0, name="axes")
-    ctx.show_text(axis_title, ac["t"], run=0.9, rise=0.1)
-    note = ctx.text(keys[5], "note", K.INK2, width=12.2)
-    note.move_to([0, -2.6, 0])
-    ctx.show_text(note, ac["t"] + 0.3, run=0.9, rise=0.1)
-    # bar
+        ctx.show_text(tl, ac["t"], rise=0.0, name="tick " + k)
+    ctx.show(VGroup(yaxis, xaxis, ticks), ac["t"], run=0.6, rise=0.0, name="axes")
+    ctx.show_text(axis_title, ac["t"], name="axis title")
+    note = ctx.text(ks[5], "note", INK2, width=12.4)
+    note.move_to([0, -2.85, 0])
+    ctx.show_text(note, ac["t"] + 0.3, name="zoom note")
     bg = one(ctx, "bar_grow")
     value = float(ch["bars"][0]["value"])
-    bx, bw = -3.5, 1.3
+    bx, bw = -2.55, 1.8
     bar = kit.Rectangle(width=bw, height=1e-3, fill_color=colour, fill_opacity=0, stroke_width=0).move_to([bx, y0, 0])
     ctx.mobs.append(bar)
     gdur = float(bg.get("dur", 1.6))
     ctx.add(bg["t"], drive(bar, kit.grow_v(bx, y0, bw, value * unit, colour), gdur, smooth))
     ctx.reg.append(kit.Reg(kit.Rectangle(width=bw, height=value * unit).move_to([bx, y0 + value * unit / 2, 0]), bg["t"], None, "gfx", "bar", True))
     bl_cue = one(ctx, "bar_label")
-    blabel = ctx.text(bl_cue["text"], "heading", colour, weight=BOLD)
-    blabel.move_to([bx, y0 + value * unit + 0.42, 0])
-    ctx.show_text(blabel, bl_cue["t"], run=0.6, rise=0.1)
-    # '86,400 s' emphasis inside the note
+    blabel = ctx.text(keys(bl_cue)[0], "heading", colour, weight=BOLD)
+    blabel.move_to([bx, y0 + value * unit + 0.5, 0])
+    ctx.show_text(blabel, bl_cue["t"], name="bar label")
     npz = one(ctx, "note_pulse")
-    note_hi = ctx.text(keys[5], "note", K.INK2, width=12.2)
+    note_hi = ctx.text(ks[5], "note", INK2, width=12.4)
     note_hi.move_to(note.get_center())
     sub = kit.part(note_hi, npz["args"]["substring"])
     for m in note_hi.family_members_with_points():
         m.set_opacity(0)
     sub.set_color(colour).set_opacity(1)
-    ctx.rendered.pop()   # the highlight copy repeats the note, it is not a new string
+    ctx.rendered.pop()
+    ctx.text_sizes.pop()
     ctx.mobs.append(note_hi)
-    ctx.add(npz["t"], Reveal(note_hi, run_time=0.7, rise=0.0))
+    ctx.add(npz["t"], Reveal(note_hi, run_time=0.6, rise=0.0))
     ctx.reg.append(kit.Reg(note_hi, npz["t"], None, "gfx", "note highlight", True))
-    # timeline 1820 .. 2015, proportional
     tl = one(ctx, "timeline")
-    xa, xb, yl = 0.8, 5.6, 0.95
-    line = kit.Line([xa, yl, 0], [xb, yl, 0], color=K.LINE, stroke_width=K.STROKE["line"])
-    nasa_dot = Dot([xb, yl, 0], radius=0.14, color=colour)
-    nasa = ctx.text(tl["text"], "label", K.INK)
-    nasa.move_to([xb - nasa.width / 2 + 0.2, yl + 0.55, 0])
-    ctx.show(VGroup(line, nasa_dot), tl["t"], run=1.0, rise=0.0, slide=[0.9, 0, 0], name="timeline")
-    ctx.show_text(nasa, tl["t"] + 0.2, run=0.8, rise=0.1)
+    xa, xb, yl = 1.2, 5.9, 1.0
+    line = kit.Line([xa, yl, 0], [xb, yl, 0], color=LINEC, stroke_width=K.STROKE["line"])
+    nasa_dot = Dot([xb, yl, 0], radius=0.17, color=colour)
+    nasa = ctx.text(keys(tl)[0], "label", INK)
+    nasa.move_to([xb - nasa.width / 2 + 0.1, yl + 0.65, 0])
+    ctx.show(VGroup(line, nasa_dot), tl["t"], run=0.6, rise=0.0, slide=[0.9, 0, 0], name="timeline")
+    ctx.show_text(nasa, tl["t"] + 0.2, name="NASA, 2015")
     nt = one(ctx, "note")
-    nx = ctx.text(nt["text"], "label", K.INK)
-    nx.move_to([xa + nx.width / 2 - 0.2, -1.0, 0])
-    ctx.show_text(nx, nt["t"], run=0.8, rise=0.12)
+    nx = ctx.text(keys(nt)[0], "note", INK)
+    nx.move_to([xa + nx.width / 2 - 0.2, -0.85, 0])
+    ctx.show_text(nx, nt["t"], name="not exactly")
     mk = one(ctx, "mark")
-    d0 = Dot([xa, yl, 0], radius=0.14, color=colour)
-    tick = kit.Line([xa, yl, 0], [xa, yl - 0.4, 0], color=colour, stroke_width=K.STROKE["line"])
-    mt = ctx.text(mk["text"], "label", K.INK)
-    mt.move_to([xa + mt.width / 2 - 0.2, yl - 0.8, 0])
+    d0 = Dot([xa, yl, 0], radius=0.17, color=colour)
+    tick = kit.Line([xa, yl, 0], [xa, yl - 0.5, 0], color=colour, stroke_width=K.STROKE["line"])
+    mt = ctx.text(keys(mk)[0], "label", INK)
+    mt.move_to([xa + mt.width / 2 - 0.2, yl - 0.95, 0])
     ctx.show(VGroup(d0, tick), mk["t"], run=0.4, rise=0.0, name="1820 mark")
-    ctx.show_text(mt, mk["t"], run=0.4, rise=0.0)
+    ctx.show_text(mt, mk["t"], run=0.4, rise=0.0, name="since 1820")
 
 # ------------------------------------------------------------------ T9 Title card (shot 20)
 
@@ -377,25 +834,23 @@ def build_T9(ctx):
     settle_s = float(P.get("settle_s", 0.9))
     kit.ambient_background(ctx, ctx.dur)
     cd = one(ctx, "card")
-    title = ctx.text(cd["text"], "title", K.INK, weight=BOLD, fs=56)
-    title.move_to([0, 1.45, 0])
-    ctx.show_text(title, cd["t"], run=1.0, rise=0.2, safe=False)
-    slots = {}
-    xs = [-3.2, 0.0, 3.2]
+    st = one(ctx, "settle")
+    title = ctx.text(keys(cd)[0], "title", INK, weight=BOLD, fs=72)
+    title.move_to([0, K.TITLE_Y, 0])
+    ctx.show_text(title, cd["t"], run=0.6, rise=0.2, safe=False, until=st["t"], name="card title")
+    xs = [-4.0, 0.0, 4.0]
     layers = cues(ctx, "layer")
-    tiles = []
+    ty = 0.15
     for x, cu in zip(xs, layers):
-        lt = ctx.text(cu["text"], "title", K.INK)
-        lt.move_to([x, -0.35, 0]).align_to([0, -0.55, 0], DOWN)    # shared baseline (no descenders)
-        tile = RoundedRectangle(corner_radius=0.22, width=2.6, height=1.15, fill_color=K.PANEL, fill_opacity=1,
-                                stroke_color=K.LINE, stroke_width=2).move_to([x, -0.35, 0])
-        ctx.show(tile, cu["t"], run=0.7, rise=0.15, name="tile " + cu["text"])
-        ctx.show_text(lt, cu["t"], run=0.7, rise=0.15)
-        tiles.append(tile)
-    frame = RoundedRectangle(corner_radius=0.35, width=9.6, height=1.9, fill_opacity=0, stroke_color=K.SKY,
-                             stroke_width=K.STROKE["outline"]).move_to([0, -0.35, 0])
+        lt = ctx.text(keys(cu)[0], "title", INK, fs=64)
+        lt.move_to([x, ty, 0])
+        tile = RoundedRectangle(corner_radius=0.26, width=3.6, height=1.9, fill_color=PANEL, fill_opacity=1,
+                                stroke_color=LINEC, stroke_width=K.STROKE["outline"]).move_to([x, ty, 0])
+        ctx.show(tile, cu["t"], run=0.6, rise=0.2, name="tile " + keys(cu)[0])
+        ctx.show_text(lt, cu["t"], run=0.6, rise=0.2)
+    frame = RoundedRectangle(corner_radius=0.4, width=12.3, height=3.0, fill_opacity=0, stroke_color=SKY,
+                             stroke_width=K.STROKE["outline"]).move_to([0, ty, 0])
     pu = one(ctx, "pulse")
-    # outline: ghost frame appears at the pulse cue, recedes to a quiet outline
     ctx.mobs.append(frame)
     frame.set_stroke(opacity=0)
     def frame_fn(m, a):
@@ -404,42 +859,28 @@ def build_T9(ctx):
     ctx.add(pu["t"], drive(frame, frame_fn, 1.6, linear))
     ctx.reg.append(kit.Reg(frame, pu["t"], None, "gfx", "layer frame", True))
     fl = one(ctx, "final_label")
-    fin = ctx.text(fl["text"], "title", K.AMBER)
-    fin.move_to([0, -2.15, 0])
-    ctx.show_text(fin, fl["t"], run=0.8, rise=0.15)
-    # settle: the title shrinks into the corner tag
-    st = one(ctx, "settle")
-    tag_txt_fs = K.ROLE_SIZE["tag"]
-    k = tag_txt_fs / 56.0
+    fin = ctx.text(keys(fl)[0], "title", AMBER, fs=64)
+    fin.move_to([0, -2.4, 0])
+    ctx.show_text(fin, fl["t"], run=0.6, rise=0.2, name="spin: none")
+    tag_fs = K.ROLE_SIZE["tag"]
+    k = tag_fs / 72.0
     tag_w = title.width * k
     tag_h = title.height * k
-    tag_c = np.array([-K.SAFE_X + 0.28 + tag_w / 2, K.SAFE_Y - 0.14 - tag_h / 2 - 0.0, 0.0])
-    # pill behind the settled title
-    tag_pill = RoundedRectangle(corner_radius=0.2, width=tag_w + 0.56, height=tag_h + 0.28, fill_color=K.PANEL,
-                                fill_opacity=1, stroke_color=K.LINE, stroke_width=2).move_to(tag_c)
+    tag_c = np.array([-K.SAFE_X + 0.3 + tag_w / 2, K.SAFE_Y - 0.14 - tag_h / 2, 0.0])
+    tag_pill = RoundedRectangle(corner_radius=0.2, width=tag_w + 0.6, height=tag_h + 0.28, fill_color=PANEL,
+                                fill_opacity=1, stroke_color=LINEC, stroke_width=3).move_to(tag_c)
     ctx.mobs.insert(1, tag_pill)
     ctx.add(st["t"] + settle_s * 0.5, Reveal(tag_pill, run_time=settle_s * 0.5, rise=0.0))
     start_c = title.get_center().copy()
     ctx.add(st["t"], drive(title, lambda m, a: _lerp_text(m, start_c, tag_c, 1.0, k, a), settle_s, ease_in_out_sine))
-    ctx.reg.append(kit.Reg(_Box(tag_c, tag_w, tag_h), st["t"], None, "text", "settled tag", True))
-    ctx.reg.append(kit.Reg(_Box(np.array([0, -0.35, 0.0]), 9.6, 1.9), 0, None, "gfx", "layer frame", True))
-
-
-class _Box:
-    def __init__(self, c, w, h):
-        self.c, self.w, self.h = c, w, h
-    def get_left(self): return self.c - np.array([self.w / 2, 0, 0])
-    def get_right(self): return self.c + np.array([self.w / 2, 0, 0])
-    def get_top(self): return self.c + np.array([0, self.h / 2, 0])
-    def get_bottom(self): return self.c - np.array([0, self.h / 2, 0])
+    ctx.reg.append(kit.Reg(_Box(tag_c, tag_w, tag_h), st["t"], None, "text", "settled tag", True, content=False))
 
 
 def _lerp_text(m, c0, c1, s0, s1, a):
-    """Absolute scale + position for a text mobject whose base scale is 1 (stored on first call)."""
     if a <= 0:
-        return                      # begin() calls fn(m, 0) at group start; the title must not be touched yet
+        return
     if not hasattr(m, "_base"):
-        m._base = m.copy()          # captured at the first real step, when the title is fully shown
+        m._base = m.copy()
     s = s0 + (s1 - s0) * a
     m.become(m._base.copy().scale(s).move_to(c0 + (c1 - c0) * a))
 

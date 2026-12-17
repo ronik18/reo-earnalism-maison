@@ -34,22 +34,41 @@ EARTH_EDGE = "#7DB4DA"
 # threshold; these are the lane's own floors, checked by tests and at render time.
 FONT = "DejaVu Sans"
 ROLE_SIZE = {
-    "title": 44,     # shot titles and card text
-    "heading": 36,   # key statements on screen
-    "label": 32,     # labels on diagrams and bars
-    "note": 28,      # notes, captions, bracket text (smallest carrying a fact)
-    "tag": 26,       # persistent corner case tag
-    "credit": 22,    # source / credit line only (never carries a quantity)
+    "hero": 64,      # the one focal figure of a shot (e.g. a ratio or an energy)
+    "title": 46,     # shot titles and card text, always on the title line
+    "heading": 40,   # key statements on screen
+    "label": 36,     # labels on diagrams and bars
+    "note": 32,      # notes, captions, bracket text (smallest text carrying a fact)
+    "tag": 28,       # persistent corner case tag
+    "credit": 26,    # source / credit line only (never carries a quantity)
 }
-CAP_PX_PER_FS = 1.3
-MIN_FACT_FS = 28          # any text that states a fact or number
-MIN_ANY_FS = 22
+# Measured on this machine (manim 0.22, DejaVu Sans, 1080p): capital height = 1.367 px per font_size unit.
+CAP_PX_PER_FS = 1.367
+CAP_BODY_MIN = 0.032      # director's floor: body labels at least 3.2 per cent of the frame height (cap height)
+CAP_CREDIT_MIN = 0.022    # small credits at least 2.2 per cent
+MIN_FACT_FS = 32          # lane floor for text that states a fact or number (cap 4.0 per cent)
+MIN_ANY_FS = 26
 
-STROKE = {"axis": 3, "line": 4, "arrow": 6, "outline": 3}
+# Line weights (manim stroke units; they must hold at phone size, so they are heavier than a desktop diagram)
+STROKE = {"axis": 5, "line": 7, "arrow": 10, "outline": 5, "thin": 3}
+
+# ---- layout grid inside the safe box (Manim units; frame is 14.22 x 8, origin at the centre)
+TAG_ZONE_Y = (2.95, 3.5)   # corner tag, top-left
+TITLE_Y = 2.4              # centre line of the shot's title / key line, same place in every shot
+MAIN_TOP, MAIN_BOT = 1.75, -2.95     # main block between the title line and the foot of the safe box
+FOOT_Y = -3.2              # credit / source line centre
+COL_L, COL_R = (-6.3, -0.4), (0.4, 6.3)   # two-column layout, when a spec declares it
+
+# Fill rule (checked in tests and at render time): at the final cue the union bounding box of all content
+# (corner tag, credit line and ambient background excluded) spans at least this share of the safe box width and
+# height, and its centre lies within CENTRE_TOL of the frame centre horizontally unless the spec declares
+# params.layout = "two_column".
+FILL_MIN_W, FILL_MIN_H, CENTRE_TOL = 0.70, 0.60, 0.08
 
 # Motion
-EASE_IN_RUN = 0.5         # fade-in of an appearing element, seconds
-SHIFT = 0.18              # small rise on appearing, Manim units
+EASE_IN_RUN = 0.5         # fade-in of an appearing element, seconds (0.4 to 0.6 by rule)
+ENTER_MIN, ENTER_MAX = 0.4, 0.6
+SHIFT = 0.25              # short travel on appearing, Manim units
 
 CASE_TAGS = ("Case 1: the ground stops", "Case 2: a slow fade", "Case 3: no spin left", "Today")
 MAX_STILL_GAP_S = 5.6     # plan, table 2 header: longest gap between counted changes at 150 wpm

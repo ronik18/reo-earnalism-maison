@@ -1,0 +1,78 @@
+{
+  "shot": 35,
+  "template": "T3",
+  "duration": 12.6,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 35; table 1 duration 12.6 s (S41, 29 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Today",
+    "Today's broad pattern of winds",
+    "size",
+    "rotation rate",
+    "heating",
+    "depth of the air",
+    "change the rotation and the pattern changes",
+    "the pattern changes"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "heading": "Today's broad pattern of winds",
+    "size": "size",
+    "rotation": "rotation rate",
+    "heating": "heating",
+    "depth": "depth of the air",
+    "line": "change the rotation and the pattern changes"
+  },
+  "params": {
+    "variant": "tiles",
+    "n_tiles": 4
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "today's",
+      "action": "heading",
+      "text": "heading"
+    },
+    {
+      "t": 4.0,
+      "anchor": "earth's",
+      "action": "tile",
+      "text": "size"
+    },
+    {
+      "t": 4.8,
+      "anchor": "rotation",
+      "action": "tile",
+      "text": "rotation"
+    },
+    {
+      "t": 5.6,
+      "anchor": "heating",
+      "action": "tile",
+      "text": "heating"
+    },
+    {
+      "t": 6.8,
+      "anchor": "depth",
+      "action": "tile",
+      "text": "depth"
+    },
+    {
+      "t": 8.8,
+      "anchor": "change",
+      "action": "promote",
+      "args": {
+        "tile": "rotation"
+      }
+    },
+    {
+      "t": 10.4,
+      "anchor": "pattern",
+      "action": "line",
+      "text": "line"
+    }
+  ],
+  "notes": "The plan's cue 10.4 says the line 'the pattern changes' appears; its content text and the contract give the whole line 'change the rotation and the pattern changes', which is shown. No wind arrows, no plate."
+}

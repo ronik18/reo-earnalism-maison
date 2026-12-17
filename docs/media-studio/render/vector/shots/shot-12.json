@@ -1,0 +1,76 @@
+{
+  "shot": 12,
+  "template": "T7",
+  "duration": 8.8,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 12; table 1 duration 8.8 s (S14, 22 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "ground held still",
+    "weight at the equator",
+    "zoomed: 0 to 0.5 per cent",
+    "about a third of a percent"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "ground": "ground held still",
+    "weight": "weight at the equator",
+    "zoom": "zoomed: 0 to 0.5 per cent",
+    "third": "about a third of a percent"
+  },
+  "params": {
+    "variant": "zoom",
+    "rise_percent": 0.3333,
+    "zoom_axis_percent": 0.5
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "full_bar"
+    },
+    {
+      "t": 2.4,
+      "anchor": "stopped",
+      "action": "ground_label",
+      "text": "ground"
+    },
+    {
+      "t": 3.2,
+      "anchor": "weight",
+      "action": "weight_label",
+      "text": "weight"
+    },
+    {
+      "t": 5.2,
+      "anchor": "rise",
+      "action": "zoom",
+      "text": "zoom"
+    },
+    {
+      "t": 7.2,
+      "anchor": "third",
+      "action": "rise_label",
+      "text": "third"
+    }
+  ],
+  "notes": "The full weight bar is drawn first with no label of its own (the plan words it 'at 100 per cent' as a description, not a label); the rise is its own bar on the zoomed axis, one third of the way to 0.5 per cent. The zoom frame on the end of the full bar is exaggerated in width so it can be seen; it is not a scale.",
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 100,
+    "orientation": "horizontal",
+    "zoomed_label": "zoom",
+    "data_row": "A2.2, F-06.2",
+    "bars": [
+      {
+        "id": "weight",
+        "value": 100
+      },
+      {
+        "id": "rise",
+        "value": 0.3333
+      }
+    ]
+  }
+}

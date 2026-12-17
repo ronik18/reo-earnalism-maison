@@ -1,0 +1,63 @@
+{
+  "shot": 39,
+  "template": "T7",
+  "duration": 12.0,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 39; table 1 duration 12.0 s (S46, 30 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 3: no spin left",
+    "limiting case: no motion in the core at all",
+    "0",
+    "Deguen and Lasbleis, lecture notes",
+    "Deguen and Lasbleis",
+    "no motion in the core",
+    "30,000 years"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "limiting": "limiting case: no motion in the core at all",
+    "zero": "0",
+    "source": "Deguen and Lasbleis, lecture notes",
+    "words": "no motion in the core",
+    "end": "30,000 years"
+  },
+  "params": {
+    "variant": "timescale"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "one",
+      "action": "tag",
+      "text": [
+        "limiting",
+        "zero"
+      ]
+    },
+    {
+      "t": 1.2,
+      "anchor": "lecture",
+      "action": "source",
+      "text": "source"
+    },
+    {
+      "t": 4.8,
+      "anchor": "no",
+      "action": "words",
+      "text": "words"
+    },
+    {
+      "t": 8.8,
+      "anchor": "fade",
+      "action": "fill"
+    },
+    {
+      "t": 11.2,
+      "anchor": "30,000",
+      "action": "marker",
+      "text": "end"
+    }
+  ],
+  "notes": "The tag and the timescale bar are on screen from the first frame; the '0' end marker with them, the '30,000 years' marker at the word. The plan's cue text for the source line is 'Deguen and Lasbleis'; the contract's full line 'Deguen and Lasbleis, lecture notes' is shown. The bar only fills; no picture of any field."
+}

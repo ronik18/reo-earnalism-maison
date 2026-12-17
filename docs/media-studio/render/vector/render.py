@@ -27,6 +27,7 @@ def main(argv=None):
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--report", type=Path, help="write the layout report (fill, text sizes, errors) as JSON; layout errors do not stop the run")
     a = ap.parse_args(argv)
     spec = S.load_valid(a.shot)
     from manim import tempconfig
@@ -44,6 +45,8 @@ def main(argv=None):
         if a.still or a.check:
             sc.still_times = a.still or []
             sc.still_dir = a.out
+        if a.report:
+            sc.report_path = a.report
         sc.render()
     dt = time.time() - t0
     if a.still or a.check:

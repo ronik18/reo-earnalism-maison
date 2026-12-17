@@ -1,0 +1,78 @@
+{
+  "shot": 30,
+  "template": "T7",
+  "duration": 16.4,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 30; table 1 duration 16.4 s (S34, 41 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 3: no spin left",
+    "A real example of a long day",
+    "almost no air",
+    "about 29.5 of our days",
+    "at the Moon's equator (NASA)",
+    "-178 C",
+    "+117 C"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "title": "A real example of a long day",
+    "air": "almost no air",
+    "day": "about 29.5 of our days",
+    "nasa": "at the Moon's equator (NASA)",
+    "min": "-178 C",
+    "max": "+117 C"
+  },
+  "params": {
+    "variant": "moon"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "title",
+      "text": "title"
+    },
+    {
+      "t": 3.6,
+      "anchor": "moon",
+      "action": "moon"
+    },
+    {
+      "t": 5.6,
+      "anchor": "air",
+      "action": "caption",
+      "text": "air"
+    },
+    {
+      "t": 6.4,
+      "anchor": "day",
+      "action": "day_bar"
+    },
+    {
+      "t": 7.6,
+      "anchor": "twenty-nine",
+      "action": "day_label",
+      "text": "day"
+    },
+    {
+      "t": 10.4,
+      "anchor": "nasa",
+      "action": "temp_frame",
+      "text": "nasa"
+    },
+    {
+      "t": 13.6,
+      "anchor": "minus",
+      "action": "label_min",
+      "text": "min"
+    },
+    {
+      "t": 14.8,
+      "anchor": "plus",
+      "action": "label_max",
+      "text": "max"
+    }
+  ],
+  "notes": "The Moon is a plain grey disc (no craters, no map). The day bar and the temperature bar are single-colour; the temperature bar carries the Moon's equator range with the NASA credit in its caption and no colour scale. Nothing here is Earth's range."
+}

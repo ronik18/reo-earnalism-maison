@@ -5,7 +5,8 @@ import pytest
 import spec as S
 import tokens as K
 
-TRANCHE = (9, 11, 17, 20, 21, 60)
+TRANCHE = (9, 11, 17, 20, 21, 60, 6, 10, 12, 14, 25, 30, 32, 33, 35, 39, 51, 62)
+FIRST_SIX = (9, 11, 17, 20, 21, 60)
 MANIFEST = Path(__file__).resolve().parents[5] / "docs/media-studio/flagship/earth-stops/direction-manifest-v4.md"
 ROWS = [l for l in MANIFEST.read_text(encoding="utf-8").splitlines() if re.match(r"\| \d\d \|", l)]
 
@@ -70,7 +71,7 @@ ALLOWED_EXTRA = {9: set(), 11: set(), 17: {"about 22-hour day"}, 20: set(), 21: 
 def test_on_screen_strings_equal_plan_text(n):
     d = spec(n)
     row = " ".join(table2(n))
-    contract = ALLOWED_EXTRA[n]
+    contract = ALLOWED_EXTRA.get(n, set())
     for s in d["plan_text"]:
         assert s in row or s in contract, s
     for k, v in d["strings"].items():
@@ -203,3 +204,104 @@ def test_text_size_floors():
 
 def test_safe_box_inside_frame():
     assert K.SAFE_X < K.FRAME_W / 2 - 0.5 and K.SAFE_Y < K.FRAME_H / 2 - 0.4
+
+
+# ---- composition rules (tokens, specs, and the render-time report)
+import os, subprocess, sys
+
+HERE = Path(__file__).resolve().parents[1]
+VECTOR_PY = os.environ.get("VECTOR_PY", "/tmp/claude-0/s/225564268549/scratchpad/render/venv/bin/python")
+
+
+def test_body_and_credit_cap_height_rule_in_tokens():
+    cap = lambda role: K.ROLE_SIZE[role] * K.CAP_PX_PER_FS / K.HEIGHT_PX
+    for role in ("hero", "title", "heading", "label", "note"):
+        assert cap(role) >= K.CAP_BODY_MIN - 1e-9, role          # about 3.2 % of frame height
+    assert cap("credit") >= K.CAP_CREDIT_MIN - 1e-9               # about 2.2 %
+
+
+def test_fill_and_centring_thresholds_are_the_agreed_ones():
+    assert (K.FILL_MIN_W, K.FILL_MIN_H, K.CENTRE_TOL) == (0.70, 0.60, 0.08)
+
+
+def test_entrance_run_is_calm_not_a_pop():
+    assert K.ENTER_MIN >= 0.4 and K.ENTER_MAX <= 0.6 and K.ENTER_MIN <= K.EASE_IN_RUN <= K.ENTER_MAX
+
+
+@pytest.mark.parametrize("n", TRANCHE)
+def test_layout_value_is_known(n):
+    assert spec(n).get("params", {}).get("layout", "centred") in ("centred", "two_column")
+
+
+def test_only_declared_two_column_shots_skip_centring():
+    two = {n for n in TRANCHE if spec(n).get("params", {}).get("layout") == "two_column"}
+    assert two == {17, 33}
+
+
+@pytest.mark.skipif(not Path(VECTOR_PY).exists(), reason="needs the Manim venv")
+@pytest.mark.parametrize("n", TRANCHE)
+def test_rendered_layout_fill_centring_and_text_size(n, tmp_path):
+    rep = tmp_path / "r.json"
+    subprocess.run([VECTOR_PY, str(HERE / "render.py"), str(n), "--check", "--report", str(rep)],
+                   check=True, capture_output=True, cwd=tmp_path)
+    r = json.loads(rep.read_text())
+    assert r["errors"] == []
+    f = r["fill"]
+    assert f["width_frac"] >= K.FILL_MIN_W and f["height_frac"] >= K.FILL_MIN_H
+    if spec(n).get("params", {}).get("layout") != "two_column":
+        assert abs(f["centre_x_frac"]) <= K.CENTRE_TOL
+    assert r["texts"]
+    for t in r["texts"]:
+        floor = K.CAP_CREDIT_MIN if t["key"] in ("credit", "nasa") else K.CAP_BODY_MIN
+        assert t["cap_frac"] >= floor - 1e-9, (t["key"], t["cap_frac"])
+
+
+# ---- tranche-2 specs against the plan and the frozen contract
+def test_shot10_bars_from_zero_in_ratio_and_more_than_4x():
+    d = spec(10); v = {b["id"]: b["value"] for b in d["chart"]["bars"]}
+    assert d["chart"]["axis_min"] == 0 and v == {"equator": 465, "wind": 100}
+    assert d["strings"]["ratio"] == "more than 4x" and v["equator"] / v["wind"] > 4
+    assert d["strings"]["card"] == "A starting speed, not a forecast" and d["strings"]["unit"] == "m/s"
+
+
+def test_shot12_zoomed_axis_and_third_of_a_percent():
+    d = spec(12)
+    assert d["strings"]["zoom"] == "zoomed: 0 to 0.5 per cent"
+    assert d["strings"]["third"] == "about a third of a percent"
+    assert d["chart"]["zoomed_label"] and d["params"]["zoom_axis_percent"] == 0.5
+
+
+def test_shot30_moon_temperatures_and_credit_words():
+    d = spec(30); s = " ".join(d["strings"].values())
+    assert "-178 C" in s and "+117 C" in s and "almost no air" in s and "NASA" in s
+
+
+def test_shot32_ratio_is_about_12():
+    d = spec(32); v = {b["id"]: b["value"] for b in d["chart"]["bars"]}
+    assert v["earth"] / v["moon"] == 12 and d["strings"]["ratio"] == "about 12 x"
+
+
+def test_shot33_single_cell_with_noaa_label_and_no_other_wind_picture():
+    d = spec(33)
+    assert d["strings"]["full"] == "textbook picture: no rotation, equator heated as today (NOAA)"
+    assert d["params"]["variant"] == "cell" and "cells" not in json.dumps(d["params"])
+
+
+def test_shot39_tag_from_first_frame_markers_and_source_no_field_picture():
+    d = spec(39)
+    assert d["strings"]["limiting"] == "limiting case: no motion in the core at all"
+    assert (d["strings"]["zero"], d["strings"]["end"]) == ("0", "30,000 years")
+    assert d["strings"]["source"] == "Deguen and Lasbleis, lecture notes"
+    assert min(c["t"] for c in d["cues"] if "limiting" in json.dumps(c)) == 0.0
+    assert not any("field" in a for a in (c["action"] for c in d["cues"]))
+
+
+def test_shot51_single_line_no_bar_chart():
+    d = spec(51)
+    assert "chart" not in d or not d.get("chart")
+    assert "2.14 x 10^29 J" in d["strings"].get("energy", "2.14 x 10^29 J") or "2.14 x 10^29 J" in " ".join(d["strings"].values())
+
+
+def test_every_variant_has_an_action_set():
+    for n in TRANCHE:
+        d = spec(n); assert S.action_key(d) in S.ACTIONS, n

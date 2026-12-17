@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 import numpy as np
-from manim import (Animation, AnimationGroup, Arc, Arrow, Circle, DashedLine, Dot, Line, Mobject, RoundedRectangle,
+from manim import (Animation, AnimationGroup, Arc, Arrow, Brace, Circle, DashedLine, Dot, Line, Mobject, RoundedRectangle,
                    Rectangle, Text, VGroup, UpdateFromAlphaFunc, BOLD, NORMAL, UP, DOWN, LEFT, RIGHT, ORIGIN,
                    smooth, linear)
 from manim.utils.rate_functions import ease_in_out_sine
@@ -25,24 +25,37 @@ class Reveal(Animation):
     """Eased opacity reveal (optionally a small rise or slide). Never touches colour or shape, so it can sit
     beside a position animation on a different mobject without conflict."""
 
-    def __init__(self, mobject, run_time=K.EASE_IN_RUN, rise=0.0, slide=None, **kw):
+    def __init__(self, mobject, run_time=K.EASE_IN_RUN, rise=0.0, slide=None, frm=0.0, to=1.0, **kw):
         kw.setdefault("rate_func", smooth)
+        self.frm, self.to = frm, to
         self.rise = rise
         self.slide = np.array(slide if slide is not None else [0, -rise, 0], dtype=float)
         self._applied = 0.0
         super().__init__(mobject, run_time=run_time, **kw)
 
-    def begin(self):
+    def _capture(self):
         self._fam = [m for m in self.mobject.family_members_with_points() if hasattr(m, "fill_rgbas")]
         self._base = [(m.fill_rgbas[:, 3].copy(), m.stroke_rgbas[:, 3].copy()) for m in self._fam]
+
+    def begin(self):
+        # An entrance (frm = 0) hides the object from the first frame. A fade out or a dim (frm > 0) must not touch
+        # the object until its own start, so it captures the opacity lazily at its first real step.
+        self.lazy = self.frm != 0.0
+        self._fam = None
+        if not self.lazy:
+            self._capture()
         super().begin()
 
     def interpolate_mobject(self, alpha):
-        a = self.rate_func(alpha)
+        if self.lazy and self._fam is None:
+            if alpha <= 0:
+                return
+            self._capture()
+        a = self.frm + (self.to - self.frm) * self.rate_func(alpha)
         for m, (f, s) in zip(self._fam, self._base):
             m.fill_rgbas[:, 3] = f * a
             m.stroke_rgbas[:, 3] = s * a
-        want = 1.0 - a
+        want = 1.0 - self.rate_func(alpha)
         if np.any(self.slide):
             self.mobject.shift(self.slide * (want - self._applied))
             self._applied = want
@@ -50,6 +63,15 @@ class Reveal(Animation):
     def finish(self):
         self.interpolate_mobject(1.0)
         super().finish()
+
+
+def Vanish(mobject, run_time=0.4, **kw):
+    """Eased fade out (the object stays in the scene at zero opacity)."""
+    return Reveal(mobject, run_time=run_time, rise=0.0, frm=1.0, to=0.0, **kw)
+
+
+def Dim(mobject, to=0.28, run_time=0.6, **kw):
+    return Reveal(mobject, run_time=run_time, rise=0.0, frm=1.0, to=to, **kw)
 
 
 class Cued(AnimationGroup):
@@ -77,6 +99,20 @@ class Cued(AnimationGroup):
             self.anims_with_timings["end"][i] = s + a.run_time
 
 
+class Travel(Animation):
+    """Moves a mobject by `vec` over the run (incremental, so it composes with other motion of the same object)."""
+
+    def __init__(self, mobject, vec, run_time, rate_func=smooth, **kw):
+        self.vec = np.array(vec, dtype=float)
+        self._done = 0.0
+        super().__init__(mobject, run_time=run_time, rate_func=rate_func, **kw)
+
+    def interpolate_mobject(self, alpha):
+        a = self.rate_func(alpha)
+        self.mobject.shift(self.vec * (a - self._done))
+        self._done = a
+
+
 def drive(mob, fn, run_time, rate_func=smooth):
     """Absolute-state animation: fn(mob, alpha) sets the whole state from alpha (0..1)."""
     return UpdateFromAlphaFunc(mob, fn, run_time=run_time, rate_func=rate_func)
@@ -96,6 +132,7 @@ class Reg:
     name: str
     check_safe: bool = True
     static: bool = True
+    content: bool = True      # counts toward the fill rule (corner tag, credit and ambient background do not)
 
 
 @lru_cache(maxsize=None)
@@ -129,13 +166,18 @@ class Ctx:
         self.rendered: list[str] = []  # the strings put on screen (checked against plan_text)
         self.text_sizes: list[tuple[str, int]] = []
         self.dur = float(spec["duration"])
+        self._by_mob: dict = {}
 
     # ---- text
-    def text(self, key, role="label", color=K.INK, weight=NORMAL, width=None, line_spacing=0.9, fs=None):
+    def text(self, key, role="label", color=K.INK, weight=NORMAL, width=None, line_spacing=0.9, fs=None, center=False):
         raw = self.s[key]
         fs = fs or K.ROLE_SIZE[role]
         shown = wrap(raw, fs, width, weight) if width else raw
-        t = Text(shown, font=K.FONT, font_size=fs, color=color, weight=weight, line_spacing=line_spacing)
+        if center and "\n" in shown:       # centred lines (manim sets multi-line Text flush left)
+            t = VGroup(*[Text(l, font=K.FONT, font_size=fs, color=color, weight=weight) for l in shown.split("\n")])
+            t.arrange(DOWN, buff=0.12)
+        else:
+            t = Text(shown, font=K.FONT, font_size=fs, color=color, weight=weight, line_spacing=line_spacing)
         t._fs = fs
         t._key = key
         self.rendered.append(raw)
@@ -146,23 +188,38 @@ class Ctx:
     def add(self, start, anim):
         self.items.append((float(start), anim))
 
-    def show(self, mob, t, run=K.EASE_IN_RUN, rise=0.12, slide=None, until=None, kind="gfx", name="", safe=True):
-        """Add mob, hidden until time t, then eased reveal."""
+    def show(self, mob, t, run=K.EASE_IN_RUN, rise=K.SHIFT, slide=None, until=None, kind="gfx", name="", safe=True,
+             content=True):
+        """Add mob, hidden until time t, then a calm eased entrance: fade plus a short travel, 0.4 to 0.6 s."""
         self.mobs.append(mob)
+        run = min(max(run, K.ENTER_MIN), K.ENTER_MAX)
         run = min(run, self.dur - t)               # a reveal must finish before the shot ends
         if run < 0.25:
             raise LayoutError(f"cue at {t} leaves only {run:.2f} s to appear in a {self.dur} s shot")
         self.add(t, Reveal(mob, run_time=run, rise=rise, slide=slide))
-        self.reg.append(Reg(mob, float(t), until, kind, name or getattr(mob, "_key", type(mob).__name__), safe))
+        r = Reg(mob, float(t), until, kind, name or getattr(mob, "_key", type(mob).__name__), safe, content=content)
+        self.reg.append(r)
+        self._by_mob[id(mob)] = r
         return mob
 
+    def hide(self, mob, t, run=0.4):
+        """Eased fade out at time t; the object no longer counts as on screen after it."""
+        self.add(t, Vanish(mob, run_time=run))
+        r = self._by_mob.get(id(mob))
+        if r is not None:
+            r.t1 = float(t) + run
+
+    def dim(self, mob, t, to=0.28, run=0.6):
+        self.add(t, Dim(mob, to=to, run_time=run))
+
     def show_text(self, mob, t, **kw):
+        kw.setdefault("rise", 0.15)
         return self.show(mob, t, kind="text", **kw)
 
     def static(self, mob, kind="gfx", name="", safe=True):
         """Present from the first frame (no reveal): only for the shared background."""
         self.mobs.append(mob)
-        self.reg.append(Reg(mob, 0.0, None, kind, name, safe))
+        self.reg.append(Reg(mob, 0.0, None, kind, name, safe, content=False))
         return mob
 
     def moving(self, mob, t0=0.0, kind="gfx", name=""):
@@ -183,11 +240,11 @@ def pill(content, pad_x=0.3, pad_y=0.16, fill=K.PANEL, stroke=K.LINE, radius=0.2
 def corner_tag(ctx, key, t=0.0):
     """Persistent case tag, top-left inside the safe box (kit constant TAG_ANCHOR)."""
     txt = ctx.text(key, "tag", K.INK)
-    g = pill(txt, 0.28, 0.14, K.PANEL, K.LINE)
+    g = pill(txt, 0.3, 0.14, K.PANEL, K.LINE, stroke_width=3)
     g.move_to([-K.SAFE_X, K.SAFE_Y, 0] + np.array([g.width / 2, -g.height / 2, 0]))
     g._key = key
     ctx.mobs.append(g)
-    ctx.reg.append(Reg(txt, 0.0, None, "text", "corner-tag:" + key, True))
+    ctx.reg.append(Reg(txt, 0.0, None, "text", "corner-tag:" + key, True, content=False))
     return g
 
 
@@ -195,7 +252,7 @@ def credit_line(ctx, key, t=0.0):
     """Small source / credit line, bottom-left (no quantity ever goes here)."""
     txt = ctx.text(key, "credit", K.INK2)
     txt.move_to([-K.SAFE_X, -K.SAFE_Y, 0] + np.array([txt.width / 2, txt.height / 2, 0]))
-    return ctx.show_text(txt, t, rise=0.0, name="credit")
+    return ctx.show_text(txt, t, rise=0.0, name="credit", content=False)
 
 
 def lower_third(ctx, key, t, width=11.6):
@@ -276,13 +333,100 @@ def ambient_background(ctx, duration, seed=3):
     ctx.add(0.0, drive(g, lambda m, a: m.move_to(base + np.array([0.9 * a, 0.35 * a, 0])), duration, linear))
     return g
 
+# ---------------------------------------------------------------- layout helpers
+
+def title_line(ctx, key, t, role="title", color=K.INK, weight=NORMAL, width=12.2, y=K.TITLE_Y, name="title", x=0.0):
+    """The shot's title / key line: always centred on the title line (K.TITLE_Y), same place in every shot."""
+    txt = ctx.text(key, role, color, weight=weight, width=width)
+    txt.move_to([x, y, 0])
+    ctx.show_text(txt, t, name=name)
+    return txt
+
+
+def left_label(ctx, key, t, x, y, role="label", color=K.INK, width=None, until=None, name=""):
+    """Label whose left edge sits at x (adjacent to the thing it labels)."""
+    txt = ctx.text(key, role, color, width=width)
+    txt.move_to([x + txt.width / 2, y, 0])
+    ctx.show_text(txt, t, until=until, name=name or key)
+    return txt
+
+
+def right_label(ctx, key, t, x, y, role="label", color=K.INK, width=None, until=None, name=""):
+    txt = ctx.text(key, role, color, width=width)
+    txt.move_to([x - txt.width / 2, y, 0])
+    ctx.show_text(txt, t, until=until, name=name or key)
+    return txt
+
+
+def ratio_brace(ctx, t, x0, x1, y_top, key, mark_x=None, color=K.AMBER, role="hero", until=None, drop=0.12, name="bracket"):
+    """Brace under a bar from x0 to x1 with the ratio text below it. mark_x draws the unit mark (a dotted line
+    at the length of the other bar) so the bracket has something to refer to before the other bar exists."""
+    br = Brace(Line([x0, y_top, 0], [x1, y_top, 0]), DOWN, color=color, buff=drop).set_stroke(width=0)
+    br.set_fill(color, 1)
+    txt = ctx.text(key, role, color, weight=BOLD)
+    txt.next_to(br, DOWN, buff=0.12)
+    ctx.show(br, t, run=0.6, rise=0.0, until=until, name=name)
+    ctx.show_text(txt, t + 0.1, until=until, name=name + " text")
+    return br, txt
+
+
+def check_mark(cx, cy, size=0.9, color=K.INK, width=K.STROKE["arrow"]):
+    pts = [[cx - 0.5 * size, cy + 0.0 * size, 0], [cx - 0.12 * size, cy - 0.42 * size, 0], [cx + 0.62 * size, cy + 0.5 * size, 0]]
+    from manim import VMobject
+    m = VMobject(color=color, stroke_width=width)
+    m.set_points_as_corners(pts)
+    m.set_stroke(color, width=width)
+    return m
+
+
+def strike(text_mob, sub=None, color=K.AMBER, width=K.STROKE["arrow"]):
+    """A line through the middle of the text (or of the glyphs of `sub`)."""
+    g = part(text_mob, sub) if sub else text_mob
+    y = g.get_center()[1]
+    return Line([g.get_left()[0] - 0.08, y, 0], [g.get_right()[0] + 0.08, y, 0], color=color, stroke_width=width)
+
+
+def grow_arrow(x0, y, length, color=K.SKY, width=K.STROKE["arrow"], tip=0.34):
+    """Absolute-state function for an arrow that grows east from (x0, y)."""
+    def fn(m, a):
+        L = max(length * a, 0.02)
+        m.become(arrow([x0, y, 0], [x0 + L, y, 0], color, width, min(tip, 0.5 * L)))
+        m.set_stroke(opacity=min(1.0, a * 8))
+        m.set_fill(color, opacity=min(1.0, a * 8))
+    return fn
+
+
+def fill_report(ctx):
+    """Union bounding box of everything that counts as content at the end of the shot."""
+    T = ctx.dur
+    boxes = []
+    for r in ctx.reg:
+        if not r.content or r.t0 > T + 1e-6:
+            continue
+        if r.t1 is not None and r.t1 <= T + 1e-6:
+            continue
+        boxes.append(_bbox(r.mob))
+    l = min(b[0] for b in boxes); rt = max(b[1] for b in boxes)
+    bt = min(b[2] for b in boxes); tp = max(b[3] for b in boxes)
+    return {"left": round(float(l), 3), "right": round(float(rt), 3), "bottom": round(float(bt), 3),
+            "top": round(float(tp), 3),
+            "width_frac": round(float((rt - l) / (2 * K.SAFE_X)), 4),
+            "height_frac": round(float((tp - bt) / (2 * K.SAFE_Y)), 4),
+            "centre_x_frac": round(float(((l + rt) / 2) / K.FRAME_W), 4)}
+
+
+def text_report(ctx):
+    """Cap height of every text put on screen, as a share of the frame height."""
+    return [{"key": k, "font_size": fs, "cap_frac": round(fs * K.CAP_PX_PER_FS / K.HEIGHT_PX, 4)}
+            for k, fs in ctx.text_sizes]
+
 # ---------------------------------------------------------------- checks
 
 def _bbox(m):
     return (m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
 
 
-def check_layout(ctx, allow_warn=False):
+def check_layout(ctx, raise_=True):
     errs, warns = [], []
     for r in ctx.reg:
         if r.check_safe:
@@ -301,9 +445,24 @@ def check_layout(ctx, allow_warn=False):
             if min(ar, br) - max(al, bl) > 0.02 and min(at, bt) - max(ab, bb) > 0.02:
                 errs.append(f"text overlap: {a.name} / {b.name}")
     for key, fs in ctx.text_sizes:
-        if fs < K.MIN_ANY_FS:
-            errs.append(f"text {key} size {fs} below floor {K.MIN_ANY_FS}")
-    S.assert_rendered(ctx.spec, ctx.rendered)
-    if errs:
+        cap = fs * K.CAP_PX_PER_FS / K.HEIGHT_PX
+        floor = K.CAP_CREDIT_MIN if key == ctx.spec.get("credit") else K.CAP_BODY_MIN
+        if cap < floor:
+            errs.append(f"text {key} cap height {cap:.3f} of frame below floor {floor}")
+    fr = fill_report(ctx)
+    ctx.fill = fr
+    two = ctx.spec.get("params", {}).get("layout") == "two_column"
+    if fr["width_frac"] < K.FILL_MIN_W:
+        errs.append(f"fill: content spans {fr['width_frac']:.2f} of the safe width, below {K.FILL_MIN_W}")
+    if fr["height_frac"] < K.FILL_MIN_H:
+        errs.append(f"fill: content spans {fr['height_frac']:.2f} of the safe height, below {K.FILL_MIN_H}")
+    if not two and abs(fr["centre_x_frac"]) > K.CENTRE_TOL:
+        errs.append(f"fill: content centre is {fr['centre_x_frac']:+.3f} of the frame width off centre, limit {K.CENTRE_TOL}")
+    try:
+        S.assert_rendered(ctx.spec, ctx.rendered)
+    except S.SpecError as e:
+        errs.append(str(e))
+    ctx.errors = errs
+    if errs and raise_:
         raise LayoutError("; ".join(errs))
-    return warns
+    return errs

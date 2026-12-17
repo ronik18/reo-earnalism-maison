@@ -1,0 +1,51 @@
+{
+  "shot": 62,
+  "template": "T3",
+  "duration": 7.6,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 62; table 1 duration 7.6 s (S73, 19 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Today",
+    "biggest influence",
+    "Tides: the main brake"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "moon": "biggest influence",
+    "title": "Tides: the main brake"
+  },
+  "params": {
+    "variant": "tides"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earth"
+    },
+    {
+      "t": 1.6,
+      "anchor": "oceans",
+      "action": "tide_arrows"
+    },
+    {
+      "t": 2.8,
+      "anchor": "main",
+      "action": "brake"
+    },
+    {
+      "t": 4.4,
+      "anchor": "moon",
+      "action": "moon",
+      "text": "moon"
+    },
+    {
+      "t": 7.2,
+      "anchor": "tides",
+      "action": "label",
+      "text": "title"
+    }
+  ],
+  "notes": "Pole-on turning Earth (counter-clockwise, west to east seen from the north pole); tide-flow arrows run toward the Moon axis on both sides; the amber brake arrow opposes the blue spin arrow; the Moon is a plain disc, not to scale. The plan gives the arrows no text."
+}

@@ -14,7 +14,7 @@ class ShotScene(Scene):
     spec: dict = None
     still_times: list = None       # seconds; when set, frames are written instead of a video
     still_dir: Path = None
-    layout_report: list = None
+    report_path: Path = None       # when set, write the layout report here and do not raise on layout errors
 
     def construct(self):
         spec = S.validate(self.spec)
@@ -27,7 +27,12 @@ class ShotScene(Scene):
             ctx.mobs.append(tag)       # on top of everything else
         if spec.get("credit"):
             kit.credit_line(ctx, spec["credit"])
-        kit.check_layout(ctx)
+        errs = kit.check_layout(ctx, raise_=self.report_path is None)
+        if self.report_path is not None:
+            import json
+            Path(self.report_path).write_text(json.dumps({
+                "shot": spec["shot"], "template": spec["template"], "layout": spec.get("params", {}).get("layout", "centred"),
+                "fill": ctx.fill, "texts": kit.text_report(ctx), "errors": errs}, indent=1))
         self.ctx = ctx
         for m in ctx.mobs:
             self.add(m)

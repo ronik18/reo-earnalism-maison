@@ -1,0 +1,95 @@
+{
+  "shot": 10,
+  "template": "T7",
+  "duration": 10.8,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 10; table 1 duration 10.8 s (S11-S12, 27 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "0",
+    "m/s",
+    "equator speed 465 m/s = 1,674 km/h",
+    "fastest wind NASA lists: 100 m/s",
+    "fastest wind NASA lists for today's Earth: 100 m/s",
+    "more than 4x",
+    "A starting speed, not a forecast"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "zero": "0",
+    "unit": "m/s",
+    "equator": "equator speed 465 m/s = 1,674 km/h",
+    "wind": "fastest wind NASA lists for today's Earth: 100 m/s",
+    "ratio": "more than 4x",
+    "card": "A starting speed, not a forecast"
+  },
+  "params": {
+    "variant": "speeds"
+  },
+  "cues": [
+    {
+      "t": 0.4,
+      "anchor": "scale",
+      "action": "axis",
+      "text": [
+        "zero",
+        "unit"
+      ]
+    },
+    {
+      "t": 1.2,
+      "anchor": "equator's",
+      "action": "bar",
+      "text": "equator",
+      "args": {
+        "bar": "equator"
+      }
+    },
+    {
+      "t": 3.2,
+      "anchor": "four",
+      "action": "bracket",
+      "text": "ratio"
+    },
+    {
+      "t": 4.4,
+      "anchor": "fastest",
+      "action": "bar",
+      "text": "wind",
+      "args": {
+        "bar": "wind"
+      }
+    },
+    {
+      "t": 7.6,
+      "anchor": "that",
+      "action": "card",
+      "text": "card"
+    },
+    {
+      "t": 10.4,
+      "anchor": "forecast",
+      "action": "strike",
+      "dur": 0.4
+    }
+  ],
+  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label follows the contract (es03: 'fastest wind NASA lists for today's Earth: 100 m/s'); the plan's cue text has the shorter 'fastest wind NASA lists: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at 10.4 the word 'forecast' is struck through.",
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 465,
+    "orientation": "horizontal",
+    "unit_key": "unit",
+    "data_row": "A2.1, F-04.3, A2.10",
+    "bars": [
+      {
+        "id": "equator",
+        "value": 465
+      },
+      {
+        "id": "wind",
+        "value": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "shot": 14,
+  "template": "T3",
+  "duration": 14.7,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 14; table 1 duration 14.7 s (S16, 33 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "ground: stopped",
+    "not final",
+    "spin cannot vanish",
+    "air",
+    "sea",
+    "core",
+    "spin is conserved"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "ground": "ground: stopped",
+    "final": "not final",
+    "spin": "spin cannot vanish",
+    "air": "air",
+    "sea": "sea",
+    "core": "core",
+    "conserved": "spin is conserved"
+  },
+  "params": {
+    "variant": "spin"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "ground",
+      "text": "ground"
+    },
+    {
+      "t": 2.4,
+      "anchor": "final",
+      "action": "not_final",
+      "text": "final"
+    },
+    {
+      "t": 3.2,
+      "anchor": "spin",
+      "action": "spin_label",
+      "text": "spin"
+    },
+    {
+      "t": 5.2,
+      "anchor": "air",
+      "action": "arrow_air",
+      "text": "air"
+    },
+    {
+      "t": 6.0,
+      "anchor": "sea",
+      "action": "arrow_sea",
+      "text": "sea"
+    },
+    {
+      "t": 7.2,
+      "anchor": "core",
+      "action": "arrow_core",
+      "text": "core"
+    },
+    {
+      "t": 10.0,
+      "anchor": "hand",
+      "action": "ground_arrow_start"
+    },
+    {
+      "t": 12.8,
+      "anchor": "ground",
+      "action": "ground_arrow_label",
+      "text": "conserved"
+    }
+  ],
+  "notes": "Ground slab stopped; arrows for air, sea and core all point east (none ever west); the east arrow grows inside the ground slab from 10.0 and carries 'spin is conserved' at 12.8. The plan says the arrows are 'turning'; they are drawn as straight east arrows so that no arrow can read as westward."
+}

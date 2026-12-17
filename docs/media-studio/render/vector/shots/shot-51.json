@@ -1,0 +1,77 @@
+{
+  "shot": 51,
+  "template": "T7",
+  "duration": 13.2,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 51; table 1 duration 13.2 s (S61-S62, 33 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Today",
+    "Could anything really do this?",
+    "the energy in Earth's spin",
+    "2.14 x 10^29 J",
+    "=",
+    "roughly 360 million years",
+    "of the world's total energy supply",
+    "at the 2024 rate",
+    "2.14 x 10^29 J = roughly 360 million years of the world's total energy supply at the 2024 rate"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "question": "Could anything really do this?",
+    "lead": "the energy in Earth's spin",
+    "energy": "2.14 x 10^29 J",
+    "equals": "=",
+    "years": "roughly 360 million years",
+    "world": "of the world's total energy supply",
+    "rate": "at the 2024 rate"
+  },
+  "params": {
+    "variant": "line"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "question",
+      "text": "question"
+    },
+    {
+      "t": 2.4,
+      "anchor": "energy",
+      "action": "lead",
+      "text": "lead"
+    },
+    {
+      "t": 4.4,
+      "anchor": "2.14",
+      "action": "energy",
+      "text": "energy"
+    },
+    {
+      "t": 7.2,
+      "anchor": "equals",
+      "action": "equals",
+      "text": "equals"
+    },
+    {
+      "t": 8.0,
+      "anchor": "360",
+      "action": "years",
+      "text": "years"
+    },
+    {
+      "t": 10.0,
+      "anchor": "world's",
+      "action": "world",
+      "text": "world"
+    },
+    {
+      "t": 12.4,
+      "anchor": "2024",
+      "action": "rate",
+      "text": "rate"
+    }
+  ],
+  "notes": "One sentence built word by word over three lines at reading size (a single line at this size would not fit the frame). '10^29' is typeset as a superscript. No bars."
+}

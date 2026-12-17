@@ -1,0 +1,77 @@
+{
+  "shot": 32,
+  "template": "T7",
+  "duration": 10.2,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 32; table 1 duration 10.2 s (S36-S37, 23 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": [
+    "Case 3: no spin left",
+    "about 29.5 days",
+    "a year",
+    "about 12 x",
+    "take the Moon only",
+    "a sense of scale only"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "moon": "about 29.5 days",
+    "earth": "a year",
+    "ratio": "about 12 x",
+    "take": "take the Moon only",
+    "sense": "a sense of scale only"
+  },
+  "params": {
+    "variant": "daybars",
+    "scale_ratio": 12
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "bar_moon",
+      "text": "moon"
+    },
+    {
+      "t": 0.4,
+      "anchor": "its",
+      "action": "bar_earth",
+      "text": "earth"
+    },
+    {
+      "t": 2.4,
+      "anchor": "twelve",
+      "action": "bracket",
+      "text": "ratio"
+    },
+    {
+      "t": 5.2,
+      "anchor": "so",
+      "action": "text",
+      "text": "take"
+    },
+    {
+      "t": 8.0,
+      "anchor": "sense",
+      "action": "caption",
+      "text": "sense"
+    }
+  ],
+  "notes": "Bars in the ratio 12 : 1 (the plan's 'about 12 x'). Two plain discs (grey Moon, blue Earth) beside the bars say which is which; they carry no map.",
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 12,
+    "orientation": "horizontal",
+    "data_row": "F-13.2, F-15.3, A2.13",
+    "bars": [
+      {
+        "id": "moon",
+        "value": 1
+      },
+      {
+        "id": "earth",
+        "value": 12
+      }
+    ]
+  }
+}

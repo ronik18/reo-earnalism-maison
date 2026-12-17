@@ -16,23 +16,45 @@ TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text",
 REQUIRED = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues"}
 CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts"}
 
-# Allowed cue verbs per template (the scene for each template implements exactly these).
+# Allowed cue verbs per template (the scene for each template implements exactly these). A template with
+# params.variant uses the verbs of "TEMPLATE:variant"; without a variant, the plain template entry.
 ACTIONS = {
     "T3": {"ground_bar", "glyph_in", "slide_all", "label"},
+    "T3:newton": {"title", "block", "force", "air", "sea", "bus", "brake"},
+    "T3:spin": {"ground", "not_final", "spin_label", "arrow_air", "arrow_sea", "arrow_core", "ground_arrow_start",
+                "ground_arrow_label"},
+    "T3:cell": {"title", "noaa_label", "heat_band", "rotation_off", "loop", "pole_end", "equator_end", "simple_label"},
+    "T3:tiles": {"heading", "tile", "promote", "line"},
+    "T3:tides": {"earth", "tide_arrows", "brake", "moon", "label"},
     "T4": {"axis_and_note", "bar_grow", "bar_label", "note_pulse", "timeline", "note", "mark"},
     "T5": {"section", "arrow_centrifugal", "arrow_spin", "timeline", "marker", "tag", "label"},
     "T6": {"title", "earth_and_stars", "turn", "label_star", "sun_line", "label_sun"},
     "T7": {"title", "bar", "bracket", "align_zero"},
+    "T7:speeds": {"axis", "bar", "bracket", "card", "strike"},
+    "T7:zoom": {"full_bar", "ground_label", "weight_label", "zoom", "rise_label"},
+    "T7:sum": {"bar_drift", "bar_spin", "sum_bar", "check"},
+    "T7:moon": {"title", "moon", "caption", "day_bar", "day_label", "temp_frame", "label_min", "label_max"},
+    "T7:daybars": {"bar_moon", "bar_earth", "bracket", "text", "caption"},
+    "T7:timescale": {"tag", "source", "words", "fill", "marker"},
+    "T7:line": {"question", "lead", "energy", "equals", "years", "world", "rate"},
     "T9": {"card", "pulse", "layer", "final_label", "settle"},
 }
+COMMON_PARAMS = {"variant", "layout"}
 PARAM_KEYS = {
-    "T3": {"glyph_slide", "arrow_len"},
+    "T3": {"glyph_slide", "arrow_len", "glyph_scale", "n_tiles"},
     "T4": {"timeline_years"},
     "T5": {"oblateness_schematic", "n_ticks"},
     "T6": {"star_angle_deg", "sun_offset_deg", "n_stars", "seed"},
-    "T7": {"scale_ratio"},
+    "T7": {"scale_ratio", "rise_percent", "zoom_axis_percent", "drift_share"},
     "T9": {"settle_s"},
 }
+
+
+def action_key(spec: dict) -> str:
+    v = spec.get("params", {}).get("variant")
+    return f"{spec['template']}:{v}" if v else spec["template"]
+
+
 CHART_KEYS = {"axis_min", "axis_max", "orientation", "unit_key", "zoomed_label", "bars", "data_row", "colour"}
 BAR_KEYS = {"id", "value", "label", "colour"}
 NUM_RE = re.compile(r"\d[\d,\.]*\d|\d")
@@ -85,8 +107,12 @@ def problems(spec: dict) -> list[str]:
     if p:
         return p
     tpl = spec["template"]
-    if tpl not in ACTIONS:
+    if tpl not in PARAM_KEYS:
         p.append(f"unknown template {tpl!r}")
+        return p
+    akey = action_key(spec)
+    if akey not in ACTIONS:
+        p.append(f"unknown variant {akey!r}")
         return p
     if not isinstance(spec["duration"], (int, float)) or spec["duration"] <= 0:
         p.append("duration must be a positive number")
@@ -114,8 +140,11 @@ def problems(spec: dict) -> list[str]:
             for n in NUM_RE.findall(v):
                 if n not in plan_nums:  # defensive: cannot happen when the string is in plan_text
                     p.append(f"number {n!r} in {k!r} is not in the plan")
+    lay = spec.get("params", {}).get("layout", "centred")
+    if lay not in ("centred", "two_column"):
+        p.append(f"params.layout must be 'centred' or 'two_column', not {lay!r}")
     for k in spec.get("params", {}):
-        if k not in PARAM_KEYS[tpl]:
+        if k not in PARAM_KEYS[tpl] | COMMON_PARAMS:
             p.append(f"unknown param {k!r} for {tpl}")
     used: set[str] = set()
     last_t = -1.0
@@ -129,7 +158,7 @@ def problems(spec: dict) -> list[str]:
                 p.append(f"{where}: missing {k!r}")
         if not all(k in c for k in ("t", "anchor", "action")):
             continue
-        if c["action"] not in ACTIONS[tpl]:
+        if c["action"] not in ACTIONS[akey]:
             p.append(f"{where}: action {c['action']!r} not allowed for {tpl}")
         t = c["t"]
         if not isinstance(t, (int, float)) or t < 0:
