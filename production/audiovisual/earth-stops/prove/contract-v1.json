@@ -268,8 +268,8 @@
    "area": "visual",
    "kind": "objective",
    "mandatory": true,
-   "text": "Rendered Earth plates (the earth-scene lane, alone or under vector overlays) carry at least [share to be set before the freeze from render timings, decision P0-07] of the picture seconds. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
-   "threshold": "rendered Earth plates carry at least [share to be set before the freeze from render timings, decision P0-07] of the picture seconds; zero generative shots unless the contract is revised first",
+   "text": "Rendered Earth plates (the earth-scene lane, still or moving, alone or under vector overlays) carry at least 35 per cent of the picture seconds. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
+   "threshold": "rendered Earth plates carry at least 35 per cent of the picture seconds of the master; zero generative shots unless the contract was revised first",
    "procedure": "Shot-plan lane totals against the rendered timeline of the master."
   },
   {
