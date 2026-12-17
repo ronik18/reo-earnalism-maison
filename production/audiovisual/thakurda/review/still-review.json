@@ -2234,6 +2234,46 @@
    "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "Kailas babu sits cross-legged on the red floor against the wall, not on the wooden chouki; the chouki is only a partial slab with a sheet behind him and he is not on it.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Kailas's crossed arms end in two blob-like fists in his lap with no countable fingers, drawn as smooth mitten shapes.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas has no striped white chadar over his shoulder, which his anchor and canon require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The barred window has no brown wooden frame or shutter, and the left wall is a different cream tone from the grey right wall; it reads as a simplified room, not the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's top has a standing buttoned collar like a kurta, not the collared shirt with chest pocket of the anchor.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d": {
    "key": "f01s008-4--c1",
    "kind": "still",
@@ -2272,6 +2312,46 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "41c33cb12f183f0f8c4fa95dfaa679031dda6820556a244199c0199adf500716": {
+   "key": "f01s008-4--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The standing neighbour is a young man with thick black hair and no grey, not the grey-haired man of about 45 of the anchor; wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Kailas holds a brown twine-tied packet in his lap at bottom right, which this shot does not call for and which belongs to the elder neighbour; the hand holding it is cropped and blobby.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas's chadar is plain cream with no grey stripes, and his kurta sleeves are rolled.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "A green tree is visible through the window beside the blue sky, and the shelf rod shows only a flat folded cloth instead of the plate's hanging shirt.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's beige chadar has no maroon border.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe": {
@@ -2440,6 +2520,80 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "f2212ef027a9aa44c795ff1b645a26a0977183f73e52c9616b2df63f8135e8fe": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "The crowd is one standing man at left and four seated men, instead of three seated on the mat and two standing at the left.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass hookah with an unlit candle in its top stands at right, carrying over a plate element the shots were meant to drop.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Kailas's clasped hands in his lap are a muddle of overlapping outlines whose fingers cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The standing man at left wears straight white trousers, not a dhoti, and the seated men's lower garments look like pyjamas.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "extra_figure",
+     "detail": "The standing man's head is turned so that his ear and cheek show, so it is not purely a back view.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "0381f1770522f5c15808acee7081f6a45262eb583d660b1e83bb72ce1c9deed5": {
+   "key": "f01s008-5--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "subject",
+     "detail": "All five men are seated, with none standing at the left, and only the middle ones are on the woven mat; the instruction asked for three seated and two standing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The two outer seated men turn enough to show profile cheek and eye, so Kailas's is not the only face.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes shelf with hanging shirt and the hookah from the plate are absent, and the camera is closer than the plate's framing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas has no striped chadar over his shoulder.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "17d830658b05ec7eba43c5e74bb771e526e8262023ddf75cf273a36906f45ee1": {
    "key": "f01s008-5--c2",
    "kind": "still",
@@ -2526,6 +2680,52 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The room is not the plate's: the window is a plain blue rectangle with no iron bars and a loose brown beam across it, and the walls are blank slabs that float over the floor with warped perspective.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The elder neighbour has a short, small black moustache and black brows, but should have a large grey-white moustache; the wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The tobacco bundle is an oversized pillow-like brown bag with a single cord line, not a thick plain wrapped bundle.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a bare low bench with no carved headboard or sides, unlike the plate's chouki.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Kailas's right hand on the sheet shows only about four fingers, with the thumb unclear.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour wears a cream-yellow kurta with a loose white chadar, not a white shirt with cream chadar.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "971940d1f4a131fd37021b546399d7ec507f5685def9bdbda4bb7d5797df7d38": {
    "key": "f01s008-7--c1",
    "kind": "still",
@@ -2604,6 +2804,40 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T23:41:59Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "af0136943c2431540ed782da9f7b4ec29408b3bac52882b7abbb9fcd268c8013": {
+   "key": "f01s008-7--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The standing elder neighbour has no moustache at all and looks about 40, but should be about 60 with a large grey-white moustache; the wrong man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The bundle is a rounded loaf-like brown lump with folds and no paper wrapping or twine, and his hand under it has no defined fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is a bare low bench with no headboard, and the window has a white frame with no wooden shutter, unlike the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas's kurta collar is folded open and stocky in the shoulders, and the hair patch at his right ear is flesh-pink rather than white.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T00:41:28Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
