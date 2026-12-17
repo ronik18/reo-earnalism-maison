@@ -1,0 +1,150 @@
+{
+  "status": "COMPLETE",
+  "started_at": "2026-12-17T21:44:09.539708+00:00",
+  "code_commit": "33fbb824ebb3712be546e7a503099e2ef062b647",
+  "pins_commit": "ddf3c8becf036827e5d1a8684007c918b297f52f",
+  "code": [
+    {
+      "file": "docs/media-studio/render/atmosphere_pass.py",
+      "sha256": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61"
+    },
+    {
+      "file": "docs/media-studio/render/fetch_earth_data.py",
+      "sha256": "b85e9d17f7480585d6af24de5546267e255396d148fe0287cdccc321cd488caf"
+    },
+    {
+      "file": "docs/media-studio/render/day_length_chart.py",
+      "sha256": "6479cf3e5d481781e96997e3903d7d2af673ca65b9937a84d5c3874fee73bd3c"
+    },
+    {
+      "file": "docs/media-studio/render/derive_sea_ice.py",
+      "sha256": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887"
+    },
+    {
+      "file": "docs/media-studio/render/derive_day_8k.py",
+      "sha256": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15"
+    },
+    {
+      "file": "docs/media-studio/render/derive_water_mask.py",
+      "sha256": "3114b5eec3b69fc3164ca728f5ad85e05117bf5ab92335b956963fee1d6532cc"
+    },
+    {
+      "file": "docs/media-studio/render/fetch_earth_map.py",
+      "sha256": "b9d99eacc53bc5df051ad242d51c54056bc08f90f9599d4bf3173f52e5850c91"
+    },
+    {
+      "file": "docs/media-studio/render/prepare_earth_data.py",
+      "sha256": "0f74fc1d4817f06a268fbe7e6189b6fbcde4568c63ae32263c3c08a8ba88bfc8"
+    },
+    {
+      "file": "docs/media-studio/render/check_registration.py",
+      "sha256": "d6e08008244ff918b9f3a5702f655a061010dd9fc6102385ce100ca9867f53cd"
+    },
+    {
+      "file": "docs/media-studio/render/author_shots.py",
+      "sha256": "50a002a642afd258f017d21601d4c8cdfa67df6fa9f88dbca3ec983f9dfc76bb"
+    },
+    {
+      "file": "docs/media-studio/render/clean_cloud_map.py",
+      "sha256": "2a1a127171206112caa01a42509710b19be6112f425dddd2554a71cd844d1ccc"
+    },
+    {
+      "file": "docs/media-studio/render/earth_spec.py",
+      "sha256": "17cf8590a3a12adac65996a633972f3747504bb684bbb91aff53e63b7a760f4f"
+    },
+    {
+      "file": "docs/media-studio/render/derive_night_soft.py",
+      "sha256": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9"
+    },
+    {
+      "file": "docs/media-studio/render/limb_spec.py",
+      "sha256": "b904051978d32d7288d16b48df106f0189cd708857018abc492069ee30d7c67d"
+    },
+    {
+      "file": "docs/media-studio/render/derive_cloud_map.py",
+      "sha256": "9be984c978f0580843b36370d1231a88af5834dced55cfef854b737c5418afc9"
+    },
+    {
+      "file": "docs/media-studio/render/limb_atmosphere.py",
+      "sha256": "898f23aa536cff0d67ed14ade7ffa32b569e92fc478fc14551650e8c6e5cfd6f"
+    },
+    {
+      "file": "docs/media-studio/render/earth_scene.py",
+      "sha256": "5866a34b202be165a683a2c5ef3a1b53aeba803e2b43410168c2e4db4ae0e470"
+    },
+    {
+      "file": "docs/media-studio/render/earth_spin.py",
+      "sha256": "de8cdf526745be50455f84410d2d9ab312d1a1698cac7385e495b508fbae07ec"
+    },
+    {
+      "file": "docs/media-studio/render/shots/ref-r01.json",
+      "sha256": "0fc15ee52800ec8f02ff43d53500bb765516d24dd93b3fc1309ffbc44e73545f"
+    }
+  ],
+  "input_decoded_pins": [
+    {
+      "file": "day_8192.png",
+      "mode": "RGB",
+      "decoded_sha256": "830e4a0e591cfac1da36ade2e3fd082df2305b378a067c7b9242ac9d98bd451d",
+      "PNG_sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973"
+    },
+    {
+      "file": "night_soft.png",
+      "mode": "L",
+      "decoded_sha256": "7a696ad8862c02e5012037f15aea3bcbf979140746e75c62491e5c2254ecc5e5",
+      "PNG_sha256": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5"
+    },
+    {
+      "file": "water_mask.png",
+      "mode": "L",
+      "decoded_sha256": "14f0fc7f93fb1fdd6536b1d93e269cc82638d178bdb24f8b53caaeed86526313",
+      "PNG_sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5"
+    }
+  ],
+  "water_patch_sha256": "5d86424a8ee007bb3e3805d2d630a2cc9bbeda6cc04ceab358999a564dba65cc",
+  "water_patch_pixels": 5866,
+  "expected_PNG_sha256": "5d4ea94219356a04d64ddb5512546165ab7325b4df35255582622df1ed59c47e",
+  "expected_RGB_sha256": "33a478a83a8a34c3a43ea09da7a5d1701e1592b6afed9d75b51133c685670616",
+  "local_CPU_only": true,
+  "provider_calls": 0,
+  "one_frame_only": true,
+  "frame": 1,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samples": 48,
+  "admitted_for_production": false,
+  "return_code": 0,
+  "wall_seconds": 118.38379904185422,
+  "finished_at": "2026-12-17T21:46:07.925631+00:00",
+  "PNG_sha256": "477c57d3fb46ffb54edd4148b7e535e2fbbd2a7a53684a4eaba810c83a9f1e86",
+  "RGB_sha256": "50e2206d19eb65b19bd72ed63eaacf0da8a0ad5104dd77a7de5b8ee406487a2a",
+  "bytes": 1033667,
+  "size": [
+    1920,
+    1080
+  ],
+  "PNG_identical": false,
+  "RGB_identical": false,
+  "max_pixel_difference": null,
+  "differing_channel_values": null,
+  "post_render_code_unchanged": true,
+  "runtime": {
+    "blender": "5.3.1",
+    "build_hash": "6dba84d904e6",
+    "build_platform": "Darwin",
+    "python": "3.13.15",
+    "arch": "arm64",
+    "colour_config_sha256": "066a440ed1c02551fa3cacbb3af5d22d2efde7e4da5f2c14dffcca00c47751a0",
+    "ocio_license_in_colour_dir": false,
+    "Pillow_zlib": "1.3.1.zlib-ng",
+    "status": "bpy import succeeds; no render dispatched; prior probe path lookup corrected"
+  },
+  "reference_runtime_reported_wall_seconds": 337.0,
+  "single_R01_observed_wall_ratio": 2.8466733009713154,
+  "ratio_limitation": "One still only; not a general movingclip/GPU speedup or production ETA",
+  "pixel_difference_status": "RGBhashdiffers; exact count/max unavailable until reference pixels can be compared. No cross-host admission/production dispatch.",
+  "private_transfer_status": "Reference bytes unavailable on this host; private comparison route required. No frame ranges admitted.",
+  "native_inspection": "LocalR01stillviewedbyCodex;notanindependentfullreference-superiorityverdictorAVacceptance"
+}

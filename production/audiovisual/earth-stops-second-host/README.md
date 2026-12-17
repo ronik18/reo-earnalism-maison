@@ -15,3 +15,7 @@ The registry explicitly assigns this directory to Codex, but its literal trailin
 - `tool-licence-evidence-20261217.json`: exact Blender5.3.1 build's primary licence guide fetched/hashed; its colour config matches the Mac wheel. Missing `ocio-license.txt`/exact transform-data licence remains open; no legal clearance or rights-row change.
 
 Principal's `0982b7b4` disposition acknowledges the original c35e2391 packet, verifies its own nightlights fetch and fixes disclosure/ownership-registry drift; end-card revision2 remains draft until phone-size review. Original packet is cited, not merged. The original source receipt above preserves its first observation scope; subsequent findings are separate records.
+
+## Completed agreed one-frame benchmark
+
+`second-host-benchmark-20261217.json`: exactly R01 frame1 at1920×1080/48samples on the pinned code and principal-confirmed decoded inputs. Completed in118.38seconds, source code unchanged, no provider call. PNG and decoded RGB both differ from the reference; count/max pixel differences remain unknown until reference bytes can be compared. No production admission or clip-range dispatch. The earlier preflight record preserves the diagnosed input mismatch; principal's sparse correction was verified and applied only to private benchmark inputs.
