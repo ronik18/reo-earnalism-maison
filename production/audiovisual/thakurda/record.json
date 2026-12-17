@@ -481390,6 +481390,348 @@
       },
       "path": "jobs/edit-thakurda-v2-f01s008-round3d-20261217/edit.ipynb",
       "sha256": "1b75671d320c758bc49f8cbd75088f7d807488508eb699ae227ec71ca439c7ab"
+    },
+    {
+      "bytes": 843365,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-4--c1.png",
+      "sha256": "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab"
+    },
+    {
+      "bytes": 1068547,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-4--c2.png",
+      "sha256": "41c33cb12f183f0f8c4fa95dfaa679031dda6820556a244199c0199adf500716"
+    },
+    {
+      "bytes": 1685466,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-5--c1.png",
+      "sha256": "f2212ef027a9aa44c795ff1b645a26a0977183f73e52c9616b2df63f8135e8fe"
+    },
+    {
+      "bytes": 1363917,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-5--c2.png",
+      "sha256": "0381f1770522f5c15808acee7081f6a45262eb583d660b1e83bb72ce1c9deed5"
+    },
+    {
+      "bytes": 921589,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-7--c1.png",
+      "sha256": "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295"
+    },
+    {
+      "bytes": 1078298,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-7--c2.png",
+      "sha256": "af0136943c2431540ed782da9f7b4ec29408b3bac52882b7abbb9fcd268c8013"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -530706,6 +531048,71 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T00:38:19.051033+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-4--c1.png",
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-4--c2.png",
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-5--c1.png",
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-5--c2.png",
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-7--c1.png",
+          "edit/edit-thakurda-v2-f01s008-round3a-20261217/f01s008-7--c2.png"
+        ],
+        "input_zip_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 54.3,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97,
+            "f01s008-4--c2": 39.96,
+            "f01s008-5--c1": 39.56,
+            "f01s008-5--c2": 39.56,
+            "f01s008-7--c1": 39.96,
+            "f01s008-7--c2": 39.96
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 288.7,
+            "f01s008-4--c2": 273.9,
+            "f01s008-5--c1": 198.6,
+            "f01s008-5--c2": 201.6,
+            "f01s008-7--c1": 274.1,
+            "f01s008-7--c2": 279.8
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
