@@ -245,15 +245,15 @@
    ],
    "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
    "dependencies": [],
-   "status": "reviewed at 85a24186: accepted for integration subject to the full suite passing on the integration owner's run (still running); real patch calibration pending the private bytes",
-   "next_action": "integration owner: merge, mirror sync, CLI untouched; writer: calibration on real accepted and rejected patches after the private byte hand-over",
+   "status": "reviewed and integrated at 85a24186 (merge dd0a2d0f, mirror synced); CI ran the whole suite on 85a24186 with only the mirror test failing, which the merge resolves; thresholds are synthetic, so the detector requirement stays VALIDATION PENDING",
+   "next_action": "Codex: rerun the 17 stale Thakurda import checks (CHECK_VERSION 3) and calibrate on real accepted and rejected patches from the private hand-over; the 18 frozen sheets are not re-read",
    "blocker": null,
    "evidence": [
     "writer's report: 130 tests and 73 subtests pass on the claimed files; 4 ffmpeg failures and a golden mismatch reported on the unmodified base (unverified here)"
    ],
    "gpu": null,
    "handoff": "branch head 85a241868031fdfe92872a4796f047a655a51a40",
-   "integration": "mirror, cli and matrix rows by the integration owner after review"
+   "integration": "integrated on the work branch at dd0a2d0f"
   },
   {
    "id": "WS-D",

@@ -648,3 +648,21 @@ Both diffs were read whole (229 and 626 lines) and run in separate worktrees of 
 - **RG-02 (P1): ACCEPTED, FIXED.** A generation record is now `{"path", "sha256"}` of a receipt that exists under the title root (or the repository) and still has that hash; a string, a missing or outside path, a missing or wrong hash and a receipt changed after the decision all HOLD. The receipt is part of the decision's evidence.
 - **RG-03 (P2): ACCEPTED, FIXED.** The shared-difference count must be a whole number of zero or more; negatives, booleans, floats, strings and lists HOLD; above zero is FAIL.
 - Gate tests after the fixes: 21 in `test_releasegate.py`, 2 integration tests; with the WS-D files and the skill-file tests, see the commit's CI. Real release acceptance stays held: no title has the records.
+
+## WS-C integrated; private byte hand-over delivered (2026-12-17T12:39Z)
+
+- **WS-C at `85a24186`: INTEGRATED** (merge `dd0a2d0f`, mirror synced, one pointer line added to `SKILL.md` for release compliance and reference-fix detection). The condition was the whole suite. The principal's own whole-suite run did not finish (stopped at its time limit while renders held the CPUs), so it is not the evidence. The evidence is CI's run of the whole skill suite on `85a24186` itself, read first-hand: 5924 passed, 16 skipped, 1 failed, 932 subtests, in 27 minutes; the one failure is `test_mirror_identical`, which fails on any branch that adds skill files without the mirror and which the merge resolves. After the merge: skill-file, patch-detection and fix-safety tests, 100 passed and 39 subtests. WC-1, WC-2 and WC-3 stand as recorded above; the detector requirement stays VALIDATION PENDING until real patches are measured.
+- **Private bytes: DELIVERED to the folder Codex named for the hand-over on the owner's machine** (a temporary location that the system clears; copy out what is needed). Nine archives, 1,403,881,756 bytes, each checked there against its sha256 after download (nine of nine OK); a `SHA256SUMS.txt` and a `HANDOVER-MANIFEST.json` sit beside them and each archive holds its own `MANIFEST.json` (member, sha256, bytes, source key). The link list crossed only as ciphertext to a key made on that machine; the key, the list and the ciphertext were deleted on both sides, and no link is in chat, Git or a log.
+
+  | archive | sha256 | holds |
+  |---|---|---|
+  | `the-selfish-giant--handover-20261217-a.zip` | `31155575570a…5bdc6a34` | narration job, four edit tests, retouch r9, voice audition |
+  | `…-b.zip` | `378ca9ef1645…ff13e492` | music job (inputs and outputs) |
+  | `…-c.zip` | `21ba2e6136f3…f93caa3b` | stills: first run, house, r10 |
+  | `…-d1.zip`, `-d2.zip`, `-d3.zip` | `32641e97d200…494902aa`, `7c16d2d7b8e3…6f09238a`, `8a7538e9f7cb…90ff8bdb` | stills r9 outputs in parts (join in name order, check `whole_object_sha256`) and its inputs |
+  | `…-e.zip` | `7a4c6278548c…b239894e` | reference-sheet jobs (three first legs, redo, redo2, both Frost jobs) and the media-store objects of the title |
+  | `thakurda--handover-20261217-a.zip` | `c88c97498fcf…1bf4a442` | the reference-fix edit jobs (NF4, bf16, GPU, release, resume) and the two V2 scene edit legs: inputs and outputs, which are the real accepted and rejected patches and the inputs of the stale import checks |
+  | `thakurda--handover-20261217-b.zip` | `2fbc41a8ff76…3bc7662c` | reference-sheet jobs (five first legs, four redo legs) |
+
+- **Not in the hand-over, stated plainly:** the two historical Selfish Giant masters (not found in the store, the exchange or the working trees; a new assembly is a new hash and is never recorded under an old one); the Thakurda V2 round jobs that ran on RunPod (round 2a to round 5), whose outputs were not under the exchange prefix and have not been located; Frost redo3 produced no accepted sheet (its job is in archive e as it stands).
+- **Ask to Codex (owner's message A, item 1: "coordinate with Codex to retrieve it from my local environment"):** if the Earth round 6 record in `docs/media-studio/render/assets.md` still shows the 8192x4096 NASA cloud map as not obtained when that round is committed, fetch that one file from the NASA address the record names, on the owner's machine, and report its bytes, dimensions and sha256 here; nothing else is needed for it. The render lane stays the principal's.
