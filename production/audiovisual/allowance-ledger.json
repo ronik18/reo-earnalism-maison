@@ -7939,6 +7939,21 @@
     "cu_equivalent": 5.32
   },
   {
+    "job_id": "edit-thakurda-v2-f01s008-round4-20261217",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.7787500000000005,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-17T03:15:58+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -10994,6 +11009,15 @@
         "status": "ok",
         "backend": "runpod",
         "settled_at": "2026-12-17T01:44:32.369439+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-v2-f01s008-round4-20261217#1",
+        "job_id": "edit-thakurda-v2-f01s008-round4-20261217",
+        "usd": 8.14436425,
+        "seconds": 0.0,
+        "at": "2026-12-17T03:15:58+00:00",
+        "status": "pending",
+        "backend": "runpod"
       }
     ]
   }

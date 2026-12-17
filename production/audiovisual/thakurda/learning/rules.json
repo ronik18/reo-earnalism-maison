@@ -134,9 +134,9 @@
   "blood_violence (seen 1x): look for blood, wounds, red stains on a body or floor and pointed weapons",
   "edge_tear (seen 10x): look at every outline and the background behind moving parts for tears or smears",
   "off_canon (seen 11x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
-  "prop_object (seen 24x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
-  "composition (seen 9x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
-  "style (seen 4x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
+  "prop_object (seen 26x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
+  "composition (seen 11x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
+  "style (seen 7x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
  ],
  "calibrate": [],
  "registry": [
@@ -269,7 +269,7 @@
   {
    "id": null,
    "date": null,
-   "title": "prop_object: learned from 24 recorded defect(s)",
+   "title": "prop_object: learned from 26 recorded defect(s)",
    "what": "check each object the subject names: present, the stated count and form, nothing extra or malformed",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -277,13 +277,13 @@
    "status": "open",
    "defect_kind": "prop_object",
    "named_gate": null,
-   "incidents": 24,
+   "incidents": 26,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "composition: learned from 9 recorded defect(s)",
+   "title": "composition: learned from 11 recorded defect(s)",
    "what": "check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -291,13 +291,13 @@
    "status": "open",
    "defect_kind": "composition",
    "named_gate": null,
-   "incidents": 9,
+   "incidents": 11,
    "basis": "symptom"
   },
   {
    "id": null,
    "date": null,
-   "title": "style: learned from 4 recorded defect(s)",
+   "title": "style: learned from 7 recorded defect(s)",
    "what": "compare line, finish, light, corners and image edges with the title's frozen references and style pack",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -305,7 +305,7 @@
    "status": "open",
    "defect_kind": "style",
    "named_gate": null,
-   "incidents": 4,
+   "incidents": 7,
    "basis": "symptom"
   }
  ],
@@ -409,38 +409,38 @@
    "recurring": true
   },
   "prop_object": {
-   "incidents": 24,
+   "incidents": 26,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
     "anchor": 10,
     "plate": 7,
-    "still": 7
+    "still": 9
    },
    "recurring": true
   },
   "composition": {
-   "incidents": 9,
+   "incidents": 11,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
     "anchor": 4,
     "plate": 4,
-    "still": 1
+    "still": 3
    },
    "recurring": true
   },
   "style": {
-   "incidents": 4,
+   "incidents": 7,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
     "anchor": 2,
     "plate": 1,
-    "still": 1
+    "still": 4
    },
    "recurring": true
   }
