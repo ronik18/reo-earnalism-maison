@@ -126,7 +126,7 @@
  ],
  "review_lines": [
   "hands (seen 15x): count the fingers of every hand and check each hand joins its arm at the wrist",
-  "limbs (seen 7x): check every arm and leg joins its own body and no limb is extra or missing",
+  "limbs (seen 8x): check every arm and leg joins its own body and no limb is extra or missing",
   "extra_figure (seen 13x): count the people and animals against the shot's cast and stated animals",
   "identity (seen 20x): compare each face with its anchor: face, age, hair and marks",
   "face_in_object (seen 1x): look for faces or figures hidden in coins, windows, fabric and wood grain",
@@ -136,7 +136,7 @@
   "off_canon (seen 11x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
   "prop_object (seen 26x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
   "composition (seen 11x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
-  "style (seen 7x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
+  "style (seen 8x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
  ],
  "calibrate": [],
  "registry": [
@@ -157,7 +157,7 @@
   {
    "id": null,
    "date": null,
-   "title": "limbs: learned from 7 recorded defect(s)",
+   "title": "limbs: learned from 8 recorded defect(s)",
    "what": "check every arm and leg joins its own body and no limb is extra or missing",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -165,7 +165,7 @@
    "status": "open",
    "defect_kind": "limbs",
    "named_gate": null,
-   "incidents": 7,
+   "incidents": 8,
    "basis": "symptom"
   },
   {
@@ -297,7 +297,7 @@
   {
    "id": null,
    "date": null,
-   "title": "style: learned from 7 recorded defect(s)",
+   "title": "style: learned from 8 recorded defect(s)",
    "what": "compare line, finish, light, corners and image edges with the title's frozen references and style pack",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -305,7 +305,7 @@
    "status": "open",
    "defect_kind": "style",
    "named_gate": null,
-   "incidents": 7,
+   "incidents": 8,
    "basis": "symptom"
   }
  ],
@@ -322,12 +322,12 @@
    "recurring": true
   },
   "limbs": {
-   "incidents": 7,
+   "incidents": 8,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "still": 6
+    "still": 7
    },
    "recurring": true
   },
@@ -433,14 +433,14 @@
    "recurring": true
   },
   "style": {
-   "incidents": 7,
+   "incidents": 8,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
     "anchor": 2,
     "plate": 1,
-    "still": 4
+    "still": 5
    },
    "recurring": true
   }
