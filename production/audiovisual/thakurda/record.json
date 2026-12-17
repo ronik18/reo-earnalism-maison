@@ -482268,6 +482268,34 @@
       },
       "path": "jobs/edit-thakurda-v2-f01s008-round4-20261217/edit.ipynb",
       "sha256": "537049d586b05b2af6b4de3019d695bc950220649412dee15f956e747d7243d1"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 3.4787500000000002,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round4a-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round4a-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round4a-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round4a-20261217/edit.ipynb",
+      "sha256": "96c5d3bc6a19c2fbdfb88dc47d043339c54c214eaa6ef5651f3ccd2a3b5b9d2b"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.9037499999999996,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round4b-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round4b-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round4b-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round4b-20261217/edit.ipynb",
+      "sha256": "af90645761a89ce5138d196d2092805af79899f8d5684ab8d6e033eab7dff110"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -531907,6 +531935,46 @@
       },
       "result": "superseded",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-17T03:19:50.563854+00:00",
+      "detail": {
+        "forecast_units": 3.4787500000000002,
+        "job_id": "edit-thakurda-v2-f01s008-round4a-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T03:19:51.171388+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round4a-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T03:19:53.483479+00:00",
+      "detail": {
+        "forecast_units": 2.9037499999999996,
+        "job_id": "edit-thakurda-v2-f01s008-round4b-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T03:19:54.045438+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round4b-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
