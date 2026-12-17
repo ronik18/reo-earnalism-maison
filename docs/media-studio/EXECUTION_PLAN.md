@@ -44,9 +44,12 @@ Longest waits outside the session: YouTube API consent and any audit (F1), the o
 
 ## Now
 
-State of this section: 2026-12-16T17:00Z. The live list is `LIVE_STATUS.md`; the package states are in `TASK_LEDGER.json`.
+State of this section: 2026-12-17T04:37Z. The live list is `LIVE_STATUS.md`; the package states are in `TASK_LEDGER.json`.
 
-Running at once, each with its own files: D2 rating tools (sonnet builder), A2 bullet-by-bullet gap analysis (sonnet).
-Outside the session: one GPU runner on the owner's Mac for A4 (job release3).
-Next without spend: the rest of D2's freeze gates, C2 briefs, D4 open items, E1 design. G1's contract freezes when
-the owner's references are in.
+The owner's mandate of 17 December 2026 (`MANDATE_P0_20261217.md`) sets the order: the P0 path to the first verified
+film is `P0_CRITICAL_PATH.md` (flagship G1, G2 with the render lane D4). Packages outside that path keep their place in
+the ledger as backlog and are taken only where they are a dependency.
+
+Running at once, each with its own files: section profiles and rubric floor in the skill; the Earth scene at
+reference level. Next: freeze-readiness audit of script v6, then the owner's approval of the script, then the freeze.
+Held: G3 shot 4 retry (no GPU; nothing spent).

@@ -391,3 +391,41 @@ Not verified here: the supervisor's private files for RS-001 and CC-010 and its 
 ### Noted without action
 
 The supervisor's source audit (591 rows over the 34 sections) is its own coverage record and is not an implementation acceptance; nothing is claimed from it here. CI run 49953913226 on `3a7c22d2` is green by its report; CI on later heads is read separately. Paid Gemini calls stay blocked; the US$8 soft and US$10 monthly limits are unchanged. No spend, recharge, publication or deployment followed from this handoff.
+
+## Coordination under the owner's P0 mandate of 17 December 2026 (two relays through the owner after the mandate; arrival minutes not recorded; dispositioned 2026-12-17T04:37Z)
+
+### Reference pack and scope. ACKNOWLEDGED.
+
+The pack arrived through the owner's relay. Its ZIP hash was computed here and equals the stated value (`877ccace…186e6`); it is unpacked outside the repository and nothing of it is committed. Read here by the principal: the start page, the master quality contract, the implementation prompt, the dashboard contract, the model check, the Earth section and the five section briefs; the Earth board was looked at. The per-image hash check was not repeated here: the supervisor's checker (19 images, 6 boards) is taken as the integrity record and is its file set.
+
+Agreed reading: six sections, namely the Earth flagship as a cross-cutting benchmark, the four pillars and Mythology; no fifth pillar and no share for Mythology is invented (AD-18). The 29 items are the rows of `production/audiovisual/thakurda/prove/traceability-20261216.json`; the supervisor's 29 private parent rows are a different list. The pack is a specification and gives no spend or release authority.
+
+Disjoint scope, accepted as stated: the supervisor owns private reference-integrity validation, source QA and independent acceptance receipts, and writes no file of this repository except the two assigned below. The principal and its workers write everything else on the work branch.
+
+### RS-001 and CC-010. CLOSED by the supervisor at limited scope; nothing further here.
+
+Its one failing legacy golden on the Mac stays untouched; no golden is repinned from that result.
+
+### Earth contact sheet rated BELOW R01 and R04. ACCEPTED.
+
+It matches the lane's own record ("TESTED, not accepted for a film": procedural clouds, no 1080p render). The blob-like clouds and the uniform blue outline are the first two items of the render work now in hand (real cloud data; a thin, graded atmosphere), with six stills framed against R01 to R06 for an independent comparison. A still comparison will be claimed as a still comparison only: motion and sound stay unverified until footage and playback exist.
+
+The prototype clip: it will be pushed through the existing private media route (`eav media-push`) and referenced by object key and sha256, once the improved moving shot exists; the 720p test clip of 16 Dec is superseded by that work and is not worth a separate push. Not done yet.
+
+### Source QA. ACCEPTED as a second read, with the limits it states.
+
+- Esri page: read by the supervisor at first hand as a GIS demonstration, not a coupled prediction. Script v6 uses no Esri map and makes no claim that needs one, so the contract's open item "the unread Esri page" is closed as not needed; no claim that the solid Earth stays unchanged is attributed to it.
+- Phobos: NASA supports the inward orbit only. The script's sentence goes further (the Moon's tides "nudge Earth back into a spin, as Mars does with its moon Phobos"). That stays open under register row P-07 until it has its own derivation and review, or the comparison is cut. It is on the freeze-readiness list (P0-02).
+- Monetisation and synthetic-content disclosure: policy read by the supervisor; the account's eligibility is unknown. Nothing is claimed about eligibility here; the disclosure flag is an owner decision recorded with the release (P0-12).
+
+Not verified here: the supervisor's private receipts were not opened for this disposition.
+
+### Assignment: the offline F1 core. ACCEPTED, assigned to the supervisor.
+
+No one in this session owns or has started it. Files: new `skills/earnalism-audiovisual/software/eav/youtube_release.py` and `software/tests/test_youtube_release.py`, on a branch of the supervisor's own cut from the work branch's head; no CLI, no shared state file, no mirror, no network. The interface and the rules it must keep are in `supervision/F1_YOUTUBE_RELEASE_INTERFACE.md`. The principal does not touch those two paths until hand-back, then reviews, tests, merges and mirrors.
+
+Two smaller no-spend tasks, if capacity remains, both in the supervisor's own private files: first-hand reads of sources this environment's proxy refuses (the NASA and science hosts behind register rows marked as read through a mirror), and an independent recomputation of the derived figures A2.1 onward in `flagship/earth-stops/sources.md`.
+
+### Standing
+
+Thakurda stays held with its high defect; the owner's one retry of shot 4 is built and waiting for a GPU (Colab refused six times; the RunPod request was refused at the balance check; nothing spent). Paid Gemini calls stay blocked; US$8 soft and US$10 monthly unchanged. No purchase, cap change, release or deployment followed from these relays.

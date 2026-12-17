@@ -1,0 +1,118 @@
+# P0 critical path to the first verified release (owner's mandate of 17 December 2026)
+
+Reading of `MANDATE_P0_20261217.md` against the programme's state. Written 2026-12-17T04:34Z by the principal from a
+read-only inventory of the repository at `dd76d1c6` (made by a worker on a cheaper model, spot-checked here) and from
+the reference pack. This file does not replace `TASK_LEDGER.json`, `CHECKPOINT.json` or `LIVE_STATUS.md`: package
+states live there. It says which work is P0, who holds it and what proves it.
+
+Nothing in this file is a claim of completion. No frame of the flagship film exists beyond test shots; no narration,
+no master, no publication.
+
+## 1. What the mandate settles
+
+| Question that was open | Settled as | Source |
+|---|---|---|
+| Which "29 items" | The 29 rows of `production/audiovisual/thakurda/prove/traceability-20261216.json`. No other 29-item list was found in the repository; the supervisor keeps 29 private parent rows of its own, which are a different list | mandate section 1; supervisor's relay of 17 Dec |
+| The "fifth line of videos" | Six sections: the Earth flagship as a cross-cutting benchmark, the four pillars, and Mythology as the sixth. No fifth pillar is invented | mandate section 3; reference pack `START_HERE.md` |
+| Shares of the pillars | The earlier 40/25/20/15 stay a prior. Mythology has no share set; none is invented here. Rebalancing waits for capacity and evidence | pack `START_HERE.md` |
+| The owner's visual references | Received on 17 Dec as the reference pack (ZIP sha256 `877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6`, 42 files: 19 reference images, 6 boards, briefs, contract, manifests). Private: kept outside this repository, referenced by hash and image id | owner's relay |
+| RunPod bill reconciliation | A backlog item. Estimates stay provisional and counted in full; it blocks nothing except a request the balance cannot cover | mandate section 5 |
+| Gemini live review | Still blocked; US$8 soft and US$10 monthly unchanged | mandate section 5 |
+
+## 2. Decisions taken here (recorded in `ARCHITECTURE_DECISIONS.md`, AD-18 to AD-21)
+
+1. **One pipeline, six profiles (AD-18).** The six sections are profiles of the existing acceptance machinery
+   (`eav/prove.py`), not six pipelines. The pack's rubric (25/20/20/15/10/10, pass at 90 with every dimension at 80% or
+   more, every hard gate passed, no regression against the best approved baseline) seeds a contract through
+   `prove-init --section`. Uncalibrated starting values.
+2. **First cut is deterministic first (AD-19).** Every shot that states or shows a physical fact is rendered from data
+   (Blender, Manim). The draft manifest's generative share (about 42% of runtime) is not on the critical path: the
+   benchmark that would choose those models is blocked and no hosted-video adapter exists. Shots planned for those
+   lanes are redesigned for the deterministic lane or left out of the first cut. This is a scope reduction of the kind
+   the mandate allows; it lowers no gate. It can be reversed when the benchmark clears a model.
+3. **The first publication does not wait for the upload adapter (AD-20).** Publishing stays with the owner until a
+   standing authorisation exists, so the first accepted film can be uploaded by the owner by hand from a release
+   package. The upload and reconciliation core is built in parallel (assigned to the supervisor as an offline module,
+   section 6).
+4. **Sound needs a listener (AD-21).** A transcript match is not an audio acceptance. The sound gate is passed by a
+   person's listen-through or by a live multimodal review, which is blocked today. One of the two is an owner action
+   at that stage.
+
+## 3. P0: the dependency-complete path for "What Would Happen If Earth Stopped Rotating?"
+
+Status words: NOT_STARTED, IN_PROGRESS, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED (the pack's dashboard vocabulary;
+the ledger keeps its own). "Writer" is who changes the files; "check" is who verifies, never the writer.
+
+| Id | Requirement | Package | Writer / check | Status | Evidence today | Next step |
+|---|---|---|---|---|---|---|
+| P0-01 | Reference pack read; six section profiles, common hard gates and rubric in the skill; contracts seeded from them | D3 (part), new | worker / principal, then supervisor | IN_PROGRESS | pack hash verified; briefs and contract read by the principal | review the worker's module and tests; commit |
+| P0-02 | Facts closed for script v6: every factual sentence in class S, D, P or M with an opened source; the two sentences the contract draft names (rock keeps pace; the Moon's tides spin Earth back up) either supported at first hand or reworded | G1 | worker / principal; supervisor's source QA as a second read | IN_PROGRESS | `sources.md` pass 7; `check-script-v6.py` exits 0; supervisor read the Esri page (a GIS demonstration, no map is used in v6) and found NASA's Phobos page supports the inward orbit only | freeze-readiness audit of v6 against the register; independent review of the sentence reworded in v6 |
+| P0-03 | Script approved by the owner | G1 | owner | BLOCKED (owner; asked once P0-02 is closed, so one text is approved once) | `script-v6.md`, 1,374 words, reviews v2 to v5 on file | present the final text with its open points |
+| P0-04 | Acceptance contract frozen before production, with the pack's rubric, the section's hard gates and one requirement per reference R01 to R06 | G1 | principal / supervisor | NOT_STARTED (waits for 01, 02, 03) | `acceptance-contract-draft.md` (draft, bracketed thresholds) | `prove-init --section earth-flagship`, carry the draft's gates A to G, freeze |
+| P0-05 | Earth scene at the level of R01 to R06 at 1920x1080: real cloud data, night lights, thin atmosphere, ocean glint, WGS 84 flattening; reusable scene driven by a shot file | D4 | worker / independent reviewer, then supervisor | IN_PROGRESS | one 720p test shot, "TESTED, not accepted for a film"; the supervisor rates its contact sheet BELOW R01 and R04 (blob-like invented clouds, uniform blue outline), which matches our own record | six reference-matched stills, side-by-side sheets, independent comparison |
+| P0-06 | Direction manifest re-timed to v6 and every shot bound to a deterministic template with a shot file; claim-to-shot map | G1 | worker / principal | NOT_STARTED (after 02, 05) | `direction-manifest-draft.md`: 30 shots, timings of an older cut | re-time; mark each generative-lane shot as redesigned or dropped (AD-19) |
+| P0-07 | Render capacity for about ten minutes at 1080p: measured seconds per frame, CPU hours, and whether a GPU is needed | D4, E2 | worker measures / principal decides | IN_PROGRESS | 720p Cycles on four CPUs: 9.9 s a frame | measurement from P0-05; if a GPU is needed, the route and the funds are checked before any request |
+| P0-08 | Narration: a voice from the current voice bank, pronunciation list, takes within the plan's credits | G2 | worker / listener | BLOCKED (waits for P0-03) | ElevenLabs route used on three book titles; no documentary voice chosen | voice audition on one approved paragraph |
+| P0-09 | Music and sound design from cleared sources; mix to the contract's loudness gates | G2 | worker / listener | NOT_STARTED | `soundcues.py`, `mix.py` built for book films | cue sheet from the manifest |
+| P0-10 | Assembly: 1920x1080 master, human-reviewed captions, description with sources | G2 | worker / principal | NOT_STARTED | `film.py`, `qc` | after 05 to 09 |
+| P0-11 | Independent review of the actual master: decoded picture and motion by an independent reviewer; sound by a listener (AD-21); timestamped defects; only failed shots re-rendered | G2 | reviewer, listener / principal verdict | NOT_STARTED | PROVE machinery proved on Thakurda (verdict REJECTED there) | after 10 |
+| P0-12 | Rights ledger: every dataset, font, track and voice with its licence and notice; NASA material without implied endorsement; synthetic-content disclosure decided | G1, G2 | worker records / owner clears | IN_PROGRESS | `render/assets.md`: "licence recorded, clearance pending" | extend to the new datasets; put the clearance question to the owner with the film |
+| P0-13 | Release package and the owner's release decision | F3 | principal / owner | NOT_STARTED | policy in `references/publishing.md` | after an ACCEPTED verdict |
+
+**Mandate section 4, the five reference-fix deficiencies.** None is fully resolved (`A3-reference-fix-verification.md`).
+The flagship's deterministic lane uses neither heal nor masked edits, so they are not on its critical path; they stay
+P0 for every film that repairs generated pictures. Open, in order: (a) no detector looks inside a repainted region for
+a visible patch (one was tried and rejected); (b) the out-of-mask ledger row has never been written by a real leak: a
+deliberate leak fixture through the real `import` closes it; (c) two rows of the 29-row matrix still say the GPU
+release check is "queued" although it ran on 16 Dec: the matrix is corrected; (d) heal: the gate avoids bad heals, it
+does not make a patch invisible, and Thakurda's rejected heal plates stay rejected.
+
+**Necessary P1 and P2 inside this phase:** the freeze-readiness audit's findings (P1); correcting the stale statements
+the inventory found (Modal ceilings in three files, the matrix rows above, `EXECUTION_PLAN.md` "Now") (P2); CI on the
+head that carries these changes (P1).
+
+**Not on the first film's path, kept in the backlog (`TASK_LEDGER.json`):** vertical masters, Shorts and Instagram
+adaptations, titles and thumbnails (P1, made from the accepted master before release); D2 benchmark and D3 routing
+for generative lanes; E1 durable runtime; F1 adapter and F2 analytics; H1, I1; the other five sections' pilot
+previews; Thakurda Version 2 (held, section 5).
+
+## 4. Dashboard (2026-12-17T04:34Z)
+
+| Item | Value |
+|---|---|
+| Branch and commit | `claude/wonderful-bardeen-s9k90x`; see `HEARTBEAT.json` for the head at the last milestone |
+| Requirements (`REQUIREMENTS_TRACEABILITY.csv`, 637 rows before this mandate's rows) | VERIFIED 8, VALIDATED 1, TESTED 2, PARTIALLY VERIFIED 6, IMPLEMENTED 9, ACTIVE 17 (standing rules), RUNNING 5, BLOCKED 1, PENDING 588 |
+| The 29-row audiovisual matrix | verified in real production 4; verified through separate testing 8; partially verified 10; implemented, validation pending 5; not exercised 1; failed 1 |
+| P0 items above | 13: IN_PROGRESS 5, NOT_STARTED 6, BLOCKED 2, VERIFIED 0 |
+| Tests | last full CI run read green: head `3a7c22d2`. Later heads: read separately, see `LIVE_STATUS.md` |
+| GPU proof | masked-edit resume and placement on real cards (16 Dec); stopped-run release measured on an A100 (16 Dec). No GPU work for the flagship |
+| Audiovisual acceptance | Thakurda Version 1 REJECTED; Version 2 one scene, stills only, nothing accepted. Flagship: nothing to accept yet |
+| Model and effort | the session's configured model at high effort for decisions and acceptance; workers on a cheaper model for builds and inventories. Served model per agent is recorded only where the agent reports it; otherwise unknown |
+| Spend | RunPod: US$7.07 counted of the US$15 part, all at workflow estimates except one reconciled row; nothing open. Gemini: four smoke calls on 16 Dec, nothing since. Runway: none. Colab: 0 units on 17 Dec |
+| ETA | contract freeze: one to two working sessions after the owner approves the script (medium confidence). Render and master: not estimated until P0-07 is measured. No date is given for acceptance or publication |
+
+## 5. Held, honestly
+
+- **Thakurda Version 2, scene f01s008.** Nine of ten shots have a picture without a high defect; none is clean; shot 4
+  carries one. The owner's retry of shot 4 is built and held: Colab had no A100 in six attempts and the RunPod request
+  was refused at the balance check before any pod. Nothing was spent. It needs a Colab card or a funded RunPod account.
+- **Gemini live reviewer, Runway generation, the paid benchmark stages:** blocked as before.
+
+## 6. Who writes what
+
+| Party | Owns | Does not touch |
+|---|---|---|
+| Principal (this session) and its workers | every file in the repository on the work branch, except the two files below once the supervisor starts them | the supervisor's private folder |
+| Supervisor (Codex) | private reference-integrity validation, source QA, independent acceptance receipts; **assigned 17 Dec:** `skills/earnalism-audiovisual/software/eav/youtube_release.py` and `software/tests/test_youtube_release.py`, offline only, to the interface in `supervision/F1_YOUTUBE_RELEASE_INTERFACE.md`, delivered on its own branch | the CLI, shared state files, the mirror (the principal mirrors on integration), any network or live upload |
+
+## 7. Owner actions, only the unavoidable ones
+
+| When | Action | Blocks |
+|---|---|---|
+| after P0-02 | approve the script text | narration, contract freeze |
+| with the master | clear the rights ledger (NASA data notices, music) and decide the synthetic-content disclosure | release |
+| with the master | listen to the film, or allow one live multimodal review | the sound gate |
+| if P0-07 shows a GPU is needed, or for the shot 4 retry | fund the RunPod account (the balance, not the US$15 part, is the limit today) | GPU rendering; Thakurda shot 4 |
+| at release | upload by hand, or give the YouTube consent and a standing authorisation | publication |
+
+Billing reconciliation, the usage reading and the older clarifications are backlog items and block nothing.
