@@ -4,7 +4,7 @@
   "duration": 10.3333,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 10; table 1 duration 10.8 s (S11-S12, 27 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 248 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 248 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "0",
@@ -99,5 +99,5 @@
   },
   "duration_plan": 10.8,
   "frames": 248,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"
 }

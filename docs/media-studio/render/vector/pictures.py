@@ -310,13 +310,16 @@ S21_SUN = (1300.0, 380.0)
 S21_D = 740.0
 S21_R = 190.0
 STAR_DEG = 0.0
+SHUTTER = 0.25                      # v3: shutter length in frames for the spin and the orbital move (90 degrees; v2 had 0.5)
+STAR_X = 1690.0                     # the fixed-star glyph, beyond the Sun, at the far end of the star line
 
 
 def rot21(spec, t) -> float:
     c = cues(spec)
     theta = float(spec["params"]["sun_offset_deg"])
-    t0, t1 = c["turn"], c["label_star"]
-    ramp = 0.3
+    t1 = c["label_star"]
+    t0 = min(c["turn"], t1 - float(_cue_dur(spec, "turn")))      # V03: the planned 2.0 s, ending as '23 h 56 min' lands
+    ramp = 0.2
     if t <= t0:
         return 0.0
     if t < t1:                                          # trapezoid: one turn of 360 degrees, ending as '23 h 56 min' lands
@@ -331,6 +334,10 @@ def rot21(spec, t) -> float:
         return 0.5 * vmax * ramp + vmax * (u - ramp)
     s0, s1 = c["sun_line"] + 0.12, c["label_sun"]      # the extra turn after the Sun line appears, ending as '24 h' lands
     return 360.0 + theta * ease((t - s0) / (s1 - s0))
+
+
+def _cue_dur(spec, action) -> float:
+    return next(float(c["dur"]) for c in spec["cues"] if c["action"] == action)
 
 
 def geom21(spec, t) -> dict:
@@ -351,8 +358,8 @@ def scene_21(spec, t):
     g = geom21(spec, t)
     E, R, th = g["earth"], S21_R, g["theta"]
     pr = [tag(spec), eyebrow(spec, "title", fade(t, c["title"]))]
-    # 'not to scale' beside the Sun, a beat after the title (one new element per 0.4 s)
-    pr.append(T(spec, "notscale", "credit", (S21_SUN[0] + 74, S21_SUN[1] - 50), K.INK2, fade(t, c["title"] + 0.45)))
+    # 'not to scale' qualifies the whole diagram (V07): a credit, lower right, a beat after the title
+    pr.append(T(spec, "notscale", "credit", (SAFE[2], SAFE[3] - 22), K.INK2, fade(t, c["title"] + 0.45), align="right", hud=True))
     # orbit: faint arc of the Earth's orbit about the Sun, and the part travelled so far, brighter, with its arrow
     E0 = (S21_SUN[0] - S21_D, S21_SUN[1])
     for orb in runs_outside(arc_pts(S21_SUN, S21_D, 160, 214, n=140), E, R + 10):
@@ -362,18 +369,29 @@ def scene_21(spec, t):
         tr = runs_outside(arc_pts(S21_SUN, S21_D, 180.0, a_now, n=80), E, R + 14)
         if tr:
             pr.append(L(tr[0], K.SKY, 5, 0.95, glow=0.6, head=22, name="orbit-step"))
-        pr.append(D(E0, R, K.STOPPED, 0.55 * min(1.0, g["sun_deg"] / 3), ring=2.5, name="earth-start"))
+        pr.append(D(E0, 6, K.STOPPED, 0.7 * min(1.0, g["sun_deg"] / 3), name="earth-start-dot"))   # V02: no ghost outline
     # mark and star line from 'today'
     a_m = fade(t, c["earth_and_stars"])
     if a_m > 0:
         # ghost of the starting line (mark, star and Sun on one line) once the Earth has left it
         if g["sun_deg"] > 0.6:
-            pr.append(L([(E0[0] + R + 20, E0[1]), (1760, E0[1])], K.INK2, 2, 0.30 * a_m * (1 - fade(t, c["sun_line"])),
+            pr.append(L([(E0[0] + R + 20, E0[1]), (STAR_X - 44, E0[1])], K.INK2, 2, 0.30 * a_m * (1 - fade(t, c["sun_line"])),
                         dash=(6, 10), name="star-line-start"))
         p0 = (E[0] + R + 20, E[1])
-        pr.append(L([p0, (1760, E[1])], K.INK, 3, 0.85 * a_m, dash=(14, 10), name="star-line"))
+        pr.append(L([p0, (STAR_X - 44, E[1])], K.INK, 3, 0.85 * a_m, dash=(14, 10), name="star-line"))
+        # the fixed star: a glyph at the far end of the star line, beyond the Sun (V01); no text, its place says what it is
+        sx, sy = STAR_X, E[1]
+        for ang in (0.0, 90.0):
+            dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            pr.append(L([(sx - 30 * dx, sy - 30 * dy), (sx + 30 * dx, sy + 30 * dy)], "#DCE8FF", 3.0, 0.9 * a_m, glow=0.7,
+                        name="star-glyph"))
+        for ang in (45.0, 135.0):
+            dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            pr.append(L([(sx - 15 * dx, sy - 15 * dy), (sx + 15 * dx, sy + 15 * dy)], "#DCE8FF", 2.0, 0.6 * a_m, glow=0.4,
+                        name="star-glyph"))
+        pr.append(D((sx, sy), 7, "#F4F8FF", a_m, glow=1.4, name="star-glyph"))
         # the mark: a radial pointer through a bright point on the equator (the limb of a pole view); motion blurred
-        prev = rot21(spec, max(0.0, t - 0.5 / FPS))
+        prev = rot21(spec, max(0.0, t - SHUTTER / FPS))
         cur = g["rot"]
         n_s = max(1, min(10, int(abs(cur - prev) * math.pi / 180 * (R + 34) / 3)))
         for k in range(n_s):
@@ -392,13 +410,13 @@ def scene_21(spec, t):
         sd = g["sun_deg"]
         p0 = (E[0] + u(sd, R + 20)[0], E[1] + u(sd, R + 20)[1])
         p1 = (S21_SUN[0] - u(sd, 58)[0], S21_SUN[1] - u(sd, 58)[1])
-        pr.append(L([p0, p1], K.SUN, 4, 0.9 * a_l, glow=0.35, name="sun-line"))
+        pr.append(L([p0, p1], "#FFF4D6", 3, 0.85 * a_l, glow=0.25, dash=(18, 9), name="sun-line"))   # V05: not the amber of the takeaway
         ra = 470.0
         pr.append(L(arc_pts(E, ra, 0.0, sd, n=30), K.INK, 3, a_l, name="angle-arc"))
         pr.append(T(spec, "exaggerated", "note", (E[0] + ra + 26, E[1] - 36), K.INK, a_l))
     # '24 h' (the takeaway, amber) as the mark meets the Sun direction again: above the Sun line, near the Earth
     a_h = fade(t, c["label_sun"])
-    pr.append(T(spec, "solar", "hero", (E[0] + 196, E[1] - 211), K.TAKEAWAY, a_h,
+    pr.append(T(spec, "solar", "hero", (E[0] + 176, E[1] - 231), K.TAKEAWAY, a_h,
                 runs=_figure_runs(spec["strings"]["solar"], "hero")))
     return pr, g
 
@@ -464,12 +482,13 @@ def sun_spill(cam):
 # long (drawn in the true ratio); on 'twenty-four' 24 copies of the unit have been laid along it, the last landing as
 # '24 x' does. No passing count is shown (amendment 1 clarification 2 allows one; it would flicker at this pace, L17).
 
-E11 = (330.0, 535.0)
-R11 = 285.0
-UNIT11 = 58.0                      # px: the ground's speed at the equator
-Y11 = E11[1] + R11 + 6.0           # the streaks run just outside the limb, tangent to it
+E11 = (410.0, 500.0)
+R11 = 240.0
+UNIT11 = 54.0                      # px: the ground's speed at the equator (one block of the long arrow)
+Y11 = E11[1] + R11 + 4.0           # the long arrow leaves the planet tangent to the limb at 6 o'clock (the eastward point)
 X11 = E11[0]                       # shared origin (both start at zero on the same point)
 ROT11 = 6.0                        # degrees a second the picture turns (a drawing choice, no figure)
+RING11 = 11                        # unit arrows around the equator besides the one that leaves (the ground moves like this everywhere)
 
 
 def lay11(spec, t) -> int:
@@ -484,16 +503,9 @@ def lay11(spec, t) -> int:
     return min(ratio - 1, 1 + int((t - t0) / (t1 - t0) * (ratio - 1)))
 
 
-def _streak(x0, x1, y, colour, alpha, width, name, glow=0.9):
-    """A luminous streak, faint at its tail (left) and bright at its head (right)."""
-    out = []
-    n = 6
-    for k in range(n):
-        a = x0 + (x1 - x0) * k / n
-        b = x0 + (x1 - x0) * (k + 1) / n
-        out.append(L([(a, y), (b, y)], colour, width * (0.55 + 0.45 * (k + 1) / n), alpha * (0.25 + 0.75 * (k + 1) / n),
-                     glow=glow, caps=False, name=name))
-    return out
+def _block(a, b, y, colour, alpha, width, name, glow=0.9):
+    """A crisp block of exactly the length b - a (V12): one stroke with square ends."""
+    return L([(a, y), (b, y)], colour, width, alpha, glow=glow, caps=False, name=name)
 
 
 def scene_11(spec, t):
@@ -501,36 +513,53 @@ def scene_11(spec, t):
     ratio = int(spec["params"]["scale_ratio"])
     pr = [tag(spec), eyebrow(spec, "title", fade(t, c["title"] + 0.2))]
     long_len = ratio * UNIT11
-    # the unit, riding the ground at the equator from frame 0; it brightens when it is named
-    hi = 1.0 + 0.4 * math.exp(-((t - _cue(spec, "bar", 1) - 0.3) / 0.3) ** 2)
-    pr += _streak(X11, X11 + UNIT11, Y11, K.SKY, 1.0, 12 * hi, "unit", glow=1.4 * hi)
-    pr.append(D((X11 + UNIT11, Y11), 7 * hi, "#DDF1FF", 1.0, glow=1.2, name="unit-head"))
-    # escape speed: the long streak leaves the planet from the same point, its label riding at its head
-    g = ease((t - _cue(spec, "bar", 0)) / 0.55)
+    t_bar0, t_bar1 = _cue(spec, "bar", 0), _cue(spec, "bar", 1)
+    hi = 1.0 + 0.35 * math.exp(-((t - t_bar1 - 0.3) / 0.3) ** 2)
+    # the ground moves at the same speed all round the equator: unit arrows along the limb, counter-clockwise (east),
+    # present from frame 0; they brighten as 'equator' is spoken (no ring, no pulse beyond that)
+    eq = 0.45 + 0.45 * math.exp(-((t - c["align_zero"] - 0.3) / 0.45) ** 2)
+    ang_u = UNIT11 / (R11 + 14.0) * 180.0 / math.pi
+    for k in range(RING11):
+        a0 = -90.0 + 360.0 * (k + 1) / (RING11 + 1)                  # the one at -90 (6 o'clock) is the unit below
+        if E11[1] - (R11 + 14.0) * math.sin(math.radians(a0)) < 285.0:
+            continue                                                  # none under the eyebrow
+        pts = arc_pts(E11, R11 + 14.0, a0 - ang_u / 2, a0 + ang_u / 2, n=6)
+        pr.append(L(pts, K.SKY, 6, eq, glow=0.5, head=17, name="ring-unit"))
+    # the unit at 6 o'clock: a crisp block on the limb, the same block that is laid along the long arrow
+    pr.append(_block(X11 + 3, X11 + UNIT11 - 3, Y11, K.SKY, 1.0, 12 * hi, "unit", glow=1.3 * hi))
+    # escape speed: the long arrow leaves the planet from the same point, its label above its head
+    g = ease((t - t_bar0) / 0.55)
     if g > 0:
         x_end = X11 + long_len * g
-        pr += _streak(X11, x_end, Y11 + 0.0, K.INK, 0.55 * fade(t, _cue(spec, "bar", 0), 0.2), 3, "escape", glow=0.4)
-        pr.append(L([(x_end - 8, Y11), (x_end, Y11)], K.INK, 3, fade(t, _cue(spec, "bar", 0), 0.2), head=24, name="escape-head"))
-        pr.append(T(spec, "escape", "note", (max(x_end, X11 + 520), Y11 - 32), K.INK, fade(t, _cue(spec, "bar", 0), 0.4), align="right"))
-    # the copies of the unit laid along it, end to end
+        a_e = fade(t, t_bar0, 0.2)
+        pr.append(L([(X11, Y11), (x_end, Y11)], K.INK, 3, 0.55 * a_e, glow=0.3, caps=False, name="escape"))
+        pr.append(L([(x_end - 8, Y11), (x_end, Y11)], K.INK, 3, a_e, head=24, name="escape-head"))
+        pr.append(T(spec, "escape", "note", (max(x_end, X11 + 520), Y11 - 36), K.INK, fade(t, t_bar0, 0.4), align="right"))
+    # the copies of the unit laid along it, end to end, each exactly one block
     n = lay11(spec, t)
     for k in range(n):
         a = X11 + k * UNIT11
-        echo = 0.0
-        te = _cue(spec, "bar", 1) + 0.05 + 0.03 * k       # on 'ground' the copies light up one after another: same unit
+        te = t_bar1 + 0.05 + 0.03 * k                      # on 'ground' the copies light up one after another: same unit
         echo = 0.5 * math.exp(-((t - te) / 0.12) ** 2)
-        pr += _streak(a + 2, a + UNIT11 - 2, Y11, K.SKY, 0.9, 7 * (1 + echo), "copy", glow=0.7 + echo)
+        pr.append(_block(a + 3, a + UNIT11 - 3, Y11, K.SKY, 0.9, 8 * (1 + echo), "copy", glow=0.7 + echo))
     # the figure: '24 x' when the 24th copy lands, on 'twenty-four'
     pr.append(T(spec, "ratio", "hero", (X11 + long_len / 2 + 40, Y11 - 150), K.TAKEAWAY, fade(t, c["bracket"], 0.35),
                 align="centre", runs=[("24", "hero"), ("\u2009x", "unit")] if spec["strings"]["ratio"] == "24 x" else None))
-    # the unit's label (attached under it); on 'equator' the shared start (zero) pulses
-    pr.append(T(spec, "ground", "note", (X11 - 6, Y11 + 62), K.INK, fade(t, _cue(spec, "bar", 1))))
-    pr.append(L([(X11 + UNIT11 / 2, Y11 + 10), (X11 + UNIT11 / 2, Y11 + 18)], K.INK, 3, fade(t, _cue(spec, "bar", 1)), name="unit-tick"))
-    z = math.exp(-((t - c["align_zero"] - 0.35) / 0.3) ** 2)
-    if z > 0.02:
-        pr.append(D((X11, Y11), 14 + 30 * z, K.INK, 0.8 * z, ring=3, name="zero-ring"))
+    # the unit's label (V08): two lines under the planet's foot, tied to the unit block by a short leader, left of the
+    # long arrow's first blocks and clear of them
+    a_g = fade(t, t_bar1)
+    pr.append(L([(X11 + UNIT11 / 2, Y11 + 12), (X11 + UNIT11 / 2, Y11 + 26)], K.INK2, 2.5, a_g, name="unit-leader"))
+    lines = _wrap11(spec["strings"]["ground"])
+    for j, ln in enumerate(lines):
+        pr.append(T(spec, "ground", "note", (X11 - 6, Y11 + 76 + 72 * j), K.INK, a_g, shown=ln))
     return pr, {"rot": ROT11 * t, "long_len": long_len, "unit_len": UNIT11, "copies": n,
                 "ratio_shown": fade(t, c["bracket"], 0.35) > 0.02}
+
+
+def _wrap11(s: str) -> list:
+    """The unit's label in two lines, broken after 'ground' ('speed of the ground' / 'at the equator')."""
+    i = s.find(" at ")
+    return [s[:i], s[i + 1:]] if i > 0 else [s]
 
 
 def _cue(spec, action, k):
@@ -550,18 +579,25 @@ def picture_11(spec, st, i, n, params):
 # gives the same share (SHARE of its rate) and the ground starts to turn. The narration says the three "would hand some of
 # it back to the ground": the ground gains some spin, the three keep most of theirs; nothing more is drawn.
 
-C14 = (1150.0, 470.0)
-R14 = 400.0
+C14 = (1150.0, 480.0)        # the planet's centre = the wedge's apex = the centre of every shell
+R14 = 420.0                  # the disc: the air shell's outer edge (the solid sphere is R14 / AIR)
 RATE14 = {"air": 9.0, "sea": 7.0, "core": 8.0}
 SHARE14 = 0.2
 LX14 = 640.0                 # right edge of the layer labels
-ARROW_SPAN = 36.0            # half span of a layer's arrow, degrees on the floor
-GIVE_DEG = 10.0              # each of the three arrows gives this much of its span; the ground arrow gets the sum
+ARROW_SPAN = 38.0            # half span of a layer's arrow, degrees on the floor
+GIVE_DEG = 22.0              # each of the three arrows gives this much of its length; the ground arrow gets the sum
+HAND_S = 2.0                 # seconds the hand-off takes
+EDGE_DEG = -45.0             # the wedge's left cut end on the floor (the wedge spans +-45 degrees about the viewer)
+
+
+def rs14() -> float:
+    import cutaway as CW
+    return CW.solid_radius(R14)
 
 
 def _hand(spec, t):
     c = cues(spec)
-    return ease((t - c["ground_arrow_start"]) / 1.4)
+    return ease((t - c["ground_arrow_start"]) / HAND_S)
 
 
 def flow14(spec, t) -> dict:
@@ -579,54 +615,72 @@ def flow14(spec, t) -> dict:
 def _arc_arrow(rho, a0, a1, colour, width, alpha, name, glow=0.7):
     import cutaway as CW
     n = max(3, int(abs(a1 - a0) / 2))
-    pts = [CW.floor_to_screen(C14, R14, rho, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
-    return L(pts, colour, width, alpha, glow=glow, head=30, name=name)
+    pts = [CW.floor_to_screen(C14, rs14(), rho, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
+    return L(pts, colour, width, alpha, glow=glow, head=26 + 0.5 * width, name=name)
+
+
+def arrows14(spec, t) -> dict:
+    """Drawn length (degrees on the floor) of each arrow. The three layers start at 2 x ARROW_SPAN and each gives
+    GIVE_DEG of it; the ground's arrow is the sum of what they gave (conservation drawn as length)."""
+    c = cues(spec)
+    give = GIVE_DEG * ease((t - c["ground_arrow_start"]) / HAND_S)
+    return {"give": give, "layer": 2 * ARROW_SPAN - give, "ground": 3 * give}
 
 
 def scene_14(spec, t):
     import cutaway as CW
     c = cues(spec)
+    RS = rs14()
     pr = [tag(spec), eyebrow(spec, "final", fade(t, c["not_final"]))]
     eb = eyebrow(spec, "final", 1.0)["xy"][1]
     pr.append(T(spec, "spin", "label", (TAG_XY[0], eb + 34 + CAP["label"]), K.INK, fade(t, c["spin_label"]), hud=True))
     pr.append(T(spec, "schematic", "credit", (SAFE[2], SAFE[3] - 22), K.INK2, 1.0, align="right", hud=True))
     t_hand = c["ground_arrow_start"]
-    give = GIVE_DEG * ease((t - t_hand) / 1.0)
-    rows = [("air", "arrow_air", 770), ("sea", "arrow_sea", 698), ("core", "arrow_core", 540)]
+    ar = arrows14(spec, t)
+    give = ar["give"]
+    rows = [("air", "arrow_air", 770), ("sea", "arrow_sea", 700), ("core", "arrow_core", 540)]
     for key, act, base in rows:
         a = fade(t, c[act])
         grow = ease((t - c[act]) / 0.6)
-        if a <= 0:
-            continue
         rho = CW.LAYER_MID[key]
-        a0 = -ARROW_SPAN + give
-        a1 = a0 + (ARROW_SPAN - a0) * grow if give == 0 else ARROW_SPAN
-        if a1 - a0 > 1:
-            pr.append(_arc_arrow(rho, a0, a1, K.SKY, 7, a, "arrow-" + key, glow=0.45))
-        tail = CW.floor_to_screen(C14, R14, rho, -ARROW_SPAN - 3)
+        if a > 0:
+            a0 = -ARROW_SPAN + give                      # the tail is the part that has been given to the ground
+            a1 = a0 + (ARROW_SPAN - a0) * grow if give == 0 else ARROW_SPAN
+            if a1 - a0 > 1:
+                wd = 6.0 + 3.0 * (a1 - a0) / (2 * ARROW_SPAN)
+                pr.append(_arc_arrow(rho, a0, a1, K.SKY, wd, a, "arrow-" + key, glow=0.45))
+        end = CW.floor_to_screen(C14, RS, rho, EDGE_DEG)          # leader: from the label, outside the globe, to the cut end
         pr.append(T(spec, key, "note", (LX14, base), K.INK, a, align="right"))
-        pr.append(L([(LX14 + 14, base - CAP["note"] / 2), (tail[0] - 14, tail[1])], K.INK2, 2.5, 0.8 * a, name="leader-" + key))
-        # a share travels from this layer into the ground (the hand-off), as a glowing packet on the floor
+        if a > 0:
+            pr.append(L([(LX14 + 14, base - CAP["note"] / 2), end], "#0A0F18", 5.0, 0.55 * a, name="leader-halo-" + key, caps=False))
+            pr.append(L([(LX14 + 14, base - CAP["note"] / 2), end], K.INK2, 2.5, 0.9 * a, name="leader-" + key))
+        # the hand-off: comets leave this layer for the ground's band along the radius (V15), four per layer, staggered
         k = ["air", "sea", "core"].index(key)
-        s0 = t_hand + 0.15 * k
-        if s0 <= t <= s0 + 1.1:
-            q = ease((t - s0) / 1.0)
-            r = rho + (CW.LAYER_MID["ground"] - rho) * q
-            amid = 8.0 + 10.0 * k
-            pts = [CW.floor_to_screen(C14, R14, r, amid - 5 + 10 * j / 6) for j in range(7)]
-            pr.append(L(pts, K.SKY, 12, math.sin(math.pi * min(1.0, (t - s0) / 1.1)), glow=1.2, name="packet-" + key))
+        rg = CW.LAYER_MID["ground"]
+        for j in range(6):
+            s0 = t_hand + 0.10 * k + 0.26 * j
+            life = 1.4
+            if s0 <= t <= s0 + life:
+                q = ease((t - s0) / life)
+                q0 = ease(max(0.0, (t - s0) / life - 0.40))
+                ang = -30.0 + 12.0 * j
+                pts = [CW.floor_to_screen(C14, RS, rho + (rg - rho) * (q0 + (q - q0) * m / 7), ang) for m in range(8)]
+                pr.append(L(pts, K.SKY, 9, math.sin(math.pi * (t - s0) / life) ** 0.7, glow=1.1, name="packet-" + key))
     # the ground row: 'ground: stopped' until the hand-off, then the ground's own east arrow and 'spin is conserved'
-    gy = 620
-    gt = CW.floor_to_screen(C14, R14, CW.LAYER_MID["ground"], -ARROW_SPAN - 3)
+    gy = 625
+    gend = CW.floor_to_screen(C14, RS, CW.LAYER_MID["ground"], EDGE_DEG)
     a_g = 1.0 - 0.55 * fade(t, t_hand, 0.5) - 0.45 * fade(t, c["ground_arrow_label"], 0.4)
     pr.append(T(spec, "ground", "note", (LX14, gy), K.INK2, a_g, align="right"))
-    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), (gt[0] - 14, gt[1])], K.INK2, 2.5, 0.8, name="leader-ground"))
-    span = 3 * GIVE_DEG * ease((t - t_hand - 0.5) / 1.0)
+    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55, name="leader-halo-ground", caps=False))
+    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9, name="leader-ground"))
+    span = ar["ground"]
     if span > 0.5:
-        pr.append(_arc_arrow(CW.LAYER_MID["ground"], -span / 2, span / 2, K.SKY, 7, 1.0, "arrow-ground", glow=0.45))
+        pr.append(_arc_arrow(CW.LAYER_MID["ground"], -span / 2, span / 2, K.SKY, 5.0 + 5.0 * span / (3 * GIVE_DEG), 1.0,
+                             "arrow-ground", glow=0.45))
     pr.append(T(spec, "conserved", "note", (LX14, gy), K.TAKEAWAY, fade(t, c["ground_arrow_label"]), align="right",
                 replaces="ground"))
-    state = {"flow": flow14(spec, t), "band": ease((t - t_hand - 0.4) / 1.0), "give": give, "span": span}
+    state = {"flow": flow14(spec, t), "band": ease((t - t_hand - 0.4) / 1.0), "give": give, "span": span,
+             "arrows": ar}
     return pr, state
 
 
@@ -634,7 +688,7 @@ def picture_14(spec, st, i, n, params, prev=None):
     import cutaway as CW
     pic = G.view("G-space", params, i, n)
     cp = dict(params["cutaway"])
-    img, (x0, y0) = CW.render(C14, R14, cp, st["flow"], glow_band=st["band"])
+    img, (x0, y0) = CW.render(C14, rs14(), cp, st["flow"], glow_band=st["band"])
     cp_ = np.zeros((H, W, 4), np.float32)
     hh, ww = img.shape[:2]
     ya, xa = max(0, y0), max(0, x0)
@@ -797,7 +851,7 @@ def run(n: int, out_dir: Path, stills=None):
     want = sorted(stills or range(nf))
     written = []
     for i in want:
-        prev = scene(spec, max(0, i - 0.5) / FPS)[1] if i else None
+        prev = scene(spec, max(0, i - SHUTTER) / FPS)[1] if i else None
         frame, _ = render_frame(spec, params, i, nf, vig, prev)
         if ff:
             ff.stdin.write(frame.tobytes())

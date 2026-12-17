@@ -4,7 +4,7 @@
   "duration": 11.5833,
   "case_tag": "Case 2: a slow fade",
   "plan_row": "direction-manifest-v4.md table 2, shot 17 (T5 Cross-section); table 1 duration 11.2 s (S19-S20, 28 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 278 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 278 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 2: a slow fade",
     "schematic, not to scale",
@@ -76,5 +76,5 @@
   "notes": "Plan cue 9.6 says label 'about a 22-hour day'; contract es04 says the marker reads '600 million years ago: about 22-hour day (one estimate)'. Contract followed: the label reads 'about 22-hour day'. The ellipse is exaggerated and carries the caption; the exaggeration is never shown as a number. The centrifugal and spin arrows are unlabelled because the plan gives them no text.",
   "duration_plan": 11.2,
   "frames": 278,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"
 }

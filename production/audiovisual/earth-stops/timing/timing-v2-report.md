@@ -12,17 +12,17 @@ Written by `make_timing.py` from the 12 takes of 17 December 2026 and `direction
 | Rule | Figure | Limit | Result |
 |---|---|---|---|
 | Master length | 556.6 s | 480 to 600 s | PASS |
-| Counted plate share | 242.3 s of 556.6 s = 43.5% | at least 35.0% | PASS |
-| Longest stretch without a real change | 5.63 s (shot 34) | at most 6.0 s | PASS |
+| Counted plate share | 236.7 s of 556.6 s = 42.5% | at least 35.0% | PASS |
+| Longest stretch without a real change | 4.96 s (shot 08) | at most 6.0 s | PASS |
 | Longest run in one visual mode | 37.7 s (shots 01 to 05) | at most 40.0 s | PASS |
 | Longest run with no rendered planet | 32.5 s (shots 20 to 22) | at most 40.0 s | PASS |
-| Newly rendered moving seconds | 45.38 s = 1089 frames | at most 46.0 s (plan 45.0 s; override by root, 2026-12-17T11:44Z, reason in timing-overrides-v2.json) | PASS |
+| Newly rendered moving seconds | 43.92 s = 1054 frames | at most 46.0 s (plan 45.0 s; override by root, 2026-12-17T11:44Z, reason in timing-overrides-v2.json) | PASS |
 | 'not at a standstill' before the end card | 3.31 s | at least 3.0 s | PASS |
 | Pauses in all (12 of them) | 14.08 s (plan 14.5 s) | at least 12.0 s | PASS |
 
-- Clips: MV-1 360 frames (plan 355); MV-2 238 frames (plan 221); MV-3 491 frames (plan 482). A clip is as long as its own shots at their measured length; a reuse shot keeps its planned offset into its host shot.
-- Real-change stretch: 302 spoken cue anchors placed on the word nearest the plan's own offset, 41 unspoken cues kept at their offset (1 of them past the shot's end and left out), 20 unplaced. Highlights, pulses and holds and MOVING shots are not counted, as in the checker.
-- Longest run with no counted plate shot (no limit): 71.7 s (shots 47 to 52).
+- Clips: MV-1 360 frames (plan 355); MV-2 238 frames (plan 221); MV-3 456 frames (plan 482). A clip is as long as its own shots at their measured length; a reuse shot keeps its planned offset into its host shot.
+- Real-change stretch: 322 spoken cue anchors placed on the word nearest the plan's own offset, 41 unspoken cues kept at their offset (0 of them past the shot's end and left out), 0 unplaced. Highlights, pulses and holds and MOVING shots are not counted, as in the checker.
+- Longest run with no counted plate shot (no limit): 72.3 s (shots 47 to 52).
 
 ## Pauses, planned against measured
 
@@ -37,7 +37,7 @@ More than 12 per cent from the overall pace: p02 135.9 (-12.7%); p05 119.7 (-23.
 
 ## Shots (plan = 0.4 s a word plus pause at 150 wpm; measured = whole frames)
 
-Shorter than 2.0 s: 27, 58. More than 30 per cent from plan: 16 (+46%), 26 (-32%), 32 (-34%), 49 (+73%), 53 (+38%). Flagged: 7 of 65.
+Shorter than 2.0 s: 27, 58. More than 30 per cent from plan: 16 (+46%), 26 (-32%), 32 (-31%), 49 (+62%). Flagged: 6 of 65.
 
 | Shot | Start | Plan s | Measured s | Diff s | Diff % | Flag |
 |---|---|---|---|---|---|---|
@@ -70,41 +70,41 @@ Shorter than 2.0 s: 27, 58. More than 30 per cent from plan: 16 (+46%), 26 (-32%
 | 27 | 3:47.3 | 2.4 | 1.88 | -0.53 | -22 | <2.0 |
 | 28 | 3:49.2 | 6.4 | 5.50 | -0.90 | -14 |  |
 | 29 | 3:54.7 | 6.0 | 4.54 | -1.46 | -24 |  |
-| 30 | 3:59.3 | 16.4 | 15.29 | -1.11 | -7 |  |
-| 31 | 4:14.5 | 3.2 | 3.38 | +0.17 | +5 |  |
-| 32 | 4:17.9 | 10.2 | 6.71 | -3.49 | -34 | >30% |
-| 33 | 4:24.6 | 12.8 | 13.92 | +1.12 | +9 |  |
-| 34 | 4:38.5 | 8.4 | 7.25 | -1.15 | -14 |  |
-| 35 | 4:45.8 | 12.6 | 11.21 | -1.39 | -11 |  |
-| 36 | 4:57.0 | 6.0 | 7.08 | +1.08 | +18 |  |
-| 37 | 5:04.1 | 5.6 | 6.92 | +1.32 | +24 |  |
-| 38 | 5:11.0 | 4.8 | 5.21 | +0.41 | +8 |  |
-| 39 | 5:16.2 | 12.0 | 10.96 | -1.04 | -9 |  |
-| 40 | 5:27.2 | 6.4 | 6.29 | -0.11 | -2 |  |
-| 41 | 5:33.5 | 12.0 | 12.54 | +0.54 | +5 |  |
-| 42 | 5:46.0 | 7.4 | 5.88 | -1.52 | -21 |  |
-| 43 | 5:51.9 | 10.0 | 9.75 | -0.25 | -2 |  |
-| 44 | 6:01.6 | 8.0 | 7.96 | -0.04 | -1 |  |
-| 45 | 6:09.6 | 12.4 | 10.67 | -1.73 | -14 |  |
-| 46 | 6:20.3 | 5.2 | 5.75 | +0.55 | +11 |  |
-| 47 | 6:26.0 | 6.4 | 7.00 | +0.60 | +9 |  |
-| 48 | 6:33.0 | 17.4 | 14.12 | -3.27 | -19 |  |
-| 49 | 6:47.1 | 6.0 | 10.38 | +4.38 | +73 | >30% |
-| 50 | 6:57.5 | 15.4 | 14.79 | -0.61 | -4 |  |
-| 51 | 7:12.3 | 13.2 | 15.96 | +2.76 | +21 |  |
-| 52 | 7:28.3 | 11.9 | 9.42 | -2.48 | -21 |  |
-| 53 | 7:37.7 | 3.2 | 4.42 | +1.22 | +38 | >30% |
-| 54 | 7:42.1 | 15.6 | 16.12 | +0.53 | +3 |  |
-| 55 | 7:58.2 | 12.4 | 9.58 | -2.82 | -23 |  |
-| 56 | 8:07.8 | 8.8 | 7.25 | -1.55 | -18 |  |
-| 57 | 8:15.0 | 4.4 | 3.33 | -1.07 | -24 |  |
-| 58 | 8:18.4 | 2.4 | 1.88 | -0.53 | -22 | <2.0 |
-| 59 | 8:20.3 | 4.2 | 2.96 | -1.24 | -30 |  |
-| 60 | 8:23.2 | 12.0 | 14.79 | +2.79 | +23 |  |
-| 61 | 8:38.0 | 7.2 | 7.83 | +0.63 | +9 |  |
-| 62 | 8:45.8 | 7.6 | 6.42 | -1.18 | -16 |  |
-| 63 | 8:52.3 | 12.0 | 10.17 | -1.83 | -15 |  |
-| 64 | 9:02.4 | 8.7 | 9.67 | +0.97 | +11 |  |
+| 30 | 3:59.3 | 16.4 | 16.83 | +0.43 | +3 |  |
+| 31 | 4:16.1 | 3.2 | 3.17 | -0.03 | -1 |  |
+| 32 | 4:19.3 | 10.2 | 7.04 | -3.16 | -31 | >30% |
+| 33 | 4:26.3 | 12.8 | 14.08 | +1.28 | +10 |  |
+| 34 | 4:40.4 | 8.4 | 6.46 | -1.94 | -23 |  |
+| 35 | 4:46.8 | 12.6 | 12.21 | -0.39 | -3 |  |
+| 36 | 4:59.0 | 6.0 | 6.75 | +0.75 | +12 |  |
+| 37 | 5:05.8 | 5.6 | 6.29 | +0.69 | +12 |  |
+| 38 | 5:12.1 | 4.8 | 5.38 | +0.57 | +12 |  |
+| 39 | 5:17.5 | 12.0 | 11.92 | -0.08 | -1 |  |
+| 40 | 5:29.4 | 6.4 | 5.54 | -0.86 | -13 |  |
+| 41 | 5:34.9 | 12.0 | 12.08 | +0.08 | +1 |  |
+| 42 | 5:47.0 | 7.4 | 6.58 | -0.82 | -11 |  |
+| 43 | 5:53.6 | 10.0 | 9.21 | -0.79 | -8 |  |
+| 44 | 6:02.8 | 8.0 | 8.58 | +0.58 | +7 |  |
+| 45 | 6:11.4 | 12.4 | 11.17 | -1.23 | -10 |  |
+| 46 | 6:22.5 | 5.2 | 4.92 | -0.28 | -5 |  |
+| 47 | 6:27.5 | 6.4 | 6.54 | +0.14 | +2 |  |
+| 48 | 6:34.0 | 17.4 | 15.12 | -2.27 | -13 |  |
+| 49 | 6:49.1 | 6.0 | 9.75 | +3.75 | +62 | >30% |
+| 50 | 6:58.9 | 15.4 | 15.08 | -0.32 | -2 |  |
+| 51 | 7:14.0 | 13.2 | 15.92 | +2.72 | +21 |  |
+| 52 | 7:29.9 | 11.9 | 9.88 | -2.02 | -17 |  |
+| 53 | 7:39.8 | 3.2 | 3.96 | +0.76 | +24 |  |
+| 54 | 7:43.7 | 15.6 | 15.50 | -0.10 | -1 |  |
+| 55 | 7:59.2 | 12.4 | 9.83 | -2.57 | -21 |  |
+| 56 | 8:09.0 | 8.8 | 6.79 | -2.01 | -23 |  |
+| 57 | 8:15.8 | 4.4 | 3.62 | -0.78 | -18 |  |
+| 58 | 8:19.5 | 2.4 | 1.92 | -0.48 | -20 | <2.0 |
+| 59 | 8:21.4 | 4.2 | 3.04 | -1.16 | -28 |  |
+| 60 | 8:24.4 | 12.0 | 15.46 | +3.46 | +29 |  |
+| 61 | 8:39.9 | 7.2 | 7.58 | +0.38 | +5 |  |
+| 62 | 8:47.5 | 7.6 | 6.08 | -1.52 | -20 |  |
+| 63 | 8:53.5 | 12.0 | 10.17 | -1.83 | -15 |  |
+| 64 | 9:03.7 | 8.7 | 8.38 | -0.33 | -4 |  |
 | 65 | 9:12.1 | 4.5 | 4.50 | +0.00 | +0 |  |
 
 ## Not determined or to note

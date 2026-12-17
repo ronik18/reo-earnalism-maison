@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-time every shot spec of the vector lane to the measured narration (timing-v1.json).
+"""Re-time every shot spec of the vector lane to the measured narration (timing-v2.json).
 
   retime.py            rewrite shots/shot-NN.json: duration and cue times from the timing file
   retime.py --check    change nothing; exit 1 if any spec is out of date with the timing file
@@ -13,10 +13,10 @@ Rules (the timing file's own, production/audiovisual/earth-stops/timing/make_tim
     cue's plan time `t_plan`; its master time minus the shot's start is the new `t`.
   - an unspoken cue (anchor "t") keeps its plan offset; if that would break the order of the cues, or run past the end,
     all unspoken cues of the shot are scaled by measured duration / plan duration and then held in order.
-  - a cue that shows text never starts later than 2.1 s before the end (kit rule K3: 1.5 s fully visible after the longest 0.6 s entrance), any other cue not later than 0.5 s before it; a `dur` that would pass the end is
+  - a cue that shows text never starts later than 2.2 s before the end (kit rule K3: 1.5 s fully visible after the longest, 0.7 s, entrance), any other cue not later than 0.5 s before it; a `dur` that would pass the end is
     shortened (`dur_plan` keeps the plan value). Every such adjustment is written in `retime_log`.
 The plan values stay beside the measured ones (`duration_plan`, cue `t_plan`, cue `dur_plan`), so a re-run after a
-re-recorded take is mechanical: replace timing-v1.json, run this script. The timing file's sha256 is in `timing_sha256`.
+re-recorded take is mechanical: replace the timing file, run this script. The timing file's sha256 is in `timing_sha256`.
 """
 from __future__ import annotations
 import argparse
@@ -29,11 +29,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-TIMING = ROOT / "production/audiovisual/earth-stops/timing/timing-v1.json"
+TIMING = ROOT / "production/audiovisual/earth-stops/timing/timing-v2.json"
+TIMING_SHA256 = "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"   # the pinned default (timing-v2); main() refuses the default file if its hash differs
 SHOTS = HERE / "shots"
 FPS = 24
 TAIL = 0.5          # latest start of a cue before the end of the shot (s)
-TAIL_TEXT = 2.1     # a cue that shows text starts at least this long before the end: longest entrance 0.6 s + 1.5 s fully visible (kit rule K3)
+TAIL_TEXT = 2.2     # a cue that shows text starts at least this long before the end: longest entrance 0.7 s (shot 62 'moon' label) + 1.5 s fully visible (kit rule K3)
 MIN_DUR = 0.6       # a shortened `dur` never goes below this
 WORD_STEP = 0.4     # the plan's seconds per word (150 wpm), used only to pick the nearest repeat of an anchor word
 
@@ -57,7 +58,7 @@ def load_timing(path: Path = TIMING) -> dict:
     return t
 
 
-def retime(spec: dict, timing: dict, tsha: str) -> dict:
+def retime(spec: dict, timing: dict, tsha: str, tname: str = "timing-v2.json") -> dict:
     """Return the retimed copy of one spec (pure; the input is not changed)."""
     s = json.loads(json.dumps(spec))
     n = s["shot"]
@@ -86,8 +87,13 @@ def retime(spec: dict, timing: dict, tsha: str) -> dict:
             continue
         hits = [j for j in range(row["words"]) if norm(words[w0 + j]) == norm(c["anchor"])] if w0 is not None else []
         if not hits:
-            raise SystemExit(f"shot {n}: anchor {c['anchor']!r} is not a word of the shot (words {row['first_word']}.."
-                             f"{row['first_word'] + row['words'] - 1})")
+            # An anchor that is not a word of its shot (a plan/timing mismatch; the 17 Dec 2026 timing-v2 file bounded
+            # shots 31 to 64 two words early until make_timing.py was fixed). Do not stop the run and do not guess a
+            # word: keep the plan offset (scaled with the shot if needed) and say so in retime_log.
+            log.append(f"anchor {c['anchor']!r} is not a word of the shot (words {row['first_word']}.."
+                       f"{row['first_word'] + row['words'] - 1} in the timing file): cue kept at its plan offset")
+            t_new.append(None)
+            continue
         j = min(hits, key=lambda j: (abs(WORD_STEP * j - off), j))
         t_new.append(round(w_start[w0 + j] - start_s, 4))
     # 2. unspoken cues: keep the offset; scale all of them together when that breaks the order or the end
@@ -127,7 +133,7 @@ def retime(spec: dict, timing: dict, tsha: str) -> dict:
     s["duration"] = dur
     s["frames"] = frames
     s["timing_sha256"] = tsha
-    s["timing"] = (f"measured: duration and cue times from timing-v1.json (frames {frames} at {FPS} fps, spoken cues on the "
+    s["timing"] = (f"measured: duration and cue times from {tname} (frames {frames} at {FPS} fps, spoken cues on the "
                    "start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep "
                    "the 150-wpm paper values; re-run retime.py after a re-recorded take")
     if log:
@@ -152,10 +158,12 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     timing = load_timing(a.timing)
     tsha = sha256(a.timing)
+    if a.timing == TIMING and tsha != TIMING_SHA256:
+        raise SystemExit(f"{a.timing.name} has sha256 {tsha[:12]}, the pinned default is {TIMING_SHA256[:12]}: pass --timing to use another file")
     stale = []
     for p in spec_files():
         old = json.loads(p.read_text(encoding="utf-8"))
-        new = retime(old, timing, tsha)
+        new = retime(old, timing, tsha, a.timing.name)
         if new != old:
             stale.append(p.name)
             if not a.check:

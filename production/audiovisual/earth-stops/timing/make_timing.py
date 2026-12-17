@@ -162,6 +162,16 @@ def load_checker():
         mod.SENTS[i] = " ".join(new[i:i + 1 + extra])
         mod.SWORDS[i] = mod.SENTS[i].split()
         mod.REPLACED = {"plan_sentence": i + 1, "v7": old[i], "new_sentences": new[i:i + 1 + extra]}
+        # The checker counted each shot's words from script v7 when it loaded.  A shot that holds the replaced
+        # sentence must be counted again from the new text, or every later shot starts that many words early
+        # (found 17 Dec 2026: 41 words kept for a 43-word sentence, shots 31 to 64 two words early).
+        for sh in mod.shots:
+            if (i + 1) in sh["sents"]:
+                if not re.fullmatch(r"S\d+(?:-S\d+)?", sh["span"]):
+                    raise SystemExit(f"STOP: shot {sh['n']:02d} splits the replaced sentence S{i + 1:02d}; re-plan its span by hand")
+                sh["w"] = sum(len(mod.SWORDS[k - 1]) for k in sh["sents"])
+        if sum(sh["w"] for sh in mod.shots) != sum(len(w) for w in mod.SWORDS):
+            raise SystemExit("STOP: the shots' words do not add up to the script's words")
     return mod
 
 

@@ -66,7 +66,8 @@ def test_cues_ordered_and_within_duration(n):
 
 
 # Strings the plan row does not spell out as quoted text but the rows list as figures or the contract words.
-ALLOWED_EXTRA = {9: set(), 11: set(), 17: {"about 22-hour day"}, 20: set(), 21: set(), 60: {"0", "1", "2", "3"}}
+# Shot 30: "about 29.5 Earth days" replaces the plan row's "about 29.5 of our days" (plan v4 amendment 2 clause 4, owner's 17 December sentence).
+ALLOWED_EXTRA = {9: set(), 11: set(), 17: {"about 22-hour day"}, 20: set(), 21: set(), 30: {"about 29.5 Earth days"}, 60: {"0", "1", "2", "3"}}
 
 
 @pytest.mark.parametrize("n", TRANCHE)
@@ -311,7 +312,7 @@ def test_every_variant_has_an_action_set():
 
 # ---- measured timing (retime.py)
 import hashlib, json as _json, math, subprocess, sys
-TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v1.json"
+TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v2.json"
 VEC = Path(__file__).resolve().parents[1]
 
 

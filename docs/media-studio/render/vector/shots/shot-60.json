@@ -4,7 +4,7 @@
   "duration": 15.4583,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 60 (T4 Chart); table 1 duration 12.0 s (S71, 30 words); values F-23",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 371 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 371 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "excess over 86,400 s, milliseconds",
@@ -69,7 +69,7 @@
       "t_plan": 0.0
     },
     {
-      "t": 2.7067,
+      "t": 2.7133,
       "anchor": "average",
       "action": "bar_grow",
       "dur": 1.6,
@@ -77,14 +77,14 @@
       "dur_plan": 1.6
     },
     {
-      "t": 3.9067,
+      "t": 3.9133,
       "anchor": "two",
       "action": "bar_label",
       "text": "bar_label",
       "t_plan": 4.0
     },
     {
-      "t": 5.7867,
+      "t": 5.7933,
       "anchor": "86,400",
       "action": "note_pulse",
       "args": {
@@ -93,21 +93,21 @@
       "t_plan": 5.6
     },
     {
-      "t": 9.4667,
+      "t": 9.4733,
       "anchor": "estimate",
       "action": "timeline",
       "text": "nasa",
       "t_plan": 7.6
     },
     {
-      "t": 11.4667,
+      "t": 11.4733,
       "anchor": "86,400",
       "action": "note",
       "text": "not_exact",
       "t_plan": 10.0
     },
     {
-      "t": 13.3583,
+      "t": 13.2583,
       "anchor": "1820",
       "action": "mark",
       "text": "since",
@@ -117,8 +117,8 @@
   "notes": "Bar value 2 is 'about 2 ms' (F-23) on an axis from 0 to 3 ms with the zoom note. The plan's 'NASA, 2015' marker has no cue time of its own; it is shown with the timeline at 7.6. The 5.6 cue is the plan's '86,400' beat: the figure inside the zoom note is brightened in amber and stays (a highlight, not a flash). The timeline is proportional (1820 to 2015) with no extra year labels. 'Today' tag per the plan.",
   "duration_plan": 12.0,
   "frames": 371,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
   "retime_log": [
-    "cue 6 (mark) moved from 14.3067 to 13.3583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 6 (mark) moved from 14.3133 to 13.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

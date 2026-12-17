@@ -72,10 +72,20 @@ def earth_pole(radius_px: float, rot_rad: float, sun_rad: float, p: dict) -> np.
     s = np.array([math.cos(sun_rad), math.sin(sun_rad), 0.0], np.float32)
     ndl = x * s[0] + y * s[1]                            # sun in the equatorial plane
     light = np.clip(ndl, 0, 1) ** 0.85
-    soft = np.clip((ndl + 0.06) / 0.18, 0, 1)
+    ts = float(p.get("term_soft", 0.0))
+    if ts > 0:                                           # v3 (R06): a wide, smooth, slightly reddened terminator
+        x_ = np.clip((ndl + ts * 0.5) / ts, 0, 1)
+        soft = x_ * x_ * (3 - 2 * x_)
+        light = np.clip(ndl + ts * 0.18, 0, 1) ** 0.9
+    else:
+        soft = np.clip((ndl + 0.06) / 0.18, 0, 1)
     lit = col * (float(p["ambient"]) + light * soft)[..., None]
+    if ts > 0:                                           # a reddish band where the light thins (R06)
+        tw = np.exp(-((ndl - ts * 0.10) / (ts * 0.32)) ** 2) * np.clip(soft * 1.4, 0, 1)
+        lit = lit + tw[..., None] * (_hex(p.get("term_tint", "#E8744A")) ** 2.2) * float(p.get("term_tint_gain", 0.2)) \
+            * (0.4 + col.mean(axis=2)[..., None])
     atm = _hex(p["atmosphere"]) ** 2.2
-    day = np.clip((ndl + 0.06) / 0.18, 0, 1)
+    day = soft if ts > 0 else np.clip((ndl + 0.06) / 0.18, 0, 1)
     if p.get("night"):                                   # look proof v2: the night side is a readable surface
         lights = _bilinear(_night(p["night"]), u, v)[..., None] * (1 - 0.7 * cc / max(float(p["cloud_gain"]), 1e-6))
         lit = lit + _hex(p.get("night_tint", "#FFC27A")) * lights * float(p["night_gain"]) * (1 - day)[..., None]

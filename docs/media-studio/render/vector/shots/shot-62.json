@@ -4,7 +4,7 @@
   "duration": 6.0833,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 62; table 1 duration 7.6 s (S73, 19 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 146 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 146 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "biggest influence",
@@ -26,26 +26,26 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.225,
+      "t": 1.2317,
       "anchor": "oceans",
       "action": "tide_arrows",
       "t_plan": 1.6
     },
     {
-      "t": 1.945,
+      "t": 1.9517,
       "anchor": "main",
       "action": "brake",
       "t_plan": 2.8
     },
     {
-      "t": 3.145,
+      "t": 3.1517,
       "anchor": "moon",
       "action": "moon",
       "text": "moon",
       "t_plan": 4.4
     },
     {
-      "t": 3.9833,
+      "t": 3.8833,
       "anchor": "tides",
       "action": "label",
       "text": "title",
@@ -55,8 +55,8 @@
   "notes": "Pole-on turning Earth (counter-clockwise, west to east seen from the north pole); tide-flow arrows run toward the Moon axis on both sides; the amber brake arrow opposes the blue spin arrow; the Moon is a plain disc, not to scale. The plan gives the arrows no text.",
   "duration_plan": 7.6,
   "frames": 146,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
   "retime_log": [
-    "cue 4 (label) moved from 5.225 to 3.9833: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (label) moved from 5.2317 to 3.8833: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

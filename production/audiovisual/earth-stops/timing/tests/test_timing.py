@@ -182,3 +182,34 @@ def test_moving_clips_recorded_with_cue_times(doc):
     shot2 = doc["shots"][1]
     t = [doc["words"]["start_s"][i] for i in range(shot2["first_word"] - 1, shot2["last_word"]) if doc["words"]["text"][i].strip(",.") == "stops"]
     assert stops[0]["into_clip_s"] == pytest.approx(t[0], abs=1e-3)
+
+
+# --- timing v2 (script v7.1): the replaced sentence is longer than the one the plan counted ------------------------
+@pytest.fixture(scope="module")
+def doc2():
+    return json.loads((HERE.parent / "timing-v2.json").read_text(encoding="utf-8"))
+
+
+def test_v2_shots_hold_every_word_once(doc2):
+    words = []
+    for s in doc2["shots"]:
+        if s["first_word"]:
+            assert s["last_word"] - s["first_word"] + 1 == s["words"]
+            words += list(range(s["first_word"], s["last_word"] + 1))
+    assert words == list(range(1, doc2["words"]["count"] + 1))
+
+
+def test_v2_whole_sentence_shots_start_and_end_on_a_sentence(doc2):
+    """Found 17 Dec 2026: shot 30 kept the old sentence's 41 words for a 43-word replacement, so shots 31 to 64
+    began two words early ("degrees Celsius. Unlike the Moon ...")."""
+    text = doc2["words"]["text"]
+    ends = (".", "?", "!", '."', '?"', ".'", ".)")
+    for s in doc2["shots"]:
+        if s["first_word"] and ":" not in s["span"]:
+            assert text[s["last_word"] - 1].endswith(ends), (s["shot"], text[s["last_word"] - 1])
+            if s["first_word"] > 1:
+                assert text[s["first_word"] - 2].endswith(ends), (s["shot"], text[s["first_word"] - 2])
+    s30 = next(s for s in doc2["shots"] if s["shot"] == 30)
+    assert s30["words"] == 43 and text[s30["last_word"] - 1] == "Celsius."
+    s31 = next(s for s in doc2["shots"] if s["shot"] == 31)
+    assert text[s31["first_word"] - 1] == "Unlike"
