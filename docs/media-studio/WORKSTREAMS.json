@@ -39,7 +39,7 @@
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "contract v2 frozen and governing; script v7.3 is the narration text; twelve takes recorded and machine-checked, NOT accepted: nothing has listened; timing v3 (master 8:50.3); Earth round 7 under independent review; vector look round 6 being made",
+   "status": "contract v2 frozen for script v7.3; script v7.4 (owner's passage 8 wording) is the narration text and contract v3 is not drafted; twelve takes machine-verified and heard by two validated models, NOT accepted: hearing HOLD on feeling and storytelling, which only a person can judge; timing v4 (master 8:50.75); plan amendment 4 drafted; Earth round 8 part one reviewed (bar not met), part two being made; diagram look passed its roll-out bar at proof v6, roll-out being made",
    "next_action": "script clearance second pass with rights/assets.json and rights/disclosure.json; verdicts on Earth round 7 and look round 6; ray-pass cache and timing-v3 lengths for the moving shots; then music, clips, mix, assembly, whole-film review",
    "blocker": "Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
    "evidence": [
@@ -167,7 +167,7 @@
    "dependencies": [
     "private hand-over of the bytes named in the manifests"
    ],
-   "status": "ACTIVE: contract draft unfrozen with zero allocations; LC-01, 02, 04 to 08 closed; LC-03 open for the full film; a bounded proof for one shot (6 Colab units, zero retries) is proposed and its ledger basis reproduced by the integration owner",
+   "status": "ACTIVE: draft PR 142 at a0ae406b; 60 of 62 historical still slots observed, 22 holds kept; contract draft unfrozen with zero allocations; LC-03 open for the full film; a bounded proof for one shot (6 Colab units, zero retries) is proposed, not dispatched",
    "next_action": "writer: bounded proof contract draft for f01s010-4 with qualifying references; integration owner: one independent review, then the freeze and the reservation",
    "blocker": "no accepted shot, scene or master; the two historical masters are in no readable store (any assembly carries a new hash); a full-film remake at the sensitivity case does not fit the 60-unit cap",
    "evidence": [

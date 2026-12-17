@@ -1,10 +1,10 @@
 {
- "at": "2026-12-17T19:42Z",
+ "at": "2026-12-17T20:11Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "7ea0a2ad",
+ "last_verified_remote_commit_before_this_checkpoint": "99160725",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "Earth round 8 part one is committed locally at 1302c128 (maker's state) and goes out with the next push; the look roll-out worker has files in flight under docs/media-studio/render/vector/; commit by path after its hand-back",
+ "uncommitted_work": "the two running workers' files: Earth lane (docs/media-studio/render/, round 8 part two) and vector lane (docs/media-studio/render/vector/, look roll-out); commit by path after each hand-back and check",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
@@ -14,14 +14,15 @@
   "Earth round 8 part two (independent-grade worker; disc views, then the round 8 review's limb items; started 19:21Z, 240-minute box)"
  ],
  "agents_note": "At most two at once. Read WORKSTREAMS.json before editing any path; Codex owns WS-B1, WS-B2, WS-C and WS-D paths.",
- "next_package": "P0-05 Earth round 8 (part one limb views running; part two grade, sea ice, frame counts, cache queued) and a fresh independent comparison; look proof v6 hand-back and review; clearance second pass with asset and disclosure records",
+ "next_package": "P0-05 Earth round 8 part two hand-back and a fresh independent comparison; diagram roll-out hand-back and independent review; re-timing of both lanes from timing v4; amendment 4 read and clearance second pass with asset and disclosure records; contract v3",
  "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Narration is at script v7.4 (owner, amendments section D: the two surnames are no longer spoken; standing authority for minor narration refinements is in AGENTS.md and references/autonomy.md). Takes: takes-20261217/takes-v4.json (p08-t05 new). Verified: two recognisers 12 CLEAN, meters, both Gemini models per take and on the whole narration (voice/gemini-review/narration-listening-v7.4-20261217.json). voice/narration-verification.json: hearing HOLD for one reason only, feeling and storytelling quality, which no model can judge (round r13); a person's listening settles it; it does not block the mix. NEXT, in order: (1) hand-backs of the two workers (vector look roll-out; Earth round 8 part two, started 19:21Z, 240-minute box): verify tests, view contact sheets, commit by path, fresh independent review. (2) After the vector hand-back (same files): plan amendment for shot 39 (the on-screen citation 'Deguen and Lasbleis, lecture notes', cue words re-anchored to the new sentence), timing v4 from p08-t05 (52.689 s; was 52.114 s), re-time vector specs and Earth shot files. (3) Contract v3 naming script v7.4 and check-script-v7.4.py, R-C4 without the two names; freeze only with the owner's own words (section D covers the wording; record the reasoning or ask). (4) When a worker slot frees: independent factual read of the C36 sentence (R-A5) and S43, clearance second pass for v7.4 with Codex's EI 2025 figures to confirm for S64 / F-28.2, rights/assets.json, rights/disclosure.json (scratch brief-clearance-v2.md must be retargeted to v7.4). (5) GQ-07: the economy profile's 1,024-token cap fails under medium thinking (docs/media-studio/gemini/claims-calibration-20261217/README.md). (6) Then: music job (Colab first, six tries 3.5 minutes apart, then RunPod inside US$15), moving clips, mix to -14 LUFS, audio-check, assembly, captions, whole-film review with --purpose release, gate, the owner's release decision.",
  "then": "Production record for earth-stops (series source, fact check, rights) after the clearance record; music job Colab first then RunPod inside the managed-GPU part; clips on a GPU after the measured time; mix to -14 LUFS; audio-check; assembly and captions; independent whole-film review; rights/assets.json and rights/disclosure.json; release decision by the gate; the owner's release decision.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
-  "plan amendment for shot 39 (on-screen citation), timing v4, contract v3 for script v7.4 (after the vector roll-out hand-back)",
-  "script clearance second pass for v7.4, the C36 sentence and S43 re-read, Codex's EI 2025 figures for S64 to confirm, rights/assets.json and rights/disclosure.json (independent reviewer; brief-clearance-v2.md)",
-  "one independent review of Codex's bounded Selfish Giant proof draft (PR 142 at 6d5d24a5, readiness HOLD)",
+  "independent read of plan amendment 4 (shot 39 citation, authors' initials), then contract v3 for script v7.4",
+  "script clearance second pass for v7.4: the C36 sentence and S43 re-read, Codex's EI 2025 figures for S64 to confirm, rights/assets.json and rights/disclosure.json (independent reviewer; brief-clearance-v2.md must be retargeted from v7.3 to v7.4)",
+  "one independent review of Codex's bounded Selfish Giant proof draft (PR 142 at a0ae406b, readiness HOLD)",
   "direction manifest rows PL-1, PL-9, PL-13 (plan text the round 7 review found contradictory or undecided: N9, N12, N13)"
- ]
+ ],
+ "dashboard": "P0_CRITICAL_PATH.md section 4a (20:11Z) is the current dashboard for both agents"
 }
