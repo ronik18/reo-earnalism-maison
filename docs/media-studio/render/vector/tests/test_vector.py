@@ -360,3 +360,60 @@ def test_dwell_rule_refuses_late_text():
 
 def test_transparent_flag_present():
     assert "--transparent" in (VEC / "render.py").read_text(encoding="utf-8")
+
+
+# ---- retime.py refuses a spoken cue whose anchor word is gone (review VT-01)
+def _retime_mod():
+    import retime
+    return retime
+
+
+def _spec06_with_absent_anchor():
+    d = copy.deepcopy(spec(6))
+    cue = next(c for c in d["cues"] if c["anchor"] == "body")
+    cue["anchor"] = "DELIBERATELY_ABSENT_TOKEN"
+    return d, cue
+
+
+def test_retime_refuses_a_spoken_cue_whose_anchor_is_not_a_word_of_its_shot():
+    rt = _retime_mod()
+    timing = rt.load_timing()
+    d, cue = _spec06_with_absent_anchor()
+    with pytest.raises(ValueError) as e:
+        rt.retime(d, timing, rt.sha256(rt.TIMING))
+    msg = str(e.value)
+    assert "shot 6" in msg and cue["action"] in msg and "DELIBERATELY_ABSENT_TOKEN" in msg
+
+
+def test_retime_check_exits_non_zero_on_a_missing_anchor(tmp_path, monkeypatch, capsys):
+    rt = _retime_mod()
+    d, _ = _spec06_with_absent_anchor()
+    (tmp_path / "shot-06.json").write_text(rt.dumps(d), encoding="utf-8")
+    monkeypatch.setattr(rt, "SHOTS", tmp_path)
+    assert rt.main(["--check"]) == 1
+    assert "DELIBERATELY_ABSENT_TOKEN" in capsys.readouterr().err
+    assert rt.main([]) == 1                                       # and the plain run refuses too, writing nothing
+    assert json.loads((tmp_path / "shot-06.json").read_text(encoding="utf-8"))["cues"] == d["cues"]
+
+
+def test_retime_unmeasured_ok_keeps_the_plan_offset_and_lists_the_cue():
+    rt = _retime_mod()
+    timing = rt.load_timing()
+    tsha = rt.sha256(rt.TIMING)
+    d, cue = _spec06_with_absent_anchor()
+    cue["unmeasured_ok"] = "the word is being re-recorded in script v7.2"
+    out = rt.retime(d, timing, tsha)
+    i = d["cues"].index(cue)
+    assert out["cues"][i]["t"] == cue["t_plan"]                  # the plan offset, not the measured word time
+    assert [u["cue"] for u in out["unmeasured_cues"]] == [i]
+    u = out["unmeasured_cues"][0]
+    assert u["anchor"] == "DELIBERATELY_ABSENT_TOKEN" and u["reason"] == "the word is being re-recorded in script v7.2"
+    assert "NOT MEASURED" in out["timing"] and f"cue {i}" in out["timing"]
+    assert any("unmeasured_ok" in line for line in out["retime_log"])
+    assert not [p for p in S.problems(out) if "unmeasured" in p or "unknown" in p.lower()]      # the new keys are known to the validator
+    # a blank reason is not a reason
+    cue["unmeasured_ok"] = "  "
+    with pytest.raises(ValueError):
+        rt.retime(d, timing, tsha)
+    # the real specs carry no such key: nothing is unmeasured today
+    assert all("unmeasured_cues" not in spec(n) for n in TRANCHE)

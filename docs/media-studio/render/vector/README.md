@@ -1,5 +1,54 @@
 # Vector lane (Manim, deterministic)
 
+## Look proof v5 (17 December 2026): shots 14, 21, 11 again, answering the reviewer's five fixes and the open defects
+
+Maker's notes. **Not reviewed.** Nothing here is accepted or verified. Same three shots, same pipeline. Where this section and "Look proof v4" below disagree about a shot, this section is current. Evidence sheet: `evidence/look-proof-v5.jpg` (rows 14, 21, 11; first, middle, last frame). No balance, figure or model name is written here.
+
+### Work item 0: re-timing refuses an unmeasured spoken cue
+`retime.py` now raises `ValueError` naming shot, cue and anchor when a spoken cue's anchor is not a word of its shot. A cue that carries `"unmeasured_ok": "<reason>"` keeps its plan offset, is listed in the spec key `unmeasured_cues`, and the `timing` note names it. `--check` and a plain run exit 1 on a missing anchor and write nothing. The 18 specs are byte-identical (sha256 of every `shots/*.json` compared before and after; `retime.py --check` still reports 18 of 18 matching timing v2). Tests: the reproducer (shot-06 `body` cue anchor replaced by `DELIBERATELY_ABSENT_TOKEN`), the `--check` exit code, and the `unmeasured_ok` path.
+
+### Per defect (maker's disposition)
+| Id | Status | How |
+|---|---|---|
+| V31 (21: arc end) | fixed | the arc is centred on the crossing of the Sun line and star line 2 and runs from the star line to the Sun line; test checks both ends within 1 px at 1920x1080 |
+| V32 (21: label on a line) | fixed | `23 h 56 min` sits below star line 2, clear of every line (test: gap of at least 12 px on the last frame); V01 is carried inside it |
+| V26 (21: travelled path) | fixed, to be judged | the path is the orbit shifted left by 270 px with one head, ending level with the Earth's centre, so it never points into the disc; V06 is merged into it |
+| V33 (21: first star line) | fixed, to be judged | star line 1 starts at the start dot, and both lines end in a small still star mark beyond the arrowhead |
+| V20 (14: ground name) | fixed | label and leader are fully visible from first appearance to the last frame (restored every-frame test) |
+| V15 (14: hand-off glow) | fixed, to be judged | the glow is a thin pale line (4.5 px) and every arrowhead is drawn above it |
+| V35 (11: blocks) | fixed | all 24 copies have the same colour, alpha and glow |
+| V36 (11: laying) | fixed | steady laying over about 1.08 s, last copy lands on `twenty-four` |
+| V37 (21: `24 h`) | fixed | 14 to 17 px under star line 1 |
+| V09 (11: bracket and figure) | partly | bracket spans all 24 blocks and `24 x` hangs from its notch; it sits below the bar because above it would cross the planet; the middle of the frame (about x 700-1300, y 250-700) is still empty; planet 2.4 % smaller to keep the label in the safe box |
+| V18 (14: walls) | partly | walls lifted (0.78 to 0.92) and stronger strata; fills are still synthetic |
+| V29 (11: bar legibility) | fixed | on the last frame at 640x360 the lowest luma along the bar is 222 of 255, no dips |
+| V17 (14: leaders cross the globe) | not fixed | the core and ground leaders have no route to the labels that avoids the sphere |
+| V24 (14: sea shell) | not fixed | would need a new, unsourced drawing |
+| V22 (14: ground texture rate) | not fixed | low; kept so the ground does not turn faster than the other layers |
+| V34 | not fixed | acceptable with the narration |
+| V08, V19, V21, V23, V25, V27, V28, V30 | unchanged | held from v4 |
+
+### Tests changed in kind (reason each)
+- 21 chevron test became `test_21_travelled_path_runs_beside_the_earth_and_its_head_never_points_into_the_disc`: the chevron no longer exists.
+- 11 alternating-lightness assertion became "all copies identical": the request is the same lightness for all 24.
+- 11 "figure in the upper right" assertion became "figure under the bracket, right of the unit label": the figure moved with the bracket.
+- v4 `test_14_crust_identifiable_until_its_own_arrow_names_it` (weakened) replaced by `test_14_ground_is_named_on_every_frame_after_it_first_appears` (the v3 requirement restored).
+- New: arc ends on its lines, no line crosses a label on any sampled frame of 14, 21, 11 (plus a test that the check catches a line through a label), hand-off glow thin and below arrows, 11 copies laid over about a second under a bracket, star line 1 start and star marks.
+
+### Clips (1920x1080, 24 fps, in scratch, not in the repository)
+| Shot | Frames | Render | sha256 |
+|---|---|---|---|
+| 14 | 279 | 1603 s | `1dab80d3d9b8091f22e347bc92301d64b043d050d662d63fd5041c7b0f566296` |
+| 21 | 266 | 1418 s | `a4d2fd717fcdfff3ddb6a126f98080e765a0d52d07a67f82092020c3daf07330` |
+| 11 | 169 | 1034 s | `6e3c980fbc292f511a518a5bff70b1eabb118ff1e8f3e399e0509eb69107df92` |
+
+Caption zone and outside-safe-box check: 0 frames over luma 120 in all three.
+
+### What still looks wrong to the maker
+- 11: the middle of the frame is empty; the bracket is below the bar, not above it.
+- 14: `ground: stopped` sits beside a growing arrow (plan tension); leaders to core and ground cross the globe; wall fills are plain.
+- 21: the star marks are small still marks, not a drawn star field.
+
 ## Look proof v4 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v3 (V19 to V30 and the open v2 rows)
 
 Maker's notes. **Not reviewed.** Nothing here is accepted or verified; an independent reviewer judges the clips (bar: look spec v1
@@ -451,7 +500,7 @@ Changes: bigger label roles; shot 09 glyphs scaled 1.25 with an arrow grown from
 Dark slate ground, soft off-white ink, quiet grey structure; amber for the day-excess chart (plan), teal reserved for shot 63, sky blue for motion/direction arrows, warm yellow for the Sun. Hues differ in lightness as well as colour (colour-blind safe; contrast of every text colour on the ground checked >= 4.5 in tests). The contract names no numeric legibility threshold: the floors above are the lane's own. The render-time check also fails on text outside the safe box or overlapping other text on screen at the same time. Bars grow from zero; no flashes. Corner tag top-left (kit constant; compositing may move it). Cards (T9) carry a very faint dot field drifting slowly and constantly.
 
 ## Measured timing (retime.py)
-`production/audiovisual/earth-stops/timing/timing-v1.json` (sha256 recorded in every spec as `timing_sha256`, now d9cad2cf0a7c...) gives each shot's frames. `duration` = frames / 24 written floored to four decimals (Manim makes ceil(duration x 24) frames, so rounding up gives one frame too many); `frames` is stored beside it. A spoken cue (anchor is a word) moves to the start of that word (the repeat nearest the plan's 0.4 s per word); an unspoken cue (anchor "t") keeps its plan offset, scaled with the shot if order or tail would break. The 150-wpm values stay beside them as `t_plan`, `dur_plan`, `duration_plan`. A cue that shows text is held back so at least 2.1 s remain (0.6 s entrance + 1.5 s fully visible, K3); the spec validator refuses a later one. `retime.py --check` exits 1 if any spec is stale. Shot 39's tag cue is pinned to frame 0 (anchor "t") on purpose: the plan puts it at 0.0 on 'one', which at measured timing is 0.215 s.
+`production/audiovisual/earth-stops/timing/timing-v1.json` (sha256 recorded in every spec as `timing_sha256`, now d9cad2cf0a7c...) gives each shot's frames. `duration` = frames / 24 written floored to four decimals (Manim makes ceil(duration x 24) frames, so rounding up gives one frame too many); `frames` is stored beside it. A spoken cue (anchor is a word) moves to the start of that word (the repeat nearest the plan's 0.4 s per word); an unspoken cue (anchor "t") keeps its plan offset, scaled with the shot if order or tail would break. The 150-wpm values stay beside them as `t_plan`, `dur_plan`, `duration_plan`. A cue that shows text is held back so at least 2.1 s remain (0.6 s entrance + 1.5 s fully visible, K3); the spec validator refuses a later one. A spoken cue whose anchor is not a word of its shot is refused (look proof v5, review VT-01): `retime()` raises `ValueError` naming the shot, the cue and the anchor, and `retime.py` and `retime.py --check` exit 1 without writing anything; only a cue that carries `"unmeasured_ok": "<reason>"` in its spec is kept at its plan offset, and it is then listed under `unmeasured_cues` and named in the spec's `timing` note. `retime.py --check` exits 1 if any spec is stale. Shot 39's tag cue is pinned to frame 0 (anchor "t") on purpose: the plan puts it at 0.0 on 'one', which at measured timing is 0.215 s.
 Frame check: all 18 videos rendered, ffprobe frame count equals `frames` for every shot (0 mismatches): 06 271, 09 194, 10 248, 11 169, 12 165, 14 279, 17 278, 20 205, 21 267, 25 156, 30 361, 32 168, 33 338, 35 293, 39 286, 51 382, 60 371, 62 146.
 
 ## Measured render times (this machine, shared with the Blender render, 1920 x 1080, 24 fps, one at a time, niced; wall clock incl. ffmpeg)

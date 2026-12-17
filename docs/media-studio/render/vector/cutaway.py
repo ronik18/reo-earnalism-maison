@@ -213,7 +213,7 @@ def render(C, R, p: dict, t_flow: dict, glow_band=None) -> tuple:
     fc = _sample_streak(st, rho / AIR, (al - t_flow["core"]) / (2 * math.pi) % 1.0)[..., None]
     core_c = core_col * (0.78 + 0.12 * tex) + np.where(floor, fc * 0.85, 0) * _hex("#FFF2CC")
     # rock (the ground): lit, textured strata, flowing only after the hand-off (its own slow turn)
-    strata = 0.06 * np.sin(rho * 60.0)[..., None]
+    strata = np.where(face == 0, 0.06, 0.13)[..., None] * np.sin(rho * 60.0)[..., None]   # v5 (V18): clearer strata on the walls
     rock_col = _hex("#7A6551") * (1 - (rho[..., None] - CORE) / (ROCK - CORE) * 0.35)
     fr = _sample_streak(_streaks(29), rho / AIR, (al - t_flow["ground"]) / (2 * math.pi) % 1.0)[..., None]
     # V22: on the floor the rock's grain is drawn in (radius, angle) and carried round by the ground's own turn, so the
@@ -230,7 +230,7 @@ def render(C, R, p: dict, t_flow: dict, glow_band=None) -> tuple:
     for r0 in (CORE, ROCK):
         out = out + (np.exp(-((rho - r0) / 0.006) ** 2) * 0.35)[..., None] * _hex("#F3EFE6")
     # walls darker than the floor, so the floor (where the flow is drawn) leads
-    out = np.where(floor, out, out * 0.78)
+    out = np.where(floor, out, out * 0.92)      # v5 (V18): the walls a little less dark than v4's 0.78, so the section reads as material
     # V18 depth: occlusion in the creases (the seam where the walls meet, and the wall's foot on the floor), a darker
     # edge along each cut end, and a faint fall-off toward the rim so the cut reads as a section with thickness
     qy = _crease(g, c)

@@ -15,7 +15,7 @@ DWELL_START = MIN_DWELL_S + ENTER_MAX      # a text cue starts at least this lon
 
 TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues",
             "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log",
-            "finish"}
+            "finish", "unmeasured_cues"}
 FINISH_KEYS = {"ground", "camera", "insets", "picture"}
 PICTURES = ("earth-orbit", "earth-escape", "cutaway")   # look proof v2: pictures.py draws the whole shot
 CAMERA_KEYS = {"cue", "t", "scale", "look", "delay"}
@@ -59,7 +59,7 @@ def amendment_allowed(spec: dict) -> set:
         return strings
     return set()
 REQUIRED = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues"}
-CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts", "t_plan", "dur_plan"}
+CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts", "t_plan", "dur_plan", "unmeasured_ok"}
 
 # Allowed cue verbs per template (the scene for each template implements exactly these). A template with
 # params.variant uses the verbs of "TEMPLATE:variant"; without a variant, the plain template entry.

@@ -125,23 +125,90 @@ def test_21_star_direction_is_two_still_parallel_lines_running_off_frame_and_no_
                 assert math.hypot(p["c"][0] - g["earth"][0], p["c"][1] - g["earth"][1]) > P.S21_R
 
 
-def test_21_travelled_path_follows_the_orbit_and_its_arrowhead_does_not_point_into_the_disc():
-    """v4 (V26): the travelled path is the orbit from the start dot to the Earth's trailing edge; its one arrowhead is
-    half way along it, pointing along the orbit, and is clear of the disc."""
+def test_21_first_star_line_starts_at_the_start_dot_and_both_lines_end_at_a_still_star_mark():
+    """v5 (V32, V01): the first star line starts at the start dot (hidden only where the Earth's disc is, its dashes stay
+    where they are), and each line ends in an arrowhead and, beyond it, a still star mark on the line's own row: the
+    marks are the same on every frame, so the lines visibly point at a fixed star."""
     d = spec(21)
-    for t in (5.0, 7.0, float(d["duration"])):
+    c = P.cues(d)
+    E0 = (P.S21_SUN[0] - P.S21_D, P.S21_SUN[1])
+    seen = {}
+    for t in [x for x in frames(d, 2) if x >= c["earth_and_stars"]] + [float(d["duration"])]:
         prims, g = P.scene_21(d, t)
+        first = [p for p in prims if p.get("name") == "star-line-start"][0]
+        assert first["pts"][0] == E0                                           # starts at the start dot
+        assert first["clip_out"][1] == P.S21_R + 14 and first["clip_out"][0] == g["earth"]   # only the disc hides it
+        for nm in ("star-line-start", "star-line"):
+            ln = [p for p in prims if p.get("name") == nm][0]
+            head = [p for p in prims if p.get("name") == nm + "-head"][0]
+            mk = [p for p in prims if p.get("name") == nm.replace("line", "mark")][0]
+            assert mk["c"][1] == ln["pts"][0][1] and mk["c"][0] > head["pts"][-1][0] + head["head"]       # beyond the arrowhead, on the row
+            seen.setdefault(nm, set()).add(mk["c"])
+    assert all(len(v) == 1 for v in seen.values())                              # the star marks never move
+    # the visible part of the first line reaches the start dot once the Earth has left it, and never lies inside the disc
+    prims, g = P.scene_21(d, float(d["duration"]))
+    first = [p for p in prims if p.get("name") == "star-line-start"][0]
+    segs = P.visible_segments(first)
+    assert min(q[0] for s_ in segs for q in s_) < E0[0] + 30
+    for s_ in segs:
+        for q in s_:
+            assert math.hypot(q[0] - g["earth"][0], q[1] - g["earth"][1]) >= P.S21_R + 14 - 1e-6
+
+
+def test_21_travelled_path_runs_beside_the_earth_and_its_head_never_points_into_the_disc():
+    """v5 (V26, V06; replaces the v4 test of a chevron on the orbit): the step along the orbit is a path BESIDE the Earth,
+    the orbit shifted left by PATH_DX, from the level of the start dot to the level of the Earth's centre. Its one head points
+    the way the Earth travels, is level with the centre, and the ray along it never comes within a radius of the disc."""
+    d = spec(21)
+    c = P.cues(d)
+    n_checked = 0
+    for t in [x for x in frames(d, 2) if x >= c["turn"] + 0.2] + [float(d["duration"])]:
+        prims, g = P.scene_21(d, t)
+        path = [p for p in prims if p.get("name") == "orbit-step"]
+        if not path:
+            continue
+        path = path[0]
         E = g["earth"]
-        path = [p for p in prims if p.get("name") == "orbit-step"][0]
-        assert not path.get("head")                                   # no head at the disc
-        chev = [p for p in prims if p.get("name") == "orbit-chevron"][0]
-        tip = chev["pts"][-1]
-        assert chev["head"] and math.hypot(tip[0] - E[0], tip[1] - E[1]) > P.S21_R + 40
-        (xa, ya), (xb, yb) = chev["pts"]
-        dx, dy = tip[0] - P.S21_SUN[0], tip[1] - P.S21_SUN[1]         # the counter-clockwise orbit's tangent at the tip is (dy, -dx)
-        assert (xb - xa) * dy + (yb - ya) * (-dx) > 0                 # the chevron points the way the Earth travels
-        for q in path["pts"]:                                         # on the orbit circle
-            assert abs(math.hypot(q[0] - P.S21_SUN[0], q[1] - P.S21_SUN[1]) - P.S21_D) < 1e-6
+        n_checked += 1
+        assert path["head"] and not any(p.get("name") == "orbit-chevron" for p in prims)
+        for q in path["pts"]:                                             # the orbit, shifted left: clear of the disc by 60 px
+            assert abs(math.hypot(q[0] + P.PATH_DX - P.S21_SUN[0], q[1] - P.S21_SUN[1]) - P.S21_D) < 1e-6
+            assert math.hypot(q[0] - E[0], q[1] - E[1]) > P.S21_R + 60
+        tip, prev = path["pts"][-1], path["pts"][-2]
+        assert abs(tip[1] - E[1]) < 1e-6                                  # the head is level with the Earth's centre
+        assert abs(path["pts"][0][1] - P.S21_SUN[1]) < 1e-6                # and the tail with the start dot
+        dx, dy = tip[0] - prev[0], tip[1] - prev[1]
+        assert dy > 0                                                     # the way the Earth travels (down the orbit)
+        for k in range(0, 700, 10):                                       # the ray along the head never gets near the disc
+            r = (tip[0] + dx / math.hypot(dx, dy) * k, tip[1] + dy / math.hypot(dx, dy) * k)
+            assert math.hypot(r[0] - E[0], r[1] - E[1]) > P.S21_R + 20
+        ext = [p for p in prims if p.get("name") == "path-ext-head"][0]   # tied to the Earth's limb by an extension line
+        assert abs(ext["pts"][-1][0] - (E[0] - P.S21_R - 14)) < 1e-6
+    assert n_checked > 20
+
+
+def test_21_angle_arc_ends_exactly_on_its_two_lines_at_1920_by_1080():
+    """v5 (V31): the angle arc starts on the second star line and ends on the Sun line, within 1 px, on every frame it is
+    drawn (it used to run about 20 px past the star line into `23 h 56 min`)."""
+    d = spec(21)
+    c = P.cues(d)
+    y_star = P.geom21(d, c["label_star"])["earth"][1]
+    n = 0
+    for t in [x for x in frames(d, 1) if x >= c["sun_line"]] + [float(d["duration"])]:
+        prims, g = P.scene_21(d, t)
+        arc = [p for p in prims if p.get("name") == "angle-arc"][0]
+        if arc["alpha"] < 0.05:
+            continue
+        n += 1
+        x0, y0 = arc["pts"][0]
+        assert abs(y0 - y_star) < 1.0                                     # starts on the star line (it is horizontal at y_star)
+        sun = [p for p in prims if p.get("name") == "sun-line"][0]
+        (ax, ay), (bx, by) = sun["pts"]
+        x1, y1 = arc["pts"][-1]
+        dist = abs((bx - ax) * (ay - y1) - (ax - x1) * (by - ay)) / math.hypot(bx - ax, by - ay)
+        assert dist < 1.0                                                 # ends on the Sun line
+        assert all(q[1] <= y_star + 1.0 for q in arc["pts"])              # never crosses to the far side of the star line
+    assert n > 40
 
 
 def test_21_turn_takes_the_planned_two_seconds_and_blur_is_light():
@@ -323,18 +390,42 @@ def test_14_arrows_point_east_and_the_hand_off_conserves_the_drawn_total():
     assert not any(p.get("name") == "arrow-ground" for p in prims)
 
 
-def test_14_crust_identifiable_until_its_own_arrow_names_it():
-    """v4: `ground: stopped` and its leader stay until the ground's arrow has grown (label alpha at least 0.4 until then);
-    afterwards the arrow between sea and core, in its own band, names the ground (V20: the conclusion no longer takes its slot)."""
+def test_14_ground_is_named_on_every_frame_after_it_first_appears():
+    """v5 (V20; restores the v3 requirement that v4 weakened): from the frame its label first appears to the last frame,
+    `ground: stopped` is on screen at alpha 0.4 or more and its leader to the ground's band is present; once the ground's own
+    arrow grows, that arrow is there too. (Plan row 14 keeps the label on the ground bar while the small east arrow grows.)"""
     d = spec(14)
     c = P.cues(d)
-    for t in frames(d, 2):
+    first = None
+    for t in frames(d, 1):
         prims, _ = P.scene_14(d, t)
         lab = sum(p["alpha"] for p in prims if p.get("key") == "ground")
-        if t <= c["ground_arrow_start"] + 0.5:
-            assert lab >= 0.4 and any(p.get("name") == "leader-ground" and p["alpha"] > 0.4 for p in prims), t
+        if first is None and lab > 0.02:
+            first = t
+        if first is not None:
+            assert lab >= 0.4, t
+            assert any(p.get("name") == "leader-ground" and p["alpha"] > 0.4 for p in prims), t
         if t >= c["ground_arrow_label"]:
             assert any(p.get("name") == "arrow-ground" for p in prims), t
+    assert first is not None and first <= c["ground_arrow_start"]
+
+
+def test_14_hand_off_glow_is_a_thin_pale_line_and_every_arrow_is_drawn_above_it():
+    """v5 (V33): the hand-off's line of light is 6 px or thinner and paler than the arrows' blue, and it is drawn before the
+    arrows, so the arrowheads stay above it on every frame of the hand-off."""
+    d = spec(14)
+    c = P.cues(d)
+    n = 0
+    for i in range(int(c["ground_arrow_start"] * 24), int(float(d["duration"]) * 24)):
+        prims, _ = P.scene_14(d, i / 24)
+        names = [p.get("name", "") for p in prims]
+        packets = [k for k, nm in enumerate(names) if nm.startswith("packet-")]
+        arrows = [k for k, nm in enumerate(names) if nm.startswith("arrow-")]
+        for k in packets:
+            n += 1
+            assert prims[k]["width"] <= 6.0 and prims[k]["colour"] != P.K.SKY and prims[k]["alpha"] <= 0.85
+            assert all(k < j for j in arrows)                       # arrows are later in the list, so drawn on top
+    assert n > 20
 
 
 def test_14_not_final_is_a_statement_in_the_label_role_not_a_title_and_conclusion_spans_all_four_arrows():
@@ -525,14 +616,14 @@ def test_orbit_arc_is_not_joined_across_the_earth():
 # ---- v4 additions for shot 11 (V09, V29, V30, V08)
 
 def test_11_blocks_are_countable_at_phone_size_and_the_label_never_starts_behind_the_planet():
-    """V29: blocks at least 16 px tall (twice v3), neighbours differ in lightness, and no shaft shows through the gaps once
+    """V29: blocks at least 16 px tall (twice v3), all 24 share one lightness, and no shaft shows through the gaps once
     they are laid; V30: `escape speed` is never drawn over the planet or its unit arrows; V09: the figure is in the
-    upper right; V08: a dimension mark exactly the unit's length sits under the unit."""
+    under the bracket, right of the unit's label; V08: a dimension mark exactly the unit's length sits under the unit."""
     d = spec(11)
     prims, _ = P.scene_11(d, float(d["duration"]))
     copies = [p for p in prims if p.get("name") == "copy"]
     assert min(p["width"] for p in copies) >= P.BLOCK_H11 >= 16
-    assert all(copies[k]["alpha"] > copies[k + 1]["alpha"] + 0.25 for k in range(0, len(copies) - 1, 2))
+    assert len({(p["alpha"], p["glow"], p["colour"], p["width"]) for p in copies}) == 1     # v5 (V35; replaces the v4 test that required alternating lightness): all 24 the same
     shaft = [p for p in prims if p.get("name") == "escape"][0]
     assert shaft["alpha"] < 0.02                                                # no line shows through the gaps
     for t in frames(d):
@@ -541,8 +632,71 @@ def test_11_blocks_are_countable_at_phone_size_and_the_label_never_starts_behind
                 b = P.text_box(p)                                        # nearest point of the label's box to the planet's centre
                 nx, ny = min(max(P.E11[0], b[0]), b[2]), min(max(P.E11[1], b[1]), b[3])
                 assert math.hypot(nx - P.E11[0], ny - P.E11[1]) > P.R11 + 34, t       # clear of the limb and the unit arrows
-    ratio = [p for p in prims if p.get("key") == "ratio"][0]
-    assert P.text_box(ratio)[0] > 1100 and P.text_box(ratio)[3] < 600          # upper right, over the long arrow's head
+    ratio = [p for p in prims if p.get("key") == "ratio"][0]       # v5 (V09; replaces the v4 test "figure in the upper right"):
+    lab = [p for p in prims if p.get("key") == "ground"]            # the figure hangs under the bracket, right of the unit's label
+    assert P.text_box(ratio)[0] > max(P.text_box(p)[2] for p in lab) + 30 and P.text_box(ratio)[1] > P.YB11
     dim = [p for p in prims if p.get("name") == "unit-leader"][0]
     unit = [p for p in prims if p.get("name") == "unit"][0]
     assert abs((dim["pts"][1][0] - dim["pts"][0][0]) - (unit["pts"][1][0] - unit["pts"][0][0])) < 1e-9
+
+
+# ---- v5 additions
+
+@pytest.mark.parametrize("n", PROOF)
+def test_no_line_crosses_a_label_on_any_sampled_frame(n):
+    """Review fix 5 (V31, V37, look spec 7): on every 3rd frame and the last, no drawn piece of any line (dashes as drawn,
+    stroke width included) touches the box of any visible text, in output pixels after the camera."""
+    d = spec(n)
+    params = G.load_params()
+    ts = frames(d, 3) + [(int(d["frames"]) - 1) / FPS]
+    bad = []
+    for t in ts:
+        for gap, key, nm in P.line_label_gaps(d, t, params):
+            if gap <= 0.0:
+                bad.append((round(t, 2), key, nm, round(gap, 1)))
+    assert bad == []
+
+
+def test_line_label_check_catches_a_line_through_a_label(monkeypatch):
+    d = spec(21)
+    real = P.scene
+
+    def bad(sp, t):
+        pr, st = real(sp, t)
+        sid = [p for p in pr if p.get("key") == "sidereal"]
+        x, y = sid[0]["xy"] if sid else (900, 700)
+        return pr + [P.L([(x - 20, y - 15), (x + 200, y - 15)], "#FFFFFF", 3, 1.0, name="strike")], st
+    monkeypatch.setattr(P, "scene", bad)
+    assert any(g <= 0 and nm == "strike" for g, k, nm in P.line_label_gaps(d, float(d["duration"])))
+
+
+def test_21_labels_clear_every_line_by_at_least_12px_at_the_end():
+    d = spec(21)
+    gaps = P.line_label_gaps(d, (int(d["frames"]) - 1) / FPS)
+    assert min(g for g, k, nm in gaps) >= 12.0
+
+
+def test_11_copies_are_laid_over_about_a_second_ending_as_the_figure_lands_and_a_bracket_spans_them():
+    """v5 (V36, V09): the 24 copies are laid at a steady pace over 0.9 s or more, the last on `twenty-four`; the plan's bracket
+    spans all 24 (end to end, under the arrow) and the figure hangs from it."""
+    d = spec(11)
+    c = P.cues(d)
+    first = P.lay_time11(d, 0)
+    last = P.lay_time11(d, 23)
+    assert last == c["bracket"] and last - first >= 0.9
+    counts = [P.lay11(d, t) for t in frames(d)]
+    assert counts == sorted(counts) and max(counts) == 24
+    per_frame = [b - a for a, b in zip(counts, counts[1:])]
+    assert max(per_frame) <= 2                                       # at most two copies in a frame: it can be counted
+    prims, _ = P.scene_11(d, float(d["duration"]))
+    br = [p for p in prims if p.get("name") == "bracket"][0]
+    copies = [p for p in prims if p.get("name") == "copy"]
+    assert abs(br["pts"][0][0] - copies[0]["pts"][0][0]) < 1e-9 and abs(br["pts"][1][0] - copies[-1]["pts"][1][0]) < 1e-9
+    assert br["pts"][0][1] > P.Y11 + 14 and br["alpha"] > 0.8
+    notch = [p for p in prims if p.get("name") == "bracket-notch"][0]
+    hero = [p for p in prims if p.get("key") == "ratio"][0]
+    assert br["pts"][0][0] < notch["pts"][0][0] < br["pts"][1][0] and abs(notch["pts"][0][0] - hero["xy"][0]) < 1e-9
+    assert P.text_box(hero)[1] > notch["pts"][1][1]                  # the figure is under the notch
+    # nothing of the bracket before the figure starts to arrive
+    prims0, _ = P.scene_11(d, c["bracket"] - 0.05)
+    assert [p for p in prims0 if p.get("name") == "bracket"][0]["alpha"] < 0.02

@@ -11,6 +11,9 @@ Rules (the timing file's own, production/audiovisual/earth-stops/timing/make_tim
   - a spoken cue (anchor is a word) moves to the start of the word the plan anchors it on: among the words of the shot
     that equal the anchor (letters and digits only, lower case) the one whose plan offset 0.4 s * index is nearest the
     cue's plan time `t_plan`; its master time minus the shot's start is the new `t`.
+    A spoken cue whose anchor is not a word of its shot is refused (ValueError naming the shot, cue and anchor; --check exits
+    non-zero) unless the cue carries "unmeasured_ok": "<reason>": it then keeps its plan offset and is listed in the spec's
+    `unmeasured_cues` and in its `timing` note.
   - an unspoken cue (anchor "t") keeps its plan offset; if that would break the order of the cues, or run past the end,
     all unspoken cues of the shot are scaled by measured duration / plan duration and then held in order.
   - a cue that shows text never starts later than 2.2 s before the end (kit rule K3: 1.5 s fully visible after the longest, 0.7 s, entrance), any other cue not later than 0.5 s before it; a `dur` that would pass the end is
@@ -80,18 +83,25 @@ def retime(spec: dict, timing: dict, tsha: str, tname: str = "timing-v2.json") -
             c.setdefault("dur_plan", c["dur"])
     # 1. spoken cues on their words, unspoken at their plan offset
     t_new: list[float | None] = []
-    for c in cues:
+    unmeasured: list[dict] = []
+    for i, c in enumerate(cues):
         off = float(c["t_plan"])
         if c["anchor"] == "t":
             t_new.append(None)
             continue
         hits = [j for j in range(row["words"]) if norm(words[w0 + j]) == norm(c["anchor"])] if w0 is not None else []
         if not hits:
-            # An anchor that is not a word of its shot (a plan/timing mismatch; the 17 Dec 2026 timing-v2 file bounded
-            # shots 31 to 64 two words early until make_timing.py was fixed). Do not stop the run and do not guess a
-            # word: keep the plan offset (scaled with the shot if needed) and say so in retime_log.
+            # An anchor that is not a word of its shot: the script's wording changed, or the timing file bounds the shot
+            # wrongly. A spoken cue must not pass silently on a guess (review VT-01): refuse, unless the cue itself says,
+            # in the spec, why it is not measured ("unmeasured_ok": "<reason>"); it then keeps its plan offset and is listed.
+            reason = c.get("unmeasured_ok")
+            if not (isinstance(reason, str) and reason.strip()):
+                raise ValueError(f"shot {n}: cue {i} ({c['action']}) is anchored on {c['anchor']!r}, which is not a word of the "
+                                 f"shot (words {row['first_word']}..{row['first_word'] + row['words'] - 1} in the timing file); "
+                                 "fix the anchor or, if the cue cannot be measured, give the cue an 'unmeasured_ok' reason")
+            unmeasured.append({"cue": i, "action": c["action"], "anchor": c["anchor"], "reason": reason.strip()})
             log.append(f"anchor {c['anchor']!r} is not a word of the shot (words {row['first_word']}.."
-                       f"{row['first_word'] + row['words'] - 1} in the timing file): cue kept at its plan offset")
+                       f"{row['first_word'] + row['words'] - 1} in the timing file): cue kept at its plan offset (unmeasured_ok)")
             t_new.append(None)
             continue
         j = min(hits, key=lambda j: (abs(WORD_STEP * j - off), j))
@@ -136,6 +146,12 @@ def retime(spec: dict, timing: dict, tsha: str, tname: str = "timing-v2.json") -
     s["timing"] = (f"measured: duration and cue times from {tname} (frames {frames} at {FPS} fps, spoken cues on the "
                    "start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep "
                    "the 150-wpm paper values; re-run retime.py after a re-recorded take")
+    if unmeasured:
+        s["unmeasured_cues"] = unmeasured
+        s["timing"] += ("; NOT MEASURED (kept at the plan offset, reason in unmeasured_cues): "
+                        + ", ".join(f"cue {u['cue']} ({u['action']}, anchor {u['anchor']!r})" for u in unmeasured))
+    else:
+        s.pop("unmeasured_cues", None)
     if log:
         s["retime_log"] = log
     else:
@@ -160,14 +176,20 @@ def main(argv=None) -> int:
     tsha = sha256(a.timing)
     if a.timing == TIMING and tsha != TIMING_SHA256:
         raise SystemExit(f"{a.timing.name} has sha256 {tsha[:12]}, the pinned default is {TIMING_SHA256[:12]}: pass --timing to use another file")
-    stale = []
+    stale, todo = [], []
     for p in spec_files():
         old = json.loads(p.read_text(encoding="utf-8"))
-        new = retime(old, timing, tsha, a.timing.name)
+        try:
+            new = retime(old, timing, tsha, a.timing.name)
+        except ValueError as e:          # a spoken cue whose anchor is gone: refuse before anything is written
+            print(f"{p.name}: {e}", file=sys.stderr)
+            return 1
         if new != old:
             stale.append(p.name)
-            if not a.check:
-                p.write_text(dumps(new), encoding="utf-8")
+            todo.append((p, new))
+    if not a.check:
+        for p, new in todo:
+            p.write_text(dumps(new), encoding="utf-8")
     if a.check:
         if stale:
             print("out of date with the timing file: " + ", ".join(stale))
