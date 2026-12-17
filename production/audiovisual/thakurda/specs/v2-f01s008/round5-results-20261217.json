@@ -1,0 +1,121 @@
+{
+ "schema": "v2-f01s008-round-results/1",
+ "scene": "f01s008",
+ "written_at": "2026-12-17",
+ "addendum_to": "production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json",
+ "basis": "The one round 5 candidate on disk (edit/<job>/, not committed), hashed here and matched by sha256 to its row in review/still-review.json. Severities are the independent reviewer's, recorded as rated; the principal changed none. The picture is a generated still, not a clip and not a master.",
+ "authority": "Owner's decision of 17 Dec 2026, in their words: \"Retry shot 4 once\". A fifth iteration for shot 4 only, outside the frozen contract's budget (iterations_max 3): a deviation on the owner's decision, not a pass under the contract. Contract and standards are unchanged.",
+ "shots": {
+  "4": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round5-20261217",
+     "iteration": "round 5 (owner's decision, outside the contract's budget)",
+     "candidate": "c1",
+     "sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8",
+     "verdict": "defect",
+     "high": 1,
+     "medium": 6,
+     "low": 4,
+     "defects": [
+      {
+       "severity": "high",
+       "kind": "identity",
+       "detail": "The foreground neighbour at left has thick jet-black hair instead of the short ash-grey hair of the black-moustached neighbour in picture 3, and reads as a man of about 30 rather than 45."
+      },
+      {
+       "severity": "medium",
+       "kind": "subject",
+       "detail": "The foreground neighbour is not grinning; his mouth is only slightly parted in a neutral, attentive expression."
+      },
+      {
+       "severity": "medium",
+       "kind": "identity",
+       "detail": "Kailas babu wears close-fitting white trousers down to the ankles instead of the pleated white dhoti of his reference."
+      },
+      {
+       "severity": "medium",
+       "kind": "props",
+       "detail": "The bed is a plain modern-looking daybed with a low panel back and a pillow, not the carved low wooden chouki of the room plate."
+      },
+      {
+       "severity": "medium",
+       "kind": "place",
+       "detail": "The window top centre is a small high opening with a plain white frame, not the plate's wood-framed window with shutter, so the room only loosely matches picture 1."
+      },
+      {
+       "severity": "medium",
+       "kind": "artifact",
+       "detail": "The window bars are malformed: one horizontal bar runs across at a slant and the bars do not join a consistent grid."
+      },
+      {
+       "severity": "medium",
+       "kind": "style",
+       "detail": "The image is drawn in a flat, smooth vector look with no line texture or hatching, unlike the textured line art and shading of the room plate."
+      },
+      {
+       "severity": "low",
+       "kind": "identity",
+       "detail": "Kailas babu's white side hair shows only as a tuft behind his left ear; no tuft is visible above the right ear."
+      },
+      {
+       "severity": "low",
+       "kind": "identity",
+       "detail": "Kailas babu's chadar stripes are grey and pinkish-peach bands rather than the two grey stripes of his reference."
+      },
+      {
+       "severity": "low",
+       "kind": "identity",
+       "detail": "The neighbour's beige chadar shows no maroon border where it falls over his shoulder."
+      },
+      {
+       "severity": "low",
+       "kind": "light",
+       "detail": "The daylight is flat with no cast shadows from the figures or the bed, so the room has little sense of window light."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "candidates_reviewed": 1,
+  "clean_candidates": 0,
+  "shot_4": "The same high identity defect as round 4 remains: the foreground neighbour has black hair where the canon and his reference give short ash-grey hair, although the instruction stated the hair colour in its own clause and \"black hair, dark hair\" was in the negative. Kailas babu is on the chouki as in round 4. Six medium and four low defects are also listed.",
+  "after_round_5": {
+   "shots_with_a_candidate_without_high_defect": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "shots_whose_best_candidate_has_a_high_defect": [
+    4
+   ]
+  },
+  "standing": "No pick, adopt, sign-off, clip or master. Shot 4 has no candidate without a high defect after five rounds; the scene stays held. The owner asked for one retry and it is done; no further round is started without the owner's words.",
+  "automatic_check": "check-candidates reports the candidate not clean only because its per-kind review marks were unset at that moment (unreviewed: hands, faces, identity, extra_figure, lettering, edges, blood_red, review); the import check found no reference paste and no black band."
+ },
+ "spend": {
+  "runpod_usd_estimate": 0.3923,
+  "runpod_usd_counted_on_the_provider_ledger": 0.4,
+  "runpod_part_of_the_pilot_envelope_counted_usd": 7.47,
+  "runpod_part_cap_usd": 15,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_seconds": 669.0,
+  "colab_units_used": 0,
+  "colab_attempts": "nineteen answered attempts in three rounds (04:03 to 05:41 UTC), all refused (HTTP 503), before RunPod was used",
+  "refused_before_any_pod": [
+   "first request for this job (balance preflight, workflow run 49975632788, 04:29 UTC)"
+  ],
+  "workflow_runs": [
+   49985995836
+  ],
+  "note": "The figure is the workflow's estimate, settled on the provider ledger at that estimate; the console bill has not been read. No balance figure is recorded here."
+ }
+}

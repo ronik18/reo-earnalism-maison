@@ -268,9 +268,9 @@
    "area": "visual",
    "kind": "objective",
    "mandatory": true,
-   "text": "Rendered Earth plates (the earth-scene lane, still or moving, alone or under vector overlays) carry at least 35 per cent of the picture seconds. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
-   "threshold": "rendered Earth plates carry at least 35 per cent of the picture seconds of the master; zero generative shots unless the contract was revised first",
-   "procedure": "Shot-plan lane totals against the rendered timeline of the master."
+   "text": "Rendered Earth plates (the earth-scene lane, still or moving) carry at least 35 per cent of the picture seconds. A shot's seconds count only when the rendered planet fills at least a third of the frame area and overlay panels cover less than half of the visible planet. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
+   "threshold": "rendered Earth plates carry at least 35 per cent of the picture seconds of the master, counting only shots in which the planet fills at least a third of the frame and overlays cover less than half of it; zero generative shots unless the contract was revised first",
+   "procedure": "Shot-plan lane totals against the rendered timeline of the master; the frame-fill and overlay conditions are checked per shot on the master by the independent reviewer."
   },
   {
    "id": "R-D5",

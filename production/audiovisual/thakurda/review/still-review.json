@@ -2400,6 +2400,82 @@
    "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground neighbour at left has thick jet-black hair instead of the short ash-grey hair of the black-moustached neighbour in picture 3, and reads as a man of about 30 rather than 45.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The foreground neighbour is not grinning; his mouth is only slightly parted in a neutral, attentive expression.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "Kailas babu wears close-fitting white trousers down to the ankles instead of the pleated white dhoti of his reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The bed is a plain modern-looking daybed with a low panel back and a pillow, not the carved low wooden chouki of the room plate.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window top centre is a small high opening with a plain white frame, not the plate's wood-framed window with shutter, so the room only loosely matches picture 1.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artifact",
+     "detail": "The window bars are malformed: one horizontal bar runs across at a slant and the bars do not join a consistent grid.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "The image is drawn in a flat, smooth vector look with no line texture or hatching, unlike the textured line art and shading of the room plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu's white side hair shows only as a tuft behind his left ear; no tuft is visible above the right ear.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Kailas babu's chadar stripes are grey and pinkish-peach bands rather than the two grey stripes of his reference.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "The neighbour's beige chadar shows no maroon border where it falls over his shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The daylight is flat with no cast shadows from the figures or the bed, so the room has little sense of window light.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T06:16:51Z",
+   "canon_sha256": "e9431d1712dcbbcb0ad9c724672b0a8e5487a9a07d3ba16d9f97d5b46f97e240"
+  },
   "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab": {
    "key": "f01s008-4--c1",
    "kind": "still",

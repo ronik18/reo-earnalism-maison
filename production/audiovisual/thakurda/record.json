@@ -482455,6 +482455,53 @@
       },
       "path": "jobs/edit-thakurda-v2-f01s008-round5-20261217/edit.ipynb",
       "sha256": "7dc751bea798c96e3102087af4a429a610f364b7832b2c41e673f9376a203098"
+    },
+    {
+      "bytes": 883146,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "c647e5695c90cf975b61fa623f4a78ad3d0f5a3b5035232b31597311ff2ba939",
+        "job_id": "edit-thakurda-v2-f01s008-round5-20261217",
+        "job_kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 228.9,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 300.5
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-v2-f01s008-round5-20261217/f01s008-4--c1.png",
+      "sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -532281,6 +532328,68 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T06:11:29.096824+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-v2-f01s008-round5-20261217/f01s008-4--c1.png"
+        ],
+        "input_zip_sha256": "c647e5695c90cf975b61fa623f4a78ad3d0f5a3b5035232b31597311ff2ba939",
+        "job_id": "edit-thakurda-v2-f01s008-round5-20261217",
+        "kind": "edit",
+        "model": {
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "model_load_s": 228.9,
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "f01s008-4--c1": 39.97
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s008-4--c1": 300.5
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-17T06:16:51.436583+00:00",
+      "detail": {
+        "items": 1,
+        "json_sha256": "523d5689fc60e233914e2064865dc880e075f23b583ed83075c0c298fd7fca9e",
+        "path": "review/still-review.json",
+        "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+        "target": "edit-thakurda-v2-f01s008-round5-20261217"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

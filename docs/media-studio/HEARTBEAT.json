@@ -1,16 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T05:57:00Z",
+  "heartbeat_at": "2026-12-17T06:18:44Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "9d1cf968e47d5bb0618456d0e1b792e41ef1f12b",
+  "head_when_written": "9fa97b9e83bedd1b03bb6beb81ffa71d9ba0d6ce",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T05:56Z",
+  "checkpoint_at": "2026-12-17T06:18Z",
   "next_package": "G1",
-  "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. State: P0-01 done (unverified by the supervisor); P0-02 script v7 audited, reviewed twice and corrected (script-v7.md, 1,393 words; reading copy script-v7-reading.md); P0-03 the script is with the owner for approval, open points listed at the end of review-v7-response.md; P0-04 contract prepared and not frozen (production/audiovisual/earth-stops/prove/contract-v1.json; thresholds decided except the Earth-plate share, proposed 35 per cent; budget figures for narration credits, Colab units and wall hours still to set); P0-05 Earth scene committed, independent comparison says R01 to R04 BELOW with 5 high defects, correction round running; P0-06 shot plan v2 independently reviewed (review-manifest-v2.md: accept with fixes, 2 high, 13 medium), v3 being written under the principal's decisions (still plates by default, at most 45 s of moving render, every reference R01 to R06 exposed, case tags, timing at 150 and 140 words a minute); P0-07 decision taken in principle: still plates for the stopped planet, moving renders only where rotation is the subject, a GPU of any class on Colab first for the moving seconds. Next, in order: (1) collect the RunPod run for shot 4 and have its candidate reviewed independently (no pick without that); (2) review and commit the two workers' hand-backs, then a fresh independent comparison of the round 2 stills; (3) F1: the supervisor's offline core adbcde9a is accepted and merged into the work branch with its mirror; still to build on the principal's side: the command that forms a release record from the contract's verdict; nothing live; (4) after the owner approves the script: voice audition on one paragraph to measure the pace (the plan passes ten minutes at a slow pace), set the budget figures and the share, freeze the contract (P0-04).",
+  "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. State at 2026-12-17T06:18Z: P0-02 script v7 reviewed twice and corrected (script-v7.md, 1,393 words; reading copy script-v7-reading.md); P0-03 the script is with the owner for approval, open points at the end of review-v7-response.md; P0-04 contract prepared and not frozen (production/audiovisual/earth-stops/prove/contract-v1.json; R-D4 is 35 per cent with a written counting rule; budget figures for narration credits, Colab units and wall hours still to set); P0-05 Earth stills below four of six references, correction round in work, then a fresh independent comparison; P0-06 shot plan v3 reviewed a second time (accept with fixes: 1 high, 7 medium, 9 low; dispositions in review-manifest-v3-response.md), v4 in work, then the principal checks it with check-manifest.py and re-points the contract's shot numbers; P0-07 decided, to be confirmed on the first clip; P0-08 voice audition waits for the script approval. Thakurda scene f01s008: the owner's shot 4 retry (round 5) ran on RunPod and was independently reviewed: the same high identity defect remains (specs/v2-f01s008/round5-results-20261217.json); no further round without the owner's words; the scene stays held. F1: the supervisor's offline core (adbcde9a) is accepted and merged; the release-record command is the principal's next F1 piece; nothing live.",
   "agents_running": [
     "Earth scene correction round, docs/media-studio/render/ only (cheaper model)",
-    "shot plan v3 from the independent review, two new files in flagship/earth-stops/ (cheaper model)"
+    "shot plan v4 from the second independent review, three new files in flagship/earth-stops/ (cheaper model)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
