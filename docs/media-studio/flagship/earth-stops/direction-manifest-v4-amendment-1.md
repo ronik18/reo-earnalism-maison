@@ -45,3 +45,10 @@ geometry and agrees; the earlier review's note that the picture was correct (D14
    direction of the spin.
 3. `23 h 56 min` lands when the mark meets the star's direction again; the Sun line and `angle exaggerated` appear at the
    plan's cue; `24 h` lands when the mark meets the Sun's direction again.
+
+## Amendment 2 (2026-12-17T11:46Z): script v7.1 and timing v2
+
+4. **Sentence 34.** The owner replaced the Moon sentence on 17 December 2026 ("A lunar solar day lasts about twenty-nine and a half Earth days."). In `script-v7.1.md` the plan's sentence 34 is three sentences (43 words where the plan counts 41). The plan keeps its numbering of 75 sentences: shot 30 covers all three, and `make_timing.py --version 2` times them together as sentence 34. `check-manifest.py` still checks the plan against `script-v7.md`, which is the text the plan was written to; nothing else in the plan changes. Shot 30's on-screen figures must read "29.5 Earth days" (not "of ours" or hours) and the range for "the Moon's equator".
+5. **Moving-time budget.** At the measured voice of timing v2 the three moving clips come to 45.38 s (MV-3 is 34 frames longer under the re-recorded passage). The plan's 45 s figure is a render-cost budget, not an acceptance gate; it is 46.0 s for timing v2 (`timing-overrides-v2.json`, with the reason). No shot is cut to fit.
+6. **Which timing is current.** `timing-v2.json` (master 556.58 s, 13,358 frames) replaces `timing-v1.json` for every shot spec, cue sheet and edit made from now on; `timing-v1.json` stays as the record of the first takes. The vector specs are re-timed with `retime.py --timing .../timing-v2.json` before any further vector render.
+

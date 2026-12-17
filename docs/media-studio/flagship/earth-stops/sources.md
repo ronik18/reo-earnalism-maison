@@ -497,3 +497,11 @@ area-weighted share 0.979; sin(66.56 deg) = 0.917
 END OF PASS 8 ADDITIONS.
 
 Note added after the independent review of script v7 (17 December 2026, finding L5). A2.19 step (8) compares the Moon's orbital angular momentum with Earth's spin angular momentum as it is today, which is where the 0.830 share comes from. In case three the spin is zero, so the orbit then holds the whole of the pair's angular momentum; the share in step (8) is a scale for today, not for the stopped planet. Nothing spoken uses either share.
+
+## PASS 9 ADDITION (17 December 2026, by the principal, for `script-v7.1.md`: the owner's wording for the Moon's day)
+
+| id | fact | figure | scenario | title | publisher | url | read | notes |
+|---|---|---|---|---|---|---|---|---|
+| F-39 | NASA: the Moon takes about 27.3 days to complete a revolution but 29.5 days to change from new moon to new moon, because Earth and Moon are moving around the Sun and it takes a little more than two additional days for sunlight to hit the Moon in the same way again. | 27.3 d; 29.5 d | A (analogy only) | Top Moon Questions | NASA Science | https://science.nasa.gov/moon/top-moon-questions/ | opened | Fetched 2026-12-17T10:13Z with curl through the session proxy (HTTP 200, 300,700 bytes, sha256 b698b4f9730e709894ae406608c19fec1885e53cda10ef27c991f62287d0b795). Quotes: "27.3 days to complete a revolution, but 29.5 days to change from new moon to new moon" (17 words); "It takes a little more than two additional days for sunlight to hit the Moon in the same way it did on day zero." (23 words). The same two figures are on https://science.nasa.gov/moon/moon-phases/ (fetched the same minute, sha256 747800a948d4f301261c3152c25661d1b78ad06c90cfd8317d1bc7c7b4e358a4). Supports: the period after which sunlight falls on the Moon the same way again, which is the Moon's day against the Sun, is about 29.5 Earth days; it agrees with the fact sheet's synodic period of 29.53 days (F-15.3). The words "lunar solar day" are not on these pages; they are the owner's wording for that period (17 December 2026). Not found on the pages opened: a NASA sentence that uses the words "lunar day" with this figure (three further NASA Moon pages were opened and searched; none has it). |
+
+END OF PASS 9 ADDITION.

@@ -1,0 +1,101 @@
+{
+ "schema": "earth-stops.takes-selection/2",
+ "supersedes": "the implicit selection of takes.json (every passage's t01)",
+ "first_takes": "takes.json (unchanged; timing-v1 records its hash)",
+ "script": "script-v7.1-reading.md",
+ "passages": "passages-v2.json",
+ "model_id": "eleven_v4",
+ "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "flow_id": "WIUHhYFCUWvvEyVuucFD",
+ "selected": {
+  "p01": "t01",
+  "p02": "t01",
+  "p03": "t01",
+  "p04": "t01",
+  "p05": "t01",
+  "p06": "t02",
+  "p07": "t01",
+  "p08": "t03",
+  "p09": "t01",
+  "p10": "t01",
+  "p11": "t01",
+  "p12": "t01"
+ },
+ "additional_takes": {
+  "p06-t02": {
+   "file": "p06-t02.mp3",
+   "sha256": "59b94faa21c7bb2e44ee185aecd524f7832af1f5426f11905e35a86cb9121049",
+   "bytes": 1285257,
+   "duration_s": 79.229,
+   "credits": 573,
+   "session_id": "scgTnbmTDG5AkjGp45yV",
+   "node_id": "NELSFsZVh9idMJ2FRq1K",
+   "generation_id": "pNCnQwVOJCvezxyTpqGa",
+   "text": "passages-v2.json p06 (script v7.1: the owner's lunar-day sentence)",
+   "transcript_file": "p06-t02.scribe.json",
+   "why": "owner heard 'of hours' in t01; the owner's replacement sentence is in this take",
+   "status": "SELECTED"
+  },
+  "p08-t02": {
+   "file": "p08-t02.mp3",
+   "sha256": "6085daa9b8317b9dfb816d68b15d73c36bcb0e6e47f3dbed2498cb24de36d2e0",
+   "bytes": 871895,
+   "duration_s": 53.394,
+   "credits": 360,
+   "session_id": "csn61E1D2adacTc4JWSL",
+   "node_id": "IV4cQCyf2heJlApPSMTo",
+   "generation_id": "rOEIXphib2sWgy4CSWb1",
+   "text": "passages-v1.json p08, unchanged",
+   "why": "one targeted re-make for 'core' heard as 'call' by one recogniser; it did not change the result (same split between the recognisers)",
+   "status": "NOT SELECTED, kept as a record"
+  },
+  "p08-last-t01": {
+   "file": "p08-last-t01.mp3",
+   "sha256": "be7c3243811bc812ce63c2ae12efc799b31075e66de5ba50816d2f1a0ac96b77",
+   "bytes": 109120,
+   "duration_s": 5.721,
+   "credits": 37,
+   "session_id": "l2im7okFMum7DNBT9Wug",
+   "node_id": "9uvu6018pKjA4EZEIb6p",
+   "generation_id": "r23eVlThVY02rrOBMD8J",
+   "text": "final sentence of p08 only; the prompt carried a comma after 'core' (prompt punctuation only, the words are the script's)",
+   "why": "both recognisers hear 'core' in this take",
+   "status": "USED in p08-t03"
+  },
+  "p08-t03": {
+   "file": "p08-t03.mp3",
+   "sha256": "b020ddfd1af30c99d8e031b9c88f2c04d018a03fede17d65b30a097acc1f261a",
+   "bytes": 858950,
+   "duration_s": 53.656,
+   "credits": 0,
+   "text": "passages-v1.json p08, unchanged",
+   "made_from": [
+    "p08-t01.mp3 up to 47.974 s",
+    "p08-last-t01.mp3"
+   ],
+   "method": "joined in the silent gap before the last sentence with 5 ms fades; mp3 128k mono",
+   "measured": {
+    "lufs_i": -24.2,
+    "peak_dbfs": -1.8,
+    "level_before_join_db": -76.1,
+    "patch_vs_original_rms_db": [
+     -23.7,
+     -24.1
+    ],
+    "long_term_spectrum_correlation": 0.994
+   },
+   "transcript_file": "p08-t03.scribe.json",
+   "why": "keeps the accepted take; replaces only the sentence with the recorded pronunciation doubt",
+   "status": "SELECTED"
+  }
+ },
+ "totals": {
+  "speech_credits_first_takes": 3759,
+  "speech_credits_additional_takes": 970,
+  "speech_credits": 4729,
+  "title_credits_with_audition": 4916,
+  "title_ceiling_hosted_credits_max": 11700
+ },
+ "verification": "narration-verification-v2.json (two local recognisers; verify_narration.py)",
+ "updated_at": "2026-12-17T11:41Z"
+}
