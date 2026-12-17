@@ -2,8 +2,8 @@
 
 Every file is under <root>/prove/. A ledger is appended to; a frozen contract and a registered version are not changed.
 
-  prove-init         write the unfrozen contract-v1.json skeleton (default scorecard and gates); refused when a contract
-                     exists
+  prove-init         write the unfrozen contract-v1.json skeleton (default scorecard and gates; --section seeds it from
+                     a section profile); refused when a contract exists
   prove-check        validate the latest contract (or --contract N): its problems, a frozen contract's hash, and what a
                      draft relaxes against the contract it supersedes
   prove-freeze       freeze the draft contract; a relaxation is refused without --owner-quote
@@ -39,7 +39,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import prove
+from . import prove, sections
 
 
 def _guard(fn):
@@ -70,9 +70,11 @@ def _listed(problems) -> None:
 
 @_guard
 def cmd_prove_init(args) -> int:
-    path = prove.init_contract(args.root, args.title or Path(args.root).resolve().name, args.prompt)
-    print(f"prove-init: {path} written, unfrozen: add the audience, promise, requirements, rejection criteria, scenes "
-          f"and budget, then prove-check and prove-freeze (the default threshold {prove.DEFAULT_THRESHOLD} is "
+    path = prove.init_contract(args.root, args.title or Path(args.root).resolve().name, args.prompt, args.section)
+    seeded = (f" for section {args.section} (reference requirements, rejection criteria and rubric from "
+              "references/section-profiles.json)") if args.section else ""
+    print(f"prove-init: {path} written{seeded}, unfrozen: add the audience, promise, requirements, rejection criteria, "
+          f"scenes and budget, then prove-check and prove-freeze (the default threshold {prove.DEFAULT_THRESHOLD} is "
           "uncalibrated)")
     return 0
 
@@ -408,6 +410,10 @@ def register(add, commands) -> None:
                  "gates and no requirement yet; refused when the title has a contract")
     s.add_argument("--title", help="the title as the contract names it (default: the root folder's name)")
     s.add_argument("--prompt", required=True, help="the production requirement the film is proved against")
+    s.add_argument("--section", choices=sections.SECTION_IDS,
+                   help="seed the contract from a section profile (references/cinematic-standards.md): the rubric with "
+                        "its dimension floor, the common gates, a rejection criterion per hard gate and a mandatory "
+                        "requirement per reference")
     s = put("prove-check", cmd_prove_check,
             help="validate the latest contract: ids, weights that sum to 100, mandatory requirements with a threshold "
                  "and a procedure, budget, gates; a frozen contract's hash; a draft's relaxations; exit 1 with problems")

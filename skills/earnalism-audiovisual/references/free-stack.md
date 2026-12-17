@@ -1,7 +1,9 @@
 # Free stack: models, licences, where they run
 
-Zero additional spend beyond Modal's caps of US$100 per UTC month, shared by all titles, and US$10 per title
-(owner decisions of 29 November and 4 December 2026; `modal_month_cap_usd` and `modal_title_cap_usd` in rates.json). Heavy jobs run in the owner's existing Colab Pro account, started by the owner, or
+Zero additional spend beyond the GPU routes' ceilings in rates.json (`modal_month_cap_usd`, `modal_title_cap_usd` and
+its overrides). For Modal the owner set these to the code ceiling on 9 December 2026 ("Consider no cap on modal.",
+confirmed 16 December), which is no cap in practice; Modal's own workspace spend limit is a provider setting only the
+owner can change. RunPod runs are bounded separately by the managed-GPU part of the pilot envelope in the provider ledger. Heavy jobs run in the owner's existing Colab Pro account, started by the owner, or
 (narration, stills, music only) on Modal via the `modal-jobs` workflow (`eav modal-request`, then `modal-run --request` inside Actions), executing the same built notebook
 with the same pinned models, voices and licences; Wan reel clips run only in Colab. Everything
 else runs in Claude's container (CPU, ffmpeg).
@@ -38,7 +40,7 @@ else runs in Claude's container (CPU, ffmpeg).
 - **Paid generators and credit-spending connectors**: Kling, ElevenLabs music, ElevenLabs voice beyond
   the owner-approved narration route (below),
   Suno, Runway, Adobe/Canva generative credits, Veo, Luma, HeyGen and the like. Not for a
-  test, not "just the hook". The one permitted spend is Modal GPU time inside its US$100 UTC-month and US$10 per-title caps.
+  test, not "just the hook". The one permitted spend is GPU time on the authorised routes inside the ceilings stated at the top of this page.
   Exception, owner-approved 7 Dec 2026: film clips on the vidIQ hosted route for MiniMax H3 768p and Veo 3.1 Lite/Fast
   720p only (any other hosted model, including full Veo 3.1, stays forbidden), inside 900 vidIQ credits per film and
   3,600 per month, imported by hash with the model's terms recorded by the owner (still open: nothing hosted is

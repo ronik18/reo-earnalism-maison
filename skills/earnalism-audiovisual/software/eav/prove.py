@@ -40,6 +40,8 @@ MEASURE_SCHEMA = "eav.measure-plan/1"
 
 AREAS = ("audience", "story", "fact", "visual", "consistency", "animation", "narration", "sound", "captions",
          "accessibility", "platform", "rights", "integrity", "resilience", "cost")
+# Areas that only a section profile's reference requirements use (eav/sections.py); a contract may name them too.
+SECTION_AREAS = ("reference",)
 KINDS = ("objective", "subjective", "hypothesis")
 
 # (id, name, weight); the weights sum to 100.
@@ -73,7 +75,8 @@ BUDGET_KEYS = ("iterations_max", "colab_cu_max", "modal_usd_max", "hosted_credit
 SPEND_KEYS = {"iterations": "iterations_max", "colab_cu": "colab_cu_max", "modal_usd": "modal_usd_max",
               "hosted_credits": "hosted_credits_max", "wall_hours": "wall_hours_max"}
 CONTRACT_KEYS = ("schema", "version", "title", "production_prompt", "audience", "promise", "journey", "requirements",
-                 "rejection_criteria", "scenes", "scorecard", "gates", "budget", "notes", "supersedes", "frozen")
+                 "rejection_criteria", "scenes", "scorecard", "gates", "budget", "notes", "supersedes", "frozen",
+                 "section", "section_profiles")
 REQUIREMENT_KEYS = ("id", "area", "text", "kind", "mandatory", "threshold", "procedure", "approved_deviations")
 # What a new contract version may not change in a requirement that stays mandatory without the owner's words.
 REQUIREMENT_TERMS = ("area", "kind", "text", "threshold", "procedure")
@@ -312,10 +315,13 @@ def load_contract(root, version=None) -> dict:
     return doc
 
 
-def skeleton(title, production_prompt) -> dict:
+def skeleton(title, production_prompt, section=None) -> dict:
     """An unfrozen contract v1 with the default scorecard and gates and nothing else decided: no requirement, the
-    smallest budget. It does not validate until requirements are written."""
-    return {"schema": CONTRACT_SCHEMA, "version": 1, "title": title, "production_prompt": production_prompt,
+    smallest budget. It does not validate until requirements are written. With `section` (eav/sections.py) the scorecard
+    is the section's rubric, its common gates are added to the default ones, and the rejection criteria and the
+    reference requirements of the profile are filled in; the contract records the section and the profiles file's
+    version and sha256."""
+    doc = {"schema": CONTRACT_SCHEMA, "version": 1, "title": title, "production_prompt": production_prompt,
             "audience": {}, "promise": "", "journey": [], "requirements": [], "rejection_criteria": [], "scenes": [],
             "scorecard": {"threshold": DEFAULT_THRESHOLD,
                           "dimensions": [{"id": i, "name": n, "weight": w} for i, n, w in DEFAULT_DIMENSIONS]},
@@ -323,15 +329,27 @@ def skeleton(title, production_prompt) -> dict:
             "budget": {"iterations_max": 1, "colab_cu_max": 0, "modal_usd_max": 0, "hosted_credits_max": 0,
                        "wall_hours_max": 0},
             "frozen": None}
+    if section is not None:
+        from . import sections
+        try:
+            seed = sections.contract_seed(section)
+        except sections.ProfilesError as e:
+            raise Refused(str(e)) from None
+        known = {g["id"] for g in doc["gates"]}
+        doc.update(section=seed["section"], section_profiles=seed["section_profiles"], scorecard=seed["scorecard"],
+                   gates=doc["gates"] + [g for g in seed["gates"] if g["id"] not in known],
+                   rejection_criteria=seed["rejection_criteria"], requirements=seed["reference_requirements"],
+                   notes=seed["notes"])
+    return doc
 
 
-def init_contract(root, title, production_prompt) -> Path:
+def init_contract(root, title, production_prompt, section=None) -> Path:
     """Write the skeleton as contract-v1.json. Refused when the title has a contract already."""
     if contract_versions(root):
         raise Refused(f"{prove_dir(root)} holds a contract already: a contract is not written over; a change after "
                       "the freeze is a new version (prove-new-version)")
     path = contract_path(root, 1)
-    _write(path, skeleton(_need(title, "the title"), _need(production_prompt, "the production prompt")))
+    _write(path, skeleton(_need(title, "the title"), _need(production_prompt, "the production prompt"), section))
     return path
 
 
@@ -415,8 +433,8 @@ def validate_contract(doc) -> list:
             problems.append(f"requirement id {rid!r} is not of the form R-<name>")
         where = f"requirement {rid}"
         problems += [f"{where}: unknown key {k!r}" for k in sorted(r) if k not in REQUIREMENT_KEYS]
-        if r.get("area") not in AREAS:
-            problems.append(f"{where}: area {_one_of(r.get('area'), AREAS)}")
+        if r.get("area") not in AREAS + SECTION_AREAS:
+            problems.append(f"{where}: area {_one_of(r.get('area'), AREAS + SECTION_AREAS)}")
         if r.get("kind") not in KINDS:
             problems.append(f"{where}: kind {_one_of(r.get('kind'), KINDS)}")
         if not _text(r.get("text")):
@@ -458,6 +476,9 @@ def validate_contract(doc) -> list:
         threshold = card.get("threshold")
         if not _num(threshold) or not 0 <= threshold <= 100:
             problems.append("scorecard threshold must be a number from 0 to 100")
+        if "dimension_floor_pct" in card and (not _num(card["dimension_floor_pct"])
+                                              or not 0 <= card["dimension_floor_pct"] <= 100):
+            problems.append("scorecard dimension_floor_pct must be a number from 0 to 100")
         dims = _list_of_dicts(card, "dimensions", problems)
         if not dims:
             problems.append("the scorecard has no dimension")
@@ -513,6 +534,13 @@ def validate_contract(doc) -> list:
             problems.append(f"supersedes must name contract v{version - 1}, the version before v{version}")
         elif not isinstance(supersedes.get("sha256"), str) or not _SHA.match(supersedes["sha256"]):
             problems.append("supersedes.sha256 is not a sha256")
+    if "section" in doc and not (isinstance(doc["section"], str) and _SLUG.match(doc["section"])):
+        problems.append("section must be a lower-case section id")
+    if "section_profiles" in doc:
+        sp = doc["section_profiles"]
+        if not (isinstance(sp, dict) and isinstance(sp.get("version"), int) and isinstance(sp.get("sha256"), str)
+                and _SHA.match(sp["sha256"])):
+            problems.append("section_profiles must hold the profiles file's version and sha256")
     frozen = doc.get("frozen")
     if frozen is not None and not (isinstance(frozen, dict) and all(_text(frozen.get(k)) for k in ("at", "by", "sha256"))):
         problems.append("frozen must be null or hold at, by and sha256")
@@ -549,19 +577,24 @@ def validate_supersession(old, new) -> list:
     needed for all of them (`freeze`), so the list errs on the side of naming: the code cannot tell a reworded
     threshold that asks for less from one that asks for more.
 
-    Named: a lower scorecard threshold; a scorecard dimension removed, added, renamed or re-weighted; a mandatory
+    Named: a lower scorecard threshold; a dimension floor (dimension_floor_pct) lowered or removed; a scorecard dimension removed, added, renamed or re-weighted; a mandatory
     requirement removed, no longer mandatory, or changed in its area, kind, text, threshold or procedure; an approved
     deviation added to, changed in or removed from any requirement that stays; a rejection criterion removed or
     changed; a scene removed or changed; a gate removed, renamed or changed in whether it is the owner's; a budget
     figure raised.
 
-    Not named, because it only adds: a higher threshold, a new requirement, a new rejection criterion, a new scene, a
+    Not named, because it only adds: a higher threshold, a floor added or raised, a new requirement, a new rejection criterion, a new scene, a
     new gate, a lower budget figure, a requirement that becomes mandatory, and any change to a requirement that was
     not mandatory (its approved deviations excepted). [] when nothing is named."""
     problems = []
     was, now = old["scorecard"]["threshold"], new["scorecard"]["threshold"]
     if now < was:
         problems.append(f"scorecard threshold lowered from {_g(was)} to {_g(now)}")
+    was, now = old["scorecard"].get("dimension_floor_pct"), new["scorecard"].get("dimension_floor_pct")
+    if _num(was) and not _num(now):
+        problems.append(f"scorecard dimension_floor_pct {_g(was)} removed")
+    elif _num(was) and now < was:
+        problems.append(f"scorecard dimension_floor_pct lowered from {_g(was)} to {_g(now)}")
     was, now = _by(old["scorecard"].get("dimensions"), "id"), _by(new["scorecard"].get("dimensions"), "id")
     for did, d in was.items():
         if did not in now:
@@ -1331,7 +1364,8 @@ def verdict(root, version) -> dict:
     it and the weighted total of the dimension medians is at least the threshold; at least one scorecard is from an
     independent reviewer who inspected the whole master; nothing is listed as not inspected by every reviewer; the
     version is within the iterations the budget allows, counted from the registered versions, and every other budget
-    figure has a recorded spend that is within it.
+    figure has a recorded spend that is within it. A scorecard that sets dimension_floor_pct also needs every dimension
+    median to be at least that percentage of 10, however high the total.
     REJECTED when a mandatory requirement is FAIL, a rejection criterion has a FAIL test or a critical defect is open.
     ACCEPTANCE PENDING otherwise. A score never makes up for a gate, a test or a defect."""
     contract = governing(root)
@@ -1362,12 +1396,16 @@ def verdict(root, version) -> dict:
     if by_severity["high"]:
         reasons.append("open high defect(s): " + ", ".join(by_severity["high"]))
     threshold = contract["scorecard"]["threshold"]
+    floor = contract["scorecard"].get("dimension_floor_pct")
     if not card["reviewers"]:
         reasons.append("no reviewer score is recorded")
     else:
         reasons += [f"dimension {d} has no score: no reviewer inspected it" for d in card["unscored"]]
         if card["median"] is not None and card["median"] < threshold:
             reasons.append(f"median weighted score {_g(card['median'])} is below the threshold {_g(threshold)}")
+        if floor is not None:   # a score is 0 to 10 per dimension, so the floor is floor% of 10
+            reasons += [f"dimension {d} median {_g(m)} is below the floor {_g(floor / 10)} ({_g(floor)}% of 10)"
+                        for d, m in card["dimension_medians"].items() if m is not None and m < floor / 10]
         whole = any(r["independent"] and r["inspected"]["full_master"] for r in card["reviewers"])
         if not whole:
             reasons.append("no independent reviewer inspected the whole master: acceptance needs a scorecard from a "
@@ -1798,7 +1836,9 @@ def report(root, version) -> str:
              f"- {len(contract['requirements'])} requirement(s), "
              f"{sum(1 for r in contract['requirements'] if r['mandatory'])} mandatory; "
              f"{len(contract.get('rejection_criteria', []))} rejection criterion(s); {len(contract['gates'])} gate(s); "
-             f"score threshold {_g(contract['scorecard']['threshold'])} of 100."]
+             f"score threshold {_g(contract['scorecard']['threshold'])} of 100"
+             + (f", every dimension at least {_g(contract['scorecard']['dimension_floor_pct'])}% of its maximum"
+                if "dimension_floor_pct" in contract["scorecard"] else "") + "."]
     if contract.get("supersedes"):
         s = contract["supersedes"]
         lines.append(f"- Supersedes contract v{s['version']} (`{s['sha256']}`): {_cell(s['reason'])} ({s['by']}, {s['at']}).")

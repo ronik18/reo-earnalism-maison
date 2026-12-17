@@ -18,7 +18,7 @@ MISSING — OPTIONAL · DEFERRED UNTIL REQUIRED · NOT REQUIRED
 | 8 | Cloud environment, limited network | AVAILABLE AND VERIFIED | Environment "reo-earnalism-maison", personal, 29 allowed hosts | none | Approve host additions when proposed | — |
 | 9 | Google Colab Pro+ | AVAILABLE AND VERIFIED | Balance read (figure not kept in the repository). Reached through the CLI on the owner's Mac. Large-memory cards refused all morning (HTTP 503); another session holds a G4 at 12.35 units an hour | subscription; units already bought | Keep the Mac awake while a queue runs | Large-memory GPU jobs wait for a card |
 | 10 | Owner's Mac attached to the session | AVAILABLE AND VERIFIED | Commands ran there today | none | none | Colab only |
-| 11 | Modal | DEFERRED UNTIL REQUIRED | Credential present. Owner said on 15 Dec "wait on colab" | US$10 a title, US$100 code ceiling | Say so to switch a job to Modal | — |
+| 11 | Modal | DEFERRED UNTIL REQUIRED | Credential present. Owner said on 15 Dec "wait on colab" | Repository ceilings are the US$100000 code ceiling, no cap in practice (owner, 9 Dec, confirmed 16 Dec: "9 Dec no cap stands"); Modal's own workspace spend limit is a provider setting only the owner can change | Say so to switch a job to Modal | — |
 | 12 | Cloudflare R2 private bucket | AVAILABLE AND VERIFIED | Job exchange used it today | existing plan | none | — |
 | 13 | Render (signed links) | AVAILABLE AND VERIFIED | One-off signing jobs ran today | existing plan | none | — |
 | 14 | Cloudinary | AVAILABLE AND VERIFIED | Usage call answered HTTP 200 | existing plan | none | — |

@@ -1,0 +1,247 @@
+{
+  "schema": "eav.section-profiles/1",
+  "version": 1,
+  "note": "Six section profiles that feed the PROVE contract (eav/prove.py). Written from the owner-supplied cinematic reference pack of 17 Dec 2026 as standards in the skill's own words; no reference image is kept in the repository. The values are uncalibrated starting points and no film has been scored against them.",
+  "common": {
+    "hard_gates": [
+      {"id": "C1", "name": "Source ledger and rights",
+       "text": "Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."},
+      {"id": "C2", "name": "Canon and fidelity",
+       "text": "Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."},
+      {"id": "C3", "name": "Visual craft",
+       "text": "Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."},
+      {"id": "C4", "name": "Repair and freeze",
+       "text": "A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."},
+      {"id": "C5", "name": "Audio and captions",
+       "text": "The approved soundtrack is kept; narration is intelligible, expressive and correctly pronounced; the mix is meaningful; captions are source-bound and in sync; the complete playback of both output compositions is heard, and an automatic speech transcript alone never accepts audio."},
+      {"id": "C6", "name": "Financial, security and operational safety",
+       "text": "Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."},
+      {"id": "C7", "name": "Release",
+       "text": "The exact candidate was reviewed end to end by a person, not by snippets, scores, CI or model agreement; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."}
+    ]
+  },
+  "rubric": {
+    "dimensions": [
+      {"id": "source_accuracy", "name": "Domain and source accuracy", "weight": 25},
+      {"id": "visual_fidelity", "name": "Visual fidelity and craft", "weight": 20},
+      {"id": "motion_continuity", "name": "Actual motion, camera and continuity", "weight": 20},
+      {"id": "story_learning", "name": "Storytelling, learning and emotion", "weight": 15},
+      {"id": "voice_music_captions", "name": "Voice, music and caption quality", "weight": 10},
+      {"id": "platform_composition", "name": "Platform composition and readability", "weight": 10}
+    ],
+    "threshold": 90,
+    "dimension_floor_pct": 80,
+    "no_regression_vs_baseline": true,
+    "calibration_note": "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback."
+  },
+  "profiles": [
+    {
+      "id": "earth-flagship",
+      "name": "Earth flagship",
+      "role": "cross-cutting benchmark",
+      "allocation": null,
+      "allocation_note": "A benchmark for planet and atmosphere work in every section, not a content allocation. The first title is the flagship \"What Would Happen If Earth Stopped Rotating?\".",
+      "creative_language": [
+        "opening hero: the planet in deep space, one slow orbital reveal, one light direction",
+        "establish rotation: follow a known place through normal eastward rotation with a day-night boundary; declare any sped-up time",
+        "state the premise: what stops, relative to which frame, and how fast; a sudden stop of the solid Earth is told apart from a gradual slowdown",
+        "mechanism cutaway: solid Earth, oceans and atmosphere in marked layers; qualitative unless a validated simulation exists; assumptions and uncertainty on screen",
+        "day and night: sunlight geometry that follows the scenario's orbit and rotation, checked against a source",
+        "consequences: one evidence-backed scene each for wind, oceans, climate or gravity; no dramatic destruction presented as a quantitative prediction",
+        "resolution: back to the planet, one clear insight, one memorable original image"
+      ],
+      "rendering_route": {
+        "deterministic": ["globe geometry and surface from validated geospatial data", "separate cloud and atmosphere layers", "camera and light rigs with seeded shot metadata", "annotations and axis markers"],
+        "generative_allowed": ["an illustrative shot that carries native action, never geography or physics that a viewer could take as measured"]
+      },
+      "hard_gates": [
+        {"id": "EF-H1", "text": "A claim-to-source ledger with credible scientific references, assumptions and uncertainty; a still alone never supports a causal claim; motion, light, distances and timescales are checked against the stated reference frame."},
+        {"id": "EF-H2", "text": "Earth geometry is stable and coastlines are identifiable; orientation fits the shot and scenario; no melting geography, duplicated planet, texture swimming, cloud teleporting, unexplained cut, reversed physical relationship or wrong annotation."},
+        {"id": "EF-H3", "text": "No visible patch, mask, rectangular blur or grain, seam, edge halo, flicker, compression defect, unintended shake, jitter or inconsistent shadow; the neighbourhood of an edit is inspected as well as the edited object."},
+        {"id": "EF-H4", "text": "A localized repair on a lossless plate leaves equal-sized, equal-mode pixel arrays exactly equal outside the permitted mask or box; a violation is logged and rejected; a re-encoded video gets its own temporal check and no pixel-identity claim."},
+        {"id": "EF-H5", "text": "A heal on a detailed, unevenly lit or high-texture surface that leaves a visible patch is not approved; a patch discontinuity is detected in the check and a safer route is used; reviewer defect types, mapped or not, and out-of-mask changes go into the defect ledger with the rejected evidence kept."},
+        {"id": "EF-H6", "text": "Asset and music provenance is original or cleared; no implied NASA endorsement; each source's notices and rights are applied before publication."},
+        {"id": "EF-H7", "text": "The decoded final footage and audio are reviewed end to end, transitions included; no success is certified from tests, stills or a model score alone."}
+      ],
+      "references": [
+        {"id": "R01", "teaches": "globe geometry, geography, natural surface colour and cloud coverage on a stable globe", "credit": "NASA Scientific Visualization Studio", "source_url": "https://science.nasa.gov/svs/blue-marble-2002/"},
+        {"id": "R02", "teaches": "edge-on sunrise, atmospheric layering and limb scale; light direction, scattering and limb thickness that agree with the view", "credit": "NASA Earth Observatory / ISS astronaut photography", "source_url": "https://science.nasa.gov/earth/earth-observatory/sunrise-from-the-station-152259/"},
+        {"id": "R03", "teaches": "twilight gradient and a restrained thin limb with no neon halo or hard outline", "credit": "NASA Earth Observatory / ISS astronaut photography", "source_url": "https://science.nasa.gov/earth/earth-observatory/sunset-from-the-international-space-station-44267/"},
+        {"id": "R04", "teaches": "global cloud patterns and planetary staging; separate layers, consistent cloud morphology and movement, restrained optical depth", "credit": "NASA Scientific Visualization Studio", "source_url": "https://science.nasa.gov/svs/looking-at-our-world-from-space/"},
+        {"id": "R05", "teaches": "night-light emission placed from data with restrained brightness; a composite, not a real-time view", "credit": "NASA/NOAA", "source_url": "https://science.nasa.gov/resource/earth-at-night/"},
+        {"id": "R06", "teaches": "editorial separation of day and night in a constructed composite; not a single photograph or an exposure benchmark", "credit": "NASA Earth Observatory (see the source page for the underlying data and credits)", "source_url": "https://science.nasa.gov/earth/earth-observatory/how-on-earth-was-this-image-made/"}
+      ],
+      "suggested_fixture": "What Would Happen If Earth Stopped Rotating? as a short preview of the opening hero, the rotation and the premise shots.",
+      "evidence_kinds": ["peer-reviewed or agency source", "dataset with version and licence", "scenario assumption with reference frame", "qualitative illustration", "validated simulation output"]
+    },
+    {
+      "id": "science-of-everything",
+      "name": "Science of Everything",
+      "role": "pillar",
+      "prior_share_pct": 40,
+      "prior_share_note": "An earlier planning prior from the previous four-pillar portfolio, not a decision; the owner has set no current share.",
+      "creative_language": [
+        "surprise hook",
+        "a familiar observation",
+        "zoom or cutaway from the large to the small",
+        "causal animation",
+        "real-world implication",
+        "memorable payoff"
+      ],
+      "rendering_route": {
+        "deterministic": ["geometry, data visualisation and 2D or 3D compositing for every factual relationship", "labels with units and uncertainty", "scale and context markers"],
+        "generative_allowed": ["a bounded illustrative cutaway or atmosphere; native motion where action matters"]
+      },
+      "hard_gates": [
+        {"id": "SE-H1", "text": "Source, units and causality match the scientific source for the topic."},
+        {"id": "SE-H2", "text": "No unlabelled exaggeration of time or scale."},
+        {"id": "SE-H3", "text": "No hallucinated diagram, wrong arrow direction or impossible anatomy."},
+        {"id": "SE-H4", "text": "Objects stay the same between scenes."},
+        {"id": "SE-H5", "text": "No staged experiment footage passed off as measured data; false colour, stylised mechanism and measured data are told apart on screen."},
+        {"id": "SE-H6", "text": "Every label and diagram is legible at phone size."}
+      ],
+      "inherits_references": ["earth-flagship"],
+      "references": [
+        {"id": "S01", "teaches": "causal labels, arrows and information hierarchy in an educational diagram; not a photorealism benchmark", "credit": "NASA SVS; Deborah McLean", "source_url": "https://science.nasa.gov/svs/the-water-cycle-101-2/"},
+        {"id": "S02", "teaches": "geographic texture and satellite-informed motion; the source page carries the motion, a still alone is not motion proof", "credit": "NASA SVS; see the source page for credits", "source_url": "https://science.nasa.gov/svs/earths-water-cycle-3/"}
+      ],
+      "suggested_fixture": "Why does rain form? Evaporation, transport, cooling and condensation, precipitation and ground flow, without a literal particle path for all water.",
+      "evidence_kinds": ["primary scientific source", "measured data with units and uncertainty", "false-colour or stylised mechanism", "qualitative illustration"]
+    },
+    {
+      "id": "what-if",
+      "name": "What If?",
+      "role": "pillar",
+      "prior_share_pct": 25,
+      "prior_share_note": "An earlier planning prior from the previous four-pillar portfolio, not a decision; the owner has set no current share.",
+      "creative_language": [
+        "one clear premise",
+        "state what is held constant and what changes",
+        "baseline against counterfactual",
+        "causal consequences",
+        "boundary and uncertainty",
+        "payoff"
+      ],
+      "rendering_route": {
+        "deterministic": ["consistent camera and light geometry", "data-informed ray tracing or physics for light and distortion", "realistic distances where they matter"],
+        "generative_allowed": ["an illustrative shot clearly labelled as conceptual; never a stand-in for a numerical simulation"]
+      },
+      "hard_gates": [
+        {"id": "WI-H1", "text": "Assumptions and the reference frame are explicit."},
+        {"id": "WI-H2", "text": "The physics is verified."},
+        {"id": "WI-H3", "text": "No speculation is presented as fact; conceptual scenarios and time compression are labelled."},
+        {"id": "WI-H4", "text": "No fake numerical simulation."},
+        {"id": "WI-H5", "text": "No shot contradicts the conditions of another."},
+        {"id": "WI-H6", "text": "No misleading shock framing or clickbait."}
+      ],
+      "inherits_references": ["earth-flagship"],
+      "references": [
+        {"id": "W01", "teaches": "light bending and lensing around a black hole with an accretion disk; an illustrative visualisation, not a photograph", "credit": "NASA SVS; Robert Hurt", "source_url": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/"},
+        {"id": "W02", "teaches": "simulated emitted light and distortion in a binary black-hole environment; not a single black hole and not an observation", "credit": "NASA's Goddard Space Flight Center / Scott Noble; simulation data, d'Ascoli et al. 2018", "source_url": "https://science.nasa.gov/svs/black-hole-desktop-and-phone-wallpapers/"}
+      ],
+      "suggested_fixture": "What would a black hole's accretion disk look like from different viewing angles? Event horizon told apart from emitting material, lensing checked, and the shot named as observation, simulation or illustration.",
+      "evidence_kinds": ["quantity held constant", "quantity changed", "reference frame", "validated simulation or ray-traced output", "conceptual illustration"]
+    },
+    {
+      "id": "forgotten-worlds",
+      "name": "Forgotten Worlds",
+      "role": "pillar",
+      "prior_share_pct": 20,
+      "prior_share_note": "An earlier planning prior from the previous four-pillar portfolio, not a decision; the owner has set no current share.",
+      "creative_language": [
+        "open on a tangible artefact or detail",
+        "place it on an accurately labelled map and timeline",
+        "evidence-led reconstruction of streets and architecture",
+        "people, trades and ordinary lives",
+        "uncertainty and relevance",
+        "return to the artefact"
+      ],
+      "rendering_route": {
+        "deterministic": ["geospatial and period asset bibles", "modular architecture", "original scene blocking"],
+        "generative_allowed": ["source-constrained actors only where needed, with identity, wardrobe, contact and movement checks"]
+      },
+      "hard_gates": [
+        {"id": "FW-H1", "text": "Date and location stay continuous across the film."},
+        {"id": "FW-H2", "text": "No anachronism in furniture, clothing, flags, borders, scripts, architecture, technology or casting shorthand."},
+        {"id": "FW-H3", "text": "Map uncertainty is shown; no invented event or quote is passed off as evidence; no invented translation or meaning for an undeciphered script."},
+        {"id": "FW-H4", "text": "No cultural stereotype; the portrayal is respectful."},
+        {"id": "FW-H5", "text": "Archive or present-day footage is told apart from reconstruction, and modern archival material is sourced and cleared."}
+      ],
+      "references": [
+        {"id": "H01", "teaches": "a catalogued Indus seal as material evidence: scale, provenance, no unverified reading of the script", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/38287"},
+        {"id": "H02", "teaches": "inscribed Egyptian architectural material and surface texture", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/568265"},
+        {"id": "H03", "teaches": "spatial proportion of a museum-displayed mastaba; context for a reconstruction, not the original setting", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/543937"}
+      ],
+      "suggested_fixture": "What can an Indus seal tell us about urban life? Catalogue and independent archaeology sources, no invented translation, identity or meaning.",
+      "evidence_kinds": ["artefact evidence", "site excavation record", "reconstruction", "archive or present-day footage", "scholarly interpretation"]
+    },
+    {
+      "id": "stories-that-stay",
+      "name": "Stories That Stay",
+      "role": "pillar",
+      "prior_share_pct": 15,
+      "prior_share_note": "An earlier planning prior from the previous four-pillar portfolio, not a decision; the owner has set no current share.",
+      "creative_language": [
+        "an emotionally concrete first image",
+        "character-centred visual action",
+        "story progression",
+        "tension and silence",
+        "an earned resolution"
+      ],
+      "rendering_route": {
+        "deterministic": ["source text and approved audio kept exact", "a fixed bible for face, age, object, wardrobe, setting, geography and light"],
+        "generative_allowed": ["native acting motion where it carries emotion; a camera move over a still is not acting"]
+      },
+      "hard_gates": [
+        {"id": "ST-H1", "text": "Edition, translation and adaptation rights are cleared for each jurisdiction."},
+        {"id": "ST-H2", "text": "Alignment with the source text is exact where the title requires it."},
+        {"id": "ST-H3", "text": "No invented quotation or plot change unless it is labelled and authorised."},
+        {"id": "ST-H4", "text": "No wrong relationship, location, prop or person; no overacting."},
+        {"id": "ST-H5", "text": "No unintended narration omission; narration and character dialogue are told apart."},
+        {"id": "ST-H6", "text": "Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced."}
+      ],
+      "references": [
+        {"id": "L01", "teaches": "mood, naturalistic light and contemplative posture; art direction, not the look of any particular novel's characters", "credit": "Camille Corot / The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/435991"},
+        {"id": "L02", "teaches": "quiet interior composition, everyday gesture and period atmosphere", "credit": "François Bonvin after Pieter Janssens Elinga / The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/333797"}
+      ],
+      "suggested_fixture": "A rights-cleared short extract from an approved Earnalism title chosen from the production record, with its approved audio and title pins preserved.",
+      "evidence_kinds": ["edition and translation of the source", "adaptation note", "rights record per jurisdiction", "character and setting bible"]
+    },
+    {
+      "id": "mythology",
+      "name": "Mythology",
+      "role": "pillar",
+      "allocation": null,
+      "allocation_note": "The owner has set no share for this section; none is invented here.",
+      "creative_language": [
+        "a story hook with meaning",
+        "the source tradition and its setting",
+        "clear characters and relationships",
+        "the epic scene revealed",
+        "emotional consequence",
+        "cultural context and reflection"
+      ],
+      "rendering_route": {
+        "deterministic": ["a bible of identities and symbolic attributes per tradition", "source-appropriate instruments, ambience and speech"],
+        "generative_allowed": ["painterly-realistic or physically rendered 3D scenes with restrained effects, kept to the chosen tradition"]
+      },
+      "hard_gates": [
+        {"id": "MY-H1", "text": "The chosen source, translation and chronology are correct and named."},
+        {"id": "MY-H2", "text": "Names, roles, relationships, places, symbols and devotional iconography are verified."},
+        {"id": "MY-H3", "text": "No sects, traditions or versions are conflated; variants are acknowledged, not blended."},
+        {"id": "MY-H4", "text": "No inaccurate sacred object or ritual, no derogatory framing, no stereotype, no sensational disrespect."},
+        {"id": "MY-H5", "text": "Myth, belief or tradition, interpretation, the archaeological record and current festival practice are kept separate; a miracle is never presented as scientific fact; no fake authority."},
+        {"id": "MY-H6", "text": "Specialist cultural review is documented where needed, never assumed from a model's confidence; living traditions and devotional imagery are respected."},
+        {"id": "MY-H7", "text": "The public-domain source and the independent translation, music and visual rights are verified before release."}
+      ],
+      "references": [
+        {"id": "M01", "teaches": "one manuscript tradition of Ramayana character iconography and staging; one interpretation, not the canonical look", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/454344"},
+        {"id": "M02", "teaches": "a Cambodian Ramayana-related iconography, kept apart from Indian variants", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/38060"},
+        {"id": "M03", "teaches": "ancient Greek siren iconography; not evidence of supernatural events", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/247207"},
+        {"id": "M04", "teaches": "a region-specific devotional representation of Krishna as Shri Nathji; keep its context and depict it with respect", "credit": "The Metropolitan Museum of Art", "source_url": "https://www.metmuseum.org/art/collection/search/72719"}
+      ],
+      "suggested_fixture": "A short source-bound episode tied to Diwali or the Ramayana, with its edition or tradition named, variants acknowledged and devotional retelling kept apart from documented history; or Krishna and Govardhana if the source is cleared.",
+      "evidence_kinds": ["tradition and edition", "variant acknowledged", "devotional retelling", "documented history", "specialist review record", "translation, music and visual rights"]
+    }
+  ]
+}

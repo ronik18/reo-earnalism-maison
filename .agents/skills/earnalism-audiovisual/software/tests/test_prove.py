@@ -1796,5 +1796,144 @@ class ExactText(Base):
         self.assertEqual(code, 2, out)
 
 
+
+def floored(floor=80) -> dict:
+    doc = contract()
+    doc["scorecard"]["dimension_floor_pct"] = floor
+    return doc
+
+
+class DimensionFloorTests(Base):
+    def test_a_dimension_under_the_floor_refuses_acceptance_although_the_total_passes(self):
+        self.frozen(floored())
+        scores = all_scores(10)
+        scores["audio"] = 7.9                                           # total 97.9, but 79% of its maximum
+        self.accept_everything(scores=scores)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["score"]), ("ACCEPTANCE PENDING", 97.9))
+        self.assertEqual(got["reasons"], ["dimension audio median 7.9 is below the floor 8 (80% of 10)"])
+
+    def test_every_dimension_at_or_over_the_floor_is_accepted(self):
+        self.frozen(floored())
+        scores = all_scores(10)
+        scores["audio"] = 8
+        self.accept_everything(scores=scores)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["reasons"]), ("ACCEPTED", []))
+
+    def test_a_floor_names_every_dimension_under_it(self):
+        self.frozen(floored(95))
+        scores = all_scores(10)
+        scores.update(story=9, hook=9.4)
+        self.accept_everything(scores=scores)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual(got["reasons"], ["dimension story median 9 is below the floor 9.5 (95% of 10)",
+                                          "dimension hook median 9.4 is below the floor 9.5 (95% of 10)"])
+
+    def test_a_contract_without_a_floor_is_judged_as_before(self):
+        self.frozen()
+        scores = all_scores(10)
+        scores["audio"] = 1                                             # 91 in all: over the threshold, no floor set
+        self.accept_everything(scores=scores)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual((got["verdict"], got["score"], got["reasons"]), ("ACCEPTED", 91.0, []))
+
+    def test_the_floor_is_a_number_from_0_to_100(self):
+        for bad in (-1, 101, "80", True, None):
+            doc = floored(bad)
+            self.assertTrue(any("dimension_floor_pct" in p for p in prove.validate_contract(doc)), bad)
+        for good in (0, 80, 100, 79.5):
+            self.assertEqual(prove.validate_contract(floored(good)), [], good)
+
+    def test_the_floor_is_part_of_the_frozen_hash(self):
+        self.assertNotEqual(prove.contract_sha256(contract()), prove.contract_sha256(floored()))
+
+    def test_a_lowered_or_removed_floor_is_a_relaxation_and_a_raised_or_added_one_is_not(self):
+        old = floored(80)
+        lowered, removed, raised, none = floored(70), contract(), floored(90), contract()
+        self.assertEqual(prove.validate_supersession(old, lowered),
+                         ["scorecard dimension_floor_pct lowered from 80 to 70"])
+        self.assertEqual(prove.validate_supersession(old, removed), ["scorecard dimension_floor_pct 80 removed"])
+        self.assertEqual(prove.validate_supersession(old, raised), [])
+        self.assertEqual(prove.validate_supersession(old, floored(80)), [])
+        self.assertEqual(prove.validate_supersession(none, floored(80)), [])
+        self.assertEqual(prove.validate_supersession(none, none), [])
+
+    def test_a_new_version_that_lowers_the_floor_freezes_only_with_the_owners_words(self):
+        self.frozen(floored(80))
+        prove.new_version(self.root, "ease the floor", "root", LATER)
+        edit_contract(self.root, 2, lambda d: d["scorecard"].update(dimension_floor_pct=60))
+        self.refused("dimension_floor_pct lowered from 80 to 60", prove.freeze, self.root, 2, "root", LATER)
+        got = prove.freeze(self.root, 2, "root", LATER, owner_quote=OWNER)
+        self.assertEqual(got["frozen"]["relaxations"], ["scorecard dimension_floor_pct lowered from 80 to 60"])
+        self.assertEqual(prove.check_frozen(self.root, 2), [])
+
+    def test_the_frozen_thakurda_contract_still_validates_and_its_hash_holds(self):
+        path = Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "thakurda" / "prove" \
+            / "contract-v1.json"
+        if not path.is_file():
+            self.skipTest("the Thakurda contract is not in this checkout")
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        self.assertNotIn("dimension_floor_pct", doc["scorecard"])
+        self.assertEqual(prove.validate_contract(doc), [])
+        self.assertEqual(prove.contract_sha256(doc), doc["frozen"]["sha256"])
+
+
+class SectionCliTests(Base):
+    def test_prove_init_section_writes_the_profile_and_its_hash(self):
+        from eav import sections
+        code, out = run("prove-init", "--root", self.root, "--title", "sample-title", "--prompt", "A short film",
+                        "--section", "mythology")
+        self.assertEqual(code, 0, out)
+        self.assertIn("for section mythology", out)
+        doc = prove.load_contract(self.root, 1)
+        self.assertEqual(doc["section"], "mythology")
+        self.assertEqual(doc["section_profiles"], {"version": 1, "sha256": sections.sha256()})
+        self.assertEqual(doc["scorecard"]["threshold"], 90)
+        self.assertEqual(doc["scorecard"]["dimension_floor_pct"], 80)
+        self.assertEqual(sum(d["weight"] for d in doc["scorecard"]["dimensions"]), 100)
+        self.assertEqual([r["id"] for r in doc["requirements"]], [f"R-ref-M0{n}" for n in (1, 2, 3, 4)])
+        self.assertIn("X-MY-H7", [x["id"] for x in doc["rejection_criteria"]])
+        self.assertEqual([g["id"] for g in doc["gates"] if g["owner_only"]], ["human", "c7"])
+        self.assertEqual(prove.validate_contract(doc), [])
+        code, out = run("prove-check", "--root", self.root)
+        self.assertEqual((code, "no problem" in out), (0, True), out)
+
+    def test_a_seeded_contract_freezes_and_a_floor_holds_in_its_verdict(self):
+        run("prove-init", "--root", self.root, "--title", "sample-title", "--prompt", "A short film",
+            "--section", "earth-flagship")
+        self.assertEqual(run("prove-freeze", "--root", self.root, "--by", "root")[0], 0)
+        self.assertEqual(prove.check_frozen(self.root, 1), [])
+
+    def test_without_section_the_contract_is_the_skeleton_as_before(self):
+        run("prove-init", "--root", self.root, "--title", "sample-title", "--prompt", "A short film")
+        doc = prove.load_contract(self.root, 1)
+        self.assertEqual(doc, prove.skeleton("sample-title", "A short film"))
+        for key in ("section", "section_profiles"):
+            self.assertNotIn(key, doc)
+        self.assertNotIn("dimension_floor_pct", doc["scorecard"])
+
+    def test_an_unknown_section_is_refused_by_the_parser_and_by_the_function(self):
+        with self.assertRaises(SystemExit):
+            run("prove-init", "--root", self.root, "--prompt", "A short film", "--section", "cooking")
+        self.refused("is not a section", prove.skeleton, "t", "p", "cooking")
+        self.assertEqual(prove.contract_versions(self.root), [])
+
+    def test_a_malformed_profiles_file_is_one_stop_line(self):
+        from eav import sections
+        bad = self.root / "bad.json"
+        bad.write_text("{}", encoding="utf-8")
+        old = sections.PATH
+        sections.PATH = bad
+        try:
+            code, out = run("prove-init", "--root", self.root, "--prompt", "A short film", "--section", "what-if")
+        finally:
+            sections.PATH = old
+        self.assertEqual(code, 2)
+        self.assertTrue(out.startswith("STOP: "), out)
+        self.assertEqual(len(out.strip().splitlines()), 1)
+        self.assertEqual(prove.contract_versions(self.root), [])
+
+
 if __name__ == "__main__":
     unittest.main()

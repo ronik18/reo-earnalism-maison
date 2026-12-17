@@ -100,6 +100,20 @@ in whether it is the owner's. `prove-freeze` refuses a relaxation unless `--owne
 words, and then records the words with the list of what was changed. An AI never relaxes a contract on its own. A
 higher threshold, a lower budget figure and a new requirement, rejection criterion, scene or gate need no quote.
 
+## A dimension floor and a section seed
+
+A scorecard may carry `dimension_floor_pct` (a number from 0 to 100). When it does, acceptance also needs the median of
+every dimension, as the verdict already aggregates it, to be at least that percentage of 10: a total over the threshold
+does not make up for one weak dimension, and the reason names the dimension. A contract without the key is judged
+exactly as before. Removing or lowering the floor in a new contract version is a relaxation, refused without
+`--owner-quote` like a lower threshold; adding or raising it needs no quote.
+
+`prove-init --section <id>` seeds the draft from a section profile (`earth-flagship`, `science-of-everything`,
+`what-if`, `forgotten-worlds`, `stories-that-stay`, `mythology`): the rubric with threshold 90 and floor 80, the seven
+common gates added to the default ones, a rejection criterion per hard gate, a mandatory `reference` requirement per
+reference, and the contract's `section` and `section_profiles` (the profiles file's version and sha256). The profiles
+and what is and is not built are in [cinematic standards](cinematic-standards.md).
+
 ## Two separate outcomes
 
 - **Product acceptance**: one film version is accepted against its contract (`prove-verdict`).

@@ -45,7 +45,7 @@ the ledger keeps its own). "Writer" is who changes the files; "check" is who ver
 
 | Id | Requirement | Package | Writer / check | Status | Evidence today | Next step |
 |---|---|---|---|---|---|---|
-| P0-01 | Reference pack read; six section profiles, common hard gates and rubric in the skill; contracts seeded from them | D3 (part), new | worker / principal, then supervisor | IN_PROGRESS | pack hash verified; briefs and contract read by the principal | review the worker's module and tests; commit |
+| P0-01 | Reference pack read; six section profiles, common hard gates and rubric in the skill; contracts seeded from them | D3 (part), new | worker / principal, then supervisor | IMPLEMENTED_UNVERIFIED | `eav/sections.py`, `references/section-profiles.json`, `prove-init --section`; 185 tests pass on the principal's run (17 Dec, `VALIDATION_EVIDENCE.md`); no film scored against a profile yet | the supervisor's independent read; first use is the flagship contract (P0-04) |
 | P0-02 | Facts closed for script v6: every factual sentence in class S, D, P or M with an opened source; the two sentences the contract draft names (rock keeps pace; the Moon's tides spin Earth back up) either supported at first hand or reworded | G1 | worker / principal; supervisor's source QA as a second read | IN_PROGRESS | `sources.md` pass 7; `check-script-v6.py` exits 0; supervisor read the Esri page (a GIS demonstration, no map is used in v6) and found NASA's Phobos page supports the inward orbit only | freeze-readiness audit of v6 against the register; independent review of the sentence reworded in v6 |
 | P0-03 | Script approved by the owner | G1 | owner | BLOCKED (owner; asked once P0-02 is closed, so one text is approved once) | `script-v6.md`, 1,374 words, reviews v2 to v5 on file | present the final text with its open points |
 | P0-04 | Acceptance contract frozen before production, with the pack's rubric, the section's hard gates and one requirement per reference R01 to R06 | G1 | principal / supervisor | NOT_STARTED (waits for 01, 02, 03) | `acceptance-contract-draft.md` (draft, bracketed thresholds) | `prove-init --section earth-flagship`, carry the draft's gates A to G, freeze |
@@ -83,7 +83,7 @@ previews; Thakurda Version 2 (held, section 5).
 | Branch and commit | `claude/wonderful-bardeen-s9k90x`; see `HEARTBEAT.json` for the head at the last milestone |
 | Requirements (`REQUIREMENTS_TRACEABILITY.csv`, 637 rows before this mandate's rows) | VERIFIED 8, VALIDATED 1, TESTED 2, PARTIALLY VERIFIED 6, IMPLEMENTED 9, ACTIVE 17 (standing rules), RUNNING 5, BLOCKED 1, PENDING 588 |
 | The 29-row audiovisual matrix | verified in real production 4; verified through separate testing 7; partially verified 11; implemented, validation pending 5; not exercised 1; failed 1 |
-| P0 items above | 13: IN_PROGRESS 5, NOT_STARTED 6, BLOCKED 2, VERIFIED 0 |
+| P0 items above | 13: IMPLEMENTED_UNVERIFIED 1, IN_PROGRESS 4, NOT_STARTED 6, BLOCKED 2, VERIFIED 0 |
 | Tests | last full CI run read green: head `3a7c22d2`. Later heads: read separately, see `LIVE_STATUS.md` |
 | GPU proof | masked-edit resume and placement on real cards (16 Dec); stopped-run release measured on an A100 (16 Dec). No GPU work for the flagship |
 | Audiovisual acceptance | Thakurda Version 1 REJECTED; Version 2 one scene, stills only, nothing accepted. Flagship: nothing to accept yet |
