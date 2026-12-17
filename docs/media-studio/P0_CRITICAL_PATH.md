@@ -86,7 +86,7 @@ evidence shows; nothing is called accepted because a test passed.
 
 | Workstream | Writer | State now |
 |---|---|---|
-| WS-A1 Earth flagship (P0-01 to P0-13) | Claude | Earth round 7 being made; timing version 3 worker starting; look proof v5 reviewed: bar not met (1 NEAR, 2 BELOW with one high defect each), sixth round decided |
+| WS-A1 Earth flagship (P0-01 to P0-13) | Claude | 17:50Z: Earth round 7 reviewed, bar not met (R05, R06 COMPARABLE; R01 to R04 BELOW; 5 high defects); round 8 part one (a new limb atmosphere) running; look round 6 running; timing version 3 and contract v2 done |
 | WS-A2 shared state, skill, mirror | Claude | active; this push |
 | WS-A3 release gate (PASS, HOLD or FAIL) | Claude | module built and reviewed by Codex (RG-01 to RG-03 closed); no title has a decision; earth-stops records unwritten |
 | WS-A4 acceptance of the literary films | Claude | waiting: no media has been handed back for a verdict |
@@ -101,7 +101,7 @@ evidence shows; nothing is called accepted because a test passed.
   each wording; S41 found SUPPORTED); plan v4 with amendment 2 (independent read, six changes applied); release gate
   (Codex review); WS-C and WS-D code (principal's review and re-probe); F1 offline core (four review rounds); narration
   verifier after VN-01 (fixed here, 50 regression cases; Codex's re-check pending).
-- Done, maker's state only: twelve narration takes for v7.3 (recognisers agree with the script; unheard); Earth round 7 (under independent review); Selfish Giant contract (draft).
+- Done, maker's state only: twelve narration takes for v7.3 (recognisers agree with the script; unheard); Earth round 7 (reviewed 17:45Z: two of six views pass); Selfish Giant contract (draft).
 - First-film gates for the current script: P0-03 (wording) verified; P0-04 done again at 17:40Z: contract v2 frozen on
   the owner's words (Codex's check of the freeze pending). P0-02 has two open sentences (S43 paraphrase unverified; S64 primary report
   unopened). Everything from P0-05 on is open.
@@ -120,7 +120,7 @@ evidence shows; nothing is called accepted because a test passed.
 
 **4. Open P0 defects and release blockers**
 
-- Earth picture below references R01 to R06; diagram look below its roll-out bar; both in work.
+- Earth picture: after round 7, R05 and R06 COMPARABLE, R01 to R04 BELOW, 5 high defects (review file of round 7). R03 needs a different atmosphere model (round 8, running). R04 cannot be judged at its reference view without NASA's 8192 px cloud file, which NASA's host does not serve (17:44Z); how R04 is judged otherwise is the owner's decision. Diagram look below its roll-out bar (round 6 running).
 - Narration not heard by anyone or anything that hears.
 - S43 needs an independent SUPPORTED verdict or an owner-approved rewording (passage 7 would be recorded again).
 - Clearance record is for script v7.1 (five decisions, all HOLD); `rights/assets.json` and `rights/disclosure.json` unwritten.
@@ -153,10 +153,11 @@ evidence shows; nothing is called accepted because a test passed.
 
 **8. When each film could be ready, from the evidence**
 
-- Earth flagship: no date is supported yet. Six reviewed Earth rounds and five look rounds in about a day and a half have
-  not met their bars (look v5 failed on two new high defects). If Earth round 7 and look round 6 pass their reviews, the remaining chain (roll-out, clips on a GPU, music,
-  mix, assembly, whole-film review) is two to four working days: 21 to 23 December at the earliest. If either fails,
-  add one round (three to five hours each) per failure. The hearing is the owner's and can run in parallel.
+- Earth flagship: no date is supported. Seven reviewed Earth rounds and five look rounds have not met their bars. Round 7
+  passed two of six views; the limb views now need a new atmosphere model (round 8, three to four hours, outcome not
+  known) and R04 has no source at its reference view. The 21 to 23 December figure given at 17:06Z no longer stands. After
+  both pictures pass, the remaining chain (roll-out, clips on a GPU, music, mix, assembly, whole-film review) is two to
+  four working days. The hearing is the owner's and can run in parallel.
 - The Selfish Giant V2: unknown. The first measurable step is the one-shot proof (about 1.8 compute hours once its
   contract is frozen and references qualify). A full-film plan that fits the cap does not exist yet.
 - Thakurda V2: unknown. One scene of the film is held on one shot; no route to a clean shot 4 is proven.
