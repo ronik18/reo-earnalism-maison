@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (round 8e, below, ends the R02 Sun-glare approach without a pass, applies the PL-10 fix and PL-13's opt-in sea ice; latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
+**Status 2026-12-17 (round 8f, below: the R02 forward-scattered column did not meet every target, so R02 goes to the owner; the capped water mask did not hold PL-10's Siberia box; the PL-13 ice proof was not fit and PL-13's shot file is back to its delivered plate; round 8e before it; latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -102,6 +102,140 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 - The setup snippet was not tested on a truly cold machine (see above). Licence texts of installed packages were not audited.
 - Renders are not bit-reproducible across CPUs (Cycles denoiser). The worker committed nothing; the principal committed this folder in `cbbaa8d7` after the checks in `assets.md` section 7.
 
+
+---
+
+# Earth scene, round 8f: one new glow model for R02, the capped water mask, PL-13 ice, authoring (17 December 2026, 22:40 to 23:12 UTC)
+
+Maker's notes, not a review. Scratch (not in git): tools `r8f/tools/`, R02 re-composites `r8f/r02/`, PL-10 proof `r8f/pl10/`, PL-13 proof
+`r8f/pl13/`, side by sides `r8f/proofs/`. Re-composites and proofs ran under the render venv's Python (bpy, OpenEXR); the tests under the
+test venv.
+
+## R02: the forward-scattered column, NOT PASSED; R02 goes to the owner
+
+Reference structure, measured first (`r8f/tools/column.py`, limb-aligned rows as round 8d's tools; per offset from the limb edge the
+row's luminance excess over the band background (median of the far columns), its full width at half that excess through the peak, and
+the colour at the peak; per cent of H, Sun radii at our scale 2.08 per cent of H):
+
+| below the edge, %H (r) | +1 (0.5) | +2 (1.0) | +3 (1.4) | +4 (1.9) | +5 (2.4) | +6 (2.9) | +8 (3.8) | +10 (4.8) | +12 (5.8) | +15 (7.2) | +18 (8.6) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| reference: excess L | 212 | 188 | 158 | 129 | 109 | 90 | 60 | 34 | 26 | 21 | 17 |
+| reference: width at half, %H | 9.6 | 10.0 | 9.8 | 10.0 | 10.6 | 10.2 | 10.0 | 14.8 | 16.0 | 16.7 | 18.1 |
+| reference: colour | (254, 241, 217) | (250, 196, 147) | (255, 155, 97) | (254, 114, 62) | (249, 85, 50) | (231, 62, 36) | (186, 31, 21) | (146, 5, 13) | (124, 1, 4) | (104, 0, 1) | (82, 0, 2) |
+| round 8e v1: excess L | 192 | 181 | 162 | 133 | 95 | 69 | 34 | 20 | 16 | 11 | 6 |
+| round 8e v1: width, %H | 11.0 | 10.8 | 10.5 | 10.3 | 10.8 | 11.3 | 17.7 | 24.0 | 25.9 | 27.6 | 26.8 |
+| round 8e v1: colour | (255, 192, 168) | (255, 170, 137) | (248, 146, 104) | (233, 112, 53) | (203, 74, 0) | (164, 48, 0) | (100, 18, 0) | (73, 8, 0) | (59, 6, 0) | (46, 5, 0) | (35, 3, 0) |
+
+So under the Sun the reference is a column about 10 per cent of H wide (4.8 r) at constant width from +1 to +8 per cent of H, widening
+only to 15 to 18 per cent at +10 to +18 per cent, still red 82 at +18 per cent (8.6 r); its green is gone by +10 per cent. Ours matches
+to +4 per cent and then spreads into a round pool (width 18 to 28 per cent) that is half as red at depth. Above the limb the reference's
+lift over the Sun is a pinkish +62 red, +14 green over the band at -8 per cent of H (excess L 26, width 20 per cent); ours already has
+more (excess L 33 at -8 per cent, 27 at -6 against 9), so nothing was added above.
+
+Control added (opt-in, absent = off, bit for bit): `limb_atmosphere.sun_column` = {`strength`, `across_sigma_sun_radii`,
+`length_sun_radii`} (`limb_atmosphere.sun_column`, `sun_column_kernel_fft`; validated in `limb_spec.py`). The unscaled Sun layer's
+luminance convolved with a kernel that is a Gaussian across the local vertical (along `limb_tangent_at` at the Sun's centroid), an
+exponential of the stated length downward along the vertical (toward the planet) and a half Gaussian of one Sun radius upward (a smooth
+start at the Sun), normalised, times the strength (a fraction of the Sun's energy, as `glare_strength`), in the base rows' reddened
+colour. Physical motive: the air between the camera and the planet below the Sun is lit from behind; its forward-scattered light comes
+from a narrow strip under the Sun, runs down the local vertical, and has crossed the most air. Left out of the table cache key. Round
+8e's flattened core and disc-coloured core are kept (scale 0.03, along 0.55 r, across 0.25 r, weight 0.8, core energy 0.003, core sigma
+1.4 r).
+
+Method: predictions first (`r8f/tools/r02f.py`, `predict.py`, `tradeoff.py`: the cached Sun layer `r8c/r02/sun_layer.npy` on the round 8b
+linear file, every target measured with round 8d's tools by `r8f/tools/gate.py`; the predictor reproduces round 8e v1 byte for byte, sha256
+`781382d8…`). "Unchanged" read as round 8e read it: rings equal per channel, glow box within 0.5 per channel (8e called +0.5 a miss), reach
+reported. The predictions show the conflict before any variant: the +6 per cent of H sample is 2.9 r below the Sun's centre and the glow box
+starts at 3 r, one or two rows lower. With the halo at its delivered weight (rings exact), every core and column that lifts +6 per cent to
+69 or more raises the box to at least (48.3, 5.5, 0.0) against (46.9, 4.7, 0.0) (cores 1.1 to 1.8 r, energies 0.002 to 0.003, columns 0.6 to
+1.0 r across and 1 to 4 r long with the strength bisected to +6 = 69, and 1.5 r by 5 r at fixed strengths; about 130 predictions); lowering the halo to hold the box takes the rings off (halo x 0.95: ring 5 to
+6 r 107). The reference itself, measured with our box and rings at our Sun scale (centre on its white core, r = 10 px at 480 rows), has
+box (103.1, 10.3, 9.9) and rings (168, 97, 105) and (80, 45, 50): the reference's column cannot fit an unchanged box.
+
+Three variants (full re-composites, 12 s each; `r8f/r02/v1.png` to `v3.png`, blocks in `v1.json` to `v3.json`); column (strength,
+across, length), halo multiplier m:
+
+| measure (target) | v1: (0.0000625, 0.6 r, 1.0 r), m 1.0 (closest by the numbers) | v2: (0.0005, 1.5 r, 5 r), m 0.8 (the reference's structure) | v3: (0.0003, 1.2 r, 3 r), m 0.9 |
+|---|---|---|---|
+| white run w, h, w/h (6.04, 2.29, 2.64 within 25 %) | 5.83, 2.22, 2.62 | 5.83, 2.22, 2.62 | 5.83, 2.22, 2.62 |
+| half max w, h, w/h (10.21, 5.83, 1.75 within 25 %) | 10.56, 5.28, 2.00 | 10.65, 5.65, 1.89 | 10.65, 5.56, 1.92 |
+| profile +1/+2/+3/+4/+6 %H (240/201/171/138/92 within 25 %) | 204/187/166/135/69.6 | 205/188/170/143/81.8 | 205/188/170/142/78.2 |
+| glow colour +3 %H ((255, 154, 96) within 25 %) | (249, 147, 107) | (252, 152, 114) | (252, 151, 113) |
+| S1 mean 0.02 H; width 220; step; clipped beyond 3 r | (255, 245, 240); 8.24; 3.3; 0 | (255, 246, 240); 8.24; 3.3; 0 | (255, 246, 240); 8.24; 3.3; 0 |
+| rings 5-6 r; 9-11 r ((109, 63, 67); (54, 30, 32)) | (109, 63, 67); (54, 30, 32) | **(108, 64, 67); (52, 30, 32)** | **(108, 63, 67); (52, 30, 32)** |
+| glow box ((46.9, 4.7, 0.0)); reach (8.4 r) | **(48.3, 5.5, 0.0)**; 8.4 | **(56.2, 7.3, 0.0)**; 12.6 | **(50.1, 6.0, 0.0)**; 9.6 |
+| below the Sun, colour at +8/+10/+15 %H; width at half (reference (186, 31, 21), (146, 5, 13), (104, 0, 1); 10.0, 14.8, 16.7 %H) | (104, 19, 0), (76, 9, 0), (48, 5, 0); 16.9, 23.2, 28.3 | (149, 31, 0), (124, 21, 0), (86, 12, 0); 10.7, 10.7, 10.2 | (133, 26, 0), (102, 15, 0), (63, 7, 0); 11.5, 12.5, 18.5 |
+
+Verdict: NOT PASSED; no shot file changed, no full still. Exact misses: v1 the glow box by +1.4 red and +0.8 green (every other target
+met, +6 per cent at 69.6); v2 the box by +9.3 red, +2.6 green and the rings by -1 red (5 to 6 r) and -2 red (9 to 11 r); v3 the box by
++3.2, +1.3 and the rings by -1 and -2. By eye (`r8f/proofs/r02_8f_sbs.png`: reference, round 8e v1, then v1 to v3): v2 is the first of our
+proofs whose light pours down under the Sun as a column of the reference's width instead of ending in a round pool, but it is orange-red
+with parallel edges where the reference's is crimson and soft; v1 looks like round 8e. As the brief says, R02 now goes to the owner; there
+is no further round. The decision needed: whether the S1 "glow box and rings unchanged" targets stand against the reference's column
+(the reference measures far outside them at our scale), since a pass needs light in the box.
+
+## PL-10: the capped water mask, reduced proof; NOT adopted (round 8e's PL-10 stays)
+
+New mask `water_mask_capped` (assets.md 0.7; `derive_water_mask.py --max-channel 100`; registry entry; `maps.water_mask` now selects the
+mask the scene loads). Proof `r8f/pl10/pl-10-capped_0001.png` (960 x 540, 48 samples, 2 min 21 s wall): PL-10 with the capped mask and
+the water lift back on (3.5 / 0.5). Boxes on the same relative positions (`r8f/tools/pl10m.py`), all at 960 x 540 (the full plates
+box-downscaled):
+
+| | Siberia (x 900 to 1100, y 150 to 250 at 1920) | real ocean, Indian Ocean (x 960 to 1100, y 880 to 940) |
+|---|---|---|
+| round 7 (`plates3`) | (7.16, 7.06, 6.28) | (1.96, 1.85, 1.59) |
+| round 8 (`plates4`, lift on, pinned mask) | (12.31, 12.09, 10.92) | (2.03, 1.91, 1.67) |
+| round 8e (`plates5`, lift off) | (7.32, 7.14, 6.31) | (1.97, 1.85, 1.59) |
+| round 8f proof (lift on, capped mask) | **(9.50, 8.90, 7.46)** | (2.03, 1.90, 1.65) |
+
+The ocean returns to round 8's level, but Siberia stays 2.3 levels above round 7. Cause (difference against round 7 in that box): the
+median pixel is unchanged (0 levels) and 9.7 per cent of the pixels, those more than 5 levels brighter, carry 85 per cent of the excess:
+city lights. The same mask drives the night-light suppression over water (`night_lights.suppress_water`), and the pinned mask, by calling
+snow water, had been suppressing Siberia's lights in every round. So both targets do not hold, PL-10 keeps round 8e's lift-off file and
+plate (`plates5`, sha256 `7ea487bc…`), and no shot names the capped mask. Using it for the lift only, with the pinned mask kept for the
+suppression, would be a code change (two mask roles) for the coordinator to decide.
+
+## PL-13: the ice, one reduced proof; NOT fit; shot file restored to its delivered plate
+
+Measured first (`r8f/tools/icesrc.py`): the 2002 composite's own ice (the derive rule's texels over water north of 70 N) is uniform white,
+mean luminance 254.5 with local contrast (standard deviation of luminance in 5 x 5 texel windows) 0.95; in the derived `day_8192_ice.png`
+252.3 and 2.84; the January base's land snow (60 to 75 N, bright near-neutral land) 234.3 and 12.03. So the composite has no ice texture to
+keep and is brighter than the land snow before any grade. The capped mask still calls 99.7 per cent of those ice texels water (the January
+base shows dark open sea there), so with the lift on it would lift the ice as round 8e did; the one remaining choice is the lift off.
+Proof `r8f/pl13/pl-13-liftoff_0001.png` (960 x 540, 48 samples, 2 min 4 s): PL-13 as round 8e with `water_value` and `water_saturation`
+1.0. Measured in the render (`r8f/tools/pl13m.py`: each pixel's ray to lon/lat, classes from the maps): ice luminance 165.9 (local 0.93)
+against neighbouring land snow 132.4 (local 2.04); round 8e's proof: ice 216.4 (0.69), snow 145.2 (2.81). S5 (inner 0.35 r below
+luminance 40): 14.6 per cent (round 8e proof 13.6, round 8 plate 77.8 at this size, my tool), so S5 stays met. S6 not measured (no
+stripes are possible on a mostly ice-filled dark sea with the dither on; not shown by a measure). By eye (`r8f/proofs/pl13_ice_crop_8e_8f.png`):
+greyer than round 8e but still a flat, textureless plate brighter than the land around it. Not fit by the numbers (ice brighter than
+snow, no texture) nor by eye; the second proof was not spent (the capped mask cannot change the ice, see above). `shots/pl-13.json` is
+restored to the file of its delivered plate (`plates4/pl-13_0001.png`, round 8, sha256 `0dc286ac…`): `git show d0e433fa^` of that file,
+which `author_shots.py` also writes. The January ice map stays registered (`day_8k_ice`) and its credit stays in assets.md 0.6 as a record;
+no shot uses it. PL-13 (S5, high) stays open: a January field with real ice texture is still needed (round 8d's NSIDC request).
+
+## `author_shots.py`
+
+The generator now writes PL-10's override (water value and saturation 1.0, with the reason in its comment); PL-13 needs none after the
+restore. `tests/test_round8f.py::test_authoring_step_leaves_every_shot_file_byte_identical` runs `author_shots.main()` into a copy of
+`shots/` and checks that all 24 files keep their bytes and none is added (22 generated, `measure-flattening` and `move-r01` hand-made).
+Before and after this round, only `shots/pl-13.json` differs (the restore).
+
+## Tests
+
+New: `tests/test_sun_column.py` (7: no shot sets the key; validation; off = the recorded off digest; tables independent of the key; on =
+off plus the column in the base colour with strength x the Sun's energy; the kernel's mass down the vertical, sigma across and length
+down; the axis follows `limb_tangent_at` on the R02 frame) and `tests/test_round8f.py` (6: the authoring round trip; the capped mask
+registered and selectable, the required file follows the choice; no shot uses it; the rule without the cap is unchanged and the cap only
+removes; PL-10 and PL-13 match their delivered plates; with `EARTH_DATA_DIR`, the capped file's and the pinned file's decoded hashes).
+Changed: `tests/test_round8e.py` (PL-13 restored; only PL-6 uses an ice map). Lane total 396 passed, 0 skipped with `RENDER_PYTHON`
+and `EARTH_DATA_DIR` set (551 s); 379 passed, 17 skipped without them (200 s). R01, R05 and R06 keep their bytes: `final8/ref-r01_0001.png`
+`5d4ea942…`, `final7/ref-r05_0001.png` `dbd64415…`, `final7/ref-r06_0001.png` `3138ea52…` (re-hashed in this round); no shot file but
+`pl-13.json` changed.
+
+| Item | Status | Spec key |
+|---|---|---|
+| Forward-scattered column under the Sun | ART-DIRECTED shape (anisotropic kernel on the local vertical), motivated by forward scattering below the tangent point; colour from the base rows | `limb_atmosphere.sun_column` (unused by any shot) |
+| Capped water mask | DERIVED from the pinned day map, rule plus brightness cap | `maps.water_mask = water_mask_capped` (unused by any shot) |
 
 ---
 

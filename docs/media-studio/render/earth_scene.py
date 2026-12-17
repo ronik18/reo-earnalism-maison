@@ -182,7 +182,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         smul = mix3(sf['saturation'], sf['desert_saturation'], sf['vegetation_saturation'])
         vmul = mix3(sf['value'], sf['desert_value'], sf['vegetation_value'])
         if sf['water_value'] != 1.0 or sf['water_saturation'] != 1.0:
-            wm_ = image_node(N, 'water_mask', False); L.new(uv, wm_.inputs['Vector'])
+            wm_ = image_node(N, v['maps']['water_mask'], False); L.new(uv, wm_.inputs['Vector'])
             wbw = N.new("ShaderNodeRGBToBW"); L.new(wm_.outputs['Color'], wbw.inputs['Color'])
             wf = math_node(N, L, 'MULTIPLY_ADD', wbw.outputs[0], sf['water_value'] - 1.0, c=1.0)
             vmul = math_node(N, L, 'MULTIPLY', vmul, wf)
@@ -266,7 +266,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         L.new(flat.outputs[0], bsdf.inputs['Base Color'])
         day_color = flat.outputs[0]
     if layers['specular']:
-        wm = image_node(N, 'water_mask', False)
+        wm = image_node(N, v['maps']['water_mask'], False)
         L.new(uv, wm.inputs['Vector'])
         rr = N.new("ShaderNodeMapRange"); rr.inputs['To Min'].default_value = v['water']['roughness_land']; rr.inputs['To Max'].default_value = v['water']['roughness_water']
         L.new(wm.outputs['Color'], rr.inputs['Value'])   # mask is grey: red channel feeds Value
@@ -304,7 +304,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         sm = N.new("ShaderNodeMath"); sm.operation = 'MULTIPLY'
         L.new(gm.outputs[0], sm.inputs[0]); L.new(msk.outputs['Result'], sm.inputs[1])
         if v['night_lights']['suppress_water']:      # no emission over open water (offshore flares and ships are dropped)
-            wm2 = image_node(N, 'water_mask', False); L.new(uv, wm2.inputs['Vector'])
+            wm2 = image_node(N, v['maps']['water_mask'], False); L.new(uv, wm2.inputs['Vector'])
             wsep = N.new("ShaderNodeRGBToBW"); L.new(wm2.outputs['Color'], wsep.inputs['Color'])
             land = N.new("ShaderNodeMapRange"); land.inputs['From Min'].default_value = 0.25; land.inputs['From Max'].default_value = 0.0
             L.new(wsep.outputs[0], land.inputs['Value'])

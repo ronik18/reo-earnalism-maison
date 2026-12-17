@@ -38,6 +38,8 @@ DATA_FILES = {
     "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
     "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
+    "water_mask_capped": "water_mask_capped.png",   # round 8f: the same rule plus a brightness cap (largest channel <= 100), from the
+                                                    # pinned day_8192.png (derive_water_mask.py --max-channel 100; assets.md 0.7)
 }
 DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june", "day_8k_june_ice", "day_8k_ice")
 
@@ -237,7 +239,7 @@ def validate(spec, data_dir=None, require_files=True):
             "allow_procedural_clouds": _bool("maps.allow_procedural_clouds", mp.get("allow_procedural_clouds", False))}
     if maps["day"] not in DAY_MAPS:
         raise SpecError(f"maps.day: must be one of {list(DAY_MAPS)}")
-    for role, want in (("clouds", ("clouds",)), ("night", ("night",)), ("water_mask", ("water_mask",))):
+    for role, want in (("clouds", ("clouds",)), ("night", ("night",)), ("water_mask", ("water_mask", "water_mask_capped"))):
         if maps[role] not in want:
             raise SpecError(f"maps.{role}: only {list(want)} registered")
     out["maps"] = maps
@@ -511,7 +513,7 @@ def required_files(v):
     if (v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"])
             or (v["layers"]["surface"] and v["surface"]["hue_limited"]
                 and (v["surface"]["water_value"] != 1.0 or v["surface"]["water_saturation"] != 1.0))):
-        need.append("water_mask")
+        need.append(v["maps"]["water_mask"])
     return need
 
 

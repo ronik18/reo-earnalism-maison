@@ -232,6 +232,23 @@ the shot file of a view that is re-rendered. The existing `night` and `night_sof
 passing file (R01, R05, R06) and no delivered plate changes; the credit becomes NASA Earth Observatory's own record instead of the
 Commons copy.
 
+### 0.7 Round 8f record: the second (brightness-capped) water mask (17 December 2026; measured by the render lane)
+
+The 0.6 proposal, made under a NEW name; the pinned `water_mask.png` (decoded `14f0fc7f…`) and its registry name are untouched, so no
+delivered file changes.
+- Derivation: `python -I derive_water_mask.py day_8192.png water_mask_capped.png --max-channel 100` (the same colour rule, plus: water only
+  where the day map's largest channel is at most 100), run on the pinned `day_8192.png` (sha256 `1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d`).
+  Without `--max-channel` the script's output is today's derivation as in 0.6 (decoded `c8dad674…`, re-checked in this round).
+- Output: `water_mask_capped.png` (scratch data folder, not in the repository), 759,100 bytes, png sha256
+  `120ae3bf71f3f13d72635b808c2522852c4a8c9dabb9e38b7bceccfa12e483e0`, decoded 8192 x 4096 mode L sha256
+  `7a7b54cde8f060a9687c56ed68815fe87fbaf1528c5a3b71c6b5c36b6f2a7f15`; registry `water_mask_capped` in `earth_spec.DATA_FILES`, chosen per
+  shot by `maps.water_mask` (the scene now loads the mask the spec names for the water lift, the glint and the night-light suppression).
+- Measured (texels at or above 128): western Siberia (55 to 65 N, 60 to 90 E) 60.9 -> 0.2 per cent water; central Siberia (55 to 70 N,
+  90 to 120 E) 45.9 -> 0.0; Canada (50 to 65 N, 120 to 80 W) 39.8 -> 13.5; North Pacific 100.0 -> 100.0; whole map 64.88 -> 61.79. Over
+  the 2002 composite's Arctic ice texels (north of 70 N) the capped mask is still water in 99.7 per cent: the January base shows open
+  dark sea there, so this mask does not keep the water lift off PL-13's ice.
+- Use: none. The PL-10 proof with this mask (README "Earth scene, round 8f") did not hold the Siberia box, so no shot names it.
+
 ---
 
 # History: rounds 1 to 5 (superseded by section 0)

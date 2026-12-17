@@ -39,6 +39,10 @@ other plate shots are built to one reading.
 9. **One new element in any 0.4 s** (look spec 7) and **a cut on its own anchor word** are checked by the compositor
    before a shot is built.
 10. **Text on screen.** At most five lines of text at once, credit included; earlier statements dim or leave.
+11. **PL-13 is not used** (decision N-10 of plan v4 applies as written): shots 36, 40 and 42 use crops of PL-6, and the
+    caption 'today's clouds, for place only' on shot 36 is dropped. Two proofs of a January Arctic with sea ice were not
+    fit (the only ice data in the lane has no texture).
 
 No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1 and the
-added credit line in reading 4, both of which are strings the Basis already contains. No timing changes.
+added credit line in reading 4, both of which are strings the Basis already contains, and the caption dropped from shot 36 by reading 11, which the
+plan's own rule drops. No timing changes.

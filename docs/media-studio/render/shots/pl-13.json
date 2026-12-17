@@ -1,7 +1,7 @@
 {
  "name": "pl-13",
  "seed": 413,
- "notes": "PL-13: pole-on, 3.1 R over the north pole, vertical FOV 41 deg (disc 91 per cent of the height), the 0 degree meridian at 12 o'clock, Sun 60 deg right of the view axis (subsolar 30 N 90 W, CHOSEN because the image's right is west with 0 at the top). NASA cloud layer at opacity 0.33 ('about a third'). The plan says nothing poleward of about 70 deg (amendment 3 item 3): the cloud cover is ramped to zero between 68 and 72 N on this plate only (round 8); no cloud is moved or invented. Sea ice (round 8e, review S5 and S6, opt-in for this plate): a COMPOSITE of the 2002 Blue Marble land_ocean_ice_2048 file's ice over water on the January 2004 base (day_8k_ice, derive_sea_ice.py), at 2048 px (about 20 km per pixel), with the PL-6 ordered dither; it shows that 2002 composite's ice extent, not January's measured extent (assets.md 0.6). Credit: \"Sea ice: NASA Blue Marble (2002) land, ocean and sea-ice composite, laid over NASA Blue Marble Next Generation (January 2004). The ice shows that 2002 composite, not the measured January sea-ice extent. Imagery NASA Goddard Space Flight Center; no NASA endorsement implied.\"",
+ "notes": "PL-13: pole-on, 3.1 R over the north pole, vertical FOV 41 deg (disc 91 per cent of the height), the 0 degree meridian at 12 o'clock, Sun 60 deg right of the view axis (subsolar 30 N 90 W, CHOSEN because the image's right is west with 0 at the top). NASA cloud layer at opacity 0.33 ('about a third'). The plan says nothing poleward of about 70 deg (amendment 3 item 3): the cloud cover is ramped to zero between 68 and 72 N on this plate only (round 8); no cloud is moved or invented.",
  "camera": {
   "position": [
    1.233144373,
@@ -62,7 +62,7 @@
   "specular": false
  },
  "maps": {
-  "day": "day_8k_ice",
+  "day": "day_8k",
   "clouds": "clouds"
  },
  "atmosphere_pass": {
@@ -110,8 +110,7 @@
   "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": true,
-  "dither_8bit": true
+  "clouds_in_pass": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",

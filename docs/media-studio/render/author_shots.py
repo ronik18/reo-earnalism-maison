@@ -673,6 +673,13 @@ for _s in SHOTS + PLATES6:
     elif _s["name"] == "pl-07":
         _s["limb_atmosphere"]["night_floor_neutral"] = True
         _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_floor": 0.006}
+# (8) Round 8e (review S7), kept in round 8f: PL-10 takes SURF8 without the water lift (water value and saturation 1.0). The pinned water
+# mask marks January snow as water, so the lift brightened the Siberian night side (box (12.3, 12.1, 10.9) against round 7's (7.2, 7.1, 6.3));
+# the delivered plate (render/plates5/pl-10_0001.png, round 8e) is rendered with these values. The round 8f capped mask did not replace it
+# (README "Earth scene, round 8f"). PL-13 keeps the plain January base (the round 8e sea-ice proof was not fit; README round 8f).
+for _s in SHOTS + PLATES + PLATES6 + CLIPS:
+    if _s["name"] == "pl-10":
+        _s["surface"] = {**_s["surface"], "water_value": 1.0, "water_saturation": 1.0}
 # (5) The moving clips: fixed camera and Sun, so the frame-invariant traces are cached across frames (atmosphere_pass trace cache).
 for _s in CLIPS:
     _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "trace_cache": True}

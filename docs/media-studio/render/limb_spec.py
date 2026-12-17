@@ -101,7 +101,14 @@ SUN_ACROSS_KEY = "sun_bloom_across_limb_sigma_sun_radii"
 #          turns pink-white, the second orange. Absent or false = the glare as before (bit for bit); true needs draw_sun and
 #          glare_colour_from_base.
 GLARE_DISC_KEY = "glare_core_colour_from_disc"
-OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY)
+#   sun_column (round 8f, R02 light under the Sun): the sunlight scattered forward in the air along the line of sight below the
+#          tangent point, a narrow strip running down the local vertical through the Sun, in the base rows' reddened colour
+#          (limb_atmosphere.sun_column). strength: fraction of the Sun's unscaled energy (as glare_strength); across_sigma_sun_radii:
+#          Gaussian sigma across the vertical (along the limb); length_sun_radii: e-folding length downward. ART-DIRECTED shape.
+#          Absent = nothing added (bit for bit); needs draw_sun and glare_colour_from_base (it takes the base colour).
+SUN_COLUMN_KEY = "sun_column"
+SUN_COLUMN_KEYS = {"strength": ("n", 0.0, 0.05), "across_sigma_sun_radii": ("n", 0.1, 5.0), "length_sun_radii": ("n", 0.2, 20.0)}
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY, SUN_COLUMN_KEY)
 
 
 def _num(path, x, lo, hi):
@@ -154,6 +161,8 @@ def validate_structure(la, top_km):
             raise LimbSpecError(f"limb_atmosphere.{GLARE_DISC_KEY}: expected true or false")
         if la[GLARE_DISC_KEY]:
             out[GLARE_DISC_KEY] = True
+    if la.get(SUN_COLUMN_KEY) is not None:
+        out[SUN_COLUMN_KEY] = _keys(f"limb_atmosphere.{SUN_COLUMN_KEY}", la[SUN_COLUMN_KEY], SUN_COLUMN_KEYS)
     return out
 
 
@@ -210,6 +219,8 @@ def validate_limb_atmosphere(la, ap):
             raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: must not exceed sun_bloom_sigma_sun_radii (the along-limb sigma)")
     if out.get(GLARE_DISC_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"] and out["glare_strength"] > 0):
         raise LimbSpecError(f"{path}.{GLARE_DISC_KEY}: needs draw_sun, glare_colour_from_base and a glare (glare_strength above 0)")
+    if out.get(SUN_COLUMN_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"]):
+        raise LimbSpecError(f"{path}.{SUN_COLUMN_KEY}: needs draw_sun and glare_colour_from_base (the column takes the base colour)")
     if out.get("cloud_tops") and ap.get("clouds_in_pass"):
         raise LimbSpecError(f"{path}.cloud_tops: replaces the cloud shell; set atmosphere_pass.clouds_in_pass to false")
     return out

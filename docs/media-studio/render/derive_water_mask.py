@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Derive a water mask from the NASA Blue Marble colour map (no separate land/sea data is used).
 
-Usage: python derive_water_mask.py DAY_MAP.jpg OUT_MASK.png
+Usage: python derive_water_mask.py DAY_MAP.jpg OUT_MASK.png [--max-channel N]
 Needs Pillow and numpy (both are in the render venv).
+--max-channel N (round 8f, the second mask `water_mask_capped`): water also needs the pixel's largest channel to be at most N
+(0..255). January snow is bright and slightly blue, so it passes the colour rule; open water on the BMNG map is dark (about
+(2, 5, 20)). Without the option the output is the original rule's, byte for byte.
 
 Method (a heuristic on colour, stated so nobody mistakes it for a survey of coastlines):
   A pixel is water when blue clearly exceeds red and is not below green:
@@ -19,19 +22,29 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 
-def water_mask(rgb):
+def water_mask(rgb, max_channel=None):
     a = rgb.astype(np.int16)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    return ((b - r) >= 14) & (b >= g - 3) & ((b - r) >= 0.35 * (g - r) + 10)
+    m = ((b - r) >= 14) & (b >= g - 3) & ((b - r) >= 0.35 * (g - r) + 10)
+    if max_channel is not None:
+        m &= a.max(axis=-1) <= max_channel
+    return m
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    cap = None
+    if len(args) == 4 and args[2] == "--max-channel":
+        cap = int(args[3])
+        if not 0 <= cap <= 255:
+            print("--max-channel: 0..255", file=sys.stderr); return 2
+        args = args[:2]
+    if len(args) != 2:
         print(__doc__, file=sys.stderr); return 2
-    img = Image.open(sys.argv[1]).convert("RGB")
-    m = water_mask(np.asarray(img))
+    img = Image.open(args[0]).convert("RGB")
+    m = water_mask(np.asarray(img), cap)
     out = Image.fromarray((m * 255).astype(np.uint8), "L").filter(ImageFilter.BoxBlur(0.75))
-    out.save(sys.argv[2])
+    out.save(args[1])
     print(f"water fraction {m.mean():.3f} size {img.size}")
     return 0
 

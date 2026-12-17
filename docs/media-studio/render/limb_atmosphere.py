@@ -409,7 +409,7 @@ class LimbAtmosphere(AP.Atmosphere):
     def cache_key(self):
         # the tables are cloud-free (attach_clouds) and do not depend on the Sun's image-only roll-off shape (round 8d key)
         la = {k: x for k, x in self.la.items() if k not in ("cloud_tops", "sun_bloom_across_limb_sigma_sun_radii",
-                                                                "glare_core_colour_from_disc")}
+                                                                "glare_core_colour_from_disc", "sun_column")}
         blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": la}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:20]
 
@@ -666,11 +666,57 @@ def recolour(img, chroma):
     return (img @ W709)[..., None] * chroma[None, None, :]
 
 
+def sun_column_kernel_fft(H, W, sun_r_px, col, tangent):
+    """FFT (2H x 2W grid) of the round 8f column kernel: across the local vertical (along the limb tangent t) a Gaussian of sigma
+    across_sigma_sun_radii; along the local vertical, downward (toward the planet: the normal (-t_y, t_x), y down) an exponential of
+    e-folding length length_sun_radii, and upward a half Gaussian of one Sun radius so the column starts smoothly at the Sun.
+    Normalised to unit sum, times strength."""
+    tx, ty = float(tangent[0]), float(tangent[1])
+    yy = (np.fft.fftfreq(2 * H) * 2 * H)[:, None]
+    xx = (np.fft.fftfreq(2 * W) * 2 * W)[None, :]
+    u = xx * tx + yy * ty
+    w = -xx * ty + yy * tx
+    sg = col["across_sigma_sun_radii"] * sun_r_px
+    lam = col["length_sun_radii"] * sun_r_px
+    down = np.exp(-np.maximum(w, 0.0) / lam)
+    up = np.exp(-0.5 * (np.minimum(w, 0.0) / sun_r_px) ** 2)
+    k = np.exp(-0.5 * (u / sg) ** 2) * np.where(w >= 0.0, down, up)
+    k /= k.sum()
+    return np.fft.rfft2(col["strength"] * k)
+
+
+def sun_column(sun_img, v):
+    """Round 8f (optional key sun_column): the sunlight scattered forward in the air along the line of sight below the tangent
+    point. Seen from beside the limb, the air between the camera and the planet below the Sun is lit by the Sun from behind; the
+    forward-scattered light it sends to the camera comes from a narrow strip under the Sun (the scattering angle grows quickly
+    across it) that runs down the local vertical, and it has crossed the most air, so it carries the base rows' reddened colour.
+    ART-DIRECTED shape (a convolution of the unscaled Sun layer with an anisotropic kernel, sun_column_kernel_fft), aligned with the
+    local vertical through the Sun (the normal to limb_tangent_at at the Sun's luminance centroid). Linear, energy = strength x the
+    Sun's energy; returns RGB in the base chromaticity."""
+    col = v["limb_atmosphere"].get("sun_column")
+    if not col or col["strength"] <= 0 or not sun_img.any():
+        return np.zeros_like(sun_img)
+    H, W, _ = sun_img.shape
+    sun_r_px = SUN_RADIUS_RAD / AP_pixel_angle(v)
+    lum = sun_img @ W709
+    yy, xx = np.nonzero(lum > 0)
+    wt = lum[yy, xx]
+    cx, cy = float((xx * wt).sum() / wt.sum()) + 0.5, float((yy * wt).sum() / wt.sum()) + 0.5
+    K = sun_column_kernel_fft(H, W, sun_r_px, col, limb_tangent_at(v, cx, cy))
+    pad = np.zeros((2 * H, 2 * W)); pad[:H, :W] = lum
+    out = np.maximum(np.fft.irfft2(np.fft.rfft2(pad) * K, s=(2 * H, 2 * W))[:H, :W], 0.0)
+    return out[..., None] * base_chromaticity(sun_img)[None, None, :]
+
+
 def sun_and_glare(v, sun_img):
     """Round 8 part 2: the drawn Sun (radiance x sun_radiance_scale, then the narrow bloom) plus its glare. The glare is
     computed from the unscaled Sun (glare_strength stays a fraction of the Sun's true energy) and optionally takes the
-    chromaticity of the base light. With the round-8 values (scale 1, no bloom, core colour) this is sun_img + glare(sun_img)."""
+    chromaticity of the base light. With the round-8 values (scale 1, no bloom, core colour) this is sun_img + glare(sun_img).
+    Round 8f: with the optional key sun_column the forward-scattered column (sun_column) is added; absent, nothing changes."""
     la = v["limb_atmosphere"]
+    if la.get("sun_column"):
+        rest = {k: x for k, x in la.items() if k != "sun_column"}
+        return sun_and_glare({**v, "limb_atmosphere": rest}, sun_img) + sun_column(sun_img, v)
     if la.get("glare_core_colour_from_disc") and la["glare_colour_from_base"] and sun_img.any():
         # round 8e (optional): the Gaussian core in the disc's colour, the Moffat halo in the base rows' colour; the two parts
         # are the kernel's own two terms, so their sum is the same light as one glare() call
