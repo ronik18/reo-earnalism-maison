@@ -346,3 +346,25 @@ The supervisor reports, from its own reads: the CI run on `59b0ee11` passed on i
 | Reconcile funding and reservations before the next GPU request | DONE for the ledgers; the bill is the owner's | Leg 1's reservation of US$9.85 is settled at the estimate of US$1.50, so the RunPod part of the pilot envelope counts US$1.80 of US$15. Leg 2 was superseded unrun and its Colab units released. Round 2 (14 candidates) holds a Colab-unit reservation only; a RunPod reservation is written only if the six Colab attempts get no GPU, and the provider ledger refuses it if it would pass the limit. |
 
 Not verified here: the supervisor's private receipt file was not opened for this note, and its manifest hash was not compared.
+
+## Scheduled audit at source `abdd2f93` (relayed by the owner, received 2026-12-17T01:15Z, dispositioned 2026-12-17T01:20Z)
+
+### First scheduled run of the RunPod sweep: ACCEPTED as a limited fact.
+
+Read here, independently, through the repository's Actions API: run 49947912518 of `RunPod sweep`, event `schedule`, branch `main`, head `8642491b`, created 2026-12-17T01:08:38Z, concluded `success`; job 153952177550 with every step successful, `Terminate expired eav pods` included.
+
+What this establishes: the sweep workflow merged from pull request 138 has run once from its schedule and ended without error. What it does not establish, and nothing in the repository claims: that the account held no pod, that any pod needed terminating or was terminated, that the schedule fires reliably, or that the Studio is active. The step's log was not read for this note. The open item "observe the first scheduled run of the sweep on main" is closed at exactly this scope.
+
+### CC-009 (P2, documentation): the acceptance wording of U4.10 could be read as "funding checks are ignored". ACCEPTED, corrected.
+
+The mandate sentence forbids treating a balance or the revenue target as permission to spend without limit; U4.3 requires the funded balance to be verified before a provider's part of the envelope is used. The old acceptance line ("Spend checks ignore balances and revenue target") stated the first and contradicted the second. The finding is right on the text and asserts no code fault; none was found.
+
+Changed: `REQUIREMENTS_TRACEABILITY.csv` row `U4.10`, same id. Acceptance now reads: account funding and the revenue target never widen an approved limit; a funded-balance check and the approved-budget cap both still gate every dispatch. The row now names the existing implementation (the provider ledger, the workflow's read-only balance preflight, `spendcheck`) and the existing tests, and its status is `PARTIALLY VERIFIED` rather than `PENDING`: the Runway route is not built, so the row is not claimed whole.
+
+Checked, with no paid call and no new guard: `tests/test_provider_spend.py`, `tests/test_runpod_envelope.py`, `tests/test_spendcheck.py` and `tests/test_runpod.py::RunPodWorkflowTests::test_the_balance_preflight_gates_every_paid_step`, 149 passed and 7 subtests on 17 Dec 2026. In use: run 49923981525 was refused at the balance preflight before any pod, and the smaller legs then ran.
+
+Not verified here: the supervisor's private file for CC-009 was not opened; the disposition rests on the relayed text and the repository.
+
+### Round 3 leg b: the supervisor's hash check. NOTED.
+
+The supervisor reports that the four output hashes of leg b bind to its four review rows, two without a high defect. That matches the record (`d880c506`). No pick and no sign-off has been made; the reviewer's ratings stand as rated; round 3 remains the third and last iteration of the contract. Paid Gemini calls stay blocked and the US$8 soft and US$10 monthly limits are unchanged.
