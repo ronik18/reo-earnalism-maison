@@ -866,7 +866,11 @@
   "hosted_credits_max": 11700,
   "wall_hours_max": 96
  },
- "frozen": null,
+ "frozen": {
+  "at": "2026-12-17T07:34:23Z",
+  "by": "root (Claude session, 17 Dec 2026), on the owner's P0 mandate of 17 Dec 2026 and the owner's approval of script v7",
+  "sha256": "808ae39304cb396d83ae3cf8d7e430331ad6e133fd600af263c2bfe81709c875"
+ },
  "section": "earth-flagship",
  "section_profiles": {
   "version": 1,
