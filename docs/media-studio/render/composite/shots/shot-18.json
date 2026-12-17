@@ -1,0 +1,301 @@
+{
+  "shot": 18,
+  "template": "T1 Plate + T5 Cross-section",
+  "case_tag": "Case 2: a slow fade",
+  "ref": "-",
+  "plan_row": "Cross-section in an inset disc in the right margin of the plate, 'slow spin-down (schematic, not to scale)': rock layer labelled 'rock can flow', sea layer on top, a spin dial falling slowly; text 'slowly enough for the rock to keep pace'; both bulges shrink together. The plate has no cloud layer; the dark half is lightened (credit says so). | 0.0 [t] cross-section appears with caption 'schematic, not to scale'; 1.2 [mantle] rock layer labelled 'rock can flow'; 3.6 [spin] spin dial starts to fall; 4.8 [bulge] both bulges drawn; 6.0 [eased] bulges shrink a little; 7.2 [if] text 'slow spin-down'; 8.8 [slowly] dial falls slowly; 11.2 [keep] text 'slowly enough for the rock to keep pace'; 12.8 [round] both bulges shrink together; 14.8 [sea] label 'rock and sea round out together' | Both bulges shrink in step as the dial falls; the plate drifts slowly from right to left. | PL-5 (cloud layer off)",
+  "plan_text": [
+    "schematic, not to scale",
+    "rock can flow",
+    "slow spin-down",
+    "slowly enough for the rock to keep pace",
+    "rock and sea round out together",
+    "rendered from satellite data, not a live view or a photograph",
+    "night side lightened"
+  ],
+  "strings": {
+    "scale": "schematic, not to scale",
+    "rock": "rock can flow",
+    "slow": "slow spin-down",
+    "pace": "slowly enough for the rock to keep pace",
+    "together": "rock and sea round out together",
+    "credit": "rendered from satellite data, not a live view or a photograph",
+    "lightened": "night side lightened"
+  },
+  "duration": 15.2,
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "section",
+      "text": "schematic, not to scale"
+    },
+    {
+      "t": 1.2,
+      "anchor": "mantle",
+      "action": "rock",
+      "text": "rock can flow"
+    },
+    {
+      "t": 3.6,
+      "anchor": "spin",
+      "action": "dial"
+    },
+    {
+      "t": 4.8,
+      "anchor": "bulge",
+      "action": "bulge"
+    },
+    {
+      "t": 6.0,
+      "anchor": "eased",
+      "action": "shrink"
+    },
+    {
+      "t": 7.2,
+      "anchor": "if",
+      "action": "slow",
+      "text": "slow spin-down"
+    },
+    {
+      "t": 8.8,
+      "anchor": "slowly",
+      "action": "fall"
+    },
+    {
+      "t": 11.2,
+      "anchor": "keep",
+      "action": "pace",
+      "text": "slowly enough for the rock to keep pace"
+    },
+    {
+      "t": 12.8,
+      "anchor": "round",
+      "action": "round"
+    },
+    {
+      "t": 14.8,
+      "anchor": "sea",
+      "action": "together",
+      "text": "rock and sea round out together"
+    }
+  ],
+  "plates": [
+    {
+      "id": "PL-5",
+      "source": "plates1/pl-05_0001.png",
+      "sha256": "d7ee1652b427685a8c6e34d16954f083fb555645ddabb31d03c3f8f9854c313a",
+      "shot_file": "pl-05.json",
+      "from": null,
+      "move": {
+        "ease": "none",
+        "keys": [
+          {
+            "t": 0.0,
+            "zoom": 1.0,
+            "centre": [
+              0.5573,
+              0.5
+            ]
+          },
+          {
+            "t": "end",
+            "zoom": 1.0,
+            "centre": [
+              0.6094,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "elements": [
+    {
+      "type": "section",
+      "id": "inset",
+      "at": {
+        "frame": [
+          0.8281,
+          0.3898
+        ]
+      },
+      "r": 0.2148,
+      "rock": 0.86,
+      "sea": 0.96,
+      "cue": "section",
+      "bulge_cue": "bulge",
+      "flattening": [
+        [
+          "section",
+          0.16
+        ],
+        [
+          "shrink",
+          0.16
+        ],
+        [
+          "shrink+1.2",
+          0.13
+        ],
+        [
+          "round",
+          0.13
+        ],
+        [
+          "round+1.6",
+          0.0
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "key": "rock",
+      "role": "note",
+      "at": {
+        "frame": [
+          0.8281,
+          0.4046
+        ]
+      },
+      "align": "centre",
+      "colour": "INK",
+      "cue": "rock"
+    },
+    {
+      "type": "dial",
+      "id": "dial",
+      "at": {
+        "frame": [
+          0.8854,
+          0.1389
+        ]
+      },
+      "r": 0.05,
+      "cue": "section",
+      "value": [
+        [
+          "section",
+          1.0
+        ],
+        [
+          "dial",
+          1.0
+        ],
+        [
+          "fall",
+          0.72
+        ],
+        [
+          "round+1.6",
+          0.18
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "key": "scale",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.8281,
+          0.6343
+        ]
+      },
+      "align": "centre",
+      "lines": [
+        "schematic,",
+        "not to scale"
+      ],
+      "leading": 1.35,
+      "colour": "INK2",
+      "cue": "section"
+    },
+    {
+      "type": "text",
+      "key": "together",
+      "role": "note",
+      "at": {
+        "frame": [
+          0.0573,
+          0.5787
+        ]
+      },
+      "align": "left",
+      "lines": [
+        "rock and sea",
+        "round out together"
+      ],
+      "leading": 1.35,
+      "colour": "AMBER",
+      "cue": "together"
+    },
+    {
+      "type": "text",
+      "key": "slow",
+      "role": "label",
+      "at": {
+        "frame": [
+          0.0573,
+          0.2222
+        ]
+      },
+      "colour": "INK",
+      "cue": "slow"
+    },
+    {
+      "type": "text",
+      "key": "pace",
+      "role": "label",
+      "at": {
+        "frame": [
+          0.0573,
+          0.3056
+        ]
+      },
+      "lines": [
+        "slowly enough",
+        "for the rock",
+        "to keep pace"
+      ],
+      "leading": 1.35,
+      "colour": "INK",
+      "cue": "pace"
+    },
+    {
+      "type": "text",
+      "key": "credit",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.0573,
+          0.7315
+        ]
+      },
+      "lines": [
+        "rendered from satellite data,",
+        "not a live view or a photograph"
+      ],
+      "leading": 1.35,
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "lightened",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.0573,
+          0.8407
+        ]
+      },
+      "colour": "INK2"
+    }
+  ],
+  "notes": "The inset disc sits in the right margin; the plate drifts right to left at a constant rate (the disc centre moves from about x 850 to x 750 over the shot) at 1.0 native scale, so the margin widens as the shot goes on; past the plate's edge the frame shows the plate's own empty space. The section draws the sea layer and the rock body as filled, exaggerated equal-volume oblate shapes (equatorial radius r(1 + f/3), polar r(1 - 2f/3); f is a drawing factor kept in this spec, never shown) on a dark disc with a small core; at 'bulge' the bulges (the oblate shape minus the sphere of the same volume) take a lighter tint; at 'shrink' they ease a little; from 'round' both shrink together to round. The dial has no numbers. The inset caption is the row's two strings, 'slow spin-down' as the statement's head and 'schematic, not to scale' under the inset, not the combined form 'slow spin-down (schematic, not to scale)'. The statement ('slow spin-down', 'slowly enough for the rock to keep pace', then the takeaway 'rock and sea round out together' in amber, the shot's one amber) sits over the night half of the plate at the upper left; the credits at the lower left.",
+  "questions": [
+    "PL-5 exists only as an early-round render (plates1, open low defect PL-5-1 from the round 5 review: the haze on the lit side ends in a straight vertical line at the terminator). No fit PL-5 exists, so this proof tests the overlay family, not the plate.",
+    "The row's content column gives the inset caption as 'slow spin-down (schematic, not to scale)' while its cues bring 'schematic, not to scale' at 0.0 and 'slow spin-down' at [if]; the cue reading (two separate strings) is built.",
+    "The credit addition 'night side lightened' is set as its own line under the Basis credit, because the plan gives no combined string."
+  ]
+}

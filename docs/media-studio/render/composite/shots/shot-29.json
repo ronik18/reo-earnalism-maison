@@ -1,0 +1,187 @@
+{
+  "shot": 29,
+  "template": "T1 Plate + T2 Overlay",
+  "case_tag": "Case 3: no spin left",
+  "ref": "R06 R05",
+  "plan_row": "Lower-third panel 'Not modelled: how hot and how cold that world would get' over the day and night composite (lit side first, night side after the cut), label 'composite built from satellite data, not a live view' and the caption 'today's lights, for place only'. No temperature picture. | 0.0 [nothing] panel 'Not modelled' appears over the lit side; 2.8 [hot] words 'how hot' appear in the panel; 3.6 [how] cut to the night side; 4.0 [cold] words 'how cold' appear in the panel; 5.2 [would] words 'that world would get' appear | Slow 2D push in toward the terminator on the first plate, then a slow drift on the second (crops differ from shots 26 and 27). | PL-9 then PL-10 (crops); no new render",
+  "plan_text": [
+    "Not modelled: how hot and how cold that world would get",
+    "composite built from satellite data, not a live view",
+    "today's lights, for place only"
+  ],
+  "strings": {
+    "panel": "Not modelled: how hot and how cold that world would get",
+    "composite": "composite built from satellite data, not a live view",
+    "lights": "today's lights, for place only"
+  },
+  "duration": 6.0,
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "nothing",
+      "action": "panel",
+      "text": "Not modelled"
+    },
+    {
+      "t": 2.8,
+      "anchor": "hot",
+      "action": "hot",
+      "text": "how hot"
+    },
+    {
+      "t": 3.6,
+      "anchor": "how",
+      "action": "cut"
+    },
+    {
+      "t": 4.0,
+      "anchor": "cold",
+      "action": "cold",
+      "text": "how cold"
+    },
+    {
+      "t": 5.2,
+      "anchor": "would",
+      "action": "would",
+      "text": "that world would get"
+    }
+  ],
+  "plates": [
+    {
+      "id": "PL-9",
+      "source": "plates4/pl-09_0001.png",
+      "sha256": "018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87",
+      "shot_file": "pl-09.json",
+      "from": null,
+      "move": {
+        "ease": "none",
+        "keys": [
+          {
+            "t": 0.0,
+            "zoom": 0.965,
+            "centre": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "t": "cut",
+            "zoom": 1.0,
+            "centre": [
+              0.512,
+              0.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PL-10",
+      "source": "plates3/pl-10_0001.png",
+      "sha256": "cf21abf3831b949e99ba9ac10d28b6ced4d8831b3a236178d09ef02cffa0d8d0",
+      "shot_file": "pl-10.json",
+      "from": "cut",
+      "move": {
+        "ease": "none",
+        "keys": [
+          {
+            "t": "cut",
+            "zoom": 0.98,
+            "centre": [
+              0.508,
+              0.5
+            ]
+          },
+          {
+            "t": "end",
+            "zoom": 0.98,
+            "centre": [
+              0.496,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "elements": [
+    {
+      "type": "text",
+      "key": "composite",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.0573,
+          0.2083
+        ]
+      },
+      "lines": [
+        "composite built from",
+        "satellite data,",
+        "not a live view"
+      ],
+      "leading": 1.35,
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "lights",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.9427,
+          0.2083
+        ]
+      },
+      "align": "right",
+      "lines": [
+        "today's lights,",
+        "for place only"
+      ],
+      "leading": 1.35,
+      "colour": "INK2"
+    },
+    {
+      "type": "panel",
+      "key": "panel",
+      "box": [
+        0.205,
+        0.708,
+        0.795,
+        0.856
+      ],
+      "role": "note",
+      "pad": 0.024,
+      "opacity": 0.86,
+      "colour": "INK",
+      "cue": "panel",
+      "pieces": [
+        {
+          "text": "Not modelled: ",
+          "cue": "panel"
+        },
+        {
+          "text": "how hot",
+          "cue": "hot"
+        },
+        {
+          "text": " and ",
+          "cue": "cold"
+        },
+        {
+          "text": "how cold",
+          "cue": "cold"
+        },
+        {
+          "text": "\nthat world would get",
+          "cue": "would"
+        }
+      ]
+    }
+  ],
+  "notes": "Hard cut from PL-9 (round 8, fit provisionally) to PL-10 (round 7 file, as the round 8b review asks) on the measured cue 'cut'. PL-9: push 0.965 to 1.00 toward the terminator (just right of the centre, amendment 3), constant rate; PL-10: a drift of 1.2 per cent of the plate width to the left at 0.98, constant rate. No zoom above 1.0 native. The panel is held above the caption zone (rows 929 and below stay clear), so it sits in the lower third rather than across the bottom fifth. The word 'and' has no cue of its own in the plan; it arrives with 'how cold'.",
+  "questions": [
+    "PL-9 and PL-10 are both rendered with a lightened night side (floor 0.02 in their shot files, 'to be stated in the credit'), but the plan's list of shots whose credit adds 'night side lightened' names 27 and not 26 or 29. No such credit is drawn here; root to say whether shots 26 and 29 carry it.",
+    "Under timing v4 the shot is 4.21 s and the lane's retime rule (a text cue at least 2.2 s before the end) moves 'how cold', 'that world would get' and, to keep the plan's order, the cut, all to 2.01 s; the plan's five cues therefore land as three events (0.19 s, 1.87 s, 2.01 s)."
+  ]
+}
