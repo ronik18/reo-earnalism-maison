@@ -573,9 +573,25 @@ class RunPodWorkflowTests(unittest.TestCase):
         self.assertIn("preflight=${{ steps.preflight.outcome }}", unstarted["env"]["OUTCOMES"])
 
     def test_the_schedule_only_sweeps(self):
-        self.assertTrue(self.flow[True]["schedule"])   # yaml reads the key `on` as True
+        """The schedule lives in runpod-sweep.yml with its own concurrency group: a long job run cannot keep a
+        scheduled sweep waiting, and a sweep cannot displace a waiting job run. It runs no request."""
+        import yaml
+        self.assertNotIn("schedule", self.flow[True])   # yaml reads the key `on` as True
         self.assertIn("github.event_name != 'schedule'", self.flow["jobs"]["list"]["if"])
         self.assertNotIn("needs", self.flow["jobs"]["sweep"])
+        text = _tmr.WORKFLOW.with_name("runpod-sweep.yml").read_text()
+        sweep = yaml.safe_load(text)
+        self.assertEqual(list(sweep[True]), ["schedule"])
+        self.assertTrue(sweep[True]["schedule"][0]["cron"])
+        self.assertEqual(sweep["concurrency"], {"group": "runpod-sweep", "cancel-in-progress": False})
+        self.assertNotEqual(sweep["concurrency"]["group"], self.flow["concurrency"]["group"])
+        self.assertEqual(list(sweep["jobs"]), ["sweep"])
+        self.assertEqual(sweep["permissions"], {"contents": "read"})
+        steps = sweep["jobs"]["sweep"]["steps"]
+        self.assertEqual(steps[-1]["run"].strip().splitlines()[-1].strip(), "python3 -S -m eav.runpod_run sweep")
+        self.assertEqual([k for st in steps for k in (st.get("env") or {})], ["RUNPOD_API_KEY"])
+        for word in ("modal-requests", "modal-run", "CLOUDFLARE", "HF_TOKEN", "git push"):
+            self.assertNotIn(word, text)
 
     def test_up_to_eight_legs_and_the_cleanup_always_runs(self):
         run_job = self.flow["jobs"]["run"]
