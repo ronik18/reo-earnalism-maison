@@ -1,4 +1,4 @@
-# Live status — 17 December 2026, 11:56 UTC
+# Live status — 17 December 2026, 12:56 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -24,7 +24,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now (2026-12-17T11:56Z): two workers (an independent reviewer of Earth round 5 and look proof v2; the Earth round 6 maker). No GPU job is open and no Colab session. Codex works on its own branches for WS-B1, WS-B2, WS-C and WS-D (`WORKSTREAMS.json`); its hand-backs at `85a24186`, `3c7eee63` and `e5d024f1` are received and not yet reviewed. Dashboard and P0 order: `P0_CRITICAL_PATH.md`.
+Running now (2026-12-17T12:56Z): two workers (the Earth round 6 maker; an independent reviewer of look proof v3). No GPU job is open and no Colab session. Since 11:56Z: release gate built, reviewed by Codex and hardened; WS-C and WS-D integrated; private bytes handed to Codex in eleven hash-checked archives; three Selfish Giant sheet jobs collected and settled from their run manifests; timing v2 corrected (shots 31 to 64 had been two words early). Codex works on its own branches (WS-B1, WS-B2 active; WS-C and WS-D integrated).
 
 Owner actions: `P0_CRITICAL_PATH.md` section 7 for the first film (script approval after the fact check; rights and disclosure; a listener for the sound gate; RunPod funding only if a GPU is needed; the release itself), and `PREREQUISITES.md` for the rest. The visual references and the reference-sheet approval are answered. Gemini needs nothing; a live review is not asked for.
 

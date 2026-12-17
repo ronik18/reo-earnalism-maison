@@ -1,26 +1,27 @@
 {
- "at": "2026-12-17T11:56Z",
+ "at": "2026-12-17T12:56Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "4a5330ae",
+ "last_verified_remote_commit_before_this_checkpoint": "10f03beb",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "the round 6 worker's and the reviewer's files in flight under docs/media-studio/render/ (commit by path after each hand-back); nothing of the principal's",
+ "uncommitted_work": "the Earth round 6 maker's files in flight under docs/media-studio/render/ (not under render/vector/); commit by path after its hand-back; nothing of the principal's",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "independent reviewer (a different model): docs/media-studio/render/evidence/earth-ref-stills-review-round5-20261217.md and docs/media-studio/render/vector/evidence/review-look-proof-v2-20261217.md",
-  "Earth round 6 maker: NASA's own cloud map in the scene, registration test, R01 to R06 and the cloud-dependent plates re-rendered to scratch, seconds per frame for the three clips, assets.md provenance (docs/media-studio/render/ outside vector/ and the review files)"
+  "Earth round 6 maker: NASA's own cloud map in the scene, R01 to R06 and the cloud-dependent plates re-rendered, seconds per frame for the moving clips (MV-1 360, MV-2 238, MV-3 456 frames after the timing fix)",
+  "independent reviewer of look proof v3 (shots 14, 21, 11): writes docs/media-studio/render/vector/evidence/review-look-proof-v3-20261217.md only"
  ],
  "agents_note": "At most two at once. Read WORKSTREAMS.json before editing any path; Codex owns WS-B1, WS-B2, WS-C and WS-D paths.",
- "next_package": "P0-05 Earth round 6 and its independent comparison; vector roll-out decision; WS-A3 release gate module; script clearance record; reviews of Codex branches WS-C 85a24186 and WS-D 3c7eee63",
- "next_step": "Read P0_CRITICAL_PATH.md section 4a first (checkpoint of 11:56Z with the owner's seven items). Narration: current selection is production/audiovisual/earth-stops/voice/takes-20261217/takes-v2.json (never edit takes.json: timing-v1 hashes it); script is flagship/earth-stops/script-v7.1.md; timing is timing/timing-v2.json. NEVER generate a passage again without reading takes-v2.json and narration-verification-v2.json; one generation per take; read account usage first. Narration is NOT ACCEPTED: it waits for the owner to listen to narration-preview-v2.mp4 (sent) or to allow one audio-capable review; Gemini stays blocked. When the reviewer hands back: read both review files, record dispositions and decisions rows, commit by path, decide roll-out or look proof v3, then re-time the vector specs with retime.py --timing .../timing-v2.json (and change its pinned default) before any further vector render. When the round 6 maker hands back: run the render tests, view both contact sheets, commit by path, decisions row, start a fresh independent comparison against R01 to R06. Next worker slots in order: (1) eav/releasegate.py and tests/test_releasegate.py to references/release-compliance.md, then CLI and mirror sync; (2) independent script clearance audit to production/audiovisual/earth-stops/rights/script-clearance-v1.md and rights/script-clearance.json; (3) independent reviews of Codex branches codex/reference-fixes-20261217 at 85a24186 and codex/release-automation-20261217 at 3c7eee63, then integrate or return findings; (4) literary documents at e5d024f1. When the owner's Mac reattaches: private byte hand-over to Codex (Selfish Giant narration, cues, job outputs, 30 reference sheets, patch examples) by hash through the exchange area; no signed link in git or chat. The two historical Selfish Giant masters were not found in any store.",
+ "next_package": "P0-05 Earth round 6 hand-back and its independent comparison; vector roll-out decision on the v3 review (look-spec section 11); script clearance record by an independent reader; earth-stops rights/assets.json and rights/disclosure.json",
+ "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Since 11:56Z: release gate built (eav/releasegate.py, eav release-gate), reviewed by Codex and hardened (RG-01 to RG-03 closed); WS-D integrated (14ea73fd) and WS-C integrated (dd0a2d0f); private bytes handed to Codex in eleven archives, all hash-checked on arrival (CODEX_FINDINGS.md); three Selfish Giant sheet jobs collected and settled from their run manifests (title 37.57 of 60 CU); timing-v2.json corrected (shots 31 to 64 had been two words early; MV-3 is 456 frames) and the 18 vector specs re-timed; look proof v3 committed as made, under independent review. On the reviewer's hand-back: accept or dispute in decisions.jsonl; roll the look out to the other vector shots only if section 11 is met (all three NEAR or better, no high defect, one MEETS). On the round 6 hand-back: run the render tests, view both contact sheets, commit by path, decisions row, start a fresh independent comparison against R01 to R06. Narration: selection is production/audiovisual/earth-stops/voice/takes-20261217/takes-v2.json (never edit takes.json); script is flagship/earth-stops/script-v7.1.md; NOT accepted until a listener or an audio-capable review hears it (Gemini stays blocked). Release records still to write for earth-stops: rights/script-clearance.json (five separate decisions, by an independent reader), rights/assets.json, rights/disclosure.json; the gate fails closed without them.",
  "then": "Production record for earth-stops (series source, fact check, rights) after the clearance record; music job Colab first then RunPod inside the managed-GPU part; clips on a GPU after the measured time; mix to -14 LUFS; audio-check; assembly and captions; independent whole-film review; rights/assets.json and rights/disclosure.json; release decision by the gate; the owner's release decision.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
-  "see next_step, slots (1) to (4)",
-  "shot 30 on-screen figures to v7.1 (29.5 Earth days; the Moon's equator)",
-  "R-C1 note: the contract names script v7; v7.1 is v7 with the owner's amendment"
+  "independent script clearance audit (originality, close paraphrase, facts, provider terms, six regions; no worldwide guarantee)",
+  "earth-stops rights/assets.json and rights/disclosure.json from the round 6 assets.md",
+  "R-C1 note: the contract names script v7; v7.1 is v7 with the owner's amendment",
+  "CI on the head: no green result has been read first-hand since 4a5330ae (the suite takes about 27 minutes)"
  ]
 }
