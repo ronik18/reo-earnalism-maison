@@ -1966,6 +1966,86 @@
    "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "bd1f141af13510fd8761ab6835b03c09daf88e229f59970217d09a199029cdb1": {
+   "key": "f01s008-10--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The floor is a pale grey-white surface with no red-oxide colour, so the room no longer matches the plate's red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "place",
+     "detail": "The wall clothes rack with its folded linen and hanging kurta, present in the plate, is missing from the left wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Large hard-edged white patches of light on the wall and floor look like blown-out cut-outs and do not read as plain daylight shadows.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The sheet on the chouki lies flat and no longer drapes over the front edge as in the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The hookah's pipe tip is a small ornate curl and the floor hose has no visible end, so the coiled pipe reads as a plain loop.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "7957d84a678cbfff0a7aa0e3e98e8891862ba89adcb69272a4c3c3fe901eee36": {
+   "key": "f01s008-10--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The floor is a pale salmon-pink with drawn tile seams rather than the plate's plain red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The clothes rack is shown as an empty shelf: the folded linen and the hanging kurta and cloth from the plate are gone.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The walls and window are heavily washed out to near white with a glowing halo around the window, losing the plate's wall tone and window depth.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The sheet on the chouki is thin and flat on the seat and its drape differs from the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Line weight and flat shading are cleaner and thinner than the plate's textured linework and wall grain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74": {
    "key": "f01s008-2--c1",
    "kind": "still",
@@ -2678,6 +2758,74 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "87075583a0711024852fe54737992ef46d50b67082836e75d0d6a9df50cb36fa": {
+   "key": "f01s008-6--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The floor is a smooth gradient with no tile seams, wall or skirting, so nothing ties the shot to the plate's room beyond the red colour.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The lid sits tilted and loose against the box with no visible hinge, and the box has a tin-like profile, so it reads as an ambiguous two-piece object rather than a clearly open tobacco box.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The tobacco is a smooth fine powder mound rather than visibly dry shreds.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The woven mat has a very regular, mechanical weave that is more detailed than the rest of the flat cel shading.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "288a4859899f81f9d22bca08eff81e91aff92eb46567ac83ad13a0b0a2f230bc": {
+   "key": "f01s008-6--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The box stands on the edge of the woven mat instead of on the red-oxide floor beside it, and its base overlaps the mat.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The framing is a wide floor-and-wall view with the box small in the lower right, not a close-up of the box.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The box is a squat wide tin with a hinged flat lid; the open lid is a plain blank disc and the latch tab sits oddly on the rim.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The mat's weave is an irregular parquet-like pattern with broken edges that looks unlike a woven mat.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:26:49Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295": {
