@@ -120,3 +120,4 @@
 {"at": "2026-12-17T03:15Z", "package": "G3", "event": "gpu_requested", "detail": "edit-thakurda-v2-f01s008-round4-20261217 (shots 4, 7 and 5, 6 candidates) requested on RunPod, US$8.15 reserved.", "model": "principal"}
 {"at": "2026-12-17T03:19Z", "package": "G3", "event": "gpu_refused", "detail": "f01s008 round 4 (6 candidates) refused at the RunPod balance preflight before any pod; reservation released; rebuilt as two legs of one candidate per shot.", "model": "principal"}
 {"at": "2026-12-17T03:20Z", "package": "G3", "event": "gpu_requested", "detail": "edit-thakurda-v2-f01s008-round4a-20261217 (shots 4 and 7, 1 candidate each) requested on RunPod, US$6.45 reserved.", "model": "principal"}
+{"at": "2026-12-17T03:40Z", "package": "G3", "event": "gpu_requested", "detail": "edit-thakurda-v2-f01s008-round4b-20261217 (shot 5, 1 candidate) requested on RunPod, US$6.03 reserved.", "model": "principal"}
