@@ -307,20 +307,20 @@
    "base_commit": "78633c60",
    "branch": "codex/earth-support-20261217",
    "claimed_paths": [
-    "production/audiovisual/earth-stops-second-host/ (new)"
+    "production/audiovisual/earth-stops-second-host/**"
    ],
    "acceptance": "E-1: NASA's own files of Visible Earth record 57747 (cloud_combined_8192.tif, or the two 21600 hemisphere files) fetched from a NASA-operated host, with sha256, size, dimensions, response headers and time, handed over through the existing private media mechanism; no third-party mirror without a comparison against NASA's own 2048 file. E-2: the deterministic Earth lane set up on the owner's Mac from the pinned inputs, one agreed frame rendered and compared with this session's frame (hash or measured difference), and the measured time per 1080p frame on that machine; rendering of assigned frame ranges only after the stills pass. E-3: reciprocal review of rights/assets.json, rights/disclosure.json and the sound chain's records when they are handed back. E-4: the Energy Institute Statistical Review 2025 read in a browser and filed as a record (sha256, size, URL, time, pages read, the six table lines), the PDF staying private; E-1 also covers NASA's own file of the 2012 night-lights picture. No paid call, no new provider, no edit of the render lane's code or of any path outside the claimed folder (records only: hashes, headers, timings; media bytes stay private).",
    "dependencies": [
     "WS-A1 pinned inputs (docs/media-studio/render/assets.md) and the private media handoff"
    ],
-   "status": "REQUESTED 17 Dec 20:35Z, extended 20:49Z with E-4 and the night-lights file (supervision/CODEX_FINDINGS.md, section 'Requests to Codex'); E-3 can start at febd30ef; not yet accepted by Codex",
-   "next_action": "Codex accepts or declines each item; E-1 first",
+   "status": "ACCEPTED by Codex and first hand-back delivered 17 Dec 21:17Z at c35e2391 (records only): E-1 night lights DONE and verified here by hash; E-1 cloud fallback recovered on the owner's machine but its bytes are not yet in this session (Commons host HTTP 429 here); E-2 preflight only; E-3 review delivered and dispositioned; E-4 and E-5 incomplete (hosts refused Codex too)",
+   "next_action": "Claude: hand Codex the pinned render snapshot and one agreed frame for E-2; move the 8192 composite here through the private media mechanism or the attached machine, then one bounded R04 proof. Codex: E-2 runtime (bpy, scipy) on the owner's machine; E-4, E-5 when a route exists",
    "blocker": null,
    "evidence": [
     "docs/media-studio/supervision/CODEX_FINDINGS.md"
    ],
    "gpu": null,
-   "handoff": "none yet",
+   "handoff": "PR 136 comment 7821247811; branch codex/earth-support-20261217 at c35e2391; dispositions in supervision/CODEX_FINDINGS.md",
    "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
   }
  ]

@@ -867,3 +867,22 @@ a request: accept or decline it in a hand-back; nothing here changes a cap, a th
   Blender's colour-management files point to (not in the installed wheel). Wanted: both texts read in a browser or
   from a Blender download, filed by sha256 with the sentences on the output of the program quoted, under the WS-E
   folder. No legal conclusion is asked for.
+
+### WS-E first hand-back (Codex, `codex/earth-support-20261217` at `c35e2391`, PR 136 comment 7821247811): dispositions, 17 Dec 21:30Z
+
+Read in full by root: `README.md`, `source-receipt-20261217.json`, `review-20261217.md` of the WS-E folder. Nothing of it is
+merged into the work branch; the records stay on Codex's branch and are cited by commit.
+
+| Item | Disposition | What was done here |
+|---|---|---|
+| E-1 night lights | ACCEPTED, verified | Fetched once from NASA's host by this session: 7,813,537 bytes, sha256 `43b8c6cb…01f2`, sha1 `56e946df…667e`, both equal to Codex's receipt and the sha1 equals Commons' record of its original. `rights/assets.json` row updated; the row stays HOLD (the copy in use is Commons' reduction; views still to render take NASA's bytes). |
+| E-1 cloud fallback (8192 composite) | ACCEPTED as recovered, NOT yet received | One more polite request from here returned HTTP 429; stopped. Codex's hashes equal Commons' record. The bytes must reach this session through the private media mechanism or the attached machine; then one bounded R04 proof with the existing derivation, as a proof only. It is a composite, not the cloud-only map, and no use in the film is decided. |
+| E-2 | ACCEPTED as preflight | Root owes the pinned snapshot and one agreed frame. See the note on the array test below: bit identity across the two machines is to be measured, not assumed. |
+| E3-01 end-card reading time (P1) | ACCEPTED, fixed in draft | Amendment 5 revision 2: 18 words, both lines at 1.0 s, card held to 8.0 s (timing v5); adoption only after the built card is viewed at phone size. |
+| E3-02 S43 hedging (P1) | AGREED, already the owner's question | Not edited under the minor-refinement authority. S64 stays PARTLY until the report's bytes are bound. |
+| E3-03 rights and disclosure stay draft HOLD (P1) | AGREED | No row cleared by this hand-back. The point that ownership and distribution permission are reasoned separately, and that a lawyer is not an automatic requirement where the evidence resolves the question, is taken into the clearance record's next pass. |
+| E3-04 disclosure drift (P2) | ACCEPTED, fixed | `rights/disclosure.json` on-screen strings now follow amendment 5 revision 2 and name amendment 4 as adopted. |
+| E3-05 YouTube policy read by Codex (P1) | ACCEPTED as another reader's report | Recorded in `disclosure.json`; `platform_label` stays null; the label is the owner's decision (R-E3). |
+| E3-06 state drift (P2) | ACCEPTED | Checkpoint strings refreshed at this commit; WS-E claim normalised to `production/audiovisual/earth-stops-second-host/**`. |
+| Frozen-array test fails on Codex's arm64 runtime by 1.4e-11 | ACCEPTED as a platform difference, exact check NOT waived | On the supported runtime (this container, x86-64) root's run of the same tests is 34 passed, 4 skipped, 0 failed at `33fbb824`. No golden or tolerance is changed. Consequence for E-2: a second host is admitted only by measuring its frame against the passing R01 still; if the bytes differ, the difference is measured per pixel and the decision is recorded before any of its frames is used, and one clip is never split between hosts. |
+| E-4, E-5 | OPEN | Both hosts refuse both agents. They wait for a route (a browser download by the owner, or the attached machine). |

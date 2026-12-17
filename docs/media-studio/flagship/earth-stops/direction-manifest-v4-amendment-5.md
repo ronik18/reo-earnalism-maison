@@ -1,6 +1,8 @@
 # Shot plan v4, amendment 5: the end card's credits (root, 17 December 2026)
 
-Status: DRAFT by root, 17 December 2026, 20:48 UTC. Not adopted until an independent reader has read it. Plan v4
+Status: DRAFT, revision 2 by root, 17 December 2026, 21:30 UTC, after the independent read by Codex (finding E3-01,
+`production/audiovisual/earth-stops-second-host/review-20261217.md` on branch `codex/earth-support-20261217`): revision 1 gave the
+second line 1.5 s for 15 words. Not adopted until the built card has been viewed at phone size at normal playback. Plan v4
 (`direction-manifest-v4.md`) and amendments 1 to 4 are unchanged. No picture is accepted by this file.
 
 ## Why
@@ -18,24 +20,37 @@ The independent reader who drafted the asset and disclosure records
 
 ## Change to row 65 (table 2)
 
-The card 'Earnalism' and the cue times stay. The two credit lines become:
+The card 'Earnalism' stays at 0.0 s. Both credit lines enter together at 1.0 s and the card holds until 8.0 s
+(row 65 becomes 8.0 s instead of 4.5 s). The two credit lines become:
 
-1. 'Earth maps: NASA Visible Earth (Blue Marble) and NASA Earth Observatory (Earth at night).'
-2. 'Earth views rendered by Earnalism from these maps. Narration: synthetic voice. No NASA endorsement implied.'
+1. 'Maps: NASA Visible Earth and NASA Earth Observatory.'
+2. 'Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.'
+
+That is 18 words on screen for 7.0 s (about 154 words a minute; revision 1 asked 29 words in 3.0 s). The full
+credits (NASA's requested Blue Marble credit, the night lights line, the voice line) are in the description.
 
 Rules for the card: the two lines are the only credits on it; no NASA logo, insignia or other agency mark; the lines
 are set at no less than the look spec's smallest caption size.
 
-## Open for the reader
+## Timing
 
-- Reading time. Row 65 lasts 4.5 s with the lines entering at 1.5 s and 3.0 s, so the second line is on screen for
-  1.5 s. The look spec's rule is that a line stays long enough to be read. If the reader finds 1.5 s too short for
-  line 2, the remedy is to bring both lines in together at 1.5 s (3.0 s on screen) or to hold the card longer; a
-  longer card changes the film's length by a second or two, stays inside the 8:00 to 10:00 window, and is recorded
-  as a timing change.
-- The night lights. The row in `rights/assets.json` is on HOLD until the Commons copy is checked against NASA's own
-  bytes. The credit names NASA Earth Observatory as the source of the picture either way; "via Wikimedia Commons"
-  stays in the description's credit for as long as the copy in use is the Commons one.
+The longer card adds 3.5 s of picture with no narration: the film becomes 534.25 s (8:54.25) at timing v4's other
+values, inside the contract's 8:00 to 10:00 window (R-D3). It takes effect in the next timing file (timing v5), which
+is made once for this change and for any narration change then decided; timing v4 is not edited. Music and the
+end of the mix follow the new end frame.
+
+## Acceptance before adoption
+
+The built card is viewed at phone size (the 1080 master scaled to about 390 px wide) at normal playback by an
+independent reviewer: both lines readable in the time given, no credit or no-endorsement wording lost. The word
+counts above diagnose reading time; they are not a new automatic threshold.
+
+## The night lights
+
+NASA's own file of the 2012 night-lights picture was fetched from NASA's host on 17 December 2026 and hashed twice
+independently (sha256 `43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2`, 7,813,537 bytes, 13500 x 6750);
+its sha1 equals the one Wikimedia Commons records for its original. The copy in use is still Commons' 3840 px
+reduction of that file, so "via Wikimedia Commons" stays in the description's credit while that copy is in use.
 
 ## Outside the picture
 
