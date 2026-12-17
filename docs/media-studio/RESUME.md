@@ -7,6 +7,7 @@ Use this at the start of any session, after a restart, a model change or a quota
 3. Check the repository: `git fetch origin claude/wonderful-bardeen-s9k90x`, compare with the checkpoint's commit, merge if the remote moved (never reset, stash or force).
 4. Check external jobs named in the checkpoint before starting any new one, so nothing is paid for twice:
    the runner log on the owner's Mac, the title's `allowance-ledger.json`, and `decisions.jsonl`.
+4a. Read `WORKSTREAMS.json` (owner amendment of 17 Dec 2026): who writes which paths. Before editing a file, `python3 docs/media-studio/check_workstreams.py --owner <path>`; a path owned by another writer's ACTIVE workstream is not edited here.
 5. Since 17 Dec 2026 the order of work is `P0_CRITICAL_PATH.md` (the owner's P0 mandate): take its first item that is not blocked. Outside that list, take the first package in `TASK_LEDGER.json` that is RUNNING or PENDING and not blocked. Use the model in `MODEL_ALLOCATION.yaml`.
 6. Before an expensive step (GPU job, paid generation, many agents) write the checkpoint first.
 7. After each package: update the ledger, the checkpoint, `LIVE_STATUS.md`, one line in `EXECUTION_EVENTS.jsonl`,

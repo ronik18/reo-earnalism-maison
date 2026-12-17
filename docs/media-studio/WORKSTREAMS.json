@@ -1,0 +1,288 @@
+{
+ "schema": "media-studio.workstreams/1",
+ "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
+ "updated_at": "2026-12-17T10:32Z",
+ "integration_owner": "claude",
+ "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
+ "rules": [
+  "One writer per claimed path while a workstream is ACTIVE. The other party reads, reviews and sends findings; it does not edit.",
+  "The integration owner alone writes shared state (docs/media-studio/*.json|.md|.jsonl|.yaml at the top level, AGENTS.md, CLAUDE.md), the canonical skill outside paths claimed below, the mirror .agents/skills/earnalism-audiovisual/, eav/cli.py, .github/workflows/, production/audiovisual/rates.json and every spend ledger.",
+  "Codex delivers on its own branches; a hand-back names the commit, the files, the tests run and their counts. The integration owner reviews, then merges and mirrors; nothing is integrated on a report alone.",
+  "Findings and dispositions go in docs/media-studio/supervision/CODEX_FINDINGS.md (existing mechanism). This file is the only registry; LIVE_STATUS.md stays the only dashboard.",
+  "A GPU or paid job of any workstream goes through the existing workflows (runpod-jobs, modal-jobs, the Colab runner) and is reserved in the existing ledgers by the integration owner before it starts; a writer asks for one in its hand-back with the job spec and the forecast. No second ledger.",
+  "At most two workers at once per party's own session; paid Gemini calls stay blocked; caps, freeze invariants and private media storage are unchanged.",
+  "Media is exchanged by sha256: .media.json manifests in git name the objects; bytes are handed over privately (never a signed link in git, chat, tickets or logs).",
+  "Literary work is accepted on the media itself (watched and listened to where accessible), not on documents."
+ ],
+ "workstreams": [
+  {
+   "id": "WS-A1",
+   "title": "Earth flagship, P0-01 to P0-13",
+   "requirements": [
+    "P0-01..P0-13 (P0_CRITICAL_PATH.md)",
+    "ledger:G1",
+    "ledger:G2",
+    "trace:unseen"
+   ],
+   "writer": "claude",
+   "reviewer": "codex (audit); independent reviewers on other models for picture; a listener for sound",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "docs/media-studio/flagship/earth-stops/**",
+    "docs/media-studio/render/**",
+    "production/audiovisual/earth-stops/**"
+   ],
+   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v1.json; independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
+   "dependencies": [
+    "NASA cloud map (two hosts not reachable from the session)",
+    "owner listens to the corrected narration or authorises an audio-capable review",
+    "production record for the score"
+   ],
+   "status": "ACTIVE",
+   "next_action": "narration records and timing v2; look proof v2 and Earth round 5 hand-backs; script clearance record",
+   "blocker": "real cloud layer; diagram look not yet at the reference level",
+   "evidence": [
+    "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
+    "docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md",
+    "production/audiovisual/earth-stops/decisions.jsonl"
+   ],
+   "gpu": {
+    "job_id": null,
+    "reservation_authority": "provider ledger, managed-GPU part of the pilot envelope; none reserved now"
+   },
+   "handoff": "none",
+   "integration": "on the work branch"
+  },
+  {
+   "id": "WS-A2",
+   "title": "Shared state, canonical skill and mirror: integration",
+   "requirements": [
+    "owner amendment B items 2 and 4",
+    "S-1..S-13"
+   ],
+   "writer": "claude",
+   "reviewer": "codex (audit)",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/media-studio/*",
+    "docs/media-studio/supervision/**",
+    "docs/media-studio/spend/**",
+    "skills/earnalism-audiovisual/** except the paths claimed by WS-C and WS-D while ACTIVE",
+    ".agents/skills/earnalism-audiovisual/**",
+    "production/audiovisual/rates.json",
+    "production/audiovisual/thakurda/prove/traceability-20261216.json",
+    ".github/workflows/**"
+   ],
+   "acceptance": "skill tests pass; mirror byte-identical; state files agree with the branch head",
+   "dependencies": [],
+   "status": "ACTIVE",
+   "next_action": "review and integrate hand-backs as they arrive",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/VALIDATION_EVIDENCE.md"
+   ],
+   "gpu": null,
+   "handoff": "none",
+   "integration": "on the work branch"
+  },
+  {
+   "id": "WS-A3",
+   "title": "Permanent compliance and release gate in the skill (PASS, HOLD or FAIL)",
+   "requirements": [
+    "owner amendment A item 4",
+    "P0-12",
+    "U21"
+   ],
+   "writer": "claude",
+   "reviewer": "codex",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/software/eav/releasegate.py",
+    "skills/earnalism-audiovisual/software/tests/test_releasegate.py",
+    "skills/earnalism-audiovisual/references/release-compliance.md"
+   ],
+   "acceptance": "one decision document (schema eav.release-decision/1) per film from recorded evidence only: script originality and fact records, asset provenance and rights manifest, region eligibility against contracts/publication-policy.json, voice, music, sound and picture licences, attribution and synthetic-content disclosure, narration verification; fails closed on a missing or unresolved material item; reuses sourcerights, claims, audiocheck, voicecheck and the publication policy",
+   "dependencies": [
+    "WS-D reads this decision document and never re-decides it"
+   ],
+   "status": "QUEUED",
+   "next_action": "start when a worker slot frees",
+   "blocker": "two workers are busy on WS-A1",
+   "evidence": [],
+   "gpu": null,
+   "handoff": "interface note for WS-D: studio_queue and release_record must refuse a film whose release decision is not PASS for the exact master sha256",
+   "integration": "not started"
+  },
+  {
+   "id": "WS-A4",
+   "title": "Independent acceptance of the literary productions",
+   "requirements": [
+    "owner amendment B item 3"
+   ],
+   "writer": "claude (verdicts only)",
+   "reviewer": "n/a",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "docs/media-studio/supervision/acceptance/**"
+   ],
+   "acceptance": "the media watched and heard where accessible: source correctness, character and place continuity, emotional effect, motion, narration, music, timing, technical quality, rights; a frozen contract per title; no verdict from documents alone",
+   "dependencies": [
+    "WS-B1 or WS-B2 hand-back with media by sha256"
+   ],
+   "status": "WAITING",
+   "next_action": "none until a hand-back",
+   "blocker": null,
+   "evidence": [],
+   "gpu": null,
+   "handoff": "none",
+   "integration": "n/a"
+  },
+  {
+   "id": "WS-B1",
+   "title": "The Selfish Giant: recovery of the existing AV and premium Version 2",
+   "requirements": [
+    "owner amendment B, B1",
+    "trace:V2 (method)",
+    "ledger:G3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/literary-v2-20261217",
+   "claimed_paths": [
+    "production/audiovisual/the-selfish-giant/**",
+    "production/audiovisual/selfish-giant-ref/**"
+   ],
+   "acceptance": "contract frozen before production; frozen assets untouched; WS-A4 acceptance on the media",
+   "dependencies": [
+    "private hand-over of the bytes named in the manifests"
+   ],
+   "status": "ACTIVE (read-only recovery first, by the writer's statement)",
+   "next_action": "writer: recovery document and proposal; integration owner: private byte hand-over",
+   "blocker": "the writer's shell has no storage credential; a private hand-over is being prepared",
+   "evidence": [
+    "production/audiovisual/the-selfish-giant/**/.media.json: 28 objects, 62.7 MB",
+    "production/audiovisual/selfish-giant-ref/**/.media.json: 30 objects, 41.0 MB, recorded 2026-12-17 (last principal write in this root)",
+    "Frost round 3 (sheets-selfish-giant-redo3-frost-20261216): queued 2026-12-16T04:51Z with 4.48 Colab units reserved; no run and no output is recorded; its staged links have expired; treat as NOT RUN"
+   ],
+   "gpu": {
+    "job_id": "sheets-selfish-giant-redo3-frost-20261216 (not run)",
+    "reservation_authority": "Colab unit ledger production/audiovisual/allowance-ledger.json; the reservation is to be released or re-used by the integration owner on the writer's request"
+   },
+   "handoff": "inventory is in git as manifests; bytes pending",
+   "integration": "not started"
+  },
+  {
+   "id": "WS-B2",
+   "title": "Thakurda Version 2: pilot scene remediation and production readiness",
+   "requirements": [
+    "owner amendment B, B2",
+    "trace:V2",
+    "trace:B4-freeze",
+    "ledger:G3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/literary-v2-20261217",
+   "claimed_paths": [
+    "production/audiovisual/thakurda/** except prove/traceability-20261216.json (shared matrix, WS-A2)"
+   ],
+   "acceptance": "frozen contract of the title; the eighteen frozen sheets untouched; scene f01s008 shot 4 high defect resolved on the media or the scene honestly held; WS-A4 acceptance",
+   "dependencies": [
+    "GPU jobs reserved by the integration owner in the provider ledger (US$15 managed-GPU part: 7.47 counted)"
+   ],
+   "status": "ACTIVE (read-only recovery first, by the writer's statement)",
+   "next_action": "writer: remediation proposal for f01s008",
+   "blocker": "shot 4 has the same high defect after five rounds",
+   "evidence": [
+    "production/audiovisual/thakurda/decisions.jsonl",
+    "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
+    "production/audiovisual/thakurda/**/.media.json: 809 objects"
+   ],
+   "gpu": {
+    "job_id": null,
+    "reservation_authority": "docs/media-studio/spend/provider-ledger.jsonl through the runpod-jobs workflow; Colab first by the owner's standing instruction"
+   },
+   "handoff": "none yet",
+   "integration": "not started"
+  },
+  {
+   "id": "WS-C",
+   "title": "Reference-fix deficiencies, defect-ledger learning, mask safety, patch detection",
+   "requirements": [
+    "owner amendment B, C",
+    "trace:B1",
+    "trace:B3a",
+    "trace:B3b",
+    "trace:B4",
+    "trace:B5",
+    "trace:I",
+    "trace:sheet-gate",
+    "ledger:A3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/reference-fixes-20261217",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/software/eav/patchgate.py",
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/importcheck.py",
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py",
+    "skills/earnalism-audiovisual/software/tests/test_patch_detection.py (new)",
+    "skills/earnalism-audiovisual/references/reference-fix-detection.md (new, only if needed)"
+   ],
+   "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
+   "dependencies": [],
+   "status": "ACTIVE",
+   "next_action": "writer implements on its branch and hands back",
+   "blocker": null,
+   "evidence": [],
+   "gpu": null,
+   "handoff": "none yet",
+   "integration": "mirror, cli and matrix rows by the integration owner after review"
+  },
+  {
+   "id": "WS-D",
+   "title": "Release infrastructure: durable queue, release record, analytics and revenue measurement",
+   "requirements": [
+    "owner amendment B, D",
+    "ledger:E1",
+    "ledger:F1",
+    "ledger:F2",
+    "trace:MEASURE",
+    "trace:H"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/release-automation-20261217",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/software/eav/studio_queue.py (new)",
+    "skills/earnalism-audiovisual/software/eav/release_record.py (new)",
+    "skills/earnalism-audiovisual/software/tests/test_studio_queue.py (new)",
+    "skills/earnalism-audiovisual/software/tests/test_release_record.py (new)"
+   ],
+   "acceptance": "offline only: no network client, credential, upload, schedule or publication; reuses eav/youtube_release.py and eav/analytics.py; restart and duplicate-job tests; a film is released only with a PASS release decision for its exact master (WS-A3) and the owner's standing authorisation (ledger:F3, not written)",
+   "dependencies": [
+    "WS-A3 decision document schema"
+   ],
+   "status": "ACTIVE",
+   "next_action": "writer implements on its branch and hands back",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md"
+   ],
+   "gpu": null,
+   "handoff": "none yet",
+   "integration": "cli, workflows and mirror by the integration owner after review"
+  }
+ ]
+}
