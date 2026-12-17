@@ -615,3 +615,26 @@ Nothing below is an acceptance. Each branch is reviewed on its code and, for lit
 - **CI:** not re-read here; no claim of a green head.
 - Paid Gemini calls stay blocked. No job, payment or publication is made or requested by this record.
 
+
+## Review of WS-C `85a24186` and WS-D `3c7eee63` (principal, first-hand, 2026-12-17T12:05Z)
+
+Both diffs were read whole (229 and 626 lines) and run in separate worktrees of the exact commits. No file of either workstream was edited.
+
+**WS-C `codex/reference-fixes-20261217` at `85a24186`: ACCEPTED for integration, subject to the full suite passing here (running at the time of writing; the result is recorded below this section when it ends).**
+- Reproduced on the base `d8895e17`: an RGBA source with alpha 17 and an RGB candidate through the real touch-up check line returns `fix_outside: pass` ("no pixel outside the mask differs"). On `85a24186` the same input returns `fix_outside: fail` and `fix_patch: unreviewed`, both naming the mode difference. The defect was real and is fixed.
+- Seven related test files on `85a24186`: 204 passed, 108 subtests (principal's run, this container).
+- `inspect_patch` never returns a quality pass for a changed patch; `clean()` lifts a `review` only with a review record of the still. That is the right shape for an uncalibrated signal, and the reference says so.
+- WC-1 (consequence, accepted): `CHECK_VERSION` 3 makes all 17 committed Thakurda import-check reports stale under the existing rule (they are version 2), so `pick`, `check-candidates` and a freeze from those edit jobs stop until the check is run again where each job's `inputs.zip` is. The outside-mask verdicts in those reports were already exact; what they lack is the new inside-patch row. This falls on WS-B2's own title. The 18 frozen Thakurda sheets are not re-read by this path. The zips are in the exchange and come with the private byte hand-over.
+- WC-2 (low, accepted as conservative): an opaque RGBA source with an RGB candidate now fails the outside check although no visible pixel differs. A fix must keep the source's mode; no change asked.
+- WC-3 (open, the writer's own statement): thresholds are synthetic controls. The requirement "a detector that looks inside a repainted region" stays VALIDATION PENDING until real accepted and rejected patches are measured. The matrix row is not changed by this integration.
+- Not reproduced here: the four `filter_complex_script` failures (an FFmpeg 9 matter on the writer's machine) and the golden mismatch on the base; the full run here answers both.
+
+**WS-D `codex/release-automation-20261217` at `3c7eee63`: RETURNED with three findings; not integrated.**
+- Tests on `3c7eee63`: the two new files and the F1 core, 68 passed, 35 subtests (principal's run).
+- Probed and held: a completion sent after another worker's expiry is refused; a second `mark_dispatched` with the same token is refused; a job that expired while dispatched goes to `needs_reconciliation` and is never claimed again without read-back evidence; an unreadable state file is not replaced.
+- WD-1 (required before integration): `release_record.build` calls `verify_decision(decision_file, film_sha256)` and expects a document with `schema`, `verdict` and `film_sha256`. The committed interface is `eav.releasegate.verify_decision(decision_path, film_path, repo_root=None)` returning `{"ok", "verdict", "film_sha256", "reasons"}`: the verifier hashes the master itself and is never handed a hash. Call it with the resolved film path and require `ok is True`, `verdict == "PASS"` and `film_sha256` equal to the registered master's. Keep the injected verifier for tests.
+- WD-2 (medium): an `upload` or `production` job can be marked `succeeded` straight from `leased`, without `mark_dispatched` and so without the eligibility check at dispatch (probe: eligible at claim, not eligible afterwards, `complete` accepted). For those two kinds `complete` should require the `dispatched` state.
+- WD-3 (low): a lease that expires before dispatch is re-queued with its old `due_at`, so it is claimed again at once and a crash loop spends the three attempts with no delay; apply `retry_delay_s` as `fail` does.
+- The module that WD-1 calls (`eav/releasegate.py`) is the principal's and is not built yet; it is the next package after this review. WS-D can make the three changes against the committed interface text now.
+
+**WS-B1 and WS-B2 documents at `e5d024f1`:** not reviewed in this pass.

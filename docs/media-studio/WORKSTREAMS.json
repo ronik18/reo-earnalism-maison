@@ -39,7 +39,7 @@
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "ACTIVE",
+   "status": "round 5 and look proof v2 independently reviewed (bars not met); round 6 with NASA cloud data rendering; look proof v3 in work",
    "next_action": "round 6 with NASA's cloud map (rendering); independent review of look proof v2 and round 5 (running); retime vector specs to timing v2; script clearance record",
    "blocker": "8192 px cloud file unobtained (2048 px NASA file in use); diagram look and narration not yet accepted",
    "evidence": [
@@ -245,8 +245,8 @@
    ],
    "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
    "dependencies": [],
-   "status": "HANDED BACK, review queued",
-   "next_action": "integration owner: independent review of 85a24186, then integrate or return findings",
+   "status": "reviewed at 85a24186: accepted for integration subject to the full suite passing on the integration owner's run",
+   "next_action": "integration owner: merge, mirror sync, CLI untouched; writer: calibration on real accepted and rejected patches after the private byte hand-over",
    "blocker": null,
    "evidence": [
     "writer's report: 130 tests and 73 subtests pass on the claimed files; 4 ffmpeg failures and a golden mismatch reported on the unmodified base (unverified here)"
@@ -280,8 +280,8 @@
    "dependencies": [
     "WS-A3 decision document schema"
    ],
-   "status": "HANDED BACK, review queued",
-   "next_action": "integration owner: independent review of 3c7eee63; writer: call verify_decision once WS-A3 is integrated",
+   "status": "reviewed at 3c7eee63: returned with findings WD-1 (required), WD-2, WD-3 (CODEX_FINDINGS.md); not integrated",
+   "next_action": "writer: adapt to eav.releasegate.verify_decision(decision_path, film_path, repo_root=None); require dispatched before complete for upload and production; delay on lease expiry. integration owner: build eav/releasegate.py (WS-A3)",
    "blocker": null,
    "evidence": [
     "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md",
