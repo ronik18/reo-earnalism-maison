@@ -602,14 +602,15 @@ def _traits(bible: dict, anchor: str, need: bool) -> tuple:
     cid = bible_id(who, chars)
     entry = chars[cid] if cid is not None and isinstance(chars[cid], dict) else {}
     traits = entry.get("shot_traits")
-    if not isinstance(traits, str) or not traits.strip():
+    # Normalised before the required check: "." or " ... " is no trait, and must not pass as one.
+    traits = traits.strip(" \t\r\n.") if isinstance(traits, str) else ""
+    if not any(ch.isalnum() for ch in traits):
         if need:
             raise RefStop(f"two reference sheets are placed together, and {who} has no shot_traits in "
                           f"{BIBLE.as_posix()} (characters.{cid or who}.shot_traits: one phrase of visible traits, "
                           "e.g. \"white side hair, a full white moustache, a white kurta\"); naming a character "
                           "by name alone drew the wrong person in 4 of 4 measured candidates")
         return "", "person"
-    traits = traits.strip().rstrip(".")
     if len(traits) > MAX_TRAITS:
         raise RefStop(f"characters.{cid}.shot_traits is {len(traits)} characters; at most {MAX_TRAITS}")
     noun = entry.get("shot_noun")

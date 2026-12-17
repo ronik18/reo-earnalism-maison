@@ -368,3 +368,26 @@ Not verified here: the supervisor's private file for CC-009 was not opened; the 
 ### Round 3 leg b: the supervisor's hash check. NOTED.
 
 The supervisor reports that the four output hashes of leg b bind to its four review rows, two without a high defect. That matches the record (`d880c506`). No pick and no sign-off has been made; the reviewer's ratings stand as rated; round 3 remains the third and last iteration of the contract. Paid Gemini calls stay blocked and the US$8 soft and US$10 monthly limits are unchanged.
+
+## Audit handoff reviewed through `9607a308` (relayed by the owner, received 2026-12-17T03:55Z, dispositioned 2026-12-17T04:00Z)
+
+### RS-001 / ACT-021 (P2, code): blank `shot_traits` such as `"."` passed the required check. ACCEPTED, fixed.
+
+Reproduced here on the committed code before changing it: `refsheets._sheets_sentence(['anchor-giant-winter','anchor-child-spring'], {'characters': {'giant': {'shot_traits': '.'}, 'child': {'shot_traits': 'short black hair and a red dress'}}})` returned the names-only sentence for two placed sheets, where a refusal is required. The cause is as the finding says: the non-empty check ran before the trailing full stop was stripped.
+
+Changed: `eav/refsheets.py` `_traits` now strips spaces and full stops from both ends first and then requires at least one letter or digit, so `"."`, `"..."`, `" . "`, `". ."` and `","` are missing traits. With two sheets that is a refusal naming the character and the field; with one sheet traits stay optional, as before. Test: `tests/test_refsheets.py::test_blank_shot_traits_are_missing_traits` (seven blank values, both through `compose` and through `_sheets_sentence`, the one-sheet case, and a value with a trailing full stop that still works). Mirror synced. Run here: `tests/test_refsheets.py`, `tests/test_skill_files.py` and `tests/test_reference_fixes.py` pass. No model call.
+
+Going slightly past the finding, on purpose: a value with no letter or digit at all (a lone comma) is refused too, since it names no trait either.
+
+The legacy golden hash failure the supervisor saw on the Mac was not looked into here beyond its report that it reproduces on the earlier commit with identical hashes; no golden was repinned.
+
+### CC-010 (P2, documentation): two acceptance cells were narrower than their sources. ACCEPTED, corrected.
+
+- `P-7`: "four actions only" was a count taken on the day the row was written, not the requirement. The source asks the owner to intervene only where an action cannot safely or legitimately be done otherwise and gives the kinds. The cell now says that, asks that each listed owner action say why it is the owner's, and fixes no count. Same id; status unchanged.
+- `G-12`: "a scheduled run resumes from the checkpoint once" covered one path of eight. The cell now asks, for each interruption path the source lists, for a validated continuation or the exact resume procedure with the unsupported limit stated; that every resumed run reads the checkpoint and takes the next incomplete eligible task; and that duplicate work, spending, publication and conflicting concurrent implementation are prevented. The row points at the existing E1 rows (U19.1, U19.11, U25.3 with CC-008's tests, U25.10) for the controller; no second controller and no new infrastructure. Status stays `PENDING`: today there is the written resume procedure (`RESUME.md`) and the checkpoint, which this session has resumed from after several context resets, and no validated scheduled continuation (the session's own delayed-message tool does not deliver here, which is a stated limit, not a pass).
+
+Not verified here: the supervisor's private files for RS-001 and CC-010 and its test receipt were not opened; the dispositions rest on the relayed text, the reproduced behaviour and the repository.
+
+### Noted without action
+
+The supervisor's source audit (591 rows over the 34 sections) is its own coverage record and is not an implementation acceptance; nothing is claimed from it here. CI run 49953913226 on `3a7c22d2` is green by its report; CI on later heads is read separately. Paid Gemini calls stay blocked; the US$8 soft and US$10 monthly limits are unchanged. No spend, recharge, publication or deployment followed from this handoff.

@@ -327,6 +327,24 @@ class ComposeTests(RefBase):
         without = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
         self.assertIn("Picture 2 is giant's reference sheet. Keep each face", without)
 
+    def test_blank_shot_traits_are_missing_traits(self):
+        for blank in (".", "...", " . ", "  ...  ", ". .", ",", ""):   # no letter or digit: no trait
+            with self.subTest(blank=blank):
+                self.write_bible({"characters": {"giant": {"shot_traits": blank}, "child": BIBLE_CHARS["child"]}})
+                with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+                    refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+                with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+                    refsheets._sheets_sentence(["anchor-giant-winter", "anchor-child-spring"],
+                                               {"characters": {"giant": {"shot_traits": blank},
+                                                               "child": BIBLE_CHARS["child"]}})
+                one = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+                self.assertIn("Picture 2 is giant's reference sheet. Keep each face", one)   # optional with one sheet
+        self.write_bible({"characters": {"giant": {"shot_traits": " a long grey beard. "},
+                                         "child": BIBLE_CHARS["child"]}})
+        text = refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+        text = text["pass1"]["items"][0]["instruction"]
+        self.assertIn("Giant, the person of picture 2 with a long grey beard; Child", text)
+
     def test_overlong_shot_traits_refuse(self):
         self.write_bible({"characters": {"giant": {"shot_traits": "x" * 121}}})
         with self.assertRaisesRegex(refsheets.RefStop, "shot_traits is 121 characters"):
