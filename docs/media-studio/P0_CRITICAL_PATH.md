@@ -87,7 +87,9 @@ Written by the principal from files and first-hand reads. Head at writing: `4a53
   F-39 for the lunar day), passage 6 re-recorded and passage 8 re-made, selection in `voice/takes-20261217/takes-v2.json`,
   whole-narration check `narration-verification-v2.json` and `narration-evaluation-v2.md`, commit `c9dea3c3`.
 - Timing v2 from the measured takes: master 9:16.6 (556.58 s, 13,358 frames), every plan rule PASS with one recorded
-  override (moving-render budget 46.0 s), `timing/timing-v2.json`, 19 timing tests pass.
+  override (moving-render budget 46.0 s), `timing/timing-v2.json`. Corrected at `10f03beb`: shot rows 31 to 64
+  started two words early (the tool counted the replaced sentence by its old length); regenerated, totals unchanged,
+  moving shots now 360, 238 and 456 frames (43.92 s newly rendered), 21 timing tests pass.
 - Earth round 5, the plan's five cloud-free plates and vector look proof v2 rendered (commit `d88e8405`; makers' state:
   234 render tests and 271 vector tests pass on the principal's run; not yet independently reviewed).
 - NASA assets: the 5400x2700 day map and the 2048x1024 cloud map fetched from NASA's own hosts with byte counts and
