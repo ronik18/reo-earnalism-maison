@@ -1,6 +1,35 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 1066124,
+      "path": "f01s008-5--c1.png",
+      "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4"
+    },
+    {
+      "bytes": 3023163,
+      "path": "inputs.zip",
+      "sha256": "2dc6f54e30bc21482e464cbc3230f909d4735528a38a0e7b47ff2a2b94f99cc8"
+    },
+    {
+      "bytes": 1558,
+      "path": "manifest.json",
+      "sha256": "6ca5de88740b781e3e0d29e3cef9c666d3d2c277728b130c6df0c004b87d743d"
+    },
+    {
+      "bytes": 413,
+      "path": "progress.jsonl",
+      "sha256": "5d520c6bdb695ec40d6413151c744552ef31deb888f686381761cbbb1566ded3"
+    },
+    {
+      "bytes": 844,
+      "path": "sessions.jsonl",
+      "sha256": "783b9fb3d76546e20ac69646ebeeff69ca246747861104d7a73f27fdb589bc85"
+    }
+  ],
+  "finished_at": "2026-12-17T03:51:24+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 3023163,
@@ -8,13 +37,26 @@
     "sha256": "2dc6f54e30bc21482e464cbc3230f909d4735528a38a0e7b47ff2a2b94f99cc8"
   },
   "job_id": "edit-thakurda-v2-f01s008-round4b-20261217",
+  "modal_contacted_at": "2026-12-17T03:43:58+00:00",
   "pending_run_id": "edit-thakurda-v2-f01s008-round4b-20261217#1",
   "provider_key": "edit-thakurda-v2-f01s008-round4b-20261217#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-v2-f01s008-round4b-20261217/run-1/",
   "requested_at": "2026-12-17T03:40:21+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "5niyxym34u461j",
+    "run_id": "edit-thakurda-v2-f01s008-round4b-20261217#1",
+    "seconds": 437.94722680300004,
+    "status": "ok",
+    "usd": 0.2568073877169814
+  },
   "running_at": "2026-12-17T03:43:39+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 437.94722680300004,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.2568073877169814,
   "worst_case_usd": 6.021273
 }
