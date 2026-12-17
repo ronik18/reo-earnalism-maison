@@ -2108,6 +2108,46 @@
    "at": "2026-12-16T22:18:08Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6": {
+   "key": "f01s008-3--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The elder neighbour's eyes are wide open and his mouth is a surprised open O, so he does not read as chuckling warmly with twinkling eyes.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's skin is a pale pinkish tan, noticeably lighter than the warm brown of the approved neighbours reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window is a large, bright, pane-like opening with a thick end-capped crossbar, unlike the small dark-framed barred window of the room plate, and the room reads as emptier than the plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both men's hands are tucked and overlapped on the knees so the fingers are partly merged and hard to count; they sit on the knees rather than in the laps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The rendering is flatter and brighter than the plate, with little cel shading on the floor and wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:46:22Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "7c2ab7ae5e265d75c2b1672ad6bdcf1b0b68e5464a2b18f5191615d8aafbee99": {
    "key": "f01s008-3--c1",
    "kind": "still",
@@ -2192,6 +2232,52 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026",
    "at": "2026-12-16T22:18:08Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "4c96265c3c61c7fcdff81be7ad7e8b9e94a98bc31463d006daa482cde58e4808": {
+   "key": "f01s008-3--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The young neighbour has a closed, serious mouth and a sidelong stare, so he does not chuckle warmly with twinkling eyes as the shot states.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The young neighbour looks sideways at the elder man rather than both men looking toward the right edge where the chouki corner shows; the elder's eyes are shut so his gaze direction is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Both men's hands are splayed flat on their knees with stiff, stylised fingers rather than resting in their laps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's skin is a pale greyish tan, lighter than the warm brown of the approved neighbours reference.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window is a large brown-framed pane with saturated cyan sky and a cream wall that do not match the whitewashed wall and dark iron-barred window of the room plate; the chouki at the right edge is only a dark cropped edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The picture is very flat with saturated colour and almost no cel shading, a simpler look than the plate.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:46:22Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "9a387ac0cdec00504e7e374986336b60cf2d5e71164622f735dc54bd01068462": {

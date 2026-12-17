@@ -1,29 +1,18 @@
 {
- "at": "2026-12-17T00:09Z",
+ "at": "2026-12-17T01:48Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "26206dab",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
  "uncommitted_work": "None at this checkpoint.",
- "active_external_jobs": [
-  {
-   "provider": "runpod",
-   "route": "runpod-jobs workflow, run 49937925539",
-   "job": "edit-thakurda-v2-f01s008-round3a-20261217",
-   "title": "thakurda",
-   "requested": "2026-12-17T00:09Z",
-   "reserved_usd": 8.15,
-   "provider_ledger_key": "edit-thakurda-v2-f01s008-round3a-20261217#1",
-   "on_loss": "read the workflow run; fetch and merge the branch; `modal-fetch` then `import` for the job (the import settles the row at the estimate); confirm in the run's log that the pod was terminated; the owner reads the console bill for `modal-settle`"
-  }
- ],
+ "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [],
  "agents_note": "No worker is running.",
  "next_package": "G3",
- "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots), third and last iteration under the contract. Done: iteration 1 leg 1 (0 of 10 clean, room lost); iteration 2 leg a with instructions that name the room (room holds in 10 of 10; 2 of 10 without a high defect; shot 1 has two candidates with medium defects only; shot 2 c2 of leg 1 likewise). Round 3 (specs/v2-f01s008/edit-spec-r3.json, hand-edits-r3.json) fixes Kailas babu's identity in the two-sheet shots, the dark window and the visible faces of shot 5. It runs as four RunPod legs because the balance the workflow reads covers only small worst cases, one at a time, each requested after the one before has settled: a (shots 4, 7, 5) is running; b (8, 9), c (6, 10) and d (3) are built, not requested. The six Colab attempts of 23:42 to 00:04 UTC stand for the round. After each leg: fetch and merge, `modal-fetch`, `import`, `check-candidates`, `still-review sheet`, independent review, `still-review record`, decisions row. When all four are in: pick the candidate of each shot without a high defect, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json), and report what the three iterations did and did not reach. Then change the compose template in eav/refsheets.py with this evidence (name the room and its features, describe each character by traits when two sheets are given, name the sky by day), with tests, through a worker. If the balance check refuses a leg, stop and tell the owner; no recharge is authorised.",
+ "next_step": "G3 (Thakurda Version 2, scene f01s008): the third and last iteration the frozen contract allows is done and recorded in production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json. 36 candidates, each independently reviewed, 0 clean; shots 1, 2, 3, 6, 8, 9, 10 have a candidate without a high defect; shots 4, 5 and 7 do not. No pick, adopt, clip or master. Waiting on the owner: accept the three shots as they are, allow a further iteration outside the contract's budget, or stop the scene. Not waiting on the owner: move the round's findings into the compose template of eav/refsheets.py with tests (name picture 1 as the room with the bible's place features; describe each character by traits when two sheets are given; name the daytime sky; avoid 'over his shoulder' and 'smiles down'), update references/reference-pipeline.md and lessons.md, sync the mirror. RunPod rows of the scene are settled at the workflow's estimates; the owner reads the console bill for modal-settle. No RunPod request is open.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",

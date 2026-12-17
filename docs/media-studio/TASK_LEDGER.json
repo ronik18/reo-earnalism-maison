@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T18:55Z",
+  "updated": "2026-12-17T01:48Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -178,8 +178,8 @@
     },
     {
       "id": "G3",
-      "status": "RUNNING",
-      "note": "2026-12-16T21:44Z: scene f01s008 chosen (ten shots after the reviewed plan; neither open subject is needed). Plan reviewed independently, fixed and approved; edit job built as two legs of ten candidates. Colab refused an A100 in six answered attempts, so leg 1 was requested on RunPod (US$9.85 reserved in the provider ledger; run 49908975155). No picture has been collected or reviewed yet; leg 2 waits for leg 1 to settle. Earlier: 2026-12-16T19:36Z: unblocked. The owner approved the proposed reference sheets (\"Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.\"); eighteen are frozen (production/audiovisual/thakurda/refs/refs.json). Open before a scene is chosen: anchor-father-default and plate-kailas-roof-day have no qualifying candidate, so the first scene must not need them, or a new round runs first. GPU jobs follow the owner's standing instruction of 16 Dec (Colab first, six attempts 3.5 minutes apart, then RunPod). Limit set earlier by the owner: one scene first, inside 60 Colab units. Nothing of Version 2 is made yet."
+      "status": "BLOCKED",
+      "note": "2026-12-17T01:48Z: scene f01s008 Version 2 stills ran the contract's three iterations (RunPod, after Colab refused six answered attempts each time). 36 candidates of ten shots, each independently reviewed and recorded as rated: 0 clean; seven shots (1, 2, 3, 6, 8, 9, 10) have a candidate without a high defect, three (4, 5, 7) do not. No pick, adopt, clip or master; the scene is not accepted. Blocked on the owner's decision for shots 4, 5 and 7 (accept as they are, a further iteration outside the contract's budget, or stop). Result: production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json. Measured on the way: the compose wording did not hold the room (7 high place defects in iteration 1, 0 in iteration 2 after the room was named); a two-sheet shot draws the wrong man unless each is described by traits; the window is black unless the sky is named. Earlier: 2026-12-16T21:44Z: scene f01s008 chosen (ten shots after the reviewed plan; neither open subject is needed). Plan reviewed independently, fixed and approved; edit job built as two legs of ten candidates. Colab refused an A100 in six answered attempts, so leg 1 was requested on RunPod (US$9.85 reserved in the provider ledger; run 49908975155). No picture has been collected or reviewed yet; leg 2 waits for leg 1 to settle. Earlier: 2026-12-16T19:36Z: unblocked. The owner approved the proposed reference sheets (\"Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.\"); eighteen are frozen (production/audiovisual/thakurda/refs/refs.json). Open before a scene is chosen: anchor-father-default and plate-kailas-roof-day have no qualifying candidate, so the first scene must not need them, or a new round runs first. GPU jobs follow the owner's standing instruction of 16 Dec (Colab first, six attempts 3.5 minutes apart, then RunPod). Limit set earlier by the owner: one scene first, inside 60 Colab units. Nothing of Version 2 is made yet."
     },
     {
       "id": "H1",
