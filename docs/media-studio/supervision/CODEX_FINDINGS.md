@@ -558,3 +558,12 @@ Fix in `normalise`: a minus (including U+2212) or plus that starts a number, wit
 ### Noted without action
 
 The supervisor's reading of the workflow run on `bb68ddff` as successful matches the principal's own reading. The owner's "Approve script v7" is recorded with the hashes of the approved text in the title's decisions log and is not asked again. Paid Gemini calls stay blocked.
+
+## Verification relay at `ecb2ab41` (relayed by the owner, received and dispositioned 2026-12-17T07:50Z)
+
+- **AQ-001 and AQ-002: CLOSED by the supervisor** at the scope of the correction reported above. By the supervisor's account its four original probes now pass and it reran 37 audio tests, 2 mirror checks and the 107 render-spec tests; its first failures came from its own sparse fixture, not from the source. Nothing further here.
+- **Round 2 contact sheet:** the supervisor's reading (sunrise and framing better; glint, cloud and limb defects remain; no film acceptance) agrees with the independent comparison already on file (`docs/media-studio/render/evidence/earth-ref-stills-review-round2-20261217.md`: four views BELOW, two NEAR). Correction round 3 is running on that review. ACCEPTED, no new action.
+- **Narration hold:** kept. No narration take is generated until the owner answers the question about this month's ElevenLabs credits in their own words; the supervisor's message is not that answer.
+- **CI:** the supervisor's caution stands. Read first-hand at 07:44Z: `ac813059` all four checks successful; `cd351c22` three successful and one still running; the head `ecb2ab41` still running. No claim of a green head is made.
+- Paid Gemini calls stay blocked. The round 3 and vector workers are untouched.
+
