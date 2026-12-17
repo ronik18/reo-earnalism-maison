@@ -137,6 +137,15 @@ The builder lints every edit spec against the world bible before it reserves (`S
   `approved_on`. The builders apply it to every use of the prefix and record its sha256 as `style_pack.override_sha256`
   in the job. A changed pack, a phrase the prefix does not hold exactly once, or a file without the owner's approval
   is refused. Root proposes the wording; the owner approves each override (a design choice, not a paper edit).
+- **Composed shots: name the place first, and each character by visible traits (17 Dec 2026).** `refpipe-compose`
+  opens a shot with `Picture 1 is <the place's name>; this shot is inside it, by plain bright daylight.` (a day plate
+  only; the name is the words before the first colon of the bible's `places` entry, else "the <location>"). Where
+  two sheets are placed it names each character as `<Name>, the <shot_noun> of picture N with <shot_traits>`; the
+  bible character carries `shot_traits` (one phrase of visible traits, at most 120 characters, e.g. "white side
+  hair, a full white moustache, a white kurta and a striped white chadar") and optionally `shot_noun` (default
+  "person", e.g. "old man"). Two placed sheets with a missing `shot_traits` refuse, naming the character and the
+  field; one sheet uses the field when present. Also in the instruction text: name the sky in a window ("with bright
+  blue daytime sky between its bars"); avoid "over his shoulder" and "smiles down" (see lessons, 17 Dec 2026). The wording is measured only in the hand edits of one scene; the template itself has not been run on a GPU.
 - **Clean chins (belief, measure on the next batch).** Beards crept back in 4 of 16 pilot candidates despite the
   negative. For a clean chin say "his chin and jaw bare skin, the same colour as his cheeks", not only "no beard" in
   the negative; record the beard rate of the next batch against this wording.

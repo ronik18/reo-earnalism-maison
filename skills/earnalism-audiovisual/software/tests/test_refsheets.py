@@ -227,10 +227,21 @@ class FreezeTests(RefBase):
         self.assertEqual(refsheets.load(self.root), {"schema": "eav.refs/1", "anchors": {}, "plates": {}})
 
 
+BIBLE_CHARS = {"giant": {"shot_traits": "a long grey beard and a plain brown coat", "shot_noun": "tall old man"},
+               "child": {"shot_traits": "short black hair and a red frock"},
+               "boy": {"shot_traits": "a shaved head and a blue shirt"}}
+
+
 class ComposeTests(RefBase):
     def setUp(self):
         super().setUp()
         self.freeze_all()
+        self.write_bible({"characters": BIBLE_CHARS,
+                          "places": {"garden": "the Giant's walled garden: grass, a high stone wall, one bare tree"}})
+
+    def write_bible(self, doc):
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "world-bible.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def test_compose_one_and_two_cast_use_anchors_as_refs(self):
         got = refsheets.compose(self.root, [shot(1, ["giant-winter"]), shot(2, ["anchor-giant-winter",
@@ -243,7 +254,7 @@ class ComposeTests(RefBase):
         self.assertEqual((one["key"], one["source"], one["refs"], one["candidates"]),
                          (f"{SCENE}-1", {"ref": "plate-garden-spring"}, [{"ref": "anchor-giant-winter"}], 3))
         self.assertEqual(two["refs"], [{"ref": "anchor-giant-winter"}, {"ref": "anchor-child-spring"}])
-        self.assertIn("the Giant stands by the wall", one["instruction"])
+        self.assertIn("The Giant stands by the wall", one["instruction"])
         self.assertIn("wide shot", one["instruction"])
         # the composed spec builds: plate first, the anchors as refs, each bound by its frozen sha256
         r = self.build_edit(spec)
@@ -277,6 +288,54 @@ class ComposeTests(RefBase):
         ok = refsheets.compose(self.root, [{**crowned, "lexical_ok": "snow lying on his head, owner's wording"}])
         self.assertEqual(ok["pass1"]["items"][0]["lexical_ok"], "snow lying on his head, owner's wording")
         self.build_edit(ok["pass1"])   # the builder accepts the reason too
+
+    def test_pass_one_opens_by_naming_the_place_and_the_shot_inside_it(self):
+        doc = refsheets.load(self.root)   # a daytime plate: the winter plate's frozen entry under another name
+        doc["plates"]["plate-garden-day"] = doc["plates"]["plate-garden-winter"]
+        refsheets.path(self.root).write_text(json.dumps(doc), encoding="utf-8")
+        day = refsheets.compose(self.root, [shot(1, ["giant-winter"], tod="day")])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(day.startswith("Picture 1 is the Giant's walled garden; this shot is inside it, by plain "
+                                       "bright daylight. The Giant stands by the wall"), day)
+        self.assertNotIn("Compose the shot in this location plate", day)
+        spring = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(spring.startswith("Picture 1 is the Giant's walled garden; this shot is inside it. "), spring)
+        self.write_bible({"characters": BIBLE_CHARS})   # no places entry: the plate's own location
+        bare = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertTrue(bare.startswith("Picture 1 is the garden; this shot is inside it. "), bare)
+
+    def test_two_sheets_name_each_character_by_visible_traits(self):
+        text = refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])["pass1"]["items"][0][
+            "instruction"]
+        self.assertIn("Pictures 2 and 3 are the reference sheets of giant and child, in that order: Giant, the tall "
+                      "old man of picture 2 with a long grey beard and a plain brown coat; Child, the "
+                      "person of picture 3 with short black hair and a red frock.", text)
+        self.assertLessEqual(len(text), colab_jobs.MAX_INSTRUCTION)
+
+    def test_two_sheets_without_traits_refuse_naming_the_character_and_field(self):
+        self.write_bible({"characters": {"giant": BIBLE_CHARS["giant"], "child": {}}})
+        with self.assertRaisesRegex(refsheets.RefStop, r"child has no shot_traits .*characters\.child\.shot_traits"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+        (self.root / "specs" / "world-bible.json").unlink()   # no bible at all refuses the same way
+        with self.assertRaisesRegex(refsheets.RefStop, "giant has no shot_traits"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter", "child-spring"])])
+
+    def test_one_sheet_uses_traits_when_present_and_builds_without(self):
+        with_t = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertIn("Picture 2 is giant's reference sheet: Giant, the tall old man of picture 2 with a long grey beard",
+                      with_t)
+        self.write_bible({"characters": {}})
+        without = refsheets.compose(self.root, [shot(1, ["giant-winter"])])["pass1"]["items"][0]["instruction"]
+        self.assertIn("Picture 2 is giant's reference sheet. Keep each face", without)
+
+    def test_overlong_shot_traits_refuse(self):
+        self.write_bible({"characters": {"giant": {"shot_traits": "x" * 121}}})
+        with self.assertRaisesRegex(refsheets.RefStop, "shot_traits is 121 characters"):
+            refsheets.compose(self.root, [shot(1, ["giant-winter"])])
+
+    def test_third_character_pass_two_keeps_working_with_traits_on_the_placed_two(self):
+        got = refsheets.compose(self.root, [shot(3, ["giant-winter", "child-spring", "boy-spring"])])
+        self.assertIn("Leave room for boy, who is added next.", got["pass1"]["items"][0]["instruction"])
+        self.assertEqual(len(got["pass2"]), 1)
 
     def test_compose_three_cast_makes_a_second_pass(self):
         got = refsheets.compose(self.root, [shot(3, ["giant-winter", "child-spring", "boy-spring"])])

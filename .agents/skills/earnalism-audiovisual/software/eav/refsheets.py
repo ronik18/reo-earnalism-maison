@@ -570,6 +570,66 @@ def _text(shot: dict, field: str, key) -> str:
     return v.strip().rstrip(".")
 
 
+_LIGHT = {"day": ", by plain bright daylight"}
+MAX_TRAITS = 120
+
+
+def _bible(root) -> dict:
+    """<root>/specs/world-bible.json as a dict, or {} when it is missing or unreadable (the place name then falls back
+    to the plate's location; two placed sheets then refuse, since no character has shot_traits)."""
+    try:
+        doc = json.loads((Path(root) / BIBLE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _place_name(bible: dict, loc: str) -> str:
+    """The place's own name for the opening of a composed shot: the words before the first colon of the bible's
+    places[<location with underscores>] ("Kailas babu's small rented front room"), else "the <location>"."""
+    places = bible.get("places") if isinstance(bible.get("places"), dict) else {}
+    desc = places.get(loc.replace("-", "_"))
+    head = desc.split(":", 1)[0].strip() if isinstance(desc, str) and ":" in desc else ""
+    return head if 0 < len(head) <= 80 else "the " + loc.replace("-", " ")
+
+
+def _traits(bible: dict, anchor: str, need: bool) -> tuple:
+    """(traits, noun) of one placed anchor from characters[<who>].shot_traits (one phrase of at most MAX_TRAITS
+    characters) and the optional shot_noun (default "person"). `need` makes a missing shot_traits a RefStop;
+    otherwise ("", "person")."""
+    who = _who(anchor)
+    chars = bible.get("characters")
+    cid = bible_id(who, chars)
+    entry = chars[cid] if cid is not None and isinstance(chars[cid], dict) else {}
+    traits = entry.get("shot_traits")
+    if not isinstance(traits, str) or not traits.strip():
+        if need:
+            raise RefStop(f"two reference sheets are placed together, and {who} has no shot_traits in "
+                          f"{BIBLE.as_posix()} (characters.{cid or who}.shot_traits: one phrase of visible traits, "
+                          "e.g. \"white side hair, a full white moustache, a white kurta\"); naming a character "
+                          "by name alone drew the wrong person in 4 of 4 measured candidates")
+        return "", "person"
+    traits = traits.strip().rstrip(".")
+    if len(traits) > MAX_TRAITS:
+        raise RefStop(f"characters.{cid}.shot_traits is {len(traits)} characters; at most {MAX_TRAITS}")
+    noun = entry.get("shot_noun")
+    return traits, (noun.strip() if isinstance(noun, str) and noun.strip() else "person")
+
+
+def _sheets_sentence(placed: list, bible: dict) -> str:
+    """The sentence naming the placed sheets, each character by visible traits ("Kailas, the old man of picture 2
+    with ..."): required when two sheets are placed, used when present with one."""
+    rows = [(n, _who(a), *_traits(bible, a, need=len(placed) > 1)) for n, a in enumerate(placed, start=2)]
+    if len(rows) == 1:
+        head = f"Picture 2 is {rows[0][1]}'s reference sheet"
+    else:
+        head = f"Pictures 2 and 3 are the reference sheets of {rows[0][1]} and {rows[1][1]}, in that order"
+    if not all(r[2] for r in rows):
+        return head + "."
+    who = "; ".join(f"{w[:1].upper() + w[1:]}, the {noun} of picture {n} with {t}" for n, w, t, noun in rows)
+    return f"{head}: {who}."
+
+
 def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES) -> dict:
     """{"pass1": edit spec, "pass2": [pending items], "guards": manifest} for shot rows {key, subject, framing,
     location, tod, cast}.
@@ -589,6 +649,7 @@ def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES
     if not isinstance(shots, list) or not shots:
         raise RefStop("compose needs a non-empty list of shots")
     record = Record.load(root)
+    bible = _bible(root)
     keys = [s.get("key") if isinstance(s, dict) else None for s in shots]
     if len(set(map(str, keys))) != len(keys):
         raise RefStop("a shot key appears twice; one item per shot")
@@ -620,11 +681,10 @@ def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES
             text = (f"Reframe this empty location plate as the shot: {framing}. {subject}. Keep the place, its light "
                     "and time of day exactly as in the plate; add no people, animals or lettering.")
         else:
-            who = [_who(a) for a in placed]
-            sheets = ("picture 2 is " + who[0] + "'s reference sheet" if len(who) == 1 else
-                      f"pictures 2 and 3 are the reference sheets of {who[0]} and {who[1]}, in that order")
-            text = (f"Compose the shot in this location plate (picture 1): {subject}. Framing: {framing}. "
-                    f"{sheets[0].upper() + sheets[1:]}; keep each face, hair and costume exactly as on the sheet. "
+            sheets = _sheets_sentence(placed, bible)
+            text = (f"Picture 1 is {_place_name(bible, loc)}; this shot is inside it{_LIGHT.get(tod, '')}. "
+                    f"{subject[:1].upper() + subject[1:]}. Framing: {framing}. {sheets} "
+                    "Keep each face, hair and costume exactly as on the sheet. "
                     + (f"Leave room for {_who(anchors[2])}, who is added next. " if len(anchors) > 2 else "")
                     + HANDS)
         instruction, negative, manifest["pass1"][key] = _guarded(text, kinds, fetch, key)
