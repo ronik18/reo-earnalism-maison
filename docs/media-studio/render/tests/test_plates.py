@@ -186,9 +186,9 @@ def test_layers_are_cloud_free_and_night_floor_only_where_stated():
 CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 20.0, 44.0),
                 "PL-8": ("pl-08", 1.094, 20.0, 42.0), "PL-9": ("pl-09", 2.95, 43.0, 37.0), "PL-10": ("pl-10", 2.95, 43.0, 37.0),
                 "PL-11": ("pl-11", 4.0, 33.0, 80.0), "PL-13": ("pl-13", 3.1, 41.0, 36.7)}
-# round 7: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v2.json, moving_clips), not the plan's
-CLIPS = {"MV-1": ("mv-1", 360, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 238, 1920, 1080, 2.0, 40.0), "MV-3": ("mv-3", 456, 2560, 1440, 5.2, 24.0)}
-TIMING = os.path.normpath(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v2.json"))
+# round 8 part 2: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v3.json, moving_clips), not the plan's
+CLIPS = {"MV-1": ("mv-1", 358, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 226, 1920, 1080, 2.0, 40.0), "MV-3": ("mv-3", 419, 2560, 1440, 5.2, 24.0)}
+TIMING = os.path.normpath(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v3.json"))
 
 
 def clip_rows():
@@ -267,7 +267,7 @@ def test_pl2_is_frame_355_of_mv1_with_the_ground_stopped_and_the_clouds_moving()
     a, b = load("pl-02"), load("mv-1")
     for k in ("camera", "sun", "axis", "spin", "start_lon_deg", "clouds", "layers", "exposure"):
         assert a[k] == b[k], k
-    assert a["frames"]["start"] == a["frames"]["end"] == 355 and b["frames"]["end"] == 360       # the plan's frame 355 of the timing file's 360
+    assert a["frames"]["start"] == a["frames"]["end"] == 355 and b["frames"]["end"] == 358       # the plan's frame 355 of the timing file's 358
     t = ES.frame_time_s(a, 355)
     ground, stop = ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], t), ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], 11.2)
     assert ground == pytest.approx(6.0 * 11.2, abs=0.01) and stop == pytest.approx(ground, abs=0.01)         # stopped dead at 11.2 s
@@ -382,11 +382,11 @@ def test_mv2_ground_stopped_clouds_drift_east_six_degrees_a_second():
     assert v["sun"]["direction"] == pytest.approx(ES._unit(ES._mv(ES.axis_matrix(v["axis"]), ES.geo_to_local(20.0, 15.0))), abs=1e-6)
 
 
-def test_mv3_turns_with_the_ground_6_degrees_a_second_over_the_timing_files_456_frames():
+def test_mv3_turns_with_the_ground_6_degrees_a_second_over_the_timing_files_419_frames():
     v = load("mv-3")
     assert ES.planet_matrix(v, 7.0) == ES.cloud_matrix(v, 7.0)        # the cloud layer turns with the ground
-    t = ES.frame_time_s(v, 456)
-    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(6.0 * t, abs=0.01) and t == pytest.approx(455 / 24, abs=1e-6)
+    t = ES.frame_time_s(v, 419)
+    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(6.0 * t, abs=0.01) and t == pytest.approx(418 / 24, abs=1e-6)
     assert ES.facing_longitude_deg(v, t) == pytest.approx(40.0 - 6.0 * t, abs=0.5)                     # moves west across the ground
     pl1 = load("pl-01")
     for k in ("sun", "start_lon_deg", "clouds"):

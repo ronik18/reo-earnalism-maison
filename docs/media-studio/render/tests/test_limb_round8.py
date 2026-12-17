@@ -213,15 +213,20 @@ def test_sun_is_behind_the_air_reddened_at_its_base_and_flattened():
     assert bot[0] * top[1] > top[0] * bot[1] and bot.sum() < top.sum()   # the base is redder (R/G) and dimmer, by the air alone
 
 
-def test_glare_kernel_conserves_its_stated_energy_and_falls_off():
-    v = small_spec("ref-r02")
+# Changed in kind in round 8 part 2: R02's halo is now wider (r0 3 Sun radii, beta 1.1, for the red glow's reach), so about
+# 17 per cent of its energy lands outside the frame. The conservation check (more than 95 per cent kept) now runs on the
+# round 8a halo shape (r0 1, beta 1.6, weight 0.95); R02's own halo is checked to keep at least 80 per cent and to fall off.
+@pytest.mark.parametrize("halo, keep", [({"glare_halo_r0_sun_radii": 1.0, "glare_halo_beta": 1.6, "glare_halo_weight": 0.95}, 0.95),
+                                        ({}, 0.80)])
+def test_glare_kernel_conserves_its_stated_energy_and_falls_off(halo, keep):
+    v = small_spec("ref-r02", **halo)
     v["render"]["width"], v["render"]["height"] = 192, 108
     sun = np.zeros((108, 192, 3)); sun[54, 96] = (1000.0, 500.0, 100.0)
     g = LA.glare(sun, v)
     k = LA.glare_kernel_fft(108, 192, 5.0, v["limb_atmosphere"])
     assert k[0, 0].real == pytest.approx(v["limb_atmosphere"]["glare_strength"], rel=1e-9)      # kernel sum = the stated strength
     frac = g.sum((0, 1)) / (v["limb_atmosphere"]["glare_strength"] * sun.sum((0, 1)))
-    assert np.all(frac <= 1.0 + 1e-9) and np.all(frac > 0.95)          # what leaves the frame is the halo's far tail only
+    assert np.all(frac <= 1.0 + 1e-9) and np.all(frac > keep)          # what leaves the frame is the halo's far tail only
     row = g[54, 96:, 0]
     assert (np.diff(row[:40]) <= 1e-9).all()
 

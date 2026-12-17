@@ -71,7 +71,7 @@
   "roughness_water": 0.6,
   "level_water": 0.05
  },
- "exposure": 3.25,
+ "exposure": 3.35,
  "sun_disc": {
   "enabled": false
  },
@@ -164,14 +164,23 @@
   "sun_disc_samples": 4,
   "draw_sun": true,
   "sun_limb_darkening_u": 0.6,
-  "glare_strength": 0.008,
+  "glare_strength": 0.0035,
   "glare_core_sigma_sun_radii": 0.5,
-  "glare_halo_r0_sun_radii": 1.0,
-  "glare_halo_beta": 1.6,
-  "glare_halo_weight": 0.95,
+  "glare_halo_r0_sun_radii": 3.0,
+  "glare_halo_beta": 1.1,
+  "glare_halo_weight": 1.0,
   "star_air_lum_lo": 2e-05,
   "star_air_lum_hi": 0.0001,
   "star_gain": 1.0,
-  "table_cache": true
+  "table_cache": true,
+  "sun_radiance_scale": 0.001,
+  "sun_bloom_sigma_sun_radii": 0.5,
+  "sun_bloom_weight": 0.6,
+  "glare_colour_from_base": true,
+  "tone_map": "agx",
+  "tone_toe": 1.0,
+  "tone_white": 0.95,
+  "tone_blue_saturation": 1.0,
+  "night_floor_neutral": false
  }
 }

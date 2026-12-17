@@ -147,6 +147,39 @@ read as cloud; the 2048 px cloud map is about 20 km per pixel and looks soft in 
 | `night_soft.png` (sha256 `9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e`) | derived from `night_lights.jpg` by `derive_night_soft.py`; same status as its source. |
 | Stars | procedural, from `earth_spec` (no catalogue, no image). |
 
+
+### 0.5 Sea ice for PL-6 (round 8 part 2, review N4 and P7)
+
+**land_ocean_ice_2048.tif** (The Blue Marble, 2002, land, ocean and sea ice, 2048 x 1024)
+
+| Item | Value |
+|---|---|
+| URL | https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif |
+| Page that lists it | https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/ |
+| Fetched | 2026-12-17 19:33:16 UTC by this session's clock (the server's Date header read 17:46:41 GMT with a cache age of 6395 s; the two clocks disagree and both are recorded); Last-Modified Thu, 14 Dec 2023 03:01:57 GMT |
+| HTTP | HTTP/2 200, content-type image/tiff |
+| Bytes | 2,714,554 |
+| Pixel size | 2048 x 1024, RGB TIFF (LZW) |
+| Projection | equirectangular (plate carree), 180 W at the left edge, north up; checked against the coastlines of the January 2004 map |
+| sha256 | `417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88` |
+| Use | the northern sea-ice cover of PL-6 only, composited onto the June 2004 working copy by `derive_sea_ice.py` |
+| Credit and conditions | as in 0.1 (NASA imagery, credit NASA; no endorsement implied); clearance decided in the rights ledger (P0-12) |
+
+Pinned in `derive_sea_ice.py` (bytes, sha256 and pixel size are checked; exit 1 on a mismatch) and in `tests/test_round8b.py`.
+
+Mask rule, on the ice file's own pixels: ICE where the darkest channel is at least 200 and the channels differ by at most
+40 (bright and near-neutral; the file's ocean is dark navy and its land green or tan), and the pixel centre is at or
+poleward of 50 degrees north. The 0/1 mask is resampled bilinearly (longitude wraps) to 8192 x 4096 and multiplied by the
+water mask (section 11), so land, Greenland and the June map's land snow are untouched; the ice colour is the ice file's
+own colour resampled the same way. On the 2048 map 172,093 pixels pass the rule; at 8192, 2,310,604 pixels have cover above
+0.5; the pole rows have cover 0.980.
+
+Derived file: `day_8192_june_ice.png`, 20,893,209 bytes, sha256
+`a3d25be59e0b599d0ec4136257ac88f5889348b76c3fb6dfb0cfe50aad3c506f` (scratch data folder, not in the repository).
+
+What it shows: a composite of the 2002 file's sea ice on a 2004 base, at the ice file's 2048 px (about 20 km per pixel at the
+equator). It shows that composite's ice extent; it is not a measured June extent and must not be captioned as one.
+
 ---
 
 # History: rounds 1 to 5 (superseded by section 0)

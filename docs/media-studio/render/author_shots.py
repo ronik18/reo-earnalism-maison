@@ -421,9 +421,9 @@ MV1_NOTES = ("MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 d
              "spin 6 deg/s west to east for 11.2 s then the ground stops, the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per "
              "cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off.")
 MV1 = centred6("mv-1", 411, (20.0, 0.0), 2.95, 43.0, (75.0, 10.0), MV1_NOTES, {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, roll=23.44,
-               extra=N_COMMON, frames=(1, 360), spin=MV1_SPIN)
+               extra=N_COMMON, frames=(1, 358), spin=MV1_SPIN)
 PL2 = centred6("pl-02", 402, (20.0, 0.0), 2.95, 43.0, (75.0, 10.0),
-               "PL-2 = frame 355 of MV-1 (t = 14.75 s): the ground has been stopped since 11.2 s, the cloud shell is 21.3 deg east of where it "
+               "PL-2 = frame 355 of MV-1 (t = 14.75 s; MV-1 is 358 frames in timing-v3.json): the ground has been stopped since 11.2 s, the cloud shell is 21.3 deg east of where it "
                "turned with the ground. " + MV1_NOTES, {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, roll=23.44, extra=N_COMMON,
                frames=(355, 355), spin=MV1_SPIN)
 PLATES6.append(PL2)
@@ -510,7 +510,7 @@ _a = 15.0
 _mv2 = centred6("mv-2", 412, (-10.0, 25.0), 2.0, 40.0, (20.0, 15.0),
                 "MV-2 case one: 2.0 R over 25 N 10 W, aimed 15 deg off the planet-centre direction toward the equator (north up), vertical FOV 40 deg, "
                 "Sun behind and to the right (subsolar 15 N 20 E), ground stopped, the cloud shell drifts east at 6 deg/s. Glint off.",
-                {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, extra=N_COMMON, frames=(1, 238),
+                {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, extra=N_COMMON, frames=(1, 226),
                 spin={"rate_deg_per_s": [[0.0, 0.0]], "cloud_rate_deg_per_s": [[0.0, 6.0]]})
 _cam = _mv2["camera"]
 _up = ES._unit(_cam["up"]); _pos = _cam["position"]; _d = math.sqrt(sum(x * x for x in _pos))
@@ -521,9 +521,9 @@ _mv2["camera"]["target"] = [round(-_d * math.tan(math.radians(_a)) * _uperp[i], 
 MV2 = _mv2
 
 MV3 = centred6("mv-3", 414, (40.0, 20.0), 5.2, 24.0, (65.0, 15.0),
-               "MV-3 today's Earth (456 frames, 19.0 s, timing-v2.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with "
-               "the ground (6 deg/s over the timing file's 456 frames, 19.0 s), 2560 x 1440 as the plan says, glint off.", {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4,
-               extra=N_COMMON, width=2560, height=1440, frames=(1, 456), spin={"rate_deg_per_s": [[0.0, 6.0]]})
+               "MV-3 today's Earth (419 frames, 17.46 s, timing-v3.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with "
+               "the ground (6 deg/s over the timing file's 419 frames, 17.46 s), 2560 x 1440 as the plan says, glint off.", {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4,
+               extra=N_COMMON, width=2560, height=1440, frames=(1, 419), spin={"rate_deg_per_s": [[0.0, 6.0]]})
 CLIPS = [MV1, MV2, MV3]
 
 
@@ -575,7 +575,10 @@ LIMB8 = {"model": "spectral_ms_v8", "n_wavelengths": 24, "lambda_min_nm": 380.0,
          "refraction_bending_rad": 0.0201, "refraction_scale_height_km": 8.0, "sun_disc_samples": 4,
          "draw_sun": False, "sun_limb_darkening_u": 0.6,
          "glare_strength": 0.0, "glare_core_sigma_sun_radii": 1.0, "glare_halo_r0_sun_radii": 1.5, "glare_halo_beta": 2.0,
-         "glare_halo_weight": 0.5, "star_air_lum_lo": 2e-5, "star_air_lum_hi": 1e-4, "star_gain": 1.0, "table_cache": True}
+         "glare_halo_weight": 0.5, "star_air_lum_lo": 2e-5, "star_air_lum_hi": 1e-4, "star_gain": 1.0, "table_cache": True,
+         # round 8 part 2 keys; these values are the round-8 behaviour (no change), the four views override below
+         "sun_radiance_scale": 1.0, "sun_bloom_sigma_sun_radii": 0.0, "sun_bloom_weight": 0.0, "glare_colour_from_base": False,
+         "tone_map": "agx", "tone_toe": 1.0, "tone_white": 0.95, "tone_blue_saturation": 1.0, "night_floor_neutral": False}
 LIMB8_EXPOSURE = {"ref-r02": 3.25, "ref-r03": 0.8, "pl-07": 3.5, "pl-08": 6.0}
 LIMB8_GLARE = {"draw_sun": True, "glare_strength": 0.008, "glare_core_sigma_sun_radii": 0.5, "glare_halo_r0_sun_radii": 1.0,
                "glare_halo_beta": 1.6, "glare_halo_weight": 0.95}
@@ -612,6 +615,67 @@ SHOTS[2]["notes"] = ("Horizon view, looking west, Sun 0.4 deg below the geometri
 for _s in PLATES6:
     if _s["name"] == "pl-07":
         _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_floor": 0.02}
+
+
+# ---------------- round 8 part 2: disc views (README "Earth scene, round 8: disc views") ----------------
+# (1) Hue-limited surface grade on every view except the four limb views (whose ground is night or in shadow and keeps SURF7, so their
+# round-8 surface passes stay valid). ART-DIRECTED values, measured on R01 against its reference (README): arid hues saturation 0.9 and value
+# 1.05 (desert median and chroma to the reference), vegetation saturation 1.2, value 2.0 and a hue nudge of +0.04 toward green (vegetation
+# above blue under the veil), other hues saturation 1.05, water value 3.5 and saturation 0.5 (ocean about 10 levels lighter, less navy).
+SURF8 = {"saturation": 1.05, "value": 1.0, "hue_limited": True, "desert_saturation": 0.9, "desert_value": 1.05,
+         "vegetation_saturation": 1.2, "vegetation_value": 2.0, "vegetation_hue_shift": 0.04, "water_value": 3.5, "water_saturation": 0.5}
+LIMB_VIEWS = ("ref-r02", "ref-r03", "pl-07", "pl-08")
+# R05 and R06 pass their reference (round 7 review) and are kept exactly as rendered in round 7 (owner directive, 20:20 UTC): no new grade.
+KEEP_ROUND7 = ("ref-r05", "ref-r06")
+for _s in SHOTS + PLATES + PLATES6 + CLIPS:
+    if _s["name"] not in LIMB_VIEWS + KEEP_ROUND7 and _s.get("layers", {}).get("surface", True):
+        _s["surface"] = dict(SURF8)
+# (2) PL-6: sea ice from NASA's 2002 Blue Marble land_ocean_ice_2048 composited over water on the June 2004 day map (derive_sea_ice.py),
+# and the ordered 8-bit dither (PL-6-2: one-level contours on the smooth dark sea were quantisation of the 8-bit PNG).
+for _s in PLATES:
+    if _s["name"] == "pl-06":
+        _s["maps"] = {**_s["maps"], "day": "day_8k_june_ice"}
+        _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "dither_8bit": True}
+        _s["notes"] = _s["notes"].replace(
+            "No sea-ice layer: the NASA files in hand carry none.",
+            "Sea ice (round 8): a COMPOSITE of the 2002 Blue Marble land_ocean_ice_2048 file's ice over water on the 2004 June base, at "
+            "2048 px (about 20 km per pixel); it shows that composite's ice extent, not a measured June extent (assets.md 0.5).")
+# (3) PL-13: the plan row (amendment 3 item 3) - nothing poleward of about 70 degrees: cloud cover ramped to zero from 68 to 72 N, this plate only.
+for _s in PLATES6:
+    if _s["name"] == "pl-13":
+        _s["clouds"] = {**_s["clouds"], "fade_north_deg": [68.0, 72.0]}
+        _s["notes"] = _s["notes"].replace(
+            "The plan says nothing poleward of 70 deg; NASA's map has cloud there (thermal infrared composite), shown as the data are.",
+            "The plan says nothing poleward of about 70 deg (amendment 3 item 3): the cloud cover is ramped to zero between 68 and 72 N on this "
+            "plate only (round 8); no cloud is moved or invented.")
+# (7) Limb views, after the round-8 review (evidence/earth-ref-stills-review-round8-20261217.md). ART-DIRECTED grade and compositing only;
+# the limb model's physics is unchanged. R03 (Q3 a): the hue- and saturation-keeping tone map and a higher exposure, from the existing
+# linear render. R02 (Q1, R02-1, R02-2): the drawn Sun's radiance x 1e-3 (core below the clip) with a narrow bloom (0.5 Sun radii, 60 per
+# cent of its energy), the glare computed from the true Sun at 0.0035 of its energy with a pure Moffat halo (r0 3 radii, beta 1.1) coloured
+# by the light through the Sun's lowest quarter (red, not the core's orange), exposure 3.35; the Sun's position is unchanged.
+# PL-7 (Q4): the night floor lights the albedo's luminance (grey moonlight stand-in), at 0.006 (round 8: 0.02 in colour).
+for _s in SHOTS + PLATES6:
+    if _s["name"] == "ref-r03":
+        _s["limb_atmosphere"].update({"tone_map": "max_rgb_shoulder", "tone_toe": 1.3, "tone_white": 0.95, "tone_blue_saturation": 2.0})
+        _s["exposure"] = 2.6
+        # Q3 b: the Sun 0.1 deg ABOVE the geometric limb (subsolar 109.7 deg of arc from the camera's subpoint; round 8 part one: 0.4 deg
+        # below, 110.2) so the low air and cloud near the tangent point are directly lit; same azimuth, camera and lens. The Sun is not drawn.
+        _r3s = make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 19.7, -4.0), R3_LENS8, up="radial", roll=-8.0, heading=268.0,
+                    pitch=R3_PITCH8)
+        _s["sun"] = {**_s["sun"], "direction": _r3s["sun"]["direction"]}
+        _s["notes"] = _s["notes"].replace("Sun 0.4 deg below the geometric limb (not visible)",
+                                          "Sun 0.1 deg above the geometric limb (round 8 part 2; part one 0.4 deg below), not drawn")
+    elif _s["name"] == "ref-r02":
+        _s["limb_atmosphere"].update({"sun_radiance_scale": 1e-3, "sun_bloom_sigma_sun_radii": 0.5, "sun_bloom_weight": 0.6,
+                                      "glare_colour_from_base": True, "glare_strength": 0.0035, "glare_halo_beta": 1.1,
+                                      "glare_halo_r0_sun_radii": 3.0, "glare_halo_weight": 1.0})
+        _s["exposure"] = 3.35
+    elif _s["name"] == "pl-07":
+        _s["limb_atmosphere"]["night_floor_neutral"] = True
+        _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_floor": 0.006}
+# (5) The moving clips: fixed camera and Sun, so the frame-invariant traces are cached across frames (atmosphere_pass trace cache).
+for _s in CLIPS:
+    _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "trace_cache": True}
 
 
 def main():

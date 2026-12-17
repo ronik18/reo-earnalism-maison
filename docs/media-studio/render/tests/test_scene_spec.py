@@ -239,7 +239,9 @@ def test_round2_defaults():
     assert v["view_transform"] == "Standard"
     assert v["sun_disc"] == {"enabled": False, "distance": 400.0, "scale": 1.0, "radiance_scale": 1.0, "flatten": 1.0}   # round 7 added the last two
     assert v["bloom"]["enabled"] is False and v["bloom"]["type"] == "Fog Glow"
-    assert v["surface"] == {"saturation": 1.0, "value": 1.0}
+    assert v["surface"] == {"saturation": 1.0, "value": 1.0, "hue_limited": False,           # round 8 part 2 added the hue-limited
+                            "desert_saturation": 1.0, "desert_value": 1.0, "vegetation_saturation": 1.0,   # keys, all at no change
+                            "vegetation_value": 1.0, "vegetation_hue_shift": 0.0, "water_value": 1.0, "water_saturation": 1.0}
     assert v["atmosphere"]["warm_layer"]["density"] == 0.0           # warm band is off unless a shot asks for it
     assert v["night_lights"]["suppress_water"] is True
     assert v["render"]["adaptive_threshold"] == 0.01
@@ -494,5 +496,9 @@ def test_r04_cloud_shell_is_thin_and_low():
 
 def test_r01_exposed_below_clipping_and_rough_water():
     v = _shot("ref-r01.json")
-    assert v["exposure"] <= -0.4 and v["surface"] == {"saturation": 1.25, "value": 1.0}      # round 7: the surface grade is saturation 1.25, value 1.0 (was 0.85 / 0.9)
+    # Changed in kind in round 8 part 2 (review P2, P5, R01-2): the surface grade is hue-limited (desert, vegetation and water
+    # each get their own saturation and value) in place of round 7's single saturation 1.25, value 1.0.
+    assert v["exposure"] <= -0.4 and v["surface"]["hue_limited"]
+    s = v["surface"]
+    assert s["desert_saturation"] < 1.0 < s["vegetation_saturation"] and s["vegetation_value"] > 1.0 and s["water_value"] > 1.0
     assert v["water"]["roughness_water"] >= 0.5 and v["water"]["level_water"] <= 0.07

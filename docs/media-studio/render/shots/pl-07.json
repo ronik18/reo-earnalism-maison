@@ -115,7 +115,7 @@
   "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
   "disc_inscatter_limb_cos": 0.12,
-  "night_side_floor": 0.02,
+  "night_side_floor": 0.006,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true
  },
@@ -167,6 +167,15 @@
   "star_air_lum_lo": 2e-05,
   "star_air_lum_hi": 0.0001,
   "star_gain": 1.0,
-  "table_cache": true
+  "table_cache": true,
+  "sun_radiance_scale": 1.0,
+  "sun_bloom_sigma_sun_radii": 0.0,
+  "sun_bloom_weight": 0.0,
+  "glare_colour_from_base": false,
+  "tone_map": "agx",
+  "tone_toe": 1.0,
+  "tone_white": 0.95,
+  "tone_blue_saturation": 1.0,
+  "night_floor_neutral": true
  }
 }

@@ -105,6 +105,160 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 8: disc views (round 8 part 2; current state for the disc views, and the limb-view follow-up; 17 December 2026)
+
+Maker's notes, not a review or an acceptance. Measured with the reviewer's own rules (round 7 and round 8 review scripts:
+desert = R > G + 15 > B + 30 and L > 60 inside 0.9 r, saturation (max - min) / max; green = G above R and B; ocean = blue-dominant
+pixels with L 10 to 80; limb shares at columns 15/30/50/70/85 per cent, white L > 170 and |R - B| < 40, warm R - B > 40, blue
+B - R > 40 and L > 30; clipped = any channel at 250 or more). Scratch outputs (not in git): `render/final8/` (R01, R02),
+`render/final8b/ref-r03_0001.png`, `render/plates4/` (PL-1, 2 at frame 355, 3, 6, 7, 9, 10, 13), `render/plates4k/` (4K). Contact
+sheets in git: `evidence/earth-disc-contact-round8.jpg`, `evidence/earth-plates-contact-round8.jpg`,
+`evidence/earth-limb-contact-round8b.jpg` (labelled; no reference picture in any of them).
+
+## What changed
+
+- Hue-limited surface grade (`surface.hue_limited`, new keys `desert_*`, `vegetation_*`, `water_*`; `earth_spec.hue_grade_hsv` is
+  the numpy form of the shader chain in `earth_scene.py`). Blender's HSV hue is taken in linear light; bands are smoothsteps
+  over hue: arid 0.00 to 0.13 (full from 0.03 to 0.105), vegetation 0.13 to 0.46 (full from 0.155 to 0.40). Values for every disc
+  view (`author_shots.SURF8`): base saturation 1.05 (round 7: 1.25 on everything), desert saturation 0.9 and value 1.05,
+  vegetation saturation 1.2, value 2.0 and hue shift +0.04, water (the water mask) value 3.5 and saturation 0.5. The four limb
+  views keep their round 8 surface. R05 and R06 pass their references and keep their round 7 grade and renders (owner directive of
+  20:20 UTC: preserve the qualifying results); their spec files are unchanged from round 7. R04, PL-4, PL-5, PL-11 and PL-12 carry
+  the new grade in their spec files but were not re-rendered.
+- PL-6 sea ice: `derive_sea_ice.py` composites the sea ice of NASA's 2002 `land_ocean_ice_2048.tif` (record: `assets.md` 0.5)
+  onto the June 2004 working copy, over water only (`day_8192_june_ice.png`). Ice rule: darkest channel at least 200, channel
+  spread at most 40, pixel centre at or poleward of 50 N. It is a composite of the 2002 file's ice on a 2004 base at 2048 px
+  (about 20 km per pixel); it shows that composite's extent, not a measured June extent.
+- PL-6 banding: cause found. In the linear EXR the dark sea is smooth (blue 0.02413 to 0.02400 across the arcs) while the PNG
+  sat flat at 20 then 22: 8-bit quantisation of the graded image. Fix: `atmosphere_pass.dither_8bit` (PL-6 only) writes the AgX
+  result at 16 bits and reduces it with an 8 x 8 ordered (Bayer) dither, deterministic; error at most one level, mean kept.
+- PL-13: `clouds.fade_north_deg [68, 72]` ramps the cloud cover linearly to zero between 68 and 72 N, in both the shader and the
+  pass's cloud alpha; on this plate only.
+- Frame counts from `production/audiovisual/earth-stops/timing/timing-v3.json` (not edited): MV-1 358, MV-2 226, MV-3 419
+  (round 7, timing-v2: 360, 238, 456). `author_shots.py`, `shots/mv-1/2/3.json`, PL-2's notes and the tests moved.
+- Trace cache (`atmosphere_pass.trace_cache`, on for MV-1, 2, 3 only). With it on, the pass traces in the planet's spin-free
+  frame (the spin is a rotation about the polar axis, which commutes with the WGS 84 z scale, so the atmosphere problem is the
+  same every frame) and keeps the ground and cloud-shell integrals, hit masks and shell hit points of the process's last view;
+  per frame only the cloud alpha is looked up again (the spin enters only there). The key is a sha256 of the camera origin, the
+  Sun direction and the frame matrix in that frame, the render size, chunking, every `atmosphere_pass` key, the camera, the
+  flattening, the clouds and layers blocks, the limb block, and the source of `atmosphere_pass.py`; a moving camera or Sun misses.
+  The tables cache is used with it.
+- R03 (item 7a): a hue- and saturation-keeping tone map for this view only (`limb_atmosphere.tone_map: max_rgb_shoulder`,
+  scale on the largest channel with toe 1.3 and white 0.95, blue-only saturation 2.0, exposure 2.6; no Blender), then the Sun
+  moved from 0.4 deg below to 0.1 deg above the geometric limb (not drawn) and re-rendered once.
+- R02 (item 7b): the Sun's radiance scaled by 1e-3 with a narrow Sun-only bloom (sigma 0.5 Sun radii, weight 0.6) so the core
+  sits below the clip; the glare and ground glow come from the unscaled Sun, coloured by the light at the core's base (lowest
+  quarter of the lit Sun rows, `glare_colour_from_base`), wider halo (r0 3 Sun radii, beta 1.1, strength 0.0035); exposure 3.35.
+  The Sun's position is unchanged.
+- PL-7 (item 7c): the night-side floor is neutral (the albedo's luminance, `night_floor_neutral`) and lower (0.006, was 0.02).
+
+## Review items (before -> after)
+
+| id | status | numbers |
+|---|---|---|
+| P2 arid land over-saturated (M) | FIXED on R01, PL-1, PL-3; PARTLY on PL-9; R06 not changed | desert saturation and median: R01 0.541 (144, 109, 61) -> 0.36 (151, 125, 95), reference 0.355 (154, 133, 101); PL-1 0.541 -> 0.357; PL-3 0.554 -> 0.342; PL-9 0.643 -> 0.459 (the terminator side stays warmer). R06 keeps round 7 (0.654) because it passes; the new grade gave 0.464 in a trial render that is not delivered |
+| R01-2 blue land (M) | PARTLY | Congo (18 to 21, 34 to 37, 34) -> (13 to 19, 46 to 51, 34): green above blue and visibly green; green share 6.75 -> 10.32 per cent (reference 27.3, but the reference shows the Americas and ours Africa and Arabia, so the share is partly the view) |
+| P5 ocean too dark (L) | FIXED | ocean at disc centre (21, 30, 43) -> (32, 40, 53), reference (31, 41, 52) |
+| no pale ring or veil | FIXED (no ring); ratio below the aim | ocean rim / centre luminance 1.096 -> 0.851 (aim about 1.05, reference 1.093): the water lift is uniform, so the rim now reads darker than the centre rather than paler |
+| R01-5 top-limb rim step (L) | NOT FIXED | largest one-pixel step at the top limb 47.2 -> 47.2 (not in this brief) |
+| N4 PL-6 open polar sea (H) | FIXED as a composite | the central Arctic is ice from the 2002 file (pole rows cover 0.980); 2,310,604 texels of the 8192 map have cover above 0.5 |
+| P7 PL-6 black polar sea (L) | FIXED with N4 | the pole is white ice, not near-black water |
+| PL-6-2 one-level banding (L) | FIXED | longest run of one identical colour along a row in the dark sea 292 -> 26 px, mean run 5.6 -> 1.5 px; dither error at most 1 level |
+| N9 PL-13 polar murk (M) | FIXED as briefed | cloud cover 0 north of 72 N, linear from 68 N. New: the January base map shows the central Arctic as open dark water where the cloud hid it; the ice composite was briefed for PL-6 only |
+| N8, R05-3 night lights soft, DMSP era (M, L) | NOT FIXED | no new source is authorised; left as they are; R05 kept as round 7 |
+| R03-2 / Q3 R03 dull, flat (H) | PARTLY | 7a step 1 (tone map, same linear render): warm median (122, 65, 0) L 72 -> (192, 119, 47) L 128.3, reference (209, 119, 30) L 134.8; blue saturation 0.728 -> 0.957 (reference 0.92); bright yellow-orange 1.92 -> 6.68 per cent (6.1); pale 9.12 -> 4.83 (5.17); 0 clipped; shares white 0.0 -> 2.4 to 2.5, warm 9.5 to 9.9 -> 10.8 to 10.9, blue 19.5 to 19.7 -> 26.1 to 26.2 (reference blue 16.9 to 22.5). Step 2 (Sun 0.1 deg above the limb, re-rendered; the delivered R03): warm 13.6 to 13.9, blue 27.0 to 27.1, warm median (193, 104, 31) L 117.5 saturation 0.775 (0.846), blue (8, 101, 186) saturation 0.94, 0 clipped. Structure not fixed: high-pass RMS in the air 1.21 -> 1.79 (reference 14.4), gradient p99 6.6 -> 6.8 (51.7). Step 3 (a layered aerosol) not attempted |
+| R02-1, Q1 Sun not a sunrise, hard core (M) | PARTLY | clipped 5,155 -> 1,483 px (all within 3 r, red channel only in the inner glare); core maximum (255, 243, 233), no pixel with all channels at 245 or more; ring below the Sun at 2 to 3 r (212, 96, 19) -> (157, 39, 8), reference (200, 42, 30). By eye the core is now smaller and softer than the reference's blaze |
+| R02-2 no red ground glow (M) | FIXED by the numbers | glow box (32.3, 8.1, 0) -> (47.2, 4.7, 0), reference (42.2, 0.5, 2.0); red reach 6.4 -> 8.5 r (8.2); column at 2 widths (111, 37, 0) -> (100, 15, 0), reference (126, 0, 4); bottom quarter (3.7, 1.5, 0.4) -> (9.9, 1.9, 0.4), reference (5.7, 0.2, 0.5) |
+| Q2 R02 white layer thin (L) | NOT FIXED | white 2.2 to 2.9 -> 2.4 to 2.9 per cent (reference 4.2 to 4.6) |
+| Q4 PL-7 desert reads lit (M) | FIXED | desert box (rows 900 to 1080, columns 0 to 700) (38.8, 16.5, 0.2) L 18.5 -> (5.4, 3.8, 1.7) L 3.6, neutral |
+| PL-all-1 plates not 3840 x 2160 (M) | NOT FIXED | the 4K renders of PL-1 and PL-8 were queued and then cancelled before they started (owner directive, 20:20 UTC: no full renders before the proofs); costs below are estimates |
+
+## Trace cache: equality and cost
+
+- Bit-identical: MV-1 frames 100/101 and MV-2 frames 50/51 at 192 x 108 and 96 x 54 (test): every output array of the cached
+  second frame equals a fresh computation of that frame (`np.array_equal`). Against the round 7 path (spin in the trace frame)
+  the arrays differ by rounding only: at most 2.5e-12 (MV-1 9.6e-13); the test bound is 1e-9.
+- Seconds per frame, 1920 x 1080, 4 CPUs, other renders running: pass on a cache miss MV-1 147 s, MV-2 242 s; on a hit 0.8 s and
+  1.0 s; whole `finish` (pass, composite, blur, EXR, AgX grade) on a hit 2.4 s (miss 128 s).
+- Per frame before -> after (round 7 surface seconds kept): MV-1 174 -> about 61 s, MV-2 276 -> about 83 s, MV-3 (2560 x 1440)
+  156 -> about 56 s (MV-3's hit not measured; scaled by pixel count). Clip totals, one miss each: MV-1 358 x 61 + 115 = about
+  6.1 h (was 17.3 h), MV-2 226 x 83 + 196 = about 5.2 h (was 17.3 h), MV-3 419 x 56 + 105 = about 6.5 h (was 18.2 h); all three
+  about 17.9 h, was 52.8 h, on 4 CPUs. The clips were not rendered. The surface pass is now the whole cost.
+
+## 3840 x 2160 (estimates, not rendered)
+
+Surface and pass both scale with the pixel count (4 x). PL-1 at 1080 took 174 s surface and 124 s pass with other jobs running, so
+about 20 min at 3840 x 2160. PL-7: 55 s surface and 330 s pass, so about 26 min, over the brief's 20-minute limit. PL-8: 66 s and
+167 s, so about 16 min. None was rendered: the queued PL-1 and PL-8 runs were cancelled before they started (owner directive,
+20:20 UTC).
+
+## Convergence proofs (owner directive, 20:20 UTC; reviewer rules, reference measured with the same rule)
+
+| view | measure | reference | round 7 / 8 | proof | inside? |
+|---|---|---|---|---|---|
+| R01 | desert saturation; median | 0.355; (154, 133, 101.5) | 0.541; (144, 109, 61) | 0.36; (151, 125, 95) | yes |
+| R01 | vegetation G - B (Congo boxes) | about +8 | 0 to +3 | +12 to +17 | yes |
+| R01 | green share inside 0.99 r | 27.32 per cent (the Americas) | 6.75 | 10.32 | no (partly the view: Africa and Arabia face the camera) |
+| R01 | ocean at disc centre | (31, 41, 52) | (21, 30, 43) | (32, 40, 53) | yes |
+| R01 | ocean rim / centre luminance | 1.093 | 1.096 | 0.851 | no (darker rim, not a pale ring) |
+| R02 | ring below the Sun, 2 to 3 r | (200, 42, 30) | (212, 96, 19) | (157, 39, 8) | green yes; red low |
+| R02 | red glow reach | 8.2 r | 6.4 r | 8.5 r | yes |
+| R02 | clipped pixels; beyond 3 r | band clipped in the reference | 5,155; 0 | 1,483; 0 | core below the clip in all channels at 245 |
+| R02 | white share (columns 15 to 85 per cent) | 4.2 to 4.6 | 2.2 to 2.9 | 2.4 to 2.9 | no |
+| R03 | warm median colour, luminance, saturation | (209, 119, 30), 134.8, 0.846 | (122, 65, 0), 72, 1.0 | re-grade (192, 119, 47), 128.3, 0.749; Sun at the tangent (193, 104, 31), 117.5, 0.776; tangent at exposure 2.9 (207, 110, 35), 124.9, 0.76 | luminance yes; colour near |
+| R03 | blue saturation | 0.92 | 0.728 | 0.93 to 0.96 | yes |
+| R03 | pale air | 5.17 per cent | 9.12 | 4.67 to 4.83 | yes |
+| R03 | white share (centre column) | 1.1 (0.0 to 2.8) | 0.0 | 2.3 to 2.5 | no |
+| R03 | blue share | 16.9 to 22.5 | 19.5 to 19.7 | 26.1 to 28.5 | no |
+| R03 | high-pass RMS in the air; gradient p99 (360-row rule) | 20.4; 93.0 | 1.21; 6.6 | 1.72 (quarter size, Sun at the tangent) to 1.79; 6.7 to 6.8 | no: about one twelfth |
+
+Proofs that a grade cannot close the gap (from the existing linear files, no new render): R02's white share stays at 2.4 to 3.5
+per cent for every AgX exposure from 3.35 to 4.2 and every soft linear cap tried (clipping rises from 1,483 to 33,007 pixels),
+and at 0.6 per cent under the hue-keeping shoulder. R03's white share stays at 2.3 to 2.5 per cent for every tone white from 0.78
+to 0.95 and exposure 2.6 to 2.9. Both are the shape of the band, not its grade.
+
+Verdict (maker's, not a review): R01 converged on desert, vegetation colour and ocean; the green share and the rim ratio are
+open, the first mostly the view. R02 converged on the glow (colour, reach, no clipping beyond 3 r); the white layer did not, and
+the glare's halo also reddens the sky above the band. R03 did NOT converge: its colours are near the reference, but the fine
+structure is about one twelfth of the reference after the re-grade and after the Sun was moved to the tangent. What the model
+lacks: (a) cloud tops with height. The clouds are a textured alpha shell at 1.0015 R from a map with about 20 km texels, with no
+vertical extent and no self-shadowing, so nothing at the limb can be lit from the side and cast the dark and bright bands the
+reference shows. (b) Layered aerosol. The troposphere's aerosol is one exponential and the stratosphere's is one Gaussian at
+20 km, so the band can only be smooth. (c) The forward-scattered direct sunlight through those layers that makes the reference's
+yellow core. Further grading will not close R03.
+
+Wall time on this machine (4 CPUs, other jobs running): one full 1080p still, R01 337 s from start to finish (surface 212 s, pass
+93 s; PL-10 265 s). One frame of a moving shot without the cache: MV-1 frame 355 (PL-2) 228 s (surface 72 s, pass 123 s; round 7
+alone 174 s). With the trace cache, a frame after the first is the surface plus about 2.4 s (measured `finish` on a hit).
+
+## Tests
+
+`tests/test_round8b.py` (new, 16 tests with the parametrised cases): hue keys need `hue_limited` and are bounded; the hue grade
+acts on its own band only; disc views carry the grade and limb views do not; the ice record is pinned in the script and
+`assets.md`; the ice rule (bright, neutral, poleward of 50 N) and the water-only composite; with `EARTH_DATA_DIR`, the ice file's
+bytes and sha256; PL-6 uses the ice map and the dither; the dither keeps the mean and breaks a flat step; the PL-13 fade and its
+validation; the timing-v3 counts; the trace cache off by default and on for the clips only, bit-identical on MV-1 and MV-2 frame
+pairs, within 1e-9 of the round 7 path, and missing when the Sun moves; the R03 tone map keeps hue and never clips; R02 and
+PL-7 keys. Changed in kind (each says so in a comment): `test_scene_spec.py::test_r01_exposed_below_clipping_and_rough_water`
+(round 7: surface exactly saturation 1.25 and value 1.0; now the hue-limited grade with desert below 1 and vegetation and water
+above 1); `test_scene_spec.py::test_round2_defaults` (the surface defaults gained the new keys, all at no change);
+`test_limb_round8.py::test_glare_kernel_conserves_its_stated_energy_and_falls_off` (R02's wider halo loses about 17 per cent off
+frame: the more-than-95-per-cent check now runs on the round 8a halo shape, and R02's own halo must keep more than 80 per cent);
+`test_plates.py` clip counts and the MV-3 frame test moved from timing-v2 to timing-v3. The disc-view guarantee test
+(`test_limb_round8.py::test_disc_views_atmosphere_output_is_unchanged`) is unchanged and passes: the grade is in the surface
+pass, not the atmosphere pass. Lane total: 358 tests pass (the whole `tests` folder of this lane, run from `docs/media-studio/render`).
+
+## Not done, and why
+
+- R03's layered aerosol (7a step 3): not attempted, by the directive's rule; steps 1 and 2 left the band without fine structure
+  (what the model lacks: see the verdict above).
+- R02's white layer (Q2): a higher exposure clips the band.
+- 4K renders: cancelled before they started (directive); estimates above.
+- R04 and PL-11: not mine (they wait for NASA's 8192 cloud file or the owner's decision); not reframed, not re-rendered.
+- Night lights (N8, R05-3): no new source is authorised.
+- R01-5 rim step, the ocean rim ratio below the aim, and R06 / PL-9 desert still warmer than the reference on the terminator side.
+- No moving shot rendered; no review.
+
 # Earth scene, round 8: limb views (current state for R02, R03, PL-7, PL-8; 17 December 2026)
 
 Maker's notes, not a review or an acceptance. Nothing here claims COMPARABLE: an independent reviewer decides that. Round 8 changes

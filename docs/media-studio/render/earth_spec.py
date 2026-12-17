@@ -32,12 +32,13 @@ DATA_FILES = {
     "day_21k": "world.200401.3x21600x10800.jpg",    # NASA BMNG January 2004, 21600 x 10800, as fetched
     "day_8k_june": "day_8192_june.png",             # round 7: derived like day_8k from the June 2004 map (PL-6 only; derive_day_8k.py)
     "day_21k_june": "world.200406.3x21600x10800.jpg",   # round 7: NASA BMNG June 2004, 21600 x 10800, as fetched
+    "day_8k_june_ice": "day_8192_june_ice.png",     # round 8 part 2: day_8k_june with the 2002 Blue Marble sea ice over water (derive_sea_ice.py; PL-6)
     "clouds": "cloud_combined_2048.tif",            # NASA cloud_combined, 2048 x 1024 greyscale composite, as fetched
     "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
     "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
 }
-DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june")
+DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june", "day_8k_june_ice")
 
 ENGINES = ("CYCLES",)
 VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")
@@ -289,7 +290,8 @@ def validate(spec, data_dir=None, require_files=True):
         raise SpecError("night_lights: terminator_cos_full must be below terminator_cos_zero")
     # clouds
     cl = spec.get("clouds", {})
-    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength", "density", "interpolation"})
+    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength", "density", "interpolation",
+                               "fade_north_deg"})
     out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.01), lo=1.0005, hi=1.05),
                      "opacity": _num("clouds.opacity", cl.get("opacity", 0.72), lo=0, hi=1),
                      "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.14), lo=0, hi=1),
@@ -304,9 +306,20 @@ def validate(spec, data_dir=None, require_files=True):
                      # round 6: how the pass samples the 2048 px map. "linear" = bilinear (as the Cycles shader);
                      # "catmull_rom" = bicubic through the texel centres, clamped to the map's own range: a sharper edge
                      # for the same data, no invented detail
-                     "interpolation": _interp(cl.get("interpolation", "linear"))}
+                     "interpolation": _interp(cl.get("interpolation", "linear")),
+                     # round 8 part 2 (PL-13, amendment 3 item 3): [lo, hi] degrees north; cover is multiplied by a linear ramp
+                     # from 1 at lo to 0 at hi and beyond (no cloud is moved or invented); null = no fade
+                     "fade_north_deg": None}
     if out["clouds"]["contrast_lo"] >= out["clouds"]["contrast_hi"]:
         raise SpecError("clouds: contrast_lo must be below contrast_hi")
+    if cl.get("fade_north_deg") is not None:
+        fd = cl["fade_north_deg"]
+        if not isinstance(fd, list) or len(fd) != 2:
+            raise SpecError("clouds.fade_north_deg: expected [lo, hi] in degrees north")
+        lo_, hi_ = (_num(f"clouds.fade_north_deg[{i}]", x, lo=0, hi=90) for i, x in enumerate(fd))
+        if lo_ >= hi_:
+            raise SpecError("clouds.fade_north_deg: lo must be below hi")
+        out["clouds"]["fade_north_deg"] = [lo_, hi_]
     # stars
     st = spec.get("stars", {})
     _check_keys("stars", st, {"strength", "density"})
@@ -333,9 +346,21 @@ def validate(spec, data_dir=None, require_files=True):
     if out["bloom"]["type"] not in BLOOM_TYPES:
         raise SpecError(f"bloom.type: {out['bloom']['type']!r} not in {BLOOM_TYPES}")
     sf = spec.get("surface", {})
-    _check_keys("surface", sf, {"saturation", "value"})
+    _check_keys("surface", sf, {"saturation", "value", "hue_limited", "desert_saturation", "desert_value",
+                                "vegetation_saturation", "vegetation_value", "vegetation_hue_shift", "water_value",
+                                "water_saturation"})
     out["surface"] = {"saturation": _num("surface.saturation", sf.get("saturation", 1.0), lo=0, hi=2),
-                      "value": _num("surface.value", sf.get("value", 1.0), lo=0.1, hi=2)}
+                      "value": _num("surface.value", sf.get("value", 1.0), lo=0.1, hi=2),
+                      "hue_limited": _bool("surface.hue_limited", sf.get("hue_limited", False)),
+                      "desert_saturation": _num("surface.desert_saturation", sf.get("desert_saturation", 1.0), lo=0, hi=2),
+                      "desert_value": _num("surface.desert_value", sf.get("desert_value", 1.0), lo=0.5, hi=2),
+                      "vegetation_saturation": _num("surface.vegetation_saturation", sf.get("vegetation_saturation", 1.0), lo=0, hi=2),
+                      "vegetation_value": _num("surface.vegetation_value", sf.get("vegetation_value", 1.0), lo=0.5, hi=3),
+                      "vegetation_hue_shift": _num("surface.vegetation_hue_shift", sf.get("vegetation_hue_shift", 0.0), lo=-0.05, hi=0.05),
+                      "water_value": _num("surface.water_value", sf.get("water_value", 1.0), lo=0.5, hi=10),
+                      "water_saturation": _num("surface.water_saturation", sf.get("water_saturation", 1.0), lo=0, hi=1)}
+    if not out["surface"]["hue_limited"] and any(k in sf for k in HUE_GRADE_KEYS):
+        raise SpecError("surface: the desert/vegetation/water keys need surface.hue_limited true")
     wt = spec.get("water", {})
     _check_keys("water", wt, {"roughness_water", "roughness_land", "level_water", "level_land"})
     out["water"] = {"roughness_water": _num("water.roughness_water", wt.get("roughness_water", 0.30), lo=0.02, hi=1),
@@ -425,11 +450,15 @@ ATMOSPHERE_PASS_KEYS = {
     "disc_inscatter_limb_cos": ("n", 0.0, 0.9),        # > 0: the disc scale holds all the way to this cos(view, normal), then blends to 1 at grazing
     "star_ray_extinction_power": ("n", 1.0, 12.0),     # > 1: radiance of rays that miss the planet (stars) is multiplied by T^power, not T
     "night_side_cloud_floor_scale": ("n", 0.0, 1.0),   # the night-side floor is multiplied by this on cloud pixels
+    # round 8 part 2
+    "dither_8bit": ("b", None, None),                  # deterministic ordered (8 x 8 Bayer) dither at the 8-bit step of the PNG (PL-6-2)
+    "trace_cache": ("b", None, None),                  # reuse the frame-invariant ray traces across frames (fixed camera and Sun only)
 }
 
 # keys added after round 5 may be left out of a shot: the default is "no change" (scale 1 = the round-5 in-scatter)
 ATMOSPHERE_PASS_DEFAULTS = {"disc_inscatter_scale": 1.0, "disc_inscatter_power": 2.0, "disc_inscatter_limb_cos": 0.0,
-                            "star_ray_extinction_power": 1.0, "night_side_cloud_floor_scale": 1.0}
+                            "star_ray_extinction_power": 1.0, "night_side_cloud_floor_scale": 1.0,
+                            "dither_8bit": False, "trace_cache": False}
 
 
 def _interp(x):
@@ -478,14 +507,64 @@ def required_files(v):
         need.append(v["maps"]["clouds"])
     if v["layers"]["night_lights"]:
         need.append("night_soft" if v["night_lights"]["soft"] else "night")
-    if v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"]):
+    if (v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"])
+            or (v["layers"]["surface"] and v["surface"]["hue_limited"]
+                and (v["surface"]["water_value"] != 1.0 or v["surface"]["water_saturation"] != 1.0))):
         need.append("water_mask")
     return need
+
+
+# ---------------- round 8 part 2: the hue-limited surface grade (ART-DIRECTED; README "Earth scene, round 8: disc views") ----------------
+# The day map's colour (scene-linear, after the sRGB decode) is split into Blender's HSV (hue 0..1, red 0, yellow 1/6, green 1/3).
+# Two hue bands get their own saturation and value: ARID (orange-tan, hue about 0.03 to 0.11 in linear light: Sahara 0.084,
+# Australia 0.04) and VEGETATION (olive to green, about 0.14 to 0.43: Europe's olive 0.157, Congo 0.25); every other hue keeps
+# `saturation` and `value`. Water (the water mask) gets `water_value` on top. Band weights are smoothsteps over the edges below,
+# so nothing is cut at a hue boundary. earth_scene.py builds this as shader nodes; hue_grade_hsv is its numpy form (tested).
+HUE_GRADE_KEYS = ("desert_saturation", "desert_value", "vegetation_saturation", "vegetation_value", "vegetation_hue_shift",
+                  "water_value", "water_saturation")
+ARID_HUE_EDGES = (0.0, 0.03, 0.105, 0.13)          # weight rises 0 -> 1 over the first pair, falls 1 -> 0 over the second
+VEGETATION_HUE_EDGES = (0.13, 0.155, 0.40, 0.46)   # starts where ARID ends: the weights never sum past 1
+
+
+def _smoothstep(e0, e1, x):
+    import numpy as _np
+    t = _np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def hue_band_weights(h):
+    """(arid, vegetation) weights in 0..1 for Blender HSV hue h (array)."""
+    a = _smoothstep(ARID_HUE_EDGES[0], ARID_HUE_EDGES[1], h) * (1.0 - _smoothstep(ARID_HUE_EDGES[2], ARID_HUE_EDGES[3], h))
+    g = _smoothstep(VEGETATION_HUE_EDGES[0], VEGETATION_HUE_EDGES[1], h) * (1.0 - _smoothstep(VEGETATION_HUE_EDGES[2], VEGETATION_HUE_EDGES[3], h))
+    return a, g
+
+
+def hue_grade_hsv(h, s, val, water, sf):
+    """numpy form of the shader: returns graded (h, s, v). sf is the validated `surface` block; water is the mask 0..1."""
+    import numpy as _np
+    a, g = hue_band_weights(h)
+    other = _np.clip(1.0 - a - g, 0.0, 1.0)
+    smul = other * sf["saturation"] + a * sf["desert_saturation"] + g * sf["vegetation_saturation"]
+    vmul = other * sf["value"] + a * sf["desert_value"] + g * sf["vegetation_value"]
+    vmul = vmul * (1.0 + water * (sf["water_value"] - 1.0))
+    smul = smul * (1.0 + water * (sf["water_saturation"] - 1.0))
+    h2 = _np.mod(h + g * sf["vegetation_hue_shift"], 1.0)
+    return h2, _np.clip(s * smul, 0.0, 1.0), val * vmul
 
 
 def effective_sun_strength(v):
     """Sun strength (W/m2 scene units) the render and the atmosphere pass actually use: zero when layers.lighting is off."""
     return v["sun"]["strength"] if v["layers"]["lighting"] else 0.0
+
+
+def cloud_fade_north(lat_deg, c):
+    """Round 8 part 2: the factor on cloud cover at latitude lat_deg (degrees north) for the clouds block c: 1 below
+    fade_north_deg[0], 0 at and above fade_north_deg[1], linear between; 1 everywhere when the fade is off."""
+    import numpy as _np
+    fd = c.get("fade_north_deg")
+    if not fd:
+        return _np.ones_like(_np.asarray(lat_deg, dtype=float))
+    return _np.clip((fd[1] - _np.asarray(lat_deg, dtype=float)) / (fd[1] - fd[0]), 0.0, 1.0)
 
 
 def cloud_alpha_from_grey(grey, c):

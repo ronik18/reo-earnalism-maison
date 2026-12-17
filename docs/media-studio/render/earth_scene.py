@@ -146,6 +146,55 @@ def build_and_render(v, data_dir, out_dir, frames):
         L.new(u.outputs[0], comb.inputs['X']); L.new(vv.outputs[0], comb.inputs['Y'])
         return comb.outputs['Vector']
 
+    def math_node(N, L, op, a, b=None, clamp=False, c=None):
+        n = N.new("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
+        for i, x in enumerate((a, b, c)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = float(x)
+            else:
+                L.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    def band(N, L, h, e):
+        """Smoothstep rise over e[0]..e[1] times smoothstep fall over e[2]..e[3] (earth_spec.hue_band_weights)."""
+        up_ = N.new("ShaderNodeMapRange"); up_.interpolation_type = 'SMOOTHSTEP'; up_.clamp = True
+        up_.inputs['From Min'].default_value, up_.inputs['From Max'].default_value = e[0], e[1]
+        dn_ = N.new("ShaderNodeMapRange"); dn_.interpolation_type = 'SMOOTHSTEP'; dn_.clamp = True
+        dn_.inputs['From Min'].default_value, dn_.inputs['From Max'].default_value = e[2], e[3]
+        dn_.inputs['To Min'].default_value, dn_.inputs['To Max'].default_value = 1.0, 0.0
+        L.new(h, up_.inputs['Value']); L.new(h, dn_.inputs['Value'])
+        return math_node(N, L, 'MULTIPLY', up_.outputs['Result'], dn_.outputs['Result'])
+
+    def hue_limited_grade(N, L, colour, uv, sf):
+        """Shader form of earth_spec.hue_grade_hsv: per-hue-band saturation and value, a hue nudge inside the vegetation
+        band, and a value factor on water (water mask)."""
+        sep = N.new("ShaderNodeSeparateColor"); sep.mode = 'HSV'; L.new(colour, sep.inputs['Color'])
+        h, s, val = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+        a = band(N, L, h, ES.ARID_HUE_EDGES); g = band(N, L, h, ES.VEGETATION_HUE_EDGES)
+        other = math_node(N, L, 'SUBTRACT', math_node(N, L, 'SUBTRACT', 1.0, a), g, clamp=True)
+
+        def mix3(k_other, k_a, k_g):
+            t = math_node(N, L, 'MULTIPLY', other, k_other)
+            t = math_node(N, L, 'MULTIPLY_ADD', a, k_a, c=t)
+            return math_node(N, L, 'MULTIPLY_ADD', g, k_g, c=t)
+        smul = mix3(sf['saturation'], sf['desert_saturation'], sf['vegetation_saturation'])
+        vmul = mix3(sf['value'], sf['desert_value'], sf['vegetation_value'])
+        if sf['water_value'] != 1.0 or sf['water_saturation'] != 1.0:
+            wm_ = image_node(N, 'water_mask', False); L.new(uv, wm_.inputs['Vector'])
+            wbw = N.new("ShaderNodeRGBToBW"); L.new(wm_.outputs['Color'], wbw.inputs['Color'])
+            wf = math_node(N, L, 'MULTIPLY_ADD', wbw.outputs[0], sf['water_value'] - 1.0, c=1.0)
+            vmul = math_node(N, L, 'MULTIPLY', vmul, wf)
+            ws = math_node(N, L, 'MULTIPLY_ADD', wbw.outputs[0], sf['water_saturation'] - 1.0, c=1.0)
+            smul = math_node(N, L, 'MULTIPLY', smul, ws)
+        h2 = math_node(N, L, 'FRACT', math_node(N, L, 'MULTIPLY_ADD', g, sf['vegetation_hue_shift'], c=h))
+        s2 = math_node(N, L, 'MULTIPLY', s, smul, clamp=True)
+        v2 = math_node(N, L, 'MULTIPLY', val, vmul)
+        comb = N.new("ShaderNodeCombineColor"); comb.mode = 'HSV'
+        L.new(h2, comb.inputs[0]); L.new(s2, comb.inputs[1]); L.new(v2, comb.inputs[2])
+        return comb.outputs['Color']
+
     sun_dir = Vector(v['sun']['direction'])
     layers = v['layers']
     flat_z = ES.wgs84_scale_z(v['flattening'])
@@ -204,9 +253,12 @@ def build_and_render(v, data_dir, out_dir, frames):
     if layers['surface']:
         day = image_node(N, v['maps']['day'], True)
         L.new(uv, day.inputs['Vector'])
-        hs = N.new("ShaderNodeHueSaturation")      # art-directed: desert/vegetation saturation and value trim
-        hs.inputs['Saturation'].default_value = v['surface']['saturation']; hs.inputs['Value'].default_value = v['surface']['value']
-        L.new(day.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
+        if v['surface']['hue_limited']:       # round 8 part 2: hue-limited grade (earth_spec.hue_grade_hsv is its numpy form)
+            L.new(hue_limited_grade(N, L, day.outputs['Color'], uv, v['surface']), bsdf.inputs['Base Color'])
+        else:
+            hs = N.new("ShaderNodeHueSaturation")      # art-directed: desert/vegetation saturation and value trim
+            hs.inputs['Saturation'].default_value = v['surface']['saturation']; hs.inputs['Value'].default_value = v['surface']['value']
+            L.new(day.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
         day_color = day.outputs['Color']
     else:   # surface layer off: a flat neutral sphere (a stand-in, not data), so clouds, atmosphere and light can be seen alone
         flat = N.new("ShaderNodeRGB"); g_ = ES.FLAT_SURFACE_GREY
@@ -312,6 +364,19 @@ def build_and_render(v, data_dir, out_dir, frames):
             cn = N.new("ShaderNodeTexNoise"); cn.inputs['Scale'].default_value = 4.5; cn.inputs['Detail'].default_value = 6
             L.new(tc.outputs['Object'], cn.inputs['Vector']); L.new(cn.outputs['Fac'], rmp.inputs['Value'])
             rmp.inputs['From Min'].default_value = 0.53; rmp.inputs['From Max'].default_value = 0.72
+        cover_ = rmp.outputs['Result']
+        if v['clouds']['fade_north_deg']:     # round 8 part 2 (PL-13): cover x linear ramp 1 -> 0 between the two latitudes (ES.cloud_fade_north)
+            lo_, hi_ = (math.radians(x) for x in v['clouds']['fade_north_deg'])
+            tcf = N.new("ShaderNodeTexCoord"); nrf = N.new("ShaderNodeVectorMath"); nrf.operation = 'NORMALIZE'
+            spf = N.new("ShaderNodeSeparateXYZ"); asf = N.new("ShaderNodeMath"); asf.operation = 'ARCSINE'
+            fdr = N.new("ShaderNodeMapRange"); fdr.clamp = True
+            fdr.inputs['From Min'].default_value, fdr.inputs['From Max'].default_value = lo_, hi_
+            fdr.inputs['To Min'].default_value, fdr.inputs['To Max'].default_value = 1.0, 0.0
+            L.new(tcf.outputs['Object'], nrf.inputs[0]); L.new(nrf.outputs['Vector'], spf.inputs['Vector'])
+            L.new(spf.outputs['Z'], asf.inputs[0]); L.new(asf.outputs[0], fdr.inputs['Value'])
+            mfd = N.new("ShaderNodeMath"); mfd.operation = 'MULTIPLY'
+            L.new(rmp.outputs['Result'], mfd.inputs[0]); L.new(fdr.outputs['Result'], mfd.inputs[1])
+            cover_ = mfd.outputs[0]
         if v['clouds']['density'] > 0:
             # round 4: coverage drives optical depth, alpha = 1 - exp(-density * c): thick cloud saturates to opaque
             # white, thin cloud stays thin (not a grey veil); the ramp now spans 0..1
@@ -319,10 +384,10 @@ def build_and_render(v, data_dir, out_dir, frames):
             kd = N.new("ShaderNodeMath"); kd.operation = 'MULTIPLY'; kd.inputs[1].default_value = -v['clouds']['density']
             ke = N.new("ShaderNodeMath"); ke.operation = 'EXPONENT'
             k1 = N.new("ShaderNodeMath"); k1.operation = 'SUBTRACT'; k1.inputs[0].default_value = 1.0
-            L.new(rmp.outputs['Result'], kd.inputs[0]); L.new(kd.outputs[0], ke.inputs[0]); L.new(ke.outputs[0], k1.inputs[1])
+            L.new(cover_, kd.inputs[0]); L.new(kd.outputs[0], ke.inputs[0]); L.new(ke.outputs[0], k1.inputs[1])
             L.new(k1.outputs[0], mx.inputs['Fac'])
         else:
-            L.new(rmp.outputs['Result'], mx.inputs['Fac'])
+            L.new(cover_, mx.inputs['Fac'])
         L.new(tr.outputs[0], mx.inputs[1]); L.new(cb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
         cloud.visible_shadow = bool(layers['cloud_shadows'])
 

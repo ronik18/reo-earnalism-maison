@@ -1,7 +1,7 @@
 {
  "name": "mv-3",
  "seed": 414,
- "notes": "MV-3 today's Earth (456 frames, 19.0 s, timing-v2.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with the ground (6 deg/s over the timing file's 456 frames, 19.0 s), 2560 x 1440 as the plan says, glint off.",
+ "notes": "MV-3 today's Earth (419 frames, 17.46 s, timing-v3.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with the ground (6 deg/s over the timing file's 419 frames, 17.46 s), 2560 x 1440 as the plan says, glint off.",
  "camera": {
   "position": [
    4.141769927,
@@ -44,7 +44,7 @@
  },
  "frames": {
   "start": 1,
-  "end": 456,
+  "end": 419,
   "fps": 24
  },
  "render": {
@@ -110,7 +110,8 @@
   "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": true
+  "clouds_in_pass": true,
+  "trace_cache": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
@@ -126,8 +127,16 @@
   "shell_radius": 1.0015
  },
  "surface": {
-  "saturation": 1.25,
-  "value": 1.0
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
  },
  "water": {
   "roughness_water": 0.6,

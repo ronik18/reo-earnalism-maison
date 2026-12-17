@@ -1,7 +1,7 @@
 {
  "name": "pl-13",
  "seed": 413,
- "notes": "PL-13: pole-on, 3.1 R over the north pole, vertical FOV 41 deg (disc 91 per cent of the height), the 0 degree meridian at 12 o'clock, Sun 60 deg right of the view axis (subsolar 30 N 90 W, CHOSEN because the image's right is west with 0 at the top). NASA cloud layer at opacity 0.33 ('about a third'). The plan says nothing poleward of 70 deg; NASA's map has cloud there (thermal infrared composite), shown as the data are.",
+ "notes": "PL-13: pole-on, 3.1 R over the north pole, vertical FOV 41 deg (disc 91 per cent of the height), the 0 degree meridian at 12 o'clock, Sun 60 deg right of the view axis (subsolar 30 N 90 W, CHOSEN because the image's right is west with 0 at the top). NASA cloud layer at opacity 0.33 ('about a third'). The plan says nothing poleward of about 70 deg (amendment 3 item 3): the cloud cover is ramped to zero between 68 and 72 N on this plate only (round 8); no cloud is moved or invented.",
  "camera": {
   "position": [
    1.233144373,
@@ -123,11 +123,23 @@
   "contrast_hi": 0.85,
   "detail_strength": 0.0,
   "interpolation": "catmull_rom",
-  "shell_radius": 1.0015
+  "shell_radius": 1.0015,
+  "fade_north_deg": [
+   68.0,
+   72.0
+  ]
  },
  "surface": {
-  "saturation": 1.25,
-  "value": 1.0
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
  },
  "water": {
   "roughness_water": 0.6,

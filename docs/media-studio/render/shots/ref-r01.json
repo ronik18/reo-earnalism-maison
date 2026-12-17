@@ -57,8 +57,16 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 1.25,
-  "value": 1.0
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
  },
  "night_lights": {
   "soft": true,

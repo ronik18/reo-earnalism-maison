@@ -1,7 +1,7 @@
 {
  "name": "pl-02",
  "seed": 402,
- "notes": "PL-2 = frame 355 of MV-1 (t = 14.75 s): the ground has been stopped since 11.2 s, the cloud shell is 21.3 deg east of where it turned with the ground. MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 deg, Sun 55 deg right of the axis and 10 deg above the equatorial plane (subsolar 75 E 10 N), axis tilt leaning right (roll 23.44 deg, CHOSEN reading of the plan's 'leaning right'), spin 6 deg/s west to east for 11.2 s then the ground stops, the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off.",
+ "notes": "PL-2 = frame 355 of MV-1 (t = 14.75 s; MV-1 is 358 frames in timing-v3.json): the ground has been stopped since 11.2 s, the cloud shell is 21.3 deg east of where it turned with the ground. MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 deg, Sun 55 deg right of the axis and 10 deg above the equatorial plane (subsolar 75 E 10 N), axis tilt leaning right (roll 23.44 deg, CHOSEN reading of the plan's 'leaning right'), spin 6 deg/s west to east for 11.2 s then the ground stops, the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off.",
  "camera": {
   "position": [
    2.543332171,
@@ -140,8 +140,16 @@
   "shell_radius": 1.0015
  },
  "surface": {
-  "saturation": 1.25,
-  "value": 1.0
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
  },
  "water": {
   "roughness_water": 0.6,

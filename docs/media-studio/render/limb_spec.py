@@ -51,7 +51,18 @@ LIMB_KEYS = {
     "star_gain": ("n", 0.0, 1.0),                      # ART-DIRECTED: the background stars' brightness factor
     # cache the frame-independent tables on disk under the data directory
     "table_cache": ("b", None, None),
+    # round 8 part 2 (ART-DIRECTED, README "Earth scene, round 8: disc views", item 7)
+    "sun_radiance_scale": ("n", 1e-6, 1.0),            # R02: the drawn Sun's radiance x this, so its core stays below the 8-bit clip
+    "sun_bloom_sigma_sun_radii": ("n", 0.0, 2.0),      # R02: narrow Gaussian roll-off of the Sun layer only (0 = off)
+    "sun_bloom_weight": ("n", 0.0, 1.0),               # share of the Sun's energy moved into that roll-off (energy kept)
+    "glare_colour_from_base": ("b", None, None),       # glare takes the chromaticity of the light through the Sun's lowest quarter
+    "tone_map": ("t", None, None),                     # "agx" (Blender AgX, as round 8) or "max_rgb_shoulder" (hue and saturation kept)
+    "tone_toe": ("n", 1.0, 2.0),                       # max_rgb_shoulder: power on the max channel below the shoulder (contrast)
+    "tone_white": ("n", 0.5, 0.97),                    # max_rgb_shoulder: the curve's ceiling in linear display light (0.95: no 8-bit clip)
+    "tone_blue_saturation": ("n", 1.0, 3.0),           # max_rgb_shoulder: saturation x this on blue-dominant pixels only
+    "night_floor_neutral": ("b", None, None),          # PL-7: the night-side floor lights the albedo's luminance (grey), not its colour
 }
+TONE_MAPS = ("agx", "max_rgb_shoulder")
 
 
 class LimbSpecError(ValueError):
@@ -80,6 +91,9 @@ def validate_limb_atmosphere(la, ap):
         if kind == "s":
             if x not in MODELS:
                 raise LimbSpecError(f"{path}.{k}: {x!r} not in {MODELS}")
+        elif kind == "t":
+            if x not in TONE_MAPS:
+                raise LimbSpecError(f"{path}.{k}: {x!r} not in {TONE_MAPS}")
         elif kind == "b":
             if not isinstance(x, bool):
                 raise LimbSpecError(f"{path}.{k}: expected true or false")

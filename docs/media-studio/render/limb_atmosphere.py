@@ -362,6 +362,85 @@ def glare(sun_img, v):
     return np.maximum(out, 0.0)
 
 
+W709 = np.array([0.2126, 0.7152, 0.0722])
+
+
+def gaussian_blur_fft(img, sigma):
+    """Gaussian blur (sigma in px) of an (H, W, 3) image on a zero-padded grid: energy kept, no wrap. Deterministic."""
+    if sigma <= 0:
+        return img
+    H, W, _ = img.shape
+    fy = np.fft.fftfreq(2 * H)[:, None]; fx = np.fft.rfftfreq(2 * W)[None, :]
+    G = np.exp(-2.0 * (math.pi * sigma) ** 2 * (fx * fx + fy * fy))
+    out = np.zeros_like(img)
+    for c in range(3):
+        pad = np.zeros((2 * H, 2 * W)); pad[:H, :W] = img[..., c]
+        out[..., c] = np.fft.irfft2(np.fft.rfft2(pad) * G, s=(2 * H, 2 * W))[:H, :W]
+    return np.maximum(out, 0.0)
+
+
+def sun_bloom(sun_img, v):
+    """ART-DIRECTED narrow roll-off of the Sun layer only: (1 - w) sun + w blur(sun, sigma x Sun radius). Energy kept."""
+    la = v["limb_atmosphere"]
+    w, sg = la["sun_bloom_weight"], la["sun_bloom_sigma_sun_radii"]
+    if w <= 0 or sg <= 0 or not sun_img.any():
+        return sun_img
+    return (1.0 - w) * sun_img + w * gaussian_blur_fft(sun_img, sg * SUN_RADIUS_RAD / AP_pixel_angle(v))
+
+
+def base_chromaticity(sun_img):
+    """RGB / luminance of the summed light through the lowest quarter of the Sun's lit rows (the most reddened)."""
+    rows = np.nonzero(sun_img.sum(axis=(1, 2)) > 0)[0]
+    if rows.size == 0:
+        return np.ones(3)
+    lo = rows[-max(1, rows.size // 4):]
+    c = sun_img[lo].reshape(-1, 3).sum(0)
+    return c / max(float(c @ W709), 1e-30)
+
+
+def recolour(img, chroma):
+    """Keep each pixel's luminance, give it the chromaticity chroma (RGB with luminance 1)."""
+    return (img @ W709)[..., None] * chroma[None, None, :]
+
+
+def sun_and_glare(v, sun_img):
+    """Round 8 part 2: the drawn Sun (radiance x sun_radiance_scale, then the narrow bloom) plus its glare. The glare is
+    computed from the unscaled Sun (glare_strength stays a fraction of the Sun's true energy) and optionally takes the
+    chromaticity of the base light. With the round-8 values (scale 1, no bloom, core colour) this is sun_img + glare(sun_img)."""
+    la = v["limb_atmosphere"]
+    g = glare(sun_img, v)
+    if la["glare_colour_from_base"] and sun_img.any():
+        g = recolour(g, base_chromaticity(sun_img))
+    return sun_bloom(sun_img * la["sun_radiance_scale"], v) + g
+
+
+def max_rgb_shoulder(img, exposure, la):
+    """Hue- and saturation-keeping tone map (round 8 part 2, R03): x = img x 2^exposure; the max channel m goes through
+    f(m) = white x m^toe / (1 + m^(2 toe))^(1/2) and every channel is scaled by f(m) / m, so channel ratios (hue and
+    linear saturation) are kept and nothing passes `white` (0 clipped at 8 bits for white <= 0.955); blue-dominant pixels
+    get saturation x tone_blue_saturation about their luminance, rescaled under the same ceiling. Returns linear display
+    light 0..1 (the sRGB curve is applied by the caller)."""
+    x = np.maximum(img, 0.0) * 2.0 ** exposure
+    m = x.max(-1, keepdims=True)
+    mk = np.power(m, la["tone_toe"])
+    f = la["tone_white"] * mk / np.sqrt(1.0 + mk * mk)
+    y = x * np.where(m > 0, f / np.maximum(m, 1e-30), 0.0)
+    bs = la["tone_blue_saturation"]
+    if bs != 1.0:
+        lum = (y @ W709)[..., None]
+        w = np.clip(2.0 * (y[..., 2:3] - y[..., 0:1]) / np.maximum(y.max(-1, keepdims=True), 1e-30), 0.0, 1.0)
+        z = np.maximum(lum + (y - lum) * (1.0 + (bs - 1.0) * w), 0.0)
+        mm = z.max(-1, keepdims=True)
+        y = np.where(mm > f, z * f / np.maximum(mm, 1e-30), z)
+    return y
+
+
+def srgb_8bit(y):
+    y = np.clip(y, 0.0, 1.0)
+    e = np.where(y <= 0.0031308, 12.92 * y, 1.055 * np.power(y, 1.0 / 2.4) - 0.055)
+    return np.clip(np.floor(e * 255.0 + 0.5), 0, 255).astype(np.uint8)
+
+
 def star_visibility(S, la):
     """ART-DIRECTED: 1 where the air's luminance is below star_air_lum_lo, 0 above star_air_lum_hi, smoothstep between."""
     lum = S @ np.array([0.2126, 0.7152, 0.0722])
@@ -376,7 +455,10 @@ def composite(v, combined, emit, albedo, res, log=None):
     sunlit = np.maximum(combined - emit, 0.0)
     surf = sunlit * res["Ts"] + emit
     if albedo is not None:
-        surf = surf + albedo * res["sky"]
+        alb = albedo
+        if la["night_floor_neutral"]:      # PL-7 (round 8 part 2): moonlight stand-in is near-grey, so the floor lights luminance only
+            alb = np.repeat((albedo @ W709)[..., None], 3, axis=-1)
+        surf = surf + alb * res["sky"]
     cov = np.maximum(res["coverage"], res.get("cloud_alpha", 0.0))[..., None]
     vis = star_visibility(res["S"], la)[..., None]
     img = surf * res["T"] * (cov + (1.0 - cov) * vis * la["star_gain"]) + res["S"]
@@ -384,5 +466,5 @@ def composite(v, combined, emit, albedo, res, log=None):
     if la["draw_sun"]:
         atm = atmosphere(v)
         sun_img, n = sun_layer(v, atm, log=log)
-        img = img + sun_img + glare(sun_img, v)
+        img = img + sun_and_glare(v, sun_img)
     return img, sun_img

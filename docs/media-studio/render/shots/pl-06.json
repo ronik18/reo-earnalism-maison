@@ -1,9 +1,9 @@
 {
  "name": "pl-06",
  "seed": 306,
- "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock, the PLAN'S Sun (subsolar 23.44 N 0 E: 66.56 deg from the view axis, so the pole is lit at 23 deg elevation and the terminator is an arc across the top). Round 6 had moved the Sun to 78 N, which the Earth cannot have; the principal rejected that. June day map (NASA BMNG June 2004, the month in which the pole is lit), seam along the 180 degree meridian repaired in the derived copy. No sea-ice layer: the NASA files in hand carry none. Any rim in night is left to the overlay.",
+ "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock, the PLAN'S Sun (subsolar 23.44 N 0 E: 66.56 deg from the view axis, so the pole is lit at 23 deg elevation and the terminator is an arc across the top). Round 6 had moved the Sun to 78 N, which the Earth cannot have; the principal rejected that. June day map (NASA BMNG June 2004, the month in which the pole is lit), seam along the 180 degree meridian repaired in the derived copy. Sea ice (round 8): a COMPOSITE of the 2002 Blue Marble land_ocean_ice_2048 file's ice over water on the 2004 June base, at 2048 px (about 20 km per pixel); it shows that composite's ice extent, not a measured June extent (assets.md 0.5). Any rim in night is left to the overlay.",
  "maps": {
-  "day": "day_8k_june",
+  "day": "day_8k_june_ice",
   "clouds": "clouds"
  },
  "camera": {
@@ -66,8 +66,16 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 1.25,
-  "value": 1.0
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
  },
  "atmosphere_pass": {
   "planet_radius_km": 6378.137,
@@ -114,7 +122,8 @@
   "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": false
+  "clouds_in_pass": false,
+  "dither_8bit": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",

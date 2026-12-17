@@ -52,6 +52,26 @@ CACHE_TABLES = os.environ.get("EARTH_ATMOSPHERE_CACHE") == "1"
 _ATM_CACHE = {}
 
 
+# Round 8 part 2 switch, OFF by default (atmosphere_pass.trace_cache): keep the frame-invariant traces of one process's
+# last view (camera, Sun, spin-free planet frame, render size, every atmosphere and cloud-shell setting, this file's own
+# code) and recompute only the cloud alpha per frame. Keyed on all of those, so a moving camera or Sun simply misses.
+_TRACE_CACHE = {}
+
+
+def _trace_cache_key(v, ap, o, s, M, e_sun, W, H, rows_per_chunk, clouds_on):
+    import hashlib
+    h = hashlib.sha256()
+    for a in (o, s, M):
+        h.update(np.ascontiguousarray(a, dtype=np.float64).tobytes())
+    meta = {"e_sun": e_sun, "W": W, "H": H, "rows": rows_per_chunk, "clouds": clouds_on, "ap": ap,
+            "camera": v["camera"], "flattening": v["flattening"], "clouds_spec": v.get("clouds"),
+            "limb": v.get("limb_atmosphere"), "layers": v.get("layers")}
+    h.update(json.dumps(meta, sort_keys=True, default=str).encode())
+    with open(os.path.abspath(__file__), "rb") as fh:
+        h.update(fh.read())
+    return h.hexdigest()
+
+
 def _atmosphere(ap, cache):
     if not cache:
         return Atmosphere(ap)
@@ -534,6 +554,8 @@ class CloudCover:
         c = self.c
         g = np.power(np.maximum(g, 0.0), c["gamma"])
         r = np.clip((g - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"]), 0.0, 1.0)
+        if c.get("fade_north_deg"):         # round 8 part 2 (PL-13): cover ramped to zero toward the pole, as the shader
+            r = r * ES.cloud_fade_north(np.degrees(np.arcsin(np.clip(qn[:, 2], -1, 1))), c)
         if c["density"] > 0:
             return 1.0 - np.exp(-c["density"] * r)
         return r * c["opacity"]
@@ -559,7 +581,8 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tabl
         import limb_atmosphere as LA
         atm = LA.atmosphere(v, data_dir)
     else:
-        atm = _atmosphere(ap, CACHE_TABLES if cache_tables is None else cache_tables)
+        use_tables = CACHE_TABLES if cache_tables is None else cache_tables
+        atm = _atmosphere(ap, use_tables or bool(ap.get("trace_cache", False)))   # the trace cache keeps the tables too
     atm.lut()
     if atm.ms_on:
         atm.ms_table()
@@ -569,6 +592,16 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tabl
         rows_per_chunk = max(1, (24 * 3) // atm.lam.size)
     t = ES.frame_time_s(v, frame)
     M = scaled_frame(v, t)
+    tcache = bool(ap.get("trace_cache", False))
+    R_spin = np.eye(3)
+    if tcache:
+        # Round 8 part 2: trace in the planet's spin-free frame. The spin is a rotation about the local polar axis, which
+        # commutes with the WGS 84 z scale, so M = Rz(-psi) M0 and the atmosphere (symmetric about that axis) is the same
+        # problem in M0 for every frame; only the cloud lookup carries the spin (R_spin below).
+        psi = ES.initial_spin_offset_rad(v) + math.radians(ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t))
+        R_spin = np.array(ES.rot_z(psi), dtype=np.float64).T
+        A = np.array(ES.axis_matrix(v["axis"]), dtype=np.float64)
+        M = np.diag([1.0, 1.0, 1.0 / ES.wgs84_scale_z(v["flattening"])]) @ A.T
     o = M @ np.array(v["camera"]["position"], dtype=np.float64)
     s = M @ np.array(v["sun"]["direction"], dtype=np.float64); s /= np.linalg.norm(s)
     e_sun = float(ES.effective_sun_strength(v))
@@ -587,6 +620,8 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tabl
         Pl = np.array(ES.planet_matrix(v, t), dtype=np.float64)
         Sm = np.diag([1.0, 1.0, 1.0 / ES.wgs84_scale_z(v["flattening"])])
         to_cloud = Sm @ Cl.T @ Pl @ np.linalg.inv(Sm)          # identity while the clouds turn with the ground
+        if tcache:
+            to_cloud = to_cloud @ R_spin                        # trace_cache: hit points are in the spin-free frame
 
     def sky_of(mus_, hit_, floor_scale=1.0):
         """Lambert radiance factor of the sky light (albedo x this = radiance, E_sun x E_sky / pi) plus the STATED
@@ -625,32 +660,62 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tabl
             w = np.where(ok & (t_ > 0), cosv ** dpw, 0.0)
         return 1.0 - (1.0 - dsc) * w
 
-    def trace(dw):
-        """T, S, Ts, sky (n, 3), ground hit (n,), shell hit (n,), cloud alpha (n,) for world directions dw."""
+    def trace_static(dw):
+        """The frame-invariant part of a trace for world directions dw: ground integrals, and the cloud shell's integrals
+        and hit points (everything but the cloud alpha)."""
         d = dw @ M.T
         Tg, Sg, Tsg, hg, mg = atm.integrate(o, d, s, e_sun, nv)
         vs = veil_scale(d, 1.0)
         if vs is not None:
             Sg = Sg * vs[:, None]
         skg = sky_of(mg, hg)
-        n = d.shape[0]
-        al = np.zeros(n); sh = np.zeros(n, dtype=bool)
         if clouds is None:
-            return Tg, Sg, Tsg, skg, hg, sh, al
+            return (Tg, Sg, Tsg, skg, hg)
         Tc, Sc, Tsc, hc, mc = atm.integrate(o, d, s, e_sun, nv, r_ground=rc)
-        sh = hc
         vs = veil_scale(d, rc)
         if vs is not None:
             Sc = Sc * vs[:, None]
+        q = np.zeros((0, 3))
         if hc.any():
             a_ = o @ o; bq = d[hc] @ o; aq = np.einsum('ij,ij->i', d[hc], d[hc])
             tq = (-bq - np.sqrt(np.maximum(bq * bq - aq * (a_ - rc * rc), 0.0))) / aq
             q = o[None, :] + tq[:, None] * d[hc]
-            al[hc] = clouds.alpha(q @ to_cloud.T)
         skc = sky_of(mc, hc, cfs)
+        return (Tg, Sg, Tsg, skg, hg, Tc, Sc, Tsc, skc, hc, q)
+
+    def blend(st):
+        """T, S, Ts, sky (n, 3), ground hit (n,), shell hit (n,), cloud alpha (n,) from a static trace and this frame's clouds."""
+        Tg, Sg, Tsg, skg, hg = st[:5]
+        n = hg.shape[0]
+        al = np.zeros(n); sh = np.zeros(n, dtype=bool)
+        if clouds is None:
+            return Tg, Sg, Tsg, skg, hg, sh, al
+        Tc, Sc, Tsc, skc, hc, q = st[5:]
+        sh = hc
+        if hc.any():
+            al[hc] = clouds.alpha(q @ to_cloud.T)
         A = al[:, None]
         return ((1 - A) * Tg + A * Tc, (1 - A) * Sg + A * Sc, (1 - A) * Tsg + A * Tsc, (1 - A) * skg + A * skc,
                 hg, sh, al)
+
+    entries = None
+    if tcache:
+        key = _trace_cache_key(v, ap, o, s, M, e_sun, W, H, rows_per_chunk, clouds is not None)
+        hitc = _TRACE_CACHE.get("key") == key
+        if not hitc:
+            _TRACE_CACHE.clear(); _TRACE_CACHE["key"] = key; _TRACE_CACHE["entries"] = []
+        entries = _TRACE_CACHE["entries"]
+        if log:
+            log(f"trace cache {'hit' if hitc else 'miss'} {key[:12]}")
+    calls = [0]
+
+    def trace(dw):
+        if entries is None:
+            return blend(trace_static(dw))
+        i = calls[0]; calls[0] += 1
+        if i == len(entries):
+            entries.append(trace_static(dw))
+        return blend(entries[i])
 
     T = np.empty((H, W, 3)); S = np.empty((H, W, 3)); Ts = np.empty((H, W, 3)); sky = np.zeros((H, W, 3))
     hit = np.empty((H, W), dtype=bool); shell = np.zeros((H, W), dtype=bool); calpha = np.zeros((H, W))
@@ -773,9 +838,27 @@ def write_linear_exr(path, img):
         f.write(path)
 
 
-def grade_png(img, path, exposure, look):
+def bayer_matrix(n=8):
+    """n x n ordered-dither thresholds in (0, 1): ((Bayer index) + 0.5) / n^2. Deterministic."""
+    m = np.zeros((1, 1), dtype=np.int64)
+    while m.shape[0] < n:
+        m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
+    return (m + 0.5) / float(n * n)
+
+
+def dither_to_8bit(x):
+    """x: (H, W, 3) display values 0..1 (after the view transform). Ordered dither at the 8-bit step: floor(255 x + t)
+    with the 8 x 8 Bayer threshold t of each pixel. A smooth ramp narrower than one level becomes a fine pattern
+    of the two neighbouring levels instead of a hard one-level contour (round 8 part 2, PL-6-2)."""
+    H, W = x.shape[:2]
+    t = np.tile(bayer_matrix(8), (H // 8 + 1, W // 8 + 1))[:H, :W, None]
+    return np.clip(np.floor(np.clip(x, 0.0, 1.0) * 255.0 + t), 0, 255).astype(np.uint8)
+
+
+def grade_png(img, path, exposure, look, dither=False):
     """Blender colour management: scene-linear Rec.709 float image -> AgX view transform, exposure in stops,
-    8-bit sRGB PNG. The same call grades every view."""
+    8-bit sRGB PNG. The same call grades every view. dither: the view transform is written at 16 bits and
+    reduced to 8 bits by dither_to_8bit (round 8 part 2)."""
     import bpy
     H, W, _ = img.shape
     sc = bpy.context.scene
@@ -787,14 +870,24 @@ def grade_png(img, path, exposure, look):
     sc.render.image_settings.media_type = 'IMAGE'
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGB'
-    sc.render.image_settings.color_depth = '8'
+    sc.render.image_settings.color_depth = '16' if dither else '8'
     im = bpy.data.images.new("atmos_composite", W, H, alpha=False, float_buffer=True)
     im.colorspace_settings.name = 'Linear Rec.709'
     rgba = np.ones((H, W, 4), dtype=np.float32)
     rgba[..., :3] = img[::-1]                                   # Blender rows start at the bottom
     im.pixels.foreach_set(rgba.ravel())
-    im.save_render(path, scene=sc)
+    out16 = path + ".16bit.png" if dither else path
+    im.save_render(out16, scene=sc)
     bpy.data.images.remove(im)
+    if dither:
+        from PIL import Image
+        im2 = bpy.data.images.load(out16)
+        im2.colorspace_settings.name = 'Non-Color'               # stored display values, no decode
+        px = np.empty(W * H * im2.channels, dtype=np.float32); im2.pixels.foreach_get(px)
+        disp = px.reshape(H, W, im2.channels)[::-1, :, :3].astype(np.float64)
+        bpy.data.images.remove(im2)
+        os.remove(out16)
+        Image.fromarray(dither_to_8bit(disp), "RGB").save(path)
 
 
 def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=None):
@@ -819,7 +912,14 @@ def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=
     dt = time.time() - t0
     base = os.path.join(out_dir, f"{v['name']}_{frame:04d}")
     write_linear_exr(base + "_linear.exr", img)
-    grade_png(img, base + ".png", v["exposure"] if exposure is None else exposure, v["look"])
+    ex = v["exposure"] if exposure is None else exposure
+    la = v.get("limb_atmosphere")
+    if la and la["tone_map"] == "max_rgb_shoulder":     # round 8 part 2 (R03): hue- and saturation-keeping tone map, no Blender
+        import limb_atmosphere as LA
+        from PIL import Image
+        Image.fromarray(LA.srgb_8bit(LA.max_rgb_shoulder(img, ex, la)), "RGB").save(base + ".png")
+    else:
+        grade_png(img, base + ".png", ex, v["look"], dither=bool(v["atmosphere_pass"].get("dither_8bit", False)))
     return base + ".png", dt
 
 
