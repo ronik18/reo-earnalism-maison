@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Check the selected narration takes against the reading copy, from two recognisers' transcripts.
 
-    python3 verify_narration.py --whisper W.json --parakeet P.json [--write]
+    python3 verify_narration.py --whisper W.json --parakeet P.json [--version 2|3] [--write]
 
 W.json and P.json map a passage id ("p06") to what that recogniser heard in the SELECTED take of the
 passage (selection: takes-20261217/takes-v2.json, key "selected"). The script text is passages-v2.json.
+Version 3 reads passages-v4.json (script v7.3) and takes-v3.json and writes narration-verification-v3.json;
+a passage whose selected take is "PENDING", or that a transcript file does not carry, gets the verdict
+NOT-RECORDED, which is never a pass.
 
 For each passage and recogniser the differences from the script are listed after the toolkit's
 normalisation (eav.audiocheck.normalise). A difference is classed:
@@ -106,20 +109,30 @@ def sentence_times(text, words):
     return out
 
 
+VERSIONS = {"2": ("passages-v2.json", "takes-v2.json", "narration-verification-v2.json", "script-v7.1-reading.md"),
+            "3": ("passages-v4.json", "takes-v3.json", "narration-verification-v3.json", "script-v7.3-reading.md")}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--whisper", required=True)
     ap.add_argument("--parakeet", required=True)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--version", choices=sorted(VERSIONS), default="2")
     args = ap.parse_args(argv)
+    passages_name, takes_name, out_name, script_name = VERSIONS[args.version]
     heard = {"whisper-small.en": json.loads(Path(args.whisper).read_text()),
              "parakeet-tdt-0.6b-v2": json.loads(Path(args.parakeet).read_text())}
-    passages = json.loads((HERE / "passages-v2.json").read_text(encoding="utf-8"))
+    passages = json.loads((HERE / passages_name).read_text(encoding="utf-8"))
     passages = passages["passages"] if isinstance(passages, dict) else passages
-    selected = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
+    selected = json.loads((TAKES / takes_name).read_text(encoding="utf-8"))["selected"]
     report, total_words, total_span = {}, 0, 0.0
     for p in passages:
         pid, take = p["id"], selected[p["id"]]
+        if take == "PENDING" or any(pid not in h for h in heard.values()):
+            report[pid] = {"take": take, "verdict": "NOT-RECORDED"}
+            print(f"{pid} {take} NOT-RECORDED")
+            continue
         row = {"take": take, "recognisers": {}}
         content, names = {}, set()
         for name, h in heard.items():
@@ -162,18 +175,19 @@ def main(argv=None):
                 print(f"    {name:22s} {d['class']:7s} script {d['script']!r} heard {d['heard']!r}   ...{d['context']}")
     lufs = [r["lufs_i"] for r in report.values() if r.get("lufs_i") is not None]
     summary = {"passages": len(report), "verdicts": {v: sum(1 for r in report.values() if r["verdict"] == v)
-                                                   for v in ("CLEAN", "NAME-CHECK", "ONE-RECOGNISER", "DEFECT")},
+                                                   for v in ("CLEAN", "NAME-CHECK", "ONE-RECOGNISER", "DEFECT", "NOT-RECORDED")
+                                                   if v != "NOT-RECORDED" or args.version != "2"},
                "overall_wpm": round(total_words / (total_span / 60.0), 1) if total_span else None,
                "lufs_i_min": min(lufs) if lufs else None, "lufs_i_max": max(lufs) if lufs else None}
     print(json.dumps(summary))
     if args.write:
-        doc = {"schema": "earth-stops.narration-verification/2", "script": "script-v7.1-reading.md",
+        doc = {"schema": "earth-stops.narration-verification/2", "script": script_name,
                "selection": selected, "summary": summary, "passages": report,
                "limits": "Two recognisers are two models, not a listener. Pace, pauses and level are measured; "
                          "naturalness, emotional expression and storytelling are not measured by anything here."}
-        (TAKES / "narration-verification-v2.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
+        (TAKES / out_name).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
                                                                encoding="utf-8")
-    return 1 if summary["verdicts"]["DEFECT"] else 0
+    return 1 if summary["verdicts"]["DEFECT"] or summary["verdicts"].get("NOT-RECORDED") else 0
 
 
 if __name__ == "__main__":

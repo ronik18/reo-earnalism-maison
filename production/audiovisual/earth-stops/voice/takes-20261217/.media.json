@@ -15,10 +15,20 @@
    "key": "media/sha256/b6/b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34.mp3",
    "sha256": "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34"
   },
+  "p03-t02.mp3": {
+   "bytes": 1319947,
+   "key": "media/sha256/8c/8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58.mp3",
+   "sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58"
+  },
   "p04-t01.mp3": {
    "bytes": 928320,
    "key": "media/sha256/45/4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45.mp3",
    "sha256": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45"
+  },
+  "p04-t02.mp3": {
+   "bytes": 911601,
+   "key": "media/sha256/26/268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897.mp3",
+   "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897"
   },
   "p05-t01.mp3": {
    "bytes": 138377,
@@ -34,6 +44,11 @@
    "bytes": 1285257,
    "key": "media/sha256/59/59b94faa21c7bb2e44ee185aecd524f7832af1f5426f11905e35a86cb9121049.mp3",
    "sha256": "59b94faa21c7bb2e44ee185aecd524f7832af1f5426f11905e35a86cb9121049"
+  },
+  "p06-t03.mp3": {
+   "bytes": 1248476,
+   "key": "media/sha256/1d/1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a.mp3",
+   "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a"
   },
   "p07-t01.mp3": {
    "bytes": 527497,
@@ -60,10 +75,20 @@
    "key": "media/sha256/b0/b020ddfd1af30c99d8e031b9c88f2c04d018a03fede17d65b30a097acc1f261a.mp3",
    "sha256": "b020ddfd1af30c99d8e031b9c88f2c04d018a03fede17d65b30a097acc1f261a"
   },
+  "p08-t04.mp3": {
+   "bytes": 851415,
+   "key": "media/sha256/c7/c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114.mp3",
+   "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114"
+  },
   "p09-t01.mp3": {
    "bytes": 891121,
    "key": "media/sha256/f9/f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb.mp3",
    "sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb"
+  },
+  "p09-t02.mp3": {
+   "bytes": 835951,
+   "key": "media/sha256/17/17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd.mp3",
+   "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd"
   },
   "p10-t01.mp3": {
    "bytes": 399601,
@@ -79,6 +104,11 @@
    "bytes": 1460800,
    "key": "media/sha256/d6/d62aa39b7506751139768cc21754b1d1e34c75df66223ef2c6de2040c6cb976f.mp3",
    "sha256": "d62aa39b7506751139768cc21754b1d1e34c75df66223ef2c6de2040c6cb976f"
+  },
+  "p12-t02.mp3": {
+   "bytes": 1369684,
+   "key": "media/sha256/c4/c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77.mp3",
+   "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77"
   }
  },
  "schema": "eav.media-manifest/1"
