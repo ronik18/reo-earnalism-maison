@@ -362,6 +362,34 @@ def merge_lifts(lifts, new, cap_db):
 
 
 # ------------------------------------------------------------------ the chain
+def check_lengths(expected, **stems):
+    """[problem] for every stem whose sample count is not exactly the timing's. No stem is ever cut or padded to fit: a difference is a
+    refusal (the tool has no pad route; a wrong-length narration or score is a wrong input, not something to hide)."""
+    return [f"{name} has {n} samples, the timing's duration is {expected} ({(n - expected) / SR:+.4f} s, {n - expected:+d} samples)"
+            for name, n in stems.items() if n != expected]
+
+
+def audio_check_verdict(returncode, report):
+    """('pass'|'incomplete'|'fail', [names of checks not run], [reasons]) from `eav audio-check`'s exit code and its report.
+    'incomplete' only when the word error rate alone was not run (no script or transcript supplied, a stated gap, not a failure);
+    a failed check, any other unmeasured check, a missing report with a non-zero exit, or a non-zero exit with a passing report is 'fail'."""
+    if not isinstance(report, dict) or "checks" not in report:
+        return ("fail", [], [f"audio-check exit {returncode} and no readable report"]) if returncode else ("pass", [], [])
+    st = {k: (c or {}).get("status") for k, c in report["checks"].items()}
+    failed = [k for k, v in st.items() if v == "fail"]
+    not_run = [k for k, v in st.items() if v == "not_run"]
+    other = [k for k in not_run if k != "word_error_rate"]
+    if report.get("overall") == "fail" or failed:
+        return "fail", [], [f"check failed: {k}" for k in failed] or ["report overall is fail"]
+    if other:
+        return "fail", [], [f"check not run: {k}" for k in other]
+    if not_run:
+        return "incomplete", not_run, []
+    if returncode:
+        return "fail", [], [f"audio-check exit {returncode} with a passing report"]
+    return "pass", [], []
+
+
 def eav(*args):
     env = dict(os.environ, PYTHONPATH=str(SKILL), PYTHONDONTWRITEBYTECODE="1")
     return subprocess.run([sys.executable, "-B", "-m", "eav.cli", *args], capture_output=True, text=True, env=env)
@@ -396,6 +424,7 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     wall = {}
+    rc = 0
     t0 = time.time()
     R, T = retime_rows(a.timing)
     total_s = T.master_s
@@ -471,41 +500,59 @@ def main(argv):
             res = None
             rec["duck_and_master"] = {"ok": False, "refused": str(e)}
         wall["duck_and_master_s"] = round(time.time() - t2, 1)
-        if res is not None:
+        if res is None:
+            rc = 1                                          # the mastering gate refused: nothing was mastered, the caller must see it
+        else:
             t3 = time.time()
+            expected = s(total_s)
             nar = load(nar_path, 2)
             sc = load(score_stem, 2)
-            n = min(len(nar), len(sc))
-            if a.fx_mode == "after-duck":
-                fxs = fx[:n]                                    # effects join the ducked bed at their own level (fx_db is their level)
-                sc = sc[:n] + fxs
-                pre = nar[:n].astype(np.float64) + sc
-                pre_p = out / f"{a.tag}pre-master-sum.wav"
-                write_f32(pre_p, pre, 2)
-                master2 = out / f"{a.tag}master.wav"
-                res2 = mix.linear_gain_gated(pre_p, master2, a.target)
-                rec["linear_gain_gated"] = {"ok": True, **res2}
-                pre_p.unlink()
-            ms = load(master, 2)
-            n = min(len(nar), len(sc), len(ms))
-            pre = nar[:n].astype(np.float64) + sc[:n]
-            G = float(np.dot(ms[:n].ravel(), pre.ravel()) / np.dot(pre.ravel(), pre.ravel()))
-            resid = float(np.sqrt(np.mean((ms[:n] - G * pre) ** 2)) / np.sqrt(np.mean(ms[:n].astype(np.float64) ** 2)))
-            rec["master_gain"] = {"linear_gain_db": round(20 * np.log10(G), 3), "relative_residual_rms": round(resid, 5),
-                                  "reading": "a residual near 0 means the mastering was one linear gain, so narration and bed stems at master level are exact"}
-            nar_m, bed_m = out / f"{a.tag}narration-at-master-level.wav", out / f"{a.tag}bed-at-master-level.wav"
-            write_f32(nar_m, nar[:n] * np.float32(G), 2)
-            write_f32(bed_m, sc[:n] * np.float32(G), 2)
-            wall["stems_at_master_level_s"] = round(time.time() - t3, 1)
-            t4 = time.time()
-            rep = out / f"{a.tag}audio-check.json"
-            r = eav("audio-check", "--master", str(master), "--narration", str(nar_m), "--music", str(bed_m), "--contract", a.contract, "--out", str(rep))
-            wall["audio_check_s"] = round(time.time() - t4, 1)
-            rec["audio_check"] = {"command": "python3 -m eav.cli audio-check --master M --narration N --music MU --contract prove/contract-v2.json --out R",
-                                  "exit_code": r.returncode, "stdout": r.stdout.strip().splitlines(), "report_file": rep.name}
-            if rep.is_file():
-                rec["audio_check"]["report"] = json.loads(rep.read_text(encoding="utf-8"))
-            rec["outputs"] = {p.name: {"sha256": sha(p), "bytes": p.stat().st_size} for p in (master, nar_m, bed_m)}
+            problems = check_lengths(expected, bed=len(bed_in), narration=len(nar), score=len(sc))
+            if not problems:
+                n = expected
+                if a.fx_mode == "after-duck":
+                    fxs = fx[:n]                            # effects join the ducked bed at their own level (fx_db is their level)
+                    sc = sc[:n] + fxs
+                    pre = nar[:n].astype(np.float64) + sc
+                    pre_p = out / f"{a.tag}pre-master-sum.wav"
+                    write_f32(pre_p, pre, 2)
+                    master2 = out / f"{a.tag}master.wav"
+                    res2 = mix.linear_gain_gated(pre_p, master2, a.target)
+                    rec["linear_gain_gated"] = {"ok": True, **res2}
+                    pre_p.unlink()
+                ms = load(master, 2)
+                problems = check_lengths(expected, master=len(ms))
+            rec["length_check"] = {"ok": not problems, "expected_samples": expected, "problems": problems}
+            if problems:
+                rc = 1                                      # no silent truncation: nothing past this point is measured on cut stems
+            else:
+                pre = nar.astype(np.float64) + sc
+                G = float(np.dot(ms.ravel(), pre.ravel()) / np.dot(pre.ravel(), pre.ravel()))
+                resid = float(np.sqrt(np.mean((ms - G * pre) ** 2)) / np.sqrt(np.mean(ms.astype(np.float64) ** 2)))
+                rec["master_gain"] = {"linear_gain_db": round(20 * np.log10(G), 3), "relative_residual_rms": round(resid, 5),
+                                      "reading": "a residual near 0 means the mastering was one linear gain, so narration and bed stems at master level are exact"}
+                nar_m, bed_m = out / f"{a.tag}narration-at-master-level.wav", out / f"{a.tag}bed-at-master-level.wav"
+                write_f32(nar_m, nar * np.float32(G), 2)
+                write_f32(bed_m, sc * np.float32(G), 2)
+                wall["stems_at_master_level_s"] = round(time.time() - t3, 1)
+                t4 = time.time()
+                rep = out / f"{a.tag}audio-check.json"
+                r = eav("audio-check", "--master", str(master), "--narration", str(nar_m), "--music", str(bed_m), "--contract", a.contract, "--out", str(rep))
+                wall["audio_check_s"] = round(time.time() - t4, 1)
+                rec["audio_check"] = {"command": "python3 -m eav.cli audio-check --master M --narration N --music MU --contract prove/contract-v2.json --out R",
+                                      "exit_code": r.returncode, "stdout": r.stdout.strip().splitlines(), "report_file": rep.name}
+                report = None
+                if rep.is_file():
+                    try:
+                        report = json.loads(rep.read_text(encoding="utf-8"))
+                        rec["audio_check"]["report"] = report
+                    except ValueError:
+                        report = None
+                verdict, incomplete, reasons = audio_check_verdict(r.returncode, report)
+                rec["audio_check"].update({"verdict": verdict, "incomplete_checks": incomplete, "fail_reasons": reasons})
+                if verdict == "fail":
+                    rc = 1                                  # a failed technical check; 'incomplete' (no WER input) is stated, not a failure
+                rec["outputs"] = {p.name: {"sha256": sha(p), "bytes": p.stat().st_size} for p in (master, nar_m, bed_m)}
         rec["wall_s"] = wall
     rec["wall_s"]["total_s"] = round(time.time() - t0, 1)
     if a.record:
@@ -514,7 +561,7 @@ def main(argv):
     if "audio_check" in brief:
         brief["audio_check"] = {k: v for k, v in rec["audio_check"].items() if k != "report"}
     print(json.dumps(brief, indent=1, ensure_ascii=False)[:5000])
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

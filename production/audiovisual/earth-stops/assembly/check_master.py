@@ -168,8 +168,13 @@ def ffprobe(path):
             "frames": int(v.get("nb_read_packets") or 0)}
 
 
+class DecodeError(RuntimeError):
+    """The decoder did not deliver a complete, clean stream of whole frames."""
+
+
 def decode_small(path, n_hint=0):
-    """uint8 array [frames, 90, 160]: every frame, grey, area-scaled."""
+    """uint8 array [frames, 90, 160]: every frame, grey, area-scaled.  Raises DecodeError when ffmpeg exits non-zero, delivers
+    nothing, or its output ends inside a frame: a decode that did not finish is never read as a shorter film."""
     w, h = SMALL
     cmd = ["nice", "-n", "10", "ffmpeg", "-v", "error", "-threads", "2", "-i", str(path), "-map", "0:v:0",
            "-vf", f"scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"]
@@ -181,8 +186,15 @@ def decode_small(path, n_hint=0):
         if not b:
             break
         chunks.append(np.frombuffer(b, dtype=np.uint8))
-    p.wait()
+    rc = p.wait()
+    rc = p.returncode if rc is None else rc
     arr = np.concatenate(chunks) if chunks else np.zeros(0, np.uint8)
+    if rc != 0:
+        raise DecodeError(f"ffmpeg exit status {rc} ({len(arr) // size} whole frames before it stopped)")
+    if len(arr) == 0:
+        raise DecodeError("ffmpeg delivered no frames")
+    if len(arr) % size:
+        raise DecodeError(f"ffmpeg output ends in a partial frame ({len(arr) % size} of {size} bytes after {len(arr) // size} whole frames)")
     return arr.reshape(-1, h, w)
 
 
@@ -243,8 +255,23 @@ def main(argv=None):
         line(f"audio  {'PASS' if av else 'FAIL'}  audio stream {ad:.3f} s against container {dur:.3f} s")
         ok_all &= av
     t0 = __import__("time").time()
-    frames = decode_small(a.master)
-    line(f"decoded {len(frames)} frames at {SMALL[0]}x{SMALL[1]} grey in {__import__('time').time() - t0:.1f} s")
+    try:
+        frames = decode_small(a.master)
+        derr = None
+    except DecodeError as e:
+        frames, derr = np.zeros((0, SMALL[1], SMALL[0]), np.uint8), str(e)
+    dok = derr is None and len(frames) == mf
+    line(f"decode {'PASS' if dok else 'FAIL'}  {len(frames)} frames decoded at {SMALL[0]}x{SMALL[1]} grey in "
+         f"{__import__('time').time() - t0:.1f} s; timing v4 says {mf}" + (f"; {derr}" if derr else ""))
+    result["decode"] = {"found": int(len(frames)), "expected": mf, "pass": bool(dok), "error": derr}
+    ok_all &= dok
+    if not dok:
+        # nothing below can be trusted on a decode that failed or is the wrong length: stop, never report all_pass
+        result["all_pass"] = False
+        if a.report:
+            Path(a.report).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+        line("RESULT NOT PASSED (the decode did not deliver exactly the timing's frames)")
+        return 1
     step, win = diffs(frames, a.win)
     flags = change_flags(step, win, a.step_tau, a.win_tau)
     # boundaries

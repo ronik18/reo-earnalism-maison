@@ -174,3 +174,113 @@ def test_build_command_flags():
     s = " ".join(cmd)
     for x in ("libx264", "-profile:v high", "yuv420p", "+faststart", "-ar 48000", "-c:a aac", "-r 24", "-threads 2"):
         assert x in s
+
+
+# ---------------------------------------------------------------- the decoder's own success (E3-07)
+# Popen and ffprobe are replaced and the decoded picture is shrunk (SMALL = 4x2), so no media file and no ffmpeg run.
+import io  # noqa: E402
+
+import pytest  # noqa: E402
+
+TINY = (4, 2)
+FRAME_BYTES = TINY[0] * TINY[1]
+
+
+class FakePopen:
+    def __init__(self, data, returncode=0):
+        self.stdout = io.BytesIO(data)
+        self.returncode = returncode
+
+    def wait(self):
+        return self.returncode
+
+
+def frames_bytes(n):
+    """n distinct tiny frames: every frame differs from the one before, so no static interval and every shot start is visible."""
+    return b"".join(bytes([(i % 2) * 120]) * FRAME_BYTES for i in range(n))
+
+
+@pytest.fixture
+def tiny(monkeypatch):
+    monkeypatch.setattr(C, "SMALL", TINY)
+    return P.load_timing()["totals"]["master_frames"]
+
+
+def fake_decoder(monkeypatch, data, returncode=0):
+    monkeypatch.setattr(C.subprocess, "Popen", lambda cmd, **k: FakePopen(data, returncode))
+
+
+def test_decoder_exit_status_is_checked(tiny, monkeypatch):
+    fake_decoder(monkeypatch, frames_bytes(10), returncode=1)
+    with pytest.raises(C.DecodeError, match="exit"):
+        C.decode_small("m.mp4")
+
+
+def test_empty_decode_with_exit_zero_is_an_error(tiny, monkeypatch):
+    fake_decoder(monkeypatch, b"", returncode=0)
+    with pytest.raises(C.DecodeError, match="no frames"):
+        C.decode_small("m.mp4")
+
+
+def test_trailing_partial_frame_is_an_error(tiny, monkeypatch):
+    fake_decoder(monkeypatch, frames_bytes(10) + b"\x00" * (FRAME_BYTES - 1), returncode=0)
+    with pytest.raises(C.DecodeError, match="partial"):
+        C.decode_small("m.mp4")
+
+
+def test_whole_frame_decode_is_returned(tiny, monkeypatch):
+    fake_decoder(monkeypatch, frames_bytes(10))
+    assert C.decode_small("m.mp4").shape == (10, TINY[1], TINY[0])
+
+
+GOOD_INFO = {"video": {"width": 1920, "height": 1080, "codec_name": "h264", "profile": "High", "pix_fmt": "yuv420p", "r_frame_rate": "24/1"},
+             "audio": {"codec_name": "aac", "sample_rate": "48000", "duration": "530.75"}, "duration": 530.75}
+
+
+def run_main(monkeypatch, tmp_path, data, returncode=0, probe_frames=None):
+    t = P.load_timing()
+    mf = t["totals"]["master_frames"]
+    monkeypatch.setattr(C, "ffprobe", lambda path: dict(GOOD_INFO, frames=mf if probe_frames is None else probe_frames))
+    monkeypatch.setattr(C, "read_atoms", lambda path: [("ftyp", 0, 8), ("moov", 8, 8), ("mdat", 16, 8)])
+    monkeypatch.setattr(P, "sha256", lambda path: "0" * 64)
+    fake_decoder(monkeypatch, data, returncode)
+    rep = tmp_path / "report.json"
+    rc = C.main(["m.mp4", "--report", str(rep)])
+    return rc, json.loads(rep.read_text())
+
+
+def test_main_fails_when_the_decoder_exits_nonzero_even_with_all_frames(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny), returncode=1)
+    assert rc == 1 and rep["all_pass"] is False and rep["decode"]["pass"] is False
+
+
+def test_main_fails_on_empty_decode_with_a_good_probe(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, b"", returncode=0)
+    assert rc == 1 and rep["all_pass"] is False
+
+
+def test_main_fails_on_a_partial_decode_of_whole_frames(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny - 1))
+    assert rc == 1 and rep["all_pass"] is False
+    assert rep["decode"]["found"] == tiny - 1 and rep["decode"]["expected"] == tiny
+
+
+def test_main_fails_on_one_extra_frame(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny + 1))
+    assert rc == 1 and rep["all_pass"] is False
+
+
+def test_main_fails_on_a_trailing_partial_frame(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny) + b"\x00" * 3)
+    assert rc == 1 and rep["all_pass"] is False
+
+
+def test_main_expected_count_comes_from_the_timing_file_not_a_constant(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny))
+    assert rep["decode"]["expected"] == P.load_timing()["totals"]["master_frames"] == 12738
+
+
+def test_main_passes_a_complete_decodable_fixture(tiny, monkeypatch, tmp_path):
+    rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny))
+    assert rep["decode"]["pass"] is True and rep["R-D1"]["count"] == 0
+    assert rc == 0 and rep["all_pass"] is True

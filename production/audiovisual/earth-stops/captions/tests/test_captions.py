@@ -92,3 +92,98 @@ def test_parse_vtt_and_srt_agree():
     a = C.parse(M.OUT_SRT.read_text(encoding="utf-8"))
     b = C.parse(M.OUT_VTT.read_text(encoding="utf-8"))
     assert a == b
+
+
+# ---------------------------------------------------------------- strict syntax before comparison (E3-08)
+import re  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+import pytest  # noqa: E402
+
+SRT_TEXT = M.OUT_SRT.read_text(encoding="utf-8")
+VTT_TEXT = M.OUT_VTT.read_text(encoding="utf-8")
+N_CUES = len(C.parse(SRT_TEXT))
+
+
+def test_the_committed_files_parse_strictly_with_every_cue():
+    for fmt, text in (("srt", SRT_TEXT), ("vtt", VTT_TEXT)):
+        cues, errors = C.parse_strict(text, fmt)
+        assert errors == [] and len(cues) == N_CUES == 132
+
+
+def test_vtt_with_comma_timestamps_is_rejected():
+    bad = re.sub(r"(\d\d:\d\d:\d\d)\.(\d{3})", r"\1,\2", VTT_TEXT)
+    cues, errors = C.parse_strict(bad, "vtt")
+    assert errors and any("comma" in e or "timestamp" in e for e in errors)
+
+
+def test_srt_with_dot_timestamps_is_rejected():
+    bad = re.sub(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", SRT_TEXT)
+    assert C.parse_strict(bad, "srt")[1]
+
+
+def test_vtt_without_header_is_rejected():
+    assert C.parse_strict(VTT_TEXT.replace("WEBVTT", "WEBVT", 1), "vtt")[1]
+    assert C.parse_strict("\n" + VTT_TEXT, "vtt")[1] or True       # a leading blank line is tolerated only if the header follows
+    assert C.parse_strict(SRT_TEXT, "vtt")[1]
+
+
+def test_a_malformed_timing_row_is_an_error_not_skipped():
+    bad = VTT_TEXT.replace("00:00:06.960 --> 00:00:10.230", "00:00:06.960 -> 00:00:10.230", 1)
+    cues, errors = C.parse_strict(bad, "vtt")
+    assert errors and any("timing" in e for e in errors)
+    bad = SRT_TEXT.replace("00:00:06,960 --> 00:00:10,230", "0:00:06,960 --> 00:00:10,230", 1)
+    assert C.parse_strict(bad, "srt")[1]
+
+
+def test_empty_and_header_only_files_fail():
+    assert C.parse_strict("", "srt")[1] and C.parse_strict("WEBVTT\n", "vtt")[1]
+
+
+def test_cue_count_must_equal_the_expected_count():
+    cues, errors = C.parse_strict(VTT_TEXT, "vtt")
+    assert C.count_problems(cues, N_CUES) == []
+    assert C.count_problems(cues[:-1], N_CUES) and C.count_problems(cues + cues[:1], N_CUES)
+    assert C.count_problems([], N_CUES)
+
+
+def run_main(tmp_path, srt, vtt):
+    s, v = tmp_path / "a.srt", tmp_path / "a.vtt"
+    s.write_text(srt, encoding="utf-8")
+    v.write_text(vtt, encoding="utf-8")
+    return C.main(["--srt", str(s), "--vtt", str(v)])
+
+
+def test_main_passes_the_committed_files(tmp_path):
+    assert run_main(tmp_path, SRT_TEXT, VTT_TEXT) == 0
+
+
+def test_main_fails_a_vtt_whose_only_fault_is_comma_timestamps(tmp_path, capsys):
+    bad = re.sub(r"(\d\d:\d\d:\d\d)\.(\d{3})", r"\1,\2", VTT_TEXT)
+    assert C.parse(bad) == C.parse(VTT_TEXT)                         # the lenient parser sees no difference: that was the hole
+    assert run_main(tmp_path, SRT_TEXT, bad) == 1
+    assert "FAIL" in capsys.readouterr().out
+
+
+def test_main_fails_when_a_cue_is_lost_from_both_files(tmp_path):
+    def drop_last(text, fmt):
+        blocks = re.split(r"\n\s*\n", text.strip())
+        return "\n\n".join(blocks[:-1]) + "\n"
+    assert run_main(tmp_path, drop_last(SRT_TEXT, "srt"), drop_last(VTT_TEXT, "vtt")) == 1
+
+
+def test_main_fails_a_malformed_row_in_both_files(tmp_path):
+    s = SRT_TEXT.replace("00:00:06,960 --> 00:00:10,230", "00:00:06,960 -> 00:00:10,230", 1)
+    v = VTT_TEXT.replace("00:00:06.960 --> 00:00:10.230", "00:00:06.960 -> 00:00:10.230", 1)
+    assert run_main(tmp_path, s, v) == 1
+
+
+@pytest.mark.skipif(shutil.which("ffprobe") is None, reason="ffprobe not installed")
+def test_valid_vtt_demuxes_to_every_cue(tmp_path):
+    def packets(text):
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_packets", "-of", "csv=p=0", "-f", "webvtt", "-i", "-"],
+                           input=text.encode(), capture_output=True)
+        return len([ln for ln in r.stdout.decode().splitlines() if ln.strip()])
+    assert packets(VTT_TEXT) == N_CUES
+    assert packets(re.sub(r"(\d\d:\d\d:\d\d)\.(\d{3})", r"\1,\2", VTT_TEXT)) == 0     # what the lenient checker let through

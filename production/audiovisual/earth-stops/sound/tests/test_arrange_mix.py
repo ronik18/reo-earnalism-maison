@@ -137,3 +137,112 @@ def test_merge_lifts_adds_on_overlap_and_caps():
     b = am.merge_lifts(a, [(12.0, 15.0, 1.5), (30.0, 33.0, 0.5)], 3.0)
     assert b[0] == (10.0, 15.0, 2.5) and b[1] == (30.0, 33.0, 0.5)
     assert am.merge_lifts(b, [(11.0, 12.0, 2.0)], 3.0)[0][2] == 3.0
+
+
+# ---------------------------------------------------------------- exit codes and length checks of main() (E3-09, E3-10)
+# main() is driven with every media read, write and subprocess replaced, so no audio file or ffmpeg is needed.
+import json  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+SECOND = SR  # one second of timing and of audio
+
+
+def _drive(monkeypatch, tmp_path, *, nar_len=SECOND, score_len=SECOND, master_len=SECOND, duck_error=None,
+           check_rc=0, check_report=None, extra_args=()):
+    """Run am.main on a one-second timing with fakes; returns (exit code, record dict, names written, check calls)."""
+    from eav import mix  # the skill's module, read only; only its two heavy functions are replaced
+    music = np.zeros((SECOND, 2), np.float32)
+    fx = np.zeros((SECOND, 2), np.float32)
+    monkeypatch.setattr(am, "retime_rows", lambda timing: ({}, SimpleNamespace(master_s=1.0, sha="t" * 8)))
+    monkeypatch.setattr(am, "build_bed", lambda *a, **k: (music, fx, {}))
+    monkeypatch.setattr(am, "write_wav24", lambda path, x, sr: Path(path).write_bytes(b"w"))
+    written = []
+    monkeypatch.setattr(am, "write_f32", lambda path, x, ch: (written.append(Path(path).name), Path(path).write_bytes(b"f")))
+    monkeypatch.setattr(am, "sha", lambda path: "s" * 8)
+    lengths = {"nar.wav": nar_len, "score.wav": score_len, "master.wav": master_len}
+    monkeypatch.setattr(am, "load", lambda path, ch=2: np.full((lengths[Path(path).name], 2), 0.1, np.float32))
+
+    def duck(nar, bed, master, target, duck_db=19):
+        if duck_error:
+            raise ValueError(duck_error)
+        Path(master).write_bytes(b"m")
+        return {"score_stem": str(tmp_path / "score.wav"), "integrated": -14.0}
+
+    def gated(pre, out, target):
+        Path(out).write_bytes(b"m")
+        return {"integrated": -14.0}
+
+    monkeypatch.setattr(mix, "duck_and_master", duck)
+    monkeypatch.setattr(mix, "linear_gain_gated", gated)
+    calls = []
+
+    def fake_eav(*args):
+        calls.append(args)
+        if check_report is not None:
+            Path(args[args.index("--out") + 1]).write_text(json.dumps(check_report), encoding="utf-8")
+        return SimpleNamespace(returncode=check_rc, stdout="x\n", stderr="")
+
+    monkeypatch.setattr(am, "eav", fake_eav)
+    rec = tmp_path / "rec.json"
+    argv = ["--stems", "s", "--sfx", "f", "--narration", str(tmp_path / "nar.wav"), "--out", str(tmp_path / "out"),
+            "--no-level", "--record", str(rec), *extra_args]
+    rc = am.main(argv)
+    return rc, json.loads(rec.read_text(encoding="utf-8")), written, calls
+
+
+PASS_REPORT = {"overall": "pass", "failed": 0, "not_run": 0, "checks": {"master_loudness": {"status": "pass"}, "word_error_rate": {"status": "pass"}}}
+FAIL_REPORT = {"overall": "fail", "failed": 1, "not_run": 1, "checks": {"master_loudness": {"status": "fail"}, "word_error_rate": {"status": "not_run"}}}
+WER_ONLY_REPORT = {"overall": "incomplete", "failed": 0, "not_run": 1, "checks": {"master_loudness": {"status": "pass"}, "word_error_rate": {"status": "not_run", "reason": "no script"}}}
+OTHER_NOT_RUN = {"overall": "incomplete", "failed": 0, "not_run": 1, "checks": {"master_loudness": {"status": "not_run", "reason": "x"}, "word_error_rate": {"status": "pass"}}}
+
+
+def test_complete_technical_build_exits_zero_and_says_pass(monkeypatch, tmp_path):
+    rc, rec, _, calls = _drive(monkeypatch, tmp_path, check_report=PASS_REPORT)
+    assert rc == 0 and rec["audio_check"]["verdict"] == "pass" and rec["length_check"]["ok"] is True and calls
+
+
+def test_mastering_refusal_exits_nonzero_and_is_recorded(monkeypatch, tmp_path):
+    rc, rec, _, calls = _drive(monkeypatch, tmp_path, duck_error="master misses gate")
+    assert rc != 0
+    assert rec["duck_and_master"] == {"ok": False, "refused": "master misses gate"} and not calls
+
+
+def test_failed_audio_check_exits_nonzero(monkeypatch, tmp_path):
+    rc, rec, _, _ = _drive(monkeypatch, tmp_path, check_rc=1, check_report=FAIL_REPORT)
+    assert rc != 0 and rec["audio_check"]["verdict"] == "fail"
+
+
+def test_audio_check_with_no_report_and_nonzero_exit_fails(monkeypatch, tmp_path):
+    rc, rec, _, _ = _drive(monkeypatch, tmp_path, check_rc=2, check_report=None)
+    assert rc != 0 and rec["audio_check"]["verdict"] == "fail"
+
+
+def test_missing_wer_alone_is_explicit_incomplete_not_a_failure(monkeypatch, tmp_path):
+    rc, rec, _, _ = _drive(monkeypatch, tmp_path, check_rc=1, check_report=WER_ONLY_REPORT)
+    assert rc == 0
+    assert rec["audio_check"]["verdict"] == "incomplete" and rec["audio_check"]["incomplete_checks"] == ["word_error_rate"]
+
+
+def test_another_unmeasured_check_is_a_failure_not_incomplete(monkeypatch, tmp_path):
+    rc, rec, _, _ = _drive(monkeypatch, tmp_path, check_rc=1, check_report=OTHER_NOT_RUN)
+    assert rc != 0 and rec["audio_check"]["verdict"] == "fail"
+
+
+def test_short_narration_is_refused_not_truncated(monkeypatch, tmp_path):
+    rc, rec, written, calls = _drive(monkeypatch, tmp_path, nar_len=SECOND // 10, check_report=PASS_REPORT)
+    assert rc != 0
+    assert rec["length_check"]["ok"] is False and any("narration" in p for p in rec["length_check"]["problems"])
+    assert not calls and not any("at-master-level" in n for n in written)         # nothing truncated was measured or written
+
+
+def test_short_or_long_score_and_master_are_refused(monkeypatch, tmp_path):
+    for kw, word in (({"score_len": SECOND - 1}, "score"), ({"master_len": SECOND + 1}, "master"), ({"nar_len": SECOND + 2000}, "narration")):
+        rc, rec, _, calls = _drive(monkeypatch, tmp_path, check_report=PASS_REPORT, **kw)
+        assert rc != 0 and any(word in p for p in rec["length_check"]["problems"]), kw
+        assert not calls
+
+
+def test_check_lengths_names_each_stem_and_the_exact_difference():
+    assert am.check_lengths(100, narration=100, score=100) == []
+    p = am.check_lengths(100, narration=90, score=100, master=101)
+    assert len(p) == 2 and "narration" in p[0] and "-10" in p[0] and "master" in p[1] and "+1" in p[1]

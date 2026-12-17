@@ -42,6 +42,52 @@ def parse(text):
     return cues
 
 
+TS = {"srt": r"\d{2,}:\d\d:\d\d,\d{3}", "vtt": r"\d{2,}:\d\d:\d\d\.\d{3}"}
+ARROWISH = re.compile(r"-+>|\d:\d\d")
+
+
+def parse_strict(text, fmt):
+    """(cues, errors) for 'srt' or 'vtt' text under that format's own syntax, before anything is compared.
+    SRT: a cue number line, then `HH:MM:SS,mmm --> HH:MM:SS,mmm` (comma).  WebVTT: the text starts with `WEBVTT`, then `HH:MM:SS.mmm --> HH:MM:SS.mmm`
+    (dot).  A block that is not a well-formed cue, a timing row in the other format's punctuation or broken in any way, and an empty file are
+    errors, never skipped.  The cues are those of parse() on the same text."""
+    errors = []
+    body = text.replace("\r\n", "\n")
+    if fmt == "vtt":
+        if not body.startswith("WEBVTT") or (len(body) > 6 and body[6] not in " \t\n"):
+            errors.append("VTT: the file does not start with the WEBVTT header")
+        else:
+            body = body[6:].split("\n", 1)[1] if "\n" in body[6:] else ""
+    good = re.compile(rf"^({TS[fmt]}) --> ({TS[fmt]})(?: .*)?$")
+    for n, block in enumerate(re.split(r"\n\s*\n", body.strip()), 1):
+        if not block.strip():
+            continue
+        lines = block.split("\n")
+        k = next((i for i, ln in enumerate(lines) if "-->" in ln or ARROWISH.search(ln)), None)
+        if k is None:
+            errors.append(f"{fmt.upper()} block {n}: no timing row")
+            continue
+        row = lines[k]
+        if not good.match(row):
+            other = re.search(TS["srt" if fmt == "vtt" else "vtt"], row)
+            errors.append(f"{fmt.upper()} block {n}: malformed timing row {row!r}" +
+                          (" (comma timestamps in WebVTT)" if fmt == "vtt" and other else " (dot timestamps in SRT)" if other else ""))
+            continue
+        if fmt == "srt" and not (k == 1 and lines[0].strip().isdigit()):
+            errors.append(f"SRT block {n}: the timing row is not preceded by a cue number line")
+        if k + 1 >= len(lines) or not any(ln.strip() for ln in lines[k + 1:]):
+            errors.append(f"{fmt.upper()} block {n}: a cue with no text")
+    cues = parse(text)
+    if not cues:
+        errors.append(f"{fmt.upper()}: no cue was read")
+    return cues, errors
+
+
+def count_problems(cues, expected):
+    """[problem] unless the cue count equals the expected count exactly."""
+    return [] if len(cues) == expected else [f"{len(cues)} cues, expected {expected}"]
+
+
 def normalise(s):
     s = s.replace("\u2019", "'").replace("\u2018", "'").lower()
     return re.sub(r"\s+", " ", s).strip()
@@ -120,14 +166,13 @@ def main(argv=None):
     words = M.read_words()
     rc = 0
     cue_sets = {}
+    expected = len(M.build(timing))                 # the cue count the generator derives from the timing and the script
     for label, path in (("SRT", a.srt), ("VTT", a.vtt)):
         text = Path(path).read_text(encoding="utf-8")
-        if label == "VTT" and not text.startswith("WEBVTT"):
-            print("VTT: no WEBVTT header")
-            rc = 1
-        cues = parse(text)
+        cues, syntax = parse_strict(text, label.lower())
         cue_sets[label] = cues
         problems, stats = check(cues, words, timing)
+        problems = syntax + count_problems(cues, expected) + problems
         problems += skill_check(text)
         print(f"{label}: {stats['cues']} cues; max {stats['max_cps']} characters/s; worst offset start "
               f"{stats['worst_start_offset_ms']} ms, end {stats['worst_end_offset_ms']} ms; "
