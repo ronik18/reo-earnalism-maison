@@ -1,0 +1,72 @@
+{
+  "schema": "eav.unheld-native-review/1",
+  "at": "2026-12-17T17:00:18.769554+00:00",
+  "base_commit": "426c03b9c4ff4f1bb38738719f68eee09fb12bf1",
+  "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+  "inputs_sha256": {
+    "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f",
+    "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
+    "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
+  },
+  "scope": "Four previously unreviewed unheld opening slots. Conditional still-reuse assessment only; no AV or reference-superiority acceptance.",
+  "rows": [
+    {
+      "key": "f01s001-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-1--c3.png",
+      "sha256": "777893f53294f88d82128cd229936aa166f2cf3bb46b83fba6b5d378ea9b48ec",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Five schoolchildren run through an open stone-wall garden gate carrying satchels, with spring blossom and flowers. The arrival/play-space beat is legible; full bodies are in frame. No conspicuous extra limb or clipped head was established in this still.",
+      "action": "Keep as a conditional opening-arrival input. Check final cast/location canon, style continuity and actual running motion before reuse; no new pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-2--c2.png",
+      "sha256": "540f2f68a90b8ae08fb8bd75841f9f186b72490821154b1fd30cf274655207fe",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "An unoccupied wide garden with blossom trees, grass, small flowers and a stone wall establishes the refuge. The visible trees do not establish the exact total of twelve; off-frame/occluded trees cannot be counted as missing from the entire garden.",
+      "action": "Preserve for comparison against the approved garden reference. Verify the source count in the complete composition/sequence without inventing a false still-count failure; no automatic acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-3--c2.png",
+      "sha256": "16a89a6affac172bf8a6f75108871c606d1ebae5a2300a608da246c85533139d",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FOR_SPECIFIC_STILL_REVIEW",
+      "observation": "An autumn fruit close-up has yellow leaves, orange-gold fruit, two small birds and a castle beyond. Autumn is explicitly requested by this shot brief, so the season is not a source deviation. Fruit reads unusually spherical/citrus-like; an unmistakable peach cleft/fuzz is not established by this image.",
+      "action": "Retain the original; independently resolve botanical readability and garden/castle continuity before a motion input. No regeneration or background edit authorised by this observation.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-4--c1.png",
+      "sha256": "b0d91b9d77ffbe59088b4c005f52ad1d9b3d8012ab90bfcb0d4be17c31470782",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Seven schoolchildren stand under blossom branches with perched birds; several faces/gazes tilt upward, while the group is largely presented frontally. The listening pause is plausible as a static composition, but hearing the birds and a natural pause in play require temporal/audio evidence.",
+      "action": "Preserve as a conditional source-beat input. Compare cast and place against the new references, then judge motion, listening expression, sound and timing on actual footage.",
+      "accepted_for_motion_or_release": false
+    }
+  ],
+  "unheld_slots_reviewed_here": 4,
+  "previous_held_slots_reviewed": 22,
+  "mapped_slots_now_have_native_observations": 26,
+  "total_mapped_slots": 62,
+  "remaining_unheld_slots_for_native_review": 36,
+  "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
+  "thresholds_or_contract_changed": false,
+  "old_matrix_picks_holds_and_source_bytes_changed": false,
+  "new_pick_freeze_or_accepted_positive_calibration": false,
+  "motion_audio_or_full_film_accepted": false,
+  "rights_or_release_approved": false,
+  "new_provider_calls": 0,
+  "new_GPU_jobs": 0
+}
