@@ -408,7 +408,8 @@ class LimbAtmosphere(AP.Atmosphere):
     # ---- tables on disk ----
     def cache_key(self):
         # the tables are cloud-free (attach_clouds) and do not depend on the Sun's image-only roll-off shape (round 8d key)
-        la = {k: x for k, x in self.la.items() if k not in ("cloud_tops", "sun_bloom_across_limb_sigma_sun_radii")}
+        la = {k: x for k, x in self.la.items() if k not in ("cloud_tops", "sun_bloom_across_limb_sigma_sun_radii",
+                                                                "glare_core_colour_from_disc")}
         blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": la}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:20]
 
@@ -642,6 +643,14 @@ def sun_bloom(sun_img, v):
     return (1.0 - w) * sun_img + w * anisotropic_blur_fft(sun_img, sg * px_per_r, across * px_per_r, tvec)
 
 
+def disc_chromaticity(sun_img):
+    """RGB / luminance of the summed light of the whole drawn (refracted) Sun disc."""
+    c = sun_img.reshape(-1, 3).sum(0)
+    if not c.any():
+        return np.ones(3)
+    return c / max(float(c @ W709), 1e-30)
+
+
 def base_chromaticity(sun_img):
     """RGB / luminance of the summed light through the lowest quarter of the Sun's lit rows (the most reddened)."""
     rows = np.nonzero(sun_img.sum(axis=(1, 2)) > 0)[0]
@@ -662,6 +671,14 @@ def sun_and_glare(v, sun_img):
     computed from the unscaled Sun (glare_strength stays a fraction of the Sun's true energy) and optionally takes the
     chromaticity of the base light. With the round-8 values (scale 1, no bloom, core colour) this is sun_img + glare(sun_img)."""
     la = v["limb_atmosphere"]
+    if la.get("glare_core_colour_from_disc") and la["glare_colour_from_base"] and sun_img.any():
+        # round 8e (optional): the Gaussian core in the disc's colour, the Moffat halo in the base rows' colour; the two parts
+        # are the kernel's own two terms, so their sum is the same light as one glare() call
+        s, wh = la["glare_strength"], la["glare_halo_weight"]
+        core = glare(sun_img, {**v, "limb_atmosphere": {**la, "glare_strength": s * (1.0 - wh), "glare_halo_weight": 0.0}})
+        halo = glare(sun_img, {**v, "limb_atmosphere": {**la, "glare_strength": s * wh, "glare_halo_weight": 1.0}})
+        g = recolour(core, disc_chromaticity(sun_img)) + recolour(halo, base_chromaticity(sun_img))
+        return sun_bloom(sun_img * la["sun_radiance_scale"], v) + g
     g = glare(sun_img, v)
     if la["glare_colour_from_base"] and sun_img.any():
         g = recolour(g, base_chromaticity(sun_img))

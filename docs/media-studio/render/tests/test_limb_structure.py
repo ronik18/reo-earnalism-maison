@@ -2,10 +2,9 @@
 phase peak and the cloud-top heightfield of limb_atmosphere.py / limb_spec.py. All three are OFF unless a shot sets them (no shot
 file sets them yet: the R03 proof did not converge); off, the model is the committed one bit for bit. numpy only, small tables."""
 import copy
-import importlib.util
+import json
 import math
 import os
-import subprocess
 import sys
 
 import pytest
@@ -72,34 +71,30 @@ def test_forward_peak_phase_is_normalised_and_peaked():
     assert a.phase_a(nu1, a.gS, "strat") == a.phase_m(nu1, a.gS)            # not named: unchanged
 
 
-def _head_module():
-    """limb_atmosphere.py as committed at git HEAD, loaded under another name."""
-    try:
-        src = subprocess.check_output(["git", "-C", RENDER, "show", "HEAD:./limb_atmosphere.py"], stderr=subprocess.DEVNULL)
-    except Exception:
-        pytest.skip("git HEAD not available")
-    spec = importlib.util.spec_from_loader("limb_atmosphere_head", loader=None)
-    mod = importlib.util.module_from_spec(spec)
-    mod.__file__ = os.path.join(RENDER, "limb_atmosphere.py")
-    exec(compile(src, "limb_atmosphere_head", "exec"), mod.__dict__)
-    return mod
+FIXTURE = os.path.join(HERE, "fixtures", "limb_off_baseline_4ebcabf4.npz")
+NAMES = ("T", "S", "Ts", "hit", "mus")
 
 
 def test_mechanisms_off_reproduce_the_committed_model_bit_for_bit():
-    head = _head_module()
-    v = small_spec("ref-r03")
-    a_new = LA.LimbAtmosphere(v["atmosphere_pass"], v["limb_atmosphere"])
-    a_old = head.LimbAtmosphere(v["atmosphere_pass"], v["limb_atmosphere"])
-    assert a_new.cache_key() == a_old.cache_key()
-    rng = np.random.default_rng(3)
-    o = np.array([0.0, 1.06, 0.0])
-    d = np.array([0.0, -1.0, 0.0])[None, :] + 0.25 * rng.standard_normal((64, 3)) * [1.0, 0.0, 1.0]
-    s = np.array([0.0, -0.3, 0.95]); s /= np.linalg.norm(s)
-    for rg in (1.0, 1.0015):
+    """Durable baseline (review P2, round 8e): the seeded-ray arrays and the table cache key made by limb_atmosphere.py AS IT WAS
+    at commit 4ebcabf4 (before decks, forward peak and cloud tops), stored in tests/fixtures/ with the spec they were made from and
+    a provenance line (commit, platform, numpy). The current module with the structure keys off must give them exactly. The
+    exact check is the supported x86-64 runtime's (the provenance line names it); another CPU architecture may differ at about
+    1e-11, and no tolerance is added for that."""
+    fx = np.load(FIXTURE)
+    prov = str(fx["provenance"])
+    assert "4ebcabf438d3a7ea9bdb21c20df850b97e5fe8bf" in prov and "numpy" in prov and "x86_64" in prov
+    spec = json.loads(str(fx["spec_json"]))
+    a_new = LA.LimbAtmosphere(spec["atmosphere_pass"], spec["limb_atmosphere"])
+    assert a_new.cache_key() == str(fx["cache_key"])
+    v = small_spec("ref-r03")                                        # the shot file still gives the stored spec
+    assert LA.LimbAtmosphere(v["atmosphere_pass"], v["limb_atmosphere"]).cache_key() == str(fx["cache_key"])
+    o, d, s = fx["o"], fx["d"], fx["s"]
+    for i, rg in enumerate((1.0, 1.0015)):
         new = a_new.integrate_ch(o, d, s, 5.0, 16, ms=True, r_ground=rg)
-        old = a_old.integrate_ch(o, d, s, 5.0, 16, ms=True, r_ground=rg)
-        for x, y in zip(new, old):
-            assert np.array_equal(x, y, equal_nan=True)
+        assert len(new) == len(NAMES)
+        for n, x in zip(NAMES, new):
+            assert np.array_equal(np.asarray(x), fx[f"rg{i}_{n}"], equal_nan=True), (rg, n)
 
 
 class _Cover:

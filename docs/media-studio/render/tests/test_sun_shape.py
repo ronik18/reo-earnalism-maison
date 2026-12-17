@@ -18,7 +18,7 @@ import earth_spec as ES  # noqa: E402
 import limb_atmosphere as LA  # noqa: E402
 import limb_spec as LS  # noqa: E402
 from test_limb_round8 import SHOTS, raw  # noqa: E402
-from test_limb_structure import _head_module  # noqa: E402
+import hashlib  # noqa: E402
 
 KEY = LS.SUN_ACROSS_KEY
 
@@ -55,22 +55,31 @@ def test_sun_shape_key_is_validated():
         ES.validate(r, require_files=False)
 
 
+# Durable baseline (round 8e; was git HEAD, which after a commit is the code under test): sha256 of the float64 bytes that
+# limb_atmosphere.py AS IT WAS at commit 4ebcabf4 (before this key) gives on the synthetic Sun below, and its table cache key; made on
+# x86_64 Linux, Python 3.13.18, numpy 2.5.3. The exact check is the supported x86-64 runtime's; another CPU architecture may differ in
+# the last bits (about 1e-11), and no tolerance is added for that.
+BASE_4EBCABF4 = {"sun_bloom": "194a8749bf9a15cdf433fa1aeedee2356615216c0e05ebaba46e5527058048dd",
+                 "sun_and_glare": "e0ffd7e694ff779fbf8a3ec465a8f000361fb700c6600f6c3d0f21838dd6e1c8", "cache_key": "eb62c3e5f3b9b6b7f616"}
+
+
+def _digest(a):
+    return hashlib.sha256(np.ascontiguousarray(a, dtype=np.float64).tobytes()).hexdigest()
+
+
 def test_off_is_the_committed_sun_composite_bit_for_bit():
-    head = _head_module()
     v = r02()
     sun = synthetic_sun()
     v_small = {**v, "render": {**v["render"], "width": sun.shape[1], "height": sun.shape[0]}}
-    assert np.array_equal(LA.sun_bloom(sun, v_small), head.sun_bloom(sun, v_small))
-    assert np.array_equal(LA.sun_and_glare(v_small, sun), head.sun_and_glare(v_small, sun))
+    assert _digest(LA.sun_bloom(sun, v_small)) == BASE_4EBCABF4["sun_bloom"]
+    assert _digest(LA.sun_and_glare(v_small, sun)) == BASE_4EBCABF4["sun_and_glare"]
 
 
 def test_tables_do_not_depend_on_the_sun_shape_key():
-    head = _head_module()
     v0, v1 = r02(), r02(**{KEY: 0.25})
     k0 = LA.LimbAtmosphere(v0["atmosphere_pass"], v0["limb_atmosphere"]).cache_key()
     k1 = LA.LimbAtmosphere(v1["atmosphere_pass"], v1["limb_atmosphere"]).cache_key()
-    kh = head.LimbAtmosphere(v0["atmosphere_pass"], v0["limb_atmosphere"]).cache_key()
-    assert k0 == k1 == kh
+    assert k0 == k1 == BASE_4EBCABF4["cache_key"]
 
 
 def test_anisotropic_blur_keeps_energy_and_has_its_stated_widths():

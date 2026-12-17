@@ -94,7 +94,14 @@ CLOUD_TOP_KEYS = {
 #          (in Sun radii; at most the along value). Forward-scattered sunlight comes from the thin limb air seen edge-on, so it spreads
 #          along the band, not into a disc. Absent = the isotropic roll-off as before (bit for bit); needs draw_sun and a bloom.
 SUN_ACROSS_KEY = "sun_bloom_across_limb_sigma_sun_radii"
-OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY)
+#   glare_core_colour_from_disc (round 8e, R02 glow colour): true = the glare's Gaussian core (glare_core_sigma_sun_radii, the inner
+#          0 to 3 r) takes the chromaticity of the whole refracted disc's summed light, while the Moffat halo keeps the base rows'
+#          colour (glare_colour_from_base). The core is the camera's scatter of the whole disc, so it carries the disc's colour.
+#          Measured (round 8e): the base quarter is G/R 0.047, the whole disc 0.148; through AgX at the glow's level the first
+#          turns pink-white, the second orange. Absent or false = the glare as before (bit for bit); true needs draw_sun and
+#          glare_colour_from_base.
+GLARE_DISC_KEY = "glare_core_colour_from_disc"
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY)
 
 
 def _num(path, x, lo, hi):
@@ -142,6 +149,11 @@ def validate_structure(la, top_km):
         out["cloud_tops"] = ct
     if la.get(SUN_ACROSS_KEY) is not None:
         out[SUN_ACROSS_KEY] = _num(f"limb_atmosphere.{SUN_ACROSS_KEY}", la[SUN_ACROSS_KEY], 0.05, 2.0)
+    if la.get(GLARE_DISC_KEY) is not None:
+        if not isinstance(la[GLARE_DISC_KEY], bool):
+            raise LimbSpecError(f"limb_atmosphere.{GLARE_DISC_KEY}: expected true or false")
+        if la[GLARE_DISC_KEY]:
+            out[GLARE_DISC_KEY] = True
     return out
 
 
@@ -196,6 +208,8 @@ def validate_limb_atmosphere(la, ap):
             raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: needs draw_sun and a Sun bloom (weight and sigma above 0)")
         if out[SUN_ACROSS_KEY] > out["sun_bloom_sigma_sun_radii"]:
             raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: must not exceed sun_bloom_sigma_sun_radii (the along-limb sigma)")
+    if out.get(GLARE_DISC_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"] and out["glare_strength"] > 0):
+        raise LimbSpecError(f"{path}.{GLARE_DISC_KEY}: needs draw_sun, glare_colour_from_base and a glare (glare_strength above 0)")
     if out.get("cloud_tops") and ap.get("clouds_in_pass"):
         raise LimbSpecError(f"{path}.cloud_tops: replaces the cloud shell; set atmosphere_pass.clouds_in_pass to false")
     return out

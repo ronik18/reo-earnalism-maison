@@ -67,6 +67,9 @@ def test_disc_views_use_the_hue_limited_grade_and_limb_views_do_not():
         v = shot(n)
         if n in LIMB or n in ("ref-r05", "ref-r06"):           # R05 and R06 pass and keep their round 7 grade
             assert not v["surface"]["hue_limited"], n
+        elif n == "pl-10":                                     # round 8e (S7): the water lift is off on PL-10 only (the mask marks snow)
+            sf = v["surface"]
+            assert sf["hue_limited"] and sf["water_value"] == 1.0 and sf["water_saturation"] == 1.0, n
         else:
             assert v["surface"]["hue_limited"] and v["surface"]["water_value"] > 1.0, n
     assert "water_mask" in ES.required_files(shot("ref-r01"))

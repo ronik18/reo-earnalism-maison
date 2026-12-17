@@ -33,12 +33,13 @@ DATA_FILES = {
     "day_8k_june": "day_8192_june.png",             # round 7: derived like day_8k from the June 2004 map (PL-6 only; derive_day_8k.py)
     "day_21k_june": "world.200406.3x21600x10800.jpg",   # round 7: NASA BMNG June 2004, 21600 x 10800, as fetched
     "day_8k_june_ice": "day_8192_june_ice.png",     # round 8 part 2: day_8k_june with the 2002 Blue Marble sea ice over water (derive_sea_ice.py; PL-6)
+    "day_8k_ice": "day_8192_ice.png",               # round 8e: day_8k (January 2004) with the same 2002 sea ice over water (derive_sea_ice.py; PL-13 opt-in)
     "clouds": "cloud_combined_2048.tif",            # NASA cloud_combined, 2048 x 1024 greyscale composite, as fetched
     "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
     "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
 }
-DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june", "day_8k_june_ice")
+DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june", "day_8k_june_ice", "day_8k_ice")
 
 ENGINES = ("CYCLES",)
 VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")

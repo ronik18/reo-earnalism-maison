@@ -180,6 +180,58 @@ Derived file: `day_8192_june_ice.png`, 20,893,209 bytes, sha256
 What it shows: a composite of the 2002 file's sea ice on a 2004 base, at the ice file's 2048 px (about 20 km per pixel at the
 equator). It shows that composite's ice extent; it is not a measured June extent and must not be captioned as one.
 
+### 0.6 Round 8e records (17 December 2026; text only, measured by the render lane)
+
+**Sea ice for PL-13 (review S5, S6), opt-in for that shot.** The same file and rule as 0.5, composited onto the JANUARY 2004
+working copy instead of the June one: `python -I derive_sea_ice.py ice2002/land_ocean_ice_2048.tif day_8192.png water_mask.png
+day_8192_ice.png` (172,093 ice pixels on the 2048 map; 2,310,604 pixels with cover above 0.5 at 8192; pole rows 0.980). Derived
+file `day_8192_ice.png`, 21,847,942 bytes, sha256 `e8b8441a66b1d41dbbbbaee214304042ff1d13ba9ff4b40589e1949b2faecf26` (scratch
+data folder, not in the repository); registered as `day_8k_ice` in `earth_spec.DATA_FILES`. The lane still has no January sea-ice
+field: this shows the 2002 composite's extent on a January base, not January's measured extent. Proposed plate credit (exact
+string): "Sea ice: NASA Blue Marble (2002) land, ocean and sea-ice composite, laid over NASA Blue Marble Next Generation
+(January 2004). The ice shows that 2002 composite, not the measured January sea-ice extent. Imagery NASA Goddard Space Flight
+Center; no NASA endorsement implied." Side effect to keep in mind: the cover is multiplied by the water mask, which marks January
+land snow as water (below), so north of 50 N the composite's white can also replace snow-covered land texels; both are white.
+
+**Water mask: the pinned file and today's derivation (verified in round 8e, not taken on trust).**
+- The pinned `water_mask.png` (png sha256 `8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38`, 1,642,496 bytes,
+  decoded 8192 x 4096 mode L sha256 `14f0fc7f93fb1fdd6536b1d93e269cc82638d178bdb24f8b53caaeed86526313`) carries the file time
+  2026-12-17 11:42:01Z in the scratch data folder; `day_8192.png` (sha256 `1f5b208b…` as in 0.3) carries 15:25:03Z. So the pinned
+  mask was derived before the day map was regenerated, from the day map as it then was (the file times are the evidence; the
+  earlier day map's bytes are not kept).
+- `derive_water_mask.py` on today's pinned `day_8192.png` gives a mask whose decoded sha256 is
+  `c8dad674499c904b097a0473563c637e5cbed72bf67f9449c5923227f526040e` (png sha256 `a2074b22…` with this Pillow); it differs from
+  the pinned mask in 5,866 of 33,554,432 pixels.
+- `pins/water_mask-pinned.patch.json` (5,866 index/value pairs, base `c8dad674…`, target `14f0fc7f…`) applied to today's
+  derivation gives the pinned decoded bytes exactly (sha256 `14f0fc7f…` recomputed).
+- The mask marks snow as water (round 8d finding, my numbers on the pinned mask, texels at or above 0.5): western Siberia
+  (55 to 65 N, 60 to 90 E) 60.9 per cent, mean day-map colour of those texels (163, 174, 182); central Siberia (55 to 70 N, 90 to
+  120 E) 45.9 per cent, (172, 181, 190); Canada (50 to 65 N, 120 to 80 W) 39.8 per cent, (121, 131, 139). Open ocean for
+  comparison: North Pacific (30 to 50 N, 160 to 140 W) 100.0 per cent at (2, 5, 20); southern Indian Ocean (30 to 50 S, 60 to
+  90 E) 99.6 per cent at (2, 5, 20). The colour rule (blue above red, blue not below green) passes January snow, which is
+  bright and slightly blue.
+- PROPOSAL (no change made): views not yet passed take a second mask, a new file under a new registry name, with the same rule
+  plus a brightness cap (water only where the day map's largest channel is at most 100). Measured on today's day map: the cap
+  removes 98.9 per cent of the water-marked texels in western Siberia and 99.6 per cent in central Siberia (65.8 per cent in the
+  Canada box), and leaves the water share between 40 S and 40 N at 69.68 per cent against 69.69; the whole-map water share
+  falls from 64.88 to 61.83 per cent. The pinned `water_mask.png` and its registry name stay as they are, so R01, R05 and R06
+  (and every other delivered file) keep their bytes; a view moves to the new mask only in its own shot file, with a re-render.
+
+**Night lights from NASA's own bytes.** NASA's 13500 x 6750 Black Marble 2012 file was fetched from NASA's host and hashed by
+both agents (the fetch is the other agent's record; this lane had no network): `dnb_land_ocean_ice.2012.13500x6750.jpg`,
+7,813,537 bytes, sha256 `43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2`; I re-hashed the copy in the session scratch (`codex-e1/night/`)
+and got the same sha256, and its sha1 `56e946df013b79d2abed501f06d9533b4f75667e` equals Commons' record of the original of
+`File:The earth at night.jpg` (section 10). So the lane's `night_lights.jpg` (the Commons 3840 px thumbnail) is a downscale of
+the same picture. Measured: a Pillow Lanczos downscale of NASA's bytes to 3840 x 1920 differs from the Commons thumbnail by a mean
+of 1.34 levels per channel (99th percentile 22, maximum 160; 30.8 per cent of pixels differ at all; mean RGB (6.69, 11.12, 43.89)
+against (6.95, 11.24, 43.94)), so the two are not interchangeable byte for byte.
+Derivation that views still to render need (PROPOSAL, not done): (1) pin NASA's file (bytes, sha256, size) in the fetch script;
+(2) a lossless, wrap-aware Lanczos working copy (as `derive_day_8k.py` does for the day map), 3840 x 1920 to keep the present
+scale or 8192 x 4096 to match the day map; (3) `derive_night_soft.py` run on that copy; (4) both under NEW registry names, chosen in
+the shot file of a view that is re-rendered. The existing `night` and `night_soft` names keep pointing at the present files, so no
+passing file (R01, R05, R06) and no delivered plate changes; the credit becomes NASA Earth Observatory's own record instead of the
+Commons copy.
+
 ---
 
 # History: rounds 1 to 5 (superseded by section 0)

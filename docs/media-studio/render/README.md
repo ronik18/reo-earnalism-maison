@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
+**Status 2026-12-17 (round 8e, below, ends the R02 Sun-glare approach without a pass, applies the PL-10 fix and PL-13's opt-in sea ice; latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -102,6 +102,130 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 - The setup snippet was not tested on a truly cold machine (see above). Licence texts of installed packages were not audited.
 - Renders are not bit-reproducible across CPUs (Cycles denoiser). The worker committed nothing; the principal committed this folder in `cbbaa8d7` after the checks in `assets.md` section 7.
 
+
+---
+
+# Earth scene, round 8e: last R02 round, PL-10 fix applied, PL-13 ice, durable test baseline (17 December 2026, 21:55 to 22:40 UTC)
+
+Maker's notes, not a review. Scratch (not in git): tools `r8e/tools/`, R02 re-composites `r8e/r02/`, PL-13 proof `r8e/pl13/`, side by
+sides `r8e/proofs/`, PL-10 plate `render/plates5/`.
+
+## R02 Sun blaze: the last bounded round, NOT PASSED; this approach ends here
+
+Cause (a), measured before any variant: the glare is ALREADY coloured from the deepest rows (`glare_colour_from_base`, the lowest
+quarter of the lit rows: RGB / luminance (4.063, 0.190, 0.000), G/R 0.047; the lowest row alone (4.232, 0.140, 0)); the whole disc is
+(3.143, 0.464, 0.000), G/R 0.148. Through AgX (exposure 3.35, Medium High Contrast) at the glow's level the deep red turns pink-white,
+not orange: a ramp of the base colour reaches (255, 147, 123) where the reference has (255, 154, 96), and the blue comes from AgX's
+channel mixing, not from the light. A ramp of colours with G/R from 0.05 to 0.35 gives the reference's +3 per cent colour closest at
+G/R 0.148 ((245, 144, 95), every channel within 10 levels). So the brief's "deeper rows" direction makes the glow pinker; the
+whole disc's colour is the one that survives the grade as orange.
+
+Control added (opt-in, absent or false = off, bit for bit): `limb_atmosphere.glare_core_colour_from_disc`. The glare's Gaussian core
+(the inner 0 to 3 r) takes the chromaticity of the whole refracted disc's summed light; the Moffat halo keeps the base rows' colour.
+Physical motive: the core is the camera's scatter of the whole disc, so it carries the whole disc's colour. The two parts are the
+kernel's own two terms, so their luminance sums to the one-kernel glare (test). Left out of the table cache key.
+Cause (b): the 90 clipped pixels of round 8d v3 come from the glare core, not the along-limb roll-off: without the core, v3's roll-off
+clips 0; the along sigma (0.45 to 0.55 r) and the radiance scale (0.025 to 0.03) change neither the clipped count nor the band at
+3 r (pixel predictions below). So (b) has nothing to trade; the core's energy and width carry the conflict.
+
+Method: before the three variants, graded values of selected pixels only (the profile column, the ring from 3 to 9 r, the glow box,
+the two rings), from the cached layers with the same grade, were used to choose the three (they reproduce round 8d v3 exactly:
+profile, +3 colour, 90 clipped, box). Then three full re-composites from the cache (`r8c/r02/sun_layer.npy` on the round 8b linear
+file), each measured with all of round 8d's tools. Common to all three: scale 0.03, along 0.55 r, across 0.25 r, bloom weight 0.8,
+core in the disc's colour. Core energy e and sigma s (Sun radii), halo multiplier m (glare_strength = 0.0035 m + e, glare_halo_weight
+= 0.0035 m / that):
+
+| measure (target) | reference / target | round 8d v3 | v1 (e 0.003, s 1.4, m 0.95) | v2 (e 0.0032, s 1.42, m 0.95) | v3 (e 0.0032, s 1.4, m 0.90) |
+|---|---|---|---|---|---|
+| white run w, h, w/h (each within 25 per cent) | 6.04, 2.29, 2.64 | 6.02, 2.41, 2.50 | 5.83, 2.22, 2.62 | 5.83, 2.22, 2.62 | 5.83, 2.22, 2.62 |
+| half max w, h, w/h | 10.21, 5.83, 1.75 | 11.57, 5.56, 2.08 | 10.46, 5.19, 2.02 (+15 %) | 10.74, 5.37, 2.00 (+14 %) | 10.65, 5.28, 2.02 (+15 %) |
+| profile L +1/+2/+3/+4/+6 per cent of H (within 25 per cent) | 240/201/171/138/92 | 229/218/199/166/65 | 203/186/165/133/**67.9 (-26.2 %)** | 204/187/168/137/70.3 (-23.6 %) | 204/187/167/135/**68.2 (-25.9 %)** |
+| glow colour at +3 per cent (each channel within 25 per cent) | (255, 154, 96) | (255, 186, 170) | (248, 146, 104) | (250, 149, 108) | (249, 149, 108) |
+| S1 mean within 0.02 H (at least) | (250, 240, 230) | (255, 250, 246) | (255, 245, 240) | (255, 246, 240) | (255, 246, 240) |
+| S1 width at L 220, per cent of H | 7 to 9 | 8.61 | 8.24 | 8.24 | 8.24 |
+| S1 largest step across the core row | 16 or less | 3.2 | 4.0 | 3.3 | 3.3 |
+| S1 clipped beyond 3 r | 0 | 90 | 0 | **1** (at 1190, 662: 3.0 r along the band, red 250) | 0 |
+| rings 5 to 6 r; 9 to 11 r (unchanged) | (109, 63, 67); (54, 30, 32) | unchanged | **(107, 63, 67); (53, 30, 32)** | **(107, 63, 67); (53, 30, 32)** | **(105, 63, 67); (52, 30, 32)** |
+| glow box; reach (unchanged) | (46.9, 4.7, 0.0); 8.4 r | (48.2, 5.1, 0.0); 8.4 | **(46.5, 5.2, 0.0)**; 8.3 | **(46.7, 5.4, 0.0)**; 8.3 | **(44.8, 5.0, 0.0)**; 8.1 |
+
+Verdict: NOT PASSED, stopped after three variants as the brief requires; no shot file changed, no full still, the key is unused.
+What still misses: v1 the profile at +6 per cent of H by 1.2 points beyond the 25 per cent limit (67.9 against at least 69.0), the
+box's green by +0.5 and the 5 to 6 r ring's red by -2; v2 one clipped pixel beyond 3 r, the box's green by +0.7, the ring by -2;
+v3 the profile at +6 by 0.8 points beyond the limit, the box's red by -2.1, the ring by -4. The pixel predictions show the conflict
+directly: every isotropic core that lifts +6 per cent of H to 69 or more also puts the band pixel at 3.0 r to red 250 and adds
+light to the glow box; lowering the halo to hold the box lowers the rings. The reference's red column runs on below the blaze
+(at +6 per cent (224, 59, 33)); a round glare cannot draw a column without also lighting the band and the box. By eye
+(`r8e/proofs/r02_8e_sbs.png`, reference on top, then round 8d v3, then v1 to v3): the glow is now orange, not pink, under a flat
+white core, but it ends in a round pool where the reference pours down. Per the brief this approach ends; a further step needs a
+different model of the glow below the Sun (the scene's own forward-scattered light, not a camera kernel), which is the
+coordinator's decision.
+
+## PL-10 night-side cloud (S7): fix applied and rendered
+
+`shots/pl-10.json`: surface `water_value` 3.5 -> 1.0 and `water_saturation` 0.5 -> 1.0, nothing else; `author_shots.py` NOT changed
+(it would write 3.5 and 0.5 back; the coordinator decides whether the generator takes a PL-10 override). Full plate
+`render/plates5/pl-10_0001.png` (1920 x 1080, 48 samples, surface pass 405.6 s, 11 min 2 s wall with other renders running), sha256
+`7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca`, 0 clipped. Siberia box (x 900 to 1100, y 150 to 250, the
+round 7 review's box): (7.3, 7.2, 6.3) against round 7 (7.2, 7.1, 6.3) and round 8 (12.3, 12.1, 10.9), both re-measured here with
+that box. Every other shot file is byte-identical to before (sha256 of `shots/*.json` before and after: only `pl-10.json` and,
+in item 3, `pl-13.json` differ). Side effect: PL-10's real ocean loses the water lift too (round 7's ocean level).
+`tests/test_round8b.py::test_disc_views_use_the_hue_limited_grade_and_limb_views_do_not` now names PL-10 as the one disc view with
+the water lift off.
+
+## PL-13 January Arctic (S5, S6): the 2002 composite as an opt-in; one reduced proof
+
+New derived map `day_8192_ice.png` (registry `day_8k_ice`): `derive_sea_ice.py` unchanged, run on the January working copy (record
+in `assets.md` 0.6). `shots/pl-13.json`: `maps.day` -> `day_8k_ice`, `atmosphere_pass.dither_8bit` true (the PL-6 dither), and the
+notes carry the credit: "Sea ice: NASA Blue Marble (2002) land, ocean and sea-ice composite, laid over NASA Blue Marble Next
+Generation (January 2004). The ice shows that 2002 composite, not the measured January sea-ice extent. Imagery NASA Goddard Space
+Flight Center; no NASA endorsement implied." NOT re-rendered at full size: the delivered PL-13 (`render/plates4/pl-13_0001.png`) no
+longer matches its shot file until the next full render.
+Reduced proof (960 x 540, 48 samples, 2 min 38 s wall; `r8e/pl13/pl-13-ice_0001.png`), the review's S5 rule (share of the disc's
+inner 0.35 r below luminance 40; disc centre and radius from the coverage array): 13.6 per cent, median (216, 213, 207), against the
+round 8 plate box-downscaled to the same size 77.8 per cent, median (14, 21, 31). At full size my tool gives the round 8 plate 78.3
+per cent, not the review's 66.8 (same median (14, 21, 31) against the review's (14, 21, 32)); I could not reproduce the review's
+radius, so the before and after above are both my tool's. S6 (one-level stripes) not measured: the dark sea is now mostly ice and
+the dither is on. Seen in the proof (`r8e/proofs/pl13_r8_vs_ice.png`): the central Arctic is filled, but the ice reads as a smooth,
+flat, brighter-than-snow plate, and Hudson Bay and Baffin Bay stay open (the 2002 composite's extent). Likely cause of the flat
+white: the ice is composited only where the water mask marks water, and SURF8's water lift (value x 3.5, saturation x 0.5) is applied
+on the same mask, so every ice texel is lifted 3.5 times toward white; not tested here (no second render in this pass).
+
+## Durable baseline for the off-preservation tests (review P2)
+
+`tests/test_limb_structure.py::_head_module` (git HEAD, which after a commit is the code under test) is gone.
+`tests/fixtures/limb_off_baseline_4ebcabf4.npz` (14,350 bytes) holds the seeded rays, the `integrate_ch` outputs (T, S, Ts, hit,
+mus for r_ground 1.0 and 1.0015), the table cache key (`2c89705d0220783118d8`) and the validated small R03 spec, all made by
+`limb_atmosphere.py` as it was at commit `4ebcabf438d3a7ea9bdb21c20df850b97e5fe8bf` (`git show`) with the working tree's helper
+modules at `fa532cab`; its provenance line names x86_64 Linux, Python 3.13.18, numpy 2.5.3. The test builds the current model from
+the stored spec and compares every array exactly (`np.array_equal`), and checks that today's shot file still gives the same cache
+key. The exact check is the supported x86-64 runtime's; another CPU architecture may differ at about 1e-11, and no tolerance is
+added. `tests/test_sun_shape.py` used the same HEAD loader; its two off checks now compare sha256 digests of the float64 bytes
+that the 4ebcabf4 module gives (`sun_bloom`, `sun_and_glare` on the synthetic Sun, and the R02 table cache key
+`eb62c3e5f3b9b6b7f616`), recorded in the test with the same platform note. The fixture generator is `r8e/tools/make_fixture.py`
+(scratch).
+
+## Records (`assets.md` 0.6, text only)
+
+Water mask: the three facts verified (pinned png `8e7cfac9…`, decoded `14f0fc7f…`, file time 11:42:01Z against the day map's
+15:25:03Z; today's derivation decoded `c8dad674…`, 5,866 of 33,554,432 pixels differ; the pinned patch turns one into the other
+exactly), the snow-as-water finding with numbers, and a proposal (a brightness cap, under a new registry name, for views not yet
+passed). Night lights: NASA's 13500 x 6750 bytes re-hashed (sha256 `43b8c6cb…`, sha1 equal to Commons' record of the original),
+compared with the lane's Commons thumbnail (mean difference 1.34 levels), and the derivation views still to render need (new names,
+so no passing file changes).
+
+## Tests
+
+New: `tests/test_glare_disc_colour.py` (7: no shot sets the key; validation; off = the one-kernel formula bit for bit; off digest
+recorded from the module before the key; table cache key unchanged; on = core in the disc's colour plus halo in the base colour with
+the one-kernel luminance; the disc chromaticity is the summed light) and `tests/test_round8e.py` (5: the January ice map's registry
+entry; only PL-6 and PL-13 use an ice map; PL-13's dither and exact credit, also in `assets.md`; PL-10's water lift off with the
+rest of SURF8 kept; the derived map present at 8192 x 4096 when `EARTH_DATA_DIR` is set). Changed: `test_limb_structure.py` and
+`test_sun_shape.py` (durable baselines above), `test_round8b.py` (PL-10 named). Lane total 383 passed, 0 skipped with `RENDER_PYTHON` and `EARTH_DATA_DIR` set (489 s); 367 passed, 16 skipped without them (214 s).
+
+| Item | Status | Spec key |
+|---|---|---|
+| Glare core in the whole disc's colour | ART-DIRECTED split of an ART-DIRECTED kernel; the colour choice is motivated (the core scatters the whole disc's light) and measured through the grade | `limb_atmosphere.glare_core_colour_from_disc` (unused by any shot) |
+| PL-13 sea ice | DATA (NASA 2002 composite), not a January extent | `maps.day = day_8k_ice` (PL-13 only) |
 
 ---
 
