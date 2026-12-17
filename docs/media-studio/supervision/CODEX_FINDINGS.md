@@ -514,3 +514,21 @@ By reading only, not probed: a crash after the insert-intent row and before the 
 Checked and clean: no network, subprocess or environment use; a canary in the transport's exception text, the session address and the remote title reaches neither journal, result nor message; no absolute path in the journal; four threads on one key give 1 insert; a public or unlisted answer and a wrong channel are refused; quota days are right across both clock changes; a lower range answer stops the upload.
 
 Not established: contention between separate processes (threads only), durability across power loss, and everything about the live service, as stated under the review of `95dbb1e2`.
+
+## Principal's re-check of the F1 delivery `adbcde9a` and acceptance (pull request 139; 2026-12-17T05:56Z)
+
+Commit: `adbcde9aca7145b2fc1171f7824cf4362a4428ee`, the two assigned files only. The principal re-checked the diff against `f549d34c` by running the module's tests (44 passed, 35 subtests) and the earlier probes on this commit, with new probes for the operator retry. Nothing on the network.
+
+| finding | verdict | what was observed |
+|---|---|---|
+| N-1 | FIXED | forcing the head replacement to fail at each of the first eight writes: the next call recovers and carries on (`verified`, or `upload_started` with the same session); never more than 1 insert; an unrelated release is not blocked |
+| N-2 | FIXED | after three 503 answers the release is `stopped`; a plain resume stays stopped; `resume(..., operator_retry=True)` finishes on the same session with 1 insert in all. It is refused for a definite session refusal, for an insert whose outcome is unknown and for a 5xx on the session request (`This hold requires manual reconciliation`), is refused before the provider's Retry-After is due, and a non-boolean value is refused |
+| N-3 | FIXED for deletion | deleting both the journal and the head is refused by the retained sentinel (1 insert). Restoring an older matching pair still inserts again: the stated limit, which the authoritative journal of package E1 has to close |
+| N-4 | FIXED | a quota refusal in the middle of an upload leaves the release `upload_started` and is not counted as a transport failure |
+| N-5 | FIXED | 6 and 6.0, and a tolerance of 1 and 1.0, resume as the same release |
+| N-6 | FIXED | `reconcile` on a missing path refuses and creates nothing |
+| earlier | unchanged | YR-10, YR-11, YR-13 and YR-18 probes give the same results as on `f549d34c`; four threads on one key give 1 insert; the canary reaches neither journal nor result |
+
+**Disposition: ACCEPTED as the offline core and integrated** into the work branch by a merge of `adbcde9a`, with the mirror copied by the usual step (84 tests pass across the module's file and the mirror check). The files pass to the principal's side for integration work from here; the supervisor's later changes to them come as findings or as a new pull request, so there is one writer.
+
+What this acceptance covers and does not: it covers the offline state machine, the journal and the fake-transport behaviour named above. It does not make package F1 complete. Not built: the command that forms a release record from the frozen contract's verdict and the caption review record; any real transport; anything about the live service (the disclosure echo, the made-for-kids field on a read, the caption request, the status query of a finished session), which needs one supervised private upload with the owner's consent. Not established: contention between hosts, durability across power loss, restoring an older matching pair of journal files. No credential, upload, scheduling or publication is enabled.
