@@ -1,0 +1,157 @@
+{
+  "schema": "earnalism.codex.earth-support/1",
+  "at": "2026-12-17T21:15:54.842938+00:00",
+  "base_commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63",
+  "latest_observed_commit": "4ebcabf438d3a7ea9bdb21c20df850b97e5fe8bf",
+  "ownership": "WS-E, records only under production/audiovisual/earth-stops-second-host/; Claude owns render code, asset adoption, rights decisions and integration",
+  "tasks": {
+    "E-1": "ACCEPTED; NASA nightlights and Commons cloud fallback recovered; direct NASA 8192 cloud request timed out once; no render/adoption/rights authority implied",
+    "E-2": "ACCEPTED for read-only preflight; actual benchmark DEFERRED until stills pass and principal supplies agreed pinned MV-1 frame plus complete inputs. arm64 Python3.12.13; bpy/scipy unavailable in existing review venv. No render/package install launched. No speedup claim.",
+    "E-3": "ACCEPTED; committed rights/disclosure/amendment5 drafts read with findings below; new uncommitted sound handback not observable, sound final acceptance pending",
+    "E-4": "ACCEPTED; primary table text previously inspected, but actual PDF download HTTP403 and browser blocked by extension UI; no PDF bytes/hash. Task NOT COMPLETE.",
+    "E-5": "ACCEPTED for public-text retrieval only; Blender page HTTP403 and attempted version-pinned ocio path HTTP404; neither text obtained, no licence verdict."
+  },
+  "nightlights": {
+    "NASA_source_sha256": "43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2",
+    "NASA_source_sha1": "56e946df013b79d2abed501f06d9533b4f75667e",
+    "NASA_dimensions": [
+      13500,
+      6750
+    ],
+    "NASA_bytes": 7813537,
+    "Commons_thumbnail_sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
+    "Commons_thumbnail_dimensions": [
+      3840,
+      1920
+    ],
+    "Commons_thumbnail_bytes": 683992,
+    "method": "Original NASA source resized to thumbnail dimensions using Pillow LANCZOS, RGB; compare decoded channels; no files overwritten",
+    "mean_absolute_channel_difference": 1.3401366735387732,
+    "p99_absolute_channel_difference": 22.0,
+    "maximum_absolute_channel_difference": 160,
+    "exact_decoded_pixel_fraction": 0.6924966091579862,
+    "not_pixel_identical": true,
+    "NASA_source_sha1_matches_original_Commons_metadata_in_assets_md": true,
+    "thumbnail_matches_canonical_sha256": true,
+    "new_acceptance_threshold": null,
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg",
+    "source_page": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+    "source_headers": {
+      "status_line": "HTTP/2 200 ",
+      "content-type": "image/jpeg",
+      "content-length": "7813537",
+      "last-modified": "Wed, 27 Nov 2024 12:14:32 GMT",
+      "date": "Thu, 17 Dec 2026 21:05:57 GMT",
+      "etag": "\"7739a1-627e3e87f9a00\""
+    },
+    "verdict": "Original NASA bytes recovered; original SHA1 matches prior Commons metadata; resized thumbnail NOT pixel identical. No final asset substitution or rights clearance."
+  },
+  "cloud_fallback": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg",
+    "source_sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+    "source_sha1": "2c9fc0c990c5951f2897c10789ad77822f2364eb",
+    "source_bytes": 10240470,
+    "source_dimensions": [
+      8192,
+      4096
+    ],
+    "matches_Commons_metadata": true,
+    "NASA_reference_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.tif",
+    "NASA_reference_sha256": "147d36c3392888b8de391222c961511e2109e68f082835668c00157d85a822dc",
+    "NASA_reference_bytes": 3987426,
+    "NASA_reference_dimensions": [
+      2048,
+      1024
+    ],
+    "comparison_method": "RGB decode; Commons original downsampled to2048x1024 with Pillow13 LANCZOS; allchannels",
+    "acceptance": "PROVENANCE COMPARISON ONLY; NOT PIXEL IDENTICAL, NOT RELEASE CLEARED, NOT A CLOUD MASK; no source substitution or rendering",
+    "comparison": {
+      "mean_absolute_channel_difference": 1.3235645294189453,
+      "per_channel_mean_difference": [
+        -0.37216806411743164,
+        -0.3488922119140625,
+        -0.48568201065063477
+      ],
+      "psnr_db": 41.74878925871259,
+      "correlation": 0.9996907985635434,
+      "max_absolute_channel_difference": 24.0,
+      "exact_pixel_fraction": 0.16101694107055664
+    },
+    "source_headers": {
+      "status_line": "HTTP/2 200 ",
+      "content-type": "image/jpeg",
+      "last-modified": "Fri, 10 Oct 2014 19:22:45 GMT",
+      "content-length": "10240470",
+      "date": "Thu, 17 Dec 2026 04:15:19 GMT",
+      "etag": "9a625993204b33d254928677cfae2a9c"
+    },
+    "NASA_reference_headers": {
+      "status_line": "HTTP/2 200 ",
+      "content-type": "image/tiff",
+      "content-length": "3987426",
+      "date": "Thu, 17 Dec 2026 21:14:03 GMT",
+      "last-modified": "Thu, 14 Dec 2023 03:01:58 GMT",
+      "etag": "\"3cd7e2-60c6f81bfd580\""
+    },
+    "metadata_sha256": "ac8f8e57a08d21ecb1f5f266f7d7530ae98eed79888b1139ff2a9b156afbfac4",
+    "source_relationship": "Commons original composite, NOT the NASA 8192 single-channel cloud mask. Strong measured agreement with NASA 2048 same composite; no release clearance or approved threshold inferred."
+  },
+  "direct_NASA_cloud_attempt": {
+    "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.tif",
+    "result": "curl exit28 connection timeout, bounded30seconds, retry0, no bytes/no hash"
+  },
+  "EI_pdf": {
+    "url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf",
+    "result": "HTTP403; no PDF hash or byte count",
+    "previous_text_read_scope": "Printed pp13-14 / PDF pp15-16; World2024 TotalEnergySupply commercial fuels plus modern renewables for electricity; physical-energy-content method",
+    "EJ": {
+      "oil": 199.05,
+      "gas": 148.6,
+      "coal": 165.06,
+      "nuclear": 30.74,
+      "hydro": 16.03,
+      "renewables": 32.74,
+      "total": 592.22
+    },
+    "calculation_years": 360845631.69092566,
+    "independent_primary_bytes_closure": false
+  },
+  "reviewed_input_pins": {
+    "production/audiovisual/earth-stops/rights/assets.json": {
+      "sha256": "6563890a576fa6758108f9610ce6fbf2ca353a224253798743a55b56ba0a4a96",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "production/audiovisual/earth-stops/rights/disclosure.json": {
+      "sha256": "a6d7698be122af3ff895d8505c4fbc377cee29db9db232e932a35b0c384c9129",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "production/audiovisual/earth-stops/rights/assets-disclosure-notes.md": {
+      "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "production/audiovisual/earth-stops/rights/script-clearance.json": {
+      "sha256": "b5321c7de8e6888c07af27b5c4ceaaaa41196990416ff3f881a1baf0d0ca7f77",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "production/audiovisual/earth-stops/rights/script-clearance-v2.md": {
+      "sha256": "5807384e7e1d99ddc657a2c0e925ad28da3802d618dc02c258ea4cfe7883940e",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-5.md": {
+      "sha256": "8ac75879cbe4e4894b8aace0e4b7fea83fe4de55cff7068abce5f44f8cc8f504",
+      "commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63"
+    },
+    "production/audiovisual/earth-stops/rights/assets.json_at_latest_observed": {
+      "sha256": "771ddbee3b5b14c8ef7d0adc3ffb6b763a6f0e43d7592e75d79a8c0dce7ff8ec",
+      "commit": "4ebcabf438d3a7ea9bdb21c20df850b97e5fe8bf"
+    }
+  },
+  "safeguards": {
+    "provider_calls": 0,
+    "GPU_jobs": 0,
+    "reservation_mutations": 0,
+    "source_asset_changes": 0,
+    "publication": false,
+    "licence_or_legal_clearance": false
+  }
+}

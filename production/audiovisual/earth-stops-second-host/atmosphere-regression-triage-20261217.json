@@ -1,0 +1,103 @@
+{
+  "source_commit": "6fd04317f8e8edfe47c68812ae5d6a41bde9ec63",
+  "baseline_commit": "78633c602b7e19aa3ecd0a978ed164a247b564f0",
+  "test": "test_limb_round8.py::test_disc_views_atmosphere_is_unchanged_from_round_seven",
+  "current_result": "FAIL",
+  "baseline_result": "FAIL",
+  "all_current_vs_baseline_arrays_exactly_identical": true,
+  "all_metric_records_identical": true,
+  "max_absolute_difference_against_frozen_fixture": 1.397459925556177e-11,
+  "metrics": [
+    {
+      "shot": "ref-r01",
+      "array": "T",
+      "exact": false,
+      "differing_values": 1003,
+      "max_absolute_difference": 1.397459925556177e-11,
+      "mean_absolute_difference": 4.0967086833073546e-13,
+      "sha256": "7ade49eb4e9dade23fa38363ef7a15a9292f6e468f4a2f274380581f631e8ca6"
+    },
+    {
+      "shot": "ref-r01",
+      "array": "S",
+      "exact": false,
+      "differing_values": 1085,
+      "max_absolute_difference": 7.549516567451064e-13,
+      "mean_absolute_difference": 2.434927180215825e-14,
+      "sha256": "d44e2313acba438e12fa7de4948bf4d88c9f5fd7969899ca1fd87ab1529f9389"
+    },
+    {
+      "shot": "ref-r01",
+      "array": "Ts",
+      "exact": false,
+      "differing_values": 963,
+      "max_absolute_difference": 1.9692580899288714e-13,
+      "mean_absolute_difference": 1.4161023355598623e-15,
+      "sha256": "0f414f4fe8ef7421907e2c45e5ac1cfe3e4ca50d6204361b2f35b39a1660e76a"
+    },
+    {
+      "shot": "ref-r01",
+      "array": "sky",
+      "exact": false,
+      "differing_values": 913,
+      "max_absolute_difference": 2.0289325775024736e-14,
+      "mean_absolute_difference": 2.1258114500762795e-16,
+      "sha256": "adf0d4af0d748b4519f09d7c2699936b48aa3df05aff663de9e1dbe8835182f6"
+    },
+    {
+      "shot": "ref-r01",
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0,
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "sha256": "bb048bf215e8b3a19b843e2a95a43f6c2cfad2ebf609634e5bed3ee1e2781572"
+    },
+    {
+      "shot": "pl-03",
+      "array": "T",
+      "exact": false,
+      "differing_values": 1685,
+      "max_absolute_difference": 8.761880110341735e-13,
+      "mean_absolute_difference": 7.899331052100511e-14,
+      "sha256": "de724aaaedc857169d86bf8510de37411c17001000912348bb6312849f7ba922"
+    },
+    {
+      "shot": "pl-03",
+      "array": "S",
+      "exact": false,
+      "differing_values": 1710,
+      "max_absolute_difference": 7.002037838432784e-14,
+      "mean_absolute_difference": 5.6431606078448406e-15,
+      "sha256": "766eb4613e74781d885a4e3b0599d72f1d239bc817e948a5b59de0963aecefe8"
+    },
+    {
+      "shot": "pl-03",
+      "array": "Ts",
+      "exact": false,
+      "differing_values": 1342,
+      "max_absolute_difference": 4.979350265443827e-14,
+      "mean_absolute_difference": 3.123216134731906e-16,
+      "sha256": "82a2ce45a0908581f4798325ebab053fde50b60add7604ab68559de77b2aba8a"
+    },
+    {
+      "shot": "pl-03",
+      "array": "sky",
+      "exact": false,
+      "differing_values": 1223,
+      "max_absolute_difference": 2.3765711620882257e-15,
+      "mean_absolute_difference": 4.286078736439301e-17,
+      "sha256": "5f147c1034752098170bb86d494fadf80685387eac42bc399d6e40edb7c0f20a"
+    },
+    {
+      "shot": "pl-03",
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0,
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "sha256": "b5e7db29ebfcd30f64eae7a9acf4d6f8797af78a051530c03f100bec558dd1da"
+    }
+  ],
+  "verdict": "No regression attributable to the new delta in this test. Exact frozen-golden equality remains unresolved on arm64/NumPy2.5.3; small floating-point differences are measured, not waived. No fixture or tolerance changed."
+}
