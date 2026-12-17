@@ -140,7 +140,7 @@
       "mandatory": true,
       "text": "Alignment with the source text is exact where the title requires it.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+      "procedure": "Apply R-source: run recovery/validate_contract_inputs.py against the three pinned inputs, then compare the complete final-master narration and depicted story with all 32 pinned source paragraphs. Retain the exact-master source comparison and resolve every meaning-changing deviation; input validation alone is not audiovisual acceptance."
     },
     {
       "id": "R-ST-H3",
@@ -149,7 +149,7 @@
       "mandatory": true,
       "text": "No invented quotation or plot change unless it is labelled and authorised.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+      "procedure": "Apply R-source: run recovery/validate_contract_inputs.py to bind all source fragments and scene beats, then compare every narrated quotation and depicted plot event in the exact final master with the pinned source. An invented quotation or changed event remains HOLD unless explicitly labelled and authorised; retain the narration comparison and independent whole-film source review."
     },
     {
       "id": "R-ST-H4",
@@ -167,7 +167,7 @@
       "mandatory": true,
       "text": "No unintended narration omission; narration and character dialogue are told apart.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+      "procedure": "Apply R-speech-error: run eav audio-check and retain the normalized source/master speech comparison and word edit-distance report. Independently listen through the complete exact master, checking every discrepancy, unintended omission and distinction between narration and character dialogue; WER <=3% alone cannot pass an omission or replace listening."
     },
     {
       "id": "R-ST-H6",

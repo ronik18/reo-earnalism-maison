@@ -8,7 +8,8 @@
     "LC-04": "Firstrelease landscape package mandatory;60s/120sverticalreels separatelytrackedWS-D/F3,notwaived andnotafull15sceneverticalfilm.",
     "LC-05": "Profiletextunchanged;BengalinotapplicabletopinnedEnglish-onlysource;Englishfullsource/voicebank/listeningtestexplicit.",
     "LC-06": "NoapprovedAVbaselineexists;L01/L02carryartisticcomparisonweight,notmotion/audioevidence.",
-    "LC-07": "Bothrightsproceduresrequirecurrentrelease-gatePASSfortheexactmasterandrightsrecords."
+    "LC-07": "Bothrightsproceduresrequirecurrentrelease-gatePASSfortheexactmasterandrightsrecords.",
+    "LC-08": "CORRECTED, reciprocal review pending: H2/H3 name R-source validator plus complete narration/plot comparison; H5 names R-speech-error plus full listening. No automatic acceptance or threshold change."
   },
   "source_inputs": "Hash pins and complete32paragraph/15scene fragment binding validated.",
   "schema_problems": [],
@@ -21,5 +22,7 @@
     "input_mutation_checks_passed": 7,
     "seconds": 0.02
   },
-  "programme_short_form_obligation": "Still tracked, not delivered or silently dropped."
+  "programme_short_form_obligation": "Still tracked, not delivered or silently dropped.",
+  "reciprocal_review_source": "cd3f487b8fe98fe1aa309fb9da1b4e9135dba39b",
+  "reciprocal_review_scope": "Principal first-hand corrected draft review: LC-01, LC-02, LC-04 through LC-07 CLOSED; LC-03 OPEN. Source comparison reproduced, not a rights or AV verdict."
 }
