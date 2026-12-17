@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Count and audit script-v7-proposed.md. Run: python3 -I check-script-v7.py   (from this folder, or from the repository root
+"""Count and audit script-v7.md. Run: python3 -I check-script-v7.py   (from this folder, or from the repository root
    as python3 docs/media-studio/flagship/earth-stops/check-script-v7.py; files are opened relative to this file).
-   Add --block to print the count block that closes script-v7-proposed.md.
+   Add --block to print the count block that closes script-v7.md.
 
 Checks (exit 1 if any fails):
   - every sentence ends in a tag [ids, class]; class in S, D, P, M, meta, unknown (no X, no UNVERIFIED)
@@ -34,7 +34,7 @@ def has_number(plain, corpus):
     """True if `plain` occurs in `corpus` as a whole number token (not inside a longer number or a decimal)."""
     return re.search(r'(?<![\d.])' + re.escape(plain) + r'(?!\d|\.\d)', corpus) is not None
 
-body = open(os.path.join(HERE, 'script-v7-proposed.md'), encoding='utf-8').read()
+body = open(os.path.join(HERE, 'script-v7.md'), encoding='utf-8').read()
 body = body[body.index('\n## HOOK'):]
 body = body.split('\n## Count block')[0]
 src = open(os.path.join(HERE, 'sources.md'), encoding='utf-8').read()

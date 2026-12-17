@@ -1,4 +1,4 @@
-# Live status — 17 December 2026, 04:37 UTC
+# Live status — 17 December 2026, 05:16 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -19,12 +19,12 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Tested (local CPU) | D4 render lane | real NASA Blue Marble map (hash pinned, kept out of git), north up, west-to-east spin, 144 frames at 720p on four CPUs; re-checked by the principal. Not accepted for a film: procedural clouds, no 1080p render, no publication clearance |
 | Partially verified | C2 first briefs | four draft briefs (Chicxulub, Antikythera, Tides, Sun as a black hole) with opened sources; quotations re-found by the principal (20 of 20 sampled in the first two; 30 of 30 in the third, with its four derived figures recomputed); none is yet a basis for a script (central figures or the central correction rest on Wikipedia alone); a fourth draft (the Sun as a black hole) was added and script-checked the same way (37 of 37 quotations, figures recomputed); it lacks an opened source for the cooling of Earth |
 | Done | A3 re-verification of the five reference-fix deficiencies | checked by evidence on 16 Dec; finding: none of the five is fully resolved (`A3-reference-fix-verification.md`); the open parts sit in A4 and G3 |
-| Running (P0) | G1 flagship pre-production | the owner's P0 mandate of 17 Dec makes this the critical path (`P0_CRITICAL_PATH.md`). Script at draft version 6; the reference pack is in (private, by hash); first cut deterministic first (AD-19). Open before the freeze: two sentences (the Moon's tides spinning Earth back up; rock keeping pace), a review of the sentence reworded in v6, and the owner's approval of the script. No shot produced |
+| Running (P0) | G1 flagship pre-production | 17 Dec 05:16Z: script v7 audited, independently reviewed (accept with fixes) and corrected (`flagship/earth-stops/script-v7.md`, 1,370 words); it is with the owner for approval; section profiles are in the skill (`prove-init --section`). the owner's P0 mandate of 17 Dec makes this the critical path (`P0_CRITICAL_PATH.md`). Script at draft version 6; the reference pack is in (private, by hash); first cut deterministic first (AD-19). Open before the freeze: two sentences (the Moon's tides spinning Earth back up; rock keeping pace), a review of the sentence reworded in v6, and the owner's approval of the script. No shot produced |
 | Pending | D3, E1, F2–F4, G2, H1, I1, Z1 | see plan |
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now (2026-12-17T04:37Z): two workers on a cheaper model, each with its own files (section profiles and rubric floor in the skill; the Earth scene at reference level in `render/`). No GPU job, no Colab session, no open RunPod request. Dashboard and P0 list: `P0_CRITICAL_PATH.md`.
+Running now (2026-12-17T05:16Z): two workers on a cheaper model: the Earth scene at reference level in `render/`, and an independent re-review of the supervisor's offline upload core at its commit `f549d34c` (PR 139, draft, not merged). No GPU job, no Colab session, no open RunPod request. Dashboard and P0 order: `P0_CRITICAL_PATH.md`.
 
 Owner actions: `P0_CRITICAL_PATH.md` section 7 for the first film (script approval after the fact check; rights and disclosure; a listener for the sound gate; RunPod funding only if a GPU is needed; the release itself), and `PREREQUISITES.md` for the rest. The visual references and the reference-sheet approval are answered. Gemini needs nothing; a live review is not asked for.
 

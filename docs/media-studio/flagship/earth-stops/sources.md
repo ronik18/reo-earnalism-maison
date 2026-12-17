@@ -495,3 +495,5 @@ area-weighted share 0.979; sin(66.56 deg) = 0.917
 ```
 
 END OF PASS 8 ADDITIONS.
+
+Note added after the independent review of script v7 (17 December 2026, finding L5). A2.19 step (8) compares the Moon's orbital angular momentum with Earth's spin angular momentum as it is today, which is where the 0.830 share comes from. In case three the spin is zero, so the orbit then holds the whole of the pair's angular momentum; the share in step (8) is a scale for today, not for the stopped planet. Nothing spoken uses either share.
