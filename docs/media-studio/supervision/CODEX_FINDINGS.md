@@ -785,3 +785,14 @@ Read from the three coordination messages Codex relayed after the owner's author
 - **Affect and emotion: HOLD kept; no further paid affect control.** Agreed. Both panel models passed a pitch-flattened control (round r13); nothing is gained by asking them again. The r14 candidate is the audio-only MP3 of the narration, recorded as such; it is not a review of picture or of a full audiovisual master.
 - **Release-purpose reviews stay at standard coverage; the work reserve and the single ledger are unchanged.** The economy cap change (GQ-07, 1,024 to 4,096 output tokens) touches the economy profile only, which release-purpose requests do not use.
 
+
+## Stale authority wording on Gemini (Codex follow-up, 17 Dec 20:15Z)
+
+Codex named three places that still read as if live Gemini reviews were blocked or never exercised. Checked against
+the files: all three were stale. Disposition: ACCEPTED, wording only. `USAGE_BUDGET.json` (the envelope status now
+says the block ended on 17 Dec and names the limits; the Gemini summary is the ledger's December count),
+`PREREQUISITES.md` row 28 (the 16 Dec state is marked historical, the current state follows it) and
+`references/gemini-review.md` with its mirror (claims path and response schema exercised live on 17 Dec; a still,
+a video and the economy profile not yet; no model validated for pace, feeling, clean recording or loudness evenness).
+Unchanged: the US$8 and US$10 limits, the US$2.00 release reserve, the single ledger, every limitation recorded. No
+call was made for this.

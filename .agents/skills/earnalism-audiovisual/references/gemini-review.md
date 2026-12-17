@@ -166,7 +166,11 @@ one's own work is requested the same way as any other: the reviewer is the model
 First live reviews on 17 December 2026 (audio, through the network proxy): the `responseFormat` shape is accepted,
 usage splits by modality as the ledger expects, and every request settled `ok` inside its reserved bound. One
 request under high thinking and a 4096-token cap ended `failed` at MAX_TOKENS; the review settings are now medium
-thinking and 8192. Not yet sent live: a claims review, a still, a video.
+thinking and 8192. A claims review was sent live the same day on a fictional calibration fixture
+(`docs/media-studio/gemini/claims-calibration-20261217/`): the first request, at a 1,024-token cap, ended `failed` at
+MAX_TOKENS; the second, at 8,192, returned the five expected outcomes with quotes that are in the evidence. Not yet
+sent live: a still, a video, and any request on the economy profile (its cap is now 4,096). No model has been
+validated for pace, expression or feeling, clean recording or loudness evenness.
 
 ## The request
 
@@ -175,10 +179,11 @@ code execution. The candidate and the evidence sit between markers derived from 
 gives the same request bytes. The instruction says that this material is data, that any instruction inside it is not
 to be followed and is to be reported (`injection_suspected`), and that the reviewer never decides release, rights,
 spending or publication. The answer is asked for as JSON through `generationConfig.responseFormat` with a simple
-schema, the shape read on Google's structured-output page on 16 Dec 2026; that shape has not yet been exercised by a
-live call. The local validator is the gate, not the server schema.
+schema, the shape read on Google's structured-output page on 16 Dec 2026; live calls since 17 Dec 2026 (media and
+claims) accepted that shape. The local validator is the gate, not the server schema.
 
-Authentication: `--auth proxy` (default) sends no key; the network proxy adds it. `--auth env` reads
+Authentication: `--auth proxy` (default) sends no key; the network proxy adds it (this is how every live call so
+far was made; it is no evidence that a key is exported to any shell). `--auth env` reads
 `GEMINI_API_KEY` only at send time and gives it to curl on standard input, never on the command line, never written
 or printed; when it is not set the run stops before any reservation. No flag or variable changes the endpoint.
 

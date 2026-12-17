@@ -78,7 +78,7 @@
     "modal": "off by owner instruction of 15 Dec; repository ceilings are the US$100000 code ceiling, no cap in practice (owner, 9 Dec, confirmed 16 Dec); the workspace spend limit is a provider setting only the owner can change"
   },
   "pilot_envelope_usd": {
-    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read. Runway: key stored, balance read, covers the cap; no generation ordered. Gemini: key stored, prepaid by the owner, four authorised smoke requests made on 16 Dec; every further paid call is blocked by the owner. Managed GPU: Runpod named by the owner on 16 Dec; key stored and account read the same day, balance below the cap, no job. The authoritative record is spend/provider-ledger.jsonl; the figures below are a summary of it.",
+    "status": "AUTHORISED by the owner on 16 Dec 2026 (\"Yes, authorized.\" to: Is the US$75 pilot envelope (Runway 50, Gemini 10, managed GPU 15) authorised now?). Each provider's part is usable once its funded balance has been read. Runway: key stored, balance read, covers the cap; no generation ordered. Gemini: key stored, prepaid by the owner, four authorised smoke requests made on 16 Dec; further paid calls were blocked by the owner until 17 Dec, when the owner authorised quality reviews (audio, visual, audiovisual, claims against supplied evidence) inside US$8 soft and US$10 a month hard with US$2.00 kept for release reviews, one budget shared by both agents, only through eav gemini-review and the shared ledger; every other Gemini use stays unauthorised. Managed GPU: Runpod named by the owner on 16 Dec; key stored and account read the same day, balance below the cap, no job. The authoritative record is spend/provider-ledger.jsonl; the figures below are a summary of it.",
     "runway": {
       "cap": 50,
       "committed": 0,
@@ -86,7 +86,7 @@
       "actual": 0,
       "note": "no generation task created by the programme; ledger month row of 16 Dec",
       "summary_of": "spend/provider-ledger.jsonl",
-      "summarised_at": "2026-12-16T17:00Z"
+      "summarised_at": "2026-12-17T20:15Z"
     },
     "gemini": {
       "cap": 10,
@@ -95,9 +95,9 @@
         "hard_month": 10
       },
       "committed": 0,
-      "estimated": 0.000407,
+      "estimated": 1.202212,
       "actual": null,
-      "note": "estimated is the sum of the four settled smoke rows, computed from the usage the provider reported (0.000008 + 0.000285 + 0.000040 + 0.000074); no reservation is open. actual is null: the billed amount has not been read from the provider's console and the rows are marked reconciled false. Spend outside the ledger this month was taken as 0 on the owner's and the supervisor's word, not read first-hand.",
+      "note": "estimated is the ledger's counted amount for December at 2026-12-17T20:15Z: the four smoke rows of 16 Dec (0.000407), the narration review rounds r1 to r14 and two claims calibration requests of 17 Dec, each computed from the usage the provider reported; no reservation is open and no outcome is unknown. actual is null: the billed amount has not been read from the provider's console and the rows are marked reconciled false. Spend outside the ledger this month was taken as 0 on the owner's and the supervisor's word, not read first-hand.",
       "summary_of": "spend/provider-ledger.jsonl",
       "summarised_at": "2026-12-16T17:00Z"
     },
