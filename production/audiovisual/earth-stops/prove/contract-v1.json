@@ -18,7 +18,17 @@
   "source": "script-v7.md front matter; draft contract E4; AGENTS.md owner amendment of 29 November 2026"
  },
  "promise": "The film answers what would happen if Earth stopped rotating as three separate cases, says what is known, what is computed and what nobody has modelled, and makes no forecast.",
- "journey": [],
+ "journey": [
+  "The viewer is given a familiar fact, that people on the equator are already moving east, and the stake: what if the ground stopped and the air and sea did not.",
+  "The viewer is told exactly what is being asked and that there are three separate cases, so each later answer is read against the right one.",
+  "The viewer is shown the starting speed in case one, a figure meant to surprise, then sees it kept in scale: a starting speed, not a forecast, with nothing flung into space, and is told that what friction and coastlines would then do is not modelled.",
+  "The viewer learns that a slow fade is a different question from a sudden stop, and that the answer depends on how slowly the rock can keep pace.",
+  "The viewer follows the sky of a planet with no spin: the Sun rises in the west almost everywhere and the day lasts a year.",
+  "The viewer meets the limits of what is known in case three: how hot and cold that world would get is stated as not modelled, the field of a core with no spin as not answered, and NOAA's textbook wind picture as limited to today's heating.",
+  "The viewer sees the Moon's tides, the satellites and the energy of the spin put in scale, and hears that the film claims no way to make this happen.",
+  "The viewer is given three plain answers, one per case, and told none of it is a forecast.",
+  "The viewer ends on the real Earth, still turning and braking gently, with the difference between the thought experiment and the real planet stated."
+ ],
  "requirements": [
   {
    "id": "R-ref-R01",
@@ -438,7 +448,309 @@
    "text": "Earth-stops film: any shot shows a final arrangement of land and sea for a stopped Earth as a map."
   }
  ],
- "scenes": [],
+ "scenes": [
+  {
+   "scene": "es01",
+   "expectation": "The hook (shots 01 to 02): it states the equator fact and the stake, the ground stopping while the air and sea do not, within the first seconds.",
+   "must_show": [
+    "The title over the turning rendered Earth, shrinking to a question bar that stays until the stop",
+    "The rendered Earth turning west to east, with the label 'time-lapse: about 1,400 times real speed'",
+    "A 'you' marker on the equator with an east arrow and the readout '1,674 km/h'",
+    "The tags 'air moves with you' and 'sea moves with you (schematic)' as the words reach calm air and calm sea",
+    "At 'stops' the ground stops dead, with the labels 'ground: stopped' and 'air and sea: still moving east' while the cloud layer and the ocean arrows keep going east",
+    "The small inset labelled 'schematic' in which the figure keeps moving east over a ground bar that has stopped",
+    "The case tag for shot 02 reads 'Case 1: the ground stops'; shot 01 reads 'Today'"
+   ],
+   "must_not_show": [
+    "Any label pointing at a glint on the planet",
+    "Air, cloud or sea moving west relative to the ground after the stop",
+    "A picture of what the stop does to land or sea, such as damage, waves or a landscape",
+    "Any generative shot",
+    "A speed figure for the ground, air or sea other than the one spoken (the time-lapse label is not such a figure)",
+    "A ground-level view or a person's face"
+   ]
+  },
+  {
+   "scene": "es02",
+   "expectation": "The question, exactly (shots 03 to 04): the thought experiment is stated once, with what is left alone, and the three cases are named in spoken order.",
+   "must_show": [
+    "The stopped globe with the caption 'Earth held still for the question'",
+    "The dial 'turning against the stars' with fixed star dots, and the Sun icon struck through with 'not the Sun'",
+    "Three labels, 'gravity', 'the Moon' and 'our orbit', each marked 'left alone'",
+    "Three tiles in spoken order: 'Case 1: the ground stops', 'Case 2: a slow fade', 'Case 3: no spin left', holding through the pause",
+    "The case tag on both shots reads 'Today'"
+   ],
+   "must_not_show": [
+    "A named constellation or real star chart in place of invented star dots",
+    "A sentence or label that mixes two cases in one tile",
+    "Any claim that the Sun, the Moon or the orbit changes",
+    "Any generative shot"
+   ]
+  },
+  {
+   "scene": "es03",
+   "expectation": "Case one, the ground stops (shots 05 to 14): it shows the sudden stop of the ground only, the starting speeds that follow, their scale, and that the stop would not be final.",
+   "must_show": [
+    "The tile 'Case 1: the ground stops' shrinking to the corner tag, and the ground outline drawn along the equator at 'only the ground'",
+    "The Newton's first law diagram with a bus and a passenger dot moving east, east to the right and arrows labelled 'east'",
+    "The cosine curve of speed against latitude with its y-axis from zero, units km/h, and the markers '1,674 km/h', '1,184 km/h' at 45 degrees and 0 at the pole",
+    "Car, boulder and person glyphs sliding east with arrows of equal length and the label 'same starting speed'",
+    "Two bars from zero in m/s, 'equator speed 465 m/s = 1,674 km/h' and 'fastest wind NASA lists for today's Earth: 100 m/s', with the bracket 'more than 4x', then the card 'A starting speed, not a forecast'",
+    "The escape-speed bar against the equator-speed bar with the bracket '24 x'",
+    "The weight rise drawn on a labelled zoomed axis 'zoomed: 0 to 0.5 per cent' with 'about a third of a percent'",
+    "The lower-third panel 'Not modelled: what friction and coastlines would then do to the moving air and sea', with no picture of an answer",
+    "Arrows for air, sea and core still pointing east and an east arrow growing on the ground bar, labelled 'spin is conserved'",
+    "The cloud layer drifting east over the stopped ground at the same time-lapse rate as shot 02, labelled 'air, illustrative' where it first appears (shot 05) and with the time-lapse rate where the ground's speed is read out (shot 07)",
+    "The text 'Nothing would be flung into space' with the escape-speed comparison (shot 11)",
+    "The corner tag 'Case 1: the ground stops' on every shot (05 to 14)"
+   ],
+   "must_not_show": [
+    "Any arrow or motion of air or sea pointing west, or a still cloud layer while the words say air or sea moves",
+    "An end-state picture of land and sea after the stop, or any flooding, wind or damage picture",
+    "A forecast figure for wind speed after the starting moment, for damage or for deaths (the starting speeds and NASA's 100 m/s for today's Earth are the only speeds shown)",
+    "Faces or identifiable people in the glyphs",
+    "A chart axis that does not start at zero without a 'zoomed' label, or the weight rise shown without the full weight bar beside it or without the label 'zoomed: 0 to 0.5 per cent'",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es04",
+   "expectation": "Case two, the slow fade (shots 15 to 19): it makes clear that a slow spin-down is not a sudden stop, and that the sea's behaviour depends on whether the rock can keep pace.",
+   "must_show": [
+    "The tile 'Case 2: a slow fade' shrinking to the corner tag, and a spin dial falling slowly with no numbers",
+    "The cross-section inset captioned 'schematic, not to scale' with the radii '6,378 km' and '6,357 km' and the label 'about 21 km'",
+    "The centrifugal arrow at the equator, then the timeline marker '600 million years ago: about 22-hour day (one estimate)'",
+    "The slow spin-down inset: the label 'rock can flow', a sea layer on top, the text 'slowly enough for the rock to keep pace', both bulges shrinking together",
+    "The fast case captioned 'faster than rock can flow (schematic, not to scale, not a prediction)' with the sea heaping at the equator and sliding toward the poles inside the inset only, labelled 'relative to the land'",
+    "Plates in this scene with no cloud layer; the globe on the plate at the true WGS 84 flattening, any exaggerated outline only inside the inset captioned 'schematic, not to scale'",
+    "The plate credit saying the dark half is lightened where it is (shot 18)",
+    "The corner tag 'Case 2: a slow fade' on every shot (15 to 19)"
+   ],
+   "must_not_show": [
+    "A map of land and sea after the water moves poleward",
+    "The sea moving toward the poles on the plate itself rather than inside the labelled inset",
+    "A cross-section without the caption 'schematic, not to scale'",
+    "Any sentence or label that mixes the slow fade with the sudden stop",
+    "A radius difference other than the 21 km of the register",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es05",
+   "expectation": "Case three opens (shot 20): it names the case and states that core, sea and air all have no spin left.",
+   "must_show": [
+    "The card 'Case 3: no spin left' with the layer labels 'core', 'sea', 'air' appearing in spoken order, then 'spin: none'",
+    "The tile settling into the corner tag used by the later case three shots"
+   ],
+   "must_not_show": [
+    "A card or corner tag that reads anything other than 'Case 3: no spin left', or the layer labels 'core', 'sea' and 'air' missing",
+    "Any picture of Earth with a spin that is still turning under this card",
+    "Any generative shot"
+   ]
+  },
+  {
+   "scene": "es06",
+   "expectation": "Case three, the sky: the day and the year (shots 21 to 28): it shows why a stopped Earth's Sun rises in the west almost everywhere and the day lasts a year.",
+   "must_show": [
+    "The top-down diagram with the label '23 h 56 min' for one turn against the stars and '24 h' for the Sun, the angle labelled 'angle exaggerated'",
+    "The Sun marker creeping eastward against fixed star dots, labelled 'a little less than one degree a day, eastward, against the fixed stars'",
+    "The edge-on sunrise limb with the caption 'view from a point 400 km above 5 N, held still', the labels 'west' and 'east' and the Sun arrow rising on the west side",
+    "The equal-area latitude inset (sine of latitude, no coastlines) with the band within 66.56 degrees shaded as 'western half of the horizon' and the polar caps labelled 'at some longitudes, depends on how Earth stopped'",
+    "The twilight limb with the label 'sets in the east' and a year clock completing one lap at 'a year', with 'stars invented' in the plate credit",
+    "The check sum for today's Earth that adds the Sun's drift and today's spin to a '24-hour day' with a check mark",
+    "The day and night composite and the night-lights plate, each labelled 'composite built from satellite data, not a live view' and captioned 'today's lights, for place only', with the year clock lit for about half the year and then the other half",
+    "The Moon marker lapping the sky once, labelled 'about 27 days'",
+    "The caption 'today's clouds, for place only' on the first case three plate with a cloud layer (the sunrise limb, shot 23)",
+    "The plate credit 'night side lightened' on the night-lights plate (shot 27)",
+    "Corner tags: 'Today' on shots 21 and 25 (today's Earth and the check sum), 'Case 3: no spin left' on shots 22 to 24 and 26 to 28"
+   ],
+   "must_not_show": [
+    "A ground-level view or an invented landscape or sky as seen by an observer",
+    "The composite shots (26, 27) without the caption 'today's lights, for place only', or the sunrise limb (shot 23) without 'today's clouds, for place only'",
+    "A day and night composite presented as a live view or a photograph",
+    "A constellation drawn in the invented stars",
+    "A Sun rising in the east, or a polar cap presented as certainly rising in the west or the east",
+    "Any number on screen that is neither spoken nor listed in the section 'On-screen numbers and their rows (R-A2)' of direction-manifest-v4.md",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es07",
+   "expectation": "Case three, how hot and how cold (shots 29 to 32): it says plainly that this is not modelled, and uses the Moon only as a sense of scale.",
+   "must_show": [
+    "The lower-third panel 'Not modelled: how hot and how cold that world would get' over the day and night composite, with its composite label and the caption 'today's lights, for place only'",
+    "The Moon as a plain disc with the day bar 'about 29.5 of our days' and the temperature bar '-178 C' to '+117 C' marked as at the Moon's equator and credited to NASA, with the caption 'almost no air'",
+    "The full disc of today's Earth labelled 'Earth: atmosphere today', with the credit 'rendered from satellite data, not a photograph'",
+    "The two day bars, Moon and Earth with no spin ('a year'), the bracket 'about 12 x' and the caption 'a sense of scale only'",
+    "Corner tags: 'Case 3: no spin left' on shots 29, 30 and 32, 'Today' on shot 31 (today's atmosphere)"
+   ],
+   "must_not_show": [
+    "Any temperature picture, temperature map or colour scale for a stopped Earth",
+    "Any sentence, label or caption that gives a forecast of the heat or cold as fact",
+    "The Moon's range presented as Earth's range",
+    "Today's atmosphere presented as what the stopped Earth would have",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es08",
+   "expectation": "Case three, the weather (shots 33 to 35): it shows NOAA's textbook picture as limited to today's heating, and that a different rotation changes the wind pattern, without giving a weather answer.",
+   "must_show": [
+    "The single back-and-forth cell between the equator and a pole labelled 'textbook picture: no rotation, equator heated as today (NOAA)'",
+    "The lower third 'NOAA's picture assumes heating as today', struck through, then 'a day that lasts a year: not that picture', over today's clouds tagged 'Today' with 'stars invented' in the plate credit",
+    "The plain card 'Today's broad pattern of winds' with four tiles in spoken order, 'size', 'rotation rate', 'heating', 'depth of the air', then the rotation tile at the centre and the line 'change the rotation and the pattern changes'",
+    "Corner tags: 'Case 3: no spin left' on shot 33, 'Today' on shots 34 and 35"
+   ],
+   "must_not_show": [
+    "Wind arrows, jet streams, storm tracks or any weather picture for a planet whose day lasts a year; the labelled NOAA textbook cell of shot 33 (no rotation, heated as today) is the one circulation drawing allowed",
+    "Today's clouds (shot 34) shown without the 'Today' tag, or presented as the weather of a planet with no spin",
+    "The NOAA picture presented as the answer for a day that lasts a year",
+    "A forecast stated as fact, or a sentence that settles the weather question",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es09",
+   "expectation": "Case three, the magnetic field (shots 36 to 42): it states the limits of what is known, separates the limiting case from a forecast, and says the question for a core with no spin is not answered.",
+   "must_show": [
+    "The title 'The magnetic field' over the pole-on stopped globe, then the question 'Without spin, does the field vanish?' and the dial 'spin: none'; on shot 36 only, where the pole-on plate with a low-opacity cloud layer is used, the caption 'today's clouds, for place only' (where the plan's stand-in plate without a cloud layer is used, no cloud caption)",
+    "The quote line 'NASA says ...' with the spoken wording and a cross-section inset captioned 'schematic, not to scale', then the cross-section with spin arrow, liquid iron and convection columns along the axis",
+    "The tag 'limiting case: no motion in the core at all' from the first frame of the timescale bar, with the end markers '0' and '30,000 years' and the source line 'Deguen and Lasbleis, lecture notes'",
+    "The lower-third labels in spoken order: 'limiting case', 'no flow', 'not a forecast', 'a planet without spin'",
+    "The two-column card, Venus 'turns once in 243 Earth days, no field of its own' and Mercury 'turns once in 59 Earth days, a field, weaker than ours'",
+    "The lower third 'Not answered: a core with no spin'",
+    "Corner tags: 'Case 3: no spin left' on shots 36 and 39 to 42, 'Today' on shots 37 and 38 (how today's field is made)"
+   ],
+   "must_not_show": [
+    "Field lines, or any picture of the field fading or surviving on a stopped Earth",
+    "The 30,000 year figure presented as a forecast for a planet without spin",
+    "A sentence or label that states the fate of the field as settled",
+    "A claim that rotation alone creates the field, beyond the quoted NASA words",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es10",
+   "expectation": "Case three, the sea and the Moon (shots 43 to 48): it shows the Moon's two water bulges, today's tide rhythm against a stopped Earth's, and the reversed braking as direction only.",
+   "must_show": [
+    "The title 'The sea and the Moon' with two bulge outlines labelled 'near side' and 'far side' and a Moon marker, all drawn schematic and not to scale",
+    "Today's turning Earth with the bulges aligned with the Moon, a coast marker carried through them and the label 'high tide about every 12 h 25 min'",
+    "The stopped Earth with the Moon marker circling and the bulge outlines following it, a coast marker fixed on the ground, and the timeline panel 'every 12 h 25 min' then 'about every 13.7 days'",
+    "The lower third 'assumes the water follows the Moon, ignores the Sun's tides' with the Sun marker dashed and struck through",
+    "Today's Moon marker drifting outward with the label '3.8 cm a year' and a brake arrow on the spin",
+    "The tag 'direction only, not to scale, no timescale', a trailing bulge with the lag labelled 'exaggerated', the Moon stepping inward against a dashed original orbit, an Earth spin arrow starting to grow, and the inset 'Phobos is nearing Mars' with no number",
+    "Corner tags: 'Case 3: no spin left' on shots 43, 45, 46 and 48, 'Today' on shots 44 and 47 (today's tides and today's Moon)"
+   ],
+   "must_not_show": [
+    "A final or end-state arrangement of land and sea, or a coastline map, drawn for the stopped Earth",
+    "Any timescale or end state for the Moon's inward drift or the spin-up",
+    "The Sun's tides drawn as if included in the 13.7 day figure",
+    "The bulges drawn to scale or the Moon shown at a real distance",
+    "A tide figure for a real place or date",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es11",
+   "expectation": "Case three, the satellites (shots 49 to 50): it shows that a satellite that hovers today would sweep past every place on the equator over a stopped Earth.",
+   "must_show": [
+    "The title 'The satellites' with the equatorial ring at 35,786 km and a satellite dot fixed over a marked spot, the frame turning with the ground",
+    "The same view with the label 'ground: not turning', the satellite circling the ring once with the lap clock '23 h 56 min' and sweeping past the marked places, with the word 'hovering' struck out",
+    "Corner tags: 'Today' on shot 49, 'Case 3: no spin left' on shot 50"
+   ],
+   "must_not_show": [
+    "The satellite hovering over a stopped Earth",
+    "A ring or satellite drawn as a real object with real branding or a named satellite",
+    "A different period or altitude than the spoken ones",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es12",
+   "expectation": "Could anything do this (shots 51 to 52): it puts the energy of the spin in scale and says the film claims no way to make it happen.",
+   "must_show": [
+    "The question 'Could anything really do this?' then the one line '2.14 x 10^29 J = roughly 360 million years of the world's total energy supply at the 2024 rate'",
+    "The card 'Something outside Earth would have to take that spin away', then 'This film does not claim any way to make it happen'",
+    "Corner tags: 'Today' on shot 51, 'Case 3: no spin left' on shot 52"
+   ],
+   "must_not_show": [
+    "A bar chart that puts the energy and the years on one axis",
+    "A picture of an asteroid, weapon, machine or any named way of stopping the Earth",
+    "Any suggestion that the stop is likely or planned",
+    "Any energy figure other than the one spoken",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es13",
+   "expectation": "The answer (shots 53 to 58): it gives one plain answer per case, each under its own tag, and says none of it is a forecast.",
+   "must_show": [
+    "The caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?'",
+    "The panel 'Case 1: the ground stops' with car, boulder and person glyphs sliding east at '1,674 km/h', then arrows for air, sea and core and an arrow returning some spin to the rock",
+    "The panel 'Case 2: a slow fade' with the cross-section 'schematic, not to scale' where the bulges shrink together, then 'only a faster collapse' sending the sea toward the poles",
+    "The panel 'Case 3: no spin left' with the sunrise limb, 'view from a point 400 km above 5 N, held still', the caption 'today's clouds, for place only', the Sun arrow on the 'west' side, the latitude inset and the year clock completing one lap, then the pole-on Earth with the trailing bulge, the Moon marker and the Earth spin arrow growing, direction only",
+    "The card 'None of this is a forecast'",
+    "Corner tags: 'Today' on shots 53 and 58, 'Case 1: the ground stops' on shot 54, 'Case 2: a slow fade' on shot 55, 'Case 3: no spin left' on shots 56 and 57"
+   ],
+   "must_not_show": [
+    "Any sentence or panel that mixes two cases in one answer",
+    "An end-state map of land and sea",
+    "A forecast stated as fact, or the card 'None of this is a forecast' missing or hidden",
+    "The case three sunrise limb (shot 56) shown without the caption 'today's clouds, for place only'",
+    "An end state drawn for the Moon's inward drift or the spin-up",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es14",
+   "expectation": "The real Earth today (shots 59 to 63): it turns from the thought experiment to the real, gentler change in the length of the day, with each figure as sourced.",
+   "must_show": [
+    "Today's Earth turning slowly on the full-disc view, with the label 'time-lapse: about 1,400 times real speed' and the credit 'rendered from satellite data, not a photograph'",
+    "The amber chart with axis 'excess over 86,400 s, milliseconds' from 0 to 3, one bar 'about 2 ms', the note 'zoomed: only the excess is plotted, the whole day is 86,400 s' and the marks 'NASA, 2015' and 'since around 1820'",
+    "The turning Earth with the text 'NASA' and an unlabelled jittering row of marks captioned 'individual days vary, size not shown'",
+    "The top-down diagram with the ocean tide-flow arrows, a brake arrow on the spin, the Moon marker 'biggest influence' and the label 'Tides: the main brake'",
+    "The teal chart, axis 'growth of the day, milliseconds per century' from 0, with the bars '1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015' and '1.09 ms per century, shorter modern record, 1680 to 2020' and a marker 'a little under 2'",
+    "The corner tag 'Today' on every shot (59 to 63)"
+   ],
+   "must_not_show": [
+    "A truncated chart axis that makes the excess look large, or a chart without its axis label and unit",
+    "The two chart colours swapped or the two charts presented as one measurement",
+    "A number for the individual days' variation",
+    "Any figure on screen that is not listed in the section 'On-screen numbers and their rows (R-A2)' of direction-manifest-v4.md",
+    "Any stopped or end-state picture of Earth",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  },
+  {
+   "scene": "es15",
+   "expectation": "The ending and end card (shots 64 to 65): the film ends on the real Earth still turning, with the point that braking does not end at a standstill, then the end card with credits.",
+   "must_show": [
+    "Today's Earth turning with a slow pull-back, and the text 'braking ends when a day matches a lengthened month' then 'not at a standstill', staying through the silent closing hold",
+    "The Earth still moving under the final sentence and through the closing hold, with the words 'not at a standstill' on screen for at least 3 s before the end card",
+    "The end card 'Earnalism' with the credits line crediting NASA Earth Observatory, Visible Earth, Blue Marble and Earth at night via Wikimedia Commons, 'rendered by Earnalism from satellite data, clouds estimated from a satellite composite' and 'No NASA endorsement implied'",
+    "The corner tag 'Today' on shots 64 and 65"
+   ],
+   "must_not_show": [
+    "A frozen Earth or a still image under the final sentence",
+    "A stopped or end-state Earth as the final picture",
+    "A NASA insignia or any wording that implies NASA endorsement",
+    "Any new claim or number on the end card",
+    "Any generative shot",
+    "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag"
+   ]
+  }
+ ],
  "scorecard": {
   "threshold": 90,
   "dimension_floor_pct": 80,
@@ -549,10 +861,10 @@
  ],
  "budget": {
   "iterations_max": 3,
-  "colab_cu_max": 0,
+  "colab_cu_max": 60,
   "modal_usd_max": 0,
   "hosted_credits_max": 11700,
-  "wall_hours_max": 0
+  "wall_hours_max": 96
  },
  "frozen": null,
  "section": "earth-flagship",
@@ -563,9 +875,10 @@
  "notes": [
   "no regression against the best comparable approved baseline: run prove-compare",
   "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
-  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES), with the principal's decisions of 17 December 2026 applied. No threshold is left in brackets: the Earth-plate share in R-D4 was set to 35 per cent on 17 December 2026 from shot plan v3 and the render timings. Still to set before the freeze: the budget figures for narration credits, Colab units and wall hours. Script v7 is not approved by the owner.",
-  "Budget: iterations_max 3, colab_cu_max 0, modal_usd_max 0. hosted_credits_max and wall_hours_max are 0 as placeholders and are both set before the freeze (narration credits after the voice audition estimate; wall hours after the render timings).",
-  "journey and scenes stay empty until the shot plan has been independently reviewed; shot numbers in this contract are those of the approved shot plan (direction-manifest-v4.md until it is approved).",
+  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES), with the principal's decisions of 17 December 2026 applied. No threshold is left in brackets. Script v7 was approved by the owner on 17 December 2026 as the narration text (\"Approve script v7\"); the shot plan is direction-manifest-v4.md, adopted by the principal after two independent reviews.",
+  "Budget, set before the freeze from estimates, not measurements: iterations_max 3; colab_cu_max 60 (three moving clips, 1,058 frames, and their repeats; no clip has been timed on a GPU); modal_usd_max 0; hosted_credits_max 11,700 (narration: arithmetic in voice/audition-plan.md section 6); wall_hours_max 96. RunPod has no field in this contract: any RunPod job of this title stays inside the US$15 managed-GPU part of the pilot envelope on the provider ledger (US$7.47 counted on 17 December 2026), checked before every request. Raising any figure after the freeze needs the owner's words.",
+  "journey and scenes are written from direction-manifest-v4.md; shot numbers in this contract are those of that plan. They were checked against the plan and script v7 by an independent reader before the freeze (18 findings, 3 high: scene items the plan itself would have failed); the principal corrected the items on 17 December 2026 (prove/journey-scenes-review.md). The journey describes what the film sets out to give the viewer; whether a viewer is in fact hooked or surprised is not claimed and is not tested here.",
+  "Label text quoted in the scenes is the wording of direction-manifest-v4.md. What binds is the figure, the direction, the qualification (schematic, not to scale, not modelled, not answered, for place only, composite, direction only) and the case tag: a label that says the same thing in other words meets the item; a label that drops the qualification or changes a figure does not. The time-lapse label carries the speed-up computed from the shot file at render (the plan's figure is about 1,400 times); a different computed figure is stated as computed, never rounded to match.",
   "The reference pack is private and outside the repository; ZIP sha256 877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6; references R01 to R06 are cited by id only.",
   "The Esri example in the principal decision of 16 December 2026 (R-CLASSES, R-A3) is historical: the two class M sentences of script v7 are the Deguen and Lasbleis calculation.",
   "R-E4 (publication) is not mandatory; the requirement labels G1 and G2 stand for the two unnumbered bullets of the draft's section G."
