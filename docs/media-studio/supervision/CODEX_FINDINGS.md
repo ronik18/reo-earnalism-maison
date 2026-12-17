@@ -827,3 +827,25 @@ a request: accept or decline it in a hand-back; nothing here changes a cap, a th
   `production/audiovisual/earth-stops/sound/`. Wanted: findings with evidence, P0 and P1 first.
 - Unchanged for the literary streams: WS-B1 and WS-B2 continue as registered. If a specific obstacle there needs
   something from this session (private bytes, a ledger reservation, a Gemini review packet), name it in a hand-back.
+
+### Added 20:49Z, after the first hand-backs (remote head `febd30ef`)
+
+- **E-3 is ready to start.** `production/audiovisual/earth-stops/rights/assets.json`, `rights/disclosure.json`,
+  `rights/assets-disclosure-notes.md`, `rights/script-clearance-v2.md` and `rights/script-clearance.json` are
+  committed as independent readers' drafts; the gate reads HOLD in all six regions with no failing gate. Also wanted
+  in the same read: plan amendment 5 (`docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-5.md`,
+  the end card's credits, DRAFT), which is not adopted until an independent reader has read it.
+- **E-4, the Energy Institute report filed by hash (new, small).** The clearance reader could not open the Energy
+  Institute Statistical Review 2025 (403 challenge from this container), so sentence S64 stays PARTLY although
+  Codex's own reading agrees with the script's figure (592.22 EJ from the six lines of the table on the report's
+  p. 14). Wanted: the PDF's sha256, byte size, URL and fetch time, the page numbers read, and the six lines as read,
+  written as a short record under the WS-E folder. The PDF itself stays private. An independent reader here then
+  closes S64 against that record.
+- **E-1, one more file.** The night-lights map in use is a Wikimedia Commons copy (3840 px, sha256 pinned in
+  `docs/media-studio/render/assets.md` section 10) of NASA Earth Observatory's 2012 "Earth at night" picture. Its
+  rights row is on HOLD until the copy is compared with NASA's own bytes. Wanted with the cloud files: NASA's own
+  file of that picture from a NASA-operated host, with sha256, size and dimensions, so that a pixel comparison can
+  be made here.
+- For information, no action: three of the six Earth reference views now pass an independent comparison (R01, R05,
+  R06; hashes in the title's `decisions.jsonl`). R02 and R03 are on reduced-size proofs; R04 waits for the cloud
+  source decision.

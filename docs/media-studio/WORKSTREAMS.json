@@ -294,7 +294,7 @@
   },
   {
    "id": "WS-E",
-   "title": "Earth flagship support: NASA's own cloud bytes from the owner's machine, a second render host, reciprocal review of the rights and sound records",
+   "title": "Earth flagship support: NASA's own cloud bytes from the owner's machine, a second render host, reciprocal review of the rights and sound records, the Energy Institute report filed by hash",
    "requirements": [
     "owner amendment A (cloud asset)",
     "owner amendment E (specific engineering obstacles)",
@@ -309,11 +309,11 @@
    "claimed_paths": [
     "production/audiovisual/earth-stops-second-host/ (new)"
    ],
-   "acceptance": "E-1: NASA's own files of Visible Earth record 57747 (cloud_combined_8192.tif, or the two 21600 hemisphere files) fetched from a NASA-operated host, with sha256, size, dimensions, response headers and time, handed over through the existing private media mechanism; no third-party mirror without a comparison against NASA's own 2048 file. E-2: the deterministic Earth lane set up on the owner's Mac from the pinned inputs, one agreed frame rendered and compared with this session's frame (hash or measured difference), and the measured time per 1080p frame on that machine; rendering of assigned frame ranges only after the stills pass. E-3: reciprocal review of rights/assets.json, rights/disclosure.json and the sound chain's records when they are handed back. No paid call, no new provider, no edit of the render lane's code or of any path outside the claimed folder (records only: hashes, headers, timings; media bytes stay private).",
+   "acceptance": "E-1: NASA's own files of Visible Earth record 57747 (cloud_combined_8192.tif, or the two 21600 hemisphere files) fetched from a NASA-operated host, with sha256, size, dimensions, response headers and time, handed over through the existing private media mechanism; no third-party mirror without a comparison against NASA's own 2048 file. E-2: the deterministic Earth lane set up on the owner's Mac from the pinned inputs, one agreed frame rendered and compared with this session's frame (hash or measured difference), and the measured time per 1080p frame on that machine; rendering of assigned frame ranges only after the stills pass. E-3: reciprocal review of rights/assets.json, rights/disclosure.json and the sound chain's records when they are handed back. E-4: the Energy Institute Statistical Review 2025 read in a browser and filed as a record (sha256, size, URL, time, pages read, the six table lines), the PDF staying private; E-1 also covers NASA's own file of the 2012 night-lights picture. No paid call, no new provider, no edit of the render lane's code or of any path outside the claimed folder (records only: hashes, headers, timings; media bytes stay private).",
    "dependencies": [
     "WS-A1 pinned inputs (docs/media-studio/render/assets.md) and the private media handoff"
    ],
-   "status": "REQUESTED 17 Dec 20:35Z (supervision/CODEX_FINDINGS.md, section 'Requests to Codex'); not yet accepted by Codex",
+   "status": "REQUESTED 17 Dec 20:35Z, extended 20:49Z with E-4 and the night-lights file (supervision/CODEX_FINDINGS.md, section 'Requests to Codex'); E-3 can start at febd30ef; not yet accepted by Codex",
    "next_action": "Codex accepts or declines each item; E-1 first",
    "blocker": null,
    "evidence": [
