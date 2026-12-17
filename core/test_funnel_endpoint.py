@@ -3,6 +3,8 @@ import io
 import json
 import tempfile
 from datetime import date
+from types import SimpleNamespace
+from unittest import mock
 
 from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
@@ -22,6 +24,7 @@ def body(*rows):
 
 
 VIEW = {"event": "title_viewed", "title": EN}
+LIMITER_INSTANT = 1795000900.25  # 40.25 s after a minute starts (1795000860 is a multiple of 60)
 
 
 class FunnelEndpointTests(TestCase):
@@ -129,11 +132,18 @@ class FunnelEndpointTests(TestCase):
         self.assertEqual(self.total(), 0)
 
     def test_61st_request_in_window_is_429_with_retry_after(self):
-        for _ in range(60):
-            self.assertEqual(self.post(body(VIEW)).status_code, 204)
-        r = self.post(body(VIEW))
+        # The limiter counts in fixed wall-clock windows (accounts.services.check_rate: int(time.time()) // 60 for
+        # this policy). Sixty-one real-time requests that straddle hh:mm:00 are split over two counters and the 61st
+        # is let through (CI, 16 Dec 2026: 204 != 429 at 10:30:00 UTC). Hold the clock the limiter reads at one
+        # instant, 40.25 s into a minute, for all 61 requests. Only the limiter's clock is held: the row's
+        # expires_at and the counter's day still come from the real clock and do not decide the count.
+        with mock.patch("accounts.services.time", SimpleNamespace(time=lambda: LIMITER_INSTANT)):
+            for _ in range(60):
+                self.assertEqual(self.post(body(VIEW)).status_code, 204)
+            r = self.post(body(VIEW))
         self.assertEqual(r.status_code, 429)
-        self.assertIn("Retry-After", r)
+        # 20 s is what is left of the held minute, so this also fails if the limiter stops reading the held clock.
+        self.assertEqual(r["Retry-After"], "20")
         self.assertEqual(self.total(), 60)
 
     def test_response_has_no_set_cookie_and_session_untouched(self):

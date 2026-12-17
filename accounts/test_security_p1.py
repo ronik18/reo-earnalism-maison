@@ -24,7 +24,8 @@ def _no_network(*args, **kwargs):
 # account-failure cap, 600 s and others for check_rate). A burst that straddles a
 # window edge is split across two counters and never reaches the cap, so these
 # tests pin the clock the services read to one instant (400 s into a 900 s window,
-# 100 s into a 600 s one) instead of racing the real clock.
+# 100 s into a 600 s one, 40 s into a 60 s one, 1300 s into a 3600 s one) instead of
+# racing the real clock. Other test modules that count against a window use it too.
 FIXED_INSTANT = 1795000500 + 400.25
 
 
