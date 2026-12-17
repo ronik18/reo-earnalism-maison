@@ -1,0 +1,109 @@
+{
+ "schema": "eav.narration-verification/1",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.1.md",
+  "sha256": "4183778abd993f90e5e5848df4e118878f3b899f3b99485be945f42f90a148ee"
+ },
+ "reading_copy": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.1-reading.md",
+  "sha256": "3007c192defd8bb8a33218847a60309a48e73f330e842e9b95ca33d467581cd7",
+  "note": "the script record without its source tags; the takes were checked against this text"
+ },
+ "recognisers": [
+  "whisper small.en (sherpa-onnx, local)",
+  "parakeet tdt 0.6b v2 (sherpa-onnx, local)"
+ ],
+ "differences_heard_by_both": 0,
+ "summary": {
+  "passages": 12,
+  "verdicts": {
+   "CLEAN": 10,
+   "NAME-CHECK": 1,
+   "ONE-RECOGNISER": 1,
+   "DEFECT": 0
+  },
+  "overall_wpm": 155.2,
+  "lufs_i_min": -25.8,
+  "lufs_i_max": -23.6
+ },
+ "open": [
+  "passage 8: two surnames no recogniser can confirm",
+  "passage 12: one recogniser hears 'spins' for 'spin still' (judged a word-boundary ambiguity)",
+  "pace, pauses, naturalness and feeling are not judged by a recogniser"
+ ],
+ "takes": [
+  {
+   "id": "p01-t01",
+   "file": "voice/takes-20261217/p01-t01.mp3",
+   "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17"
+  },
+  {
+   "id": "p02-t01",
+   "file": "voice/takes-20261217/p02-t01.mp3",
+   "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0"
+  },
+  {
+   "id": "p03-t01",
+   "file": "voice/takes-20261217/p03-t01.mp3",
+   "sha256": "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34"
+  },
+  {
+   "id": "p04-t01",
+   "file": "voice/takes-20261217/p04-t01.mp3",
+   "sha256": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45"
+  },
+  {
+   "id": "p05-t01",
+   "file": "voice/takes-20261217/p05-t01.mp3",
+   "sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3"
+  },
+  {
+   "id": "p06-t02",
+   "file": "voice/takes-20261217/p06-t02.mp3",
+   "sha256": "59b94faa21c7bb2e44ee185aecd524f7832af1f5426f11905e35a86cb9121049"
+  },
+  {
+   "id": "p07-t01",
+   "file": "voice/takes-20261217/p07-t01.mp3",
+   "sha256": "087cd1c8cee94b515ff0c8718d649fa9e52aea3e60ecebb19afbfc0b21584150"
+  },
+  {
+   "id": "p08-t03",
+   "file": "voice/takes-20261217/p08-t03.mp3",
+   "sha256": "b020ddfd1af30c99d8e031b9c88f2c04d018a03fede17d65b30a097acc1f261a"
+  },
+  {
+   "id": "p09-t01",
+   "file": "voice/takes-20261217/p09-t01.mp3",
+   "sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb"
+  },
+  {
+   "id": "p10-t01",
+   "file": "voice/takes-20261217/p10-t01.mp3",
+   "sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465"
+  },
+  {
+   "id": "p11-t01",
+   "file": "voice/takes-20261217/p11-t01.mp3",
+   "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad"
+  },
+  {
+   "id": "p12-t01",
+   "file": "voice/takes-20261217/p12-t01.mp3",
+   "sha256": "d62aa39b7506751139768cc21754b1d1e34c75df66223ef2c6de2040c6cb976f"
+  }
+ ],
+ "derived_from": [
+  "voice/takes-20261217/takes-v2.json",
+  "voice/takes-20261217/narration-verification-v2.json",
+  "voice/takes-20261217/.media.json"
+ ],
+ "hearing": {
+  "status": "HOLD",
+  "kind": null,
+  "by": null,
+  "at": null,
+  "note": "nobody and nothing that hears has judged the corrected narration; the preview was sent to the owner on 17 December 2026"
+ },
+ "written_at": "2026-12-17T12:11Z"
+}

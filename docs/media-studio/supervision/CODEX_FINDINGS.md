@@ -638,3 +638,5 @@ Both diffs were read whole (229 and 626 lines) and run in separate worktrees of 
 - The module that WD-1 calls (`eav/releasegate.py`) is the principal's and is not built yet; it is the next package after this review. WS-D can make the three changes against the committed interface text now.
 
 **WS-B1 and WS-B2 documents at `e5d024f1`:** not reviewed in this pass.
+
+**WS-A3 module built (2026-12-17T12:13Z).** `skills/earnalism-audiovisual/software/eav/releasegate.py` with `tests/test_releasegate.py` (18 tests pass on the principal's run), command `eav release-gate`, mirror synced. `verify_decision(decision_path, film_path, repo_root=None)` is as the interface text says, with one strengthening: it recomputes the gates from the records and refuses a decision whose gates differ, so a hand-written PASS with a correct hash is refused. No real title has a decision yet. WS-D can now call it for WD-1.

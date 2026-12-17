@@ -13983,6 +13983,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
             "gemini-review": lambda a: _growth("gemini_review", "cmd", a),
             "audio-check": lambda a: _growth("audiocheck", "cmd", a),
+            "release-gate": lambda a: _growth("releasegate", "cmd", a),
             "bench-plan": lambda a: _growth("benchplan", "cmd", a),
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "edgegate": cmd_edgegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
@@ -14193,6 +14194,8 @@ def _parser():
     benchplan.add_parsers(sub)
     from . import audiocheck
     audiocheck.add_parsers(sub)
+    from . import releasegate
+    releasegate.add_parsers(sub)
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
