@@ -1,0 +1,34 @@
+{
+ "body_bytes": 7394,
+ "body_sha256": "2d00f135ded9dd5d9e8c9a87e111e3525fe73edb2d6cd70934020de3b5071c19",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a04#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [], \"answers\": [{\"id\": \"w1\", \"answer\": \"yes\", \"note\": \"Matches script word for word.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words, numbers, and terms pronounced clearly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"Voice sounds natural without synthetic artefacts.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"Steady, comfortable documentary pace.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Natural pauses at sentence and clause boundaries.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"Engaged delivery with appropriate emphasis.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"Clean recording free of noise or distortion.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"Complete from first word to last.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 224,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 224
+   }
+  ],
+  "promptTokenCount": 2643,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1927
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 716
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1065,
+  "totalTokenCount": 3932
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9154,
+ "body_sha256": "61e87bee861dafc7ddf8c1f5390c23baa5ee64c0783e8236374f0654df76668b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a12#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words in the audio match the script word for word in the exact order.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word, including numbers and terms like 12 hours and 25 minutes, 13.7 days, and 3.8 centimetres, is pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural and consistent throughout, with no metallic timbre, glitches, clicks, warbling, or abrupt loudness changes.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration pace is steady and comfortable for a documentary listener, neither rushed nor dragging.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries with no overly long silences inside sentences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and well-modulated, placing appropriate emphasis on key terms and contrasts.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins cleanly at the first word 'Then' and ends completely after the final word 'up'.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 445,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 445
+   }
+  ],
+  "promptTokenCount": 3514,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1976
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1538
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1276,
+  "totalTokenCount": 5235
+ }
+}

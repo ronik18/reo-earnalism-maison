@@ -1,0 +1,127 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "13f5a2d8367248dd27b0e4bf5701f35837e077eb73b20189337727e3f00a0411"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a03#1",
+ "identity": "5b9f34af57e0393d3bda75a8ae67d60627693faeeb47c6bb0130591037ab4f1e",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "The narrator adds an extra phrase ('the way Phobos is nearing Mars') at the end (00:52-00:55) that is not in the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and technical terms are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural with no synthetic artefacts, glitches, clicks, or abrupt loudness changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary listener."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are naturally placed at clause and sentence boundaries with no overly long silences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged, well-paced, and appropriately emphasised for a science documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no noticeable background noise, hiss, hum, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording starts cleanly at the first word and finishes cleanly without cutting off any words."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:52-00:55",
+    "observation": "The narrator adds the phrase 'the way Phobos is nearing Mars' after 'begin to spin Earth up', which is not present in the script.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a03/packet.json",
+  "sha256": "6ba976ae8f76deed757012f544a2813320fd8c511d06fea092f976dc2b6e8e75"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "13f5a2d8367248dd27b0e4bf5701f35837e077eb73b20189337727e3f00a0411",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "45a9e2bedd15defbc6374033299a5273f5d9bd8744cef0f4d7fbe3b6a615185a",
+ "result_sha256": "19263579ba8c30482d6edebe720533186bacc954d89014fc3886564c25490276",
+ "review_id": "es-narr-r10-a03",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1639,
+   "text": 1938
+  },
+  "output_tokens": 1965
+ },
+ "usage_usd": "0.020103",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:44:03Z"
+}

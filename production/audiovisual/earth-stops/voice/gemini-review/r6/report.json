@@ -1,0 +1,242 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r6",
+ "model": "gemini-4-neon",
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w2": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w3": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w4": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w5": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w6": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w7": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w8": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r6-a02",
+   "role": "control_real",
+   "take": "p04-t01",
+   "defect": "one extra word ('only')",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r6-a05",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ee4d9377674a9db5b734a1830ad5941d6c1bab86dd85192cba03a5405f06aa94"
+  },
+  {
+   "review_id": "es-narr-r6-a06",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "3 s of silence inside a sentence",
+   "expect": {
+    "w5": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "no",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w5",
+     "locator": "00:13-00:16",
+     "observation": "There is an unnatural silence of approximately 3 seconds mid-sentence between the words 'size,' and 'so', exceeding the 1.5-second limit.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "a053f5f668cff8a393a0105d717203d0347700eb85ff3e568af940471ac0cd82"
+  },
+  {
+   "review_id": "es-narr-r6-a07",
+   "role": "control_real",
+   "take": "p06-t01",
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r6-a08",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "ends in the middle of the last word",
+   "expect": {
+    "w8": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "no"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:23",
+     "observation": "The final word 'hovering' is incomplete; only 'hov-' is heard before the audio ends.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w8",
+     "locator": "00:23",
+     "observation": "The recording cuts off abruptly in the middle of the last word 'hovering', leaving it truncated as 'hov-'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "7856f6d18a2d180da62d8274c210aceb0837c1c3a029442cfb9b95a147a7cdf5"
+  },
+  {
+   "review_id": "es-narr-r6-a09",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "played 1.45 times faster",
+   "expect": {
+    "w4": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "da0598dc414f2254dd6013a8f71e6f9f0f0ec53e770fae2c5901009e7b5bf2c1"
+  },
+  {
+   "review_id": "es-narr-r6-a11",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "no",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w7",
+     "locator": "00:00-00:22",
+     "observation": "Noticeable room echo and reverberation throughout the recording.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "2eaabcf3736e1efb5d832b77d32f429ef0be642cf28abf591a8ed488ea75b918"
+  },
+  {
+   "review_id": "es-narr-r6-a13",
+   "role": "control_real",
+   "take": "p03-t01",
+   "defect": "'NASA lists' where the text says 'listed'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r6-a16",
+   "role": "control_real",
+   "take": "p09-t01",
+   "defect": "one extra clause (about Phobos)",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  }
+ ],
+ "takes": [],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

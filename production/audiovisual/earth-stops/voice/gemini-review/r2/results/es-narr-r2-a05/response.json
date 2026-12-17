@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5937,
+ "body_sha256": "72304fe6c65e5000b6d29c55c29f4b55a4bd1738ecedab6d896fc1692ce29d68",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a05#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text verbatim.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, including numbers and technical terms, are pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural, with no detectable synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is clear, professional, and well-suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are well-placed at grammatical boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is appropriately engaged and measured.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio recording quality is clean, with no background noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 342,
+  "promptTokenCount": 3389,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1467
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 729,
+  "totalTokenCount": 4460
+ }
+}

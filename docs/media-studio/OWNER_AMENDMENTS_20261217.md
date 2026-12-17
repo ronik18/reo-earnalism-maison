@@ -1,7 +1,7 @@
 # Owner amendments of 17 December 2026 (after the P0 mandate)
 
-Two messages from the owner, received in the session on 17 December 2026 at about 10:05 UTC and 10:20 UTC. Each is
-kept word for word below. Neither cancels an earlier requirement; both say so. How they are carried out is recorded in
+Three messages from the owner, received in the session on 17 December 2026 at about 10:05 UTC, 10:20 UTC and (section C)
+17:55 UTC. Each is kept word for word below. Neither cancels an earlier requirement; both say so. How they are carried out is recorded in
 `P0_CRITICAL_PATH.md`, `WORKSTREAMS.json` and the Earth title's `decisions.jsonl`.
 
 ---
@@ -215,3 +215,78 @@ long-term automation package.
 
 Our target remains ₹9 lakh per month from YouTube content revenue, treated as a commercial objective, not a guaranteed
 prediction. Production decisions must be validated against actual audience response and production economics.
+
+---
+
+## C. Gemini quality-assurance authorisation (received in the session on 17 December 2026 at about 17:55 UTC)
+
+A third message from the owner, kept word for word below. It lifts the earlier block on paid Gemini review calls for
+the purposes it lists, and for nothing else.
+
+Effective immediately, I authorize autonomous use of the existing Earnalism Gemini Developer API for independent audio,
+visual and audiovisual quality assurance.
+
+This supersedes my earlier instruction prohibiting additional paid Gemini review calls, exclusively for the purposes
+described below.
+
+Financial controls
+
+* Retain the existing $8 monthly soft threshold and $10 absolute monthly hard limit.
+* Crossing the soft threshold does not require my manual approval. Prioritize essential release-blocking reviews within
+  the remaining authorized budget.
+* Enforce the hard limit through the existing shared spending ledger, including concurrent reservations, estimated
+  costs, unsettled usage and bounded retries.
+* Claude and Codex must share this single budget, not maintain separate $10 allowances.
+* Do not purchase credits, recharge accounts, increase limits or activate additional paid services.
+
+Autonomous quality assurance
+
+Use Gemini as an independent multimodal reviewer for:
+
+* Narration accuracy, pronunciation, expression, pacing and listening experience.
+* Script-to-audio fidelity.
+* Character, object and environmental consistency.
+* Visual artifacts, cinematic composition and motion quality.
+* Scene transitions, audio synchronization and storytelling coherence.
+* Scientific accuracy and source fidelity.
+* Complete audiovisual release-candidate assessment.
+* Independent verification of corrections made by Claude or Codex.
+
+Select the most cost-efficient available Gemini model that demonstrably supports the required audio or video
+inspection. Validate its actual review capabilities before relying on its verdict.
+
+Do not confuse transcription, frame sampling or technical metrics with complete audiovisual acceptance. Record any
+uninspected portions or modality limitations.
+
+Intelligent resource optimization
+
+Use deterministic checks and existing local tools first. Invoke Gemini where perceptual or semantic judgment adds
+genuine value.
+
+Cache reviews by artifact hash, model and rubric version. Reuse valid findings, avoid duplicate requests, and review
+only affected segments after targeted corrections wherever sufficient.
+
+Reserve sufficient monthly budget for independent final-master reviews.
+
+Immediate execution
+
+Review `narration-preview-v3.mp4` against its corresponding approved script. Resolve outstanding narration defects and
+proceed with the Earth flagship production once the applicable acceptance gates pass.
+
+Extend the same workflow to Thakurda, The Selfish Giant and all subsequent Earnalism audiovisual productions.
+
+Permanent integration
+
+Incorporate this standing authorization into the canonical EAV skill, governance records, spending policy, production
+contracts and Claude–Codex collaboration mechanism.
+
+Claude and Codex should autonomously request reviews through the existing shared Gemini integration, act upon
+actionable findings, perform targeted remediation and independently verify corrected outputs.
+
+Neither agent should wait for my individual approval of routine Gemini quality reviews within the authorized limits.
+
+Preserve all copyright, privacy, licensing, scientific accuracy, spending and publication safeguards. Gemini's judgment
+does not constitute legal clearance or override mandatory release gates.
+
+Commit, test and integrate the validated changes using the existing ownership protocol. Continue production without
+unnecessary interruptions.

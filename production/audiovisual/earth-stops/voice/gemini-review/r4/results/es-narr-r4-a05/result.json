@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r4-a05#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r4-a05#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration matches the text verbatim with no added, omitted, or replaced words."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every word is articulated clearly and correctly."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "A persistent metallic/robotic acoustic artifact is present on the voice throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The reading pace is well-measured and comfortable."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries without excessive silence."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Inflection and emphasis appropriately convey the meaning of the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean without audible background noise, hum, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins before the first word and finishes after the last word without cutoffs."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w3",
+    "locator": "00:00-00:23",
+    "observation": "The vocal track has an unnatural, robotic and metallic timbre throughout the recording.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r4-a05/packet.json",
+  "sha256": "ffb0b6e65d7b68a2a9860f7ab8e77d0413da8b94540931095eec1f9e5f7db86a"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "b76ccb11d9c870ff6fbe44b85a8f51fdf7a1a1bcf77cd83cbb76fbb2b749126e",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "177de09647719aec4e2d785a286bc1bca89414de92481c111bea3d93123759e5",
+ "result_sha256": "2c700803486534e7a6bcad36cc91ce7c7da26e09914c6e3dfb08fe033d9e2472",
+ "review_id": "es-narr-r4-a05",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 564,
+   "text": 1311
+  },
+  "output_tokens": 1401
+ },
+ "usage_usd": "0.006660",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:11:04Z"
+}

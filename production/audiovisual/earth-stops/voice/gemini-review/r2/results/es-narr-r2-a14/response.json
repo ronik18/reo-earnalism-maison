@@ -1,0 +1,28 @@
+{
+ "body_bytes": 10206,
+ "body_sha256": "86dc5a99594d5082e42f0305114088cb620665ed2e4514b2c099e0eb7242decb",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a14#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:32\",\n      \"observation\": \"The narrator says '45' instead of the written 'forty-five' when reading the phrase 'at forty-five degrees'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator reads '45' instead of 'forty-five'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are appropriate.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and well-suited to the text.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 396,
+  "promptTokenCount": 3624,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2112
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1512
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1802,
+  "totalTokenCount": 5822
+ }
+}

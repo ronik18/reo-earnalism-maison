@@ -57,14 +57,21 @@ result says `bound_exceeded` and the run exits 1 until that is explained.
 
 ## Money and retries
 
-- Request id `gr.<review_id>`; purpose work; provider gemini, project earnalism.
+- Request id `gr.<review_id>`; purpose work, or release with `--purpose release`; provider gemini, project earnalism.
+- `release_reserve_usd` (US$2.00) of the hard maximum is kept for purpose release: a final master, or the check of a
+  correction a release waits for. Other work stops at US$8.00, the soft threshold; a release review goes on to the
+  hard maximum and is not moved to the economy profile. The purpose is recorded in the ledger row and the result.
+- A price read with a `valid_through` day (a promotional rate) reserves nothing after that UTC day; a reservation
+  made before it still settles.
 - The ledger refuses past the US$10 monthly hard maximum (open reservations, unknown attempts and the billing
   baseline included), without a readiness receipt, without a baseline for the month, or for a price not read
   first-hand. A refusal means no request.
-- Past the US$8 soft threshold the standard reservation is released (never sent) and the review re-planned as the
+- Where a policy keeps no release reserve (or a smaller one), a work review past the soft threshold has its
+  standard reservation released (never sent) and is re-planned as the
   economy profile (`gr.<review_id>.eco`: the policy's cheaper qualified model when it can be reserved, else the same
   model, the economy output cap and low media resolution). Every item stays. When economy cannot cover every item,
-  when the packet forbids it, or with `--on-soft hold`, the review is HELD (exit 3) for the owner.
+  when the packet forbids it, or with `--on-soft hold`, the review is HELD (exit 3): it waits for the next month or
+  for a release purpose; crossing the soft threshold itself needs no approval from the owner.
 - A transport error, an HTTP status other than 200, usage that cannot be priced (missing, partial, or not adding up)
   or an unexpected model version settles `unknown`: the worst case stays counted, nothing is retried, and the
   attempt is reconciled from the provider's record (`provider-spend settle --billed-usd`).
@@ -81,16 +88,76 @@ result says `bound_exceeded` and the run exits 1 until that is explained.
   request. One out folder is locked for the whole run; across folders the ledger's own lock decides, and only one
   run of a review id is ever sent.
 - A held review has used up its standard attempt number (the reservation was released, never sent). Run a held
-  review again under a new `review_id` once the owner has decided; a second run of the same id ends at
+  review again under a new `review_id` when the budget allows; a second run of the same id ends at
   `max_attempts` without a request.
 
-## Not yet proven by a live call
+## Standing authority (owner, 17 December 2026)
 
-Tested offline only, with a fake transport and the real CLI, ledger and policy. No review request has been sent to
-Gemini (the four smoke receipts of 16 Dec 2026 used the ledger, not this adapter). Unproven until one is: that the
-`responseFormat` shape is accepted, and that a real response's usage splits by modality as the ledger expects. The
-money bound does not rest on either: it is the model's input ceiling and the output cap. A first live review needs
-the owner's go-ahead and stays inside the monthly limits.
+"Effective immediately, I authorize autonomous use of the existing Earnalism Gemini Developer API for independent
+audio, visual and audiovisual quality assurance." The words are saved whole in
+`docs/media-studio/OWNER_AMENDMENTS_20261217.md` (section C) and summarised in `AGENTS.md`. What follows from them:
+
+- A quality review inside the limits needs no approval from the owner: narration, script-to-audio fidelity,
+  consistency, picture and motion, transitions and sync, scientific accuracy against opened sources, a whole release
+  candidate, and the check of a correction. Every title.
+- One budget for both parties: US$8 soft and US$10 hard a month, in the one shared ledger. No purchase, recharge,
+  raised limit or new paid service. Search grounding, tools and any use that is not a quality review stay refused.
+- "Gemini's judgment does not constitute legal clearance or override mandatory release gates."
+- Deterministic checks first; a model where hearing or seeing adds something; a review is cached by what it is.
+
+## What a model is relied on for: known-answer controls
+
+"Validate its actual review capabilities before relying on its verdict." A model's answer to a check is relied on
+only when the same model, under the same settings, has caught planted defects for that check:
+
+1. Make controls from the title's own material: one defect each, made by a tool or recorded on purpose, and verified
+   by measurement or by a second witness before use. Send them blind, mixed with clean takes, under neutral ids.
+2. A check is validated for a model when every control for it drew a "no" on that check and no clean take drew a
+   false one. A check with no control is not validated: its answers are notes. One control is thin: say how many.
+3. What no model catches goes to a meter if a meter can read it, and the same controls must trip the meter. What
+   neither a validated check nor a meter covers is written down as not inspected.
+4. The verdict record names, per attribute, who covered it: a validated model check, a measurement, or nobody.
+
+First use, the Earth flagship's narration (`production/audiovisual/earth-stops/voice/gemini-review/`): five models
+were screened. None reported hard clipping or added hiss and none reported a monotone; those are read by
+`voice/narration_meters.py`. Pronunciation, glitches, a mid-sentence silence and a cut-off ending were caught by a
+two-model panel under medium thinking. Minimal thinking caught nothing and invented differences. A model that
+transcribes well is not thereby a listener.
+
+"Do not confuse transcription, frame sampling or technical metrics with complete audiovisual acceptance. Record any
+uninspected portions or modality limitations." A segment-by-segment review has not heard the joins; a low-bitrate
+proxy has not shown the grain; say so in the record.
+
+## One review, one request
+
+A review's identity is its candidate bytes, evidence texts, questions, instruction, model, model version and
+generation settings; never its `review_id`, its folder or who asked. Before any reservation the identity is claimed
+in `gemini-review-identities.jsonl` beside the ledger, under the ledger's own lock:
+
+- done under any id: the finished result is returned (`cached.json` in the new folder points at it); no reservation,
+  no request. If its file is not readable here, the run stops and names the result's hash: get it through the
+  exchange, do not pay twice.
+- held by a run that has not ended (in flight, crashed): nothing is sent under another id. The same id takes its
+  own claim up again.
+- a run that ended with no answer (refused, held, failed, unknown outcome) frees the identity.
+
+A changed script, checklist, model or setting is another review. A folder's finished result is returned only for
+the same model and settings; anything else stops and asks for a new folder.
+
+## Two parties, one ledger
+
+The integration owner's session holds the credentials path, the ledger and the identity file, and is their only
+writer. The other party does not call Gemini and keeps no copy of the ledger: it files a packet (the candidate's
+hash, the evidence, the questions, the model it asks for, and whether a release waits on it) through the exchange,
+and gets back the result file and its hash. Either party may ask for the other's review to be re-read. A review of
+one's own work is requested the same way as any other: the reviewer is the model, the controls are the proof.
+
+## Proven by live calls
+
+First live reviews on 17 December 2026 (audio, through the network proxy): the `responseFormat` shape is accepted,
+usage splits by modality as the ledger expects, and every request settled `ok` inside its reserved bound. One
+request under high thinking and a 4096-token cap ended `failed` at MAX_TOKENS; the review settings are now medium
+thinking and 8192. Not yet sent live: a claims review, a still, a video.
 
 ## The request
 

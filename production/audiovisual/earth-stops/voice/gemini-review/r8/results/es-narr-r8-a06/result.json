@@ -1,0 +1,133 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r8-a06#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 3
+ },
+ "final_key": "gr.es-narr-r8-a06#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All script words appear in order with no additions or omissions."
+   },
+   {
+    "answer": "no",
+    "id": "w2",
+    "note": "\"satellite\" is mispronounced twice (00:02-00:03 and 00:15-00:16)."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "Synthetic glitches distort \"satellite\" at 00:02-00:03 and 00:15-00:16."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Comfortable documentary pace throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Natural pauses at clause and sentence boundaries, all under 1.5s."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Engaged documentary delivery with appropriate emphasis."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Clean recording free of noise, hiss, hum, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Complete from first word to last with no cutoffs."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w2",
+    "locator": "00:02-00:03",
+    "observation": "\"satellite\" is mispronounced as \"satellade\".",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w2",
+    "locator": "00:15-00:16",
+    "observation": "\"satellite\" is mispronounced as \"satellady\".",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w3",
+    "locator": "00:02-00:03, 00:15-00:16",
+    "observation": "Synthetic pronunciation glitches on \"satellite\" in both instances.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r8-a06/packet.json",
+  "sha256": "4c43752e52c94a93d9ee172440d07158041bc8d445a20309bcdb4da28146cb93"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "ee5530d1fdc891d229e282d1360ce6b541174baf165c65e6569946f03a4e9a68",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "55a37895330382c80d3d0fda24bf9a4aa74e7d8407cbd0ff7d89cb13b2d79f92",
+ "result_sha256": "29f501738f3608fa9241218b14be80f24676604e499590daa5d5f0d6c01c6336",
+ "review_id": "es-narr-r8-a06",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 733,
+   "text": 2017
+  },
+  "output_tokens": 2173
+ },
+ "usage_usd": "0.020423",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:31:26Z"
+}

@@ -1,0 +1,959 @@
+{
+ "schema": "earth-stops.narration-listening/1",
+ "title": "earth-stops",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.3.md",
+  "sha256": "a8f3bfd6e662c371169c2a23e35c57eec74c414be37a5731267c69836fe025d1"
+ },
+ "what": "every selected take of the narration recorded for script v7.3, heard whole, one take per request, by two Gemini models that take audio as input; each model's answers are relied on only for the checks on which it caught every known-answer control; deterministic meters cover what the models did not catch",
+ "authority": "owner, 17 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261217.md section C): Gemini as an independent reviewer for quality assurance, inside the shared month budget. A model's listening is advisory: it is not the owner's listening, not a release sign-off and not legal clearance.",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+ },
+ "capability_rule": "a model's answers on a check are relied on only if, at the settings used, it answered 'no' on that check for every control made for it; a check no panel model validated is covered by a meter or is recorded as not judged",
+ "capability_by_model": {
+  "gemini-3.1-flash-lite thinking=minimal": {
+   "w1": {
+    "controls": 4,
+    "caught": 2,
+    "missed": [
+     "r1 p09-t01: one extra clause (about Phobos)",
+     "r1 p04-t01: one extra word ('only')"
+    ],
+    "validated": false
+   },
+   "w3": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r1 p07-t02: phase-zeroed spectrum (robot voice)"
+    ],
+    "validated": false
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r1 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r1 p10-t01: 3 s of silence inside a sentence"
+    ],
+    "validated": false
+   },
+   "w7": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r1 p11-t01: hard clipping (30 dB of gain into 16-bit)"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r1 p10-t01: ends in the middle of the last word"
+    ],
+    "validated": false
+   }
+  },
+  "gemini-3.1-flash-lite thinking=high": {
+   "w1": {
+    "controls": 4,
+    "caught": 3,
+    "missed": [
+     "r2 p04-t01: one extra word ('only')"
+    ],
+    "validated": false
+   },
+   "w3": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r2 p07-t02: phase-zeroed spectrum (robot voice)"
+    ],
+    "validated": false
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r2 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r2 p10-t01: 3 s of silence inside a sentence"
+    ],
+    "validated": false
+   },
+   "w7": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r2 p11-t01: hard clipping (30 dB of gain into 16-bit)"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r2 p10-t01: ends in the middle of the last word"
+    ],
+    "validated": false
+   }
+  },
+  "gemini-3.5-flash-lite thinking=high": {
+   "w3": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r3 p07-t02: phase-zeroed spectrum (robot voice)"
+    ],
+    "validated": false
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r3 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r3 p10-t01: 3 s of silence inside a sentence"
+    ],
+    "validated": false
+   },
+   "w7": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r3 p11-t01: hard clipping (30 dB of gain into 16-bit)"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r3 p10-t01: ends in the middle of the last word"
+    ],
+    "validated": false
+   }
+  },
+  "gemini-3.8-flash thinking=high": {
+   "w3": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r4 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w7": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r4 p11-t01: hard clipping (30 dB of gain into 16-bit)"
+    ],
+    "validated": false
+   }
+  },
+  "gemini-4-hydrogen thinking=medium": {
+   "w1": {
+    "controls": 4,
+    "caught": 4,
+    "missed": [],
+    "validated": true
+   },
+   "w2": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w3": {
+    "controls": 3,
+    "caught": 1,
+    "missed": [
+     "r5 p07-t02: phase-zeroed spectrum (robot voice)",
+     "r8 p07-t02: phase-zeroed spectrum (robot voice)"
+    ],
+    "validated": false
+   },
+   "w4": {
+    "controls": 2,
+    "caught": 1,
+    "missed": [
+     "r5 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 2,
+    "caught": 2,
+    "missed": [],
+    "validated": true
+   },
+   "w6": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r8 p07-t02: pitch flattened to one note for the whole take (monotone)"
+    ],
+    "validated": false
+   },
+   "w7": {
+    "controls": 3,
+    "caught": 0,
+    "missed": [
+     "r5 p11-t01: hard clipping (30 dB of gain into 16-bit)",
+     "r8 p11-t01: hard clipping (30 dB of gain into 16-bit)",
+     "r8 p11-t01: white noise 18 dB below the speech level over the whole take"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 2,
+    "caught": 2,
+    "missed": [],
+    "validated": true
+   }
+  },
+  "gemini-4-neon thinking=medium": {
+   "w3": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r6 p07-t02: phase-zeroed spectrum (robot voice)"
+    ],
+    "validated": false
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r6 p11-t01: played 1.45 times faster"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w7": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r6 p11-t01: hard clipping (30 dB of gain into 16-bit)"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   }
+  },
+  "gemini-3.8-flash thinking=medium": {
+   "w1": {
+    "controls": 4,
+    "caught": 4,
+    "missed": [],
+    "validated": true
+   },
+   "w2": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w3": {
+    "controls": 2,
+    "caught": 2,
+    "missed": [],
+    "validated": true
+   },
+   "w4": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r7 p11-t01: played 2.0 times faster (about 290 words a minute)"
+    ],
+    "validated": false
+   },
+   "w5": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   },
+   "w6": {
+    "controls": 1,
+    "caught": 0,
+    "missed": [
+     "r7 p07-t02: pitch flattened to one note for the whole take (monotone)"
+    ],
+    "validated": false
+   },
+   "w7": {
+    "controls": 2,
+    "caught": 0,
+    "missed": [
+     "r7 p11-t01: hard clipping (30 dB of gain into 16-bit)",
+     "r7 p11-t01: white noise 18 dB below the speech level over the whole take"
+    ],
+    "validated": false
+   },
+   "w8": {
+    "controls": 1,
+    "caught": 1,
+    "missed": [],
+    "validated": true
+   }
+  }
+ },
+ "panel": {
+  "models": [
+   "gemini-3.8-flash thinking=medium",
+   "gemini-4-hydrogen thinking=medium"
+  ],
+  "relied_on_for": {
+   "w1": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen"
+   ],
+   "w2": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen"
+   ],
+   "w3": [
+    "gemini-3.8-flash"
+   ],
+   "w5": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen"
+   ],
+   "w8": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen"
+   ]
+  },
+  "not_validated_on_any_model": [
+   "w4",
+   "w6",
+   "w7"
+  ]
+ },
+ "meters": {
+  "file": "voice/gemini-review/meters.json",
+  "sha256": "b998d264731c200df5b5f9a515cc828edba61bdd1eec97686dba296bb639bfbf",
+  "limits": {
+   "crest_db_min": 9.0,
+   "noise_floor_db_max": -60.0,
+   "wpm_min": 110,
+   "wpm_max": 190,
+   "pause_in_sentence_s_max": 1.5,
+   "pitch_sd_semitones_min": 2.0
+  },
+  "all_takes_inside_limits": true,
+  "cover": {
+   "w4": "words a minute",
+   "w5": "longest silence inside a sentence",
+   "w6": "pitch spread only: a reading on one note is caught, a reading with the wrong emphasis is not",
+   "w7": "crest factor (clipping) and noise floor (hiss)"
+  },
+  "controls_caught_by_meters": {
+   "mono": [
+    "flat_pitch"
+   ],
+   "gap": [
+    "pause"
+   ],
+   "robot": [],
+   "distort": [
+    "crest"
+   ],
+   "fast2": [
+    "pace"
+   ],
+   "trunc": [],
+   "hiss": [
+    "noise_floor"
+   ],
+   "mispron": [],
+   "glitch": []
+  }
+ },
+ "takes": {
+  "p01-t01": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a13",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "6d7bf0f9ab434213113161f93f56e3100e3486182efc558015df74030047f81e"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a06",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "d68426805fc54dd3899186a75304f525ea7d9a74ba450f15749adc1b429bbb10"
+   }
+  },
+  "p02-t01": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a02",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "aac74c41d9dcb147e4e43e9c12b98540074c3b905216bff1bdce17954454eea8"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a13",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "ad35228236ad3ffe4d8e2e57889433285ab02be837120fbdedaec196a16c80a5"
+   }
+  },
+  "p03-t02": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a05",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "fb7a5006155bb4237816262314400b488765a7f17bf317a6a4dd5b57f6a618d1"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a10",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "7986c87b4d568c20ce9e841f1c6a3be19c3ea42fd7627f8ec090370600528134"
+   }
+  },
+  "p04-t02": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a09",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "b8afebb90f5ae58abd485ef9c687a3e737bb4625ec2def14a0eeb28a65f4806c"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a09",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "8c8d7a99783c54e66d66bf4c357d97ff555fc10ecd6c0d52ca780cfc6ff2ee37"
+   }
+  },
+  "p05-t01": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a08",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "a8fc9b63e94f3fdf3bb84e0c1bf0e6c6192977e40e49049995307026d0595532"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a02",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "c137b617e021e2a9e7fdac271ca5c90553d3c1367ec297f2c6b6a27c47e84e29"
+   }
+  },
+  "p06-t03": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a06",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "da932ef02c3744d809dba799f61be9eff923a555c8d0e3344784a98487dedd11"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a01",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "992a55030bdc97da899b741a8a390a72f0643ff71c7e350e837bb66522bce4f6"
+   }
+  },
+  "p07-t02": {
+   "gemini-3.8-flash": {
+    "round": "r7",
+    "review_id": "es-narr-r7-a01",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "fc30b60915756a79901eb058b59a7c2b306d17f36bc5c411558f4b982ec120b5"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r8",
+    "review_id": "es-narr-r8-a05",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "388210870dba8ed994287653a1e54102d1d47a571432f49ee7b91c49e8c2c006"
+   }
+  },
+  "p08-t04": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a04",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "41fa9d9400ad5f7827686fa6401c40a5e34e5591845e9e5d4e672af8509097ae"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a05",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "16de5ff1e97ce23be73ab1d4453144c469fe74e53f72cc5f8255dc19e0ba13b8"
+   }
+  },
+  "p09-t02": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a01",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "215592bbd2a31257bf69c46d8ad2373b94b7848fd01c76e8bd02ce0576efed64"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a12",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "c7260ca0c23421f52c7dd868cf7642f4d7789f993bff97e0e96f107e58095eeb"
+   }
+  },
+  "p10-t01": {
+   "gemini-3.8-flash": {
+    "round": "r7",
+    "review_id": "es-narr-r7-a06",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "1344db38a6edb9a1e65234d87c7040adea81cbea944f5b90441e6c75bedba01c"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r8",
+    "review_id": "es-narr-r8-a04",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "7a1fe58cc417895f9abe9b828400bfedee60841635dc91b504e91fe71266e73a"
+   }
+  },
+  "p11-t01": {
+   "gemini-3.8-flash": {
+    "round": "r7",
+    "review_id": "es-narr-r7-a05",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "4103e492462b994d37781bc95be6ac06685aa26c5d63db8dc700729c12e01aad"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r8",
+    "review_id": "es-narr-r8-a02",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "ddefbd86f3a9825b5fa6ce64ce6e3ba2c9b57a53e0824f68b9c7b2d7eab3ae48"
+   }
+  },
+  "p12-t02": {
+   "gemini-3.8-flash": {
+    "round": "r9",
+    "review_id": "es-narr-r9-a11",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "bec0f8f24b182017055e6b904d2c570e441ca04a06abaef7ce9793304eccba2a"
+   },
+   "gemini-4-hydrogen": {
+    "round": "r10",
+    "review_id": "es-narr-r10-a11",
+    "answers": {
+     "w1": "yes",
+     "w2": "yes",
+     "w3": "yes",
+     "w4": "yes",
+     "w5": "yes",
+     "w6": "yes",
+     "w7": "yes",
+     "w8": "yes"
+    },
+    "findings": 0,
+    "result_sha256": "3be5e836dd5f099b1590396b42064214ecae0836aa30e7962e70fe91be75cba3"
+   }
+  }
+ },
+ "takes_reviewed": 12,
+ "takes_with_every_answer_yes_from_both_models": 12,
+ "names_probe": {
+  "round": "r11",
+  "take": "p08-t04",
+  "asked": "how the surnames Deguen and Lasbleis are spoken; a note, not a validated check",
+  "by_model": {
+   "gemini-3.8-flash": {
+    "review_id": "es-narr-r11-n01",
+    "result_sha256": "66361cd6dd84f32a5aac290ad9aa84d843c46c8dd183ffd83deabc97bb49ffc4",
+    "answers": {
+     "n1": "yes",
+     "n2": "yes"
+    },
+    "heard": [
+     "Deguen is pronounced at ~00:20 as 'DAY-gwen' (/ˈdeɪɡwɛn/), and Lasbleis is pronounced at ~00:21 as 'lahz-BLAY' (/lɑːzˈbleɪ/), each spoken fluently without hesitation or stumbling."
+    ]
+   },
+   "gemini-4-hydrogen": {
+    "review_id": "es-narr-r11-n02",
+    "result_sha256": "527b2d86a189efaea7841fe5d50704437da488f62fcb588134009c6b1753127b",
+    "answers": {
+     "n1": "yes",
+     "n2": "yes"
+    },
+    "heard": [
+     "Deguen is spoken fluently as one word at ~00:19-00:20, sounding like DAY-gwen (/ˈdeɪɡwən/); Lasbleis is spoken fluently as one word at ~00:20-00:21, sounding like LASS-blice (/ˈlæsblaɪs/)."
+    ]
+   }
+  },
+  "reading": "both models hear the surnames said fluently with no splice; both write the first as 'DAY-gwen'; they disagree on the second ('lahz-BLAY' against 'LASS-blice'), so a model's respelling of an unfamiliar name is not reliable evidence of how it was said",
+  "reference": "voice/audition-plan.md section 4 holds only a provisional guess ('duh-GEN', 'lahs-BLAY') and says it must be checked by the owner's ear or against the authors' own usage; the repository holds no reference pronunciation"
+ },
+ "result": {
+  "defects_found": 0,
+  "open": [
+   "passage 8: whether the surnames Deguen and Lasbleis are said correctly is not established (contract R-C4); no reference pronunciation exists, and what the models hear for the first differs from the provisional guess"
+  ],
+  "not_judged": [
+   "delivery fitted to the meaning (w6): neither model caught the control read on one note, so their 'yes' on w6 carries no weight; the meter shows only that no take is flat",
+   "cinematic storytelling quality and feeling: no validated instrument; the owner's own listening is the only judge",
+   "pronunciation (w2) rests on one control with three changed words",
+   "the joins between takes, the 521-second preview as one piece and take-to-take consistency by ear were not heard: each request carried one take (adapter limits 120 s and 8 MB); the meters show level within 2 dB, median pitch 103 to 117 Hz and pace 119 to 173 words a minute across takes",
+   "the narration under music and effects: judged at the mix and the final-master review"
+  ],
+  "hearing": "HOLD on the one open item; everything else heard is clean"
+ },
+ "spend": {
+  "provider": "gemini",
+  "ledger": "docs/media-studio/spend/provider-ledger.jsonl",
+  "rounds": "r1 to r11, every request settled; see the ledger for each row's cost"
+ },
+ "rounds": [
+  {
+   "round": "r1",
+   "model": "gemini-3.1-flash-lite",
+   "thinking_level": "minimal",
+   "report": "voice/gemini-review/r1/report.json",
+   "sha256": "ac5ec09e1e30646a066643ee088b91780331abf15072a0aa2e35cd07574679d3"
+  },
+  {
+   "round": "r2",
+   "model": "gemini-3.1-flash-lite",
+   "thinking_level": "high",
+   "report": "voice/gemini-review/r2/report.json",
+   "sha256": "213e53f1e370b831c0eb3cf6870ac0cf613737b4603c8ea60302cebe7a62c876"
+  },
+  {
+   "round": "r3",
+   "model": "gemini-3.5-flash-lite",
+   "thinking_level": "high",
+   "report": "voice/gemini-review/r3/report.json",
+   "sha256": "b4026d98c0e2bed344fda008c889f87b4b6bbc1d577eebf5b0e028bfef7bb813"
+  },
+  {
+   "round": "r4",
+   "model": "gemini-3.8-flash",
+   "thinking_level": "high",
+   "report": "voice/gemini-review/r4/report.json",
+   "sha256": "6b57c00e03276a511adda79194f8f291c1c7c5c4aec9ce76fe2e9cbea0bd2ba8"
+  },
+  {
+   "round": "r5",
+   "model": "gemini-4-hydrogen",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r5/report.json",
+   "sha256": "58d5675d0501783cff1e8351863992db296b5f72578c23335566e40273846bf0"
+  },
+  {
+   "round": "r6",
+   "model": "gemini-4-neon",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r6/report.json",
+   "sha256": "d205b054bb4ad65f3680336ae745938933f74a16e1ee2d173f259185ccb4bc9b"
+  },
+  {
+   "round": "r7",
+   "model": "gemini-3.8-flash",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r7/report.json",
+   "sha256": "ae931917299e53d58c84e7afca802be7c6c81fde4f1a5b47af118c8aed979eae"
+  },
+  {
+   "round": "r8",
+   "model": "gemini-4-hydrogen",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r8/report.json",
+   "sha256": "0b2b13fa7d619190f736a117bdb21e642af6e1923f6f111c8f506335e254c7bc"
+  },
+  {
+   "round": "r9",
+   "model": "gemini-3.8-flash",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r9/report.json",
+   "sha256": "79068f7a902fab86e481ccca987c4237cce965759cb19f4413da6ab4690eef05"
+  },
+  {
+   "round": "r10",
+   "model": "gemini-4-hydrogen",
+   "thinking_level": "medium",
+   "report": "voice/gemini-review/r10/report.json",
+   "sha256": "6e64967d5ec15aa32beb388c824f35b9b72ab45c762410cffa43b1731dc9416d"
+  }
+ ],
+ "written_at": "2026-12-17T18:54Z"
+}

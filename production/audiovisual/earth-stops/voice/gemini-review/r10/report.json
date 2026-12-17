@@ -1,0 +1,354 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r10",
+ "model": "gemini-4-hydrogen",
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": true,
+   "controls": 4,
+   "caught": 4,
+   "takes_answered_yes": 9,
+   "takes_reviewed": 9
+  },
+  "w2": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w3": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w4": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w5": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w6": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w7": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w8": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r10-a03",
+   "role": "control_real",
+   "take": "p09-t01",
+   "defect": "one extra clause (about Phobos)",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:52-00:55",
+     "observation": "The narrator adds the phrase 'the way Phobos is nearing Mars' after 'begin to spin Earth up', which is not present in the script.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "19263579ba8c30482d6edebe720533186bacc954d89014fc3886564c25490276"
+  },
+  {
+   "review_id": "es-narr-r10-a04",
+   "role": "control_real",
+   "take": "p03-t01",
+   "defect": "'NASA lists' where the text says 'listed'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:48",
+     "observation": "Narrator says 'NASA lists' instead of 'listed' in 'the fastest wind speed listed for today's Earth.'",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "f181490469c57b616e6bcd3a7fc574946b67b38dd3a412dd16a12ad76ec350df"
+  },
+  {
+   "review_id": "es-narr-r10-a07",
+   "role": "control_real",
+   "take": "p06-t01",
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:33",
+     "observation": "Replaced 'the' with 'NASA's': heard 'and you get NASA's 24-hour day' instead of 'and you get the 24-hour day'.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:57-01:00",
+     "observation": "Replaced 'A lunar solar day' with 'Its day' and 'Earth days' with 'of hours': heard 'Its day lasts about 29 and a half of hours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days.'.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w1",
+     "locator": "01:00-01:03",
+     "observation": "Replaced 'The Moon's equator swings' with 'and NASA gives its equator a range': heard 'and NASA gives its equator a range from about' instead of 'The Moon's equator swings from about'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "d3e2718e338ae01ecec06c46dd21414647e915e119d7b379ded8cff2d50613fa"
+  },
+  {
+   "review_id": "es-narr-r10-a08",
+   "role": "control_real",
+   "take": "p04-t01",
+   "defect": "one extra word ('only')",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:46",
+     "observation": "Narrator adds the word 'Only' before 'a spin down faster than rock can flow', whereas the script reads 'A spin-down faster than rock can flow'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "620675ad7be2dcd0cc9981d943c42b44b35b6a166daee6f915531e9b5bbe03fe"
+  }
+ ],
+ "takes": [
+  {
+   "passage": "p01",
+   "take": "p01-t01",
+   "review_id": "es-narr-r10-a06",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "d68426805fc54dd3899186a75304f525ea7d9a74ba450f15749adc1b429bbb10"
+  },
+  {
+   "passage": "p02",
+   "take": "p02-t01",
+   "review_id": "es-narr-r10-a13",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ad35228236ad3ffe4d8e2e57889433285ab02be837120fbdedaec196a16c80a5"
+  },
+  {
+   "passage": "p03",
+   "take": "p03-t02",
+   "review_id": "es-narr-r10-a10",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "7986c87b4d568c20ce9e841f1c6a3be19c3ea42fd7627f8ec090370600528134"
+  },
+  {
+   "passage": "p04",
+   "take": "p04-t02",
+   "review_id": "es-narr-r10-a09",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "8c8d7a99783c54e66d66bf4c357d97ff555fc10ecd6c0d52ca780cfc6ff2ee37"
+  },
+  {
+   "passage": "p05",
+   "take": "p05-t01",
+   "review_id": "es-narr-r10-a02",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "c137b617e021e2a9e7fdac271ca5c90553d3c1367ec297f2c6b6a27c47e84e29"
+  },
+  {
+   "passage": "p06",
+   "take": "p06-t03",
+   "review_id": "es-narr-r10-a01",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "992a55030bdc97da899b741a8a390a72f0643ff71c7e350e837bb66522bce4f6"
+  },
+  {
+   "passage": "p08",
+   "take": "p08-t04",
+   "review_id": "es-narr-r10-a05",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "16de5ff1e97ce23be73ab1d4453144c469fe74e53f72cc5f8255dc19e0ba13b8"
+  },
+  {
+   "passage": "p09",
+   "take": "p09-t02",
+   "review_id": "es-narr-r10-a12",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "c7260ca0c23421f52c7dd868cf7642f4d7789f993bff97e0e96f107e58095eeb"
+  },
+  {
+   "passage": "p12",
+   "take": "p12-t02",
+   "review_id": "es-narr-r10-a11",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "3be5e836dd5f099b1590396b42064214ecae0836aa30e7962e70fe91be75cba3"
+  }
+ ],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

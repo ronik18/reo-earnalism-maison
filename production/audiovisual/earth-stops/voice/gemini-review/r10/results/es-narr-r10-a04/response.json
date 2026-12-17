@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9130,
+ "body_sha256": "b0e99aab77f6e36a735a568c70993c93f63e05fe3186f876a4a5470e684a9c6e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a04#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\":[{\"check_id\":\"w1\",\"severity\":\"medium\",\"locator\":\"00:48\",\"observation\":\"Narrator says 'NASA lists' instead of 'listed' in 'the fastest wind speed listed for today's Earth.'\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"no\",\"note\":\"One wording difference at 00:48 ('NASA lists' instead of 'listed').\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words, numbers, and technical terms are pronounced clearly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"Voice sounds natural with no synthetic artefacts or glitches.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Steady, comfortable documentary pace throughout.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Natural pauses at clause and sentence boundaries.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Engaged, well-modulated delivery suited to a science documentary.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Clean audio with no background noise, hiss, or distortion.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Complete from the first word to the last with no cutoffs.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 262,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 262
+   }
+  ],
+  "promptTokenCount": 4837,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2300
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2537
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1355,
+  "totalTokenCount": 6454
+ }
+}

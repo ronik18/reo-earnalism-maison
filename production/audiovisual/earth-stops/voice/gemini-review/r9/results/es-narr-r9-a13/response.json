@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4424,
+ "body_sha256": "830f420e335292bbd734cf2400ebc45d60fb2f5b4378bbbfc76a989f13342a86",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a13#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the text accurately word for word.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words and numbers are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No synthetic artefacts, glitches, or unnatural timbre detected.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable and appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery is engaged, natural, and well-fitted to the narrative.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible background noise, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is complete and neither cut off at the beginning nor end.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 352,
+  "promptTokenCount": 1632,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1258
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 374
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 507,
+  "totalTokenCount": 2491
+ }
+}

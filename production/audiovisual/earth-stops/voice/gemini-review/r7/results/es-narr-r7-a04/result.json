@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r7-a04#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r7-a04#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "Matches the text accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Words pronounced clearly."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "Robotic and metallic timbre detected."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Pacing is adequate."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery fits context."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Recording is clean."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Audio begins and ends completely."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w3",
+    "locator": "00:00-00:22",
+    "observation": "Metallic, robotic timbre audible across the track.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r7-a04/packet.json",
+  "sha256": "f904e250a76706d0f1fdac588e4d69fb8cf45d2bc383dee8e67a13035b58933e"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "559316200cd0477d77f81d39c848b806729a60d5161f46685ff5b4a0db1d7f20",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "f383baa3fdd7836418c06db01e209b538386559ac3c3c4aa154e7f6880d73ad7",
+ "result_sha256": "bdca52b189f91b11249824bf4fa558fad72076ada948a2236d33bf9f502b1d75",
+ "review_id": "es-narr-r7-a04",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 564,
+   "text": 1289
+  },
+  "output_tokens": 1153
+ },
+ "usage_usd": "0.005714",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:27:55Z"
+}

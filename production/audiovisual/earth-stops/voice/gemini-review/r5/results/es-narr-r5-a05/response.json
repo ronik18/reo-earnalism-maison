@@ -1,0 +1,34 @@
+{
+ "body_bytes": 8839,
+ "body_sha256": "83c2d6dc6947d9c4e4b45c1e22a986a10b5cfc3f5243587eb1322fe00fb2a13c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r5-a05#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"w1\", \"severity\": \"medium\", \"locator\": \"00:22-00:23\", \"observation\": \"Final word 'hovering' is cut off as 'hover'.\"}, {\"check_id\": \"w8\", \"severity\": \"high\", \"locator\": \"00:22-00:23\", \"observation\": \"Recording ends abruptly mid-word on 'hovering'.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"no\", \"note\": \"Matches script except final word 'hovering' is cut off as 'hover'.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words, numbers, and names are pronounced clearly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"Natural voice with no synthetic artefacts or glitches.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"Comfortable, steady documentary pace.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Natural pauses at boundaries, none overly long.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"Engaged delivery with appropriate emphasis.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"Clean audio without noise, distortion, or echo.\"}, {\"id\": \"w8\", \"answer\": \"no\", \"note\": \"Cuts off mid-word at the end on 'hovering'.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 343,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 343
+   }
+  ],
+  "promptTokenCount": 2699,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1993
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 706
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1343,
+  "totalTokenCount": 4385
+ }
+}

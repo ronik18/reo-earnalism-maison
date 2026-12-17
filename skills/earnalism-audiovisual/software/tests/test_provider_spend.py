@@ -26,6 +26,7 @@ def _policy(**gemini):
     for m in p["providers"]["gemini"]["models"].values():
         m["price_read"]["first_hand"] = True
     p["providers"]["gemini"]["tools"]["search_grounding"]["price_read"]["first_hand"] = True
+    p["providers"]["gemini"].pop("release_reserve_usd", None)   # the reserve has its own tests, below
     p["providers"]["gemini"].update(gemini)
     return p
 
@@ -129,6 +130,7 @@ def test_fail_closed(env, change, needle):
     elif change == "unsupported_model":
         kw["model"] = "gemini-9"
     elif change == "unknown_price":
+        policy["providers"]["gemini"]["models"]["gemini-4-hydrogen"]["input_usd_per_mtok"].pop("audio", None)   # fixture: no audio rate
         kw.update(model="gemini-4-hydrogen", request={"input_tokens": {"audio": 1000}, "max_output_tokens": 10})
     elif change == "cache_unpriced":
         kw["request"]["cached_tokens"] = 500
@@ -153,13 +155,15 @@ def test_fail_closed(env, change, needle):
 
 
 def test_shipped_policy_refuses_gemini_until_prices_are_read_first_hand(env):
-    """Only gemini-3.1-flash-lite has been read first-hand (16 Dec 2026); the other models still refuse."""
+    """Models read first-hand price (16 and 17 Dec 2026); gemini-4-carbon has not been read and still refuses."""
     ledger, _ = env
     shipped = ps.load_policy(POLICY)
     models = shipped["providers"]["gemini"]["models"]
     assert models["gemini-3.1-flash-lite"]["price_read"]["first_hand"] is True
     assert "aistudio.google.com/docs/pricing" in models["gemini-3.1-flash-lite"]["price_read"]["source_url"]
-    for model in ("gemini-4-hydrogen", "gemini-4-carbon"):
+    for model in ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"):
+        assert models[model]["price_read"]["first_hand"] is True and models[model]["input_usd_per_mtok"]["audio"]
+    for model in ("gemini-4-carbon",):
         v = _gem(ledger, shipped, f"s-{model}", model=model)
         assert v["verdict"] == "refused" and any("first-hand" in r for r in v["reasons"]), v
     v = _gem(ledger, shipped, "s-lite")          # priced now; this fixture has receipts and a baseline
@@ -806,3 +810,87 @@ def test_cli_settle_with_empty_gemini_metadata_keeps_the_worst_case(env, capsys)
     out = json.loads(capsys.readouterr().out)
     assert rc == 0 and out["usage_incomplete"] is True and out["counted_usd"] == v["worst_case_usd"]
 
+
+
+# ---------------------------------------------------------------- price expiry and the release reserve (17 Dec 2026)
+def _dated(policy, until, model="gemini-3.1-flash-lite"):
+    policy["providers"]["gemini"]["models"][model]["price_read"]["valid_through"] = until
+    return policy
+
+
+def test_price_valid_through_last_day_is_allowed_and_the_next_utc_day_is_refused(env):
+    ledger, policy = env
+    _dated(policy, "2026-12-31")
+    last_minute = datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc)
+    assert _gem(ledger, policy, "exp-a", now=last_minute)["verdict"] == "ok"
+    before = _rows(ledger)
+    r = _gem(ledger, policy, "exp-b", now=datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc))
+    assert r["verdict"] == "refused" and "expired after 2026-12-31" in " ".join(r["reasons"])
+    assert _rows(ledger) == before          # a refusal writes nothing
+
+
+def test_a_reservation_made_before_the_price_expired_still_settles_after_it(env):
+    ledger, policy = env
+    _dated(policy, "2026-12-31")
+    assert _gem(ledger, policy, "exp-c", now=DEC)["verdict"] == "ok"
+    s = ps.settle(ledger, policy, "exp-c#1", outcome="ok", now=JAN,
+                  usage={"input_tokens": {"text": 900}, "output_tokens": 130})
+    assert s["ok"], s
+    assert ps.usage_cost(policy, "gemini", "gemini-3.1-flash-lite",
+                         {"input_tokens": {"text": 900}, "output_tokens": 130}) is not None
+
+
+@pytest.mark.parametrize("bad", ["31-12-2026", "2026-13-40", "soon", 20261231, "", "2026-12-31T00:00Z"])
+def test_an_unreadable_valid_through_refuses_before_any_row(env, bad):
+    ledger, policy = env
+    _dated(policy, bad)
+    before = _rows(ledger)
+    r = _gem(ledger, policy, "exp-d")
+    assert r["verdict"] == "refused" and "valid_through" in " ".join(r["reasons"]) and _rows(ledger) == before
+
+
+def test_the_shipped_promotional_price_carries_an_expiry_the_code_enforces():
+    policy = json.loads(POLICY.read_text(encoding="utf-8"))
+    until = policy["providers"]["gemini"]["models"]["gemini-3.8-flash"]["price_read"]["valid_through"]
+    request = {"input_tokens": {"audio": 1000}, "max_output_tokens": 100}
+    y, m, d = map(int, until.split("-"))
+    ps.worst_case(policy, "gemini", "gemini-3.8-flash", request, now=datetime(y, m, d, 23, 59, tzinfo=timezone.utc))
+    with pytest.raises(ps.Refusal, match="expired"):
+        ps.worst_case(policy, "gemini", "gemini-3.8-flash", request,
+                      now=datetime(y + 1, 1, 1, 0, 0, tzinfo=timezone.utc))
+
+
+def _purpose(ledger, policy, rid, purpose, text=1_000_000, now=DEC):
+    return ps.reserve(ledger, policy, provider="gemini", project="earnalism", request_id=rid, attempt=1,
+                      model="gemini-3.1-flash-lite", model_version="001", candidate_sha256=H1, source_sha256=H2,
+                      request={"input_tokens": {"text": text}, "max_output_tokens": 8192}, now=now, purpose=purpose)
+
+
+def test_release_reserve_keeps_part_of_the_hard_maximum_for_release_blocking_reviews(env):
+    ledger, _ = env
+    policy = _policy(hard_usd="2.00", soft_usd=None, release_reserve_usd="1.00")
+    worst = Decimal(_purpose(ledger, policy, "rr-0", "work")["worst_case_usd"])
+    fit_work, fit_all = int(Decimal("1.00") / worst), int(Decimal("2.00") / worst)
+    assert 2 <= fit_work < fit_all
+    for n in range(1, fit_work):
+        assert _purpose(ledger, policy, f"rr-{n}", "work")["verdict"] == "ok"
+    before = _rows(ledger)
+    r = _purpose(ledger, policy, "rr-work-over", "work")
+    assert r["verdict"] == "refused" and "kept for release-blocking reviews" in " ".join(r["reasons"])
+    assert _rows(ledger) == before                          # a refusal writes nothing
+    for n in range(fit_work, fit_all):                      # the kept part is there for purpose release
+        assert _purpose(ledger, policy, f"rr-rel-{n}", "release")["verdict"] == "ok"
+    r = _purpose(ledger, policy, "rr-rel-over", "release")
+    assert r["verdict"] == "refused" and "hard maximum" in " ".join(r["reasons"])    # the hard limit binds every purpose
+
+
+def test_release_reserve_above_the_hard_maximum_is_a_refused_policy(env):
+    ledger, _ = env
+    r = _purpose(ledger, _policy(release_reserve_usd="11.00"), "rr-x", "work")
+    assert r["verdict"] == "refused" and "release_reserve_usd is above hard_usd" in " ".join(r["reasons"])
+
+
+def test_the_shipped_policy_keeps_a_release_reserve_inside_the_hard_limit():
+    g = json.loads(POLICY.read_text(encoding="utf-8"))["providers"]["gemini"]
+    assert Decimal(g["hard_usd"]) == Decimal("10") and Decimal(g["soft_usd"]) == Decimal("8")
+    assert Decimal("0") < Decimal(g["release_reserve_usd"]) <= Decimal(g["hard_usd"]) - Decimal(g["soft_usd"])

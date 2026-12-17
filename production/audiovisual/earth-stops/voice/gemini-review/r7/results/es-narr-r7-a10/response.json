@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5348,
+ "body_sha256": "24a5bfb81a9172044607c6efedb045fd7cf8756e71ef81f84c7a7a7ad0685f1a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a10#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the text accurately without additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and scientific terms are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The speech is smooth and free from synthetic glitches, clicks, or audible artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at phrase and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is appropriately engaged with natural inflection and emphasis.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no audible noise, hiss, hum, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the first word to the end.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 365,
+  "promptTokenCount": 1862,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1254
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 659,
+  "totalTokenCount": 2886
+ }
+}

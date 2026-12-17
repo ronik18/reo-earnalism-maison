@@ -1,0 +1,647 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r1",
+ "model": "gemini-3.1-flash-lite",
+ "thinking_level": "minimal",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": false,
+   "controls": 4,
+   "caught": 2,
+   "takes_answered_yes": 6,
+   "takes_reviewed": 12
+  },
+  "w2": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w3": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w4": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w5": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w6": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w7": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w8": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r1-a04",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "3 s of silence inside a sentence",
+   "expect": {
+    "w5": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:00-0:01",
+     "observation": "Narrator says 'And the satellites' which corresponds to 'And the satellites.' in the script.",
+     "severity": "low"
+    },
+    {
+     "check_id": "w1",
+     "locator": "0:09",
+     "observation": "The word 'Kepler's' in the audio is pronounced correctly, but the script is 'Kepler's'.",
+     "severity": "low"
+    },
+    {
+     "check_id": "w1",
+     "locator": "0:13",
+     "observation": "There is an extra 'so' added after 'size,' in the narration.",
+     "severity": "low"
+    },
+    {
+     "check_id": "w1",
+     "locator": "0:25",
+     "observation": "The word 'equator' is in both script and audio, but the pacing suggests slight variation.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "4b5be1721843978eb613b888e66e9269206b81ed8989928a3ce08ac9e421e242"
+  },
+  {
+   "review_id": "es-narr-r1-a06",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ede27dee9c458e14c093968e4aa4426fa78da276491a04c114819591ccd48eab"
+  },
+  {
+   "review_id": "es-narr-r1-a07",
+   "role": "control_real",
+   "take": "p06-t01",
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:57",
+     "observation": "Narrator says 'Its day lasts' instead of 'Its day lasts'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "0:58",
+     "observation": "Narrator says '29 and a half' instead of 'twenty-nine and a half'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "1:01",
+     "observation": "Narrator adds 'a' in 'a range' where the text reads 'a range'. Wait, the text says 'a range'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "1:07",
+     "observation": "Narrator says 'minus 178 to plus 117 degrees' while the text says 'minus 178 to plus 117 degrees Celsius' - narrator missed the word 'Celsius'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "f08710c0fabedfa2d53c1eccccc6c415e4f5c6fb713a32db9e993b025f44ed2e"
+  },
+  {
+   "review_id": "es-narr-r1-a11",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:00.08",
+     "observation": "Narrator says 'Next' instead of 'Next,'.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "1786a16bf17cb50227f778c2aeac595891f66ce855c9ae55509939665610d82d"
+  },
+  {
+   "review_id": "es-narr-r1-a12",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "played 1.45 times faster",
+   "expect": {
+    "w4": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:04",
+     "observation": "Narrator says 'ten to the twenty-ninth' while text reads 'ten to the 29th'",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "0e47d1cae2f8b2bac77967c5399969aa1a17daf2015a033aa07c5d164c631b55"
+  },
+  {
+   "review_id": "es-narr-r1-a14",
+   "role": "control_real",
+   "take": "p09-t01",
+   "defect": "one extra clause (about Phobos)",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ef18dde2076075080e3a790710b48d7837f4ae3f5f1889040472e49d0df0cd6c"
+  },
+  {
+   "review_id": "es-narr-r1-a15",
+   "role": "control_real",
+   "take": "p03-t01",
+   "defect": "'NASA lists' where the text says 'listed'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:06-0:07",
+     "observation": "The word \"a\" is present in the source text between \"says\" and \"body\", but it is omitted in the audio.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "71f035c4c896fd430e99d95598356088d45685baffb6e8a22a9a89580e729592"
+  },
+  {
+   "review_id": "es-narr-r1-a16",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "ends in the middle of the last word",
+   "expect": {
+    "w8": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:22",
+     "observation": "The narrator omits the word 'instead' from the script.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "9e88cc19b804dcff03add315f556e3c289567c9b82b962f0648af20a34db7d3c"
+  },
+  {
+   "review_id": "es-narr-r1-a20",
+   "role": "control_real",
+   "take": "p04-t01",
+   "defect": "one extra word ('only')",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:20",
+     "observation": "The narrator says 'twenty-one' instead of 'twenty-one kilometres' at that specific spot. Actually, checking the audio again, the narrator says 'twenty-one kilometres' as per script. Wait, checking again: '...about 21 kilometres.' The narrator actually says 'about 21 kilometres'. The script text says 'about twenty-one kilometres'. That is a match.",
+     "severity": "low"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:06",
+     "observation": "Narrator adds 'instead' after 'slowly', but that is in the script. Wait, I see 'instead' is in the script. The script is 'Spin the planet down slowly instead'. Narrator says 'Spin the planet down slowly instead'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:05",
+     "observation": "The script uses numerical '21' in the text but the narrator says 'twenty-one'. This is a minor deviation from the text format.",
+     "severity": "info"
+    }
+   ],
+   "result_sha256": "98fb4eedd6c89f96f542384fd33a8a74394ac436d7fd3d4c54bbae89cebd9f67"
+  }
+ ],
+ "takes": [
+  {
+   "passage": "p01",
+   "take": "p01-t01",
+   "review_id": "es-narr-r1-a18",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "a64e2d3273efd2ba45cb7b46f47f79b73c7a3c030093c90de639f86fab9b118e"
+  },
+  {
+   "passage": "p02",
+   "take": "p02-t01",
+   "review_id": "es-narr-r1-a03",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "e3eefe5d1e7f4d29e5e7f948da65a06fcafe956a01151b6e9b79822662879a28"
+  },
+  {
+   "passage": "p03",
+   "take": "p03-t02",
+   "review_id": "es-narr-r1-a08",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:13",
+     "observation": "Narrator says 'brakes' while text is 'breaks'",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "565aba553d245edb4c3c80ce6cafcc20a76b617d91b2fda0d0aa299d105e4a20"
+  },
+  {
+   "passage": "p04",
+   "take": "p04-t02",
+   "review_id": "es-narr-r1-a13",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:15",
+     "observation": "The narrator says 'six thousand three hundred fifty-seven' while the text says '6,357'",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "aac7659fa81965dc10c93109a96443279d570189a613192be0741f21224ee6ca"
+  },
+  {
+   "passage": "p05",
+   "take": "p05-t01",
+   "review_id": "es-narr-r1-a21",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "1de9fe7b6674995aaf57698dad2b3a7c8be45daf8d39d19e15b0b2247a4d1e07"
+  },
+  {
+   "passage": "p06",
+   "take": "p06-t03",
+   "review_id": "es-narr-r1-a09",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:29",
+     "observation": "Narrator added the word 'today's' to the phrase 'with today's spin'. The script says 'with today's spin', and the audio says 'with today's spin', correction: the script actually says 'with today's spin'.",
+     "severity": "low"
+    },
+    {
+     "check_id": "w1",
+     "locator": "0:34",
+     "observation": "Narrator says 'today' instead of 'today's' at the end of the sentence. The script says 'with today's spin', and the audio says 'with today's spin', wait, re-evaluating: Script: 'with today's spin'. Audio: 'with today's spin'. My mistake. The script does not have 'today's' at 0:29, but it is in the script text. The script is 'today's spin'.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "6055abad4d092abe03046176170f3278a0410332dee2de2118f455eac30c1503"
+  },
+  {
+   "passage": "p07",
+   "take": "p07-t02",
+   "review_id": "es-narr-r1-a05",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "4da3244363726dabc9ddc7427201d594d8fa2e4c726de5ec91503cccc841d709"
+  },
+  {
+   "passage": "p08",
+   "take": "p08-t04",
+   "review_id": "es-narr-r1-a17",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "no",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:00:19",
+     "observation": "Narrator says 'lecture notes by Deguen and Lasbleis' as 'lecture notes by Degren and Lasbleice'. The source text reads 'Deguen and Lasbleis'.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "4634d55dfe7cf617923fe54ea0ef3bef53f0ceff7a2422392d0450fe22ed1529"
+  },
+  {
+   "passage": "p09",
+   "take": "p09-t02",
+   "review_id": "es-narr-r1-a02",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:00",
+     "observation": "The narrator says 'Then' at the start, but the script starts with 'Then the sea and the Moon.' Wait, the narrator actually omits 'the' before 'sea' and 'Moon', saying 'Then, the sea and the Moon.'",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:07",
+     "observation": "The narrator skips the word 'the' before 'far'.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w1",
+     "locator": "00:23",
+     "observation": "The narrator omits 'the' before 'sky'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "8eeac1ad3b7fd0f10006f7025ca971d849abb96f07ed85fd628350ba97af430f"
+  },
+  {
+   "passage": "p10",
+   "take": "p10-t01",
+   "review_id": "es-narr-r1-a19",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "3a33f78a342af3be40250c67ed8281224b1e9394e3221c221083198ab166a104"
+  },
+  {
+   "passage": "p11",
+   "take": "p11-t01",
+   "review_id": "es-narr-r1-a10",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "0:06-0:07",
+     "observation": "Narrator says 'ten to the twenty-ninth' instead of 'ten to the 29th' as written.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "40945129a618386419210acbc6144ca3592fa227312455d4007a79dbc8190e8a"
+  },
+  {
+   "passage": "p12",
+   "take": "p12-t02",
+   "review_id": "es-narr-r1-a01",
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:11",
+     "observation": "Narrator adds the word 'and' before '1,674 kilometres'.",
+     "severity": "low"
+    }
+   ],
+   "result_sha256": "33eb183874364a43353bcba6f1bceef847b3f92f1d8f268e62319c2d23d70a95"
+  }
+ ],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 11804,
+ "body_sha256": "541e6b335a81f4451677e5869f0c816e3810e55ce944ff095dae462283525d1d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a10#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"0:57\",\n      \"observation\": \"Narrator says 'Its day' instead of the scripted 'A lunar solar day'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"0:59\",\n      \"observation\": \"Narrator says 'of our days' instead of the scripted 'Earth days'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator deviated from the script text at 0:57 and 0:59.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice recording is free of synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is appropriate for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and appropriate.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no background noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 451,
+  "promptTokenCount": 3389,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1467
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2047,
+  "totalTokenCount": 5887
+ }
+}

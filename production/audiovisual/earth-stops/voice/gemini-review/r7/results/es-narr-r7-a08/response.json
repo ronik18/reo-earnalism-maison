@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4978,
+ "body_sha256": "aedf3da1545d6788e867615c19ad3a88decd49d25f540692cb1b34aa1c46b013",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a08#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"Matches script text verbatim.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No synthetic artifacts detected.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Pace is steady and comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Appropriate and engaged documentary intonation.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio is clear without background noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Complete recording with no clipping.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 314,
+  "promptTokenCount": 1580,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1276
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 304
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 573,
+  "totalTokenCount": 2467
+ }
+}

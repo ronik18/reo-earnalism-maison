@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2938,
+ "body_sha256": "27c0882ee2a8e66496c87ea3b48d2f48921689a4bbfa5ff32eedf44476e52094",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a01#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:03\",\n      \"observation\": \"Narrator says 'energy in Earth's spin' while script says 'energy in Earth's spin'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:06\",\n      \"observation\": \"Narrator says 'ten to the twenty-ninth' while script says 'ten to the twenty-ninth'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:09\",\n      \"observation\": \"Narrator says 'roughly' while script says 'roughly'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:13\",\n      \"observation\": \"Narrator says 'energy supply' while script says 'energy supply'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator followed the script perfectly word for word.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is well-suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are appropriately placed for natural flow.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and reflects the appropriate tone.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean with no audible noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete and properly contained.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 582,
+  "promptTokenCount": 1884,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1276
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2466
+ }
+}

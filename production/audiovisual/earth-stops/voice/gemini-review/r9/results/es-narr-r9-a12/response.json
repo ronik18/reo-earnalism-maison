@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6483,
+ "body_sha256": "af2969c56a4df2685514c4fbe8a53c4a8900b23a960c3e28f1460587da0c56d4",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a12#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:52 - 00:54\",\n      \"observation\": \"Narrator adds words not present in the script at the end: 'the way Phobos is nearing Mars.'\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"An extra clause was spoken at the end that is not in the script.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words and numbers are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clear and free from synthetic artefacts, glitches, or clicks.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery is engaging and appropriately inflected.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible background noise, distortion, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The entire script text is spoken from start to finish without cutoffs.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 431,
+  "promptTokenCount": 2791,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1427
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1364
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 821,
+  "totalTokenCount": 4043
+ }
+}

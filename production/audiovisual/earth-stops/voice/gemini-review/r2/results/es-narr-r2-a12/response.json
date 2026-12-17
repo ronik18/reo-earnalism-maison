@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6968,
+ "body_sha256": "bdd910a0bb9d6f9ea34746f25f773100fb625b9321e35728b8e705c2e4aaf726",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a12#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w3\",\n      \"severity\": \"info\",\n      \"locator\": \"00:00\",\n      \"observation\": \"There is a slight metallic timbre or artifact throughout the recording, suggesting digital processing.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator says all words as written.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"no\",\n      \"note\": \"There is a slight metallic quality to the voice.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is steady and appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses align well with the sentence structure.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and well-modulated.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio recording is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording includes all words.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 385,
+  "promptTokenCount": 1902,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 596
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1306
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1054,
+  "totalTokenCount": 3341
+ }
+}

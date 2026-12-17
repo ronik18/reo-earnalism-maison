@@ -1,0 +1,34 @@
+{
+ "body_bytes": 7122,
+ "body_sha256": "3f32eab37fb10d4ae8c3fa160298f121825138765a0a4c2c4549666038497f7c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words match the script in exact order with no additions, omissions, or replacements.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word, including numbers and scientific terms such as '2.14', 'twenty-ninth', and 'joules', is pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural and is free of metallic timbre, glitches, clicks, warbling, or abrupt changes in loudness.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary listener, neither rushed nor dragging.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries with no overly long silences inside sentences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and appropriate for a science documentary, with natural questioning intonation on the opening sentence and appropriate emphasis.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete, beginning cleanly at the first word 'Could' and ending cleanly after 'happen'.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 446,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 446
+   }
+  ],
+  "promptTokenCount": 2568,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1835
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 733
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 937,
+  "totalTokenCount": 3951
+ }
+}

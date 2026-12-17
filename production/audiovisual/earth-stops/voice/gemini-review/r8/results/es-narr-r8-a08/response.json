@@ -1,0 +1,34 @@
+{
+ "body_bytes": 6981,
+ "body_sha256": "54e868a0c4a47fd63d0443830b05e17e7654d88098b39a53b6c23cb7bcf1e311",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a08#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words match the script in exact order.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and terms are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Voice sounds natural with no synthetic artefacts or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Steady, comfortable documentary pace.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Engaged delivery with appropriate inflection on the question and key terms.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean recording free of noise, distortion, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Starts and ends cleanly with no cut-off words.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 355,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 355
+   }
+  ],
+  "promptTokenCount": 2720,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1987
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 733
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 914,
+  "totalTokenCount": 3989
+ }
+}

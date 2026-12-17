@@ -1,0 +1,34 @@
+{
+ "body_bytes": 8010,
+ "body_sha256": "067d63dfd68a9b95b0509333bf8afeec8dfbb5888df717dfdcb824fea974edb8",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a06#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [], \"answers\": [{\"id\": \"w1\", \"answer\": \"yes\", \"note\": \"All words match the script in exact order, with 1,674 read as one thousand six hundred seventy-four.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"Every word and number is pronounced clearly and accurately.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"The voice sounds natural with no synthetic artefacts, glitches, clicks, or abrupt changes.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The pacing is steady and comfortable for a documentary listener.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses occur naturally at clause and sentence boundaries with no overly long silences.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"The delivery is engaged with appropriate emphasis and neither flat nor overacted.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The audio is clean with no background noise, hiss, hum, distortion, or echo.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording starts cleanly at the first word and ends after the last word without clipping.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 294,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 294
+   }
+  ],
+  "promptTokenCount": 2160,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1711
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 449
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1124,
+  "totalTokenCount": 3578
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2355,
+ "body_sha256": "f26cd90ae563e1edb5873b37dac1af04807ce89f55d979034a146749ef06716d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a11#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:03\",\n      \"observation\": \"Narrator says 'Earth's spin' instead of 'Earth spin' as written in source text.\"\n    },\n    {\n      \"check_id\": \"w3\",\n      \"severity\": \"info\",\n      \"locator\": \"00:00\",\n      \"observation\": \"Minor sound artifacts throughout recording.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"Narrator says 'Earth's spin' instead of 'Earth spin'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"no\",\n      \"note\": \"Minor sound artifacts present throughout.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and appropriate.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 429,
+  "promptTokenCount": 1884,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1276
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2313
+ }
+}

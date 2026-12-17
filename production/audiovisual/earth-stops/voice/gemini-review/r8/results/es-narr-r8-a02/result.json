@@ -1,0 +1,114 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r8-a02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r8-a02#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All words match the script in exact order with no additions, omissions, or replacements."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every word, including numbers and scientific terms such as '2.14', 'twenty-ninth', and 'joules', is pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural and is free of metallic timbre, glitches, clicks, warbling, or abrupt changes in loudness."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary listener, neither rushed nor dragging."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries with no overly long silences inside sentences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and appropriate for a science documentary, with natural questioning intonation on the opening sentence and appropriate emphasis."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete, beginning cleanly at the first word 'Could' and ending cleanly after 'happen'."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r8-a02/packet.json",
+  "sha256": "a052bee4f9579f65f17e4e256ebd546cdd1c875d79285638e856a73e9f5f193d"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "e686e844d1dfef96d6382ca9c92e7e8dc2cf8414dd8256b400574ac3aa21697a",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "a715a1975f583ae5652997972af5f1e163aaf26ce15af3a47a1e77cffbb91fcd",
+ "result_sha256": "ddefbd86f3a9825b5fa6ce64ce6e3ba2c9b57a53e0824f68b9c7b2d7eab3ae48",
+ "review_id": "es-narr-r8-a02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 733,
+   "text": 1835
+  },
+  "output_tokens": 1383
+ },
+ "usage_usd": "0.014225",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:30:19Z"
+}

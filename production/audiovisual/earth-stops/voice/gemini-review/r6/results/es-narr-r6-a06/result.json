@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r6-a06#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r6-a06#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "Every word in the script is spoken in the exact order with no additions, omissions, or replacements."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, including numbers, names ('Kepler's'), and technical terms, are pronounced clearly and correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural and is free of metallic timbre, glitches, clicks, warbling, or abrupt loudness changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The speaking pace is steady and comfortable for a documentary listener."
+   },
+   {
+    "answer": "no",
+    "id": "w5",
+    "note": "There is an unnatural silence of roughly 3 seconds inside a sentence between 'size,' and 'so' (00:13-00:16)."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged, natural, and appropriately emphasized for a science documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean with no audible noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete, starting cleanly at 'And' and ending after 'hovering' with nothing cut off."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w5",
+    "locator": "00:13-00:16",
+    "observation": "There is an unnatural silence of approximately 3 seconds mid-sentence between the words 'size,' and 'so', exceeding the 1.5-second limit.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-neon",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r6-a06/packet.json",
+  "sha256": "7619108577173a2aaa7976e29122a78ad366973831f1ddb0382c0364bd2dcee4"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "c83037f4c132443c9af4c8a4066872f7a444967eabeaea4697041cb2c90c46ca",
+ "response_model_version": "gemini-4-neon",
+ "response_sha256": "515ebdecf4083aeed82f2b3b703a4acd2c174405bc95ce7f6c7f1be13014a132",
+ "result_sha256": "a053f5f668cff8a393a0105d717203d0347700eb85ff3e568af940471ac0cd82",
+ "review_id": "es-narr-r6-a06",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 807,
+   "text": 1825
+  },
+  "output_tokens": 1765
+ },
+ "usage_usd": "0.034371",
+ "worst_case_usd": "3.268608",
+ "written_at": "2026-12-17T18:19:10Z"
+}

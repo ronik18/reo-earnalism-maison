@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r1-a13#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 1,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r1-a13#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "The narrator reads the numbers '6,357' as 'six thousand three hundred fifty-seven' instead of a verbatim reading of the digits or a implied 'kilometres' unit, though the script text uses digits."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words were clearly pronounced."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The audio is free of synthetic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pace is appropriate for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are well-placed."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaging and appropriate."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "0:15",
+    "observation": "The narrator says 'six thousand three hundred fifty-seven' while the text says '6,357'",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 4096,
+ "media_resolution": "default",
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../../packets/es-narr-r1-a13/packet.json",
+  "sha256": "cdc5c00363d5be784c9f22dc4092d6f8d13ac635da0493ac316a60d89ef2926f"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "88b4319bf62d9462ff16c3b400b6588988120195c515d9d599830c06bbdaf275",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "d0751d6095689c7598473805a62f37ca2e712fd3cfa4cb865c6b1ff582818dfe",
+ "result_sha256": "aac7659fa81965dc10c93109a96443279d570189a613192be0741f21224ee6ca",
+ "review_id": "es-narr-r1-a13",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "minimal",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1396,
+   "text": 1352
+  },
+  "output_tokens": 419
+ },
+ "usage_usd": "0.001665",
+ "worst_case_usd": "0.530432",
+ "written_at": "2026-12-17T18:04:07Z"
+}

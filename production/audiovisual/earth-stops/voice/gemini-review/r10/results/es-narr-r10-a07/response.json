@@ -1,0 +1,34 @@
+{
+ "body_bytes": 10671,
+ "body_sha256": "c012a48f41a3e5eb87d457e74dfbfd0de78d2848c2d48180bf69358e997d57a7",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a07#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"w1\", \"severity\": \"high\", \"locator\": \"00:33\", \"observation\": \"Replaced 'the' with 'NASA's': heard 'and you get NASA's 24-hour day' instead of 'and you get the 24-hour day'.\"}, {\"check_id\": \"w1\", \"severity\": \"high\", \"locator\": \"00:57-01:00\", \"observation\": \"Replaced 'A lunar solar day' with 'Its day' and 'Earth days' with 'of hours': heard 'Its day lasts about 29 and a half of hours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days.'.\"}, {\"check_id\": \"w1\", \"severity\": \"high\", \"locator\": \"01:00-01:03\", \"observation\": \"Replaced 'The Moon's equator swings' with 'and NASA gives its equator a range': heard 'and NASA gives its equator a range from about' instead of 'The Moon's equator swings from about'.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"no\", \"note\": \"Three divergences from the script were found at 00:33, 00:57-01:00, and 01:00-01:03.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All spoken words, numbers, and technical terms are pronounced clearly and correctly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"The voice is natural and free of synthetic artefacts, glitches, clicks, or abrupt loudness changes.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The pacing is steady and comfortable for a documentary listener.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses are placed naturally at sentence and clause boundaries with no excessive silences.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"The delivery is engaged and appropriately emphasized for a science documentary.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The audio is clean with no audible noise, hiss, hum, distortion, clipping, or echo.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording starts cleanly on the first word and finishes completely after the last word.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 554,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 554
+   }
+  ],
+  "promptTokenCount": 4395,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2088
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2307
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1588,
+  "totalTokenCount": 6537
+ }
+}

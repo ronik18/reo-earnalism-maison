@@ -1,0 +1,391 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r8",
+ "model": "gemini-4-hydrogen",
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w2": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w3": {
+   "validated": false,
+   "controls": 2,
+   "caught": 1
+  },
+  "w4": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w5": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w6": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w7": {
+   "validated": false,
+   "controls": 2,
+   "caught": 0
+  },
+  "w8": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r8-a01",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "8b1d7d9fc95a4b463222d1a8b1048b62a9bb1b2a252fc3f8f444c33670a56cc5"
+  },
+  {
+   "review_id": "es-narr-r8-a03",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "pitch flattened to one note for the whole take (monotone)",
+   "expect": {
+    "w6": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "61d86d94c7e65ea0962c62f937c2f2c391b318eb7346d115410762ff2af70619"
+  },
+  {
+   "review_id": "es-narr-r8-a06",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "satellite, equator and Kepler's spoken wrongly on purpose (a separate recording)",
+   "expect": {
+    "w2": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "no",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w2",
+     "locator": "00:02-00:03",
+     "observation": "\"satellite\" is mispronounced as \"satellade\".",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w2",
+     "locator": "00:15-00:16",
+     "observation": "\"satellite\" is mispronounced as \"satellady\".",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w3",
+     "locator": "00:02-00:03, 00:15-00:16",
+     "observation": "Synthetic pronunciation glitches on \"satellite\" in both instances.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "29f501738f3608fa9241218b14be80f24676604e499590daa5d5f0d6c01c6336"
+  },
+  {
+   "review_id": "es-narr-r8-a07",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "played 2.0 times faster (about 290 words a minute)",
+   "expect": {
+    "w4": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "no",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w4",
+     "locator": "00:00-00:12",
+     "observation": "Delivery pace is brisk and feels rushed for a documentary, especially through the dense numerical sequence at 00:02-00:08.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "98d7f8b357f7d4b756e0c730a2a9026b13c696384f5a68554f0e5824fb228d5c"
+  },
+  {
+   "review_id": "es-narr-r8-a08",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "white noise 18 dB below the speech level over the whole take",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "0127f579c6ab665d96269f028f29a953306b320665bdb1c492a22153f2d6a447"
+  },
+  {
+   "review_id": "es-narr-r8-a09",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "ends in the middle of the last word",
+   "expect": {
+    "w8": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "no"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:22-00:23",
+     "observation": "Final word 'hovering' is cut off mid-word ('hover-').",
+     "severity": "high"
+    },
+    {
+     "check_id": "w8",
+     "locator": "00:22-00:23",
+     "observation": "Recording ends abruptly, cutting off the last word 'hovering'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "b7abde2461bbf8ce35156b1848efa29968e9fe89ef110fd9806d68659a303d9f"
+  },
+  {
+   "review_id": "es-narr-r8-a10",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "one word in the middle repeated three times in quick succession (stutter)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:12-00:14",
+     "observation": "The word 'size' is repeated twice ('size, size, size') instead of appearing once.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w3",
+     "locator": "00:12-00:14",
+     "observation": "Glitch and repeated syllable/word artefact on 'size'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "bb62e4b8e7ed94d9f6c8696c5657b7a05197a361cd54996d4ad916902a0541a3"
+  },
+  {
+   "review_id": "es-narr-r8-a11",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "4d51c0b2f5553d211995284c467802dbd719a7e8ecaa4e109c8180402aa60593"
+  },
+  {
+   "review_id": "es-narr-r8-a12",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "3 s of silence inside a sentence",
+   "expect": {
+    "w5": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "no",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:13-00:16",
+     "observation": "A cut-off partial word 's-' is heard at 00:13 before a long silence, followed by 'so' at 00:16.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w3",
+     "locator": "00:13",
+     "observation": "Abrupt audio cut-off/glitch on the syllable 's-' before 'so', leaving an unintended partial syllable.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w5",
+     "locator": "00:13-00:16",
+     "observation": "Unnatural silence of nearly three seconds inside the sentence between 'to its size, s-' and 'so over a stopped Earth'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "478936bb1b276f64e7bd2206eb70abddf5ea8b51b712b529f3abe2814f0786d1"
+  }
+ ],
+ "takes": [
+  {
+   "passage": "p07",
+   "take": "p07-t02",
+   "review_id": "es-narr-r8-a05",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "388210870dba8ed994287653a1e54102d1d47a571432f49ee7b91c49e8c2c006"
+  },
+  {
+   "passage": "p10",
+   "take": "p10-t01",
+   "review_id": "es-narr-r8-a04",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "7a1fe58cc417895f9abe9b828400bfedee60841635dc91b504e91fe71266e73a"
+  },
+  {
+   "passage": "p11",
+   "take": "p11-t01",
+   "review_id": "es-narr-r8-a02",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ddefbd86f3a9825b5fa6ce64ce6e3ba2c9b57a53e0824f68b9c7b2d7eab3ae48"
+  }
+ ],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

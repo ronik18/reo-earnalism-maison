@@ -1,0 +1,34 @@
+{
+ "body_bytes": 8814,
+ "body_sha256": "de228e6fa0b55dd2040c25d0a2b7e3fc19edabc8f22b4413e31ae099e6e7c9c5",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r6-a11#1",
+ "modelVersion": "gemini-4-neon",
+ "text": "{\"findings\": [{\"check_id\": \"w7\", \"severity\": \"medium\", \"locator\": \"00:00-00:22\", \"observation\": \"Noticeable room echo and reverberation throughout the recording.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"yes\", \"note\": \"Matches script verbatim.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words pronounced clearly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"No synthetic artefacts detected.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"Comfortable documentary pace.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses are natural and well-placed.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"Engaged delivery with appropriate emphasis.\"}, {\"id\": \"w7\", \"answer\": \"no\", \"note\": \"Noticeable room echo throughout.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"Complete from first to last word.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 258,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 258
+   }
+  ],
+  "promptTokenCount": 2610,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1931
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 679
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1427,
+  "totalTokenCount": 4295
+ }
+}

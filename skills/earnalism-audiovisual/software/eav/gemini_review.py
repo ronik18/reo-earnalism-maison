@@ -23,7 +23,14 @@ Rules:
 - auth `proxy` (default) sends no key: the network proxy adds it. `env` reads GEMINI_API_KEY only inside the curl
   transport at send time and hands it to curl on stdin (never argv, never stored or logged); unset refuses before any
   reservation. The endpoint is a constant; no flag or environment variable moves it.
-- ledger: request id `gr.<review_id>` (economy `gr.<review_id>.eco`), purpose work. refused: no HTTP. A duplicate is
+- one review, one request, whoever asks: the review's identity (candidate bytes, evidence, questions, instruction,
+  model, version and generation settings; never the review_id or the folder) is claimed beside the ledger under the
+  ledger's lock before any reservation. A finished standard result is returned to any later asker; an identity held
+  by a run that has not ended sends nothing. A folder's finished result is returned only to the same model and
+  settings.
+- ledger: request id `gr.<review_id>` (economy `gr.<review_id>.eco`), purpose work, or release with `--purpose
+  release` (a release-blocking review: it may use the policy's `release_reserve_usd` and is not re-planned as economy
+  past the soft threshold). refused: no HTTP. A duplicate is
   never dispatched. ok_soft_warning (past the soft threshold) on the standard profile: the reservation is released
   (never sent) and the review re-planned as the economy profile (the policy's cheaper qualified model when it is
   reservable, else the same model; economy output cap and media resolution; every item kept) or HELD (exit 3) when
@@ -91,6 +98,9 @@ AUTHORITY = ("a model's reading of the supplied evidence; advisory; it is not so
 AUTH_MODES = ("proxy", "env")
 KEY_VAR = "GEMINI_API_KEY"
 JOURNAL, RESULT, REQUEST, RESPONSE, LOCK = "journal.jsonl", "result.json", "request.json", "response.json", ".lock"
+IDENTITIES, CACHED = "gemini-review-identities.jsonl", "cached.json"     # the first one lives beside the ledger
+IDENTITY_SCHEMA = "eav.gemini-review-identity/1"
+REVIEW_PURPOSES = ("work", "release")
 _ID = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 _ITEM = re.compile(r"^[A-Za-z0-9._-]{1,40}$")
 _ERR = re.compile(r"^[A-Z_]{1,40}$")
@@ -729,9 +739,10 @@ def _redact(reason: str) -> str:
 
 # ---------------------------------------------------------------- run
 class _Run:
-    def __init__(self, pk, rv, policy, ledger, readiness, out, auth, timeout_s, retry):
+    def __init__(self, pk, rv, policy, ledger, readiness, out, auth, timeout_s, retry, purpose=PURPOSE):
         self.pk, self.rv, self.policy, self.ledger, self.readiness = pk, rv, policy, Path(ledger), readiness
-        self.out, self.auth, self.timeout_s, self.retry = out, auth, timeout_s, retry
+        self.out, self.auth, self.timeout_s, self.retry, self.purpose = out, auth, timeout_s, retry, purpose
+        self.asked, self.identity = None, None
         self.journal = Journal(out)
         self.final = None          # the last dispatch's details
         self.dispatched = 0
@@ -783,14 +794,14 @@ class _Run:
             r = ps.reserve(self.ledger, self.policy, provider=PROVIDER, project=PROJECT, request_id=rid,
                            attempt=attempt, model=req["model"], model_version=req["minfo"]["ledger_model_version"],
                            candidate_sha256=self.pk["candidate"]["sha256"], source_sha256=self.pk["sha256"],
-                           request=req["ledger_request"], readiness=self.readiness, purpose=PURPOSE)
+                           request=req["ledger_request"], readiness=self.readiness, purpose=self.purpose)
             if r["verdict"] == "refused":
                 return "refused", [_redact(x) for x in r["reasons"]] or ["the ledger refused the reservation"]
             if r.get("duplicate"):
                 return "refused", [f"{key} was reserved already (duplicate); never dispatched on a duplicate"]
             self.journal.add("reserved", key, verdict=r["verdict"], worst_case_usd=r["worst_case_usd"])
             req["worst_case_usd"] = r["worst_case_usd"]
-            if r["verdict"] == "ok_soft_warning" and req["profile"] == "standard":
+            if r["verdict"] == "ok_soft_warning" and req["profile"] == "standard" and self.purpose != "release":
                 rel = ps.release(self.ledger, key, reason="never sent: past the soft threshold, re-planned as economy")
                 self.journal.add("released", key, why="soft_threshold")
                 if not rel["ok"]:
@@ -944,7 +955,7 @@ def _plan(pk, rv, policy, model, max_output_tokens, timeout_s):
     if ps.has_secret(req["kept"]):
         raise Refused("the request holds a string shaped like an API key or bearer token; nothing is sent")
     try:
-        worst = ps.worst_case(policy, PROVIDER, minfo["model"], req["ledger_request"])
+        worst = ps.worst_case(policy, PROVIDER, minfo["model"], req["ledger_request"], now=ps._utc())
     except ps.Refusal as e:
         raise Refused(str(e)) from None
     return req, worst, timeout
@@ -987,6 +998,7 @@ def _result(run, status, reasons, req):
                          "role": pk["candidate"]["role"]},
            "sources": [{"id": s["id"], "sha256": s.get("sha256"), "tier": s["tier"]} for s in pk["sources"].values()],
            "request_sha256": req["sha256"] if req else None,
+           "asked": run.asked, "identity": run.identity, "purpose": run.purpose,
            "response_sha256": _sha(resp.read_bytes()) if fin and fin["response_written"] and resp.is_file() else None,
            "provider": PROVIDER, "project": PROJECT, "model": req["model"] if req else None,
            "model_version": req["minfo"]["ledger_model_version"] if req else None,
@@ -1010,8 +1022,89 @@ def result_hash_ok(doc) -> bool:
         {k: v for k, v in doc.items() if k != "result_sha256"}))
 
 
+def review_identity(pk, req) -> str:
+    """What makes two reviews the same review, whatever their review_id, folder or party: the candidate's bytes, the
+    evidence texts, the questions, the instruction and the answer schema, the model and its version, and every
+    generation setting (thinking level, output cap, media resolution). A change in any of them is another review."""
+    return _sha(canonical({
+        "v": 1, "schema": SCHEMA, "kind": pk["kind"], "title": pk["doc"]["title"],
+        "candidate": [pk["candidate"]["sha256"], pk["candidate"]["role"], pk["candidate"]["mime_type"]],
+        "evidence": sorted([sid, pk["sources"][sid]["tier"], _sha(text.encode("utf-8"))]
+                           for sid, text in pk["evidence"].items()),
+        "items": pk["items"], "sent": pk.get("sent"),
+        "instruction": _sha(system_instruction("GR").encode("utf-8")),
+        "model": req["model"], "model_version": req["minfo"]["ledger_model_version"],
+        "response_model_version": req["minfo"]["response_model_version"],
+        "generation": req["kept"]["generationConfig"]}))
+
+
+def _identity_rows(ledger):
+    path, rows = Path(ledger).with_name(IDENTITIES), []
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+                if row.get("schema") != IDENTITY_SCHEMA or row.get("row") not in ("claim", "done", "dropped"):
+                    raise ValueError(line[:40])
+            except (ValueError, AttributeError):
+                raise Refused(f"{IDENTITIES} is unreadable; reconcile it by hand before another review") from None
+            rows.append(row)
+    return path, rows
+
+
+def _identity_append(path: Path, row: dict):
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, (json.dumps(row, sort_keys=True) + "\n").encode("utf-8"))
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def identity_claim(ledger, identity, review_id):
+    """Under the ledger's own lock (one lock for every process and party): ("done", row) when this exact review has a
+    finished standard result under any review id, ("held", row) when another review id holds it and has not ended
+    (in flight, crashed or unreconciled), else ("claimed", None) after writing this id's claim."""
+    ledger = Path(ledger)
+    with ps._locked(ledger):
+        path, rows = _identity_rows(ledger)
+        last = {}
+        for row in rows:
+            if row.get("identity") == identity:
+                last[row.get("review_id")] = row
+        done = [r for r in last.values() if r["row"] == "done"]
+        if done:
+            return "done", done[-1]
+        held = [r for rid, r in last.items() if r["row"] == "claim" and rid != review_id]
+        if held:
+            return "held", held[-1]
+        if (last.get(review_id) or {}).get("row") != "claim":
+            _identity_append(path, {"schema": IDENTITY_SCHEMA, "row": "claim", "identity": identity,
+                                    "review_id": review_id, "at": _now()})
+        return "claimed", None
+
+
+def identity_finish(ledger, identity, review_id, doc, out):
+    """End this id's claim: `done` for a finished standard result inside its bound (others are then served it),
+    `dropped` for a run that ended without one (refused, held, failed, an unknown outcome, or an economy result):
+    there is no answer to share, so another run may go; the ledger still counts what the ended run may have cost. A
+    run that never reaches its end (a crash, a stop) leaves its claim, and only the same review id can take it up."""
+    status = doc.get("status")
+    ledger = Path(ledger)
+    good = status == "ok" and doc.get("profile") == "standard" and not doc.get("bound_exceeded")
+    row = {"schema": IDENTITY_SCHEMA, "row": "done" if good else "dropped", "identity": identity,
+           "review_id": review_id, "at": _now(), "status": status, "profile": doc.get("profile"),
+           "model": doc.get("model")}
+    if good:
+        row.update(result=os.path.relpath((Path(out) / RESULT).resolve(), ledger.resolve().parent),
+                   result_sha256=doc["result_sha256"])
+    with ps._locked(ledger):
+        path, _ = _identity_rows(ledger)
+        _identity_append(path, row)
+
+
 def run(packet, out, *, model=None, auth="proxy", on_soft="route", retry=True, ledger=None, policy_path=None,
-        readiness=None, max_output_tokens=None, timeout_s=None):
+        readiness=None, max_output_tokens=None, timeout_s=None, purpose=PURPOSE):
     """(exit code, result doc or None, printed lines)."""
     lines = []
     try:
@@ -1026,6 +1119,8 @@ def run(packet, out, *, model=None, auth="proxy", on_soft="route", retry=True, l
                           "secret, or auth proxy where the network proxy adds the key)")
         if TRANSPORT is curl_transport and not shutil.which("curl"):
             raise Refused("curl is not installed; nothing reserved")
+        if purpose not in REVIEW_PURPOSES:
+            raise Refused(f"purpose must be one of {', '.join(REVIEW_PURPOSES)}")
     except Refused as e:
         return EXIT_OTHER, None, [f"STOP: refused before any reservation: {r}" for r in e.reasons]
     except (OSError, ValueError) as e:
@@ -1036,14 +1131,16 @@ def run(packet, out, *, model=None, auth="proxy", on_soft="route", retry=True, l
         fcntl.flock(lockf, fcntl.LOCK_EX)
         try:
             return _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry,
-                               ledger or ps.DEFAULT_LEDGER, readiness, lines)
+                               ledger or ps.DEFAULT_LEDGER, readiness, lines, purpose)
         except (Refused, ps.Refusal) as e:
             return EXIT_OTHER, None, lines + [f"STOP: {e}"]
         finally:
             fcntl.flock(lockf, fcntl.LOCK_UN)
 
 
-def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, ledger, readiness, lines):
+def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, ledger, readiness, lines,
+                purpose=PURPOSE):
+    asked = {"model": req["model"], "request_sha256": req["sha256"]}
     prior = out / RESULT
     if prior.is_file():
         try:
@@ -1055,9 +1152,39 @@ def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, 
         if old.get("status") == "ok":
             if not result_hash_ok(old):
                 return EXIT_OTHER, None, ["STOP: the existing result.json fails its self-hash; run check"]
+            was = old.get("asked") or ({"model": old.get("model"), "request_sha256": old.get("request_sha256")}
+                                       if old.get("profile") == "standard" else None)
+            if was != asked:        # another model, thinking level, output cap or resolution: not the same review
+                return EXIT_OTHER, None, ["STOP: this folder holds a finished result for another model or other "
+                                          "settings than the ones asked for now; use a new --out folder"]
             lines.append("already reviewed: the finished result for this packet is returned (no reservation, no HTTP)")
             return (EXIT_OK if not old.get("bound_exceeded") else EXIT_OTHER), old, lines
-    r = _Run(pk, rv, policy, ledger, readiness, out, auth, timeout, retry)
+    identity, review_id = review_identity(pk, req), pk["doc"]["review_id"]
+    state, row = identity_claim(ledger, identity, review_id)
+    if state == "held":
+        return EXIT_OTHER, None, lines + [
+            f"STOP: this exact review (same candidate, evidence, questions, model and settings) is held by review id "
+            f"{row.get('review_id')} since {row.get('at')} and has not ended; nothing reserved, nothing sent. Finish "
+            "or reconcile that run first"]
+    if state == "done" and row.get("review_id") != review_id:
+        try:
+            path = (Path(ledger).resolve().parent / str(row.get("result"))).resolve()
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            old = None
+        if not isinstance(old, dict) or not result_hash_ok(old) or old.get("result_sha256") != row.get("result_sha256"):
+            return EXIT_OTHER, None, lines + [
+                f"STOP: this exact review is already done as review id {row.get('review_id')} (result sha256 "
+                f"{row.get('result_sha256')}), but its result file is not readable here or does not match; get it "
+                "through the exchange. Nothing reserved, nothing sent"]
+        _write_json(out / CACHED, {"identity": identity, "review_id": row.get("review_id"),
+                                   "result": row.get("result"), "result_sha256": row.get("result_sha256"),
+                                   "asked_as": review_id, "at": _now()})
+        lines.append(f"already reviewed as review id {row.get('review_id')}: the same candidate, evidence, questions, "
+                     "model and settings; that result is returned (no reservation, no HTTP)")
+        return EXIT_OK, old, lines
+    r = _Run(pk, rv, policy, ledger, readiness, out, auth, timeout, retry, purpose)
+    r.asked, r.identity = asked, identity
     status, reasons, final_req = None, [], req
     if not r.journal.has("routed"):
         status, reasons = r.attempts(req)
@@ -1080,6 +1207,7 @@ def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, 
     doc = _result(r, status, reasons, final_req)
     if not _write_json(out / RESULT, doc):
         return EXIT_OTHER, None, lines + ["STOP: the result looked like it held a secret; not written"]
+    identity_finish(ledger, identity, review_id, doc, out)
     lines.append(f"{status}: {pk['doc']['review_id']} ({pk['kind']}, profile {doc['profile']}, model {doc['model']}); "
                  f"transport calls this run: {r.dispatched}")
     lines += [f"  {x}" for x in doc["reasons"]]
@@ -1254,7 +1382,7 @@ def cmd(args) -> int:
         code, doc, lines = run(args.packet, args.out, model=args.model, auth=args.auth, on_soft=args.on_soft,
                                retry=not args.no_retry, ledger=args.ledger, policy_path=args.policy,
                                readiness=args.readiness, max_output_tokens=args.max_output_tokens,
-                               timeout_s=args.timeout_s)
+                               timeout_s=args.timeout_s, purpose=args.purpose)
         print("\n".join(lines))
         from .cli import PROG
         print("Next: " + (f"{PROG} gemini-review check --result {Path(args.out) / RESULT} (advisory only; it approves "
@@ -1295,5 +1423,9 @@ def add_parsers(sub) -> None:
                            help="proxy: the network proxy adds the key (default); env: the managed secret")
             s.add_argument("--on-soft", choices=("route", "hold"), default="route")
             s.add_argument("--no-retry", action="store_true", help="no second attempt after an unusable answer")
+            s.add_argument("--purpose", choices=REVIEW_PURPOSES, default=PURPOSE,
+                           help="release: a release-blocking review (a final master, or the check of a correction a "
+                                "release waits for); it may draw on the amount the policy keeps back for those and "
+                                "is not moved to the economy profile past the soft threshold")
     s = common(gs.add_parser("check", help="re-derive and verify a result (reads only); exit 0 only if it holds"))
     s.add_argument("--result", required=True)

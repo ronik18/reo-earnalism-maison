@@ -1,0 +1,133 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r7-a11#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 3
+ },
+ "final_key": "gr.es-narr-r7-a11#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All words from the script are spoken in the correct order with none added or omitted, though there are pronunciation errors evaluated under w2."
+   },
+   {
+    "answer": "no",
+    "id": "w2",
+    "note": "\"satellite\" is mispronounced twice as \"satellity\", and \"Kepler's\" is mispronounced as \"Keepler's\"."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural and free of synthetic glitches or robotic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for documentary narration."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at phrase and sentence boundaries without unnatural gaps."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is appropriately engaged, clear, and suited to the text."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean without audible noise, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins before the first word and ends cleanly after the final word."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w2",
+    "locator": "00:02",
+    "observation": "\"satellite\" is mispronounced with an extra syllable at the end as \"satellity\" (/sætəlaɪti/).",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w2",
+    "locator": "00:10",
+    "observation": "\"Kepler's\" is mispronounced with a long 'e' as \"Keepler's\" (/ˈkiːplərz/) instead of /ˈkɛplərz/.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w2",
+    "locator": "00:16",
+    "observation": "\"satellite\" is again mispronounced as \"satellity\" (/sætəlaɪti/).",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r7-a11/packet.json",
+  "sha256": "e31ca6806f0091ecf0c10888609c67e0f7253afd4114204fcf439a8ef3f62dbb"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "edbf57792f6f07346b2fdaa1f28dc5079f18889d0a65ff3cd9b0222d1fd3b830",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "9d48b8c3326746e9044ca07f9c9da4f9d1c67ce07d771f7dfe9f64c182633b24",
+ "result_sha256": "caf832ac33f047fa83ba6b6f884fb207d0e4b591be05101d8e13b4267409cc8d",
+ "review_id": "es-narr-r7-a11",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 608,
+   "text": 1284
+  },
+  "output_tokens": 4212
+ },
+ "usage_usd": "0.017214",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:29:35Z"
+}

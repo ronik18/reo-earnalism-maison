@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2298,
+ "body_sha256": "254742a498dd1b6c2933c587daae1d44426fe8b194b485bea195f8c07e891757",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a15#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:06-0:07\",\n      \"observation\": \"The word \\\"a\\\" is present in the source text between \\\"says\\\" and \\\"body\\\", but it is omitted in the audio.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator skips the word \\\"a\\\" at 0:06.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word is pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is steady and appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are appropriately placed.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and fits the subject matter.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio quality is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 406,
+  "promptTokenCount": 3646,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1534
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2112
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 4052
+ }
+}

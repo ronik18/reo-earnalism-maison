@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9283,
+ "body_sha256": "6b9af7183bbb6dd453dd436ccf2ec771e41c01e1e9a5143ba9142fb0e87281b8",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r8-a07#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w4\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:00-00:12\",\n      \"observation\": \"Delivery pace is brisk and feels rushed for a documentary, especially through the dense numerical sequence at 00:02-00:08.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"All words match the script in exact order.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and technical terms are pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No glitches, clicks, warbling, or abrupt voice changes.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"no\",\n      \"note\": \"The narration is noticeably rushed for a general documentary listener.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses fall at clause and sentence boundaries with no long internal silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Engaged delivery with appropriate question intonation and emphasis.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean recording free of noise, hiss, hum, or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Recording is complete with no cutoffs at start or end.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 450,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 450
+   }
+  ],
+  "promptTokenCount": 2376,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2007
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 369
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1402,
+  "totalTokenCount": 4228
+ }
+}

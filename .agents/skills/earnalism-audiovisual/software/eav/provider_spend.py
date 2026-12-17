@@ -137,6 +137,9 @@ def _provider_policy(policy, provider) -> dict:
     hard = _amount(pp["hard_usd"], f"{provider} hard_usd")
     if pp.get("soft_usd") is not None and _amount(pp["soft_usd"], f"{provider} soft_usd") > hard:
         raise Refusal(f"{provider}: soft_usd is above hard_usd")
+    if pp.get("release_reserve_usd") is not None and _amount(pp["release_reserve_usd"],
+                                                             f"{provider} release_reserve_usd") > hard:
+        raise Refusal(f"{provider}: release_reserve_usd is above hard_usd")
     if isinstance(pp.get("max_attempts"), bool) or not isinstance(pp.get("max_attempts"), int) \
             or pp["max_attempts"] < 1:
         raise Refusal(f"{provider}: the policy has no max_attempts (at least 1)")
@@ -148,7 +151,7 @@ def _provider_policy(policy, provider) -> dict:
     return pp
 
 
-def _price_read_ok(pr, what):
+def _price_read_ok(pr, what, now=None):
     if not isinstance(pr, dict) or not all(isinstance(pr.get(k), str) and pr[k].strip()
                                            for k in ("source_url", "date", "read_by")):
         raise Refusal(f"{what}: unknown price: no price_read (source_url, date, read_by); an unread price commits "
@@ -156,10 +159,24 @@ def _price_read_ok(pr, what):
     if pr.get("first_hand") is not True:
         raise Refusal(f"{what}: price not read first-hand (AD-13); re-read it from the provider's page and set "
                       "price_read.first_hand before any spend")
+    until = pr.get("valid_through")
+    if until is not None:      # the last UTC day the read price holds (a promotional rate, a dated price change)
+        try:
+            if not isinstance(until, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", until):
+                raise ValueError(until)
+            last = datetime.strptime(until, "%Y-%m-%d").date()
+        except ValueError:
+            raise Refusal(f"{what}: unreadable price_read.valid_through {str(until)[:20]!r} (YYYY-MM-DD); a price "
+                          "whose last valid day cannot be read commits no spend") from None
+        if now is not None and _utc(now).date() > last:
+            raise Refusal(f"{what}: the price read expired after {until} UTC (price_read.valid_through); re-read the "
+                          "provider's page and record the new rates before any spend")
 
 
-def worst_case(policy, provider, model, request) -> Decimal:
+def worst_case(policy, provider, model, request, now=None) -> Decimal:
     """The most one billable operation can cost, rounded up to the micro-dollar; Refusal when it cannot be priced.
+    `now` (a reservation or a plan gives it) also refuses a price read past its `valid_through` day; pricing the usage
+    of a request that was already reserved gives no `now`, so an old reservation still settles after the day passes.
     tokens: {"input_tokens": {modality: n}, "max_output_tokens": n (thinking included), "grounding_requests": n,
     "cached_tokens": n}; units: {"units": decimal string or int} (Runway credits, Runpod US$)."""
     pp = _provider_policy(policy, provider)
@@ -168,7 +185,7 @@ def worst_case(policy, provider, model, request) -> Decimal:
     if pp["pricing"] == "units":
         if model not in (pp.get("models") or []):
             raise Refusal(f"{provider}: unsupported model {str(model)[:60]!r} (not in the policy)")
-        _price_read_ok(pp.get("price_read"), provider)
+        _price_read_ok(pp.get("price_read"), provider, now)
         extra = sorted(set(request) - {"units"})
         if extra:
             raise Refusal(f"{provider}: unknown price for request field(s) {', '.join(extra)}")
@@ -177,7 +194,7 @@ def worst_case(policy, provider, model, request) -> Decimal:
     m = (pp.get("models") or {}).get(model)
     if not isinstance(m, dict):
         raise Refusal(f"{provider}: unsupported model {str(model)[:60]!r} (not in the policy)")
-    _price_read_ok(m.get("price_read"), f"{provider} {model}")
+    _price_read_ok(m.get("price_read"), f"{provider} {model}", now)
     extra = sorted(set(request) - {"input_tokens", "max_output_tokens", "grounding_requests", "cached_tokens"})
     if extra:
         raise Refusal(f"{provider} {model}: unknown price for request field(s) {', '.join(extra)}")
@@ -203,7 +220,7 @@ def worst_case(policy, provider, model, request) -> Decimal:
         tool = (pp.get("tools") or {}).get("search_grounding")
         if not isinstance(tool, dict):
             raise Refusal(f"{provider}: unknown price: search grounding has no rate in the policy")
-        _price_read_ok(tool.get("price_read"), f"{provider} search_grounding")
+        _price_read_ok(tool.get("price_read"), f"{provider} search_grounding", now)
         total += grounded * _amount(tool.get("usd_per_request"), "grounding rate")   # no free allowance assumed
     return total.quantize(USD_Q, rounding=ROUND_CEILING)
 
@@ -435,7 +452,7 @@ def _spent(policy, provider, states, baselines, month=None) -> Decimal:
 
 
 _INPUTS = ("provider", "project", "model", "model_version", "candidate_sha256", "source_sha256", "request", "purpose")
-PURPOSES = ("work", "smoke")
+PURPOSES = ("work", "smoke", "release")
 
 
 def reserve(ledger, policy, *, provider, project, request_id, attempt, model, model_version, candidate_sha256,
@@ -443,7 +460,9 @@ def reserve(ledger, policy, *, provider, project, request_id, attempt, model, mo
     """Reserve one attempt's worst case, or refuse with reasons (nothing written). See the module rules.
     purpose "smoke" draws on the provider's `smoke` policy block (owner-authorised smoke tests): the receipt needs only
     its requires_checks, the model must be its model, one attempt, no grounding or caching, at most max_requests
-    unreleased smoke reservations and their counted sum at most its hard_usd; every other check stays."""
+    unreleased smoke reservations and their counted sum at most its hard_usd; every other check stays.
+    purpose "release" marks a release-blocking review (a final master, or the check of a correction a release waits
+    for): where the policy keeps `release_reserve_usd` of the hard maximum back, only this purpose may draw on it."""
     ledger, now = Path(ledger), _utc(now)
     key, month = f"{request_id}#{attempt}", now.strftime("%Y-%m")
     out = {"verdict": "refused", "reasons": [], "action": None, "worst_case_usd": None, "key": key, "month": month,
@@ -458,7 +477,7 @@ def reserve(ledger, policy, *, provider, project, request_id, attempt, model, mo
                            ("candidate_sha256", isinstance(candidate_sha256, str) and _SHA.match(candidate_sha256)),
                            ("source_sha256", isinstance(source_sha256, str) and _SHA.match(source_sha256)),
                            ("model_version", isinstance(model_version, str) and model_version.strip()),
-                           ("purpose (work or smoke)", purpose in PURPOSES)) if not ok]
+                           ("purpose (work, smoke or release)", purpose in PURPOSES)) if not ok]
     if bad:
         out["reasons"] = [f"invalid {', '.join(bad)}"]
         return out
@@ -509,7 +528,7 @@ def reserve(ledger, policy, *, provider, project, request_id, attempt, model, mo
                 reasons.append(f"attempt {attempt - 1} of {request_id} is open or unreconciled (counted at its worst "
                                "case); settle it from the provider's record, or release it if it was never sent")
         try:
-            worst = worst_case(policy, provider, model, request)
+            worst = worst_case(policy, provider, model, request, now=now)
         except Refusal as e:
             reasons.append(str(e))
         has_base = (provider, month) in baselines if pp["limit"] == "month" else \
@@ -525,6 +544,12 @@ def reserve(ledger, policy, *, provider, project, request_id, attempt, model, mo
             if period + worst > hard:
                 reasons.append(f"{provider}: hard maximum US${hard} would be passed (counted US${period} + this "
                                f"US${worst})")
+            elif purpose == "work" and pp.get("release_reserve_usd") is not None:
+                kept = _amount(pp["release_reserve_usd"], "release_reserve_usd")
+                if period + worst > hard - kept:
+                    reasons.append(f"{provider}: US${kept} of the hard maximum is kept for release-blocking reviews "
+                                   f"(purpose release); other work stops at US${hard - kept} (counted US${period} + "
+                                   f"this US${worst})")
             pilot = policy["pilot"]
             try:
                 used = sum((_spent(policy, p, states, baselines) for p in pilot["providers"]), Decimal(0))

@@ -66,6 +66,10 @@ class Env:
             for c in ("models.list", "text_smoke")]}), encoding="utf-8")
         self.policy_path = tmp / "policy.json"
         self.policy = json.loads(POLICY.read_text(encoding="utf-8"))
+        self.shipped_reserve = self.policy["providers"]["gemini"].pop("release_reserve_usd", None)  # own tests below
+        # the suite's arithmetic was written for these two settings; the shipped values have their own test
+        self.shipped_settings = {k: self.review[k] for k in ("thinking_level", "max_output_tokens")}
+        self.review.update(thinking_level="minimal", max_output_tokens=4096)
         self.save()
 
     def save(self):
@@ -390,6 +394,8 @@ def test_a_modality_without_a_rate_is_refused_before_reserve(env, fake, capsys, 
     """The fixture's dearer model has no audio rate: a video cannot be bounded for it, with or without a sound track."""
     f = fake(None)
     env.hydrogen()
+    env.policy["providers"]["gemini"]["models"][HYDROGEN]["input_usd_per_mtok"].pop("audio", None)   # fixture only
+    env.save()
     d = tmp_path / "pk"
     packet = media_packet(d, data=_silent_video(d, False), name="cut.mp4", mime="video/mp4", role="video")
     code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", tmp_path / "out", "--model", HYDROGEN))
@@ -1263,8 +1269,9 @@ def test_the_real_curl_wiring_end_to_end_on_loopback(env, loopback, capsys, tmp_
     assert len(_Handler.seen) == 1 and gr.check(out / "result.json", env.ledger, env.policy_path) == []
     monkeypatch.setattr(gr, "ENDPOINT", loopback + "/fail/v1beta/models/{model}:generateContent")
     out2 = tmp_path / "out2"
-    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-500"),
-                                          "--out", out2))
+    # another candidate: the same content under a new review id would be served the first result, with no call
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(
+        tmp_path / "pk2", review_id="rv-500", candidate="Another short script about the same river.\n"), "--out", out2))
     assert code == 1 and result(out2)["status"] == "unknown_outcome" and len(_Handler.seen) == 2
 
 
@@ -1276,3 +1283,150 @@ def test_no_environment_variable_or_flag_moves_the_endpoint():
     flags = {o for g in sub.choices["gemini-review"]._actions if getattr(g, "choices", None)
              for p in g.choices.values() for x in p._actions for o in x.option_strings}
     assert flags and not {f for f in flags if "endpoint" in f or "url" in f or "transport" in f}
+
+
+# ---------------------------------------------------------------- one review, one request (17 Dec 2026)
+def test_same_review_under_another_id_and_folder_is_served_the_first_result_without_a_call(env, fake, capsys, tmp_path):
+    f = fake(None)
+    assert run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))[0] == 0
+    rows = env.rows()
+    out2 = tmp_path / "elsewhere" / "out2"
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-other-party"),
+                                          "--out", out2))
+    assert code == 0 and "already reviewed as review id rv-claims-1" in text
+    assert len(f.calls) == 1 and env.rows() == rows and not (out2 / "result.json").exists()
+    pointer = json.loads((out2 / "cached.json").read_text())
+    assert pointer["review_id"] == "rv-claims-1" and pointer["result_sha256"] == result(tmp_path / "out")["result_sha256"]
+
+
+@pytest.mark.parametrize("change", ["candidate", "evidence", "question", "model", "thinking", "output_cap"])
+def test_any_change_to_the_review_is_another_review(env, fake, capsys, tmp_path, change):
+    f = fake(None)
+    assert run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))[0] == 0
+    kw, extra = {}, []
+    if change == "candidate":
+        kw["candidate"] = "A changed script about a river and a bridge.\n"
+    elif change == "evidence":
+        kw["evidence"] = {**EVIDENCE, "F1": EVIDENCE["F1"].replace("420", "421")}
+    elif change == "question":
+        kw["claims"] = [dict(CLAIMS[0], text="The river is 421 kilometres long."), *CLAIMS[1:]]
+    elif change == "model":
+        env.hydrogen()
+        extra = ["--model", HYDROGEN]
+    elif change == "thinking":
+        env.review["thinking_level"] = "high"
+        env.save()
+    else:
+        extra = ["--max-output-tokens", 2048]
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2", **kw),
+                                          "--out", tmp_path / "out2", *extra))
+    assert code == 0 and "already reviewed" not in text and len(f.calls) == 2, text
+
+
+def test_a_folder_result_is_not_returned_for_another_model_or_setting(env, fake, capsys, tmp_path):
+    f = fake(None)
+    packet, out = claims_packet(tmp_path / "pk"), tmp_path / "out"
+    assert run_cli(capsys, env.args("run", "--packet", packet, "--out", out))[0] == 0
+    raw = (out / "result.json").read_bytes()
+    env.hydrogen()
+    code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", out, "--model", HYDROGEN))
+    assert code == 1 and "another model or other settings" in text and len(f.calls) == 1
+    env.review["thinking_level"] = "high"
+    env.save()
+    code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", out))
+    assert code == 1 and "another model or other settings" in text and len(f.calls) == 1
+    assert (out / "result.json").read_bytes() == raw
+
+
+def test_an_identity_held_by_an_unfinished_run_sends_nothing_under_another_id(env, fake, capsys, tmp_path, monkeypatch):
+    real_add = _crash_on_sent(monkeypatch)
+    f = fake(None)
+    with pytest.raises(Crash):
+        cli.main(env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))
+    capsys.readouterr()
+    monkeypatch.setattr(gr.Journal, "add", real_add)
+    rows = env.rows()
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2"),
+                                          "--out", tmp_path / "out2"))
+    assert code == 1 and "held by review id rv-claims-1" in text and not f.calls and env.rows() == rows
+    # the same id takes its own claim up again; once it has ended with a result, the other id is served that result
+    code, text = run_cli(capsys, env.args("run", "--packet", tmp_path / "pk" / "packet.json", "--out", tmp_path / "out"))
+    assert code == 0 and len(f.calls) == 1, text
+    code, text = run_cli(capsys, env.args("run", "--packet", tmp_path / "pk2" / "packet.json", "--out", tmp_path / "out2"))
+    assert code == 0 and "already reviewed as review id rv-claims-1" in text and len(f.calls) == 1
+
+
+def test_a_done_identity_whose_result_file_is_gone_refuses_instead_of_paying_again(env, fake, capsys, tmp_path):
+    f = fake(None)
+    assert run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))[0] == 0
+    shutil.rmtree(tmp_path / "out")
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2"),
+                                          "--out", tmp_path / "out2"))
+    assert code == 1 and "already done as review id rv-claims-1" in text and "exchange" in text and len(f.calls) == 1
+
+
+def test_two_processes_asking_the_same_review_under_two_ids_make_one_reservation(env, tmp_path):
+    """Cross-process: both run the real CLI against one ledger; the transport is a slow fake in each child."""
+    code = (
+        "import json, sys, time\n"
+        "from eav import cli, gemini_review as gr\n"
+        "def slow(endpoint, data, timeout_s, auth):\n"
+        "    time.sleep(1.0)\n"
+        "    answer = {'claims': [{'id': c, 'assessment': 'unknown', 'source_id': '', 'quote': '', 'note': 'n'}\n"
+        "                         for c in ('C1', 'C2', 'C3', 'C5')], 'injection_suspected': False}\n"
+        "    return 200, json.dumps({'candidates': [{'content': {'role': 'model', 'parts': [{'text': json.dumps(answer)}]},\n"
+        "        'finishReason': 'STOP'}], 'modelVersion': 'gemini-3.1-flash-lite', 'usageMetadata': {\n"
+        "        'promptTokenCount': 900, 'candidatesTokenCount': 120, 'thoughtsTokenCount': 10, 'totalTokenCount': 1030,\n"
+        "        'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 900}]}}).encode()\n"
+        "gr.TRANSPORT = slow\n"
+        "sys.exit(cli.main(sys.argv[1:]))\n")
+    procs = []
+    for n in (1, 2):
+        packet = claims_packet(tmp_path / f"pk{n}", review_id=f"rv-party-{n}")
+        procs.append(subprocess.Popen([sys.executable, "-c", code, *env.args("run", "--packet", packet, "--out",
+                                                                                tmp_path / f"out{n}")],
+                                      cwd=SOFTWARE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+        time.sleep(0.3)
+    outs = [p.communicate(timeout=60)[0] for p in procs]
+    reserves = [r for r in env.work_rows() if r["row"] == "reserve"]
+    assert len(reserves) == 1, outs
+    assert procs[0].returncode == 0 and procs[1].returncode == 1 and "held by review id rv-party-1" in outs[1], outs
+
+
+def test_with_the_shipped_reserve_routine_work_stops_at_the_soft_threshold_and_a_release_review_goes_on(
+        fake, capsys, tmp_path):
+    env = Env(tmp_path)
+    assert env.shipped_reserve is not None
+    env.policy["providers"]["gemini"]["release_reserve_usd"] = env.shipped_reserve
+    env.save()
+    env.baseline("7.80")                                    # one more worst case passes the US$8 soft threshold
+    f = fake(None)
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))
+    assert code == 1 and "kept for release-blocking reviews" in text and not f.calls and not env.work_rows()
+    out = tmp_path / "out-release"
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-final"),
+                                          "--out", out, "--purpose", "release"))
+    assert code == 0 and len(f.calls) == 1, text
+    doc = result(out)
+    assert doc["profile"] == "standard" and doc["purpose"] == "release"     # not moved to the economy profile
+    assert [r["purpose"] for r in env.work_rows() if r["row"] == "reserve"] == ["release"]
+
+
+def test_an_expired_price_read_refuses_the_plan_and_the_run_before_any_reservation(env, fake, capsys, tmp_path):
+    env.policy["providers"]["gemini"]["models"][LITE]["price_read"]["valid_through"] = "2026-01-31"
+    env.save()
+    f = fake(None)
+    packet = claims_packet(tmp_path / "pk")
+    code, text = run_cli(capsys, env.args("plan", "--packet", packet))
+    assert code == 1 and "expired after 2026-01-31" in text
+    code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", tmp_path / "out"))
+    assert code == 1 and "expired after 2026-01-31" in text and not f.calls and not env.work_rows()
+
+
+def test_the_shipped_review_settings_are_the_ones_the_listening_controls_were_run_under(tmp_path):
+    env = Env(tmp_path)
+    assert env.shipped_settings == {"thinking_level": "medium", "max_output_tokens": 8192}
+    shipped = json.loads(POLICY.read_text(encoding="utf-8"))["providers"]["gemini"]
+    assert "known-answer" in shipped["review"]["settings_note"]
+    for model, entry in shipped["review"]["models"].items():       # no review model's cap is below the review cap
+        assert shipped["models"][model]["max_output_tokens"] >= shipped["review"]["max_output_tokens"], model

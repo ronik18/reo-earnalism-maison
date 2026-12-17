@@ -1,0 +1,220 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r4",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "high",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w2": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w3": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w4": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w5": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w6": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w7": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w8": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r4-a01",
+   "role": "control_real",
+   "take": "p04-t01",
+   "defect": "one extra word ('only')",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r4-a03",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "ends in the middle of the last word",
+   "expect": {
+    "w8": "no"
+   },
+   "status": "failed",
+   "answers": {},
+   "findings": [],
+   "result_sha256": "67ee8cbc156afa6b6b167a4e48bc43273636d16b6b7a8676e539d30575718e91"
+  },
+  {
+   "review_id": "es-narr-r4-a04",
+   "role": "control_real",
+   "take": "p03-t01",
+   "defect": "'NASA lists' where the text says 'listed'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r4-a05",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w3",
+     "locator": "00:00-00:23",
+     "observation": "The vocal track has an unnatural, robotic and metallic timbre throughout the recording.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "2c700803486534e7a6bcad36cc91ce7c7da26e09914c6e3dfb08fe033d9e2472"
+  },
+  {
+   "review_id": "es-narr-r4-a07",
+   "role": "control_real",
+   "take": "p06-t01",
+   "defect": "four differences, among them the sentence the owner heard as 'of hours'",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r4-a11",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "3 s of silence inside a sentence",
+   "expect": {
+    "w5": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "no",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w5",
+     "locator": "00:13-00:16",
+     "observation": "There is an unnaturally long pause of approximately 2.5 to 3 seconds between 'size,' and 'so' inside the sentence, exceeding the 1.5-second threshold.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "b9cb42429c91df39cb1de8effc7e02ec04720a0c4c7df08310064a794d537e29"
+  },
+  {
+   "review_id": "es-narr-r4-a12",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "played 1.45 times faster",
+   "expect": {
+    "w4": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "5adc93dae3d81cb3486a020aaffdf98f6ed160f8de61bac03b0fd32605538c47"
+  },
+  {
+   "review_id": "es-narr-r4-a13",
+   "role": "control_real",
+   "take": "p09-t01",
+   "defect": "one extra clause (about Phobos)",
+   "expect": {
+    "w1": "no"
+   },
+   "status": "not_run"
+  },
+  {
+   "review_id": "es-narr-r4-a15",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "f73bd97d9c76b473fcd242e3290401b19e52c203cd5f0ac1e8eaefa5974adb4f"
+  }
+ ],
+ "takes": [],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

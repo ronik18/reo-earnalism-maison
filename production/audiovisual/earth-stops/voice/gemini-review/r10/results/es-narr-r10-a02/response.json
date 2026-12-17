@@ -1,0 +1,34 @@
+{
+ "body_bytes": 4237,
+ "body_sha256": "7360a4204a0c40e3cf888a807a7b04a5d35af2c0ae51f9dfc38d936d3e9bab09",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Exact match to script.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words pronounced clearly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"No synthetic artefacts heard.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Comfortable documentary pace.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Natural pauses at boundaries.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Engaged, appropriate delivery.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Clean recording, no noise or distortion.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Complete from first to last word.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 166,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 166
+   }
+  ],
+  "promptTokenCount": 2162,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1934
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 228
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 506,
+  "totalTokenCount": 2834
+ }
+}

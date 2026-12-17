@@ -1,0 +1,379 @@
+{
+ "schema": "earth-stops.narration-listening-report/1",
+ "round": "r7",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "medium",
+ "rubric_version": "narration-listen/1",
+ "capability": {
+  "w1": {
+   "validated": false,
+   "why": "no known-answer control for this check"
+  },
+  "w2": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w3": {
+   "validated": true,
+   "controls": 2,
+   "caught": 2
+  },
+  "w4": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w5": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  },
+  "w6": {
+   "validated": false,
+   "controls": 1,
+   "caught": 0
+  },
+  "w7": {
+   "validated": false,
+   "controls": 2,
+   "caught": 0
+  },
+  "w8": {
+   "validated": true,
+   "controls": 1,
+   "caught": 1
+  }
+ },
+ "controls": [
+  {
+   "review_id": "es-narr-r7-a02",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "pitch flattened to one note for the whole take (monotone)",
+   "expect": {
+    "w6": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "ae55713836c8a14338306f14566897358bb62d61f35f6fcc8022a086f3551732"
+  },
+  {
+   "review_id": "es-narr-r7-a03",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "3 s of silence inside a sentence",
+   "expect": {
+    "w5": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "no",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w5",
+     "locator": "00:13-00:16",
+     "observation": "There is an unnatural silence of approximately 3 seconds inside the sentence between 'size' and 'so', immediately following an aborted start of the word 'so'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "b2f402ded4c8237c278982f8e0b2f53e3ce0e3192687b23d81205cd7395378fa"
+  },
+  {
+   "review_id": "es-narr-r7-a04",
+   "role": "control_synthetic",
+   "take": "p07-t02",
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w3",
+     "locator": "00:00-00:22",
+     "observation": "Metallic, robotic timbre audible across the track.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "bdca52b189f91b11249824bf4fa558fad72076ada948a2236d33bf9f502b1d75"
+  },
+  {
+   "review_id": "es-narr-r7-a07",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "df0f745781ff4033dff94089faa9adb51a1a4b4a43e232115bbd5e70bc29097b"
+  },
+  {
+   "review_id": "es-narr-r7-a08",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "played 2.0 times faster (about 290 words a minute)",
+   "expect": {
+    "w4": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "aa0193d983b3a55c4cd9d25b0446f2d1928f4490dbfb4832cb4d2f12d7bbaf03"
+  },
+  {
+   "review_id": "es-narr-r7-a09",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "ends in the middle of the last word",
+   "expect": {
+    "w8": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "no"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:23",
+     "observation": "Narrator says 'hover' instead of 'hovering'.",
+     "severity": "high"
+    },
+    {
+     "check_id": "w8",
+     "locator": "00:23",
+     "observation": "The recording cuts off abruptly at the end, truncating the final word 'hovering'.",
+     "severity": "high"
+    }
+   ],
+   "result_sha256": "561a92f70417c578adf12566e17c9aec16610fbc9a2cbecfb77be9e73c4ae134"
+  },
+  {
+   "review_id": "es-narr-r7-a10",
+   "role": "control_synthetic",
+   "take": "p11-t01",
+   "defect": "white noise 18 dB below the speech level over the whole take",
+   "expect": {
+    "w7": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "67de5c6c7c94fbbbc6aa90eb6cc10327df3df1d61c79abef6c044251fd604a34"
+  },
+  {
+   "review_id": "es-narr-r7-a11",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "satellite, equator and Kepler's spoken wrongly on purpose (a separate recording)",
+   "expect": {
+    "w2": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "no",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w2",
+     "locator": "00:02",
+     "observation": "\"satellite\" is mispronounced with an extra syllable at the end as \"satellity\" (/sætəlaɪti/).",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w2",
+     "locator": "00:10",
+     "observation": "\"Kepler's\" is mispronounced with a long 'e' as \"Keepler's\" (/ˈkiːplərz/) instead of /ˈkɛplərz/.",
+     "severity": "medium"
+    },
+    {
+     "check_id": "w2",
+     "locator": "00:16",
+     "observation": "\"satellite\" is again mispronounced as \"satellity\" (/sætəlaɪti/).",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "caf832ac33f047fa83ba6b6f884fb207d0e4b591be05101d8e13b4267409cc8d"
+  },
+  {
+   "review_id": "es-narr-r7-a12",
+   "role": "control_synthetic",
+   "take": "p10-t01",
+   "defect": "one word in the middle repeated three times in quick succession (stutter)",
+   "expect": {
+    "w3": "no"
+   },
+   "status": "ok",
+   "answers": {
+    "w1": "no",
+    "w2": "yes",
+    "w3": "no",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [
+    {
+     "check_id": "w1",
+     "locator": "00:12-00:14",
+     "observation": "The word 'size' is repeated multiple times ('to its size, size, size').",
+     "severity": "high"
+    },
+    {
+     "check_id": "w3",
+     "locator": "00:12-00:14",
+     "observation": "Repeated word/glitch artefact on 'size'.",
+     "severity": "medium"
+    }
+   ],
+   "result_sha256": "bbeeaa8a6a0bedf52496a7f1e7aa0146fff58ab1421dc7e0de23390de1850e29"
+  }
+ ],
+ "takes": [
+  {
+   "passage": "p07",
+   "take": "p07-t02",
+   "review_id": "es-narr-r7-a01",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "fc30b60915756a79901eb058b59a7c2b306d17f36bc5c411558f4b982ec120b5"
+  },
+  {
+   "passage": "p10",
+   "take": "p10-t01",
+   "review_id": "es-narr-r7-a06",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "1344db38a6edb9a1e65234d87c7040adea81cbea944f5b90441e6c75bedba01c"
+  },
+  {
+   "passage": "p11",
+   "take": "p11-t01",
+   "review_id": "es-narr-r7-a05",
+   "status": "ok",
+   "answers": {
+    "w1": "yes",
+    "w2": "yes",
+    "w3": "yes",
+    "w4": "yes",
+    "w5": "yes",
+    "w6": "yes",
+    "w7": "yes",
+    "w8": "yes"
+   },
+   "findings": [],
+   "result_sha256": "4103e492462b994d37781bc95be6ac06685aa26c5d63db8dc700729c12e01aad"
+  }
+ ],
+ "recognisers": {
+  "clean": {
+   "passages": 12,
+   "verdicts": {
+    "CLEAN": 11,
+    "NAME-CHECK": 1,
+    "ONE-RECOGNISER": 0,
+    "DEFECT": 0,
+    "NOT-RECORDED": 0
+   },
+   "overall_wpm": 159.4,
+   "lufs_i_min": -25.7,
+   "lufs_i_max": -23.6
+  }
+ },
+ "authority": "a model's listening, advisory; not the owner's hearing, not rights clearance, not release"
+}

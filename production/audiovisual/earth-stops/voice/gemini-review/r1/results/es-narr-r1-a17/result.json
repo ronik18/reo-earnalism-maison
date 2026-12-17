@@ -1,0 +1,121 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r1-a17#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 1,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r1-a17#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "There is a mispronunciation of proper names 'Deguen' and 'Lasbleis'."
+   },
+   {
+    "answer": "no",
+    "id": "w2",
+    "note": "The names 'Deguen' and 'Lasbleis' were not pronounced clearly enough to match the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The recording is free of synthetic artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pace is appropriate for a science documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are appropriately placed."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaging."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "0:00:19",
+    "observation": "Narrator says 'lecture notes by Deguen and Lasbleis' as 'lecture notes by Degren and Lasbleice'. The source text reads 'Deguen and Lasbleis'.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 4096,
+ "media_resolution": "default",
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../../packets/es-narr-r1-a17/packet.json",
+  "sha256": "520b06e932ed9d31705a2bd6561acf54a444fa8fb49c1c7cd1266153aef775a6"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "51ed70247b1c1159ddb3c142d0dd16db09d1bf5c15fde676c14b3e001eb6c342",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "ca114866cf18639ee8b1e675c6c4c6ca1a323f81ff3e89701bdcf651d72a3ca2",
+ "result_sha256": "4634d55dfe7cf617923fe54ea0ef3bef53f0ceff7a2422392d0450fe22ed1529",
+ "review_id": "es-narr-r1-a17",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "minimal",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1302,
+   "text": 1379
+  },
+  "output_tokens": 424
+ },
+ "usage_usd": "0.001632",
+ "worst_case_usd": "0.530432",
+ "written_at": "2026-12-17T18:04:17Z"
+}

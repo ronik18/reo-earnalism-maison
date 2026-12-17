@@ -1,0 +1,114 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r6-a09#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r6-a09#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "Exact word-for-word match with script."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words and numbers pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Voice sounds natural without synthetic artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Steady, comfortable documentary pace."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Natural pauses at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Engaged delivery with appropriate emphasis and intonation."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Clean recording free of noise or distortion."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Complete from first word to last without cutoffs."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-neon",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r6-a09/packet.json",
+  "sha256": "21d0437a7a44fd7f3611b67ae612034befd51acc7d76655d4798d8f588530c0c"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "a3a31461ae5efce5ff8761a28ca7671d77e52c65947f1f6b4a4985bd1b5a2f46",
+ "response_model_version": "gemini-4-neon",
+ "response_sha256": "652cec7ea1a7377bb65839a387a224844d54dd39a3fca42ed90115e529f95887",
+ "result_sha256": "da0598dc414f2254dd6013a8f71e6f9f0f0ec53e770fae2c5901009e7b5bf2c1",
+ "review_id": "es-narr-r6-a09",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 505,
+   "text": 2015
+  },
+  "output_tokens": 925
+ },
+ "usage_usd": "0.021435",
+ "worst_case_usd": "3.268608",
+ "written_at": "2026-12-17T18:19:40Z"
+}

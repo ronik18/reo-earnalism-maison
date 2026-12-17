@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5163,
+ "body_sha256": "3193318aa4aac673a43f1b4fa6d193a5ee5df42b36f08f006069e941e9348b30",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a07#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator speaks all words from the script accurately without additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word, number, and technical term is pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is free of synthetic artifacts, glitches, robotic timbre, or swallowed syllables.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and well-suited for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are placed naturally at sentence and clause boundaries with no excessive silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and fits the meaning of the script, with appropriate inflection.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean with no audible noise, distortion, echo, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration is complete, beginning before the first word and trailing off naturally after the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 388,
+  "promptTokenCount": 1906,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1298
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 559,
+  "totalTokenCount": 2853
+ }
+}

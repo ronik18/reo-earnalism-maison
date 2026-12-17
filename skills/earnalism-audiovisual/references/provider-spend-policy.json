@@ -3,59 +3,241 @@
   "set_by": "owner, 16 Dec 2026: pilot envelope US$75 (Runway US$50, Gemini US$10, managed GPU on Runpod US$15), \"Yes, authorized.\"; Gemini soft threshold US$8 and hard maximum US$10 per calendar month from the supervisor's Gemini provisioning handoff of 16 Dec 2026; Runway cap 5,000 credits at US$0.01 (ARCHITECTURE_DECISIONS.md AD-15)",
   "month_convention": "UTC calendar month (YYYY-MM of the reservation's UTC time). A provider's own reset (Google Cloud billing in Pacific time) and a local-currency cap differ from it; a reservation counts in the month it was reserved, wherever it is settled.",
   "amounts": "US$ as decimal strings; never a JSON float",
-  "pilot": {"providers": ["gemini", "runway", "runpod"], "hard_usd": "75"},
+  "pilot": {
+    "providers": [
+      "gemini",
+      "runway",
+      "runpod"
+    ],
+    "hard_usd": "75"
+  },
   "providers": {
     "gemini": {
       "limit": "month",
       "hard_usd": "10",
       "soft_usd": "8",
       "soft_action": "route_cheaper_or_reduce",
+      "release_reserve_usd": "2.00",
+      "release_reserve_note": "Owner, 17 Dec 2026: 'Reserve sufficient monthly budget for independent final-master reviews.' and, past the soft threshold, 'Prioritize essential release-blocking reviews within the remaining authorized budget.' US$2.00 of the US$10 hard maximum is kept for requests reserved with purpose release (a final master, or the check of a correction a release waits for); other work stops at US$8.00, which is the soft threshold. The hard maximum binds every purpose; one budget for both parties",
       "max_attempts": 2,
-      "projects": ["earnalism"],
+      "projects": [
+        "earnalism"
+      ],
       "pricing": "tokens",
       "models": {
         "gemini-3.1-flash-lite": {
-          "input_usd_per_mtok": {"text": "0.25", "image": "0.25", "video": "0.25", "audio": "0.50"},
+          "input_usd_per_mtok": {
+            "text": "0.25",
+            "image": "0.25",
+            "video": "0.25",
+            "audio": "0.50"
+          },
           "output_usd_per_mtok": "1.50",
           "max_output_tokens": 8192,
           "cheaper_qualified": null,
-          "price_read": {"source_url": "https://aistudio.google.com/docs/pricing (where https://ai.google.dev/gemini-api/docs/pricing now redirects)", "date": "2026-12-16", "read_by": "principal, at first hand from this runtime at 10:53 UTC; agrees with the supervisor's handoff", "first_hand": true, "note": "Standard paid tier, per million tokens: input US$0.25 text, image or video and US$0.50 audio; output US$1.50 'including thinking tokens'. Batch and Flex rates are not used. The thinking page says the output cap 'sets the maximum number of tokens a response can generate, including thought tokens', so max_output_tokens bounds thinking too"}
+          "price_read": {
+            "source_url": "https://aistudio.google.com/docs/pricing (where https://ai.google.dev/gemini-api/docs/pricing now redirects)",
+            "date": "2026-12-16",
+            "read_by": "principal, at first hand from this runtime at 10:53 UTC; agrees with the supervisor's handoff",
+            "first_hand": true,
+            "note": "Standard paid tier, per million tokens: input US$0.25 text, image or video and US$0.50 audio; output US$1.50 'including thinking tokens'. Batch and Flex rates are not used. The thinking page says the output cap 'sets the maximum number of tokens a response can generate, including thought tokens', so max_output_tokens bounds thinking too"
+          }
         },
         "gemini-4-hydrogen": {
-          "input_usd_per_mtok": {"text": "1.50", "image": "1.50", "video": "1.50"},
+          "input_usd_per_mtok": {
+            "text": "1.50",
+            "image": "1.50",
+            "video": "1.50",
+            "audio": "1.50"
+          },
           "output_usd_per_mtok": "7.50",
           "max_output_tokens": 8192,
           "cheaper_qualified": "gemini-3.1-flash-lite",
-          "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "no audio input rate was given, so audio input is an unknown price and is refused"}
+          "price_read": {
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "date": "2026-12-17",
+            "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+            "first_hand": true,
+            "note": "Paid tier, per million tokens: one input price, US$1.50; output US$7.50 including thinking tokens. The page gives one input price for the model and the model page lists its inputs as 'Text, Image, Video, Audio, and Documents', so audio is priced at that one rate (before 17 Dec 2026 this entry had no first-hand read and no audio rate)"
+          }
         },
         "gemini-4-carbon": {
-          "input_usd_per_mtok": {"text": "4.00", "image": "4.00", "video": "4.00"},
+          "input_usd_per_mtok": {
+            "text": "4.00",
+            "image": "4.00",
+            "video": "4.00"
+          },
           "output_usd_per_mtok": "20.00",
           "max_output_tokens": 8192,
           "cheaper_qualified": "gemini-4-hydrogen",
-          "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "no audio input rate was given, so audio input is an unknown price and is refused"}
+          "price_read": {
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "date": "2026-12-16",
+            "read_by": "supervisor (Codex), Gemini provisioning handoff",
+            "first_hand": false,
+            "note": "no audio input rate was given, so audio input is an unknown price and is refused"
+          }
+        },
+        "gemini-3.5-flash-lite": {
+          "input_usd_per_mtok": {
+            "text": "0.30",
+            "image": "0.30",
+            "video": "0.30",
+            "audio": "0.30"
+          },
+          "output_usd_per_mtok": "2.50",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": null,
+          "price_read": {
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "date": "2026-12-17",
+            "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+            "first_hand": true,
+            "note": "Paid tier, per million tokens: input 'US$0.30 (text / image / video / audio)'; output US$2.50 including thinking tokens. Batch and Flex rates are not used"
+          }
+        },
+        "gemini-3.8-flash": {
+          "input_usd_per_mtok": {
+            "text": "0.75",
+            "image": "0.75",
+            "video": "0.75",
+            "audio": "0.75"
+          },
+          "output_usd_per_mtok": "3.75",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": null,
+          "price_read": {
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "date": "2026-12-17",
+            "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+            "first_hand": true,
+            "valid_through": "2026-12-31",
+            "note": "Paid tier, per million tokens: one input price, US$0.75 'through December 31, 2026' and US$1.50 'starting January 1, 2027'; output US$3.75 through 31 December 2026 and US$7.50 after, including thinking tokens. The page gives one input price for the model and the model page lists its inputs as 'Text, Image, Video, Audio, and PDF', so audio is priced at that one rate. THESE RATES END ON 31 DECEMBER 2026: read the page again before any request dated 2027"
+          }
+        },
+        "gemini-4-neon": {
+          "input_usd_per_mtok": {
+            "text": "3.00",
+            "image": "3.00",
+            "video": "3.00",
+            "audio": "3.00"
+          },
+          "output_usd_per_mtok": "15.00",
+          "max_output_tokens": 8192,
+          "cheaper_qualified": "gemini-4-hydrogen",
+          "price_read": {
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "date": "2026-12-17",
+            "read_by": "principal, at first hand from this runtime at 18:07 UTC (row re-read from the saved page at 18:19 UTC)",
+            "first_hand": true,
+            "note": "Paid tier, per million tokens: one input price, US$3.00; output US$15.00 including thinking tokens. The model page lists its inputs as 'Text, Image, Video, Audio, and Documents', so audio is priced at that one rate. No free tier: every token is billed"
+          }
         }
       },
       "tools": {
-        "search_grounding": {"usd_per_request": "0.014", "free_allowance_assumed": false, "price_read": {"source_url": "https://ai.google.dev/gemini-api/docs/pricing", "date": "2026-12-16", "read_by": "supervisor (Codex), Gemini provisioning handoff", "first_hand": false, "note": "US$14 per 1,000 grounded requests beyond a shared free allowance; the allowance is never assumed, so every grounded request is priced"}}
+        "search_grounding": {
+          "usd_per_request": "0.014",
+          "free_allowance_assumed": false,
+          "price_read": {
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "date": "2026-12-16",
+            "read_by": "supervisor (Codex), Gemini provisioning handoff",
+            "first_hand": false,
+            "note": "US$14 per 1,000 grounded requests beyond a shared free allowance; the allowance is never assumed, so every grounded request is priced"
+          }
+        }
       },
-      "smoke": {"model": "gemini-3.1-flash-lite", "max_requests": 4, "hard_usd": "0.02", "max_attempts": 1, "requires_checks": ["models.list"], "authorised": "owner, 16 Dec 2026: at most four generateContent smoke requests in total, aggregate worst-case reservation at most US$0.02, one attempt each, no retry"},
+      "smoke": {
+        "model": "gemini-3.1-flash-lite",
+        "max_requests": 4,
+        "hard_usd": "0.02",
+        "max_attempts": 1,
+        "requires_checks": [
+          "models.list"
+        ],
+        "authorised": "owner, 16 Dec 2026: at most four generateContent smoke requests in total, aggregate worst-case reservation at most US$0.02, one attempt each, no retry"
+      },
       "unpriced": "context caching, cache storage and any modality or tool without a rate here are unknown prices and are refused",
       "review": {
         "purpose": "eav gemini-review (references/gemini-review.md): an independent, advisory reviewer; every request goes through this ledger as purpose work; limits here are checked before any reservation",
         "default_model": "gemini-3.1-flash-lite",
         "models": {
-          "gemini-3.1-flash-lite": {"ledger_model_version": "3.1-flash-lite-05-2026", "response_model_version": "gemini-3.1-flash-lite", "input_token_limit": 1048576, "limit_read": {"source_url": "https://aistudio.google.com/docs/tokens (section: Context windows)", "date": "2026-12-16", "read_by": "principal, at first hand from this runtime at 10:54 UTC", "first_hand": true, "note": "the page says Gemini 3 and 2.5 models 'Use separate input (1,048,576 tokens) and output (65,536 tokens) budgets'; this is the family statement, the model's own models.get value has not been read; every reservation holds this whole ceiling at the dearest input rate of the request's modalities, because no per-image or per-second count is a proven bound"}, "source": "the ledger version recorded by docs/media-studio/gemini/smoke_run.py from the models.list of 16 Dec 2026; the modelVersion every response reported in docs/media-studio/gemini/smoke-20261216.json"}
+          "gemini-3.1-flash-lite": {
+            "ledger_model_version": "3.1-flash-lite-05-2026",
+            "response_model_version": "gemini-3.1-flash-lite",
+            "input_token_limit": 1048576,
+            "limit_read": {
+              "source_url": "https://aistudio.google.com/docs/tokens (section: Context windows)",
+              "date": "2026-12-16",
+              "read_by": "principal, at first hand from this runtime at 10:54 UTC",
+              "first_hand": true,
+              "note": "the page says Gemini 3 and 2.5 models 'Use separate input (1,048,576 tokens) and output (65,536 tokens) budgets'; this is the family statement, the model's own models.get value has not been read; every reservation holds this whole ceiling at the dearest input rate of the request's modalities, because no per-image or per-second count is a proven bound"
+            },
+            "source": "the ledger version recorded by docs/media-studio/gemini/smoke_run.py from the models.list of 16 Dec 2026; the modelVersion every response reported in docs/media-studio/gemini/smoke-20261216.json"
+          },
+          "gemini-3.5-flash-lite": {
+            "ledger_model_version": "3.5-flash-lite-07-2026",
+            "response_model_version": "gemini-3.5-flash-lite",
+            "input_token_limit": 1048576,
+            "limit_read": {
+              "source_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite (models.get, an unbilled read)",
+              "date": "2026-12-17",
+              "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+              "first_hand": true,
+              "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
+            },
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+          },
+          "gemini-3.8-flash": {
+            "ledger_model_version": "3.0",
+            "response_model_version": "gemini-3.8-flash",
+            "input_token_limit": 1048576,
+            "limit_read": {
+              "source_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash (models.get, an unbilled read)",
+              "date": "2026-12-17",
+              "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+              "first_hand": true,
+              "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
+            },
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+          },
+          "gemini-4-hydrogen": {
+            "ledger_model_version": "3.0",
+            "response_model_version": "gemini-4-hydrogen",
+            "input_token_limit": 1048576,
+            "limit_read": {
+              "source_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen (models.get, an unbilled read)",
+              "date": "2026-12-17",
+              "read_by": "principal, at first hand from this runtime at 18:07 UTC",
+              "first_hand": true,
+              "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
+            },
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+          },
+          "gemini-4-neon": {
+            "ledger_model_version": "3.0",
+            "response_model_version": "gemini-4-neon",
+            "input_token_limit": 1048576,
+            "limit_read": {
+              "source_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon (models.get, an unbilled read)",
+              "date": "2026-12-17",
+              "read_by": "principal, at first hand from this runtime at 18:18 UTC",
+              "first_hand": true,
+              "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
+            },
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+          }
         },
         "max_media_bytes": 8000000,
         "max_text_bytes": 400000,
         "max_evidence_bytes_each": 24000,
         "max_items": 40,
-        "max_output_tokens": 4096,
+        "max_output_tokens": 8192,
         "economy_max_output_tokens": 1024,
         "min_output_tokens_per_item": 24,
         "timeout_s": 90,
-        "thinking_level": "minimal",
+        "thinking_level": "medium",
+        "settings_note": "thinking_level medium and max_output_tokens 8192 since 17 Dec 2026: on the narration known-answer controls (production/audiovisual/earth-stops/voice/gemini-review/) minimal thinking caught none of five planted hearing defects and invented differences on clean takes; with high thinking and a 4096 cap one request ended at MAX_TOKENS with no answer. A setting is part of a review's identity: changing it makes a new review, never a cached one",
         "media_resolution": "default",
         "economy_media_resolution": "low",
         "max_media_seconds": 120
@@ -69,8 +251,36 @@
       "pricing": "units",
       "unit": "credits",
       "usd_per_unit": "0.01",
-      "price_read": {"source_url": "https://docs.dev.runwayml.com/guides/pricing/", "date": "2026-12-16", "read_by": "principal (docs/media-studio/stack/runway-prices-firsthand.md)", "first_hand": true, "note": "AD-15: 5,000 credits = US$50; the caller states each job's worst-case credits from that table"},
-      "models": ["gen4.5", "gen4_turbo", "gen4_image", "gen4_image_turbo", "aleph2", "act_two", "veo3.1", "veo3.1_fast", "kling2.5_turbo_pro", "kling3.0_standard", "kling3.0_pro", "kling_4_flash", "kling_4", "kling_4_5", "seedance2", "seedance2_fast", "seedance2_5", "seedance2_5_flash", "pixverse_v7", "happywan", "wan3"]
+      "price_read": {
+        "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+        "date": "2026-12-16",
+        "read_by": "principal (docs/media-studio/stack/runway-prices-firsthand.md)",
+        "first_hand": true,
+        "note": "AD-15: 5,000 credits = US$50; the caller states each job's worst-case credits from that table"
+      },
+      "models": [
+        "gen4.5",
+        "gen4_turbo",
+        "gen4_image",
+        "gen4_image_turbo",
+        "aleph2",
+        "act_two",
+        "veo3.1",
+        "veo3.1_fast",
+        "kling2.5_turbo_pro",
+        "kling3.0_standard",
+        "kling3.0_pro",
+        "kling_4_flash",
+        "kling_4",
+        "kling_4_5",
+        "seedance2",
+        "seedance2_fast",
+        "seedance2_5",
+        "seedance2_5_flash",
+        "pixverse_v7",
+        "happywan",
+        "wan3"
+      ]
     },
     "runpod": {
       "limit": "total",
@@ -80,8 +290,20 @@
       "pricing": "units",
       "unit": "usd",
       "usd_per_unit": "1",
-      "price_read": {"source_url": "production/audiovisual/rates.json runpod_usd_per_hour (ceilings) and the live catalog price that eav runpod-run reads before each pod", "date": "2026-12-14", "read_by": "root", "first_hand": true, "note": "the caller states the job's worst-case US$ (eav.runpod_run's reservation figure)"},
-      "models": ["A100-80GB", "H100-80GB", "H200", "L40S", "L4"]
+      "price_read": {
+        "source_url": "production/audiovisual/rates.json runpod_usd_per_hour (ceilings) and the live catalog price that eav runpod-run reads before each pod",
+        "date": "2026-12-14",
+        "read_by": "root",
+        "first_hand": true,
+        "note": "the caller states the job's worst-case US$ (eav.runpod_run's reservation figure)"
+      },
+      "models": [
+        "A100-80GB",
+        "H100-80GB",
+        "H200",
+        "L40S",
+        "L4"
+      ]
     }
   }
 }

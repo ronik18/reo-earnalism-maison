@@ -1,0 +1,34 @@
+{
+ "body_bytes": 6825,
+ "body_sha256": "a5f68662931b461dab275d25d7f13afbbfa8db81df6fcbd0dcfe9298e30129eb",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r11-n02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"n1\",\n      \"severity\": \"info\",\n      \"locator\": \"00:19-00:21\",\n      \"observation\": \"Deguen is spoken fluently as one word at ~00:19-00:20, sounding like DAY-gwen (/ˈdeɪɡwən/); Lasbleis is spoken fluently as one word at ~00:20-00:21, sounding like LASS-blice (/ˈlæsblaɪs/).\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"Both surnames ('Deguen' at ~00:19-00:20 and 'Lasbleis' at ~00:20-00:21) are spoken fluently as single clear words with no hesitation, stumble, restart, or spelled-out letters.\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Both surnames match the surrounding narration in pace, loudness, and voice quality, with no audible splice, voice change, or glitch.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 311,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 311
+   }
+  ],
+  "promptTokenCount": 3023,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1456
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1567
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1236,
+  "totalTokenCount": 4570
+ }
+}
