@@ -1,109 +1,175 @@
 {
   "schema": "eav.script-clearance/1",
   "script": {
-    "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.1.md",
-    "sha256": "4183778abd993f90e5e5848df4e118878f3b899f3b99485be945f42f90a148ee"
+    "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
+    "sha256": "a667b3a8529c93e6929e71f832b82e25d5fa5411bfc7f291f015c4325c70364c"
   },
-  "note": "Independent reader's record, 17 Dec 2026. Not legal advice; no worldwide clearance. Human-readable record: rights/script-clearance-v1.md.",
+  "supersedes": {
+    "path": "rights/script-clearance-v1.md",
+    "script_sha256": "4183778abd993f90e5e5848df4e118878f3b899f3b99485be945f42f90a148ee"
+  },
+  "note": "Independent reader's second record, 17 Dec 2026, for script v7.4. Not legal advice; no worldwide clearance. Human-readable record: rights/script-clearance-v2.md (v1 kept as history).",
   "editorial_approval": {
     "status": "HOLD",
-    "by": "owner, 17 Dec 2026: \"Approve script v7\" (07:21Z) and the sentence \"A lunar solar day lasts about twenty-nine and a half Earth days.\" (11:46Z); recorded by the independent reader, 17 Dec 2026",
-    "at": "2026-12-17T13:21:28Z",
+    "by": "owner, 17 Dec 2026: \"Approve script v7\" (07:21Z); the S35 sentence (11:46Z); \"Approve v7.2 (Recommended)\" and \"Cut the clause (Recommended)\" (15:41:37Z); \"Drop \\\"surface\\\" (Recommended)\", \"\\\"Together with\\\" (Recommended)\", \"Paraphrase, no name (Recommended)\" (16:15:49Z); \"Approved. Remove the surnames Deguen and Lasbleis from the spoken narration in passage 8.\" with the C36 sentence (19:41:59Z); recorded by the independent reader",
+    "at": "2026-12-17T20:41:09Z",
     "evidence": [
       "decisions.jsonl",
       "@repo/docs/media-studio/flagship/earth-stops/decisions.jsonl",
-      "@repo/docs/media-studio/flagship/earth-stops/script-v7.md",
-      "@repo/docs/media-studio/flagship/earth-stops/script-v7.1.md",
+      "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
+      "@repo/docs/media-studio/flagship/earth-stops/script-v7.2-proposed-changes.md",
       "@repo/docs/media-studio/OWNER_AMENDMENTS_20261217.md",
-      "rights/script-clearance-v1.md"
+      "rights/script-clearance-v2.md"
+    ],
+    "findings": [
+      "The 12 spoken sentences that differ between v7.1 and v7.4 (S11, S23, S30, S36, S41, S43, S46, S48, S59, S69, S73, S74) each equal the last owner-approved wording character for character; S48 writes the owner's \"thirty thousand\" as \"30,000\", the script's digit convention. No other spoken word differs."
     ],
     "open": [
-      "The owner has not confirmed the two edits the principal made around the owner's sentence in v7.1 (change row C21): \"its equator\" became \"the Moon's equator\", and a colon and \", and\" became full stops; the 07:21Z record says a changed word needs the owner again.",
-      "script-v7.md line 3 still says \"It is not approved by the owner.\" while line 1 and both decisions.jsonl files record the approval; decisions.jsonl is right and line 3 is a leftover of the draft.",
-      "The hash recorded for the approved file (fb85e7cb...) is of the file after its title line was rewritten at 07:22Z, one minute after the owner's words; only line 1 differs, so the spoken text is the one approved, but the record should say so.",
-      "The record reads the owner's \"Approve script v7\" as \"as written\" (Phobos clause kept); that is the recorder's reading of the owner's words.",
-      "production/audiovisual/earth-stops/README.md still says script v7 is not approved and the contract is not frozen."
+      "The punctuation-only edit of change C21 (a colon and \", and\" became full stops around the owner's S35 sentence) was put to the owner for a one-line confirmation and no record shows it confirmed; root may record it under the owner's standing authority of 17 December 2026 (OWNER_AMENDMENTS section D, minor narration refinements), or the owner confirms it.",
+      "Record hygiene (does not touch the approved words): production/audiovisual/earth-stops/README.md is stale again (v7.3 called the narration text, contract v2 called not frozen); script-v7.4.md line 3 still says all new words are the proposal's character for character, which is untrue of C33 to C36."
     ]
   },
   "factual_verification": {
     "status": "HOLD",
     "by": "independent reader, 17 Dec 2026",
-    "at": "2026-12-17T13:21:28Z",
+    "at": "2026-12-17T20:41:09Z",
     "evidence": [
+      "rights/script-clearance-v2.md",
       "rights/script-clearance-v1.md",
+      "@repo/docs/media-studio/flagship/earth-stops/review-v7.2.md",
+      "@repo/docs/media-studio/flagship/earth-stops/review-v7.3-plan-contract.md",
       "@repo/docs/media-studio/flagship/earth-stops/sources.md",
-      "@repo/docs/media-studio/flagship/earth-stops/script-v7.1.md"
+      "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md"
     ],
-    "counts": {"factual_sentences": 53, "SUPPORTED": 47, "PARTLY": 6, "UNSUPPORTED": 0, "NOT_OPENED": 0},
+    "counts": {
+      "factual_sentences": 53,
+      "SUPPORTED": 51,
+      "PARTLY": 2,
+      "UNSUPPORTED": 0,
+      "WRONG": 0,
+      "NOT_OPENED": 0
+    },
+    "reads": {
+      "S48 (C36)": "SUPPORTED, read by this reader against arXiv 1905.10416: \"solving the induction equation with no velocity field indeed shows that spatial variations of the magnetic field would be smoothed out by diffusion on a timescale of ~30 000 years\"",
+      "S41": "SUPPORTED (review-v7.3-plan-contract.md Part 1)",
+      "S11, S46": "SUPPORTED (review-v7.2.md suggested wordings, adopted as C33 and C34; pages re-opened by this reader)",
+      "S23, S30, S36, S59, S69, S73, S74": "SUPPORTED (review-v7.2.md)"
+    },
     "open": [
-      "S23 PARTLY: \"Only a spin-down faster than rock can flow...\" asserts that a slow fade leaves no residual bulge; no opened page gives the rock's relaxation time or the poleward movement.",
-      "S69 PARTLY: the answer sentence's \"only a faster collapse would send water toward the poles\" has the same gap as S23.",
-      "S41 PARTLY: \"with the equator heated as today\" is placed inside NOAA's attribution, but NOAA's page states no heating assumption.",
-      "S43 PARTLY: the wind-pattern sentence rests on encyclopaedia pages only; no institutional or peer-reviewed page was opened.",
-      "S59 PARTLY: \"the way Phobos is nearing Mars\" implies the same tidal mechanism; NASA's Phobos page gives no mechanism and only an encyclopaedia page does.",
-      "S64 PARTLY: the 2024 world energy supply rests on an encyclopaedia table citing the Energy Institute; the report itself was not opened and the 592.22 EJ total is a sum made by the production session."
+      "S43 PARTLY: \"get their shape from the planet's turning\" names one cause; NOAA's rows F-17.5 (\"Atmospheric circulation and the Coriolis effect create global wind patterns\") and F-17.6 (\"in combination with an area of high pressure\") name two. Smallest supported wording: \"get their shape partly from the planet's turning\"; a hedging change, the owner's decision.",
+      "S64 PARTLY: the Energy Institute Statistical Review 2025 could not be opened (HTTP 403 challenge, tried once); the 592.22 EJ total rests on the encyclopaedia table (citing the Review, p. 14) and our sum; the supervisor's reading of pp. 13-14 agrees but is unconfirmed by this reader. Keep the description footnote on the Review's scope."
     ]
   },
   "originality": {
     "status": "HOLD",
     "by": "independent reader, 17 Dec 2026",
-    "at": "2026-12-17T13:21:28Z",
+    "at": "2026-12-17T20:41:09Z",
     "evidence": [
-      "rights/script-clearance-v1.md",
-      "@repo/docs/media-studio/flagship/earth-stops/script-v7.1.md"
+      "rights/script-clearance-v2.md",
+      "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md"
     ],
-    "shared_runs": [
-      {"sentence": "S41", "words": 16, "source": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html", "attributed": true},
-      {"sentence": "S43", "words": 10, "source": "https://en.wikipedia.org/wiki/Atmospheric_circulation", "attributed": false},
-      {"sentence": "S46", "words": 9, "source": "https://science.nasa.gov/earth/facts/", "attributed": true},
-      {"sentence": "S74", "words": 8, "source": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second", "attributed": true}
-    ],
+    "shared_runs": [],
+    "longest_runs_changed_sentences": {
+      "S11": 1,
+      "S23": 3,
+      "S30": 2,
+      "S36": 1,
+      "S41": 3,
+      "S43": 3,
+      "S46": 3,
+      "S48": 3,
+      "S59": 3,
+      "S69": 2,
+      "S73": 3,
+      "S74": 5
+    },
     "open": [
-      "S43 shares 10 consecutive words with a CC BY-SA encyclopaedia page without attribution (\"fundamentally a property of Earth's size, rotation rate, heating and\"); reword or attribute, with the owner's approval of the new words.",
-      "The best-known popular treatments (the Esri/Fraczek article, explainer articles and video transcripts) could not be opened (proxy refusals, HTTP 403); the script was not compared with them.",
-      "The NOAA caption shared in S41 sits on a tutorial that credits a textbook (Ross, 1995); whether the caption wording is NOAA's own was not established."
+      "Popular treatments of the same question (the Esri/Fraczek article, explainer articles and video transcripts) could not be opened from this container (hosts refused or blocked in v1, not retried); the script was not compared with them."
     ]
   },
   "ownership": {
     "status": "HOLD",
     "by": "independent reader, 17 Dec 2026",
-    "at": "2026-12-17T13:21:28Z",
+    "at": "2026-12-17T20:41:09Z",
     "evidence": [
+      "rights/script-clearance-v2.md",
       "rights/script-clearance-v1.md",
-      "decisions.jsonl",
-      "@repo/docs/media-studio/flagship/earth-stops/decisions.jsonl",
-      "@repo/docs/media-studio/EXECUTION_EVENTS.jsonl",
-      "@repo/docs/media-studio/MASTER_MANDATE.md"
+      "decisions.jsonl"
     ],
-    "produced_by": "language models operated by the production session (principal and delegated worker sessions of one provider), under the owner's written direction; human contributions on record: the subject and structure, the approval of v7, and one sentence of v7.1 (S35)",
+    "produced_by": "language models operated by the production session under the owner's written direction, selected and revised through independent reviews; human contributions on record: the subject and three-case structure, the owner's sentences S35 (v7.1) and S48 (v7.4), and the owner's choices among offered wordings (C22 to C35)",
+    "account": "owner's statement, 15:41:37Z: \"Personal plan\" (recorded as the owner's statement of account type, not a legal conclusion)",
     "provider_terms": [
-      {"url": "https://www.anthropic.com/legal/commercial-terms", "read": "2026-12-17T13:18Z", "effective": "Jun 17, 2025", "quote": "Anthropic hereby assigns to Customer its right, title and interest (if any) in and to Outputs."},
-      {"url": "https://www.anthropic.com/legal/consumer-terms", "read": "2026-12-17T13:18Z", "effective": "Oct 8, 2025", "quote": "we assign to you all of our right, title, and interest—if any—in Outputs."}
+      {
+        "which": "the provider's consumer terms (URL as in script-clearance-v1.md section 6)",
+        "read": "2026-12-17T20:36Z",
+        "effective": "Oct 8, 2025",
+        "quote": "we assign to you all of our right, title, and interest—if any—in Outputs."
+      }
     ],
+    "law_opened": [
+      {
+        "region": "GB",
+        "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/9",
+        "read": "2026-12-17T20:37Z",
+        "quote": "which is computer-generated, the author shall be taken to be the person by whom the arrangements necessary for the creation of the work are undertaken"
+      },
+      {
+        "region": "GB",
+        "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/178",
+        "read": "2026-12-17T20:37Z",
+        "quote": "means that the work is generated by computer in circumstances such that there is no human author of the work"
+      },
+      {
+        "region": "US",
+        "url": "https://www.copyright.gov/ai/ai_policy_guidance.pdf",
+        "read": "2026-12-17T20:37Z",
+        "quote": "If a work's traditional elements of authorship were produced by a machine, the work lacks human authorship and the Office will not register it"
+      },
+      {
+        "region": "US",
+        "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+        "read": "2026-12-17T20:37Z",
+        "quote": "prompts alone do not provide sufficient human control to make users of an AI system the authors of the output"
+      }
+    ],
+    "law_not_opened": {
+      "IN": "www.indiacode.nic.in redirected to indiacode.gov.in, refused by the session proxy",
+      "SG": "sso.agc.gov.sg HTTP 403",
+      "PH": "www.ipophil.gov.ph bot-check page",
+      "TH": "www.ipthailand.go.th HTTP 403 challenge page"
+    },
     "open": [
-      "Which provider account and terms (commercial or consumer) the production session used is not recorded; the owner states it.",
-      "Copyright in largely machine-written text is unsettled in IN, US, GB, SG, PH and TH; official sources for all six could not be opened; a lawyer advises what protection the text has and whether release depends on it.",
-      "Whether to state that the script is Earnalism's AI-assisted commissioned work (the production record's owned_original basis) is the owner's decision; this record does not conclude that the owner holds copyright."
+      "The consumer terms say the provider's commercial terms govern use of any API key or console; whether any production session used one rather than the personal plan is not recorded; the owner states it.",
+      "Copyright in largely machine-drafted text is unsettled for this script in GB (CDPA s.9(3), s.178) and US (Copyright Office guidance) and unread for IN, SG, PH, TH; a lawyer advises what protection the text has and whether release depends on it. This record does not conclude that the owner or Earnalism holds copyright."
     ]
   },
   "legal_release": {
     "status": "HOLD",
     "by": "independent reader, 17 Dec 2026",
-    "at": "2026-12-17T13:21:28Z",
+    "at": "2026-12-17T20:41:09Z",
     "evidence": [
-      "rights/script-clearance-v1.md",
-      "@repo/contracts/publication-policy.json"
+      "rights/script-clearance-v2.md",
+      "@repo/contracts/publication-policy.json",
+      "@repo/docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-2.md"
     ],
-    "scope": "script text only; not legal advice; no worldwide clearance",
-    "regions": {"IN": "HOLD", "US": "HOLD", "GB": "HOLD", "SG": "HOLD", "PH": "HOLD", "TH": "HOLD"},
-    "open": [
-      "NASA's media usage page (read 2026-12-17T13:18Z) says \"References like 'according to NASA' or similar are prohibited in SI products\"; the script attributes statements to NASA in S11, S30, S36, S46, S73 and S74; whether the guideline applies to this AI-assisted film is for a lawyer and the owner.",
-      "Official copyright and content-rule sources for IN, US, GB, SG, PH and TH could not be opened; no region-specific check of educational-content or synthetic-content disclosure rules was possible.",
-      "Ownership of the text is undecided (see ownership).",
-      "The unattributed 10-word run in S43 (see originality)."
-    ],
+    "scope": "script text and the planned description wording only; not legal advice; no worldwide clearance",
+    "regions": {
+      "IN": "HOLD",
+      "US": "HOLD",
+      "GB": "HOLD",
+      "SG": "HOLD",
+      "PH": "HOLD",
+      "TH": "HOLD"
+    },
     "findings": [
-      "No violation was found: no living private person is named (the scientists Deguen and Lasbleis are cited accurately), and no sentence implies NASA or NOAA endorsement."
+      "No violation found. No spoken sentence names NASA, NOAA or the two researchers; plan amendment 2 (adopted) removes every on-screen string naming an agency as speaker.",
+      "NASA's media usage page (re-read 2026-12-17T20:36Z) permits the planned description wording: \"As a statement of fact, you can acknowledge your SI tool includes NASA source material, but do not imply any review or permission\"."
+    ],
+    "open": [
+      "NOAA's disclaimer (re-read 20:36Z): \"The seals, initials, and agency identification can not be used without the written permission of the agency.\" Whether naming NOAA in the description's source list and non-endorsement line is such a use is a lawyer's question; fail-closed fallback: cite the pages by title and URL and say no government agency reviewed or endorsed the film.",
+      "Whether the film is an \"SI product\" under NASA's page stays unsettled (no longer decisive for speech, screen or the planned description); NASA's page also encourages a marking that a product is SI-generated (disclosure record).",
+      "Ownership of the text is undecided (see ownership); official copyright and content-rule sources for IN, SG, PH and TH could not be opened.",
+      "Region-specific rules on synthetic-content disclosure for an educational science film are not checked."
     ]
   }
 }

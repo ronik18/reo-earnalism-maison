@@ -1,7 +1,9 @@
 # Shot plan v4, amendment 4: shot 39 after the owner's passage 8 wording (root, 17 December 2026)
 
-Status: DRAFT by root, 17 December 2026, 19:47 UTC. Not adopted until an independent reader has read it. Plan v4
-(`direction-manifest-v4.md`) and amendments 1 to 3 are unchanged. No picture is accepted by this file.
+Status: ADOPTED by root, 17 December 2026, 20:46 UTC, after an independent reader read it
+(`production/audiovisual/earth-stops/rights/script-clearance-v2.md`, section 7a: adopt after two corrections to the
+record, both made below). Drafted by root at 19:47 UTC. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 3
+are unchanged. No picture is accepted by this file.
 
 ## Why
 
@@ -31,7 +33,8 @@ voice had just said, is now the only place the film credits the two researchers.
    - it is set at no less than the look spec's smallest caption size, in the look's source-line style, and is not
      covered or crossed by the bar, the tag or the markers at any frame;
    - it is the shot's only credit text: no logo, no portrait, no affiliation, nothing that suggests endorsement.
-4. Paper duration (table 1): the sentence is 27 written words, 10.8 s at 150 words a minute (was 30 words, 12.0 s).
+4. Paper duration (table 1): the sentence is 26 written words (27 spoken: "thirty thousand"), 10.4 s at 150 words
+   a minute (was 30 words, 12.0 s). Corrected on adoption: the draft said 27 written words and 10.8 s.
    The measured duration comes from `production/audiovisual/earth-stops/timing/timing-v4.json`: 272 frames,
    11.333 s (timing v3: 273 frames).
 
@@ -39,9 +42,9 @@ voice had just said, is now the only place the film credits the two researchers.
 
 - Description: the full reference goes into the video description's sources list, in the same form as the ledger:
   R. Deguen and M. Lasbleis, "Fluid Dynamics of Earth's core: geodynamo, inner core dynamics, core formation"
-  (lecture notes, 2019), arXiv:1905.10416, with its link. The authors' initials are to be confirmed from the
-  paper's own title page by the independent reader before the description is written; the register rows give the
-  surnames, the title, the year and the arXiv number.
+  (lecture notes, 2019), arXiv:1905.10416, with its link. The reference was checked against the paper's own title page and abstract page on
+  17 December 2026 (20:36 UTC) by the independent reader: Renaud Deguen and Marine Lasbleis, title as above (the
+  PDF prints "Fluid dynamics ..."), submitted 24 May 2019, no journal reference listed.
 - Evidence ledger: `sources.md` rows F-19.2, F-19.3 and F-34 are unchanged; the sentence keeps its tags
   [F-19.2, F-19.3, M] and the limiting-case sentence after it is kept word for word.
 
