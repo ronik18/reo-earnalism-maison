@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T05:16Z",
+ "at": "2026-12-17T05:21Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "fe4c0226",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -10,12 +10,11 @@
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "B: Earth render lane to reference level, docs/media-studio/render/ only (cheaper model)",
-  "independent adversarial re-review of the supervisor's F1 core at f549d34c (cheaper model; read-only, scratch probes)"
+  "B: Earth render lane to reference level, docs/media-studio/render/ only (cheaper model)"
  ],
  "agents_note": "At most two at once. Worker A (section profiles) is committed (97ba54fd).",
  "next_package": "G1",
- "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. Done since the last checkpoint: P0-01 section profiles committed; P0-02 script v7 audited, independently reviewed and corrected (script-v7.md, review-v7.md, review-v7-response.md); the script is with the owner for approval (P0-03) with three open points (Phobos clause; 'hand some of it back'; the NOAA attribution sentence). Next, in order: (1) on worker B's hand-back review and commit the Earth render work (P0-05), then an independent comparison of the six Earth stills against R01 to R06 (pack in the session scratch folder only; ZIP sha256 877ccace...186e6); (2) on the F1 re-review's hand-back record dispositions for the supervisor's commit f549d34c (PR 139, draft, not merged) in supervision/CODEX_FINDINGS.md; the earlier findings are YR-10 to YR-20; (3) after the owner approves the script: prove-init --section earth-flagship, carry gates A to G, set the Earth-plate share from render timings, independent review of the shot plan, freeze (P0-04), then the voice audition (P0-08). G3 is held: job edit-thakurda-v2-f01s008-round5-20261217 is built; thirteen Colab attempts over two rounds got no A100 and the RunPod request was refused at the balance preflight; nothing spent; retry Colab at a later checkpoint.",
+ "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. Done since the last checkpoint: P0-01 section profiles committed; P0-02 script v7 audited, independently reviewed and corrected (script-v7.md, review-v7.md, review-v7-response.md); the script is with the owner for approval (P0-03) with three open points (Phobos clause; 'hand some of it back'; the NOAA attribution sentence). Next, in order: (1) on worker B's hand-back review and commit the Earth render work (P0-05), then an independent comparison of the six Earth stills against R01 to R06 (pack in the session scratch folder only; ZIP sha256 877ccace...186e6); (2) F1: the supervisor's f549d34c is re-reviewed (CODEX_FINDINGS.md, last section: no P1; N-1 and N-2 open); when its next commit arrives re-check that diff only, then integrate (merge the two files, mirror, CLI); PR 139 stays draft; (3) after the owner approves the script: prove-init --section earth-flagship, carry gates A to G, set the Earth-plate share from render timings, independent review of the shot plan, freeze (P0-04), then the voice audition (P0-08). G3 is held: job edit-thakurda-v2-f01s008-round5-20261217 is built; thirteen Colab attempts over two rounds got no A100 and the RunPod request was refused at the balance preflight; nothing spent; retry Colab at a later checkpoint.",
  "then": [
   "P0-07 render capacity decision from worker B's timings",
   "P0-08 voice audition once the script is approved",

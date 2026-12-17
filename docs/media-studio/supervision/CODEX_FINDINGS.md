@@ -477,3 +477,40 @@ Verdict: YR-1 to YR-9 are answered in the code as its author says (accepted-film
 Held to be right and kept: private-only; key is channel plus film hash; the session address checked against a host and path allow-list and never stored in the journal; reservations stay counted when an outcome is unknown; quota days on Pacific time; no retry of an attachment whose outcome is unknown; fixed, non-secret messages (the canary test passes here).
 
 What this review does not establish: anything about the live service. The disclosure echo (a refusal if the echo is missing: right as a default, and it will refuse every upload if the provider omits a false value from the echo), the made-for-kids field on a list read, the caption multipart request and the status query of a finished session all need one supervised private upload before they can be called working. That upload needs the owner's consent and is not requested here.
+
+## Principal's re-review of the F1 delivery `f549d34c` (pull request 139; reviewed 2026-12-17T05:20Z)
+
+Commit: `f549d34cf3b242b0652bbcca102d82d9eda80c77`, the two assigned files only (710 and 523 lines). How it was reviewed: an independent reviewer on a cheaper model wrote and ran probes against the module's own fake transport (nothing on the network); the principal then ran the module's tests and re-ran the probes for YR-10, YR-11, YR-13 and the two new P2 findings and read their output. Tests here: 35 passed, 22 subtests.
+
+**Disposition: no P1 remains. ACCEPTED IN SUBSTANCE as the offline core; integration (merge into the work branch, mirror, CLI) follows the next commit that closes N-1 and N-2, after a re-check of that diff only.** The files stay the supervisor's until then, so there is one writer. Pull request 139 stays a draft and unmerged. Nothing here enables a transport, a credential, an upload or a publication.
+
+| earlier finding | verdict | what was observed |
+|---|---|---|
+| YR-10 | FIXED | after one verified upload, an emptied journal, a journal cut to two rows and a journal torn by five bytes are each refused (`Corrupt or unordered upload journal`); a deleted journal with the head kept, or the head deleted with the journal kept, is refused; inserts stay at 1; restoring the file resumes to `verified` with 1 insert |
+| YR-11 | FIXED | a same-size replacement with the modification time restored, an in-place overwrite, a hard link and a retargeted link are each refused before any chunk; an edit between chunks stops after the chunk already sent; a replacement after the last chunk does not matter, the accepted bytes having gone |
+| YR-12 | FIXED | one timeout on the channel read, then a second call: `verified`, 1 insert |
+| YR-13 | FIXED | three definite refusals of the session request, with corrected metadata between them, end in `stopped`; a fourth is refused; the count survives a restart; an ambiguous session request followed by corrected metadata is refused and never inserts again |
+| YR-14, YR-15 | FIXED | no duration while processing leaves the release `uploaded`; 569.6 s against `PT9M29S` verifies; the one-second tolerance is stated as an assumption about the provider's reporting |
+| YR-16 | FIXED | the failure count returns to 0 after progress |
+| YR-17 | FIXED (by refusal) | text with outer spaces, a trailing newline or a non-NFC form is refused; the module does not normalise, which is the safer choice |
+| YR-18 | FIXED | a refused thumbnail is tried three times and then held; the video stays `verified`; an unknown outcome is never repeated |
+| YR-19 | FIXED (module part) | the caption review hash is kept; the rest is integration work, the principal's |
+| YR-20 | PARTLY FIXED | a torn last line is refused and the repair rules are written down; see N-1 |
+
+New findings.
+
+| id | severity | finding | smallest correction |
+|---|---|---|---|
+| N-1 | P2 | **A crash between the journal append and the head replacement locks the whole journal.** Forcing the head replacement to fail at each of the first eight writes leaves every later call refused (`Corrupt or unordered upload journal`); at writes six to eight a video already exists (1 insert) and the last row may hold its id. The journal is shared, so every release in it is held, and the module's own rules forbid trimming or adopting the extra row. It fails in the safe direction, but an ordinary kill at the wrong moment needs hand repair | record the intended next head durably BEFORE the append; on read, if the journal is exactly one chain-linked row ahead of the head and the pending record names that row's sequence and hash, roll the head forward; refuse anything else |
+| N-2 | P2 | **`stopped` after three transport failures is final.** After three 5xx answers or timeouts, `resume` and `execute` return `stopped` for good, a day later too, with the session still held. A long provider outage strands an upload that could be finished, and nothing lets the operator say "try the existing session again" | an explicit, journalled operator resume of `stopped` for a transient cause, resetting the failure count and keeping the rule that nothing inserts again |
+| N-3 | P3 | Deleting BOTH the journal and the head starts afresh and inserts again (2 inserts); so does restoring an older matching pair. The second is the documented limit; the first is covered only by "never delete the anchor" | say it in the module's limits in so many words; optionally refuse when the lock file exists and the journal does not. The real guard is E1's authoritative copy, as the supervisor says |
+| N-4 | P3 | A quota refusal or a clock refusal raised inside a chunk call is counted as a transport failure and so counts toward the stop at three | a separate exception type for quota and clock refusals |
+| N-5 | P3 | The metadata fingerprint is lexical: `duration_seconds` 6.0 for 6, or a tolerance of 1 for 1.0, is refused as different metadata on resume. Safe direction | canonical numbers before fingerprinting |
+| N-6 | P3 | `reconcile` on a missing path creates directories and a lock file and raises `KeyError`, though its comment says it writes nothing | open the lock only when the journal exists; a fixed refusal |
+| N-7 | P3, no change asked | The media signature includes the change time, so a permission change or a backup tool touching the file refuses the upload until it is rehashed. Kept: it is the price of YR-11 |
+
+By reading only, not probed: a crash after the insert-intent row and before the request is held for good with nothing uploaded (the N-2 operator path would cover it, with a status query first); length limits count code points, and how the provider counts characters outside the basic plane is unverified; a zero-width space at the start of a title is accepted.
+
+Checked and clean: no network, subprocess or environment use; a canary in the transport's exception text, the session address and the remote title reaches neither journal, result nor message; no absolute path in the journal; four threads on one key give 1 insert; a public or unlisted answer and a wrong channel are refused; quota days are right across both clock changes; a lower range answer stops the upload.
+
+Not established: contention between separate processes (threads only), durability across power loss, and everything about the live service, as stated under the review of `95dbb1e2`.

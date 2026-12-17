@@ -24,7 +24,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now (2026-12-17T05:16Z): two workers on a cheaper model: the Earth scene at reference level in `render/`, and an independent re-review of the supervisor's offline upload core at its commit `f549d34c` (PR 139, draft, not merged). No GPU job, no Colab session, no open RunPod request. Dashboard and P0 order: `P0_CRITICAL_PATH.md`.
+Running now (2026-12-17T05:16Z): one worker on a cheaper model (the Earth scene at reference level in `render/`). The supervisor's offline upload core at `f549d34c` is re-reviewed: no P1, two P2 to close before integration (PR 139, draft, not merged). No GPU job, no Colab session, no open RunPod request. Dashboard and P0 order: `P0_CRITICAL_PATH.md`.
 
 Owner actions: `P0_CRITICAL_PATH.md` section 7 for the first film (script approval after the fact check; rights and disclosure; a listener for the sound gate; RunPod funding only if a GPU is needed; the release itself), and `PREREQUISITES.md` for the rest. The visual references and the reference-sheet approval are answered. Gemini needs nothing; a live review is not asked for.
 
