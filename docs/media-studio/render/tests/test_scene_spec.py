@@ -464,7 +464,13 @@ def test_limb_views_have_reddening_and_no_cloud_sheet():
         r = ap["rayleigh_scattering_per_m"]
         assert r[0] < r[1] < r[2]                              # blue is removed from the Sun path most
         assert ap["mie_scattering_per_m"] > 0                  # aerosol layer (round 3: art-directed warm layer)
-        assert not v["layers"]["clouds"] and not v["layers"]["cloud_shadows"]   # an edge-on shell reads as a lid
+        # Rewritten in round 5 (the round-4 review asks for a low cloud shell in the limb views so cloud tops silhouette
+        # against the warm layer). Round 3-4 check: no cloud layer (a 1.01 R shell rendered without the pass read as a
+        # lid). Now: a cloud layer only as a low shell (at most 1.002 R, about 13 km) from the cleaned map, without
+        # procedural detail, ended and lit inside the atmosphere pass.
+        if v["layers"]["clouds"]:
+            assert v["clouds"]["shell_radius"] <= 1.002 and v["clouds"]["detail_strength"] == 0.0
+            assert ap["clouds_in_pass"] and v["maps"]["clouds"] == "clouds_r5"
 
 
 def test_night_views_have_no_ambient_fill_and_soft_lights():

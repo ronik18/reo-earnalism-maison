@@ -160,6 +160,7 @@ Generic User-Agent `render-lane-fetch/1.0 (automated; low volume)`. No TLS or pr
 | Cloud composite (input only) | `raw/cloud_composite_3840.jpg` | `File:Land ocean ice cloud hires.jpg` | 2,818,328 | `4dd4d32a751f4efb4f65e1a7d619fc872e65869c6bedf5d5b22479fe7a4b7944` |
 | Night lights | `night_lights.jpg` | `File:The earth at night.jpg` | 683,992 | `b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb` |
 | Cloud cover (derived) | `clouds_map.png` | derived from the two maps above by `derive_cloud_map.py` | 3,396,868 | `1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59` (round 2, floor 0.12; round 1 was 3,573,718 bytes, `ebd1270b81d11ba83ac4aa70b5d2d380a8b9f942bc17e25ef118b559588dafcd`) |
+| Cloud cover, cleaned (derived, round 5) | `clouds_map_r5.png` | `clouds_map.png` above cleaned by `clean_cloud_map.py` (section 16) | 1,551,887 | `e85757d5ef2ff48fc90b553cec5dbf9ebc393e78c4546726023ff167910ec45c` |
 | Water mask (derived) | `water_mask.png` | derived from the day map by `derive_water_mask.py` | 179,299 | `0effdef30924cbe8836375b6dee5d2e401564c7cd4aa6f04c5aa0220d7aab85f` |
 
 The three downloaded files are pinned in `fetch_earth_data.py` (it checks size and sha256, exits non-zero on mismatch).
@@ -250,3 +251,19 @@ Water mask unchanged (`water_mask.png`, sha256 `0effdef3...` as in the table in 
 - New derived file `night_soft.png` (3840 x 1920, 8-bit grey, 474,753 bytes, sha256 `9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e`), made by
   `derive_night_soft.py` from `night_lights.jpg`: linear-light luminance, floor 0.02, ceiling 0.6, plus a 2 px and a 6 px Gaussian glow. Presentation, not data beyond the
   placement of the lights; it adds no light further than about 20 km from a lit pixel. Licence follows the night map (section 10): public domain, NASA Earth Observatory.
+
+## 16. Round 5 data record, 2026-12-17
+
+- No network request was made this round (instruction: the data hosts are refused or rate-limited). No new source data.
+- New derived file `clouds_map_r5.png` (3840 x 1920, 8-bit grey, 1,551,887 bytes, sha256
+  `e85757d5ef2ff48fc90b553cec5dbf9ebc393e78c4546726023ff167910ec45c`), made by `clean_cloud_map.py` from `clouds_map.png`
+  (sha256 `1b577b30...`, kept unchanged; specs that name `maps.clouds` "clouds" still use it): an extra floor of 0.10, a grey-scale
+  morphological opening with a disc of radius 2.5 texels (removes bright specks narrower than about 5 texels, 50 km: the false-cloud
+  "confetti"), then a Gaussian blur of sigma 1.2 texels (edges fall off over 2 to 3 texels). Made with Pillow 13.0.0 and numpy 2.5.3
+  (the test venv). Mean cover 0.2107 -> 0.1410; texels above 0.5: 20.1 -> 12.9 per cent. Cost, stated: real small cumulus fields and
+  thin frontal lines narrower than about 50 km are removed together with the false ones (the 3840 px estimate cannot tell them apart),
+  and every cloud edge is softer than the data. Nothing is invented: every value is a filtered value of the derived estimate.
+  Licence follows the two NASA inputs (section 9).
+- Spectral tables used by `atmosphere_pass.py` are not data files: the CIE 1931 colour matching functions come from the Wyman, Sloan and
+  Shirley 2013 analytic fit and the ozone cross-sections from Bruneton's 2017 reference implementation, both typed from memory and
+  tested against known anchors (README, round 5). The Sun's spectrum is a black body at 5772 K (IAU 2015 Resolution B3).

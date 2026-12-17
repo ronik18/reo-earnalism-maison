@@ -4,7 +4,7 @@
   "duration": 11.2916,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 06; table 1 duration 12.0 s (S07, 30 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 271 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 271 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "Newton's first law",
@@ -58,7 +58,7 @@
       "t_plan": 8.0
     },
     {
-      "t": 9.1916,
+      "t": 9.0916,
       "anchor": "passengers",
       "action": "bus",
       "text": "east",
@@ -74,8 +74,8 @@
   "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names.",
   "duration_plan": 12.0,
   "frames": 271,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
   "retime_log": [
-    "cue 5 (bus) moved from 9.26 to 9.1916: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 5 (bus) moved from 9.26 to 9.0916: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

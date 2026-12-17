@@ -43,6 +43,33 @@ VOICE = ROOT / "production/audiovisual/earth-stops/voice"
 TAKES = VOICE / "takes-20261217"
 OUT_JSON = HERE / "timing-v1.json"
 OUT_REPORT = HERE / "timing-v1-report.md"
+# Version 1: script v7, every passage's first take.  Version 2 (--version 2): script v7.1 (the owner's lunar-day
+# sentence of 17 Dec 2026) and the takes selected in takes-v2.json.  The shot plan still numbers the 75 sentences of
+# script v7; the three v7.1 sentences that replace sentence 34 are timed together as the plan's sentence 34.
+VERSION = "1"
+NAME = "timing-v1"
+PASSAGES = "passages-v1.json"
+READING = "script-v7-reading.md"
+SCRIPT_NEW = None
+N_WORDS = 1393
+TAKE = {}
+
+
+def configure(version):
+    global VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE, OUT_JSON, OUT_REPORT, OVERRIDES
+    if version == "1":
+        return
+    if version != "2":
+        raise SystemExit(f"STOP: no timing version {version!r} (1 or 2)")
+    VERSION, NAME, PASSAGES, READING = "2", "timing-v2", "passages-v2.json", "script-v7.1-reading.md"
+    SCRIPT_NEW, N_WORDS = "script-v7.1.md", 1395
+    TAKE = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
+    OUT_JSON, OUT_REPORT = HERE / "timing-v2.json", HERE / "timing-v2-report.md"
+    OVERRIDES = HERE / "timing-overrides-v2.json"
+
+
+def take(pid):
+    return TAKE.get(pid, "t01")
 OVERRIDES = HERE / "timing-overrides.json"
 
 FPS = 24
@@ -94,11 +121,15 @@ def check_overrides(ov, pause_ids):
         return {}
     if not isinstance(ov, dict) or ov.get("schema") != "earth-stops.timing-overrides/1":
         fail("timing-overrides.json: schema must be earth-stops.timing-overrides/1")
-    extra = set(ov) - {"schema", "pauses", "mv1_stop"}
+    extra = set(ov) - {"schema", "pauses", "mv1_stop", "moving_cap"}
     if extra:
         fail(f"timing-overrides.json: unknown keys {sorted(extra)}")
     if ov.get("mv1_stop", "word") != "word":
         fail("timing-overrides.json: mv1_stop can only be 'word'")
+    mc = ov.get("moving_cap")
+    if mc is not None and (not isinstance(mc, dict) or set(mc) != {"s", "by", "at", "reason"} or not isinstance(mc["s"], (int, float))
+                           or not 45.0 <= mc["s"] <= 50.0 or not mc["reason"]):
+        fail("timing-overrides: moving_cap needs s (45 to 50), by, at and reason, and nothing else")
     out = {}
     for pid, o in (ov.get("pauses") or {}).items():
         if pid not in pause_ids:
@@ -118,11 +149,34 @@ def load_checker():
             spec.loader.exec_module(mod)
         except SystemExit:                      # the checker exits 1 on its own 140 wpm finding
             pass
+    if SCRIPT_NEW:
+        body = (EARTH / SCRIPT_NEW).read_text(encoding="utf-8")
+        body = body[body.index("\n## HOOK"):].split("\n## Count block")[0]
+        new = [m.group(1).strip() for line in body.split("\n") if line.strip() and not line.startswith("#")
+               for m in mod.sent_re.finditer(line)]
+        old = list(mod.SENTS)
+        i = next(k for k in range(len(old)) if old[k] != new[k])
+        extra = len(new) - len(old)
+        if extra < 0 or new[:i] != old[:i] or new[i + 1 + extra:] != old[i + 1:]:
+            raise SystemExit(f"STOP: {SCRIPT_NEW} differs from script-v7.md in more than one sentence of the plan")
+        mod.SENTS[i] = " ".join(new[i:i + 1 + extra])
+        mod.SWORDS[i] = mod.SENTS[i].split()
+        mod.REPLACED = {"plan_sentence": i + 1, "v7": old[i], "new_sentences": new[i:i + 1 + extra]}
+        # The checker counted each shot's words from script v7 when it loaded.  A shot that holds the replaced
+        # sentence must be counted again from the new text, or every later shot starts that many words early
+        # (found 17 Dec 2026: 41 words kept for a 43-word sentence, shots 31 to 64 two words early).
+        for sh in mod.shots:
+            if (i + 1) in sh["sents"]:
+                if not re.fullmatch(r"S\d+(?:-S\d+)?", sh["span"]):
+                    raise SystemExit(f"STOP: shot {sh['n']:02d} splits the replaced sentence S{i + 1:02d}; re-plan its span by hand")
+                sh["w"] = sum(len(mod.SWORDS[k - 1]) for k in sh["sents"])
+        if sum(sh["w"] for sh in mod.shots) != sum(len(w) for w in mod.SWORDS):
+            raise SystemExit("STOP: the shots' words do not add up to the script's words")
     return mod
 
 
 def analyse_take(pid):
-    mp3 = TAKES / f"{pid}-t01.mp3"
+    mp3 = TAKES / f"{pid}-{take(pid)}.mp3"
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp3)],
                            capture_output=True, text=True, check=True).stdout.strip()
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
@@ -139,14 +193,16 @@ def analyse_take(pid):
 
 
 def load_inputs():
-    passages = json.loads((VOICE / "passages-v1.json").read_text(encoding="utf-8"))
+    passages = json.loads((VOICE / PASSAGES).read_text(encoding="utf-8"))
     takes = json.loads((TAKES / "takes.json").read_text(encoding="utf-8"))
     pids = [p["id"] for p in passages["passages"]]
-    scribes = {p: json.loads((TAKES / f"{p}-t01.scribe.json").read_text(encoding="utf-8"))["words"] for p in pids}
+    scribes = {p: json.loads((TAKES / f"{p}-{take(p)}.scribe.json").read_text(encoding="utf-8"))["words"] for p in pids}
     audio = {p: analyse_take(p) for p in pids}
-    files = [EARTH / "direction-manifest-v4.md", EARTH / "script-v7-reading.md", EARTH / "script-v7.md",
-             EARTH / "check-manifest.py", VOICE / "passages-v1.json", TAKES / "takes.json"]
-    files += [TAKES / f"{p}-t01.scribe.json" for p in pids] + [TAKES / f"{p}-t01.mp3" for p in pids]
+    files = [EARTH / "direction-manifest-v4.md", EARTH / READING, EARTH / "script-v7.md",
+             EARTH / "check-manifest.py", VOICE / PASSAGES, TAKES / "takes.json"]
+    if SCRIPT_NEW:
+        files += [EARTH / SCRIPT_NEW, TAKES / "takes-v2.json"]
+    files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [TAKES / f"{p}-{take(p)}.mp3" for p in pids]
     overrides = None
     if OVERRIDES.is_file():
         files.append(OVERRIDES)
@@ -169,7 +225,7 @@ def compute(inp):
     stream = [w for s in cm.SENTS for w in s.split()]
     pw = [w for p in passages for w in p["text"].split()]
     sw = [w["text"] for pid in pids for w in scribes[pid]]
-    if len(stream) != 1393 or stream != pw or pw != sw:
+    if len(stream) != N_WORDS or stream != pw or pw != sw:
         raise SystemExit("STOP: the word streams of the checker, the passages and the takes disagree "
                          f"({len(stream)}, {len(pw)}, {len(sw)} words)")
     for p in passages:
@@ -509,7 +565,7 @@ def report(inp, doc, aux, R):
     shots = doc["shots"]
     L = []
     pf = lambda ok: "PASS" if ok else "FAIL"
-    L.append("# Earth stops: the shot plan re-timed to the measured narration (timing-v1)")
+    L.append("# Earth stops: the shot plan re-timed to the measured narration (" + NAME + ")")
     L.append("")
     L.append("Written by `make_timing.py` from the 12 takes of 17 December 2026 and `direction-manifest-v4.md`; every figure below is computed, "
              "none typed. Word times are the generator's own alignment (not an independent hearing). " + NO_PLAN_RULE)
@@ -534,7 +590,10 @@ def report(inp, doc, aux, R):
     L.append(f"| Longest stretch without a real change | {wg:.2f} s (shot {wn:02d}) | at most 6.0 s | {pf(wg <= 6.0)} |")
     L.append(f"| Longest run in one visual mode | {R['mode'][0]:.1f} s (shots {R['mode'][1]:02d} to {R['mode'][2]:02d}) | at most 40.0 s | {pf(R['mode'][0] <= 40.0)} |")
     L.append(f"| Longest run with no rendered planet | {R['noplanet'][0]:.1f} s (shots {R['noplanet'][1]:02d} to {R['noplanet'][2]:02d}) | at most 40.0 s | {pf(R['noplanet'][0] <= 40.0)} |")
-    L.append(f"| Newly rendered moving seconds | {R['moving_s']:.2f} s = {R['moving_frames']} frames | at most 45.0 s | {pf(R['moving_s'] <= 45.0)} |")
+    mc = (inp["overrides"] or {}).get("moving_cap")
+    cap = float(mc["s"]) if mc else 45.0
+    note = f" (plan 45.0 s; override by {mc['by']}, {mc['at']}, reason in {OVERRIDES.name})" if mc else ""
+    L.append(f"| Newly rendered moving seconds | {R['moving_s']:.2f} s = {R['moving_frames']} frames | at most {cap:.1f} s{note} | {pf(R['moving_s'] <= cap)} |")
     if R["standstill"] is None:
         L.append("| 'not at a standstill' before the end card | not derived | at least 3.0 s | not determined |")
     else:
@@ -609,11 +668,13 @@ def build(inp=None):
 
 
 def main(argv):
+    if "--version" in argv:
+        configure(argv[argv.index("--version") + 1])
     text, rep, doc, R = build()
     if "--check" in argv:
         ok = OUT_JSON.is_file() and OUT_JSON.read_text(encoding="utf-8") == text
         ok_r = OUT_REPORT.is_file() and OUT_REPORT.read_text(encoding="utf-8") == rep
-        print("timing-v1.json " + ("matches" if ok else "DIFFERS") + "; timing-v1-report.md " + ("matches" if ok_r else "DIFFERS"))
+        print(OUT_JSON.name + " " + ("matches" if ok else "DIFFERS") + "; " + OUT_REPORT.name + " " + ("matches" if ok_r else "DIFFERS"))
         return 0 if ok and ok_r else 1
     OUT_JSON.write_text(text, encoding="utf-8")
     OUT_REPORT.write_text(rep, encoding="utf-8")

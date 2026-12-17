@@ -16,10 +16,11 @@ DWELL_START = MIN_DWELL_S + ENTER_MAX      # a text cue starts at least this lon
 TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues",
             "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log",
             "finish"}
-FINISH_KEYS = {"ground", "camera", "insets"}
+FINISH_KEYS = {"ground", "camera", "insets", "picture"}
+PICTURES = ("earth-orbit", "earth-escape", "cutaway")   # look proof v2: pictures.py draws the whole shot
 CAMERA_KEYS = {"cue", "t", "scale", "look", "delay"}
 INSET_KEYS = {"kind", "centre", "radius", "track", "sun_deg"}
-GROUNDS = ("G-deep", "G-horizon", "G-orbit")
+GROUNDS = ("G-deep", "G-horizon", "G-orbit", "G-space")
 
 # Plan v4 amendment 1 (scale labels): the strings of its rule 2 are allowed on screen in the shots its rule 3 names, and
 # in any other vector shot whose notes cite the amendment ("amendment 1 rule 2"). Read from the amendment itself.
@@ -194,6 +195,8 @@ def problems(spec: dict) -> list[str]:
         for k in fin:
             if k not in FINISH_KEYS:
                 p.append(f"finish: unknown key {k!r}")
+        if "picture" in fin and fin["picture"] not in PICTURES:
+            p.append(f"finish: picture must be one of {PICTURES}")
         if fin.get("ground") not in GROUNDS:
             p.append(f"finish: ground must be one of {GROUNDS}")
         for k in fin.get("camera", []):

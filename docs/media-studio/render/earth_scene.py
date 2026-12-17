@@ -280,7 +280,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         rmp.inputs['To Min'].default_value = 0.0; rmp.inputs['To Max'].default_value = v['clouds']['opacity']; rmp.clamp = True
         if not v['maps']['allow_procedural_clouds']:
             uvc = uv_from_object(N, L)
-            ct = image_node(N, 'clouds', False)
+            ct = image_node(N, v['maps']['clouds'], False)
             L.new(uvc, ct.inputs['Vector'])
             amt = N.new("ShaderNodeRGBToBW"); L.new(ct.outputs['Color'], amt.inputs['Color'])
             gam = N.new("ShaderNodeMath"); gam.operation = 'POWER'; gam.inputs[1].default_value = v['clouds']['gamma']
@@ -432,7 +432,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         if analytic:
             import atmosphere_pass as AP
             print(f"RENDERED surface pass {path} {dt:.1f} s")
-            png, dta = AP.finish(v, path, out_dir, f)
+            png, dta = AP.finish(v, path, out_dir, f, data_dir=data_dir)
             rec.update({"surface_seconds": round(dt, 2), "atmosphere_seconds": round(dta, 2), "pipeline": "surface EXR + analytic atmosphere + AgX"})
             path = png
         with open(timing, 'a', encoding='utf-8') as fh:

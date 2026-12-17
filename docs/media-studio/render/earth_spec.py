@@ -27,6 +27,7 @@ DATA_FILES = {
     "day_4k": "land_shallow_topo_3840.jpg",
     "day_8k": "day_8192.jpg",
     "clouds": "clouds_map.png",
+    "clouds_r5": "clouds_map_r5.png",  # round 5: clouds_map.png cleaned by clean_cloud_map.py (floor, opening, blur)
     "night": "night_lights.jpg",
     "night_soft": "night_soft.png",   # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",   # derived locally from the day map, see derive_water_mask.py
@@ -218,9 +219,9 @@ def validate(spec, data_dir=None, require_files=True):
             "allow_procedural_clouds": _bool("maps.allow_procedural_clouds", mp.get("allow_procedural_clouds", False))}
     if maps["day"] not in ("day_4k", "day_8k"):
         raise SpecError("maps.day: must be 'day_4k' or 'day_8k'")
-    for role, want in (("clouds", "clouds"), ("night", "night"), ("water_mask", "water_mask")):
-        if maps[role] != want:
-            raise SpecError(f"maps.{role}: only '{want}' is registered")
+    for role, want in (("clouds", ("clouds", "clouds_r5")), ("night", ("night",)), ("water_mask", ("water_mask",))):
+        if maps[role] not in want:
+            raise SpecError(f"maps.{role}: only {list(want)} registered")
     out["maps"] = maps
 
     # flattening (WGS 84 by default; a spec may only turn it off for a measurement)
@@ -326,6 +327,9 @@ def validate(spec, data_dir=None, require_files=True):
             raise SpecError("atmosphere_pass: needs a perspective camera")
         if out["view_transform"] != "AgX":
             raise SpecError("atmosphere_pass: the composite is graded with one view transform, AgX")
+        if out["atmosphere_pass"]["clouds_in_pass"] and layers["clouds"] and (
+                out["clouds"]["detail_strength"] != 0.0 or maps["allow_procedural_clouds"]):
+            raise SpecError("atmosphere_pass.clouds_in_pass: the pass reproduces the cloud map only; set clouds.detail_strength 0 and no procedural clouds")
     if layers["cloud_shadows"] and not layers["clouds"]:
         raise SpecError("layers: cloud_shadows needs clouds")
     if layers["specular"] and not (maps["day"] in ("day_4k", "day_8k")):
@@ -364,7 +368,24 @@ ATMOSPHERE_PASS_KEYS = {
     "lut_mu": ("i", 32, 4096),                         # transmittance table: Sun-angle columns
     "lut_samples": ("i", 8, 4096),                     # light samples per table entry (path to the top of the atmosphere)
     "edge_supersample": ("i", 1, 8),                   # k x k rays for pixels at the limb
-    "sky_irradiance": ("b", None, None),               # first-order sky light on the surface (needs the albedo pass)
+    "sky_irradiance": ("b", None, None),               # sky light on the surface (needs the albedo pass)
+    # round 5
+    "spectral": ("b", None, None),                     # integrate per wavelength (400 to 700 nm), CIE 1931 -> Rec. 709
+    "n_wavelengths": ("i", 3, 64),                     # at least 15 when spectral is on
+    "solar_temperature_k": ("n", 4000.0, 8000.0),      # black-body Sun for the spectral weights (5772 K, IAU 2015 B3)
+    "multiple_scattering": ("b", None, None),          # Hillaire 2020 multiple-scattering table
+    "ms_ground_albedo": ("n", 0.0, 1.0),
+    "ms_lut_r": ("i", 4, 256),
+    "ms_lut_mu": ("i", 8, 512),
+    "ms_dirs": ("i", 16, 4096),
+    "strat_aerosol_optical_depth": ("n", 0.0, 0.2),    # background stratospheric aerosol (Junge layer), at 550 nm
+    "strat_aerosol_centre_km": ("n", 10.0, 40.0),
+    "strat_aerosol_width_km": ("n", 1.0, 20.0),        # Gaussian sigma
+    "strat_aerosol_angstrom": ("n", 0.0, 4.0),
+    "strat_aerosol_g": ("n", 0.0, 0.99),
+    "night_side_floor": ("n", 0.0, 0.5),               # STATED night-side lightening: albedo x this on the dark side
+    "lens_blur_px": ("n", 0.0, 3.0),                   # ART-DIRECTED lens softness (Gaussian sigma, pixels)
+    "clouds_in_pass": ("b", None, None),               # end cloud-covered rays at the cloud shell, light clouds there
 }
 
 
@@ -386,6 +407,16 @@ def validate_atmosphere_pass(ap):
         raise SpecError(f"{path}: taper_km must be below top_km")
     if out["ozone_centre_km"] + out["ozone_half_width_km"] > out["top_km"]:
         raise SpecError(f"{path}: the ozone layer must end below top_km")
+    if out["strat_aerosol_centre_km"] + 3.0 * out["strat_aerosol_width_km"] > out["top_km"]:
+        raise SpecError(f"{path}: the stratospheric aerosol layer must end (centre + 3 sigma) below top_km")
+    if out["spectral"]:
+        if out["n_wavelengths"] < 15:
+            raise SpecError(f"{path}.n_wavelengths: spectral integration needs at least 15 wavelengths")
+        # one source of truth: the R, G, B values must follow the laws the spectral mode extends them with
+        r, g, b = out["rayleigh_scattering_per_m"]
+        for val, lam in ((r, 680.0), (g, 550.0)):
+            if b > 0 and abs(val / (b * (440.0 / lam) ** 4) - 1.0) > 0.02:
+                raise SpecError(f"{path}.rayleigh_scattering_per_m: not lambda^-4 consistent (spectral mode scales the 440 nm value)")
     return out
 
 
@@ -393,7 +424,7 @@ def required_files(v):
     """Registry keys a validated spec needs on disk."""
     need = [v["maps"]["day"]]
     if v["layers"]["clouds"] and not v["maps"]["allow_procedural_clouds"]:
-        need.append("clouds")
+        need.append(v["maps"]["clouds"])
     if v["layers"]["night_lights"]:
         need.append("night_soft" if v["night_lights"]["soft"] else "night")
     if v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"]):

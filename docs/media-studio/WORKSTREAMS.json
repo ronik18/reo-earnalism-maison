@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-17T10:32Z",
+ "updated_at": "2026-12-17T11:49Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -35,17 +35,19 @@
    ],
    "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v1.json; independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
    "dependencies": [
-    "NASA cloud map (two hosts not reachable from the session)",
-    "owner listens to the corrected narration or authorises an audio-capable review",
+    "8192 px NASA cloud file (host resets the connection)",
+    "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "ACTIVE",
-   "next_action": "narration records and timing v2; look proof v2 and Earth round 5 hand-backs; script clearance record",
-   "blocker": "real cloud layer; diagram look not yet at the reference level",
+   "status": "round 5 and look proof v2 independently reviewed (bars not met); round 6 with NASA cloud data rendering; look proof v3 in work",
+   "next_action": "round 6 with NASA's cloud map (rendering); independent review of look proof v2 and round 5 (running); retime vector specs to timing v2; script clearance record",
+   "blocker": "8192 px cloud file unobtained (2048 px NASA file in use); diagram look and narration not yet accepted",
    "evidence": [
     "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
     "docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md",
-    "production/audiovisual/earth-stops/decisions.jsonl"
+    "production/audiovisual/earth-stops/decisions.jsonl",
+    "production/audiovisual/earth-stops/voice/narration-evaluation-v2.md",
+    "production/audiovisual/earth-stops/timing/timing-v2.json"
    ],
    "gpu": {
     "job_id": null,
@@ -110,12 +112,14 @@
    "dependencies": [
     "WS-D reads this decision document and never re-decides it"
    ],
-   "status": "QUEUED",
-   "next_action": "start when a worker slot frees",
+   "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision",
+   "next_action": "earth-stops records: rights/script-clearance.json (independent reader), rights/assets.json, rights/disclosure.json; hearing for voice/narration-verification.json",
    "blocker": "two workers are busy on WS-A1",
-   "evidence": [],
+   "evidence": [
+    "skills/earnalism-audiovisual/references/release-compliance.md"
+   ],
    "gpu": null,
-   "handoff": "interface note for WS-D: studio_queue and release_record must refuse a film whose release decision is not PASS for the exact master sha256",
+   "handoff": "interface delivered to WS-D: verify_decision(decision_path, film_path, repo_root=None)",
    "integration": "not started"
   },
   {
@@ -164,8 +168,8 @@
     "private hand-over of the bytes named in the manifests"
    ],
    "status": "ACTIVE (read-only recovery first, by the writer's statement)",
-   "next_action": "writer: recovery document and proposal; integration owner: private byte hand-over",
-   "blocker": "the writer's shell has no storage credential; a private hand-over is being prepared",
+   "next_action": "integration owner: private byte hand-over when the owner's machine reattaches; review of the recovery documents",
+   "blocker": "the two historical masters (sha256 bd3c7f58..., dbfe765a...) are in no store the session can read; components survive",
    "evidence": [
     "production/audiovisual/the-selfish-giant/**/.media.json: 28 objects, 62.7 MB",
     "production/audiovisual/selfish-giant-ref/**/.media.json: 30 objects, 41.0 MB, recorded 2026-12-17 (last principal write in this root)",
@@ -175,7 +179,7 @@
     "job_id": "sheets-selfish-giant-redo3-frost-20261216 (not run)",
     "reservation_authority": "Colab unit ledger production/audiovisual/allowance-ledger.json; the reservation is to be released or re-used by the integration owner on the writer's request"
    },
-   "handoff": "inventory is in git as manifests; bytes pending",
+   "handoff": "branch head e5d024f15ad6ec44ceb42d729187a393d8a86e6f (recovery and proposal documents; no new media)",
    "integration": "not started"
   },
   {
@@ -210,7 +214,7 @@
     "job_id": null,
     "reservation_authority": "docs/media-studio/spend/provider-ledger.jsonl through the runpod-jobs workflow; Colab first by the owner's standing instruction"
    },
-   "handoff": "none yet",
+   "handoff": "branch head e5d024f15ad6ec44ceb42d729187a393d8a86e6f (recovery and proposal documents; no new media)",
    "integration": "not started"
   },
   {
@@ -241,13 +245,15 @@
    ],
    "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
    "dependencies": [],
-   "status": "ACTIVE",
-   "next_action": "writer implements on its branch and hands back",
+   "status": "reviewed and integrated at 85a24186 (merge dd0a2d0f, mirror synced); CI ran the whole suite on 85a24186 with only the mirror test failing, which the merge resolves; thresholds are synthetic, so the detector requirement stays VALIDATION PENDING",
+   "next_action": "Codex: rerun the 17 stale Thakurda import checks (CHECK_VERSION 3) and calibrate on real accepted and rejected patches from the private hand-over; the 18 frozen sheets are not re-read",
    "blocker": null,
-   "evidence": [],
+   "evidence": [
+    "writer's report: 130 tests and 73 subtests pass on the claimed files; 4 ffmpeg failures and a golden mismatch reported on the unmodified base (unverified here)"
+   ],
    "gpu": null,
-   "handoff": "none yet",
-   "integration": "mirror, cli and matrix rows by the integration owner after review"
+   "handoff": "branch head 85a241868031fdfe92872a4796f047a655a51a40",
+   "integration": "integrated on the work branch at dd0a2d0f"
   },
   {
    "id": "WS-D",
@@ -274,15 +280,16 @@
    "dependencies": [
     "WS-A3 decision document schema"
    ],
-   "status": "ACTIVE",
-   "next_action": "writer implements on its branch and hands back",
+   "status": "reviewed, re-probed and integrated at 223ec184 (merge 14ea73fd, mirror synced); offline only: no CLI command, no dispatch, no activation",
+   "next_action": "none until a real title has a release decision; activation, scheduling and any live transport need the owner's standing authorisation",
    "blocker": null,
    "evidence": [
-    "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md"
+    "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md",
+    "writer's report: 201 tests and 43 subtests pass (unverified here)"
    ],
    "gpu": null,
-   "handoff": "none yet",
-   "integration": "cli, workflows and mirror by the integration owner after review"
+   "handoff": "branch head 3c7eee6388dd8109492020594473edb3e70fab93",
+   "integration": "integrated on the work branch at 14ea73fd; end-to-end test with the real gate in tests/test_release_integration.py"
   }
  ]
 }

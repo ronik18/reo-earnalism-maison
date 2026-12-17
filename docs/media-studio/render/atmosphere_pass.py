@@ -46,6 +46,85 @@ import earth_spec as ES  # noqa: E402
 E_SUN_DEFAULT = 5.0
 
 
+# ---------------- spectral data (round 5) ----------------
+# Wavelengths of the three-channel mode (rounds 4 and earlier): the R, G, B coefficients in the spec are for these.
+REF_RGB_NM = (680.0, 550.0, 440.0)
+SPECTRAL_RANGE_NM = (400.0, 700.0)
+
+
+def _lobe(lam, mu, s1, s2):
+    s = np.where(lam < mu, s1, s2)
+    return np.exp(-0.5 * ((lam - mu) / s) ** 2)
+
+
+def cie1931_cmf(lam_nm):
+    """CIE 1931 2-degree colour matching functions x, y, z (shape lam.shape + (3,)), from the multi-lobe piecewise
+    Gaussian fit of Wyman, Sloan and Shirley 2013, "Simple Analytic Approximations to the CIE XYZ Color Matching
+    Functions", JCGT 2(2). TYPED FROM MEMORY (no network here): tests/test_atmosphere_pass.py checks it against
+    CIE 1931 table values, the equal-energy white point (1/3, 1/3) and the Planckian locus at 6500 K."""
+    lam = np.asarray(lam_nm, dtype=np.float64)
+    x = 1.056 * _lobe(lam, 599.8, 37.9, 31.0) + 0.362 * _lobe(lam, 442.0, 16.0, 26.7) - 0.065 * _lobe(lam, 501.1, 20.4, 26.2)
+    y = 0.821 * _lobe(lam, 568.8, 46.9, 40.5) + 0.286 * _lobe(lam, 530.9, 16.3, 31.1)
+    z = 1.217 * _lobe(lam, 437.0, 11.8, 36.0) + 0.681 * _lobe(lam, 459.0, 26.0, 13.8)
+    return np.stack([x, y, z], -1)
+
+
+def planck(lam_nm, temp_k):
+    """Black-body spectral radiance (W m-2 sr-1 m-1). The Sun's spectrum is taken as a black body at the IAU 2015
+    Resolution B3 nominal solar effective temperature, 5772 K (an approximation of the extraterrestrial spectrum;
+    the measured ASTM E-490 / G-173 table could not be fetched here). After white balance only its shape inside
+    each colour channel matters."""
+    lam = np.asarray(lam_nm, dtype=np.float64) * 1e-9
+    h, c, k = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    return 2.0 * h * c * c / lam ** 5 / np.expm1(h * c / (lam * k * temp_k))
+
+
+# Rec. 709 / sRGB primaries and D65 white (ITU-R BT.709-6; IEC 61966-2-1): the matrix is computed from these
+# definitional chromaticities, not typed.
+REC709_PRIMARIES = ((0.64, 0.33), (0.30, 0.60), (0.15, 0.06))
+D65_XY = (0.3127, 0.3290)
+
+
+def rec709_to_xyz_matrix():
+    P = np.array([[x / y, 1.0, (1.0 - x - y) / y] for x, y in REC709_PRIMARIES]).T
+    wx, wy = D65_XY
+    W = np.array([wx / wy, 1.0, (1.0 - wx - wy) / wy])
+    return P * np.linalg.solve(P, W)[None, :]
+
+
+def xyz_to_rec709_matrix():
+    return np.linalg.inv(rec709_to_xyz_matrix())
+
+
+# Ozone absorption cross-section (m2 per molecule), 360 to 830 nm in 10 nm steps, as in Bruneton's 2017 reference
+# implementation (kOzoneCrossSection, after the Serdyuchenko et al. 2014 / IUP Bremen measurements). TYPED FROM MEMORY;
+# a test checks that, scaled by one number density, it reproduces the round-4 R, G, B ozone coefficients at 680, 550,
+# 440 nm (which came from the same source).
+OZONE_CROSS_SECTION_M2 = np.array([
+    1.18e-27, 2.182e-28, 2.818e-28, 6.636e-28, 1.527e-27, 2.763e-27, 5.52e-27, 8.451e-27, 1.582e-26, 2.316e-26,
+    3.669e-26, 4.924e-26, 7.752e-26, 9.016e-26, 1.48e-25, 1.602e-25, 2.139e-25, 2.755e-25, 3.091e-25, 3.5e-25,
+    4.266e-25, 4.672e-25, 4.398e-25, 4.701e-25, 5.019e-25, 4.305e-25, 3.74e-25, 3.215e-25, 2.662e-25, 2.238e-25,
+    1.852e-25, 1.473e-25, 1.209e-25, 9.423e-26, 7.455e-26, 6.566e-26, 5.105e-26, 4.15e-26, 4.228e-26, 3.237e-26,
+    2.451e-26, 2.801e-26, 2.534e-26, 1.624e-26, 1.465e-26, 2.078e-26, 1.383e-26, 7.105e-27])
+OZONE_TABLE_NM = 360.0 + 10.0 * np.arange(OZONE_CROSS_SECTION_M2.size)
+
+
+def ozone_cross_section(lam_nm):
+    return np.interp(np.asarray(lam_nm, dtype=np.float64), OZONE_TABLE_NM, OZONE_CROSS_SECTION_M2)
+
+
+def spectral_weights(lam_nm, temp_k):
+    """(n, 3) weights that turn a quantity sampled at lam_nm into white-balanced linear Rec. 709: the Sun's own
+    spectrum maps to (1, 1, 1). A transmittance T(lam) becomes the RGB of transmitted sunlight relative to the
+    unattenuated Sun; a radiance per unit solar irradiance becomes RGB radiance per unit (white) solar irradiance.
+    Equal-width bins (Riemann sum). Columns sum to 1. Some weights are negative (the colour matching functions in
+    Rec. 709 have negative lobes), so the RGB of a saturated spectrum can go slightly out of gamut; callers clip."""
+    lam = np.asarray(lam_nm, dtype=np.float64)
+    rgb = cie1931_cmf(lam) @ xyz_to_rec709_matrix().T
+    w = rgb * planck(lam, temp_k)[:, None]
+    return w / w.sum(0, keepdims=True)
+
+
 # ---------------- atmosphere model ----------------
 class Atmosphere:
     """Coefficients in per-km units, heights in km."""
@@ -56,16 +135,39 @@ class Atmosphere:
         self.top = float(ap["top_km"])
         self.Rt = self.R + self.top
         self.taper = float(ap["taper_km"])
-        self.bR = np.array(ap["rayleigh_scattering_per_m"], dtype=np.float64) * 1000.0
         self.HR = float(ap["rayleigh_scale_height_km"])
-        self.bM = float(ap["mie_scattering_per_m"]) * 1000.0
+        self.bM = float(ap["mie_scattering_per_m"]) * 1000.0      # wavelength-independent (Angstrom exponent 0)
         self.bMe = self.bM * float(ap["mie_extinction_ratio"])
         self.HM = float(ap["mie_scale_height_km"])
         self.g = float(ap["mie_g"])
-        self.bO = np.array(ap["ozone_absorption_per_m"], dtype=np.float64) * 1000.0
         self.Oc = float(ap["ozone_centre_km"])
         self.Ow = float(ap["ozone_half_width_km"])
+        bR3 = np.array(ap["rayleigh_scattering_per_m"], dtype=np.float64) * 1000.0
+        bO3 = np.array(ap["ozone_absorption_per_m"], dtype=np.float64) * 1000.0
+        self.spectral = bool(ap.get("spectral", False))
+        if self.spectral:
+            # channels are wavelengths: Rayleigh scales as lambda^-4 from the spec's 440 nm coefficient, ozone follows
+            # the cross-section table scaled so that 550 nm equals the spec's G coefficient (tests check that the spec's
+            # other two values agree with both laws)
+            self.lam = np.linspace(SPECTRAL_RANGE_NM[0], SPECTRAL_RANGE_NM[1], int(ap["n_wavelengths"]))
+            self.bR = bR3[2] * (REF_RGB_NM[2] / self.lam) ** 4
+            self.bO = ozone_cross_section(self.lam) * (bO3[1] / ozone_cross_section(REF_RGB_NM[1]))
+            self.W = spectral_weights(self.lam, float(ap["solar_temperature_k"]))
+        else:
+            # three-channel mode (round 4): the channels ARE R, G, B
+            self.lam = np.array(REF_RGB_NM)
+            self.bR, self.bO, self.W = bR3, bO3, np.eye(3)
+        # background stratospheric aerosol (Junge layer), round 5: Gaussian profile, non-absorbing, its own anisotropy;
+        # optical depth at 550 nm and Angstrom exponent from the spec (0 optical depth switches it off)
+        self.tS = float(ap.get("strat_aerosol_optical_depth", 0.0))
+        self.Sc = float(ap.get("strat_aerosol_centre_km", 20.0))
+        self.Sw = float(ap.get("strat_aerosol_width_km", 6.0))
+        self.gS = float(ap.get("strat_aerosol_g", 0.7))
+        peak = self.tS / (self.Sw * math.sqrt(2.0 * math.pi))                  # per km at 550 nm
+        self.bS = peak * (550.0 / self.lam) ** float(ap.get("strat_aerosol_angstrom", 1.5))
+        self.ms_on = bool(ap.get("multiple_scattering", False))
         self._lut = None
+        self._ms = None
 
     def taper_fn(self, h):
         x = np.clip((self.top - h) / self.taper, 0.0, 1.0)
@@ -80,10 +182,16 @@ class Atmosphere:
         rO = np.maximum(0.0, 1.0 - np.abs(hc - self.Oc) / self.Ow) * tp
         return rR, rM, rO
 
+    def strat(self, h):
+        """Relative density of the stratospheric aerosol layer (1 at its centre), tapered like the others."""
+        hc = np.maximum(h, 0.0)
+        return np.exp(-0.5 * ((hc - self.Sc) / self.Sw) ** 2) * self.taper_fn(hc)
+
     def extinction(self, h):
-        """RGB extinction per km, shape h.shape + (3,)."""
+        """Extinction per km for every channel (wavelength, or R G B in three-channel mode), shape h.shape + (C,)."""
         rR, rM, rO = self.densities(h)
-        return rR[..., None] * self.bR + (rM * self.bMe)[..., None] + rO[..., None] * self.bO
+        return (rR[..., None] * self.bR + (rM * self.bMe)[..., None] + rO[..., None] * self.bO
+                + self.strat(h)[..., None] * self.bS)
 
     # ---- sunlight transmittance table ----
     def lut(self):
@@ -98,7 +206,7 @@ class Atmosphere:
         y = np.linspace(0.0, 1.0, nr)
         r = self.R + self.top * y * y                        # denser rows near the ground
         x = np.linspace(0.0, 1.0, nmu)
-        tau = np.zeros((nr, nmu, 3))
+        tau = np.zeros((nr, nmu, self.lam.size))
         k = np.arange(ns + 1) / ns
         e = k * k                                            # quadratic step edges, dense at the start point
         mid = 0.5 * (e[1:] + e[:-1]); w = e[1:] - e[:-1]
@@ -133,35 +241,41 @@ class Atmosphere:
     def phase_r(self, nu):
         return 3.0 / (16.0 * math.pi) * (1.0 + nu * nu)
 
-    def phase_m(self, nu):
-        g = self.g
+    def phase_m(self, nu, g=None):
+        g = self.g if g is None else g
         return (3.0 / (8.0 * math.pi) * (1.0 - g * g) * (1.0 + nu * nu)
                 / ((2.0 + g * g) * np.power(1.0 + g * g - 2.0 * g * nu, 1.5)))
 
+    # ---- conversion to linear Rec. 709 ----
+    def to_rgb(self, x):
+        """Radiance per unit solar irradiance (channels) -> white-balanced linear Rec. 709, negatives clipped."""
+        return np.maximum(x @ self.W, 0.0)
+
+    def to_rgb_t(self, x):
+        """Transmittance (channels) -> RGB of transmitted sunlight relative to the white Sun, clipped to [0, 1]."""
+        return np.clip(x @ self.W, 0.0, 1.0)
+
     # ---- view rays ----
-    def integrate(self, o, d, s, e_sun, n_view):
-        """o: (3,) camera position, d: (n,3) ray directions, s: (3,) unit Sun direction, all in the planet's scaled
-        frame where the surface is the unit sphere; d need not be unit (its length converts t to scaled units, and t
-        itself is in world units of one equatorial radius). Returns T (n,3), S (n,3), Ts (n,3), hit (n,) bool and
-        mus (n,): cosine of the Sun's zenith angle at the ground point (nan where the ray does not hit the ground)."""
-        n = d.shape[0]
+    def _march(self, o, d, n_view, r_ground=1.0):
+        """Sample points of each ray inside the atmosphere. o (3,), d (n, 3) in the scaled frame (surface = unit
+        sphere; t in equatorial radii). Returns None when no ray enters the atmosphere, else a dict with idx (rays
+        inside), p (m, k, 3), rr, h (km), ds (km), dtau (m, k, C), tv (transmittance from o to each sample), Ttot,
+        g_hit, tg, dn (unit directions), rR, rM."""
         R, Rt = self.R, self.Rt
         rt = Rt / R
         a = np.einsum('ij,ij->i', d, d)
         b = d @ o
         c0 = float(o @ o)
-        T = np.ones((n, 3)); S = np.zeros((n, 3)); Ts = np.ones((n, 3)); hit = np.zeros(n, dtype=bool)
-        mus = np.full(n, np.nan)
         disc_t = b * b - a * (c0 - rt * rt)
         inside = disc_t > 0
         if not inside.any():
-            return T, S, Ts, hit, mus
+            return None
         idx = np.nonzero(inside)[0]
         a_, b_ = a[idx], b[idx]
         sq = np.sqrt(disc_t[idx])
         t_in = np.maximum((-b_ - sq) / a_, 0.0)
         t_out = (-b_ + sq) / a_
-        disc_g = b_ * b_ - a_ * (c0 - 1.0)
+        disc_g = b_ * b_ - a_ * (c0 - r_ground * r_ground)    # r_ground > 1: the ray ends on the cloud shell
         tg = np.where(disc_g >= 0, (-b_ - np.sqrt(np.maximum(disc_g, 0.0))) / a_, np.inf)
         g_hit = (disc_g >= 0) & (tg > 0)
         t1 = np.where(g_hit, tg, t_out)
@@ -187,34 +301,133 @@ class Atmosphere:
         p = o[None, None, :] + mid[..., None] * dd[:, None, :]  # scaled frame
         rr = np.linalg.norm(p, axis=-1)
         h = (rr - 1.0) * R
-        ext = self.extinction(h)                               # (m, n_view, 3)
-        dtau = ext * ds[..., None]
-        cum = np.cumsum(dtau, axis=1) - 0.5 * dtau
-        tv = np.exp(-cum)
-        mu_s = (p @ s) / rr
-        tsun = self.sun_transmittance(rr * R, mu_s)
-        dn = dd / np.linalg.norm(dd, axis=1, keepdims=True)
-        nu = dn @ s                                            # cos of the scattering angle (view direction vs Sun)
+        dtau = self.extinction(h) * ds[..., None]              # (m, k, C)
+        cum = np.cumsum(dtau, axis=1)
+        tv = np.exp(-(cum - 0.5 * dtau))
         rR, rM, _ = self.densities(h)
-        scat = (rR[..., None] * self.bR * self.phase_r(nu)[:, None, None]
-                + (rM * self.bM)[..., None] * self.phase_m(nu)[:, None, None])
-        S[idx] = e_sun * np.sum(tv * tsun * scat * ds[..., None], axis=1)
-        T[idx] = np.exp(-np.sum(dtau, axis=1))
+        return {"idx": idx, "p": p, "rr": rr, "h": h, "ds": ds, "tv": tv, "Ttot": np.exp(-cum[:, -1]),
+                "g_hit": g_hit, "tg": tg, "dn": dd / np.linalg.norm(dd, axis=1, keepdims=True), "rR": rR, "rM": rM,
+                "rS": self.strat(h)}
+
+    def scattering(self, rR, rM, rS):
+        """Scattering coefficient per km (Rayleigh + Mie + stratospheric aerosol), shape rR.shape + (C,)."""
+        return rR[..., None] * self.bR + (rM * self.bM)[..., None] + rS[..., None] * self.bS
+
+    def integrate_ch(self, o, d, s, e_sun, n_view, ms=True, r_ground=1.0):
+        """Per-channel T, S, Ts (n, C), hit (n,), mus (n,). S includes the multiple-scattering term when the pass
+        has multiple_scattering on (and ms is True)."""
+        n = d.shape[0]
+        C = self.lam.size
+        T = np.ones((n, C)); S = np.zeros((n, C)); Ts = np.ones((n, C)); hit = np.zeros(n, dtype=bool)
+        mus = np.full(n, np.nan)
+        mk = self._march(o, d, n_view, r_ground)
+        if mk is None:
+            return T, S, Ts, hit, mus
+        idx, p, rr, h, ds, tv = mk["idx"], mk["p"], mk["rr"], mk["h"], mk["ds"], mk["tv"]
+        mu_s = (p @ s) / rr
+        tsun = self.sun_transmittance(rr * self.R, mu_s)
+        nu = mk["dn"] @ s                                      # cos of the scattering angle (view direction vs Sun)
+        rR, rM, rS = mk["rR"], mk["rM"], mk["rS"]
+        inc = tsun * (rR[..., None] * self.bR * self.phase_r(nu)[:, None, None]
+                      + (rM * self.bM)[..., None] * self.phase_m(nu)[:, None, None]
+                      + rS[..., None] * self.bS * self.phase_m(nu, self.gS)[:, None, None])
+        if ms and self.ms_on:
+            inc = inc + self.ms_lookup(h, mu_s) * self.scattering(rR, rM, rS)
+        S[idx] = e_sun * np.einsum('mkc,mk->mc', tv * inc, ds)
+        T[idx] = mk["Ttot"]
+        g_hit, tg = mk["g_hit"], mk["tg"]
         gi = idx[g_hit]
         if gi.size:
             pg = o[None, :] + tg[g_hit][:, None] * d[gi]
             rg = np.linalg.norm(pg, axis=1)
             mus[gi] = (pg @ s) / rg
-            Ts[gi] = self.sun_transmittance(np.full(gi.size, R), mus[gi])
+            Ts[gi] = self.sun_transmittance(np.full(gi.size, self.R * r_ground), mus[gi])
             hit[gi] = True
         return T, S, Ts, hit, mus
 
+    def integrate(self, o, d, s, e_sun, n_view, ms=True, r_ground=1.0):
+        """As integrate_ch, converted to linear Rec. 709 (white-balanced; identity in three-channel mode).
+        o: (3,) camera position, d: (n,3) ray directions, s: (3,) unit Sun direction, all in the planet's scaled
+        frame where the surface is the unit sphere. Returns T (n,3), S (n,3), Ts (n,3), hit (n,) and mus (n,), the
+        cosine of the Sun's zenith angle at the ground point (nan where the ray does not hit the ground)."""
+        T, S, Ts, hit, mus = self.integrate_ch(o, d, s, e_sun, n_view, ms=ms, r_ground=r_ground)
+        return self.to_rgb_t(T), self.to_rgb(S), self.to_rgb_t(Ts), hit, mus
+
+    # ---- multiple scattering (Hillaire 2020) ----
+    def ms_table(self):
+        """Multiple-scattering table Psi(h, mu_s) per channel, after Hillaire 2020, "A Scalable and Production Ready
+        Sky and Atmosphere Rendering Technique" (EGSR), section 5.5. At a point x (altitude h, Sun zenith cosine mu_s):
+          L2  = mean over ms_dirs directions w of  L'(x, w),  L' = int T(x,y) sigma_s(y) Ts(y) p_u dt
+                + T(x, ground) Ts(ground) max(mu_ground, 0) ground_albedo / pi   (second order, isotropic phase p_u)
+          fms = mean over w of int T(x,y) sigma_s(y) dt                         (fraction re-scattered)
+          Psi = L2 / (1 - fms)                                                   (sum of all higher orders)
+        and a view sample adds sigma_s(y) Psi(h(y), mu_s(y)). Left out (as in the paper): the higher orders are
+        isotropic (no Rayleigh/Mie phase beyond the second order), the light at every point of the neighbourhood is
+        taken as the light at x (fms uses x's surroundings, not each scattering point's), no dependence on the Sun's
+        azimuth relative to the view, a uniform Lambert ground (albedo ms_ground_albedo) with no clouds."""
+        if self._ms is not None:
+            return self._ms
+        ap = self.ap
+        nr, nmu, ndir = int(ap["ms_lut_r"]), int(ap["ms_lut_mu"]), int(ap["ms_dirs"])
+        alb = float(ap["ms_ground_albedo"])
+        nph = 8
+        nth = max(2, ndir // nph)
+        ct = -1.0 + (np.arange(nth) + 0.5) * 2.0 / nth
+        ph = (np.arange(nph) + 0.5) / nph * 2.0 * math.pi
+        CT, PH = np.meshgrid(ct, ph, indexing="ij")
+        st = np.sqrt(1.0 - CT ** 2)
+        D = np.stack([st * np.cos(PH), st * np.sin(PH), CT], -1).reshape(-1, 3)
+        nd = D.shape[0]
+        y = np.linspace(0.0, 1.0, nr)
+        hs = np.minimum(self.top * y * y, self.top - 1e-3)
+        mus = np.linspace(-1.0, 1.0, nmu)
+        psi = np.zeros((nr, nmu, self.lam.size))
+        pu = 1.0 / (4.0 * math.pi)
+        nv = int(ap["view_samples"])
+        for i, hk in enumerate(hs):
+            o = np.array([0.0, 0.0, 1.0 + hk / self.R])
+            mk = self._march(o, D, nv)
+            sig = self.scattering(mk["rR"], mk["rM"], mk["rS"])
+            w = mk["tv"] * sig * mk["ds"][..., None]               # (m, k, C)
+            fms = w.sum(axis=(0, 1)) / nd
+            p, rr = mk["p"], mk["rr"]
+            gsel = mk["g_hit"]
+            pg = o[None, :] + mk["tg"][gsel][:, None] * D[mk["idx"][gsel]]
+            pg /= np.linalg.norm(pg, axis=1, keepdims=True)
+            for j, mu in enumerate(mus):
+                s = np.array([math.sqrt(max(0.0, 1.0 - mu * mu)), 0.0, mu])
+                tsun = self.sun_transmittance(rr * self.R, (p @ s) / rr)
+                L = pu * np.einsum('mkc,mkc->c', w, tsun)
+                if gsel.any():
+                    mug = pg @ s
+                    Lg = (mk["Ttot"][gsel] * self.sun_transmittance(np.full(mug.size, self.R), mug)
+                          * (np.maximum(mug, 0.0) * alb / math.pi)[:, None])
+                    L = L + Lg.sum(0)
+                psi[i, j] = (L / nd) / (1.0 - fms)
+        # cut-off: entries below 1e-6 of the table maximum (20 stops down: light that crossed an optical depth above
+        # about 14, the Sun far below the horizon) are set to exactly zero, so the planet's shadow stays dark
+        psi[psi < 1e-6 * psi.max()] = 0.0
+        self._ms = (hs, mus, psi)
+        return self._ms
+
+    def ms_lookup(self, h, mu):
+        """Bilinear lookup of Psi at altitude h (km) and Sun zenith cosine mu; shape h.shape + (C,)."""
+        _, mus, psi = self.ms_table()
+        nr, nmu, _ = psi.shape
+        y = np.sqrt(np.clip(np.asarray(h, dtype=np.float64) / self.top, 0.0, 1.0)) * (nr - 1)
+        x = (np.clip(np.asarray(mu, dtype=np.float64), -1.0, 1.0) + 1.0) * 0.5 * (nmu - 1)
+        y0 = np.clip(np.floor(y).astype(np.int64), 0, nr - 2); x0 = np.clip(np.floor(x).astype(np.int64), 0, nmu - 2)
+        fy = (y - y0)[..., None]; fx = (x - x0)[..., None]
+        return (psi[y0, x0] * (1 - fy) * (1 - fx) + psi[y0 + 1, x0] * fy * (1 - fx)
+                + psi[y0, x0 + 1] * (1 - fy) * fx + psi[y0 + 1, x0 + 1] * fy * fx)
+
     # ---- first-order sky irradiance on the ground ----
     def sky_irradiance(self, mu_s):
-        """RGB irradiance on a horizontal surface at sea level from the single-scattered sky, per unit solar
-        irradiance, for Sun zenith cosine mu_s (array). Table over mu_s in [-0.4, 1] (the sky stays lit for a while
-        after sunset), hemisphere integral with 24 zenith x 32 azimuth directions (Bruneton and Neyret 2008, the
-        irradiance table, first order only)."""
+        """RGB irradiance on a horizontal surface at sea level from the sky, per unit solar irradiance, for Sun
+        zenith cosine mu_s (array). Table over mu_s in [-0.4, 1] (the sky stays lit for a while after sunset),
+        hemisphere integral with 24 zenith x 32 azimuth directions (Bruneton and Neyret 2008, the irradiance table).
+        First order in round 4; from round 5 the sky radiance includes the multiple-scattering term when it is on,
+        so this is the total sky light (still without light reflected by clouds)."""
         if getattr(self, "_sky", None) is None:
             mu_t = np.linspace(-0.4, 1.0, 71)
             n_th, n_ph = 24, 32
@@ -228,8 +441,8 @@ class Atmosphere:
             tab = np.zeros((mu_t.size, 3))
             for i, m in enumerate(mu_t):
                 sun = np.array([math.sqrt(max(0.0, 1 - m * m)), 0.0, m])
-                _, S_, _, _, _ = self.integrate(o, d, sun, 1.0, int(self.ap["view_samples"]))
-                tab[i] = (S_ * w[:, None]).sum(0)
+                _, S_, _, _, _ = self.integrate_ch(o, d, sun, 1.0, int(self.ap["view_samples"]))
+                tab[i] = self.to_rgb((S_ * w[:, None]).sum(0))
             self._sky = (mu_t, tab)
         mu_t, tab = self._sky
         mu_s = np.asarray(mu_s, dtype=np.float64)
@@ -259,13 +472,60 @@ def pixel_dirs(v, xs, ys):
     return d / np.linalg.norm(d, axis=-1, keepdims=True)
 
 
-def compute(v, frame=1, rows_per_chunk=24, log=None):
-    """Return dict of (H, W, 3) arrays T, S, Ts and coverage (H, W) for the spec's view."""
+class CloudCover:
+    """The cloud layer's coverage alpha, reproduced in numpy from the same derived map and the same formula as the
+    Cycles cloud shader in earth_scene.py (greyscale -> ^gamma -> map range contrast_lo..contrast_hi -> optical depth
+    alpha = 1 - exp(-density x c)), so the pass can end a cloud-covered ray at the shell and light the cloud there.
+    The procedural detail noise cannot be reproduced, so clouds_in_pass needs detail_strength 0 (spec check)."""
+
+    def __init__(self, v, data_dir):
+        from PIL import Image
+        path = os.path.join(data_dir, ES.DATA_FILES[v["maps"]["clouds"]])
+        im = Image.open(path)
+        a = np.asarray(im.convert("RGB"), dtype=np.float64) / 255.0
+        self.img = a @ np.array([0.2126, 0.7152, 0.0722])     # Blender RGB to BW (Rec. 709 weights)
+        self.c = v["clouds"]
+
+    def alpha(self, q):
+        """q: (n, 3) points in the cloud object's local frame (unscaled), any radius."""
+        qn = q / np.linalg.norm(q, axis=1, keepdims=True)
+        u = np.arctan2(qn[:, 1], qn[:, 0]) / (2 * math.pi) + 0.5
+        vv = np.arcsin(np.clip(qn[:, 2], -1, 1)) / math.pi + 0.5
+        Hh, Ww = self.img.shape
+        x = u * Ww - 0.5
+        y = (1.0 - vv) * Hh - 0.5                              # image rows run top to bottom, Blender's v bottom to top
+        x0 = np.floor(x).astype(np.int64); y0 = np.floor(y).astype(np.int64)
+        fx = x - x0; fy = y - y0
+        xa, xb = x0 % Ww, (x0 + 1) % Ww                        # REPEAT
+        ya, yb = np.clip(y0, 0, Hh - 1), np.clip(y0 + 1, 0, Hh - 1)
+        g = (self.img[ya, xa] * (1 - fx) * (1 - fy) + self.img[ya, xb] * fx * (1 - fy)
+             + self.img[yb, xa] * (1 - fx) * fy + self.img[yb, xb] * fx * fy)
+        c = self.c
+        g = np.power(np.maximum(g, 0.0), c["gamma"])
+        r = np.clip((g - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"]), 0.0, 1.0)
+        if c["density"] > 0:
+            return 1.0 - np.exp(-c["density"] * r)
+        return r * c["opacity"]
+
+
+def night_mask(mus):
+    """1 on the night side, 0 on the day side: smoothstep from Sun zenith cosine 0.05 (day) to -0.10 (night)."""
+    x = np.clip((0.05 - mus) / 0.15, 0.0, 1.0)
+    return x * x * (3.0 - 2.0 * x)
+
+
+def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
+    """Return dict of (H, W, 3) arrays T, S, Ts, sky (Lambert factor of sky light plus the stated night-side floor),
+    coverage (H, W) of the ground and cloud_alpha (H, W) for the spec's view."""
     ap = v["atmosphere_pass"]
     if ap is None:
         raise ES.SpecError("spec has no atmosphere_pass")
     atm = Atmosphere(ap)
     atm.lut()
+    if atm.ms_on:
+        atm.ms_table()
+    if rows_per_chunk is None:                                 # keep the per-chunk arrays near the round-4 size
+        rows_per_chunk = max(1, (24 * 3) // atm.lam.size)
     t = ES.frame_time_s(v, frame)
     M = scaled_frame(v, t)
     o = M @ np.array(v["camera"]["position"], dtype=np.float64)
@@ -273,61 +533,122 @@ def compute(v, frame=1, rows_per_chunk=24, log=None):
     e_sun = float(v["sun"]["strength"])
     W, H = v["render"]["width"], v["render"]["height"]
     nv = int(ap["view_samples"])
-    T = np.empty((H, W, 3)); S = np.empty((H, W, 3)); Ts = np.empty((H, W, 3)); hit = np.empty((H, W), dtype=bool)
-    sky = np.zeros((H, W, 3))
     use_sky = bool(ap["sky_irradiance"])
+    floor = float(ap.get("night_side_floor", 0.0))
+    clouds = None
+    if ap.get("clouds_in_pass", False) and v["layers"]["clouds"]:
+        if data_dir is None:
+            raise ValueError("clouds_in_pass needs the data directory (the cloud map)")
+        clouds = CloudCover(v, data_dir)
+        rc = float(v["clouds"]["shell_radius"])
+        # cloud object local frame (unscaled mesh coordinates) from the planet's scaled frame
+        Cl = np.array(ES.cloud_matrix(v, t), dtype=np.float64)
+        Pl = np.array(ES.planet_matrix(v, t), dtype=np.float64)
+        Sm = np.diag([1.0, 1.0, 1.0 / ES.wgs84_scale_z(v["flattening"])])
+        to_cloud = Sm @ Cl.T @ Pl @ np.linalg.inv(Sm)          # identity while the clouds turn with the ground
+
     def sky_of(mus_, hit_):
-        """Lambert radiance factor of the sky light: albedo x this = radiance (E_sun x E_sky / pi)."""
+        """Lambert radiance factor of the sky light (albedo x this = radiance, E_sun x E_sky / pi) plus the STATED
+        night-side floor (albedo x night_side_floor on the dark side)."""
         out = np.zeros((mus_.size, 3))
-        if use_sky and hit_.any():
-            out[hit_] = e_sun * atm.sky_irradiance(mus_[hit_]) / math.pi
+        if hit_.any():
+            m = mus_[hit_]
+            add = np.zeros((m.size, 3))
+            if use_sky:
+                add += e_sun * atm.sky_irradiance(m) / math.pi
+            if floor > 0:
+                add += floor * night_mask(m)[:, None]
+            out[hit_] = add
         return out
+
+    def trace(dw):
+        """T, S, Ts, sky (n, 3), ground hit (n,), shell hit (n,), cloud alpha (n,) for world directions dw."""
+        d = dw @ M.T
+        Tg, Sg, Tsg, hg, mg = atm.integrate(o, d, s, e_sun, nv)
+        skg = sky_of(mg, hg)
+        n = d.shape[0]
+        al = np.zeros(n); sh = np.zeros(n, dtype=bool)
+        if clouds is None:
+            return Tg, Sg, Tsg, skg, hg, sh, al
+        Tc, Sc, Tsc, hc, mc = atm.integrate(o, d, s, e_sun, nv, r_ground=rc)
+        sh = hc
+        if hc.any():
+            a_ = o @ o; bq = d[hc] @ o; aq = np.einsum('ij,ij->i', d[hc], d[hc])
+            tq = (-bq - np.sqrt(np.maximum(bq * bq - aq * (a_ - rc * rc), 0.0))) / aq
+            q = o[None, :] + tq[:, None] * d[hc]
+            al[hc] = clouds.alpha(q @ to_cloud.T)
+        skc = sky_of(mc, hc)
+        A = al[:, None]
+        return ((1 - A) * Tg + A * Tc, (1 - A) * Sg + A * Sc, (1 - A) * Tsg + A * Tsc, (1 - A) * skg + A * skc,
+                hg, sh, al)
+
+    T = np.empty((H, W, 3)); S = np.empty((H, W, 3)); Ts = np.empty((H, W, 3)); sky = np.zeros((H, W, 3))
+    hit = np.empty((H, W), dtype=bool); shell = np.zeros((H, W), dtype=bool); calpha = np.zeros((H, W))
     xs = np.arange(W) + 0.5
     for y0 in range(0, H, rows_per_chunk):
         y1 = min(H, y0 + rows_per_chunk)
         X, Y = np.meshgrid(xs, np.arange(y0, y1) + 0.5)
-        dw = pixel_dirs(v, X, Y).reshape(-1, 3)
-        Tc, Sc, Tsc, hc, mc = atm.integrate(o, dw @ M.T, s, e_sun, nv)
+        Tc, Sc, Tsc, skc, hc, shc, alc = trace(pixel_dirs(v, X, Y).reshape(-1, 3))
         n = y1 - y0
         T[y0:y1] = Tc.reshape(n, W, 3); S[y0:y1] = Sc.reshape(n, W, 3); Ts[y0:y1] = Tsc.reshape(n, W, 3)
-        sky[y0:y1] = sky_of(mc, hc).reshape(n, W, 3)
-        hit[y0:y1] = hc.reshape(n, W)
+        sky[y0:y1] = skc.reshape(n, W, 3)
+        hit[y0:y1] = hc.reshape(n, W); shell[y0:y1] = shc.reshape(n, W); calpha[y0:y1] = alc.reshape(n, W)
     cov = hit.astype(np.float64)
     k = int(ap["edge_supersample"])
     if k > 1:
         edge = np.zeros_like(hit)
-        edge[:, 1:] |= hit[:, 1:] != hit[:, :-1]; edge[:, :-1] |= hit[:, 1:] != hit[:, :-1]
-        edge[1:, :] |= hit[1:, :] != hit[:-1, :]; edge[:-1, :] |= hit[1:, :] != hit[:-1, :]
+        for m_ in (hit, shell):
+            edge[:, 1:] |= m_[:, 1:] != m_[:, :-1]; edge[:, :-1] |= m_[:, 1:] != m_[:, :-1]
+            edge[1:, :] |= m_[1:, :] != m_[:-1, :]; edge[:-1, :] |= m_[1:, :] != m_[:-1, :]
         ey, ex = np.nonzero(edge)
         if ey.size:
             offs = (np.arange(k) + 0.5) / k
             Ta = np.zeros((ey.size, 3)); Sa = np.zeros((ey.size, 3)); Tsa = np.zeros((ey.size, 3)); ca = np.zeros(ey.size)
-            ska = np.zeros((ey.size, 3))
+            ska = np.zeros((ey.size, 3)); wa = np.zeros(ey.size); ala = np.zeros(ey.size)
             for oy in offs:
                 for ox in offs:
-                    dw = pixel_dirs(v, ex + ox, ey + oy)
-                    Tc, Sc, Tsc, hc, mc = atm.integrate(o, dw @ M.T, s, e_sun, nv)
-                    Ta += Tc; Sa += Sc; ca += hc
-                    ska += sky_of(mc, hc)
-                    Tsa += np.where(hc[:, None], Tsc, 0.0)
+                    Tc, Sc, Tsc, skc, hc, shc, alc = trace(pixel_dirs(v, ex + ox, ey + oy))
+                    wt = np.maximum(hc.astype(np.float64), alc)  # weight of a surface (ground or cloud) in the sample
+                    Ta += Tc; Sa += Sc; ca += hc; wa += wt; ala += alc
+                    ska += skc
+                    Tsa += Tsc * wt[:, None]
             kk = k * k
-            T[ey, ex] = Ta / kk; S[ey, ex] = Sa / kk; cov[ey, ex] = ca / kk
-            Ts[ey, ex] = np.where(ca[:, None] > 0, Tsa / np.maximum(ca, 1)[:, None], 1.0)
-            sky[ey, ex] = np.where(ca[:, None] > 0, ska / np.maximum(ca, 1)[:, None], 0.0)
+            T[ey, ex] = Ta / kk; S[ey, ex] = Sa / kk; cov[ey, ex] = ca / kk; calpha[ey, ex] = ala / kk
+            Ts[ey, ex] = np.where(wa[:, None] > 0, Tsa / np.maximum(wa, 1e-12)[:, None], 1.0)
+            sky[ey, ex] = ska / kk
         if log:
             log(f"edge pixels supersampled {k}x{k}: {ey.size}")
-    return {"T": T, "S": S, "Ts": Ts, "coverage": cov, "sky": sky}
+    return {"T": T, "S": S, "Ts": Ts, "coverage": cov, "sky": sky, "cloud_alpha": calpha}
 
 
 def composite(combined, emit, res, albedo=None):
     """Scene-linear composite of the surface pass with the atmosphere pass:
     (sunlit x Ts + albedo x sky + emission) x T + S. albedo is Cycles' diffuse colour pass; sky the Lambert factor
-    of the first-order sky irradiance (zero when the pass has sky_irradiance off)."""
+    of the sky irradiance plus the stated night-side floor (zero when both are off)."""
     sunlit = np.maximum(combined - emit, 0.0)
     surf = sunlit * res["Ts"] + emit
     if albedo is not None and "sky" in res:
         surf = surf + albedo * res["sky"]
     return surf * res["T"] + res["S"]
+
+
+def lens_blur(img, sigma):
+    """ART-DIRECTED lens softness: separable Gaussian, sigma in pixels, edges reflected. 0 leaves the image alone."""
+    if sigma <= 0:
+        return img
+    r = int(math.ceil(3.0 * sigma))
+    x = np.arange(-r, r + 1)
+    k = np.exp(-0.5 * (x / sigma) ** 2); k /= k.sum()
+    out = img
+    for ax in (0, 1):
+        pad = [(0, 0)] * img.ndim; pad[ax] = (r, r)
+        p = np.pad(out, pad, mode="reflect")
+        acc = np.zeros_like(out)
+        n = out.shape[ax]
+        for i, w in enumerate(k):
+            acc += w * np.take(p, np.arange(i, i + n), axis=ax)
+        out = acc
+    return out
 
 
 def bloom(img, threshold, strength, size):
@@ -402,7 +723,7 @@ def grade_png(img, path, exposure, look):
     bpy.data.images.remove(im)
 
 
-def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None):
+def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=None):
     """Atmosphere pass + composite + bloom + grade. Returns (png_path, seconds of the atmosphere pass)."""
     t0 = time.time()
     combined, emit, albedo = read_surface_exr(surface_exr)
@@ -411,10 +732,12 @@ def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None):
     H, W = combined.shape[:2]
     if (W, H) != (v["render"]["width"], v["render"]["height"]):      # a test render at another size
         v = {**v, "render": {**v["render"], "width": W, "height": H}}
-    res = compute(v, frame, log=log)
+    res = compute(v, frame, log=log, data_dir=data_dir)
     img = composite(combined, emit, res, albedo)
     if v["bloom"]["enabled"]:
         img = bloom(img, v["bloom"]["threshold"], v["bloom"]["strength"], v["bloom"]["size"])
+    img = lens_blur(img, float(v["atmosphere_pass"].get("lens_blur_px", 0.0)))
+    np.save(os.path.join(out_dir, f"{v['name']}_{frame:04d}_coverage.npy"), res["coverage"].astype(np.float32))
     dt = time.time() - t0
     base = os.path.join(out_dir, f"{v['name']}_{frame:04d}")
     write_linear_exr(base + "_linear.exr", img)
@@ -427,11 +750,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("spec"); ap.add_argument("surface_exr"); ap.add_argument("out_dir")
     ap.add_argument("--frame", type=int, default=1)
+    ap.add_argument("--data", help="data directory (needed when clouds_in_pass is on)")
     ap.add_argument("--exposure", type=float, help="override the spec's exposure (grading trials only)")
     args = ap.parse_args(argv)
     v = ES.load(args.spec, require_files=False)
     os.makedirs(args.out_dir, exist_ok=True)
-    png, dt = finish(v, args.surface_exr, args.out_dir, args.frame, exposure=args.exposure)
+    png, dt = finish(v, args.surface_exr, args.out_dir, args.frame, exposure=args.exposure, data_dir=args.data)
     rec = {"frame": args.frame, "atmosphere_seconds": round(dt, 2), "rerun_from": os.path.basename(args.surface_exr)}
     with open(os.path.join(args.out_dir, f"{v['name']}.timing.jsonl"), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec) + "\n")

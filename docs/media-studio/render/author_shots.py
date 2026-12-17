@@ -88,7 +88,18 @@ ATMOSPHERE_PASS = {"planet_radius_km": 6378.137, "top_km": 100.0, "taper_km": 20
                    "mie_scattering_per_m": 21e-6, "mie_extinction_ratio": 1.1, "mie_scale_height_km": 1.2, "mie_g": 0.76,
                    "ozone_absorption_per_m": [0.650e-6, 1.881e-6, 0.085e-6], "ozone_centre_km": 25.0, "ozone_half_width_km": 15.0,
                    "view_samples": 32, "lut_r": 128, "lut_mu": 512, "lut_samples": 256, "edge_supersample": 4,
-                   "sky_irradiance": True}
+                   "sky_irradiance": True,
+                   # round 5: spectral integration (16 wavelengths 400 to 700 nm, CIE 1931 -> Rec. 709, black-body Sun at the
+                   # IAU 2015 nominal 5772 K) and the Hillaire 2020 multiple-scattering table (ground albedo 0.3, Earth's mean
+                   # planetary albedo; 64 directions as in the paper). Per-view values below override the last three.
+                   "spectral": True, "n_wavelengths": 16, "solar_temperature_k": 5772.0,
+                   "multiple_scattering": True, "ms_ground_albedo": 0.3, "ms_lut_r": 32, "ms_lut_mu": 48, "ms_dirs": 64,
+                   # background stratospheric aerosol (Junge layer, sulphate, volcanically quiet years): optical depth 0.005 at
+                   # 550 nm, centred at 20 km, sigma 6 km, Angstrom exponent 1.5, asymmetry g 0.7. Order of magnitude of the SAGE II
+                   # background climatology (Thomason et al. 2008); values typed from memory, not checked here.
+                   "strat_aerosol_optical_depth": 0.005, "strat_aerosol_centre_km": 20.0, "strat_aerosol_width_km": 6.0,
+                   "strat_aerosol_angstrom": 1.5, "strat_aerosol_g": 0.7,
+                   "night_side_floor": 0.0, "lens_blur_px": 0.0, "clouds_in_pass": False}
 NO_VOLUME = {"atmosphere": False}
 # Clouds (round 4): shell 1.0015 R (about 9.6 km, so shadows sit under their clouds), coverage as optical depth, no procedural grain.
 CLOUDS4 = {"shell_radius": 1.0015, "density": 3.0, "detail_strength": 0.0}
@@ -158,10 +169,137 @@ R4_EXPOSURE = {"ref-r01": -0.4, "ref-r02": 3.5, "ref-r03": 3.5, "ref-r04": -0.3,
 for _s in SHOTS:
     r4(_s, R4_EXPOSURE[_s["name"]])
 
+# ---- Round 5 (review round 4, section 5) ----
+# Every view: spectral + multiple scattering (in ATMOSPHERE_PASS), lens softness 0.6 px (ART-DIRECTED, one value for all),
+# clouds from the cleaned map (clean_cloud_map.py) and lit inside the pass at the cloud shell (clouds_in_pass).
+# STATED night-side floors (albedo x floor on the dark side, see README): limb views 0.002 (airglow level), R05 and R06 0.02.
+R5_FLOOR = {"ref-r01": 0.0, "ref-r02": 0.002, "ref-r03": 0.002, "ref-r04": 0.0, "ref-r05": 0.02, "ref-r06": 0.02}
+R2_TANGENT_KM = 8.0            # R02: the Sun's centre is seen through the atmosphere at this tangent height
+R2_HEADING = 86.0              # R02: look 4 deg north of the Sun's azimuth, so the Sun sits right of centre (no mirror symmetry)
+
+
+def r5(spec):
+    n = spec["name"]
+    spec["atmosphere_pass"] = {**spec["atmosphere_pass"], "lens_blur_px": 0.6, "night_side_floor": R5_FLOOR[n],
+                               "clouds_in_pass": True}
+    lay = spec["layers"]
+    if n in ("ref-r02", "ref-r03"):            # round 5: a low cloud shell in the limb views too, lit in the pass
+        lay["clouds"] = True; lay["cloud_shadows"] = True
+        spec["clouds"] = {**spec.get("clouds", {}), **CLOUDS4}
+        spec["clouds"].pop("opacity", None)
+    if n == "ref-r02":
+        # round 5: at 1.0015 R the shell's grazing edge drew a thin line across R02's orange layer (seen at 100 per cent);
+        # 1.0005 R (about 3 km, low cloud) puts that edge inside the warm layer's foot. ART-DIRECTED.
+        spec["clouds"]["shell_radius"] = 1.0005
+    spec["maps"] = {**spec.get("maps", {}), "clouds": "clouds_r5"}
+    return spec
+
+
+for _s in SHOTS:
+    r5(_s)
+
+# R02: Sun on the horizon. Camera 400 km (1.063 R) over 20 E on the equator; the Sun in the equatorial plane, depressed
+# below the camera's horizontal by d where (R + h) = 1.063 R cos d for the tangent height h above; the camera looks along
+# heading R2_HEADING with the round-4 pitch.
+_d2 = math.degrees(math.acos((1.0 + R2_TANGENT_KM / 6378.137) / 1.063))
+SHOTS[1] = r5(r4(make("ref-r02", 102, (20.0, 0.0, 1.063), None, (20.0 + 90.0 + _d2, 0.0), 85, up="radial",
+                      heading=R2_HEADING, pitch=18.2,
+                      extra={**COMMON, "sun_disc": {"enabled": True},
+                             # glare: ART-DIRECTED strength (was 3e-5, invisible); its colour is the attenuated disc's
+                             "bloom": {"enabled": True, "threshold": 3.0, "strength": 0.001, "size": 0.5}},
+                      layers={"clouds": True, "cloud_shadows": True, "night_lights": False},
+                      notes=f"Horizon view from 400 km looking 4 deg north of east; the Sun's centre {_d2:.2f} deg below the "
+                            f"camera's horizontal, seen through the atmosphere at {R2_TANGENT_KM:.0f} km tangent height, right "
+                            "of centre. Attribute: edge-on sunrise, thin layered atmosphere (R02)."), 3.5))
+
+# R04: a broader sun sheen on the sea (round-4 review: flat ocean): specular level 0.15 (was 0.05) and roughness 0.3 (was
+# 0.6), inside the round-3 "soft glint" bound (level at most 0.15, roughness at least 0.25); art-directed values.
+SHOTS[3]["water"] = {"roughness_water": 0.3, "level_water": 0.15}
+
+
+# ---------------- film plates, cloud-free (direction manifest v4, "Distinct Earth plates and moving clips") ----------------
+# Each entry is the plan's written view. Only the plates whose cloud layer is "none" are authored here (PL-3, PL-4, PL-5,
+# PL-6, PL-12); the cloud-dependent plates wait for a real cloud layer. Figures the plan does not give are marked CHOSEN
+# and listed in the README for the principal. The plan's stills are 3840 x 2160; this lane renders 1920 x 1080 as asked.
+PLATE_SPEC = {
+    # name: centre (lon, lat), camera distance R, vertical field of view deg, subsolar (lon, lat), image-up rule
+    "pl-03": {"centre": (20.0, 45.0), "distance": 3.0, "vfov": 41.0, "sun": (20.0, 20.0), "up": "north",
+              "plan_fill_pct": 39.5, "plan_height_pct": 95.0,
+              "notes": "PL-3 graticule view: centred 45 N 20 E, 3.0 R, vertical FOV 41 deg, Sun behind the camera and high "
+                       "(subsolar 20 N 20 E). Day map, atmosphere, WGS 84; no clouds, lights, glint or stars."},
+    "pl-04": {"centre": (0.0, 0.0), "distance": 3.0, "vfov": 41.0, "sun": (-40.0, 0.0), "up": "north",
+              "plan_fill_pct": 39.5, "plan_height_pct": 95.0,
+              "notes": "PL-4 equatorial-plane view: centred 0 N 0 E, 3.0 R in the equatorial plane, vertical FOV 41 deg, Sun "
+                       "40 deg to the left of the view axis in the equatorial plane (subsolar 0 N 40 W). Layers as PL-3."},
+    "pl-05": {"centre": (90.0, 0.0), "distance": 3.0, "vfov": 41.0, "sun": (180.0, 0.0), "up": "north",
+              "plan_fill_pct": 39.5, "plan_height_pct": 95.0, "night_side_floor": 0.03,
+              "notes": "PL-5: as PL-4, centred 0 N 90 E, Sun 90 deg to the right of the view axis (subsolar 0 N 180 E), half "
+                       "lit, vertical terminator. NIGHT SIDE LIGHTENED (stated floor, night_side_floor 0.03), to be stated in the credit."},
+    "pl-06": {"centre": (0.0, 90.0), "distance": 3.1, "vfov": 41.0, "sun": (0.0, 23.44), "up": "meridian0_down",
+              "plan_fill_pct": 36.7, "plan_height_pct": 91.0,
+              "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock; Sun 90 deg "
+                       "from the view axis rotated 23.44 deg toward the camera (subsolar latitude 23.44 N); subsolar LONGITUDE 0 "
+                       "is CHOSEN (the plan does not give it): the lit side faces 6 o'clock, the terminator arcs beyond the pole."},
+    "pl-12": {"centre": (0.0, 35.0), "distance": 12.0, "vfov": 38.0, "sun": (35.0, 10.0), "up": "north",
+              "plan_fill_pct": 2.6, "plan_height_pct": 24.0,
+              "notes": "PL-12 geostationary ring view: planet centred, camera 12 R from the centre and 35 deg above the "
+                       "equatorial plane over 0 E, vertical FOV 38 deg. 'Sun behind and to the right': subsolar 10 N 35 E is "
+                       "CHOSEN (the plan gives no figure; 40.5 deg from the view axis). Ring and satellite are overlay."},
+}
+PLATE_EXPOSURE = -0.4          # AgX, as R01 (a day full-disc view)
+PLATE_LENS_BLUR = 0.6          # the same art-directed lens softness as the reference views
+
+
+def lens_for_vfov(vfov_deg, sensor_mm=36.0, width=1920, height=1080):
+    """Blender sensor fit AUTO: the sensor width spans the image width, so the vertical field of view is
+    2 atan(sensor x H / W / 2 / lens)."""
+    return sensor_mm * height / width / 2.0 / math.tan(math.radians(vfov_deg) / 2.0)
+
+
+def make_plate(name, p):
+    axis = {"tilt_deg": ES.AXIAL_TILT_DEG, "azimuth_deg": 0.0}
+    A = ES.axis_matrix(axis)
+    lon_c, lat_c = p["centre"]
+    u = ES._mv(A, ES.geo_to_local(lon_c, lat_c))
+    pos = [x * p["distance"] for x in u]
+    if p["up"] == "north":
+        up = ES._mv(A, [0.0, 0.0, 1.0])
+        start_lon = lon_c
+    elif p["up"] == "meridian0_down":       # pole-on: image up points along the 180 deg meridian, so 0 deg is at 6 o'clock
+        up = ES._mv(A, ES.geo_to_local(180.0, 0.0))
+        start_lon = 0.0
+    else:
+        raise ValueError(p["up"])
+    ap = {**ATMOSPHERE_PASS, "lens_blur_px": PLATE_LENS_BLUR, "night_side_floor": p.get("night_side_floor", 0.0)}
+    spec = {
+        "name": name, "seed": 300 + int(name[-2:]), "notes": p["notes"],
+        "camera": {"position": [round(x, 9) for x in pos], "target": [0.0, 0.0, 0.0],
+                   "lens_mm": round(lens_for_vfov(p["vfov"]), 6), "up": [round(x, 9) for x in up], "roll_deg": 0.0},
+        "sun": {"direction": [round(x, 9) for x in ES._unit(ES._mv(A, ES.geo_to_local(*p["sun"])))], "strength": 5.0},
+        "axis": axis, "start_lon_deg": start_lon,
+        "spin": {"rate_deg_per_s": [[0.0, 0.0]]},
+        "frames": {"start": 1, "end": 1, "fps": 24},
+        "render": {"width": 1920, "height": 1080, "samples": 48, "adaptive_threshold": 0.005},
+        "layers": {"clouds": False, "cloud_shadows": False, "night_lights": False, "specular": False, "stars": False,
+                   "atmosphere": False},
+        "surface": {"saturation": 0.85, "value": 0.9},
+        "atmosphere_pass": ap, "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": PLATE_EXPOSURE,
+    }
+    if p["up"] == "meridian0_down":
+        # Over the pole the 'longitude facing the camera' is atan2 of two rounding residues: pin start_lon_deg to that
+        # value so the spin offset is zero and geographic longitudes are the axis frame's (checked by a spec test).
+        v = ES.validate(spec, require_files=False)
+        loc = ES._mv(ES._tr(ES.axis_matrix(v["axis"])), ES._unit(v["camera"]["position"]))
+        spec["start_lon_deg"] = math.degrees(math.atan2(loc[1], loc[0]))
+    return spec
+
+
+PLATES = [make_plate(n, p) for n, p in PLATE_SPEC.items()]
+
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for s in SHOTS:
+    for s in SHOTS + PLATES:
         v = ES.validate(s, require_files=False)
         path = os.path.join(OUT, s["name"] + ".json")
         with open(path, "w", encoding="utf-8") as fh:

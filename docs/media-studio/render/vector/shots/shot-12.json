@@ -4,7 +4,7 @@
   "duration": 6.875,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 12; table 1 duration 8.8 s (S14, 22 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 165 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 165 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "ground held still",
@@ -53,7 +53,7 @@
       "t_plan": 5.2
     },
     {
-      "t": 4.775,
+      "t": 4.675,
       "anchor": "third",
       "action": "rise_label",
       "text": "third",
@@ -80,8 +80,8 @@
   },
   "duration_plan": 8.8,
   "frames": 165,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
   "retime_log": [
-    "cue 4 (rise_label) moved from 5.47 to 4.775: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (rise_label) moved from 5.47 to 4.675: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

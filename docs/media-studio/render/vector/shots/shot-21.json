@@ -1,10 +1,10 @@
 {
   "shot": 21,
   "template": "T6",
-  "duration": 11.125,
+  "duration": 11.0833,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 21 (T6 Orbit); table 1 duration 9.6 s (S25-S26, 24 words)",
-  "timing": "measured: duration and cue times from timing-v1.json (frames 267 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v2.json (frames 266 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "The sky",
@@ -23,7 +23,7 @@
   },
   "params": {
     "star_angle_deg": 4,
-    "sun_offset_deg": 22,
+    "sun_offset_deg": 24,
     "n_stars": 30,
     "seed": 7
   },
@@ -39,13 +39,13 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.9033,
+      "t": 1.6233,
       "anchor": "today",
       "action": "earth_and_stars",
       "t_plan": 1.2
     },
     {
-      "t": 3.1833,
+      "t": 3.0633,
       "anchor": "turn",
       "action": "turn",
       "dur": 2.0,
@@ -60,7 +60,7 @@
       "t_plan": 4.0
     },
     {
-      "t": 8.1833,
+      "t": 8.1033,
       "anchor": "sun",
       "action": "sun_line",
       "text": "exaggerated",
@@ -76,10 +76,11 @@
   ],
   "notes": "Pole-on view (look spec v1): the Earth is a raster inset seen from above the North Pole, drawn per frame by finish.py from the Earth lane's own colour and cloud maps and lit from the Sun's direction; it turns with the mark (east counter-clockwise). Invented star points come from the G-orbit ground (no constellation); the one fixed star is a glow at the end of the dashed star line. The Sun is a glow at about three Earth radii, so it carries 'not to scale' (plan v4 amendment 1 rule 2, shot 21 named in rule 3) from its first frame. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown.",
   "duration_plan": 9.6,
-  "frames": 267,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "frames": 266,
+  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
   "finish": {
-    "ground": "G-orbit",
+    "ground": "G-space",
+    "picture": "earth-orbit",
     "camera": [
       {
         "t": 0,
@@ -90,32 +91,20 @@
         ]
       },
       {
-        "cue": 4,
-        "scale": 1.05,
+        "cue": 3,
+        "scale": 1.015,
         "look": [
-          -1.0,
-          -0.3
+          -0.3,
+          -0.2
         ]
       },
       {
         "t": "end",
-        "scale": 1.0,
+        "scale": 1.03,
         "look": [
-          0.3,
-          0.25
+          -0.2,
+          -0.3
         ]
-      }
-    ],
-    "insets": [
-      {
-        "kind": "earth_pole",
-        "centre": [
-          -2.6,
-          -0.45
-        ],
-        "radius": 2.2,
-        "track": "earth_rot_rad",
-        "sun_deg": 26
       }
     ]
   }
