@@ -2440,6 +2440,52 @@
    "at": "2026-12-17T00:41:28Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "be1f8d39574a64a18d09205ce3fefe5876c2d8c89c0ad1d5b1be45c87e461e66": {
+   "key": "f01s008-4--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The foreground neighbour has thick black hair, but he should have short grey hair.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "face",
+     "detail": "The neighbour's expression is a mild, slightly stern open-mouthed look and does not read as the broad grin of greeting that was asked for.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The chouki is drawn as a plain low platform with a mattress and no carved headboard or turned legs, and the right-hand wall is grey, so the room does not closely match the reference room.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The neighbour's beige garment shows no maroon border, and he reads as wearing a beige vest rather than a white shirt with a beige chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Kailas babu's right hand resting on the bed is a clumsy, fist-like shape with unclear fingers.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "Kailas babu's chadar hangs over his right shoulder rather than the left, with the stripes sitting at his waist.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:42:29Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d": {
    "key": "f01s008-4--c1",
    "kind": "still",
@@ -2912,6 +2958,46 @@
    ],
    "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
    "at": "2026-12-17T01:26:49Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9": {
+   "key": "f01s008-7--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The window has thin brown wooden-looking bars in a deep reveal and is much larger than the dark iron-barred window of the reference room.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The elder neighbour's moustache is a moderate grey-white one rather than the large drooping moustache asked for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The neighbour's shirt and dhoti are cream rather than white, so the shirt and chadar blend together.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The chouki is shown with a plain thin mattress and no white draped sheet, and the walls are blank with none of the room's other props.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "The neighbour's hanging near hand is small and simplified, and Kailas babu's feet are cropped at the bottom edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:42:29Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
   "86f41721f38cebce2fe4bbc494b933ded2f8a6488e485dd46568811ec8f1d295": {
