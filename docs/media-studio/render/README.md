@@ -1,5 +1,11 @@
 # Deterministic render lane (package D4)
 
+**Status 2026-12-17 (latest first, see the section "Earth scene" below):** the Earth scene is now a reusable module
+(`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
+a scattering atmosphere and six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
+notes below are not a review, the datasets are 3840 px and carry "licence recorded, clearance pending", and several views are
+BELOW their reference. The older 720p shot A section further down is unchanged history.
+
 Blender (headless, CPU) + Manim, no generative model, no paid call. Proven on the flagship film
 "What Would Happen If Earth Stopped Rotating?" with two shots. Nothing here was published or applied to any environment. Shot A now uses a real NASA Blue Marble colour map (licence recorded in `assets.md`, clearance pending).
 
@@ -93,3 +99,84 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 - Eevee: only one frame was compared by eye and by mean difference; no full Eevee render.
 - The setup snippet was not tested on a truly cold machine (see above). Licence texts of installed packages were not audited.
 - Renders are not bit-reproducible across CPUs (Cycles denoiser). The worker committed nothing; the principal committed this folder in `cbbaa8d7` after the checks in `assets.md` section 7.
+
+
+---
+
+# Earth scene (added 2026-12-17)
+
+Maker's notes. I built this, so nothing here is a review or an acceptance.
+
+## What exists
+| File | Purpose |
+|---|---|
+| `earth_spec.py` | Pure Python (no Blender): shot-spec validator that fails closed (unknown key, wrong type, range, missing data file for a switched-on layer, procedural clouds only with an explicit opt-in), spin-curve maths, planet orientation, WGS 84 constants, camera basis |
+| `earth_scene.py` | Blender scene builder and renderer driven by a spec; `--still FRAME`, `--frames A B`, `--samples`, `--res`, `--validate-only` |
+| `shots/ref-r01.json` .. `ref-r06.json` | Six original framings, one per reference attribute (see table); `move-r01.json` (12-frame timing test); `measure-flattening.json` |
+| `author_shots.py` | Turns "camera over lon/lat at distance d, Sun over lon/lat" into the vectors the JSON holds; regenerates the six `ref-*` files |
+| `fetch_earth_data.py`, `prepare_earth_data.py`, `derive_cloud_map.py`, `derive_water_mask.py` | Pinned fetch, then derived maps (method in each docstring; `assets.md` sections 8 to 13) |
+| `tests/test_scene_spec.py` | 61 tests, no Blender |
+| `earth_spin.py` | Older single-shot script (720p test shot A). Left unchanged. **`earth_scene.py` is canonical for new shots.** |
+| `evidence/earth-ref-stills-contact.jpg` | Contact sheet of OUR six stills only (no reference image), 6 x 640x360 |
+
+Layers (each switched in the spec): real day map, specular water from a derived mask, cloud shell with real (derived) cloud cover
+and soft shadows on the ground, night lights as emission only where N.S is below a smoothstep across the terminator, atmosphere as a
+single-scattering volume (exponential density with height, per-channel Rayleigh-like extinction 1 : 2.6 : 5.9 so the terminator and
+low Sun turn warm without a painted gradient), optional star points (invented, off by default, on in R04).
+Kept from the film contract: west-to-east spin (positive about the planet's +Z; tested), 23.44 degree axial tilt, one Sun direction
+per shot, WGS 84 flattening 1/298.257223563 applied as a polar scale of 0.99664719 on the planet, cloud and atmosphere objects.
+
+## Reproduce
+```
+R=/tmp/claude-0/s/225564268549/scratchpad/render
+python3 -I docs/media-studio/render/fetch_earth_data.py $R/data            # 3 pinned downloads (Wikimedia may answer 429; it waits and retries)
+$R/venv/bin/python docs/media-studio/render/prepare_earth_data.py $R/data   # clouds_map.png, water_mask.png
+python3 docs/media-studio/render/author_shots.py                            # only if you change author_shots.py
+$R/venv/bin/python docs/media-studio/render/earth_scene.py docs/media-studio/render/shots/ref-r03.json $R/out --data $R/data --still 1 --samples 40
+# tests (no Blender):
+/tmp/claude-0/s/225564268549/scratchpad/venv/bin/python -m pytest -p no:cacheprovider --basetemp=/tmp/claude-0/s/225564268549/scratchpad/pt-render docs/media-studio/render/tests/test_scene_spec.py
+```
+The six stills in this report were rendered at 1920x1080, Cycles CPU, 40 samples, OpenImageDenoise, 8-bit PNG, seed per spec, frame 1.
+
+## Measured (2026-12-17, `date -u` 04:28 to 05:45 UTC; 4 CPUs, no GPU; the machine was otherwise idle for the stills)
+| Still | Framing (attribute) | Seconds |
+|---|---|---|
+| ref-r01 | full disc, Afro-Eurasia (R01) | 81.2 |
+| ref-r02 | edge-on limb from 400 km, Sun near the limb (R02) | 183.2 |
+| ref-r03 | rolled limb, low Sun (R03) | 146.1 |
+| ref-r04 | oblique close view, Arabian Sea / South Asia (R04) | 215.7 |
+| ref-r05 | night side, Eurasia (R05) | 163.7 |
+| ref-r06 | dusk terminator, Mediterranean (R06) | 240.5 |
+
+Moving shot (`move-r01.json`, 12 consecutive frames at 1920x1080, 24 samples, spin 24 deg/s = 1 deg per frame, cloud shell drifting 3 deg/s faster):
+51.9 to 62.0 s per frame, mean 55.9 s, 671 s for 12 frames. Stability, from the PNGs: consecutive frames differ by a mean absolute 3.3 of 255 over the whole frame
+(21.6 on the disc pixels); the same frame rendered with two seeds differs by 3.6 on the disc, so sampling noise plus denoiser variance is about one sixth of the
+change at this speed and would dominate at a film's slow 0.1 to 0.3 deg per frame. The second difference is 1.6 times the first (noise-like, not smooth), so a
+24-sample render flickers a little at slow speeds: use more samples or a temporal denoise before accepting a slow shot. I looked at frames 1 and 12 only for
+swimming: clouds and coasts move together with the surface at the set rates; no sliding texture or cloud teleport was seen in those two. Frames 2 to 11 were checked by numbers only.
+
+CPU hours for 60 s of globe at 24 fps (1440 frames) on this machine, 4 CPUs: 1440 x 55.9 s = 22.4 h at 24 samples for a full-disc shot like r01; 1440 x 81 s = 32 h at the
+40 samples used for the r01 still; limb and close views cost 146 to 241 s per frame at 40 samples, so 58 to 96 h. A film needs a GPU for this: Cycles on one modern GPU is
+typically an order of magnitude faster than 4 CPU cores (my estimate, not measured; no GPU job was started), which would bring 60 s to a few hours. Time was not measured for
+the denoiser pass alone.
+
+## Per-view notes (maker's, not a review; one pair per view at /tmp/claude-0/s/225564268549/scratchpad/render/compare/r0N.jpg, reference left)
+- **R01 full disc: BELOW.** Geography is right (not mirrored, Africa/Arabia/India placed correctly) and colour is natural, but the globe covers about 58 percent of the frame height against about 85 percent in the reference, the cloud estimate is blobbier and whiter than the reference's fine swirls, and the ocean glint is a blown-out white disc (too hot; specular level needs lowering). No ice cap or polar cloud (the derived map has none poleward of about 70 degrees).
+- **R02 edge-on limb: BELOW.** Thin blue-white layer with a brighter band and cloud shadows on the dark ground, no neon halo, but there is no orange base layer, no Sun disc or glare, and the layering is one smooth gradient where the reference has distinct layers; the scene has no refraction.
+- **R03 twilight limb: BELOW.** Blue limb glow only; the warm orange-to-blue gradient of the reference is absent, and the lit surface is milky. No thick outline.
+- **R04 oblique clouds: AT, slightly below on cloud detail.** Coastlines, relief shading, limb and layer separation compare well; clouds are real weather but soft and a little overbright from 3840 px source; stars are present but barely visible.
+- **R05 night lights: AT on restraint, BELOW on tone.** Lights are dataset-placed and restrained, a thin lit crescent shows the thin atmosphere; city glow is warm-cream where the reference is white-blue, and the land has almost no tonal separation from the ocean.
+- **R06 terminator with lights: BELOW.** The terminator is a soft gradient (correct for a sphere) where the reference composite has a hard line; lights are present only at the edge of the frame, the day side is washed yellow over the Sahara and the haze is slightly milky.
+Nothing was found ABOVE its reference. Hard-gate items from the pack that I did not check: temporal continuity beyond the 12 frames below, audio, vertical masters, claim ledger.
+
+## Flattening measured from a rendered frame
+`shots/measure-flattening.json`: orthographic camera, tilt 0, spin axis vertical, film transparent, 1920x1080, 4 samples, no other layers. The summed alpha along the central
+column and row gives a polar extent of 957.00 px and an equatorial extent of 959.75 px: ratio 0.99714. The scene's WGS 84 value is 1 - 1/298.257223563 = 0.99665. The 0.0005 difference
+is half a pixel and within what a 512-segment mesh silhouette and 8-bit alpha can resolve, so the frame confirms the flattening is applied (a sphere would read 1.0000) but cannot
+discriminate to better than about 1/200.
+
+## What is still invented or missing
+- Star field is invented (Voronoi points, seeded). Cloud-shell height (1.006 R) and atmosphere scale height (0.0035 R) are exaggerated for visibility.
+- Cloud cover is an estimate derived from a baked composite, not NASA's cloud-only layer (blocked host); no cloud poleward of about 70 degrees; one date.
+- No 8k day map (original throttled), all maps 3840 px. No relief/bump, no ocean waves, no aurora, no refraction, no Sun disc or lens glare, no multiple scattering in the atmosphere, no real day/night calendar.
+- No GPU job was started. No audio, no colour grade, no compositor pass, no 1080x1920 master. Rights: licence recorded, clearance pending.

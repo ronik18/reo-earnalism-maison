@@ -1,0 +1,56 @@
+{
+ "name": "ref-r06",
+ "seed": 106,
+ "notes": "Dusk terminator across Europe and North Africa. Attribute: day/night boundary with city lights (R06).",
+ "camera": {
+  "position": [
+   2.122878,
+   0.477032,
+   -0.745541
+  ],
+  "target": [
+   0.947844,
+   0.133022,
+   0.289649
+  ],
+  "lens_mm": 40,
+  "up": [
+   0.397789,
+   0.0,
+   0.917477
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   0.275159,
+   -0.960853,
+   0.032391
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 12.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48
+ },
+ "layers": {}
+}

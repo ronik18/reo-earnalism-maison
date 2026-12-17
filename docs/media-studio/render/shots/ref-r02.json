@@ -1,0 +1,60 @@
+{
+ "name": "ref-r02",
+ "seed": 102,
+ "notes": "Horizon view, looking east from 400 km, Sun at the limb. Attribute: thin layered atmosphere (R02).",
+ "camera": {
+  "position": [
+   0.916462,
+   0.363567,
+   -0.397348
+  ],
+  "target": [
+   -3.740087,
+   8.979859,
+   1.621581
+  ],
+  "lens_mm": 35,
+  "up": [
+   0.862146,
+   0.34202,
+   -0.373799
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   -0.526243,
+   0.819152,
+   0.228162
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 20.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48
+ },
+ "layers": {},
+ "atmosphere": {
+  "density": 60.0,
+  "anisotropy": 0.5
+ }
+}

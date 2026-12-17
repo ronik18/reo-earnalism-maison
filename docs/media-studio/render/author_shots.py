@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Generate shots/ref-r01.json .. ref-r06.json from geographic intent (pure Python, no Blender).
+
+The JSON files are the source of truth for rendering; this script only turns "camera over lon/lat at
+distance d, looking at lon/lat, Sun over lon/lat" into the world-space vectors a spec holds. Re-run it to
+regenerate. Each framing is an original composition showing the same attribute as the reference it is
+named for; none copies a reference image's framing.
+"""
+import json
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import earth_spec as ES  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
+
+
+def make(name, seed, cam_geo, target_geo, sun_geo, lens, up="north", roll=0.0, heading=None, pitch=0.0,
+         layers=None, extra=None, notes=""):
+    """cam_geo=(lon,lat,distance_from_centre); target_geo=(lon,lat,radius) or None for 'centre, shifted';
+    sun_geo=(lon,lat) subsolar point at t=0; heading/pitch for horizon views (deg, heading from north)."""
+    axis = {"tilt_deg": ES.AXIAL_TILT_DEG, "azimuth_deg": 0.0}
+    A = ES.axis_matrix(axis)
+    lon_c, lat_c, d = cam_geo
+    u = ES._mv(A, ES.geo_to_local(lon_c, lat_c))
+    pos = [x * d for x in u]
+    spin_axis = ES._mv(A, [0, 0, 1])
+    if heading is not None:   # horizon view: look along a heading, pitched down from the local horizontal
+        lo, la = math.radians(lon_c), math.radians(lat_c)
+        east = [-math.sin(lo), math.cos(lo), 0.0]
+        north = [-math.sin(la) * math.cos(lo), -math.sin(la) * math.sin(lo), math.cos(la)]
+        up_l = ES.geo_to_local(lon_c, lat_c)
+        h = math.radians(heading); p = math.radians(pitch)
+        horiz = [math.cos(h) * north[i] + math.sin(h) * east[i] for i in range(3)]
+        dir_l = [math.cos(p) * horiz[i] - math.sin(p) * up_l[i] for i in range(3)]
+        dir_w = ES._mv(A, dir_l)
+        tgt = [pos[i] + 10.0 * dir_w[i] for i in range(3)]
+        cam_up = u
+    elif target_geo is None:
+        tgt = [0.0, 0.0, 0.0]
+        cam_up = spin_axis
+    else:
+        tgt = ES._mv(A, ES.geo_to_local(*target_geo[:2], radius=target_geo[2]))
+        cam_up = spin_axis
+    if up == "radial":
+        cam_up = u
+    spec = {
+        "name": name, "seed": seed, "notes": notes,
+        "camera": {"position": [round(x, 6) for x in pos], "target": [round(x, 6) for x in tgt],
+                   "lens_mm": lens, "up": [round(x, 6) for x in cam_up], "roll_deg": roll},
+        "sun": {"direction": [round(x, 6) for x in ES._unit(ES._mv(A, ES.geo_to_local(*sun_geo)))], "strength": 5.0},
+        "axis": axis, "start_lon_deg": lon_c,
+        "spin": {"rate_deg_per_s": [[0.0, 0.0]]},
+        "frames": {"start": 1, "end": 1, "fps": 24},
+        "render": {"width": 1920, "height": 1080, "samples": 48},
+        "layers": layers or {},
+    }
+    if extra:
+        spec.update(extra)
+    return spec
+
+
+def shift_target_right(spec, amount):
+    """Move the aim point sideways so the globe sits left of centre (composition)."""
+    b = ES.camera_basis({**spec["camera"], "up": spec["camera"]["up"]})
+    right = [b[i][0] for i in range(3)]
+    spec["camera"]["target"] = [round(amount * right[i], 6) for i in range(3)]
+
+
+SHOTS = []
+
+# R01: full disc, geometry, true geography, natural colour, real cloud cover. Africa / Europe / Indian Ocean,
+# globe left of centre, Sun from the right, thin crescent of night at the left limb.
+s = make("ref-r01", 101, (45.0, 12.0, 14.5), None, (68.0, 14.0), 85,
+         notes="Full disc, Afro-Eurasia, globe left of centre. Attribute: geometry, geography, colour, cloud cover (R01).")
+shift_target_right(s, 1.0)
+SHOTS.append(s)
+
+# R02: edge-on sunrise limb from orbital height (~400 km = 0.063 R), looking east, Sun about 15 deg below the camera horizon, just above the geometric limb.
+SHOTS.append(make("ref-r02", 102, (20.0, 0.0, 1.063), None, (20.0 + 90 + 15.0, 0.0), 35, up="radial",
+                  heading=90.0, pitch=10.5, extra={"atmosphere": {"density": 60.0, "anisotropy": 0.5}},
+                  notes="Horizon view, looking east from 400 km, Sun at the limb. Attribute: thin layered atmosphere (R02)."))
+
+# R03: sunset limb, rolled horizon, wider lens, Sun below the limb, twilight gradient.
+SHOTS.append(make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 14.0, -4.0), 28, up="radial",
+                  roll=-8.0, heading=268.0, pitch=9.5, extra={"atmosphere": {"density": 50.0, "anisotropy": 0.5}},
+                  notes="Horizon view, looking west, Sun 14 deg below the camera horizontal, 8 deg roll, 8 deg roll. Attribute: twilight gradient, no neon halo (R03)."))
+
+# R04: oblique close view from 0.85 R above the surface, global cloud structure over real coastlines, stars on.
+SHOTS.append(make("ref-r04", 104, (55.0, -6.0, 1.9), (88.0, 26.0, 1.0), (100.0, 10.0), 35,
+                  layers={"stars": True},
+                  extra={"stars": {"strength": 0.5, "density": 0.9}},
+                  notes="Oblique view over the Arabian Sea toward South Asia. Attribute: cloud structure over coastlines (R04)."))
+
+# R05: night side, restrained city lights; Sun behind the planet leaves a thin lit crescent at one limb.
+SHOTS.append(make("ref-r05", 105, (75.0, 30.0, 3.9), None, (75.0 + 168.0, -8.0), 35,
+                  notes="Night side over Eurasia, Sun behind the planet. Attribute: night lights, restrained brightness (R05)."))
+
+# R06: terminator with city lights, oblique over the Mediterranean at dusk.
+SHOTS.append(make("ref-r06", 106, (12.0, 4.0, 2.3), (10.0, 40.0, 1.0), (12.0 - 88.0, 8.0), 40,
+                  notes="Dusk terminator across Europe and North Africa. Attribute: day/night boundary with city lights (R06)."))
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for s in SHOTS:
+        v = ES.validate(s, require_files=False)
+        path = os.path.join(OUT, s["name"] + ".json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(s, fh, indent=1, sort_keys=False)
+            fh.write("\n")
+        sub = ES.subsolar_point(v)
+        print(f"{s['name']}: subsolar lon {sub[0]:.1f} lat {sub[1]:.1f}; facing lon {ES.facing_longitude_deg(v, 0):.1f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

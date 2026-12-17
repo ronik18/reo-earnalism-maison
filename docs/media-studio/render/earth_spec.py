@@ -1,0 +1,416 @@
+"""Shot-spec loader, validator and pure-Python maths for the Earth scene (no Blender import).
+
+Used by earth_scene.py (which needs bpy) and by tests/test_scene_spec.py (which must run without it).
+
+Fail closed: an unknown key anywhere in a spec, a wrong type, an out-of-range number, a layer switched
+on whose data file is not in the data directory, or a missing data directory when files are required,
+raises SpecError. Nothing is silently defaulted past a typo.
+
+Conventions (same as earth_spin.py):
+  planet local +Z = north pole, local +X = longitude 0, local +Y = 90 deg east.
+  World +Z is the ecliptic pole. The spin axis is tilted from it by axis.tilt_deg toward the world
+  azimuth axis.azimuth_deg (0 = toward world +X). Spin about local +Z, positive = west to east.
+  Sun direction is the unit vector from the planet toward the Sun, in world coordinates, fixed per shot.
+"""
+import json
+import math
+import os
+
+# WGS 84 (NIMA TR8350.2 / EPSG:7030): flattening f = 1/298.257223563; polar/equatorial radius = 1 - f.
+WGS84_INV_FLATTENING = 298.257223563
+WGS84_FLATTENING = 1.0 / WGS84_INV_FLATTENING
+WGS84_POLAR_OVER_EQUATORIAL = 1.0 - WGS84_FLATTENING   # 0.99664718933...
+AXIAL_TILT_DEG = 23.44
+
+# Data registry: logical name -> file name in the data directory (see fetch_earth_data.py, assets.md).
+DATA_FILES = {
+    "day_4k": "land_shallow_topo_3840.jpg",
+    "day_8k": "day_8192.jpg",
+    "clouds": "clouds_map.png",
+    "night": "night_lights.jpg",
+    "water_mask": "water_mask.png",   # derived locally from the day map, see derive_water_mask.py
+}
+
+ENGINES = ("CYCLES",)
+
+LAYERS = ("clouds", "cloud_shadows", "night_lights", "atmosphere", "specular", "stars")
+
+
+class SpecError(ValueError):
+    """The shot spec is invalid. The message names the key path."""
+
+
+# key -> (default or REQUIRED, checker description). Nested dicts are described by dicts.
+REQUIRED = object()
+
+
+def _num(path, v, lo=None, hi=None, integer=False):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        raise SpecError(f"{path}: expected a number, got {type(v).__name__}")
+    if integer and (not float(v).is_integer()):
+        raise SpecError(f"{path}: expected an integer, got {v!r}")
+    if not math.isfinite(v):
+        raise SpecError(f"{path}: not finite")
+    if lo is not None and v < lo:
+        raise SpecError(f"{path}: {v} below minimum {lo}")
+    if hi is not None and v > hi:
+        raise SpecError(f"{path}: {v} above maximum {hi}")
+    return int(v) if integer else float(v)
+
+
+def _vec3(path, v, nonzero=False):
+    if not isinstance(v, (list, tuple)) or len(v) != 3:
+        raise SpecError(f"{path}: expected [x, y, z]")
+    out = [_num(f"{path}[{i}]", x) for i, x in enumerate(v)]
+    if nonzero and math.sqrt(sum(x * x for x in out)) < 1e-9:
+        raise SpecError(f"{path}: zero vector")
+    return out
+
+
+def _bool(path, v):
+    if not isinstance(v, bool):
+        raise SpecError(f"{path}: expected true or false")
+    return v
+
+
+def _check_keys(path, d, allowed, required=()):
+    if not isinstance(d, dict):
+        raise SpecError(f"{path or 'spec'}: expected an object")
+    unknown = sorted(set(d) - set(allowed))
+    if unknown:
+        raise SpecError(f"{path or 'spec'}: unknown key(s) {unknown}; allowed: {sorted(allowed)}")
+    missing = [k for k in required if k not in d]
+    if missing:
+        raise SpecError(f"{path or 'spec'}: missing required key(s) {missing}")
+
+
+def _keyframes(path, v, positive_t=True):
+    """[[t_seconds, value], ...] strictly increasing in t, at least one pair."""
+    if not isinstance(v, list) or not v:
+        raise SpecError(f"{path}: expected a non-empty list of [t, value]")
+    out, last = [], None
+    for i, kv in enumerate(v):
+        if not isinstance(kv, (list, tuple)) or len(kv) != 2:
+            raise SpecError(f"{path}[{i}]: expected [t, value]")
+        t = _num(f"{path}[{i}][0]", kv[0], lo=0.0)
+        x = _num(f"{path}[{i}][1]", kv[1])
+        if last is not None and t <= last:
+            raise SpecError(f"{path}[{i}]: times must be strictly increasing")
+        last = t
+        out.append([t, x])
+    return out
+
+
+def validate(spec, data_dir=None, require_files=True):
+    """Return a normalised copy of spec with every default filled in, or raise SpecError.
+
+    data_dir: directory holding the files in DATA_FILES. With require_files=True (the render default)
+    every map a spec refers to or a switched-on layer needs must exist there.
+    """
+    _check_keys("", spec, {"name", "seed", "camera", "sun", "axis", "start_lon_deg", "spin", "frames",
+                           "render", "layers", "maps", "atmosphere", "night_lights", "clouds", "stars",
+                           "flattening", "exposure", "notes"},
+                required=("name", "camera", "sun", "frames", "render"))
+    out = {}
+    if not isinstance(spec["name"], str) or not spec["name"] or not all(c.isalnum() or c in "-_" for c in spec["name"]):
+        raise SpecError("name: expected a non-empty string of letters, digits, '-' and '_'")
+    out["name"] = spec["name"]
+    out["seed"] = _num("seed", spec.get("seed", 0), lo=0, hi=2 ** 31 - 1, integer=True)
+    out["notes"] = spec.get("notes", "")
+    if not isinstance(out["notes"], str):
+        raise SpecError("notes: expected a string")
+    out["exposure"] = _num("exposure", spec.get("exposure", 0.0), lo=-6, hi=6)
+
+    # camera
+    c = spec["camera"]
+    _check_keys("camera", c, {"position", "target", "lens_mm", "roll_deg", "ortho_scale", "sensor_mm", "up"},
+                required=("position", "target"))
+    cam = {"position": _vec3("camera.position", c["position"]), "target": _vec3("camera.target", c["target"]),
+           "lens_mm": _num("camera.lens_mm", c.get("lens_mm", 85.0), lo=8, hi=400),
+           "sensor_mm": _num("camera.sensor_mm", c.get("sensor_mm", 36.0), lo=8, hi=70),
+           "roll_deg": _num("camera.roll_deg", c.get("roll_deg", 0.0), lo=-180, hi=180)}
+    cam["up"] = _vec3("camera.up", c["up"], nonzero=True) if "up" in c else [0.0, 0.0, 1.0]
+    if "ortho_scale" in c:
+        cam["ortho_scale"] = _num("camera.ortho_scale", c["ortho_scale"], lo=0.1, hi=100)
+    if cam["position"] == cam["target"]:
+        raise SpecError("camera: position equals target")
+    if math.sqrt(sum(x * x for x in cam["position"])) < 1.02:
+        raise SpecError("camera.position: inside or on the planet (distance from the origin must exceed 1.02)")
+    out["camera"] = cam
+
+    # sun
+    s = spec["sun"]
+    _check_keys("sun", s, {"direction", "strength"}, required=("direction",))
+    out["sun"] = {"direction": _unit(_vec3("sun.direction", s["direction"], nonzero=True)),
+                  "strength": _num("sun.strength", s.get("strength", 5.0), lo=0, hi=100)}
+
+    # axis and start longitude
+    a = spec.get("axis", {})
+    _check_keys("axis", a, {"tilt_deg", "azimuth_deg"})
+    out["axis"] = {"tilt_deg": _num("axis.tilt_deg", a.get("tilt_deg", AXIAL_TILT_DEG), lo=0, hi=90),
+                   "azimuth_deg": _num("axis.azimuth_deg", a.get("azimuth_deg", 0.0), lo=-360, hi=360)}
+    out["start_lon_deg"] = _num("start_lon_deg", spec.get("start_lon_deg", 0.0), lo=-180, hi=180)
+
+    # spin: piecewise-linear rate keyframes, deg/s about the planet's own +Z (positive = west to east)
+    sp = spec.get("spin", {})
+    _check_keys("spin", sp, {"rate_deg_per_s", "cloud_extra_deg_per_s"})
+    rate = _keyframes("spin.rate_deg_per_s", sp.get("rate_deg_per_s", [[0.0, 0.0]]))
+    out["spin"] = {"rate_deg_per_s": rate,
+                   "cloud_extra_deg_per_s": _num("spin.cloud_extra_deg_per_s", sp.get("cloud_extra_deg_per_s", 0.0), lo=-60, hi=60)}
+
+    # frames
+    f = spec["frames"]
+    _check_keys("frames", f, {"start", "end", "fps"}, required=("start", "end"))
+    fr = {"start": _num("frames.start", f["start"], lo=1, integer=True),
+          "end": _num("frames.end", f["end"], lo=1, integer=True),
+          "fps": _num("frames.fps", f.get("fps", 24), lo=1, hi=120, integer=True)}
+    if fr["end"] < fr["start"]:
+        raise SpecError("frames: end before start")
+    out["frames"] = fr
+
+    # render
+    r = spec["render"]
+    _check_keys("render", r, {"width", "height", "samples", "engine", "denoise", "max_bounces", "volume_bounces",
+                              "film_transparent"}, required=("width", "height"))
+    out["render"] = {"width": _num("render.width", r["width"], lo=64, hi=7680, integer=True),
+                     "height": _num("render.height", r["height"], lo=64, hi=4320, integer=True),
+                     "samples": _num("render.samples", r.get("samples", 32), lo=1, hi=4096, integer=True),
+                     "engine": r.get("engine", "CYCLES"),
+                     "denoise": _bool("render.denoise", r.get("denoise", True)),
+                     "max_bounces": _num("render.max_bounces", r.get("max_bounces", 2), lo=0, hi=32, integer=True),
+                     "volume_bounces": _num("render.volume_bounces", r.get("volume_bounces", 1), lo=0, hi=8, integer=True),
+                     "film_transparent": _bool("render.film_transparent", r.get("film_transparent", False))}
+    if out["render"]["engine"] not in ENGINES:
+        raise SpecError(f"render.engine: {out['render']['engine']!r} not in {ENGINES}")
+
+    # layers
+    ly = spec.get("layers", {})
+    _check_keys("layers", ly, set(LAYERS))
+    layers = {k: _bool(f"layers.{k}", ly.get(k, d)) for k, d in
+              (("clouds", True), ("cloud_shadows", True), ("night_lights", True), ("atmosphere", True),
+               ("specular", True), ("stars", False))}
+    out["layers"] = layers
+
+    # maps: which registry entry plays which role
+    mp = spec.get("maps", {})
+    _check_keys("maps", mp, {"day", "clouds", "night", "water_mask", "allow_procedural_clouds"})
+    maps = {"day": mp.get("day", "day_4k"), "clouds": mp.get("clouds", "clouds"),
+            "night": mp.get("night", "night"), "water_mask": mp.get("water_mask", "water_mask"),
+            "allow_procedural_clouds": _bool("maps.allow_procedural_clouds", mp.get("allow_procedural_clouds", False))}
+    if maps["day"] not in ("day_4k", "day_8k"):
+        raise SpecError("maps.day: must be 'day_4k' or 'day_8k'")
+    for role, want in (("clouds", "clouds"), ("night", "night"), ("water_mask", "water_mask")):
+        if maps[role] != want:
+            raise SpecError(f"maps.{role}: only '{want}' is registered")
+    out["maps"] = maps
+
+    # flattening (WGS 84 by default; a spec may only turn it off for a measurement)
+    fl = spec.get("flattening", WGS84_FLATTENING)
+    out["flattening"] = _num("flattening", fl, lo=0.0, hi=0.01)
+
+    # atmosphere
+    at = spec.get("atmosphere", {})
+    _check_keys("atmosphere", at, {"shell_radius", "scale_height", "density", "rayleigh_rgb", "anisotropy"})
+    rgb = _vec3("atmosphere.rayleigh_rgb", at.get("rayleigh_rgb", [0.17, 0.44, 1.0]))
+    out["atmosphere"] = {"shell_radius": _num("atmosphere.shell_radius", at.get("shell_radius", 1.035), lo=1.005, hi=1.2),
+                         "scale_height": _num("atmosphere.scale_height", at.get("scale_height", 0.0035), lo=0.0005, hi=0.05),
+                         "density": _num("atmosphere.density", at.get("density", 35.0), lo=0, hi=5000),
+                         "rayleigh_rgb": rgb,
+                         "anisotropy": _num("atmosphere.anisotropy", at.get("anisotropy", 0.0), lo=-0.9, hi=0.9)}
+    # night lights
+    nl = spec.get("night_lights", {})
+    _check_keys("night_lights", nl, {"strength", "terminator_cos_full", "terminator_cos_zero", "gamma", "floor", "ceiling", "ambient"})
+    out["night_lights"] = {"strength": _num("night_lights.strength", nl.get("strength", 0.8), lo=0, hi=50),
+                           "terminator_cos_full": _num("night_lights.terminator_cos_full", nl.get("terminator_cos_full", -0.12), lo=-1, hi=1),
+                           "terminator_cos_zero": _num("night_lights.terminator_cos_zero", nl.get("terminator_cos_zero", 0.03), lo=-1, hi=1),
+                           "gamma": _num("night_lights.gamma", nl.get("gamma", 1.5), lo=0.2, hi=4),
+                           "floor": _num("night_lights.floor", nl.get("floor", 0.02), lo=0, hi=1),
+                           "ceiling": _num("night_lights.ceiling", nl.get("ceiling", 0.6), lo=0, hi=1),
+                           "ambient": _num("night_lights.ambient", nl.get("ambient", 0.012), lo=0, hi=0.2)}
+    if out["night_lights"]["floor"] >= out["night_lights"]["ceiling"]:
+        raise SpecError("night_lights: floor must be below ceiling")
+    if out["night_lights"]["terminator_cos_full"] >= out["night_lights"]["terminator_cos_zero"]:
+        raise SpecError("night_lights: terminator_cos_full must be below terminator_cos_zero")
+    # clouds
+    cl = spec.get("clouds", {})
+    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "shadow_offset_note"})
+    out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.006), lo=1.0005, hi=1.05),
+                     "opacity": _num("clouds.opacity", cl.get("opacity", 0.95), lo=0, hi=1),
+                     "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.08), lo=0, hi=1),
+                     "contrast_hi": _num("clouds.contrast_hi", cl.get("contrast_hi", 0.92), lo=0, hi=1)}
+    if out["clouds"]["contrast_lo"] >= out["clouds"]["contrast_hi"]:
+        raise SpecError("clouds: contrast_lo must be below contrast_hi")
+    # stars
+    st = spec.get("stars", {})
+    _check_keys("stars", st, {"strength", "density"})
+    out["stars"] = {"strength": _num("stars.strength", st.get("strength", 0.6), lo=0, hi=10),
+                    "density": _num("stars.density", st.get("density", 0.885), lo=0.5, hi=0.99)}
+
+    if layers["cloud_shadows"] and not layers["clouds"]:
+        raise SpecError("layers: cloud_shadows needs clouds")
+    if layers["specular"] and not (maps["day"] in ("day_4k", "day_8k")):
+        raise SpecError("layers.specular: needs a day map")
+
+    if require_files:
+        needed = required_files(out)
+        if data_dir is None:
+            raise SpecError("data_dir is required to check the data files (pass require_files=False to skip)")
+        if not os.path.isdir(data_dir):
+            raise SpecError(f"data_dir {data_dir!r} is not a directory")
+        missing = [DATA_FILES[k] for k in needed if not os.path.isfile(os.path.join(data_dir, DATA_FILES[k]))]
+        if missing:
+            raise SpecError(f"missing data file(s) in {data_dir}: {missing}. Fetch them with fetch_earth_data.py, "
+                            "or switch the layer off in the spec; no silent fallback.")
+    return out
+
+
+def required_files(v):
+    """Registry keys a validated spec needs on disk."""
+    need = [v["maps"]["day"]]
+    if v["layers"]["clouds"] and not v["maps"]["allow_procedural_clouds"]:
+        need.append("clouds")
+    if v["layers"]["night_lights"]:
+        need.append("night")
+    if v["layers"]["specular"]:
+        need.append("water_mask")
+    return need
+
+
+def load(path, data_dir=None, require_files=True):
+    with open(path, "r", encoding="utf-8") as fh:
+        raw = json.load(fh)
+    return validate(raw, data_dir=data_dir, require_files=require_files)
+
+
+# ---------- pure maths ----------
+
+def _unit(v):
+    n = math.sqrt(sum(x * x for x in v))
+    return [x / n for x in v]
+
+
+def _mm(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _mv(m, v):
+    return [sum(m[i][k] * v[k] for k in range(3)) for i in range(3)]
+
+
+def _tr(m):
+    return [[m[j][i] for j in range(3)] for i in range(3)]
+
+
+def rot_z(a):
+    c, s = math.cos(a), math.sin(a)
+    return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
+
+
+def rot_y(a):
+    c, s = math.cos(a), math.sin(a)
+    return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
+
+
+def spin_angle_deg(rate_keys, t):
+    """Integral of the piecewise-linear rate (deg/s) from 0 to t. Rate before the first key is the first
+    key's value (constant), after the last key it stays at the last key's value."""
+    keys = [list(k) for k in rate_keys]
+    if keys[0][0] > 0:
+        keys.insert(0, [0.0, keys[0][1]])
+    ang, prev_t, prev_r = 0.0, keys[0][0], keys[0][1]
+    for kt, kr in keys[1:]:
+        if t <= kt:
+            r_t = prev_r + (kr - prev_r) * (t - prev_t) / (kt - prev_t)
+            return ang + 0.5 * (prev_r + r_t) * (t - prev_t)
+        ang += 0.5 * (prev_r + kr) * (kt - prev_t)
+        prev_t, prev_r = kt, kr
+    return ang + prev_r * (t - prev_t)
+
+
+def axis_matrix(axis):
+    """Local->world rotation of the spin axis frame at spin angle 0: Rz(azimuth) * Ry(tilt)."""
+    return _mm(rot_z(math.radians(axis["azimuth_deg"])), rot_y(math.radians(axis["tilt_deg"])))
+
+
+def _dir_to_camera(cam):
+    """Unit vector from the planet centre (the world origin) to the camera."""
+    return _unit(list(cam["position"]))
+
+
+def initial_spin_offset_rad(v):
+    """psi0 so that the longitude facing the camera at t = 0 equals start_lon_deg."""
+    loc = _mv(_tr(axis_matrix(v["axis"])), _dir_to_camera(v["camera"]))
+    lon0 = math.atan2(loc[1], loc[0])
+    return lon0 - math.radians(v["start_lon_deg"])
+
+
+def planet_matrix(v, t):
+    """Local->world 3x3 rotation of the planet at time t seconds: Rz(az) Ry(tilt) Rz(psi0 + spin(t))."""
+    psi = initial_spin_offset_rad(v) + math.radians(spin_angle_deg(v["spin"]["rate_deg_per_s"], t))
+    return _mm(axis_matrix(v["axis"]), rot_z(psi))
+
+
+def cloud_matrix(v, t):
+    psi = (initial_spin_offset_rad(v)
+           + math.radians(spin_angle_deg(v["spin"]["rate_deg_per_s"], t) + v["spin"]["cloud_extra_deg_per_s"] * t))
+    return _mm(axis_matrix(v["axis"]), rot_z(psi))
+
+
+def lonlat_of_world_dir(v, t, d):
+    """Geographic (lon_deg_east, lat_deg_north) of the surface point whose outward world direction is d."""
+    loc = _mv(_tr(planet_matrix(v, t)), _unit(d))
+    return math.degrees(math.atan2(loc[1], loc[0])), math.degrees(math.asin(max(-1.0, min(1.0, loc[2]))))
+
+
+def facing_longitude_deg(v, t):
+    """Longitude of the surface point facing the camera (direction to the camera from the planet centre)."""
+    return lonlat_of_world_dir(v, t, _dir_to_camera(v["camera"]))[0]
+
+
+def subsolar_point(v, t=0.0):
+    return lonlat_of_world_dir(v, t, v["sun"]["direction"])
+
+
+def frame_time_s(v, frame):
+    """Absolute time of a frame: frame 1 is t = 0 (so a still at frame 73 is 3.0 s at 24 fps)."""
+    return (frame - 1) / v["frames"]["fps"]
+
+
+def wgs84_scale_z(flattening):
+    """Object scale along the polar axis for a unit equatorial radius."""
+    return 1.0 - flattening
+
+
+def geo_to_local(lon_deg, lat_deg, radius=1.0):
+    la, lo = math.radians(lat_deg), math.radians(lon_deg)
+    return [radius * math.cos(la) * math.cos(lo), radius * math.cos(la) * math.sin(lo), radius * math.sin(la)]
+
+
+def world_point(v, lon_deg, lat_deg, radius=1.0, t=0.0):
+    """World position of a geographic point (spherical, ignores flattening) at time t seconds."""
+    return _mv(planet_matrix(v, t), geo_to_local(lon_deg, lat_deg, radius))
+
+
+def apparent_polar_over_equatorial(flattening):
+    return 1.0 - flattening
+
+
+def camera_basis(cam):
+    """3x3 row-major matrix whose columns are the camera's right, up and backward (-view) axes in world
+    coordinates. The camera looks along -Z of its own frame. 'up' is orthogonalised against the view
+    direction; roll_deg turns the camera about the view axis (positive = counter-clockwise seen from behind)."""
+    f = _unit([cam["target"][i] - cam["position"][i] for i in range(3)])
+    u = cam["up"]
+    d = sum(u[i] * f[i] for i in range(3))
+    u = [u[i] - d * f[i] for i in range(3)]
+    if math.sqrt(sum(x * x for x in u)) < 1e-9:
+        raise SpecError("camera.up is parallel to the view direction")
+    u = _unit(u)
+    r = _unit([f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0]])
+    u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    a = math.radians(cam.get("roll_deg", 0.0))
+    ca, sa = math.cos(a), math.sin(a)
+    r2 = [ca * r[i] + sa * u[i] for i in range(3)]
+    u2 = [-sa * r[i] + ca * u[i] for i in range(3)]
+    b = [-x for x in f]
+    return [[r2[i], u2[i], b[i]] for i in range(3)]

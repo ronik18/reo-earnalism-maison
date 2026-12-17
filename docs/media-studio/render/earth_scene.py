@@ -1,0 +1,328 @@
+"""Reusable Earth scene for the film's globe shots. Blender (bpy module), Cycles on the CPU, no generative model.
+
+Canonical for new shots. earth_spin.py is the older single-shot script (720p test shot A) and is left as it was.
+
+Usage (run with the render venv's python, which has bpy):
+  python earth_scene.py SPEC.json OUT_DIR --data DATA_DIR [--still FRAME | --frames FIRST LAST]
+                        [--samples N] [--res W H] [--validate-only]
+
+SPEC.json is validated by earth_spec.py before Blender is touched (unknown key, wrong type, out-of-range
+value, or a missing data file for a switched-on layer all stop the run). Shots are in shots/*.json.
+Each frame is written as OUT_DIR/<name>_<frame:04d>.png and a line is appended to OUT_DIR/<name>.timing.jsonl.
+
+What the scene contains (layers switch on and off in the spec):
+  surface   real NASA colour map from the object-space direction; WGS 84 flattening on the object scale
+  specular  water mask (derived from the day map, see derive_water_mask.py) drives roughness: glint on the sea
+  clouds    separate shell with a real cloud map as opacity; casts soft shadows on the surface
+  night     city-lights emission, only where the Sun is below the horizon, blended across the terminator
+  atmos     single-scattering volume shell, Rayleigh-like per-channel extinction, exponential density with height
+  stars     procedural points (invented, no catalogue), off by default
+Invented, not data: the star field; the cloud-shell height (exaggerated 4x or more for visible shadow offset);
+the atmosphere scale height (exaggerated); the procedural cloud fallback (only with maps.allow_procedural_clouds).
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import earth_spec as ES  # noqa: E402
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('spec'); ap.add_argument('out_dir')
+    ap.add_argument('--data', required=True, help='directory with the data files (see assets.md)')
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument('--still', type=int, metavar='FRAME')
+    g.add_argument('--frames', type=int, nargs=2, metavar=('FIRST', 'LAST'))
+    ap.add_argument('--samples', type=int); ap.add_argument('--res', type=int, nargs=2, metavar=('W', 'H'))
+    ap.add_argument('--validate-only', action='store_true')
+    args = ap.parse_args(argv if argv is not None else (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]))
+
+    with open(args.spec, 'r', encoding='utf-8') as fh:
+        raw = json.load(fh)
+    if args.samples:
+        raw.setdefault('render', {})['samples'] = args.samples
+    if args.res:
+        raw.setdefault('render', {})['width'], raw['render']['height'] = args.res
+    try:
+        v = ES.validate(raw, data_dir=args.data)
+    except ES.SpecError as e:
+        print(f"SPEC INVALID: {e}", file=sys.stderr)
+        return 2
+    if args.still:
+        frames = [args.still]
+    elif args.frames:
+        frames = list(range(args.frames[0], args.frames[1] + 1))
+    else:
+        frames = list(range(v['frames']['start'], v['frames']['end'] + 1))
+    if args.validate_only:
+        print(f"SPEC OK {v['name']} frames {frames[0]}..{frames[-1]}")
+        return 0
+    build_and_render(v, args.data, args.out_dir, frames)
+    return 0
+
+
+def build_and_render(v, data_dir, out_dir, frames):
+    import bpy
+    from mathutils import Matrix, Vector
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    r = v['render']
+    sc.render.engine = 'CYCLES'
+    sc.cycles.device = 'CPU'
+    sc.cycles.samples = r['samples']
+    sc.cycles.use_denoising = r['denoise']
+    sc.cycles.max_bounces = r['max_bounces']
+    sc.cycles.transparent_max_bounces = 12
+    sc.cycles.volume_bounces = r['volume_bounces']
+    sc.cycles.seed = v['seed']
+    sc.cycles.use_animated_seed = False
+    sc.render.resolution_x, sc.render.resolution_y = r['width'], r['height']
+    sc.render.resolution_percentage = 100
+    sc.render.fps = v['frames']['fps']
+    sc.render.film_transparent = r['film_transparent']
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_depth = '16' if r['film_transparent'] else '8'
+    sc.view_settings.view_transform = 'Standard'
+    sc.view_settings.exposure = v['exposure']
+    os.makedirs(out_dir, exist_ok=True)
+
+    def nodes_for(mat_or_world):
+        mat_or_world.use_nodes = True
+        nt = mat_or_world.node_tree
+        nt.nodes.clear()
+        return nt.nodes, nt.links
+
+    def image_node(N, fname, srgb):
+        img = bpy.data.images.load(os.path.abspath(os.path.join(data_dir, ES.DATA_FILES[fname])))
+        img.colorspace_settings.name = 'sRGB' if srgb else 'Non-Color'
+        t = N.new("ShaderNodeTexImage"); t.image = img
+        t.interpolation = 'Linear'; t.extension = 'REPEAT'
+        return t
+
+    def uv_from_object(N, L):
+        """Object-space direction -> equirectangular (u, v): u = atan2(y,x)/2pi + 0.5, v = asin(z)/pi + 0.5."""
+        tc = N.new("ShaderNodeTexCoord")
+        nrm = N.new("ShaderNodeVectorMath"); nrm.operation = 'NORMALIZE'
+        sep = N.new("ShaderNodeSeparateXYZ")
+        at = N.new("ShaderNodeMath"); at.operation = 'ARCTAN2'
+        u = N.new("ShaderNodeMath"); u.operation = 'MULTIPLY_ADD'
+        u.inputs[1].default_value = 1.0 / (2 * math.pi); u.inputs[2].default_value = 0.5
+        asn = N.new("ShaderNodeMath"); asn.operation = 'ARCSINE'
+        vv = N.new("ShaderNodeMath"); vv.operation = 'MULTIPLY_ADD'
+        vv.inputs[1].default_value = 1.0 / math.pi; vv.inputs[2].default_value = 0.5
+        comb = N.new("ShaderNodeCombineXYZ")
+        L.new(tc.outputs['Object'], nrm.inputs[0]); L.new(nrm.outputs['Vector'], sep.inputs['Vector'])
+        L.new(sep.outputs['Y'], at.inputs[0]); L.new(sep.outputs['X'], at.inputs[1])
+        L.new(at.outputs[0], u.inputs[0]); L.new(sep.outputs['Z'], asn.inputs[0]); L.new(asn.outputs[0], vv.inputs[0])
+        L.new(u.outputs[0], comb.inputs['X']); L.new(vv.outputs[0], comb.inputs['Y'])
+        return comb.outputs['Vector']
+
+    sun_dir = Vector(v['sun']['direction'])
+    layers = v['layers']
+    flat_z = ES.wgs84_scale_z(v['flattening'])
+
+    # ---- World: black; optional invented star points (Voronoi cells, seeded) ----
+    w = bpy.data.worlds.new("W"); sc.world = w
+    N, L = nodes_for(w)
+    out = N.new("ShaderNodeOutputWorld"); bg = N.new("ShaderNodeBackground")
+    if layers['stars']:
+        tc = N.new("ShaderNodeTexCoord")
+        nrm = N.new("ShaderNodeVectorMath"); nrm.operation = 'NORMALIZE'
+        scl = N.new("ShaderNodeVectorMath"); scl.operation = 'SCALE'; scl.inputs['Scale'].default_value = 260.0
+        add = N.new("ShaderNodeVectorMath"); add.operation = 'ADD'
+        off = (v['seed'] * 17.31 % 997.0, v['seed'] * 5.77 % 991.0, v['seed'] * 11.13 % 983.0)
+        add.inputs[1].default_value = off
+        vor = N.new("ShaderNodeTexVoronoi"); vor.feature = 'F1'; vor.voronoi_dimensions = '3D'
+        vor.inputs['Randomness'].default_value = 1.0
+        dist = N.new("ShaderNodeMapRange"); dist.inputs['From Min'].default_value = 0.10; dist.inputs['From Max'].default_value = 0.0
+        sep = N.new("ShaderNodeSeparateColor")
+        keep = N.new("ShaderNodeMapRange")       # only a fraction of cells hold a star
+        keep.inputs['From Min'].default_value = v['stars']['density']; keep.inputs['From Max'].default_value = min(0.999, v['stars']['density'] + 0.08)
+        mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'
+        # world coordinates: the 'Generated' output of a world texture coordinate is the view direction
+        L.new(tc.outputs['Generated'], nrm.inputs[0]); L.new(nrm.outputs['Vector'], scl.inputs[0])
+        L.new(scl.outputs['Vector'], add.inputs[0]); L.new(add.outputs['Vector'], vor.inputs['Vector'])
+        L.new(vor.outputs['Distance'], dist.inputs['Value'])
+        L.new(vor.outputs['Color'], sep.inputs['Color'])
+        L.new(sep.outputs['Red'], keep.inputs['Value'])
+        L.new(dist.outputs['Result'], mul.inputs[0]); L.new(keep.outputs['Result'], mul.inputs[1])
+        L.new(mul.outputs[0], bg.inputs['Color'])
+        bg.inputs['Strength'].default_value = v['stars']['strength'] * 6.0
+    else:
+        bg.inputs['Color'].default_value = (0, 0, 0, 1)
+        bg.inputs['Strength'].default_value = 0.0
+    L.new(bg.outputs['Background'], out.inputs['Surface'])
+
+    def make_sphere(name, radius, seg=512, rings=256):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, segments=seg, ring_count=rings)
+        o = bpy.context.object; o.name = name
+        bpy.ops.object.shade_smooth()
+        o.scale = (1.0, 1.0, flat_z)
+        o.rotation_mode = 'QUATERNION'
+        return o
+
+    # ---- Planet surface ----
+    earth = make_sphere("Earth", 1.0)
+    m = bpy.data.materials.new("EarthMat"); earth.data.materials.append(m)
+    N, L = nodes_for(m)
+    out = N.new("ShaderNodeOutputMaterial")
+    bsdf = N.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs['Roughness'].default_value = 0.7
+    uv = uv_from_object(N, L)
+    day = image_node(N, v['maps']['day'], True)
+    L.new(uv, day.inputs['Vector']); L.new(day.outputs['Color'], bsdf.inputs['Base Color'])
+    if layers['specular']:
+        wm = image_node(N, 'water_mask', False)
+        L.new(uv, wm.inputs['Vector'])
+        rr = N.new("ShaderNodeMapRange"); rr.inputs['To Min'].default_value = 0.72; rr.inputs['To Max'].default_value = 0.22
+        L.new(wm.outputs['Color'], rr.inputs['Value'])   # mask is grey: red channel feeds Value
+        L.new(rr.outputs['Result'], bsdf.inputs['Roughness'])
+        ior = N.new("ShaderNodeMapRange"); ior.inputs['To Min'].default_value = 0.25; ior.inputs['To Max'].default_value = 0.28
+        L.new(wm.outputs['Color'], ior.inputs['Value'])
+        L.new(ior.outputs['Result'], bsdf.inputs['Specular IOR Level'])
+    else:
+        bsdf.inputs['Specular IOR Level'].default_value = 0.1
+    if layers['night_lights']:
+        nt_ = image_node(N, 'night', True)
+        L.new(uv, nt_.inputs['Vector'])
+        # The NASA night map carries a dark-blue background and blue-tinted land; only the lights are wanted.
+        # Luminance above a floor (night_lights.floor) is mapped 0..1, then a gamma keeps dim towns dim.
+        bw = N.new("ShaderNodeRGBToBW"); L.new(nt_.outputs['Color'], bw.inputs['Color'])
+        fl = N.new("ShaderNodeMapRange"); fl.clamp = True
+        fl.inputs['From Min'].default_value = v['night_lights']['floor']; fl.inputs['From Max'].default_value = v['night_lights']['ceiling']
+        L.new(bw.outputs[0], fl.inputs['Value'])
+        gm = N.new("ShaderNodeMath"); gm.operation = 'POWER'; gm.inputs[1].default_value = v['night_lights']['gamma']
+        L.new(fl.outputs['Result'], gm.inputs[0])
+        geo = N.new("ShaderNodeNewGeometry")
+        dot = N.new("ShaderNodeVectorMath"); dot.operation = 'DOT_PRODUCT'
+        dot.inputs[1].default_value = tuple(sun_dir)
+        L.new(geo.outputs['Normal'], dot.inputs[0])
+        msk = N.new("ShaderNodeMapRange"); msk.interpolation_type = 'SMOOTHSTEP'
+        msk.inputs['From Min'].default_value = v['night_lights']['terminator_cos_zero']   # lit: no lights
+        msk.inputs['From Max'].default_value = v['night_lights']['terminator_cos_full']   # dark: full lights
+        msk.inputs['To Min'].default_value = 0.0; msk.inputs['To Max'].default_value = 1.0
+        msk.clamp = True
+        L.new(dot.outputs['Value'], msk.inputs['Value'])
+        sc2 = N.new("ShaderNodeVectorMath"); sc2.operation = 'SCALE'
+        sc2.inputs[0].default_value = (1.0, 0.80, 0.52)      # warm sodium-lamp tint, a restrained choice
+        sm = N.new("ShaderNodeMath"); sm.operation = 'MULTIPLY'
+        L.new(gm.outputs[0], sm.inputs[0]); L.new(msk.outputs['Result'], sm.inputs[1])
+        L.new(sm.outputs[0], sc2.inputs['Scale'])
+        # very faint dark-side tone from the day colours (stand-in for airglow/earthshine; invented level)
+        amb = N.new("ShaderNodeVectorMath"); amb.operation = 'SCALE'
+        amb.inputs['Scale'].default_value = v['night_lights']['ambient']
+        L.new(day.outputs['Color'], amb.inputs[0])
+        amb2 = N.new("ShaderNodeVectorMath"); amb2.operation = 'MULTIPLY'
+        mskv = N.new("ShaderNodeCombineXYZ")
+        for nm in ('X', 'Y', 'Z'):
+            L.new(msk.outputs['Result'], mskv.inputs[nm])
+        L.new(amb.outputs['Vector'], amb2.inputs[0]); L.new(mskv.outputs['Vector'], amb2.inputs[1])
+        addv = N.new("ShaderNodeVectorMath"); addv.operation = 'ADD'
+        L.new(sc2.outputs['Vector'], addv.inputs[0]); L.new(amb2.outputs['Vector'], addv.inputs[1])
+        L.new(addv.outputs['Vector'], bsdf.inputs['Emission Color'])
+        bsdf.inputs['Emission Strength'].default_value = v['night_lights']['strength']
+    L.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
+    # ---- Cloud shell ----
+    cloud = None
+    if layers['clouds']:
+        cloud = make_sphere("Clouds", v['clouds']['shell_radius'])
+        cm = bpy.data.materials.new("CloudMat"); cloud.data.materials.append(cm)
+        N, L = nodes_for(cm)
+        out = N.new("ShaderNodeOutputMaterial")
+        cb = N.new("ShaderNodeBsdfDiffuse"); cb.inputs['Color'].default_value = (0.96, 0.97, 0.98, 1)
+        tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+        rmp = N.new("ShaderNodeMapRange")
+        rmp.inputs['From Min'].default_value = v['clouds']['contrast_lo']; rmp.inputs['From Max'].default_value = v['clouds']['contrast_hi']
+        rmp.inputs['To Min'].default_value = 0.0; rmp.inputs['To Max'].default_value = v['clouds']['opacity']; rmp.clamp = True
+        if not v['maps']['allow_procedural_clouds']:
+            uvc = uv_from_object(N, L)
+            ct = image_node(N, 'clouds', False)
+            L.new(uvc, ct.inputs['Vector'])
+            amt = N.new("ShaderNodeRGBToBW"); L.new(ct.outputs['Color'], amt.inputs['Color'])
+            L.new(amt.outputs[0], rmp.inputs['Value'])
+        else:   # INVENTED procedural cloud pattern, not data
+            tc = N.new("ShaderNodeTexCoord")
+            cn = N.new("ShaderNodeTexNoise"); cn.inputs['Scale'].default_value = 4.5; cn.inputs['Detail'].default_value = 6
+            L.new(tc.outputs['Object'], cn.inputs['Vector']); L.new(cn.outputs['Fac'], rmp.inputs['Value'])
+            rmp.inputs['From Min'].default_value = 0.53; rmp.inputs['From Max'].default_value = 0.72
+        L.new(rmp.outputs['Result'], mx.inputs['Fac'])
+        L.new(tr.outputs[0], mx.inputs[1]); L.new(cb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
+        cloud.visible_shadow = bool(layers['cloud_shadows'])
+
+    # ---- Atmosphere: single-scattering volume, exponential density with altitude ----
+    if layers['atmosphere']:
+        a = v['atmosphere']
+        atm = make_sphere("Atmosphere", a['shell_radius'], seg=256, rings=128)
+        am = bpy.data.materials.new("AtmMat"); atm.data.materials.append(am)
+        N, L = nodes_for(am)
+        out = N.new("ShaderNodeOutputMaterial")
+        tc = N.new("ShaderNodeTexCoord")
+        ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+        alt = N.new("ShaderNodeMath"); alt.operation = 'SUBTRACT'; alt.inputs[1].default_value = 1.0
+        alt.use_clamp = False
+        mxh = N.new("ShaderNodeMath"); mxh.operation = 'MAXIMUM'; mxh.inputs[1].default_value = 0.0
+        dv = N.new("ShaderNodeMath"); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = a['scale_height']
+        ng = N.new("ShaderNodeMath"); ng.operation = 'MULTIPLY'; ng.inputs[1].default_value = -1.0
+        ex = N.new("ShaderNodeMath"); ex.operation = 'EXPONENT'
+        dn = N.new("ShaderNodeMath"); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = a['density']
+        vs = N.new("ShaderNodeVolumeScatter")
+        vs.inputs['Color'].default_value = (*a['rayleigh_rgb'], 1.0)
+        vs.inputs['Anisotropy'].default_value = a['anisotropy']
+        L.new(tc.outputs['Object'], ln.inputs[0]); L.new(ln.outputs['Value'], alt.inputs[0])
+        L.new(alt.outputs[0], mxh.inputs[0]); L.new(mxh.outputs[0], dv.inputs[0])
+        L.new(dv.outputs[0], ng.inputs[0]); L.new(ng.outputs[0], ex.inputs[0])
+        L.new(ex.outputs[0], dn.inputs[0]); L.new(dn.outputs[0], vs.inputs['Density'])
+        L.new(vs.outputs[0], out.inputs['Volume'])
+        atm.visible_shadow = False
+        atm.visible_glossy = False
+
+    # ---- Sun and camera ----
+    sun = bpy.data.lights.new("Sun", 'SUN'); sun.energy = v['sun']['strength']; sun.angle = math.radians(0.53)
+    so = bpy.data.objects.new("Sun", sun); sc.collection.objects.link(so)
+    so.rotation_euler = Vector([-x for x in sun_dir]).to_track_quat('-Z', 'Y').to_euler()
+    c = v['camera']
+    cam = bpy.data.cameras.new("Cam"); cam.sensor_width = c['sensor_mm']; cam.lens = c['lens_mm']
+    cam.clip_start = 0.05; cam.clip_end = 1000
+    if 'ortho_scale' in c:
+        cam.type = 'ORTHO'; cam.ortho_scale = c['ortho_scale']
+    co = bpy.data.objects.new("Cam", cam); sc.collection.objects.link(co); sc.camera = co
+    co.location = tuple(c['position'])
+    co.rotation_mode = 'QUATERNION'
+    co.rotation_quaternion = Matrix(ES.camera_basis(c)).to_quaternion()
+
+    # ---- report geometry ----
+    sub_lon, sub_lat = ES.subsolar_point(v, 0.0)
+    print(f"GEOMETRY {v['name']}: start lon facing camera {v['start_lon_deg']:.1f} E, sub-solar point at t=0 "
+          f"lat {sub_lat:.1f} N lon {sub_lon:.1f} E, tilt {v['axis']['tilt_deg']} deg, flattening 1/{1/v['flattening'] if v['flattening'] else float('inf'):.3f}")
+
+    def to_quat(m3):
+        return Matrix(m3).to_quaternion()
+
+    timing = os.path.join(out_dir, f"{v['name']}.timing.jsonl")
+    for f in frames:
+        t = ES.frame_time_s(v, f)
+        earth.rotation_quaternion = to_quat(ES.planet_matrix(v, t))
+        if cloud is not None:
+            cloud.rotation_quaternion = to_quat(ES.cloud_matrix(v, t))
+        sc.frame_set(f)
+        path = os.path.join(out_dir, f"{v['name']}_{f:04d}.png")
+        sc.render.filepath = path
+        t0 = time.time()
+        bpy.ops.render.render(write_still=True)
+        dt = time.time() - t0
+        rec = {"frame": f, "t_s": round(t, 4), "seconds": round(dt, 2), "w": r['width'], "h": r['height'],
+               "samples": r['samples'], "engine": "CYCLES-CPU", "layers": [k for k, on in layers.items() if on]}
+        with open(timing, 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(rec) + "\n")
+        print(f"RENDERED {path} {dt:.1f} s")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

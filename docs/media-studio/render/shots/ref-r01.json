@@ -1,0 +1,56 @@
+{
+ "name": "ref-r01",
+ "seed": 101,
+ "notes": "Full disc, Afro-Eurasia, globe left of centre. Attribute: geometry, geography, colour, cloud cover (R01).",
+ "camera": {
+  "position": [
+   10.400594,
+   10.028995,
+   -1.223483
+  ],
+  "target": [
+   -0.648754,
+   0.707107,
+   0.281279
+  ],
+  "lens_mm": 85,
+  "up": [
+   0.397789,
+   0.0,
+   0.917477
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   0.429718,
+   0.899643,
+   0.07737
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 45.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48
+ },
+ "layers": {}
+}

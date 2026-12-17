@@ -1,0 +1,60 @@
+{
+ "name": "ref-r03",
+ "seed": 103,
+ "notes": "Horizon view, looking west, Sun 14 deg below the camera horizontal, 8 deg roll, 8 deg roll. Attribute: twilight gradient, no neon halo (R03).",
+ "camera": {
+  "position": [
+   -0.191115,
+   1.016787,
+   0.244109
+  ],
+  "target": [
+   8.693941,
+   2.035476,
+   -4.230045
+  ],
+  "lens_mm": 28,
+  "up": [
+   -0.179788,
+   0.956526,
+   0.229641
+  ],
+  "roll_deg": -8.0
+ },
+ "sun": {
+  "direction": [
+   0.887354,
+   0.01741,
+   -0.460759
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 105.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48
+ },
+ "layers": {},
+ "atmosphere": {
+  "density": 50.0,
+  "anisotropy": 0.5
+ }
+}

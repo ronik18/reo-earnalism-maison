@@ -1,4 +1,4 @@
-# Assets and licence ledger (render lane, shot A)
+# Assets and licence ledger (render lane: shot A and the Earth scene, sections 8 to 13)
 
 Status: licence recorded, clearance pending. Nothing here is a rights clearance. Clearance for
 publication is the owner's decision. All times are UTC from `date -u` on the render box on 2026-12-16.
@@ -32,7 +32,7 @@ description; I did not check whether this particular colour file contains them.
 Width is 3840 px, below the 4096 to 8192 px that was wanted. Commons serves only its standard thumbnail
 widths without a throttle; the 57 MB original was not requested.
 
-## 2. Clouds: not obtained
+## 2. Clouds: not obtained on 2026-12-16 (superseded in part by section 9 on 2026-12-17)
 
 No separate cloud map was found. Guessed titles for the "Cloud combined" map and a night-lights map did
 not exist on Commons (many `missing` replies); the Commons search endpoint answered "too busy" once and
@@ -144,3 +144,84 @@ What these checks do not show:
 - The 3840 px file is a Commons-made reduction of the 21600 px original. It is enough for a 720p or 1080p globe that
   fills part of the frame, not for a close pass over the surface.
 
+
+---
+
+# Added 2026-12-17 (Earth scene, `earth_scene.py`). Licence recorded, clearance pending.
+
+All times UTC from `date -u` on the render box. Nothing below is a rights clearance; clearance is the owner's decision.
+Generic User-Agent `render-lane-fetch/1.0 (automated; low volume)`. No TLS or proxy setting was changed.
+
+## 8. Dataset summary
+
+| Role | File in DATA_DIR | Source (Commons title) | Bytes | sha256 |
+|---|---|---|---|---|
+| Day colour map | `land_shallow_topo_3840.jpg` | `File:Land shallow topo 2048.jpg` (section 1) | 1,105,175 | `2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6` |
+| Cloud composite (input only) | `raw/cloud_composite_3840.jpg` | `File:Land ocean ice cloud hires.jpg` | 2,818,328 | `4dd4d32a751f4efb4f65e1a7d619fc872e65869c6bedf5d5b22479fe7a4b7944` |
+| Night lights | `night_lights.jpg` | `File:The earth at night.jpg` | 683,992 | `b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb` |
+| Cloud cover (derived) | `clouds_map.png` | derived from the two maps above by `derive_cloud_map.py` | 3,573,718 | `ebd1270b81d11ba83ac4aa70b5d2d380a8b9f942bc17e25ef118b559588dafcd` |
+| Water mask (derived) | `water_mask.png` | derived from the day map by `derive_water_mask.py` | 179,299 | `0effdef30924cbe8836375b6dee5d2e401564c7cd4aa6f04c5aa0220d7aab85f` |
+
+The three downloaded files are pinned in `fetch_earth_data.py` (it checks size and sha256, exits non-zero on mismatch).
+The two derived files depend on the Pillow 13.0.0 / numpy 2.5.5 versions in the render venv; their hashes are recorded
+here, not pinned in code. All three downloads are Commons' own 3840 px thumbnails, the largest standard thumbnail width.
+
+## 9. Cloud cover: real pixels, derived, with an honest limit
+
+- Source: `File:Land ocean ice cloud hires.jpg`, 8192 x 4096, 10,240,470 bytes, Commons sha1 `2c9fc0c990c5951f2897c10789ad77822f2364eb`,
+  API `LicenseShortName` and `UsageTerms` "Public domain", `Copyrighted` False, `AttributionRequired` false, `Artist`, `Credit`,
+  `Permission` and description empty (API record read 2026-12-17 04:35 UTC). Thumbnail 3840 px fetched 2026-12-17 04:44:23 UTC, HTTP 200.
+  The image is the NASA Blue Marble land, ocean, ice and cloud composite (a single still, not a time series). The record carries no
+  NASA credit text; the attribution in section 4 covers the Blue Marble family. This weak provenance is a reason for the owner to
+  look at the NASA record before clearing.
+- What the film needs is a cloud-only layer. NASA's Blue Marble page lists "Clouds - multiple resolutions available on Visible Earth"
+  (page https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/ , HTTP 200,
+  fetched 2026-12-17 04:56 UTC, sha256 of the HTML `c99b16b73235f254f9d2adda91c13bb150061a8796bae4a453ec70528ae42ad7`, 332,190 bytes).
+  The image files themselves are on NASA hosts (`visibleearth.nasa.gov`, `eoimages.gsfc.nasa.gov`, `assets.science.nasa.gov`) which
+  this environment's proxy refuses (HTTP 403). Not worked around. I did not find a cloud-only copy on Commons in the searches that
+  were not rate limited (the Commons API answered "too many requests" for most of the session).
+- Therefore `clouds_map.png` is an ESTIMATE of cloud cover obtained from the composite and the cloud-free day map: for each pixel
+  `a = (C - S) / (W - S)` in linear light, with C the cloudy pixel, S the clear surface, W = 0.96, using the channel where S is
+  darkest, floor 0.06, no cloud where the clear surface is already bright (ice) and a fade to zero between 60 and 72 degrees of
+  latitude (method and weaknesses are in the docstring of `derive_cloud_map.py`). Mean alpha 0.224. It is not NASA's own cloud layer.
+  Visible faults: edges of cloud over desert and coast are noisy, thin cirrus is under-estimated, and there are no clouds poleward of
+  about 70 degrees. The pattern (swirls, fronts, tropical clusters) is real weather from the composite's date, not invented.
+- Resolution: 3840 px wide. Close views look soft (section 12).
+
+## 10. Night lights
+
+- `File:The earth at night.jpg`, 13500 x 6750, 7,813,537 bytes, Commons sha1 `56e946df013b79d2abed501f06d9533b4f75667e`,
+  `LicenseShortName` "Public domain", `Copyrighted` False, `AttributionRequired` false, `Artist` "NASA Earth Observatory",
+  `Credit` link https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=79765 , description: composite from Suomi NPP data
+  (VIIRS day-night band) over nine days in April 2012 and thirteen in October 2012; `DateTimeOriginal` 2012-11-27. API record read
+  2026-12-17 04:35 UTC. Thumbnail 3840 px fetched 04:42 UTC, HTTP 200. This is the NASA "Black Marble 2012" colour map; it has a
+  dark-blue background and blue-tinted land, so the scene keeps only pixels above a luminance floor and tints them warm
+  (`night_lights.floor`, `ceiling`, `gamma`): the tint is a choice, not data.
+- NASA's maps page (https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/, HTTP 200, 04:56 UTC, sha256
+  `6e7d6bf9a4c957e8b068531eca377509715718745eff8134d727d52a0d308ab6`) lists a 2016 Black Marble at 3km (13500 x 6750); its files
+  are on refused hosts. Commons has `File:BlackMarble20161km.jpg` (43200 x 21600, 279 MB, "Public domain"); it was not requested
+  (size, and Commons does not serve a 3840 px thumbnail of a file that large without throttling).
+- The reference R05/R06 pack names NASA/NOAA night-light data; this is the same family but not the same file.
+
+## 11. Water mask and an 8k day map
+
+- Water mask: derived from the day map by a colour rule (`derive_water_mask.py`). Water fraction 0.666 (real: about 0.71).
+  Shallow turquoise coasts and some lakes are missed, so glint is weaker there. No coastline dataset was used or checked.
+- 8k day map: NOT obtained. The 21600 x 10800 original (`Land_shallow_topo_2048.jpg`, 57.6 MB) is served only through the same
+  throttled path that answered HTTP 429 on every attempt (see section 13); Commons thumbnails above 3840 px are not available.
+  `maps.day = "day_8k"` therefore refuses to run (fail closed). All six stills use the 3840 px map.
+
+## 12. Resolution limits that follow
+
+3840 px over 360 degrees is 0.094 degrees per pixel, about 10.4 km at the equator. A 1920 x 1080 view that fills the frame with
+about 1000 km of surface puts one source pixel across about 2 to 3 output pixels (R04 and R06 views): visibly soft, no sharper
+than the 3840 px source allows. Full-disc views (R01, R05) are near 1:1.
+
+## 13. Network record, 2026-12-17
+
+Commons API: many requests answered HTTP 429 "too many requests" or "search too busy" throughout 04:28 to 05:00 UTC; the ones that
+returned data are the title lookups above. Originals on upload.wikimedia.org (night 7.8 MB, day 57 MB, cloud 10 MB) answered 429 on
+every attempt, a background retry with 100 s gaps was still failing when this was written; 3840 px thumbnails returned 200 after
+at most one 429. NASA hosts `assets.science.nasa.gov` and `svs.gsfc.nasa.gov` returned HTTP 403 from the proxy (one request each);
+`science.nasa.gov` returned 200 for the two pages above. No host was probed beyond that. Attribution line (section 4) is unchanged
+and should now also credit NASA Earth Observatory for the night lights ("Earth at night", Suomi NPP VIIRS).
