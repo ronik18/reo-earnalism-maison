@@ -1,7 +1,7 @@
 {
   "schema": "eav.unheld-native-review/1",
-  "at": "2026-12-17T19:59:19.181519+00:00",
-  "base_commit": "884e3fcccac69ff9620d5c21dc16cea21b3c80b5",
+  "at": "2026-12-17T20:03:53.739500+00:00",
+  "base_commit": "f34d0846c3eaceed5f7522c079c62726dc4d3f6e",
   "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
   "inputs_sha256": {
     "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
@@ -9,7 +9,7 @@
     "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
     "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
   },
-  "scope": "Sixteen unheld mapped slots inspected natively; conditional/rejected still-reuse observations only, not audiovisual acceptance.",
+  "scope": "Twenty unheld mapped slots inspected natively; conditional/rejected still-reuse observations only, not audiovisual acceptance.",
   "rows": [
     {
       "key": "f01s001-1",
@@ -186,13 +186,57 @@
       "observation": "A smiling youthful, large-eyed hooded figure runs through a snowy garden, with a spray behind. Its face and apparent age differ conspicuously from the angular adult on the roof in f01s006-1. A single running pose does not establish the requested circular path or continuous motion.",
       "action": "Hold the character mismatch; reuse winter-location information only as appropriate. Lock the approved adult Hail reference and review an actual running/circular-action candidate before accepting the shot.",
       "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r10/f01s006-3--c1.png",
+      "sha256": "9b43a5f4a2fba081f99288b91ca7b1b0c9b5f4fe12f881a8c6fcc484a4b4dcdc",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "The bearded Giant sits wrapped in brown material beside a tall castle window, looking toward an entirely snowy garden; a hearth glows behind him. The puzzled or weary waiting beat and winter contrast are readable. Giant identity, performance and continuity with the final references still require sequence review.",
+      "action": "Preserve as a conditional interior/winter input. Check facial acting, eyeline and actual footage; no still-only motion or scene acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-1--c3.png",
+      "sha256": "34a95b2d3c95b480b02d83587c3e0d377ae538c2c3780ea3bc50d423b9509025",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "A russet-clothed woman holds a basket of golden fruit beside warm autumn foliage, while bare trees appear beyond a high stone wall. The seasonal contrast and fruit-bearing character read. This frame does not demonstrate handing fruit over hedges or the complete route past the garden.",
+      "action": "Retain the autumn character/environment input for source-faithful sequence planning. Check approved identity, boundary geography and actual fruit-giving action before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-2--c3.png",
+      "sha256": "7a8001bd6176a3669fc7bb86f403525454e0447aba8ae8e6f67bdb5a1aef07d3",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_WINTER_CAST_AND_RING_ACTION",
+      "observation": "Four figures appear in snow, but the central hooded Hail looks youthful rather than the angular adult roof figure; the small Frost has pointed ears and no visible fine paintbrush. North Wind is not visibly puffing his cheeks or blowing, and his arms do not close a hand-in-hand ring.",
+      "action": "Preserve useful setting information but hold the character/action mismatch. Lock the four approved identities and controlled ring interaction before motion; no paid retry requested.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-4--c2.png",
+      "sha256": "689fbe839a542856235c7f2458bb1c2a8cb996f165a81dcb110adda424064bd2",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_LINNET_SPECIES_FIDELITY",
+      "observation": "The bird is on a snowy stone windowsill with an open beak, but has a vivid yellow chest and orange cheek patches rather than an established linnet appearance. The opened BTO Linnet reference describes predominantly streaky brown plumage, with grey head and pink forehead/chest patches in males. This image does not establish the source-named bird.",
+      "action": "Preserve the window/lighting layout; use a verified linnet reference to resolve species appearance. Check actual song identity and beak/audio synchronization in the eventual clip; an open beak in a still is not listening evidence. Primary identification reference: https://www.bto.org/learn/about-birds/birdfacts/linnet (opened17December2026).",
+      "accepted_for_motion_or_release": false
     }
   ],
-  "unheld_slots_reviewed_here": 16,
+  "unheld_slots_reviewed_here": 20,
   "previous_held_slots_reviewed": 22,
-  "mapped_slots_now_have_native_observations": 38,
+  "mapped_slots_now_have_native_observations": 42,
   "total_mapped_slots": 62,
-  "remaining_unheld_slots_for_native_review": 24,
+  "remaining_unheld_slots_for_native_review": 20,
   "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
   "thresholds_or_contract_changed": false,
   "old_matrix_picks_holds_and_source_bytes_changed": false,
@@ -243,6 +287,22 @@
         "f01s005-4",
         "f01s006-1",
         "f01s006-2"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    },
+    {
+      "at": "2026-12-17T20:03:53.739500+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s006-3",
+        "f01s007-1",
+        "f01s007-2",
+        "f01s007-4"
       ],
       "new_native_images": 4,
       "no_image_mutation": true,
