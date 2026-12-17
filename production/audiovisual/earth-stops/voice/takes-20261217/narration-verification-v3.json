@@ -8,7 +8,7 @@
   "p04": "t02",
   "p05": "t01",
   "p06": "t03",
-  "p07": "PENDING",
+  "p07": "t02",
   "p08": "t04",
   "p09": "t02",
   "p10": "t01",
@@ -18,13 +18,13 @@
  "summary": {
   "passages": 12,
   "verdicts": {
-   "CLEAN": 10,
+   "CLEAN": 11,
    "NAME-CHECK": 1,
    "ONE-RECOGNISER": 0,
    "DEFECT": 0,
-   "NOT-RECORDED": 1
+   "NOT-RECORDED": 0
   },
-  "overall_wpm": 159.0,
+  "overall_wpm": 159.4,
   "lufs_i_min": -25.7,
   "lufs_i_max": -23.6
  },
@@ -388,8 +388,30 @@
    "pause_between_sentences_s_median": 0.16
   },
   "p07": {
-   "take": "PENDING",
-   "verdict": "NOT-RECORDED"
+   "take": "t02",
+   "recognisers": {
+    "whisper-small.en": {
+     "heard_text": "Next, the weather. The textbook picture is that, without rotation, air would simply flow back and forth between the equator and the poles. That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. Today's broad wind belts get their shape from the planet's turning, so change the rotation and the pattern changes.",
+     "differences": []
+    },
+    "parakeet-tdt-0.6b-v2": {
+     "heard_text": "Next, the weather. The textbook picture is that, without rotation, air would simply flow back and forth between the equator and the poles. That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. Today's broad wind belts get their shape from the planet's turning. So, change the rotation and the pattern changes.",
+     "differences": []
+    }
+   },
+   "script_words": 63,
+   "verdict": "CLEAN",
+   "names_unverified": [],
+   "content_differences_heard_by_both": [],
+   "lufs_i": -24.5,
+   "lra_lu": 2.1,
+   "peak_dbfs": -2.6,
+   "wpm": 167.0,
+   "sentence_wpm_min": 153.8,
+   "sentence_wpm_max": 201.9,
+   "pause_between_sentences_s_min": 0.08,
+   "pause_between_sentences_s_max": 0.28,
+   "pause_between_sentences_s_median": 0.16
   },
   "p08": {
    "take": "t04",

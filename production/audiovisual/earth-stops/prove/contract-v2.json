@@ -135,7 +135,7 @@
    "kind": "objective",
    "mandatory": true,
    "text": "Uncertain topics are voiced as uncertain; no sentence states them as settled. The topics are the magnetic field section, how hot and how cold a year-long day would be, and the weather picture.",
-   "threshold": "every sentence of script v7.3 in the sections 'The weather' and 'The magnetic field' (they cite F-17.4, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit, is a source statement (quoted, or paraphrased with the paraphrase checked against the opened row by an independent reader), or is a framing sentence that narrows the scope; the three sentences tagged [unknown] are spoken",
+   "threshold": "every sentence of script v7.3 in the sections 'The weather' and 'The magnetic field' (they cite F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit, is a source statement, quoted, or paraphrased where an independent reader has found the paraphrase SUPPORTED by the opened row, saying no more and no less than its quoted words (the reader's record named in the evidence), or is a framing sentence that narrows the scope; the three sentences tagged [unknown] are spoken",
    "procedure": "List these sentences in the final script by section; the independent reviewer confirms each contains or sits beside an uncertainty marker."
   },
   {
@@ -242,7 +242,7 @@
    "area": "narration",
    "kind": "subjective",
    "mandatory": true,
-   "text": "Pronunciation of every unit, number and proper name in the pronunciation list of voice/audition-plan.md section 4 is correct (among them Phobos, Deguen and Lasbleis, WGS 84 and the units of speed, length and time).",
+   "text": "Pronunciation of every unit, number and proper name in the pronunciation list of voice/audition-plan.md section 4 is correct (among them Deguen and Lasbleis (Phobos, also in that list, is not spoken in script v7.3), WGS 84 and the units of speed, length and time).",
    "threshold": "zero mispronounced units or names",
    "procedure": "Reviewer listen-through of the whole narration against the pronunciation list of voice/audition-plan.md section 4."
   },
@@ -317,6 +317,15 @@
    "text": "The narrator voice is a synthetic voice. The decision on the YouTube altered-or-synthetic-content disclosure is made by the owner and logged, against the current policy text. Which shots count is judged on the shot list of the approved shot plan.",
    "threshold": "the owner's decision is recorded in decisions.jsonl with the policy text read",
    "procedure": "Read the current YouTube disclosure policy; the owner decides; log it in decisions.jsonl. Shot numbers: shot numbers are those of the approved shot plan (direction-manifest-v4.md until it is approved)."
+  },
+  {
+   "id": "R-E5",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No spoken sentence and no on-screen string names an agency (NASA, NOAA or any other) as the speaker or owner of a statement or figure. Imagery credits on the end card and in a plate credit are not such strings, and the description may list source pages as a statement of fact with the line that no agency reviewed or endorsed the film.",
+   "threshold": "zero spoken sentences and zero on-screen strings of that kind in the whole film, every scene included",
+   "procedure": "Search by script of the narration text, of every shot spec's strings and of the caption file for agency names; the independent whole-film reviewer lists any frame where an agency is named outside an imagery credit."
   },
   {
    "id": "R-E4",
@@ -583,7 +592,7 @@
    "expectation": "Case three, how hot and how cold (shots 29 to 32): it says plainly that this is not modelled, and uses the Moon only as a sense of scale.",
    "must_show": [
     "The lower-third panel 'Not modelled: how hot and how cold that world would get' over the day and night composite, with its composite label and the caption 'today's lights, for place only'",
-    "The Moon as a plain disc with the day bar 'about 29.5 of our days' and the temperature bar '-178 C' to '+117 C' marked 'at the Moon's equator', with the caption 'almost no air'",
+    "The Moon as a plain disc with the day bar 'about 29.5 Earth days' and the temperature bar '-178 C' to '+117 C' marked 'at the Moon's equator', with the caption 'almost no air'",
     "The full disc of today's Earth labelled 'Earth: atmosphere today', with the credit 'rendered from satellite data, not a photograph'",
     "The two day bars, Moon and Earth with no spin ('a year'), the bracket 'about 12 x' and the caption 'a sense of scale only'",
     "Corner tags: 'Case 3: no spin left' on shots 29, 30 and 32, 'Today' on shot 31 (today's atmosphere)"
@@ -602,20 +611,21 @@
    "scene": "es08",
    "expectation": "Case three, the weather (shots 33 to 35): it shows the textbook picture as limited to today's heating, and that a different rotation changes the wind pattern, without giving a weather answer.",
    "must_show": [
-    "The single back-and-forth cell between the equator and a pole labelled 'textbook picture: no rotation, equator heated as today', with the end label 'back and forth'",
-    "The lower third 'The textbook picture assumes heating as today', struck through, then 'a day that lasts a year: not that picture', over today's clouds tagged 'Today' with 'stars invented' in the plate credit",
-    "The plain card 'Today's wind belts' with a plain disc of unlabelled latitude bands tagged 'schematic' and a turn arrow labelled 'the planet's turning', then the bands dimmed and the line 'change the rotation and the pattern changes'",
+    "The single back-and-forth cell between the equator and a pole labelled 'textbook picture: no rotation', with the end label 'back and forth' and no heat band",
+    "The lower third 'a picture of a planet heated as ours is today', struck through, then 'a day that lasts a year: not that picture', over today's clouds tagged 'Today' with 'stars invented' in the plate credit",
+    "The plain card 'Today's wind belts' with a plain disc of unlabelled latitude bands tagged 'schematic', evenly spaced, and a turn arrow labelled 'the planet's turning', then the bands dimmed but still visible and the line 'change the rotation and the pattern changes'",
     "Corner tags: 'Case 3: no spin left' on shot 33, 'Today' on shots 34 and 35"
    ],
    "must_not_show": [
-    "Wind arrows, jet streams, storm tracks or any weather picture for a planet whose day lasts a year; the labelled textbook cell of shot 33 (no rotation, heated as today) is the one circulation drawing allowed",
+    "Wind arrows, jet streams, storm tracks or any weather picture for a planet whose day lasts a year; the labelled textbook cell of shot 33 (no rotation) is the one circulation drawing allowed",
     "Today's clouds (shot 34) shown without the 'Today' tag, or presented as the weather of a planet with no spin",
     "The textbook picture presented as the answer for a day that lasts a year",
     "A forecast stated as fact, or a sentence that settles the weather question",
     "Any generative shot",
     "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
     "On shot 35: wind arrows, named belts or cells, a number, or a second wind pattern drawn for a changed rotation",
-    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings"
+    "An on-screen string that names an agency as the speaker or owner of a statement or figure (for example 'NASA says', 'NASA lists', '(NOAA)'); imagery credits are not such strings",
+    "On shot 33: a heat band or a heating label on the textbook cell (the source states no heating condition); on shot 35: three bands to a hemisphere or a band edge at 30 or 60 degrees"
    ]
   },
   {
@@ -623,7 +633,7 @@
    "expectation": "Case three, the magnetic field (shots 36 to 42): it states the limits of what is known, separates the limiting case from a forecast, and says the question for a core with no spin is not answered.",
    "must_show": [
     "The title 'The magnetic field' over the pole-on stopped globe, then the question 'Without spin, does the field vanish?' and the dial 'spin: none'; on shot 36 only, where the pole-on plate with a low-opacity cloud layer is used, the caption 'today's clouds, for place only' (where the plan's stand-in plate without a cloud layer is used, no cloud caption)",
-    "The plain text line 'Earth's field: fast spin together with a core of molten iron and nickel', not set as a quotation and with no speaker named, and a cross-section inset captioned 'schematic, not to scale', then the cross-section with spin arrow, liquid iron and convection columns along the axis",
+    "The plain text line 'Earth's field comes from its fast spin together with a core of molten iron and nickel', not set as a quotation and with no speaker named, and a cross-section inset captioned 'schematic, not to scale', then the cross-section with spin arrow, liquid iron and convection columns along the axis",
     "The tag 'limiting case: no motion in the core at all' from the first frame of the timescale bar, with the end markers '0' and '30,000 years' and the source line 'Deguen and Lasbleis, lecture notes'",
     "The lower-third labels in spoken order: 'limiting case', 'no flow', 'not a forecast', 'a planet without spin'",
     "The two-column card, Venus 'turns once in 243 Earth days, no field of its own' and Mercury 'turns once in 59 Earth days, a field, weaker than ours'",
@@ -723,7 +733,7 @@
    "must_show": [
     "Today's Earth turning slowly on the full-disc view, with the label 'time-lapse: about 1,400 times real speed' and the credit 'rendered from satellite data, not a photograph'",
     "The amber chart with axis 'excess over 86,400 s, milliseconds' from 0 to 3, one bar 'about 2 ms', the note 'zoomed: only the excess is plotted, the whole day is 86,400 s' and the marks '2015' and 'since around 1820'",
-    "The turning Earth with an unlabelled jittering row of marks captioned 'individual days vary, size not shown'",
+    "The turning Earth with an unlabelled jittering row of marks captioned 'single days vary, size not shown'",
     "The top-down diagram with the ocean tide-flow arrows, a brake arrow on the spin, the Moon marker 'biggest influence' and the label 'Tides: the main brake'",
     "The teal chart, axis 'growth of the day, milliseconds per century' from 0, with the bars '1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015' and '1.09 ms per century, shorter modern record, 1680 to 2020' and a marker 'a little under 2'",
     "The corner tag 'Today' on every shot (59 to 63)"
@@ -888,7 +898,7 @@
   "The reference pack is private and outside the repository; ZIP sha256 877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6; references R01 to R06 are cited by id only.",
   "The Esri example in the principal decision of 16 December 2026 (R-CLASSES, R-A3) is historical: the two class M sentences of script v7 and of script v7.3 are the Deguen and Lasbleis calculation.",
   "R-E4 (publication) is not mandatory; the requirement labels G1 and G2 stand for the two unnumbered bullets of the draft's section G.",
-  "What version 2 changes against version 1, in full: the script named (v7.3 for v7, with its checker and its recorded counts); the register rows listed in R-A5 (the encyclopaedia rows F-17.2 and F-17.3 leave with the sentence that cited them, P-04 enters) and R-A5's wording for a source statement that is paraphrased rather than quoted; the journey line and the scene items named in the note above. No threshold figure, gate, budget, scorecard weight or rejection criterion is changed. Evidence gathered under version 1 for a requirement whose text is unchanged stays valid only where the thing measured is unchanged: every measurement of the narration (R-C1, R-C2, R-D3, R-F1) is made again on the re-recorded takes."
+  "What version 2 changes against version 1, in full: (1) the script named (v7.3 for v7, with its checker and its recorded counts) in audience.source, R-CLASSES, R-A1, R-A2 and R-A5; (2) R-A5: the register rows listed (the encyclopaedia rows F-17.2 and F-17.3 leave with the sentence that cited them; F-17.5, F-17.6 and P-04 are cited by the weather section now) and its wording for a source statement that is paraphrased, which passes only where an independent reader found the paraphrase SUPPORTED; (3) R-C4 notes that Phobos is no longer spoken; (4) a new mandatory requirement R-E5 (no agency named as the speaker or owner of a statement, in speech or on screen), repeated as a must-not item in the five scenes whose strings changed for it; (5) the journey line about case three; (6) the scene items of shots 10, 30, 33, 34, 35, 37, 48, 55, 60 and 61 as plan amendment 2 gives them, with new must-not items for shots 33, 35 and 48, and the day bar of shot 30 corrected to 'about 29.5 Earth days' as amendment 1 and the spoken words have it; (7) notes 2, 4 and 7 extended and this note added. No threshold figure, gate, budget, scorecard weight or rejection criterion is changed, and no bar is lowered: an independent reader found the first draft of R-A5 a lowering (review-v7.3-plan-contract.md, finding 9) and the wording above is the reader's. The narration this version is measured on is the take selection voice/takes-20261217/takes-v3.json for voice/passages-v4.json, and the timing made from it (timing version 3). Evidence gathered under version 1 for a requirement whose text is unchanged stays valid only where the thing measured is unchanged: every measurement of the narration (R-C1, R-C2, R-D3, R-F1) is made again on the re-recorded takes."
  ],
  "supersedes": {
   "version": 1,

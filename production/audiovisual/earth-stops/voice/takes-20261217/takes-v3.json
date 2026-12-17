@@ -14,15 +14,12 @@
   "p04": "t02",
   "p05": "t01",
   "p06": "t03",
-  "p07": "PENDING",
+  "p07": "t02",
   "p08": "t04",
   "p09": "t02",
   "p10": "t01",
   "p11": "t01",
   "p12": "t02"
- },
- "pending": {
-  "p07": "its text changed in script v7.3 (S41, a paraphrase with no agency named); no take is made before that sentence's independent check"
  },
  "additional_takes": {
   "p06-t02": {
@@ -173,15 +170,29 @@
    "transcript_file": "p12-t02.scribe.json",
    "why": "the passage's words changed in the owner-approved script v7.2 / v7.3; one generation",
    "status": "SELECTED"
+  },
+  "p07-t02": {
+   "file": "p07-t02.mp3",
+   "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24",
+   "bytes": 379121,
+   "duration_s": 22.596,
+   "credits": 174,
+   "session_id": "11BcHzPPlcauImDMUP0G",
+   "node_id": "tGe2L1kVQ5NLLBZKfCx1",
+   "generation_id": "ciEoVCh7wlwuLwyNwSV0",
+   "text": "passages-v4.json p07 (script v7.3: S41 paraphrase with no agency named, S43 as approved in v7.2)",
+   "transcript_file": "p07-t02.scribe.json (word times from the generation's own alignment, as the run status returned them; the word stream equals the passage text)",
+   "why": "the passage's words changed in the owner-approved script v7.2 / v7.3; recorded after an independent reader found S41 SUPPORTED; one generation",
+   "status": "SELECTED"
   }
  },
  "totals": {
   "speech_credits_first_takes": 3759,
-  "speech_credits_additional_takes": 3901,
-  "speech_credits": 7660,
-  "title_credits_with_audition": 7847,
+  "speech_credits_additional_takes": 4075,
+  "speech_credits": 7834,
+  "title_credits_with_audition": 8021,
   "title_ceiling_hosted_credits_max": 11700
  },
  "verification": "narration-verification-v3.json (two local recognisers; verify_narration.py --version 3)",
- "updated_at": "2026-12-17T16:26Z"
+ "updated_at": "2026-12-17T16:56Z"
 }

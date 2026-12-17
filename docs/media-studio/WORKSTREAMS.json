@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-17T11:49Z",
+ "updated_at": "2026-12-17T17:05Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -33,15 +33,15 @@
     "docs/media-studio/render/**",
     "production/audiovisual/earth-stops/**"
    ],
-   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v1.json; independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
+   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v1.json (script v7; contract-v2.json for script v7.3 is a draft until frozen); independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
    "dependencies": [
     "8192 px NASA cloud file (host resets the connection)",
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "round 5 and look proof v2 independently reviewed (bars not met); round 6 with NASA cloud data rendering; look proof v3 in work",
-   "next_action": "round 6 with NASA's cloud map (rendering); independent review of look proof v2 and round 5 (running); retime vector specs to timing v2; script clearance record",
-   "blocker": "8192 px cloud file unobtained (2048 px NASA file in use); diagram look and narration not yet accepted",
+   "status": "script v7.3 is the narration text (owner approved the wording; editorial approval only); twelve takes recorded and checked by two recognisers (11 clean, 1 names only), NOT accepted: nothing has listened; plan amendment 2 adopted; contract v2 is a DRAFT (v1, frozen for script v7, still governs); Earth round 7 being made; vector look proof v5 made and under independent review",
+   "next_action": "timing version 3 and six vector re-specs; script clearance second pass with rights/assets.json and rights/disclosure.json; independent comparison of Earth round 7; contract v2 freeze; then music, moving clips, mix, assembly, whole-film review",
+   "blocker": "Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
    "evidence": [
     "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
     "docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md",
@@ -113,8 +113,8 @@
     "WS-D reads this decision document and never re-decides it"
    ],
    "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision",
-   "next_action": "earth-stops records: rights/script-clearance.json (independent reader), rights/assets.json, rights/disclosure.json; hearing for voice/narration-verification.json",
-   "blocker": "two workers are busy on WS-A1",
+   "next_action": "earth-stops records: rights/script-clearance.json for script v7.3 (independent reader; the present record is for v7.1), rights/assets.json, rights/disclosure.json; a hearing for voice/narration-verification.json (rewritten for v7.3, hearing HOLD)",
+   "blocker": "waits for a free worker slot (two at once)",
    "evidence": [
     "skills/earnalism-audiovisual/references/release-compliance.md"
    ],
@@ -167,9 +167,9 @@
    "dependencies": [
     "private hand-over of the bytes named in the manifests"
    ],
-   "status": "ACTIVE (read-only recovery first, by the writer's statement)",
-   "next_action": "integration owner: private byte hand-over when the owner's machine reattaches; review of the recovery documents",
-   "blocker": "the two historical masters (sha256 bd3c7f58..., dbfe765a...) are in no store the session can read; components survive",
+   "status": "ACTIVE: contract draft unfrozen with zero allocations; LC-01, 02, 04 to 08 closed; LC-03 open for the full film; a bounded proof for one shot (6 Colab units, zero retries) is proposed and its ledger basis reproduced by the integration owner",
+   "next_action": "writer: bounded proof contract draft for f01s010-4 with qualifying references; integration owner: one independent review, then the freeze and the reservation",
+   "blocker": "no accepted shot, scene or master; the two historical masters are in no readable store (any assembly carries a new hash); a full-film remake at the sensitivity case does not fit the 60-unit cap",
    "evidence": [
     "production/audiovisual/the-selfish-giant/**/.media.json: 28 objects, 62.7 MB",
     "production/audiovisual/selfish-giant-ref/**/.media.json: 30 objects, 41.0 MB, recorded 2026-12-17 (last principal write in this root)",
@@ -179,7 +179,7 @@
     "job_id": "sheets-selfish-giant-redo3-frost-20261216 (not run)",
     "reservation_authority": "Colab unit ledger production/audiovisual/allowance-ledger.json; the reservation is to be released or re-used by the integration owner on the writer's request"
    },
-   "handoff": "branch head e5d024f15ad6ec44ceb42d729187a393d8a86e6f (recovery and proposal documents; no new media)",
+   "handoff": "branch head 5718cd9cdf (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, bounded proof estimate, native observations of 26 of 62 mapped stills; no new media",
    "integration": "not started"
   },
   {
@@ -202,8 +202,8 @@
    "dependencies": [
     "GPU jobs reserved by the integration owner in the provider ledger (US$15 managed-GPU part: 7.47 counted)"
    ],
-   "status": "ACTIVE (read-only recovery first, by the writer's statement)",
-   "next_action": "writer: remediation proposal for f01s008",
+   "status": "ACTIVE, scene f01s008 HELD: shot 4 keeps its high defect after five rounds; two CPU composition proofs rejected by their writer",
+   "next_action": "writer: a controlled pose and silhouette solution for shot 4; no sixth paid round without the owner's words",
    "blocker": "shot 4 has the same high defect after five rounds",
    "evidence": [
     "production/audiovisual/thakurda/decisions.jsonl",
@@ -214,7 +214,7 @@
     "job_id": null,
     "reservation_authority": "docs/media-studio/spend/provider-ledger.jsonl through the runpod-jobs workflow; Colab first by the owner's standing instruction"
    },
-   "handoff": "branch head e5d024f15ad6ec44ceb42d729187a393d8a86e6f (recovery and proposal documents; no new media)",
+   "handoff": "branch head 5718cd9cdf (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, bounded proof estimate, native observations of 26 of 62 mapped stills; no new media",
    "integration": "not started"
   },
   {

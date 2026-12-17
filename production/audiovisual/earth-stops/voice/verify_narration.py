@@ -28,6 +28,7 @@ import argparse
 import difflib
 import json
 import re
+from fractions import Fraction
 import subprocess
 import sys
 from pathlib import Path
@@ -38,13 +39,6 @@ sys.path.insert(0, str(REPO / "skills" / "earnalism-audiovisual" / "software"))
 from eav.audiocheck import normalise  # noqa: E402
 
 TAKES = HERE / "takes-20261217"
-NUMBER = re.compile(r"\d")
-NUMBER_WORDS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
-                   "sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety "
-                   "hundred thousand million billion point half minus plus and a times x to the th "
-                   "first second third fourth fifth sixth seventh eighth ninth tenth".split())
-UNITS = set("km h kmh kilometres kilometers kilometre kilometer an hour per metres meters metre meter m s degrees "
-            "degree celsius c percent cm centimetres centimeters mm".split())
 VARIANTS = [("centre", "center"), ("metres", "meters"), ("kilometres", "kilometers"), ("colour", "color"),
             ("organise", "organize")]
 HOMOPHONES = [{"brake", "break"}, {"brakes", "breaks"}, {"braking", "breaking"}, {"noaas", "noahs"},
@@ -52,14 +46,109 @@ HOMOPHONES = [{"brake", "break"}, {"brakes", "breaks"}, {"braking", "breaking"},
 NAMES = {"deguen", "lasbleis"}
 
 
+SMALL = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen".split())}
+TENS = {w: 10 * (i + 2) for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+SCALES = {"thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9}
+ORDINALS = {w: i + 1 for i, w in enumerate(
+    "first second third fourth fifth sixth seventh eighth ninth tenth".split())}
+UNIT_ATOMS = {"km": ("km",), "kilometres": ("km",), "kilometers": ("km",), "kilometre": ("km",), "kilometer": ("km",),
+              "kmh": ("km", "h"), "h": ("h",), "hour": ("h",), "m": ("m",), "metres": ("m",), "meters": ("m",),
+              "metre": ("m",), "meter": ("m",), "s": ("s",), "cm": ("cm",), "centimetres": ("cm",),
+              "centimeters": ("cm",), "mm": ("mm",), "degrees": ("deg",), "degree": ("deg",), "celsius": ("c",),
+              "c": ("c",), "percent": ("%",)}
+UNIT_LINKS = {"an", "per", "a"}
+DIGITS = re.compile(r"[-+]?\d+(\.\d+)?$")
+
+
+def _cardinal(tokens):
+    """Value of a spoken or written cardinal as a Fraction, or None when the words are not one number."""
+    if not tokens:
+        return None
+    if DIGITS.match(tokens[0]):
+        value, rest = Fraction(tokens[0]), tokens[1:]
+        while rest and rest[0] in SCALES and value >= 0:
+            value, rest = value * SCALES[rest[0]], rest[1:]
+        return value if not rest else None
+    total = current = Fraction(0)
+    seen = False
+    last = None                       # what the previous number word was: "small", "tens", or None after a boundary
+    i = 0
+    while i < len(tokens):
+        t = tokens[i]
+        if t in SMALL:
+            if last == "small" or (last == "tens" and not 1 <= SMALL[t] <= 9):
+                return None           # "nineteen sixty", "twenty twelve": two numbers said in a row, not one
+            current, seen, last = current + SMALL[t], True, "small"
+        elif t in TENS:
+            if last is not None:
+                return None           # "twenty twenty", "nine twenty"
+            current, seen, last = current + TENS[t], True, "tens"
+        elif t == "hundred" and last == "small" and 1 <= current <= 9:
+            current, last = current * 100, None
+        elif t in SCALES and seen and current > 0:
+            total, current, last = total + current * SCALES[t], Fraction(0), None
+        elif t == "and" and seen and tokens[i + 1:i + 3] == ["a", "half"] and i + 3 == len(tokens):
+            return total + current + Fraction(1, 2)
+        elif t == "and" and seen and i + 1 < len(tokens) and (tokens[i + 1] in SMALL or tokens[i + 1] in TENS):
+            pass
+        elif t == "point" and seen and i + 1 < len(tokens):
+            digits = tokens[i + 1:]
+            if not all(d in SMALL and SMALL[d] < 10 for d in digits):
+                return None
+            return total + current + Fraction("0." + "".join(str(SMALL[d]) for d in digits))
+        else:
+            return None
+        i += 1
+    return total + current if seen else None
+
+
+def quantity(phrase):
+    """(kind, value, units) of a number-and-unit phrase, or None when it cannot be read as exactly one quantity.
+
+    kind is "n" (cardinal), "ord" (ordinal), "sci" (a power of ten: "times ten to the twenty ninth", "x 10 29") or
+    "unit" (units only, value None). A phrase this cannot read is never treated as a spelling form of another."""
+    t = phrase.split()
+    units = []
+    while t and (t[-1] in UNIT_ATOMS or (t[-1] in UNIT_LINKS and units)):
+        if t[-1] in UNIT_ATOMS:
+            units[:0] = UNIT_ATOMS[t[-1]]
+        t = t[:-1]
+    units = tuple(units)
+    if not t:
+        return ("unit", None, units) if units else None
+    if t[0] in ("times", "x") and len(t) >= 3 and t[1] in ("ten", "10"):
+        rest = [w for w in t[2:] if w not in ("to", "the")]
+        q = quantity(" ".join(rest))
+        return ("sci", q[1], units) if q and q[0] in ("n", "ord") and not q[2] else None
+    sign = 1
+    if t[0] in ("minus", "plus") and len(t) > 1:
+        sign, t = (-1 if t[0] == "minus" else 1), t[1:]
+        if t[0][0] in "+-":
+            return None
+    if t[-1] == "th" and len(t) == 2 and DIGITS.match(t[0]):
+        return ("ord", sign * Fraction(t[0]), units)
+    if t[-1] in ORDINALS:
+        head = _cardinal(t[:-1]) if len(t) > 1 else Fraction(0)
+        if head is None or (len(t) > 1 and head % 10 != 0):
+            return None
+        return ("ord", sign * (head + ORDINALS[t[-1]]), units)
+    value = _cardinal(t)
+    return None if value is None else ("n", sign * value, units)
+
+
 def is_form(a, b):
+    """True only when `a` and `b` are two ways of writing the same thing: the same number with the same unit, or
+    the same word in another spelling. Two different numbers are never a form of each other (finding VN-01)."""
     ta, tb = a.split(), b.split()
     if not ta or not tb:
         return False
-    both = ta + tb
-    if all(NUMBER.search(t) or t in NUMBER_WORDS or t in UNITS for t in both) and (
-            any(NUMBER.search(t) for t in both) or all(t in UNITS for t in both)):
-        return True
+    qa, qb = quantity(a), quantity(b)
+    if qa is not None and qb is not None:
+        return qa == qb
+    if re.search(r"\d", a + b):
+        return False                  # a number that cannot be read as one quantity is never waved through
     x, y = " ".join(ta), " ".join(tb)
     for u, v in VARIANTS:
         x, y = x.replace(v, u), y.replace(v, u)

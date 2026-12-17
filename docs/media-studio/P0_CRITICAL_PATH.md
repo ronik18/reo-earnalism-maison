@@ -76,77 +76,106 @@ adaptations, titles and thumbnails (P1, made from the accepted master before rel
 for generative lanes; E1 durable runtime; F1 adapter and F2 analytics; H1, I1; the other five sections' pilot
 previews; Thakurda Version 2 (held, section 5).
 
-## 4a. Checkpoint, 2026-12-17T11:56Z (the seven items the owner asked for)
+## 4a. Dashboard for both agents, 2026-12-17T17:06Z (asked for by the owner; replaces the 11:56Z checkpoint)
 
-Written by the principal from files and first-hand reads. Head at writing: `4a5330ae` plus this commit.
+Written by the principal from the files named, the remote branch heads, the pull requests and the supervisor's
+private queue (read-only). Head at writing: `24116515` on the remote plus this push. A status here is what the
+evidence shows; nothing is called accepted because a test passed.
 
-**1. Completed since the last checkpoint, with evidence.**
-- Owner's two messages of 17 Dec saved word for word (`OWNER_AMENDMENTS_20261217.md`), rules in `AGENTS.md`;
-  workstream registry `WORKSTREAMS.json` with its checker (8 workstreams, no path overlap), commit `71f4ed83`.
-- Narration corrected: script v7.1 (`flagship/earth-stops/script-v7.1.md`, checker exit 0, 1,395 words, source row
-  F-39 for the lunar day), passage 6 re-recorded and passage 8 re-made, selection in `voice/takes-20261217/takes-v2.json`,
-  whole-narration check `narration-verification-v2.json` and `narration-evaluation-v2.md`, commit `c9dea3c3`.
-- Timing v2 from the measured takes: master 9:16.6 (556.58 s, 13,358 frames), every plan rule PASS with one recorded
-  override (moving-render budget 46.0 s), `timing/timing-v2.json`. Corrected at `10f03beb`: shot rows 31 to 64
-  started two words early (the tool counted the replaced sentence by its old length); regenerated, totals unchanged,
-  moving shots now 360, 238 and 456 frames (43.92 s newly rendered), 21 timing tests pass.
-- Earth round 5, the plan's five cloud-free plates and vector look proof v2 rendered (commit `d88e8405`; makers' state:
-  234 render tests and 271 vector tests pass on the principal's run; not yet independently reviewed).
-- NASA assets: the 5400x2700 day map and the 2048x1024 cloud map fetched from NASA's own hosts with byte counts and
-  sha256 (the 21600x10800 day map is being fetched by the round 6 worker); NASA's media-usage page fetched and hashed.
-- Release-decision interface for the skill (`references/release-compliance.md`, schema `eav.release-decision/1`,
-  eleven mandatory gates, PASS, HOLD or FAIL, fail closed), commit `4a5330ae`.
-- Codex's three hand-backs received and dispositioned (`supervision/CODEX_FINDINGS.md`); 30 Selfish Giant reference
-  files that existed only in this container pushed to the private store by hash.
+**1. Who owns what, and what is happening now** (`WORKSTREAMS.json`; checker: 8 workstreams, no path overlap)
 
-**2. Outstanding P0 blockers.**
-- Picture: the Earth scene has not met R01 to R06 (round 4: one high defect, the cloud layer; round 5 unreviewed;
-  round 6 with real cloud data running). The diagram look has not passed its roll-out bar (review running).
-- Sound: no music exists; the music job waits on the production record, which waits on the script clearance.
-- Narration: not accepted (item 3).
-- Compliance: the gate module is not built; no clearance, rights or disclosure record exists for this title.
-- Moving clips (45.4 s, 1,089 frames): no measured GPU time yet; the round 6 worker measures seconds per frame.
+| Workstream | Writer | State now |
+|---|---|---|
+| WS-A1 Earth flagship (P0-01 to P0-13) | Claude | Earth round 7 being made; timing version 3 worker starting; look proof v5 reviewed: bar not met (1 NEAR, 2 BELOW with one high defect each), sixth round decided |
+| WS-A2 shared state, skill, mirror | Claude | active; this push |
+| WS-A3 release gate (PASS, HOLD or FAIL) | Claude | module built and reviewed by Codex (RG-01 to RG-03 closed); no title has a decision; earth-stops records unwritten |
+| WS-A4 acceptance of the literary films | Claude | waiting: no media has been handed back for a verdict |
+| WS-B1 The Selfish Giant | Codex | draft PR 142 at `5718cd9c`: recovery, unfrozen contract draft, bounded one-shot proof proposed; no new media |
+| WS-B2 Thakurda Version 2, scene f01s008 | Codex | HELD at shot 4 (same high defect after five rounds); a controlled pose solution is being worked on paper |
+| WS-C reference fixes, patch detection | Codex | integrated (`85a24186`, merge `dd0a2d0f`); detector thresholds synthetic: VALIDATION PENDING |
+| WS-D release queue, record, analytics | Codex | integrated (`223ec184`, merge `14ea73fd`; F1 lock fix `62de423a`); offline only, nothing activated |
 
-**3. Narration and script acceptance.**
-- Narration: NOT ACCEPTED. What the machine can check is clean (0 defects across 12 takes by two recognisers; the
-  owner's sentence is heard as written; "core" is heard as "core"). Open: nothing that hears has judged naturalness,
-  feeling, pace and pauses; three passages run 13 to 23 per cent slower than the overall pace; the pause before passage 11 is
-  0.92 s short; two surnames in passage 8 cannot be confirmed by a recogniser; every take sits near -24 LUFS and is
-  brought to the contract's -14 LUFS in the mix, not before.
-- Script: editorial approval of v7 by the owner; v7.1 carries the owner's own sentence. Factual verification: the
-  factual sentences of v7 are sourced and were twice independently reviewed; the new sentence has its source row. Originality,
-  ownership and legal release clearance: NOT DECIDED; no record yet (`rights/script-clearance.json` to be written by an
-  independent reader, five separate decisions, no worldwide guarantee).
+**2. Done, independently verified, remaining**
 
-**4. NASA assets and compliance.**
-- Obtained and verified by bytes, dimensions and sha256: Blue Marble day map 5400x2700; cloud map 2048x1024 (NASA's TIFF).
-- Not obtained: the 8192x4096 cloud file (NASA's server reset the connection; the other NASA path returns 404). The
-  2048 file is real NASA cloud data and is in use; the larger file is asked of Codex from the owner's machine, by hash.
-- Usage: NASA's page states its material is generally not copyrighted in the United States, asks for acknowledgement,
-  forbids implied endorsement and excludes the insignia. That is a United States statement, not a clearance for six
-  regions; the per-asset record (`rights/assets.json`) and the credit line in the description are still to be written.
-  No NASA logo appears in any frame; rendered pictures are described as renders made from NASA data, never as NASA
-  photographs.
+- Done and independently checked: script wording through v7.3 (two independent factual reads, owner's editorial approval of
+  each wording; S41 found SUPPORTED); plan v4 with amendment 2 (independent read, six changes applied); release gate
+  (Codex review); WS-C and WS-D code (principal's review and re-probe); F1 offline core (four review rounds); narration
+  verifier after VN-01 (fixed here, 50 regression cases; Codex's re-check pending).
+- Done, maker's state only: twelve narration takes for v7.3 (recognisers agree with the script; unheard); Earth round 7 (being made); contract v2 (draft); Selfish Giant contract (draft).
+- First-film gates verified for the current script: 1 of 13 (P0-03, wording). P0-04 was verified for script v7 and
+  must be frozen again as contract v2. P0-02 has two open sentences (S43 paraphrase unverified; S64 primary report
+  unopened). Everything from P0-05 on is open.
+- Remaining for the flagship, in order: timing v3 and six diagram re-specs; clearance second pass, asset and
+  disclosure records; contract v2 freeze; Earth scene and diagram look to their bars; moving clips (a faster route
+  than the measured 220 CPU hours); music; mix; assembly and captions; independent whole-film review; hearing; gate
+  decision; the owner's release decision.
 
-**5. Rendering and assembly readiness.**
-- Stills: 13 plates of the plan have shot files; 5 rendered cloud-free, 8 cloud-dependent ones are in round 6.
-- Clips: three shot files written by the round 6 worker; render waits on the measured time and a GPU (Colab first).
-- Diagrams: 18 vector specs, timed to v1; they are re-timed to v2 after the look review, then rolled out or revised.
-- Assembly (`film.py`, captions, description): not started; needs accepted picture, narration and mix.
+**3. Production readiness of the three titles**
 
-**6. Owner-only decisions still open.**
-- Listen to the corrected narration (`narration-preview-v2.mp4`, sent), or allow one audio-capable model review.
-- The two surnames in passage 8: keep them, or cite the work without them (a script change).
-- Confirm the narrator voice may be used commercially on the current plan (the record says "owner to re-confirm").
-- Authorship and ownership of the script, and the synthetic-content disclosure: asked once, with the clearance record.
-- Release: upload by hand, or the YouTube consent and a standing authorisation. Merge of pull request 136.
+| Title | Script | Voice | Picture | Music, mix | Master | Release gate |
+|---|---|---|---|---|---|---|
+| Earth flagship | v7.3, wording approved; facts 2 sentences open; originality, ownership, legal: HOLD | recorded, machine-checked, unheard | stills near but below bar after 6 reviewed rounds; diagrams at round 5: 1 NEAR, 2 BELOW (two new high defects, both fixable), 0 MEETS; no moving clip | none | none | would HOLD today |
+| The Selfish Giant V2 | public-domain text confirmed against Gutenberg | surviving components only | 26 of 62 recovered stills observed, 22 held; no accepted shot | not assessed | none (old masters unrecoverable) | not applicable yet |
+| Thakurda V2 | existing | existing V1 narration; a Bengali listener still needed | pilot scene held: 9 of 10 shots have a candidate without a high defect, shot 4 does not | not started | none (V1 REJECTED, 41 reasons) | not applicable yet |
 
-**7. Estimate to a publication-ready flagship (a judgement from today's pace, not a commitment).**
-- Earliest first assembled master: 19 December 2026, if round 6 reaches the references without another round, the
-  look review allows roll-out, a GPU is allocated for the clips and the music job runs once. Each "if" that fails adds
-  about half a day to a day.
-- Earliest independent acceptance: 20 to 21 December 2026, assuming one fix round after the whole-film review.
-- Publication-ready also needs the owner items in 6; those are not in the estimate. Confidence: low to medium.
+**4. Open P0 defects and release blockers**
+
+- Earth picture below references R01 to R06; diagram look below its roll-out bar; both in work.
+- Narration not heard by anyone or anything that hears.
+- S43 needs an independent SUPPORTED verdict or an owner-approved rewording (passage 7 would be recorded again).
+- Clearance record is for script v7.1 (five decisions, all HOLD); `rights/assets.json` and `rights/disclosure.json` unwritten.
+- No music, no moving clips, no assembly.
+- Literary: Thakurda shot 4; Selfish Giant has no accepted shot and no frozen contract; the full-film remake at the
+  sensitivity case does not fit the title's 60-unit cap.
+- Patch detector unvalidated on real patches (one severe real patch goes unflagged).
+
+**5. Branches and what waits for integration**
+
+- `claude/wonderful-bardeen-s9k90x` (draft PR 136 into main): everything of Claude's and every integrated Codex delivery.
+- `codex/literary-v2-20261217` (draft PR 142 into the work branch): not integrated; waits for a frozen contract and reviewed media.
+- `codex/reference-fixes-20261217`, `codex/release-automation-20261217`, `codex/f1-concurrency-20261217`,
+  `codex/youtube-release-offline-20261217`: integrated; nothing pending on them.
+- Not part of this programme: PR 140 (another session, one website test).
+
+**6. Media acceptance against test completion**
+
+- Media accepted: none. No shot, scene, narration, mix or master of any of the three titles is accepted.
+- Tests: CI green on `cd3f487b` (both jobs); `24116515` was still running when read. Locally: 298 vector, 71 timing
+  and verifier, 170 skill (prove, audio-check, media store). These show the tools work; they say nothing about quality.
+
+**7. Allowances** (figures of provider accounts are not written here; see the chat report)
+
+- Narration: title at 8,021 of 11,700 credits; the account's included credits cover the remainder (read 16:53Z).
+- Managed GPU (RunPod part of the pilot envelope): 7.47 of 15 counted, none reserved; bills not reconciled.
+- Gemini: live review BLOCKED by the owner; nothing spent beyond the four smoke tests. Runway: unused.
+- Colab: Selfish Giant edition 37.57 of 60 lifetime units counted.
+- The session's own model allowance cannot be read from inside the session.
+
+**8. When each film could be ready, from the evidence**
+
+- Earth flagship: no date is supported yet. Six reviewed Earth rounds and five look rounds in about a day and a half have
+  not met their bars (look v5 failed on two new high defects). If Earth round 7 and look round 6 pass their reviews, the remaining chain (roll-out, clips on a GPU, music,
+  mix, assembly, whole-film review) is two to four working days: 21 to 23 December at the earliest. If either fails,
+  add one round (three to five hours each) per failure. The hearing is the owner's and can run in parallel.
+- The Selfish Giant V2: unknown. The first measurable step is the one-shot proof (about 1.8 compute hours once its
+  contract is frozen and references qualify). A full-film plan that fits the cap does not exist yet.
+- Thakurda V2: unknown. One scene of the film is held on one shot; no route to a clean shot 4 is proven.
+
+**9. Owner decisions needed now**
+
+- One only: listen to the v7.3 narration preview (sent in the chat), or say that an audio-capable review may be
+  used. Everything else (ownership statement, voice licence confirmation, disclosure, publication consent, merge) is
+  needed at the release step, not today.
+
+**Duplicated work, stale records, conflicts found**
+
+- Duplicated work: none active. (The second RunPod adapter of 16 Dec was withdrawn then.)
+- Conflicting ownership: none; Codex found VN-01 in a Claude path and did not edit it.
+- Stale and now corrected in this push: `WORKSTREAMS.json` (WS-A1, WS-A3, WS-B1, WS-B2 status and heads),
+  `CHECKPOINT.json`, `LIVE_STATUS.md` running line, this section. Still stale and marked so: the P0 table in section 3
+  (rows P0-05, P0-08, P0-12 describe the morning's state) and the top rows of `LIVE_STATUS.md` from 16 Dec.
+- Historical, not wrong: `prove/contract-v1.json` is frozen for script v7 and stays untouched; contract v2 replaces
+  it only when frozen.
 
 ## 4. Dashboard (2026-12-17T04:34Z; superseded where 4a differs)
 
