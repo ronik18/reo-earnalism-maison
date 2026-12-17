@@ -1,6 +1,6 @@
 # What Would Happen If Earth Stopped Rotating? Narration, reading copy of script v7
 
-Made from `script-v7.md` by removing the source tags; that file is the record. 1,393 spoken words, about 9 minutes. Draft for the owner's approval; not approved.
+Made from `script-v7.md` by removing the source tags; that file is the record. 1,393 spoken words, about 9 minutes. Approved by the owner on 17 December 2026 as the narration text ("Approve script v7").
 
 ## HOOK (0:00-0:15)
 
