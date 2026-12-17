@@ -1,0 +1,110 @@
+# The Selfish Giant — V2 recovery hand-back
+
+WS-B1, 17 December 2026. Base/ownership: 71f4ed83. This is recovery and
+production preparation; no master has been watched, heard or accepted by Codex.
+
+## Actual recovery state
+
+Two records name `film/film-01/film-01.mp4`, both 912.840604 seconds, 62 clips and
+15 scenes. They are distinct historical versions, not two currently verified files:
+
+| SHA-256 | Recorded bytes | Current local bytes | Private manifest entry |
+|---|---:|---|---|
+| bd3c7f58a67ea73ea4ec5345b7e0684ef1ac61bd8722f472ff73e067f160c579 | 298724056 | absent | absent |
+| dbfe765ac47bd3db37cc4a89cb6489184453a09cade77ac924af379585da684d | 307762901 | absent | absent |
+
+The current technical QC names the second hash, with listening unassessed. The
+prepared old-title manifests cover 28 objects / 62,709,293 bytes and **no MP4
+master**. The new reference root has 30 objects / 40,956,721 bytes. None of those
+entries proves recovery of either master. Preserve a surviving master under its
+hash during private handover; never restore two hashes over the same path. The
+newer master is a review candidate, not presumed to be the better cinematic film.
+The principal is preparing private byte delivery; no new credential is requested.
+
+Frost redo3 `sheets-selfish-giant-redo3-frost-20261216`: queued with an existing
+Colab reservation; no run/output/settlement is recorded. The principal records
+NOT RUN as far as the evidence shows, with an expired waiter. Codex also found
+the exact job and batch Drive folders empty. No duplicate generation was started.
+The integration owner retains reservation settlement and any later dispatch.
+
+## Preservation and remediation
+
+`remediation-matrix-20261217.csv` has all 62 planned shot keys, chosen historical
+source hashes, all 22 held slots and their substitutions. Nineteen substitutions
+stay in the scene; three f01s013 slots reuse f01s012-1. Those three are priority
+fidelity checks, not accepted substitutes for their own dramatic beats. All
+unheld slots remain preserve-if-qualified; no image is labelled clean without
+native-size review. R9/R10/touch-up picks are reconciled in the matrix. The older
+unpicked retouch batch is not silently adopted.
+
+| Material | Preserve now | Reuse condition / remediation |
+|---|---|---|
+| 32 English source paragraphs | Exact existing source unchanged | Fresh ordered body comparison matches Gutenberg #902 after documented NFC/whitespace normalization and removal of picture annotations. |
+| Narration and 103-unit timing map | Originals and provenance | Recover actual narration; complete listening and exact source alignment, expressive delivery, pauses, intelligibility. No narration redo from missing bytes alone. |
+| Four music cues and mix | Original cue/mix hashes | Recover and listen; verify pinned model/provider terms, output provenance, rights, transitions, ducking and true peak. Older technical loudness pass is insufficient. |
+| Stills and reference sheets | Original hashes and accepted references | Native-size anatomy, identity, clothing, season, location and source-beat checks; use the reference profile without copying reference artwork. |
+| Held/substituted shots | Historical holds unchanged | Review original and alternatives first. Regenerate only the failed semantic beat, under a new bounded job specification and canonical reservation. |
+| Two historical masters | Both records retained | Recover whichever bytes actually survive, hash/ffprobe them, inspect the complete highest-quality candidate. Never claim the absent version was viewed. |
+
+V2 direction follows `stories-that-stay`: emotional character action, stable
+identity and age progression, natural posture/anatomy, deliberate framing and
+motivated light; coherent spring/winter transitions, controlled native acting
+motion and an expressive, source-faithful ending. Still-image pans alone do not
+prove native acting. Use the twelve peach trees, the bird/song and seasonal
+turns, the Giant's change and the boy's source-bound final appearance faithfully.
+Preserve narrative breathing space; no cross-scene filler to hide a missing beat.
+The frozen profile's 90 threshold, 80 dimension floor and hard gates stand.
+
+Before new production, prepare the title's V2 contract from the existing Stories
+profile and submit it for the applicable independent/frozen-contract procedure.
+Do not retroactively certify the old masters under a newly drafted contract.
+
+## Exact source and rights investigation
+
+Edition `55a3f5e3-f713-40b2-a873-942cd97bb1b7`, revision
+`3988156b-2eee-4839-b542-2d3b8b253307`; source JSON hash
+`1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf`.
+Fresh public file hash and comparison procedure are in
+`source-comparison-20261217.json`: all 32 retained paragraphs match the story
+body, 8,563 normalized characters, with no textual differences.
+
+[Gutenberg #902](https://www.gutenberg.org/ebooks/902) identifies Wilde (1854–1900)
+and US public-domain status. Its [text](https://www.gutenberg.org/cache/epub/902/pg902.txt)
+reproduces a **1910 seventh impression**, with first publication in May 1888;
+record that distinction rather than calling these bytes an 1888 first edition.
+Fresh file hash `77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da`
+differs from the historical complete-file intake hash; the story-body equality
+is independently verified, not whole-file identity. Do not adopt the book's
+illustrations, cover or typography from this text comparison.
+
+The underlying published English text's age and author dates support expired
+economic copyright terms under the following current official sources. This
+does not clear separately generated AV assets, voice, score, trademarks, moral
+rights/attribution obligations or owner release authority:
+
+| Active territory | Official term evidence |
+|---|---|
+| IN | [Copyright Act s22](https://copyright.gov.in/Copyright_Act_1957/chapter_v.html): author life plus 60 years. |
+| US | [Copyright Office](https://www.copyright.gov/what-is-copyright/): pre-1931 US publications expired; #902 separately declares this work public domain in the USA. |
+| GB | [CDPA s12](https://www.legislation.gov.uk/ukpga/1988/48/section/12): author life plus 70 years. |
+| SG | [Copyright Act 2021](https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1): identified authorial works, generally author life plus 70 years. |
+| PH | [IPOPHL](https://www.ipophil.gov.ph/copyright/): generally author life plus 50 years for literary works. |
+| TH | [DIP-hosted Act, s19](https://www.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf): generally author life plus 50 years; hosted English translation is informational. |
+
+The source's `rights.reader` allows preview/read only. It is not an AV licence
+or release decision. Bind the source-term evidence and every actual AV asset
+to the principal's release compliance record. No release is authorized here.
+
+## Next dependency-complete actions
+
+1. Private handover of surviving master(s), narration/mix/cues, contact sheet,
+   selected stills and rejected patches, all by recorded hash. Principal can
+   report a missing historical master honestly rather than recreate it silently.
+2. Complete native-size and temporal/listening review; rank remediation by
+   actual cinematic/source defects. Freeze the applicable V2 acceptance contract.
+3. Derive a minimal regeneration batch and resource forecast from that review;
+   principal reserves/dispatches under the shared policy. Submit actual V2 master
+   and hashes to Claude for reciprocal whole-film assessment.
+
+No paid call, GPU job, reservation change, publication or claim of AV acceptance
+was made by this recovery package. Media-dependent ETA is pending byte delivery.
