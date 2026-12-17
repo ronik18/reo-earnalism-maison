@@ -481348,6 +481348,48 @@
       },
       "path": "jobs/edit-thakurda-v2-f01s008-round3a-20261217/edit.ipynb",
       "sha256": "efc0f3dd1623f795a15d2f3fa67b8ec41ebbd642e0ddcc9f1c93c3e36b6365eb"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.628749999999999,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round3b-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round3b-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round3b-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round3b-20261217/edit.ipynb",
+      "sha256": "4f5342325ed54191c6d4e093f28814cd98a674f2ab3d799e02e7d3d50816dd42"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.628749999999999,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round3c-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round3c-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round3c-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round3c-20261217/edit.ipynb",
+      "sha256": "cc1095bb4144e1bcf470b22bb2124d635f8deb4e007d51ab2330751f157a0acf"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 3.4787500000000002,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round3d-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round3d-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round3d-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round3d-20261217/edit.ipynb",
+      "sha256": "1b75671d320c758bc49f8cbd75088f7d807488508eb699ae227ec71ca439c7ab"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -530599,6 +530641,66 @@
       "at": "2026-12-17T00:01:21.517621+00:00",
       "detail": {
         "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T00:09:00.379224+00:00",
+      "detail": {
+        "forecast_units": 4.628749999999999,
+        "job_id": "edit-thakurda-v2-f01s008-round3b-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T00:09:00.869591+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round3b-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T00:09:02.784085+00:00",
+      "detail": {
+        "forecast_units": 4.628749999999999,
+        "job_id": "edit-thakurda-v2-f01s008-round3c-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T00:09:03.283715+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round3c-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T00:09:05.181695+00:00",
+      "detail": {
+        "forecast_units": 3.4787500000000002,
+        "job_id": "edit-thakurda-v2-f01s008-round3d-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T00:09:05.671929+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round3d-20261217",
         "kind": "edit",
         "target": "film-01"
       },

@@ -1,13 +1,13 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T00:05:25Z",
+  "heartbeat_at": "2026-12-17T00:09:20Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "ada2fcf2e44ecdaafb86a1db9b964da35bc40f06",
+  "head_when_written": "f17b64608501f16582548cdc6567901b59670f66",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-16T22:54Z",
+  "checkpoint_at": "2026-12-17T00:09Z",
   "next_package": "G3",
-  "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots). Iteration 1: leg 1 (shots 1-5) ran on RunPod and was reviewed independently: 0 of 10 clean, the room of the plate lost in 9; only shot 2 c2 has no high defect. Its leg 2 was superseded unrun. Iteration 2: the seven people shots carry rewritten instructions that name the room (specs/v2-f01s008/edit-spec-r2.json, hand-edits-r2.json). The 14-candidate request was refused by the balance check before any pod; it is split: leg a (shots 1, 3, 4, 5, 7) is running on RunPod; leg b (shots 8, 9 and the reframes 6, 10; specs/v2-f01s008/edit-spec-r2b.json) is not built. Next: (1) when leg a ends, fetch and merge, `modal-fetch`, `import`, log forecast against settled cost; (2) `check-candidates`, `still-review sheet`, independent review against the plate and anchors, `still-review record`; (3) if the room now holds, build leg b with the same wording (fix what the review names first) and change the compose template in eav/refsheets.py with this evidence; if it does not, stop spending and take the two-pass route to the owner as a design question; (4) leg b: six Colab attempts before any staging, then RunPod, a leg of at most 11 candidates fits the balance the workflow read; (5) pick, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json). The contract allows three iterations.",
+  "next_step": "G3 (Thakurda Version 2, scene f01s008, ten shots), third and last iteration under the contract. Done: iteration 1 leg 1 (0 of 10 clean, room lost); iteration 2 leg a with instructions that name the room (room holds in 10 of 10; 2 of 10 without a high defect; shot 1 has two candidates with medium defects only; shot 2 c2 of leg 1 likewise). Round 3 (specs/v2-f01s008/edit-spec-r3.json, hand-edits-r3.json) fixes Kailas babu's identity in the two-sheet shots, the dark window and the visible faces of shot 5. It runs as four RunPod legs because the balance the workflow reads covers only small worst cases, one at a time, each requested after the one before has settled: a (shots 4, 7, 5) is running; b (8, 9), c (6, 10) and d (3) are built, not requested. The six Colab attempts of 23:42 to 00:04 UTC stand for the round. After each leg: fetch and merge, `modal-fetch`, `import`, `check-candidates`, `still-review sheet`, independent review, `still-review record`, decisions row. When all four are in: pick the candidate of each shot without a high defect, compare with Version 1 shot by shot (specs/v2-f01s008/baseline.json), and report what the three iterations did and did not reach. Then change the compose template in eav/refsheets.py with this evidence (name the room and its features, describe each character by traits when two sheets are given, name the sky by day), with tests, through a worker. If the balance check refuses a leg, stop and tell the owner; no recharge is authorised.",
   "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 5,
