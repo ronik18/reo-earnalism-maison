@@ -111,3 +111,4 @@
 {"at": "2026-12-17T00:38Z", "package": "G3", "event": "gpu_requested", "detail": "edit-thakurda-v2-f01s008-round3b-20261217 (shots 8 and 9, 4 candidates) requested on RunPod, US$7.30 reserved.", "model": "principal"}
 {"at": "2026-12-17T00:45Z", "package": "G3", "event": "review_recorded", "detail": "f01s008 round 3 leg a: 6 pictures imported and independently reviewed, 0 of 6 clean, every candidate has a high defect; leg b is running on RunPod.", "model": "principal"}
 {"at": "2026-12-17T00:59Z", "package": "G3", "event": "gpu_requested", "detail": "edit-thakurda-v2-f01s008-round3c-20261217 (shots 6 and 10, 4 candidates) requested on RunPod, US$7.30 reserved.", "model": "principal"}
+{"at": "2026-12-17T01:01Z", "package": "G3", "event": "review_recorded", "detail": "f01s008 round 3 leg b: 4 pictures imported and independently reviewed; shot 8 c1 and shot 9 c1 have no high defect; leg c is running on RunPod.", "model": "principal"}

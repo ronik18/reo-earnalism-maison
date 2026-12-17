@@ -2840,6 +2840,172 @@
    "at": "2026-12-17T00:41:28Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "fce25df96c8c5e4852c8aee4729390824f8c0a190bdffbbb2837640a8c9b6865": {
+   "key": "f01s008-8--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "He looks up and sideways with an open mouth, which reads as talking or wonder rather than drawing himself up with a pleased smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The chouki is a plain plank bench with bare legs, unlike the carved wooden chouki of the room plate, and the white sheet only trails over its edge.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The shot is a wide full-body view of the seated man and the room rather than a medium shot.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The fingers of both hands resting on the lap are slightly stubby and blurred, with the left hand's fingers crowded together.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "place",
+     "detail": "The room is much brighter and plainer than the plate, with no shadow modelling, and a pink step block sits at the right edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "4423726fff31e39f3eaef358f8301973aefd4353fbc6e3a8ae06c13326616cc2": {
+   "key": "f01s008-8--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "face",
+     "detail": "The eyes are malformed: the eye on the viewer's left is a blank white shape with no clear pupil and the other is a small distorted oval, giving a wall-eyed look.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The two hands on the knee are overlapped and tangled, with finger shapes that cannot be counted as five on each hand.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "props",
+     "detail": "He sits on a small chair-like wooden seat with a back and carved ends, not the low chouki with a white sheet; there is no white sheet at all.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "His body is twisted awkwardly on the edge of the seat, with the right leg and foot sticking out and the pose not reading as sitting upright and drawing himself up.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The kurta and dhoti are a cream-yellow rather than white and the chadar stripes are pinkish rather than grey.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "framing",
+     "detail": "The shot is a wide view of the whole room with the man small in it, not a medium shot.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The wall is blown out to flat white and the sky in the window is an unnaturally saturated cyan, with the red floor lacking any daylight shading.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744": {
+   "key": "f01s008-9--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "The expression is an anxious, raised-brow, open-mouthed look upward rather than an encouraging warm coaxing smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "The crown of his head is bare with grey hair only at the sides, whereas the reference elder neighbour has short grey hair covering the top; his eyebrows are also dark grey-brown and heavy.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artifact",
+     "detail": "A stray hair strand sticks up at the top right of the head against the window bars.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "The shirt reads pale pinkish-lilac rather than white and its collar is not shown, so the costume differs from the reference.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
+  "962401080bcf4ccfcc5f01e43dc685c541c5c276572cbf4fd4c12df61ef277e3": {
+   "key": "f01s008-9--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "His hair is dark brown-grey and flat, not grey-white, and the moustache is a curled-up handlebar rather than the large drooping grey-white moustache of the elder neighbour, so he reads as a different man.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "subject",
+     "detail": "He is in near profile looking away from the camera with a small open mouth and no visible warm coaxing smile.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "The jaw, neck and nose are oddly stretched, with a long sloping neck and a blunt chin.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "props",
+     "detail": "The chadar is a tan-beige band across the chest, not the cream chadar over the left shoulder, and the shirt has long vertical stripes with no visible collar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artifact",
+     "detail": "A stray hair strand sticks up near the top right of the head and a thin vertical crack line runs down the wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T01:01:28Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
    "key": "f01s019-11",
    "kind": "still",
