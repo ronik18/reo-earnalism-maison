@@ -1,27 +1,27 @@
 {
- "at": "2026-12-17T17:19Z",
+ "at": "2026-12-17T17:34Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "8361383a",
+ "last_verified_remote_commit_before_this_checkpoint": "68849c51",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "none of the principal's after this push; the Earth round 7 maker has files in flight under docs/media-studio/render/ (not render/vector/): commit by path after its hand-back",
+ "uncommitted_work": "none of the principal's after this push; the look round 6 worker has files in flight under docs/media-studio/render/vector/ (commit by path after its hand-back)",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "Earth round 7 maker (brief-earth-round7.md in the session scratch folder), started about 15:17Z",
-  "vector look round 6 worker (brief-look-v6.md), started about 17:27Z; edits only docs/media-studio/render/vector/"
+  "vector look round 6 worker (brief-look-v6.md), started about 17:19Z; edits only docs/media-studio/render/vector/",
+  "independent reviewer of Earth round 7 (brief-earth-round7-review.md), started about 17:34Z; writes docs/media-studio/render/evidence/earth-ref-stills-review-round7-20261217.md"
  ],
  "agents_note": "At most two at once. Read WORKSTREAMS.json before editing any path; Codex owns WS-B1, WS-B2, WS-C and WS-D paths.",
  "next_package": "P0-03/P0-04 chain for script v7.3: timing v3 and six vector re-specs, clearance second pass with asset and disclosure records, contract v2 freeze; P0-05 Earth round 7 hand-back and a fresh independent comparison; look v5 review result",
- "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Timing version 3 is committed (ec61b307): master 8:50.3, 12,726 frames; 18 vector specs re-timed; shots 10, 25, 30, 33, 35, 60 re-specified from amendment 2 (maker's state). Narration: twelve v7.3 takes recorded and machine-checked (11 CLEAN, 1 NAME-CHECK), preview v3 sent to the owner, NOT accepted until heard. Look round 6 is running (V38 decision: 'stopped' fades at the hand-off, 'ground' stays). Contract-v2.json is a corrected DRAFT and is NOT frozen: the freeze rule lists twelve changed mandatory rows against v1 (five requirements, seven scenes; all follow the owner's approved wording, none lowers a bar per the independent read) and needs the owner's own words; the owner was asked at about 17:20Z. On a yes, run prove-freeze with --by root and the owner's exact words as --owner-quote; never supply a quote the owner did not give for this. NEXT when a slot frees: (1) after the Earth round 7 hand-back: run the render tests with RENDER_PYTHON and EARTH_DATA_DIR set, view the two round 7 contact sheets, commit by path, start a fresh independent comparison against R01 to R06; the Earth lane's test_plates.py, author_shots.py and mv-3.json still name timing-v2 and must move to timing-v3 (moving shots now total 41.79 s); (2) clearance second pass for v7.3 with the S43 re-read, rights/assets.json and rights/disclosure.json (brief-clearance-v2.md, independent reviewer); (3) after the look round 6 hand-back: a fresh independent review against look-spec-v1 section 11.",
+ "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Timing version 3 is committed (ec61b307): master 8:50.3, 12,726 frames; 18 vector specs re-timed; shots 10, 25, 30, 33, 35, 60 re-specified from amendment 2 (maker's state). Narration: twelve v7.3 takes recorded and machine-checked (11 CLEAN, 1 NAME-CHECK), preview v3 sent to the owner, NOT accepted until heard. Look round 6 is running (V38 decision: 'stopped' fades at the hand-off, 'ground' stays). Contract-v2.json is a corrected DRAFT and is NOT frozen: the freeze rule lists twelve changed mandatory rows against v1 (five requirements, seven scenes; all follow the owner's approved wording, none lowers a bar per the independent read) and needs the owner's own words; the owner was asked at about 17:20Z. On a yes, run prove-freeze with --by root and the owner's exact words as --owner-quote; never supply a quote the owner did not give for this. Earth round 7 is committed as its maker's state (ccca93ce; 326 render tests pass) and is under independent review. NEXT when a slot frees: (1) clearance second pass for v7.3 with the S43 re-read, rights/assets.json and rights/disclosure.json (brief-clearance-v2.md, independent reviewer); (2) after the look round 6 hand-back: a fresh independent review against look-spec-v1 section 11; (3) after the round 7 review: decide the next Earth round or a change of approach for the limb views R02 and R03, build the ray-pass cache for the moving shots (maker's estimate: about 17 hours for three clips against 55), and move the Earth lane's shot files and tests from timing-v2 to timing-v3 (MV-1 is 358 frames in v3); (4) one independent review of Codex's bounded Selfish Giant proof draft (PR 142 at 6d5d24a5).",
  "then": "Production record for earth-stops (series source, fact check, rights) after the clearance record; music job Colab first then RunPod inside the managed-GPU part; clips on a GPU after the measured time; mix to -14 LUFS; audio-check; assembly and captions; independent whole-film review; rights/assets.json and rights/disclosure.json; release decision by the gate; the owner's release decision.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
-  "fresh independent comparison of Earth round 7 against R01 to R06 (after its hand-back)",
   "script clearance second pass for v7.3, S43 re-read, rights/assets.json and rights/disclosure.json (independent reviewer; brief-clearance-v2.md)",
   "fresh independent review of look proof v6 (after its hand-back)",
-  "Codex: bounded proof contract for the Selfish Giant, then one independent review before its freeze"
+  "Earth lane: ray-pass cache, timing-v3 frame counts, next round per the round 7 review",
+  "one independent review of Codex's bounded Selfish Giant proof draft (PR 142 at 6d5d24a5, readiness HOLD)"
  ]
 }
