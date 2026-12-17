@@ -1,0 +1,126 @@
+"""Derived-record tests use synthetic acceptance fixtures, never actual AV certification."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from eav import prove, release_record as r
+
+NOW = "2026-12-17T11:00:00Z"
+
+
+class RecordTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.film = self.root / "film.mp4"
+        self.film.write_bytes(b"synthetic-film-fixture")
+        self.sha = hashlib.sha256(self.film.read_bytes()).hexdigest()
+        self.ev = self.root / "review.txt"
+        self.ev.write_text("synthetic fixture review, not real acceptance")
+        doc = prove.skeleton("fixture", "A synthetic fixture film for tests")
+        doc.update(audience={"who": "adults"}, promise="test fixture", journey=["start", "end"],
+                   requirements=[{"id": "R-fact", "area": "fact", "text": "fixture", "kind": "objective",
+                                  "mandatory": True, "threshold": "zero", "procedure": "inspect fixture"}],
+                   rejection_criteria=[{"id": "X-mark", "text": "fixture watermark"}],
+                   scenes=[{"scene": "s001", "expectation": "fixture", "must_show": ["fixture"], "must_not_show": []}],
+                   budget={"iterations_max": 3, "colab_cu_max": 100, "modal_usd_max": 10,
+                           "hosted_credits_max": 0, "wall_hours_max": 24})
+        p = prove.contract_path(self.root, 1)
+        p.parent.mkdir(parents=True)
+        p.write_text(json.dumps(doc))
+        prove.freeze(self.root, 1, "fixture-writer", NOW)
+        prove.register_version(self.root, "v1", self.sha, by="fixture-writer", film_path="film.mp4", duration_s=6,
+                               manifest=["review.txt"], spend={k: 0 for k in prove.SPEND_KEYS}, now=NOW)
+        for i, rid in enumerate(("R-fact", "X-mark")):
+            prove.record_test(self.root, f"T-{i}", rid, "v1", "none", "none", "review.txt", "PASS", "fixture", now=NOW)
+        for gate in prove.load_contract(self.root)["gates"]:
+            prove.record_gate(self.root, gate["id"], "v1", True, "review.txt", "fixture",
+                              owner_quote="Synthetic fixture owner quote" if gate["owner_only"] else None, now=NOW)
+        prove.record_score(self.root, "v1", "independent-fixture", {d[0]: 9.5 for d in prove.DEFAULT_DIMENSIONS},
+                           {"frames": 120, "audio_heard": True, "full_master": True, "not_inspected": []},
+                           independent=True, now=NOW)
+        self.meta = {"title": "Fixture", "description": "Fixture", "categoryId": "27", "defaultLanguage": "en",
+                     "tags": ["fixture"], "privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                     "containsSyntheticMedia": True}
+        self.decision = self.root / "decision.json"
+        self.decision.write_text(json.dumps({"schema": "eav.release-decision/1", "verdict": "PASS", "film_sha256": self.sha}))
+
+    def verify(self, path, sha):
+        # Simulates the integration owner's future live-evidence verifier; production default is refused.
+        return json.loads(path.read_text())
+
+    def build(self, **kw):
+        args = dict(decision_path="decision.json", verify_decision=self.verify)
+        args.update(kw)
+        return r.build(self.root, "v1", "channel_01", self.meta, **args)
+
+    def test_current_acceptance_derives_repeatable_private_plan(self):
+        record = self.build()
+        self.assertEqual(self.build(), record)
+        plan = r.plan(record, verify_decision=self.verify)
+        self.assertEqual(plan.release_key, record["release_key"])
+        self.assertEqual(record["request"]["metadata"]["privacyStatus"], "private")
+
+    def test_no_decision_verifier_and_missing_decision_refused(self):
+        for kw in ({"verify_decision": None}, {"decision_path": None}, {"decision_path": "missing.json"}):
+            with self.assertRaises(r.Refused): self.build(**kw)
+
+    def test_hold_fail_wrong_master_and_wrong_schema_refused(self):
+        for key, val in (("verdict", "HOLD"), ("verdict", "FAIL"), ("film_sha256", "0" * 64), ("schema", "other")):
+            d = {"schema": "eav.release-decision/1", "verdict": "PASS", "film_sha256": self.sha}
+            d[key] = val
+            self.decision.write_text(json.dumps(d))
+            with self.assertRaises(r.Refused): self.build()
+
+    def test_no_supplied_acceptance_bypass_and_fresh_verdict_required(self):
+        record = self.build()
+        prove.record_gate(self.root, "human", "v1", False, "review.txt", "fixture", owner_quote="Synthetic hold", now=NOW)
+        with self.assertRaises(r.Refused): self.build()
+        with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+
+    def test_changed_master_manifest_and_frozen_contract_each_hold(self):
+        record = self.build()
+        for path in (self.film, self.ev, prove.contract_path(self.root, 1)):
+            old = path.read_bytes()
+            path.write_bytes(old + b"changed")
+            with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+            path.write_bytes(old)
+
+    def test_ledger_and_decision_changes_make_record_stale(self):
+        record = self.build()
+        for path in (prove.tests_path(self.root), self.decision):
+            old = path.read_bytes()
+            path.write_bytes(old + b"\n")
+            with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+            path.write_bytes(old)
+
+    def test_tampered_record_and_public_metadata_refused(self):
+        record = self.build()
+        record["evidence"] = {}
+        with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+        self.meta["privacyStatus"] = "public"
+        with self.assertRaises(r.Refused): self.build()
+
+    def test_evidence_symlink_escape_is_refused(self):
+        with tempfile.TemporaryDirectory() as outside:
+            p = Path(outside) / "evidence"
+            p.write_text("fixture")
+            self.ev.unlink()
+            self.ev.symlink_to(p)
+            with self.assertRaises(r.Refused): self.build()
+
+    def test_decision_mutation_during_verification_is_refused(self):
+        def mutate(path, sha):
+            d = self.verify(path, sha)
+            path.write_text(path.read_text() + "\n")
+            return d
+        with self.assertRaises(r.Refused): self.build(verify_decision=mutate)
+
+    def test_malformed_ledger_does_not_leak_internal_contents(self):
+        prove.tests_path(self.root).write_text('["fixture-canary"]\n')
+        with self.assertRaises(r.Refused) as caught: self.build()
+        self.assertNotIn("fixture-canary", str(caught.exception))
