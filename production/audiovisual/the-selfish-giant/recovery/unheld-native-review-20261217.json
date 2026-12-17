@@ -1,7 +1,7 @@
 {
   "schema": "eav.unheld-native-review/1",
-  "at": "2026-12-17T18:20:03.572342+00:00",
-  "base_commit": "ea6b2dd8d028ef0b5f82d7195313efd857cf6a70",
+  "at": "2026-12-17T19:59:19.181519+00:00",
+  "base_commit": "884e3fcccac69ff9620d5c21dc16cea21b3c80b5",
   "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
   "inputs_sha256": {
     "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
@@ -9,7 +9,7 @@
     "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
     "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
   },
-  "scope": "Twelve unheld mapped slots inspected natively; conditional/rejected still-reuse assessment only, not AV acceptance.",
+  "scope": "Sixteen unheld mapped slots inspected natively; conditional/rejected still-reuse observations only, not audiovisual acceptance.",
   "rows": [
     {
       "key": "f01s001-1",
@@ -95,7 +95,7 @@
       "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
       "historical_hold": false,
       "verdict": "CONDITIONAL_STILL_REUSE",
-      "observation": "Six children walk beside a high wall and a castle with blossom above it, matching the house brief’s after-lessons wall-walk. Expressions vary from wistful to gently smiling, and character/location continuity with the other frames remains unaccepted.",
+      "observation": "Six children walk beside a high wall and a castle with blossom above it, matching the house brief\u2019s after-lessons wall-walk. Expressions vary from wistful to gently smiling, and character/location continuity with the other frames remains unaccepted.",
       "action": "Preserve for reciprocal sequence review. Natural walking, emotional progression, voice/sound and final-size quality require actual footage; no still-only scene acceptance.",
       "accepted_for_motion_or_release": false
     },
@@ -142,13 +142,57 @@
       "observation": "The three winter figures are distinct: white-cloaked Snow, a small silver figure with a usable fine paintbrush, and a large grey-furred bearded North Wind. The Frost figure has pointed ears and a conspicuous wing; Snow also has a pointed ear. North Wind holds his fur and does not visibly establish the requested puffed-cheek blowing action. Canon matching remains unresolved.",
       "action": "Preserve the useful brush and grouping evidence, but reconcile ear/wing identity against the approved character references and the actual Wind action before any pick. No further paid retry is requested.",
       "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s003-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s003-2--c2.png",
+      "sha256": "8a82d08ad60a1b8f32000a35df9ac9044da5d83a8f3f5ba1097a899deaced9a9",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_WALL_BUILDING_ACTION",
+      "observation": "The Giant holds one grey block on an upturned hand while the other hand is beside his beard; he is not lifting the stone with both hands onto the wall as specified. Blossom trees, masonry and the scale difference to children are legible. The smiling, rounded character rendering also needs consistency review against the final approved Giant and sequence.",
+      "action": "Preserve the masonry/scale composition. Resolve a controlled two-hand lifting pose and character continuity before a motion pick; no image edit or paid retry.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-4--c1.png",
+      "sha256": "8fb7c9704d293e0f1b97e0b2f693bbf2f91f6b3fe41912a10f7316d4fe601795",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_FROST_IDENTITY_AND_TOOL",
+      "observation": "Both winter figures and a bare frost-covered tree are clearly visible. Snow has a sweeping white cloak. The small figure has pale human-looking skin and a grey long garment, and raises a wide rectangular brush rather than an established fine paintbrush; silver sprite identity and painting contact are not established. The readable winter environment can remain a reference input.",
+      "action": "Compare to the approved Frost sheet, preserving the useful Snow and location material. Resolve identity, brush and the actual branch-painting action before any pick; do not infer motion from the raised tool.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s006-1--c1.png",
+      "sha256": "e60155ec07602dfb3cffc18d10ca9aa74b661e5cc987d91e495304cdf2a9ff27",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_HAIL_ROOF_ACTION",
+      "observation": "An angular adult figure in a dark grey hood crouches on a slate roof above an icy garden. The adult face and storm setting read, but the visible roof slates are intact and no cracking/flying slate action or frosted breath is established in this still. White pellets alone do not demonstrate the narrated roof damage.",
+      "action": "Retain as a conditional character/environment input; bind the approved Hail identity and prove roof-impact action in a controlled shot. No automatic regeneration of the whole setting.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s006-2--c2.png",
+      "sha256": "a6610a052effe6a00acd510a3deaf60f10b195f34d8830af5dfeae7555855310",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_HAIL_CHARACTER_CONTINUITY",
+      "observation": "A smiling youthful, large-eyed hooded figure runs through a snowy garden, with a spray behind. Its face and apparent age differ conspicuously from the angular adult on the roof in f01s006-1. A single running pose does not establish the requested circular path or continuous motion.",
+      "action": "Hold the character mismatch; reuse winter-location information only as appropriate. Lock the approved adult Hail reference and review an actual running/circular-action candidate before accepting the shot.",
+      "accepted_for_motion_or_release": false
     }
   ],
-  "unheld_slots_reviewed_here": 12,
+  "unheld_slots_reviewed_here": 16,
   "previous_held_slots_reviewed": 22,
-  "mapped_slots_now_have_native_observations": 34,
+  "mapped_slots_now_have_native_observations": 38,
   "total_mapped_slots": 62,
-  "remaining_unheld_slots_for_native_review": 28,
+  "remaining_unheld_slots_for_native_review": 24,
   "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
   "thresholds_or_contract_changed": false,
   "old_matrix_picks_holds_and_source_bytes_changed": false,
@@ -183,6 +227,22 @@
         "f01s005-2",
         "f01s005-3",
         "f01s005-6"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    },
+    {
+      "at": "2026-12-17T19:59:19.181519+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s003-2",
+        "f01s005-4",
+        "f01s006-1",
+        "f01s006-2"
       ],
       "new_native_images": 4,
       "no_image_mutation": true,
