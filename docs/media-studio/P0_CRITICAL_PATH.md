@@ -163,8 +163,10 @@ evidence shows; nothing is called accepted because a test passed.
 
 **9. Owner decisions needed now**
 
-- One only: listen to the v7.3 narration preview (sent in the chat), or say that an audio-capable review may be
-  used. Everything else (ownership statement, voice licence confirmation, disclosure, publication consent, merge) is
+- Listen to the v7.3 narration preview (sent in the chat), or say that an audio-capable review may be used.
+- Say whether contract version 2 may be frozen (added 17:20Z): the freeze rule lists twelve mandatory rows changed
+  against the frozen version 1, all following the approved v7.3 wording, and takes only the owner's own words.
+- Everything else (ownership statement, voice licence confirmation, disclosure, publication consent, merge) is
   needed at the release step, not today.
 
 **Duplicated work, stale records, conflicts found**
