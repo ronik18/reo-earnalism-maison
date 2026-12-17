@@ -160,3 +160,22 @@ provider terms: the owner reads each model's terms and records the version, the 
 commercial use of the outputs is allowed in `references/hosted-terms.json` (all null as shipped); the import refuses a
 model whose entry is not fully filled. Rules, caps and gates: [hosted clips](hosted-clips.md). Hosted clips are not in
 `adopt.MODEL_LICENCES`, so `clip-touchup` and promos refuse them.
+
+## ACE-Step v1 3.5B (the score model): what is read and what is not
+
+Read 17 December 2026 through the Hub connector: the model repository `ACE-Music/ACE-Step-v1-3.5B` (the older
+`ACE-Step/ACE-Step-v1-3.5B` id resolves to it; last updated 22 May 2025) carries the card metadata
+`license: apache-2.0`. This is a reading of the card's metadata for this skill's use, not legal advice.
+
+- **What that supports.** Apache-2.0 places no field-of-use limit on running the model, and the skill only runs the
+  unmodified model in its own job and publishes audio; it does not ship, host or fine-tune the weights.
+- **Reported by the supervisor, not read here.** The card's body asks users to verify the originality of what they
+  generate and to disclose AI involvement, and the code repository's `LICENSE` file is Apache-2.0. Both are the
+  supervisor's reading of 17 December 2026; the principal has not opened either text.
+- **Not yet bound, and required before a score made with it is released.** The music notebook pins the code to one
+  commit and resolves the weight revision when it runs. The licence and identity of those exact files (the pinned code
+  commit and the weight revision and file hashes the job records) are bound to the job's receipt when the job runs;
+  until then this section covers the repository as read, not the files a job used.
+- **Not settled by a licence.** Whether generated music is original enough to publish, and how AI involvement is
+  disclosed, are the owner's calls (rights and the synthetic-content disclosure). A stem that resembles a known work is
+  rejected at the listen, whatever the licence says.
