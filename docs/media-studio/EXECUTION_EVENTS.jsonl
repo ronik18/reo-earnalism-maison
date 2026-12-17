@@ -153,3 +153,4 @@
 {"at": "2026-12-17T09:03Z", "package": "P0-05", "event": "handback", "detail": "Earth scene correction round 3 committed (maker's state, 132 tests); independent comparison against R01 to R06 started.", "model": "principal"}
 {"at": "2026-12-17T09:15Z", "package": "P0-05", "event": "review", "detail": "Earth round 3 independently reviewed: four views below, two meet; round 4 started with an analytic atmosphere pass replacing the volume.", "model": "principal"}
 {"at": "2026-12-17T09:25Z", "package": "P0-06", "event": "handback", "detail": "Look proof on vector shots 21, 11, 14 committed as the maker's state (245 tests); independent look started.", "model": "principal"}
+{"at": "2026-12-17T09:36Z", "package": "P0-06", "event": "review", "detail": "Look proof v1 independently judged: 21 NEAR with a high truth defect, 11 and 14 BELOW; look rule added (rendered base picture for every diagram shot); proof v2 started.", "model": "principal"}

@@ -29,3 +29,19 @@ Raised by the maker of the look proof on shots 21, 11 and 14.
    value shown is true of what is drawn in that same frame (in shot 11, the number of blocks of the short bar's length laid
    along the long bar so far). The value that stays on screen, and the only one held for the dwell time, is the plan's figure.
    A counter that is only an effect, with nothing drawn that it counts, is not allowed.
+
+## Third clarification: the geometry of shot 21 (root, 17 December 2026, 09:36Z)
+
+The independent look at the proof (`docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md`, defect L01,
+high) found that the shot as built contradicts the fact it shows: the mark began on the star line while the Sun already stood
+at the exaggerated angle, so the mark passed the Sun early in the turn and Sun to Sun read as 360 degrees. Root checked the
+geometry and agrees; the earlier review's note that the picture was correct (D14) is withdrawn. Plan row 21 says the mark
+"needs more to face the Sun again", which requires that it faced the Sun at the start. So, with no new string or figure:
+
+1. At the start the mark, the fixed star and the Sun lie on one line.
+2. While the Earth turns once, the Earth advances along its orbit, drawn so the cause is visible (a faint orbit arc with the
+   Earth moving along it, or the camera staying with the Earth while the arc and the Sun's direction move); the star's
+   direction does not change. The Sun's direction ends the turn changed by the angle labelled `angle exaggerated`, in the
+   direction of the spin.
+3. `23 h 56 min` lands when the mark meets the star's direction again; the Sun line and `angle exaggerated` appear at the
+   plan's cue; `24 h` lands when the mark meets the Sun's direction again.

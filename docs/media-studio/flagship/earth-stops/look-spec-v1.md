@@ -97,3 +97,23 @@ assembly. A BELOW shot is redone. Passing the kit's own tests is not a verdict.
 2. The type system and colour grammar in the kit.
 3. Earth insets once the Earth lane's round 3 plates are judged.
 4. All remaining shots, then the full independent review.
+
+## 11. After look proof v1 (root, 17 December 2026, 09:36Z)
+
+The proof on shots 21, 11 and 14 was judged by an independent reviewer
+(`docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md`): 21 NEAR, 11 and 14 BELOW, none usable as it is.
+Its finding on the look is accepted and becomes a rule of this specification:
+
+1. **The base picture decides the level, not the finishing pass.** Every diagram shot stands on a rendered, lit picture of its
+   subject (the planet, a cut-away of it, the Moon, the sky), on which the marks are drawn. A gradient, a stripe pattern or an
+   empty dark field is not a base picture. Flat vector marks on a synthetic ground are not rolled out to any further shot.
+2. A shot that is a pure ratio or count still shows the thing counted (shot 11: the two speeds drawn on the planet), not bars
+   on a field.
+3. A layered or sectional subject (shot 14) is a curved, textured cut-away with motion in the material itself; arrows may stay
+   as the key.
+4. The ground must agree with the viewpoint: no edge-on limb under a view from above the pole.
+5. The kit checks framing (tag box, title-safe area, caption zone) instead of leaving it to the hand-set camera, and uses one
+   title role for all shots.
+
+Order of work from here: a second proof on the same three shots under these rules, judged independently again; only a look
+that reaches NEAR on all three with no high defect, and MEETS on at least one, is rolled out.
