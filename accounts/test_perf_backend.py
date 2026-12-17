@@ -6,9 +6,12 @@ from django.test.utils import CaptureQueriesContext
 from core.api import DomainError
 from .models import User,RateLimitBucket,Preferences,Consent
 from . import services
+from .test_security_p1 import freeze_rate_windows
 
 
 class RateLimiterStatementTests(TestCase):
+    # Each test here counts calls in one window (and reads its single row), so the limiter's clock is held still.
+    def setUp(self):freeze_rate_windows(self)
     def test_check_rate_is_one_query_and_keeps_semantics(self):
         services.check_rate('q-test','x',2,60)  # warm: first call creates the row
         with self.assertNumQueries(1):
@@ -31,6 +34,7 @@ class RateLimiterStatementTests(TestCase):
 
 class RateLimiterConcurrencyTests(TransactionTestCase):
     def test_concurrent_callers_never_lose_an_increment(self):
+        freeze_rate_windows(self)  # all 40 increments must land in one window's row
         threads_n,each=8,5;errors=[]
         def work():
             try:

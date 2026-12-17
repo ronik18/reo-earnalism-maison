@@ -13,6 +13,7 @@ from core.models import OutboxJob
 from core.rate_limits import MemberRateLimitMiddleware,_policy
 from .models import User,RateLimitBucket,EmailActionToken
 from . import services
+from .test_security_p1 import freeze_rate_windows
 
 
 class MemberRateTests(TestCase):
@@ -35,6 +36,7 @@ class MemberRateTests(TestCase):
         with patch('core.rate_limits._policy',return_value=('member_read',{'requests':2,'window_seconds':60,'scope':'member'})),patch('accounts.services.time.time',return_value=180.25):
             self.assertEqual(self.middleware(self.request()).status_code,200)
     def test_write_bucket_is_device_bound_and_read_bucket_is_member_bound(self):
+        freeze_rate_windows(self)  # the second request must fall in the first one's window
         with patch('core.rate_limits._policy',return_value=('member_write',{'requests':1,'window_seconds':60,'scope':'member + device'})):
             self.assertEqual(self.middleware(self.request('one')).status_code,200)
             self.assertEqual(self.middleware(self.request('one')).status_code,429)
@@ -50,6 +52,7 @@ class MemberRateTests(TestCase):
 
     @override_settings(LOCAL=False,ORIGIN_SHARED_SECRET='test-origin-secret-at-least-32-characters')
     def test_production_uses_origin_validated_client_ip_and_normalizes_ipv6(self):
+        freeze_rate_windows(self)
         from operations.middleware import OriginMiddleware
         boundary=OriginMiddleware(self.middleware)
         policy=('media_grant',{'requests':1,'window_seconds':60,'scope':'member + device + IP'})
@@ -78,6 +81,7 @@ class MemberRateTests(TestCase):
 
     @override_settings(LOCAL=True)
     def test_local_fallback_uses_valid_peer_and_ignores_forwarding_headers(self):
+        freeze_rate_windows(self)
         policy=('media_grant',{'requests':1,'window_seconds':60,'scope':'member + device + IP'})
         with patch('core.rate_limits._policy',return_value=policy):
             first=self.request();first.META.update(REMOTE_ADDR='127.0.0.1',HTTP_CF_CONNECTING_IP='203.0.113.1')
@@ -145,6 +149,7 @@ class PublicAuthRateTests(TestCase):
         request.user=AnonymousUser();request.session={};return request
     @override_settings(LOCAL=True)
     def test_login_identity_limit_and_ip_limit_apply_to_anonymous_clients(self):
+        freeze_rate_windows(self)  # the 6th and 31st requests must fall in the windows the earlier ones filled
         for n in range(5):self.assertEqual(self.middleware(self.request('/api/v1/auth/login')).status_code,200)
         denied=self.middleware(self.request('/api/v1/auth/login'));self.assertEqual(denied.status_code,429);self.assertEqual(denied['RateLimit-Limit'],'5')
         self.assertEqual(self.called,5)
@@ -156,6 +161,7 @@ class PublicAuthRateTests(TestCase):
         denied=self.middleware(self.request('/api/v1/auth/login',email='last@example.test'));self.assertEqual(denied.status_code,429);self.assertEqual(denied['RateLimit-Limit'],'30')
     @override_settings(LOCAL=True)
     def test_email_and_registration_ip_limits_cannot_be_evaded_by_changing_email(self):
+        freeze_rate_windows(self)
         for n in range(20):self.assertEqual(self.middleware(self.request('/api/v1/auth/email-links/request',email=f'email{n}@example.test')).status_code,200)
         self.assertEqual(self.middleware(self.request('/api/v1/auth/password-resets/request',email='extra@example.test')).status_code,429)
         for n in range(3):self.assertEqual(self.middleware(self.request('/api/v1/auth/register',email=f'register{n}@example.test')).status_code,200)
