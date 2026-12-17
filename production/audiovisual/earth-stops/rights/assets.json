@@ -235,16 +235,16 @@
     "path": "@repo/docs/media-studio/render/README.md",
     "sha256": "2c3da9e8c197bf95c49715bb55fe4c44c391ff2e8579bf7912368f001091be90"
    },
-   "licence": "Rendered by Earnalism's own code (Blender, bpy 5.3.1, headless CPU, no generative model) from the data rows above; stars are procedural (no catalogue, no image)",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model). Tool licences audited in rights/tool-licences.md: Blender is GPL-3.0 by wheel metadata only (no licence text shipped, licensor page could not be opened); the GPL-3 sentence read says output is covered only if it is itself a covered work; AgX colour files point to a licence file the wheel lacks. Stars are procedural",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9"
+    "path": "rights/tool-licences.md",
+    "sha256": "ce099b43543fb566262afffa334bbd76cab9978e14ddd04ef65bcb418ecafb71"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
    "ai_generated": false,
-   "notes": "Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery. Unverified because (1) Blender's licence terms for rendered output were not audited (render ledger section 5) and (2) the renders are not final: four benchmark views are unaccepted, so no final frame hashes exist. The generation record is the render lane README, which is under edit by another worker; its hash will go stale."
+   "notes": "Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery. HOLD, two reasons. (1) Tool licences: rights/tool-licences.md found no condition on output in the licence text we could read, but Blender's own licence text and FAQ were not available and the AgX colour files' licence file (ocio-license.txt) is absent from the installed wheel; a lawyer's or owner's read is open. (2) The renders are not final: four benchmark views are unaccepted, so no final frame hashes exist. The generation record is the render lane README, which is under edit by another worker; its hash will go stale."
   },
   {
    "id": "render-vector-diagrams",
@@ -257,16 +257,16 @@
     "path": "@repo/docs/media-studio/render/vector/README.md",
     "sha256": "ef06149a932c041d1e04ed84154e8023f8f1eb2a2f35b81e08fe492d32612674"
    },
-   "licence": "Drawn by Earnalism's own code (Manim Community 0.22.1, MIT as the project states) with Inter type; no third-party picture",
+   "licence": "Drawn by Earnalism's own code (Manim Community 0.22.1, MIT, licence files read; ManimPango 0.7.1 MIT; pycairo 1.29.2 LGPL-2.1-only OR MPL-1.1 by metadata) with Inter type; numpy, Pillow, ffmpeg with x264 for encoding; no third-party picture. Audited in rights/tool-licences.md",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9"
+    "path": "rights/tool-licences.md",
+    "sha256": "ce099b43543fb566262afffa334bbd76cab9978e14ddd04ef65bcb418ecafb71"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
    "ai_generated": false,
-   "notes": "Clip hashes are listed in the generation record (maker's frames, not reviewed). Unverified: Manim's licence text was not audited by anyone in the repository (render ledger section 5); older Shot A used DejaVu Sans, whose licence was not read; final clips are not accepted."
+   "notes": "Clip hashes are listed in the generation record (maker's frames, not reviewed). HOLD: the Manim licence files were read and place no condition on output that we could find, but the final clips are not accepted, they are encoded by the GPL builds of ffmpeg and x264 (output question open, see rights/tool-licences.md sections 3 and 6), and older Shot A used DejaVu Sans, whose licence was not read."
   },
   {
    "id": "font-inter-regular",
