@@ -1,0 +1,24 @@
+{
+ "target": "film-01",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s008-4",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-kailas-everyday"
+    },
+    {
+     "ref": "anchor-neighbours-default"
+    }
+   ],
+   "instruction": "Picture 1 is Kailas babu's room; this shot is inside it, by plain bright daylight. Medium shot of two men. At right, Kailas babu, the old man of picture 2 with white side hair, a full white moustache, a white kurta and a striped white chadar, sits up on top of the low wooden chouki bed with the white sheet, feet on the floor, smiling. At left in the foreground stands one neighbour of picture 3, a man of about 45 seen from the side, grinning: the hair on his head is short and ash-grey, only his curled moustache is black; he wears a white shirt and a beige chadar. Behind them the whitewashed wall and iron-barred window of picture 1 with bright blue daytime sky between its bars; below, its red-oxide floor. Keep each face, hair and costume exactly as in pictures 2 and 3. Every visible hand has five fingers. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor, seated on the floor, cross-legged on the floor, packet, parcel, tree, young man, black hair, dark hair",
+   "seed": 1788442679,
+   "candidates": 1
+  }
+ ]
+}
