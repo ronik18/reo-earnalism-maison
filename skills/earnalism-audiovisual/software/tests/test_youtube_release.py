@@ -1,248 +1,365 @@
-"""Offline F1 contract tests. The store/transport are fakes, not deployment proof."""
+"""Fake-transport F1 tests. No credential, real provider, media upload or publish."""
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import replace
-from threading import Event, Lock
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import tempfile
+from threading import Event
 import unittest
-from eav.youtube_release import NotSent, PrivateUploadPlan, PrivateUploader, Refusal
+from urllib.parse import urlsplit
+from eav import youtube_release as y
+
+NOW = datetime(2026, 12, 17, 5, tzinfo=timezone.utc)
+LIMITS = {"general": 10000, "video_uploads": 100}
+AUTH_CANARY = "test-auth-canary-never-persist"
+SESSION = "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=test-session-canary"
 
 
-class Store:
-    def __init__(self):
-        self.lock = Lock()
-        self.rows = {}
-        self.writes = 0
-        self.fail_write = None
-
-    @contextmanager
-    def locked(self, key):
-        with self.lock:
-            yield
-
-    def read(self, key):
-        return deepcopy(self.rows.get(key))
-
-    def write(self, key, row):
-        self.writes += 1
-        if self.writes == self.fail_write:
-            raise OSError("test storage failure")
-        self.rows[key] = deepcopy(row)
-
-
-def video(**changes):
-    value = {"id": "video_01", "snippet": {"channelId": "channel_01"},
-             "status": {"privacyStatus": "private", "uploadStatus": "processed"},
-             "processingDetails": {"processingStatus": "succeeded"}}
-    value.update(changes)
-    return value
-
-
-class FakeTransport:
-    def __init__(self):
-        self.channel = "channel_01"
+class Fake:
+    def __init__(self, release):
+        self.release = release
+        self.calls, self.sessions = [], {}
         self.inserts = 0
-        self.requests = []
-        self.response = video()
-        self.recovered = video()
-        self.remote = video()
-        self.error = None
-        self.entered = self.resume = None
+        self.offset = 0
+        self.response = None
+        self.chunk_statuses = []
+        self.channel = "channel_01"
+        self.crash_insert = False
+        self.bad_json = False
+        self.unknown_read = False
+        self.location = SESSION
+        self.started = self.unblock = None
 
-    def authenticated_channel(self, *, timeout):
-        return self.channel
+    def store_session(self, key, uri):
+        self.sessions[key] = uri
 
-    def insert_private(self, plan, request, *, timeout):
-        self.inserts += 1
-        self.requests.append((request, timeout))
-        if self.entered:
-            self.entered.set()
-            if not self.resume.wait(2):
-                raise TimeoutError()
-        if self.error:
-            raise self.error
-        return deepcopy(self.response)
+    def load_session(self, key):
+        return self.sessions.get(key)
 
-    def get_video(self, video_id, *, part, timeout):
-        self.part = part
-        return deepcopy(self.remote)
+    def resource(self):
+        meta = self.release["metadata"]
+        return {"id": "video_01", "snippet": {"channelId": "channel_01", **{k: meta[k] for k in
+                ("title", "description", "categoryId", "defaultLanguage", "tags")}},
+                "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                           "containsSyntheticMedia": True, "uploadStatus": "processed"},
+                "contentDetails": {"duration": "PT6S"}, "processingDetails": {"processingStatus": "succeeded"}}
 
-    def recover(self, plan, *, timeout):
-        return deepcopy(self.recovered)
+    def __call__(self, method, url, headers, body):
+        self.calls.append((method, url, deepcopy(headers), body))
+        path = urlsplit(url).path
+        if path.endswith("/channels"):
+            return 200, {}, {"items": [{"id": self.channel, "kind": "youtube#channel"}]}
+        if method == "POST" and path.endswith("/videos"):
+            self.inserts += 1
+            if self.started:
+                self.started.set()
+                if not self.unblock.wait(3):
+                    raise TimeoutError("fake")
+            if self.crash_insert:
+                raise TimeoutError(AUTH_CANARY)
+            return 200, {"Location": self.location}, b""
+        if method == "PUT":
+            if self.chunk_statuses:
+                return self.chunk_statuses.pop(0)
+            if headers["Content-Range"].startswith("bytes */"):
+                if self.offset >= len(Path(self.release["film_path"]).read_bytes()):
+                    return 201, {}, self.response if self.response is not None else self.resource()
+                return 308, {"Range": f"bytes=0-{self.offset - 1}"} if self.offset else {}, b""
+            self.offset += len(body)
+            if self.offset >= len(Path(self.release["film_path"]).read_bytes()):
+                return 201, {}, self.response if self.response is not None else self.resource()
+            return 308, {"Range": f"bytes=0-{self.offset - 1}"}, b""
+        if path.endswith("/videos"):
+            if self.unknown_read:
+                raise TimeoutError(AUTH_CANARY)
+            if self.bad_json:
+                return 200, {}, b"not JSON"
+            v = self.response if self.response is not None else self.resource()
+            v = deepcopy(v)
+            if isinstance(v, dict) and isinstance(v.get("status"), dict):
+                v["status"].pop("containsSyntheticMedia", None)  # actual documented list behaviour
+            return 200, {}, {"items": [v]}
+        if path.endswith("/thumbnails/set"):
+            return 200, {}, {"items": [{"default": {"width": 512}}]}
+        if path.endswith("/captions"):
+            return 200, {}, {"id": "caption_01", "snippet": {"videoId": "video_01", "language": "en", "name": "English"}}
+        raise AssertionError("Unexpected fake request")
 
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.plan = PrivateUploadPlan("release_01", "channel_01", "a" * 64,
-                                      "Earth", "Source-backed documentary", "27", False, True)
-        self.store = Store()
-        self.transport = FakeTransport()
-        self.u = PrivateUploader(self.store, self.transport)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        film = self.root / "film.mp4"; film.write_bytes(b"f" * 600000)
+        digest = sha256(film.read_bytes()).hexdigest()
+        self.release = {"channel_id": "channel_01", "film_path": str(film), "film_sha256": digest,
+                        "acceptance": {"verdict": "ACCEPTED", "film_sha256": digest, "contract_sha256": "b" * 64},
+                        "metadata": {"title": "Earth", "description": "Source-backed documentary", "categoryId": "27",
+                                     "defaultLanguage": "en", "tags": ["science", "planet Earth"],
+                                     "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
+                        "duration_seconds": 6}
+        self.p = y.plan(self.release)
+        self.fake = Fake(self.release)
+        self.ledger = self.root / "ledger.jsonl"
+        self.auth = lambda: {"Authorization": AUTH_CANARY}
 
-    def test_private_explicit_and_remote_processing_required(self):
-        self.assertEqual(self.u.run(self.plan)["state"], "UPLOADED")
-        request, timeout = self.transport.requests[0]
-        self.assertEqual(request["part"], "snippet,status")
-        self.assertIs(request["notifySubscribers"], False)
-        self.assertEqual(request["body"]["status"]["privacyStatus"], "private")
-        self.assertNotIn("publishAt", request["body"]["status"])
-        self.assertNotIn("channelId", request["body"]["snippet"])
-        self.assertEqual(timeout, 60)
-        self.assertEqual(self.u.refresh(self.plan)["state"], "VERIFIED")
-        self.assertEqual(self.transport.part, "snippet,status,processingDetails")
+    def run_upload(self, **kw):
+        return y.execute(self.p, self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS, **kw)
 
-    def test_repeated_request_does_not_insert(self):
-        for _ in range(10):
-            self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 1)
+    def resume(self, **kw):
+        return y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                        now=NOW + timedelta(seconds=20), quota_limit=LIMITS, **kw)
 
-    def test_same_artifact_new_release_id_cannot_duplicate(self):
-        self.u.run(self.plan)
-        with self.assertRaises(Refusal):
-            self.u.run(replace(self.plan, release_id="another_release"))
-        self.assertEqual(self.transport.inserts, 1)
+    def rows(self):
+        return [json.loads(line) for line in self.ledger.read_text().splitlines()]
 
-    def test_metadata_change_is_not_a_second_upload(self):
-        self.u.run(self.plan)
-        with self.assertRaises(Refusal):
-            self.u.run(replace(self.plan, title="Different title"))
-        self.assertEqual(self.transport.inserts, 1)
+    def test_complete_private_flow_and_no_secrets(self):
+        result = self.run_upload(chunk_size=256 * 1024)
+        self.assertEqual(result["state"], "verified")
+        self.assertEqual(result["disclosure"], {"sent": True, "echoed_on_insert": True, "verified_by_read": False})
+        self.assertEqual(self.fake.inserts, 1)
+        post = next(c for c in self.fake.calls if c[0] == "POST")
+        body = json.loads(post[3])
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+        self.assertIn("part=snippet,status", post[1])
+        self.assertIn("notifySubscribers=false", post[1])
+        for text in (self.ledger.read_text(), str(result), str(y.reconcile(self.ledger))):
+            self.assertNotIn(AUTH_CANARY, text)
+            self.assertNotIn("test-session-canary", text)
+        self.assertEqual(y.reconcile(self.ledger)["quota"]["2026-12-16:general"]["settled"], 2)
+        self.assertEqual(y.reconcile(self.ledger)["quota"]["2026-12-16:video_uploads"]["settled"], 1)
 
-    def test_wrong_authenticated_channel_stops_before_insert(self):
-        self.transport.channel = "wrong_channel"
-        with self.assertRaises(Refusal):
-            self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 0)
-        self.assertEqual(self.store.rows, {})
+    def test_replay_and_metadata_conflict_do_not_insert(self):
+        self.run_upload()
+        count = len(self.fake.calls)
+        self.run_upload()
+        self.assertEqual(len(self.fake.calls), count)
+        changed = deepcopy(self.release); changed["metadata"]["title"] = "Another title"
+        with self.assertRaises(y.Refused):
+            y.execute(y.plan(changed), self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(self.fake.inserts, 1)
 
-    def test_concurrent_duplicate_is_one_insert(self):
-        self.transport.entered, self.transport.resume = Event(), Event()
+    def test_actual_file_changed_before_dispatch_refuses(self):
+        Path(self.p.film_path).write_bytes(b"changed")
+        with self.assertRaises(y.Refused):
+            self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+
+    def test_nonaccepted_mismatched_or_forged_plan_refuses(self):
+        for change in ({"verdict": "REJECTED"}, {"film_sha256": "c" * 64}, {"contract_sha256": "bad"}):
+            r = deepcopy(self.release); r["acceptance"].update(change)
+            with self.subTest(change=change), self.assertRaises(y.Refused):
+                y.plan(r)
+        with self.assertRaises(y.Refused):
+            y.execute(replace(self.p, acceptance_verdict="REJECTED"), self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_public_adults_and_metadata_validation(self):
+        for k, v in (("privacyStatus", "public"), ("privacyStatus", "unlisted"), ("selfDeclaredMadeForKids", True),
+                     ("containsSyntheticMedia", None), ("title", ""), ("tags", []), ("defaultLanguage", "")):
+            r = deepcopy(self.release); r["metadata"][k] = v
+            with self.subTest(k=k), self.assertRaises(y.Refused):
+                y.plan(r)
+        r = deepcopy(self.release); r["metadata"]["description"] = "অ" * 5000
+        y.plan(r)  # opened reference says characters, not UTF-8 bytes
+        r["metadata"]["description"] += "অ"
+        with self.assertRaises(y.Refused):
+            y.plan(r)
+
+    def test_quota_preflight_refuses_before_any_call(self):
+        for limits in ({"general": 1, "video_uploads": 100}, {"general": 10, "video_uploads": 0}, {"general": True, "video_uploads": 10}):
+            with self.subTest(limits=limits), self.assertRaises(y.Refused):
+                y.execute(self.p, self.ledger, self.fake, self.auth, now=NOW, quota_limit=limits)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_concurrent_duplicate_is_one_upload(self):
+        self.fake.started, self.fake.unblock = Event(), Event()
         with ThreadPoolExecutor(max_workers=2) as pool:
-            first = pool.submit(self.u.run, self.plan)
-            self.assertTrue(self.transport.entered.wait(2))
-            second = pool.submit(PrivateUploader(self.store, self.transport).run, self.plan)
-            self.transport.resume.set()
-            self.assertEqual(first.result(timeout=3)["state"], "UPLOADED")
-            self.assertEqual(second.result(timeout=3)["state"], "UPLOADED")
-        self.assertEqual(self.transport.inserts, 1)
+            first = pool.submit(self.run_upload)
+            self.assertTrue(self.fake.started.wait(3))
+            second = pool.submit(self.run_upload)
+            self.fake.unblock.set()
+            self.assertEqual(first.result(timeout=5)["state"], "verified")
+            self.assertEqual(second.result(timeout=5)["state"], "verified")
+        self.assertEqual(self.fake.inserts, 1)
 
-    def test_timeout_never_reinserts_or_leaks_exception(self):
-        self.transport.error = TimeoutError("sensitive-provider-error")
-        for _ in range(5):
-            result = self.u.run(self.plan)
-            self.assertEqual(result["state"], "UNCERTAIN")
-            self.assertNotIn("sensitive-provider-error", str(result))
-        self.assertEqual(self.transport.inserts, 1)
+    def test_ambiguous_insert_holds_and_never_reinserts(self):
+        self.fake.crash_insert = True
+        with self.assertRaises(y.Refused) as exc:
+            self.run_upload()
+        self.assertNotIn(AUTH_CANARY, str(exc.exception))
+        self.assertEqual(self.run_upload()["state"], "upload_started")
+        result = self.resume()
+        self.assertEqual(result["state"], "stopped")
+        self.assertEqual(result["action_required"], "recover_upload_session")
+        self.assertEqual(self.fake.inserts, 1)
+        counts = y.reconcile(self.ledger)["quota"]
+        self.assertEqual(counts["2026-12-16:video_uploads"]["reserved"], 1)
 
-    def test_known_unsent_retry_bound(self):
-        self.transport.error = NotSent()
-        u = PrivateUploader(self.store, self.transport, max_attempts=3)
-        for _ in range(8):
-            result = u.run(self.plan)
-        self.assertEqual(result["state"], "NOT_SENT")
-        self.assertEqual(result["attempts"], 3)
-        self.assertEqual(self.transport.inserts, 3)
+    def test_5xx_recovery_uses_same_session(self):
+        self.fake.chunk_statuses = [(503, {}, b"")]
+        self.assertEqual(self.run_upload()["state"], "upload_started")
+        self.assertEqual(self.resume()["state"], "verified")
+        self.assertEqual(self.fake.inserts, 1)
+        puts = [c for c in self.fake.calls if c[0] == "PUT"]
+        self.assertTrue(puts[1][2]["Content-Range"].startswith("bytes */"))
 
-    def test_crash_after_dispatch_cannot_duplicate_after_restart(self):
-        self.store.fail_write = 2  # SENDING committed; provider responded; next storage write fails
-        with self.assertRaises(OSError):
-            self.u.run(self.plan)
-        restarted = PrivateUploader(self.store, self.transport)
-        self.assertEqual(restarted.run(self.plan)["state"], "SENDING")
-        self.assertEqual(restarted.reconcile(self.plan)["state"], "UPLOADED")
-        self.assertEqual(restarted.refresh(self.plan)["state"], "VERIFIED")
-        self.assertEqual(self.transport.inserts, 1)
+    def test_bounded_chunks_resume_from_server_range(self):
+        result = self.run_upload(chunk_size=256 * 1024, max_chunks=1)
+        self.assertEqual(result["offset"], 256 * 1024)
+        self.assertEqual(self.resume(chunk_size=256 * 1024)["state"], "verified")
+        self.assertEqual(self.fake.inserts, 1)
+        self.assertIn("bytes 262144-524287/600000", [c[2].get("Content-Range") for c in self.fake.calls])
 
-    def test_unresolved_recovery_cannot_insert(self):
-        self.transport.error = TimeoutError()
-        self.u.run(self.plan)
-        self.transport.recovered = None
-        for _ in range(3):
-            self.assertEqual(self.u.reconcile(self.plan)["state"], "UNCERTAIN")
-            self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 1)
+    def test_invalid_range_and_untrusted_location_hold(self):
+        self.fake.chunk_statuses = [(308, {"Range": "bytes=0-9999999"}, b"")]
+        self.assertEqual(self.run_upload()["state"], "stopped")
+        other = self.root / "other.jsonl"; self.fake.location = "https://evil.invalid/upload"
+        result = y.execute(self.p, other, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(result["state"], "stopped")
+        self.assertFalse(any("evil.invalid" in c[1] for c in self.fake.calls))
 
-    def test_malformed_or_wrong_private_receipts_hold(self):
-        for resource in (None, {}, video(snippet=None), video(snippet=[]), video(status=None),
-                         video(id=True), video(snippet={"channelId": "wrong"}),
-                         video(status={"privacyStatus": "public"})):
-            with self.subTest(resource=resource):
-                store, transport = Store(), FakeTransport()
-                transport.response = resource
-                uploader = PrivateUploader(store, transport)
-                self.assertEqual(uploader.run(self.plan)["state"], "HOLD")
-                uploader.run(self.plan)
-                self.assertEqual(transport.inserts, 1)
+    def test_missing_echo_or_wrong_channel_privacy_holds(self):
+        for kind in ("echo", "channel", "privacy"):
+            f = Fake(self.release); resource = f.resource()
+            if kind == "echo": resource["status"].pop("containsSyntheticMedia")
+            if kind == "channel": resource["snippet"]["channelId"] = "wrong"
+            if kind == "privacy": resource["status"]["privacyStatus"] = "public"
+            f.response = resource
+            result = y.execute(self.p, self.root / (kind + ".jsonl"), f, self.auth, now=NOW, quota_limit=LIMITS)
+            self.assertEqual(result["state"], "refused")
+            self.assertIn("action_required", result)
 
-    def test_remote_failure_or_wrong_identity_holds(self):
-        for resource in (None, video(id="different"), video(snippet={"channelId": "wrong"}),
-                         video(status={"privacyStatus": "public"}),
-                         video(status={"privacyStatus": "private", "uploadStatus": "rejected"}),
-                         video(processingDetails={"processingStatus": "failed"})):
-            with self.subTest(resource=resource):
-                store, transport = Store(), FakeTransport()
-                uploader = PrivateUploader(store, transport)
-                uploader.run(self.plan)
-                transport.remote = resource
-                self.assertEqual(uploader.refresh(self.plan)["state"], "HOLD")
-                self.assertEqual(transport.inserts, 1)
+    def test_remote_metadata_duration_audience_mismatch_refuses(self):
+        self.run_upload()
+        for field in ("title", "description", "categoryId", "defaultLanguage", "tags", "channelId"):
+            resource = self.fake.resource(); resource["snippet"][field] = [] if field == "tags" else "wrong"
+            self.fake.response = resource
+            result = y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=NOW, quota_limit=LIMITS)
+            self.assertEqual(result["state"], "refused")
+        resource = self.fake.resource(); resource["contentDetails"]["duration"] = "PT9S"; self.fake.response = resource
+        self.assertEqual(y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=NOW, quota_limit=LIMITS)["state"], "refused")
+        resource = self.fake.resource(); resource["status"]["selfDeclaredMadeForKids"] = True; self.fake.response = resource
+        self.assertEqual(y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=NOW, quota_limit=LIMITS)["state"], "refused")
 
-    def test_missing_or_pending_processing_is_not_verified(self):
-        for details in (None, {}, {"processingStatus": "processing"}):
-            with self.subTest(details=details):
-                self.u.run(self.plan)
-                self.transport.remote = video(processingDetails=details)
-                self.assertEqual(self.u.refresh(self.plan)["state"], "UPLOADED")
-        self.assertEqual(self.transport.inserts, 1)
+    def test_malformed_response_and_unknown_read_never_verify(self):
+        self.run_upload()
+        self.fake.bad_json = True
+        with self.assertRaises(y.Refused):
+            y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(y.reconcile(self.ledger)["releases"][self.p.release_key]["state"], "uploaded")
+        self.fake.bad_json = False; self.fake.unknown_read = True
+        with self.assertRaises(y.Refused):
+            y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(y.reconcile(self.ledger)["releases"][self.p.release_key]["state"], "uploaded")
 
-    def test_corrupt_journal_refuses_without_insert(self):
-        self.u.run(self.plan)
-        self.store.rows[self.plan.key]["media_sha256"] = "b" * 64
-        with self.assertRaises(Refusal):
-            self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 1)
+    def test_thumbnail_and_caption_are_idempotent_and_budgeted(self):
+        self.run_upload()
+        image = self.root / "icon.png"; image.write_bytes(b"\x89PNG\r\n\x1a\n" + b"x" * 10)
+        caption = self.root / "captions.srt"; caption.write_text("1\n00:00:00,000 --> 00:00:01,000\nHello\n")
+        for _ in range(2):
+            y.set_thumbnail(self.p, self.ledger, image, self.fake, self.auth, sha256=sha256(image.read_bytes()).hexdigest(), now=NOW, quota_limit=LIMITS)
+            y.insert_caption(self.p, self.ledger, caption, self.fake, self.auth, sha256=sha256(caption.read_bytes()).hexdigest(), language="en", name="English", now=NOW, quota_limit=LIMITS)
+        posts = [c for c in self.fake.calls if c[0] == "POST"]
+        self.assertEqual(len(posts), 3)
+        self.assertEqual(y.reconcile(self.ledger)["quota"]["2026-12-16:general"]["settled"], 454)
+        image.write_bytes(image.read_bytes() + b"change")
+        with self.assertRaises(y.Refused):
+            y.set_thumbnail(self.p, self.ledger, image, self.fake, self.auth, sha256=sha256(image.read_bytes()).hexdigest(), now=NOW, quota_limit=LIMITS)
 
-    def test_initial_durable_write_failure_prevents_dispatch(self):
-        self.store.fail_write = 1
-        with self.assertRaises(OSError):
-            self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 0)
+    def test_missing_anchor_duplicate_and_reordered_rows_refuse(self):
+        self.run_upload()
+        raw = self.ledger.read_text(); lines = raw.splitlines()
+        for bad in (raw + lines[-1] + "\n", "\n".join(reversed(lines)) + "\n", raw[:-2]):
+            self.ledger.write_text(bad)
+            with self.assertRaises(y.Refused): y.reconcile(self.ledger)
+        self.ledger.write_text(raw)
+        self.ledger.unlink()
+        with self.assertRaises(y.Refused): y.reconcile(self.ledger)
 
-    def test_process_interruption_leaves_pending_without_retry(self):
-        self.transport.error = KeyboardInterrupt()
-        with self.assertRaises(KeyboardInterrupt):
-            self.u.run(self.plan)
-        self.assertEqual(PrivateUploader(self.store, self.transport).run(self.plan)["state"], "SENDING")
-        self.assertEqual(self.transport.inserts, 1)
+    def test_invalid_chunk_settings_stop_before_network(self):
+        for settings in ({"chunk_size": 10}, {"chunk_size": True}, {"max_chunks": 0}, {"max_chunks": 65}):
+            with self.subTest(settings=settings), self.assertRaises(y.Refused): self.run_upload(**settings)
+        self.assertEqual(self.fake.calls, [])
 
-    def test_unhashable_or_unknown_journal_state_refuses(self):
-        self.u.run(self.plan)
-        for state in ([], {}, "MADE_UP"):
-            self.store.rows[self.plan.key]["state"] = state
-            with self.subTest(state=state), self.assertRaises(Refusal):
-                self.u.run(self.plan)
-        self.assertEqual(self.transport.inserts, 1)
 
-    def test_a_failed_read_invalidates_previously_verified_receipt(self):
-        self.u.run(self.plan)
-        self.assertEqual(self.u.refresh(self.plan)["state"], "VERIFIED")
-        def failed_read(*args, **kwargs):
-            raise TimeoutError("sensitive-provider-error")
-        self.transport.get_video = failed_read
-        result = self.u.refresh(self.plan)
-        self.assertEqual(result["state"], "UPLOADED")
-        self.assertNotIn("sensitive-provider-error", str(result))
-        self.assertEqual(self.transport.inserts, 1)
+    def test_retry_ceiling_and_retry_after_are_persistent(self):
+        self.fake.chunk_statuses = [(503, {}, b""), (503, {}, b""), (503, {}, b"")]
+        self.run_upload()
+        with self.assertRaises(y.Refused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW, quota_limit=LIMITS)
+        self.resume()
+        result = y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                          now=NOW + timedelta(seconds=40), quota_limit=LIMITS)
+        self.assertEqual(result["state"], "stopped")
+        count = len(self.fake.calls)
+        y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                 now=NOW + timedelta(seconds=60), quota_limit=LIMITS)
+        self.assertEqual(len(self.fake.calls), count)
+        self.assertEqual(self.fake.inserts, 1)
 
-    def test_invalid_plan_and_bounds(self):
-        for changes in ({"media_sha256": "bad"}, {"title": ""}, {"channel_id": "https://bad"},
-                        {"made_for_kids": 0}, {"contains_synthetic_media": None},
-                        {"category_id": True}, {"description": "<bad>"}):
-            with self.subTest(changes=changes), self.assertRaises(Refusal):
-                replace(self.plan, **changes)
-        for timeout in (True, 0, -1, 121, float("nan"), float("inf")):
-            with self.subTest(timeout=timeout), self.assertRaises(Refusal):
-                PrivateUploader(self.store, self.transport, timeout=timeout)
-        for attempts in (True, 0, 4, 1.5):
-            with self.subTest(attempts=attempts), self.assertRaises(Refusal):
-                PrivateUploader(self.store, self.transport, max_attempts=attempts)
+    def test_quota_is_shared_by_different_releases(self):
+        limits = {"general": 100, "video_uploads": 1}
+        y.execute(self.p, self.ledger, self.fake, self.auth, now=NOW, quota_limit=limits)
+        other = deepcopy(self.release); other["channel_id"] = "channel_02"
+        f = Fake(other); f.channel = "channel_02"
+        with self.assertRaises(y.Refused):
+            y.execute(y.plan(other), self.ledger, f, self.auth, now=NOW, quota_limit=limits)
+        self.assertEqual(f.calls, [])
+
+    def test_quota_day_uses_pacific_midnight(self):
+        # NOW is 21:00 PST on16Dec; 08:00UTC is the next quota day.
+        y.execute(self.p, self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        t = datetime(2026, 12, 17, 8, 0, tzinfo=timezone.utc)
+        y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger, now=lambda: t,
+                 quota_limit={"general": 1, "video_uploads": 1})
+        q = y.reconcile(self.ledger)["quota"]
+        self.assertEqual(q["2026-12-17:general"]["settled"], 1)
+        self.assertEqual(q["2026-12-16:general"]["settled"], 2)
+
+    def test_effect_timeout_is_not_retried_and_stays_visible(self):
+        self.run_upload()
+        image = self.root / "image.png"; image.write_bytes(b"\x89PNG\r\n\x1a\n" + b"x" * 10)
+        original = self.fake.__class__.__call__
+        calls = []
+        fake = self.fake
+        class Interrupted(Fake):
+            def __call__(self, method, url, headers, body):
+                if "/thumbnails/set" in url:
+                    calls.append(1)
+                    raise TimeoutError(AUTH_CANARY)
+                return original(fake, method, url, headers, body)
+        broken = Interrupted(self.release)
+        digest = sha256(image.read_bytes()).hexdigest()
+        with self.assertRaises(y.Refused):
+            y.set_thumbnail(self.p, self.ledger, image, broken, self.auth, sha256=digest, now=NOW, quota_limit=LIMITS)
+        y.set_thumbnail(self.p, self.ledger, image, broken, self.auth, sha256=digest, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(len(y.reconcile(self.ledger)["releases"][self.p.release_key]["pending_effects"]), 1)
+
+    def test_corrupted_video_id_is_refused_on_read(self):
+        self.run_upload()
+        rows = self.rows()
+        rows[-1]["video_id"] = "https://unexpected.invalid"
+        # Recompute only the last row, which has no successor: shape validation still must refuse.
+        self.ledger.write_text("\n".join(y._canonical(r) for r in rows) + "\n")
+        with self.assertRaises(y.Refused): y.reconcile(self.ledger)
+
+    def test_pending_and_missing_processing_never_verify(self):
+        self.run_upload()
+        for status in ({"processingStatus": "processing"}, {}):
+            v = self.fake.resource(); v["processingDetails"] = status; self.fake.response = v
+            result = y.verify("video_01", self.p, self.fake, self.auth, ledger_path=self.ledger,
+                              now=NOW, quota_limit=LIMITS)
+            self.assertNotEqual(result["state"], "verified")
+
+    def test_initial_journal_write_failure_prevents_dispatch(self):
+        from unittest.mock import patch
+        with patch.object(y._Journal, "add", side_effect=OSError("fake storage failure")):
+            with self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(self.fake.calls, [])

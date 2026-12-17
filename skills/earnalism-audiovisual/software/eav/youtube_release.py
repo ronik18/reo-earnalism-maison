@@ -1,188 +1,587 @@
-"""Offline F1 private-upload coordinator; no HTTP, credentials, CLI or publication.
+"""F1 offline private-upload core. No HTTP client, credentials, CLI or public path.
 
-The application supplies a transport and a durable, operation-scoped locked journal.
-No production transport/journal is provided here. See codex-youtube-release.md.
+First-hand Google documentation read 2026-12-17:
+https://developers.google.com/youtube/data/reference/rest/v3/videos/insert
+https://developers.google.com/youtube/data/reference/rest/v3/videos
+https://developers.google.com/youtube/data/guides/using_resumable_upload_protocol
+https://developers.google.com/youtube/data/determine_quota_cost
+https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set
+https://developers.google.com/youtube/data/reference/rest/v3/captions/insert
+
+Insert: one video_uploads unit. channels.list/videos.list: one general unit;
+thumbnail: 50; captions.insert: 400. Media PUTs continue the reserved upload,
+not another videos.insert. Quota days use America/Los_Angeles, not UTC.
+Description/title limits are characters in the opened Video reference (5000/100).
+Synthetic disclosure is echoed on writes, NOT returned by videos.list.
+
+Caller supplies transport(method, url, headers, body) and auth()->headers.
+Transport must enforce a network timeout and provide secure store_session(key,uri)
+and load_session(key); session addresses never enter this journal or exceptions.
+No production transport is supplied. Journal is private local JSONL under flock;
+E1 must preserve/synchronise one authoritative journal before multi-host use.
+The injected clock should be callable in a real runtime so each dispatch uses its current quota day.
+Quota limits must already account for external project usage; this journal cannot observe it.
+This does not establish OAuth consent, rights, listening or live upload acceptance.
 """
-from dataclasses import asdict, dataclass
+from contextlib import contextmanager
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+import fcntl
 import json
 import math
+import os
+from pathlib import Path
 import re
-from typing import ContextManager, Protocol
+from urllib.parse import parse_qs, urlencode, urlsplit
+from zoneinfo import ZoneInfo
+
+BASE = "https://youtube.googleapis.com/youtube/v3/"
+UPLOAD = "https://www.googleapis.com/upload/youtube/v3/"
+STATES = {"reserved", "upload_started", "uploaded", "verified", "thumbnail_set", "caption_inserted", "refused", "stopped"}
+READY = {"verified", "thumbnail_set", "caption_inserted"}
 
 
-class Refusal(ValueError):
-    """A fixed, non-secret reason; never include a provider exception/response."""
+class Refused(ValueError):
+    pass
 
 
-def _identity(value):
+def _id(value):
     return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) is not None
 
 
+def _hash(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _clock(now):
+    if not isinstance(now, datetime) or now.tzinfo is None:
+        raise Refused("An aware injected clock is required")
+    return now.astimezone(timezone.utc)
+
+
+def _file(path, digest, maximum):
+    try:
+        p = Path(path)
+        with p.open("rb") as f:
+            size = os.fstat(f.fileno()).st_size
+            actual = sha256()
+            while block := f.read(1024 * 1024):
+                actual.update(block)
+    except (OSError, TypeError, ValueError):
+        raise Refused("Media could not be verified") from None
+    if not _hash(digest) or actual.hexdigest() != digest or not 0 < size <= maximum:
+        raise Refused("Media hash or size differs from the accepted record")
+    return p, size
+
+
 @dataclass(frozen=True)
-class PrivateUploadPlan:
-    release_id: str
+class Plan:
+    release_key: str
+    fingerprint: str
     channel_id: str
-    media_sha256: str
-    title: str
-    description: str
-    category_id: str
-    made_for_kids: bool
-    contains_synthetic_media: bool
-
-    def __post_init__(self):
-        if not _identity(self.release_id) or not _identity(self.channel_id):
-            raise Refusal("Invalid release or channel identity")
-        if not isinstance(self.media_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", self.media_sha256):
-            raise Refusal("A verified media SHA256 is required")
-        for value, limit, empty in ((self.title, 100, False), (self.description, 5000, True)):
-            if (not isinstance(value, str) or len(value) > limit or
-                    (not empty and not value.strip()) or "<" in value or ">" in value):
-                raise Refusal("Invalid video title or description")
-        if not isinstance(self.category_id, str) or not re.fullmatch(r"[0-9]+", self.category_id):
-            raise Refusal("An explicit video category is required")
-        if type(self.made_for_kids) is not bool or type(self.contains_synthetic_media) is not bool:
-            raise Refusal("Audience and synthetic-media decisions must be explicit booleans")
+    film_path: str
+    film_sha256: str
+    contract_sha256: str
+    acceptance_verdict: str
+    size: int
+    metadata_json: str
+    duration_seconds: float
+    duration_tolerance: float
+    calls: tuple
 
     @property
-    def key(self):
-        # A different release name/metadata must not reinsert the same film on the same channel.
-        return sha256((self.channel_id + ":" + self.media_sha256).encode()).hexdigest()
+    def metadata(self):
+        return json.loads(self.metadata_json)
+
+
+def plan(release):
+    """Validate accepted bytes and explicit metadata, without contacting any service."""
+    if not isinstance(release, dict):
+        raise Refused("A release record is required")
+    accept, meta = release.get("acceptance"), release.get("metadata")
+    digest, channel = release.get("film_sha256"), release.get("channel_id")
+    if (not isinstance(accept, dict) or accept.get("verdict") != "ACCEPTED" or
+            not _hash(accept.get("contract_sha256")) or accept.get("film_sha256") != digest or not _id(channel)):
+        raise Refused("An accepted film bound to a frozen contract is required")
+    p, size = _file(release.get("film_path"), digest, 256 * 1024**3)
+    keys = {"title", "description", "categoryId", "defaultLanguage", "tags", "containsSyntheticMedia", "selfDeclaredMadeForKids", "privacyStatus"}
+    if not isinstance(meta, dict) or set(meta) != keys or meta.get("privacyStatus") != "private":
+        raise Refused("Only explicit private upload metadata is supported")
+    for name, limit in (("title", 100), ("description", 5000)):
+        v = meta[name]
+        if not isinstance(v, str) or not v.strip() or len(v) > limit or "<" in v or ">" in v:
+            raise Refused("Invalid title or description")
+    if (type(meta["containsSyntheticMedia"]) is not bool or meta["selfDeclaredMadeForKids"] is not False or
+            not isinstance(meta["categoryId"], str) or not re.fullmatch(r"[0-9]+", meta["categoryId"]) or
+            not isinstance(meta["defaultLanguage"], str) or not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", meta["defaultLanguage"])):
+        raise Refused("Explicit disclosure, adult audience, category and language are required")
+    tags = meta["tags"]
+    if (not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() or len(t) > 100 for t in tags) or
+            len(set(tags)) != len(tags) or sum(len(t) + (2 if " " in t else 0) for t in tags) + len(tags) - 1 > 500):
+        raise Refused("Invalid video tags")
+    duration, tolerance = release.get("duration_seconds"), release.get("duration_tolerance", 0.2)
+    if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in (duration, tolerance)) or tolerance > 2:
+        raise Refused("Finite duration and a tolerance at most two seconds are required")
+    key = sha256((channel + ":" + digest).encode()).hexdigest()
+    fingerprint = sha256(_canonical({"metadata": meta, "duration": duration, "tolerance": tolerance,
+                                    "contract": accept["contract_sha256"]}).encode()).hexdigest()
+    return Plan(key, fingerprint, channel, str(p), digest, accept["contract_sha256"], "ACCEPTED", size,
+                _canonical(meta), duration, tolerance,
+                (("channels.list", "general", 1), ("videos.insert", "video_uploads", 1), ("videos.list", "general", 1)))
+
+
+class _Journal:
+    def __init__(self, path, now):
+        self.path, self.clock = Path(path), now
+        _clock(now() if callable(now) else now)
+        self.rows = []
 
     @property
-    def fingerprint(self):
-        return sha256(json.dumps(asdict(self), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    def now(self):
+        return _clock(self.clock() if callable(self.clock) else self.clock)
 
-    def request(self):
-        # channelId is output-only: select/check OAuth's channel, do not write it into snippet.
-        return {"part": "snippet,status", "notifySubscribers": False, "body": {
-            "snippet": {"title": self.title, "description": self.description, "categoryId": self.category_id},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": self.made_for_kids,
-                       "containsSyntheticMedia": self.contains_synthetic_media}}}
+    @contextmanager
+    def locked(self):
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with os.fdopen(os.open(str(self.path) + ".lock", os.O_CREAT | os.O_RDWR, 0o600), "a+") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                self._read()
+                yield self
+        except OSError:
+            raise Refused("Private upload journal unavailable") from None
+
+    def _read(self):
+        anchor = self.path.with_name(self.path.name + ".anchor")
+        if self.path.exists() != anchor.exists():
+            raise Refused("Upload journal or anchor is missing")
+        if anchor.exists() and anchor.read_text() != "eav.youtube-release/1\n":
+            raise Refused("Invalid upload journal anchor")
+        self.rows = []
+        calls, phases = {}, {}
+        previous = "0" * 64
+        try:
+            lines = self.path.read_text().splitlines() if self.path.exists() else []
+            for seq, line in enumerate(lines, 1):
+                row = json.loads(line)
+                if (row["schema"] != "eav.youtube-release/1" or type(row["seq"]) is not int or row["seq"] != seq or
+                        row["prev"] != previous or row["state"] not in STATES or not _hash(row["release_key"]) or
+                        not _hash(row["fingerprint"]) or ("video_id" in row and not _id(row["video_id"]))):
+                    raise ValueError()
+                if line != _canonical(row):
+                    raise ValueError()
+                q = row.get("quota")
+                if not isinstance(q, dict):
+                    raise ValueError()
+                if q:
+                    if (q.get("bucket") not in {"general", "video_uploads"} or
+                            type(q.get("units")) is not int or q["units"] < 0 or
+                            type(q.get("call_id")) is not int or not isinstance(q.get("day"), str) or
+                            not re.fullmatch(r"\d{4}-\d{2}-\d{2}", q["day"])):
+                        raise ValueError()
+                    cid = q["call_id"]
+                    if row.get("event") == "quota_reserved":
+                        if cid in calls or cid != seq:
+                            raise ValueError()
+                        calls[cid] = [q, False]
+                    elif row.get("event") == "quota_settled":
+                        if cid not in calls or calls[cid] != [q, False]:
+                            raise ValueError()
+                        calls[cid][1] = True
+                    else:
+                        raise ValueError()
+                before = phases.get(row["release_key"])
+                transitions = {
+                    None: {"reserved"},
+                    "reserved": {"reserved", "upload_started", "refused", "stopped"},
+                    "upload_started": {"upload_started", "uploaded", "refused", "stopped"},
+                    "uploaded": {"uploaded", "verified", "refused", "stopped"},
+                    "verified": READY | {"uploaded", "refused", "stopped"},
+                    "thumbnail_set": READY | {"uploaded", "refused", "stopped"},
+                    "caption_inserted": READY | {"uploaded", "refused", "stopped"},
+                    "refused": {"refused", "uploaded"}, "stopped": {"stopped", "uploaded"}}
+                if row["state"] not in transitions.get(before, set()):
+                    raise ValueError()
+                phases[row["release_key"]] = row["state"]
+                if "disclosure" in row:
+                    d = row["disclosure"]
+                    if (not isinstance(d, dict) or set(d) != {"sent", "echoed_on_insert", "verified_by_read"} or
+                            type(d["sent"]) is not bool or d["echoed_on_insert"] is not d["sent"] or
+                            d["verified_by_read"] is not False):
+                        raise ValueError()
+                dt = datetime.fromisoformat(row["at"])
+                if dt.tzinfo is None or dt.utcoffset() != timedelta(0) or (self.rows and dt < datetime.fromisoformat(self.rows[-1]["at"])):
+                    raise ValueError()
+                previous = sha256(line.encode()).hexdigest()
+                self.rows.append(row)
+        except (ValueError, KeyError, TypeError):
+            raise Refused("Corrupt or unordered upload journal") from None
+
+    def current(self, p):
+        mine = [r for r in self.rows if r["release_key"] == p.release_key]
+        if any(r["fingerprint"] != p.fingerprint for r in mine):
+            raise Refused("Existing upload metadata differs; no second insert")
+        return dict(mine[-1]) if mine else None
+
+    def add(self, p, state, detail, **fields):
+        old = self.current(p) or {}
+        if self.rows and self.now < datetime.fromisoformat(self.rows[-1]["at"]):
+            raise Refused("Clock precedes the upload journal")
+        row = {k: old[k] for k in ("video_id", "offset", "disclosure", "failures", "not_before") if k in old}
+        row.update(schema="eav.youtube-release/1", seq=len(self.rows) + 1,
+                   prev=sha256(_canonical(self.rows[-1]).encode()).hexdigest() if self.rows else "0" * 64,
+                   at=self.now.isoformat(), release_key=p.release_key, fingerprint=p.fingerprint,
+                   state=state, detail=detail, quota={})
+        row.update(fields)
+        if state not in STATES or ("video_id" in row and not _id(row["video_id"])):
+            raise Refused("Invalid upload transition")
+        anchor = self.path.with_name(self.path.name + ".anchor")
+        if not self.path.exists():
+            fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            os.close(fd)
+            with os.fdopen(os.open(anchor, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as a:
+                a.write("eav.youtube-release/1\n"); a.flush(); os.fsync(a.fileno())
+        with self.path.open("a") as f:
+            f.write(_canonical(row) + "\n"); f.flush(); os.fsync(f.fileno())
+        self.rows.append(row)
+        return _result(row)
+
+    def ensure(self, costs, limits):
+        day = self.now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+        if not isinstance(limits, dict):
+            raise Refused("Per-bucket daily quota limits are required")
+        for bucket, required in costs.items():
+            if type(limits.get(bucket)) is not int or limits[bucket] < 0:
+                raise Refused("A daily quota limit for this bucket is required")
+            used = sum(r["quota"]["units"] for r in self.rows if r.get("event") == "quota_reserved" and
+                       r["quota"]["bucket"] == bucket and r["quota"]["day"] == day)
+            if used + required > limits[bucket]:
+                raise Refused("Daily quota bucket would be exceeded")
+
+    def call(self, p, transport, auth, method, url, body, headers, bucket, cost, limits):
+        if (not isinstance(limits, dict) or type(limits.get(bucket)) is not int or limits[bucket] < 0):
+            raise Refused("A daily quota limit for this bucket is required")
+        day = self.now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+        spent = sum(r["quota"]["units"] for r in self.rows if r.get("event") == "quota_reserved" and
+                    r["quota"]["bucket"] == bucket and r["quota"]["day"] == day)
+        if spent + cost > limits[bucket]:
+            raise Refused("Daily quota bucket would be exceeded")
+        state = (self.current(p) or {}).get("state", "reserved")
+        q = {"day": day, "bucket": bucket, "units": cost, "call_id": len(self.rows) + 1}
+        self.add(p, state, "call_reserved", quota=q, event="quota_reserved")
+        try:
+            h = auth()
+            if not isinstance(h, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in h.items()):
+                raise ValueError()
+            h = dict(h); h.update(headers)
+            answer = transport(method, url, h, body)
+            status, response_headers, data = answer
+            if type(status) is not int or not 100 <= status <= 599 or not isinstance(response_headers, dict):
+                raise ValueError()
+        except Exception:
+            # The reservation remains held; nothing from auth/provider enters the error.
+            raise Refused("Transport outcome unknown; reconcile the existing operation") from None
+        self.add(p, state, "call_settled", quota=q, event="quota_settled")
+        return status, {str(k).lower(): v for k, v in response_headers.items()}, data
 
 
-class Journal(Protocol):
-    def locked(self, key: str) -> ContextManager: ...
-    def read(self, key: str) -> dict | None: ...
-    def write(self, key: str, row: dict) -> None: ...
+def _result(row):
+    # Do not return an internal/raw transport object or upload-session address.
+    result = {k: row[k] for k in ("release_key", "state", "at", "video_id", "offset", "disclosure", "not_before") if k in row}
+    if row["state"] in {"refused", "stopped"}:
+        result["action_required"] = row["detail"]
+    return result
 
 
-class Transport(Protocol):
-    def authenticated_channel(self, *, timeout: float) -> str: ...
-    def insert_private(self, plan: PrivateUploadPlan, request: dict, *, timeout: float) -> dict: ...
-    def get_video(self, video_id: str, *, part: str, timeout: float) -> dict | None: ...
-    def recover(self, plan: PrivateUploadPlan, *, timeout: float) -> dict | None: ...
+def _json(data):
+    try:
+        value = json.loads(data) if isinstance(data, (str, bytes)) else data
+        if not isinstance(value, dict):
+            raise ValueError()
+        return value
+    except (ValueError, TypeError):
+        raise Refused("Malformed provider JSON") from None
 
 
-class NotSent(Exception):
-    """Transport proves no insert/session initiation was dispatched. Never use for timeouts."""
+def _session(value):
+    if not isinstance(value, str):
+        raise Refused("Upload session unavailable; manual recovery required")
+    u = urlsplit(value)
+    if (u.scheme != "https" or u.hostname not in {"www.googleapis.com", "youtube.googleapis.com"} or
+            u.username or u.password or u.port not in (None, 443) or u.fragment or
+            u.path != "/upload/youtube/v3/videos" or len(parse_qs(u.query).get("upload_id", [])) != 1):
+        raise Refused("Unexpected upload-session destination")
+    return value
 
 
-class PrivateUploader:
-    def __init__(self, journal: Journal, transport: Transport, *, timeout=60, max_attempts=1):
-        if (type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= 120):
-            raise Refusal("Timeout must be finite and within 120 seconds")
-        if type(max_attempts) is not int or not 1 <= max_attempts <= 3:
-            raise Refusal("At most three proven-unsent attempts are supported")
-        self.journal, self.transport = journal, transport
-        self.timeout, self.max_attempts = timeout, max_attempts
+def _duration(value):
+    if not isinstance(value, str):
+        raise Refused("Remote duration missing")
+    m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?", value)
+    if not m or not any(m.groups()):
+        raise Refused("Remote duration malformed")
+    return sum(float(v or 0) * multiplier for v, multiplier in zip(m.groups(), (3600, 60, 1)))
 
-    def _read(self, plan):
-        row = self.journal.read(plan.key)
-        if row is not None:
-            if (not isinstance(row, dict) or row.get("schema") != "eav.youtube-private/1" or
-                    row.get("fingerprint") != plan.fingerprint or row.get("key") != plan.key or
-                    row.get("media_sha256") != plan.media_sha256 or row.get("channel_id") != plan.channel_id or
-                    set(row) - {"schema", "key", "fingerprint", "media_sha256", "channel_id", "attempts", "state", "video_id"} or
-                    type(row.get("attempts")) is not int or not 1 <= row["attempts"] <= 3 or
-                    not isinstance(row.get("state"), str) or
-                    row.get("state") not in {"SENDING", "UNCERTAIN", "NOT_SENT", "UPLOADED", "VERIFIED", "HOLD"}):
-                raise Refusal("Existing upload identity or journal is invalid; no insertion")
-        return row
 
-    def _save(self, plan, row, state):
-        row = dict(row, state=state)
-        self.journal.write(plan.key, row)  # must durably commit before returning
-        return row
+def _accepted_bytes(p):
+    if not isinstance(p, Plan):
+        raise Refused("A validated plan is required")
+    checked = plan({"film_path": p.film_path, "film_sha256": p.film_sha256, "channel_id": p.channel_id,
+                    "acceptance": {"verdict": p.acceptance_verdict, "contract_sha256": p.contract_sha256,
+                                   "film_sha256": p.film_sha256}, "metadata": p.metadata,
+                    "duration_seconds": p.duration_seconds, "duration_tolerance": p.duration_tolerance})
+    if checked != p:
+        raise Refused("Plan differs from the accepted film record")
 
-    def _bind(self, plan, row, resource):
-        # Never persist a raw response (which may contain URLs or unexpected private fields).
-        if not isinstance(resource, dict):
-            return self._save(plan, row, "HOLD")
-        snippet, status = resource.get("snippet"), resource.get("status")
-        if not isinstance(snippet, dict) or not isinstance(status, dict):
-            return self._save(plan, row, "HOLD")
-        vid = resource.get("id")
-        if _identity(vid):
-            row = dict(row, video_id=vid)
-        if (not _identity(vid) or snippet.get("channelId") != plan.channel_id or
-                status.get("privacyStatus") != "private"):
-            return self._save(plan, row, "HOLD")
-        return self._save(plan, row, "UPLOADED")
 
-    def run(self, plan: PrivateUploadPlan):
-        """One bounded insertion attempt, only for a new/proven-unsent operation."""
-        with self.journal.locked(plan.key):
-            row = self._read(plan)
-            if row is not None and (row["state"] != "NOT_SENT" or row["attempts"] >= self.max_attempts):
-                return dict(row)
-            # A missing/changed OAuth identity stops before an insertion or pending row.
-            try:
-                channel = self.transport.authenticated_channel(timeout=self.timeout)
-            except Exception:
-                raise Refusal("Authenticated channel could not be verified") from None
-            if channel != plan.channel_id:
-                raise Refusal("Authenticated channel differs from the approved destination")
-            attempt = 1 if row is None else row["attempts"] + 1
-            row = {"schema": "eav.youtube-private/1", "key": plan.key, "fingerprint": plan.fingerprint,
-                   "media_sha256": plan.media_sha256, "channel_id": plan.channel_id, "attempts": attempt}
-            row = self._save(plan, row, "SENDING")
-            # A crash after this commit leaves SENDING: a restart cannot insert again.
-            try:
-                resource = self.transport.insert_private(plan, plan.request(), timeout=self.timeout)
-            except NotSent:
-                return self._save(plan, row, "NOT_SENT")
-            except Exception:
-                return self._save(plan, row, "UNCERTAIN")  # never echo/log the exception
-            return self._bind(plan, row, resource)
+def _uploaded(j, p, data):
+    item = _json(data)
+    snippet, status = item.get("snippet"), item.get("status")
+    vid = item.get("id")
+    if not _id(vid) or not isinstance(snippet, dict) or not isinstance(status, dict):
+        raise Refused("Incomplete upload response; recover the existing session")
+    if snippet.get("channelId") != p.channel_id or status.get("privacyStatus") != "private":
+        return j.add(p, "refused", "inspect_remote_channel_or_privacy", video_id=vid)
+    sent = p.metadata["containsSyntheticMedia"]
+    echo = status.get("containsSyntheticMedia")
+    if type(echo) is not bool or echo != sent:
+        return j.add(p, "refused", "inspect_disclosure_in_studio", video_id=vid)
+    return j.add(p, "uploaded", "upload_receipt", video_id=vid,
+                 disclosure={"sent": sent, "echoed_on_insert": echo, "verified_by_read": False})
 
-    def refresh(self, plan: PrivateUploadPlan):
-        """Read-only remote privacy/channel/processing verification; never uploads."""
-        with self.journal.locked(plan.key):
-            row = self._read(plan)
-            if row is None or row["state"] not in {"UPLOADED", "VERIFIED"}:
-                raise Refusal("No bound uploaded video to inspect")
-            if not _identity(row.get("video_id")):
-                raise Refusal("Uploaded journal lacks a video identity")
-            try:
-                resource = self.transport.get_video(row["video_id"], part="snippet,status,processingDetails",
-                                                    timeout=self.timeout)
-            except Exception:
-                return self._save(plan, row, "UPLOADED")  # stale verification is not current evidence
-            if not isinstance(resource, dict) or resource.get("id") != row["video_id"]:
-                return self._save(plan, row, "HOLD")
-            row = self._bind(plan, row, resource)
-            if row["state"] == "HOLD":
-                return row
-            status = resource.get("status", {}).get("uploadStatus")
-            details = resource.get("processingDetails")
-            processing = details.get("processingStatus") if isinstance(details, dict) else None
-            if status in {"failed", "rejected", "deleted"} or processing in {"failed", "terminated"}:
-                return self._save(plan, row, "HOLD")
-            if status == "processed" and processing == "succeeded":
-                return self._save(plan, row, "VERIFIED")
-            return row
 
-    def reconcile(self, plan: PrivateUploadPlan):
-        """Recover the SAME resumable operation. No insertion, search or guessed video ID."""
-        with self.journal.locked(plan.key):
-            row = self._read(plan)
-            if row is None or row["state"] not in {"SENDING", "UNCERTAIN"}:
-                raise Refusal("No ambiguous operation to reconcile")
-            try:
-                resource = self.transport.recover(plan, timeout=self.timeout)
-            except Exception:
-                return self._save(plan, row, "UNCERTAIN")
-            if resource is None:
-                return self._save(plan, row, "UNCERTAIN")
-            return self._bind(plan, row, resource)
+def _verify(j, p, transport, auth, limits):
+    row = j.current(p)
+    if not row or not _id(row.get("video_id")) or not isinstance(row.get("disclosure"), dict):
+        raise Refused("No bound upload and disclosure write receipt")
+    j.add(p, "uploaded", "verification_pending")
+    code, _, data = j.call(p, transport, auth, "GET", BASE + "videos?" + urlencode({
+        "part": "snippet,status,contentDetails,processingDetails", "id": row["video_id"]}), None, {}, "general", 1, limits)
+    if code != 200:
+        return j.add(p, "stopped", "inspect_remote_video")
+    body = _json(data); items = body.get("items")
+    if not isinstance(items, list) or len(items) != 1 or not isinstance(items[0], dict):
+        return j.add(p, "refused", "inspect_remote_video")
+    v = items[0]; s, status, content, processing = (v.get(k) for k in ("snippet", "status", "contentDetails", "processingDetails"))
+    if not all(isinstance(x, dict) for x in (s, status, content, processing)):
+        return j.add(p, "refused", "inspect_incomplete_remote_metadata")
+    m = p.metadata
+    matches = (v.get("id") == row["video_id"] and s.get("channelId") == p.channel_id and
+               status.get("privacyStatus") == "private" and status.get("selfDeclaredMadeForKids") is False and
+               all(s.get(k) == m[k] for k in ("title", "description", "categoryId", "defaultLanguage", "tags")))
+    if not matches:
+        return j.add(p, "refused", "inspect_remote_metadata_or_privacy")
+    if abs(_duration(content.get("duration")) - p.duration_seconds) > p.duration_tolerance:
+        return j.add(p, "refused", "inspect_remote_duration")
+    if status.get("uploadStatus") not in {"uploaded", "processed", "failed", "rejected", "deleted"} or processing.get("processingStatus") not in {"processing", "succeeded", "failed", "terminated"}:
+        return j.add(p, "refused", "inspect_incomplete_processing")
+    if status.get("uploadStatus") in {"failed", "rejected", "deleted"} or processing.get("processingStatus") in {"failed", "terminated"}:
+        return j.add(p, "refused", "inspect_failed_processing")
+    if status.get("uploadStatus") != "processed" or processing.get("processingStatus") != "succeeded":
+        return j.add(p, "uploaded", "processing_pending")
+    return j.add(p, "verified", "remote_private_verified")
+
+
+def _chunk_bounds(chunk_size, max_chunks):
+    if type(chunk_size) is not int or chunk_size < 256 * 1024 or chunk_size % (256 * 1024):
+        raise Refused("Chunk size must be a multiple of 256 KiB")
+    if type(max_chunks) is not int or not 1 <= max_chunks <= 64:
+        raise Refused("At most 64 chunks per invocation")
+
+
+def _transfer(j, p, transport, auth, limits, chunk_size, max_chunks, check_first):
+    _chunk_bounds(chunk_size, max_chunks)
+    try:
+        uri = _session(transport.load_session(p.release_key))
+    except Exception:
+        return j.add(p, "stopped", "recover_upload_session")
+    row = j.current(p)
+    if row.get("not_before") and j.now < datetime.fromisoformat(row["not_before"]):
+        raise Refused("Retry is not due")
+    offset = row.get("offset", 0)
+    if type(offset) is not int or not 0 <= offset < p.size:
+        raise Refused("Invalid upload offset")
+    for _ in range(max_chunks):
+        if check_first:
+            payload = b""; extra = {"Content-Length": "0", "Content-Range": f"bytes */{p.size}"}
+            upper = p.size
+        else:
+            with Path(p.film_path).open("rb") as f:
+                f.seek(offset); payload = f.read(min(chunk_size, p.size - offset))
+            if not payload:
+                raise Refused("Accepted film bytes unavailable")
+            upper = offset + len(payload)
+            extra = {"Content-Length": str(len(payload)), "Content-Type": "video/mp4",
+                     "Content-Range": f"bytes {offset}-{upper - 1}/{p.size}"}
+        # The Data API insert reservation covers this same resumable operation.
+        try:
+            code, headers, data = j.call(p, transport, auth, "PUT", uri, payload, extra, "video_uploads", 0, limits)
+        except Refused:
+            failures = (j.current(p) or {}).get("failures", 0) + 1
+            return j.add(p, "stopped" if failures >= 3 else "upload_started", "recover_existing_session_later",
+                         failures=failures, not_before=(j.now + timedelta(seconds=2 ** (failures - 1))).isoformat())
+        if code in (200, 201):
+            result = _uploaded(j, p, data)
+            return _verify(j, p, transport, auth, limits) if result["state"] == "uploaded" else result
+        if code in (500, 502, 503, 504):
+            failures = (j.current(p) or {}).get("failures", 0) + 1
+            delay = headers.get("retry-after", str(2 ** (failures - 1)))
+            if not isinstance(delay, str) or not delay.isdigit() or not 0 <= int(delay) <= 3600:
+                return j.add(p, "stopped", "inspect_retry_after", failures=failures)
+            state = "stopped" if failures >= 3 else "upload_started"
+            return j.add(p, state, "retry_existing_session_later", failures=failures,
+                         not_before=(j.now + timedelta(seconds=int(delay))).isoformat())
+        if code != 308:
+            return j.add(p, "stopped", "recover_existing_session_without_reinsert")
+        value = headers.get("range")
+        match = re.fullmatch(r"bytes=0-(\d+)", value) if isinstance(value, str) else None
+        ack = int(match.group(1)) + 1 if match else (0 if value is None else -1)
+        if not offset <= ack <= upper or ack >= p.size:
+            return j.add(p, "stopped", "inspect_upload_range")
+        failures = (j.current(p) or {}).get("failures", 0) + (ack == offset and not check_first)
+        if failures >= 3:
+            return j.add(p, "stopped", "upload_made_no_progress", failures=failures)
+        offset = ack; check_first = False
+        j.add(p, "upload_started", "chunk_acknowledged", offset=offset, failures=failures)
+        if headers.get("retry-after") is not None:
+            delay = headers["retry-after"]
+            if not isinstance(delay, str) or not delay.isdigit() or int(delay) > 3600:
+                return j.add(p, "stopped", "inspect_retry_after")
+            return j.add(p, "upload_started", "retry_existing_session_later",
+                         not_before=(j.now + timedelta(seconds=int(delay))).isoformat())
+    return _result(j.current(p)) | {"action_required": "resume_existing_session"}
+
+
+def execute(p, ledger_path, transport, auth, *, now, quota_limit, chunk_size=8 * 1024**2, max_chunks=32):
+    _accepted_bytes(p)
+    _chunk_bounds(chunk_size, max_chunks)
+    with _Journal(ledger_path, now).locked() as j:
+        existing = j.current(p)
+        if existing:
+            return _result(existing)  # resume is explicit; execute never inserts twice
+        j.ensure({"general": 2, "video_uploads": 1}, quota_limit)
+        code, _, data = j.call(p, transport, auth, "GET", BASE + "channels?part=id&mine=true", None, {}, "general", 1, quota_limit)
+        if code != 200 or not isinstance(_json(data).get("items"), list) or len(_json(data)["items"]) != 1 or not isinstance(_json(data)["items"][0], dict) or _json(data)["items"][0].get("id") != p.channel_id:
+            return j.add(p, "refused", "inspect_authenticated_channel")
+        body = {"snippet": {k: p.metadata[k] for k in ("title", "description", "categoryId", "defaultLanguage", "tags")},
+                "status": {k: p.metadata[k] for k in ("privacyStatus", "selfDeclaredMadeForKids", "containsSyntheticMedia")}}
+        j.add(p, "upload_started", "insert_intent", offset=0, failures=0)
+        code, headers, _ = j.call(p, transport, auth, "POST", UPLOAD + "videos?uploadType=resumable&part=snippet,status&notifySubscribers=false",
+                                  _canonical(body).encode(), {"Content-Type": "application/json; charset=UTF-8",
+                                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(p.size)}, "video_uploads", 1, quota_limit)
+        if code != 200:
+            return j.add(p, "stopped", "recover_insert_without_reinsert")
+        try:
+            uri = _session(headers.get("location"))
+            transport.store_session(p.release_key, uri)
+        except Exception:
+            return j.add(p, "stopped", "recover_upload_session")
+        return _transfer(j, p, transport, auth, quota_limit, chunk_size, max_chunks, False)
+
+
+def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_limit, chunk_size=8 * 1024**2, max_chunks=32):
+    p = expected
+    if release_key != p.release_key:
+        raise Refused("Release identity differs")
+    _accepted_bytes(p)
+    _chunk_bounds(chunk_size, max_chunks)
+    with _Journal(ledger_path, now).locked() as j:
+        row = j.current(p)
+        if not row:
+            raise Refused("No existing operation to resume")
+        if row.get("video_id") and row["state"] in {"uploaded"} | READY:
+            return _verify(j, p, transport, auth, quota_limit)
+        if row["state"] != "upload_started":
+            return _result(row)
+        return _transfer(j, p, transport, auth, quota_limit, chunk_size, max_chunks, True)
+
+
+def verify(video_id, expected, transport, auth, *, ledger_path, now, quota_limit):
+    _accepted_bytes(expected)
+    with _Journal(ledger_path, now).locked() as j:
+        row = j.current(expected)
+        if not row or row.get("video_id") != video_id:
+            raise Refused("No bound video identity")
+        return _verify(j, expected, transport, auth, quota_limit)
+
+
+def _attachment(p, ledger_path, path, digest, transport, auth, now, limits, kind, language=None, name=None):
+    _accepted_bytes(p)
+    maximum = (20 if kind == "caption" else 50) * 1024**2
+    file, _ = _file(path, digest, maximum)
+    raw = file.read_bytes()
+    if kind == "caption":
+        if (not isinstance(language, str) or not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", language) or
+                not isinstance(name, str) or not name.strip() or len(name.encode()) > 150 or b"-->" not in raw):
+            raise Refused("A named timed caption track is required")
+    else:
+        if not (raw.startswith(b"\x89PNG\r\n\x1a\n") or raw.startswith(b"\xff\xd8\xff")):
+            raise Refused("A PNG or JPEG thumbnail is required")
+    effect = sha256(_canonical([kind, language, name]).encode()).hexdigest()
+    with _Journal(ledger_path, now).locked() as j:
+        row = j.current(p)
+        prior = [r for r in j.rows if r["release_key"] == p.release_key and r.get("effect") == effect]
+        if prior:
+            if any(r.get("effect_digest") != digest for r in prior):
+                raise Refused("An attachment with different bytes already exists for this step")
+            return _result(row) | {"effect": effect, "action_required": "inspect_existing_effect" if prior[-1].get("event") != "effect_completed" else "none"}
+        if not row or row["state"] not in READY:
+            raise Refused("A remotely verified private video is required")
+        j.ensure({"general": 401 if kind == "caption" else 51}, limits)
+        if _verify(j, p, transport, auth, limits)["state"] != "verified":
+            raise Refused("Video verification failed; no attachment sent")
+        vid = row["video_id"]
+        j.add(p, "verified", "effect_intent", effect=effect, effect_digest=digest, event="effect_started")
+        if kind == "thumbnail":
+            url = UPLOAD + "thumbnails/set?" + urlencode({"videoId": vid})
+            data, content_type, cost = raw, "image/png" if raw.startswith(b"\x89PNG") else "image/jpeg", 50
+        else:
+            boundary = "eav_" + effect
+            metadata = _canonical({"snippet": {"videoId": vid, "language": language, "name": name, "isDraft": False}})
+            data = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{metadata}\r\n--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n".encode() + raw + f"\r\n--{boundary}--\r\n".encode())
+            url, content_type, cost = UPLOAD + "captions?uploadType=multipart&part=snippet", "multipart/related; boundary=" + boundary, 400
+        code, _, response = j.call(p, transport, auth, "POST", url, data, {"Content-Type": content_type}, "general", cost, limits)
+        if code not in (200, 201):
+            return j.add(p, "stopped", "inspect_existing_effect", effect=effect, effect_digest=digest)
+        value = _json(response)
+        if kind == "caption" and (not _id(value.get("id")) or not isinstance(value.get("snippet"), dict) or
+                any(value["snippet"].get(k) != v for k, v in {"videoId": vid, "language": language, "name": name}.items())):
+            return j.add(p, "stopped", "inspect_existing_effect", effect=effect, effect_digest=digest)
+        if kind == "thumbnail" and (not isinstance(value.get("items"), list) or not value["items"]):
+            return j.add(p, "stopped", "inspect_existing_effect", effect=effect, effect_digest=digest)
+        return j.add(p, "caption_inserted" if kind == "caption" else "thumbnail_set", "effect_recorded", effect=effect, effect_digest=digest, event="effect_completed")
+
+
+def set_thumbnail(expected, ledger_path, image_path, transport, auth, *, sha256, now, quota_limit):
+    return _attachment(expected, ledger_path, image_path, sha256, transport, auth, now, quota_limit, "thumbnail")
+
+
+def insert_caption(expected, ledger_path, caption_path, transport, auth, *, sha256, language, name, now, quota_limit):
+    return _attachment(expected, ledger_path, caption_path, sha256, transport, auth, now, quota_limit, "caption", language, name)
+
+
+def reconcile(ledger_path):
+    # No writes, secrets, transport or credentials. A caller still owns actual remote recovery.
+    with _Journal(ledger_path, datetime.now(timezone.utc)).locked() as j:
+        releases, settled = {}, set()
+        for r in j.rows:
+            releases[r["release_key"]] = _result(r)
+            if r.get("event") == "quota_settled":
+                settled.add(r["quota"]["call_id"])
+        for key, result in releases.items():
+            effects = [r for r in j.rows if r["release_key"] == key and r.get("event") == "effect_started"]
+            done = {r["effect"] for r in j.rows if r["release_key"] == key and r.get("event") == "effect_completed"}
+            result["pending_effects"] = sorted({r["effect"] for r in effects} - done)
+        quotas = {}
+        for r in j.rows:
+            if r.get("event") != "quota_reserved":
+                continue
+            q = r["quota"]; key = q["day"] + ":" + q["bucket"]
+            bucket = quotas.setdefault(key, {"reserved": 0, "settled": 0})
+            bucket["settled" if q["call_id"] in settled else "reserved"] += q["units"]
+        return {"releases": releases, "quota": quotas, "disclosure_limit": "Sent and echoed; not verifiable by videos.list"}
