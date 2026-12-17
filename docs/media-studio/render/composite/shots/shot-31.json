@@ -6,11 +6,11 @@
   "plan_row": "Full disc of today's Earth, label 'Earth: atmosphere today' with a thin marker on the limb; small credit 'rendered from satellite data, not a photograph'. | 0.0 [t] full disc plate; 1.2 [earth] label 'Earth: atmosphere today', marker on the limb | Slow 2D push in. | PL-1",
   "plan_text": [
     "Earth: atmosphere today",
-    "rendered from satellite data, not a photograph"
+    "rendered from satellite data, not a live view or a photograph"
   ],
   "strings": {
     "label": "Earth: atmosphere today",
-    "credit": "rendered from satellite data, not a photograph"
+    "credit": "rendered from satellite data, not a live view or a photograph"
   },
   "duration": 3.2,
   "cues": [
@@ -58,29 +58,19 @@
   ],
   "elements": [
     {
-      "type": "limb_marker",
-      "id": "limb-mark",
-      "limb": 52,
-      "inside": 8,
-      "length": 30,
-      "width": 4,
-      "colour": "INK",
-      "cue": "label"
-    },
-    {
       "type": "leader",
-      "id": "limb-leader",
+      "id": "leader",
       "from": {
         "limb": 52,
-        "out": 40
+        "band": 0.5
       },
       "to": {
         "frame": [
-          0.75,
-          0.1704
+          0.8562,
+          0.1741
         ]
       },
-      "colour": "INK2",
+      "colour": "INK",
       "width": 3,
       "cue": "label"
     },
@@ -90,17 +80,16 @@
       "role": "note",
       "at": {
         "frame": [
-          0.9375,
-          0.1259
+          0.95,
+          0.1185
         ]
       },
       "align": "right",
       "lines": [
-        "Earth:",
-        "atmosphere",
+        "Earth: atmosphere",
         "today"
       ],
-      "leading": 1.35,
+      "leading": 1.25,
       "colour": "INK",
       "cue": "label"
     },
@@ -110,22 +99,20 @@
       "role": "credit",
       "at": {
         "frame": [
-          0.9375,
-          0.7204
+          0.95,
+          0.7454
         ]
       },
       "align": "right",
       "lines": [
         "rendered from",
-        "satellite data,",
-        "not a photograph"
+        "satellite data, not a",
+        "live view or a photograph"
       ],
-      "leading": 1.35,
+      "leading": 1.25,
       "colour": "INK2"
     }
   ],
   "notes": "Push 0.96 to 1.00 of the plate fitted to the frame, constant rate, centred on the disc: the plate is never upsampled (scale at most 1.0 native on this 1920 plate); below 1.0 the frame shows the plate's own empty space past its edge (allowed only because every border pixel of the plate is black). The marker sits on the lit right limb at position angle 52 degrees and moves with the push. The label and the credit are wrapped into lines that join to the plan strings with single spaces; the credit sits in the lower right margin clear of the disc and above the caption zone.",
-  "questions": [
-    "Plan row 31 gives the credit 'rendered from satellite data, not a photograph'; the plan's Basis gives every plate shot 'rendered from satellite data, not a live view or a photograph'. The row's (and contract es07's) shorter string is used here."
-  ]
+  "questions": []
 }

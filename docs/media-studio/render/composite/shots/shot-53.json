@@ -1,0 +1,128 @@
+{
+  "shot": 53,
+  "template": "T1 Plate + T2 Overlay",
+  "case_tag": "Today",
+  "ref": "-",
+  "plan_row": "Caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?' over the stopped globe. | 0.0 [t] question text and the caption; 2.0 [earth] words 'Earth stopped rotating' appear | Slow 2D push in toward the equator. | PL-2 | none (framing)",
+  "plan_text": [
+    "What would happen if Earth stopped rotating?",
+    "Earth held still for the question",
+    "rendered from satellite data, not a live view or a photograph"
+  ],
+  "strings": {
+    "question": "What would happen if Earth stopped rotating?",
+    "caption": "Earth held still for the question",
+    "credit": "rendered from satellite data, not a live view or a photograph"
+  },
+  "duration": 3.2,
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "plate"
+    },
+    {
+      "t": 2.0,
+      "anchor": "earth",
+      "action": "earth",
+      "text": "Earth stopped rotating"
+    }
+  ],
+  "plates": [
+    {
+      "id": "PL-2",
+      "source": "plates4/pl-02_0355.png",
+      "sha256": "0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe",
+      "shot_file": "pl-02.json",
+      "from": null,
+      "move": {
+        "ease": "none",
+        "keys": [
+          {
+            "t": 0.0,
+            "zoom": 0.96,
+            "centre": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "t": "end",
+            "zoom": 1.0,
+            "centre": [
+              0.5,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "elements": [
+    {
+      "type": "panel",
+      "key": "question",
+      "at": {
+        "frame": [
+          0.3854,
+          0.0546
+        ]
+      },
+      "pad": 0,
+      "pad_y": 0,
+      "role": "label",
+      "opacity": 0,
+      "colour": "INK",
+      "pieces": [
+        {
+          "text": "What would happen if"
+        },
+        {
+          "text": "\nEarth stopped rotating?",
+          "cue": "earth"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "key": "caption",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.05,
+          0.7454
+        ]
+      },
+      "align": "left",
+      "lines": [
+        "Earth held still",
+        "for the question"
+      ],
+      "leading": 1.25,
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "credit",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.95,
+          0.7454
+        ]
+      },
+      "align": "right",
+      "lines": [
+        "rendered from",
+        "satellite data, not a",
+        "live view or a photograph"
+      ],
+      "leading": 1.25,
+      "colour": "INK2"
+    }
+  ],
+  "notes": "Plate PL-2 (plates4, the current round, provisionally fit in round 8b; frame 355 of MV-1). Push 0.96 to 1.00 centred on the equator (the planet centre: geo (0, 20) projects to (0.5, 0.5)), constant rate, never above 1.0 native on this 1920 plate. The caption and 'What would happen if' are on screen from frame 0 (the base picture is complete at frame 0); 'Earth stopped rotating?' arrives on the word 'Earth' (2.047 s; the 1.75 s reading tail puts the latest cue at 2.042 s, inside half a frame, so the cue sits on the word). The question is two lines of the label role (4.5 per cent, the kit has no 6 per cent role); it is set to the right of the corner tag and crosses the top of the disc, which the plan's 91 per cent disc leaves no margin to avoid. The caption (left) shares its baselines with the credit (right): five rows at most.",
+  "questions": [
+    "The row asks for question text of 'about 6 per cent' of the frame; the kit's largest non-hero role is the label at 4.5 per cent (hero is 9.6 and is the one figure of a shot). The label role is used."
+  ]
+}

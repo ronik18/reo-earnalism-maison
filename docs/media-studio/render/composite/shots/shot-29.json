@@ -7,12 +7,16 @@
   "plan_text": [
     "Not modelled: how hot and how cold that world would get",
     "composite built from satellite data, not a live view",
-    "today's lights, for place only"
+    "today's lights, for place only",
+    "rendered from satellite data, not a live view or a photograph",
+    "night side lightened"
   ],
   "strings": {
     "panel": "Not modelled: how hot and how cold that world would get",
     "composite": "composite built from satellite data, not a live view",
-    "lights": "today's lights, for place only"
+    "lights": "today's lights, for place only",
+    "credit": "rendered from satellite data, not a live view or a photograph",
+    "night": "night side lightened"
   },
   "duration": 6.0,
   "cues": [
@@ -77,8 +81,8 @@
     },
     {
       "id": "PL-10",
-      "source": "plates3/pl-10_0001.png",
-      "sha256": "cf21abf3831b949e99ba9ac10d28b6ced4d8831b3a236178d09ef02cffa0d8d0",
+      "source": "plates5/pl-10_0001.png",
+      "sha256": "7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca",
       "shot_file": "pl-10.json",
       "from": "cut",
       "move": {
@@ -107,51 +111,73 @@
   "elements": [
     {
       "type": "text",
-      "key": "composite",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.0573,
-          0.2083
-        ]
-      },
-      "lines": [
-        "composite built from",
-        "satellite data,",
-        "not a live view"
-      ],
-      "leading": 1.35,
-      "colour": "INK2"
-    },
-    {
-      "type": "text",
       "key": "lights",
       "role": "credit",
       "at": {
         "frame": [
-          0.9427,
-          0.2083
+          0.95,
+          0.2315
+        ]
+      },
+      "align": "right",
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "night",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.05,
+          0.2315
+        ]
+      },
+      "align": "left",
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "composite",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.95,
+          0.2824
+        ]
+      },
+      "align": "right",
+      "colour": "INK2"
+    },
+    {
+      "type": "text",
+      "key": "credit",
+      "role": "credit",
+      "at": {
+        "frame": [
+          0.95,
+          0.3333
         ]
       },
       "align": "right",
       "lines": [
-        "today's lights,",
-        "for place only"
+        "rendered from satellite data,",
+        "not a live view or a photograph"
       ],
-      "leading": 1.35,
+      "leading": 1.25,
       "colour": "INK2"
     },
     {
       "type": "panel",
       "key": "panel",
-      "box": [
-        0.205,
-        0.708,
-        0.795,
-        0.856
-      ],
+      "at": {
+        "frame": [
+          0.0552,
+          0.7324
+        ]
+      },
+      "pad": 0.0156,
+      "pad_y": 34,
       "role": "note",
-      "pad": 0.024,
       "opacity": 0.86,
       "colour": "INK",
       "cue": "panel",
@@ -173,15 +199,14 @@
           "cue": "cold"
         },
         {
-          "text": "\nthat world would get",
+          "text": " that world would get",
           "cue": "would"
         }
       ]
     }
   ],
-  "notes": "Hard cut from PL-9 (round 8, fit provisionally) to PL-10 (round 7 file, as the round 8b review asks) on the measured cue 'cut'. PL-9: push 0.965 to 1.00 toward the terminator (just right of the centre, amendment 3), constant rate; PL-10: a drift of 1.2 per cent of the plate width to the left at 0.98, constant rate. No zoom above 1.0 native. The panel is held above the caption zone (rows 929 and below stay clear), so it sits in the lower third rather than across the bottom fifth. The word 'and' has no cue of its own in the plan; it arrives with 'how cold'.",
+  "notes": "Hard cut from PL-9 (round 8, fit provisionally) to PL-10 (re-rendered file plates5/pl-10_0001.png, sha256 7ea487bc..., switched from the round 7 plates3 file on the coordinator's message of 17 December) on the measured cue 'cut'. PL-9: push 0.965 to 1.00 toward the terminator (just right of the centre, amendment 3), constant rate; PL-10: a drift of 1.2 per cent of the plate width to the left at 0.98, constant rate. Fix pass 1 (independent review of 17 December): the cut and 'how cold' sit on the second 'how' and 'that world would get' arrives with 'how cold' (amendment 6 reading 3; the cut is 0.009 s, inside one frame, ahead of the word, held with 'how cold' whose word falls inside the 1.75 s reading tail); nothing of the night side appears while the voice says 'hot'. The panel is one line and grows with its words from the left (no empty box), its bottom 24 px or more above the caption zone (reading 5). The credit is the Basis string and 'night side lightened' is its own line (readings 1 and 4, derived from credits.PLATE_RECORD). Lines of text at once: the lights caption and 'night side lightened' share one row; composite label, two credit rows and the panel are the other four: five rows at most (reading 10). The four small texts sit in the dark right and upper left of the frame, clear of the lit side. The word 'and' has no cue of its own in the plan; it arrives with 'how cold'.",
   "questions": [
-    "PL-9 and PL-10 are both rendered with a lightened night side (floor 0.02 in their shot files, 'to be stated in the credit'), but the plan's list of shots whose credit adds 'night side lightened' names 27 and not 26 or 29. No such credit is drawn here; root to say whether shots 26 and 29 carry it.",
-    "Under timing v4 the shot is 4.21 s and the lane's retime rule (a text cue at least 2.2 s before the end) moves 'how cold', 'that world would get' and, to keep the plan's order, the cut, all to 2.01 s; the plan's five cues therefore land as three events (0.19 s, 1.87 s, 2.01 s)."
+    "Rows: 'at most five lines at once' is read as five rows of text (baselines); the lights caption and the 'night side lightened' line share one row at opposite corners. Is a row the right unit, or must the two be counted as two lines (then 29 needs the panel on one line and one of the disclosures moved, or a retire cue for the composite label after the cut)?"
   ]
 }

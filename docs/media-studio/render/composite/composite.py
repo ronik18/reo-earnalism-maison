@@ -48,6 +48,8 @@ import pictures as P          # noqa: E402
 import retime as RT           # noqa: E402
 import tokens as K            # noqa: E402
 import geo                    # noqa: E402
+import rules as RU            # noqa: E402
+import credits as CR          # noqa: E402
 
 W, H, FPS = 1920, 1080, 24
 SHOTS = HERE / "shots"
@@ -56,9 +58,9 @@ PLATE_ROOT = Path(os.environ.get("COMPOSITE_PLATES", str(SCRATCH / "render")))
 OUT = Path(os.environ.get("COMPOSITE_OUT", str(SCRATCH / "composite")))
 TIMING = RT.TIMING
 
-LEAD = 0.15            # a label starts to fade in this long before its cue ...
-RUN = 0.40             # ... and takes this long, so it is full 0.25 s after the cue (brief; vector lane LEAD)
-CAPTION_TOP = 929      # look spec 2: rows 929 to 1079 are the viewer caption zone
+LEAD = RU.LEAD         # a label starts to fade in this long before its cue ...
+RUN = RU.RUN           # ... and takes this long, so it is full 0.25 s after the cue (brief; vector lane LEAD)
+CAPTION_TOP = RU.CAPTION_TOP   # look spec 2: rows 929 to 1079 are the viewer caption zone
 SAFE = P.SAFE
 MAX_STATIC_S = 5.6     # plan table 2: longest gap between counted changes
 NATIVE_LIMIT = 1.0     # never above 1.0 native scale on a plate of 3840 px or more
@@ -66,7 +68,7 @@ FINAL_PLATE_W = 3840
 COLOURS = {"INK": K.INK, "INK2": K.INK2, "SKY": K.SKY, "DATA": K.DATA, "AMBER": K.TAKEAWAY, "STOPPED": K.STOPPED,
            "SUN": K.SUN, "LINE": K.LINE, "PANEL": K.PANEL}
 SPEC_KEYS = {"shot", "template", "case_tag", "plan_row", "plan_text", "strings", "duration", "cues", "plates", "elements",
-             "notes", "questions", "ref"}
+             "notes", "questions", "ref", "status", "hold_reasons", "waits_for"}
 
 
 class CompositeError(RuntimeError):
@@ -94,8 +96,8 @@ def load(n: int, timing_path: Path = TIMING) -> dict:
     if problems:
         raise CompositeError(f"shot {n}: " + "; ".join(problems))
     timing = RT.load_timing(timing_path)
-    spec = RT.retime(raw, timing, sha256(timing_path), Path(timing_path).name)
-    return spec
+    # the compositor's own reading tail (entrance + 1.5 s), not the diagram kit's 2.2 s: rules.retime_spec
+    return RU.retime_spec(raw, timing, sha256(timing_path), Path(timing_path).name)
 
 
 def validate(spec: dict) -> list:
@@ -114,6 +116,8 @@ def validate(spec: dict) -> list:
         for ck in ("cue", "out", "until"):
             if e.get(ck) and e[ck] not in actions:
                 out.append(f"element {e.get('id') or e.get('key')}: cue {e[ck]!r} is not a cue of the spec")
+        if e.get("dim") and (e["dim"].get("cue") not in actions or not 0.0 <= float(e["dim"].get("alpha", -1)) < 1.0):
+            out.append(f"element {e.get('id') or e.get('key')}: dim needs a cue of the spec and an alpha in [0, 1)")
         if e.get("key") and e["key"] not in spec.get("strings", {}):
             out.append(f"element {e.get('id')}: key {e['key']!r} has no string")
         if e.get("lines"):
@@ -168,9 +172,13 @@ def appear(spec, action, t) -> float:
 
 
 def visible_alpha(spec, e, t) -> float:
+    """Fade in on its cue; leave on its `out` cue; or dim to a lower alpha on `dim: {"cue", "alpha"}` (an earlier statement
+    that stays on screen but steps back while the next one is read; amendment 6 reading 10)."""
     a = appear(spec, e.get("cue"), t)
     if e.get("out"):
         a *= 1.0 - appear(spec, e["out"], t)
+    if e.get("dim"):
+        a *= 1.0 - (1.0 - float(e["dim"]["alpha"])) * appear(spec, e["dim"]["cue"], t)
     return a
 
 
@@ -291,8 +299,10 @@ def cameras(spec: dict) -> list:
 
 # ------------------------------------------------------------------ overlay scene
 
-def _xy(e_at, view, cam):
-    """Output px of a position: {"frame": [fx, fy]} | {"geo": [lat, lon]} | {"limb": deg, "out": px}."""
+def _xy(e_at, view, cam, band_px=0.0):
+    """Output px of a position: {"frame": [fx, fy]} | {"geo": [lat, lon]} | {"limb": deg, "out": px, "band": f}. A limb position
+    may name the atmosphere band instead of a distance: "band": 0.5 is half way across the band whose thickness (plate px,
+    measured on the plate by `atmosphere_band`) the caller passes as band_px, at the view's scale."""
     if "frame" in e_at:
         return e_at["frame"][0] * W, e_at["frame"][1] * H
     if "geo" in e_at:
@@ -306,8 +316,43 @@ def _xy(e_at, view, cam):
         cu, cv = view.to_out(*cam.centre())
         d = math.hypot(x - cu, y - cv)
         k = float(e_at.get("out", 0.0))
+        if "band" in e_at:
+            k += float(e_at["band"]) * band_px * view.scale
         return x + (x - cu) / d * k, y + (y - cv) / d * k
     raise CompositeError(f"unknown position basis {e_at}")
+
+
+@lru_cache(maxsize=8)
+def _plate_rgb(path: str) -> np.ndarray:
+    return np.asarray(Image.open(path).convert("RGB"), dtype=np.float32) / 255.0
+
+
+def atmosphere_band(rgb: np.ndarray, cam, angle_deg: float, reach: float = 40.0, step: float = 0.25, frac: float = 0.10) -> float:
+    """Thickness, in plate pixels, of the lit atmosphere band outside the limb at a position angle: from the geometric limb
+    outward to where the luminance, after its peak at the rim, falls below `frac` of that peak. Measured on the plate itself
+    (bilinear samples along the radial ray), so a thicker band on a larger render is found, not assumed."""
+    h, w = rgb.shape[:2]
+    cu, cv = cam.centre()
+    lu, lv = cam.limb(angle_deg)
+    x0, y0 = lu * w, lv * h
+    d = np.array([x0 - cu * w, y0 - cv * h])
+    d /= np.linalg.norm(d)
+    s = np.arange(-3.0, reach, step)
+    xs, ys = x0 + d[0] * s, y0 + d[1] * s
+    xi, yi = np.clip(np.floor(xs).astype(int), 0, w - 2), np.clip(np.floor(ys).astype(int), 0, h - 2)
+    fx, fy = (xs - xi)[:, None], (ys - yi)[:, None]
+    px = (rgb[yi, xi] * (1 - fx) * (1 - fy) + rgb[yi, xi + 1] * fx * (1 - fy) + rgb[yi + 1, xi] * (1 - fx) * fy
+          + rgb[yi + 1, xi + 1] * fx * fy)
+    lum = px @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    near = (s >= -1.0) & (s <= 8.0)
+    k_pk = int(np.argmax(np.where(near, lum, -1.0)))
+    peak = float(lum[k_pk])
+    below = np.where((s > s[k_pk]) & (lum < frac * peak))[0]
+    return float(s[below[0]]) if len(below) else float(reach)
+
+
+def plate_band(spec: dict, p: dict, cam, angle_deg: float, i: int = 0) -> float:
+    return atmosphere_band(_plate_rgb(str(plate_frame_path(p, i))), cam, float(angle_deg))
 
 
 def _text_prims(spec, e, alpha, view, cam):
@@ -324,31 +369,67 @@ def _text_prims(spec, e, alpha, view, cam):
     return out
 
 
-def _panel_prims(spec, e, t, alpha):
-    """Lower-third panel: a dark rounded plate and its words, revealed piece by piece on their cues."""
-    x0, y0, x1, y1 = (e["box"][0] * W, e["box"][1] * H, e["box"][2] * W, e["box"][3] * H)
-    role = e.get("role", "note")
-    out = [{"k": "panel", "name": e["key"] + "-panel", "box": (x0, y0, x1, y1), "colour": K.PANEL,
-            "alpha": float(alpha) * float(e.get("opacity", 0.86)), "edge": K.LINE, "picture": False}]
-    em = P.CAP[role] / 0.727
+def panel_lines(e) -> list:
+    """The words of a panel as lines of (text, cue) parts, from its pieces ("\n" starts a new line)."""
     lines = [[]]
     for pc in e["pieces"]:
-        parts = pc["text"].split("\n")
-        for j, part in enumerate(parts):
+        for j, part in enumerate(pc["text"].split("\n")):
             if j:
                 lines.append([])
             if part:
                 lines[-1].append((part, pc.get("cue")))
-    pad_x = float(e.get("pad", 0.022)) * W
-    n = len(lines)
-    lead = em * 1.22
-    top = (y0 + y1) / 2 - (n - 1) * lead / 2 + P.CAP[role] / 2
-    for li, ln in enumerate(lines):
-        x = x0 + pad_x
+    return lines
+
+
+def panel_geometry(spec, e, t) -> dict:
+    """A panel grows with its words: top-left fixed at e["at"]["frame"], width = the widest line of the words that have
+    arrived (each counted by how far its fade has come, so the box and the words move together), height = the lines that have
+    started. No box exists before its first word and none waits empty (29-M1; amendment 6 reading 3)."""
+    role = e.get("role", "note")
+    cap = P.CAP[role]
+    lead = cap / 0.727 * 1.22
+    pad_x = float(e.get("pad", 0.024)) * W
+    pad_y = float(e.get("pad_y", 34))
+    x0, y0 = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    lines = panel_lines(e)
+    widths, vis = [], []
+    for ln in lines:
+        w = 0.0
+        last = None
+        for part, cue in ln:
+            a = appear(spec, cue, t)
+            w += P._advance(part, role) * a
+            if a > 0.003:
+                last = (part, a)
+        if last:
+            w -= (P._advance(last[0], role) - P._advance(last[0].rstrip(), role)) * last[1]
+        widths.append(w)
+        vis.append(max((appear(spec, cue, t) for _, cue in ln), default=0.0))
+    first = vis[0] if vis else 0.0
+    n_vis = max(sum(vis), 1e-9)
+    h = 2 * pad_y + cap + max(n_vis - 1.0, 0.0) * lead
+    w = 2 * pad_x + max(widths)
+    full_w = 2 * pad_x + max(sum(P._advance(part, role) for part, _ in ln) - (P._advance(ln[-1][0], role) - P._advance(ln[-1][0].rstrip(), role)) for ln in lines if ln)
+    full_h = 2 * pad_y + cap + (len(lines) - 1) * lead
+    return {"box": (x0, y0, x0 + w, y0 + h), "final": (x0, y0, x0 + full_w, y0 + full_h), "lines": lines, "lead": lead,
+            "pad": (pad_x, pad_y), "first": first, "cap": cap}
+
+
+def _panel_prims(spec, e, t, alpha):
+    """Lower-third panel: a dark rounded plate that grows with its words, which arrive piece by piece on their cues."""
+    g = panel_geometry(spec, e, t)
+    role = e.get("role", "note")
+    x0, y0, x1, y1 = g["box"]
+    a0 = float(alpha) * g["first"]
+    out = [{"k": "panel", "name": e["key"] + "-panel", "box": g["box"], "final_box": g["final"], "colour": K.PANEL,
+            "alpha": a0 * float(e.get("opacity", 0.86)), "edge": K.LINE, "picture": False}]
+    for li, ln in enumerate(g["lines"]):
+        x = x0 + g["pad"][0]
+        base = y0 + g["pad"][1] + g["cap"] + li * g["lead"]
         for part, cue in ln:
             a = alpha * appear(spec, cue, t)
-            out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part, "role": role,
-                        "xy": (x, top + li * lead), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(a),
+            out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part,
+                        "role": role, "xy": (x, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(a),
                         "align": "left", "panel": True, "piece": True})
             x += P._advance(part, role)
     return out
@@ -398,13 +479,16 @@ def _section_prims(spec, e, t, alpha):
     return out
 
 
-def leader_prims(spec, e, alpha, view, cam):
-    a = _xy(e["from"], view, cam)
-    b = _xy(e["to"], view, cam)
-    return [P.L([a, b], COLOURS[e.get("colour", "INK2")], float(e.get("width", 3)), alpha, 0.2, name=e["id"])]
+def leader_prims(spec, e, alpha, view, cam, band_px=0.0):
+    """One leader: a single continuous stroke of one colour and width from the named feature to the label. A feature on the
+    limb is reached at its atmosphere band (`"band": 0.5` is the middle of the band measured on the plate), so the stroke
+    starts on the band it names and runs straight out; no tick, no gap, no second line."""
+    a = _xy(e["from"], view, cam, band_px)
+    b = _xy(e["to"], view, cam, band_px)
+    return [P.L([a, b], COLOURS[e.get("colour", "INK")], float(e.get("width", 3)), alpha, 0.35, name=e["id"], caps=True)]
 
 
-def scene(spec: dict, t: float, view: View, cam) -> list:
+def scene(spec: dict, t: float, view: View, cam, plate=None, i: int = 0) -> list:
     prims = [P.tag(dict(spec, strings=spec["strings"]))]
     for e in spec["elements"]:
         if e.get("plate") is not None and e["plate"] != active_plate(spec, t):
@@ -415,15 +499,14 @@ def scene(spec: dict, t: float, view: View, cam) -> list:
             prims += _text_prims(spec, e, a, view, cam)
         elif typ == "panel":
             prims += _panel_prims(spec, e, t, a)
-        elif typ == "limb_marker":
-            p0 = _xy({"limb": e["limb"], "out": -float(e.get("inside", 6))}, view, cam)
-            p1 = _xy({"limb": e["limb"], "out": float(e.get("length", 30))}, view, cam)
-            prims.append(P.L([p0, p1], COLOURS[e.get("colour", "INK")], float(e.get("width", 4)), a, 0.4, name=e["id"]))
         elif typ == "geo_marker":
             prims.append(P.D(_xy({"geo": e["geo"]}, view, cam), float(e.get("r", 6)), COLOURS[e.get("colour", "INK")], a,
                              0.4, name=e["id"]))
         elif typ == "leader":
-            prims += leader_prims(spec, e, a, view, cam)
+            band = 0.0
+            if "band" in e["from"] and plate is not None and a > 0.003:
+                band = plate_band(spec, plate, cam, e["from"]["limb"], i)
+            prims += leader_prims(spec, e, a, view, cam, band)
         elif typ == "dial":
             prims += _dial_prims(spec, e, t, a)
         elif typ == "section":
@@ -556,8 +639,24 @@ def finish_frame(spec, params, plate, prims, i):
     return np.clip(out, 0.0, 1.0), ink, glow
 
 
-def to_u8(a: np.ndarray) -> np.ndarray:
-    return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
+DITHER_SEED = 20261217
+DITHER_ON = True      # the experiments in measure.py switch it off to reproduce the review's undithered output
+
+
+def dither_noise(i: int, shape) -> np.ndarray:
+    """Triangular (TPDF) dither of plus and minus one level, deterministic per frame index and pixel, so a frame and its own
+    plate are dithered alike and the 8-bit conversion no longer strips the plate's own dither into contour bands (review R3)."""
+    rng = np.random.default_rng([DITHER_SEED, int(i)])
+    return rng.random(shape, dtype=np.float32) + rng.random(shape, dtype=np.float32) - 1.0
+
+
+def to_u8(a: np.ndarray, i: int | None = None) -> np.ndarray:
+    """Float 0..1 to 8 bit. With a frame index the conversion is dithered; without one it only rounds."""
+    v = np.clip(a, 0, 1) * 255
+    if i is None or not DITHER_ON:
+        return (v + 0.5).astype(np.uint8)
+    d = np.where(v >= 1.0, dither_noise(i, v.shape), 0.0)      # empty black stays black
+    return np.clip(np.floor(v + d + 0.5), 0, 255).astype(np.uint8)
 
 
 def render_frame(spec, params, i, cams=None, want_debug=False):
@@ -566,12 +665,12 @@ def render_frame(spec, params, i, cams=None, want_debug=False):
     p = spec["plates"][k]
     cams = cams or cameras(spec)
     plate, view = plate_view(p, spec, t, i)
-    prims = scene(spec, t, view, cams[k])
+    prims = scene(spec, t, view, cams[k], p, i)
     out, ink, glow = finish_frame(spec, params, plate, prims, i)
     if want_debug:
-        return to_u8(out), {"plate": plate, "view": view, "prims": prims, "ink": ink, "glow": glow, "plate_index": k,
+        return to_u8(out, i), {"plate": plate, "view": view, "prims": prims, "ink": ink, "glow": glow, "plate_index": k,
                             "cam": cams[k]}
-    return to_u8(out)
+    return to_u8(out, i)
 
 
 # ------------------------------------------------------------------ checks shared with measure.py and the tests
@@ -589,7 +688,7 @@ def framing_problems(spec, t, cams=None) -> list:
     info = plate_info(p, int(round(t * FPS)))
     zoom, cu, cv = move_at(p, spec, t)
     view = View(info["w"], info["h"], zoom, cu, cv)
-    prims = scene(spec, t, view, cams[k])
+    prims = scene(spec, t, view, cams[k], p, int(round(t * FPS)))
     tb = P.tag_box(spec)
     out = []
     texts = []
@@ -607,6 +706,13 @@ def framing_problems(spec, t, cams=None) -> list:
         else:
             b = P.prim_box(q)
         name = q.get("shown") or q.get("name") or q["k"]
+        if q["k"] == "panel":
+            fb = q.get("final_box", b)
+            if fb[3] > CAPTION_TOP - RU.CLEAR_ABOVE_CAPTION + 0.5:
+                out.append(f"t={t:.2f} panel {name!r} ends at y {fb[3]:.0f}: less than {RU.CLEAR_ABOVE_CAPTION} px clear of the "
+                           f"caption zone (rows {CAPTION_TOP} and below)")
+            if fb[2] > SAFE[2] + 0.5:
+                out.append(f"t={t:.2f} panel {name!r} grows to x {fb[2]:.0f}, outside title-safe")
         if b[0] < SAFE[0] - 0.5 or b[1] < SAFE[1] - 0.5 or b[2] > SAFE[2] + 0.5 or b[3] > SAFE[3] + 0.5:
             out.append(f"t={t:.2f} {name!r} outside title-safe {tuple(round(v) for v in b)}")
         if b[0] < tb[2] + P.TAG_CLEAR and b[2] > tb[0] - P.TAG_CLEAR and b[1] < tb[3] + P.TAG_CLEAR and b[3] > tb[1] - P.TAG_CLEAR:
@@ -624,6 +730,33 @@ def framing_problems(spec, t, cams=None) -> list:
     return out
 
 
+def line_problems(spec, cams=None) -> list:
+    """R7 on every frame: at most five rows of text on screen at once, credit included (rules.row_problems)."""
+    cams = cams or cameras(spec)
+    out = []
+    for i in range(int(spec["frames"])):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        out += RU.row_problems(scene(spec, t, view, cams[k], p, i), t)
+    return out
+
+
+def max_rows(spec, cams=None) -> int:
+    cams = cams or cameras(spec)
+    best = 0
+    for i in range(int(spec["frames"])):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        best = max(best, len(RU.text_rows(scene(spec, t, view, cams[k], p, i))))
+    return best
+
+
 def shown_strings(spec, t, cams=None) -> set:
     """Plan strings on screen at t (a wrapped label or a panel counts once its first line or piece is visible)."""
     cams = cams or cameras(spec)
@@ -631,25 +764,34 @@ def shown_strings(spec, t, cams=None) -> set:
     p = spec["plates"][k]
     info = plate_info(p, int(round(t * FPS)))
     view = View(info["w"], info["h"], *move_at(p, spec, t))
-    return {q["text"] for q in scene(spec, t, view, cams[k]) if q["k"] == "text" and q["alpha"] > 0.02}
+    return {q["text"] for q in scene(spec, t, view, cams[k], p, int(round(t * FPS))) if q["k"] == "text" and q["alpha"] > 0.02}
+
+
+def rule_problems(spec) -> list:
+    """The reading rules that need no plate: R2 (events, cuts, early cues) and R5 (credits)."""
+    return RU.event_problems(spec) + RU.cut_problems(spec) + RU.cue_problems(spec) + CR.credit_problems(spec)
 
 
 def check(spec) -> list:
-    errs = []
+    if spec.get("status") == "HOLD":
+        return ["HOLD: " + "; ".join(spec.get("hold_reasons", ["no reason given"])) + " (not built, not rebuilt)"]
+    errs = rule_problems(spec)
+    missing = []
     for p in spec["plates"]:
         path = plate_frame_path(p, 0)
         if not path.exists():
-            errs.append(f"plate missing: {path}")
+            missing.append(f"plate missing: {path}")
         elif "sha256" in p and sha256(path) != p["sha256"]:
-            errs.append(f"plate sha256 differs: {path}")
+            missing.append(f"plate sha256 differs: {path}")
         sf = geo.SHOTS_DIR / p["shot_file"]
         if not sf.exists():
-            errs.append(f"shot file missing: {sf}")
-    if errs:
-        return errs
+            missing.append(f"shot file missing: {sf}")
+    if missing:
+        return errs + missing
     cams = cameras(spec)
     for i in range(int(spec["frames"])):
         errs += framing_problems(spec, i / FPS, cams)
+    errs += line_problems(spec, cams)
     return errs
 
 
@@ -681,11 +823,52 @@ def manifest(spec, path, wall, nf) -> dict:
             "timing": {"path": str(Path(TIMING).relative_to(ROOT)), "sha256": sha256(TIMING)},
             "finish_params": {"path": str(G.PARAMS.relative_to(ROOT)), "sha256": sha256(G.PARAMS)},
             "fonts": {f: sha256(P.FONT_DIR / f) for f in fonts},
-            "code": code_revision(), "cues": [{"action": c["action"], "t": c["t"], "anchor": c["anchor"]} for c in spec["cues"]],
+            "code": code_revision(),
+            "cues": [{"action": c["action"], "t": c["t"], "anchor": c["anchor"], "word_t": c.get("word_t"),
+                      "error_s": RU.cue_word_errors(spec).get(c["action"])} for c in spec["cues"]],
+            "reading_tail_s": RU.TAIL_TEXT, "forced_moves": spec.get("forced_moves", []),
+            "events": [{"t": t, "cues": a} for t, a in RU.events(spec)],
+            "credit_lines_required": CR.required_lines(spec), "max_text_rows": max_rows(spec),
+            "atmosphere_band_px": {e["id"]: round(plate_band(spec, spec["plates"][0], geo.PlateCamera.from_file(
+                spec["plates"][0]["shot_file"]), e["from"]["limb"]), 2)
+                for e in spec["elements"] if e["type"] == "leader" and "band" in e["from"]},
             "retime_log": spec.get("retime_log", [])}
 
 
-def run(n: int, out_dir: Path = OUT, stills=None) -> Path | list:
+ENCODERS = {
+    # a near-lossless intermediate per shot (review R3): no B-frames, so no I/P/B pulse; 10-bit, so the conversion to YUV adds
+    # no banding; tagged bt709 with the matrix applied explicitly.
+    "x264-10bit": {"ext": "mov", "args": ["-c:v", "libx264", "-preset", "slow", "-crf", "8", "-x264-params",
+                                           "bframes=0:pbratio=1.0:ref=3:keyint=12:scenecut=0", "-pix_fmt", "yuv420p10le"]},
+    "prores-hq": {"ext": "mov", "args": ["-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le", "-vendor", "apl0"]},
+    # what the first three proofs used (the vector lane's finish params: crf 16, preset medium, default B-frames)
+    "x264-8bit-crf16": {"ext": "mp4", "args": ["-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "16",
+                                                "-pix_fmt", "yuv420p", "-movflags", "+faststart"], "plain": True},
+    "ffv1": {"ext": "mkv", "args": ["-c:v", "ffv1", "-level", "3", "-pix_fmt", "bgr0"], "plain": True},
+}
+# Chosen on the numbers measured on shot 31 (measure.py --encode-compare; README "The encode"): the 4-frame detail pulse is
+# 0.045 per cent on ProRes 422 HQ against 0.058 on the lossless render, 0.72 on x264 10-bit crf 8 without B-frames and 2.4 on
+# the first proofs' x264 8-bit crf 16.
+DEFAULT_ENCODER = "prores-hq"
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+
+
+def encode_frames(frames, nf: int, path: Path, encoder: str = DEFAULT_ENCODER):
+    """Pipe 8-bit RGB frames (an iterable of H x W x 3 uint8 arrays) to ffmpeg with one of ENCODERS; exactly nf frames."""
+    e = ENCODERS[encoder]
+    vf = [] if e.get("plain") else ["-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int"] + BT709
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                           f"{W}x{H}", "-r", str(FPS), "-i", "-", "-frames:v", str(nf), *vf, *e["args"], "-r", str(FPS),
+                           str(path)], stdin=subprocess.PIPE)
+    for fr in frames:
+        ff.stdin.write(np.ascontiguousarray(fr).tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise CompositeError("ffmpeg failed")
+    return path
+
+
+def run(n: int, out_dir: Path = OUT, stills=None, encoder: str = DEFAULT_ENCODER) -> Path | list:
     spec = load(n)
     errs = check(spec)
     if errs:
@@ -702,19 +885,11 @@ def run(n: int, out_dir: Path = OUT, stills=None) -> Path | list:
             Image.fromarray(render_frame(spec, params, i, cams)).save(pth)
             written.append(pth)
         return written
-    enc = params["encode"]
-    path = out_dir / f"shot-{n:02d}.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
-                           f"{W}x{H}", "-r", str(FPS), "-i", "-", "-frames:v", str(nf), "-c:v", "libx264", "-profile:v",
-                           "high", "-preset", enc["preset"], "-crf", str(enc["crf"]), "-pix_fmt", "yuv420p", "-r", str(FPS),
-                           "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
-    for i in range(nf):
-        ff.stdin.write(render_frame(spec, params, i, cams).tobytes())
-    ff.stdin.close()
-    if ff.wait() != 0:
-        raise CompositeError("ffmpeg failed")
+    path = out_dir / f"shot-{n:02d}.{ENCODERS[encoder]['ext']}"
+    encode_frames((render_frame(spec, params, i, cams) for i in range(nf)), nf, path, encoder)
     wall = time.time() - t0
     m = manifest(spec, path, wall, nf)
+    m["encoder"] = {"name": encoder, "ffmpeg_args": ENCODERS[encoder]["args"], "dither": "TPDF +-1 level on the 8-bit conversion (to_u8)"}
     (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
     return path
 
@@ -725,6 +900,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--stills", type=int, nargs="+")
+    ap.add_argument("--encoder", choices=sorted(ENCODERS), default=DEFAULT_ENCODER)
     a = ap.parse_args(argv)
     if a.check:
         errs = check(load(a.shot))
@@ -732,7 +908,7 @@ def main(argv=None) -> int:
             print("composite check:", e)
         print(f"shot {a.shot:02d}: {'FAILED' if errs else 'ok'}")
         return 1 if errs else 0
-    print(run(a.shot, a.out, a.stills))
+    print(run(a.shot, a.out, a.stills, a.encoder))
     return 0
 
 

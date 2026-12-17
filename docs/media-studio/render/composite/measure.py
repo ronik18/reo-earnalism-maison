@@ -165,6 +165,168 @@ def clip_measures(path: Path) -> dict:
             "rd1_median_step": round(float(np.median(step[1:])), 3), "rd1_median_win": round(float(np.median(win[12:])), 3)}
 
 
+
+
+# ------------------------------------------------------------------ fix pass 1 measures: cues, events, rows, encode pulse, banding
+
+def detail_energy(a: np.ndarray) -> float:
+    """Mean absolute Laplacian of a grey patch (float or uint8): the review's 'detail energy'."""
+    a = a.astype(np.float32)
+    lap = 4 * a[1:-1, 1:-1] - a[:-2, 1:-1] - a[2:, 1:-1] - a[1:-1, :-2] - a[1:-1, 2:]
+    return float(np.abs(lap).mean())
+
+
+def pulse_percent(series, period: int = 4, window: int = 8) -> float:
+    """The encode's frame-type pulse in per cent: the series divided by its own centred moving average (so a push, which moves
+    the trend slowly, is not counted), then the spread (largest minus smallest) of the mean by frame phase modulo `period`."""
+    x = np.asarray(series, np.float64)
+    pad = np.pad(x, window // 2, mode="reflect")
+    trend = np.convolve(pad, np.ones(window + 1) / (window + 1), mode="valid")[: len(x)]
+    r = x / trend - 1.0
+    ph = [r[k::period].mean() for k in range(period)]
+    return float((max(ph) - min(ph)) * 100.0)
+
+
+def plateau_run(luma: np.ndarray) -> float:
+    """Mean length, in pixels, of runs of equal 8-bit values along rows: contour banding is long runs of one value, dither or
+    a true texture breaks them. Counted over the whole array."""
+    a = np.asarray(luma)
+    change = a[:, 1:] != a[:, :-1]
+    runs = a.shape[0] * (1 + 0) + int(change.sum())
+    return float(a.size / max(runs, 1))
+
+
+def lowpass_error(decoded_luma: np.ndarray, ref_luma_float: np.ndarray, k: int = 9) -> float:
+    """RMS, in 8-bit levels, of the box-filtered (k x k) difference between a decoded luma and its float reference: dither noise
+    averages out, a banding staircase does not."""
+    d = decoded_luma.astype(np.float32) - ref_luma_float.astype(np.float32)
+    c = np.cumsum(np.cumsum(np.pad(d, ((1, 0), (1, 0))), axis=0), axis=1)
+    box = (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
+    return float(np.sqrt((box ** 2).mean()))
+
+
+def decode_gray(path: Path, crop: tuple | None = None, frames: int | None = None) -> np.ndarray:
+    """Luma frames of a clip as uint8 (n, h, w), optionally a crop (x, y, w, h) in output px. Full-range luma of the decoded
+    stream, which is what a viewer's pipeline sees before its own conversion."""
+    vf = (f"crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]}," if crop else "") + "format=gray"
+    w, h = (crop[2], crop[3]) if crop else (C.W, C.H)
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-vf", vf]
+    if frames:
+        cmd += ["-frames:v", str(frames)]
+    raw = subprocess.run(cmd + ["-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, h, w)
+
+
+def pick_patches(frame_rgb: np.ndarray, planet: np.ndarray, ink: np.ndarray, n: int = 3, size: int = 256) -> list:
+    """The n most textured size x size patches fully inside the planet and clear of overlay ink, non-overlapping: where an
+    encode's pulse would show (clouds)."""
+    g = frame_rgb.astype(np.float32) @ LUMA
+    cands = []
+    for y in range(0, C.H - size, 64):
+        for x in range(0, C.W - size, 64):
+            if planet[y:y + size, x:x + size].all() and not ink[y:y + size, x:x + size].any():
+                cands.append((detail_energy(g[y:y + size, x:x + size]), x, y))
+    cands.sort(reverse=True)
+    out = []
+    for _, x, y in cands:
+        if all(abs(x - a) >= size or abs(y - b) >= size for a, b in out):
+            out.append((x, y))
+        if len(out) == n:
+            break
+    return out
+
+
+def clip_pulse(path: Path, patches: list, size: int = 256) -> dict:
+    """The 4-frame pulse of a clip on each patch, in per cent, and its mean."""
+    per = []
+    for (x, y) in patches:
+        g = decode_gray(path, (x, y, size, size))
+        per.append(round(pulse_percent([detail_energy(f) for f in g]), 3))
+    return {"patches": [list(p) for p in patches], "pulse_percent": per, "pulse_mean": round(float(np.mean(per)), 3)}
+
+
+# ------------------------------------------------------------------ the encode comparison (review R3)
+
+def _decode_rgb(path: Path):
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         stdout=subprocess.PIPE)
+    n = C.W * C.H * 3
+    while True:
+        b = p.stdout.read(n)
+        if len(b) < n:
+            break
+        yield np.frombuffer(b, np.uint8).reshape(C.H, C.W, 3)
+    p.wait()
+
+
+def encode_compare(n: int, out_dir: Path, candidates=("x264-8bit-crf16", "x264-10bit", "prores-hq")) -> dict:
+    """Render shot n once to a lossless file, encode it with each candidate, and measure on the same three cloud patches the
+    4-frame detail-energy pulse (the review's measure) and the file size."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    spec = C.load(n)
+    params = C.G.load_params()
+    cams = C.cameras(spec)
+    nf = int(spec["frames"])
+    lossless = out_dir / f"shot-{n:02d}.lossless.mkv"
+    C.encode_frames((C.render_frame(spec, params, i, cams) for i in range(nf)), nf, lossless, "ffv1")
+    mid = nf // 2
+    frame, dbg = C.render_frame(spec, params, mid, cams, want_debug=True)
+    patches = pick_patches(frame, planet_mask(dbg["view"], dbg["cam"]), dbg["ink"] > 1 / 255)
+    res = {"shot": n, "frames": nf, "patches": patches,
+           "lossless": {"bytes": lossless.stat().st_size, **clip_pulse(lossless, patches)}}
+    for name in candidates:
+        e = C.ENCODERS[name]
+        pth = out_dir / f"shot-{n:02d}.{name}.{e['ext']}"
+        C.encode_frames(_decode_rgb(lossless), nf, pth, name)
+        res[name] = {"bytes": pth.stat().st_size, "path": str(pth), **clip_pulse(pth, patches)}
+    return res
+
+
+def banding_compare(out_dir: Path, frames: int = 12) -> dict:
+    """The review's contour banding on a terminator gradient: shot 18's plate (PL-5, half lit with a vertical terminator) as a
+    test picture with the same gentle push, no overlay, through the old path (no dither, crf 16 8-bit) and the new one (dither
+    and each intermediate). Measured on a window across the terminator, against the float reference of the moved plate:
+    the low-pass error (levels) and the mean run length of equal values along a row (pixels)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    plate = {"id": "PL-5", "source": "plates1/pl-05_0001.png", "shot_file": "pl-05.json", "from": None,
+             "move": {"ease": "none", "keys": [{"t": 0.0, "zoom": 0.96, "centre": [0.5, 0.5]},
+                                               {"t": "end", "zoom": 1.0, "centre": [0.5, 0.5]}]}}
+    spec = {"shot": 99, "template": "T1", "case_tag": C.K.CASE_TAGS[0], "plan_row": "", "frames": frames,
+            "duration": frames / C.FPS, "plan_text": [], "strings": {}, "cues": [{"action": "x", "t": 0.0}],
+            "plates": [plate], "elements": [], "notes": [], "questions": [], "ref": ""}
+    params = C.G.load_params()
+    cams = C.cameras(spec)
+    win = (860, 300, 1100, 780)               # x0, y0, x1, y1: across the terminator, away from the tag
+    out = {"window": win, "frames": frames}
+    plain_w = np.array([0.299, 0.587, 0.114], np.float32)     # swscale's default matrix when none is given
+    bt709_w = LUMA
+    keep = C.DITHER_ON
+    try:
+        for dith in (False, True):
+            C.DITHER_ON = dith
+            rendered, refs = [], []
+            for i in range(frames):
+                fr, dbg = C.render_frame(spec, params, i, cams, want_debug=True)
+                rendered.append(fr)
+                refs.append(dbg["plate"])
+            for name in ("x264-8bit-crf16", "x264-10bit", "prores-hq"):
+                if not dith and name == "prores-hq":
+                    continue
+                e = C.ENCODERS[name]
+                pth = out_dir / f"banding-{'dither' if dith else 'plain'}-{name}.{e['ext']}"
+                C.encode_frames(iter(rendered), frames, pth, name)
+                k = frames // 2
+                g = decode_gray(pth)[k][win[1]:win[3], win[0]:win[2]]
+                w = plain_w if e.get("plain") else bt709_w
+                ref = (refs[k][win[1]:win[3], win[0]:win[2]] @ w) * 255.0
+                out[f"{'dither' if dith else 'plain'}:{name}"] = {
+                    "lowpass_error_levels": round(lowpass_error(g, ref), 4), "plateau_px": round(plateau_run(g), 2),
+                    "bytes": pth.stat().st_size}
+    finally:
+        C.DITHER_ON = keep
+    return out
+
+
 def summary(spec, rows, clip=None) -> dict:
     cons = {}
     for r in rows:
@@ -180,7 +342,14 @@ def summary(spec, rows, clip=None) -> dict:
          "strings_bad": sorted({b for r in rows for b in r["strings_bad"]}),
          "framing_problems": sum(len(r["framing"]) for r in rows),
          "contrast_min_by_label": cons, "contrast_min": min(cons.values()) if cons else None,
-         "cues": [(c["action"], c["t"], int(round(c["t"] * C.FPS))) for c in spec["cues"]]}
+         "cues": [(c["action"], c["t"], int(round(c["t"] * C.FPS))) for c in spec["cues"]],
+         "cue_word_error_s": C.RU.cue_word_errors(spec),
+         "forced_moves": spec.get("forced_moves", []),
+         "events": [(round(t, 3), a) for t, a in C.RU.events(spec)],
+         "min_gap_between_events_s": (round(min(b[0] - a[0] for a, b in zip(C.RU.events(spec), C.RU.events(spec)[1:])), 3)
+                                      if len(C.RU.events(spec)) > 1 else None),
+         "max_text_rows": C.max_rows(spec),
+         "credit_lines_required": C.CR.required_lines(spec)}
     if clip:
         s["clip"] = clip_measures(clip)
     return s
@@ -212,7 +381,21 @@ def main(argv=None) -> int:
     ap.add_argument("--report", type=Path)
     ap.add_argument("--sheet", type=Path, help="write a contact sheet of the clip's frames given with --frames")
     ap.add_argument("--frames", type=int, nargs="*")
+    ap.add_argument("--encode-compare", type=Path, help="render the shot once and compare the encoders into this folder")
+    ap.add_argument("--banding-compare", type=Path, help="the terminator-gradient banding test into this folder")
     a = ap.parse_args(argv)
+    if a.banding_compare:
+        res = banding_compare(a.banding_compare)
+        if a.report:
+            a.report.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(res, indent=1))
+        return 0
+    if a.encode_compare:
+        res = encode_compare(a.shot, a.encode_compare)
+        if a.report:
+            a.report.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(res, indent=1))
+        return 0
     if a.sheet:
         contact_sheet(a.clip, a.frames, a.sheet)
         return 0

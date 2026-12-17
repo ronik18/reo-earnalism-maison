@@ -15,7 +15,8 @@ import measure as M             # noqa: E402
 
 P, F, G, RT, K, CM = C.P, C.F, C.G, C.RT, C.K, M.CM
 PLAN = C.ROOT / "docs/media-studio/flagship/earth-stops"
-PROOFS = (31, 29, 18)
+PROOFS = (31, 29, 18, 53)         # 18 is HOLD: its strings and frame count are still tested, it is not built
+BUILT = (31, 29, 53)
 
 
 # ------------------------------------------------------------------ pins: fail loudly if another lane changes a signature
@@ -121,11 +122,20 @@ def test_label_is_full_a_quarter_second_after_its_cue():
     assert C.appear(spec, "label", tc + 0.10) < 1.0
 
 
-@pytest.mark.parametrize("n", PROOFS)
+@pytest.mark.parametrize("n", BUILT)
 def test_framing_on_every_frame(n):
     spec = C.load(n)
     probs = C.check(spec)
     assert probs == [], probs[:5]
+
+
+def test_shot_18_is_held_and_refuses_to_build():
+    spec = C.load(18)
+    assert spec["status"] == "HOLD" and len(spec["hold_reasons"]) >= 5 and spec["waits_for"]
+    probs = C.check(spec)
+    assert len(probs) == 1 and probs[0].startswith("HOLD:")
+    with pytest.raises(C.CompositeError, match="HOLD"):
+        C.run(18, stills=[0])
 
 
 # ------------------------------------------------------------------ synthetic plates
@@ -152,7 +162,7 @@ def noise_plate(path, w, h, border_black=True, seed=1):
 def test_plate_unchanged_outside_the_overlay(tmp_path):
     src = noise_plate(tmp_path / "p.png", 1920, 1080)
     el = [{"type": "text", "id": "w", "key": "w", "cue": "w", "role": "label", "at": {"frame": [0.25, 0.30]}},
-          {"type": "panel", "id": "pn", "key": "w", "cue": "w", "box": [0.40, 0.55, 0.70, 0.70],
+          {"type": "panel", "id": "pn", "key": "w", "cue": "w", "at": {"frame": [0.40, 0.55]},
            "pieces": [{"text": "word", "cue": "w"}]}]
     spec = synth_spec(src, elements=el)
     params = G.load_params()
@@ -251,7 +261,7 @@ def real_plate_or_skip(spec):
             pytest.skip("rendered plates are not in the scratch folder")
 
 
-@pytest.mark.parametrize("n,i", [(31, 40), (29, 100), (18, 287)])
+@pytest.mark.parametrize("n,i", [(31, 40), (29, 100), (53, 60)])
 def test_proof_frame_keeps_the_plate(n, i):
     spec = C.load(n)
     real_plate_or_skip(spec)

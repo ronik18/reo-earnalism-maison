@@ -2,15 +2,17 @@
 
 The plan's "T1 Plate + ..." shots are a rendered Earth plate (a still, or frames of a moving clip) with the vector
 lane's labels, panels, markers, dials and insets over it. This folder holds the compositor that makes them, its tests, and
-the proof on three shots (31, 29, 18). Nothing here is accepted: the clips are for an independent reviewer to judge.
+the maker's state of shots 31, 29 and 53 after fix pass 1 (shot 18 is HOLD). Nothing here is accepted: the clips are for an independent reviewer to judge.
 
 | file | what it is |
 |---|---|
 | `composite.py` | the engine and its command line (`--check`, `--stills`, render) |
 | `geo.py` | a plate's camera from its Earth lane shot file: latitude and longitude, or a limb position angle, to plate pixels |
+| `rules.py` | the timing and text rules (R1 reading tail, R2 cue refusals, R7 rows) |
+| `credits.py` | the plate-record table and the required credit lines (R5) |
 | `measure.py` | the self-check by measurement, and the contact sheets in `evidence/` |
 | `shots/shot-NN.json` | one spec per shot |
-| `tests/` | `test_geo.py`, `test_composite.py` |
+| `tests/` | `test_geo.py`, `test_composite.py`, `test_rules.py`, `test_overlay.py` |
 | `evidence/` | small JPEG contact sheets of the encoded proof clips |
 
 Clips, stills and measure reports are written to the scratch folder, never here
@@ -36,8 +38,7 @@ folders).
    their shadow and glow, the finished frame is the moved plate (tested at 2 levels per channel; measured 0 or 1 level
    on the proofs).
 
-Output: `shot-NN.mp4` (1920 x 1080, 24 fps, H.264 High, yuv420p, crf and preset from the vector lane's finish params,
-exactly the timing-v4 frame count, `-frames:v` enforced) and `shot-NN.manifest.json` (every input with its sha256: plate,
+Output: `shot-NN.mov` by default (ProRes 422 HQ, yuv422p10le, bt709 tags; `--encoder x264-10bit|prores-hq|x264-8bit-crf16|ffv1`), exactly the timing-v4 frame count, `-frames:v` enforced) and `shot-NN.manifest.json` (every input with its sha256: plate,
 Earth lane shot file, timing, finish params, fonts; the whole re-timed spec; git HEAD plus the sha256 of every code file
 used, since the files are uncommitted; frame count; wall seconds).
 
@@ -93,7 +94,7 @@ used, since the files are uncommitted; frame count; wall seconds).
 * Cue times are the plan's seconds from the shot start; `key_time` also takes `"end"`, a cue name, or `"cue+seconds"`.
 * Plate cuts: a later plate with `"from": "<cue>"` takes over, as a hard cut, on that cue's frame.
 * Element types: `text`, `panel` (a rounded dark plate whose words arrive piece by piece; `"opacity": 0` gives words
-  revealed piece by piece with no plate), `limb_marker`, `geo_marker`, `leader` (a line between any two positions),
+  revealed piece by piece with no plate), `geo_marker`, `leader` (a line between any two positions),
   `dial` (an arc and needle with no numbers; its value follows a schedule of `[time key, value]`), `section` (the T5
   cross-section inset of shot 18). Each element can be limited to one plate (`"plate": 1`) and faded out on a cue
   (`"out"`).
@@ -111,136 +112,169 @@ $PY measure.py 31 --clip <scratch>/composite/clips/shot-31.mp4 --report <scratch
 $PY -m pytest -p no:cacheprovider --basetemp=<scratch>/pt-composite -q docs/media-studio/render/composite/tests
 ```
 
-## The proof: shots 31, 29 and 18
+## Fix pass 1 (after the independent review of shots 18, 29 and 31)
 
-Shot 29 was picked over 27 because 27 needs the T8 year-clock inset, which no kit has yet (its state also carries over
-from shot 26 and its lower-half label is not given as a string), and 27 is 1.71 s long; shot 29's row is buildable in full
-from plates that exist and passed review (PL-9 provisionally fit, PL-10 from round 7 as the round 8b review asks) and it
-tests a plate cut, a lower-third panel revealed word by word and two credits.
+Rules now in code (each has tests first; `--check` refuses a spec that breaks one):
 
-Measures (from `measure.py`, every 6th frame plus every cue frame, cue + 0.25 s and cue + 1 s; R-D1 on the encoded clip
-with `assembly/check_master.py`'s own functions: 160 x 90 grey, step 0.10, 12-frame window 0.50):
+* **R1** a composited label's reading tail is the compositor's 0.25 s entrance plus 1.5 s = 1.75 s (`rules.TAIL_TEXT`; the
+  vector lane's `retime.TAIL_TEXT` is not used). Cues sit on their anchor word unless forced; every forced move is written
+  to the manifest (`forced_moves`, with word time, new time, latest legal time and reason) and to the spec notes.
+* **R2** `--check` refuses: more than one new element in any 0.4 s; a plate cut that is not on its anchor word (a cut
+  anchored to `"t"` is refused); a cue earlier than its word without a recorded tail or order reason.
+* **R5** credit lines come from a plate-record table (`credits.PLATE_RECORD`): night side lightened (PL-5, PL-9, PL-10),
+  stars invented (PL-7, PL-8, PL-11), lights caption (PL-9, PL-10), clouds caption (shots 23, 36, 56). `--check` refuses a
+  shot lacking a required line (every frame), a short-form credit, or an unknown plate. The credit is the Basis form.
+* **R6** one leader element: one continuous `P.L` stroke, one colour (INK) and width (3 px), from the feature to the label.
+  A limb position may carry `"band": f`; the compositor measures the plate's atmosphere band and sizes the mark to it
+  (`atmosphere_band_px` in the manifest).
+* **R7** `--check` refuses more than 5 text lines at once (the credit included; the case tag excluded). A line is one baseline
+  row (baselines within 2 px). Specs have `dim: {cue, alpha}` and `out` to dim or retire earlier statements.
+* **Panels** grow with the words that have arrived (no empty box), anchored top-left; the final box must clear 905 px at the
+  bottom. Text keeps at least 24 px clear above the caption zone (rows 929+).
+* **R3** the intermediate is ProRes 422 HQ, and the 16-bit float frame is converted to 8 bits with a deterministic TPDF
+  dither (plus or minus one level, seeded per frame; pure black is not dithered).
+* **HOLD**: a spec with `"status": "HOLD"`, `hold_reasons` and `waits_for` refuses to build; `--check` prints the reasons.
+* Manifest additions: per cue `word_t` and `error_s`, `events`, `forced_moves`, `credit_lines_required`, `max_text_rows`,
+  `atmosphere_band_px`, the encoder entry. `measure.py` adds cue-to-word error, event gaps, text rows, `clip_pulse`
+  (the 4-frame detail-energy pulse), `--encode-compare` and `--banding-compare`.
 
-| measure | 31 | 29 | 18 |
+### Encode comparison (R3), shot 31, three 256 px cloud patches
+
+Pulse = mean absolute Laplacian of the patch, divided by its centred moving average, then the spread of the four phase
+means (mod 4 frames) in per cent. Files in `/tmp/claude-0/s/225564268549/scratchpad/composite/enc-compare/`.
+
+| encode | bytes | pulse |
+|---|---|---|
+| lossless ffv1 (reference) | 71.7 MB | 0.058 % |
+| x264 8-bit crf 16 medium (the first proofs' settings) | 950 KB | 2.42 % |
+| x264 10-bit crf 8, bframes 0, pbratio 1.0, preset slow | 6.63 MB | 0.72 % |
+| ProRes 422 HQ | 52.3 MB (about 17 MB/s) | 0.045 % |
+
+ProRes HQ is chosen: its pulse is at the lossless noise floor. The cost is size (52 to 65 MB per shot).
+
+Banding on a terminator gradient (shot 18's PL-5 crop, `plates1/pl-05_0001.png`, window 860,300,1100,780, 12 frames):
+low-pass error in levels / plateau width in px.
+
+| variant | error | plateau | bytes |
 |---|---|---|---|
-| frames (ffprobe, = timing-v4) | 74 | 101 | 288 |
-| cues on the measured voice (s, frame) | plate 0.00 (0); label 0.88 (21) | panel 0.19 (4); hot 1.87 (45); cut, cold, would 2.01 (48) | section 0 (0); rock 0.98 (24); dial 2.98 (72); bulge 4.26 (102); shrink 5.10 (122); slow 6.26 (150); fall 7.46 (179); pace 8.82 (212); round, together 9.80 (235) |
-| strings on screen not in the plan | none | none | none |
-| framing problems (safe area, tag clearance, line spacing) on every frame | 0 | 0 | 0 |
-| overlay ink or glow in the caption zone (rows 929 to 1079), largest value | 0 | 0 | 0 |
-| R-D4 share of the visible planet under panels (plan figure) | 0.0 % (5 %) | 16.2 % (22 %) | 0.0 % (12 %) |
-| share of the visible planet under any overlay ink | 0.01 % | 16.2 % | 6.4 % |
-| least planet fill of the frame | 34.5 % | 34.3 % | 39.4 % |
-| largest difference from the moved plate outside overlay reach (64 px), levels | 1 | 0 | 0 |
-| largest scale, output px per plate px | 0.999 | 0.998 | 1.000 |
-| R-D1 longest run with no counted change | 0 frames | 0 frames | 2 frames (0.08 s) |
-| least text contrast (WCAG, label colour vs the brightest 5 % behind it) | 10.47 | 10.47 | 4.77 ('rock can flow', white on the inset's rock fill; every other label 10.35 or more) |
-| wall seconds to render (four shared cores, `nice -n 10`, the machine under other load: load average 7 to 11) | 153 | 186 | 487 |
+| plain x264 8-bit | 0.236 | 5.77 | 120,748 |
+| plain x264 10-bit | 0.072 | 2.63 | 376,686 |
+| dither + x264 8-bit | 0.210 | 5.52 | 118,362 |
+| dither + x264 10-bit | 0.063 | 2.50 | 451,673 |
+| dither + ProRes HQ | 0.051 | 2.42 | 5,250,698 |
 
-Notes on the measures. The cover, caption, plate and contrast figures are measured on the finished frames in memory (before
-encoding), the frame count and R-D1 on the encoded clip. Shot 18's inset sits wholly in the right margin, so it covers
-none of the planet (the plan's 12 per cent assumed the inset touching the limb); its 6.4 per cent of ink over the planet is
-the statement text over the dark night half. On shot 18 the first render, with the section drawn at 4 x 4 samples per
-2x pixel, ran past 30 minutes on the shared machine and was stopped; the section is now drawn at 2 x 2 per 2x pixel (4 x 4
-per output pixel) and cached on its shape, and the clip here is that render. All three clips and manifests are from the
-same code revision (the sha256 of each file is in the manifests).
+The dither helps a little at every bit depth; the big gain is the 10-bit intermediate.
 
-Frames for the reviewer (also on the contact sheets in `evidence/`):
+### Measures after the rebuild (maker's state, clips in `/tmp/claude-0/s/225564268549/scratchpad/composite/clips-fix1/`)
 
-* **31** (`evidence/shot-31-cues.jpg`: frames 0, 21, 27, 40, 60, 73). Frame 21 is the label's cue, frame 27 it is full;
-  look at the limb marker on the lit right limb (position angle 52 degrees) and its leader, both moving with the push; the
-  credit in the lower right margin. Frame 73 is the end of the push (scale 1.0).
-* **29** (`evidence/shot-29-cues.jpg`: frames 0, 4, 10, 45, 47, 48, 54, 75, 100). Frame 4 the panel arrives, 10 it reads
-  'Not modelled:'; 45 'how hot'; 48 the hard cut to PL-10 with 'and how cold' and 'that world would get' arriving
-  together (see question 2); 54 the panel is full. The two credits stay in the upper margins.
-* **18** (`evidence/shot-18-cues.jpg`: frames 0, 24, 72, 102, 122, 150, 179, 212, 235, 260, 287). Frame 24 'rock can flow'
-  inside the rock body; 72 the dial; 102 the bulges tinted; 122 the bulges begin to shrink; 150 'slow spin-down'; 179 the
-  dial falls; 212 'slowly enough for the rock to keep pace'; 235 'rock and sea round out together' (the one amber); 287
-  both round.
+All three clips are ProRes HQ, frame counts = timing-v4 (74, 101, 91). Reports: `measure-fix1-NN.json` in the scratch
+folder `/tmp/claude-0/s/225564268549/scratchpad/composite/`. Contact sheets (each under 200 KB):
+`evidence/shot-31-fix1-cues.jpg`, `evidence/shot-29-fix1-cues.jpg`, `evidence/shot-53-fix1-cues.jpg`. The old sheets stay.
 
-## All 35 plate shots
+| fix id | what | 31 | 29 |
+|---|---|---|---|
+| R1 / 29-H1, 29-H2 | forced moves; cue error to word (s) | none; label 0.000 | cold and would moved from 2.667 / 3.467 to 2.458 (reason: tail); cut -0.008 (inside half a frame); panel 0.000, hot 0.000 |
+| R2 | events; least gap between events | 1 event | 3 events (0.187, 1.867, 2.458); gap 0.592 s; cold, cut and would share one |
+| R5 / 31-M2 | credit lines required, on every frame | 1 (Basis form) | 4 (Basis, night side lightened, composite label, lights caption) |
+| R6 / 31-M1 | leader | one INK stroke, 3 px, limb band 0.5 | none |
+| R7 | max text rows at once | 5 | 5 |
+| 29-M1 | panel grows with its words; no empty box | n/a | frame 4 words only, 12 'Not modelled:', box widens to frame 64 |
+| reading 5 | caption-zone ink (rows 929+) | 0.0 | 0.0 |
+| 29-M2 / 29-L1 | least contrast (WCAG) | 10.47 | 5.72 (composite label over the lit limb) |
+| framing problems | every frame | 0 | 0 |
+| plate diff outside the overlay reach (levels) | | 1 | 1 |
+| 4-frame pulse (mean of three patches) | | 0.045 % | 0.567 % (spans the hard plate cut) |
+| least planet fill | | 34.5 % | 34.3 % |
 
-Plate state is from the render lane's reviews (round 7 and round 8b): PL-1 and PL-3 fit; PL-2, PL-6, PL-7, PL-9
-provisionally fit; PL-10 fit as its round 7 file; PL-11 and PL-13 not fit; PL-4, PL-5, PL-8, PL-12 exist only from early
-rounds and are not reviewed recently. The moving clips MV-1, MV-2, MV-3 exist only as timing test frames, not as frame
-sequences.
+Shot 53 (new): cue 'earth' error -0.005 s (inside half a frame of the word), no forced moves, 1 event, 5 rows, credit lines
+as required, caption ink 0.0, framing 0, pulse 0.089 %, planet fill 33.95 %. Least contrast 2.41 is the second question row
+('Earth stopped rotating?') on the frames where it is fading in over the lit limb (frames 49 to 52); the held frame 90 is
+white on dark.
 
-| shot | plate or clip | overlay family | buildable today? | what it lacks |
+Shot 29's night-side plate is the re-rendered `plates5/pl-10_0001.png` (sha256 7ea487bc25b3...), switched from the round 7
+`plates3` file on the coordinator's message of 17 December; its sha256 is in the manifest. Shot 29's PL-9 is
+`plates4/pl-09_0001.png`; shot 31's PL-1 is `plates4/pl-01_0001.png`; shot 53's PL-2 is `plates4/pl-02_0355.png`.
+
+**The rebuilt shots 31, 29 and 53 are the maker's state. They are not accepted.** Shot 18 is HOLD and was not rebuilt.
+
+## Shot 18: HOLD
+
+The spec carries `status: HOLD` with seven reasons (review NOT FIT; the cut-away inset from the diagram kit's writer; the
+PL-5 re-make; amendment 6 readings 7, 8 and 10; the credit and row layout). It waits for: the cut-away inset (diagram kit
+writer, vector lane) and the PL-5 re-make (Earth lane).
+
+## Plate shots that remain
+
+Plate state (coordinator, 17 December): PL-1, PL-3 fit; PL-2, PL-6, PL-7, PL-9 provisionally fit; PL-10 re-rendered in
+`plates5`; PL-11 not fit; PL-4, PL-5, PL-8, PL-12 only from early rounds; **PL-13 is no longer used** (decision N-10,
+draft amendment 6 reading 11): shots 36, 40 and 42 use crops of PL-6 and shot 36 drops the caption 'today's clouds, for
+place only'. A full current-round plate set is being rendered into `render/plates6/`; nothing here waits for it. The
+moving clips MV-1, MV-2, MV-3 exist only as timing test frames. Those marked 3840 need a 3840 plate under R8
+(longer than about 5 s, or a push over 4 %); no 3840 plate exists today.
+
+| shot | plate or clip | overlay | waits for | 3840 (R8) |
 |---|---|---|---|---|
-| 01 | MV-1 0.0-9.6 | T2: title that shrinks to a question bar, 'you' pictogram on the equator, time-lapse label | no | MV-1 frames; title-to-bar transition; pictogram marker |
-| 02 | MV-1 9.6-14.8 | T2: labels, sea arrows, stake inset | no | MV-1 frames; arrows with heads; stake inset |
-| 03 | PL-2 | T2: caption, dial 'turning against the stars' with invented star dots and a Sun | no | star-dot ring and Sun mark on the dial |
-| 04 | PL-2 | T2: three case tiles in the left margin, caption | no | a case-tile element in the tag's look |
-| 05 | MV-2 0.0-3.6 | T2: title tile shrinks to the tag, ground outline along the equator | no | MV-2 frames; tile-to-tag transition; geo polyline |
-| 07 | MV-2 0.0-9.2 | T2: labels, east arrow, readout | no | MV-2 frames; arrows with heads; readout |
-| 08 | PL-3 | T2: latitude lines on the globe, east arrows scaled by cosine, cosine-curve inset | no | geo polylines and arrows; a chart inset |
-| 13 | MV-2 1.6-9.2 | T2: lower-third panel revealed word by word | elements yes, clip no | MV-2 frames only |
-| 15 | PL-4 | T2: tile shrinks to the tag, spin dial falls | no | tile-to-tag; PL-4 review |
-| 16 | PL-4 | T5: section inset with radius labels and 'about 21 km' | no | radius labels on the inset; PL-4 review |
-| 18 | PL-5 | T5 | **built (proof)** | a fit PL-5 (open defect PL-5-1) |
-| 19 | PL-5 | T5: same inset, the sea heaps then slides poleward | no | a sea state separate from the rock in the section; a fit PL-5 |
-| 23 | PL-7 | T8: horizon labels, Sun arrow, latitude-band inset | no | T8 latitude inset; arrows |
-| 24 | PL-8 | T8: latitude inset, year clock | no | T8 insets; PL-8 review |
-| 26 | PL-9 | T8: composite label and caption, observer marker, Sun arrow, year clock | no | year clock; arrow; the credit question 1 |
-| 27 | PL-10 | T8: year clock lower half | no | year clock |
-| 29 | PL-9 + PL-10 | T2 | **built (proof)** | - |
-| 31 | PL-1 | T2 | **built (proof)** | - |
-| 34 | PL-11 | T2: lower third, then a strike through it | no | PL-11 is not fit (owner decision on R04); strike-through |
-| 36 | PL-13 + PL-5 | T2: title, question, cut, small dial | no | PL-13 and PL-5 not fit; a title role over a plate |
-| 37 | MV-3 4.2-9.8 | T5: quote line, inset with the liquid outer core filled | no | MV-3 frames; a core-filled section variant |
-| 40 | PL-13 | T2: four lower-third labels in spoken order | elements yes, plate no | PL-13 not fit; the tag 'limiting case, not a forecast' is not one of the four case tags (question 5) |
-| 42 | PL-13 + PL-6 | T2: panel, then the picture eases to PL-6 | no | PL-13 not fit; a dissolve between plates (only hard cuts now) |
-| 43 | PL-6 | T6: bulge outlines on the rim, Moon marker on a sky ring, title | no | T6 orbit elements |
-| 45 | PL-6 | T6: Moon circles the ring, bulges follow, timeline panel | no | T6 elements; timeline panel |
-| 46 | PL-6 | T6: lower third, Moon advances, struck Sun marker | no | T6 elements; strike-through |
-| 49 | PL-12 | T6: ring at 35,786 km, satellite dot | no | an orbit ring through the plate camera (geo.py has altitude); PL-12 review |
-| 50 | PL-12 | T6: lap clock, struck word | no | lap clock; strike-through; PL-12 review |
-| 53 | PL-2 | T2: caption and question, words arriving on a cue | **yes** (on provisional PL-2) | nothing: text and a no-plate panel for the arriving words |
-| 54 | PL-3 | T3: glyphs slide east, arrows | no | glyph sprites; arrows |
-| 56 | PL-7 | T8: panel title, latitude inset, year clock | no | T8 insets |
-| 57 | PL-6 | T6: Moon marker, trailing bulge, spin arrow | no | T6 elements; curved arrow |
-| 59 | MV-3 0.0-4.2 | T2: credit, time-lapse label, turn arrow | no | MV-3 frames; curved arrow |
-| 61 | MV-3 4.2-11.4 | T2: text, a row of jittering marks | no | MV-3 frames; mark row |
-| 64 | MV-3 11.4-20.1 | T2: text lines, reverse push from a 1.08 crop | elements yes, clip no | MV-3 frames at 3840 (a 1.08 crop of 1920 frames would upsample) |
+| 01 | MV-1 0.0-9.6 | title to question bar, pictogram, time-lapse label | MV-1 frames; title-to-bar transition; pictogram marker | yes (moving) |
+| 02 | MV-1 9.6-14.8 | labels, sea arrows, stake inset | MV-1 frames; arrows with heads; stake inset | no |
+| 03 | PL-2 | caption, dial with star dots and Sun | star-dot ring and Sun mark on the dial | yes |
+| 04 | PL-2 | three case tiles, caption | a case-tile element | yes |
+| 05 | MV-2 0.0-3.6 | tile to tag, ground outline | MV-2 frames; tile-to-tag; geo polyline | no |
+| 07 | MV-2 0.0-9.2 | labels, east arrow, readout | MV-2 frames; arrows; readout | yes (moving) |
+| 08 | PL-3 | latitude lines, cosine arrows, chart inset | geo polylines and arrows; chart inset | yes |
+| 13 | MV-2 1.6-9.2 | lower-third panel (built element) | MV-2 frames only | yes (moving) |
+| 15 | PL-4 | tile to tag, spin dial | tile-to-tag; a current PL-4 | yes |
+| 16 | PL-4 | section inset with radius labels | radius labels; a current PL-4 | yes |
+| 18 | PL-5 | T5 | HOLD: cut-away inset; PL-5 re-make | yes |
+| 19 | PL-5 | same inset, sea slides poleward | sea state separate from the rock; PL-5 re-make | yes |
+| 23 | PL-7 | horizon labels, Sun arrow, latitude inset | T8 latitude inset; arrows; clouds caption (R5) | no |
+| 24 | PL-8 | latitude inset, year clock | T8 insets; a current PL-8 | no |
+| 26 | PL-9 | composite label, observer, Sun arrow, year clock | year clock; arrow | no |
+| 27 | PL-10 | year clock lower half | year clock | no |
+| 29 | PL-9 + PL-10 | T2 | built (maker's state) | no |
+| 31 | PL-1 | T2 | built (maker's state) | no |
+| 34 | PL-11 | lower third, strike-through | PL-11 not fit; strike-through | yes |
+| 36 | PL-6 crop + PL-5 | title, question, cut, small dial | PL-6 crop spec (N-10); PL-5 re-make; title role over a plate | yes |
+| 37 | MV-3 4.2-9.8 | quote line, core-filled inset | MV-3 frames; core-filled section | yes (moving) |
+| 40 | PL-6 crop | four lower-third labels | PL-6 crop spec (N-10); tag 'limiting case, not a forecast' question | yes |
+| 42 | PL-6 crops | panel, then picture eases | PL-6 crop spec (N-10); plate dissolve | yes |
+| 43 | PL-6 | bulge outlines, Moon marker, title | T6 orbit elements | yes |
+| 45 | PL-6 | Moon circles, bulges follow, timeline panel | T6 elements; timeline panel | yes |
+| 46 | PL-6 | lower third, Moon advances, struck Sun | T6 elements; strike-through | no |
+| 49 | PL-12 | ring at 35,786 km, satellite dot | orbit ring through the camera; a current PL-12 | yes |
+| 50 | PL-12 | lap clock, struck word | lap clock; strike-through; a current PL-12 | yes |
+| 53 | PL-2 | caption, question | built (maker's state) | no |
+| 54 | PL-3 | glyphs slide east, arrows | glyph sprites; arrows | yes |
+| 56 | PL-7 | panel title, latitude inset, year clock | T8 insets; clouds caption | yes |
+| 57 | PL-6 | Moon marker, trailing bulge, spin arrow | T6 elements; curved arrow | no |
+| 59 | MV-3 0.0-4.2 | credit, label, turn arrow | MV-3 frames; curved arrow | no |
+| 61 | MV-3 4.2-11.4 | text, jittering marks | MV-3 frames; mark row | yes (moving) |
+| 64 | MV-3 11.4-20.1 | text lines, reverse push from a 1.08 crop | MV-3 frames at 3840 | yes (1.08 crop) |
 
-Totals: 3 built as proofs (18, 29, 31); 1 more buildable today with the existing elements (53, on the provisionally fit
-PL-2); 3 whose overlay is fully covered and that wait only for a plate or clip (13 and 64 for MV-2 and MV-3 frames, 40 for
-a fit PL-13 and the tag question); 28 that need new overlay elements, most also waiting for a plate or clip. The missing
-elements, by how many shots need them: arrows with heads or curved (02, 07, 08, 23, 26, 54, 57, 59: 8); T6 orbit ring,
-Moon marker and bulge outlines (43, 45, 46, 49, 50, 57: 6); T8 year clock and latitude-band inset (23, 24, 26, 27, 56: 5);
-strike-through (34, 46, 50: 3); tile and tile-to-tag (04, 05, 15: 3); geo polylines (05, 08: 2); and one each of a title
-role over a plate, plate dissolve, chart inset, glyph sprites, mark row, star-dot dial, radius labels, core-filled section,
-sea-only section state.
+Missing elements by shots needing them: arrows with heads or curved (02, 07, 08, 23, 26, 54, 57, 59); T6 orbit elements
+(43, 45, 46, 49, 50, 57); T8 year clock and latitude inset (23, 24, 26, 27, 56); strike-through (34, 46, 50); tile and
+tile-to-tag (04, 05, 15); geo polylines (05, 08); and one each of a title role over a plate, plate dissolve, chart inset,
+glyph sprites, mark row, star-dot dial, radius labels, core-filled section, sea-only section state, cut-away inset.
 
 ## Open questions for root
 
-1. **Credit strings.** Shot 31's row gives 'rendered from satellite data, not a photograph'; the plan's Basis gives every
-   plate shot 'rendered from satellite data, not a live view or a photograph'. 31 uses the row's string, 18 the Basis
-   string (its row gives none). Which is meant on 31 (and 59, which gives the same short form)?
-2. **Shot 29 cues under timing-v4.** The shot is 4.21 s and the vector lane's retime rule (a text cue at least 2.2 s before
-   the end) moves 'how cold', 'that world would get' and, to keep the plan's order, the cut, all to 2.01 s; five cues land
-   as three events. Accept, or should 29's text cues be exempted from the 2.2 s tail rule?
-3. **'night side lightened'.** PL-9 and PL-10 are rendered with a lightened night side, but the plan names only shot 27's
-   credit as adding 'night side lightened'. 29 draws no such credit; 18 (PL-5) sets it as its own line because the plan
-   gives no combined string. Should 26 and 29 carry it, and is a separate line right?
-4. **Lower-third panels and the caption zone.** The plan's R-D4 table puts shot 29's panel "across the bottom fifth of the
-   frame"; the look spec keeps rows 929 to 1079 for the viewer's captions. The panel is held above row 929 (y 765 to 925).
-   Same question for 13, 34, 40, 42, 45, 46.
-5. **Shot 40's tag** 'limiting case, not a forecast' is not one of the four case tags the kit allows; the compositor
-   refuses it. Is it a tag variant, or a label beside the 'Case 3: no spin left' tag?
-6. **Shot 18 inset caption.** The content column says 'slow spin-down (schematic, not to scale)' while the cues bring the
-   two parts at different times; the cue reading (two strings) is built.
-7. **PL-5 is not fit** (early-round file, open defect PL-5-1), so shot 18 proves the overlay family, not the plate.
-8. **Hyphen spacing in the kit.** 'spin-down' sets with a wide hyphen because the kit lays text with tabular figures
-   (`tnum`) on every run; a vector-lane fix, not changed here.
+1. **What is a text line (R7)?** I read it as one baseline row (baselines within 2 px); strings on one baseline count once,
+   the case tag does not count. Shot 29 has 5 rows. If a line is each string, 29 is over.
+2. **PL-7's night floor is 0.006**, so it is not listed as night-side lightened; confirm the record.
+3. **Shot 53's question** asks for 6 % type; the kit has no such role, so the label role (4.5 %) is used.
+4. **Shot 29's right text block crosses PL-10's thin lit crescent** at the end (readable, least contrast 5.72, but busy).
+5. **A cut anchored to `"t"` is refused**, so any shot whose cut has no word anchor needs one written in.
+6. **ProRes size**: about 52 to 65 MB per 3 to 4 s shot; the full film in ProRes is large. Confirm it is wanted as the
+   intermediate, or choose x264 10-bit (0.72 % pulse, 6.6 MB).
+7. **Caption zone and lower-third panels** (rows 929+): panels stay above 905. Same question for 13, 34, 40, 42, 45, 46.
+8. **Shot 40's tag** 'limiting case, not a forecast' is not one of the four case tags; the compositor refuses it.
+9. **Hyphen spacing in the kit** (`tnum` on every run): a vector-lane fix, not changed here.
+10. The vector lane's `retime.py` and `pictures.py` carry another writer's uncommitted edits; this lane only imports them.
 
 ## Tests
 
-`tests/test_geo.py` pins `geo.py` to `earth_spec.py` (`planet_matrix` at three times on four plates, `spin_angle_deg`,
-facing longitude) and the limb to the rendered coverage passes of PL-1 and PL-9. `tests/test_composite.py` pins the
-signature of every vector-lane and `check_master.py` function the compositor and the measures import (a change in another
-lane fails loudly), the kit constants, the char-for-char plan strings, the spec refusals, frame counts against timing-v4,
-the 0.25 s full-label rule, framing on every frame of the three proofs, plate preservation within 2 levels on a synthetic
-plate and on a proof frame of each shot, the identity move, a continuous sub-pixel move, the empty-border rule, the native
-limit on a 3840 plate, the same output position from a 1920 and a 3840 plate, numbered sequences, and the 16:9 rule.
-Last run: 63 passed in about 55 s (the brief's command above).
+`tests/test_geo.py` pins `geo.py` to `earth_spec.py` and the limb to the rendered coverage passes. `tests/test_composite.py`
+pins the vector-lane function signatures the compositor imports, the char-for-char plan strings, the spec refusals, frame
+counts against timing-v4, the 0.25 s rule, framing on every frame of the built shots, the HOLD refusal of shot 18, plate
+preservation, moves, the native limit, sequences and the 16:9 rule. `tests/test_rules.py` covers R1, R2, R5, R7, dim and
+out; `tests/test_overlay.py` the leader, atmosphere band, panel growth, the 24 px clearance, the dither and the pulse.
+Last run: 108 passed in about 35 s (pytest, tests/).

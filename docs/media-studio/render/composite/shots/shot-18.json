@@ -297,5 +297,19 @@
     "PL-5 exists only as an early-round render (plates1, open low defect PL-5-1 from the round 5 review: the haze on the lit side ends in a straight vertical line at the terminator). No fit PL-5 exists, so this proof tests the overlay family, not the plate.",
     "The row's content column gives the inset caption as 'slow spin-down (schematic, not to scale)' while its cues bring 'schematic, not to scale' at 0.0 and 'slow spin-down' at [if]; the cue reading (two separate strings) is built.",
     "The credit addition 'night side lightened' is set as its own line under the Basis credit, because the plan gives no combined string."
+  ],
+  "status": "HOLD",
+  "hold_reasons": [
+    "independent review 17 December 2026: NOT FIT, a redesign and not a fix list (18-H1, 18-H2, 18-M1 to 18-M5, 18-L1 to 18-L3)",
+    "the T5 inset is a flat vector disc that look spec 11.1 and 11.3 already rejected: it waits for the cut-away inset from the diagram kit's writer (a shaded, curved, textured cut-away, large enough to read at 390 px, bulge drawn only from its cue and visibly shrinking on 'eased'; amendment 6 readings 7 and 8)",
+    "plate PL-5 is an early-round file (plates1, open defect PL-5-1): it waits for the Earth lane's PL-5 re-make",
+    "amendment 6 reading 7: 'slow spin-down' is the inset's caption above 'schematic, not to scale' (a caption of the cut-away, so it moves with the new inset)",
+    "amendment 6 reading 8: the flat disc of this first proof is not rolled out",
+    "amendment 6 reading 10: the left column must be limited to the current statement (dim or retire earlier statements, at most five rows with the credit), which is re-laid with the new inset",
+    "the credit and 'night side lightened' need the Basis string and the row layout of the fix pass (credits.PLATE_RECORD: PL-5 is lightened)"
+  ],
+  "waits_for": [
+    "cutaway inset (diagram kit writer, vector lane)",
+    "PL-5 re-make (Earth lane)"
   ]
 }
