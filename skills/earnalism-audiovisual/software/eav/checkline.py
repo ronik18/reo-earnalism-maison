@@ -78,7 +78,7 @@ SHEET_DETECTORS = ("hands", "faces", "identity", "extra_figure", "lettering", "b
 SHEET = re.compile(r"(?P<kind>anchor|plate)-[a-z0-9]+(?:-[a-z0-9]+)+")
 DETECTOR_KINDS = {"hands": "hands", "faces": "extra_figure", "identity": "identity", "extra_figure": "extra_figure",
                   "lettering": "lettering", "edges": "edge_tear", "blood_red": "blood_violence", "black_bands": "black_bands"}
-FIX_DETECTORS = ("heal_ground", "fix_outside")   # a touch-up's or an edit's candidates only (fix_detectors)
+FIX_DETECTORS = ("heal_ground", "fix_outside", "fix_patch")   # a touch-up's or an edit's candidates only (fix_detectors)
 # a check-line detector that only reads another stage's finding of the same file: that stage's ledger row is the one row
 SAME_FINDING = {"fix_outside": "mask_outside"}
 DETECTOR_KINDS.update({"heal_ground": "heal_patch", "fix_outside": "mask_leak"})
@@ -692,14 +692,17 @@ def _touchup_fix(root, job_id: str):
                 out["heal_ground"] = _v("unreviewed", f"the recorded ops cannot be replayed ({e})")
         if item.get("crop") is not None:
             out["fix_outside"] = _v("pass", "a crop: the whole frame is redrawn by design, there is no outside")
+            out["fix_patch"] = _v("review", "a crop redraws the whole frame: inspect composition and resampling")
             return out
         mask_path = root / str(item.get("mask") or "")
         if not mask_path.is_file() or _sha(mask_path) != item.get("mask_sha256"):
             out["fix_outside"] = _v("unreviewed", "the recorded review mask is not on disk as recorded")
+            out["fix_patch"] = _v("unreviewed", "the recorded review mask is not on disk as recorded")
             return out
         with Image.open(mask_path) as m, Image.open(path) as cand:
             allowed = np.asarray(m.convert("L")) > 0
-            res = patchgate.outside(raw if raw.mode == cand.mode else raw.convert("RGB"), cand, allowed)
+            res = patchgate.outside(raw, cand, allowed)
+            out["fix_patch"] = patchgate.inspect_patch(raw, cand, allowed)
         out["fix_outside"] = {**_v(res["verdict"], _outside_words(res)),
                               **{k: res[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side") if res.get(k) is not None}}
         return out
@@ -744,7 +747,14 @@ def _edit_fix(root, job_id: str, masked):
         else:
             verdict = _v("unreviewed", "the file is not in a current import check of this job, which has masked "
                                        f"edits: {how}")
-        return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict}
+        patch = (row or {}).get("patch_inside")
+        if leak is not None or (row or {}).get("masked") or (masked and stem in masked):
+            patch = patch or _v("unreviewed", "the masked patch has no current inside-patch inspection; rerun import check")
+        elif verdict["verdict"] == "pass":
+            patch = _v("pass", "not a masked edit")
+        else:
+            patch = _v("unreviewed", "the patch region cannot be established")
+        return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict, "fix_patch": patch}
     return judge
 
 
