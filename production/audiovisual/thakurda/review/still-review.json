@@ -2686,6 +2686,52 @@
    "at": "2026-12-16T23:41:59Z",
    "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
   },
+  "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4": {
+   "key": "f01s008-5--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "All five men's heads are uniform blank white domes with no hair texture, ear detail or skin tone, so they read as featureless white caps rather than varied neighbours.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "props",
+     "detail": "The two standing men wear white long-sleeved shirts with straight white trousers rather than white dhotis, and the shirts have no collars or chest pockets as on the neighbours' sheet.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "place",
+     "detail": "The room is simplified versus the plate: the brass hookah and the clothes rack are absent, the window is larger and re-positioned, and the chouki is mostly hidden behind the men.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "The picture is flatter and cleaner than the plate (plain saturated red floor, no wall or wood texture, thin uniform outlines), so it does not match the plate's painted cel-shaded look.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "face",
+     "detail": "Kailas babu's face is small and low in detail, with slightly odd wide-set eyes, though his moustache, hair tufts and striped chadar are present.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "The men cast no shadows on the floor or chouki and the daylight from the window is not reflected anywhere, so figures look pasted into the room.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent reviewer (a worker on a cheaper model), 17 Dec 2026",
+   "at": "2026-12-17T03:55:38Z",
+   "canon_sha256": "e511a1ad4eca0c6d3a7f73190b8f2fd3af0da3c0b21df6adee8344b182aa7055"
+  },
   "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c": {
    "key": "f01s008-5--c1",
    "kind": "still",

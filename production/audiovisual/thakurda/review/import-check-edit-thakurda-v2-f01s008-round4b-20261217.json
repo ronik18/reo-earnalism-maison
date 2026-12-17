@@ -1,0 +1,23 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-v2-f01s008-round4b-20261217",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "f01s008-5--c1",
+      "file": "f01s008-5--c1.png",
+      "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.6427,
+        "ref_corr": -0.0173,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

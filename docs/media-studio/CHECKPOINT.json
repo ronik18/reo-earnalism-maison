@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T01:48Z",
+ "at": "2026-12-17T03:59Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "26206dab",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -12,7 +12,7 @@
  "agents_running": [],
  "agents_note": "No worker is running.",
  "next_package": "G3",
- "next_step": "G3 (Thakurda Version 2, scene f01s008): the third and last iteration the frozen contract allows is done and recorded in production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json. 36 candidates, each independently reviewed, 0 clean; shots 1, 2, 3, 6, 8, 9, 10 have a candidate without a high defect; shots 4, 5 and 7 do not. No pick, adopt, clip or master. Waiting on the owner: accept the three shots as they are, allow a further iteration outside the contract's budget, or stop the scene. Not waiting on the owner: move the round's findings into the compose template of eav/refsheets.py with tests (name picture 1 as the room with the bible's place features; describe each character by traits when two sheets are given; name the daytime sky; avoid 'over his shoulder' and 'smiles down'), update references/reference-pipeline.md and lessons.md, sync the mirror. RunPod rows of the scene are settled at the workflow's estimates; the owner reads the console bill for modal-settle. No RunPod request is open.",
+ "next_step": "G3 (Thakurda Version 2, scene f01s008): round 4, which the owner asked for (\"One more shot for 4,5,7\"; outside the contract's three iterations), is done and recorded in production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json (rounds 1 to 3: round-results-20261217.json). Three candidates, one per shot, each independently reviewed, 0 clean; shots 5 and 7 now have a candidate without a high defect, shot 4 does not (the foreground neighbour's hair is black, the canon gives short grey). Nine of ten shots have a candidate without a high defect. No pick, adopt, sign-off, clip or master. Waiting on the owner for shot 4: accept as it is, another attempt (the RunPod balance allows only a one-candidate request), or stop. Not waiting on the owner: add shot_traits and shot_noun to the Thakurda world bible characters with frozen anchors (refpipe-compose refuses two Thakurda sheets until then; note the effect on canon_sha256 in still-review records); consider picks through `choose` for the nine shots under the pick hand-over of 6 Dec 2026. RunPod rows of the scene are settled at the workflow's estimates; the owner reads the console bill for modal-settle. The supervisor's findings RS-001 (blank shot_traits such as '.' not refused) and CC-010 (two criteria in the traceability CSV) are dispositioned in supervision/CODEX_FINDINGS.md.",
  "then": [
   "review and commit agent output for A2, B2/B3/C1 and D1",
   "G1 flagship contract once C1 and the owner's references are in",
