@@ -1,0 +1,106 @@
+{
+  "schema": "eav.native-still-recovery-review/1",
+  "requirements": [
+    "R-source",
+    "R-cast",
+    "R-motion",
+    "LC-03"
+  ],
+  "source_paragraphs": [
+    24,
+    25
+  ],
+  "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+  "inspected_candidates": [
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-1--c1.png",
+      "sha256": "0dc8f282537fd2aab6bfffd7acf65b6019e16d8bbad1b459eff45efc7e420639",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "CONDITIONAL_REUSE_REVIEW",
+      "observation": "Old white-haired, white-bearded Giant in huge armchair with playing children; the source ageing/chair beat is present. Check character continuity, anatomy, palette/style and source-period geography before acceptance.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-1--c2.png",
+      "sha256": "f4de0f856314b7e5265bc031cc8cbca96799c1104d9f73208d46c368410d45a5",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "REMEDIATION_REQUIRED",
+      "observation": "Age/chair beat present but baked top/bottom black bands conflict with the full-bleed brief; wide-eyed grin less restful than old/feeble direction.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-1--c3.png",
+      "sha256": "5566922b255d17a72f91ff6d43cff2d31fbb4ac4b7089fc036b54d49c2cdc6d6",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "REMEDIATION_REQUIRED",
+      "observation": "Age/chair beat present; unsupported candelabrum and extra decorative object introduce unmotivated visual detail; full source/canon review still needed.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-2--c1.png",
+      "sha256": "efa526300173587e699c71236b295b43019e4f73c49903277d8a5f84a342e9e8",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "CONDITIONAL_REUSE_AFTER_TECHNICAL_REVIEW",
+      "observation": "Old Giant, stick and children among flower beds match the paper-edit subject; baked black bands require an explicitly recorded framing solution, not automatic acceptance.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-2--c2.png",
+      "sha256": "3ccd0363a2a0a63572459e92cd739a488b91f078531cb6ae873ddeecb2fbcefa",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "REMEDIATION_REQUIRED",
+      "observation": "Old age is visible, but the compressed crouching proportions and low stance weaken the specified huge, frail Giant leaning on a stick; verify scale and pose.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-2--c3.png",
+      "sha256": "d14d026673cf82ff12d588d040f5b3181433ce5c4f168b6e56163f815b86f799",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "REMEDIATION_REQUIRED",
+      "observation": "Old age/stick/flowers present; Giant scale against children is weak and short-legged appearance is off the intended huge human proportions.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-3--c1.png",
+      "sha256": "8512db66cdcab105adb8144c10ef61af7a0ae5390ef613a60a69306424a047dd",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "HOLD_SOURCE_AND_COMPOSITION",
+      "observation": "Winter/window subject present but children and ambiguous snowy courtyard/fireplace geometry disrupt the intended solitary dry/warm bedroom moment; not clean.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-3--c2.png",
+      "sha256": "ec476bd23e04a493cfee8add4927b147a057535f920eed7c099919baa75282b9",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "HOLD_SOURCE_AND_CANON",
+      "observation": "Added spectacles, extra child and dog/doghouse-like detail outside; these are unbound to this beat and approved appearance, and the room does not read as a clean source-faithful dressing moment.",
+      "independent_acceptance": false
+    },
+    {
+      "path": "stills/selfish-giant-stills-film-01-r9/f01s013-3--c3.png",
+      "sha256": "25135b14d537bc2c370fb4a7c29db0d757e7c555d567c3f5b97f1a9e00aea263",
+      "inspection": "Actual original1344x768still viewed; no temporal/audio review",
+      "verdict": "HOLD_SOURCE",
+      "observation": "Children in a bed are an invented domestic event not established by source paragraph25; dressing/window/age subject does not cure that discrepancy.",
+      "independent_acceptance": false
+    }
+  ],
+  "recovery_map_issue": {
+    "selected_substitute": "stills/selfish-giant-stills-film-01-r9/f01s012-1--c1.png",
+    "sha256": "0937954a4eecd973ccb3ebf28e7eedf443914450a2d6d1cfb35d9821313b3cbe",
+    "actual_still_viewed": true,
+    "affected_slots": [
+      "f01s013-1",
+      "f01s013-2",
+      "f01s013-3"
+    ],
+    "finding": "The recovery map points all three ageing/winter slots to a young brown-haired/brown-bearded Giant in a blossom garden. It cannot supply paragraph24ageing or paragraph25winter bedroom beats.",
+    "severity": "high",
+    "scope": "Recovery map and surviving still bytes; neither missing historical master was seen."
+  },
+  "proposal": "Prioritize actual old-Giant candidates for reciprocal still review before generating replacements. No candidate is picked or declared clean. The winter-bedroom slot still needs substantive remediation or another qualifying recovered asset.",
+  "budget_status": "LC-03 remains OPEN; no exact GPU count inferred from reviewing only3of22held slots.",
+  "frozen_or_historical_files_changed": false,
+  "paid_provider_calls": 0,
+  "master_or_scene_accepted": false
+}
