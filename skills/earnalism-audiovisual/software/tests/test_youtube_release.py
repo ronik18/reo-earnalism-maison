@@ -521,3 +521,152 @@ class ReleaseTests(unittest.TestCase):
         y.insert_caption(self.p, self.ledger, path, self.fake, self.auth, sha256=digest,
                          language="en", name="English", now=NOW, quota_limit=LIMITS, review_sha256="a" * 64)
         self.assertEqual(next(r for r in self.rows() if r.get("event") == "effect_started")["caption_review_sha256"], "a" * 64)
+
+
+    def test_pending_head_recovers_each_interrupted_replacement_without_reinsert(self):
+        from unittest.mock import patch
+        original = y.os.replace
+        for nth in range(1, 14):
+            with self.subTest(write=nth):
+                ledger = self.root / (str(nth) + ".jsonl")
+                anchor = ledger.with_name(ledger.name + ".anchor")
+                pending = anchor.with_name(anchor.name + ".pending")
+                fake = Fake(self.release); writes = []
+                def crash(src, dst):
+                    if Path(dst) == anchor:
+                        writes.append(1)
+                        if len(writes) == nth:
+                            raise OSError("fake crash before head replacement")
+                    return original(src, dst)
+                with patch.object(y.os, "replace", side_effect=crash), self.assertRaises(y.Refused):
+                    y.execute(self.p, ledger, fake, self.auth, now=NOW, quota_limit=LIMITS)
+                self.assertTrue(pending.exists())
+                snapshot = {p: p.read_bytes() for p in (ledger, pending, anchor) if p.exists()}
+                y.reconcile(ledger)  # validation only, never changes head or pending
+                self.assertEqual({p: p.read_bytes() for p in snapshot}, snapshot)
+                y.execute(self.p, ledger, fake, self.auth, now=NOW, quota_limit=LIMITS)
+                self.assertLessEqual(fake.inserts, 1)
+                self.assertFalse(pending.exists())
+                # Even an ambiguous operation cannot lock out an unrelated release.
+                other = deepcopy(self.release); other["channel_id"] = "channel_02"
+                otherfake = Fake(other); otherfake.channel = "channel_02"
+                otherfake.response = otherfake.resource(); otherfake.response["snippet"]["channelId"] = "channel_02"
+                self.assertEqual(y.execute(y.plan(other), ledger, otherfake, self.auth,
+                                           now=NOW, quota_limit=LIMITS)["state"], "verified")
+                self.assertEqual(otherfake.inserts, 1)
+
+    def test_pending_before_append_can_be_discarded_without_dispatch(self):
+        from unittest.mock import patch
+        original = y.os.open
+        def crash(path, flags, *args):
+            if Path(path) == self.ledger and flags & y.os.O_APPEND:
+                raise OSError("fake crash before append")
+            return original(path, flags, *args)
+        with patch.object(y.os, "open", side_effect=crash), self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+        self.assertEqual(self.run_upload()["state"], "verified")
+        self.assertEqual(self.fake.inserts, 1)
+
+    def test_pending_mismatch_never_adopts_an_unbound_tail(self):
+        from unittest.mock import patch
+        original = y.os.replace
+        anchor = self.ledger.with_name(self.ledger.name + ".anchor")
+        def crash(src, dst):
+            if Path(dst) == anchor: raise OSError("fake crash")
+            return original(src, dst)
+        with patch.object(y.os, "replace", side_effect=crash), self.assertRaises(y.Refused): self.run_upload()
+        pending = anchor.with_name(anchor.name + ".pending")
+        obj = json.loads(pending.read_text()); obj["next"]["hash"] = "c" * 64
+        pending.write_text(json.dumps(obj))
+        with self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+
+    def test_explicit_operator_resume_recovers_only_transient_same_session(self):
+        self.fake.chunk_statuses = [(503, {}, b"")] * 3
+        self.run_upload(); self.resume()
+        result = y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                          now=NOW + timedelta(seconds=40), quota_limit=LIMITS)
+        self.assertEqual(result["state"], "stopped")
+        count = len(self.fake.calls)
+        self.assertEqual(y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                                 now=NOW + timedelta(seconds=60), quota_limit=LIMITS)["state"], "stopped")
+        self.assertEqual(len(self.fake.calls), count)
+        with self.assertRaises(y.Refused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW + timedelta(seconds=41), quota_limit=LIMITS, operator_retry=True)
+        result = y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                          now=NOW + timedelta(seconds=60), quota_limit=LIMITS, operator_retry=True)
+        self.assertEqual(result["state"], "verified")
+        self.assertEqual(self.fake.inserts, 1)
+        self.assertTrue(any(r.get("detail") == "operator_resume_existing_session" and r.get("operator_retry") is True for r in self.rows()))
+        y.reconcile(self.ledger)
+
+    def test_operator_cannot_override_range_or_missing_session_hold(self):
+        self.fake.chunk_statuses = [(308, {"Range": "bytes=0-9999999"}, b"")]
+        self.run_upload(); count = len(self.fake.calls)
+        with self.assertRaises(y.Refused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW + timedelta(seconds=20), quota_limit=LIMITS, operator_retry=True)
+        self.assertEqual(len(self.fake.calls), count)
+        with self.assertRaises(y.Refused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW, quota_limit=LIMITS, operator_retry="yes")
+
+    def test_policy_refusals_do_not_consume_transport_failure_attempts(self):
+        self.run_upload(chunk_size=256 * 1024, max_chunks=1)
+        count = len(self.fake.calls)
+        with self.assertRaises(y.QuotaRefused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW + timedelta(seconds=20), quota_limit={"general": 1000, "video_uploads": 0})
+        self.assertEqual(self.rows()[-1]["failures"], 0)
+        with self.assertRaises(y.ClockRefused):
+            y.resume(self.ledger, self.p.release_key, self.fake, self.auth, expected=self.p,
+                     now=NOW - timedelta(seconds=1), quota_limit=LIMITS)
+        self.assertEqual(self.rows()[-1]["failures"], 0)
+        self.assertEqual(len(self.fake.calls), count)
+
+    def test_equal_numeric_plan_inputs_have_one_identity(self):
+        other = deepcopy(self.release); other["duration_seconds"] = 6.0; other["duration_tolerance"] = 1
+        self.assertEqual(y.plan(other), self.p)
+        self.run_upload()
+        y.execute(y.plan(other), self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(self.fake.inserts, 1)
+
+    def test_reconcile_missing_path_has_no_filesystem_side_effects(self):
+        missing = self.root / "never_created" / "journal.jsonl"
+        with self.assertRaises(y.Refused): y.reconcile(missing)
+        self.assertFalse(missing.parent.exists())
+        self.run_upload(); self.ledger.unlink(); self.ledger.with_name(self.ledger.name + ".anchor").unlink()
+        count = len(self.fake.calls)
+        with self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(len(self.fake.calls), count)
+
+    def test_separate_processes_share_one_upload_and_quota(self):
+        import multiprocessing
+        ctx = multiprocessing.get_context("fork")
+        barrier, queue = ctx.Barrier(2), ctx.Queue()
+        calls = self.root / "actual_fake_inserts.txt"
+        p, release, ledger = self.p, self.release, self.ledger
+        class Counted(Fake):
+            def __call__(inner, method, url, headers, body):
+                if method == "POST" and urlsplit(url).path.endswith("/videos"):
+                    with calls.open("a") as f: f.write("insert\n")
+                return super().__call__(method, url, headers, body)
+        def worker():
+            try:
+                barrier.wait(timeout=5)
+                queue.put(y.execute(p, ledger, Counted(release), lambda: {}, now=NOW, quota_limit=LIMITS)["state"])
+            except Exception as exc:
+                queue.put(type(exc).__name__)
+        children = [ctx.Process(target=worker) for _ in range(2)]
+        try:
+            for c in children: c.start()
+            for c in children: c.join(10)
+            self.assertEqual([c.exitcode for c in children], [0, 0])
+            self.assertEqual([queue.get(timeout=3) for _ in children], ["verified", "verified"])
+            self.assertEqual(calls.read_text().splitlines(), ["insert"])
+            self.assertEqual(y.reconcile(ledger)["quota"]["2026-12-16:video_uploads"]["settled"], 1)
+        finally:
+            for c in children:
+                if c.is_alive(): c.terminate(); c.join(3)
+            queue.close()

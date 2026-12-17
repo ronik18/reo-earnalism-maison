@@ -22,14 +22,19 @@ E1 must preserve/synchronise one authoritative journal before multi-host use.
 The injected clock should be callable in a real runtime so each dispatch uses its current quota day.
 Quota limits must already account for external project usage; this journal cannot observe it.
 The anchor pins the last sequence/hash and is atomically replaced and directory-synced
-on every append. A truncated body, stale body-only restore or torn append refuses.
+on every append. A durable pending next head is recorded before the append;
+a complete, exactly one-row advance matching it can finish the head replacement
+on writer recovery. Read-only reconciliation validates that state without mutation.
+A truncated body, stale body-only restore or torn append refuses.
 Deliberate recovery: stop all writers, preserve both files, compare against an
 independently retained authoritative copy. Restore the complete matching pair only
 if it is proven current. Never delete/reset the anchor or trim committed rows to
 make an upload retry. A torn suffix after the pinned head may be inspected offline,
 but cannot be discarded without proving no dispatch followed it; otherwise hold
-for remote/manual reconciliation. No automatic repair or migration is provided.
-Rolling BOTH files back cannot be detected locally; E1 must prevent that with its
+for remote/manual reconciliation. No automatic torn-line repair or migration is provided.
+Deleting BOTH journal/head (and all local sentinels) or rolling back a matching
+pair cannot be detected locally. A retained lock sentinel refuses a missing pair.
+E1 must prevent these losses with its
 external authoritative checkpoint. This local pair is not a multi-host database.
 Default duration tolerance is 1 second to allow whole-second provider reporting;
 this reporting assumption still needs a supervised private-upload check.
@@ -59,6 +64,21 @@ class Refused(ValueError):
     pass
 
 
+class QuotaRefused(Refused):
+    pass
+
+
+class ClockRefused(Refused):
+    pass
+
+
+class TransportUnknown(Refused):
+    pass
+
+
+_TRANSIENT_STOPS = {"recover_existing_session_later", "retry_existing_session_later", "upload_made_no_progress"}
+
+
 def _id(value):
     return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) is not None
 
@@ -73,7 +93,7 @@ def _canonical(value):
 
 def _clock(now):
     if not isinstance(now, datetime) or now.tzinfo is None:
-        raise Refused("An aware injected clock is required")
+        raise ClockRefused("An aware injected clock is required")
     return now.astimezone(timezone.utc)
 
 
@@ -180,6 +200,7 @@ def _plan(release, verified_file=None):
     duration, tolerance = release.get("duration_seconds"), release.get("duration_tolerance", 1.0)
     if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in (duration, tolerance)) or tolerance > 2:
         raise Refused("Finite duration and a tolerance at most two seconds are required")
+    duration, tolerance = float(duration), float(tolerance)
     key = sha256((channel + ":" + digest).encode()).hexdigest()
     fingerprint = sha256(_canonical({"metadata": meta, "duration": duration, "tolerance": tolerance,
                                     "contract": accept["contract_sha256"]}).encode()).hexdigest()
@@ -199,29 +220,48 @@ class _Journal:
         return _clock(self.clock() if callable(self.clock) else self.clock)
 
     @contextmanager
-    def locked(self):
+    def locked(self, *, readonly=False):
+        lockpath = Path(str(self.path) + ".lock")
         try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with os.fdopen(os.open(str(self.path) + ".lock", os.O_CREAT | os.O_RDWR, 0o600), "a+") as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX)
-                self._read()
+            existed = lockpath.exists()
+            if readonly:
+                if not self.path.is_file() or not existed:
+                    raise Refused("No existing upload journal to reconcile")
+                flags = os.O_RDONLY
+            else:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                flags = os.O_CREAT | os.O_RDWR
+            with os.fdopen(os.open(lockpath, flags, 0o600), "r" if readonly else "a+") as lock:
+                fcntl.flock(lock, fcntl.LOCK_SH if readonly else fcntl.LOCK_EX)
+                self._read(readonly=readonly, existed=existed)
                 yield self
         except OSError:
             raise Refused("Private upload journal unavailable") from None
 
-    def _read(self):
+    def _read(self, *, readonly=False, existed=False):
         anchor = self.path.with_name(self.path.name + ".anchor")
-        if self.path.exists() != anchor.exists():
-            raise Refused("Upload journal or anchor is missing")
-        head = None
-        if anchor.exists():
+        pending = anchor.with_name(anchor.name + ".pending")
+        head = _read_head(anchor) if anchor.exists() else None
+        intended = None
+        if pending.exists():
             try:
-                head = json.loads(anchor.read_text())
-                if (set(head) != {"schema", "seq", "hash"} or head["schema"] != "eav.youtube-release/2" or
-                        type(head["seq"]) is not int or head["seq"] < 1 or not _hash(head["hash"])):
+                intended = json.loads(pending.read_text())
+                if (set(intended) != {"schema", "base", "next"} or
+                        intended["schema"] != "eav.youtube-release/pending-1"):
                     raise ValueError()
-            except (ValueError, TypeError, KeyError):
-                raise Refused("Invalid upload head; manual reconciliation required") from None
+                if intended["base"] is not None:
+                    _validate_head(intended["base"])
+                _validate_head(intended["next"])
+                if intended["next"]["seq"] != (intended["base"]["seq"] if intended["base"] else 0) + 1:
+                    raise ValueError()
+            except (ValueError, KeyError, TypeError):
+                raise Refused("Invalid pending upload head") from None
+        if not self.path.exists() and head is not None:
+            raise Refused("Upload journal is missing")
+        if not self.path.exists() and intended is None and (head is not None or existed):
+            raise Refused("Upload journal is missing; retained sentinel forbids restarting")
+        if self.path.exists() and head is None and intended is None:
+            raise Refused("Upload head is missing")
         self.rows = []
         calls, phases, latest = {}, {}, {}
         previous = "0" * 64
@@ -264,7 +304,7 @@ class _Journal:
                     "verified": READY | {"uploaded", "refused", "stopped"},
                     "thumbnail_set": READY | {"uploaded", "refused", "stopped"},
                     "caption_inserted": READY | {"uploaded", "refused", "stopped"},
-                    "refused": {"refused", "uploaded", "reserved"}, "stopped": {"stopped", "uploaded"}}
+                    "refused": {"refused", "uploaded", "reserved"}, "stopped": {"stopped", "uploaded", "upload_started"}}
                 if row["state"] not in transitions.get(before, set()):
                     raise ValueError()
                 old = latest.get(row["release_key"])
@@ -274,6 +314,11 @@ class _Journal:
                     raise ValueError()
                 if before == "upload_started" and row["state"] == "reserved" and not (
                         row.get("detail") == "session_definitely_refused" and _safe_insert_retry(row)):
+                    raise ValueError()
+                if before == "stopped" and row["state"] == "upload_started" and not (
+                        old.get("detail") in _TRANSIENT_STOPS and row.get("detail") == "operator_resume_existing_session" and
+                        row.get("operator_retry") is True and row.get("failures") == 0 and
+                        row.get("insert_attempts") == old.get("insert_attempts") and row.get("insert_retry_safe") is False):
                     raise ValueError()
                 phases[row["release_key"]] = row["state"]
                 latest[row["release_key"]] = row
@@ -288,8 +333,23 @@ class _Journal:
                     raise ValueError()
                 previous = sha256(line.encode()).hexdigest()
                 self.rows.append(row)
-            if head is not None and (len(self.rows) != head["seq"] or previous != head["hash"]):
-                raise ValueError()
+            actual = {"schema": "eav.youtube-release/2", "seq": len(self.rows), "hash": previous} if self.rows else None
+            if intended is None:
+                if actual != head:
+                    raise ValueError()
+            else:
+                # The one admissible forward recovery was durably announced before append.
+                base, target = intended["base"], intended["next"]
+                if head == base and actual == target:
+                    if self.rows[-1]["prev"] != (base["hash"] if base else "0" * 64):
+                        raise ValueError()
+                    if not readonly:
+                        _atomic_json(anchor, target)
+                elif not ((head == base and actual == base) or (head == target and actual == target)):
+                    raise ValueError()
+                if not readonly:
+                    pending.unlink()
+                    _sync_directory(self.path.parent)
         except (ValueError, KeyError, TypeError):
             raise Refused("Corrupt or unordered upload journal") from None
 
@@ -302,7 +362,7 @@ class _Journal:
     def add(self, p, state, detail, **fields):
         old = self.current(p) or {}
         if self.rows and self.now < datetime.fromisoformat(self.rows[-1]["at"]):
-            raise Refused("Clock precedes the upload journal")
+            raise ClockRefused("Clock precedes the upload journal")
         row = {k: old[k] for k in ("video_id", "offset", "disclosure", "failures", "not_before", "insert_attempts", "insert_retry_safe") if k in old}
         row.update(schema="eav.youtube-release/1", seq=len(self.rows) + 1,
                    prev=sha256(_canonical(self.rows[-1]).encode()).hexdigest() if self.rows else "0" * 64,
@@ -312,19 +372,18 @@ class _Journal:
         if state not in STATES or ("video_id" in row and not _id(row["video_id"])):
             raise Refused("Invalid upload transition")
         anchor = self.path.with_name(self.path.name + ".anchor")
+        line = _canonical(row)
+        head = {"schema": "eav.youtube-release/2", "seq": row["seq"], "hash": sha256(line.encode()).hexdigest()}
+        base = _read_head(anchor) if anchor.exists() else None
+        pending = anchor.with_name(anchor.name + ".pending")
+        _atomic_json(pending, {"schema": "eav.youtube-release/pending-1", "base": base, "next": head})
         created = not self.path.exists()
         with os.fdopen(os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), "a") as f:
-            line = _canonical(row)
             f.write(line + "\n"); f.flush(); os.fsync(f.fileno())
         if created:
             _sync_directory(self.path.parent)
-        # A crash between these writes holds, never silently rolls the head back.
-        pending = anchor.with_name(anchor.name + ".pending")
-        with os.fdopen(os.open(pending, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
-            f.write(_canonical({"schema": "eav.youtube-release/2", "seq": row["seq"],
-                                "hash": sha256(line.encode()).hexdigest()}))
-            f.flush(); os.fsync(f.fileno())
-        os.replace(pending, anchor)
+        _atomic_json(anchor, head)
+        pending.unlink()
         _sync_directory(self.path.parent)
         self.rows.append(row)
         return _result(row)
@@ -339,7 +398,7 @@ class _Journal:
             used = sum(r["quota"]["units"] for r in self.rows if r.get("event") == "quota_reserved" and
                        r["quota"]["bucket"] == bucket and r["quota"]["day"] == day)
             if used + required > limits[bucket]:
-                raise Refused("Daily quota bucket would be exceeded")
+                raise QuotaRefused("Daily quota bucket would be exceeded")
 
     def call(self, p, transport, auth, method, url, body, headers, bucket, cost, limits):
         if (not isinstance(limits, dict) or type(limits.get(bucket)) is not int or limits[bucket] < 0):
@@ -348,7 +407,7 @@ class _Journal:
         spent = sum(r["quota"]["units"] for r in self.rows if r.get("event") == "quota_reserved" and
                     r["quota"]["bucket"] == bucket and r["quota"]["day"] == day)
         if spent + cost > limits[bucket]:
-            raise Refused("Daily quota bucket would be exceeded")
+            raise QuotaRefused("Daily quota bucket would be exceeded")
         state = (self.current(p) or {}).get("state", "reserved")
         q = {"day": day, "bucket": bucket, "units": cost, "call_id": len(self.rows) + 1}
         self.add(p, state, "call_reserved", quota=q, event="quota_reserved")
@@ -363,7 +422,7 @@ class _Journal:
                 raise ValueError()
         except Exception:
             # The reservation remains held; nothing from auth/provider enters the error.
-            raise Refused("Transport outcome unknown; reconcile the existing operation") from None
+            raise TransportUnknown("Transport outcome unknown; reconcile the existing operation") from None
         self.add(p, state, "call_settled", quota=q, event="quota_settled")
         return status, {str(k).lower(): v for k, v in response_headers.items()}, data
 
@@ -427,6 +486,30 @@ def _sync_directory(path):
         os.fsync(fd)
     finally:
         os.close(fd)
+
+
+def _validate_head(head):
+    if (not isinstance(head, dict) or set(head) != {"schema", "seq", "hash"} or
+            head["schema"] != "eav.youtube-release/2" or type(head["seq"]) is not int or
+            head["seq"] < 1 or not _hash(head["hash"])):
+        raise ValueError()
+
+
+def _read_head(path):
+    try:
+        head = json.loads(path.read_text())
+        _validate_head(head)
+        return head
+    except (ValueError, KeyError, TypeError):
+        raise Refused("Invalid upload head; manual reconciliation required") from None
+
+
+def _atomic_json(path, value):
+    staging = path.with_name(path.name + ".staging")
+    with os.fdopen(os.open(staging, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        f.write(_canonical(value)); f.flush(); os.fsync(f.fileno())
+    os.replace(staging, path)
+    _sync_directory(path.parent)
 
 
 def _safe_insert_retry(row):
@@ -525,7 +608,7 @@ def _transfer(j, p, media, transport, auth, limits, chunk_size, max_chunks, chec
         # The Data API insert reservation covers this same resumable operation.
         try:
             code, headers, data = j.call(p, transport, auth, "PUT", uri, payload, extra, "video_uploads", 0, limits)
-        except Refused:
+        except TransportUnknown:
             failures = (j.current(p) or {}).get("failures", 0) + 1
             return j.add(p, "stopped" if failures >= 3 else "upload_started", "recover_existing_session_later",
                          failures=failures, not_before=(j.now + timedelta(seconds=2 ** (failures - 1))).isoformat())
@@ -599,7 +682,14 @@ def execute(p, ledger_path, transport, auth, *, now, quota_limit, chunk_size=8 *
         return _start(j, p, media, transport, auth, quota_limit, chunk_size, max_chunks)
 
 
-def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_limit, chunk_size=8 * 1024**2, max_chunks=32):
+def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_limit, chunk_size=8 * 1024**2, max_chunks=32, operator_retry=False):
+    """Explicit operator_retry restarts one bounded batch on the SAME transiently stopped session.
+
+    It never creates a new session, ignores no Retry-After, and cannot override a
+    privacy, metadata, range, journal, missing-session or definite-refusal hold.
+    """
+    if type(operator_retry) is not bool:
+        raise Refused("An explicit boolean operator retry decision is required")
     p = expected
     if release_key != p.release_key:
         raise Refused("Release identity differs")
@@ -608,6 +698,18 @@ def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_li
         row = j.current(p)
         if not row:
             raise Refused("No existing operation to resume")
+        if row["state"] == "stopped" and operator_retry:
+            if row.get("detail") not in _TRANSIENT_STOPS or row.get("insert_retry_safe") is not False:
+                raise Refused("This hold requires manual reconciliation, not an operator retry")
+            if row.get("not_before") and j.now < datetime.fromisoformat(row["not_before"]):
+                raise Refused("Retry is not due")
+            try:
+                _session(transport.load_session(p.release_key))
+            except Exception:
+                raise Refused("Existing secure session required; no reinsert") from None
+            j.add(p, "upload_started", "operator_resume_existing_session", failures=0, not_before=None,
+                  operator_retry=True)
+            return _transfer(j, p, media, transport, auth, quota_limit, chunk_size, max_chunks, True)
         if _safe_insert_retry(row):
             return _start(j, p, media, transport, auth, quota_limit, chunk_size, max_chunks)
         if row.get("video_id") and row["state"] in {"uploaded"} | READY:
@@ -690,7 +792,7 @@ def insert_caption(expected, ledger_path, caption_path, transport, auth, *, sha2
 
 def reconcile(ledger_path):
     # No writes, secrets, transport or credentials. A caller still owns actual remote recovery.
-    with _Journal(ledger_path, datetime.now(timezone.utc)).locked() as j:
+    with _Journal(ledger_path, datetime.now(timezone.utc)).locked(readonly=True) as j:
         releases, settled = {}, set()
         for r in j.rows:
             releases[r["release_key"]] = _result(r)
