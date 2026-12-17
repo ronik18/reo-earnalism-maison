@@ -886,3 +886,15 @@ merged into the work branch; the records stay on Codex's branch and are cited by
 | E3-06 state drift (P2) | ACCEPTED | Checkpoint strings refreshed at this commit; WS-E claim normalised to `production/audiovisual/earth-stops-second-host/**`. |
 | Frozen-array test fails on Codex's arm64 runtime by 1.4e-11 | ACCEPTED as a platform difference, exact check NOT waived | On the supported runtime (this container, x86-64) root's run of the same tests is 34 passed, 4 skipped, 0 failed at `33fbb824`. No golden or tolerance is changed. Consequence for E-2: a second host is admitted only by measuring its frame against the passing R01 still; if the bytes differ, the difference is measured per pixel and the decision is recorded before any of its frames is used, and one clip is never split between hosts. |
 | E-4, E-5 | OPEN | Both hosts refuse both agents. They wait for a route (a browser download by the owner, or the attached machine). |
+
+### WS-E second hand-back (`dd048030`, PR 136 comment 7821881537): dispositions, 17 Dec 21:40Z
+
+| Item | Disposition | Action |
+|---|---|---|
+| E3-07 master checker can PASS on a failed or empty decode (P1) | ACCEPTED on reading the cited lines; to be reproduced by the fix's own tests | Fix in `assembly/check_master.py`: decoder status and the exact frame count are required; tests for exit 1, empty output, partial and trailing partial frame |
+| E3-08 malformed WebVTT passes (P1) | ACCEPTED | Fix in `captions/check_captions.py`: format-specific syntax before comparison; cue count must survive a real demux |
+| E3-09 mix refusal exits 0 (P1) | ACCEPTED | Fix in `sound/arrange_mix.py`: non-zero on mastering refusal and failed audio-check; a missing WER stays an explicit incompleteness |
+| E3-10 short narration shortens the mix silently (P2) | ACCEPTED | Length checks against the timing's duration; no silent `min()` |
+| Limb off-preservation test compares HEAD with itself (P2) | ACCEPTED | A durable baseline from `4ebcabf4` is added by the Earth lane's writer at its next hand-back; no golden or tolerance weakened |
+| E-2 input pins: day and soft night maps equal by decoded pixels; water mask differs | CONFIRMED, cause found | The pinned mask (the one the passing views were rendered with) was derived at 11:42Z from the day map as it then was; today's derivation on this machine gives Codex's hash exactly. 5,866 of 33.5 million pixels differ. Exact pixel patch published: `docs/media-studio/render/pins/water_mask-pinned.patch.json`. The passing views are not re-made; `render/assets.md` gets the corrected provenance line at the Earth lane's next hand-back. |
+| E-2 R01 full hashes | GIVEN | PNG sha256 `5d4ea94219356a04d64ddb5512546165ab7325b4df35255582622df1ed59c47e`; decoded RGB (1920x1080, row-major) sha256 `33a478a83a8a34c3a43ea09da7a5d1701e1592b6afed9d75b51133c685670616` |
