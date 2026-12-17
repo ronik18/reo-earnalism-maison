@@ -81,6 +81,7 @@ def build_and_render(v, data_dir, out_dir, frames):
     sc.cycles.transparent_max_bounces = 12
     sc.cycles.volume_bounces = r['volume_bounces']
     sc.cycles.volume_step_rate = r['volume_step_rate']
+    sc.cycles.sample_clamp_direct = r['clamp_direct']   # 0 = off; a cap on single direct samples tames volume fireflies
     sc.cycles.volume_preview_step_rate = r['volume_step_rate']
     sc.cycles.seed = v['seed']
     sc.cycles.use_animated_seed = False
@@ -164,7 +165,8 @@ def build_and_render(v, data_dir, out_dir, frames):
         bg.inputs['Strength'].default_value = 0.0
     L.new(bg.outputs['Background'], out.inputs['Surface'])
 
-    def make_sphere(name, radius, seg=512, rings=256):
+    def make_sphere(name, radius, seg=None, rings=None):
+        seg = seg or v['render']['sphere_segments']; rings = rings or seg // 2
         bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, segments=seg, ring_count=rings)
         o = bpy.context.object; o.name = name
         bpy.ops.object.shade_smooth()
@@ -174,6 +176,8 @@ def build_and_render(v, data_dir, out_dir, frames):
 
     # ---- Planet surface ----
     earth = make_sphere("Earth", 1.0)
+    earth.shadow_terminator_shading_offset = v['render']['shadow_terminator_offset']
+    earth.shadow_terminator_geometry_offset = v['render']['shadow_terminator_offset']
     m = bpy.data.materials.new("EarthMat"); earth.data.materials.append(m)
     N, L = nodes_for(m)
     out = N.new("ShaderNodeOutputMaterial")
@@ -197,7 +201,8 @@ def build_and_render(v, data_dir, out_dir, frames):
     else:
         bsdf.inputs['Specular IOR Level'].default_value = 0.1
     if layers['night_lights']:
-        nt_ = image_node(N, 'night', True)
+        soft = v['night_lights']['soft']
+        nt_ = image_node(N, 'night_soft' if soft else 'night', not soft)
         L.new(uv, nt_.inputs['Vector'])
         # The NASA night map carries a dark-blue background and blue-tinted land; only the lights are wanted.
         # Luminance above a floor (night_lights.floor) is mapped 0..1, then a gamma keeps dim towns dim.
@@ -206,7 +211,8 @@ def build_and_render(v, data_dir, out_dir, frames):
         fl.inputs['From Min'].default_value = v['night_lights']['floor']; fl.inputs['From Max'].default_value = v['night_lights']['ceiling']
         L.new(bw.outputs[0], fl.inputs['Value'])
         gm = N.new("ShaderNodeMath"); gm.operation = 'POWER'; gm.inputs[1].default_value = v['night_lights']['gamma']
-        L.new(fl.outputs['Result'], gm.inputs[0])
+        # soft: the derived map already has floor, ceiling and a glow falloff (derive_night_soft.py)
+        L.new(bw.outputs[0] if soft else fl.outputs['Result'], gm.inputs[0])
         geo = N.new("ShaderNodeNewGeometry")
         dot = N.new("ShaderNodeVectorMath"); dot.operation = 'DOT_PRODUCT'
         dot.inputs[1].default_value = tuple(sun_dir)
@@ -311,6 +317,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         vs.inputs['Color'].default_value = (*a['rayleigh_rgb'], 1.0)
         vs.inputs['Anisotropy'].default_value = a['anisotropy']
         L.new(density(a['scale_height'], a['density']), vs.inputs['Density'])
+        shaders = [vs]
         wl = a['warm_layer']
         if wl['density'] > 0:
             # warm low band (ART-DIRECTED stand-in for the aerosol/troposphere layer that reddens a low Sun): a thinner,
@@ -318,11 +325,21 @@ def build_and_render(v, data_dir, out_dir, frames):
             vw = N.new("ShaderNodeVolumeScatter")
             vw.inputs['Color'].default_value = (*wl['rgb'], 1.0); vw.inputs['Anisotropy'].default_value = wl['anisotropy']
             L.new(density(wl['scale_height'], wl['density']), vw.inputs['Density'])
-            addv = N.new("ShaderNodeAddShader")
-            L.new(vs.outputs[0], addv.inputs[0]); L.new(vw.outputs[0], addv.inputs[1])
-            L.new(addv.outputs[0], out.inputs['Volume'])
-        else:
-            L.new(vs.outputs[0], out.inputs['Volume'])
+            shaders.append(vw)
+        ab = a['absorption']
+        if ab['density'] > 0:
+            # wavelength-dependent extinction (MODELLED ratio: Rayleigh-like, blue removed from the Sun path most); Cycles'
+            # scatter colour is only an albedo, so the per-channel loss is done with an absorption volume whose per-channel
+            # coefficient is density * (1 - colour); colour = 1 - ratio / max(ratio). The magnitude (density) is art-directed.
+            va = N.new("ShaderNodeVolumeAbsorption")
+            mx_ = max(ab['rgb_ratio'])
+            va.inputs['Color'].default_value = (*[1.0 - r / mx_ for r in ab['rgb_ratio']], 1.0)
+            L.new(density(ab['scale_height'], ab['density']), va.inputs['Density'])
+            shaders.append(va)
+        cur = shaders[0].outputs[0]
+        for s_ in shaders[1:]:
+            ad = N.new("ShaderNodeAddShader"); L.new(cur, ad.inputs[0]); L.new(s_.outputs[0], ad.inputs[1]); cur = ad.outputs[0]
+        L.new(cur, out.inputs['Volume'])
         atm.visible_shadow = False
         atm.visible_glossy = False
 

@@ -241,3 +241,12 @@ layer. The derived cloud layer is kept but rebuilt with a higher floor (0.12): t
 alpha, which produced the teal mottled patch at the R06 terminator. The scene adds fine detail noise on top of the derived alpha
 (`clouds.detail_scale`, `detail_strength`); that detail is invented texture, not data, and is recorded as art-directed in the README.
 Water mask unchanged (`water_mask.png`, sha256 `0effdef3...` as in the table in section 8).
+
+## 15. Round 3 data record, 2026-12-17
+
+- Wikimedia originals, one request each, 95 s apart, descriptive User-Agent without personal details: day map original (21600 px) at 07:37:09Z answered HTTP 429;
+  cloud composite original (8192 px) at 07:38:44Z answered HTTP 429. Stopped there; no other source, host or machine was used, and the NASA image hosts (HTTP 403 in
+  round 1) were not retried. Outcome unchanged: no 8k day map, no cloud-only layer; the derived cloud layer (table in section 8, sha256 `1b577b30...`) is kept.
+- New derived file `night_soft.png` (3840 x 1920, 8-bit grey, 474,753 bytes, sha256 `9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e`), made by
+  `derive_night_soft.py` from `night_lights.jpg`: linear-light luminance, floor 0.02, ceiling 0.6, plus a 2 px and a 6 px Gaussian glow. Presentation, not data beyond the
+  placement of the lights; it adds no light further than about 20 km from a lit pixel. Licence follows the night map (section 10): public domain, NASA Earth Observatory.

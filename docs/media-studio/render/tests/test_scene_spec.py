@@ -3,6 +3,7 @@
 """
 import copy
 import glob
+import importlib
 import json
 import math
 import os
@@ -208,7 +209,9 @@ def test_each_shot_validates_without_data(path):
     assert v["axis"]["tilt_deg"] == 23.44 and v["flattening"] == ES.WGS84_FLATTENING
     # one Sun direction per shot: a single unit vector
     assert sum(x * x for x in v["sun"]["direction"]) == pytest.approx(1.0)
-    assert v["layers"]["clouds"] and v["layers"]["atmosphere"]
+    assert v["layers"]["atmosphere"]
+    if os.path.basename(path) not in ("ref-r02.json", "ref-r03.json"):   # edge-on limb views carry no cloud shell (round 3)
+        assert v["layers"]["clouds"]
 
 
 @pytest.mark.parametrize("path", SHOTS, ids=[os.path.basename(p) for p in SHOTS])
@@ -377,3 +380,99 @@ def test_volume_step_rate_default_and_range():
 def test_r06_uses_single_scattering_atmosphere():
     # round 2: one volume bounce made mottled noise over the terminator; R06 is authored with none
     assert _shot("ref-r06.json")["render"]["volume_bounces"] == 0
+
+
+# ---- round 3 keys ----
+def test_round3_defaults():
+    v = ok()
+    assert v["night_lights"]["soft"] is False and v["night_lights"]["ambient"] == 0.0   # no night-side fill unless asked
+    assert v["atmosphere"]["absorption"] == {"density": 0.0, "scale_height": 0.005, "rgb_ratio": [0.17, 0.44, 1.0]}
+    r = v["render"]
+    assert r["sphere_segments"] == 512 and r["shadow_terminator_offset"] == 0.0 and r["clamp_direct"] == 0.0
+
+
+@pytest.mark.parametrize("path,value", [
+    (("night_lights", "soft"), 1),
+    (("night_lights", "ambient"), -0.1),
+    (("atmosphere", "absorption", "density"), -1),
+    (("atmosphere", "absorption", "scale_height"), 0.0),
+    (("atmosphere", "absorption", "rgb_ratio"), [0.1, -0.2, 1.0]),
+    (("atmosphere", "absorption", "rgb_ratio"), [0, 0, 0]),
+    (("atmosphere", "absorption", "rgb_ratio"), [1, 1]),
+    (("atmosphere", "absorption", "colour"), [1, 1, 1]),
+    (("render", "sphere_segments"), 8),
+    (("render", "sphere_segments"), 100.5),
+    (("render", "shadow_terminator_offset"), 2.0),
+    (("render", "clamp_direct"), -1.0),
+])
+def test_round3_keys_refuse_bad_values(path, value):
+    with pytest.raises(ES.SpecError):
+        ES.validate(_set(path, value), require_files=False)
+
+
+@pytest.mark.parametrize("path,value", [
+    (("night_lights", "soft"), True),
+    (("atmosphere", "absorption", "density"), 70.0),
+    (("atmosphere", "absorption", "rgb_ratio"), [0.2, 0.5, 1.0]),
+    (("render", "sphere_segments"), 1024),
+    (("render", "shadow_terminator_offset"), 0.3),
+    (("render", "clamp_direct"), 3.0),
+])
+def test_round3_keys_accept_good_values(path, value):
+    v = ES.validate(_set(path, value), require_files=False)
+    d = v
+    for k in path:
+        d = d[k]
+    assert d == value
+
+
+def test_soft_night_lights_need_the_derived_map(tmp_path):
+    s = base(); s["layers"]["night_lights"] = True; s["night_lights"] = {"soft": True, "suppress_water": False}
+    v = ES.validate(s, require_files=False)
+    assert "night_soft" in ES.required_files(v) and "night" not in ES.required_files(v)
+    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
+    with pytest.raises(ES.SpecError, match="night_soft.png"):
+        ES.validate(s, data_dir=str(tmp_path))
+    (tmp_path / ES.DATA_FILES["night_soft"]).write_bytes(b"x")
+    ES.validate(s, data_dir=str(tmp_path))
+
+
+def test_soft_map_has_falloff_and_no_floor_light():
+    np = pytest.importorskip("numpy")
+    DN = importlib.import_module("derive_night_soft")
+    rgb = np.zeros((40, 80, 3), np.uint8)
+    rgb[...] = (4, 5, 12)                       # dark-blue background of the NASA map: below the floor, must stay 0
+    rgb[20, 40] = (255, 230, 200)               # one bright city pixel
+    out = DN.soft_map(rgb)
+    assert out[5, 5] == 0.0
+    assert out[20, 40] == pytest.approx(1.0)
+    assert 0.0 < out[20, 43] < out[20, 41] < out[20, 40]       # monotonic falloff, not a flat fill
+    assert out[20, 70] == 0.0                                  # no light far from the source
+
+
+def test_limb_views_have_reddening_and_no_cloud_sheet():
+    for name in ("ref-r02.json", "ref-r03.json"):
+        v = _shot(name)
+        assert v["atmosphere"]["absorption"]["density"] > 0
+        r = v["atmosphere"]["absorption"]["rgb_ratio"]
+        assert r[0] < r[1] < r[2]                              # blue is removed from the Sun path most
+        assert v["atmosphere"]["warm_layer"]["density"] > 0
+        assert not v["layers"]["clouds"] and not v["layers"]["cloud_shadows"]   # an edge-on shell reads as a lid
+
+
+def test_night_views_have_no_ambient_fill_and_soft_lights():
+    for name in ("ref-r05.json", "ref-r06.json"):
+        v = _shot(name)
+        assert v["night_lights"]["ambient"] == 0.0 and v["night_lights"]["soft"]
+
+
+def test_r04_cloud_shell_is_thin_and_low():
+    v = _shot("ref-r04.json")
+    assert v["clouds"]["shell_radius"] <= 1.003               # small shadow offset: no extruded look
+    assert v["clouds"]["opacity"] <= 0.65
+
+
+def test_r01_exposed_below_clipping_and_rough_water():
+    v = _shot("ref-r01.json")
+    assert v["exposure"] <= -0.4 and v["surface"]["value"] <= 0.92
+    assert v["water"]["roughness_water"] >= 0.5 and v["water"]["level_water"] <= 0.07

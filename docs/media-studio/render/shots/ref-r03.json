@@ -53,9 +53,12 @@
   "samples": 48,
   "adaptive_threshold": 0.005
  },
- "layers": {},
+ "layers": {
+  "clouds": false,
+  "cloud_shadows": false
+ },
  "atmosphere": {
-  "density": 10.0,
+  "density": 25.0,
   "scale_height": 0.005,
   "anisotropy": 0.3,
   "warm_layer": {
@@ -63,14 +66,29 @@
    "scale_height": 0.001,
    "rgb": [
     1.0,
-    0.3,
-    0.05
+    0.45,
+    0.1
    ],
    "anisotropy": 0.4
+  },
+  "absorption": {
+   "density": 70.0,
+   "scale_height": 0.005
   }
  },
+ "surface": {
+  "saturation": 0.85
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "exposure": 0.3,
  "bloom": {
   "enabled": false
- },
- "exposure": -0.2
+ }
 }

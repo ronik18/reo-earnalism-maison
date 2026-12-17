@@ -55,6 +55,16 @@
  },
  "layers": {},
  "surface": {
-  "saturation": 0.85
- }
+  "saturation": 0.85,
+  "value": 0.9
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "exposure": -0.5
 }

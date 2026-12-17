@@ -57,7 +57,15 @@
  "night_lights": {
   "strength": 0.6,
   "gamma": 1.6,
-  "ambient": 0.02
+  "ambient": 0.0,
+  "soft": true
  },
- "view_transform": "AgX"
+ "view_transform": "AgX",
+ "surface": {
+  "saturation": 0.85
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ }
 }

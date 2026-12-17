@@ -28,6 +28,7 @@ DATA_FILES = {
     "day_8k": "day_8192.jpg",
     "clouds": "clouds_map.png",
     "night": "night_lights.jpg",
+    "night_soft": "night_soft.png",   # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",   # derived locally from the day map, see derive_water_mask.py
 }
 
@@ -179,7 +180,7 @@ def validate(spec, data_dir=None, require_files=True):
     # render
     r = spec["render"]
     _check_keys("render", r, {"width", "height", "samples", "engine", "denoise", "max_bounces", "volume_bounces",
-                              "film_transparent", "adaptive_threshold", "volume_step_rate"}, required=("width", "height"))
+                              "film_transparent", "adaptive_threshold", "volume_step_rate", "sphere_segments", "shadow_terminator_offset", "clamp_direct"}, required=("width", "height"))
     out["render"] = {"width": _num("render.width", r["width"], lo=64, hi=7680, integer=True),
                      "height": _num("render.height", r["height"], lo=64, hi=4320, integer=True),
                      "samples": _num("render.samples", r.get("samples", 32), lo=1, hi=4096, integer=True),
@@ -189,7 +190,10 @@ def validate(spec, data_dir=None, require_files=True):
                      "volume_bounces": _num("render.volume_bounces", r.get("volume_bounces", 1), lo=0, hi=8, integer=True),
                      "film_transparent": _bool("render.film_transparent", r.get("film_transparent", False)),
                      "adaptive_threshold": _num("render.adaptive_threshold", r.get("adaptive_threshold", 0.01), lo=0.0, hi=0.2),
-                     "volume_step_rate": _num("render.volume_step_rate", r.get("volume_step_rate", 1.0), lo=0.05, hi=4.0)}
+                     "volume_step_rate": _num("render.volume_step_rate", r.get("volume_step_rate", 1.0), lo=0.05, hi=4.0),
+                     "shadow_terminator_offset": _num("render.shadow_terminator_offset", r.get("shadow_terminator_offset", 0.0), lo=0.0, hi=1.0),
+                     "clamp_direct": _num("render.clamp_direct", r.get("clamp_direct", 0.0), lo=0.0, hi=1000.0),
+                     "sphere_segments": _num("render.sphere_segments", r.get("sphere_segments", 512), lo=64, hi=4096, integer=True)}
     if out["render"]["engine"] not in ENGINES:
         raise SpecError(f"render.engine: {out['render']['engine']!r} not in {ENGINES}")
 
@@ -220,7 +224,7 @@ def validate(spec, data_dir=None, require_files=True):
 
     # atmosphere
     at = spec.get("atmosphere", {})
-    _check_keys("atmosphere", at, {"shell_radius", "scale_height", "density", "rayleigh_rgb", "anisotropy", "warm_layer"})
+    _check_keys("atmosphere", at, {"shell_radius", "scale_height", "density", "rayleigh_rgb", "anisotropy", "warm_layer", "absorption"})
     rgb = _vec3("atmosphere.rayleigh_rgb", at.get("rayleigh_rgb", [0.17, 0.44, 1.0]))
     out["atmosphere"] = {"shell_radius": _num("atmosphere.shell_radius", at.get("shell_radius", 1.03), lo=1.005, hi=1.2),
                          "scale_height": _num("atmosphere.scale_height", at.get("scale_height", 0.0022), lo=0.0005, hi=0.05),
@@ -234,19 +238,29 @@ def validate(spec, data_dir=None, require_files=True):
         "scale_height": _num("atmosphere.warm_layer.scale_height", wl.get("scale_height", 0.0012), lo=0.0002, hi=0.02),
         "rgb": _vec3("atmosphere.warm_layer.rgb", wl.get("rgb", [1.0, 0.42, 0.12])),
         "anisotropy": _num("atmosphere.warm_layer.anisotropy", wl.get("anisotropy", 0.6), lo=-0.9, hi=0.9)}
+    ab = at.get("absorption", {})
+    _check_keys("atmosphere.absorption", ab, {"density", "scale_height", "rgb_ratio"})
+    out["atmosphere"]["absorption"] = {
+        "density": _num("atmosphere.absorption.density", ab.get("density", 0.0), lo=0, hi=5000),
+        "scale_height": _num("atmosphere.absorption.scale_height", ab.get("scale_height", 0.005), lo=0.0002, hi=0.05),
+        "rgb_ratio": _vec3("atmosphere.absorption.rgb_ratio", ab.get("rgb_ratio", [0.17, 0.44, 1.0]))}
+    ratio = out["atmosphere"]["absorption"]["rgb_ratio"]
+    if any(x < 0 for x in ratio) or max(ratio) <= 0:
+        raise SpecError("atmosphere.absorption.rgb_ratio: components must not be negative and one must be above zero")
     if any(x < 0 for x in out["atmosphere"]["warm_layer"]["rgb"]) or any(x < 0 for x in rgb):
         raise SpecError("atmosphere: colour components must not be negative")
     # night lights
     nl = spec.get("night_lights", {})
-    _check_keys("night_lights", nl, {"strength", "terminator_cos_full", "terminator_cos_zero", "gamma", "floor", "ceiling", "ambient", "suppress_water"})
+    _check_keys("night_lights", nl, {"strength", "terminator_cos_full", "terminator_cos_zero", "gamma", "floor", "ceiling", "ambient", "suppress_water", "soft"})
     out["night_lights"] = {"strength": _num("night_lights.strength", nl.get("strength", 0.8), lo=0, hi=50),
                            "terminator_cos_full": _num("night_lights.terminator_cos_full", nl.get("terminator_cos_full", -0.12), lo=-1, hi=1),
                            "terminator_cos_zero": _num("night_lights.terminator_cos_zero", nl.get("terminator_cos_zero", 0.03), lo=-1, hi=1),
                            "gamma": _num("night_lights.gamma", nl.get("gamma", 1.5), lo=0.2, hi=4),
                            "floor": _num("night_lights.floor", nl.get("floor", 0.02), lo=0, hi=1),
                            "ceiling": _num("night_lights.ceiling", nl.get("ceiling", 0.6), lo=0, hi=1),
-                           "ambient": _num("night_lights.ambient", nl.get("ambient", 0.012), lo=0, hi=0.2),
-                           "suppress_water": _bool("night_lights.suppress_water", nl.get("suppress_water", True))}
+                           "ambient": _num("night_lights.ambient", nl.get("ambient", 0.0), lo=0, hi=0.2),
+                           "suppress_water": _bool("night_lights.suppress_water", nl.get("suppress_water", True)),
+                           "soft": _bool("night_lights.soft", nl.get("soft", False))}
     if out["night_lights"]["floor"] >= out["night_lights"]["ceiling"]:
         raise SpecError("night_lights: floor must be below ceiling")
     if out["night_lights"]["terminator_cos_full"] >= out["night_lights"]["terminator_cos_zero"]:
@@ -319,7 +333,7 @@ def required_files(v):
     if v["layers"]["clouds"] and not v["maps"]["allow_procedural_clouds"]:
         need.append("clouds")
     if v["layers"]["night_lights"]:
-        need.append("night")
+        need.append("night_soft" if v["night_lights"]["soft"] else "night")
     if v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"]):
         need.append("water_mask")
     return need

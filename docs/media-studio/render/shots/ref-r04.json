@@ -62,5 +62,20 @@
  },
  "surface": {
   "saturation": 0.85
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "exposure": -0.5,
+ "clouds": {
+  "shell_radius": 1.002,
+  "detail_scale": 250.0,
+  "detail_strength": 0.6,
+  "opacity": 0.6
  }
 }
