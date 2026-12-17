@@ -41,8 +41,12 @@ def test_new_keys_have_defaults_and_bounds():
 
 def test_sun_disc_keys_are_bounded_and_default_to_the_round_six_disc():
     raw = json.load(open(os.path.join(SHOTS, "ref-r02.json")))
-    assert ES.validate(raw, require_files=False)["sun_disc"]["radiance_scale"] == raw["sun_disc"]["radiance_scale"] < 1e-3
-    assert 0.3 <= raw["sun_disc"]["flatten"] < 1.0
+    # changed in kind in round 8: R02 no longer uses the Cycles disc (the limb model draws the Sun), so the round-7 R02 values
+    # (radiance scale 2e-5, flatten 0.8) are checked on a copy; the bounds and defaults below are unchanged
+    assert not ES.validate(raw, require_files=False)["sun_disc"]["enabled"] and raw["limb_atmosphere"]["draw_sun"]
+    r7 = {**raw, "sun_disc": {"enabled": True, "radiance_scale": 2e-5, "flatten": 0.8}}
+    assert ES.validate(r7, require_files=False)["sun_disc"]["radiance_scale"] == 2e-5 < 1e-3
+    assert 0.3 <= ES.validate(r7, require_files=False)["sun_disc"]["flatten"] < 1.0
     d = ES.validate({**raw, "sun_disc": {"enabled": True}}, require_files=False)["sun_disc"]
     assert d["radiance_scale"] == 1.0 and d["flatten"] == 1.0
     for k, bad in (("radiance_scale", 0.0), ("radiance_scale", 2.0), ("flatten", 0.1), ("flatten", 1.2)):

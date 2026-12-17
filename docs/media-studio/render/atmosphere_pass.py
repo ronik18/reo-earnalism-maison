@@ -555,7 +555,11 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tabl
     ap = v["atmosphere_pass"]
     if ap is None:
         raise ES.SpecError("spec has no atmosphere_pass")
-    atm = _atmosphere(ap, CACHE_TABLES if cache_tables is None else cache_tables)
+    if v.get("limb_atmosphere"):              # round 8 dispatch: the limb views select the spectral multiple-scattering limb model
+        import limb_atmosphere as LA
+        atm = LA.atmosphere(v, data_dir)
+    else:
+        atm = _atmosphere(ap, CACHE_TABLES if cache_tables is None else cache_tables)
     atm.lut()
     if atm.ms_on:
         atm.ms_table()
@@ -803,9 +807,13 @@ def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=
     if (W, H) != (v["render"]["width"], v["render"]["height"]):      # a test render at another size
         v = {**v, "render": {**v["render"], "width": W, "height": H}}
     res = compute(v, frame, log=log, data_dir=data_dir)
-    img = composite(combined, emit, res, albedo, float(v["atmosphere_pass"].get("star_ray_extinction_power", 1.0)))
-    if v["bloom"]["enabled"]:
-        img = bloom(img, v["bloom"]["threshold"], v["bloom"]["strength"], v["bloom"]["size"])
+    if v.get("limb_atmosphere"):              # round 8 dispatch: limb composite (stars behind the air, the Sun and its glare)
+        import limb_atmosphere as LA
+        img, _ = LA.composite(v, combined, emit, albedo, res, log=log)
+    else:
+        img = composite(combined, emit, res, albedo, float(v["atmosphere_pass"].get("star_ray_extinction_power", 1.0)))
+        if v["bloom"]["enabled"]:
+            img = bloom(img, v["bloom"]["threshold"], v["bloom"]["strength"], v["bloom"]["size"])
     img = lens_blur(img, float(v["atmosphere_pass"].get("lens_blur_px", 0.0)))
     np.save(os.path.join(out_dir, f"{v['name']}_{frame:04d}_coverage.npy"), res["coverage"].astype(np.float32))
     dt = time.time() - t0
