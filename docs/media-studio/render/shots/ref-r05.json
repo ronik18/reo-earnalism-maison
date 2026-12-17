@@ -53,7 +53,9 @@
   "samples": 48,
   "adaptive_threshold": 0.005
  },
- "layers": {},
+ "layers": {
+  "atmosphere": false
+ },
  "night_lights": {
   "strength": 0.6,
   "gamma": 1.6,
@@ -67,5 +69,40 @@
  "water": {
   "roughness_water": 0.6,
   "level_water": 0.05
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true
+ },
+ "look": "AgX - Medium High Contrast",
+ "exposure": 0.0,
+ "clouds": {
+  "shell_radius": 1.0015,
+  "density": 3.0,
+  "detail_strength": 0.0
  }
 }

@@ -9,11 +9,11 @@
    -0.397348
   ],
   "target": [
-   -3.740087,
-   8.979859,
-   1.621581
+   -4.757294,
+   8.222136,
+   2.062609
   ],
-  "lens_mm": 35,
+  "lens_mm": 85,
   "up": [
    0.862146,
    0.34202,
@@ -55,26 +55,9 @@
  },
  "layers": {
   "clouds": false,
-  "cloud_shadows": false
- },
- "atmosphere": {
-  "density": 25.0,
-  "scale_height": 0.005,
-  "anisotropy": 0.3,
-  "warm_layer": {
-   "density": 300.0,
-   "scale_height": 0.001,
-   "rgb": [
-    1.0,
-    0.45,
-    0.1
-   ],
-   "anisotropy": 0.4
-  },
-  "absorption": {
-   "density": 70.0,
-   "scale_height": 0.005
-  }
+  "cloud_shadows": false,
+  "night_lights": false,
+  "atmosphere": false
  },
  "surface": {
   "saturation": 0.85
@@ -87,14 +70,44 @@
   "roughness_water": 0.6,
   "level_water": 0.05
  },
- "exposure": -0.6,
+ "exposure": 3.5,
  "sun_disc": {
   "enabled": true
  },
  "bloom": {
   "enabled": true,
   "threshold": 3.0,
-  "strength": 0.03,
+  "strength": 3e-05,
   "size": 0.5
- }
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast"
 }

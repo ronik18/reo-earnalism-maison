@@ -209,7 +209,8 @@ def test_each_shot_validates_without_data(path):
     assert v["axis"]["tilt_deg"] == 23.44 and v["flattening"] == ES.WGS84_FLATTENING
     # one Sun direction per shot: a single unit vector
     assert sum(x * x for x in v["sun"]["direction"]) == pytest.approx(1.0)
-    assert v["layers"]["atmosphere"]
+    # an atmosphere on every view: round 4 replaces the Cycles volume by the analytic pass (never neither, never both)
+    assert v["layers"]["atmosphere"] != (v["atmosphere_pass"] is not None)
     if os.path.basename(path) not in ("ref-r02.json", "ref-r03.json"):   # edge-on limb views carry no cloud shell (round 3)
         assert v["layers"]["clouds"]
 
@@ -338,7 +339,10 @@ def test_r02_is_an_edge_on_sunrise_with_the_sun_at_the_limb():
     elev = math.degrees(math.asin(sum(a * b for a, b in zip(up, s))))   # Sun elevation above the camera's local horizontal
     assert v["sun_disc"]["enabled"] and v["bloom"]["enabled"]
     assert -dip < elev < -dip + 2.0, (elev, dip)                    # visible, within 2 deg above the limb
-    assert v["atmosphere"]["warm_layer"]["density"] > 0
+    # round 3 asserted the art-directed warm volume layer here; round 4 gets the warm low band from physics: aerosol (Mie)
+    # scattering and the reddened Sun path, plus ozone for the blue upper band; both must be present
+    ap = v["atmosphere_pass"]
+    assert ap["mie_scattering_per_m"] > 0 and min(ap["ozone_absorption_per_m"]) >= 0 and max(ap["ozone_absorption_per_m"]) > 0
     assert 1.05 < r_cam < 1.08                                      # ISS-like altitude, ~400 km
 
 
@@ -349,7 +353,9 @@ def test_r03_sun_is_just_below_the_limb():
     up = [x / r_cam for x in cam["position"]]
     elev = math.degrees(math.asin(sum(a * b for a, b in zip(up, v["sun"]["direction"]))))
     assert elev < -dip - 0.0 and elev > -dip - 2.0
-    assert not v["sun_disc"]["enabled"] and v["atmosphere"]["warm_layer"]["density"] > 0
+    assert not v["sun_disc"]["enabled"]
+    ap = v["atmosphere_pass"]                     # warm band from Mie scattering and the reddened Sun path (round 4)
+    assert ap["mie_scattering_per_m"] > 0 and max(ap["ozone_absorption_per_m"]) > 0
 
 
 def test_r01_disc_fills_80_to_85_percent_of_height():
@@ -451,12 +457,13 @@ def test_soft_map_has_falloff_and_no_floor_light():
 
 
 def test_limb_views_have_reddening_and_no_cloud_sheet():
+    # round 4: the reddening is computed (tests/test_atmosphere_pass.py measures it); here the coefficients that cause it
     for name in ("ref-r02.json", "ref-r03.json"):
         v = _shot(name)
-        assert v["atmosphere"]["absorption"]["density"] > 0
-        r = v["atmosphere"]["absorption"]["rgb_ratio"]
+        ap = v["atmosphere_pass"]
+        r = ap["rayleigh_scattering_per_m"]
         assert r[0] < r[1] < r[2]                              # blue is removed from the Sun path most
-        assert v["atmosphere"]["warm_layer"]["density"] > 0
+        assert ap["mie_scattering_per_m"] > 0                  # aerosol layer (round 3: art-directed warm layer)
         assert not v["layers"]["clouds"] and not v["layers"]["cloud_shadows"]   # an edge-on shell reads as a lid
 
 
@@ -468,8 +475,9 @@ def test_night_views_have_no_ambient_fill_and_soft_lights():
 
 def test_r04_cloud_shell_is_thin_and_low():
     v = _shot("ref-r04.json")
-    assert v["clouds"]["shell_radius"] <= 1.003               # small shadow offset: no extruded look
-    assert v["clouds"]["opacity"] <= 0.65
+    assert v["clouds"]["shell_radius"] <= 1.002               # small shadow offset: no extruded look (round 4: 1.0015)
+    # round 3 capped the linear opacity at 0.65; round 4 drives coverage as optical depth (no grey veil) with no grain
+    assert v["clouds"]["density"] > 0 and v["clouds"]["detail_strength"] == 0.0
 
 
 def test_r01_exposed_below_clipping_and_rough_water():

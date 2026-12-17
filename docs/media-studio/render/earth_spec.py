@@ -34,6 +34,7 @@ DATA_FILES = {
 
 ENGINES = ("CYCLES",)
 VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")
+LOOKS = ("None", "AgX - Medium High Contrast", "AgX - High Contrast", "AgX - Base Contrast", "AgX - Punchy")
 BLOOM_TYPES = ("Fog Glow", "Bloom")
 SUN_ANGULAR_RADIUS_RAD = math.radians(0.53) / 2.0
 
@@ -114,7 +115,7 @@ def validate(spec, data_dir=None, require_files=True):
     _check_keys("", spec, {"name", "seed", "camera", "sun", "axis", "start_lon_deg", "spin", "frames",
                            "render", "layers", "maps", "atmosphere", "night_lights", "clouds", "stars",
                            "flattening", "exposure", "notes", "view_transform", "sun_disc", "bloom", "surface",
-                           "water"},
+                           "water", "atmosphere_pass", "look"},
                 required=("name", "camera", "sun", "frames", "render"))
     out = {}
     if not isinstance(spec["name"], str) or not spec["name"] or not all(c.isalnum() or c in "-_" for c in spec["name"]):
@@ -129,6 +130,10 @@ def validate(spec, data_dir=None, require_files=True):
     if vt not in VIEW_TRANSFORMS:
         raise SpecError(f"view_transform: {vt!r} not in {VIEW_TRANSFORMS}")
     out["view_transform"] = vt
+    lk = spec.get("look", "None")
+    if lk not in LOOKS or (lk != "None" and vt != "AgX"):
+        raise SpecError(f"look: {lk!r} not in {LOOKS} (AgX looks need the AgX view transform)")
+    out["look"] = lk
 
     # camera
     c = spec["camera"]
@@ -267,7 +272,7 @@ def validate(spec, data_dir=None, require_files=True):
         raise SpecError("night_lights: terminator_cos_full must be below terminator_cos_zero")
     # clouds
     cl = spec.get("clouds", {})
-    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength"})
+    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength", "density"})
     out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.01), lo=1.0005, hi=1.05),
                      "opacity": _num("clouds.opacity", cl.get("opacity", 0.72), lo=0, hi=1),
                      "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.14), lo=0, hi=1),
@@ -275,7 +280,10 @@ def validate(spec, data_dir=None, require_files=True):
                      "albedo": _num("clouds.albedo", cl.get("albedo", 0.8), lo=0.05, hi=1),
                      "gamma": _num("clouds.gamma", cl.get("gamma", 1.3), lo=0.3, hi=4),
                      "detail_scale": _num("clouds.detail_scale", cl.get("detail_scale", 90.0), lo=1, hi=2000),
-                     "detail_strength": _num("clouds.detail_strength", cl.get("detail_strength", 0.45), lo=0, hi=1)}
+                     "detail_strength": _num("clouds.detail_strength", cl.get("detail_strength", 0.45), lo=0, hi=1),
+                     # round 4: density > 0 drives coverage as optical depth, alpha = 1 - exp(-density * c), instead of the
+                     # linear opacity ramp (0 keeps the old opacity mode)
+                     "density": _num("clouds.density", cl.get("density", 0.0), lo=0, hi=50)}
     if out["clouds"]["contrast_lo"] >= out["clouds"]["contrast_hi"]:
         raise SpecError("clouds: contrast_lo must be below contrast_hi")
     # stars
@@ -309,6 +317,15 @@ def validate(spec, data_dir=None, require_files=True):
                     "roughness_land": _num("water.roughness_land", wt.get("roughness_land", 0.75), lo=0.02, hi=1),
                     "level_water": _num("water.level_water", wt.get("level_water", 0.12), lo=0, hi=1),
                     "level_land": _num("water.level_land", wt.get("level_land", 0.2), lo=0, hi=1)}
+    out["atmosphere_pass"] = None
+    if "atmosphere_pass" in spec:
+        out["atmosphere_pass"] = validate_atmosphere_pass(spec["atmosphere_pass"])
+        if layers["atmosphere"]:
+            raise SpecError("atmosphere_pass: switch layers.atmosphere off; the analytic pass replaces the Cycles volume")
+        if "ortho_scale" in cam:
+            raise SpecError("atmosphere_pass: needs a perspective camera")
+        if out["view_transform"] != "AgX":
+            raise SpecError("atmosphere_pass: the composite is graded with one view transform, AgX")
     if layers["cloud_shadows"] and not layers["clouds"]:
         raise SpecError("layers: cloud_shadows needs clouds")
     if layers["specular"] and not (maps["day"] in ("day_4k", "day_8k")):
@@ -324,6 +341,51 @@ def validate(spec, data_dir=None, require_files=True):
         if missing:
             raise SpecError(f"missing data file(s) in {data_dir}: {missing}. Fetch them with fetch_earth_data.py, "
                             "or switch the layer off in the spec; no silent fallback.")
+    return out
+
+
+# Analytic atmosphere pass (atmosphere_pass.py). Every parameter is REQUIRED: a missing one is refused, nothing defaults.
+# name -> (kind, lo, hi); kind 'n' number, 'i' integer, 'v' three non-negative numbers (R, G, B).
+ATMOSPHERE_PASS_KEYS = {
+    "planet_radius_km": ("n", 6300.0, 6400.0),         # scene unit (equatorial radius 1) in km
+    "top_km": ("n", 60.0, 200.0),                      # atmosphere top; density tapers to zero below it
+    "taper_km": ("n", 1.0, 60.0),                      # width of the smooth taper that ends at top_km
+    "rayleigh_scattering_per_m": ("v", 0.0, 1e-3),     # sea-level coefficients for R, G, B
+    "rayleigh_scale_height_km": ("n", 1.0, 20.0),
+    "mie_scattering_per_m": ("n", 0.0, 1e-3),
+    "mie_extinction_ratio": ("n", 1.0, 2.0),
+    "mie_scale_height_km": ("n", 0.2, 10.0),
+    "mie_g": ("n", 0.0, 0.99),
+    "ozone_absorption_per_m": ("v", 0.0, 1e-4),        # peak absorption coefficients for R, G, B
+    "ozone_centre_km": ("n", 10.0, 50.0),
+    "ozone_half_width_km": ("n", 1.0, 30.0),           # tent profile: zero at centre +- half width
+    "view_samples": ("i", 8, 256),
+    "lut_r": ("i", 16, 1024),                          # transmittance table: altitude rows
+    "lut_mu": ("i", 32, 4096),                         # transmittance table: Sun-angle columns
+    "lut_samples": ("i", 8, 4096),                     # light samples per table entry (path to the top of the atmosphere)
+    "edge_supersample": ("i", 1, 8),                   # k x k rays for pixels at the limb
+    "sky_irradiance": ("b", None, None),               # first-order sky light on the surface (needs the albedo pass)
+}
+
+
+def validate_atmosphere_pass(ap):
+    path = "atmosphere_pass"
+    _check_keys(path, ap, set(ATMOSPHERE_PASS_KEYS), required=tuple(sorted(ATMOSPHERE_PASS_KEYS)))
+    out = {}
+    for k, (kind, lo, hi) in ATMOSPHERE_PASS_KEYS.items():
+        if kind == "b":
+            out[k] = _bool(f"{path}.{k}", ap[k])
+        elif kind == "v":
+            vec = _vec3(f"{path}.{k}", ap[k])
+            for i, x in enumerate(vec):
+                _num(f"{path}.{k}[{i}]", x, lo=lo, hi=hi)
+            out[k] = vec
+        else:
+            out[k] = _num(f"{path}.{k}", ap[k], lo=lo, hi=hi, integer=(kind == "i"))
+    if out["taper_km"] >= out["top_km"]:
+        raise SpecError(f"{path}: taper_km must be below top_km")
+    if out["ozone_centre_km"] + out["ozone_half_width_km"] > out["top_km"]:
+        raise SpecError(f"{path}: the ozone layer must end below top_km")
     return out
 
 

@@ -1,8 +1,9 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (latest first, see the section "Earth scene" below):** the Earth scene is now a reusable module
+**Status 2026-12-17 (latest first, see "Earth scene, round 4" below):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
-a scattering atmosphere and six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
+and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
+`tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
 notes below are not a review, the datasets are 3840 px and carry "licence recorded, clearance pending", and several views are
 BELOW their reference. The older 720p shot A section further down is unchanged history.
 
@@ -103,7 +104,157 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
-# Earth scene (current state after round 3, 17 December 2026)
+# Earth scene, round 4 (current state, 17 December 2026)
+
+Maker's notes. I built this, so nothing here is a review or an acceptance. The round-3 independent review
+(`evidence/earth-ref-stills-review-round3-20261217.md`: R01 to R04 BELOW, R05 and R06 MEETS, 3 high, 13 medium, 8 low defects)
+found that its biggest limit was the Cycles volume atmosphere (four times too thick, hard shell top, noise at the terminator).
+The principal decided to replace that volume with a deterministic analytic atmosphere pass. That is what round 4 is. No still
+of round 4 has had an independent review, and none is accepted for the film.
+
+## Pipeline
+1. **Surface pass (Cycles, `earth_scene.py`):** surface, water, night lights, clouds and the Sun disc, with NO atmosphere volume
+   (`layers.atmosphere` false), 48 samples plus denoise, written as a scene-linear multilayer OpenEXR (float, no view transform)
+   with the Combined, Emission and Diffuse Colour passes (`<name>_0001_surface.exr`).
+2. **Atmosphere pass (`atmosphere_pass.py`, numpy):** for every pixel, from the shot file's own geometry (camera position, target,
+   up, roll, lens and sensor; Sun direction; planet orientation; WGS 84 flattening handled by scaling planet-local z by 1/(1 - f),
+   so heights are stretched by at most 0.34 percent toward the poles) it integrates single scattering along the view ray through a
+   spherical shell at real scale. Output per pixel: RGB transmittance T of the view ray, RGB in-scattered radiance S, RGB Sun
+   transmittance Ts at the ground point the pixel sees, and a first-order sky-light term. No random numbers: two runs are bit-identical
+   (tested). Pixels at the planet's edge are integrated with 4 x 4 rays.
+3. **Composite and grade:** `final = (max(Combined - Emission, 0) x Ts + albedo x sky + Emission) x T + S` in linear light,
+   then a numpy fog glow (R02 only), then ONE colour pipeline for all six views: Blender's own colour management, view transform
+   AgX with the look "AgX - Medium High Contrast" (the look the round-3 review suggested), 8-bit sRGB PNG (`grade_png`). The
+   linear composite is kept as `<name>_0001_linear.exr`. `python atmosphere_pass.py SPEC SURFACE.exr OUT_DIR` repeats steps 2 and 3
+   without re-rendering Cycles.
+
+The spec key `atmosphere_pass` holds every coefficient; each one is REQUIRED (a missing parameter is refused, nothing defaults),
+the volume and the pass cannot both be on, and the pass needs AgX and a perspective camera (`earth_spec.validate_atmosphere_pass`).
+
+## What is modelled, from which source
+| Item | Value | Source |
+|---|---|---|
+| Rayleigh scattering at sea level, R G B | 5.8e-6, 13.5e-6, 33.1e-6 per m (for 680, 550, 440 nm) | Bruneton and Neyret 2008, "Precomputed Atmospheric Scattering" (the values follow Nishita et al. 1993 / Riley et al. 2004) |
+| Rayleigh scale height | 8 km | same |
+| Rayleigh phase | 3/(16 pi) (1 + cos^2) | standard |
+| Mie (aerosol) scattering, extinction, scale height, anisotropy | 21e-6 per m, extinction 1.1 x scattering, 1.2 km, g 0.76 | Bruneton and Neyret 2008 (their extinction = scattering / 0.9) |
+| Mie phase | Cornette-Shanks with g | Cornette and Shanks 1992, as in Bruneton and Neyret 2008 |
+| Ozone absorption at the peak, R G B | 0.650e-6, 1.881e-6, 0.085e-6 per m; tent profile peaking at 25 km, zero at 10 and 40 km | Bruneton's 2017 reference implementation ("Precomputed Atmospheric Scattering: a New Implementation") |
+| Atmosphere top | 100 km, densities tapered to zero by a smoothstep over the top 20 km (no hard shell top; at 80 km the Rayleigh density is already 4.5e-5 of sea level) | taper width is my choice |
+| Sun light at each view sample | optical depth to the Sun from a 128 x 512 table over altitude and Sun angle (256 steps per entry), zero where the Sun is below the planet's horizon (planet shadow) | transmittance table of Bruneton and Neyret 2008 |
+| Sky light on the ground | first-order sky irradiance on a horizontal surface (hemisphere integral of the single-scattered sky, 24 x 32 directions, 71 Sun angles from cos -0.4 to 1), applied through Cycles' diffuse colour pass | irradiance table of Bruneton and Neyret 2008, first order only |
+| Sunlight on the surface | the sunlit part of the Cycles pass multiplied by Ts (reddened and dimmed near the terminator); emission is not | modelled |
+| View samples | 32 per ray, spaced quadratically toward the lowest point of the ray (ground hit or tangent point) | my choice; tests check monotone fall-off and no step |
+
+The coefficients above were taken from memory of the published papers and their reference code; I did not re-open the papers in
+this environment. They are the widely reused set in physically based sky models.
+
+**Not modelled** (do not claim them): multiple scattering beyond the first-order sky light on the ground (so the sky band itself has
+no multiply scattered light, which is why the stratospheric layer reads lavender where photographs read white, see below);
+refraction (no flattened or lifted Sun, no lifted horizon); aerosols by region or season; spectral rendering (three wavelengths stand
+for R, G and B, which exaggerates hue separation); clouds inside the atmosphere integral (clouds stay a surface layer 1.0015 R up);
+noctilucent clouds, airglow; the Sun's angular size in the shadow edge.
+
+## What is art-directed (listed with its value)
+| Item | Value |
+|---|---|
+| Exposure per view (AgX, stops) | R01 -0.4, R02 +3.5, R03 +3.5, R04 -0.3, R05 0.0, R06 -0.3. Day views within 0.4 stops of each other; R05 night 0; the two limb views +3.5 because their surface is night and the Sun is behind or at the limb (the band is the subject, as in the references, which also expose for the band) |
+| Look | "AgX - Medium High Contrast", the same for all six |
+| Glow (R02) | energy above radiance 3.0 spread by three Gaussians (sigma 0.5, 2 and 8 percent of the image height), strength 3e-5 |
+| Lenses | R02 85 mm (was 35), pitch 18.2 deg; R03 50 mm (was 28), pitch 15.5 deg, so the real-scale band is resolved (0.51 and 0.86 km per pixel at the horizon) |
+| Night lights in the limb views | off in R02 and R03 (the 10 km texel was magnified about 10 times into "pucks") |
+| Clouds | shell 1.0015 R (about 9.6 km), coverage as optical depth alpha = 1 - exp(-3.0 c) (`clouds.density` 3.0), procedural detail noise off (`detail_strength` 0); gamma 1.3, albedo 0.8 unchanged |
+| Everything listed as art-directed in the round-3 table below (night-light glow and tint, surface saturation, water roughness, stars) | unchanged |
+
+## Measured, round 4 (1920x1080, 48 samples, 4 CPUs, no GPU, another Manim job running at times)
+| Still | Surface pass (s) | Atmosphere pass + grade (s) | Round 3 (s, with the volume) |
+|---|---|---|---|
+| ref-r01 | 70.1 | 13.8 | 193.7 |
+| ref-r02 | 28.0 | 29.3 | 296.5 |
+| ref-r03 | 21.4 | 18.1 | 209.3 |
+| ref-r04 | 106.6 | 18.8 | 300.2 |
+| ref-r05 | 67.2 | 16.9 | 223.0 |
+| ref-r06 | 102.6 | 23.7 | 277.6 |
+R01 was re-graded from its linear EXR at -0.4 after the render (the queue had started with -0.3); the pass itself was not repeated.
+Stills: scratch `final4/`; pairs (reference left): scratch `compare/r0N-round4.jpg`; our stills only: `evidence/earth-ref-stills-contact-round4.jpg`.
+
+Did removing the volume remove the terminator noise? Yes. In R06, in a light-free box of the twilight band (x 1110 to 1180, y 760 to 840),
+the band-pass measure the review used (3 px mean minus 31 px mean, blue channel) has standard deviation 0.51 (round 3: 2.74 in the same box),
+peak-to-peak 5.7 (19.7). In the review's own box (x 1135 to 1270, y 620 to 810) the figure is now dominated by city lights that sit in it
+(4.53), so I report the light-free box instead.
+
+## Status of each round-3 review defect (3 high, 13 medium, 8 low)
+High
+1. R02 atmosphere 2.5 to 4 times too thick and unlayered: **FIXED for thickness, PARTLY for layering.** Column x 1500: visible band
+   (luminance above 2) rows 521 to 701 = 92 km at 0.51 km/px, half maximum 50 km (round 3: about 210 km of blue). The linear model's
+   half-maximum thickness with the Sun behind the camera is 10 to 40 km (test). Strata top to bottom: navy, sky blue, pale lavender-white,
+   cream, peach, orange-red, dark red, planet: five or six zones (round 3: two). The middle stratum is lavender (186, 189, 228) where the
+   reference is white (single scattering and three-wavelength RGB; not tuned away).
+2. R03 thickness: **FIXED.** Column x 1000: visible 81 km at 0.86 km/px, half maximum 47 km (round 3: about 200 km); smooth orange to blue.
+3. R04 cloud field reads as computer-generated: **PARTLY.** The grain is gone (detail noise off) and the clouds are now white with clear
+   gaps (density-driven, no 60 percent veil). The cloud shapes are the same 3840 px derived estimate, so there are still no streets, cirrus
+   or fronts, and the density curve gives them firmer, flatter edges: at 100 per cent they read as cut-out white shapes. A new tell, not a cure.
+Medium
+- R01 red clipping in Arabia: **FIXED** (0 clipped pixels in the frame; round 3: 2,870; maximum luminance 202).
+- R01 cloud field lacks synoptic structure and polar cloud: **NOT** (data; the larger maps were refused again, see below).
+- R01 no sea ice: **NOT**.
+- R02 hard top of the atmosphere: **FIXED** (at x 1500 no step above 1 level per pixel from black into the band; the 100 km top is tapered).
+- R02 night-light pucks: **FIXED** (no night lights in the limb views).
+- R03 hard top: **FIXED** (same measure, at most 1.6 levels per pixel).
+- R03 mottled night surface and light ellipse: **FIXED** (no volume, no night lights; the surface below the limb is black).
+- R04 flat ocean: **NOT** (luminance standard deviation 0.44 over x 200 to 400, y 620 to 770; round 3: 0.99 including grain). The pass
+  adds a real haze gradient toward the limb, but there is no bathymetry or ocean-colour data.
+- R04 grey veil over India: **FIXED** in the sense asked (coverage drives optical depth; thick cloud is white, gaps are clear).
+- R06 terminator mottle: **FIXED** (0.51 against 2.74, above).
+- R06 cloud shadows far from their clouds: **FIXED by construction** (shell 1.0015 R, about 9.6 km instead of 64 km, so the offset is about
+  one seventh); I did not measure the offset in pixels.
+- R06 false-cloud confetti: **NOT** (it is in the derived cloud map; no morphological clean-up was made this round).
+- R06 hard limb: **PARTLY** (at x 500 the largest one-pixel step is 36 levels, round 3: 89; the limb now has a thin haze).
+Low
+- R01 2 px bright rim at the top limb: **PARTLY.** The cloud shell no longer stands above the limb, but the atmosphere's limb brightening now
+  makes a rim: at x 965, y 96 to 98 the values go (5, 26, 47) to (115, 120, 156), then (99, 117, 147) inward. Real limb brightening, but it
+  still reads as a rim.
+- R01 orange streak at the right limb: **FIXED** (the warm volume layer is gone; box x 1330 to 1370, y 700 to 780 has red minus blue at most 12, blue-grey).
+- R02 red channel clipped across the frame: **PARTLY** (28,680 clipped pixels, round 3: 42,503; red only, in the 10 to 30 px orange-red stratum
+  across the width and in the Sun; the reference also clips its band).
+- R02 uniform haze on the surface: **CHANGED, NOT FIXED** (the surface below the horizon is now black: no haze, but still no cloud or terrain cue).
+- R03 no cloud tops at the horizon: **NOT** (no cloud shell in limb views).
+- R05 glow merges city chains: **NOT** (unchanged).
+- R05 older DMSP-era night data: **NOT** (data).
+- R05 uniform black hemisphere: **PARTLY** (the sunward limb now shows a thin twilight arc from the pass, so the disc separates from space there; land and ocean stay black).
+
+## Maker's verdict per view, round 4 (not a review)
+- R01: NEAR. Geometry, geography and colour without clipping; the haze is physical and visible toward the limb; clouds still the weak point.
+- R02: NEAR. Real-scale, layered, soft-topped band with an attenuated Sun; lavender middle, no red glare and a grey glow where the reference has
+  a red one; the Sun sits 0.8 deg above the limb, so it is not reddened.
+- R03: NEAR on gradient and restraint; BELOW the reference's tropospheric orange and cloud strata (no clouds in limb views, lavender stratum).
+- R04: BELOW, nearer: no grain or veil, but flat cut-out clouds from 3840 px data and a flat ocean.
+- R05: MEETS as before (no clipped pixel, p99.9 luminance 159), now with a twilight arc.
+- R06: MEETS, with the mottle gone and a softer limb; confetti remains.
+
+## What still reads as a computer model (100 per cent crops next to the references)
+The cloud layer (R01, R04, R06): smooth-edged white shapes with no internal structure and no thin cirrus. The lavender stratum in R02 and R03.
+The R02 glow is a neutral grey disc. R03 has no troposphere detail (references show orange cloud tops). The R04 ocean is one flat navy.
+The black night surface under the limb views. Stars are invented. Clouds are lit with the ground's Sun transmittance (slightly too warm).
+
+## Data, round 4
+One request each, 130 s apart, descriptive User-Agent without personal details: the day map original (21600 px) at 09:13:42Z answered HTTP 429;
+the cloud composite original (8192 px) at 09:15:52Z answered HTTP 429. That is the second 429, so I stopped; no other host, mirror or machine.
+Nothing larger arrived; no detail was invented. (The `OpenEXR` Python package was installed into the scratch render venv from PyPI to read the
+multilayer EXR; it is a tool, not data.)
+
+## Tests
+`tests/test_atmosphere_pass.py` (numpy, no Blender): a ray that misses the atmosphere has T = 1 and S = 0; a ground ray is reddened; vertical
+transmittance equals exp(-(beta_R H_R + 1.1 beta_M H_M + ozone peak x half width)); the planet shadow gives zero in-scatter; the limb band's
+half-maximum thickness is 10 to 40 km (sun behind the camera); no hard top (monotone, no step above 60 km); the Sun-side horizon is at least twice
+as red (R/B) as the top of the band; two runs bit-identical; composite formula; camera rays match the spec's target; the spec refuses each of the
+18 missing parameters, bad values, the volume together with the pass, and a non-AgX transform; every view uses the real-scale coefficients; clouds
+low and without grain; skylight is blue and fades after sunset. Four round-3 checks were rewritten for the new model, none loosened: "every view
+has an atmosphere" is now "exactly one of the volume or the pass"; the R02/R03 "warm volume layer present" checks now require Mie and ozone in the
+pass; the R04 "opacity at most 0.65" check is now "shell at most 1.002 R, density-driven, no grain" (the shell bound was tightened from 1.003);
+the R01 exposure check is unchanged (exposure -0.4 under AgX).
+
+# Earth scene, round 3 (history, 17 December 2026; superseded by round 4 above)
 
 Maker's notes. I built this, so nothing here is a review or an acceptance. History in one paragraph: round 1 built the scene and six stills
 (R01 to R04 BELOW the private reference pack, R05 and R06 COMPARABLE, by an independent review); round 2 added a Sun disc, bloom, a warm band, glint and cloud

@@ -16,6 +16,8 @@ What the scene contains (layers switch on and off in the spec):
   clouds    separate shell with a real cloud map as opacity; casts soft shadows on the surface
   night     city-lights emission, only where the Sun is below the horizon, blended across the terminator
   atmos     single-scattering volume shell, Rayleigh-like per-channel extinction, exponential density with height
+            (rounds 1 to 3). Round 4 shots switch it off and set `atmosphere_pass`: the frame is then written as a linear
+            multilayer EXR (Combined, Emission, Diffuse Colour) and atmosphere_pass.py adds the analytic atmosphere and grades it
   stars     procedural points (invented, no catalogue), off by default
 Invented, not data: the star field; the cloud-shell height (exaggerated 4x or more for visible shadow offset);
 the atmosphere scale height (exaggerated); the procedural cloud fallback (only with maps.allow_procedural_clouds).
@@ -89,13 +91,25 @@ def build_and_render(v, data_dir, out_dir, frames):
     sc.render.resolution_percentage = 100
     sc.render.fps = v['frames']['fps']
     sc.render.film_transparent = r['film_transparent']
-    sc.render.image_settings.file_format = 'PNG'
-    sc.render.image_settings.color_depth = '16' if r['film_transparent'] else '8'
-    sc.view_settings.view_transform = v['view_transform']
+    analytic = v['atmosphere_pass'] is not None
+    if analytic:
+        # round 4: surface pass only, scene-linear float (no view transform baked in); Combined and Emit passes
+        sc.render.image_settings.media_type = 'MULTI_LAYER_IMAGE'   # Blender 5: multilayer EXR is a media type
+        sc.render.image_settings.file_format = 'OPEN_EXR_MULTILAYER'
+        sc.render.image_settings.color_depth = '32'
+        sc.render.image_settings.exr_codec = 'ZIP'
+        sc.view_layers[0].use_pass_emit = True
+        sc.view_layers[0].use_pass_diffuse_color = True   # albedo, for the first-order sky light in the analytic pass
+        sc.view_settings.view_transform = 'Standard'
+        sc.view_settings.exposure = 0.0
+    else:
+        sc.render.image_settings.file_format = 'PNG'
+        sc.render.image_settings.color_depth = '16' if r['film_transparent'] else '8'
+        sc.view_settings.view_transform = v['view_transform']
+        sc.view_settings.exposure = v['exposure']
     sc.view_settings.look = 'None'
     sc.cycles.adaptive_threshold = r['adaptive_threshold']
     sc.cycles.use_adaptive_sampling = r['adaptive_threshold'] > 0
-    sc.view_settings.exposure = v['exposure']
     os.makedirs(out_dir, exist_ok=True)
 
     def nodes_for(mat_or_world):
@@ -271,7 +285,8 @@ def build_and_render(v, data_dir, out_dir, frames):
             amt = N.new("ShaderNodeRGBToBW"); L.new(ct.outputs['Color'], amt.inputs['Color'])
             gam = N.new("ShaderNodeMath"); gam.operation = 'POWER'; gam.inputs[1].default_value = v['clouds']['gamma']
             L.new(amt.outputs[0], gam.inputs[0])
-            # fine detail: a high-frequency noise modulates the alpha so edges break up (art-directed, not data)
+            # fine detail: a high-frequency noise modulates the alpha so edges break up (art-directed, not data);
+            # strength 0 (round 4) leaves the data alone
             tcd = N.new("ShaderNodeTexCoord")
             dn_ = N.new("ShaderNodeTexNoise"); dn_.inputs['Scale'].default_value = v['clouds']['detail_scale']
             dn_.inputs['Detail'].default_value = 5; dn_.inputs['Roughness'].default_value = 0.6
@@ -287,7 +302,17 @@ def build_and_render(v, data_dir, out_dir, frames):
             cn = N.new("ShaderNodeTexNoise"); cn.inputs['Scale'].default_value = 4.5; cn.inputs['Detail'].default_value = 6
             L.new(tc.outputs['Object'], cn.inputs['Vector']); L.new(cn.outputs['Fac'], rmp.inputs['Value'])
             rmp.inputs['From Min'].default_value = 0.53; rmp.inputs['From Max'].default_value = 0.72
-        L.new(rmp.outputs['Result'], mx.inputs['Fac'])
+        if v['clouds']['density'] > 0:
+            # round 4: coverage drives optical depth, alpha = 1 - exp(-density * c): thick cloud saturates to opaque
+            # white, thin cloud stays thin (not a grey veil); the ramp now spans 0..1
+            rmp.inputs['To Max'].default_value = 1.0
+            kd = N.new("ShaderNodeMath"); kd.operation = 'MULTIPLY'; kd.inputs[1].default_value = -v['clouds']['density']
+            ke = N.new("ShaderNodeMath"); ke.operation = 'EXPONENT'
+            k1 = N.new("ShaderNodeMath"); k1.operation = 'SUBTRACT'; k1.inputs[0].default_value = 1.0
+            L.new(rmp.outputs['Result'], kd.inputs[0]); L.new(kd.outputs[0], ke.inputs[0]); L.new(ke.outputs[0], k1.inputs[1])
+            L.new(k1.outputs[0], mx.inputs['Fac'])
+        else:
+            L.new(rmp.outputs['Result'], mx.inputs['Fac'])
         L.new(tr.outputs[0], mx.inputs[1]); L.new(cb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
         cloud.visible_shadow = bool(layers['cloud_shadows'])
 
@@ -359,7 +384,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         em_.inputs['Strength'].default_value = ES.sun_disc_radiance(v['sun']['strength'])
         L.new(em_.outputs[0], o_.inputs['Surface'])
         disc.visible_shadow = False; disc.visible_glossy = False; disc.visible_diffuse = False; disc.visible_transmission = False
-    if v['bloom']['enabled']:
+    if v['bloom']['enabled'] and not analytic:   # analytic pipeline: bloom after the atmosphere, atmosphere_pass.bloom
         ng_ = bpy.data.node_groups.new("EarthComp", 'CompositorNodeTree')
         sc.compositing_node_group = ng_
         ng_.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
@@ -397,13 +422,19 @@ def build_and_render(v, data_dir, out_dir, frames):
         if cloud is not None:
             cloud.rotation_quaternion = to_quat(ES.cloud_matrix(v, t))
         sc.frame_set(f)
-        path = os.path.join(out_dir, f"{v['name']}_{f:04d}.png")
+        path = os.path.join(out_dir, f"{v['name']}_{f:04d}" + ("_surface.exr" if analytic else ".png"))
         sc.render.filepath = path
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         dt = time.time() - t0
         rec = {"frame": f, "t_s": round(t, 4), "seconds": round(dt, 2), "w": r['width'], "h": r['height'],
                "samples": r['samples'], "engine": "CYCLES-CPU", "layers": [k for k, on in layers.items() if on]}
+        if analytic:
+            import atmosphere_pass as AP
+            print(f"RENDERED surface pass {path} {dt:.1f} s")
+            png, dta = AP.finish(v, path, out_dir, f)
+            rec.update({"surface_seconds": round(dt, 2), "atmosphere_seconds": round(dta, 2), "pipeline": "surface EXR + analytic atmosphere + AgX"})
+            path = png
         with open(timing, 'a', encoding='utf-8') as fh:
             fh.write(json.dumps(rec) + "\n")
         print(f"RENDERED {path} {dt:.1f} s")
