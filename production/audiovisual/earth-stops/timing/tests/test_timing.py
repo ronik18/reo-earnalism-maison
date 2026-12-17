@@ -1,0 +1,184 @@
+"""Fast checks of timing-v1.json and make_timing.py (no network; ffmpeg and ffprobe decode the local mp3 files)."""
+import copy
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+TIMING = HERE.parent
+
+
+def _load():
+    spec = importlib.util.spec_from_file_location("make_timing", TIMING / "make_timing.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture(scope="module")
+def mt():
+    return _load()
+
+
+@pytest.fixture(scope="module")
+def inputs(mt):
+    return mt.load_inputs()
+
+
+@pytest.fixture(scope="module")
+def doc():
+    return json.loads((TIMING / "timing-v1.json").read_text(encoding="utf-8"))
+
+
+def test_words_count_order_and_no_overlap(doc):
+    w = doc["words"]
+    assert w["count"] == 1393 == len(w["text"]) == len(w["start_s"]) == len(w["end_s"])
+    prev_end = 0.0
+    for i, (a, b) in enumerate(zip(w["start_s"], w["end_s"])):
+        assert a >= prev_end - 1e-9, f"word {i + 1} starts before the previous word ends"
+        assert b >= a, f"word {i + 1} ends before it starts"
+        prev_end = b
+
+
+def test_words_equal_the_reading_passages(doc):
+    passages = json.loads((TIMING.parent / "voice/passages-v1.json").read_text(encoding="utf-8"))["passages"]
+    assert [x for p in passages for x in p["text"].split()] == doc["words"]["text"]
+
+
+def test_shots_cover_master_exactly(doc):
+    shots = doc["shots"]
+    assert len(shots) == 65
+    assert shots[0]["start_frame"] == 0
+    for a, b in zip(shots, shots[1:]):
+        assert a["end_frame"] == b["start_frame"], f"gap or overlap between shots {a['shot']} and {b['shot']}"
+    assert all(s["frames"] == s["end_frame"] - s["start_frame"] > 0 for s in shots)
+    assert shots[-1]["end_frame"] == doc["totals"]["master_frames"]
+    assert shots[-1]["frames"] == 108
+
+
+def test_frames_sum_and_seconds_agree(doc):
+    assert sum(s["frames"] for s in doc["shots"]) == doc["totals"]["master_frames"]
+    assert doc["totals"]["master_s"] == pytest.approx(doc["totals"]["master_frames"] / 24, abs=1e-4)
+    for s in doc["shots"]:
+        assert s["duration_s"] == pytest.approx(s["frames"] / 24, abs=1e-4)
+
+
+def test_shot_boundaries_sit_before_the_first_word(doc):
+    w = doc["words"]
+    for s in doc["shots"]:
+        if s["first_word"] is None:
+            continue
+        first_start = w["start_s"][s["first_word"] - 1]
+        assert s["start_frame"] / 24 <= first_start + 1e-9, f"shot {s['shot']} starts after its first word"
+        if s["shot"] > 1:
+            assert s["start_frame"] / 24 > w["start_s"][s["first_word"] - 2], f"shot {s['shot']} starts before the previous word begins"
+
+
+def test_every_sentence_and_word_in_exactly_one_place(doc):
+    shots = doc["shots"]
+    seen = {}
+    for s in shots:
+        for sid in s["sentences"]:
+            seen.setdefault(sid, []).append(s["shot"])
+    assert sorted(seen) == list(range(1, 76))
+    assert sorted(k for k, v in seen.items() if len(v) > 1) == [29, 31, 68]      # the three sentences the plan splits
+    assert all(len(v) <= 2 for v in seen.values())
+    words = []
+    for s in shots:
+        if s["first_word"]:
+            words += list(range(s["first_word"], s["last_word"] + 1))
+            assert s["last_word"] - s["first_word"] + 1 == s["words"]
+    assert words == list(range(1, 1394))
+
+
+def test_pauses_land_where_the_plan_puts_them(doc):
+    ps = {p["id"]: p for p in doc["pauses"]}
+    assert len(ps) == 12 and sum(p["planned_ms"] for p in ps.values()) == 14500
+    for pid, p in ps.items():
+        if pid != "P11":
+            assert p["measured_ms"] == p["applied_ms"], pid
+            assert (p["applied_ms"] != p["planned_ms"]) == (pid == "P12"), pid
+    assert ps["P11"]["measured_ms"] < ps["P11"]["planned_ms"]       # inside a passage: the voice's own gap
+
+
+def test_check_agrees_with_written_file(mt, inputs):
+    text, rep, _doc, _R = mt.build(inputs)
+    assert text == (TIMING / "timing-v1.json").read_text(encoding="utf-8")
+    assert rep == (TIMING / "timing-v1-report.md").read_text(encoding="utf-8")
+
+
+def test_check_command_exit_code(mt, monkeypatch, capsys):
+    assert mt.main(["--check"]) == 0
+    assert "matches" in capsys.readouterr().out
+
+
+def test_a_changed_word_time_changes_the_output(mt, inputs):
+    base, _r, _d, _R = mt.build(inputs)
+    changed = dict(inputs)
+    changed["scribes"] = copy.deepcopy(inputs["scribes"])
+    changed["scribes"]["p03"][100]["start"] += 0.04
+    text, _r2, _d2, _R2 = mt.build(changed)
+    assert text != base
+
+
+def test_build_is_deterministic(mt, inputs):
+    a = mt.build(inputs)[0]
+    b = mt.build(inputs)[0]
+    assert a == b
+
+
+def _with_overrides(inputs, ov):
+    changed = dict(inputs)
+    changed["overrides"] = ov
+    return changed
+
+
+def _ov(pauses, **extra):
+    return {"schema": "earth-stops.timing-overrides/1", "pauses": pauses, **extra}
+
+
+def _p(ms):
+    return {"ms": ms, "by": "root", "at": "2026-12-17T08:14Z", "reason": "test"}
+
+
+def test_override_is_applied_and_recorded(mt, inputs, doc):
+    assert doc["pauses"][-1]["id"] == "P12" and doc["pauses"][-1]["override"]["ms"] == 2000
+    assert doc["pauses"][-1]["planned_ms"] == 1500 and doc["pauses"][-1]["applied_ms"] == 2000
+    assert "overrides" not in doc and any(k.endswith("timing-overrides.json") for k in doc["inputs_sha256"])
+    _t, _r, d0, _R = mt.build(_with_overrides(inputs, None))
+    _t, _r, d1, _R = mt.build(_with_overrides(inputs, _ov({"P12": _p(2500)})))
+    assert d1["pauses"][-1]["applied_ms"] == 2500 and d0["pauses"][-1]["applied_ms"] == 1500
+    assert d1["totals"]["master_frames"] > d0["totals"]["master_frames"]
+    # a join can be overridden too, and moves everything after it
+    _t, _r, d2, _R = mt.build(_with_overrides(inputs, _ov({"P1": _p(2000)})))
+    assert d2["pauses"][0]["measured_ms"] == 2000
+
+
+def test_override_inside_a_passage_is_refused(mt, inputs):
+    with pytest.raises(SystemExit) as e:
+        mt.build(_with_overrides(inputs, _ov({"P11": _p(1000)})))
+    assert e.value.code == 2
+
+
+@pytest.mark.parametrize("ov", [_ov({"P99": _p(1000)}), _ov({}, surprise=1), _ov({"P12": {"ms": 1, "by": "x"}}),
+                                {"schema": "other/1", "pauses": {}}, _ov({}, mv1_stop="plan")])
+def test_unknown_or_malformed_override_is_refused(mt, inputs, ov):
+    with pytest.raises(SystemExit) as e:
+        mt.build(_with_overrides(inputs, ov))
+    assert e.value.code == 2
+
+
+def test_moving_clips_recorded_with_cue_times(doc):
+    mc = doc["moving_clips"]
+    assert set(mc) == {"MV-1", "MV-2", "MV-3"}
+    assert all(c["frames"] > 0 and c["plan_frames"] > 0 for c in mc.values())
+    stops = [q for e in mc["MV-1"]["shots"] for q in e["cues"] if q["anchor"] == "stops"]
+    assert len(stops) == 1
+    # the stop sits at the measured time of the word 'stops' in shot 02, counted from the clip start
+    shot2 = doc["shots"][1]
+    t = [doc["words"]["start_s"][i] for i in range(shot2["first_word"] - 1, shot2["last_word"]) if doc["words"]["text"][i].strip(",.") == "stops"]
+    assert stops[0]["into_clip_s"] == pytest.approx(t[0], abs=1e-3)
