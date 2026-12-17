@@ -1,7 +1,7 @@
 {
  "name": "move-r01",
  "seed": 101,
- "notes": "Moving-shot stability test (round 2): ref-r01 framing, 8 consecutive frames, spin 24 deg/s (1 deg per frame), cloud shell drifts 3 deg/s east of the surface. Not a film shot.",
+ "notes": "Moving-shot stability test (round 2): ref-r01 framing, 8 consecutive frames, spin 24 deg/s (1 deg per frame), cloud shell drifts 3 deg/s east of the surface. Not a film shot. Round 6: uses NASA's cloud map and the 8192 px day map by default, no added cloud detail.",
  "camera": {
   "position": [
    7.388008,
@@ -57,5 +57,8 @@
  "layers": {},
  "surface": {
   "saturation": 0.85
+ },
+ "clouds": {
+  "detail_strength": 0.0
  }
 }

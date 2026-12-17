@@ -1,0 +1,142 @@
+{
+ "name": "pl-08",
+ "seed": 408,
+ "notes": "PL-8: twilight limb from 600 km over 10 N 60 E, heading west (the dusk side, CHOSEN 268 deg), pitch 22 deg (the horizon dips 23.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg, the Sun 8 deg below the limb straight ahead; NASA cloud layer as a low shell with shadows; faint invented stars; night side floor 0.002.",
+ "camera": {
+  "position": [
+   0.569804,
+   0.933038,
+   -0.03999
+  ],
+  "target": [
+   5.880231,
+   -6.846297,
+   -3.398756
+  ],
+  "lens_mm": 57.42172842362931,
+  "up": [
+   0.520845,
+   0.852869,
+   -0.036554
+  ],
+  "roll_deg": -25.0
+ },
+ "sun": {
+  "direction": [
+   0.389292,
+   -0.870662,
+   -0.300665
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 60.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": true,
+  "cloud_shadows": true,
+  "night_lights": false,
+  "stars": true,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 0.85,
+  "value": 0.9
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "stars": {
+  "strength": 1.4,
+  "density": 0.9
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
+  "night_side_floor": 0.002,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": 3.5,
+ "maps": {
+  "day": "day_8k",
+  "clouds": "clouds"
+ },
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0005
+ }
+}

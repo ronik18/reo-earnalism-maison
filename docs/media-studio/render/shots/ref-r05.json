@@ -110,6 +110,8 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
   "night_side_floor": 0.02,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true
@@ -117,11 +119,17 @@
  "look": "AgX - Medium High Contrast",
  "exposure": 0.0,
  "clouds": {
-  "shell_radius": 1.0015,
-  "density": 3.0,
-  "detail_strength": 0.0
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
  },
  "maps": {
-  "clouds": "clouds_r5"
+  "day": "day_8k",
+  "clouds": "clouds"
  }
 }

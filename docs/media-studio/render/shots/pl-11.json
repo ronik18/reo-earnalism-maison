@@ -1,0 +1,142 @@
+{
+ "name": "pl-11",
+ "seed": 411,
+ "notes": "PL-11: oblique cloud view from 1.35 R over 15 N 70 E, heading 238.3 deg (toward 10 N 62 E), pitch 55 deg below the horizontal (the horizon dips 42.2 deg), vertical FOV 38 deg, Sun behind the camera at 40 deg elevation (subsolar 33.73 N 121.59 E). NASA cloud layer with shadows on the 21600 px day map; faint invented stars.",
+ "camera": {
+  "position": [
+   0.548179,
+   1.225359,
+   0.14316
+  ],
+  "target": [
+   0.515412,
+   -7.145606,
+   -5.327294
+  ],
+  "lens_mm": 29.405135136467702,
+  "up": [
+   0.406059,
+   0.907673,
+   0.106045
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   -0.178852,
+   0.708415,
+   0.682759
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 70.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": true,
+  "cloud_shadows": true,
+  "night_lights": false,
+  "stars": true,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 0.85,
+  "value": 0.9
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "stars": {
+  "strength": 1.4,
+  "density": 0.9
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": -0.3,
+ "maps": {
+  "day": "day_21k",
+  "clouds": "clouds"
+ },
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
+ }
+}

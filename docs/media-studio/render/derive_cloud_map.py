@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Derive a cloud-cover map from two NASA Blue Marble composites on Wikimedia Commons.
 
+HISTORY (round 6): kept for the record only. The film no longer uses this estimate: the cloud layer is NASA's own
+cloud_combined map (fetch_earth_map.py). Nothing in the render path reads this script's output.
+
 Usage: python derive_cloud_map.py CLOUDY.jpg CLEAR.jpg OUT_CLOUDS.png
   CLOUDY  = Land_ocean_ice_cloud_hires.jpg  (land, ocean, ice and cloud composite; a still, not a time series)
   CLEAR   = land_shallow_topo (the cloud-free colour map the film already uses)

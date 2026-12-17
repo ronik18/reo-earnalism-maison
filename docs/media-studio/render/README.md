@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (latest first, see "Earth scene, round 4" below):** the Earth scene is a reusable module
+**Status 2026-12-17 (latest first, see "Earth scene, round 6" below; round 6 uses NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -26,10 +26,11 @@ Disk: virtual environment 1.4 GB (`bpy` is about 1 GB of it) under
 ```
 R=/tmp/claude-0/s/225564268549/scratchpad/render        # any scratch dir
 python3 -m venv $R/venv && $R/venv/bin/pip install bpy manim     # after the apt libraries in setup-snippet.sh
-# Earth map (about 1.1 MB, kept out of git; checks a pinned sha256, exits non-zero on mismatch)
+# NASA maps (about 28 MB, kept out of git; checks pinned sha256 and sizes, exits 1 on mismatch), then the 8192 copy
 python3 -I docs/media-studio/render/fetch_earth_map.py $R/tex
+$R/venv/bin/python -I docs/media-studio/render/derive_day_8k.py $R/tex/world.200401.3x21600x10800.jpg $R/data6/day_8192.png   # then derive_water_mask.py, derive_night_soft.py (prepare_earth_data.py runs all three)
 # Shot A (frames then encode). Without --map the Earth is procedural noise.
-$R/venv/bin/python docs/media-studio/render/earth_spin.py $R/frames --map $R/tex/land_shallow_topo_3840.jpg
+$R/venv/bin/python docs/media-studio/render/earth_spin.py $R/frames --map $R/data6/day_8192.png
 ffmpeg -framerate 24 -i $R/frames/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 $R/earth_spin.mp4
 # Shot B
 $R/venv/bin/manim -qh --fps 24 -r 1920,1080 --media_dir $R/manim_media -o day_length_chart.mp4 \
@@ -104,7 +105,102 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
-# Earth scene, round 5 (current state, 17 December 2026)
+# Earth scene, round 6 (current state, 17 December 2026)
+
+Maker's notes, not a review or an acceptance. No still of round 6 has had an independent review; none is accepted for the film.
+Round 6 replaces the estimated cloud layer with NASA's cloud map, moves the day map to the NASA source the owner named, records
+provenance (`assets.md` section 0), re-renders the six reference views, makes the cloud-dependent plates, and folds in the
+coordinator's round-5 review items. The only network requests were to NASA hosts for imagery (the 8192 px cloud file failed twice, see below).
+
+## What changed
+- **Data.** Day map: NASA Blue Marble Next Generation, January, 21600 x 10800 (`world.200401.3x21600x10800.jpg`, sha256 `c2f2c80a...`, read directly
+  by R04 and R06 and PL-11) and an 8192 x 4096 Lanczos copy (`derive_day_8k.py`, `day_8192.png`, sha256 `1df335cd...`) for everything else. Clouds: NASA
+  `cloud_combined_2048.tif` (sha256 `cf8624a2...`), the independent cloud layer. The 8192 px cloud TIFF did NOT come: connection reset on 11:35 and
+  11:36Z (principal) and 11:39:41 and 11:40:24Z (this lane), zero bytes; the 2048 file is used. `fetch_earth_map.py` reproduces the three NASA files with
+  pinned sha256, pixel size and byte count and exits 1 on any mismatch; `fetch_earth_data.py` now fetches only the night lights (not a NASA host copy).
+- **Clouds.** Cover = `earth_spec.cloud_alpha_from_grey` of the map's grey (gamma 1.0, lo 0.03, hi 0.85, opacity 1.0, no density, no detail), shell 1.0015 R
+  (limb plates 1.0005 R). The estimated maps are out of the render path (`DATA_FILES` no longer lists them). Sampling in the pass is Catmull-Rom (new
+  `clouds.interpolation`, clamped to the map's range, no invented detail); the Cycles shell (shadows) stays bilinear.
+- **Switchable layers.** `layers` now has `surface` (off = flat grey 0.3 stand-in), `clouds`, `cloud_shadows`, `night_lights`, `atmosphere`
+  (volume) with `atmosphere_pass`, `specular`, `stars` and `lighting` (off = Sun strength 0 in the scene and the pass). `tests/test_layers.py` renders each
+  switch (through `RENDER_PYTHON`) and fails if a switch changes anything but its own layer.
+- **Registration.** `check_registration.py` and `tests/test_registration.py` test known points (coasts, Sahara, city lights) in the day map, night lights and
+  cloud map in one plate carree frame, and fail on a half-map shift, a vertical flip or a mirror (verified with synthetic maps; the real data pass).
+- **Veil (review of round 5, item 1).** New art-directed keys `atmosphere_pass.disc_inscatter_scale` / `disc_inscatter_power`: in-scatter on rays that end on
+  the ground or the cloud shell is multiplied by `1 - (1 - 0.5) cos(view, normal)^2`; rays that miss the surface (the limb band, the sky) are untouched, so
+  the round-5 limb is kept. Default 1.0 (no change); all round-6 shots use 0.5. Spot values (R01, 12 x 12 px mean, sRGB, same pixels, round 5 -> round 6):
+  Arabian Sea (47, 76, 118) -> (39, 58, 84); Congo forest (57, 81, 107) -> (36, 59, 82). Round 5 -> 6 also changed the sea itself (NASA's base map ocean is a flat
+  very dark navy), so the two numbers are not a pure veil effect. Forest is still blue above green-ish: with that dark navy and the Sahara-to-forest
+  contrast, the remaining blue is the real Rayleigh in-scatter. The review's slate target (42, 52, 64) is not reached for the ocean (blue still higher).
+- **Cloud edges (item 2).** Edge-rise median, ocean-to-cloud luminance 75 to 155 on R04 by my scan of rows and columns (`edge.py`, not the reviewer's script;
+  it gave 8 px for round 5 where the review gave 10): round 5 8 px; round 6 bilinear 16 px (n 563); round 6 Catmull-Rom 16 px (n 707), p25 8, p75 33. NOT fixed:
+  one cloud texel of the 2048 map is about 6 px at nadir in R04 (about 20 km against 3 km per pixel) and the map's own edges are soft over two or three texels.
+  The cloud edges are therefore softer than the 21600 px coast under them; making them sharper means inventing detail, which this lane does not do.
+- **PL-6 (item 3).** Re-aimed: Sun at subsolar 78 N 0 E (12 deg from the view axis) so the whole visible cap down to 19 N is lit and the rim reads all round; the
+  plan's Sun (90 deg from the axis, 23.44 N) leaves the upper cap in night. I first tried a night floor (0.12, 0.4): over the dark Arctic Ocean the rim
+  stayed invisible, so I did not keep it. This is NOT the plan's Sun and is the principal's call to accept; the terminator is no longer in the frame.
+  `tests/test_plates.py` was updated for 78 N (sun angle 12 deg).
+- **PL-3 (item 4).** Reframed from centre 45 N 20 E to 30 N 20 E (distance, field of view and subsolar unchanged): the equator now sits at about y 800 to 830
+  of 1080, above the caption zone (y 929). The plan row still says 45 N; the sun-elevation test now says 80 deg.
+- **Plate size (item 5).** One plate (PL-6, the cheapest: cloud-free) was rendered at 3840 x 2160: 128.4 s surface + 228.3 s pass = 6.2 min (the 1080p plate took
+  31.1 + 54.7 s). The pass scales with the pixels (4.2 times). A cloud plate costs about 100 s surface and 115 to 215 s pass at 1080p, so about 15 to 18 min at 4K,
+  about 2 to 2.4 hours for the eight cloud plates, PL-3 and PL-6 again at 6 min each. That does not fit this box; all plates are 1920 x 1080 except
+  `plates2_4k/pl-06` (scratch). Decision for the principal.
+
+## Rendered (scratch `final6/`, `plates2/`, `plates2_4k/`; none in the repository)
+R01 to R06 at 1920 x 1080, 48 samples, round-5 settings otherwise unchanged (spectral pass, MS, AgX, lens blur 0.6 px), then PL-1, 2, 7, 8, 9, 10, 11, 13
+(`shots/pl-01.json` etc., written by `author_shots.py`) plus PL-3 and PL-6 re-rendered. Contact sheets:
+`evidence/earth-ref-stills-contact-round6.jpg` (R01 to R06), `evidence/earth-plates-clouds-contact-v1.jpg` (PL-1, 2, 7, 8, 9, 10, 11, 13),
+`evidence/earth-plates-cloudfree-contact-round6.jpg` (PL-3 reframed, PL-6 re-aimed).
+
+| Still | Surface (s) | Atmosphere pass + grade (s) |
+|---|---|---|
+| ref-r01 / r02 / r03 | 124.1 / 64.6 / 48.0 | 98.3 / 197.4 / 122.6 |
+| ref-r04 / r05 / r06 | 140.7 / 96.8 / 234.5 | 139.1 / 110.1 / 143.4 |
+| pl-01 / 02 / 07 / 08 | 109.9 / 74.7 / 102.3 / 81.6 | 115.4 / 103.0 / 174.3 / 141.4 |
+| pl-09 / 10 / 11 / 13 | 97.2 / 85.5 / 139.3 / 71.4 | 114.9 / 119.9 / 213.8 / 114.3 |
+| pl-03 / pl-06 | 92.7 / 31.1 | 61.2 / 54.7 |
+R01, R02, R04 had their pass re-run from the first surface EXR after the veil change (the surface does not depend on it). Timings are wall-clock, 4 CPUs, with
+tests and other jobs sharing the box at times, so a few are high (R02's pass most of all).
+
+## Moving clips MV-1 to MV-3: measured, not rendered
+One representative frame of each at 1920 x 1080 with the real layers (`shots/mv-1.json`, `mv-2`, `mv-3`):
+| Clip | Frame | Surface (s) | Pass (s) | Per frame (s) | Frames | Wall hours | CPU hours (4 CPUs) |
+|---|---|---|---|---|---|---|---|
+| MV-1 | 120 | 59.1 | 114.7 | 173.8 | 360 | 17.4 | 69.5 |
+| MV-2 | 100 | 79.6 | 195.9 | 275.5 | 238 | 18.2 | 72.8 |
+| MV-3 at 1920 x 1080 | 240 | 51.4 | 104.7 | 156.1 | 456 | 19.8 | 79.1 |
+| MV-3 at 2560 x 1440 (plan) | - | - | - | about 278 (x 1.78 pixels, estimated) | 456 | about 35 | about 141 |
+Frame counts are the corrected timing file's (360, 238, 456; the shot files still carry the plan v4 ranges 355, 221, 482, which are what `tests/test_plates.py`
+checks, and are not edited here). Total for the three: about 55 wall hours at 1920 x 1080 (about 71 with MV-3 at 2560 x 1440), 221 to 283 CPU hours.
+The MV-2 pass is the slowest (a low camera, many cloud rays). A clip is rendered frame by frame on this CPU-only box; it is a job for a GPU or for many boxes.
+PL-2 is frame 355 of MV-1 (74.7 + 103.0 s).
+
+## CHOSEN where the plan is silent or inconsistent (all in each shot's `notes`)
+- PL-2 / MV-1: camera on the equator at 20 E, 2.95 R, roll 23.44 deg (axis leans right); the plan's push-in (disc 91 to 95 per cent) is not modelled (the camera is static).
+- MV-2: the plan's "equator in the lower third" and "horizon in the upper fifth" cannot both hold; I kept the equator in the lower third (aim 15 deg off centre).
+- PL-7 / PL-8: Sun azimuths 8 deg right of the heading, and straight ahead; PL-8 heading 268 deg (dusk side). PL-9: Sun 85 deg left, subsolar 2.87 N 65.9 W. PL-10: bearing 45 deg.
+- PL-11: heading to 10 N 62 E, on the 21600 px day map. PL-13: subsolar 30 N 90 W, cloud opacity 0.33.
+- PL-13 and the plan: the plan says nothing poleward of 70 deg; NASA's cloud map carries the polar thermal-infrared composite, so Greenland and the Arctic read as cloud. I render the data as it is.
+- PL-6 and PL-3 deviate from the plan as described above.
+
+## Still below standard, in my own view (not a review)
+- Clouds are soft (2048 px map, edges 16 px against a sharp coast); no cloud streets, volume or parallax. R04 is the weak one, and PL-11 and PL-1 show it too.
+- The ocean is a flat dark navy (the NASA base map has no ocean colour variation); glint and the veil factor give it some life; seas look darker than the reference.
+- The water mask is a colour heuristic (water fraction 0.649 against 0.71): shallow seas get no glint.
+- Polar and winter cover: January snow in the land map, thermal-IR cloud at the poles; the Arctic is not "open sea" any more but it is a January composite.
+- The night side is still a lightened day map plus NASA night lights (Commons copy of Black Marble 2012, not a NASA-host file).
+- The disc veil is art-directed (a documented factor, not physics); the in-scatter is lower than physics would give over the disc.
+- MV clips were not rendered and no push-in was authored. No rights clearance is claimed; the P0-12 ledger decides.
+
+## Tests
+`cd docs/media-studio/render && RENDER_PYTHON=<render venv python> EARTH_DATA_DIR=<data dir> <test venv python> -m pytest -p no:cacheprovider -q tests`.
+Without `RENDER_PYTHON` the render-level switch tests skip; without `EARTH_DATA_DIR` the real-data registration tests skip. New: `test_layers.py`,
+`test_registration.py`, `test_nasa_record.py`; changed: plates, atmosphere pass (veil, Catmull-Rom, transfer curve), scene spec.
+
+---
+
+# Earth scene, round 5 (history, 17 December 2026; superseded by round 6 above)
 
 Maker's notes, not a review or an acceptance. Round 5 answers the round-4 review
 (`evidence/earth-ref-stills-review-round4-20261217.md`: 1 high, 10 medium, 14 low) and adds the first five cloud-free
@@ -408,7 +504,12 @@ No still has had an independent review of the round-3 state, and none is accepte
 | `earth_scene.py` | Blender (bpy) scene builder and renderer driven by a spec; `--still FRAME`, `--frames A B`, `--samples`, `--res`, `--validate-only` |
 | `shots/ref-r01.json` .. `ref-r06.json` | Six framings, one per reference attribute; `move-r01.json` (8-frame stability test); `measure-flattening.json` |
 | `author_shots.py` | Turns "camera over lon/lat at distance d, Sun over lon/lat" into the vectors the JSON holds; regenerates the six `ref-*` files (the intent and the art-directed numbers live here) |
-| `fetch_earth_data.py`, `prepare_earth_data.py`, `derive_cloud_map.py`, `derive_water_mask.py`, `derive_night_soft.py` | Pinned fetch, then derived maps (method in each docstring; `assets.md` sections 8 to 15) |
+| `fetch_earth_map.py` | Round 6: the three pinned NASA files (sha256, bytes, pixel size; exit 1 on mismatch); `assets.md` section 0 |
+| `fetch_earth_data.py`, `prepare_earth_data.py`, `derive_day_8k.py`, `derive_water_mask.py`, `derive_night_soft.py` | Night-lights fetch, then derived maps (method in each docstring); `derive_cloud_map.py` and `clean_cloud_map.py` are history (estimated cloud maps, no longer in the render path) |
+| `check_registration.py` | Known-point registration check of the day map, night lights and cloud map (CLI and library) |
+| `tests/test_layers.py`, `test_registration.py`, `test_nasa_record.py`, `test_plates.py`, `test_atmosphere_pass.py` | Round 6 additions: layer switches (render-level through `RENDER_PYTHON`), registration, the NASA record, plates and clips, veil and cloud sampling |
+| `shots/pl-01.json` .. `pl-13.json`, `mv-1.json` .. `mv-3.json` | Plates and clip frames, written by `author_shots.py` |
+| `evidence/earth-ref-stills-contact-round6.jpg`, `earth-plates-clouds-contact-v1.jpg`, `earth-plates-cloudfree-contact-round6.jpg` | Round 6 contact sheets of OUR renders only |
 | `tests/test_scene_spec.py` | 132 tests, no Blender |
 | `earth_spin.py` | Older single-shot script (720p test shot A). Left unchanged. `earth_scene.py` is canonical for new shots |
 | `evidence/earth-ref-stills-contact.jpg`, `-round2.jpg`, `-round3.jpg` | Contact sheets of OUR stills only (no reference image) |

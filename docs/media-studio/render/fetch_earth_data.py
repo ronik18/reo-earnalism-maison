@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Fetch the raw Earth datasets for earth_scene.py into DEST_DIR and verify pinned SHA-256 values.
+"""Fetch the night-lights map for earth_scene.py into DEST_DIR and verify its pinned SHA-256 (round 6: night lights only).
 
-Usage: python3 fetch_earth_data.py DEST_DIR      (then: prepare_earth_data.py DEST_DIR)
+Round 6: the day map and the cloud map now come from NASA's own hosts through fetch_earth_map.py. The two Commons files this
+script used to fetch for them (the 3840 px day thumbnail and the cloud composite) are history, no longer inputs, and were
+removed from the list; their hashes stay in assets.md. The night map is still the Commons copy of NASA Earth Observatory's
+Black Marble 2012 (assets.md, section 10): no NASA-host copy has been fetched yet.
+
+Usage: python3 fetch_earth_data.py DEST_DIR      (also run fetch_earth_map.py DEST_DIR, then prepare_earth_data.py DEST_DIR)
 Standard library only. Exit 0 only if every file is present and matches its pinned size and hash.
 Polite client: generic User-Agent, one request at a time, waits 60/120/240 s after HTTP 429 (Wikimedia
 throttles hard from shared addresses). Never disables TLS verification and never changes proxy settings;
 a host the environment refuses is reported as a failure.
 Licence record and source pages: assets.md (licence recorded, clearance pending). Files stay out of git.
 
-The 21600 px day original (needed for an 8k day map) is not fetched: Wikimedia answered 429 to every attempt (assets.md, 13).
 """
 import hashlib
 import os
@@ -22,12 +26,6 @@ C = "https://upload.wikimedia.org/wikipedia/commons/"
 
 # (path under DEST, URL, bytes, sha256, optional)
 FILES = [
-    ("land_shallow_topo_3840.jpg",
-     C + "thumb/9/91/Land_shallow_topo_2048.jpg/3840px-Land_shallow_topo_2048.jpg",
-     1105175, "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6", False),
-    ("raw/cloud_composite_3840.jpg",
-     C + "thumb/6/6b/Land_ocean_ice_cloud_hires.jpg/3840px-Land_ocean_ice_cloud_hires.jpg",
-     2818328, "4dd4d32a751f4efb4f65e1a7d619fc872e65869c6bedf5d5b22479fe7a4b7944", False),
     ("night_lights.jpg",
      C + "thumb/b/ba/The_earth_at_night.jpg/3840px-The_earth_at_night.jpg",
      683992, "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb", False),

@@ -22,7 +22,7 @@ from PIL import Image, ImageFilter
 
 import insets as I
 
-ELEV = 78.0
+ELEV = 50.0                 # v4 (V18): lower viewpoint, so the cut walls show depth (v3: 78)
 SS = 2
 LIGHT = np.array([-0.45, 0.62, 0.64], np.float32)
 LIGHT /= np.linalg.norm(LIGHT)
@@ -54,21 +54,39 @@ def floor_to_screen(C, R, rho, alpha_deg):
     return (C[0] + R * rho * math.sin(a), C[1] + R * rho * math.cos(a) * se)
 
 
+def _wrap_blur(a: np.ndarray, sigma: float) -> np.ndarray:
+    """Gaussian blur along the last axis with wrap-around (the angle axis is periodic: no seam where it closes, V21)."""
+    n = a.shape[-1]
+    k = np.fft.fftfreq(n)
+    g = np.exp(-2.0 * (np.pi * k * sigma) ** 2)
+    return np.fft.ifft(np.fft.fft(a, axis=-1) * g, axis=-1).real.astype(np.float32)
+
+
 @lru_cache(maxsize=2)
 def _streaks(seed: int, n_r=192, n_a=1440):
-    """Streak texture in (radius, angle): long along the angle, so it reads as flow when advected."""
+    """Streak texture in (radius, angle): long along the angle, so it reads as flow when advected. Periodic in the angle
+    (V21: the v3 texture jumped where the angle closes, a seam down the centre line on the first frames)."""
     rng = np.random.default_rng(seed)
     a = rng.random((n_r, n_a), dtype=np.float32)
     a = (a > 0.82).astype(np.float32) * rng.random((n_r, n_a), dtype=np.float32)
-    im = Image.fromarray((a * 255).astype(np.uint8), "L")
-    im = im.filter(ImageFilter.BoxBlur(0)).resize((n_a, n_r))
-    arr = np.asarray(im, dtype=np.float32) / 255.0
-    # anisotropic blur: long along the angle axis, short across
-    big = Image.fromarray((arr * 255).astype(np.uint8), "L").resize((n_a // 12, n_r), Image.BILINEAR)
-    big = big.filter(ImageFilter.GaussianBlur(0.8)).resize((n_a, n_r), Image.BICUBIC)
-    s = np.asarray(big, dtype=np.float32) / 255.0
+    s = _wrap_blur(a, 6.0)
+    # a light blur across the radius (reflect), none along the angle beyond the periodic one
+    pad = np.pad(s, ((1, 1), (0, 0)), mode="edge")
+    s = 0.25 * pad[:-2] + 0.5 * pad[1:-1] + 0.25 * pad[2:]
     s = s / (s.max() + 1e-6)
-    return np.tile(s, (1, 2))[:, :n_a]
+    return s
+
+
+@lru_cache(maxsize=2)
+def _rock_polar(seed: int, n_r=192, n_a=1440):
+    """Rock grain in (radius, angle), periodic in the angle: it turns with the ground once the ground moves (V22). Zero mean."""
+    rng = np.random.default_rng(seed)
+    a = rng.random((n_r, n_a), dtype=np.float32)
+    f = _wrap_blur(a, 2.0)
+    c = _wrap_blur(a, 9.0)
+    f = (f - f.mean()) / (f.std() + 1e-6)
+    c = (c - c.mean()) / (c.std() + 1e-6)
+    return np.clip(0.6 * f + 0.8 * c, -3, 3) / 3.0
 
 
 @lru_cache(maxsize=2)
@@ -198,7 +216,11 @@ def render(C, R, p: dict, t_flow: dict, glow_band=None) -> tuple:
     strata = 0.06 * np.sin(rho * 60.0)[..., None]
     rock_col = _hex("#7A6551") * (1 - (rho[..., None] - CORE) / (ROCK - CORE) * 0.35)
     fr = _sample_streak(_streaks(29), rho / AIR, (al - t_flow["ground"]) / (2 * math.pi) % 1.0)[..., None]
-    rock_c = rock_col * (0.30 + 0.85 * nd) * (1 + 0.35 * tex + strata) + np.where(floor, fr * p.get("ground_glint", 0.0), 0) * _hex("#C89A68")
+    # V22: on the floor the rock's grain is drawn in (radius, angle) and carried round by the ground's own turn, so the
+    # ground's material moves exactly when its arrow grows (and not before); on the walls it stays the face texture
+    tex_g = _sample_streak(_rock_polar(5), rho / AIR, (al - t_flow["ground"]) / (2 * math.pi) % 1.0)[..., None]
+    tex_r = np.where(floor, tex_g, tex)
+    rock_c = rock_col * (0.30 + 0.85 * nd) * (1 + 0.45 * tex_r + strata) + np.where(floor, fr * p.get("ground_glint", 0.0), 0) * _hex("#C89A68")
     # sea: deep blue, lit, flowing on the floor
     fs = _sample_streak(st, rho / AIR, (al - t_flow["sea"]) / (2 * math.pi) % 1.0)[..., None]
     sea_col = _hex("#1E5D8F") * (0.45 + 0.75 * nd) * (1 + 0.15 * tex)

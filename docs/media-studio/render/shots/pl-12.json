@@ -105,6 +105,8 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
   "clouds_in_pass": false

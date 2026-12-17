@@ -11,9 +11,12 @@ value, or a missing data file for a switched-on layer all stop the run). Shots a
 Each frame is written as OUT_DIR/<name>_<frame:04d>.png and a line is appended to OUT_DIR/<name>.timing.jsonl.
 
 What the scene contains (layers switch on and off in the spec):
-  surface   real NASA colour map from the object-space direction; WGS 84 flattening on the object scale
+  surface   NASA Blue Marble Next Generation colour map (5400, 8192 working copy or 21600 px) from the object-space direction;
+            WGS 84 flattening on the object scale; layers.surface off = flat neutral sphere
+  lighting  layers.lighting off = no direct Sun (only emission remains)
   specular  water mask (derived from the day map, see derive_water_mask.py) drives roughness: glint on the sea
-  clouds    separate shell with a real cloud map as opacity; casts soft shadows on the surface
+  clouds    separate shell; NASA's cloud_combined map (2048 x 1024, bilinear, no added detail) through a documented transfer
+            curve (earth_spec.cloud_alpha_from_grey) is its coverage; casts soft shadows on the surface
   night     city-lights emission, only where the Sun is below the horizon, blended across the terminator
   atmos     single-scattering volume shell, Rayleigh-like per-channel extinction, exponential density with height
             (rounds 1 to 3). Round 4 shots switch it off and set `atmosphere_pass`: the frame is then written as a linear
@@ -198,11 +201,18 @@ def build_and_render(v, data_dir, out_dir, frames):
     bsdf = N.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs['Roughness'].default_value = 0.7
     uv = uv_from_object(N, L)
-    day = image_node(N, v['maps']['day'], True)
-    L.new(uv, day.inputs['Vector'])
-    hs = N.new("ShaderNodeHueSaturation")      # art-directed: desert/vegetation saturation and value trim
-    hs.inputs['Saturation'].default_value = v['surface']['saturation']; hs.inputs['Value'].default_value = v['surface']['value']
-    L.new(day.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
+    if layers['surface']:
+        day = image_node(N, v['maps']['day'], True)
+        L.new(uv, day.inputs['Vector'])
+        hs = N.new("ShaderNodeHueSaturation")      # art-directed: desert/vegetation saturation and value trim
+        hs.inputs['Saturation'].default_value = v['surface']['saturation']; hs.inputs['Value'].default_value = v['surface']['value']
+        L.new(day.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
+        day_color = day.outputs['Color']
+    else:   # surface layer off: a flat neutral sphere (a stand-in, not data), so clouds, atmosphere and light can be seen alone
+        flat = N.new("ShaderNodeRGB"); g_ = ES.FLAT_SURFACE_GREY
+        flat.outputs[0].default_value = (g_, g_, g_, 1.0)
+        L.new(flat.outputs[0], bsdf.inputs['Base Color'])
+        day_color = flat.outputs[0]
     if layers['specular']:
         wm = image_node(N, 'water_mask', False)
         L.new(uv, wm.inputs['Vector'])
@@ -254,7 +264,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         # very faint dark-side tone from the day colours (stand-in for airglow/earthshine; invented level)
         amb = N.new("ShaderNodeVectorMath"); amb.operation = 'SCALE'
         amb.inputs['Scale'].default_value = v['night_lights']['ambient']
-        L.new(day.outputs['Color'], amb.inputs[0])
+        L.new(day_color, amb.inputs[0])
         amb2 = N.new("ShaderNodeVectorMath"); amb2.operation = 'MULTIPLY'
         mskv = N.new("ShaderNodeCombineXYZ")
         for nm in ('X', 'Y', 'Z'):
@@ -369,7 +379,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         atm.visible_glossy = False
 
     # ---- Sun and camera ----
-    sun = bpy.data.lights.new("Sun", 'SUN'); sun.energy = v['sun']['strength']; sun.angle = math.radians(0.53)
+    sun = bpy.data.lights.new("Sun", 'SUN'); sun.energy = ES.effective_sun_strength(v); sun.angle = math.radians(0.53)
     so = bpy.data.objects.new("Sun", sun); sc.collection.objects.link(so)
     so.rotation_euler = Vector([-x for x in sun_dir]).to_track_quat('-Z', 'Y').to_euler()
     if v['sun_disc']['enabled']:
@@ -381,7 +391,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         N, L = nodes_for(dm)
         o_ = N.new("ShaderNodeOutputMaterial"); em_ = N.new("ShaderNodeEmission")
         em_.inputs['Color'].default_value = (1.0, 0.96, 0.9, 1.0)
-        em_.inputs['Strength'].default_value = ES.sun_disc_radiance(v['sun']['strength'])
+        em_.inputs['Strength'].default_value = ES.sun_disc_radiance(ES.effective_sun_strength(v))
         L.new(em_.outputs[0], o_.inputs['Surface'])
         disc.visible_shadow = False; disc.visible_glossy = False; disc.visible_diffuse = False; disc.visible_transmission = False
     if v['bloom']['enabled'] and not analytic:   # analytic pipeline: bloom after the atmosphere, atmosphere_pass.bloom

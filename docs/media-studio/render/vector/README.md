@@ -1,5 +1,72 @@
 # Vector lane (Manim, deterministic)
 
+## Look proof v4 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v3 (V19 to V30 and the open v2 rows)
+
+Maker's notes. **Not reviewed.** Nothing here is accepted or verified; an independent reviewer judges the clips (bar: look spec v1
+section 11, each shot NEAR or better with no high defect, at least one MEETS). The review is
+`evidence/review-look-proof-v3-20261217.md` (not edited here). Same three shots, same pipeline (`pictures.py`, `cutaway.py`);
+the shot specs, the timing (timing-v2, `retime.py --check` passes, 18 of 18) and the other fifteen shots are untouched. Frame
+counts are unchanged: 14 279, 21 266, 11 169. Where this section and "Look proof v3" below disagree about a shot, this section
+is current.
+
+### What changed per reviewed defect (maker's disposition)
+| id | status | what was done; what was measured |
+|---|---|---|
+| V25 (high) | fixed (to be judged) | Nothing that stands for the star moves on screen any more. The glyph is gone (a star at infinity has no finite place, as the review says). The star's direction is two parallel dashed lines running off frame to the right, each ending in an arrowhead at the safe edge: one from where the Earth began (there from `today`), one from where the Earth stands as the turn ends (arrives during the turn, full by `23 h 56 min`). Both are fixed in the picture for the whole shot (test: one (x, y) each over every frame). Measured on the clip: frame 66 star line rows 371-373, Sun centre y 372.4; frame 114 star line rows 367-369, Sun centre y 367.7 (the 4 px is the gentle camera push, which moves the Sun by the same 4.7 px); the second line is absent at 66 and at rows 655-657 at 114. Relative to the Sun the line did not move (0 px); in v3 the glyph moved 283 px. At frame 114 the mark's bar (rows 653-658) lies on the second line (rows 655-657). |
+| V26 (medium) | partly | The travelled path is the orbit itself, brightened from the start dot to the Earth's trailing edge, plain at the disc (no head there); one chevron half way along it points the way the Earth travels (test: along the counter-clockwise tangent, 40 px or more clear of the disc). Not done as the review words it: no arrowhead sits beside the Earth. The step is 308 px, the Earth is 380 px wide, so only about 100 px of the path is outside the disc, and an arrowhead beyond the leading limb would sit below the caption line (y 929). The path still enters the Earth from above, so it can still read as something dropping onto it; that is for the reviewer. |
+| V27 (low) | fixed | The first line is kept on purpose as the first of the two parallel star directions (same ink, arrowhead off frame); nothing is left as a faint ghost. |
+| V28 (low) | fixed | The start dot is drawn only once the Earth's disc has left it (test, every frame). |
+| V19 (medium) | fixed (to be judged) | `not final` is no longer the eyebrow. It is the first line of one statement, in the label role (lower case, the same face and ink as `spin cannot vanish`), then `spin cannot vanish`, then `spin is conserved` (amber), one left edge, 84 px pitch. Shot 14 has no eyebrow now; the plan row has no title, the corner tag is its heading (test changed, see below). |
+| V20 (medium) | fixed (option b of the review) | `spin is conserved` is the third line of that statement, no longer on the ground's leader. When it lands all four arrows (air, sea, core, ground) glow together (test: glow of each rises by 0.2 or more). No brace was drawn: a brace spanning the four arrows would put its label over the planet's lit surface or outside title-safe. The ground is named by `ground: stopped` until the hand-off, and afterwards by its own arrow between sea and core. |
+| V15, V23 (medium, low) | fixed (to be judged) | The radial comets are gone. On `hand` a glow runs east along the interfaces: air-sea, sea-ground and core-ground (three passes each, 34 degrees long, 1.5 s, staggered; test: every point lies on the boundary radius, runs east). It crosses no arrow (the nearest, the air arrow, is 22 px from the air-sea interface). The three arrows still shorten by 22 of 76 degrees and the ground arrow grows by the sum. Whether the glow reads as a transfer is for the reviewer. |
+| V22 (low) | fixed (renderer level) | The ground's rock grain on the floor is drawn in (radius, angle) and carried round by the ground's own turn: 0 before `hand`, then 6 degrees a second times the arrow's growth (a drawing choice, no figure), 14.5 degrees by the end (v3: 3). Measured on the renderer's own output (no overlay): 0.5, 1, 2, 3 degrees of ground turn move the rock +2, +4, +8, +12 px east (correlation 0.99 to 0.89), as expected. Measured on the clip, region below the arrow, camera drift removed with the static wall: relative shift -2 and -1 px before `hand` (still), +5 px over frames 266-278; grain and the hand-off glow make the clip measurement noisy below about 10 px, so it is not a clean confirmation. |
+| V18 (medium) | partly | Viewpoint lowered from 78 to 50 degrees above the equator (`cutaway.ELEV`): the walls face the viewer about three times more (cosine 0.45, was 0.15) and read as a section with thickness, not a flat slice. Not a Blender section: the wall faces are still dark flat fills with faint strata. |
+| V21 (low) | fixed | The streak texture was not periodic: it jumped where the angle closes, a seam down the centre line on the first frames. Streak and rock textures are now built periodic in the angle (circular blur). Column difference at x 1100-1200, rows 520-800, frames 0-8: maximum 5.7 to 6.8 against a median of 4.8 to 5.5 (ratio 1.13 to 1.23, v3: 3.8). Test: the join is no larger than three steps. |
+| V24 (low) | not fixed | The sea is still a complete shell under the continents; `schematic, not to scale` stays on screen for the whole shot. Thinning or breaking it would be a new drawing with no source behind it. |
+| V17 (low) | not fixed | Ground and core leaders still cross the globe's surface (no outside route reaches an inner shell); air and sea leaders end on the cut as before. |
+| V09 (medium) | partly | The planet is a little larger (radius 250, was 240) and sits higher; the figure `24 x` moved from the middle of the frame to the upper right (centre x about 1450, above the long arrow's head), where the frame was empty. The planet cannot be much larger: it, the long arrow below it and the two-line unit label under that must fit between the eyebrow and the caption line (y 929). The middle of the frame between the planet and `24 x` is still empty. |
+| V29 (low) | fixed (to be judged) | Blocks are 16 px tall (v3: 8), neighbours alternate in lightness, the thin shaft fades out as the blocks are laid so no line shows through the gaps, and the arrowhead is larger. Measured on the last frame scaled to 640 x 360 and to 480 x 270: 22 of the 23 gaps between the 24 blocks are found as separate dips in both (the last gap merges with the arrowhead). |
+| V30 (low) | fixed | `escape speed` is anchored right of the planet; its box never comes within 34 px of the limb ring (test, every frame). |
+| V08 (low) | fixed | A dimension mark exactly the unit's length (end ticks, 3.5 px) sits under the unit, so the unit is picked out from the first block, and the label hangs from it. |
+
+Other changes: shot 21's `24 h` moved to sit above the Sun line at the Earth's shoulder (it would otherwise be struck through by the
+first star line); shot 21's `23 h 56 min` hangs under the second star line.
+
+### What I did NOT fix, and one thing I could not do
+- V26 as worded (arrowhead beside the Earth): see above, geometry and the caption line forbid it; a chevron mid-path was drawn instead.
+- V24, V17: see the table.
+- An 18 px offset at the end of 21: the Earth keeps moving 1.5 degrees of orbit after the turn (the tested law phi = theta x rot / (360 + theta)),
+  so in the last 2.5 s it stands 18 px lower than the second star line, which stays where the Earth was as the turn ended (there the mark
+  meets it: frame 114, mark rows 653-658 against line rows 655-657). The angle arc at the end is drawn from the Earth's final place and so
+  starts 18 px below that line. A line that followed the Earth would move, which is what V25 forbids.
+- No sound, no platform re-encode, nothing judged against the owner's references by the maker.
+
+### Clips (scratch; 1920 x 1080, 24 fps, H.264 crf 16, video only)
+| Shot | File | Frames | sha256 | Render time |
+|---|---|---|---|---|
+| 14 | /tmp/claude-0/s/225564268549/scratchpad/look/v4/shot-14.mp4 | 279 | `e9a52da19b95a0f9a3422ba06137ba44b29951028aeb53141ae18486a8cead75` | 999 s |
+| 21 | /tmp/claude-0/s/225564268549/scratchpad/look/v4/shot-21.mp4 | 266 | `2a908a96f6ab9cf1b8c9b285e57deba1c6ff6317afdb3f3e20f3cda5fb2db16c` | 861 s |
+| 11 | /tmp/claude-0/s/225564268549/scratchpad/look/v4/shot-11.mp4 | 169 | `37311809865bc53c5f9418338c677ceb4861c736a7b79577cf5570f51642ea1b` | 506 s |
+
+Frame counts equal timing-v2 (ffprobe `-count_frames`). Render times are wall clock with the three shots running together, niced, on a
+4-core machine shared with another lane's tests. Evidence: `evidence/look-proof-v4.jpg` (first, middle and last frame of each shot).
+
+### Tests
+`pytest tests` from this folder: 286 passed (v3 state: 280). Changed, not weakened in kind: the v3 test that required a star glyph
+beyond the Sun (V01) is replaced by one that requires two still parallel lines running off frame and no glyph (V25); the crust test
+(label alpha at least 0.4 at every frame) now holds until the ground's own arrow names it, then requires that arrow (V20); the title
+test requires an eyebrow in 11 and 21 and forbids one in 14 (V19). New: 21 travelled path on the orbit and chevron clear of the disc
+and along the tangent, start dot only after the Earth has left; 14 statement in the label role with three lines, conclusion amber and
+all four arrows glow together, hand-off glow lies on the boundaries and runs east, ground material turns only with its arrow, periodic
+textures and ELEV at most 55; 11 block height, alternating lightness, no shaft, label clear of the planet, figure in the upper right,
+dimension mark as long as the unit.
+
+### What the maker still sees wrong (not a review)
+- 21: the Earth enters the 308 px step with the path hidden for most of its length; the star lines are two long dashes across the frame.
+- 14: the walls are still plain fills; the glow along the boundaries is faint on the thin sea band; the leaders of the ground and the core cross the globe.
+- 11: the area between the planet and `24 x` is empty; the planet is still about 23 per cent of the frame height.
+
+
 ## Look proof v3 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v2 (V01 to V18)
 
 Maker's notes. **Not reviewed.** Nothing here is accepted or verified; an independent reviewer judges the clips

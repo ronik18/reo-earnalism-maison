@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Round 5: clean the derived cloud map (clouds_map.png -> clouds_map_r5.png). Invents no cloud detail.
 
+HISTORY (round 6): kept for the record only. It cleaned the estimated cloud map of rounds 2 to 5; the film now uses NASA's own
+cloud_combined map unfiltered (no floor, opening or blur), so nothing in the render path reads this script's output.
+
 Usage: python clean_cloud_map.py CLOUDS_IN.png CLOUDS_OUT.png
-Needs Pillow and numpy. Deterministic. The input is the round-2 estimate from derive_cloud_map.py (kept unchanged;
-specs that name maps.clouds "clouds" still use it).
+Needs Pillow and numpy. Deterministic. The input is the round-2 estimate from derive_cloud_map.py (kept unchanged
+as history; the registry in earth_spec.py no longer names either file).
 
 Steps, in this order (all in texels of the 3840 x 1920 equirectangular map; longitude wraps, latitude clamps):
   1. Higher floor: a' = max(a - FLOOR, 0) / (1 - FLOOR) with FLOOR 0.10 (on top of the derivation's own 0.12):

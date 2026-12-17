@@ -1,7 +1,7 @@
 {
  "name": "pl-06",
  "seed": 306,
- "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock; Sun 90 deg from the view axis rotated 23.44 deg toward the camera (subsolar latitude 23.44 N); subsolar LONGITUDE 0 is CHOSEN (the plan does not give it): the lit side faces 6 o'clock, the terminator arcs beyond the pole.",
+ "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock. RE-AIMED in round 6 (plan: Sun 90 deg from the view axis, subsolar latitude 23.44 N, which leaves the upper half of the visible cap in night and the rim unreadable, review defect PL-6-1): subsolar 78 N 0 E, so the Sun is 12 deg from the view axis, the whole visible cap (down to 19 N) is lit, the 0 deg meridian side is brightest and the far rim is lit at a low angle. Not the plan's Sun; flagged for the principal.",
  "camera": {
   "position": [
    1.233144373,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   1.0,
+   0.579850098,
    0.0,
-   0.0
+   0.814723183
   ],
   "strength": 5.0
  },
@@ -105,6 +105,8 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
   "clouds_in_pass": false

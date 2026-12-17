@@ -22,16 +22,20 @@ WGS84_FLATTENING = 1.0 / WGS84_INV_FLATTENING
 WGS84_POLAR_OVER_EQUATORIAL = 1.0 - WGS84_FLATTENING   # 0.99664718933...
 AXIAL_TILT_DEG = 23.44
 
-# Data registry: logical name -> file name in the data directory (see fetch_earth_data.py, assets.md).
+# Data registry: logical name -> file name in the data directory (see fetch_earth_map.py, fetch_earth_data.py, assets.md).
+# Round 6: the day map and the cloud map are NASA's own files, fetched from NASA hosts by fetch_earth_map.py. The round 1 to 5
+# Commons-derived day map and the estimated cloud maps (clouds_map.png, clouds_map_r5.png) are history, not inputs: they are no
+# longer in this registry, so a shot that names them is refused.
 DATA_FILES = {
-    "day_4k": "land_shallow_topo_3840.jpg",
-    "day_8k": "day_8192.jpg",
-    "clouds": "clouds_map.png",
-    "clouds_r5": "clouds_map_r5.png",  # round 5: clouds_map.png cleaned by clean_cloud_map.py (floor, opening, blur)
-    "night": "night_lights.jpg",
-    "night_soft": "night_soft.png",   # derived locally from the night map, see derive_night_soft.py
-    "water_mask": "water_mask.png",   # derived locally from the day map, see derive_water_mask.py
+    "day_5k": "world.200401.3x5400x2700.jpg",      # NASA BMNG January 2004, 5400 x 2700, as fetched
+    "day_8k": "day_8192.png",                       # derived: Lanczos downscale of the 21600 original (derive_day_8k.py)
+    "day_21k": "world.200401.3x21600x10800.jpg",    # NASA BMNG January 2004, 21600 x 10800, as fetched
+    "clouds": "cloud_combined_2048.tif",            # NASA cloud_combined, 2048 x 1024 greyscale composite, as fetched
+    "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
+    "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
+    "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
 }
+DAY_MAPS = ("day_5k", "day_8k", "day_21k")
 
 ENGINES = ("CYCLES",)
 VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")
@@ -39,7 +43,12 @@ LOOKS = ("None", "AgX - Medium High Contrast", "AgX - High Contrast", "AgX - Bas
 BLOOM_TYPES = ("Fog Glow", "Bloom")
 SUN_ANGULAR_RADIUS_RAD = math.radians(0.53) / 2.0
 
-LAYERS = ("clouds", "cloud_shadows", "night_lights", "atmosphere", "specular", "stars")
+# Independently switchable layers (round 6): surface (the day map colour; off = a flat neutral grey sphere), clouds (the NASA
+# cloud map as a separate shell), cloud_shadows (that shell casts shadows on the surface), night_lights, atmosphere (the Cycles
+# volume; the analytic pass is switched by the atmosphere_pass block instead), specular (water glint), stars, lighting (the Sun:
+# off = no direct sunlight anywhere, so only emission, i.e. night lights, remains).
+LAYERS = ("surface", "clouds", "cloud_shadows", "night_lights", "atmosphere", "specular", "stars", "lighting")
+FLAT_SURFACE_GREY = 0.3     # albedo of the sphere when layers.surface is off (a neutral stand-in, not data)
 
 
 class SpecError(ValueError):
@@ -168,10 +177,15 @@ def validate(spec, data_dir=None, require_files=True):
 
     # spin: piecewise-linear rate keyframes, deg/s about the planet's own +Z (positive = west to east)
     sp = spec.get("spin", {})
-    _check_keys("spin", sp, {"rate_deg_per_s", "cloud_extra_deg_per_s"})
+    _check_keys("spin", sp, {"rate_deg_per_s", "cloud_extra_deg_per_s", "cloud_rate_deg_per_s"})
     rate = _keyframes("spin.rate_deg_per_s", sp.get("rate_deg_per_s", [[0.0, 0.0]]))
     out["spin"] = {"rate_deg_per_s": rate,
                    "cloud_extra_deg_per_s": _num("spin.cloud_extra_deg_per_s", sp.get("cloud_extra_deg_per_s", 0.0), lo=-60, hi=60)}
+    # round 6: the cloud shell's own rate as keyframes (deg/s, absolute), for a clip where the ground stops and the clouds keep
+    # moving (MV-1). When present it replaces rate + cloud_extra for the shell.
+    out["spin"]["cloud_rate_deg_per_s"] = _keyframes("spin.cloud_rate_deg_per_s", sp["cloud_rate_deg_per_s"]) if "cloud_rate_deg_per_s" in sp else None
+    if out["spin"]["cloud_rate_deg_per_s"] is not None and out["spin"]["cloud_extra_deg_per_s"] != 0.0:
+        raise SpecError("spin: give cloud_rate_deg_per_s or cloud_extra_deg_per_s, not both")
 
     # frames
     f = spec["frames"]
@@ -207,19 +221,19 @@ def validate(spec, data_dir=None, require_files=True):
     ly = spec.get("layers", {})
     _check_keys("layers", ly, set(LAYERS))
     layers = {k: _bool(f"layers.{k}", ly.get(k, d)) for k, d in
-              (("clouds", True), ("cloud_shadows", True), ("night_lights", True), ("atmosphere", True),
-               ("specular", True), ("stars", False))}
+              (("surface", True), ("clouds", True), ("cloud_shadows", True), ("night_lights", True), ("atmosphere", True),
+               ("specular", True), ("stars", False), ("lighting", True))}
     out["layers"] = layers
 
     # maps: which registry entry plays which role
     mp = spec.get("maps", {})
     _check_keys("maps", mp, {"day", "clouds", "night", "water_mask", "allow_procedural_clouds"})
-    maps = {"day": mp.get("day", "day_4k"), "clouds": mp.get("clouds", "clouds"),
+    maps = {"day": mp.get("day", "day_8k"), "clouds": mp.get("clouds", "clouds"),
             "night": mp.get("night", "night"), "water_mask": mp.get("water_mask", "water_mask"),
             "allow_procedural_clouds": _bool("maps.allow_procedural_clouds", mp.get("allow_procedural_clouds", False))}
-    if maps["day"] not in ("day_4k", "day_8k"):
-        raise SpecError("maps.day: must be 'day_4k' or 'day_8k'")
-    for role, want in (("clouds", ("clouds", "clouds_r5")), ("night", ("night",)), ("water_mask", ("water_mask",))):
+    if maps["day"] not in DAY_MAPS:
+        raise SpecError(f"maps.day: must be one of {list(DAY_MAPS)}")
+    for role, want in (("clouds", ("clouds",)), ("night", ("night",)), ("water_mask", ("water_mask",))):
         if maps[role] not in want:
             raise SpecError(f"maps.{role}: only {list(want)} registered")
     out["maps"] = maps
@@ -273,7 +287,7 @@ def validate(spec, data_dir=None, require_files=True):
         raise SpecError("night_lights: terminator_cos_full must be below terminator_cos_zero")
     # clouds
     cl = spec.get("clouds", {})
-    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength", "density"})
+    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength", "density", "interpolation"})
     out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.01), lo=1.0005, hi=1.05),
                      "opacity": _num("clouds.opacity", cl.get("opacity", 0.72), lo=0, hi=1),
                      "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.14), lo=0, hi=1),
@@ -284,7 +298,11 @@ def validate(spec, data_dir=None, require_files=True):
                      "detail_strength": _num("clouds.detail_strength", cl.get("detail_strength", 0.45), lo=0, hi=1),
                      # round 4: density > 0 drives coverage as optical depth, alpha = 1 - exp(-density * c), instead of the
                      # linear opacity ramp (0 keeps the old opacity mode)
-                     "density": _num("clouds.density", cl.get("density", 0.0), lo=0, hi=50)}
+                     "density": _num("clouds.density", cl.get("density", 0.0), lo=0, hi=50),
+                     # round 6: how the pass samples the 2048 px map. "linear" = bilinear (as the Cycles shader);
+                     # "catmull_rom" = bicubic through the texel centres, clamped to the map's own range: a sharper edge
+                     # for the same data, no invented detail
+                     "interpolation": _interp(cl.get("interpolation", "linear"))}
     if out["clouds"]["contrast_lo"] >= out["clouds"]["contrast_hi"]:
         raise SpecError("clouds: contrast_lo must be below contrast_hi")
     # stars
@@ -332,8 +350,8 @@ def validate(spec, data_dir=None, require_files=True):
             raise SpecError("atmosphere_pass.clouds_in_pass: the pass reproduces the cloud map only; set clouds.detail_strength 0 and no procedural clouds")
     if layers["cloud_shadows"] and not layers["clouds"]:
         raise SpecError("layers: cloud_shadows needs clouds")
-    if layers["specular"] and not (maps["day"] in ("day_4k", "day_8k")):
-        raise SpecError("layers.specular: needs a day map")
+    if layers["specular"] and not layers["surface"]:
+        raise SpecError("layers.specular: needs layers.surface (glint is a property of the day-map surface)")
 
     if require_files:
         needed = required_files(out)
@@ -383,15 +401,30 @@ ATMOSPHERE_PASS_KEYS = {
     "strat_aerosol_width_km": ("n", 1.0, 20.0),        # Gaussian sigma
     "strat_aerosol_angstrom": ("n", 0.0, 4.0),
     "strat_aerosol_g": ("n", 0.0, 0.99),
+    # round 6 (ART-DIRECTED, listed in the README): scale the in-scatter on rays that end on the ground or cloud shell,
+    # weighted by cos(view-to-normal)^power, so the lit disc centre loses veil and the limb keeps all of it
+    "disc_inscatter_scale": ("n", 0.0, 1.0),
+    "disc_inscatter_power": ("n", 0.5, 8.0),
     "night_side_floor": ("n", 0.0, 0.5),               # STATED night-side lightening: albedo x this on the dark side
     "lens_blur_px": ("n", 0.0, 3.0),                   # ART-DIRECTED lens softness (Gaussian sigma, pixels)
     "clouds_in_pass": ("b", None, None),               # end cloud-covered rays at the cloud shell, light clouds there
 }
 
+# keys added after round 5 may be left out of a shot: the default is "no change" (scale 1 = the round-5 in-scatter)
+ATMOSPHERE_PASS_DEFAULTS = {"disc_inscatter_scale": 1.0, "disc_inscatter_power": 2.0}
+
+
+def _interp(x):
+    if x not in ("linear", "catmull_rom"):
+        raise SpecError(f"clouds.interpolation: {x!r} is not linear or catmull_rom")
+    return x
+
 
 def validate_atmosphere_pass(ap):
     path = "atmosphere_pass"
-    _check_keys(path, ap, set(ATMOSPHERE_PASS_KEYS), required=tuple(sorted(ATMOSPHERE_PASS_KEYS)))
+    _check_keys(path, ap, set(ATMOSPHERE_PASS_KEYS),
+                required=tuple(sorted(set(ATMOSPHERE_PASS_KEYS) - set(ATMOSPHERE_PASS_DEFAULTS))))
+    ap = {**ATMOSPHERE_PASS_DEFAULTS, **ap}
     out = {}
     for k, (kind, lo, hi) in ATMOSPHERE_PASS_KEYS.items():
         if kind == "b":
@@ -422,7 +455,7 @@ def validate_atmosphere_pass(ap):
 
 def required_files(v):
     """Registry keys a validated spec needs on disk."""
-    need = [v["maps"]["day"]]
+    need = [v["maps"]["day"]] if v["layers"]["surface"] else []
     if v["layers"]["clouds"] and not v["maps"]["allow_procedural_clouds"]:
         need.append(v["maps"]["clouds"])
     if v["layers"]["night_lights"]:
@@ -430,6 +463,21 @@ def required_files(v):
     if v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"]):
         need.append("water_mask")
     return need
+
+
+def effective_sun_strength(v):
+    """Sun strength (W/m2 scene units) the render and the atmosphere pass actually use: zero when layers.lighting is off."""
+    return v["sun"]["strength"] if v["layers"]["lighting"] else 0.0
+
+
+def cloud_alpha_from_grey(grey, c):
+    """The documented transfer curve from the NASA cloud map's grey value (0..1) to the shell's coverage alpha.
+    c is the validated spec's "clouds" block: x = grey ** gamma; r = clamp((x - contrast_lo) / (contrast_hi - contrast_lo), 0, 1);
+    alpha = r * opacity when density is 0, else 1 - exp(-density * r). Scalar form of what earth_scene.py builds as shader
+    nodes and atmosphere_pass.CloudCover evaluates per ray (a test keeps the three equal)."""
+    x = max(grey, 0.0) ** c["gamma"]
+    r = min(1.0, max(0.0, (x - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"])))
+    return 1.0 - math.exp(-c["density"] * r) if c["density"] > 0 else r * c["opacity"]
 
 
 def load(path, data_dir=None, require_files=True):
@@ -507,8 +555,12 @@ def planet_matrix(v, t):
 
 
 def cloud_matrix(v, t):
-    psi = (initial_spin_offset_rad(v)
-           + math.radians(spin_angle_deg(v["spin"]["rate_deg_per_s"], t) + v["spin"]["cloud_extra_deg_per_s"] * t))
+    own = v["spin"].get("cloud_rate_deg_per_s")
+    if own is not None:      # the shell has its own rate keyframes (absolute deg/s)
+        ang = spin_angle_deg(own, t)
+    else:
+        ang = spin_angle_deg(v["spin"]["rate_deg_per_s"], t) + v["spin"]["cloud_extra_deg_per_s"] * t
+    psi = initial_spin_offset_rad(v) + math.radians(ang)
     return _mm(axis_matrix(v["axis"]), rot_z(psi))
 
 

@@ -125,7 +125,7 @@ def test_camera_rays_match_the_spec_target():
 
 
 # ---- spec ----
-@pytest.mark.parametrize("key", sorted(ES.ATMOSPHERE_PASS_KEYS))
+@pytest.mark.parametrize("key", sorted(set(ES.ATMOSPHERE_PASS_KEYS) - set(ES.ATMOSPHERE_PASS_DEFAULTS)))
 def test_spec_refuses_a_missing_parameter(key):
     raw = json.load(open(SHOTS[0]))
     del raw["atmosphere_pass"][key]
@@ -167,7 +167,7 @@ def test_clouds_low_and_without_grain_where_shown():
         v = ES.load(p, require_files=False)
         if v["layers"]["clouds"]:
             c = v["clouds"]
-            assert c["shell_radius"] <= 1.002 and c["density"] > 0 and c["detail_strength"] == 0.0
+            assert c["shell_radius"] <= 1.002 and c["detail_strength"] == 0.0 and (c["density"] > 0 or c["opacity"] > 0)
 
 
 def test_sky_light_is_blue_and_fades_after_sunset(atm):
@@ -328,12 +328,12 @@ def test_cloud_cover_reproduces_the_shader(tmp_path):
     from PIL import Image
     g = np.zeros((8, 16), dtype=np.uint8); g[:, 8:] = 255                         # east half (u > 0.5) fully cloudy
     v = ES.load(SHOTS[0], require_files=False)
-    Image.fromarray(g).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]])
+    Image.fromarray(g).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]], format="TIFF")   # NASA's cloud map is a TIFF
     cc = A.CloudCover(v, str(tmp_path))
     c = v["clouds"]
     q = np.array([[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]])                             # lon +90 (u 0.75), lon -90 (u 0.25)
     al = cc.alpha(q)
-    assert al[0] == pytest.approx(1.0 - math.exp(-c["density"])) and al[1] == 0.0
+    assert al[0] == pytest.approx(ES.cloud_alpha_from_grey(1.0, c)) and al[0] > 0.9 and al[1] == 0.0
 
 
 def test_clouds_in_the_pass_are_lit_whiter_than_the_ground(atm):
@@ -354,14 +354,25 @@ def test_clouds_in_pass_refuses_procedural_detail():
 
 
 def test_cloud_cover_matches_a_partial_value(tmp_path):
-    """Map value 0.5: alpha = 1 - exp(-density x clamp((0.5^gamma - lo) / (hi - lo))), as the Cycles shader."""
+    """Map value 0.5: alpha follows the documented transfer curve (earth_spec.cloud_alpha_from_grey), as the Cycles shader."""
     from PIL import Image
     v = ES.load(SHOTS[0], require_files=False)
-    Image.fromarray(np.full((8, 16), 128, dtype=np.uint8)).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]])
+    Image.fromarray(np.full((8, 16), 128, dtype=np.uint8)).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]], format="TIFF")
     c = v["clouds"]
-    g = (128 / 255) ** c["gamma"]
-    want = 1 - math.exp(-c["density"] * min(1, max(0, (g - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"]))))
+    want = ES.cloud_alpha_from_grey(128 / 255, c)
+    assert 0.0 < want < 1.0
     assert A.CloudCover(v, str(tmp_path)).alpha(np.array([[1.0, 0.0, 0.0]]))[0] == pytest.approx(want, rel=1e-9)
+
+
+def test_cloud_transfer_curve_in_both_modes_and_at_its_ends():
+    c = {"gamma": 1.0, "contrast_lo": 0.03, "contrast_hi": 0.85, "opacity": 0.5, "density": 0.0}
+    f = ES.cloud_alpha_from_grey
+    assert f(0.0, c) == 0.0 and f(0.03, c) == 0.0 and f(0.85, c) == pytest.approx(0.5) and f(1.0, c) == pytest.approx(0.5)
+    assert f(0.44, c) == pytest.approx(0.25)                                        # linear in between: (0.44 - 0.03) / 0.82 x 0.5
+    d = {**c, "density": 2.0}
+    assert f(0.85, d) == pytest.approx(1.0 - math.exp(-2.0)) and f(0.0, d) == 0.0   # optical-depth form
+    vals = [f(x / 20.0, c) for x in range(21)]
+    assert vals == sorted(vals)                                                      # monotonic
 
 
 def test_stratospheric_aerosol_layer():
@@ -378,3 +389,58 @@ def test_stratospheric_aerosol_layer():
     o = np.array([0.0, -1.2, 1.0 + 12.0 / R_KM]); d = np.array([[0.0, 1.0, 0.0]])
     S = a.integrate(o, d, sun, 5.0, 32)[1][0]; S0 = none.integrate(o, d, sun, 5.0, 32)[1][0]
     assert 0.8 <= S[2] / S[0] <= 1.2 and S0[2] / S0[0] > 1.4
+
+
+def test_disc_inscatter_scale_lowers_the_disc_centre_and_leaves_the_limb():
+    """Round 6 (art-directed veil control): scale 1 is the round-5 pass exactly; a lower scale removes in-scatter from rays that
+    end on the ground in proportion to cos(view-to-normal)^power, so the disc centre loses most and the limb keeps all."""
+    v = ES.load(SHOTS[0], require_files=False)
+    v["render"]["width"], v["render"]["height"] = 96, 54
+    v["atmosphere_pass"] = {**v["atmosphere_pass"], "clouds_in_pass": False, "disc_inscatter_scale": 1.0}
+    base = A.compute(v)
+    v["atmosphere_pass"] = {**v["atmosphere_pass"], "disc_inscatter_scale": 0.5, "disc_inscatter_power": 2.0}
+    lowered = A.compute(v)
+    assert np.array_equal(base["T"], lowered["T"]) and np.array_equal(base["coverage"], lowered["coverage"])
+    assert (lowered["S"] <= base["S"] + 1e-15).all()
+    hit = base["coverage"] >= 1.0
+    ys, xs = np.nonzero(hit)
+    cy, cx = int(ys.mean()), int(xs.mean())
+    ratio_centre = lowered["S"][cy, cx].sum() / base["S"][cy, cx].sum()
+    assert 0.45 < ratio_centre < 0.62                                 # about the scale at the sub-camera point
+    # rays that miss the ground (the limb band and the sky) are not touched at all
+    miss = base["coverage"] <= 0.0
+    assert np.array_equal(base["S"][miss], lowered["S"][miss])
+    # the nearest-the-edge ground pixel keeps more of its in-scatter than the centre pixel
+    d2 = (ys - cy) ** 2 + (xs - cx) ** 2
+    ey, ex = ys[np.argmax(d2)], xs[np.argmax(d2)]
+    ratio_edge = lowered["S"][ey, ex].sum() / max(base["S"][ey, ex].sum(), 1e-30)
+    assert ratio_edge > ratio_centre
+
+
+def test_cloud_interpolation_catmull_rom_is_sharper_and_stays_inside_the_map_range(tmp_path):
+    from PIL import Image
+    g = np.zeros((8, 16), dtype=np.uint8); g[:, 8:] = 255
+    v = ES.load(SHOTS[0], require_files=False)
+    Image.fromarray(g).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]], format="TIFF")
+    lin = A.CloudCover(v, str(tmp_path))
+    v2 = {**v, "clouds": {**v["clouds"], "interpolation": "catmull_rom"}}
+    cat = A.CloudCover(v2, str(tmp_path))
+    c = v["clouds"]
+    lon = np.radians(np.linspace(-6.0, 6.0, 41))                      # across the step at lon 0 (u = 0.5), on the equator
+    q = np.stack([np.cos(lon), np.sin(lon), np.zeros_like(lon)], axis=1)
+    a_lin, a_cat = lin.alpha(q), cat.alpha(q)
+    top = ES.cloud_alpha_from_grey(1.0, c)
+    assert a_cat.min() >= -1e-12 and a_cat.max() <= top + 1e-12       # no overshoot past the map's own range
+    width = lambda a: ((a > 0.1 * top) & (a < 0.9 * top)).sum()      # samples inside the 10 to 90 per cent rise
+    assert width(a_cat) <= width(a_lin)
+    with pytest.raises(ES.SpecError, match="interpolation"):
+        ES.validate({**json.load(open(SHOTS[0])), "clouds": {**json.load(open(SHOTS[0]))["clouds"], "interpolation": "lanczos"}},
+                    require_files=False)
+
+
+def test_round_six_keys_may_be_left_out_and_then_change_nothing():
+    raw = json.load(open(SHOTS[0]))
+    for k in ES.ATMOSPHERE_PASS_DEFAULTS:
+        raw["atmosphere_pass"].pop(k, None)
+    out = ES.validate(raw, require_files=False)["atmosphere_pass"]
+    assert out["disc_inscatter_scale"] == 1.0 and out["disc_inscatter_power"] == 2.0

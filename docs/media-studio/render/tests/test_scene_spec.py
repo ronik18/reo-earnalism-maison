@@ -83,14 +83,14 @@ def test_missing_data_files_refused(tmp_path):
         ES.validate(s, data_dir=str(tmp_path))
     with pytest.raises(ES.SpecError, match="data_dir is required"):
         ES.validate(s)
-    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x")
+    (tmp_path / ES.DATA_FILES["day_8k"]).write_bytes(b"x")
     (tmp_path / ES.DATA_FILES["clouds"]).write_bytes(b"x")
     ES.validate(s, data_dir=str(tmp_path))       # now present
 
 
 def test_procedural_clouds_need_explicit_opt_in(tmp_path):
     s = base(); s["layers"]["clouds"] = True; s["layers"]["cloud_shadows"] = False
-    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x")
+    (tmp_path / ES.DATA_FILES["day_8k"]).write_bytes(b"x")
     with pytest.raises(ES.SpecError, match="clouds"):
         ES.validate(s, data_dir=str(tmp_path))
     s["maps"] = {"allow_procedural_clouds": True}
@@ -306,7 +306,7 @@ def test_round2_keys_accept_good_values(path, value):
 
 def test_water_mask_needed_for_suppressed_night_lights(tmp_path):
     s = base(); s["layers"]["night_lights"] = True
-    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
+    (tmp_path / ES.DATA_FILES["day_8k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
     with pytest.raises(ES.SpecError, match="water_mask"):
         ES.validate(s, data_dir=str(tmp_path))
     s["night_lights"] = {"suppress_water": False}
@@ -436,7 +436,7 @@ def test_soft_night_lights_need_the_derived_map(tmp_path):
     s = base(); s["layers"]["night_lights"] = True; s["night_lights"] = {"soft": True, "suppress_water": False}
     v = ES.validate(s, require_files=False)
     assert "night_soft" in ES.required_files(v) and "night" not in ES.required_files(v)
-    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
+    (tmp_path / ES.DATA_FILES["day_8k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
     with pytest.raises(ES.SpecError, match="night_soft.png"):
         ES.validate(s, data_dir=str(tmp_path))
     (tmp_path / ES.DATA_FILES["night_soft"]).write_bytes(b"x")
@@ -466,11 +466,11 @@ def test_limb_views_have_reddening_and_no_cloud_sheet():
         assert ap["mie_scattering_per_m"] > 0                  # aerosol layer (round 3: art-directed warm layer)
         # Rewritten in round 5 (the round-4 review asks for a low cloud shell in the limb views so cloud tops silhouette
         # against the warm layer). Round 3-4 check: no cloud layer (a 1.01 R shell rendered without the pass read as a
-        # lid). Now: a cloud layer only as a low shell (at most 1.002 R, about 13 km) from the cleaned map, without
+        # lid). Now: a cloud layer only as a low shell (at most 1.002 R, about 13 km) from NASA's cloud map, without
         # procedural detail, ended and lit inside the atmosphere pass.
         if v["layers"]["clouds"]:
             assert v["clouds"]["shell_radius"] <= 1.002 and v["clouds"]["detail_strength"] == 0.0
-            assert ap["clouds_in_pass"] and v["maps"]["clouds"] == "clouds_r5"
+            assert ap["clouds_in_pass"] and v["maps"]["clouds"] == "clouds"
 
 
 def test_night_views_have_no_ambient_fill_and_soft_lights():
@@ -482,8 +482,8 @@ def test_night_views_have_no_ambient_fill_and_soft_lights():
 def test_r04_cloud_shell_is_thin_and_low():
     v = _shot("ref-r04.json")
     assert v["clouds"]["shell_radius"] <= 1.002               # small shadow offset: no extruded look (round 4: 1.0015)
-    # round 3 capped the linear opacity at 0.65; round 4 drives coverage as optical depth (no grey veil) with no grain
-    assert v["clouds"]["density"] > 0 and v["clouds"]["detail_strength"] == 0.0
+    # round 3 capped the linear opacity at 0.65; round 6 drives coverage from NASA's grey value through the documented transfer curve, with no grain
+    assert v["clouds"]["detail_strength"] == 0.0 and (v["clouds"]["density"] > 0 or v["clouds"]["opacity"] > 0)
 
 
 def test_r01_exposed_below_clipping_and_rough_water():

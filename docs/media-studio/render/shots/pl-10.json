@@ -1,0 +1,140 @@
+{
+ "name": "pl-10",
+ "seed": 410,
+ "notes": "PL-10: night side, centred 35 N 70 E, 2.95 R, vertical FOV 43 deg, Sun 150 deg from the view axis on bearing 45 deg (CHOSEN, upper right; subsolar -11.95 N -131.19 E): a thin lit crescent at the upper right limb. NASA cloud layer, restrained soft night lights, night side lightened (floor 0.02, to be stated in the credit).",
+ "camera": {
+  "position": [
+   1.431364997,
+   2.270765837,
+   1.223648952
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 25.70381,
+  "up": [
+   0.397788507,
+   0.0,
+   0.917477141
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   -0.673447157,
+   -0.73626182,
+   0.066237898
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 70.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": true,
+  "cloud_shadows": true,
+  "night_lights": true,
+  "stars": false,
+  "atmosphere": false
+ },
+ "maps": {
+  "day": "day_8k",
+  "clouds": "clouds"
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_power": 2.0,
+  "night_side_floor": 0.02,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": 0.0,
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
+ },
+ "surface": {
+  "saturation": 0.85,
+  "value": 0.9
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
+ },
+ "night_lights": {
+  "strength": 0.6,
+  "gamma": 1.6,
+  "ambient": 0.0,
+  "soft": true
+ }
+}

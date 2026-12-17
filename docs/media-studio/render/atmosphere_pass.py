@@ -473,9 +473,9 @@ def pixel_dirs(v, xs, ys):
 
 
 class CloudCover:
-    """The cloud layer's coverage alpha, reproduced in numpy from the same derived map and the same formula as the
-    Cycles cloud shader in earth_scene.py (greyscale -> ^gamma -> map range contrast_lo..contrast_hi -> optical depth
-    alpha = 1 - exp(-density x c)), so the pass can end a cloud-covered ray at the shell and light the cloud there.
+    """The cloud layer's coverage alpha, reproduced in numpy from the same NASA cloud map and the same formula as the
+    Cycles cloud shader in earth_scene.py (greyscale -> ^gamma -> map range contrast_lo..contrast_hi -> alpha = opacity x c, or
+    the optical-depth form 1 - exp(-density x c) when density > 0; earth_spec.cloud_alpha_from_grey is the scalar form), so the pass can end a cloud-covered ray at the shell and light the cloud there.
     The procedural detail noise cannot be reproduced, so clouds_in_pass needs detail_strength 0 (spec check)."""
 
     def __init__(self, v, data_dir):
@@ -496,10 +496,25 @@ class CloudCover:
         y = (1.0 - vv) * Hh - 0.5                              # image rows run top to bottom, Blender's v bottom to top
         x0 = np.floor(x).astype(np.int64); y0 = np.floor(y).astype(np.int64)
         fx = x - x0; fy = y - y0
-        xa, xb = x0 % Ww, (x0 + 1) % Ww                        # REPEAT
-        ya, yb = np.clip(y0, 0, Hh - 1), np.clip(y0 + 1, 0, Hh - 1)
-        g = (self.img[ya, xa] * (1 - fx) * (1 - fy) + self.img[ya, xb] * fx * (1 - fy)
-             + self.img[yb, xa] * (1 - fx) * fy + self.img[yb, xb] * fx * fy)
+        if self.c.get("interpolation", "linear") == "catmull_rom":
+            def wts(f):
+                f2, f3 = f * f, f * f * f
+                return [(-0.5 * f3 + f2 - 0.5 * f), (1.5 * f3 - 2.5 * f2 + 1.0), (-1.5 * f3 + 2.0 * f2 + 0.5 * f),
+                        (0.5 * f3 - 0.5 * f2)]
+            wx, wy = wts(fx), wts(fy)
+            g = 0.0
+            for j in range(4):
+                ya = np.clip(y0 + j - 1, 0, Hh - 1)
+                row = 0.0
+                for i in range(4):
+                    row = row + wx[i] * self.img[ya, (x0 + i - 1) % Ww]
+                g = g + wy[j] * row
+            g = np.clip(g, 0.0, 1.0)                           # no overshoot past the map's own range
+        else:
+            xa, xb = x0 % Ww, (x0 + 1) % Ww                    # REPEAT
+            ya, yb = np.clip(y0, 0, Hh - 1), np.clip(y0 + 1, 0, Hh - 1)
+            g = (self.img[ya, xa] * (1 - fx) * (1 - fy) + self.img[ya, xb] * fx * (1 - fy)
+                 + self.img[yb, xa] * (1 - fx) * fy + self.img[yb, xb] * fx * fy)
         c = self.c
         g = np.power(np.maximum(g, 0.0), c["gamma"])
         r = np.clip((g - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"]), 0.0, 1.0)
@@ -530,7 +545,7 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
     M = scaled_frame(v, t)
     o = M @ np.array(v["camera"]["position"], dtype=np.float64)
     s = M @ np.array(v["sun"]["direction"], dtype=np.float64); s /= np.linalg.norm(s)
-    e_sun = float(v["sun"]["strength"])
+    e_sun = float(ES.effective_sun_strength(v))
     W, H = v["render"]["width"], v["render"]["height"]
     nv = int(ap["view_samples"])
     use_sky = bool(ap["sky_irradiance"])
@@ -561,10 +576,30 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
             out[hit_] = add
         return out
 
+    dsc = float(ap["disc_inscatter_scale"]); dpw = float(ap["disc_inscatter_power"])
+
+    def veil_scale(d_, r_):
+        """Round 6 (art-directed): in-scatter factor 1 - (1 - scale) x cos^power, cos = view-to-normal at the surface hit
+        (radius r_ in equatorial radii); rays that miss the surface keep the full in-scatter (the limb is untouched)."""
+        if dsc >= 1.0:
+            return None
+        a_ = np.einsum('ij,ij->i', d_, d_); bq = d_ @ o; c0 = float(o @ o)
+        disc = bq * bq - a_ * (c0 - r_ * r_)
+        ok = disc >= 0
+        t_ = (-bq - np.sqrt(np.maximum(disc, 0.0))) / a_
+        q = o[None, :] + t_[:, None] * d_
+        qn = q / np.linalg.norm(q, axis=1, keepdims=True)
+        cosv = np.clip(-np.einsum('ij,ij->i', qn, d_) / np.sqrt(a_), 0.0, 1.0)
+        w = np.where(ok & (t_ > 0), cosv ** dpw, 0.0)
+        return 1.0 - (1.0 - dsc) * w
+
     def trace(dw):
         """T, S, Ts, sky (n, 3), ground hit (n,), shell hit (n,), cloud alpha (n,) for world directions dw."""
         d = dw @ M.T
         Tg, Sg, Tsg, hg, mg = atm.integrate(o, d, s, e_sun, nv)
+        vs = veil_scale(d, 1.0)
+        if vs is not None:
+            Sg = Sg * vs[:, None]
         skg = sky_of(mg, hg)
         n = d.shape[0]
         al = np.zeros(n); sh = np.zeros(n, dtype=bool)
@@ -572,6 +607,9 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
             return Tg, Sg, Tsg, skg, hg, sh, al
         Tc, Sc, Tsc, hc, mc = atm.integrate(o, d, s, e_sun, nv, r_ground=rc)
         sh = hc
+        vs = veil_scale(d, rc)
+        if vs is not None:
+            Sc = Sc * vs[:, None]
         if hc.any():
             a_ = o @ o; bq = d[hc] @ o; aq = np.einsum('ij,ij->i', d[hc], d[hc])
             tq = (-bq - np.sqrt(np.maximum(bq * bq - aq * (a_ - rc * rc), 0.0))) / aq

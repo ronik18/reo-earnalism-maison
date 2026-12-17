@@ -1,4 +1,129 @@
-# Assets and licence ledger (render lane: shot A and the Earth scene, sections 8 to 13)
+# Assets and licence ledger (render lane)
+
+## 0. Round 6 dataset record (current, 2026-12-17). Sections 1 to 16 below are history.
+
+Status: licence position recorded. Clearance: recorded, decided in the rights ledger (P0-12). Nothing in this file is a
+rights clearance for any region; the owner's rights ledger decides it for IN, US, GB, SG, PH and TH.
+
+Scope of what is claimed: United States copyright position only. NASA's media usage policy speaks of United States
+copyright; it is not a statement about any other country's law. No NASA logo, insignia or identifier is used anywhere in the
+render path. Credit is a plain source line. There is no endorsement by NASA and no endorsement is implied; there is no claim of
+endorsement in any caption. A frame produced here is "rendered by Earnalism from NASA data"; it is never NASA imagery, and no
+render, derived map or still may be described as such.
+
+Round 5 and earlier used Wikimedia Commons copies and an estimated cloud map. Those are history only (sections 1 to 16) and no
+shot file refers to them any more. Round 6 takes imagery only from NASA hosts.
+
+### 0.1 Policy and listing pages (read first-hand)
+
+| Page | Fetched | Result | sha256 |
+|---|---|---|---|
+| https://www.nasa.gov/nasa-brand-center/images-and-media/ (media usage policy) | 2026-12-17 11:38 UTC | HTTP 200, 319,095 bytes | `f510ebbdaf6789a39e8684c2124a131c6448ff5e8e0c0c06f4e1c5a9221fa922` |
+| https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/ (day maps) | 2026-12-17, 11:35 to 11:38 UTC (principal) | HTTP 200, 384,448 bytes, "Page Last Updated Dec 17, 2025" | `617966b786807e02edb789edbed509c242735eeb82a9b59d686e6d48f653276c` |
+| https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/ (collection and clouds) | 2026-12-17, 11:35 to 11:38 UTC (principal) | HTTP 200, 332,194 bytes, "Last Updated Dec 18, 2025" | `9ed25f911ae4ced9864893cc297ed40da101262255e78a5605f9f5623e217df1` |
+
+Usage conditions, quoted exactly from the media usage policy page:
+
+- "NASA content – images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format – generally are not subject to copyright in the United States."
+- "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission. NASA should be acknowledged as the source of the material."
+- "If the NASA material is to be used for commercial purposes, including advertisements, it must not explicitly or implicitly convey NASA's endorsement of commercial goods or services."
+- "The NASA Insignia, Logotype, identifiers, and imagery are not in the public domain. The use of the Insignia, Logotype and NASA identifiers is protected by law"
+- "NASA occasionally uses copyright-protected material of third parties with permission on its website. Those images will be marked identified as copyright protected with the name of the copyright holder."
+
+What the collection page says about the files: "These images are freely available to educators, scientists, museums, and the
+public." and "The cloud image is a composite of two days of imagery collected in visible light wavelengths and a third day of
+thermal infra-red imagery over the poles." Neither the base-map page nor the collection page marks the three files as third-party
+copyright material. Credit line as the collection page gives it: "NASA Goddard Space Flight Center Image by Reto Stöckli (land
+surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and
+technical support: MODIS Land Group ; MODIS Science Data Support Team ; MODIS Atmosphere Group ; MODIS Ocean Group Additional
+data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense
+Meteorological Satellite Program (city lights)." The base-map page showed no separate credit block, so the credit line is taken
+from the collection page and applies to the family. Third-party named in that line: USGS (topography, Antarctica) and DMSP (city
+lights), as data providers; the page does not mark them as copyright-protected.
+
+Projection of all three files: plate carree (equirectangular), 2:1, longitude -180 to 180 left to right, latitude 90 to -90 top
+to bottom, north up. Confirmed by landmarks, not only assumed: `check_registration.py` and `tests/test_registration.py`
+test known points (coast, desert, city light) in each map and fail on a half-map shift or a vertical flip.
+
+### 0.2 The three NASA textures in the render path
+
+Common to each row: host assets.science.nasa.gov; Page that lists it is given in the row; fetched 2026-12-17 (UTC times
+given); credit line as in 0.1; usage conditions as quoted in 0.1; clearance: recorded, decided in the rights ledger (P0-12).
+Pinned in `fetch_earth_map.py` (size, pixel size and sha256 are checked; exit status 1 on any mismatch; a mismatching file is
+not kept). Reproduce with `python fetch_earth_map.py <data dir>`.
+
+**world.200401.3x5400x2700.jpg** (Blue Marble Next Generation, January 2004, 5400 x 2700)
+
+| Item | Value |
+|---|---|
+| URL | https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x5400x2700.jpg |
+| Page that lists it | https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/ |
+| Fetched | fetched 2026-12-17, 11:35 to 11:38 UTC (by the principal; Last-Modified Tue, 16 Dec 2025 02:07:50 GMT) |
+| HTTP | HTTP 200 |
+| Bytes | 1,884,678 |
+| Pixel size | 5400 x 2700, RGB JPEG |
+| sha256 | `99f5faad74efe985fbf1714c8be7296ca9999759a1215b65f99b7f1df278dde5` |
+| Use | day colour map for working copies and registration checks; the renders use the 8192 copy below |
+
+**world.200401.3x21600x10800.jpg** (Blue Marble Next Generation, January 2004, 21600 x 10800)
+
+| Item | Value |
+|---|---|
+| URL | https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg |
+| Page that lists it | https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/ |
+| Fetched | fetched 2026-12-17, 11:39:35 to 11:39:37 UTC (Last-Modified Tue, 16 Dec 2025 02:07:53 GMT) |
+| HTTP | HTTP 200 |
+| Bytes | 23,716,627 |
+| Pixel size | 21600 x 10800, RGB JPEG |
+| sha256 | `c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d` |
+| Use | read directly for the two close views (R04, PL-11 and R06); the source of the 8192 working copy |
+
+**cloud_combined_2048.tif** (Blue Marble cloud composite, 2048 x 1024)
+
+| Item | Value |
+|---|---|
+| URL | https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif |
+| Page that lists it | https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/ |
+| Fetched | fetched 2026-12-17, 11:35 to 11:38 UTC (by the principal) |
+| HTTP | HTTP 200 |
+| Bytes | 2,687,040 |
+| Pixel size | 2048 x 1024, RGB TIFF (LZW, 72 dpi), grey (R = G = B) |
+| sha256 | `cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c` |
+| Use | the cloud layer: grey value to cover through a documented curve, no invented detail |
+
+Not obtained: **cloud_combined_8192.tif**, https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.tif
+(eoimages.gsfc.nasa.gov). Attempts: 11:35 UTC and 11:36 UTC by the principal, and 11:39:41 UTC and 11:40:24 UTC by this lane, 30 s
+apart; each ended with "curl: (35) Recv failure: Connection reset by peer" and zero bytes. The owner saw "service unavailable"
+at the same address. Not worked around and no other source used; the 2048 file is used. The copies on assets.science.nasa.gov
+answer 404.
+
+### 0.3 What was derived, and how
+
+| Derived file (in DATA_DIR, not in the repository) | From | Command | Bytes | sha256 |
+|---|---|---|---|---|
+| `day_8192.png` (8192 x 4096, lossless PNG) | the 21600 file | `python -I derive_day_8k.py world.200401.3x21600x10800.jpg day_8192.png` (Pillow 13.0.0 Lanczos, nothing sharpened) | 21,708,914 | `1df335cd1c3eb07856bb34d09ed18eaf276e0d3cb2f0a8cd7a28d579fa2cbf11` |
+| `water_mask.png` (heuristic) | `day_8192.png` | `python derive_water_mask.py day_8192.png water_mask.png`; water fraction 0.649 (real: about 0.71), so it misses shallow seas; it only steers specular glint | 1,642,496 | `8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38` |
+
+The cloud map is not resampled or edited. In `earth_spec.cloud_alpha_from_grey` its grey value g becomes cover:
+x = g^gamma, r = clamp((x - lo) / (hi - lo), 0, 1), alpha = r times opacity (or 1 - exp(-density r)); the round 6 shots use gamma
+1.0, lo 0.03, hi 0.85, opacity 1.0, and add no detail (`detail_strength` 0). The map is sampled bilinearly. The shell sits at
+1.0015 R. The estimated cloud maps of rounds 1 to 5 are not in the render path.
+
+Facts about the data that the film must not hide: the ocean in the Blue Marble base map is a flat very dark navy, so the sea
+is darker than in rounds 1 to 5; the cloud composite includes a thermal infrared part over the poles, so Antarctica and the Arctic
+read as cloud; the 2048 px cloud map is about 20 km per pixel and looks soft in close views.
+
+### 0.4 Night lights and other maps keep their own rows
+
+| Item | Status |
+|---|---|
+| `night_lights.jpg` (683,992 bytes, sha256 `b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb`) | NOT fetched from a NASA host. It is the Commons copy (`File:The earth at night.jpg`, 3840 px thumbnail) of NASA Earth Observatory's Black Marble 2012; the record is in section 10 below. It is therefore outside the round 6 NASA-host rule, kept because the plan needs night lights, and flagged for the rights ledger. A NASA-host copy has not been fetched. |
+| `night_soft.png` (sha256 `9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e`) | derived from `night_lights.jpg` by `derive_night_soft.py`; same status as its source. |
+| Stars | procedural, from `earth_spec` (no catalogue, no image). |
+
+---
+
+# History: rounds 1 to 5 (superseded by section 0)
 
 Status: licence recorded, clearance pending. Nothing here is a rights clearance. Clearance for
 publication is the owner's decision. All times are UTC from `date -u` on the render box on 2026-12-16.
