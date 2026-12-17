@@ -569,7 +569,7 @@ def test_soft_threshold_routes_to_the_cheaper_qualified_model(env, fake, capsys,
 
 
 def test_economy_that_cannot_cover_every_item_holds(env, fake, capsys, tmp_path):
-    env.review["min_output_tokens_per_item"] = env.review["economy_max_output_tokens"] // 4 + 1   # 4 items: over the cap
+    env.review.update(economy_max_output_tokens=1024, min_output_tokens_per_item=300)   # 4 items need 1,200
     env.save()
     f = fake(None)
     packet, out = claims_packet(tmp_path / "pk"), tmp_path / "out"
