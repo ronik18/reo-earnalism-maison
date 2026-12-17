@@ -17,7 +17,7 @@
   ],
   "source": "script-v7.md front matter; draft contract E4; AGENTS.md owner amendment of 29 November 2026"
  },
- "promise": "",
+ "promise": "The film answers what would happen if Earth stopped rotating as three separate cases, says what is known, what is computed and what nobody has modelled, and makes no forecast.",
  "journey": [],
  "requirements": [
   {
@@ -124,9 +124,9 @@
    "area": "fact",
    "kind": "objective",
    "mandatory": true,
-   "text": "Disputed claims (magnetic field, climate of a stopped Earth, the Esri map) are voiced as uncertain; no sentence states them as settled.",
-   "threshold": "every sentence resting on F-14, F-17, F-19 or F-20 contains an uncertainty marker",
-   "procedure": "List the sentences that cite F-14, F-17, F-19 and F-20 in the final script; each must contain an uncertainty marker."
+   "text": "Uncertain topics are voiced as uncertain; no sentence states them as settled. The topics are the magnetic field section, how hot and how cold a year-long day would be, and the weather picture.",
+   "threshold": "every sentence of script v7 on lines 88, 89, 95 to 100 (cites F-17.2, F-17.3, F-17.4, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit or is a source statement as quoted; the three [unknown] sentences (lines 52, 79, 101) are spoken",
+   "procedure": "List these sentences in the final script; the independent reviewer confirms each contains or sits beside an uncertainty marker. Line numbers are those of script-v7.md and move if the script changes."
   },
   {
    "id": "R-A6",
@@ -180,7 +180,7 @@
    "mandatory": true,
    "text": "Direction continuity: after the stop, air and water move east relative to the ground in every shot.",
    "threshold": "zero shots where air or water moves west relative to the ground after the stop",
-   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath (shots 06 and 08 in the draft's numbering; renumber against the approved shot plan)."
+   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath; shot numbers are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved)."
   },
   {
    "id": "R-B5",
@@ -205,17 +205,17 @@
    "area": "narration",
    "kind": "objective",
    "mandatory": true,
-   "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate no more than [3%].",
-   "threshold": "word error rate no more than [3%] (bracketed in the draft: not yet decided)",
-   "procedure": "Transcribe the master and diff it to the script."
+   "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate of no more than 3 per cent, measured after normalising numbers, units and punctuation the same way on both sides.",
+   "threshold": "word error rate no more than 3 per cent after normalisation",
+   "procedure": "Transcribe the master and diff it to the script; the normalisation rule (numbers, units, punctuation) is written in the measurement record and applied to both texts."
   },
   {
    "id": "R-C2",
    "area": "sound",
    "kind": "objective",
    "mandatory": true,
-   "text": "Loudness: integrated [-14 LUFS +/- 1], true peak no higher than [-1 dBTP] (YouTube target), narration-only passages no lower than [-18 LUFS short-term].",
-   "threshold": "integrated [-14 LUFS +/- 1]; true peak no higher than [-1 dBTP]; narration-only short-term no lower than [-18 LUFS] (bracketed in the draft: not yet decided)",
+   "text": "Loudness, the production's own target: integrated -14 LUFS plus or minus 1, true peak no higher than -1 dBTP, narration-only passages no lower than -18 LUFS short-term. The platform's own loudness figure has not been read at first hand.",
+   "threshold": "integrated -14 LUFS +/- 1; true peak no higher than -1 dBTP; narration-only short-term no lower than -18 LUFS",
    "procedure": "ffmpeg ebur128 on the master."
   },
   {
@@ -223,8 +223,8 @@
    "area": "sound",
    "kind": "objective",
    "mandatory": true,
-   "text": "Music and effects stay at least [12 LU] below the narration while speech is present.",
-   "threshold": "at least [12 LU] below narration (bracketed in the draft: not yet decided)",
+   "text": "Music and effects stay at least 12 LU below the narration while speech is present.",
+   "threshold": "at least 12 LU below narration while speech is present",
    "procedure": "Stem measurement."
   },
   {
@@ -239,19 +239,19 @@
   {
    "id": "R-D1",
    "area": "animation",
-   "kind": "objective",
+   "kind": "subjective",
    "mandatory": true,
-   "text": "No static hold longer than [6 s]; some change (motion, cut, camera, text) every [6 s].",
-   "threshold": "no run below the motion threshold longer than [6 s] (bracketed in the draft: not yet decided)",
-   "procedure": "Frame-difference script on the master; flags any run below a motion threshold."
+   "text": "No interval longer than 6 s in which nothing on screen changes (no motion, cut, camera move, or new graphic or text). Continuous visible motion, for example a turning globe, counts as change.",
+   "threshold": "zero intervals longer than 6 s with no change on screen",
+   "procedure": "Judged on the master by the independent reviewer, with timestamps. A frame-difference script may be used as an aid; it is not the judge."
   },
   {
    "id": "R-D2",
    "area": "story",
    "kind": "objective",
    "mandatory": true,
-   "text": "The hook states the question and a concrete stake within [15 s].",
-   "threshold": "question and a concrete stake stated by [15 s] (bracketed in the draft)",
+   "text": "The hook states the question and a concrete stake within 15 s.",
+   "threshold": "question and a concrete stake stated by 15 s",
    "procedure": "Timestamp check on the master."
   },
   {
@@ -259,27 +259,27 @@
    "area": "platform",
    "kind": "objective",
    "mandatory": true,
-   "text": "Runtime between [8:00 and 10:00].",
-   "threshold": "duration between [8:00 and 10:00] (bracketed in the draft)",
-   "procedure": "Duration metadata of the master. The shot plan's title and end cards sit outside the narration runtime (see the shot plan's basis)."
+   "text": "Master duration between 8:00 and 10:00, including the title and end cards.",
+   "threshold": "master duration between 8:00 and 10:00 including the title and end cards",
+   "procedure": "Duration metadata of the master."
   },
   {
    "id": "R-D4",
    "area": "visual",
    "kind": "objective",
    "mandatory": true,
-   "text": "Lane mix within [+/-5 percentage points] of 55/25/20 or a recorded reason.",
-   "threshold": "within [+/-5 percentage points] of 55/25/20, or a recorded reason (bracketed in the draft; the target is not decided, see the preparation note)",
-   "procedure": "Manifest totals against the rendered timeline."
+   "text": "Rendered Earth plates (the earth-scene lane, alone or under vector overlays) carry at least [share to be set before the freeze from render timings, decision P0-07] of the picture seconds. No generative shot unless the contract is revised before production of that shot (decision AD-19).",
+   "threshold": "rendered Earth plates carry at least [share to be set before the freeze from render timings, decision P0-07] of the picture seconds; zero generative shots unless the contract is revised first",
+   "procedure": "Shot-plan lane totals against the rendered timeline of the master."
   },
   {
    "id": "R-D5",
    "area": "animation",
    "kind": "subjective",
    "mandatory": true,
-   "text": "Temporal coherence: no flicker, morphing or identity drift in generative shots beyond a recorded tolerance.",
-   "threshold": "zero defects beyond the recorded tolerance (the tolerance is not recorded in the draft)",
-   "procedure": "Independent multimodal review at timestamp level."
+   "text": "Temporal coherence in every shot, rendered or generative: no visible flicker, popping, morphing or identity drift at normal playback.",
+   "threshold": "zero open high defects of this kind",
+   "procedure": "Judged by the independent reviewer at normal playback, with timestamps; each defect recorded with prove-defect."
   },
   {
    "id": "R-E1",
@@ -304,9 +304,9 @@
    "area": "rights",
    "kind": "subjective",
    "mandatory": true,
-   "text": "The narrator voice is a synthetic voice; the YouTube altered-or-synthetic-content disclosure decision is made and logged. Draft proposal: disclose Yes if realistic generated footage of real-looking events or places remains in the final cut (draft shots 02, 05, 06, 08, 12, 14, 17, 21, 22), or if the synthetic voice is deemed realistic; the principal and the owner decide against the current YouTube policy, which was not read.",
-   "threshold": "the decision is recorded in decisions.jsonl with the policy text read",
-   "procedure": "Read the current YouTube disclosure policy, decide, log it in decisions.jsonl."
+   "text": "The narrator voice is a synthetic voice. The decision on the YouTube altered-or-synthetic-content disclosure is made by the owner and logged, against the current policy text. Which shots count is judged on the shot list of the approved shot plan.",
+   "threshold": "the owner's decision is recorded in decisions.jsonl with the policy text read",
+   "procedure": "Read the current YouTube disclosure policy; the owner decides; log it in decisions.jsonl. Shot numbers: shot numbers are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved)."
   },
   {
    "id": "R-E4",
@@ -322,8 +322,8 @@
    "area": "captions",
    "kind": "objective",
    "mandatory": true,
-   "text": "Captions: a human-reviewed English SRT/VTT, timing within [200 ms], matching the narration.",
-   "threshold": "timing within [200 ms] (bracketed in the draft); text equals the narration; human-reviewed",
+   "text": "Captions: a human-reviewed English SRT/VTT, timing within 200 ms, matching the narration.",
+   "threshold": "timing within 200 ms; text equals the narration; human-reviewed",
    "procedure": "Caption diff and spot check."
   },
   {
@@ -349,8 +349,8 @@
    "area": "platform",
    "kind": "objective",
    "mandatory": true,
-   "text": "The master is 1080p [or higher], 16:9, H.264/AAC, faststart.",
-   "threshold": "1080p or higher (bracketed in the draft), 16:9, H.264/AAC, faststart",
+   "text": "The master is 1920x1080 or larger, 16:9, H.264/AAC, faststart.",
+   "threshold": "1920x1080 or larger, 16:9, H.264/AAC, faststart",
    "procedure": "ffprobe on the master."
   },
   {
@@ -428,6 +428,14 @@
   {
    "id": "X-EF-H7",
    "text": "Earth flagship: The decoded final footage and audio are reviewed end to end, transitions included; no success is certified from tests, stills or a model score alone."
+  },
+  {
+   "id": "X-FS-1",
+   "text": "Earth-stops film: a narration sentence of class X (no source, derivation, principle or named model) is spoken."
+  },
+  {
+   "id": "X-FS-2",
+   "text": "Earth-stops film: any shot shows a final arrangement of land and sea for a stopped Earth as a map."
   }
  ],
  "scenes": [],
@@ -540,7 +548,7 @@
   }
  ],
  "budget": {
-  "iterations_max": 1,
+  "iterations_max": 3,
   "colab_cu_max": 0,
   "modal_usd_max": 0,
   "hosted_credits_max": 0,
@@ -555,6 +563,11 @@
  "notes": [
   "no regression against the best comparable approved baseline: run prove-compare",
   "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
-  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES for the principal decision of 16 December 2026). Square brackets in R-C1 to R-C3, R-D1 to R-D4, R-F1 and R-F4 mark thresholds the draft left undecided: they must be settled, and the brackets removed, before the freeze. Script v7 is not approved by the owner."
+  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES), with the principal's decisions of 17 December 2026 applied. The only threshold still open is the bracket in R-D4 (the Earth-plate share, to be set from render timings, decision P0-07, before the freeze). Script v7 is not approved by the owner.",
+  "Budget: iterations_max 3, colab_cu_max 0, modal_usd_max 0. hosted_credits_max and wall_hours_max are 0 as placeholders and are both set before the freeze (narration credits after the voice audition estimate; wall hours after the render timings).",
+  "journey and scenes stay empty until the shot plan has been independently reviewed; shot numbers in this contract are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved).",
+  "The reference pack is private and outside the repository; ZIP sha256 877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6; references R01 to R06 are cited by id only.",
+  "The Esri example in the principal decision of 16 December 2026 (R-CLASSES, R-A3) is historical: the two class M sentences of script v7 are the Deguen and Lasbleis calculation.",
+  "R-E4 (publication) is not mandatory; the requirement labels G1 and G2 stand for the two unnumbered bullets of the draft's section G."
  ]
 }

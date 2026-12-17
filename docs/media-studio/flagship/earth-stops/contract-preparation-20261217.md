@@ -121,3 +121,37 @@ prove-check: contract v1 (draft, sha256 b9ae2f12c216): no problem
 ```
 
 Skill tests: `tests/test_prove.py` and `tests/test_sections.py`: 145 passed, 8 subtests passed. Script checker: `check-script-v7.py` exit 0.
+
+## Principal's decisions applied (17 December 2026)
+
+Applied to `production/audiovisual/earth-stops/prove/contract-v1.json` by a worker; nothing frozen, no git write. `prove-check`: `contract v1 (draft, sha256 e40eb5f9c92a): no problem`. `tests/test_prove.py` and `tests/test_sections.py` rerun: 145 passed, 8 subtests passed.
+
+Before and after, one line each:
+
+- R-C1: [3%] with brackets, no normalisation rule -> 3 per cent after normalising numbers, units and punctuation the same way on both sides; the rule is written in the measurement record.
+- R-C2: bracketed figures -> -14 LUFS +/- 1, -1 dBTP, -18 LUFS short-term, worded as the production's own target, with "the platform's own loudness figure has not been read at first hand".
+- R-C3: [12 LU] -> 12 LU, brackets removed.
+- R-D1: objective, 6 s with a frame-difference check -> subjective: no interval over 6 s with nothing changing on screen, judged on the master by the independent reviewer with timestamps; the script is an aid, continuous visible motion counts as change.
+- R-D2: [15 s] -> 15 s. R-D3: [8:00 and 10:00], cards outside -> 8:00 to 10:00 including the title and end cards.
+- R-D4: 55/25/20 within 5 points -> rendered Earth plates carry at least [share to be set before the freeze from render timings, decision P0-07] of the picture seconds; no generative shot unless the contract is revised first (AD-19). This is the only bracket left; the third note names it.
+- R-D5: generative shots only, no tolerance -> every shot, no visible flicker, popping, morphing or identity drift at normal playback; zero open high defects of this kind.
+- R-F1: [200 ms] -> 200 ms. R-F4: "1080p [or higher]" -> 1920x1080 or larger, 16:9, H.264/AAC, faststart.
+- R-E3: old-manifest shot list -> the owner decides and logs it; shots are those of the approved shot plan.
+- R-A5: ids F-14, F-17, F-19, F-20 and "the Esri map" -> the topics magnetic field, how hot and how cold, and the weather picture, with the ids script v7 cites there plus the three [unknown] sentences. Line numbers in `script-v7.md`: weather 88 and 89 (F-17.4; F-17.2, F-17.3, P-04); magnetic field 95 to 100 (F-18.5, F-18.3, F-18.4, F-34, F-19.2, F-19.3, F-20.2, F-20.5); [unknown] sentences 52, 79 and 101. Line 79 is "how hot and how cold" and is itself an [unknown] sentence; the sentence beside it, line 80, is class D (Moon range).
+- R-B4, R-E3: old shot numbers -> "shot numbers are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved)"; not renumbered.
+- Budget: iterations_max 1 -> 3; colab_cu_max and modal_usd_max stay 0; hosted_credits_max and wall_hours_max stay 0 as placeholders (note says both are set before the freeze).
+- promise: empty -> "The film answers what would happen if Earth stopped rotating as three separate cases, says what is known, what is computed and what nobody has modelled, and makes no forecast." journey and scenes stay empty until the shot plan is independently reviewed (stated in the notes).
+- Rejection criteria: X-FS-1 (a class X sentence is spoken) and X-FS-2 (any shot shows a final land-and-sea arrangement for a stopped Earth as a map) added after the seeded 14, which are untouched.
+- Notes: third note rewritten (only the R-D4 bracket is open); added notes on the budget, journey and scenes, the private reference pack (ZIP sha256 `877ccace...86e6`, references R01 to R06 by id only), the historical Esri example in R-CLASSES and R-A3, and R-E4 and G1/G2. R-CLASSES, R-A3, R-E4 and the G labels are unchanged.
+
+Zero budget fields (`eav/prove.py`): a zero does not block validation or the freeze (`validate_contract` accepts any number that is not negative; only `iterations_max` must be at least 1). It matters afterwards: `_budget_reasons` holds a recorded spend against the figure, so any recorded hosted credits or wall hours above 0 would read "over the budget" and hold the verdict; and a later contract version that raises a figure is a relaxation that needs the owner's words. So both placeholders must be set to their real figures before the freeze, as the notes say.
+
+Still open before the freeze:
+1. The owner's approval of script v7.
+2. The R-D4 share (render timings, P0-07).
+3. The independent review of the shot plan, then `scenes` and `journey`.
+4. `hosted_credits_max` and `wall_hours_max` (voice audition estimate; render timings).
+5. A second independent review of the corrected `script-v7.md`, and the A7 factual-review record in the title folder.
+6. The owner's YouTube disclosure decision (policy not read), and reading the platform's loudness figure at first hand if the production target is to be tied to it.
+7. Rights clearance (E1, E2), and the normalisation rule and measurement record for R-C1.
+8. Whether line numbers in R-A5 are kept or replaced by sentence ids once the script is approved.
