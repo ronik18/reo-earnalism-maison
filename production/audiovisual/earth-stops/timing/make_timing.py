@@ -58,9 +58,20 @@ TAKE = {}
 def configure(version):
     global VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE, OUT_JSON, OUT_REPORT, OVERRIDES
     if version == "1":
+        VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE = "1", "timing-v1", "passages-v1.json", "script-v7-reading.md", None, 1393, {}
+        OUT_JSON, OUT_REPORT, OVERRIDES = HERE / "timing-v1.json", HERE / "timing-v1-report.md", HERE / "timing-overrides.json"
+        return
+    if version == "3":
+        VERSION, NAME, PASSAGES, READING = "3", "timing-v3", "passages-v4.json", "script-v7.3-reading.md"
+        SCRIPT_NEW, N_WORDS = "script-v7.3.md", 1362
+        TAKE = json.loads((TAKES / "takes-v3.json").read_text(encoding="utf-8"))["selected"]
+        if any(not t or str(t).upper() == "PENDING" for t in TAKE.values()):
+            raise SystemExit("STOP: takes-v3.json still has a passage without a take")
+        OUT_JSON, OUT_REPORT = HERE / "timing-v3.json", HERE / "timing-v3-report.md"
+        OVERRIDES = HERE / "timing-overrides-v3.json"
         return
     if version != "2":
-        raise SystemExit(f"STOP: no timing version {version!r} (1 or 2)")
+        raise SystemExit(f"STOP: no timing version {version!r} (1, 2 or 3)")
     VERSION, NAME, PASSAGES, READING = "2", "timing-v2", "passages-v2.json", "script-v7.1-reading.md"
     SCRIPT_NEW, N_WORDS = "script-v7.1.md", 1395
     TAKE = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
@@ -141,6 +152,27 @@ def check_overrides(ov, pause_ids):
     return out
 
 
+def align_sentences(old, new):
+    """Align the plan's sentences with the new script's by sequence matching.  Returns [(plan index, first new index,
+    number of new sentences)] for every plan sentence that changed: one-for-one replacements and one-for-many splits.
+    Any other difference (a sentence dropped, added, or several merged) stops the run."""
+    import difflib
+    groups = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=old, b=new, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        if tag != "replace" or i2 - i1 > j2 - j1:
+            raise SystemExit(f"STOP: the new script differs from the plan's sentences S{i1 + 1:02d} to S{i2:02d} by more than "
+                             "one-for-one replacements and splits")
+        if i2 - i1 == j2 - j1:
+            groups += [(i1 + k, j1 + k, 1) for k in range(i2 - i1)]
+        elif i2 - i1 == 1:
+            groups.append((i1, j1, j2 - j1))
+        else:
+            raise SystemExit(f"STOP: sentences S{i1 + 1:02d} to S{i2:02d} changed into a different number of sentences; align by hand")
+    return groups
+
+
 def load_checker():
     spec = importlib.util.spec_from_file_location("check_manifest", EARTH / "check-manifest.py")
     mod = importlib.util.module_from_spec(spec)
@@ -155,20 +187,20 @@ def load_checker():
         new = [m.group(1).strip() for line in body.split("\n") if line.strip() and not line.startswith("#")
                for m in mod.sent_re.finditer(line)]
         old = list(mod.SENTS)
-        i = next(k for k in range(len(old)) if old[k] != new[k])
-        extra = len(new) - len(old)
-        if extra < 0 or new[:i] != old[:i] or new[i + 1 + extra:] != old[i + 1:]:
-            raise SystemExit(f"STOP: {SCRIPT_NEW} differs from script-v7.md in more than one sentence of the plan")
-        mod.SENTS[i] = " ".join(new[i:i + 1 + extra])
-        mod.SWORDS[i] = mod.SENTS[i].split()
-        mod.REPLACED = {"plan_sentence": i + 1, "v7": old[i], "new_sentences": new[i:i + 1 + extra]}
-        # The checker counted each shot's words from script v7 when it loaded.  A shot that holds the replaced
+        groups = align_sentences(old, new)
+        mod.REPLACED = [{"plan_sentence": i + 1, "v7": old[i], "new_sentences": new[j:j + n]} for i, j, n in groups]
+        for i, j, n in groups:
+            mod.SENTS[i] = " ".join(new[j:j + n])
+            mod.SWORDS[i] = mod.SENTS[i].split()
+        # The checker counted each shot's words from script v7 when it loaded.  A shot that holds a replaced
         # sentence must be counted again from the new text, or every later shot starts that many words early
         # (found 17 Dec 2026: 41 words kept for a 43-word sentence, shots 31 to 64 two words early).
+        changed = {i + 1 for i, _j, _n in groups}
         for sh in mod.shots:
-            if (i + 1) in sh["sents"]:
+            if changed & set(sh["sents"]):
                 if not re.fullmatch(r"S\d+(?:-S\d+)?", sh["span"]):
-                    raise SystemExit(f"STOP: shot {sh['n']:02d} splits the replaced sentence S{i + 1:02d}; re-plan its span by hand")
+                    hit = sorted(changed & set(sh["sents"]))[0]
+                    raise SystemExit(f"STOP: shot {sh['n']:02d} splits the replaced sentence S{hit:02d}; re-plan its span by hand")
                 sh["w"] = sum(len(mod.SWORDS[k - 1]) for k in sh["sents"])
         if sum(sh["w"] for sh in mod.shots) != sum(len(w) for w in mod.SWORDS):
             raise SystemExit("STOP: the shots' words do not add up to the script's words")
@@ -201,7 +233,7 @@ def load_inputs():
     files = [EARTH / "direction-manifest-v4.md", EARTH / READING, EARTH / "script-v7.md",
              EARTH / "check-manifest.py", VOICE / PASSAGES, TAKES / "takes.json"]
     if SCRIPT_NEW:
-        files += [EARTH / SCRIPT_NEW, TAKES / "takes-v2.json"]
+        files += [EARTH / SCRIPT_NEW, TAKES / ("takes-v3.json" if VERSION == "3" else "takes-v2.json")]
     files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [TAKES / f"{p}-{take(p)}.mp3" for p in pids]
     overrides = None
     if OVERRIDES.is_file():
@@ -225,7 +257,9 @@ def compute(inp):
     stream = [w for s in cm.SENTS for w in s.split()]
     pw = [w for p in passages for w in p["text"].split()]
     sw = [w["text"] for pid in pids for w in scribes[pid]]
-    if len(stream) != N_WORDS or stream != pw or pw != sw:
+    # The take's alignment may carry punctuation the reading copy does not (p08-t04: "core," from a comma in the
+    # prompt, words unchanged); the words themselves are compared without punctuation and case.
+    if len(stream) != N_WORDS or stream != pw or [norm(w) for w in pw] != [norm(w) for w in sw]:
         raise SystemExit("STOP: the word streams of the checker, the passages and the takes disagree "
                          f"({len(stream)}, {len(pw)}, {len(sw)} words)")
     for p in passages:

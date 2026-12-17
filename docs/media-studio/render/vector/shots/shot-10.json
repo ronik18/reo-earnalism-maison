@@ -1,17 +1,17 @@
 {
   "shot": 10,
   "template": "T7",
-  "duration": 10.3333,
+  "duration": 9.75,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 10; table 1 duration 10.8 s (S11-S12, 27 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 248 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 234 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "0",
     "m/s",
     "equator speed 465 m/s = 1,674 km/h",
-    "fastest wind NASA lists: 100 m/s",
-    "fastest wind NASA lists for today's Earth: 100 m/s",
+    "fastest wind listed: 100 m/s",
+    "fastest wind speed listed for today's Earth: 100 m/s",
     "more than 4x",
     "A starting speed, not a forecast"
   ],
@@ -20,7 +20,7 @@
     "zero": "0",
     "unit": "m/s",
     "equator": "equator speed 465 m/s = 1,674 km/h",
-    "wind": "fastest wind NASA lists for today's Earth: 100 m/s",
+    "wind": "fastest wind speed listed for today's Earth: 100 m/s",
     "ratio": "more than 4x",
     "card": "A starting speed, not a forecast"
   },
@@ -29,7 +29,7 @@
   },
   "cues": [
     {
-      "t": 0.365,
+      "t": 0.445,
       "anchor": "scale",
       "action": "axis",
       "text": [
@@ -39,7 +39,7 @@
       "t_plan": 0.4
     },
     {
-      "t": 1.165,
+      "t": 1.285,
       "anchor": "equator's",
       "action": "bar",
       "text": "equator",
@@ -49,7 +49,7 @@
       "t_plan": 1.2
     },
     {
-      "t": 2.845,
+      "t": 2.925,
       "anchor": "four",
       "action": "bracket",
       "text": "ratio",
@@ -66,20 +66,20 @@
       "t_plan": 4.4
     },
     {
-      "t": 7.245,
+      "t": 6.685,
       "anchor": "that",
       "action": "card",
       "text": "card",
       "t_plan": 7.6
     },
     {
-      "t": 9.645,
+      "t": 8.765,
       "anchor": "forecast",
       "action": "emphasis",
       "t_plan": 10.4
     }
   ],
-  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label follows the contract (es03: 'fastest wind NASA lists for today's Earth: 100 m/s'); the plan's cue text has the shorter 'fastest wind NASA lists: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at the word 'forecast' (plan: struck out) it is emphasised instead: the word turns amber and a rule is drawn under it. A strike line over the word read as an error in the first render, so the plan's strike treatment is replaced by an emphasis that cannot be read as a mistake; the plan's strings are unchanged.",
+  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label is the long form of plan v4 amendment 2 ('fastest wind speed listed for today's Earth: 100 m/s'; no agency is named as the speaker); the amendment's short form is 'fastest wind listed: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at the word 'forecast' (plan: struck out) it is emphasised instead: the word turns amber and a rule is drawn under it. A strike line over the word read as an error in the first render, so the plan's strike treatment is replaced by an emphasis that cannot be read as a mistake; the plan's strings are unchanged.",
   "chart": {
     "axis_min": 0,
     "axis_max": 465,
@@ -98,6 +98,6 @@
     ]
   },
   "duration_plan": 10.8,
-  "frames": 248,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"
+  "frames": 234,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-time every shot spec of the vector lane to the measured narration (timing-v2.json).
+"""Re-time every shot spec of the vector lane to the measured narration (timing-v3.json).
 
   retime.py            rewrite shots/shot-NN.json: duration and cue times from the timing file
   retime.py --check    change nothing; exit 1 if any spec is out of date with the timing file
@@ -32,8 +32,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-TIMING = ROOT / "production/audiovisual/earth-stops/timing/timing-v2.json"
-TIMING_SHA256 = "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"   # the pinned default (timing-v2); main() refuses the default file if its hash differs
+TIMING = ROOT / "production/audiovisual/earth-stops/timing/timing-v3.json"
+TIMING_SHA256 = "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3"   # the pinned default (timing-v3); main() refuses the default file if its hash differs
 SHOTS = HERE / "shots"
 FPS = 24
 TAIL = 0.5          # latest start of a cue before the end of the shot (s)
@@ -61,7 +61,7 @@ def load_timing(path: Path = TIMING) -> dict:
     return t
 
 
-def retime(spec: dict, timing: dict, tsha: str, tname: str = "timing-v2.json") -> dict:
+def retime(spec: dict, timing: dict, tsha: str, tname: str = "timing-v3.json") -> dict:
     """Return the retimed copy of one spec (pure; the input is not changed)."""
     s = json.loads(json.dumps(spec))
     n = s["shot"]

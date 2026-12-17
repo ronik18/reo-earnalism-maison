@@ -1,10 +1,10 @@
 {
   "shot": 17,
   "template": "T5",
-  "duration": 11.5833,
+  "duration": 11.5416,
   "case_tag": "Case 2: a slow fade",
   "plan_row": "direction-manifest-v4.md table 2, shot 17 (T5 Cross-section); table 1 duration 11.2 s (S19-S20, 28 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 278 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 277 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 2: a slow fade",
     "schematic, not to scale",
@@ -34,39 +34,39 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.725,
+      "t": 1.5817,
       "anchor": "centrifugal",
       "action": "arrow_centrifugal",
       "t_plan": 2.4
     },
     {
-      "t": 3.605,
+      "t": 3.5817,
       "anchor": "rotation",
       "action": "arrow_spin",
       "t_plan": 4.0
     },
     {
-      "t": 4.645,
+      "t": 4.5417,
       "anchor": "some",
       "action": "timeline",
       "t_plan": 4.4
     },
     {
-      "t": 5.685,
+      "t": 5.5017,
       "anchor": "million",
       "action": "marker",
       "text": "ago",
       "t_plan": 5.6
     },
     {
-      "t": 7.205,
+      "t": 7.1817,
       "anchor": "estimate",
       "action": "tag",
       "text": "estimate",
       "t_plan": 7.6
     },
     {
-      "t": 9.285,
+      "t": 9.3416,
       "anchor": "twenty-two",
       "action": "label",
       "text": "day",
@@ -75,6 +75,9 @@
   ],
   "notes": "Plan cue 9.6 says label 'about a 22-hour day'; contract es04 says the marker reads '600 million years ago: about 22-hour day (one estimate)'. Contract followed: the label reads 'about 22-hour day'. The ellipse is exaggerated and carries the caption; the exaggeration is never shown as a number. The centrifugal and spin arrows are unlabelled because the plan gives them no text.",
   "duration_plan": 11.2,
-  "frames": 278,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596"
+  "frames": 277,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "retime_log": [
+    "cue 6 (label) moved from 9.3417 to 9.3416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

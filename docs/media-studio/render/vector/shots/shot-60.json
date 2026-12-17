@@ -1,10 +1,10 @@
 {
   "shot": 60,
   "template": "T4",
-  "duration": 15.4583,
+  "duration": 13.8333,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 60 (T4 Chart); table 1 duration 12.0 s (S71, 30 words); values F-23",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 371 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 332 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "excess over 86,400 s, milliseconds",
@@ -14,7 +14,7 @@
     "3",
     "about 2 ms",
     "zoomed: only the excess is plotted, the whole day is 86,400 s",
-    "NASA, 2015",
+    "2015",
     "not exactly 86,400 s",
     "since around 1820"
   ],
@@ -27,7 +27,7 @@
     "tick_3": "3",
     "bar_label": "about 2 ms",
     "zoom_note": "zoomed: only the excess is plotted, the whole day is 86,400 s",
-    "nasa": "NASA, 2015",
+    "year": "2015",
     "not_exact": "not exactly 86,400 s",
     "since": "since around 1820"
   },
@@ -69,7 +69,7 @@
       "t_plan": 0.0
     },
     {
-      "t": 2.7133,
+      "t": 1.5567,
       "anchor": "average",
       "action": "bar_grow",
       "dur": 1.6,
@@ -77,14 +77,14 @@
       "dur_plan": 1.6
     },
     {
-      "t": 3.9133,
+      "t": 2.7567,
       "anchor": "two",
       "action": "bar_label",
       "text": "bar_label",
       "t_plan": 4.0
     },
     {
-      "t": 5.7933,
+      "t": 4.6367,
       "anchor": "86,400",
       "action": "note_pulse",
       "args": {
@@ -93,32 +93,32 @@
       "t_plan": 5.6
     },
     {
-      "t": 9.4733,
+      "t": 8.1967,
       "anchor": "estimate",
       "action": "timeline",
-      "text": "nasa",
+      "text": "year",
       "t_plan": 7.6
     },
     {
-      "t": 11.4733,
+      "t": 9.9967,
       "anchor": "86,400",
       "action": "note",
       "text": "not_exact",
       "t_plan": 10.0
     },
     {
-      "t": 13.2583,
+      "t": 11.6333,
       "anchor": "1820",
       "action": "mark",
       "text": "since",
       "t_plan": 11.6
     }
   ],
-  "notes": "Bar value 2 is 'about 2 ms' (F-23) on an axis from 0 to 3 ms with the zoom note. The plan's 'NASA, 2015' marker has no cue time of its own; it is shown with the timeline at 7.6. The 5.6 cue is the plan's '86,400' beat: the figure inside the zoom note is brightened in amber and stays (a highlight, not a flash). The timeline is proportional (1820 to 2015) with no extra year labels. 'Today' tag per the plan.",
+  "notes": "Bar value 2 is 'about 2 ms' (F-23) on an axis from 0 to 3 ms with the zoom note. The marker '2015' (plan v4 amendment 2; was 'NASA, 2015') has no cue time of its own; it is shown with the timeline at 7.6. The 5.6 cue is the plan's '86,400' beat: the figure inside the zoom note is brightened in amber and stays (a highlight, not a flash). The timeline is proportional (1820 to 2015) with no extra year labels. 'Today' tag per the plan.",
   "duration_plan": 12.0,
-  "frames": 371,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 332,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
-    "cue 6 (mark) moved from 14.3133 to 13.2583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 6 (mark) moved from 12.6767 to 11.6333: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

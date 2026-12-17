@@ -131,7 +131,7 @@ def _glyph(kind):
 def build_T3(ctx):
     v = ctx.spec.get("params", {}).get("variant")
     if v:
-        return {"newton": t3_newton, "spin": t3_spin, "cell": t3_cell, "tiles": t3_tiles, "tides": t3_tides}[v](ctx)
+        return {"newton": t3_newton, "spin": t3_spin, "cell": t3_cell, "belts": t3_belts, "tides": t3_tides}[v](ctx)
     P = ctx.spec.get("params", {})
     slide = float(P.get("glyph_slide", 1.3))
     alen = float(P.get("arrow_len", 1.3))
@@ -309,26 +309,27 @@ def t3_cell(ctx):
     def P(r, deg):
         a = math.radians(deg)
         return C + np.array([r * math.cos(a), r * math.sin(a), 0])
-    nl = one(ctx, "noaa_label")
+    tb = one(ctx, "textbook_label")
     sector = Sector(radius=R, start_angle=0, angle=math.pi / 2, fill_color="#16314A", fill_opacity=1,
                     stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to(C, aligned_edge=DOWN + LEFT)
     sector.shift(C - np.array([sector.get_left()[0], sector.get_bottom()[1], 0]))
-    ctx.show(sector, nl["t"], run=0.6, rise=0.0, name="planet quarter")
-    # short label, replaced by the full textbook label when rotation is switched off
-    short = ctx.text(keys(nl)[0], "note", INK, width=5.8)
-    short.move_to([0.45 + short.width / 2, 1.6 - short.height / 2, 0])
+    ctx.show(sector, tb["t"], run=0.6, rise=0.0, name="planet quarter")
+    # the textbook label; when rotation is switched off its words 'no rotation' turn amber (the one takeaway colour of the shot)
     ro = one(ctx, "rotation_off")
-    ctx.show_text(short, nl["t"] + 0.2, until=ro["t"], name="NOAA textbook picture")
-    ctx.hide(short, ro["t"], 0.4)
-    full = ctx.text(keys(ro)[0], "note", INK, width=5.8)
-    full.move_to([0.45 + full.width / 2, 1.6 - full.height / 2, 0])
-    ctx.show_text(full, ro["t"] + 0.4, name="textbook label")
-    hb = one(ctx, "heat_band")
-    band = Arc(radius=R + 0.08, start_angle=0, angle=math.radians(30), color=AMBER, stroke_width=22).shift(C)
-    ctx.show(band, hb["t"], run=0.6, rise=0.0, name="heat band")
-    hl = ctx.text(keys(hb)[0], "label", AMBER)
-    hl.move_to([0.45 + hl.width / 2, -0.9, 0])
-    ctx.show_text(hl, hb["t"] + 0.2, name="heated as today")
+    label = ctx.text(keys(tb)[0], "note", INK, width=5.8)
+    label.move_to([0.45 + label.width / 2, 1.6 - label.height / 2, 0])
+    ctx.show_text(label, tb["t"] + 0.2, name="textbook label")
+    hi = ctx.text(keys(tb)[0], "note", INK, width=5.8)
+    hi.move_to(label.get_center())
+    sub = kit.part(hi, "no rotation")
+    for m in hi.family_members_with_points():
+        m.set_opacity(0)
+    sub.set_color(AMBER).set_opacity(1)
+    ctx.rendered.pop()
+    ctx.text_sizes.pop()
+    ctx.mobs.append(hi)
+    ctx.add(ro["t"], Reveal(hi, run_time=0.6, rise=0.0))
+    ctx.reg.append(kit.Reg(hi, ro["t"], None, "gfx", "no rotation highlight", True))
     # the single cell: up at the equator, poleward aloft, down at the pole, back along the surface
     lp = one(ctx, "loop")
     r_hi, r_lo = R + 0.85, R + 0.3
@@ -341,6 +342,10 @@ def t3_cell(ctx):
     sink = kit.arrow(P(r_hi, 85.5), P(r_lo, 85.5), SKY, tip=0.3)
     parts.add(up_arc, back, rise, sink)
     ctx.show(parts, lp["t"], run=0.6, rise=0.0, name="cell loop")
+    en = one(ctx, "end_label")
+    sp = ctx.text(keys(en)[0], "label", INK2, width=5.8)
+    sp.move_to([0.45 + sp.width / 2, -0.9 - sp.height / 2, 0])
+    ctx.show_text(sp, en["t"], name="back and forth")
     pe, ee = one(ctx, "pole_end"), one(ctx, "equator_end")
     cap = Arc(radius=R, start_angle=math.radians(72), angle=math.radians(18), color=INK, stroke_width=22).shift(C)
     ctx.show(cap, pe["t"], run=0.5, rise=0.0, name="pole end")
@@ -348,61 +353,58 @@ def t3_cell(ctx):
     ring_p = Circle(radius=0.3, color=INK, stroke_width=K.STROKE["line"]).move_to(P((r_hi + r_lo) / 2, 85.5))
     ctx.show(ring_p, pe["t"], run=0.5, rise=0.0, name="ring-mark: pole ring")
     ctx.show(ring_e, ee["t"], run=0.5, rise=0.0, name="ring-mark: equator ring")
-    sm = one(ctx, "simple_label")
-    sp = ctx.text(keys(sm)[0], "label", INK2, width=5.8)
-    sp.move_to([0.45 + sp.width / 2, -1.9 - sp.height / 2, 0])     # even gaps under the two labels above
-    ctx.show_text(sp, sm["t"], name="simple pattern")
 
-# ---- shot 35: four tiles on a plain card
+# ---- shot 35: today's wind belts, one plain disc (plan v4 amendment 2)
 
-def t3_tiles(ctx):
+def _band_polygon(cx, cy, r, y0, y1, fill, n=24):
+    """The part of a disc of radius r between the heights y0 < y1 (relative to its centre), as a closed polygon."""
+    def x_at(y):
+        return math.sqrt(max(r * r - y * y, 0.0))
+    ys = [y0 + (y1 - y0) * i / n for i in range(n + 1)]
+    right = [[cx + x_at(y), cy + y, 0] for y in ys]
+    left = [[cx - x_at(y), cy + y, 0] for y in reversed(ys)]
+    return Polygon(*(right + left), fill_color=fill, fill_opacity=1, stroke_width=0)
+
+
+def t3_belts(ctx):
+    """A plain disc with evenly spaced, unlabelled latitude bands tagged 'schematic', a turn arrow round its axis, then the
+    bands dim (they stay) and the line appears. No wind arrows, cells, band names, numbers or second pattern."""
     kit.ambient_background(ctx, ctx.dur, seed=5)
-    hd = one(ctx, "heading")
+    hd, dc, tn, dm, ln = (one(ctx, a) for a in ("heading", "disc", "turn", "dim", "line"))
     kit.title_line(ctx, keys(hd)[0], hd["t"], role="title")
-    tiles = cues(ctx, "tile")
-    n = len(tiles)
-    tw, th, gap = 2.95, 1.7, 0.25
-    total = n * tw + (n - 1) * gap
-    x_first = -total / 2 + tw / 2
-    row_y = 1.0
-    made = []
-    for i in range(n):
-        # an empty slot outline for every tile from the heading on: the row is balanced before the tiles arrive
-        slot = DashedVMobject(RoundedRectangle(corner_radius=0.22, width=tw, height=th, fill_opacity=0, stroke_color=LINEC,
-                                               stroke_width=K.STROKE["thin"]).move_to([x_first + i * (tw + gap), row_y, 0]),
-                              num_dashes=48, dashed_ratio=0.5)
-        slot.set_stroke(opacity=0.5)
-        ctx.show(slot, hd["t"], run=0.6, rise=0.0, name=f"slot {i}")
-    for i, cu in enumerate(tiles):
-        x = x_first + i * (tw + gap)
-        txt = ctx.text(keys(cu)[0], "label", INK, width=tw - 0.4, weight=NORMAL, center=True)
-        box = RoundedRectangle(corner_radius=0.22, width=tw, height=th, fill_color=PANEL, fill_opacity=1, stroke_color=LINEC,
-                               stroke_width=K.STROKE["outline"])
-        g = VGroup(box, txt).move_to([x, row_y, 0])
-        txt.move_to(box.get_center())
-        ctx.show(g, cu["t"], run=0.6, rise=0.0, slide=[0.9, 0, 0], name="tile " + keys(cu)[0])
-        ctx.reg.append(kit.Reg(txt, cu["t"], None, "text", "tile text " + keys(cu)[0], True, content=False))
-        made.append((cu, g, x))
-    pm = one(ctx, "promote")
-    which = pm["args"]["tile"]
-    for cu, g, x in made:
-        if keys(cu)[0] != which:
-            ctx.dim(g, pm["t"], to=0.25, run=0.6)
-    sel = [m for m in made if keys(m[0])[0] == which][0]
-    g_sel = sel[1]
-    sc = 1.3
-    target = np.array([0.0, -1.1, 0.0])
-    def move(m, a, base=[None]):
-        if a <= 0:
-            return
-        if base[0] is None:
-            base[0] = m.copy()
-        m.become(base[0].copy().scale(1 + (sc - 1) * a).move_to(g_sel_c + (target - g_sel_c) * a))
-    g_sel_c = np.array([sel[2], row_y, 0.0])
-    ctx.add(pm["t"], drive(g_sel, move, 0.9, smooth))
-    final(ctx, _Box(target, tw * sc, th * sc), pm["t"], "promoted tile")
-    ln = one(ctx, "line")
+    n_bands = int(ctx.spec["params"].get("n_bands", 9))
+    cx, cy, R = -1.5, -0.55, 1.45
+    shades = (K.EARTH, "#3A83BD")
+    bands = VGroup(*[_band_polygon(cx, cy, R, -R + 2 * R * i / n_bands, -R + 2 * R * (i + 1) / n_bands, shades[i % 2])
+                     for i in range(n_bands)])
+    rim = Circle(radius=R, fill_opacity=0, stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to([cx, cy, 0])
+    axis = kit.Line([cx, cy - R - 0.4, 0], [cx, cy + R + 0.95, 0], color=LINEC, stroke_width=K.STROKE["axis"])
+    disc = VGroup(bands, rim, axis)
+    ctx.show(disc, dc["t"], run=0.6, rise=0.0, name="planet disc with bands")
+    tg = ctx.text(keys(dc)[0], "credit", INK2)
+    tg.move_to([cx + R + 0.35 + tg.width / 2, cy - R * 0.55, 0])
+    ctx.show_text(tg, dc["t"] + 0.2, name="schematic")
+    # the turn arrow: an open ring round the axis above the pole, seen at a slant, with its head on the near side
+    ex, ey, ea, eb = cx, cy + R + 0.5, 1.25, 0.3
+    th = np.radians(np.linspace(-35, 270, 60))
+    pts = [[ex + ea * math.cos(a), ey + eb * math.sin(a), 0] for a in th]
+    ring = VMobject(stroke_color=SKY, stroke_width=K.STROKE["arrow"], fill_opacity=0)
+    ring.set_points_smoothly(np.array(pts))
+    d = np.array(pts[-1]) - np.array(pts[-4])
+    d = d / np.linalg.norm(d)
+    nrm = np.array([-d[1], d[0], 0.0])
+    tip = np.array(pts[-1]) + d * 0.1
+    head = Polygon(tip + d * 0.3, tip - d * 0.05 + nrm * 0.17, tip - d * 0.05 - nrm * 0.17, fill_color=SKY, fill_opacity=1,
+                   stroke_color=SKY, stroke_width=1)
+    turn = VGroup(ring, head)
+    ctx.show(turn, tn["t"], run=0.6, rise=0.0, name="turn arrow round the axis")
+    lab = ctx.text(keys(tn)[0], "label", INK)
+    lab.move_to([ex + ea + 0.55 + lab.width / 2, ey, 0])
+    ctx.show_text(lab, tn["t"] + 0.2, name="the planet's turning")
+    # the bands dim but stay; the arrow and the rim stay as they are
+    ctx.dim(bands, dm["t"], to=0.35, run=0.6)
     kit.title_line(ctx, keys(ln)[0], ln["t"], role="label", y=-2.85, width=12.4, name="the line")
+
 
 # ---- shot 62: tides brake the spin (pole-on)
 
@@ -910,7 +912,7 @@ def build_T4(ctx):
     nasa = ctx.text(keys(tl)[0], "label", INK)
     nasa.move_to([xb - nasa.width / 2 + 0.1, yl + 0.65, 0])
     ctx.show(VGroup(line, nasa_dot), tl["t"], run=0.6, rise=0.0, slide=[0.9, 0, 0], name="timeline")
-    ctx.show_text(nasa, tl["t"] + 0.2, name="NASA, 2015")
+    ctx.show_text(nasa, tl["t"] + 0.2, name="2015 marker")
     nt = one(ctx, "note")
     nx = ctx.text(keys(nt)[0], "note", INK)
     nx.move_to([xa + nx.width / 2 - 0.2, -0.85, 0])

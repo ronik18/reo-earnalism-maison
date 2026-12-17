@@ -1,10 +1,10 @@
 {
   "shot": 32,
   "template": "T7",
-  "duration": 7.0416,
+  "duration": 6.9583,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 32; table 1 duration 10.2 s (S36-S37, 23 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 169 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 167 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "about 29.5 days",
@@ -34,28 +34,28 @@
       "t_plan": 0.0
     },
     {
-      "t": 0.3,
+      "t": 0.32,
       "anchor": "its",
       "action": "bar_earth",
       "text": "earth",
       "t_plan": 0.4
     },
     {
-      "t": 1.34,
+      "t": 1.44,
       "anchor": "twelve",
       "action": "bracket",
       "text": "ratio",
       "t_plan": 2.4
     },
     {
-      "t": 3.74,
+      "t": 3.76,
       "anchor": "so",
       "action": "text",
       "text": "take",
       "t_plan": 5.2
     },
     {
-      "t": 4.8416,
+      "t": 4.7583,
       "anchor": "sense",
       "action": "caption",
       "text": "sense",
@@ -80,9 +80,9 @@
     ]
   },
   "duration_plan": 10.2,
-  "frames": 169,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 167,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
-    "cue 4 (caption) moved from 5.34 to 4.8416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (caption) moved from 5.28 to 4.7583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

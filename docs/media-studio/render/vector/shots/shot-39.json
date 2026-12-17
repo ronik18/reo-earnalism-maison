@@ -1,10 +1,10 @@
 {
   "shot": 39,
   "template": "T7",
-  "duration": 11.9166,
+  "duration": 11.375,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 39; table 1 duration 12.0 s (S46, 30 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 286 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 273 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "limiting case: no motion in the core at all",
@@ -37,27 +37,27 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.6417,
+      "t": 1.65,
       "anchor": "lecture",
       "action": "source",
       "text": "source",
       "t_plan": 1.2
     },
     {
-      "t": 4.8417,
+      "t": 4.85,
       "anchor": "no",
       "action": "words",
       "text": "words",
       "t_plan": 4.8
     },
     {
-      "t": 7.7217,
+      "t": 7.49,
       "anchor": "fade",
       "action": "fill",
       "t_plan": 8.8
     },
     {
-      "t": 9.7166,
+      "t": 9.175,
       "anchor": "30,000",
       "action": "marker",
       "text": "end",
@@ -66,9 +66,9 @@
   ],
   "notes": "The tag and the timescale bar are on screen from the first frame; the '0' end marker with them, the '30,000 years' marker at the word. The plan's cue text for the source line is 'Deguen and Lasbleis'; the contract's full line 'Deguen and Lasbleis, lecture notes' is shown. The bar only fills; no picture of any field.",
   "duration_plan": 12.0,
-  "frames": 286,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 273,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
-    "cue 4 (marker) moved from 9.9217 to 9.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (marker) moved from 9.65 to 9.175: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

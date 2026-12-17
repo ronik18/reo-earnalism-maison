@@ -68,8 +68,8 @@ ACTIONS = {
     "T3:newton": {"title", "block", "force", "air", "sea", "bus", "brake"},
     "T3:spin": {"ground", "not_final", "spin_label", "arrow_air", "arrow_sea", "arrow_core", "ground_arrow_start",
                 "ground_arrow_label"},
-    "T3:cell": {"title", "noaa_label", "heat_band", "rotation_off", "loop", "pole_end", "equator_end", "simple_label"},
-    "T3:tiles": {"heading", "tile", "promote", "line"},
+    "T3:cell": {"title", "textbook_label", "rotation_off", "loop", "pole_end", "equator_end", "end_label"},
+    "T3:belts": {"heading", "disc", "turn", "dim", "line"},
     "T3:tides": {"earth", "tide_arrows", "brake", "moon", "label"},
     "T4": {"axis_and_note", "bar_grow", "bar_label", "note_pulse", "timeline", "note", "mark"},
     "T5": {"section", "arrow_centrifugal", "arrow_spin", "timeline", "marker", "tag", "label"},
@@ -86,7 +86,7 @@ ACTIONS = {
 }
 COMMON_PARAMS = {"variant", "layout"}
 PARAM_KEYS = {
-    "T3": {"glyph_slide", "arrow_len", "glyph_scale", "n_tiles"},
+    "T3": {"glyph_slide", "arrow_len", "glyph_scale", "n_bands"},
     "T4": {"timeline_years"},
     "T5": {"oblateness_schematic", "n_ticks"},
     "T6": {"star_angle_deg", "sun_offset_deg", "n_stars", "seed"},

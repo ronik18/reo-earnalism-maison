@@ -1,10 +1,10 @@
 {
   "shot": 21,
   "template": "T6",
-  "duration": 11.0833,
+  "duration": 10.9583,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 21 (T6 Orbit); table 1 duration 9.6 s (S25-S26, 24 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 266 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 263 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "The sky",
@@ -29,7 +29,7 @@
   },
   "cues": [
     {
-      "t": 0.1833,
+      "t": 0.1933,
       "anchor": "first",
       "action": "title",
       "text": [
@@ -39,13 +39,13 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.6233,
+      "t": 1.9133,
       "anchor": "today",
       "action": "earth_and_stars",
       "t_plan": 1.2
     },
     {
-      "t": 3.0633,
+      "t": 3.0733,
       "anchor": "turn",
       "action": "turn",
       "dur": 2.0,
@@ -53,21 +53,21 @@
       "dur_plan": 2.0
     },
     {
-      "t": 4.7433,
+      "t": 4.7533,
       "anchor": "23",
       "action": "label_star",
       "text": "sidereal",
       "t_plan": 4.0
     },
     {
-      "t": 8.1033,
+      "t": 7.9533,
       "anchor": "sun",
       "action": "sun_line",
       "text": "exaggerated",
       "t_plan": 6.4
     },
     {
-      "t": 8.8233,
+      "t": 8.5933,
       "anchor": "24",
       "action": "label_sun",
       "text": "solar",
@@ -76,8 +76,8 @@
   ],
   "notes": "Pole-on view (look spec v1): the Earth is a raster inset seen from above the North Pole, drawn per frame by finish.py from the Earth lane's own colour and cloud maps and lit from the Sun's direction; it turns with the mark (east counter-clockwise). Invented star points come from the G-orbit ground (no constellation); the one fixed star is a glow at the end of the dashed star line. The Sun is a glow at about three Earth radii, so it carries 'not to scale' (plan v4 amendment 1 rule 2, shot 21 named in rule 3) from its first frame. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown.",
   "duration_plan": 9.6,
-  "frames": 266,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 263,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "finish": {
     "ground": "G-space",
     "picture": "earth-orbit",

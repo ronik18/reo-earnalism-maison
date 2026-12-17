@@ -263,7 +263,7 @@ def test_11_unit_exists_before_anything_is_counted_and_count_is_true():
         if shown:
             assert n_drawn == 24                                    # '24 x' only when 24 copies are drawn
     assert P.lay11(d, c["bracket"]) == 24 and P.lay11(d, c["bracket"] - 0.05) < 24
-    assert abs(c["bracket"] - 3.752) < 0.01                         # the word 'twenty-four' (timing-v2: unchanged)
+    assert abs(c["bracket"] - 3.615) < 0.01                         # the word 'twenty-four' (timing-v3; 3.752 in timing-v2)
     assert float(d["duration"]) - (c["bracket"] + 0.35) >= 1.5      # '24 x' held at least 1.5 s
 
 

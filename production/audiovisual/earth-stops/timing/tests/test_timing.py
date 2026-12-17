@@ -213,3 +213,57 @@ def test_v2_whole_sentence_shots_start_and_end_on_a_sentence(doc2):
     assert s30["words"] == 43 and text[s30["last_word"] - 1] == "Celsius."
     s31 = next(s for s in doc2["shots"] if s["shot"] == 31)
     assert text[s31["first_word"] - 1] == "Unlike"
+
+
+# --- timing v3 (script v7.3): eleven replaced sentences, one of them split into three ------------------------------
+@pytest.fixture(scope="module")
+def doc3():
+    return json.loads((HERE.parent / "timing-v3.json").read_text(encoding="utf-8"))
+
+
+def test_v3_shots_hold_every_word_once(doc3):
+    assert doc3["words"]["count"] == 1362
+    words = []
+    for s in doc3["shots"]:
+        if s["first_word"]:
+            assert s["last_word"] - s["first_word"] + 1 == s["words"]
+            words += list(range(s["first_word"], s["last_word"] + 1))
+    assert words == list(range(1, 1363))
+    assert sum(s["frames"] for s in doc3["shots"]) == doc3["totals"]["master_frames"]
+
+
+def test_v3_whole_sentence_shots_start_and_end_on_a_sentence(doc3):
+    text = doc3["words"]["text"]
+    ends = (".", "?", "!", '."', '?"', ".'", ".)")
+    for s in doc3["shots"]:
+        if s["first_word"] and ":" not in s["span"]:
+            assert text[s["last_word"] - 1].endswith(ends), (s["shot"], text[s["last_word"] - 1])
+            if s["first_word"] > 1:
+                assert text[s["first_word"] - 2].endswith(ends), (s["shot"], text[s["first_word"] - 2])
+
+
+def test_v3_inputs_name_the_version_3_files_and_master_is_in_range(doc3):
+    names = set(doc3["inputs_sha256"])
+    for need in ("script-v7.3.md", "script-v7.3-reading.md", "passages-v4.json", "takes-v3.json", "timing-overrides-v3.json"):
+        assert any(n.endswith(need) for n in names), need
+    assert not any(n.endswith(("takes-v2.json", "passages-v2.json")) for n in names)
+    assert 480 <= doc3["totals"]["master_s"] <= 600
+
+
+def test_v3_check_agrees_with_written_file(mt):
+    mt.configure("3")
+    try:
+        text, rep, _d, _R = mt.build()
+    finally:
+        mt.configure("1")
+    assert text == (TIMING / "timing-v3.json").read_text(encoding="utf-8")
+    assert rep == (TIMING / "timing-v3-report.md").read_text(encoding="utf-8")
+
+
+def test_align_sentences_several_replacements_and_a_split(mt):
+    old = ["A one.", "B two.", "C three.", "D four.", "E five.", "F six."]
+    new = ["A one.", "B changed.", "C three.", "D first part.", "D second part.", "D third part.", "E five.", "F new six."]
+    assert mt.align_sentences(old, new) == [(1, 1, 1), (3, 3, 3), (5, 7, 1)]
+    assert mt.align_sentences(old, old) == []
+    with pytest.raises(SystemExit):                    # a sentence dropped
+        mt.align_sentences(old, old[:2] + old[3:])

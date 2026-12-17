@@ -1,10 +1,10 @@
 {
   "shot": 9,
   "template": "T3",
-  "duration": 8.0833,
+  "duration": 7.6666,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 09 (T3 Vector); table 1 duration 8.4 s (S10, 21 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 194 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 184 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "east",
@@ -29,7 +29,7 @@
       "t_plan": 0.0
     },
     {
-      "t": 2.2083,
+      "t": 2.3917,
       "anchor": "car",
       "action": "glyph_in",
       "args": {
@@ -38,7 +38,7 @@
       "t_plan": 2.0
     },
     {
-      "t": 2.9813,
+      "t": 2.9117,
       "anchor": "boulder",
       "action": "glyph_in",
       "args": {
@@ -47,7 +47,7 @@
       "t_plan": 2.8
     },
     {
-      "t": 3.5683,
+      "t": 3.6317,
       "anchor": "person",
       "action": "glyph_in",
       "args": {
@@ -56,7 +56,7 @@
       "t_plan": 3.6
     },
     {
-      "t": 4.7683,
+      "t": 4.6317,
       "anchor": "start",
       "action": "slide_all",
       "dur": 2.8,
@@ -64,7 +64,7 @@
       "dur_plan": 2.8
     },
     {
-      "t": 5.8833,
+      "t": 5.4666,
       "anchor": "that",
       "action": "label",
       "text": "same_speed",
@@ -73,9 +73,9 @@
   ],
   "notes": "Plan row 09: abstract car, boulder and person glyphs (no faces) slide east over the still ground with arrows of the same length. Wording of the row is followed exactly; the cosine curve the brief mentions for shot 09 is shot 08 in the plan (a plate inset) and is not built here.",
   "duration_plan": 8.4,
-  "frames": 194,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 184,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
-    "cue 5 (label) moved from 7.0083 to 5.8833: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 5 (label) moved from 6.7517 to 5.4666: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

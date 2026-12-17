@@ -1,91 +1,69 @@
 {
   "shot": 35,
   "template": "T3",
-  "duration": 12.2083,
+  "duration": 7.625,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 35; table 1 duration 12.6 s (S41, 29 words)",
-  "timing": "measured: duration and cue times from timing-v2.json (frames 293 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v3.json (frames 183 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
-    "Today's broad pattern of winds",
-    "size",
-    "rotation rate",
-    "heating",
-    "depth of the air",
-    "change the rotation and the pattern changes",
-    "the pattern changes"
+    "Today's wind belts",
+    "schematic",
+    "the planet's turning",
+    "change the rotation and the pattern changes"
   ],
   "strings": {
     "case_tag": "Today",
-    "heading": "Today's broad pattern of winds",
-    "size": "size",
-    "rotation": "rotation rate",
-    "heating": "heating",
-    "depth": "depth of the air",
+    "heading": "Today's wind belts",
+    "schematic": "schematic",
+    "turning": "the planet's turning",
     "line": "change the rotation and the pattern changes"
   },
   "params": {
-    "variant": "tiles",
-    "n_tiles": 4
+    "variant": "belts",
+    "n_bands": 9
   },
   "cues": [
     {
-      "t": 0.2167,
+      "t": 0.185,
       "anchor": "today's",
       "action": "heading",
       "text": "heading",
       "t_plan": 0.0
     },
     {
-      "t": 3.9767,
-      "anchor": "earth's",
-      "action": "tile",
-      "text": "size",
+      "t": 1.225,
+      "anchor": "belts",
+      "action": "disc",
+      "text": "schematic",
+      "t_plan": 1.2
+    },
+    {
+      "t": 3.185,
+      "anchor": "turning",
+      "action": "turn",
+      "text": "turning",
       "t_plan": 4.0
     },
     {
-      "t": 5.3767,
-      "anchor": "rotation",
-      "action": "tile",
-      "text": "rotation",
+      "t": 4.345,
+      "anchor": "change",
+      "action": "dim",
       "t_plan": 4.8
     },
     {
-      "t": 6.3367,
-      "anchor": "heating",
-      "action": "tile",
-      "text": "heating",
-      "t_plan": 5.6
-    },
-    {
-      "t": 7.1767,
-      "anchor": "depth",
-      "action": "tile",
-      "text": "depth",
-      "t_plan": 6.8
-    },
-    {
-      "t": 9.0167,
-      "anchor": "change",
-      "action": "promote",
-      "args": {
-        "tile": "rotation"
-      },
-      "t_plan": 8.8
-    },
-    {
-      "t": 10.0083,
+      "t": 5.425,
       "anchor": "pattern",
       "action": "line",
       "text": "line",
-      "t_plan": 10.4
+      "t_plan": 6.8
     }
   ],
-  "notes": "The plan's cue 10.4 says the line 'the pattern changes' appears; its content text and the contract give the whole line 'change the rotation and the pattern changes', which is shown. No wind arrows, no plate.",
+  "notes": "Plan v4 amendment 2, a new drawing. A plain disc with nine evenly spaced, unlabelled latitude bands (equal height, no edge at 30 or 60 degrees: the three-cell layout is not in an opened row), tagged 'schematic'; a turn arrow round the axis labelled 'the planet's turning'; then the bands dim but stay visible, the arrow stays and the line 'change the rotation and the pattern changes' appears. No wind arrows, no cells, no band names, no number, no second pattern. Cue offsets t_plan are 0.4 s a word within the sentence; the measured word times replace them.",
   "duration_plan": 12.6,
-  "frames": 293,
-  "timing_sha256": "7becfbffc3159c508589fddcedfa54ca9a1ac6b0b076c702342f36c3c324a596",
+  "frames": 183,
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
-    "cue 6 (line) moved from 10.3767 to 10.0083: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (line) moved from 5.945 to 5.425: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ]
 }

@@ -49,10 +49,25 @@ def test_template_and_case_tag_equal_plan_table2(n):
     assert spec(n)["case_tag"] == c[2]
 
 
+# Plan v4 amendment 2 (script v7.3): cue words of the re-specified shots, (plan offset, word). Shot 25 keeps the plan's offsets with
+# '24-hour' for "nasa's"; shot 30 keeps them with 'swings' for 'nasa'; shots 33 and 35 are re-cued at 0.4 s a word of the new sentence.
+AMENDED_CUES = {
+    25: [(0.0, "t"), (2.0, "today's"), (4.0, "24-hour"), (5.2, "almost")],
+    30: [(0.0, "t"), (3.6, "moon"), (5.6, "air"), (6.4, "day"), (7.6, "twenty-nine"), (10.4, "swings"), (13.6, "minus"), (14.8, "plus")],
+    33: [(0.0, "next"), (1.6, "textbook"), (3.2, "without"), (5.2, "flow"), (6.4, "forth"), (7.6, "equator"), (8.8, "poles")],
+    35: [(0.0, "today's"), (1.2, "belts"), (4.0, "turning"), (4.8, "change"), (6.8, "pattern")],
+}
+AMENDMENT2 = MANIFEST.parent / "direction-manifest-v4-amendment-2.md"
+AMENDED_STRINGS = {10, 30, 33, 35, 60}      # plan_text strings of these shots come from amendment 2's table, character for character
+
+
 @pytest.mark.parametrize("n", TRANCHE)
 def test_cue_times_and_anchors_equal_plan(n):
     plan = [(float(t), a) for t, a in re.findall(r"(\d+\.\d) \[([^\]]+)\]", table2(n)[5])]
     got = [(float(c["t_plan"]), c["anchor"]) for c in spec(n)["cues"]]
+    if n in AMENDED_CUES:      # plan v4 amendment 2 gives the cue words of these shots; the plan row is script v7's
+        assert got == AMENDED_CUES[n]
+        return
     if n == 39:      # K2: the tag is pinned to frame 0 (anchor "t"); the plan anchors it on the first word, 0.0 s
         got[0] = (got[0][0], plan[0][1])
     assert got == plan
@@ -75,8 +90,9 @@ def test_on_screen_strings_equal_plan_text(n):
     d = spec(n)
     row = " ".join(table2(n))
     contract = ALLOWED_EXTRA.get(n, set()) | S.amendment_allowed(d)     # plan v4 amendment 1 scale labels
+    amended = AMENDMENT2.read_text(encoding="utf-8") if n in AMENDED_STRINGS else ""
     for s in d["plan_text"]:
-        assert s in row or s in contract, s
+        assert s in row or s in contract or (n in AMENDED_STRINGS and f"`{s}`" in amended), s
     for k, v in d["strings"].items():
         assert v in d["plan_text"], (k, v)
 
@@ -276,7 +292,8 @@ def test_shot12_zoomed_axis_and_third_of_a_percent():
 
 def test_shot30_moon_temperatures_and_credit_words():
     d = spec(30); s = " ".join(d["strings"].values())
-    assert "-178 C" in s and "+117 C" in s and "almost no air" in s and "NASA" in s
+    assert "-178 C" in s and "+117 C" in s and "almost no air" in s
+    assert d["strings"]["equator"] == "at the Moon's equator" and "NASA" not in json.dumps(d["strings"]) + json.dumps(d["plan_text"])
 
 
 def test_shot32_ratio_is_about_12():
@@ -284,10 +301,29 @@ def test_shot32_ratio_is_about_12():
     assert v["earth"] / v["moon"] == 12 and d["strings"]["ratio"] == "about 12 x"
 
 
-def test_shot33_single_cell_with_noaa_label_and_no_other_wind_picture():
+def test_shot33_single_cell_with_textbook_label_and_no_other_wind_picture():
     d = spec(33)
-    assert d["strings"]["full"] == "textbook picture: no rotation, equator heated as today (NOAA)"
+    assert d["strings"]["textbook"] == "textbook picture: no rotation" and d["strings"]["end"] == "back and forth"
     assert d["params"]["variant"] == "cell" and "cells" not in json.dumps(d["params"])
+    assert not any(a in ("heat_band", "noaa_label", "simple_label") for a in (c["action"] for c in d["cues"]))
+    assert "NOAA" not in json.dumps(d["strings"]) + json.dumps(d["plan_text"]) and "heated" not in json.dumps(d["strings"])
+
+
+def test_shot35_one_plain_disc_with_even_unlabelled_bands_a_turn_arrow_and_nothing_else():
+    d = spec(35)
+    assert d["params"] == {"variant": "belts", "n_bands": 9}
+    assert d["strings"] == {"case_tag": "Today", "heading": "Today's wind belts", "schematic": "schematic",
+                            "turning": "the planet's turning", "line": "change the rotation and the pattern changes"}
+    assert [c["action"] for c in d["cues"]] == ["heading", "disc", "turn", "dim", "line"]
+    assert [c["anchor"] for c in d["cues"]] == ["today's", "belts", "turning", "change", "pattern"]
+    # evenly spaced bands: no band edge within 3 degrees of 30 or 60 degrees of latitude (the three-cell layout is not in an opened row)
+    import math
+    n = d["params"]["n_bands"]
+    for k in range(1, n):
+        lat = math.degrees(math.asin(-1 + 2 * k / n))
+        assert min(abs(abs(lat) - 30), abs(abs(lat) - 60)) >= 3.0, lat
+    shown = (json.dumps(d["strings"]) + json.dumps(d["cues"]) + json.dumps(d["params"])).lower()
+    assert not any(w in shown for w in ("cell", "arrow", "wind speed", "jet", "trade", "westerl", "hadley"))
 
 
 def test_shot39_tag_from_first_frame_markers_and_source_no_field_picture():
@@ -312,7 +348,7 @@ def test_every_variant_has_an_action_set():
 
 # ---- measured timing (retime.py)
 import hashlib, json as _json, math, subprocess, sys
-TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v2.json"
+TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v3.json"
 VEC = Path(__file__).resolve().parents[1]
 
 
