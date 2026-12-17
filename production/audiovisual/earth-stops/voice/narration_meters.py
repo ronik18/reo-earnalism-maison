@@ -120,8 +120,8 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--controls-round", default="r7", help="the gemini-review round whose control files are measured")
     args = ap.parse_args()
-    passages = {p["id"]: p for p in json.loads((HERE / "passages-v4.json").read_text())["passages"]}
-    selected = json.loads((TAKES / "takes-v3.json").read_text())["selected"]
+    passages = {p["id"]: p for p in json.loads((HERE / "passages-v5.json").read_text())["passages"]}
+    selected = json.loads((TAKES / "takes-v4.json").read_text())["selected"]
     out = {"schema": "earth-stops.narration-meters/1", "limits": LIMITS, "takes": {}, "controls": {},
            "note": "Measured, not heard. A take inside every limit is measured clean for level, noise, pace, pauses "
                    "and flatness; whether the emphasis fits the meaning is not measured by anything here."}

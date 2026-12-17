@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4364,
+ "body_sha256": "b81f376dcdc8076eb40e3c5a98f4044f0923a21c4859be157df3740dcfc08660",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r13-e03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"e2\",\n      \"severity\": \"info\",\n      \"locator\": \"00:00-00:23\",\n      \"observation\": \"Clear, natural, and well-paced documentary narration with thoughtful emphasis.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"e1\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice demonstrates natural pitch modulation, rising on emphasized words and dropping at clause and sentence endings.\"\n    },\n    {\n      \"id\": \"e2\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration sounds engaged and natural, conveying comprehension of the text without sounding mechanical or theatrical.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 188,
+  "promptTokenCount": 1343,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 779
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 564
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 471,
+  "totalTokenCount": 2002
+ }
+}

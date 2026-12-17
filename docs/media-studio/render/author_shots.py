@@ -565,6 +565,55 @@ for _s in PLATES6:
         _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_cloud_floor_scale": 0.35}
 
 
+# ---------------- round 8: the limb views select the spectral multiple-scattering limb model (limb_atmosphere.py) ----------------
+# Only R02, R03, PL-7 and PL-8 carry `limb_atmosphere`; every other shot is written exactly as before. Values and sources: README
+# "Earth scene, round 8: limb views". PHYSICAL block first, then the ART-DIRECTED camera glare and star rule.
+LIMB8 = {"model": "spectral_ms_v8", "n_wavelengths": 24, "lambda_min_nm": 380.0, "lambda_max_nm": 700.0,
+         "ozone_column_du": 300.0, "ozone_peak_km": 22.0, "ozone_sigma_km": 7.0,
+         "aerosol_tau_550": 0.10, "aerosol_scale_height_km": 1.2, "aerosol_angstrom": 1.3, "aerosol_ssa": 0.95, "aerosol_g": 0.75,
+         "strat_tau_550": 0.005, "strat_centre_km": 20.0, "strat_sigma_km": 4.0, "strat_angstrom": 1.5, "strat_g": 0.7,
+         "refraction_bending_rad": 0.0201, "refraction_scale_height_km": 8.0, "sun_disc_samples": 4,
+         "draw_sun": False, "sun_limb_darkening_u": 0.6,
+         "glare_strength": 0.0, "glare_core_sigma_sun_radii": 1.0, "glare_halo_r0_sun_radii": 1.5, "glare_halo_beta": 2.0,
+         "glare_halo_weight": 0.5, "star_air_lum_lo": 2e-5, "star_air_lum_hi": 1e-4, "star_gain": 1.0, "table_cache": True}
+LIMB8_EXPOSURE = {"ref-r02": 3.25, "ref-r03": 0.8, "pl-07": 3.5, "pl-08": 6.0}
+LIMB8_GLARE = {"draw_sun": True, "glare_strength": 0.008, "glare_core_sigma_sun_radii": 0.5, "glare_halo_r0_sun_radii": 1.0,
+               "glare_halo_beta": 1.6, "glare_halo_weight": 0.95}
+R3_LENS8, R3_PITCH8 = 360.0, 19.26
+for _s in SHOTS + PLATES6:
+    if _s["name"] in LIMB8_EXPOSURE:
+        _s["limb_atmosphere"] = {**LIMB8, **(LIMB8_GLARE if _s["name"] == "ref-r02" else {})}
+        _s["exposure"] = LIMB8_EXPOSURE[_s["name"]]
+# PL-8: stars faint (0.35 of the sky map) and hidden where the air band reads (star_air_lum 2e-5 -> 1e-4); exposure 6.0 lets the twilight
+# band reach about 90 of 255 (round 7: 19 to 38; 6 is the spec maximum). ART-DIRECTED.
+for _s in PLATES6:
+    if _s["name"] == "pl-08":
+        _s["limb_atmosphere"]["star_gain"] = 0.35
+# R02: the Sun is drawn by the limb model (behind the air, refracted, its own transmittance), not by Cycles; the old bloom is off.
+SHOTS[1]["sun_disc"] = {"enabled": False}
+SHOTS[1]["bloom"] = {"enabled": False}
+# R02: the Sun geometrically 20 km BELOW the limb's tangent (round 7: 8 km above). Refraction lifts and flattens it into the lowest air
+# (README round 8): the reference's Sun sits at the foot of the band, squashed and red. Same camera, heading and pitch as round 7.
+R2_TANGENT8_KM = -20.0
+_d8 = math.degrees(math.acos((1.0 + R2_TANGENT8_KM / 6378.137) / 1.063))
+_r2 = make("ref-r02", 102, (20.0, 0.0, 1.063), None, (20.0 + 90.0 + _d8, 0.0), 85, up="radial", heading=R2_HEADING, pitch=18.2)
+SHOTS[1]["sun"] = {**SHOTS[1]["sun"], "direction": _r2["sun"]["direction"]}
+SHOTS[1]["notes"] = (f"Horizon view from 400 km looking 4 deg north of east; the Sun's centre {_d8:.2f} deg below the camera's horizontal, "
+                     f"geometrically {-R2_TANGENT8_KM:.0f} km below the limb's tangent and lifted into the lowest air by refraction (round 8; "
+                     "round 7: 8 km above). Limb model (round 8). Attribute: edge-on sunrise, thin layered atmosphere (R02).")
+# R03: the framing of the reference is a much longer lens (README round 8, diagnosis a): 360 mm, the limb's foot about 190 rows below the centre.
+_r3 = make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 20.2, -4.0), R3_LENS8, up="radial", roll=-8.0, heading=268.0,
+           pitch=R3_PITCH8)
+SHOTS[2]["camera"] = _r3["camera"]
+SHOTS[2]["notes"] = ("Horizon view, looking west, Sun 0.4 deg below the geometric limb (not visible), 8 deg roll, 360 mm (round 8; round 7 120 mm, "
+                     "round 6 50 mm), pitch 19.26 deg. Limb model (round 8). Attribute: twilight gradient, no neon halo (R03).")
+# PL-7: the plan asks for the cloud layer to read under the dawn limb; the ground is 23 deg past the terminator (astronomical night), so it is
+# lit only by the STATED night-side floor (moonlight and airglow stand-in, as PL-5 and R05): 0.02 (was 0.005). ART-DIRECTED, credit it.
+for _s in PLATES6:
+    if _s["name"] == "pl-07":
+        _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_floor": 0.02}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for s in SHOTS + PLATES + PLATES6 + CLIPS:

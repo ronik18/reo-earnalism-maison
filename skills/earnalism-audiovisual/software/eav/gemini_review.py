@@ -76,7 +76,7 @@ SCHEMA = "eav.gemini-review/1"
 PACKET_SCHEMA = "eav.gemini-review-packet/1"
 PROVIDER, PROJECT, PURPOSE = "gemini", "earnalism", "work"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-TIMEOUT_CEILING_S = 120
+TIMEOUT_CEILING_S = 300     # a whole narration or film in one request can take minutes; 120 until 17 Dec 2026
 EXIT_OK, EXIT_OTHER, EXIT_HELD = 0, 1, 3
 STATUSES = ("ok", "held", "refused", "failed", "unknown_outcome")
 KINDS = ("claims", "media")
@@ -696,6 +696,14 @@ class Journal:
     def has(self, event, key=None) -> bool:
         return any(e.get("event") == event and (key is None or e.get("key") == key) for e in self.events)
 
+    def keys(self, event) -> list:
+        """The keys of one kind of event, in order, each once."""
+        seen = []
+        for e in self.events:
+            if e.get("event") == event and e.get("key") and e["key"] not in seen:
+                seen.append(e["key"])
+        return seen
+
     def add(self, event, key=None, **kw):
         ev = {"event": event, "key": key, "at": _now(), **kw}
         if ps.has_secret(ev):
@@ -743,6 +751,7 @@ class _Run:
         self.pk, self.rv, self.policy, self.ledger, self.readiness = pk, rv, policy, Path(ledger), readiness
         self.out, self.auth, self.timeout_s, self.retry, self.purpose = out, auth, timeout_s, retry, purpose
         self.asked, self.identity = None, None
+        self.prior = {}            # profile -> requests already sent for this exact review under other review ids
         self.journal = Journal(out)
         self.final = None          # the last dispatch's details
         self.dispatched = 0
@@ -753,7 +762,8 @@ class _Run:
     def attempts(self, req):
         """Reserve-dispatch-settle for one profile. Returns (status, reasons) or ("route", reasons)."""
         rid, pp = self.rid(req["profile"]), self.policy["providers"][PROVIDER]
-        failed_before = False
+        elsewhere = int(self.prior.get(req["profile"], 0))
+        spent, failed_before = elsewhere, elsewhere > 0   # max_attempts is per review, not per review id
         for attempt in range(1, pp["max_attempts"] + 1):
             key = f"{rid}#{attempt}"
             st = ledger_states(self.ledger).get(key)
@@ -763,6 +773,7 @@ class _Run:
                     continue
                 if o == "failed":
                     failed_before = True
+                    spent += 1
                     continue
                 if o == "unknown":
                     return "unknown_outcome", [f"{key} was settled unknown: reconcile it from the provider's record "
@@ -789,8 +800,12 @@ class _Run:
                                            "sent; it stays counted at its worst case and nothing is sent again. If "
                                            "no run of it is still going, reconcile it from the provider's record "
                                            "(provider-spend settle), or release it only if it is known never sent"]
+            if spent >= pp["max_attempts"]:
+                break
             if failed_before and not self.retry:
-                return "failed", [f"an earlier attempt of {rid} failed and --no-retry was given"]
+                return "failed", [f"an earlier attempt of {rid} failed and --no-retry was given" if not elsewhere else
+                                  f"this exact review was already sent {elsewhere} time(s) under another review id "
+                                  "without a usable answer, and --no-retry was given"]
             r = ps.reserve(self.ledger, self.policy, provider=PROVIDER, project=PROJECT, request_id=rid,
                            attempt=attempt, model=req["model"], model_version=req["minfo"]["ledger_model_version"],
                            candidate_sha256=self.pk["candidate"]["sha256"], source_sha256=self.pk["sha256"],
@@ -810,10 +825,17 @@ class _Run:
             status = self.dispatch(req, key)
             if status == "failed":
                 failed_before = True
+                spent += 1
                 if not self.retry:
                     return "failed", list(self.final["reasons"]) + ["--no-retry: no second attempt"]
                 continue
             return status, list(self.final.get("reasons") or [])
+        if elsewhere and not (self.final and self.final.get("req") is req):
+            return "refused", [f"this exact review (same candidate, evidence, questions, model and settings) was "
+                               f"already sent {elsewhere} time(s) under another review id without a usable answer: "
+                               f"no attempt is left (max_attempts {pp['max_attempts']} counts the review, not the "
+                               "review id). Nothing reserved, nothing sent. Change what is asked (a new rubric "
+                               "version, other settings or another model is another review) rather than send it again"]
         if failed_before:
             last = list(self.final["reasons"]) if self.final and self.final.get("req") is req else []
             return "failed", last + [f"every attempt of {rid} failed (max_attempts {pp['max_attempts']})"]
@@ -1038,13 +1060,16 @@ def review_identity(pk, req) -> str:
         "generation": req["kept"]["generationConfig"]}))
 
 
+IDENTITY_ROWS = ("claim", "done", "dropped", "unknown")
+
+
 def _identity_rows(ledger):
     path, rows = Path(ledger).with_name(IDENTITIES), []
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
             try:
                 row = json.loads(line)
-                if row.get("schema") != IDENTITY_SCHEMA or row.get("row") not in ("claim", "done", "dropped"):
+                if row.get("schema") != IDENTITY_SCHEMA or row.get("row") not in IDENTITY_ROWS:
                     raise ValueError(line[:40])
             except (ValueError, AttributeError):
                 raise Refused(f"{IDENTITIES} is unreadable; reconcile it by hand before another review") from None
@@ -1061,40 +1086,63 @@ def _identity_append(path: Path, row: dict):
         os.close(fd)
 
 
+def _key_profile(key) -> str:
+    return "economy" if str(key).split("#")[0].endswith(".eco") else "standard"
+
+
 def identity_claim(ledger, identity, review_id):
-    """Under the ledger's own lock (one lock for every process and party): ("done", row) when this exact review has a
-    finished standard result under any review id, ("held", row) when another review id holds it and has not ended
-    (in flight, crashed or unreconciled), else ("claimed", None) after writing this id's claim."""
+    """Under the ledger's own lock (one lock for every process and party): (state, row, prior).
+
+    ("done", row, {}) when this exact review has a finished standard result under any review id. ("held", row, {})
+    when another review id holds it: its run has not ended (in flight or crashed), or it ended with a request whose
+    outcome is not known and the ledger has not been reconciled for it; until then nobody sends this review again,
+    under any id. Else ("claimed", None, prior) after writing this id's claim, where prior counts, per profile, the
+    requests other review ids already sent for this exact review (max_attempts is per review, not per review id)."""
     ledger = Path(ledger)
     with ps._locked(ledger):
         path, rows = _identity_rows(ledger)
-        last = {}
+        last, sent = {}, {}
         for row in rows:
             if row.get("identity") == identity:
                 last[row.get("review_id")] = row
+                keys = sent.setdefault(row.get("review_id"), [])   # every row of the id, not only its last one
+                keys += [k for k in row.get("sent") or [] if isinstance(k, str) and k not in keys]
         done = [r for r in last.values() if r["row"] == "done"]
         if done:
-            return "done", done[-1]
-        held = [r for rid, r in last.items() if r["row"] == "claim" and rid != review_id]
-        if held:
-            return "held", held[-1]
+            return "done", done[-1], {}
+        states, _ = ps._read(ledger)
+        prior = {}
+        for rid, r in last.items():
+            if rid == review_id:
+                continue
+            if r["row"] == "claim":
+                return "held", r, {}
+            for key in sent[rid]:
+                o = _outcome(states[key]) if key in states else "unknown"   # sent and not in the ledger: not known
+                if o in ("unknown", "open"):
+                    return "held", dict(r, row="unknown", unresolved=key), {}
+                if o != "released":
+                    prior[_key_profile(key)] = prior.get(_key_profile(key), 0) + 1
         if (last.get(review_id) or {}).get("row") != "claim":
             _identity_append(path, {"schema": IDENTITY_SCHEMA, "row": "claim", "identity": identity,
                                     "review_id": review_id, "at": _now()})
-        return "claimed", None
+        return "claimed", None, prior
 
 
-def identity_finish(ledger, identity, review_id, doc, out):
-    """End this id's claim: `done` for a finished standard result inside its bound (others are then served it),
-    `dropped` for a run that ended without one (refused, held, failed, an unknown outcome, or an economy result):
-    there is no answer to share, so another run may go; the ledger still counts what the ended run may have cost. A
-    run that never reaches its end (a crash, a stop) leaves its claim, and only the same review id can take it up."""
+def identity_finish(ledger, identity, review_id, doc, out, sent=()):
+    """End this id's claim. `done`: a finished standard result inside its bound (others are then served it).
+    `unknown`: the run ended with a request whose outcome is not known; the identity stays held for every other
+    review id until the ledger is reconciled for the keys in `sent` (never a second, blind request). `dropped`: the
+    run ended without a shared answer (refused, held, failed, or an economy result); another id may go, and the
+    requests this run sent (`sent`) still count against that review's max_attempts. A run that never reaches its end
+    (a crash, a stop) leaves its claim, and only the same review id can take it up."""
     status = doc.get("status")
     ledger = Path(ledger)
     good = status == "ok" and doc.get("profile") == "standard" and not doc.get("bound_exceeded")
-    row = {"schema": IDENTITY_SCHEMA, "row": "done" if good else "dropped", "identity": identity,
+    kind = "done" if good else "unknown" if status == "unknown_outcome" else "dropped"
+    row = {"schema": IDENTITY_SCHEMA, "row": kind, "identity": identity,
            "review_id": review_id, "at": _now(), "status": status, "profile": doc.get("profile"),
-           "model": doc.get("model")}
+           "model": doc.get("model"), "sent": list(sent)}
     if good:
         row.update(result=os.path.relpath((Path(out) / RESULT).resolve(), ledger.resolve().parent),
                    result_sha256=doc["result_sha256"])
@@ -1160,12 +1208,14 @@ def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, 
             lines.append("already reviewed: the finished result for this packet is returned (no reservation, no HTTP)")
             return (EXIT_OK if not old.get("bound_exceeded") else EXIT_OTHER), old, lines
     identity, review_id = review_identity(pk, req), pk["doc"]["review_id"]
-    state, row = identity_claim(ledger, identity, review_id)
+    state, row, prior = identity_claim(ledger, identity, review_id)
     if state == "held":
+        why = (f"ended with a request whose outcome is not known ({row.get('unresolved')}): reconcile that key from "
+               "the provider's record (provider-spend settle --billed-usd) first" if row.get("row") == "unknown" else
+               "has not ended. Finish or reconcile that run first")
         return EXIT_OTHER, None, lines + [
             f"STOP: this exact review (same candidate, evidence, questions, model and settings) is held by review id "
-            f"{row.get('review_id')} since {row.get('at')} and has not ended; nothing reserved, nothing sent. Finish "
-            "or reconcile that run first"]
+            f"{row.get('review_id')} since {row.get('at')} and {why}; nothing reserved, nothing sent"]
     if state == "done" and row.get("review_id") != review_id:
         try:
             path = (Path(ledger).resolve().parent / str(row.get("result"))).resolve()
@@ -1184,7 +1234,7 @@ def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, 
                      "model and settings; that result is returned (no reservation, no HTTP)")
         return EXIT_OK, old, lines
     r = _Run(pk, rv, policy, ledger, readiness, out, auth, timeout, retry, purpose)
-    r.asked, r.identity = asked, identity
+    r.asked, r.identity, r.prior = asked, identity, prior
     status, reasons, final_req = None, [], req
     if not r.journal.has("routed"):
         status, reasons = r.attempts(req)
@@ -1207,7 +1257,8 @@ def _locked_run(pk, rv, policy, req, worst, timeout, out, auth, on_soft, retry, 
     doc = _result(r, status, reasons, final_req)
     if not _write_json(out / RESULT, doc):
         return EXIT_OTHER, None, lines + ["STOP: the result looked like it held a secret; not written"]
-    identity_finish(ledger, identity, review_id, doc, out)
+    identity_finish(ledger, identity, review_id, doc, out, sent=r.journal.keys("sent") + [
+        k for k in r.journal.keys("left_open") if k not in r.journal.keys("sent")])
     lines.append(f"{status}: {pk['doc']['review_id']} ({pk['kind']}, profile {doc['profile']}, model {doc['model']}); "
                  f"transport calls this run: {r.dispatched}")
     lines += [f"  {x}" for x in doc["reasons"]]

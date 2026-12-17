@@ -337,8 +337,14 @@ def test_r02_is_an_edge_on_sunrise_with_the_sun_at_the_limb():
     up = [x / r_cam for x in cam["position"]]
     s = v["sun"]["direction"]
     elev = math.degrees(math.asin(sum(a * b for a, b in zip(up, s))))   # Sun elevation above the camera's local horizontal
-    assert v["sun_disc"]["enabled"] and v["bloom"]["enabled"]
-    assert -dip < elev < -dip + 2.0, (elev, dip)                    # visible, within 2 deg above the limb
+    # changed in kind in round 8: the Sun is drawn by the limb model (behind the air, its own transmittance, refracted) with its
+    # camera glare, not by the Cycles disc and the threshold bloom (round 7 asserted those two on here)
+    assert v["limb_atmosphere"]["draw_sun"] and v["limb_atmosphere"]["glare_strength"] > 0
+    assert not v["sun_disc"]["enabled"] and not v["bloom"]["enabled"]
+    # changed in kind in round 8: the Sun's centre is geometrically just BELOW the limb (round 7: within 2 deg above it) and is
+    # lifted into the lowest air by the limb model's refraction (tests/test_limb_round8.py proves the lift and the flattening)
+    assert -dip - 1.0 < elev < -dip + 2.0, (elev, dip)
+    assert v["limb_atmosphere"]["refraction_bending_rad"] > 0
     # round 3 asserted the art-directed warm volume layer here; round 4 gets the warm low band from physics: aerosol (Mie)
     # scattering and the reddened Sun path, plus ozone for the blue upper band; both must be present
     ap = v["atmosphere_pass"]

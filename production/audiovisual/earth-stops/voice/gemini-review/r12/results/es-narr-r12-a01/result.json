@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "55eedee43b3edf6de63fa297a74a28d3f4676866bc005d4cc04a0a8a3f07f915"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r12-a01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r12-a01#1",
+ "identity": "c4537f02153821b1e68965aef1545406de6e95fdb7e0446ac74c4ba2e156598f",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration follows the script exactly with no missing, added, or substituted words."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and technical terms are pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is clean and natural, free of synthetic glitches or artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The narration pace is well measured and appropriate for documentary content."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries without unnatural gaps."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaging and fits the explanatory tone of the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no audible noise, hiss, distortion, or room echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete from the opening to the closing word."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r12-a01/packet.json",
+  "sha256": "47ffaf7deeaacd4a206aa6ab330acebbcb7d0dfe3699903e16acfc1a32ffa97f"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "55eedee43b3edf6de63fa297a74a28d3f4676866bc005d4cc04a0a8a3f07f915",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "3ad8ab3c01e2edb12e0931b133f246e3a3ef85d401271fa9b8172b04563abc33",
+ "result_sha256": "0be66c0de7bfe375278c8926f9f5caf78bc42b71b3c43e7c3ed014b3cf2a7421",
+ "review_id": "es-narr-r12-a01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "2136196993f10ccd4489d724bcd3376de22835284fbe02d26620c815f66f6352",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1316,
+   "text": 1242
+  },
+  "output_tokens": 1123
+ },
+ "usage_usd": "0.006130",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T19:23:12Z"
+}

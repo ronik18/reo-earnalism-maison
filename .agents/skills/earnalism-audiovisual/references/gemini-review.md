@@ -39,10 +39,12 @@ All three take `--ledger` and `--policy` (defaults: the shared ledger and `refer
 
 ## Limits (data: `providers.gemini.review` in the policy)
 
-Checked before any reservation: at most 40 claims or checklist items; media at most 8,000,000 bytes and 120
+Checked before any reservation: at most 40 claims or checklist items; media at most 10,000,000 bytes and 600
 seconds (ffprobe; media that cannot be probed is refused); text at most 400,000 bytes, each evidence excerpt at most
-24,000 bytes; output at most 4,096 tokens (economy 1,024), at least 24 per item; timeout 90 s, never above 120 s;
-thinking level minimal.
+24,000 bytes; output at most 8,192 tokens (economy 1,024), at least 24 per item; timeout 90 s, never above 300 s;
+thinking level medium. The media limits were 8,000,000 bytes and 120 s until 17 December 2026: a whole narration
+(about nine minutes) is heard in one request so that its joins are heard too; the reservation is unchanged, since
+it is the model's whole input ceiling whatever the media's length.
 
 The worst case of a request is never taken from an observed or typical token count. The input side of every
 reservation is the model's whole documented input-token ceiling (`review.models.<model>.input_token_limit`, 1,048,576
@@ -139,7 +141,14 @@ in `gemini-review-identities.jsonl` beside the ledger, under the ledger's own lo
   exchange, do not pay twice.
 - held by a run that has not ended (in flight, crashed): nothing is sent under another id. The same id takes its
   own claim up again.
-- a run that ended with no answer (refused, held, failed, unknown outcome) frees the identity.
+- a run that ended with a request whose outcome is not known (`unknown_outcome`: a timeout, a transport error, a
+  status other than 200, usage that cannot be priced) keeps the identity held under every other id until the ledger
+  is reconciled for that request (`provider-spend settle --billed-usd`). The request may have been answered and
+  billed; a second, blind one is never sent.
+- a run that ended with no answer and nothing in doubt (refused, held, failed) frees the identity. The requests it
+  sent still count: `max_attempts` is per review, not per review id. A review that has used its attempts under any
+  ids is refused without a reservation; change what is asked (a new rubric version, other settings, another model)
+  instead of sending the same request again.
 
 A changed script, checklist, model or setting is another review. A folder's finished result is returned only for
 the same model and settings; anything else stops and asks for a new folder.

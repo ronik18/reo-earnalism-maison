@@ -228,7 +228,7 @@
             "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name and is confirmed or refuted by the first response (a different value settles unknown and stops)"
           }
         },
-        "max_media_bytes": 8000000,
+        "max_media_bytes": 10000000,
         "max_text_bytes": 400000,
         "max_evidence_bytes_each": 24000,
         "max_items": 40,
@@ -240,7 +240,7 @@
         "settings_note": "thinking_level medium and max_output_tokens 8192 since 17 Dec 2026: on the narration known-answer controls (production/audiovisual/earth-stops/voice/gemini-review/) minimal thinking caught none of five planted hearing defects and invented differences on clean takes; with high thinking and a 4096 cap one request ended at MAX_TOKENS with no answer. A setting is part of a review's identity: changing it makes a new review, never a cached one",
         "media_resolution": "default",
         "economy_media_resolution": "low",
-        "max_media_seconds": 120
+        "max_media_seconds": 600
       }
     },
     "runway": {

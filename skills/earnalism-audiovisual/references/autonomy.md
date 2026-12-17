@@ -20,6 +20,7 @@ check still passes, every approval still needs its independent review.
 | New sound names, bible consistency edits that follow the book's own text (a missing group, a dress that contradicts a scene) | Never changes the approved design baseline |
 | Redo of a hard-failed still (`anachronism:`, eyes, detached hand) and of an unusable anchor | New `job stills` per scene with positive wording and 3 candidates inside the reserve (`lessons.md`); the owner runs Colab and picks |
 | Tooling: planner options, lint checks, briefs, the lessons file | With tests; mirrored into `.agents/skills/earnalism-audiovisual` |
+| A minor narration refinement (owner, 17 Dec 2026: "where they improve the viewer's experience without altering scientific meaning, source fidelity, attribution or legal compliance") | A numbered change in the script with its reason; only the affected take regenerated; two recognisers, the meters and the Gemini audio review on the new take; names or sources taken out of the spoken line stay in an on-screen citation, the description and the evidence ledger. A fact, a figure, a claim's strength, a credit, a quotation or a frozen contract row is not a refinement: the owner's |
 | Which of several equal fixes to take, ordering, parallel agents | Prefer the cheapest in tokens and time that meets the bar |
 
 ## GPU jobs: Modal and Colab (owner, 5 December 2026: "Yes, also take over Modal and Colab jobs within the caps")

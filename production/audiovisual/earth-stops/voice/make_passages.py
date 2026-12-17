@@ -3,7 +3,7 @@
 
 Writes voice/passages-v2.json (script v7.1) by default, voice/passages-v1.json (script v7) with --version 1. Nothing is sent anywhere. The text of each passage is the paragraph exactly as the
 reading copy has it; the file refuses to be written if the word count is not the approved count or the reading copy's
-hash is not the approved one. Run from anywhere: python3 make_passages.py [--version 1|2|3|4] [--check]
+hash is not the approved one. Run from anywhere: python3 make_passages.py [--version 1|2|3|4|5] [--check]
 """
 import hashlib
 import json
@@ -19,7 +19,9 @@ FLAGSHIP = HERE.parents[3] / "docs/media-studio/flagship/earth-stops"
 VERSIONS = {"1": ("script-v7-reading.md", "passages-v1.json", "de0f10077f7a", 1393),
             "2": ("script-v7.1-reading.md", "passages-v2.json", "3007c192defd", 1395),
             "3": ("script-v7.2-reading.md", "passages-v3.json", "5905c281dda0", 1369),
-            "4": ("script-v7.3-reading.md", "passages-v4.json", "c36deced6c26", 1362)}
+            "4": ("script-v7.3-reading.md", "passages-v4.json", "c36deced6c26", 1362),
+            # version 5: script v7.4, v7.3 with one sentence of passage 8 in the owner's wording (17 Dec 2026)
+            "5": ("script-v7.4-reading.md", "passages-v5.json", "9b2cd14cb7f2", 1358)}
 VERSION = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else "2"
 READING_NAME, OUT_NAME, APPROVED_READING_SHA256_PREFIX, APPROVED_WORDS = VERSIONS[VERSION]
 READING = FLAGSHIP / READING_NAME

@@ -127,7 +127,7 @@ def validate(spec, data_dir=None, require_files=True):
     _check_keys("", spec, {"name", "seed", "camera", "sun", "axis", "start_lon_deg", "spin", "frames",
                            "render", "layers", "maps", "atmosphere", "night_lights", "clouds", "stars",
                            "flattening", "exposure", "notes", "view_transform", "sun_disc", "bloom", "surface",
-                           "water", "atmosphere_pass", "look"},
+                           "water", "atmosphere_pass", "look", "limb_atmosphere"},
                 required=("name", "camera", "sun", "frames", "render"))
     out = {}
     if not isinstance(spec["name"], str) or not spec["name"] or not all(c.isalnum() or c in "-_" for c in spec["name"]):
@@ -354,6 +354,13 @@ def validate(spec, data_dir=None, require_files=True):
         if out["atmosphere_pass"]["clouds_in_pass"] and layers["clouds"] and (
                 out["clouds"]["detail_strength"] != 0.0 or maps["allow_procedural_clouds"]):
             raise SpecError("atmosphere_pass.clouds_in_pass: the pass reproduces the cloud map only; set clouds.detail_strength 0 and no procedural clouds")
+    out["limb_atmosphere"] = None             # round 8: absent or null = the analytic pass as before (limb_spec.py)
+    if spec.get("limb_atmosphere") is not None:
+        import limb_spec
+        try:
+            out["limb_atmosphere"] = limb_spec.validate_limb_atmosphere(spec["limb_atmosphere"], out["atmosphere_pass"])
+        except limb_spec.LimbSpecError as exc:
+            raise SpecError(str(exc)) from None
     if layers["cloud_shadows"] and not layers["clouds"]:
         raise SpecError("layers: cloud_shadows needs clouds")
     if layers["specular"] and not layers["surface"]:

@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (latest first, see "Earth scene, round 7" below, then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
+**Status 2026-12-17 (latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -105,7 +105,198 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
-# Earth scene, round 7 (current state, 17 December 2026)
+# Earth scene, round 8: limb views (current state for R02, R03, PL-7, PL-8; 17 December 2026)
+
+Maker's notes, not a review or an acceptance. Nothing here claims COMPARABLE: an independent reviewer decides that. Round 8 changes
+the APPROACH for the four limb views only (R02, R03, PL-7, PL-8). Every other shot (R01, R04, R05, R06, PL-1, 2, 3, 6, 9, 10, 11,
+13, the moving shots) is written and rendered exactly as in round 7 (`tests/test_limb_round8.py::test_disc_views_atmosphere_output_is_unchanged`
+compares a disc view's pass arrays with a fixture made from the round-7 code). Scratch outputs (not in git): stills
+`render/final8/ref-r02_0001.png`, `ref-r03_0001.png`, plates `render/plates4/pl-07.png`, `pl-08.png` under the session scratch
+folder; contact sheet in git: `evidence/earth-limb-contact-round8.jpg` (four views, labelled; no reference picture in it).
+
+## Diagnosis, with numbers (before writing the model)
+
+(a) Framing. Kilometres per pixel at the tangent point, round 7: R03 0.359 (120 mm, camera 402 km up, 2,301 km to the
+tangent point), R02 0.507, PL-7 0.751, PL-8 0.925 (600 km up, 2,831 km). The reference R03 was bounded two ways from its
+own picture: the air that passes the reviewer's colour rules spans about 37 per cent of its height, and the same span in
+our model is about 62 km, so its frame is about 168 km tall at the tangent point; or its warm band is the troposphere
+(0 to 15 km) over 14 per cent of its height, so about 104 km. Its frame is therefore 100 to 170 km tall against our 388 km:
+a lens 2.3 to 3.9 times longer (about 275 to 465 mm). Framing alone multiplies every layer's share of frame height by about
+2.4. Round 8 R03: 360 mm, 0.120 km per pixel, a frame about 129 km tall.
+
+(b) Radiometry (R03, round 7, one column, scene-linear before the view transform). The blue peak is 0.42 at 25 km; exposure
+3.5 multiplies it by 11.3 to 4.8, and AgX desaturates everything from about 12 to 39 km to near-white (218, 230, 250) although
+blue is 4.4 times red at 25 km in linear light. The white tube was exposure and view transform, not physics. The warm layer at
+4 km had red 0.053, eight times dimmer than the blue peak, so no exposure could show both.
+
+(c) Physics. The round-7 pass is already spectral (16 wavelengths) and carries Hillaire's multiple-scattering table (its head
+comment "NOT modelled: multiple scattering" is stale; left as is, outside this round's dispatch-only edits). Ozone was a tent
+25 +- 15 km of about 300 DU (0.028 optical depth at 550 nm), present in both the sunlight table and the view march. What it
+lacked for twilight: the Sun's finite size and refraction (a hard geometric shadow; the lower air simply unlit), a low aerosol
+layer with a wavelength dependence (Mie was wavelength-independent, total about 0.025), and a Sun drawn from the model's own
+transmittance. Multiple scattering, measured on one R03 column with the new model: about +2 to 3 per cent in the lit air
+(the Sun is only 0.4 deg below the limb, so most of the column is directly lit) and +58 per cent in the shadowed lowest air
+(0.0038 against 0.0024 single scattering at -0.8 km). More aerosol (optical depth 0.15 to 0.2) darkens the lowest layer
+(double grazing extinction), so it is not the fix.
+
+## The model (new modules `limb_atmosphere.py`, `limb_spec.py`; selected per shot by the spec block `limb_atmosphere`)
+
+`limb_atmosphere.LimbAtmosphere` subclasses the round-4..7 `atmosphere_pass.Atmosphere`, so the view march, the shell
+geometry and the Hillaire multiple-scattering table are the same code, fed with new coefficients:
+
+- Spectral: 24 wavelengths, 380 to 700 nm, through the CIE 1931 2-degree functions (Wyman, Sloan and Shirley 2013 fit, as the
+  pass) to XYZ and scene-linear Rec. 709, white-balanced on a 5772 K Sun; a flat spectrum comes out neutral (tested).
+- Rayleigh: the pass's 440 nm sea-level coefficient scaled as lambda^-4, the pass's scale height.
+- Ozone: Gaussian number density (peak 22 km, sigma 7 km) normalised to 300 DU (1 DU = 2.6867e20 molecules per m2), times
+  the pass's ozone cross-section table (after Bruneton's implementation of the Serdyuchenko et al. 2014 measurements); in
+  the sunlight table, the view rays and the multiple-scattering table (tested: the column integrates to 300 DU).
+- Lower aerosol: optical depth 0.10 at 550 nm, scale height 1.2 km, Angstrom exponent 1.3, single-scattering albedo 0.95,
+  Cornette-Shanks phase g 0.75 (stated values of a clean continental background, not fitted to a measurement). Thin stratospheric
+  aerosol: 0.005 at 550 nm, Gaussian at 20 km (sigma 4 km), Angstrom 1.5, g 0.7.
+- Multiple scattering: Hillaire 2020 ("A Scalable and Production Ready Sky and Atmosphere Rendering Technique") isotropic
+  table, enough here because the measured multiple-scattering share is small where the air is lit and matters only as fill in
+  the shadowed lowest air, which an isotropic second-and-higher-order term carries (comparison in (c)).
+- The Sun's angular size and refraction: sunlight at each point is averaged over 4 chords of the solar disc; a chord is lit
+  when its refracted elevation clears the local horizon; the lift is the grazing bending delta(h_t) = 0.0201 rad x
+  exp(-h_t / 8 km) (twice the 34 arcmin horizon refraction), half of it while the ray is still descending to its tangent
+  height; above the horizon Bennett's (1982) formula. Result: a soft shadow edge and refracted light in the geometric shadow
+  (tested).
+- R02 Sun: true angular radius, linear limb darkening u = 0.6, radiance L0 = E / Omega / (1 - u/3), drawn behind the air:
+  each pixel's ray is bent by the refraction of its own tangent height and dimmed and coloured by its own spectral
+  transmittance, so the disc is flattened and its base reddens and fades by itself (no strip); rays that end on the planet
+  show no Sun (tested).
+- Clouds and ground are lit by the same transmitted, refracted sunlight table, so the ground under R02's Sun takes the red of
+  that light; nothing is painted.
+- Determinism: numpy only, no randomness; two builds are bit-identical. Frame-independent tables (sunlight, multiple
+  scattering, sky irradiance) are cached as `.npz` under `<data dir>/limb_tables/`, keyed by a sha256 of the atmosphere and
+  limb parameters and the model version ("limb-v8.2") (tested).
+
+Dispatch lines in the shared files (the only edits there): `atmosphere_pass.py` compute(): the `if v.get("limb_atmosphere")`
+branch that builds `limb_atmosphere.atmosphere(v, data_dir)` (5 lines replacing 1); finish(): the same test choosing
+`limb_atmosphere.composite` and skipping the old composite and threshold bloom (7 lines replacing 3). `earth_spec.py`: the
+allowed top-level key `limb_atmosphere`, and 7 lines validating it through `limb_spec.validate_limb_atmosphere` (absent or null
+= the analytic pass as before). `earth_scene.py`: unchanged. `author_shots.py`: the round-8 block before `main()` (the
+`LIMB8` values, exposures, R02 glare, R02 Sun direction, R03 camera, PL-7 floor, PL-8 star gain).
+
+## Parameters
+
+PHYSICAL (stated values, with the sources above): 24 wavelengths 380 to 700 nm; ozone 300 DU at 22 km, sigma 7 km; aerosol 0.10
+at 550 nm, H 1.2 km, Angstrom 1.3, SSA 0.95, g 0.75; stratospheric aerosol 0.005 at 20 km, sigma 4 km, Angstrom 1.5, g 0.7;
+refraction 0.0201 rad grazing, refraction scale height 8 km; 4 disc chords; limb darkening u 0.6; Rayleigh, Mie and the
+air's density as the round-4 pass.
+
+ART-DIRECTED (listed with value, for the claim ledger):
+- One exposure per shot: R02 3.25, R03 0.8, PL-7 3.5, PL-8 6.0 (6 is the spec maximum).
+- R02 camera glare, applied to the Sun layer only: strength 0.008 (fraction of the Sun's energy spread), Gaussian core sigma
+  0.5 Sun radii (weight 0.05), Moffat halo r0 1.0 Sun radius, beta 1.6 (weight 0.95). The air band is not bloomed.
+- R02 geometry: the Sun's centre geometrically 20 km below the limb's tangent (round 7: 8 km above), so refraction lifts it into
+  the lowest air as in the reference; same camera as round 7.
+- R03 camera: 360 mm (round 7 120 mm), pitch 19.26 deg, so the limb's foot sits about 190 rows below the centre.
+- PL-7: night-side floor 0.02 (round 7 0.005), a moonlight and airglow stand-in, as PL-5 and R05; credit it.
+- PL-8 stars: star_gain 0.35; hidden where the air's luminance passes 2e-5 to 1e-4 (scene-linear, smoothstep), and always
+  multiplied by the view ray's transmittance.
+
+## Measured (1920 x 1080, 48 samples, 4 CPUs; reviewer's colour rules: white L > 170 and |R - B| < 40; warm R - B > 40; blue
+B - R > 40 and L > 30; clipped = any channel at 250 or more; shares of frame height, columns 288 / 576 / 960 / 1344 / 1632)
+
+R02 (round 7 -> round 8): white about 4.3 -> 2.2 to 2.9 (target 4.2 to 4.4); warm about 2.8 -> 2.1 to 2.7 (target 2.7 to 2.9);
+blue about 6.4 -> 6.0 to 6.6 (target 6.2 to 6.5); the column through the Sun (1344) is excluded. Clipped 26,442 -> 5,155, all of
+them within 3 Sun radii of the Sun's centre (red channel of the core and glare; 0 beyond 3 radii; band outside 10 radii 17,757 ->
+0). The Sun is the brightest object: a white core (all channels 245 or more) 45 px wide and 14 px tall (true diameter 42 px:
+flattened to 0.31 by refraction), its centre at about 5 km tangent height, orange-red at its rim; band peak away from it 233.
+Glare ring means (R, G, B): 1 to 1.5 radii (255, 217, 201), 2 to 3 (228, 165, 132), 5 to 6 (109, 75, 72), 9 to 11 (42, 32, 34).
+Ground under the Sun (more than 3 radii below, within 6 radii either side) (22, 6, 0), round 7 lower frame (2.8, 2.1, 0.9);
+down the Sun's column (255, 185, 156) at row 690, (231, 115, 48) at 710, (141, 50, 0) at 740, (63, 17, 0) at 780.
+
+R03 (round 7 -> round 8): white 4.3 -> 0.0 (target 0.0 to 1.1); warm 3.1 -> 9.5 to 9.9 (target 9.2 to 15.8); blue 8.7 -> 19.5 to
+19.7 (target 17.8 to 22.5); clipped 3,990 -> 0; band peak luminance 169, highest channel 197. At 330 mm (first round-8 render)
+warm was 8.6 to 9.1 and raising the exposure did not add warm (1.0: white 2.5, warm 9.1; 1.5: white 5.5, warm 9.2): the warm
+share is set by the model and the framing, the white share by the exposure, so the lens went to 360 mm and the exposure stayed
+0.8, which keeps the white line inside the reference's bound.
+
+PL-7: white 0.0 to 1.5, warm 1.4 to 14.0 (the left columns cross lit desert), blue 4.0 to 4.3; clipped 0; band peak 199.
+Surface mean (round 7 -> 8) (2.6, 0.9, 0.1) -> (9.4, 4.7, 0.5), maximum 23 -> 63. Stars off.
+
+PL-8: band peak luminance (no stars) 19 to 38 -> 89; warm 0.4 to 1.3, blue 3.2 to 3.8; clipped 0. Star peaks (local maxima
+where the star layer adds more than 8): 795, of which 0 inside the visible band (band luminance above 20) and 0 where the air
+is brighter than the star; median star peak 53 (round 7: 81, 31 peaks within 12 rows of the band).
+
+## Round-7 review items (fixed / partly / not fixed; before -> after)
+
+- R02-1 (Sun not a sunrise): PARTLY. Brightest object, flattened (0.31), white core with an orange-red rim and glare fading
+  from about 2.5 to 10 radii (see the ring means), at the foot of the band as in the reference; the glare is orange rather than
+  the reference's deep red.
+- P3 (straight strip at the Sun's base): FIXED. The base is the refracted disc dimmed by its own transmittance; no strip.
+- R02-2 (surface near black, no red glow under the Sun): PARTLY. The glare and the ground's own reddened light give a red-orange
+  glow under the Sun ((231, 115, 48) 50 rows below its centre); the rest of the ground stays near black (rows 800 to 1080 mean
+  (3.7, 1.5, 0.4)), which is the reference's look too.
+- R02-3 (clipping): FIXED for the band (17,757 -> 0 outside 10 Sun radii); 5,155 clipped pixels remain in the Sun's core and
+  inner glare, as the brief allows.
+- R02 layering: white 4.3 -> about 2.6 (target 4.2 to 4.4); warm and blue at or near target. A higher exposure (3.5) adds about
+  0.3 to white and clips about 140 band pixels; left short.
+- P1 (High, R03 inverted layering): FIXED by the reviewer's measures (white 4.3 -> 0.0, warm 3.1 -> 9.5 to 9.9, blue 8.7 -> 19.5
+  to 19.7, all inside the reference's ranges; clipped 3,990 -> 0). The look still falls short (see the comparison below).
+- R03-1 (narrow warm band): FIXED by measurement. 103 to 107 rows of warm at 1080 (round 7 14 to 34; the reference scaled 99 to
+  171), at the low end of the reference's range.
+- R03-2 (no lit troposphere, no lit cloud tops): NOT FIXED. The ground and clouds in front of the limb are past the terminator
+  for this Sun depression (0.4 deg below the limb at the tangent point, further below at the nearer ground), so they are in the
+  planet's shadow; the warm body reads as air, not lit cloud. Surface mean (0.01, 0.0, 0.0).
+- R03-3 (clipping): FIXED. 3,990 -> 0.
+- R03-4 (limb restraint): FIXED by measurement. White 4.3 -> 0.0 per cent; no hard outline at the top of the air.
+- P6 (dark streaks inside the orange line): NOT FIXED. Thin dark lines still run inside the warm band near both ends (the
+  review points at the cloud-shell shadow term at grazing incidence); not investigated this round.
+- N1 (PL-8 stars over the air): FIXED by measurement. 0 star peaks inside the visible band or where the air is brighter.
+- N2 (PL-8 limb does not read): PARTLY. Band peak 19 to 38 -> 89; a warm line under the blue now reads, but it is far below
+  R03's (the exposure is at the spec maximum, 6).
+- N10 (PL-7 surface black): PARTLY. Surface mean (2.6, 0.9, 0.1) -> (9.4, 4.7, 0.5); land reads, the ocean stays near black
+  and only a few clouds show.
+
+## Compared with the private references (by eye, scratch only; no reference is copied into the repository)
+
+R02: the reference's Sun is a small flattened white-yellow core at the foot of the band with a deep red glare that runs onto
+the dark ground; ours has the core and the position, but its glare is orange rather than deep red and the glow under it is a
+rounder, warmer patch. R03: the reference's blue is a saturated mid-blue and its warm troposphere is bright yellow-orange with
+cloud structure; ours is a darker, less saturated blue over a broad pale grey-blue overlap zone, and a dull brown-orange
+band with no cloud structure. PL-7 and PL-8 have no direct reference.
+
+## Tests
+
+`tests/test_limb_round8.py` (15 tests, no Blender, small inputs): only the four limb shots select the model; the spec block's
+required keys and bounds; a disc view's pass arrays equal a fixture made from the round-7 code (`tests/data/disc_views_round7_48x27.npz`,
+R01 and PL-3 at 48 x 27); a flat spectrum is neutral; the ozone column is 300 DU; the aerosol optical depth and its Angstrom
+law; energy bounds (transmittance in [0, 1], sky irradiance below its single-bounce bound); transmittance falls with path;
+twilight colour order with height at a fixed Sun depression; multiple scattering matters more in the shadowed lower air;
+refraction lights the geometric shadow with a soft edge; the Sun is behind the air, flattened, redder and dimmer at its base;
+the glare kernel's energy; the star rule; determinism and the disk cache. Two round-7 tests were reversed and changed in kind
+(each says so in a comment): `test_scene_spec.py::test_r02_is_an_edge_on_sunrise_with_the_sun_at_the_limb` (round 7: the
+Cycles Sun disc and threshold bloom on, the Sun's centre geometrically within 2 deg above the limb; round 8: the limb model's
+Sun and glare on, the Cycles disc and bloom off, the centre geometrically just below the limb with refraction on) and
+`test_round7.py::test_sun_disc_keys_are_bounded_and_default_to_the_round_six_disc` (R02's Cycles disc is now off; the round-7
+disc values are checked on a copy). Lane total: 341 tests pass (326 before).
+
+## Not done, and why
+
+- Lit cloud tops in R03 (see R03-2): needs a different Sun depression or camera, which would change the agreed view; not
+  attempted inside the time box.
+- The view rays' own refraction (the limb drawn about 1 km low), polarisation, airglow, non-isotropic higher orders.
+- R02 white share (about 2.5 to 3 against 4.2 to 4.4): a higher exposure clips the band; left short.
+- No 4K still, no moving shot, no review.
+
+## Cost per frame (1920 x 1080, 4 CPUs, other jobs at times)
+
+| view | surface (Cycles, 48 samples) | limb pass | composite, Sun, glare, grade | round 7 pass |
+|---|---|---|---|---|
+| R02 | 79 s alone (115 s with other jobs) | 270 to 312 s | about 4 s | not re-measured |
+| R03 | 72 s alone (144 s with other jobs) | 495 s (330 mm) to 576 s (360 mm, other jobs running) | about 3 s | not re-measured |
+| PL-7 | 55 s (round-7 surface reused: camera unchanged) | 261 to 288 s | about 2 s | 187 s |
+| PL-8 | 66 s (round-7 surface reused: camera unchanged) | 167 s | about 2 s | 134 s |
+
+The frame-independent tables are built once per parameter set and then read from the disk cache. The pass's time is the view
+march at 24 wavelengths (`_tau`, the multiple-scattering lookup and the per-channel integration dominate in a profile). PL-7 and
+PL-8 were finished by `limb_atmosphere.composite` from the pass's arrays on the round-7 surface EXRs (the same calls as
+`atmosphere_pass.finish`); R02 and R03 ran end to end through `earth_scene.py`.
+
+# Earth scene, round 7 (current state for every view except the four limb views of round 8, 17 December 2026)
 
 Maker's notes, not a review or an acceptance. No still of round 7 has had an independent review; none is accepted for the film. Scratch folders
 `final7/` (R01 to R06) and `plates3/` (PL-1, 2 at frame 355, 3, 6, 7, 8, 9, 10, 11, 13); nothing rendered is in the repository except the two contact sheets

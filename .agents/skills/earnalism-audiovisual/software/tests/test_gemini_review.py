@@ -433,9 +433,9 @@ def _limit_case(env, tmp_path, case):
     if case == "output_cap":
         return claims_packet(d), ("--max-output-tokens", 4097)
     if case == "timeout":
-        return claims_packet(d), ("--timeout-s", 121)
+        return claims_packet(d), ("--timeout-s", gr.TIMEOUT_CEILING_S + 1)
     if case == "policy_timeout":
-        env.review["timeout_s"] = 300
+        env.review["timeout_s"] = gr.TIMEOUT_CEILING_S + 1
         env.save()
         return claims_packet(d), ()
     if case == "unprobeable":
@@ -469,11 +469,12 @@ def test_limits_refuse_before_reserve(env, fake, capsys, tmp_path, case, words):
 
 def test_media_over_the_seconds_limit_is_refused(env, fake, capsys, tmp_path, monkeypatch):
     f = fake(None)
-    monkeypatch.setattr(gr, "probe_media", lambda path: (121.0, True))
+    over = float(env.review["max_media_seconds"] + 1)
+    monkeypatch.setattr(gr, "probe_media", lambda path: (over, True))
     packet = media_packet(tmp_path / "pk", data=b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 64, name="cut.mp4",
                           mime="video/mp4", role="video")
     code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", tmp_path / "out"))
-    assert code == 1 and "121.0 s" in text and not f.calls and not env.work_rows()
+    assert code == 1 and f"{over} s" in text and not f.calls and not env.work_rows()
 
 
 # ---------------------------------------------------------------- 4. stale hashes and path escape
@@ -1033,8 +1034,10 @@ def test_secret_shaped_error_body_and_answer_are_never_written_or_printed(env, f
     out2 = tmp_path / "out2"
     f.queue = [(200, body(claims_answer(C3={"id": "C3", "assessment": "unknown", "source_id": "", "quote": "",
                                             "note": f"use {FAKE_KEY}"})))]
-    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2"),
-                                          "--out", out2, "--no-retry"))
+    # another review (another candidate): the first one's outcome is not known, so it is held under every id
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(
+        tmp_path / "pk2", review_id="rv-2", candidate="A short script about a river and a ferry.\n"),
+        "--out", out2, "--no-retry"))
     assert code == 1 and result(out2)["status"] == "failed"
     assert FAKE_KEY not in all_text(out2) + text + env.ledger.read_text()
 
@@ -1430,3 +1433,47 @@ def test_the_shipped_review_settings_are_the_ones_the_listening_controls_were_ru
     assert "known-answer" in shipped["review"]["settings_note"]
     for model, entry in shipped["review"]["models"].items():       # no review model's cap is below the review cap
         assert shipped["models"][model]["max_output_tokens"] >= shipped["review"]["max_output_tokens"], model
+
+
+# ---------------------------------------------------------------- one review, many ids: unknown outcomes and attempts
+def test_an_unknown_outcome_holds_the_review_under_every_id_until_the_ledger_is_reconciled(env, fake, capsys, tmp_path):
+    f = fake((503, b""))
+    code, _ = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out"))
+    assert code == 1 and result(tmp_path / "out")["status"] == "unknown_outcome" and len(f.calls) == 1
+    rows = env.rows()
+    f.queue = [None]
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2"),
+                                          "--out", tmp_path / "out2"))
+    assert code == 1 and "held by review id rv-claims-1" in text and "outcome is not known" in text, text
+    assert len(f.calls) == 1 and env.rows() == rows and not (tmp_path / "out2" / "result.json").exists()
+    # the first id asked again from a new folder (its journal is not there) adds a row; the hold must survive it
+    code, _ = run_cli(capsys, env.args("run", "--packet", tmp_path / "pk" / "packet.json", "--out", tmp_path / "out-b"))
+    assert code == 1 and len(f.calls) == 1
+    code, text = run_cli(capsys, env.args("run", "--packet", tmp_path / "pk2" / "packet.json", "--out", tmp_path / "out2"))
+    assert code == 1 and "held by review id rv-claims-1" in text and len(f.calls) == 1
+    # reconciled from the provider's record as a failed request: the hold ends, and that request counts as an attempt
+    r = ps.settle(env.ledger, ps.load_policy(env.policy_path), "gr.rv-claims-1#1", outcome="failed", billed_usd="0")
+    assert r["ok"], r
+    code, text = run_cli(capsys, env.args("run", "--packet", tmp_path / "pk2" / "packet.json", "--out", tmp_path / "out2"))
+    assert code == 0 and len(f.calls) == 2, text
+    states = gr.ledger_states(env.ledger)
+    assert "gr.rv-2#1" in states and "gr.rv-2#2" not in states
+
+
+def test_max_attempts_counts_the_review_not_the_review_id(env, fake, capsys, tmp_path):
+    f = fake((200, body(text="not json at all")))
+    n = env.policy["providers"]["gemini"]["max_attempts"]
+    code, _ = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk"), "--out", tmp_path / "out",
+                                       "--no-retry"))
+    assert code == 1 and result(tmp_path / "out")["status"] == "failed" and len(f.calls) == 1
+    # a second id: --no-retry refuses (the review already failed once); without it only the attempts left are used
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk2", review_id="rv-2"),
+                                          "--out", tmp_path / "out2", "--no-retry"))
+    assert code == 1 and "under another review id" in text and len(f.calls) == 1, text
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk3", review_id="rv-3"),
+                                          "--out", tmp_path / "out3"))
+    assert code == 1 and len(f.calls) == n, text
+    rows = env.rows()
+    code, text = run_cli(capsys, env.args("run", "--packet", claims_packet(tmp_path / "pk4", review_id="rv-4"),
+                                          "--out", tmp_path / "out4"))
+    assert code == 1 and "no attempt is left" in text and len(f.calls) == n and env.rows() == rows, text

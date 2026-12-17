@@ -1,0 +1,124 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "8da684dbf0840acdf180b33fa219bf105da15f41b507bb462fb6fe642a627d05"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r14-h01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r14-h01#1",
+ "identity": "be986d528d86280677952140a6dd2ecad1a1b5f8f5aa3e1afc65026813b68d04",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "h1",
+    "note": "There are wording discrepancies in passage six where phrases were substituted and altered."
+   },
+   {
+    "answer": "yes",
+    "id": "h2",
+    "note": "All twelve passages are spoken once, complete, and in the specified order."
+   },
+   {
+    "answer": "no",
+    "id": "h3",
+    "note": "A silence of roughly 3.8 seconds occurs between passages 10 and 11, exceeding 2.5 seconds."
+   },
+   {
+    "answer": "yes",
+    "id": "h4",
+    "note": "Voice, volume, and pacing remain consistent across all twelve passages."
+   },
+   {
+    "answer": "yes",
+    "id": "h5",
+    "note": "The recording is clear and free from synthetic audio artifacts or glitches."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "h1",
+    "locator": "03:34",
+    "observation": "Narrator says 'NASA's 24-hour day' instead of the script text 'the 24-hour day'.",
+    "severity": "high"
+   },
+   {
+    "check_id": "h1",
+    "locator": "03:57-04:07",
+    "observation": "Narrator says 'Its day lasts about 29 and a half of our hours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius.' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days. The Moon's equator swings from about minus 178 to plus 117 degrees Celsius.'",
+    "severity": "high"
+   },
+   {
+    "check_id": "h3",
+    "locator": "06:50-06:54",
+    "observation": "The pause between passage 10 and passage 11 is approximately 3.8 seconds, exceeding the 2.5-second limit.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r14-h01/packet.json",
+  "sha256": "634433ca80595a65a15574d1761a2607fd8422a89370936afa9728271ccdcc02"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "8da684dbf0840acdf180b33fa219bf105da15f41b507bb462fb6fe642a627d05",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "2b45ddc19a97767be8c2c37c8a12b931633e21f0a279e7b00043ca56fad20efd",
+ "result_sha256": "4ab2067a45a6560fad76f711a0a33763bf596c67b19841f18714df06db35ee17",
+ "review_id": "es-narr-r14-h01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "9bca82ab16eaa33d0f6daf42f9b2d19eb3d90434c9847de9ff2b1650bdddb73d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13109,
+   "text": 2777
+  },
+  "output_tokens": 4284
+ },
+ "usage_usd": "0.027980",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T19:36:09Z"
+}
