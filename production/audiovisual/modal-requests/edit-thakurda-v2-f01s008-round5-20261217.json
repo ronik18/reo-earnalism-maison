@@ -1,8 +1,6 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
-  "error": "the workflow stopped before RunPod was contacted (install=success start=success preflight=failure probe=skipped inputs=skipped runpod=skipped)",
-  "finished_at": "2026-12-17T04:28:53+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 4690859,
@@ -10,13 +8,12 @@
     "sha256": "c647e5695c90cf975b61fa623f4a78ad3d0f5a3b5035232b31597311ff2ba939"
   },
   "job_id": "edit-thakurda-v2-f01s008-round5-20261217",
-  "pending_run_id": "edit-thakurda-v2-f01s008-round5-20261217#1",
-  "provider_key": "edit-thakurda-v2-f01s008-round5-20261217#1",
-  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-v2-f01s008-round5-20261217/run-1/",
-  "requested_at": "2026-12-17T04:25:53+00:00",
-  "running_at": "2026-12-17T04:28:50+00:00",
+  "pending_run_id": "edit-thakurda-v2-f01s008-round5-20261217#2",
+  "provider_key": "edit-thakurda-v2-f01s008-round5-20261217#2",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-v2-f01s008-round5-20261217/run-2/",
+  "requested_at": "2026-12-17T05:43:36+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "refused",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 6.021273
 }
