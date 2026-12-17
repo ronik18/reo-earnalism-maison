@@ -1,0 +1,302 @@
+{
+ "schema": "earth-stops.take-transcript-check/1",
+ "at": "2026-12-17T08:14Z",
+ "transcriber": "Whisper small.en (int8 ONNX, sherpa-onnx, CPU), run locally on the downloaded mp3 files in windows of at most 25 s cut at the quietest point; model file from the k2-fsa/sherpa-onnx GitHub release \"asr-models\"",
+ "independence": "This transcriber heard the audio. The provider transcripts in pNN-t01.scribe.json returned the sent text and the generator alignment, so they are used for word times only and are no evidence of what was said.",
+ "limits": "A transcriber is a model, not a listener. It prefers likely phrases, so a difference can be its own error, and agreement does not prove a name or a number was said well. Nobody has listened to these takes.",
+ "passages": {
+  "p01": {
+   "take": "t01",
+   "mp3_sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "script_words": 37,
+   "heard_words": 36,
+   "heard_text": "Stand on the equator and you are moving east at about 1674 km/h. Calm air and calm sea are moving with you. Now imagine the ground stops dead and the air and sea do not.",
+   "differences": [
+    {
+     "script": "kilometres an hour",
+     "heard": "km h",
+     "class": "abbreviation"
+    }
+   ]
+  },
+  "p02": {
+   "take": "t01",
+   "mp3_sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "script_words": 38,
+   "heard_words": 38,
+   "heard_text": "Precisely. Stop Earth turning against the distant stars, not the sun, and leave gravity, the moon and our orbit alone. Three cases. The solid ground stopping dead, a slow fade, and a planet with no spin left anywhere.",
+   "differences": []
+  },
+  "p03": {
+   "take": "t01",
+   "mp3_sha256": "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34",
+   "script_words": 228,
+   "heard_words": 224,
+   "heard_text": "Case 1. The ground stops, and only the ground. Newton's first law says a body keeps moving as it was unless a force acts. So the air and the sea carry on east, like passengers when a bus breaks. Over the stopped ground they start out moving east at the ground's old speed. up to 1674 km/h at the equator. That speed shrinks with the cosine of latitude to about 1184 km/h at 45 degrees and nothing at the poles. Anything not fastened down, a car, a boulder, a person, would start out moving east over the ground at that speed. For scale, the equator's figure is more than four times the fastest wind speed NASA lists for today's Earth. That is a starting speed, not a forecast. Nothing would be flung into space because escape speed is 24 times the speed of the ground at the equator. For anything held still on the stopped ground, weight at the equator would rise by only about a third of a percent. No model we could open says what friction and coastlines would then do to that moving air and sea. And the stop would not be final, because spin cannot simply vanish. The air, the sea and the core would still carry theirs, and would hand some of it back to the ground.",
+   "differences": [
+    {
+     "script": "one",
+     "heard": "1",
+     "class": "number form"
+    },
+    {
+     "script": "brakes",
+     "heard": "breaks",
+     "class": "homophone (same sound, the transcriber chose the other spelling)"
+    },
+    {
+     "script": "kilometres an hour",
+     "heard": "km h",
+     "class": "abbreviation"
+    },
+    {
+     "script": "kilometres an hour",
+     "heard": "km h",
+     "class": "abbreviation"
+    },
+    {
+     "script": "forty five",
+     "heard": "45",
+     "class": "number form"
+    },
+    {
+     "script": "twenty four",
+     "heard": "24",
+     "class": "number form"
+    }
+   ]
+  },
+  "p04": {
+   "take": "t01",
+   "mp3_sha256": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45",
+   "script_words": 146,
+   "heard_words": 143,
+   "heard_text": "Case 2. Spin the planet down slowly instead, and the answer depends on how slowly. Earth is not a perfect sphere. Its equatorial radius is 6,378 kilometers, and its polar radius 6,357, so the equator bulges out by about 21 kilometers. That bulge is due to the centrifugal force of Earth's rotation. Some 600 million years ago, by one estimate, a day lasted about 22 of today's hours. Rock in Earth's mantle can flow, so as the spin eased, the bulge could have eased with it. If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea. Only a spin down faster than rock can flow would leave the sea heaped at the equator with less to hold it there and then it would tend to move toward the poles relative to the land.",
+   "differences": [
+    {
+     "script": "two",
+     "heard": "2",
+     "class": "number form"
+    },
+    {
+     "script": "kilometres",
+     "heard": "kilometers",
+     "class": "spelling"
+    },
+    {
+     "script": "twenty one kilometres",
+     "heard": "21 kilometers",
+     "class": "number form"
+    },
+    {
+     "script": "six hundred",
+     "heard": "600",
+     "class": "number form"
+    },
+    {
+     "script": "twenty two",
+     "heard": "22",
+     "class": "number form"
+    }
+   ]
+  },
+  "p05": {
+   "take": "t01",
+   "mp3_sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "script_words": 15,
+   "heard_words": 15,
+   "heard_text": "Case 3. Suppose the whole planet, core, sea and air included, has no spin left.",
+   "differences": [
+    {
+     "script": "three",
+     "heard": "3",
+     "class": "number form"
+    }
+   ]
+  },
+  "p06": {
+   "take": "t01",
+   "mp3_sha256": "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9",
+   "script_words": 225,
+   "heard_words": 221,
+   "heard_text": "First, the sky. Today, one turn against the stars takes 23 hours 56 minutes, yet the sun needs 24 hours to come back round. With no turning, the stars would stand still in the sky. Stop the turning and the sun would still move because we still circle it, a little less than one degree eastward a day against the fixed stars. So almost everywhere it would rise in the west, set in the east, and come back round only once a year. Combine that same drift with today's spin and you get NASA's 24 hour day almost to the second. Almost anywhere you stood, the sun would be up for about half the year and down for the other half. The moon would race ahead of the sun, round the sky once in about 27 days. Nothing we could open tells us how hot and how cold that world would get. A real example of a long day is the moon, which has almost no air. Its day lasts about 29 and a half hours, and NASA gives its equator a range from about -178 to +117 degrees Celsius. Unlike the moon, Earth has an atmosphere today. and its day would be about 12 times as long as the moon's. So take the moon only as a sense of scale.",
+   "differences": [
+    {
+     "script": "twenty nine",
+     "heard": "29",
+     "class": "number form"
+    },
+    {
+     "script": "of ours",
+     "heard": "hours",
+     "class": "FLAGGED"
+    },
+    {
+     "script": "minus 178",
+     "heard": "-178",
+     "class": "number form"
+    },
+    {
+     "script": "plus 117",
+     "heard": "+117",
+     "class": "number form"
+    },
+    {
+     "script": "twelve",
+     "heard": "12",
+     "class": "number form"
+    }
+   ]
+  },
+  "p07": {
+   "take": "t01",
+   "mp3_sha256": "087cd1c8cee94b515ff0c8718d649fa9e52aea3e60ecebb19afbfc0b21584150",
+   "script_words": 84,
+   "heard_words": 84,
+   "heard_text": "Next, the weather. Noah's textbook picture, with the equator heated as today, is that without rotation, the atmosphere would only circulate between the poles and the equator in a simple back and forth pattern. That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. Today's broad pattern of winds is fundamentally a property of Earth's size, rotation rate, heating, and the depth of the air. So change the rotation and the pattern changes.",
+   "differences": [
+    {
+     "script": "noaas",
+     "heard": "noahs",
+     "class": "name (NOAA is said as the word \"Noah\"; the sound is the intended one)"
+    }
+   ]
+  },
+  "p08": {
+   "take": "t01",
+   "mp3_sha256": "3045ecf7e958778a1b9e9c5eca50a3f3712d9162720775a19dc6156144fb18aa",
+   "script_words": 134,
+   "heard_words": 134,
+   "heard_text": "Then the magnetic field. You may have heard that without spin, the magnetic field vanishes. NASA says Earth's rapid rotation and molten nickel-iron core give rise to the field. Rotation also helps organize the liquid iron into columns along the axis. One calculation in lecture notes by Deguin and Lasplace says that with no motion in the core at all, the field would fade away by diffusion over about 30,000 years. That is a limiting case with no flow, not a forecast for a planet without spin. Venus turns once in 243 Earth days and has no field of its own. Mercury turns once in 59 Earth days and still has a magnetic field. weaker than ours. For a call with no spin, the pages we read give no answer about the field.",
+   "differences": [
+    {
+     "script": "organise",
+     "heard": "organize",
+     "class": "spelling"
+    },
+    {
+     "script": "deguen",
+     "heard": "deguin",
+     "class": "name (a transcriber cannot spell it; how it is said is a listener question)"
+    },
+    {
+     "script": "lasbleis",
+     "heard": "lasplace",
+     "class": "name (a transcriber cannot spell it; how it is said is a listener question)"
+    },
+    {
+     "script": "core",
+     "heard": "call",
+     "class": "FLAGGED"
+    }
+   ]
+  },
+  "p09": {
+   "take": "t01",
+   "mp3_sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb",
+   "script_words": 146,
+   "heard_words": 146,
+   "heard_text": "Then, the sea and the moon. The moon would still raise two bulges of water, one on the near side and one on the far. Today, the spinning earth carries most coasts through them, so high tide arrives about every 12 hours and 25 minutes. On a stopped earth, the bulges would follow the moon, and a coast would meet one only as the moon moves round the sky. A high tide about every 13.7 days. That assumes the water follows the moon and it ignores the sun's tides. Today, the moon also breaks our spin and drifts away by about 3.8 centimeters a year. On a stopped earth, that would run backwards. The moon would circle faster than the ground turns, so the tides it raises would trail behind it. Drag it inward and begin to spin Earth up, the way Phobos is nearing Mars.",
+   "differences": [
+    {
+     "script": "brakes",
+     "heard": "breaks",
+     "class": "homophone (same sound, the transcriber chose the other spelling)"
+    },
+    {
+     "script": "centimetres",
+     "heard": "centimeters",
+     "class": "spelling"
+    }
+   ]
+  },
+  "p10": {
+   "take": "t01",
+   "mp3_sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "script_words": 51,
+   "heard_words": 51,
+   "heard_text": "and the satellites. Today, a satellite 35,786 kilometers above the equator hovers over one spot. Kepler's third law ties an orbit's period to its size, so, over a stopped Earth, that satellite would still circle once in 23 hours 56 minutes, sweeping past every place on the equator instead of hovering.",
+   "differences": [
+    {
+     "script": "kilometres",
+     "heard": "kilometers",
+     "class": "spelling"
+    }
+   ]
+  },
+  "p11": {
+   "take": "t01",
+   "mp3_sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "script_words": 60,
+   "heard_words": 57,
+   "heard_text": "Could anything really do this? The energy in Earth's spin, about 2.14 x 10^29 joules, equals roughly 360 million years of the world's total energy supply at the 2024 rate. To stop the whole planet, something outside Earth would have to take that spin away. This film does not claim any way to make it happen.",
+   "differences": [
+    {
+     "script": "times ten to the twenty ninth",
+     "heard": "x 10 29",
+     "class": "number form"
+    }
+   ]
+  },
+  "p12": {
+   "take": "t01",
+   "mp3_sha256": "d62aa39b7506751139768cc21754b1d1e34c75df66223ef2c6de2040c6cb976f",
+   "script_words": 240,
+   "heard_words": 239,
+   "heard_text": "So, what would happen if Earth stopped rotating? If only the ground stopped, everything not fastened down would start out moving east at up to 1674 km/h, and the spin still held by the air, sea and core would pass some back to the rock. If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea, and only a faster collapse would send water toward the poles. If nothing at all were left spinning, the sun would rise in the west almost everywhere, a day would last a year, and the moon's tides would begin to spin Earth back up. None of this is a forecast. The real Earth is doing something much gentler. NASA reported in 2015 that the average day was about 2 milliseconds longer than 86,400 seconds, and said scientists estimate it has not been exactly 86,400 seconds since around 1820. NASA adds that, although Earth's spin is slowing on average, each individual day varies in an unpredictable way. Tidal flows in the oceans are the main break, and the moon is the biggest influence on those tides. In records reaching back to ancient eclipses, the day has grown longer by a little under two thousandths of a second a century, though a shorter modern record gives less. Left alone, that breaking would end only when a day matched a lengthened month, not at a standstill.",
+   "differences": [
+    {
+     "script": "kilometres an hour",
+     "heard": "km h",
+     "class": "abbreviation"
+    },
+    {
+     "script": "two",
+     "heard": "2",
+     "class": "number form"
+    },
+    {
+     "script": "brake",
+     "heard": "break",
+     "class": "homophone (same sound, the transcriber chose the other spelling)"
+    },
+    {
+     "script": "braking",
+     "heard": "breaking",
+     "class": "homophone (same sound, the transcriber chose the other spelling)"
+    }
+   ]
+  }
+ },
+ "flagged": [
+  {
+   "passage": "p06",
+   "at_in_take_s": [
+    57.2,
+    60.24
+   ],
+   "at_in_preview": "4:03",
+   "script": "its day lasts about twenty-nine and a half of ours",
+   "heard": "Its day lasts about 29 and a half hours",
+   "heard_again_on_the_clip_alone": "Its day lasts about 29 and a half hours and NASA",
+   "why_it_matters": "\"a half of ours\" and \"a half hours\" sound alike. Heard as hours, the sentence states a wrong figure for the length of the Moon's day. The generator alignment gives \"of\" 0.08 s. The wording is the approved script; a changed word is the owner's decision."
+  },
+  {
+   "passage": "p08",
+   "at_in_take_s": [
+    48.08,
+    49.76
+   ],
+   "at_in_preview": "5:45",
+   "script": "For a core with no spin",
+   "heard": "For a call with no spin",
+   "heard_again_on_the_clip_alone": "For a call with no spin, the pages",
+   "why_it_matters": "the same word was heard as \"core\" twice earlier in the take; here the transcriber heard \"call\". A listener decides whether the word is clear."
+  }
+ ],
+ "totals": {
+  "script_words": 1404,
+  "differences": 31,
+  "flagged_differences": 2
+ }
+}
