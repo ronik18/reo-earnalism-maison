@@ -207,7 +207,7 @@
    "mandatory": true,
    "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate of no more than 3 per cent, measured after normalising numbers, units and punctuation the same way on both sides.",
    "threshold": "word error rate no more than 3 per cent after normalisation",
-   "procedure": "Transcribe the master and diff it to the script; the normalisation rule (numbers, units, punctuation) is written in the measurement record and applied to both texts."
+   "procedure": "Transcribe the master and compare it with the script using `eav audio-check` (word error rate by edit distance). The normalisation is the tool's, applied to both texts and written in its report: case folded, punctuation dropped, thousands commas removed, decimals kept, digit and letter runs split; number words and digits are not treated as equal, so the transcript and the script are compared in the script's own written forms."
   },
   {
    "id": "R-C2",
@@ -216,7 +216,7 @@
    "mandatory": true,
    "text": "Loudness, the production's own target: integrated -14 LUFS plus or minus 1, true peak no higher than -1 dBTP, narration-only passages no lower than -18 LUFS short-term. The platform's own loudness figure has not been read at first hand.",
    "threshold": "integrated -14 LUFS +/- 1; true peak no higher than -1 dBTP; narration-only short-term no lower than -18 LUFS",
-   "procedure": "ffmpeg ebur128 on the master."
+   "procedure": "`eav audio-check`: integrated loudness and true peak on the master; the narration floor on the narration stem exported at its level in the final mix, short-term (3 s) readings over windows that are at least half speech."
   },
   {
    "id": "R-C3",
@@ -225,7 +225,7 @@
    "mandatory": true,
    "text": "Music and effects stay at least 12 LU below the narration while speech is present.",
    "threshold": "at least 12 LU below narration while speech is present",
-   "procedure": "Stem measurement."
+   "procedure": "`eav audio-check`: narration stem and music-and-effects stem, both exported at their levels in the final mix; short-term loudness difference over the same speech windows."
   },
   {
    "id": "R-C4",

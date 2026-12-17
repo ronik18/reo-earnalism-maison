@@ -40,3 +40,15 @@ The printed report lists `time  sound <- word`; read it, listen to the cue mix, 
 It does not choose or buy sounds (the library and its licences are the owner's), does not invent a sound for a
 word the lexicon lacks (add the stem and a licensed file), and does not replace the owner's listen: a cue that
 fights the voice is cut, and the lesson goes to `lessons.md`.
+
+## Measured audio acceptance (`audio-check`)
+
+`python3 -m eav.cli audio-check --master M --narration N --music MU --script S --transcript T --contract <contract.json> --out report.json`
+runs the film contract's audio tests by measurement: R-C1 word error rate of a transcript the caller supplies against the
+script (normalised the same way on both sides; it never transcribes), R-C2 master integrated loudness and true peak (the
+existing `mix.measure`) and the narration stem's 3 s short-term floor, R-C3 the music stem's margin under the narration.
+The last two use only windows that are at least half speech (`--min-speech-fraction`), speech being found in the stem
+above -45 dBFS (or from the transcript's word times with `--words-timing`). Thresholds come from the contract's R-C1..R-C3 text
+when each reads unambiguously, or from `--max-wer`, `--integrated-target`, `--integrated-tolerance`, `--max-true-peak`,
+`--min-short-term`, `--min-margin`. A missing input is `not_run`, never a pass: exit 0 needs every check that ran to pass
+and none skipped (`--allow-missing` accepts a partial report; a failure is never excused). It does not judge pronunciation or voice.
