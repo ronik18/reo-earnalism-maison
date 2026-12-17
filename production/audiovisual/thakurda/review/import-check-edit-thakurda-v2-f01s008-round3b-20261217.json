@@ -1,0 +1,68 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "f01s008-8--c1",
+      "file": "f01s008-8--c1.png",
+      "sha256": "fce25df96c8c5e4852c8aee4729390824f8c0a190bdffbbb2837640a8c9b6865",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.3783,
+        "ref_corr": -0.0087,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-8--c2",
+      "file": "f01s008-8--c2.png",
+      "sha256": "4423726fff31e39f3eaef358f8301973aefd4353fbc6e3a8ae06c13326616cc2",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.7304,
+        "ref_corr": 0.0072,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-9--c1",
+      "file": "f01s008-9--c1.png",
+      "sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.0718,
+        "ref_corr": -0.1257,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-9--c2",
+      "file": "f01s008-9--c2.png",
+      "sha256": "962401080bcf4ccfcc5f01e43dc685c541c5c276572cbf4fd4c12df61ef277e3",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.0607,
+        "ref_corr": 0.0378,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}
