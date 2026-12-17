@@ -180,7 +180,7 @@
    "mandatory": true,
    "text": "Direction continuity: after the stop, air and water move east relative to the ground in every shot.",
    "threshold": "zero shots where air or water moves west relative to the ground after the stop",
-   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath; shot numbers are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved)."
+   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath; shot numbers are those of the approved shot plan (direction-manifest-v4.md until it is approved)."
   },
   {
    "id": "R-B5",
@@ -306,7 +306,7 @@
    "mandatory": true,
    "text": "The narrator voice is a synthetic voice. The decision on the YouTube altered-or-synthetic-content disclosure is made by the owner and logged, against the current policy text. Which shots count is judged on the shot list of the approved shot plan.",
    "threshold": "the owner's decision is recorded in decisions.jsonl with the policy text read",
-   "procedure": "Read the current YouTube disclosure policy; the owner decides; log it in decisions.jsonl. Shot numbers: shot numbers are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved)."
+   "procedure": "Read the current YouTube disclosure policy; the owner decides; log it in decisions.jsonl. Shot numbers: shot numbers are those of the approved shot plan (direction-manifest-v4.md until it is approved)."
   },
   {
    "id": "R-E4",
@@ -565,7 +565,7 @@
   "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
   "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES), with the principal's decisions of 17 December 2026 applied. No threshold is left in brackets: the Earth-plate share in R-D4 was set to 35 per cent on 17 December 2026 from shot plan v3 and the render timings. Still to set before the freeze: the budget figures for narration credits, Colab units and wall hours. Script v7 is not approved by the owner.",
   "Budget: iterations_max 3, colab_cu_max 0, modal_usd_max 0. hosted_credits_max and wall_hours_max are 0 as placeholders and are both set before the freeze (narration credits after the voice audition estimate; wall hours after the render timings).",
-  "journey and scenes stay empty until the shot plan has been independently reviewed; shot numbers in this contract are those of the approved shot plan (direction-manifest-v2-proposed.md until it is approved).",
+  "journey and scenes stay empty until the shot plan has been independently reviewed; shot numbers in this contract are those of the approved shot plan (direction-manifest-v4.md until it is approved).",
   "The reference pack is private and outside the repository; ZIP sha256 877ccaceea687fd65e20073e46f462bd1cc9076ce4f145ba47f16564b88186e6; references R01 to R06 are cited by id only.",
   "The Esri example in the principal decision of 16 December 2026 (R-CLASSES, R-A3) is historical: the two class M sentences of script v7 are the Deguen and Lasbleis calculation.",
   "R-E4 (publication) is not mandatory; the requirement labels G1 and G2 stand for the two unnumbered bullets of the draft's section G."
