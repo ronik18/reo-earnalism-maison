@@ -40,7 +40,7 @@ Default duration tolerance is 1 second to allow whole-second provider reporting;
 this reporting assumption still needs a supervised private-upload check.
 This does not establish OAuth consent, rights, listening or live upload acceptance.
 """
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -50,6 +50,7 @@ import math
 import os
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlencode, urlsplit
 from zoneinfo import ZoneInfo
 import unicodedata
@@ -223,15 +224,29 @@ class _Journal:
     def locked(self, *, readonly=False):
         lockpath = Path(str(self.path) + ".lock")
         try:
-            existed = lockpath.exists()
-            if readonly:
-                if not self.path.is_file() or not existed:
-                    raise Refused("No existing upload journal to reconcile")
-                flags = os.O_RDONLY
-            else:
-                self.path.parent.mkdir(parents=True, exist_ok=True)
-                flags = os.O_CREAT | os.O_RDWR
-            with os.fdopen(os.open(lockpath, flags, 0o600), "r" if readonly else "a+") as lock:
+            with ExitStack() as files:
+                if readonly:
+                    if not self.path.is_file() or not lockpath.exists():
+                        raise Refused("No existing upload journal to reconcile")
+                    lock, existed = files.enter_context(lockpath.open("r")), True
+                else:
+                    self.path.parent.mkdir(parents=True, exist_ok=True)
+                    try:
+                        lock, existed = files.enter_context(lockpath.open("r+")), True
+                    except FileNotFoundError:
+                        # Publish a locked inode atomically. O_CREAT then flock
+                        # exposes an unlocked sentinel before the creator reads
+                        # the new journal; a competing first writer can acquire
+                        # it first and incorrectly diagnose a deleted journal.
+                        candidate = files.enter_context(NamedTemporaryFile(
+                            mode="a+", prefix=lockpath.name + ".init-", dir=lockpath.parent))
+                        fcntl.flock(candidate, fcntl.LOCK_EX)
+                        try:
+                            os.link(candidate.name, lockpath)
+                        except FileExistsError:
+                            lock, existed = files.enter_context(lockpath.open("r+")), True
+                        else:
+                            lock, existed = candidate, False
                 fcntl.flock(lock, fcntl.LOCK_SH if readonly else fcntl.LOCK_EX)
                 self._read(readonly=readonly, existed=existed)
                 yield self
