@@ -112,8 +112,8 @@
    "dependencies": [
     "WS-D reads this decision document and never re-decides it"
    ],
-   "status": "ACTIVE (interface fixed; module queued)",
-   "next_action": "build eav/releasegate.py and tests to the interface",
+   "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision",
+   "next_action": "earth-stops records: rights/script-clearance.json (independent reader), rights/assets.json, rights/disclosure.json; hearing for voice/narration-verification.json",
    "blocker": "two workers are busy on WS-A1",
    "evidence": [
     "skills/earnalism-audiovisual/references/release-compliance.md"
@@ -245,7 +245,7 @@
    ],
    "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
    "dependencies": [],
-   "status": "reviewed at 85a24186: accepted for integration subject to the full suite passing on the integration owner's run",
+   "status": "reviewed at 85a24186: accepted for integration subject to the full suite passing on the integration owner's run (still running); real patch calibration pending the private bytes",
    "next_action": "integration owner: merge, mirror sync, CLI untouched; writer: calibration on real accepted and rejected patches after the private byte hand-over",
    "blocker": null,
    "evidence": [
@@ -280,8 +280,8 @@
    "dependencies": [
     "WS-A3 decision document schema"
    ],
-   "status": "reviewed at 3c7eee63: returned with findings WD-1 (required), WD-2, WD-3 (CODEX_FINDINGS.md); not integrated",
-   "next_action": "writer: adapt to eav.releasegate.verify_decision(decision_path, film_path, repo_root=None); require dispatched before complete for upload and production; delay on lease expiry. integration owner: build eav/releasegate.py (WS-A3)",
+   "status": "reviewed, re-probed and integrated at 223ec184 (merge 14ea73fd, mirror synced); offline only: no CLI command, no dispatch, no activation",
+   "next_action": "none until a real title has a release decision; activation, scheduling and any live transport need the owner's standing authorisation",
    "blocker": null,
    "evidence": [
     "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md",
@@ -289,7 +289,7 @@
    ],
    "gpu": null,
    "handoff": "branch head 3c7eee6388dd8109492020594473edb3e70fab93",
-   "integration": "cli, workflows and mirror by the integration owner after review"
+   "integration": "integrated on the work branch at 14ea73fd; end-to-end test with the real gate in tests/test_release_integration.py"
   }
  ]
 }
