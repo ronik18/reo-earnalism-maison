@@ -1,4 +1,4 @@
-# Fact register: "What Would Happen If Earth Stopped Rotating?" (DRAFT, pass 6)
+# Fact register: "What Would Happen If Earth Stopped Rotating?" (passes 1 to 9; rows are added, never rewritten)
 
 Status: DRAFT for principal review. Pass 1 prepared 2026-12-16 (no page could be opened). Pass 2 prepared 2026-12-16 with network access to the allowed hosts; this file supersedes pass 1.
 
@@ -393,7 +393,7 @@ Where the arithmetic and an opened source differ, the opened source wins and the
 - Not yet searched or located: a peer-reviewed treatment of tidal response and sea-level of a non-rotating Earth; a published general-circulation simulation of a slowly rotating Earth (e.g. slow-rotator climate studies); the USGS/NASA statement on geoid shape; IERS length-of-day series.
 - Pass 4 additions: Stephenson, Morrison & Hohenkerk (2016) on 1.7 / 1.8 / 2.3 ms per century (royalsocietypublishing.org, not an allowed host; not opened); BIPM and IERS pages on the end of leap seconds (not opened); any arXiv slow-rotator climate paper (arxiv.org is allowed but none was opened); a source for core, ocean and atmosphere shares of Earth's angular momentum and for mantle relaxation times (the reviewer's order-of-magnitude figures are NOT in the register and are not spoken).
 
-## PASS 8 ADDITIONS (PROPOSED, written 2026-12-17 by the freeze-readiness worker; for `script-v7-proposed.md`; not yet reviewed by the principal)
+## PASS 8 ADDITIONS (written 2026-12-17 by the freeze-readiness worker for `script-v7-proposed.md`; read by the principal and reviewed independently the same day, see review-v7.md)
 
 Nothing above this heading was edited. This section adds three register rows (F-36, F-37, F-38), two arithmetic items (A2.19, A2.20) with rerun code, and records two defects found in existing rows. Pages were fetched with curl through the session proxy on 2026-12-17 (04:44 to 04:57 UTC). Hosts refused by the proxy and therefore NOT opened: export.arxiv.org, www.energyinst.org; en.wikipedia.org/wiki/Galilean_invariance answered HTTP 429 (not re-read). Digits in this section widen the coarse number audit of `check-script-v6.py` (it searches everything after the Register heading); they were added deliberately and are all derived or quoted here.
 
