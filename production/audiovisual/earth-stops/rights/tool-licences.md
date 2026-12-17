@@ -115,3 +115,26 @@ HOLD 6 (rows 2, 3, 4, 13, 14, 15), not rated 2 (rows 16 and 18).
 - Whether the film's own acceptance will use any machine other than this container; no final frame or final audio hash exists to
   tie this audit to.
 - Narration voice model, music, sound rows, NASA and font rows, regions outside the US, any legal conclusion.
+
+## 8. Addendum, 17 December 2026: evidence filed by the second reader (not read here)
+
+Another reader, working on the owner's machine, filed
+`production/audiovisual/earth-stops-second-host/tool-licence-evidence-20261217.json` on the branch
+`codex/earth-support-20261217`. This container could not open the same pages (the proxy refuses them), so what follows is that
+reader's report, not our own reading, and it moves no row.
+
+- Blender's own licence guide (`release/license/license.md`) of the exact build behind bpy 5.3.1
+  (commit `6dba84d904e6d8ed72ba6c96396bd0417bf821b5`): 186,175 bytes, sha256
+  `8e95c341a29695beb0a08d078ec8e5b8a2d91ea006eef18a6d52e04153920c93`. The reader read the GPL-3 section 2 sentence on output there
+  (the same sentence quoted in section 3 above). This closes the gap "Blender's own licence text was not available" as a filed
+  text by hash; it is still not a legal reading of whether our frames are a covered work.
+- The colour config of that build (`config.ocio`, sha256 begins `066a440e`) is byte-identical to the one in the Mac wheel. The
+  file its header points to, `ocio-license.txt`, is absent from the wheel and from the tracked source tree of that build. The AgX
+  look-up data's terms therefore remain unread. The BSD licence of the OpenColorIO code is a different thing from the terms of
+  the authored look-up files and is not treated as covering them.
+- Blender's website page on licensing was refused to that reader too (HTTP 403); only an indexed excerpt was seen, with no file
+  hash. It is not counted as evidence.
+
+State after this addendum: row 2 (bpy) keeps HOLD for a lawyer's or the owner's read of the output question, now with the
+licensor's text filed by hash; row 3 (AgX colour files) keeps HOLD because the licence file is still missing; `render-earth-views`
+stays HOLD. Question 2 of section 6 stands.
