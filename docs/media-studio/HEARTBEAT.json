@@ -1,16 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T09:03:15Z",
+  "heartbeat_at": "2026-12-17T09:16:03Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "ad319a344beb933b6de09066d08b322a08ee4d44",
+  "head_when_written": "e8d389132b8188aa7b7a180c9f3f35b6530c9828",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T09:03Z",
+  "checkpoint_at": "2026-12-17T09:15Z",
   "next_package": "P0-08 narration (owner listening), P0-05 Earth scene round 3, vector shots tranche 2, P0-09 music route",
   "next_step": "Narration: 12 takes exist (production/audiovisual/earth-stops/voice/takes-20261217/takes.json; 3,946 of 11,700 title credits with the audition take). NEVER generate a passage again without reading takes.json and transcript-check.json first. The full narration and two clips were sent to the owner at 08:14Z with two questions: is the voice acceptable, and does p06 say 'a half of ours' or 'a half hours' (a changed word needs the owner; p08 'core' is the other flagged spot). Until the owner answers, no passage is re-recorded. Timing: production/audiovisual/earth-stops/timing/timing-v1.json (master 9:13.5); re-run make_timing.py after any new take. Next principal steps: commit the render workers' hand-backs by path (Earth round 3 then a fresh independent comparison; vector tranche 2 then an independent review), give both lanes the measured shot durations from timing-v1.json, and prepare the score (cue sheet v1 re-derived from the measured word times; the GPU music job follows the standing rule: Colab six attempts 3.5 minutes apart, then RunPod inside the US$15 part). 08:31Z: the independent review of the 18 vector shots found 16 BELOW and none MEETS (evidence/review-tranche2-20261217.md); root accepted it and wrote docs/media-studio/flagship/earth-stops/look-spec-v1.md. Next for that lane, when a worker slot is free (limit 2): build the finishing compositor and the three grounds of the look spec, prove them on shots 21, 14 and 11, then an independent look before finishing the rest. Score: route chosen (sound/music-route-v1.md, option B); it waits on the title's production record: ask the owner for the authorship statement of the script, then build the series source and the fact-check in the skill's format, `init`, `plan`, and only then `job music` (Colab six attempts 3.5 min apart, then RunPod).",
   "agents_running": [
     "look proof on vector shots 21, 11, 14: compositor, grounds, type system (docs/media-studio/render/vector/ only)",
-    "independent review of the Earth stills, correction round 3 (writes only docs/media-studio/render/evidence/earth-ref-stills-review-round3-20261217.md)"
+    "Earth scene correction round 4: analytic atmosphere pass, AgX, clouds (docs/media-studio/render/ outside vector/ and review files)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
