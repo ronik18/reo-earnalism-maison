@@ -105,6 +105,140 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 8: limb structure (R03 proof, R02 Sun proof; 17 December 2026, 20:41 to 21:20 UTC)
+
+Maker's notes, not a review or an acceptance. Reduced-size proofs only; NO full still was rendered and NO shot file was changed:
+R03 did not converge, and R02's Sun proof waits for the report (coordinator's instruction). The three mechanisms below are
+optional keys of the `limb_atmosphere` block, absent from every shot file, so every shot renders exactly as before (proved below).
+Proof outputs (scratch, not in git): `r8c/run/` (R03, 480 x 270), `r8c/r02/` (R02, 1920 x 1080 re-composites), side by sides in
+`r8c/proofs/`; tools in `r8c/tools/`. Convergence test: the round 8b review's rules (`evidence/earth-ref-stills-review-round8b-20261217.md`,
+method (e) and section 5 (3)), at 360 rows with the reference's labels masked; my dark-layer counter reproduces its figures
+(reference 3 to 12 per column, 100 per cent of columns with 3 or more; our round 8b still 0 to 1).
+
+## Targets: the reference's band structure (360 rows, label-free columns 360 and 470 of 720)
+
+From the top of the warm air down: a pale near-white band 16 to 17 rows thick (4.4 to 4.7 per cent of frame height), peaks
+luminance 240 to 251, itself double (a white line and a peach line); a dark layer 7 to 10 rows (1.9 to 2.8 per cent), minimum
+luminance 16 to 17, colour (61, 6, 0) to (57, 5, 10); a yellow-orange band 23 to 24 rows (6.4 to 6.7 per cent), peak 227 to 235
+at (255, 240, 85), with internal swings of 30 to 90 levels (cloud tops); then a dark red base, luminance 40 falling to 10,
+(121, 18, 3) to (34, 5, 5). Whole-frame measures: high-pass RMS 14.0, gradient p99 51.7, dark layers per column median 6 (3 to
+12), warm air at luminance 140 to 200 saturation 0.78. (The unmasked figures 20.4 and 93.0 used in earlier rounds include the
+picture's white labels and leader lines.)
+
+## What was added (`limb_atmosphere.py`, `limb_spec.py`; all optional, absent = off)
+
+- (a) `decks`: thin layers seen edge-on, each a Gaussian number density in height with its own vertical optical depth at 550 nm,
+  Angstrom exponent, single-scattering albedo and Cornette-Shanks g; they enter the extinction (so the Sun-path table and its
+  grazing shadowing), the single-scattering source and the multiple-scattering table. Tested: each deck integrates to its stated
+  optical depth.
+- (b) `forward_peak`: a narrow Henyey-Greenstein forward lobe added per component (lower aerosol, stratospheric aerosol, decks):
+  p = (1 - w) CS(g) + w HG(g_peak); the Rayleigh phase is untouched. Tested: normalised to 1 over the sphere; a component not
+  named is unchanged. Geometry that makes it matter: at R03 the Sun is 0.7 to 1.4 degrees from the line of sight at the tangent
+  points (measured from the shot's camera and Sun), the Sun 0.12 degree above the local horizontal there.
+- (c) `cloud_tops`: the lane's cloud cover (the 2048 NASA composite, through the shader's own cover formula) as a heightfield of
+  opaque tops: top = base + (top_max - base) x ((c - c_min) / (1 - c_min))^power; rays are stepped through the cloud height range
+  and end on the first top (T = 0 there); the top is lit Lambert on the heightfield's own normal by the model's refracted,
+  transmitted sunlight times a soft self-shadow march toward the Sun, plus albedo x the multiple-scattering field. It replaces
+  the zero-thickness shell (requires `clouds_in_pass` off). Tested: the curve, an opaque lit hit, a miss.
+- Off = the committed model bit for bit: a test runs the git-HEAD `limb_atmosphere.py` beside the new one on the same rays
+  (ground and shell) and requires identical arrays and the same table-cache key; the R03 proof pass at 480 x 270 with no new key
+  is `np.array_equal` to the one made before the edit; the disc-view fixture test is unchanged and passes.
+
+## Proof table (R03, 480 x 270 from the round 8b surface EXR averaged 4 x 4, the lane's own pass, composite and tone map; measured at 360 rows)
+
+| run | change | high-pass RMS | gradient p99 | dark layers/column (median; share with 3 or more) | warm 140-200 sat | white / warm / blue share | clipped; largest 1-px step | pass seconds |
+|---|---|---|---|---|---|---|---|---|
+| reference | | 14.0 | 51.7 | 6; 100 % | 0.78 | 0.0-2.8 / 9.4-15.8 / 16.9-22.5 | (labels) | |
+| target (review) | | about 10 or more | about 35 or more | 3 or more in 80 % of columns | 0.70 or more | | 0 | |
+| round 8b (repro of the still) | none | 1.81 | 6.8 | 0; 0 % | 0.51 | 2.2-2.5 / 13.6-13.9 / 26.9-27.2 | 0; 15.6 | 30 |
+| a1 | 2 decks (16 km, 2 km) | 5.83 (32 samples) -> 4.96 (64) | 21.5 -> 19.3 | 3; 87 % -> 2; 11 % | 0.63 -> 0.67 | 0.6-0.8 / 16.7-17.2 / 27 | 0; 45 -> 31 | 34 / 113 |
+| a2 | 4 decks: strat 22 km (sigma 0.6, tau 0.004), tropopause cirrus 12 km (0.4, 0.03), 6 km (0.4, 0.05), boundary-layer top 2.5 km (0.5, 0.1) | 8.20 (64) / 8.17 (128) | 36.2 / 36.5 | 1; 0 % | 0.72 | 3.1-3.3 / 9.4-10.3 / 26.1-26.4 | 0; 75 | 122 / 261 |
+| a3 | a2, cirrus sigma 1.0 km, tau 0.05 | 7.69 | 37.8 | 1; 0 % | 0.43 | 2.8-3.1 / 5.6-6.1 / 26.1-26.4 | 0; 48 | 131 |
+| b1 = (a)+(b) | a3 + forward peak (aerosol and strat w 0.1 g 0.9; decks w 0.3 g 0.95) | 5.76 | 23.0 | 2; 1.3 % | 0.82 | 3.1 / 10.8-11.4 / 25.6-25.8 | 0; 45 | 135 |
+| c1 | b1 + cloud tops (base 1, top max 12 km, c_min 0.15, power 1.5) | 5.53 | 22.2 | 1; 0 % | 0.83 | 3.1 / 10.8-11.9 / 25.6-25.8 | 0; 45 | 95 |
+| c2 | c1 with taller tops (top max 14 km, c_min 0.1, power 0.6) | 5.40 | 22.2 | 1; 0 % | 0.81 | 3.1 / 10.8-11.9 / 25.6-25.8 | 0; 45 | 71 |
+
+Sampling: a1's dark layers were view-march aliasing (they vanish at 64 samples); a2 is converged in samples (64 against 128:
+RMS 8.20 against 8.17). The proofs ran at 64 view samples (the shots use 32).
+
+What each mechanism did, seen at full size (side by sides `r8c/proofs/a2_sbs.png`, `a3b1_sbs.png`, `c2_crop3x.png`):
+- (a) works in kind. A pale near-white band now sits over the warm air with a thin dark layer under it, and the lower troposphere
+  carries shadow lines. The dark layer is a SHADOW: a deck of vertical optical depth 0.03 has a grazing (Sun-path) optical depth
+  of a few, so the air at its height gets almost no direct sunlight while the air above and below is lit. Gradient p99 reached the
+  target (36.5 against 35) and RMS rose 4.5 times (1.8 to 8.2). Not reached: the dark layer is a hairline (largest step 75 levels
+  against the reference's soft 7 to 10 rows), only one dark layer per column clears the 15-level rule (the lower shadow lines sit
+  in dim air and are shallower), and the warm share falls to 9.4 to 10 per cent. A thicker deck (a3) widens the dark layer but
+  shadows the whole troposphere below it (warm share 6 per cent, saturation 0.43).
+- (b) restores the warm air's brightness and saturation (0.82, inside the target) and the warm share, but the forward lobe lights
+  every layer about equally, so it lifts the smooth glow more than the structure: RMS 7.7 to 5.8, gradient p99 37.8 to 23.0.
+- (c) adds nothing visible at this view. The lane's cloud map is nearly clear along R03's tangent: cover 0.02 to 0.3 at the
+  tangent points and 150 to 300 km either side (one patch of 0.53 to 0.65 at the left and right edges), so the tops stand below
+  about 5 km under either curve and sit in air that is already dark; most cloud hits are on the night side of the tangent point
+  (Sun 2 to 5 degrees below their horizon). The 2048 map (about 20 km texels, about 12 texels across the frame along the limb)
+  could not give the reference's kilometre-scale ragged silhouettes in any case. No finer cloud source has been cleared
+  (`evidence/cloud-source-evaluation-*.md` does not exist).
+
+Stop rule (brief: after (a) and (b), RMS under 5 and no distinct bands = stop; coordinator: two failed variants per view). After (a)
+and (b) RMS was 5.76 and distinct bright and dark bands are visible at full size, so (c) was tried; its two variants failed;
+stopped. Not converged by the review's rule: dark layers 1 to 2 per column against 3 or more in 80 per cent of columns, RMS 5.4 to
+8.2 against about 10, gradient p99 met only without the forward lobe.
+
+Verdict on R03 (maker's): NOT CONVERGED. The integrator can show layered structure (a shadowing deck makes a real dark layer and a
+bright stratospheric line), so the 1D-layer route is not dead, but the reference's look needs what this view and these data do not
+have: (1) cloud with height at and just beyond the tangent point, tall (8 to 15 km), lit from behind, with kilometre-scale tops;
+the agreed R03 view looks over a nearly cloud-free region of the 2048 map; (2) light through those clouds: forward scattering
+inside a volume (a silver lining and a lit yellow band), which an opaque Lambert top cannot give; (3) horizontally varying layers
+(the reference's dark layer thickens and thins along the limb; ours is uniform in azimuth). What would show it: a volumetric
+cloud field with multiple scattering (a path tracer over a cloud volume, for example the Cycles volume the lane already has, at a
+cost to be measured) fed by a finer cloud source or a cleared cloud-top-height product, with the view or its Sun placed where the
+map has deep cloud at the tangent point (a change to the agreed view: the owner's decision).
+
+## R02 Sun (review S1): re-composite of the Sun layer only, on the existing linear file
+
+Method: the round-8b linear EXR minus its own Sun-and-glare term (recomputed exactly from the shot; the unchanged re-composite
+reproduces the delivered still's measures to the level), plus the Sun term with new values; AgX grade at the shot's exposure. The
+glare and ground glow are computed from the unscaled Sun as before, so only the drawn Sun and its Sun-only bloom change. 6 to 19 s
+per composite at 1920 x 1080. Test (coordinator, from the review): mean within 0.02 H of the Sun's centre at least (250, 240, 230);
+width at luminance 220 or more 7 to 9 per cent of H; largest 1-px step across the core row 16 or less; 0 clipped beyond 3 r; rings
+5 to 11 r, glow box and reach unchanged.
+
+| sun_radiance_scale, bloom sigma (Sun radii), bloom weight | mean 0.02 H | mean 0.04 H | width 220 (% H) | step | clipped beyond 3 r | ring 5-6 r; glow box; reach |
+|---|---|---|---|---|---|---|
+| delivered 0.001, 0.5, 0.6 | (252, 197, 172) | (228, 158, 132) | 3.8 | 13.8 | 0 | (109, 63, 67); (46.8, 4.7, 0.0); 8.4 r |
+| 0.003, 1.5, 0.8 | (255, 205, 183) | (250, 193, 171) | 3.9 | 13.9 | 0 | unchanged |
+| 0.01, 0.8, 0.8 | (255, 244, 234) | (254, 222, 208) | 6.8 | 7.2 | 0 | unchanged |
+| 0.01, 1.2, 0.8 | (255, 237, 225) | (255, 225, 211) | 7.1 | 9.7 | 31 | glow box (48.0, 5.4, 0.0) |
+| **0.03, 0.8, 0.8** | **(255, 255, 251)** | **(255, 242, 233)** | **8.6** | **3.2** | **0** | **(109, 63, 67); (46.9, 4.7, 0.0); 8.4 r** |
+| 0.03, 1.2, 0.8 | (255, 252, 245) | (255, 244, 235) | 10.3 | 4.2 | 340 | |
+| 0.1, 0.8 / 1.2, 0.8 | (255, 255, 255) | (255, 252, 249) / (255, 255, 252) | 10.1 / 12.8 | 3.4 / 1.6 | 14 / 3,665 | |
+
+Converged on the stated numbers with sun_radiance_scale 0.03, sun_bloom_sigma_sun_radii 0.8, sun_bloom_weight 0.8 (all else as
+the shot): the core is a near-white plateau 8.6 per cent of H wide with a soft edge. Short of the reference: mean within 0.04 H is
+whiter than the reference's (255, 242, 233) against (254, 229, 209) (13 and 24 levels high in green and blue), and by eye
+(`r8c/proofs/r02_sun_sbs.png`) the plateau is ROUND (about 7.9 per cent tall) where the reference's blaze is flattened along the
+limb; a Sun-only bloom that is isotropic cannot flatten it. The nearest in colour is 0.01, 0.8, 0.8 (0.04 H (254, 222, 208)
+against (254, 229, 209)) but its plateau is 6.8 per cent wide, just under the 7 per cent bound. Not written into `shots/ref-r02.json` and no full still (waits for the
+report). Q2 (white layer) is unchanged.
+
+## Claim ledger rows (new)
+
+| Item | Status | Spec key |
+|---|---|---|
+| Thin decks seen edge-on (Gaussian in height, own optical depth, Angstrom, albedo, g), in extinction, Sun-path table and scattering | modelled mechanism; deck heights and optical depths ART-DIRECTED within stated physical ranges (background stratospheric aerosol 0.004; sub-visual to thin cirrus 0.03 to 0.05; boundary-layer haze 0.1) | `limb_atmosphere.decks` (unused by any shot) |
+| Forward diffraction lobe on aerosol and deck phase functions, (1 - w) CS + w HG | modelled form (two-lobe fit); weights and lobe widths ART-DIRECTED | `limb_atmosphere.forward_peak` (unused) |
+| Cloud tops with height from the cover map (cover -> top height curve), opaque, Lambert, self-shadowed, lit by the model's sunlight | ART-DIRECTED curve on data-derived cover; no in-cloud scattering, no cloud shadow on the air | `limb_atmosphere.cloud_tops` (unused) |
+| R02 Sun-only roll-off (proof value 0.03, 0.8, 0.8) | ART-DIRECTED (camera), proposed, not applied | `sun_radiance_scale`, `sun_bloom_*` |
+
+## Tests and wall time
+
+`tests/test_limb_structure.py` (new, 6 tests): no shot sets the new keys; the keys are validated (and cloud tops refuse the shell);
+decks integrate to their optical depth; the forward-peaked phase is normalised; mechanisms off equal the git-HEAD model bit for bit;
+the cloud-top curve and an opaque lit hit. No existing test changed. Lane total 364 passed (358 before), 459 s. Wall time of the
+whole proof: about 40 minutes (R03 proofs 30 to 261 s each at 480 x 270; R02 composites 6 to 19 s each); a full 1080 R03 still
+with the decks at 64 view samples would cost about 16 x 122 s plus the surface, about 35 minutes on these four shared CPUs.
+
+---
+
 # Earth scene, round 8: disc views (round 8 part 2; current state for the disc views, and the limb-view follow-up; 17 December 2026)
 
 Maker's notes, not a review or an acceptance. Measured with the reviewer's own rules (round 7 and round 8 review scripts:

@@ -95,6 +95,157 @@ class LimbAtmosphere(AP.Atmosphere):
         self._lut = None
         self._ms = None
         self._sky = None
+        # limb structure (optional; README "Earth scene, round 8: limb structure"): thin decks and a forward peak
+        dk = la.get("decks") or []
+        self.n_decks = len(dk)
+        if dk:
+            self.dC = np.array([d["centre_km"] for d in dk]); self.dS = np.array([d["sigma_km"] for d in dk])
+            # peak extinction per km: vertical optical depth = peak x sigma x sqrt(2 pi)
+            self.dBe = np.stack([d["tau_550"] / (d["sigma_km"] * math.sqrt(2.0 * math.pi)) * (550.0 / lam) ** d["angstrom"]
+                                 for d in dk])                                        # (decks, C)
+            self.dBs = self.dBe * np.array([d["ssa"] for d in dk])[:, None]
+            self.dG = [d["g"] for d in dk]
+        self.fpk = la.get("forward_peak") or {}
+
+    # ---- limb structure ----
+    def deck(self, h):
+        """Relative density of each deck (1 at its centre), shape h.shape + (decks,), tapered like the others."""
+        hc = np.maximum(h, 0.0)
+        return np.exp(-0.5 * ((hc[..., None] - self.dC) / self.dS) ** 2) * self.taper_fn(hc)[..., None]
+
+    def phase_a(self, nu, g, comp):
+        """Aerosol / deck phase: Cornette-Shanks(g), plus, when forward_peak names this component, a narrow Henyey-Greenstein
+        forward lobe: (1 - w) CS(g) + w HG(g_peak). Both lobes are normalised over the sphere, so the sum is too."""
+        p = self.phase_m(nu, g)
+        fp = self.fpk.get(comp)
+        if not fp or fp["weight"] <= 0:
+            return p
+        gp, w = fp["g_peak"], fp["weight"]
+        hg = (1.0 - gp * gp) / (4.0 * math.pi * np.power(1.0 + gp * gp - 2.0 * gp * np.asarray(nu), 1.5))
+        return (1.0 - w) * p + w * hg
+
+    def _march(self, o, d, n_view, r_ground=1.0):
+        mk = super()._march(o, d, n_view, r_ground)
+        if mk is not None and self.n_decks:
+            mk["rS"] = (mk["rS"], self.deck(mk["h"]))     # the decks ride with the stratospheric density (see scattering)
+        return mk
+
+    # ---- cloud tops with height (optional `cloud_tops`; README "Earth scene, round 8: limb structure") ----
+    def attach_clouds(self, cover, to_cloud):
+        """cover: atmosphere_pass.CloudCover (the lane's cloud map and its cover formula); to_cloud: scaled frame -> cloud
+        object frame. Attached after the frame-independent tables are built, so those stay cloud-free (as stated)."""
+        self.cloud_cover, self.to_cloud = cover, to_cloud
+
+    def top_height(self, q):
+        """Cloud-top height (km) over the points q (n, 3; scaled frame, any radius), -inf where the cover is below cover_min.
+        Documented curve: top = base + (top_max - base) x ((c - c_min) / (1 - c_min))^power, c the lane's cloud cover."""
+        ct = self.la["cloud_tops"]
+        c = self.cloud_cover.alpha(q @ self.to_cloud.T)
+        x = np.clip((c - ct["cover_min"]) / (1.0 - ct["cover_min"]), 0.0, 1.0)
+        z = ct["base_km"] + (ct["top_max_km"] - ct["base_km"]) * np.power(x, ct["cover_power"])
+        return np.where(c > ct["cover_min"], z, -np.inf)
+
+    def cloud_hit(self, o, d):
+        """First crossing of each ray below the cloud-top surface: t (equatorial radii; inf = none) and the hit points."""
+        ct = self.la["cloud_tops"]
+        n = d.shape[0]
+        thit = np.full(n, np.inf)
+        rmax = 1.0 + ct["top_max_km"] / self.R
+        a = np.einsum('ij,ij->i', d, d); b = d @ o; c0 = float(o @ o)
+        dq = b * b - a * (c0 - rmax * rmax)
+        ok = dq > 0
+        if not ok.any():
+            return thit
+        sq = np.sqrt(np.maximum(dq, 0.0))
+        ta = np.maximum((-b - sq) / a, 0.0); tb = (-b + sq) / a
+        dg = b * b - a * (c0 - 1.0)
+        tg = np.where(dg >= 0, (-b - np.sqrt(np.maximum(dg, 0.0))) / a, np.inf)
+        tb = np.minimum(tb, np.where(tg > 0, tg, np.inf))
+        ok &= tb > ta
+        idx = np.nonzero(ok)[0]
+        if idx.size == 0:
+            return thit
+        ta, tb = ta[idx], tb[idx]
+        L = (tb - ta) * self.R
+        N = int(min(ct["max_steps"], max(2, math.ceil(float(L.max()) / ct["step_km"]))))
+        u = np.arange(N + 1) / N
+        t = ta[:, None] + (tb - ta)[:, None] * u[None, :]                      # (m, N+1)
+        p = o[None, None, :] + t[..., None] * d[idx][:, None, :]
+        h = (np.linalg.norm(p, axis=-1) - 1.0) * self.R
+        z = self.top_height(p.reshape(-1, 3)).reshape(h.shape)
+        f = h - z                                                              # > 0 above the tops
+        below = f <= 0
+        first = np.argmax(below, axis=1)
+        has = below.any(axis=1)
+        j = np.clip(first, 1, N)
+        f0 = f[np.arange(idx.size), j - 1]; f1 = f[np.arange(idx.size), j]
+        with np.errstate(invalid='ignore', divide='ignore'):
+            w = np.where(np.isfinite(f0) & np.isfinite(f1) & (f0 > f1), f0 / np.maximum(f0 - f1, 1e-12), 1.0)
+        w = np.clip(np.where(first == 0, 0.0, w), 0.0, 1.0)
+        tt = t[np.arange(idx.size), j - 1] + w * (t[np.arange(idx.size), j] - t[np.arange(idx.size), j - 1])
+        tt = np.where(first == 0, t[:, 0], tt)
+        thit[idx[has]] = tt[has]
+        return thit
+
+    def cloud_radiance(self, p, s, e_sun):
+        """Radiance (per wavelength) leaving cloud-top points p (n, 3) toward the camera: Lambert albedo on the heightfield's own
+        normal, lit by the model's refracted, transmitted sunlight (the table) times a self-shadow march toward the Sun over
+        the heightfield, plus albedo x the multiple-scattering field Psi as the diffuse (sky) light."""
+        ct = self.la["cloud_tops"]
+        rr = np.linalg.norm(p, axis=1); up = p / rr[:, None]
+        h = (rr - 1.0) * self.R
+        mu_s = up @ s
+        tsun = self.sun_transmittance(rr * self.R, mu_s)
+        # heightfield normal from finite differences over dx km along two tangent directions
+        dx = ct["normal_dx_km"] / self.R
+        e1 = np.cross(up, np.array([0.0, 0.0, 1.0])); e1 /= np.maximum(np.linalg.norm(e1, axis=1, keepdims=True), 1e-12)
+        e2 = np.cross(up, e1)
+        z0 = self.top_height(p)
+        z1 = self.top_height(p + dx * e1); z2 = self.top_height(p + dx * e2)
+        g1 = np.where(np.isfinite(z1), (z1 - z0) / ct["normal_dx_km"], 0.0)
+        g2 = np.where(np.isfinite(z2), (z2 - z0) / ct["normal_dx_km"], 0.0)
+        nrm = up - g1[:, None] * e1 - g2[:, None] * e2
+        nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+        cosi = np.maximum(nrm @ s, 0.0)
+        # self-shadow: soft occlusion by the heightfield along the Sun direction
+        sh = np.ones(p.shape[0])
+        for k in range(1, ct["shadow_steps"] + 1):
+            q = p + (k * ct["shadow_step_km"] / self.R) * s[None, :]
+            hq = (np.linalg.norm(q, axis=1) - 1.0) * self.R
+            zq = self.top_height(q)
+            sh *= 1.0 - np.clip((zq - hq) / ct["edge_km"], 0.0, 1.0)
+        alb = ct["albedo"]
+        direct = tsun * (alb / math.pi * cosi * sh)[:, None]
+        amb = alb * self.ms_lookup(h, mu_s)
+        return e_sun * (direct + amb)
+
+    def _march_end(self, o, d, n_view, t_end):
+        """The base march (same sample placement) for rays that end at t_end (equatorial radii) on a cloud top."""
+        R, Rt = self.R, self.Rt
+        a = np.einsum('ij,ij->i', d, d); b = d @ o; c0 = float(o @ o)
+        sq = np.sqrt(np.maximum(b * b - a * (c0 - (Rt / R) ** 2), 0.0))
+        t0 = np.maximum((-b - sq) / a, 0.0)
+        t1 = np.maximum(np.minimum(t_end, (-b + sq) / a), t0 + 1e-12)
+        tm = np.clip(-b / a, t0, t1)
+        Lt = t1 - t0
+        um = (tm - t0) / Lt
+        U = (np.arange(n_view + 1) / n_view)[None, :]
+        umc = um[:, None]
+        with np.errstate(divide='ignore', invalid='ignore'):
+            tl = tm[:, None] - (tm - t0)[:, None] * np.where(umc > 0, ((umc - U) / umc) ** 2, 0.0)
+            tr = tm[:, None] + (t1 - tm)[:, None] * np.where(umc < 1, ((U - umc) / (1.0 - umc)) ** 2, 0.0)
+        edges = np.where(U <= umc, tl, tr); edges[:, 0] = t0; edges[:, -1] = t1
+        mid = 0.5 * (edges[:, 1:] + edges[:, :-1]); ds = (edges[:, 1:] - edges[:, :-1]) * R
+        p = o[None, None, :] + mid[..., None] * d[:, None, :]
+        rr = np.linalg.norm(p, axis=-1); h = (rr - 1.0) * R
+        dtau = self.extinction(h) * ds[..., None]
+        cum = np.cumsum(dtau, axis=1)
+        rR, rM, _ = self.densities(h)
+        rS = self.strat(h)
+        if self.n_decks:
+            rS = (rS, self.deck(h))
+        return {"idx": np.arange(d.shape[0]), "p": p, "rr": rr, "h": h, "ds": ds, "tv": np.exp(-(cum - 0.5 * dtau)),
+                "Ttot": np.exp(-cum[:, -1]), "dn": d / np.linalg.norm(d, axis=1, keepdims=True), "rR": rR, "rM": rM, "rS": rS}
 
     # ---- profiles ----
     def densities(self, h):
@@ -107,11 +258,20 @@ class LimbAtmosphere(AP.Atmosphere):
 
     def extinction(self, h):
         rR, rM, rO = self.densities(h)
-        return (rR[..., None] * self.bR + rM[..., None] * self.bMe + rO[..., None] * self.bO
-                + self.strat(h)[..., None] * self.bS)
+        out = (rR[..., None] * self.bR + rM[..., None] * self.bMe + rO[..., None] * self.bO
+               + self.strat(h)[..., None] * self.bS)
+        if self.n_decks:
+            out = out + self.deck(h) @ self.dBe
+        return out
 
     def scattering(self, rR, rM, rS):
-        return rR[..., None] * self.bR + rM[..., None] * self.bMs + rS[..., None] * self.bS
+        rL = None
+        if isinstance(rS, tuple):                         # (stratospheric density, deck densities) from _march
+            rS, rL = rS
+        out = rR[..., None] * self.bR + rM[..., None] * self.bMs + rS[..., None] * self.bS
+        if rL is not None:
+            out = out + rL @ self.dBs
+        return out
 
     def vertical_optical_depth(self, n=4000):
         """Optical depth of the whole column (sea level to top) per wavelength, by the midpoint rule."""
@@ -173,6 +333,47 @@ class LimbAtmosphere(AP.Atmosphere):
 
     # ---- view rays (per-wavelength aerosol) ----
     def integrate_ch(self, o, d, s, e_sun, n_view, ms=True, r_ground=1.0):
+        if getattr(self, "cloud_cover", None) is None or r_ground != 1.0:
+            return self._integrate_plain(o, d, s, e_sun, n_view, ms, r_ground)
+        # cloud_tops: rays that meet the cloud-top surface end there (opaque cloud, T = 0); the others as before
+        thit = self.cloud_hit(o, d)
+        hc = np.isfinite(thit)
+        T, S, Ts, hit, mus = self._integrate_plain(o, d, s, e_sun, n_view, ms, r_ground) if (~hc).any() else (
+            np.ones((d.shape[0], self.lam.size)), np.zeros((d.shape[0], self.lam.size)), np.ones((d.shape[0], self.lam.size)),
+            np.zeros(d.shape[0], dtype=bool), np.full(d.shape[0], np.nan))
+        if hc.any():
+            dc = d[hc]
+            mk = self._march_end(o, dc, n_view, thit[hc])
+            Sa = e_sun * np.einsum('mkc,mk->mc', mk["tv"] * self._inscatter(mk, s, ms), mk["ds"])
+            pc = o[None, :] + thit[hc][:, None] * dc
+            S[hc] = Sa + mk["Ttot"] * self.cloud_radiance(pc, s, e_sun)
+            T[hc] = 0.0; Ts[hc] = 0.0; hit[hc] = True
+            mus[hc] = (pc @ s) / np.linalg.norm(pc, axis=1)
+        return T, S, Ts, hit, mus
+
+    def _inscatter(self, mk, s, ms):
+        p, rr, h = mk["p"], mk["rr"], mk["h"]
+        mu_s = (p @ s) / rr
+        tsun = self.sun_transmittance(rr * self.R, mu_s)
+        nu = mk["dn"] @ s
+        rR, rM, rS = mk["rR"], mk["rM"], mk["rS"]
+        rS0 = rS[0] if isinstance(rS, tuple) else rS
+        if self.fpk:
+            pm, ps = self.phase_a(nu, self.g, "aerosol"), self.phase_a(nu, self.gS, "strat")
+        else:
+            pm, ps = self.phase_m(nu), self.phase_m(nu, self.gS)
+        lit = (rR[..., None] * self.bR * self.phase_r(nu)[:, None, None]
+               + rM[..., None] * self.bMs * pm[:, None, None]
+               + rS0[..., None] * self.bS * ps[:, None, None])
+        if self.n_decks:
+            for i in range(self.n_decks):
+                lit = lit + rS[1][..., i:i + 1] * self.dBs[i] * self.phase_a(nu, self.dG[i], "decks")[:, None, None]
+        inc = tsun * lit
+        if ms:
+            inc = inc + self.ms_lookup(h, mu_s) * self.scattering(rR, rM, rS)
+        return inc
+
+    def _integrate_plain(self, o, d, s, e_sun, n_view, ms=True, r_ground=1.0):
         n = d.shape[0]
         C = self.lam.size
         T = np.ones((n, C)); S = np.zeros((n, C)); Ts = np.ones((n, C)); hit = np.zeros(n, dtype=bool)
@@ -191,17 +392,8 @@ class LimbAtmosphere(AP.Atmosphere):
         mk = self._march(o, d, n_view, r_ground)
         if mk is None:
             return T, S, Ts, hit, mus
-        idx, p, rr, h, ds, tv = mk["idx"], mk["p"], mk["rr"], mk["h"], mk["ds"], mk["tv"]
-        mu_s = (p @ s) / rr
-        tsun = self.sun_transmittance(rr * self.R, mu_s)
-        nu = mk["dn"] @ s
-        rR, rM, rS = mk["rR"], mk["rM"], mk["rS"]
-        inc = tsun * (rR[..., None] * self.bR * self.phase_r(nu)[:, None, None]
-                      + rM[..., None] * self.bMs * self.phase_m(nu)[:, None, None]
-                      + rS[..., None] * self.bS * self.phase_m(nu, self.gS)[:, None, None])
-        if ms:
-            inc = inc + self.ms_lookup(h, mu_s) * self.scattering(rR, rM, rS)
-        S[idx] = e_sun * np.einsum('mkc,mk->mc', tv * inc, ds)
+        idx, ds, tv = mk["idx"], mk["ds"], mk["tv"]
+        S[idx] = e_sun * np.einsum('mkc,mk->mc', tv * self._inscatter(mk, s, ms), ds)
         T[idx] = mk["Ttot"]
         g_hit, tg = mk["g_hit"], mk["tg"]
         gi = idx[g_hit]
@@ -215,7 +407,8 @@ class LimbAtmosphere(AP.Atmosphere):
 
     # ---- tables on disk ----
     def cache_key(self):
-        blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": self.la}, sort_keys=True)
+        la = {k: x for k, x in self.la.items() if k != "cloud_tops"}     # the tables are cloud-free (attach_clouds)
+        blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": la}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:20]
 
     def load_or_build(self, cache_dir):
@@ -251,8 +444,21 @@ def atmosphere(v, data_dir=None):
         atm = LimbAtmosphere(ap, la)
         base = data_dir or os.environ.get("EARTH_DATA_DIR")
         atm.load_or_build(os.path.join(base, "limb_tables") if base else None)
+        if la.get("cloud_tops"):
+            if not base:
+                raise ValueError("cloud_tops needs the data directory (the cloud map)")
+            atm.attach_clouds(AP.CloudCover(v, base), cloud_frame(v))
         _CACHE[key] = atm
     return atm
+
+
+def cloud_frame(v, frame=1):
+    """Scaled planet frame -> cloud object frame, as atmosphere_pass.compute builds it (no trace cache: limb shots are stills)."""
+    t = ES.frame_time_s(v, frame)
+    Cl = np.array(ES.cloud_matrix(v, t), dtype=np.float64)
+    Pl = np.array(ES.planet_matrix(v, t), dtype=np.float64)
+    Sm = np.diag([1.0, 1.0, 1.0 / ES.wgs84_scale_z(v["flattening"])])
+    return Sm @ Cl.T @ Pl @ np.linalg.inv(Sm)
 
 
 # ---------------- the Sun (behind the air, refracted) ----------------

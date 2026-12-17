@@ -64,6 +64,79 @@ LIMB_KEYS = {
 }
 TONE_MAPS = ("agx", "max_rgb_shoulder")
 
+# Limb structure (README "Earth scene, round 8: limb structure"). OPTIONAL: absent = off, and the normalised block then carries no
+# such key, so the model, its table cache key and its output are exactly as before. Only R03's shot file sets them.
+#   decks: thin layers in height seen edge-on (Gaussian number density), each with its own vertical optical depth at 550 nm,
+#          Angstrom exponent, single-scattering albedo and Cornette-Shanks asymmetry g (PHYSICAL values, stated per deck).
+#   forward_peak: a narrow forward (diffraction) lobe added to the aerosol and deck phase functions: p = (1 - w) CS(g) +
+#          w HG(g_peak), both normalised, one (w, g_peak) pair per component; the Rayleigh phase is untouched.
+DECK_KEYS = {
+    "centre_km": ("n", 0.5, 40.0),
+    "sigma_km": ("n", 0.1, 8.0),
+    "tau_550": ("n", 0.0, 2.0),
+    "angstrom": ("n", -0.5, 2.5),
+    "ssa": ("n", 0.7, 1.0),
+    "g": ("n", 0.0, 0.95),
+}
+PEAK_COMPONENTS = ("aerosol", "strat", "decks")
+PEAK_KEYS = {"weight": ("n", 0.0, 0.9), "g_peak": ("n", 0.8, 0.999)}
+MAX_DECKS = 8
+#   cloud_tops: the lane's cloud cover as a heightfield of opaque cloud tops (cover -> top height by a documented power curve),
+#          ray-marched in the cloud height range, Lambert on the heightfield's normal, self-shadowed toward the Sun, lit by the
+#          model's sunlight and its multiple-scattering field. Needs atmosphere_pass.clouds_in_pass off (it replaces the shell).
+CLOUD_TOP_KEYS = {
+    "base_km": ("n", 0.0, 5.0), "top_max_km": ("n", 3.0, 18.0), "cover_min": ("n", 0.0, 0.9), "cover_power": ("n", 0.2, 4.0),
+    "albedo": ("n", 0.1, 1.0), "step_km": ("n", 0.25, 10.0), "max_steps": ("n", 16, 2000),
+    "normal_dx_km": ("n", 1.0, 50.0), "shadow_steps": ("n", 0, 64), "shadow_step_km": ("n", 0.5, 50.0), "edge_km": ("n", 0.05, 5.0),
+}
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops")
+
+
+def _num(path, x, lo, hi):
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        raise LimbSpecError(f"{path}: expected a number")
+    if not (lo <= x <= hi):
+        raise LimbSpecError(f"{path}: {x} outside [{lo}, {hi}]")
+    return float(x)
+
+
+def _keys(path, d, keys):
+    if not isinstance(d, dict):
+        raise LimbSpecError(f"{path}: expected an object")
+    if set(d) != set(keys):
+        raise LimbSpecError(f"{path}: keys must be exactly {sorted(keys)}")
+    return {k: _num(f"{path}.{k}", d[k], lo, hi) for k, (_, lo, hi) in keys.items()}
+
+
+def validate_structure(la, top_km):
+    """The optional limb-structure keys of a raw block; returns {} when none is set."""
+    out = {}
+    if la.get("decks") is not None:
+        ds = la["decks"]
+        if not isinstance(ds, list) or not (1 <= len(ds) <= MAX_DECKS):
+            raise LimbSpecError(f"limb_atmosphere.decks: expected a list of 1 to {MAX_DECKS} decks")
+        out["decks"] = []
+        for i, d in enumerate(ds):
+            dd = _keys(f"limb_atmosphere.decks[{i}]", d, DECK_KEYS)
+            if dd["centre_km"] + 4.0 * dd["sigma_km"] > top_km:
+                raise LimbSpecError(f"limb_atmosphere.decks[{i}]: the deck must end (centre + 4 sigma) below atmosphere_pass.top_km")
+            out["decks"].append(dd)
+    if la.get("forward_peak") is not None:
+        fp = la["forward_peak"]
+        if not isinstance(fp, dict) or not fp or not set(fp) <= set(PEAK_COMPONENTS):
+            raise LimbSpecError(f"limb_atmosphere.forward_peak: an object with keys from {PEAK_COMPONENTS}")
+        out["forward_peak"] = {c: _keys(f"limb_atmosphere.forward_peak.{c}", fp[c], PEAK_KEYS) for c in sorted(fp)}
+    if la.get("cloud_tops") is not None:
+        ct = _keys("limb_atmosphere.cloud_tops", la["cloud_tops"], CLOUD_TOP_KEYS)
+        for k in ("max_steps", "shadow_steps"):
+            if int(ct[k]) != ct[k]:
+                raise LimbSpecError(f"limb_atmosphere.cloud_tops.{k}: expected an integer")
+            ct[k] = int(ct[k])
+        if ct["top_max_km"] <= ct["base_km"]:
+            raise LimbSpecError("limb_atmosphere.cloud_tops: top_max_km must be above base_km")
+        out["cloud_tops"] = ct
+    return out
+
 
 class LimbSpecError(ValueError):
     pass
@@ -75,7 +148,7 @@ def validate_limb_atmosphere(la, ap):
     path = "limb_atmosphere"
     if not isinstance(la, dict):
         raise LimbSpecError(f"{path}: expected an object")
-    unknown = sorted(set(la) - set(LIMB_KEYS))
+    unknown = sorted(set(la) - set(LIMB_KEYS) - set(OPTIONAL_KEYS))
     if unknown:
         raise LimbSpecError(f"{path}: unknown key(s) {unknown}")
     missing = sorted(set(LIMB_KEYS) - set(la))
@@ -110,4 +183,7 @@ def validate_limb_atmosphere(la, ap):
         raise LimbSpecError(f"{path}: star_air_lum_hi must be above star_air_lum_lo")
     if out["ozone_peak_km"] + 3.0 * out["ozone_sigma_km"] > ap["top_km"]:
         raise LimbSpecError(f"{path}: the ozone layer must end (peak + 3 sigma) below atmosphere_pass.top_km")
+    out.update(validate_structure(la, ap["top_km"]))
+    if out.get("cloud_tops") and ap.get("clouds_in_pass"):
+        raise LimbSpecError(f"{path}.cloud_tops: replaces the cloud shell; set atmosphere_pass.clouds_in_pass to false")
     return out
