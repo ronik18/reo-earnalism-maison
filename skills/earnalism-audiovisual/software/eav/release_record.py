@@ -77,7 +77,10 @@ def build(root, version, channel_id, metadata, *, decision_path=None, verify_dec
             raise Refused("The integration owner's current release-decision verifier is required")
         decision_file = _inside(root, decision_path)
         decision_sha = _file_sha(decision_file)
-        decision = verify_decision(decision_file, entry["film_sha256"])
+        try:
+            decision = verify_decision(decision_file, entry["film_sha256"])
+        except Exception:
+            raise Refused("The release-decision verifier could not establish current eligibility") from None
         if (not isinstance(decision, dict) or decision.get("schema") != "eav.release-decision/1"
                 or decision.get("verdict") != "PASS" or decision.get("film_sha256") != entry["film_sha256"]):
             raise Refused("A verified PASS release decision for this exact master is required")

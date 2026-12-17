@@ -124,3 +124,8 @@ class RecordTests(unittest.TestCase):
         prove.tests_path(self.root).write_text('["fixture-canary"]\n')
         with self.assertRaises(r.Refused) as caught: self.build()
         self.assertNotIn("fixture-canary", str(caught.exception))
+
+    def test_verifier_exception_fails_closed_without_diagnostic_exposure(self):
+        def broken(path, sha): raise RuntimeError("fixture-diagnostic-canary")
+        with self.assertRaises(r.Refused) as caught: self.build(verify_decision=broken)
+        self.assertNotIn("fixture-diagnostic-canary", str(caught.exception))

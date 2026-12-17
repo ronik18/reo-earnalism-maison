@@ -124,7 +124,11 @@ class Queue:
         # Authority/budget is checked by the integration owner against current shared policy.
         # A durable job is a request, never a grant. Offline package/analytics work has no effects.
         if job["kind"] not in {"upload", "production"}: return True
-        return self.eligible is not None and self.eligible(copy.deepcopy(job)) is True
+        try:
+            return self.eligible is not None and self.eligible(copy.deepcopy(job)) is True
+        except Exception:
+            # Unavailable authority/budget evidence holds work; never propagate a provider diagnostic.
+            return False
 
     def submit(self, key, kind, payload_sha256, due_at, *, max_attempts=3, retry_delay_s=30):
         _key(key); _hash(payload_sha256); _number(due_at); _number(retry_delay_s, 0, 3600)

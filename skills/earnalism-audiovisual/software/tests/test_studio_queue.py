@@ -135,3 +135,11 @@ class QueueTests(unittest.TestCase):
             with self.assertRaises(Refused): self.submit(max_attempts=bad)
         with self.assertRaises(Refused): self.q.submit("job", "package", "not-a-hash", 0)
         self.assertFalse(self.path.exists())
+
+    def test_eligibility_failure_holds_without_exposing_diagnostics(self):
+        self.q.submit("upload", "upload", "b" * 64, 0)
+        def broken(job): raise RuntimeError("fixture-diagnostic-canary")
+        q = Queue(JsonStore(self.path), eligible=broken)
+        self.assertIsNone(q.claim(now=0))
+        self.assertNotIn("fixture-diagnostic-canary", self.path.read_text())
+        self.assertEqual(q.snapshot(now=0)["jobs"]["upload"]["attempts"], 0)
