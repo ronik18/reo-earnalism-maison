@@ -392,3 +392,106 @@ Where the arithmetic and an opened source differ, the opened source wins and the
 - Backlog source leads: https://doi.org/10.1029/1999RG900016 (title and relevance unseen; not used) NOAA tides pages now read (F-21.2).
 - Not yet searched or located: a peer-reviewed treatment of tidal response and sea-level of a non-rotating Earth; a published general-circulation simulation of a slowly rotating Earth (e.g. slow-rotator climate studies); the USGS/NASA statement on geoid shape; IERS length-of-day series.
 - Pass 4 additions: Stephenson, Morrison & Hohenkerk (2016) on 1.7 / 1.8 / 2.3 ms per century (royalsocietypublishing.org, not an allowed host; not opened); BIPM and IERS pages on the end of leap seconds (not opened); any arXiv slow-rotator climate paper (arxiv.org is allowed but none was opened); a source for core, ocean and atmosphere shares of Earth's angular momentum and for mantle relaxation times (the reviewer's order-of-magnitude figures are NOT in the register and are not spoken).
+
+## PASS 8 ADDITIONS (PROPOSED, written 2026-12-17 by the freeze-readiness worker; for `script-v7-proposed.md`; not yet reviewed by the principal)
+
+Nothing above this heading was edited. This section adds three register rows (F-36, F-37, F-38), two arithmetic items (A2.19, A2.20) with rerun code, and records two defects found in existing rows. Pages were fetched with curl through the session proxy on 2026-12-17 (04:44 to 04:57 UTC). Hosts refused by the proxy and therefore NOT opened: export.arxiv.org, www.energyinst.org; en.wikipedia.org/wiki/Galilean_invariance answered HTTP 429 (not re-read). Digits in this section widen the coarse number audit of `check-script-v6.py` (it searches everything after the Register heading); they were added deliberately and are all derived or quoted here.
+
+| id | claim | number | scenario | source title | publisher | URL | read | notes |
+|---|---|---|---|---|---|---|---|---|
+| F-36 | Tidal torque direction, from a review chapter: for a circular aligned orbit with total angular momentum conserved, the orbit shrinks and the primary's spin increases when the orbital angular frequency exceeds the primary's spin frequency (a moon that circles faster than its planet turns); the orbit expands and the spin decreases when the spin is faster (the Earth-Moon system today); nothing evolves when the two are equal (tidal equilibrium). | none (direction only; the chapter gives rates in terms of Q', not used) | R, G | Tidal interactions in stellar and planetary systems (Barker, 2025), section 1.3, Eqs. 13 to 16 and the text after Eq. 16; section 1.5 | arXiv 2504.10941 (same paper as F-22.6) | https://arxiv.org/pdf/2504.10941 | opened | Fetched 2026-12-17 (PDF, 21 pages, sha256 55719ab8807d0069...; text by pdftotext; page 5 also looked at as an image to check the equations, the extracted text had matched). Quotes (each at most 25 words): "orbits shrink (a decreases) if Ωo > Ωs (P < Ps and Ωs consequently increases"; "expand (a increases) if Ωo < Ωs"; "Tidal evolution of Ωs or a will not occur in this system if Ωo = Ωs"; "dissipation of tidal energy causing the bulge to lag behind the companion". Eq. 13 writes the total angular momentum as orbital plus spin; Eq. 14 sets its rate to zero when total angular momentum is conserved. The text names the Earth-Moon system as the expanding case (Ωo < Ωs). Conditions stated in the chapter: circular aligned orbit, no other bodies, tide model with dissipation (Q' positive). It gives no timescale for the Earth-Moon case with a stopped planet and none is spoken. First-hand primary-literature statement of the direction; replaces Wikipedia (P-07) as the carrier of the class P step for the Moon-tide sentences. Not a statement about a planet with zero spin as such: that is the case Ωs = 0 < Ωo, which the chapter's sign rule covers (A2.19). |
+| F-37 | NASA: Phobos orbits Mars three times a day and is nearing Mars at about 1.8 metres every hundred years; the page says nothing about tides, about Mars's synchronous radius or about Mars's spin. | 3 orbits a day; 1.8 m per 100 years | R | Phobos (Mars moons) | NASA Science | https://science.nasa.gov/mars/moons/phobos/ | opened | Fetched 2026-12-17 (sha256 ae4ce9465d6de41a...). Quotes: "It orbits Mars three times a day" (6 words); "It's nearing Mars at a rate of six feet (1.8 meters) every hundred years." (14 words); also "on a collision course with Mars". The page was searched for tid, synchronous, decay, spiral and faster: no hit. DEFECT RECORDED in row F-22.5: its claim cell says NASA places Phobos "inside Mars's synchronous radius" and its note calls the page corroboration that "a moon orbiting faster than its planet turns spirals inward"; the page says neither. It supports only: Phobos circles Mars about three times a day and is nearing it. That Phobos is drawn inward by tides, and that Mars is thereby spun up, rests on Wikipedia (P-07) alone. |
+| F-38 | NASA Earth Fact Sheet: total mass of Earth's atmosphere 5.1 x 10^18 kg (and the Moon's, F-15.2: about 25,000 kg). | 5.1 x 10^18 kg | R | Earth Fact Sheet | NASA NSSDCA | https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html | opened | Fetched 2026-12-17 (sha256 1b06e3ec31249d06...). Row read: "Total mass of atmosphere: 5.1 x 10 18 kg". Supports only that Earth HAS an atmosphere today and the Moon almost none. It is not a retention law: no opened page states why a planet keeps its air, and none models a planet with a year-long day. The number is not spoken. |
+
+DEFECTS RECORDED IN EXISTING ROWS (not edited in place):
+- F-22.5: see F-37 (the "synchronous radius" and "spirals inward when orbiting faster" claims are not on the NASA page).
+- F-17.4 note says the NOAA picture is "an Earth with no rotation and uniform heating"; the page (re-read 2026-12-17) says nothing about heating, though it names the poles as high-pressure and the equator as low-pressure areas. The spoken scope clause "with the equator heated as today" is the narrator's, not NOAA's.
+- F-23.8 is the arXiv version of a paper published in Astrophysics and Space Science 366, 101 (2021) (journal reference on the arXiv page, read 2026-12-17); the note says arXiv only.
+- F-10.7 table rows: Sonett and Chan are dated 1998 in the paper's Table D.2, not 1997 (value 20.56 hr unchanged).
+- P-07 (Wikipedia Tidal acceleration, re-read 2026-12-17) says, in the same paragraph as the spin-up sentence: "all such moons in the Solar System are very small bodies and the tidal bulges raised by them on the planet are also small, so the effect is usually weak and the orbit decays slowly". The weakness is attributed to the smallness of those moons; the Moon is not small (about 1.2 per cent of Earth's mass). 'Slowly' and 'nudge' cannot be carried over from Phobos to the Moon.
+
+A2.19 Direction of the tidal torque when the Moon circles faster than the ground turns (class D for the sign; no magnitude is derived; stated limits below). Inputs: Moon's revolution period 27.3217 d (F-15.3), so n = 2 pi / 27.3217 d = 2.662e-6 rad/s; Earth's spin omega = 0 (case three). Laws by name: Newtonian gravity of a quadrupole bulge; conservation of angular momentum of the Earth-Moon pair (P-03). Steps. (1) Angular momentum of the pair: J = I_E omega + mu sqrt(G (M + m) a), mu = M m / (M + m) (Barker, F-36, Eq. 13); conserved when only the mutual tide acts. (2) The tidal bulge of the planet takes time to form (dissipation; F-36: the bulge lags behind the companion). In a model with a constant time lag dt, the bulge points at where the Moon was dt ago as seen from the ground; with the ground turning at omega the Moon moves past it at (n - omega), so in the fixed frame the bulge axis sits at theta_bulge = theta_Moon - (n - omega) dt. For omega = 0 this is behind the Moon by delta = n dt > 0 (for omega > n it is ahead, which is today's Earth). (3) A bulge (near and far lumps of mass along one axis) has potential energy U(psi) = -K (3 cos^2 psi - 1) / 2 with K > 0, lowest when the axis points at the Moon (psi = 0) and psi the angle between axis and Moon. The Moon is delta ahead of the axis, so the torque on the Moon is -dU/dpsi = -3 K sin(delta) cos(delta) < 0 for 0 < delta < 90 degrees: it points against the Moon's orbital motion, and the Earth feels the equal and opposite torque, along the orbital angular momentum. (4) Therefore dL_orbit < 0 and d(I_E omega) = -dL_orbit > 0: the orbit loses angular momentum and the planet gains spin in the SAME sense as the orbit, which is eastward (the Moon orbits west to east, F-32 gives the same sense for the Sun's drift; the Moon's drift is A2.15). (5) For a circular orbit L_orbit = mu sqrt(G (M + m) a) grows with a, so losing angular momentum means a shrinks: the Moon spirals inward, and by Kepler's third law (F-30.2) its period shortens. (6) Cross-check against the literature sign rule (F-36): orbits shrink and the spin increases when n > omega; here n > 0 = omega. They agree. (7) Numeric check of step (3) (code below): two point-mass bulges, one near and one far, axis 5 to 20 degrees behind the Moon, gives torque on the Moon negative and on the Earth equal and positive; with the axis ahead of the Moon, the signs reverse. (8) Angular momentum supply, for scale only and not spoken: Moon's orbital angular momentum mu sqrt(G (M + m) a) with M = 5.9722e24 kg, m = 0.07346e24 kg (NASA Moon Fact Sheet, read 2026-12-17: 0.07346 x 10^24 kg) and a = 0.3844e9 m (same sheet, semimajor axis 0.3844 x 10^6 km) is 2.86e34 kg m2/s, 4.9 times Earth's present spin angular momentum 5.86e33 (A2.7), and 83 per cent of their sum, above the three-quarters Barker's section 1.5 gives as the limit below which a pair merges instead of reaching equilibrium. So there is far more angular momentum in the orbit than in today's spin, and nothing here supports calling the transfer a 'nudge' or calling it 'slow'. Limits: constant-lag linear tide, circular orbit, Sun and other torques ignored, dissipation present and positive, the water assumed to respond (the same assumption as A2.6). The size and speed of the effect depend on the dissipation (Q' in F-36), which no opened page gives for a stopped Earth; so the narration says the Moon's tides 'would begin to spin Earth up' and gives no rate. Class: the sign is class D (named law and shown steps, rerun below) and is also stated in the literature (F-36); with no magnitude spoken the sentence is class P.
+A2.20 Where the Sun rises when the planet has no spin (class D, geometry; replaces the unqualified direction in the v6 sentences at lines 52 and 108). The place's position vector n is fixed against the stars; east is the direction of the old spin, z x n; the Sun moves eastward along the ecliptic (F-32), the ecliptic pole k has components (0, -sin 23.44 deg, cos 23.44 deg) in equatorial coordinates (obliquity F-13.2). The Sun's position s satisfies s . n = 0 at the horizon; the rising point is s = unit(n x k) (the sign follows from s . n increasing), the setting point is its opposite. Its east component is proportional to -cos(lat) [cos(obliquity) cos(lat) + sin(obliquity) sin(lat) sin(a)], where a is the place's right ascension in the frame frozen at the stop. For latitudes below 90 - 23.44 = 66.56 degrees the bracket is positive for every a, so the Sun rises in the western half of the horizon and sets in the eastern half at EVERY longitude. Poleward of 66.56 degrees the bracket can be negative, so at some longitudes the Sun rises in the eastern half (at 67 degrees, 337 of 360 longitudes rise in the west; at 80 degrees 227 of 360; at 89 degrees 185 of 360). Weighted by area, 97.9 per cent of the globe has the Sun rising in the western half (91.7 per cent for certain, the area equatorward of 66.56 degrees, plus part of the polar caps). At the equator the rising azimuth is 246.56 degrees (west-south-west) where the place's right ascension is 0 and 270 degrees (due west) where it is 90, so 'rise in the west' means the western half of the horizon, not due west. Spoken form: 'almost everywhere'. Rerun below.
+
+Rerun for A2.19 step (7) and the supply check (Python 3, standard library only; printed the following on 2026-12-17):
+
+```python
+from math import *
+G=6.674e-11
+M=5.9722e24; m=0.07346e24; a=0.3844e9; R=6.378137e6; dm=1.0e19   # dm: mass excess in each bulge (kg); any positive value gives the same sign
+T_moon=27.3217*86400.0; n=2*pi/T_moon
+def torque_on_moon(delta_deg):
+    """Moon at angle 0 (position (a,0)); bulge axis at angle -delta (bulge BEHIND the Moon for delta>0) and its antipode."""
+    d=radians(delta_deg)
+    bpos=[(R*cos(-d),R*sin(-d)), (-R*cos(-d),-R*sin(-d))]
+    mpos=(a,0.0); Fx=Fy=0.0
+    for bx,by in bpos:
+        dx,dy=bx-mpos[0],by-mpos[1]; r=hypot(dx,dy); f=G*m*dm/r**3
+        Fx+=f*dx; Fy+=f*dy          # force on the Moon, attractive toward each bulge mass
+    tau_moon=mpos[0]*Fy-mpos[1]*Fx   # r x F, z component, about Earth's centre
+    tau_earth=0.0
+    for bx,by in bpos:
+        dx,dy=mpos[0]-bx,mpos[1]-by; r=hypot(dx,dy); f=G*m*dm/r**3
+        tau_earth+=bx*(f*dy)-by*(f*dx)
+    return tau_moon,tau_earth
+for dl in (-10,-5,5,10,20):
+    tm,te=torque_on_moon(dl)
+    print("bulge %s the Moon by %3d deg: torque on Moon %+.3e N m, on Earth %+.3e N m" % ("behind" if dl>0 else "ahead of",abs(dl),tm,te))
+mu=M*m/(M+m); L_orb=mu*sqrt(G*(M+m)*a)
+I=0.3308*M*R**2; w=2*pi/(23.9345*3600); L_spin=I*w
+print("n = %.4e rad/s; L_orb(Moon) = %.3e kg m2/s; L_spin(today) = %.3e; ratio = %.2f; orbital share = %.3f" % (n,L_orb,L_spin,L_orb/L_spin,L_orb/(L_orb+L_spin)))
+```
+
+```text
+bulge ahead of the Moon by  10 deg: torque on Moon +3.606e+19 N m, on Earth -3.606e+19 N m
+bulge ahead of the Moon by   5 deg: torque on Moon +1.831e+19 N m, on Earth -1.831e+19 N m
+bulge behind the Moon by   5 deg: torque on Moon -1.831e+19 N m, on Earth +1.831e+19 N m
+bulge behind the Moon by  10 deg: torque on Moon -3.606e+19 N m, on Earth +3.606e+19 N m
+bulge behind the Moon by  20 deg: torque on Moon -6.776e+19 N m, on Earth +6.776e+19 N m
+n = 2.6617e-06 rad/s; L_orb(Moon) = 2.858e+34 kg m2/s; L_spin(today) = 5.861e+33; ratio = 4.88; orbital share = 0.830
+```
+
+Rerun for A2.20 (Python 3, standard library only; printed the following on 2026-12-17):
+
+```python
+from math import pi, sin, cos, radians, degrees, atan2, sqrt
+eps = radians(23.44)                 # obliquity, NASA Earth Fact Sheet (F-13.2)
+def cross(a, b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def dot(a, b): return sum(x*y for x, y in zip(a, b))
+def unit(a):
+    m = sqrt(dot(a, a)); return tuple(x/m for x in a)
+def rise_azimuth(lat_deg, ra_deg):
+    la, al = radians(lat_deg), radians(ra_deg)
+    n = (cos(la)*cos(al), cos(la)*sin(al), sin(la))
+    k = (0.0, -sin(eps), cos(eps))   # north ecliptic pole in equatorial coordinates
+    s = unit(cross(n, k))
+    east = unit(cross((0, 0, 1), n)); north = cross(n, east)
+    return degrees(atan2(dot(s, east), dot(s, north))) % 360.0
+def west(az): return 180.0 < az < 360.0
+print("equator, RA 0 and 90: %.2f %.2f" % (rise_azimuth(0, 0), rise_azimuth(0, 90)))
+for lat in (0, 30, 45, 60, 66, 67, 70, 75, 80, 85, 89):
+    print("lat %2d: %3d of 360 longitudes rise in the western half" % (lat, sum(west(rise_azimuth(lat, ra)) for ra in range(360))))
+A = W = 0.0
+for latx in range(-8950, 8951, 10):
+    lat = latx/100.0; wt = cos(radians(lat))
+    A += wt*90; W += wt*sum(west(rise_azimuth(lat, ra)) for ra in range(0, 360, 4))
+print("area-weighted share %.3f; sin(66.56 deg) = %.3f" % (W/A, sin(radians(90-23.44))))
+```
+
+```text
+equator, RA 0 and 90: 246.56 270.00
+lat  0: 360 of 360 longitudes rise in the western half
+lat 30: 360 of 360 longitudes rise in the western half
+lat 45: 360 of 360 longitudes rise in the western half
+lat 60: 360 of 360 longitudes rise in the western half
+lat 66: 360 of 360 longitudes rise in the western half
+lat 67: 337 of 360 longitudes rise in the western half
+lat 70: 295 of 360 longitudes rise in the western half
+lat 75: 257 of 360 longitudes rise in the western half
+lat 80: 227 of 360 longitudes rise in the western half
+lat 85: 203 of 360 longitudes rise in the western half
+lat 89: 185 of 360 longitudes rise in the western half
+area-weighted share 0.979; sin(66.56 deg) = 0.917
+```
+
+END OF PASS 8 ADDITIONS.
