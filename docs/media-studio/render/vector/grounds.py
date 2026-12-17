@@ -4,6 +4,8 @@
   G-deep     deep blue-black gradient, darker at the corners, fine grain (pure ratios and cards)
   G-horizon  a section through the outer Earth: layered sky with depth haze, the sea surface, the sea, the ground (crust)
              and, below a dark depth gap, the core; band edges are tokens.HORIZON_BANDS so a diagram can stand on them
+  G-space    look proof v2: G-orbit without the limb arc (dark field and invented stars only), for views from above a
+             pole or of the whole planet, where an edge-on limb would contradict the viewpoint (look spec 11.4)
   G-orbit    dark field, sparse invented stars, a soft out-of-focus arc of Earth limb and airglow low in the frame, cut
              from the Earth lane's own rendered limb still and blurred heavily
 
@@ -27,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PARAMS = HERE / "finish-params.json"
 W, H = 1920, 1080
 MARGIN = 96
-NAMES = ("G-deep", "G-horizon", "G-orbit")
+NAMES = ("G-deep", "G-horizon", "G-orbit", "G-space")
 
 
 def load_params(path: Path = PARAMS) -> dict:
@@ -120,8 +122,8 @@ def plate_orbit(p: dict) -> np.ndarray:
     v = (y / h)[..., None]
     img = _hex(p["top"]) * (1 - v) + _hex(p["bottom"]) * v
     # limb and airglow from the Earth lane's own rendered still, blurred heavily, low in the frame
-    src = Path(p["limb_still"])
-    if src.exists():
+    src = Path(p.get("limb_still", ""))
+    if p.get("limb_still") and src.exists():
         im = Image.open(src).convert("RGB")
         sx0, sy0, sx1, sy1 = p["limb_crop"]
         im = im.crop((sx0, sy0, sx1, sy1)).resize((w, int(w * (sy1 - sy0) / (sx1 - sx0))), Image.LANCZOS)
@@ -148,7 +150,7 @@ def plate_orbit(p: dict) -> np.ndarray:
     return np.clip(img, 0, 1).astype(np.float32)
 
 
-PLATES = {"G-deep": plate_deep, "G-horizon": plate_horizon, "G-orbit": plate_orbit}
+PLATES = {"G-deep": plate_deep, "G-horizon": plate_horizon, "G-orbit": plate_orbit, "G-space": plate_orbit}
 
 
 @lru_cache(maxsize=4)

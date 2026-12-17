@@ -23,7 +23,7 @@
   },
   "params": {
     "star_angle_deg": 4,
-    "sun_offset_deg": 22,
+    "sun_offset_deg": 24,
     "n_stars": 30,
     "seed": 7
   },
@@ -79,7 +79,8 @@
   "frames": 267,
   "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
   "finish": {
-    "ground": "G-orbit",
+    "ground": "G-space",
+    "picture": "earth-orbit",
     "camera": [
       {
         "t": 0,
@@ -90,32 +91,20 @@
         ]
       },
       {
-        "cue": 4,
-        "scale": 1.05,
+        "cue": 3,
+        "scale": 1.015,
         "look": [
-          -1.0,
-          -0.3
+          -0.3,
+          -0.2
         ]
       },
       {
         "t": "end",
-        "scale": 1.0,
+        "scale": 1.03,
         "look": [
-          0.3,
-          0.25
+          -0.2,
+          -0.3
         ]
-      }
-    ],
-    "insets": [
-      {
-        "kind": "earth_pole",
-        "centre": [
-          -2.6,
-          -0.45
-        ],
-        "radius": 2.2,
-        "track": "earth_rot_rad",
-        "sun_deg": 26
       }
     ]
   }

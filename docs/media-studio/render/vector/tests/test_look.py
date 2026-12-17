@@ -102,9 +102,10 @@ def test_scale_rule_on_the_proof_shots():
 
 @pytest.mark.parametrize("n", PROOF)
 def test_proof_shots_have_a_finish_block_with_their_ground(n):
-    want = {11: "G-deep", 14: "G-horizon", 21: "G-orbit"}[n]
+    # look proof v2 (look spec 11): each shot stands on a rendered picture; the star field without a limb behind it
+    want = {11: ("G-space", "earth-escape"), 14: ("G-space", "cutaway"), 21: ("G-space", "earth-orbit")}[n]
     fin = spec(n)["finish"]
-    assert fin["ground"] == want and fin["camera"]
+    assert (fin["ground"], fin["picture"]) == want and fin["camera"]
 
 
 def test_finish_block_refuses_unknown_keys():

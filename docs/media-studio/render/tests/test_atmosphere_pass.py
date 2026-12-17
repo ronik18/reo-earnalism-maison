@@ -56,8 +56,9 @@ def test_ray_to_the_ground_is_reddened_and_hits(atm):
 
 def test_vertical_transmittance_matches_the_coefficients(atm):
     # optical depth straight up from sea level: Rayleigh beta*H + Mie 1.1*beta*H + ozone peak*half width
+    # (+ round 5: the stratospheric aerosol layer's own optical depth, tau(550) x (550/lambda)^angstrom)
     a = atm
-    tau = a.bR * a.HR + a.bMe * a.HM + a.bO * a.Ow
+    tau = a.bR * a.HR + a.bMe * a.HM + a.bO * a.Ow + a.bS * a.Sw * math.sqrt(2 * math.pi)
     T = a.sun_transmittance(np.array([R_KM]), np.array([1.0]))[0]
     assert T == pytest.approx(np.exp(-tau), rel=0.01)
 
@@ -100,6 +101,7 @@ def test_sun_side_horizon_is_redder_than_the_top_of_the_band(atm):
 def test_result_is_identical_on_two_runs():
     v = ES.load(SHOTS[1], require_files=False)
     v["render"]["width"], v["render"]["height"] = 96, 54
+    v["atmosphere_pass"]["clouds_in_pass"] = False             # no data files in the test environment
     a = A.compute(v); b = A.compute(v)
     for k in a:
         assert np.array_equal(a[k], b[k]), k
@@ -169,11 +171,20 @@ def test_clouds_low_and_without_grain_where_shown():
 
 
 def test_sky_light_is_blue_and_fades_after_sunset(atm):
+    # Rewritten in round 5 (bound not loosened): the round-4 check "first-order sky light below 0.2 of the direct Sun"
+    # is kept on the same quantity, the first-order sky (multiple scattering off); the pass now adds higher orders, so
+    # the total is checked separately (blue diffuse fraction of a clear sky at zenith Sun is about a quarter).
+    first = A.Atmosphere(ES.validate_atmosphere_pass({**ap(), "multiple_scattering": False}))
+    e1 = first.sky_irradiance(np.array([1.0, 0.0, -0.4]))
     e = atm.sky_irradiance(np.array([1.0, 0.0, -0.4]))
-    assert e[0][2] > e[0][1] > e[0][0] > 0                     # first-order skylight is blue
-    direct = atm.sun_transmittance(np.array([R_KM]), np.array([1.0]))[0]
-    assert np.all(e[0] < 0.2 * direct)                         # a correction to the direct Sun, not a second Sun
-    assert np.all(e[1] > 0) and np.array_equal(e[2], np.zeros(3))   # twilight at sunset, nothing 23 deg below
+    direct = atm.to_rgb_t(atm.sun_transmittance(np.array([R_KM]), np.array([1.0]))[0])
+    for x in (e1, e):
+        assert x[0][2] > x[0][1] > x[0][0] > 0                 # skylight is blue
+        assert np.all(x[1] > 0)                                # twilight at sunset
+    assert np.array_equal(e1[2], np.zeros(3))                  # first order: exactly nothing 23 deg below (as in round 4)
+    assert np.all(e[2] < 1e-9 * e[0])                          # total: higher orders leave numerically nothing (1e-12)
+    assert np.all(e1[0] < 0.2 * direct)                        # first order: a correction to the direct Sun
+    assert np.all(e[0] > e1[0]) and np.all(e[0] < 0.3 * direct)   # higher orders add light, still not a second Sun
 
 
 def test_composite_adds_sky_light_through_albedo():
@@ -187,3 +198,183 @@ def test_look_needs_agx():
     raw["look"] = "Punchy-ish"
     with pytest.raises(ES.SpecError):
         ES.validate(raw, require_files=False)
+
+
+# ---- round 5: spectral integration ----
+# CIE 1931 2-degree table values (typed from memory; the standard table at 5 nm steps).
+CIE = {450: (0.3362, 0.0380, 1.7721), 500: (0.0049, 0.3230, 0.2720), 550: (0.4334, 0.9950, 0.0087),
+       600: (1.0622, 0.6310, 0.0008), 650: (0.2835, 0.1070, 0.0000)}
+
+
+def xy(xyz):
+    return xyz[:2] / xyz.sum()
+
+
+def test_cmf_fit_matches_cie_table_values():
+    for lam, ref in CIE.items():
+        assert A.cie1931_cmf(lam) == pytest.approx(ref, abs=0.015), lam
+
+
+def test_cmf_white_points():
+    lam = np.arange(360.0, 831.0, 1.0)
+    c = A.cie1931_cmf(lam)
+    assert xy(c.sum(0)) == pytest.approx([1 / 3, 1 / 3], abs=0.001)            # equal-energy white E
+    assert xy((c * A.planck(lam, 6500.0)[:, None]).sum(0)) == pytest.approx([0.3135, 0.3236], abs=0.0015)  # Planckian 6500 K
+    assert xy((c * A.planck(lam, 2856.0)[:, None]).sum(0)) == pytest.approx([0.4476, 0.4074], abs=0.0015)  # CIE illuminant A
+
+
+def test_rec709_matrix_from_primaries():
+    m = A.xyz_to_rec709_matrix()
+    iec = [[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0.2040, 1.0570]]   # IEC 61966-2-1
+    assert m == pytest.approx(np.array(iec), abs=6e-4)
+    inv = A.rec709_to_xyz_matrix()
+    assert xy(inv @ np.ones(3)) == pytest.approx(list(A.D65_XY), abs=1e-6)
+    for i, p in enumerate(A.REC709_PRIMARIES):
+        assert xy(inv[:, i]) == pytest.approx(list(p), abs=1e-6)
+
+
+def test_spec_coefficients_follow_the_spectral_laws():
+    a = ap()
+    r, g, b = a["rayleigh_scattering_per_m"]
+    assert r == pytest.approx(b * (440 / 680) ** 4, rel=0.02) and g == pytest.approx(b * (440 / 550) ** 4, rel=0.02)
+    oz = A.ozone_cross_section(list(A.REF_RGB_NM))
+    n = a["ozone_absorption_per_m"][1] / oz[1]
+    assert oz * n == pytest.approx(a["ozone_absorption_per_m"], rel=0.01)       # table reproduces all three
+
+
+def test_spectral_weights_white_balance_and_sampling():
+    lam16 = np.linspace(400, 700, 16)
+    w = A.spectral_weights(lam16, 5772.0)
+    assert np.ones(16) @ w == pytest.approx([1, 1, 1])                         # the Sun is white
+    # a Rayleigh-blue spectrum: 16 bins against 1 nm integration over 360 to 830 nm, chromaticity within 0.01
+    fine = np.arange(360.0, 831.0, 1.0)
+    def chrom(lam, f):
+        x = (A.cie1931_cmf(lam) * (A.planck(lam, 5772.0) * f(lam))[:, None]).sum(0)
+        return xy(x)
+    f = lambda l: (440.0 / l) ** 4
+    assert chrom(lam16, f) == pytest.approx(chrom(fine, f), abs=0.01)
+
+
+def test_spectral_mode_needs_fifteen_wavelengths():
+    raw = json.load(open(SHOTS[0]))
+    raw["atmosphere_pass"]["n_wavelengths"] = 8
+    with pytest.raises(ES.SpecError, match="15"):
+        ES.validate(raw, require_files=False)
+    raw["atmosphere_pass"]["n_wavelengths"] = 16
+    raw["atmosphere_pass"]["rayleigh_scattering_per_m"] = [9e-6, 13.5e-6, 33.1e-6]
+    with pytest.raises(ES.SpecError, match="lambda"):
+        ES.validate(raw, require_files=False)
+
+
+def test_every_view_is_spectral_with_multiple_scattering():
+    for p in SHOTS:
+        a = ES.load(p, require_files=False)["atmosphere_pass"]
+        assert a["spectral"] and a["n_wavelengths"] >= 15 and a["multiple_scattering"]
+        assert a["solar_temperature_k"] == 5772.0
+
+
+# ---- round 5: multiple scattering ----
+def test_multiple_scattering_table_is_finite_non_negative_and_dark_in_deep_shadow(atm):
+    hs, mus, psi = atm.ms_table()
+    assert np.isfinite(psi).all() and (psi >= 0).all()
+    assert np.array_equal(psi[:, 0], np.zeros_like(psi[:, 0]))                   # Sun at the nadir: nothing
+    assert (psi[0, -1] > psi[0, len(mus) // 2]).all()                            # more light with the Sun high
+
+
+def test_multiple_scattering_adds_light_at_the_limb(atm):
+    """Sun behind the camera: higher orders add light at every tangent height of the low band. (They do NOT make it
+    less blue in this geometry; my first version of this test said so and was wrong: Rayleigh multiple scattering is
+    blue too.)"""
+    single = A.Atmosphere(ES.validate_atmosphere_pass({**ap(), "multiple_scattering": False}))
+    for h in (5.0, 15.0, 25.0):
+        o = np.array([0.0, -10.0, 1.0 + h / R_KM]); d = np.array([[0.0, 1.0, 0.0]]); s = np.array([0.0, -1.0, 0.0])
+        Sm = atm.integrate(o, d, s, 5.0, 32)[1][0]
+        Ss = single.integrate(o, d, s, 5.0, 32)[1][0]
+        assert np.all(Sm > Ss)
+
+
+def test_twilight_ground_gets_more_sky_light_with_higher_orders(atm):
+    single = A.Atmosphere(ES.validate_atmosphere_pass({**ap(), "multiple_scattering": False}))
+    mu = np.array([-0.08])                                                         # Sun 4.6 deg below the horizon
+    assert np.all(atm.sky_irradiance(mu)[0] > 1.15 * single.sky_irradiance(mu)[0])
+
+
+# ---- round 5: night-side floor, lens softness, clouds in the pass ----
+def test_night_mask_is_zero_by_day_and_one_by_night():
+    m = A.night_mask(np.array([1.0, 0.05, 0.0, -0.1, -1.0]))
+    assert m[0] == 0.0 and m[1] == 0.0 and 0.0 < m[2] < 1.0 and m[3] == 1.0 and m[4] == 1.0
+
+
+def test_night_side_floor_is_stated_and_only_on_the_dark_side():
+    v = ES.load(SHOTS[0], require_files=False)
+    v["render"]["width"], v["render"]["height"] = 64, 36
+    v["atmosphere_pass"] = {**v["atmosphere_pass"], "night_side_floor": 0.0, "sky_irradiance": False,
+                            "clouds_in_pass": False}
+    a = A.compute(v)["sky"]
+    assert np.array_equal(a, np.zeros_like(a))
+    v["atmosphere_pass"]["night_side_floor"] = 0.05
+    b = A.compute(v)["sky"]
+    assert b.max() <= 0.05 + 1e-12
+
+
+def test_lens_blur_keeps_energy_and_zero_is_identity():
+    img = np.zeros((21, 21, 3)); img[10, 10] = 1.0
+    assert np.array_equal(A.lens_blur(img, 0.0), img)
+    out = A.lens_blur(img, 0.8)
+    assert out.sum() == pytest.approx(3.0) and out[10, 10, 0] < 1.0
+
+
+def test_cloud_cover_reproduces_the_shader(tmp_path):
+    from PIL import Image
+    g = np.zeros((8, 16), dtype=np.uint8); g[:, 8:] = 255                         # east half (u > 0.5) fully cloudy
+    v = ES.load(SHOTS[0], require_files=False)
+    Image.fromarray(g).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]])
+    cc = A.CloudCover(v, str(tmp_path))
+    c = v["clouds"]
+    q = np.array([[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]])                             # lon +90 (u 0.75), lon -90 (u 0.25)
+    al = cc.alpha(q)
+    assert al[0] == pytest.approx(1.0 - math.exp(-c["density"])) and al[1] == 0.0
+
+
+def test_clouds_in_the_pass_are_lit_whiter_than_the_ground(atm):
+    """Low Sun (10 deg): sunlight reaching the 9.6 km cloud shell has passed through far less air than sunlight
+    reaching the ground, so its colour is closer to neutral."""
+    mu = np.array([math.sin(math.radians(10.0))])
+    g = atm.to_rgb_t(atm.sun_transmittance(np.array([R_KM]), mu)[0])
+    c = atm.to_rgb_t(atm.sun_transmittance(np.array([R_KM * 1.0015]), mu)[0])
+    assert c[2] / c[0] > g[2] / g[0] and c[2] / c[0] > 0.8
+
+
+def test_clouds_in_pass_refuses_procedural_detail():
+    raw = json.load(open(SHOTS[0]))
+    raw["atmosphere_pass"]["clouds_in_pass"] = True
+    raw["clouds"]["detail_strength"] = 0.3
+    with pytest.raises(ES.SpecError, match="clouds_in_pass"):
+        ES.validate(raw, require_files=False)
+
+
+def test_cloud_cover_matches_a_partial_value(tmp_path):
+    """Map value 0.5: alpha = 1 - exp(-density x clamp((0.5^gamma - lo) / (hi - lo))), as the Cycles shader."""
+    from PIL import Image
+    v = ES.load(SHOTS[0], require_files=False)
+    Image.fromarray(np.full((8, 16), 128, dtype=np.uint8)).save(tmp_path / ES.DATA_FILES[v["maps"]["clouds"]])
+    c = v["clouds"]
+    g = (128 / 255) ** c["gamma"]
+    want = 1 - math.exp(-c["density"] * min(1, max(0, (g - c["contrast_lo"]) / (c["contrast_hi"] - c["contrast_lo"]))))
+    assert A.CloudCover(v, str(tmp_path)).alpha(np.array([[1.0, 0.0, 0.0]]))[0] == pytest.approx(want, rel=1e-9)
+
+
+def test_stratospheric_aerosol_layer():
+    """Round 5: the background stratospheric aerosol layer has the stated optical depth at 550 nm and makes the
+    limb's 12 km stratum near-neutral when the Sun is ahead near the horizon (without it the stratum above the warm
+    layer is deep blue from Rayleigh scattering and ozone along the tangent path)."""
+    a = A.Atmosphere(ES.validate_atmosphere_pass(ap()))
+    h = np.linspace(0.0, 100.0, 20001)
+    lam550 = np.argmin(np.abs(a.lam - 550.0))
+    tau = np.trapezoid(a.strat(h) * a.bS[lam550], h)
+    assert tau == pytest.approx(0.005 * (550.0 / a.lam[lam550]) ** 1.5, rel=0.01)
+    none = A.Atmosphere(ES.validate_atmosphere_pass({**ap(), "strat_aerosol_optical_depth": 0.0}))
+    sun = np.array([0.0, math.cos(math.radians(1.0)), math.sin(math.radians(1.0))])
+    o = np.array([0.0, -1.2, 1.0 + 12.0 / R_KM]); d = np.array([[0.0, 1.0, 0.0]])
+    S = a.integrate(o, d, sun, 5.0, 32)[1][0]; S0 = none.integrate(o, d, sun, 5.0, 32)[1][0]
+    assert 0.8 <= S[2] / S[0] <= 1.2 and S0[2] / S0[0] > 1.4

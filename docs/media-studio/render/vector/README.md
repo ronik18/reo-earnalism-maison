@@ -1,5 +1,147 @@
 # Vector lane (Manim, deterministic)
 
+## Look proof v2 (17 December 2026): shots 21, 11, 14 drawn as pictures (look spec v1 section 11)
+
+Maker's notes. Nothing here is accepted or verified; an independent reviewer judges the clips (look spec section 9).
+Answers `evidence/review-look-proof-v1-20261217.md` (L01 to L26) under look spec section 11 and plan v4 amendment 1 (third
+clarification: the geometry of 21; clarification 2: counters). The other fifteen shots are untouched and still render on
+the v1 path; their tests pass.
+
+### Current state
+- The three proof shots are no longer a Manim layer over a ground. `pictures.py` draws each whole frame: a rendered, lit
+  picture of the subject, the marks and labels on it (strokes drawn at 2x with a real additive glow), then the same
+  finishing pass as v1 (`finish.finish_frame`: shadow and bloom; `finish.post`: vignette and grain). The corner tag and the
+  eyebrow sit outside the camera. Strings come from the specs by key; cue times are the measured ones (`retime.py --check`
+  passes, unchanged). `finish.py N` and `finish.py N --check` hand these shots to `pictures.py` (spec key
+  `finish.picture`: `earth-orbit`, `earth-escape`, `cutaway`).
+- No Earth lane still is used as a base picture (option (b) not taken), and no Blender render was made (option (c) not
+  taken): the Earth discs are drawn per frame from the Earth lane's maps (`insets.earth_pole` with the v2 parameter set
+  `insets.earth_v2`), the cut-away of 14 is ray-cast in numpy (`cutaway.py`), and the star field is a new ground
+  `G-space` (G-orbit without the limb arc, so no edge-on limb under a pole view).
+- Kit: `pictures.framing_problems` checks every frame (tests and `pictures.py N --check`, which a render runs first and
+  refuses to start on): every mark and label at least 40 px clear of the tag box, inside the 90 per cent title-safe box
+  x 96 to 1824, y 54 to 929 (so nothing enters the caption zone), measured after the camera; stacked text lines at least
+  0.25 em apart (a label that turns into the next one in the same place is exempt, 14's ground row). One title role for
+  all three: the eyebrow (Inter SemiBold capitals, letter-spaced, cap 35 px), top-left, 48 px under the tag. No `title`
+  or `heading` role is used in these shots (test).
+
+### Pipeline
+```
+python pictures.py N --check        # input sha256 + framing check on every frame
+python pictures.py N --out DIR      # -> DIR/shot-NN-finished.mp4 (1920x1080, 24 fps, H.264 crf 16, the spec's frame count)
+python pictures.py N --stills 0 90  # finished PNG frames
+```
+Render venv python (numpy, Pillow with raqm; no new dependency). Time on this machine, niced, beside a Blender render:
+see the clip table.
+
+### The three shots
+- **21 (G-space, `earth-orbit`).** The Sun stays put; the Earth, seen from above the North Pole, moves along a faint
+  dashed arc of its orbit (centre the Sun) while it turns. One law ties the two: the Sun's direction from the Earth is
+  theta x rot / (360 + theta), theta = `params.sun_offset_deg` = 24 (the drawn angle, labelled `angle exaggerated`). So:
+  at frame 0 mark, star line and Sun lie on one line; the turn (3.18 to 4.74 s, trapezoid, peak 11.9 deg a frame) ends
+  with the mark on the star direction exactly as `23 h 56 min` starts to fade in (4.743 s); the Earth has then moved
+  22.4 deg round the Sun, so the Sun stands off the mark; after the Sun line and `angle exaggerated` arrive (8.18 s) the
+  Earth turns the extra 24 deg and the mark meets the Sun direction as `24 h` arrives (8.823 s). The Earth steps 308 px
+  along its orbit; its start is kept as a faint ring and the travelled arc is a blue arrow; the start line (mark, star,
+  Sun) stays as a faint ghost until the Sun line arrives. The star direction is a dashed line running past the Sun to the
+  frame edge (a star at infinity, no star disc drawn nearer than the Sun). The Sun is a light: a hot white core, a warm
+  corona, and a wide spill added after the marks, so it lights the type near it. The Earth is lit from the Sun's
+  current direction, so its terminator turns 24 deg with the orbit; the night side carries the Earth lane's own night
+  lights (`night_lights.jpg`, gain 0.35, under the clouds); no lit rim on the night limb. The spin is motion-blurred
+  (180-degree shutter: up to 8 sub-frame Earth renders and 10 mark positions per frame).
+- **11 (G-space, `earth-escape`).** The Earth from above the North Pole; its limb is the equator, and at the bottom of
+  the disc the ground moves right (east). The ground's speed at the equator is a short luminous streak (58 px) along the
+  ground there, in the base picture from frame 0. On 'escape' a long streak leaves the planet from the same point, 24 x 58
+  = 1,392 px, its label riding at its head; copies of the short streak are laid end to end along it, the 24th landing on
+  the word 'twenty-four' (3.752 s) as `24 x` arrives (held 2.9 s). No passing count is shown (clarification 2 allows one
+  only if true; at 24 values in 0.8 s it would flicker, L17); the test checks that `24 x` is never on screen with fewer
+  than 24 copies drawn and that every copy drawn is counted. On 'ground' the label arrives under the short streak and the
+  copies light up one after another (the same unit); on 'equator' the shared start point pulses (zero).
+- **14 (G-space, `cutaway`).** A lit, textured planet (the Earth lane's colour and cloud maps, its water mask for sea
+  glints) seen from 50 deg above the equator, north up, with the octant facing the viewer removed: the floor (equatorial
+  plane) and the two walls show core, ground (rock), sea and, outside the solid, air as curved shells (schematic
+  thicknesses; `schematic, not to scale` sits as a credit lower right, cap 32 px, 2.96 per cent). Motion is in the
+  material: on the floor the air, the sea and the core flow east as advected streak textures from frame 0; on the
+  outer surface the clouds move east over still land and the sea glints drift east; the rock is still. The arrows are the
+  key: curved arcs along each shell, pointing east, arriving at their words. On 'hand' a glowing packet travels from each
+  of air, sea and core into the ground band, which lights up; each of the three arrows gives the same share (10 deg) and
+  the ground's own arrow grows by their sum (30 deg); the rock texture and the surface start to turn slowly (the ground
+  gains some spin, the three keep most of theirs, as the narration says "hand some of it back"). The ground row keeps a
+  leader to the rock band throughout: `ground: stopped` dims at 'hand' and turns into `spin is conserved` (amber, the
+  takeaway) at the same place. `not final` is the eyebrow; `spin cannot vanish` a label 34 px under it.
+
+### Inputs (read only; sha256 checked by `pictures.py --check`)
+| file (Earth lane data, scratch) | sha256 | used for |
+|---|---|---|
+| `render/data/land_shallow_topo_3840.jpg` (NASA Blue Marble) | 2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6 | colour of the Earth in 21, 11, 14 |
+| `render/data/clouds_map.png` | 1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59 | clouds in 21, 11, 14 |
+| `render/data/night_lights.jpg` (NASA, The Earth at night) | b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb | night side of 21 and 11 |
+| `render/data/water_mask.png` | 0effdef30924cbe8836375b6dee5d2e401564c7cd4aa6f04c5aa0220d7aab85f | sea glints on the surface in 14 |
+
+Fonts: the Inter files listed under v1 below (unchanged). Paths and sha256 are in `finish-params.json` (`insets.earth_v2`,
+`cutaway`). Rights of the Earth lane's maps were not checked here (as v1).
+
+### Clips (scratch)
+All 1920 x 1080, 24 fps, frame counts equal to timing-v1 (checked with ffprobe). Drawn per frame by `pictures.py`;
+no base still and no Blender render was used. Scratch folder: `/tmp/claude-0/s/225564268549/scratchpad/look/v2/`.
+
+| Shot | File | Frames | sha256 | Render time |
+|---|---|---|---|---|
+| 21 | `shot-21-finished.mp4` | 267 | `8937235e977a1cff4e43efac99e6b83e0cdc5c95f5f107aecf0341dbc7e14f11` | 723 s |
+| 11 | `shot-11-finished.mp4` | 169 | `60a21849229d8cfad3ad11342a82875d33e781784d675e70e19822af4695c0e0` | 475 s |
+| 14 | `shot-14-finished.mp4` | 279 | `184cb53c4d8804e619025ce360424690976f5dd1983d9c791eed0ac8a6eac979` | 793 s |
+
+Evidence: `evidence/look-proof-v2.jpg`: per shot the v1 final frame, five v2 frames (index and time printed on each) and
+the v2 final frame at 480 x 270 at true size.
+
+### v1 review defects (maker's disposition, not acceptance)
+| id | sev | status | what was done, what was measured |
+|---|---|---|---|
+| L01 | high | fixed (tests) | Amendment 1 geometry: at frame 0 mark, star line and Sun direction agree (0.0 deg); the Earth steps 308 px along a drawn orbit arc while it turns; at 4.743 s rot = 360.0 deg, mark on the star direction; at 8.823 s rot = 384.0 deg, mark on the Sun direction, which has turned +24.0 deg (counter-clockwise, the spin direction), the labelled angle. `test_21_*` check each within 1 deg (0.5 deg for the angle). |
+| L02 | medium | fixed | G-space ground: no limb; test that the shot's ground has no `limb_still`. |
+| L03 | medium | fixed (to be judged) | Sun = white-hot core (sigma 16 px), warm corona (46 px), wide spill (170 and 420 px) added after the marks, so it lights `not to scale` and the nearby frame. No flare. |
+| L04 | medium | partly | Night side carries the Earth lane's night lights (gain 0.35, dimmed under clouds); the lit rim and halo are now zero on the night limb. At 480 x 270 the lights are faint; the night half still reads mostly as dark. |
+| L05 | medium | partly | 180-degree shutter on the spin (up to 8 sub-frame Earth renders, 10 mark positions) and on the orbital move; trapezoid turn, peak 11.9 deg a frame. The turn still lasts 1.56 s (bounded by the cues 'turn' and '23'); it reads as a fast whirl, not a strobe. |
+| L06 | medium | fixed | No star disc is drawn; the star direction is a dashed line running past the Sun to the frame edge (star at infinity). `not to scale` stays beside the Sun (it qualifies the Sun's size and distance). |
+| L07 | low | fixed (test) | `23 h 56 min` starts to fade in at 4.743 s, the frame the mark reaches 360 deg; before that its alpha is 0. |
+| L08 | low | fixed | Sun and Earth are the base picture from frame 0; title at 0.18 s, `not to scale` at 0.63 s, mark and star line at 1.90 s. |
+| L09 | low | fixed | One title role (eyebrow) in all three shots, top-left under the tag; test forbids `title`/`heading` roles. |
+| L10 | low | partly | `24 h` sits above the Sun line near the Earth, about 240 px from the Sun; the Sun line is still warm yellow and the figure amber; they are separated in space, not in hue. |
+| L11 | high | fixed in kind (to be judged) | The ratio is drawn on a lit Earth from above the pole: the ground's speed at the equator is a luminous streak along the ground, escape speed a long streak leaving the planet from the same point. It is still a line diagram on a picture; see below. |
+| L12 | medium | fixed | No empty outlines; the unit streak is in the base picture at frame 0. |
+| L13 | medium | fixed (tests) | Unit present from frame 0; 24 copies laid along the long streak, the 24th at 3.752 s, the start of 'twenty-four', as `24 x` arrives; `24 x` is never on screen with fewer than 24 copies drawn. |
+| L14 | medium | changed | No lift: the copies issue from the unit's own length and, on 'ground', light up one after another; the unit's label arrives at 4.94 s and is fully visible about 1.6 s; nothing crosses a label. |
+| L15 | medium | fixed (check) | Framing check on every frame: long streak ends at x 1,722 (head 1,746), inside title-safe after the camera; tag clearance 40 px. |
+| L16 | medium | fixed | Title is the eyebrow; `24 x` the only hero. |
+| L17 | low | fixed | No passing count values. |
+| L18 | low | partly | Streaks carry an additive glow (two blurs, 5 and 16 px); no platform re-encode test was run. |
+| L19 | high | fixed in kind (to be judged) | Shot 14 is a lit, textured cut-away planet with curved shells and moving material (streak flow on the floor in air, sea and core from frame 0; clouds and sea glints moving east on the surface; rock still). |
+| L20 | medium | partly | On 'hand' a glowing packet travels from each of air, sea and core into the ground band, which lights up; their arrows shorten by 10 deg each and the ground arrow grows by 30 deg (sum conserved, test); the rock and the surface start to turn slowly. The packets are small (12 px strokes) and fast (1 s). |
+| L21 | medium | fixed (test) | The ground row keeps its leader throughout; `ground: stopped` dims, then turns into `spin is conserved` at the same place; label alpha never below 0.4 (sum during the cross-fade). |
+| L22 | medium | partly | The picture moves from frame 0 (material flow), but the arrows still arrive at their words (4.75 s on); the first 4.7 s carry the picture, the eyebrow and one label. |
+| L23 | medium | fixed (check) | Eyebrow and `spin cannot vanish` 34 px apart (over 0.25 em); credit lower right; framing check passes every frame. |
+| L24 | medium | fixed | `schematic, not to scale` as a credit, lower right, cap 32 px (2.96 per cent), #AEB8C6 on the dark field (contrast well above 4.5 : 1). |
+| L25 | low | fixed | Arrows are curved along the shells, pointing east. |
+| L26 | low | fixed | `not final` is the eyebrow; `spin is conserved` is the amber takeaway (amber once, test). |
+
+### What the maker still sees wrong
+Watched in order at full size and at 480 x 270 beside S01, S02, W01, R05, R06 (by id). Unsparing list:
+- 21: still a diagram laid over a picture: a dashed orbit arc, a start ring, a ghost line, the travelled arc, the star
+  line, the Sun line and the angle arc are seven thin graphics around a 380 px Earth on a large dark field. The turn is
+  1.56 s (the cues 'turn' and '23' allow no more), so even blurred it reads as a whirl, and the textured disc smears.
+  From 4.9 s to 8.2 s nothing moves but the camera push and the grain (3.3 s). No star point marks the star direction;
+  the dashed line simply leaves the frame. The night lights are faint; the Earth is a numpy render with no specular sea
+  or scattering, softer than the Earth lane's Blender plates (not compared side by side; the cut is not built).
+- 11: reads as a dotted line along the bottom of a lit Earth, with labels: better than bars on a gradient, still a
+  chart idiom. The upper right half of the frame is empty star field. The unit is 58 px (the 24 : 1 ratio across the
+  frame forces it); at 480 x 270 the copies merge into a dashed line and the unit is not distinct from them. The eyebrow
+  (a whole sentence in spaced capitals) is 1,224 px long. Half the disc is night.
+- 14: the strongest of the three, but the cut-away is flat-shaded (no occlusion, noise texture for rock); the flow on the
+  floor is visible at full size and weak at 480 x 270; the walls do not show flow (it runs through them); the sea shell
+  sits under a textured land surface (schematic, but a reviewer may read it as land on top of the sea); the air outside
+  the solid is a pale band; the hand-off packets are small and fast.
+- All: no sound, no re-encode test, about 2.5 s a frame to render here.
+
 ## Look proof v1 (17 December 2026): finishing pass, grounds, type, proved on shots 21, 11, 14
 
 Maker's notes. Nothing here is accepted or verified; an independent reviewer judges the frames (look spec v1 section 9).

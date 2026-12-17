@@ -1,0 +1,115 @@
+{
+ "name": "pl-04",
+ "seed": 304,
+ "notes": "PL-4 equatorial-plane view: centred 0 N 0 E, 3.0 R in the equatorial plane, vertical FOV 41 deg, Sun 40 deg to the left of the view axis in the equatorial plane (subsolar 0 N 40 W). Layers as PL-3.",
+ "camera": {
+  "position": [
+   2.752431422,
+   0.0,
+   -1.193365522
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 27.080543,
+  "up": [
+   0.397788507,
+   0.0,
+   0.917477141
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   0.702828265,
+   -0.64278761,
+   -0.304723676
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 0.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": false,
+  "cloud_shadows": false,
+  "night_lights": false,
+  "specular": false,
+  "stars": false,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 0.85,
+  "value": 0.9
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": false
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": -0.4
+}

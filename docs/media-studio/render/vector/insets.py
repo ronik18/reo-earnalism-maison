@@ -21,6 +21,11 @@ def _hex(c):
 
 
 @lru_cache(maxsize=2)
+def _night(path: str):
+    return (np.asarray(Image.open(path).convert("L"), dtype=np.float32) / 255.0) ** 2.0
+
+
+@lru_cache(maxsize=2)
 def _maps(map_path: str, clouds_path: str):
     m = np.asarray(Image.open(map_path).convert("RGB"), dtype=np.float32) / 255.0
     m = m ** 2.2                                       # sRGB-ish to linear
@@ -70,13 +75,18 @@ def earth_pole(radius_px: float, rot_rad: float, sun_rad: float, p: dict) -> np.
     soft = np.clip((ndl + 0.06) / 0.18, 0, 1)
     lit = col * (float(p["ambient"]) + light * soft)[..., None]
     atm = _hex(p["atmosphere"]) ** 2.2
-    rim = (1 - z) ** 3 * np.clip(ndl * 0.8 + 0.35, 0, 1)
+    day = np.clip((ndl + 0.06) / 0.18, 0, 1)
+    if p.get("night"):                                   # look proof v2: the night side is a readable surface
+        lights = _bilinear(_night(p["night"]), u, v)[..., None] * (1 - 0.7 * cc / max(float(p["cloud_gain"]), 1e-6))
+        lit = lit + _hex(p.get("night_tint", "#FFC27A")) * lights * float(p["night_gain"]) * (1 - day)[..., None]
+    floor = float(p.get("rim_floor", 0.35))              # v2: 0, no lit rim on the night limb
+    rim = (1 - z) ** 3 * np.clip(ndl * 0.8 + floor, 0, 1)
     lit = lit + atm * (rim * float(p["rim_gain"]))[..., None]
     lit = lit * float(p["exposure"])
     rgb = np.clip(lit, 0, 1) ** (1 / 2.2)
     # outer glow: a thin atmosphere halo just beyond the limb, brighter on the day side
     rr = np.sqrt(r2)
-    outer = np.exp(-np.clip(rr - 1.0, 0, None) * R / (halo * 0.35)) * np.clip(ndl / np.maximum(rr, 1e-6) * 0.8 + 0.3, 0, 1)
+    outer = np.exp(-np.clip(rr - 1.0, 0, None) * R / (halo * 0.35)) * np.clip(ndl / np.maximum(rr, 1e-6) * 0.8 + float(p.get("halo_floor", 0.3)), 0, 1)
     edge = np.clip((1.0 - rr) * R * ss + 0.5, 0, 1)        # antialiased disc edge
     halo_a = np.where(rr >= 1.0, outer * 0.55, 0.0)
     a = np.clip(edge + halo_a * (1 - edge), 0, 1)

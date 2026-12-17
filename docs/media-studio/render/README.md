@@ -104,7 +104,146 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
-# Earth scene, round 4 (current state, 17 December 2026)
+# Earth scene, round 5 (current state, 17 December 2026)
+
+Maker's notes, not a review or an acceptance. Round 5 answers the round-4 review
+(`evidence/earth-ref-stills-review-round4-20261217.md`: 1 high, 10 medium, 14 low) and adds the first five cloud-free
+film plates. No still of round 5 has had an independent review; none is accepted for the film. No network request,
+provider, GPU or paid call was made in this round.
+
+## Pipeline (changes against round 4)
+Same three steps (Cycles surface pass, numpy atmosphere pass, AgX "Medium High Contrast" grade). Changes:
+1. **Spectral atmosphere.** 16 wavelengths from 400 to 700 nm (`atmosphere_pass.n_wavelengths`, at least 15 enforced),
+   integrated through the CIE 1931 2-degree colour matching functions to XYZ, then to linear Rec. 709 (matrix computed from
+   the Rec. 709 primaries and D65), white-balanced so a flat spectrum of the Sun's colour gives equal R, G and B.
+   Sun spectrum: black body at 5772 K. Three-channel mode is kept only for tests (`spectral` false).
+2. **Multiple scattering.** Hillaire 2020 ("A Scalable and Production Ready Sky and Atmosphere Rendering Technique",
+   section 5.5): a table Psi(height, Sun angle), 32 x 48, from 64 directions with an isotropic phase and ground albedo 0.3,
+   Psi = L2 / (1 - f_ms); every view sample adds sigma_s x Psi. Leaves out: anisotropic phase in the higher orders, the view
+   direction's own dependence, cloud and terrain albedo, the planet shadow for the higher orders (handled only through the
+   table's Sun angle). Values below 1e-6 of the table maximum are set to 0 (so night stays exactly 0).
+3. **Background stratospheric aerosol.** A Gaussian layer at 20 km (sigma 6 km), optical depth 0.005 at 550 nm,
+   Angstrom exponent 1.5, g 0.7, non-absorbing. Added because spectral and multiple scattering alone left the stratum above
+   the orange layer sky blue (R02 b/r 1.41): it is the white haze layer of limb photographs.
+4. **Clouds in the pass** (`clouds_in_pass`): the pass rebuilds the shader's coverage (greyscale, gamma, map range,
+   alpha = 1 - exp(-density c)), ends a second ray at the cloud shell and mixes T, S, Ts and sky light by alpha, so clouds are
+   lit with the Sun transmittance at the shell height, not at the ground.
+5. **Cleaned cloud map** `data/clouds_map_r5.png` (sha256 in `assets.md`, old map kept): floor 0.10, morphological
+   opening with a disc of radius 2.5 texels, Gaussian edge softening sigma 1.2 texels (`clean_cloud_map.py`). Nothing added.
+   Cost: thin frontal lines below the opening width are lost too.
+6. **Night-side floor** (`night_side_floor`): albedo x floor on the dark side (smoothstep of the Sun cosine from 0.05 to -0.10).
+   **"Night side lightened"** in R05 (0.02), R06 (0.02) and plate PL-5 (0.03); limb views 0.002 (airglow level); else 0.
+7. **Lens softness** `lens_blur_px` 0.6 (separable Gaussian, after the glow), all views and plates.
+
+## Sources
+| Item | Source |
+|---|---|
+| CIE 1931 colour matching functions | Wyman, Sloan and Shirley 2013, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions" (multi-lobe fit). **Typed from memory**; tested against anchors: tabulated values within 0.015, equal-energy white point within 0.001, the Planckian point at 6500 K within 0.0015, illuminant A |
+| Rec. 709 / sRGB primaries, D65 | ITU-R BT.709; matrix tested against IEC 61966-2-1 values |
+| Sun spectrum | Planck at 5772 K (IAU 2015 Resolution B3 nominal effective temperature) |
+| Rayleigh | beta(lambda) = beta(440) (440/lambda)^4, beta(440) as round 4 (Bruneton and Neyret 2008); the spec's R G B triple must agree with lambda^-4 within 2 per cent |
+| Ozone | cross-section table 360 to 830 nm in 10 nm steps from Bruneton's 2017 reference implementation, **typed from memory**, scaled so 550 nm equals the round-4 G value |
+| Mie | wavelength-independent, as round 4 |
+| Multiple scattering | Hillaire 2020, section 5.5 |
+| Stratospheric aerosol | order of magnitude of the SAGE II background (volcanically quiet) climatology, Thomason et al. 2008; **values from memory, not checked here** |
+
+## Art-directed in round 5 (with values)
+Lens softness 0.6 px. R02 glow strength 0.001 (was 3e-5) on the pass's own attenuated Sun colour. R02 Sun centre at 8 km
+tangent height, heading 86 degrees (Sun right of centre). R02 cloud shell 1.0005 R (at 1.0015 R the shell's grazing edge drew a
+thin line across the orange layer); R03 shell 1.0015 R. Night floors as above. R04 water roughness 0.3, level 0.15 (sun sheen).
+Plates: exposure -0.4, surface saturation 0.85, value 0.9; PL-6 subsolar longitude 0 and PL-12 subsolar 10 N 35 E (the plan
+gives only the angle); plates rendered at 1920 x 1080, not the plan's 3840 x 2160 (frame fill is resolution-independent).
+
+## Not modelled
+Refraction (no flattened Sun), aerosols by region or season, volumetric clouds (a cloud shell has no relief, so no cloud tops
+silhouette at the limb), polarisation, airglow as emission (only the floor), the Sun's angular size in shadow edges, sea ice,
+ocean colour, higher-order scattering detail listed in item 2.
+
+## Measured (1920 x 1080, 48 samples, 4 CPUs; another maker's renders ran at times)
+| Still | Surface (s) | Atmosphere + grade (s) |
+|---|---|---|
+| ref-r01 / r02 / r03 | 85.1 / 45.4 / 46.0 | 85.1 / 158.1 / 122.1 |
+| ref-r04 / r05 / r06 | 168.0 / 83.0 / 130.1 | 122.6 / 109.0 / 163.7 |
+| pl-03 / 04 / 05 / 06 / 12 | 42.6 / 44.1 / 53.1 / 37.1 / 14.4 | 60.3 / 60.9 / 61.4 / 53.8 / 11.6 |
+The atmosphere pass is 4 to 6 times slower than round 4 (16 wavelengths, the MS table, the cloud ray). R01, R03 and R04 had
+their pass repeated from the surface EXR after the aerosol layer was added; R02 was re-rendered with the lower shell.
+Stills: scratch `final5/`, plates `plates1/`; pairs (reference left) `compare/r0N-round5.jpg`; contact sheets
+`evidence/earth-ref-stills-contact-round5.jpg`, `evidence/earth-plates-cloudfree-contact-v1.jpg`.
+
+## Round-4 review defects, re-measured with the review's method (round 4 -> round 5)
+| Defect | Status | Measure |
+|---|---|---|
+| R01-1 cloud structure, polar cloud (M) | Not | data; confetti reduced |
+| R01-2 sea ice (M) | Not | data |
+| R01-3 blue-grey veil (L) | Not (stronger) | Central Africa (59,75,88) -> (61,85,109); multiple scattering adds haze |
+| R01-4 limb rim (L) | Partly | top-limb 1 px step 55.7 -> 43.3; anti-sun limb (14,12,23) mauve -> (6,14,26) blue |
+| R01-5 warm clouds (L) | Fixed | brightest 3 % b/r 0.95 -> 1.02 |
+| R02-1 not a sunrise (M) | Partly | white core rows 644-674 on the orange layer (was 576-620, 0.9 deg clear); glow amber, reference red |
+| R02-2 lavender stratum (M) | Partly | b/r 1.23 -> 1.11 (x1500) and 1.15 (x400), (226,235,250): near-white, just above the 1.0-1.1 target |
+| R02-3 black surface (M) | Partly | max 0 -> 8, mean (1.6,1.3,0.5); faint cloud shapes, most pixels still near 0 |
+| R02-4 red clipping (L) | Not | 28,680 -> 28,542 (the white band now reaches 250 in blue; at exposure 3.0 it would be 5,785 with b/r 1.15-1.19) |
+| R02-5 mirror symmetry (L) | Fixed | mean column difference 0.04 -> 2.03 |
+| R03-1 twilight gradient short (M) | Partly | stratum b/r 1.41 -> 1.20; warm part still about 18 rows, no broad troposphere |
+| R03-2 black surface, no cloud tops (M) | Partly | surface max 0 -> 14, mean (5.2,4.6,3.7); cloud shapes on the night surface, no silhouetted tops |
+| R03-3 red line at the edge (L) | Partly | largest 1 px step 51.6 -> 28.2 |
+| R04-1 cut-out clouds (H) | Not | edges softer (rise 5 -> 9 px, thresholds 75/150), but the opening makes rounded blobs: still CG |
+| R04-2 flat ocean (M) | Partly | lum s.d. 0.44 -> 0.92, a broad sun sheen; no colour data |
+| R04-3 beige clouds (M) | Fixed | brightest 5 % b/r 0.94 -> 1.02 |
+| R04-4 invented stars (L) | Not | unchanged |
+| R05-1 glow merges chains (L) | Not | unchanged |
+| R05-2 DMSP data (L) | Not | data |
+| R05-3 black hemisphere (L) | Fixed (night side lightened) | anti-sun limb max 0 -> 18; land, sea and cloud separate |
+| R06-1 confetti (M) | Fixed (mostly) | small blobs 211 -> 20 in the review box |
+| R06-2 beige clouds (L) | Partly | b/r 0.78 -> 0.88 (Sun low at the terminator side) |
+| R06-3 black night (L) | Fixed (night side lightened) | night box (0,0,0) -> mean (10.5,6.7,2.4) |
+| R06-4 firm mauve limb (L) | Partly | step 52.0 -> 23.0 (review measured 26.5); (119,110,135) -> (115,136,166), blue |
+| R06-5 blurred bottom cloud blob (L) | Not | still there |
+Count: 6 fixed, 11 partly, 8 not. Acceptance for A1: R02 stratum 1.11/1.15 (target 1.0 to 1.1, not quite met); limbs of R01,
+R05 and R06 no longer mauve (met).
+
+## Maker's verdict per view (not a review)
+- R01: NEAR. Neutral clouds, blue limb; the veil is stronger and the land milkier than the reference.
+- R02: NEAR. A Sun on the horizon above an orange layer, near-white haze stratum, off-centre. Below the reference in glare
+  colour (amber, not red) and in the cloud-less, near-black surface.
+- R03: NEAR on restraint, BELOW on the twilight gradient (no broad yellow-orange troposphere, no cloud tops).
+- R04: BELOW. Neutral clouds and a sheen, but the cleaned clouds read as soft rounded blobs; data-limited.
+- R05: MEETS, night side lightened.
+- R06: MEETS; confetti largely gone, night side lightened.
+
+## Plates (Part B), cloud-free, from `direction-manifest-v4.md`
+Shot files `shots/pl-03.json`, `pl-04`, `pl-05`, `pl-06`, `pl-12` (written by `author_shots.py`); `tests/test_plates.py` parses
+the plan's plate rows and fails if a shot file drifts from them (distance, field of view, centring, fill formula, Sun angle and side,
+layers, night floor only on PL-5, no cloud-dependent plate authored). Disc share measured from the pass's coverage:
+| Plate | Area (plan) | Height (plan) | Notes |
+|---|---|---|---|
+| PL-3 | 39.42 % (39.5) | 94.4 % (95) | Sun behind the camera, 25 deg off axis |
+| PL-4 | 39.37 % (39.5) | 94.3 % (95) | equator-plane view, Sun 40 deg |
+| PL-5 | 39.37 % (39.5) | 94.3 % (95) | Sun at 90 deg, night side lightened (floor 0.03) |
+| PL-6 | 36.68 % (36.7) | 91.1 % (91) | pole-on, meridian 0 at 6 o'clock, subsolar 23.44 N; the night part is black (no floor in the plan) |
+| PL-12 | 2.60 % (2.6) | 24.2 % (24) | 12 R, 38 deg |
+The 0.2 to 0.7 per cent shortfall is the anti-aliased edge and the 0.34 per cent polar flattening. No plan contradiction was found
+on these five plates. Not authored (cloud-dependent): PL-1, PL-2, PL-7 to PL-11, PL-13, MV-1 to MV-3.
+
+## Tests
+`tests/test_atmosphere_pass.py`, `tests/test_scene_spec.py`, `tests/test_plates.py` (new). New round-5 checks: CMF values and
+white points, the Rec. 709 matrix, spectral laws, at least 15 wavelengths, every view spectral with MS, MS zero at nadir and positive
+at the limb, twilight ground gets at least 1.15 times the first-order sky, night mask and floors, lens blur, cloud cover equals the
+shader, clouds whiter at the shell, the stratospheric aerosol layer's optical depth and a near-neutral 12 km limb stratum.
+Rewritten, no bound loosened: (1) the round-4 sky-light test keeps its bounds (below 0.2 of direct, exactly 0 at Sun cosine -0.4)
+on the first-order sky, and adds a total-sky check (above first order, below 0.3 of direct, below 1e-9 of zenith at -0.4);
+(2) the vertical-transmittance test adds the aerosol layer's optical depth to the expected exponent; (3) the limb-view "no cloud
+sheet" check now allows only a cloud shell at most 1.002 R, detail 0, lit in the pass, from the cleaned map (round 4: no clouds at
+all; flagged for the principal, as it widens what a limb view may contain); (4) two determinism tests run with `clouds_in_pass` off
+(the test environment has no data files).
+
+## Mistakes corrected in this round
+I claimed multiple scattering makes the limb less blue (it does not; removed) and gives twilight ground more than twice the sky
+light (it is 1.15 times; the test now says so). PL-6 first came out with the Sun at longitude 180 (degenerate pole heading; fixed
+by pinning the start longitude). Two plate-test assumptions were wrong and fixed before use.
+
+---
+
+# Earth scene, round 4 (history, 17 December 2026; superseded by round 5 above)
 
 Maker's notes. I built this, so nothing here is a review or an acceptance. The round-3 independent review
 (`evidence/earth-ref-stills-review-round3-20261217.md`: R01 to R04 BELOW, R05 and R06 MEETS, 3 high, 13 medium, 8 low defects)

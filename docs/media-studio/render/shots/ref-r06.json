@@ -95,7 +95,23 @@
   "lut_mu": 512,
   "lut_samples": 256,
   "edge_supersample": 4,
-  "sky_irradiance": true
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "night_side_floor": 0.02,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
@@ -103,5 +119,8 @@
   "shell_radius": 1.0015,
   "density": 3.0,
   "detail_strength": 0.0
+ },
+ "maps": {
+  "clouds": "clouds_r5"
  }
 }

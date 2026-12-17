@@ -1,7 +1,7 @@
 {
  "name": "ref-r02",
  "seed": 102,
- "notes": "Horizon view, looking east from 400 km, Sun disc 0.8 deg above the geometric limb. Attribute: thin layered atmosphere (R02).",
+ "notes": "Horizon view from 400 km looking 4 deg north of east; the Sun's centre 19.62 deg below the camera's horizontal, seen through the atmosphere at 8 km tangent height, right of centre. Attribute: edge-on sunrise, thin layered atmosphere (R02).",
  "camera": {
   "position": [
    0.916462,
@@ -9,9 +9,9 @@
    -0.397348
   ],
   "target": [
-   -4.757294,
-   8.222136,
-   2.062609
+   -4.486431,
+   8.200391,
+   2.667443
   ],
   "lens_mm": 85,
   "up": [
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   -0.574895,
-   0.779338,
-   0.249256
+   -0.585125,
+   0.77024,
+   0.253691
   ],
   "strength": 5.0
  },
@@ -54,8 +54,8 @@
   "adaptive_threshold": 0.005
  },
  "layers": {
-  "clouds": false,
-  "cloud_shadows": false,
+  "clouds": true,
+  "cloud_shadows": true,
   "night_lights": false,
   "atmosphere": false
  },
@@ -77,7 +77,7 @@
  "bloom": {
   "enabled": true,
   "threshold": 3.0,
-  "strength": 3e-05,
+  "strength": 0.001,
   "size": 0.5
  },
  "atmosphere_pass": {
@@ -106,8 +106,32 @@
   "lut_mu": 512,
   "lut_samples": 256,
   "edge_supersample": 4,
-  "sky_irradiance": true
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "night_side_floor": 0.002,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
  },
  "view_transform": "AgX",
- "look": "AgX - Medium High Contrast"
+ "look": "AgX - Medium High Contrast",
+ "clouds": {
+  "shell_radius": 1.0005,
+  "density": 3.0,
+  "detail_strength": 0.0
+ },
+ "maps": {
+  "clouds": "clouds_r5"
+ }
 }

@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""Look proof v2: shots 21, 11 and 14 drawn as pictures with the facts on them (look spec v1 section 11).
+
+  pictures.py N                 -> $VECTOR_OUT/shot-NN-finished.mp4 (1920 x 1080, 24 fps, the spec's frame count)
+  pictures.py N --stills 0 100  -> finished PNG frames
+  pictures.py N --check         framing check on every frame, inputs and their sha256
+
+Every frame is: a rendered, lit picture of the subject (insets.py, cutaway.py, the G-space star field) -> the marks and
+labels (strokes with real glow, drawn at 2x and reduced) -> the finishing pass of finish.py (shadow, bloom, vignette,
+grain) -> a light spill from the Sun over everything near it (21). The corner tag and the eyebrow title (the one title role
+of every shot) sit outside the camera. All text is looked up in the shot spec by key; no string or figure lives here.
+
+Each shot is two functions: scene_NN(spec, t) returns the marks and labels at time t as primitives plus a state dict
+(angles, positions) that the picture uses, so the framing check and the geometry tests run without drawing a picture;
+picture_NN(spec, state, i, n, params) draws the picture itself.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import finish as F           # noqa: E402
+import grounds as G          # noqa: E402
+import insets as I           # noqa: E402
+import tokens as K           # noqa: E402
+
+W, H, FPS = 1920, 1080, 24
+OUT = F.OUT
+FONT_DIR = Path("/usr/share/fonts/opentype/inter")
+
+# ---- framing (look spec 11.5; review L15, L23): measured in output pixels after the camera
+SAFE = (96, 54, 1824, 929)          # 90 per cent title-safe box; y 929 down is the caption zone
+TAG_CLEAR = 40                      # nothing within 40 px of the corner tag
+LEADING_MIN_EM = 0.25               # stacked lines: gap at least 0.25 em of the larger line
+
+# ---- type: one set of roles for all three shots (cap height in px at 1080p)
+FACE = {"hero": "InterDisplay-Bold.otf", "unit": "Inter-Medium.otf", "label": "Inter-Medium.otf",
+        "note": "Inter-Medium.otf", "eyebrow": "Inter-SemiBold.otf", "tag": "Inter-Medium.otf",
+        "credit": "Inter-Regular.otf", "key": "Inter-SemiBold.otf"}
+CAP = {"hero": 104, "unit": 57, "label": 49, "key": 49, "note": 44, "eyebrow": 35, "tag": 42, "credit": 32}
+EYEBROW_TRACK = 0.16                # letter spacing of the eyebrow, em
+
+TAG_XY = (110, 67)                  # top-left of the corner tag (kit: safe box corner)
+TAG_PAD = (26, 20)
+
+
+def hexrgb(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+@lru_cache(maxsize=64)
+def font(role: str, scale: int = 1) -> ImageFont.FreeTypeFont:
+    path = str(FONT_DIR / FACE[role])
+    probe = ImageFont.truetype(path, 1000, layout_engine=ImageFont.Layout.RAQM)
+    x0, y0, x1, y1 = probe.getbbox("H")
+    ratio = (y1 - y0) / 1000.0
+    return ImageFont.truetype(path, max(1, int(round(CAP[role] / ratio * scale))), layout_engine=ImageFont.Layout.RAQM)
+
+
+def cap_px(role: str) -> float:
+    f = font(role)
+    x0, y0, x1, y1 = f.getbbox("H")
+    return float(y1 - y0)
+
+
+def text_runs(prim) -> list:
+    """[(text, role)] of a text primitive: a hero figure is set as figure + thin space + unit (look spec 4)."""
+    return prim.get("runs") or [(prim["shown"], prim["role"])]
+
+
+def text_box(prim) -> tuple:
+    """Box of a text primitive in layout px: (x0, y0, x1, y1), the ink of capitals and figures (baseline anchored)."""
+    x, y = prim["xy"]                 # x: left, y: baseline
+    width = 0.0
+    top = 0.0
+    desc = 0.0
+    for txt, role in text_runs(prim):
+        f = font(role)
+        width += _advance(txt, role)
+        top = max(top, cap_px(role))
+        desc = max(desc, f.getbbox("g")[3] - f.getbbox("H")[3] if any(ch in txt for ch in "gjpqy,") else 0)
+    if prim.get("align") == "right":
+        x -= width
+    elif prim.get("align") == "centre":
+        x -= width / 2
+    return (x, y - top, x + width, y + desc)
+
+
+def _advance(txt: str, role: str) -> float:
+    f = font(role)
+    if role == "eyebrow":
+        return sum(f.getlength(ch, features=["tnum"]) for ch in txt) + EYEBROW_TRACK * CAP[role] / 0.727 * (len(txt) - 1)
+    return f.getlength(txt, features=["tnum"])
+
+
+# ------------------------------------------------------------------ primitives
+# text:  {"k": "text", "key", "shown", "role", "xy" (left, baseline), "colour", "alpha", "runs"?, "align"?, "hud"?}
+# line:  {"k": "line", "pts", "colour", "width", "alpha", "glow", "dash"?, "head"?}
+# disc:  {"k": "disc", "c", "r", "colour", "alpha", "glow"}
+
+
+def T(spec, key, role, xy, colour=K.INK, alpha=1.0, shown=None, **kw):
+    s = spec["strings"][key]
+    return {"k": "text", "key": key, "text": s, "shown": shown if shown is not None else s, "role": role, "xy": xy,
+            "colour": colour, "alpha": float(alpha), **kw}
+
+
+def L(pts, colour, width, alpha=1.0, glow=0.0, **kw):
+    return {"k": "line", "pts": [tuple(map(float, p)) for p in pts], "colour": colour, "width": float(width),
+            "alpha": float(alpha), "glow": float(glow), **kw}
+
+
+def D(c, r, colour, alpha=1.0, glow=0.0, **kw):
+    return {"k": "disc", "c": tuple(map(float, c)), "r": float(r), "colour": colour, "alpha": float(alpha), "glow": float(glow), **kw}
+
+
+def prim_box(p) -> tuple:
+    if p["k"] == "text":
+        return text_box(p)
+    if p["k"] == "disc":
+        x, y = p["c"]; r = p["r"]
+        return (x - r, y - r, x + r, y + r)
+    xs = [q[0] for q in p["pts"]]; ys = [q[1] for q in p["pts"]]
+    w = p["width"] / 2 + (p.get("head") or 0)
+    return (min(xs) - w, min(ys) - w, max(xs) + w, max(ys) + w)
+
+
+def ease(a):
+    a = min(max(a, 0.0), 1.0)
+    return a * a * (3 - 2 * a)
+
+
+def fade(t, t0, run=0.5):
+    return ease((t - t0) / run)
+
+
+def tag(spec) -> dict:
+    return T(spec, "case_tag", "tag", (TAG_XY[0] + TAG_PAD[0], TAG_XY[1] + TAG_PAD[1] + CAP["tag"]), hud=True)
+
+
+def tag_box(spec) -> tuple:
+    x0, y0, x1, y1 = text_box(tag(spec))
+    return (TAG_XY[0], TAG_XY[1], x1 + TAG_PAD[0], TAG_XY[1] + 2 * TAG_PAD[1] + CAP["tag"])
+
+
+def eyebrow(spec, key, alpha) -> dict:
+    """The one title role of every shot: letter-spaced capitals, top-left under the tag, 40 px clear of it."""
+    tb = tag_box(spec)
+    return T(spec, key, "eyebrow", (TAG_XY[0], tb[3] + TAG_CLEAR + 8 + CAP["eyebrow"]), K.INK2, alpha,
+             shown=spec["strings"][key].upper(), hud=True)
+
+
+# ------------------------------------------------------------------ drawing
+
+class Layer:
+    """Marks at 2x (RGBA, reduced to 1x), additive glow at 1x (RGB float), the HUD at 1x (RGBA)."""
+
+    def __init__(self):
+        self.marks = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
+        self.dm = ImageDraw.Draw(self.marks, "RGBA")
+        self.glow = Image.new("RGB", (W, H), (0, 0, 0))
+        self.dg = ImageDraw.Draw(self.glow)
+        self.hud = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
+        self.dh = ImageDraw.Draw(self.hud, "RGBA")
+
+    def draw(self, p):
+        if p["alpha"] <= 0.003:
+            return
+        hud = p.get("hud")
+        d = self.dh if hud else self.dm
+        col = hexrgb(p["colour"])
+        a = int(round(255 * min(p["alpha"], 1.0)))
+        if p["k"] == "text":
+            x0, y0, x1, y1 = text_box(p)
+            x, base = x0, p["xy"][1]
+            if p.get("plate"):                               # the tag's pill
+                px0, py0, px1, py1 = p["plate"]
+                d.rounded_rectangle([2 * px0, 2 * py0, 2 * px1, 2 * py1], radius=2 * 14,
+                                    fill=hexrgb(K.PANEL) + (int(a * 0.92),), outline=hexrgb(K.LINE) + (a,), width=5)
+            for txt, role in text_runs(p):
+                f = font(role, 2)
+                if role == "eyebrow":
+                    sp = EYEBROW_TRACK * CAP[role] / 0.727
+                    for ch in txt:
+                        d.text((2 * x, 2 * base), ch, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
+                        x += font(role).getlength(ch) + sp
+                else:
+                    d.text((2 * x, 2 * base), txt, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
+                    x += _advance(txt, role)
+            return
+        if p["k"] == "disc":
+            (x, y), r = p["c"], p["r"]
+            if p.get("ring"):
+                d.ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], outline=col + (a,), width=int(2 * p["ring"]))
+            else:
+                d.ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], fill=col + (a,))
+            if p["glow"] > 0:
+                g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
+                self.dg.ellipse([x - r * 1.6, y - r * 1.6, x + r * 1.6, y + r * 1.6], fill=g)
+            return
+        pts = p["pts"]
+        segs = _dashed(pts, p["dash"]) if p.get("dash") else [pts]
+        wpx = max(1, int(round(2 * p["width"])))
+        for s in segs:
+            if len(s) >= 2:
+                d.line([(2 * x, 2 * y) for x, y in s], fill=col + (a,), width=wpx, joint="curve")
+                if p.get("caps", True) and not p.get("dash"):
+                    for (x, y) in (s[0], s[-1]):
+                        d.ellipse([2 * x - wpx / 2, 2 * y - wpx / 2, 2 * x + wpx / 2, 2 * y + wpx / 2], fill=col + (a,))
+            if p["glow"] > 0:
+                g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
+                self.dg.line([(x, y) for x, y in s], fill=g, width=max(1, int(round(p["width"] * 2.2))))
+        if p.get("head"):
+            (xa, ya), (xb, yb) = pts[-2], pts[-1]
+            ang = math.atan2(yb - ya, xb - xa)
+            hl = p["head"]
+            tip = (xb + math.cos(ang) * hl * 0.55, yb + math.sin(ang) * hl * 0.55)
+            l_ = (xb + math.cos(ang + 2.5) * hl * 0.75, yb + math.sin(ang + 2.5) * hl * 0.75)
+            r_ = (xb + math.cos(ang - 2.5) * hl * 0.75, yb + math.sin(ang - 2.5) * hl * 0.75)
+            d.polygon([(2 * tip[0], 2 * tip[1]), (2 * l_[0], 2 * l_[1]), (2 * r_[0], 2 * r_[1])], fill=col + (a,))
+            if p["glow"] > 0:
+                g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
+                self.dg.polygon([tip, l_, r_], fill=g)
+
+    def arrays(self, params):
+        m = np.asarray(self.marks.reduce(2), dtype=np.float32) / 255.0
+        obj = np.concatenate([m[..., :3] * m[..., 3:4], m[..., 3:4]], axis=2)
+        g = np.asarray(self.glow, dtype=np.float32) / 255.0
+        glow = 0.55 * F.blur(g, 5) + 0.45 * F.blur(g, 16)
+        h = np.asarray(self.hud.reduce(2), dtype=np.float32) / 255.0
+        hud = np.concatenate([h[..., :3] * h[..., 3:4], h[..., 3:4]], axis=2)
+        return obj, glow * 1.6, hud
+
+
+def _dashed(pts, dash):
+    on, off = dash
+    out, cur, acc, draw = [], [pts[0]], 0.0, True
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        pos = 0.0
+        while pos < seg:
+            lim = on if draw else off
+            step = min(lim - acc, seg - pos)
+            pos += step; acc += step
+            px, py = x0 + (x1 - x0) * pos / max(seg, 1e-9), y0 + (y1 - y0) * pos / max(seg, 1e-9)
+            if draw:
+                cur.append((px, py))
+            if acc >= lim - 1e-9:
+                if draw:
+                    out.append(cur)
+                draw = not draw; acc = 0.0; cur = [(px, py)]
+    if draw and len(cur) > 1:
+        out.append(cur)
+    return out
+
+
+def arc_pts(c, r, a0, a1, n=None, ry=None):
+    """Points of an arc in screen px; angles in degrees, counter-clockwise on screen (math convention, y up)."""
+    n = n or max(4, int(abs(a1 - a0) * r / 180 * math.pi / 6))
+    ry = r if ry is None else ry
+    return [(c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), c[1] - ry * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
+            for k in range(n + 1)]
+
+
+def paste_rgba(dst: np.ndarray, img: np.ndarray, cx: float, cy: float):
+    """Composite a straight-alpha float RGBA image centred at (cx, cy) onto float RGB dst (in place)."""
+    n_y, n_x = img.shape[:2]
+    x0, y0 = int(round(cx - n_x / 2)), int(round(cy - n_y / 2))
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0 = max(0, x0), max(0, y0)
+    dx1, dy1 = min(W, x0 + n_x), min(H, y0 + n_y)
+    if dx1 <= dx0 or dy1 <= dy0:
+        return
+    sub = img[sy0:sy0 + dy1 - dy0, sx0:sx0 + dx1 - dx0]
+    a = sub[..., 3:4]
+    dst[dy0:dy1, dx0:dx1] = dst[dy0:dy1, dx0:dx1] * (1 - a) + sub[..., :3] * a
+
+
+def gauss_spot(shape_hw, c, sigma):
+    h, w = shape_hw
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    return np.exp(-((x - c[0]) ** 2 + (y - c[1]) ** 2) / (2 * sigma * sigma))
+
+
+def cues(spec) -> dict:
+    return {c["action"]: float(c["t"]) for c in spec["cues"]}
+
+
+# ================================================================== shot 21: the sky (G-space, the Earth on its orbit)
+# Geometry (amendment 1, third clarification), Earth-centred angles in degrees, counter-clockwise seen from above the
+# North Pole (math convention on screen, y up), so east is counter-clockwise and right is east at the bottom of a disc:
+#   star direction  STAR_DEG = 0, fixed for the whole shot;
+#   Sun fixed in the frame; the Earth moves along its orbit (circle of radius D about the Sun), counter-clockwise;
+#   the Sun's direction from the Earth phi = theta * rot / (360 + theta): it turns in the direction of spin, by the
+#   labelled exaggerated angle theta when the Earth has turned 360 + theta (one solar day);
+#   the mark's direction = rot, 0 at the start: mark, star and Sun on one line.
+
+S21_SUN = (1300.0, 380.0)
+S21_D = 740.0
+S21_R = 190.0
+STAR_DEG = 0.0
+
+
+def rot21(spec, t) -> float:
+    c = cues(spec)
+    theta = float(spec["params"]["sun_offset_deg"])
+    t0, t1 = c["turn"], c["label_star"]
+    ramp = 0.3
+    if t <= t0:
+        return 0.0
+    if t < t1:                                          # trapezoid: one turn of 360 degrees, ending as '23 h 56 min' lands
+        T_ = t1 - t0
+        vmax = 360.0 / (T_ - ramp)
+        u = t - t0
+        if u < ramp:
+            return 0.5 * vmax / ramp * u * u
+        if u > T_ - ramp:
+            v = T_ - u
+            return 360.0 - 0.5 * vmax / ramp * v * v
+        return 0.5 * vmax * ramp + vmax * (u - ramp)
+    s0, s1 = c["sun_line"] + 0.12, c["label_sun"]      # the extra turn after the Sun line appears, ending as '24 h' lands
+    return 360.0 + theta * ease((t - s0) / (s1 - s0))
+
+
+def geom21(spec, t) -> dict:
+    theta = float(spec["params"]["sun_offset_deg"])
+    rot = rot21(spec, t)
+    phi = theta * rot / (360.0 + theta)
+    psi = math.radians(180.0 + phi)
+    E = (S21_SUN[0] + S21_D * math.cos(psi), S21_SUN[1] - S21_D * math.sin(psi))
+    return {"rot": rot, "mark_deg": rot % 360.0, "sun_deg": phi, "star_deg": STAR_DEG, "earth": E, "theta": theta}
+
+
+def u(deg, r=1.0):
+    return (r * math.cos(math.radians(deg)), -r * math.sin(math.radians(deg)))
+
+
+def scene_21(spec, t):
+    c = cues(spec)
+    g = geom21(spec, t)
+    E, R, th = g["earth"], S21_R, g["theta"]
+    pr = [tag(spec), eyebrow(spec, "title", fade(t, c["title"]))]
+    # 'not to scale' beside the Sun, a beat after the title (one new element per 0.4 s)
+    pr.append(T(spec, "notscale", "credit", (S21_SUN[0] + 74, S21_SUN[1] - 50), K.INK2, fade(t, c["title"] + 0.45)))
+    # orbit: faint arc of the Earth's orbit about the Sun, and the part travelled so far, brighter, with its arrow
+    E0 = (S21_SUN[0] - S21_D, S21_SUN[1])
+    for orb in runs_outside(arc_pts(S21_SUN, S21_D, 160, 214, n=140), E, R + 10):
+        pr.append(L(orb, K.DATA, 2.0, 0.42, dash=(10, 12), name="orbit"))
+    a_now = 180.0 + g["sun_deg"]
+    if g["sun_deg"] > 0.6:
+        tr = runs_outside(arc_pts(S21_SUN, S21_D, 180.0, a_now, n=80), E, R + 14)
+        if tr:
+            pr.append(L(tr[0], K.SKY, 5, 0.95, glow=0.6, head=22, name="orbit-step"))
+        pr.append(D(E0, R, K.STOPPED, 0.55 * min(1.0, g["sun_deg"] / 3), ring=2.5, name="earth-start"))
+    # mark and star line from 'today'
+    a_m = fade(t, c["earth_and_stars"])
+    if a_m > 0:
+        # ghost of the starting line (mark, star and Sun on one line) once the Earth has left it
+        if g["sun_deg"] > 0.6:
+            pr.append(L([(E0[0] + R + 20, E0[1]), (1760, E0[1])], K.INK2, 2, 0.30 * a_m * (1 - fade(t, c["sun_line"])),
+                        dash=(6, 10), name="star-line-start"))
+        p0 = (E[0] + R + 20, E[1])
+        pr.append(L([p0, (1760, E[1])], K.INK, 3, 0.85 * a_m, dash=(14, 10), name="star-line"))
+        # the mark: a radial pointer through a bright point on the equator (the limb of a pole view); motion blurred
+        prev = rot21(spec, max(0.0, t - 0.5 / FPS))
+        cur = g["rot"]
+        n_s = max(1, min(10, int(abs(cur - prev) * math.pi / 180 * (R + 34) / 3)))
+        for k in range(n_s):
+            a = prev + (cur - prev) * (k + 1) / n_s
+            tip = (E[0] + u(a, R + 34)[0], E[1] + u(a, R + 34)[1])
+            pr.append(L([(E[0] + u(a, R * 0.15)[0], E[1] + u(a, R * 0.15)[1]), tip], K.INK, 5, a_m / n_s ** 0.6,
+                        glow=0.5, name="mark"))
+            pr.append(D((E[0] + u(a, R)[0], E[1] + u(a, R)[1]), 9, K.INK, a_m / n_s ** 0.6, glow=0.8, name="mark-dot"))
+    # '23 h 56 min' as the mark meets the star direction: below the star line, attached to it
+    a_s = fade(t, c["label_star"])
+    pr.append(T(spec, "sidereal", "label", (E[0] + R + 70, E[1] + 70), K.INK, a_s,
+                runs=_figure_runs(spec["strings"]["sidereal"], "label")))
+    # Sun line, the angle and its label at the plan's cue
+    a_l = fade(t, c["sun_line"])
+    if a_l > 0:
+        sd = g["sun_deg"]
+        p0 = (E[0] + u(sd, R + 20)[0], E[1] + u(sd, R + 20)[1])
+        p1 = (S21_SUN[0] - u(sd, 58)[0], S21_SUN[1] - u(sd, 58)[1])
+        pr.append(L([p0, p1], K.SUN, 4, 0.9 * a_l, glow=0.35, name="sun-line"))
+        ra = 470.0
+        pr.append(L(arc_pts(E, ra, 0.0, sd, n=30), K.INK, 3, a_l, name="angle-arc"))
+        pr.append(T(spec, "exaggerated", "note", (E[0] + ra + 26, E[1] - 36), K.INK, a_l))
+    # '24 h' (the takeaway, amber) as the mark meets the Sun direction again: above the Sun line, near the Earth
+    a_h = fade(t, c["label_sun"])
+    pr.append(T(spec, "solar", "hero", (E[0] + 196, E[1] - 211), K.TAKEAWAY, a_h,
+                runs=_figure_runs(spec["strings"]["solar"], "hero")))
+    return pr, g
+
+
+def _figure_runs(s: str, role: str):
+    """'23 h 56 min' -> figures in the role, units in the unit size after a thin space (look spec 4)."""
+    unit_role = "unit" if role == "hero" else "note"
+    runs = []
+    for tok in s.split(" "):
+        if tok.isdigit():
+            if runs:
+                runs.append(("\u2009", role))
+            runs.append((tok, role))
+        else:
+            runs.append(("\u2009" + tok, unit_role))
+    return runs
+
+
+def picture_21(spec, g, i, n, params, prev=None):
+    pic = G.view("G-space", params, i, n)
+    # the Sun: a light source with a hot core; its wide spill is added after the marks (sun_spill)
+    sun = np.zeros((H, W, 3), np.float32)
+    core = gauss_spot((H, W), S21_SUN, 16.0)
+    corona = gauss_spot((H, W), S21_SUN, 46.0)
+    hot = np.array([1.0, 0.98, 0.92], np.float32); warm = np.array([1.0, 0.80, 0.42], np.float32)
+    sun += np.clip(core * 2.2, 0, 1)[..., None] * hot + (corona * 0.85)[..., None] * warm
+    pic = pic + sun
+    # the Earth, lit from the Sun's direction, turned by rot, moved along its orbit; a 180-degree shutter (prev is the
+    # state half a frame earlier) blurs both the turn and the orbital move when either exceeds a few px a frame
+    ip = params["insets"]["earth_v2"]
+    p0 = prev or g
+    rot, r0 = g["rot"], p0["rot"]
+    E, E0 = g["earth"], p0["earth"]
+    dpx = max(abs(math.radians(rot - r0)) * S21_R, math.hypot(E[0] - E0[0], E[1] - E0[1]))
+    ns = max(1, min(8, int(math.ceil(dpx / 3.0))))
+    acc = np.zeros((H, W, 4), np.float32)
+    for k in range(ns):
+        f = (k + 0.5) / ns if ns > 1 else 1.0
+        img = I.earth_pole(S21_R, math.radians(r0 + (rot - r0) * f), math.radians(g["sun_deg"]), ip)
+        pm = np.concatenate([img[..., :3] * img[..., 3:4], img[..., 3:4]], -1) / ns
+        _add_at(acc, pm, E0[0] + (E[0] - E0[0]) * f, E0[1] + (E[1] - E0[1]) * f)
+    return pic * (1 - acc[..., 3:4]) + acc[..., :3]
+
+
+def _add_at(acc, pm, cx, cy):
+    n_y, n_x = pm.shape[:2]
+    x0, y0 = int(round(cx - n_x / 2)), int(round(cy - n_y / 2))
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0, dx1, dy1 = max(0, x0), max(0, y0), min(W, x0 + n_x), min(H, y0 + n_y)
+    if dx1 > dx0 and dy1 > dy0:
+        acc[dy0:dy1, dx0:dx1] += pm[sy0:sy0 + dy1 - dy0, sx0:sx0 + dx1 - dx0]
+
+
+def sun_spill(cam):
+    s = gauss_spot((H, W), S21_SUN, 170.0) * 0.22 + gauss_spot((H, W), S21_SUN, 420.0) * 0.06
+    return F.warp((s[..., None] * np.array([1.0, 0.82, 0.5], np.float32)).astype(np.float32), cam)
+
+
+# ================================================================== shot 11: escape speed against the ground's speed
+# The Earth from above the North Pole; its limb is the equator. At the bottom of the disc the ground moves to the right
+# (east, the turn is counter-clockwise). The ground's speed at the equator is a short luminous streak along the ground
+# there (the unit, present from frame 0); escape speed is a long streak leaving the planet from the same point, 24 units
+# long (drawn in the true ratio); on 'twenty-four' 24 copies of the unit have been laid along it, the last landing as
+# '24 x' does. No passing count is shown (amendment 1 clarification 2 allows one; it would flicker at this pace, L17).
+
+E11 = (330.0, 535.0)
+R11 = 285.0
+UNIT11 = 58.0                      # px: the ground's speed at the equator
+Y11 = E11[1] + R11 + 6.0           # the streaks run just outside the limb, tangent to it
+X11 = E11[0]                       # shared origin (both start at zero on the same point)
+ROT11 = 6.0                        # degrees a second the picture turns (a drawing choice, no figure)
+
+
+def lay11(spec, t) -> int:
+    """Number of copies of the unit laid along the long streak at time t (the count drawn)."""
+    c = cues(spec)
+    t0, t1 = _cue(spec, "bar", 0) + 0.28, c["bracket"]          # first copy shortly after the long streak starts, the 24th on 'twenty-four'
+    ratio = int(spec["params"]["scale_ratio"])
+    if t < t0:
+        return 0
+    if t >= t1:
+        return ratio
+    return min(ratio - 1, 1 + int((t - t0) / (t1 - t0) * (ratio - 1)))
+
+
+def _streak(x0, x1, y, colour, alpha, width, name, glow=0.9):
+    """A luminous streak, faint at its tail (left) and bright at its head (right)."""
+    out = []
+    n = 6
+    for k in range(n):
+        a = x0 + (x1 - x0) * k / n
+        b = x0 + (x1 - x0) * (k + 1) / n
+        out.append(L([(a, y), (b, y)], colour, width * (0.55 + 0.45 * (k + 1) / n), alpha * (0.25 + 0.75 * (k + 1) / n),
+                     glow=glow, caps=False, name=name))
+    return out
+
+
+def scene_11(spec, t):
+    c = cues(spec)
+    ratio = int(spec["params"]["scale_ratio"])
+    pr = [tag(spec), eyebrow(spec, "title", fade(t, c["title"] + 0.2))]
+    long_len = ratio * UNIT11
+    # the unit, riding the ground at the equator from frame 0; it brightens when it is named
+    hi = 1.0 + 0.4 * math.exp(-((t - _cue(spec, "bar", 1) - 0.3) / 0.3) ** 2)
+    pr += _streak(X11, X11 + UNIT11, Y11, K.SKY, 1.0, 12 * hi, "unit", glow=1.4 * hi)
+    pr.append(D((X11 + UNIT11, Y11), 7 * hi, "#DDF1FF", 1.0, glow=1.2, name="unit-head"))
+    # escape speed: the long streak leaves the planet from the same point, its label riding at its head
+    g = ease((t - _cue(spec, "bar", 0)) / 0.55)
+    if g > 0:
+        x_end = X11 + long_len * g
+        pr += _streak(X11, x_end, Y11 + 0.0, K.INK, 0.55 * fade(t, _cue(spec, "bar", 0), 0.2), 3, "escape", glow=0.4)
+        pr.append(L([(x_end - 8, Y11), (x_end, Y11)], K.INK, 3, fade(t, _cue(spec, "bar", 0), 0.2), head=24, name="escape-head"))
+        pr.append(T(spec, "escape", "note", (max(x_end, X11 + 520), Y11 - 32), K.INK, fade(t, _cue(spec, "bar", 0), 0.4), align="right"))
+    # the copies of the unit laid along it, end to end
+    n = lay11(spec, t)
+    for k in range(n):
+        a = X11 + k * UNIT11
+        echo = 0.0
+        te = _cue(spec, "bar", 1) + 0.05 + 0.03 * k       # on 'ground' the copies light up one after another: same unit
+        echo = 0.5 * math.exp(-((t - te) / 0.12) ** 2)
+        pr += _streak(a + 2, a + UNIT11 - 2, Y11, K.SKY, 0.9, 7 * (1 + echo), "copy", glow=0.7 + echo)
+    # the figure: '24 x' when the 24th copy lands, on 'twenty-four'
+    pr.append(T(spec, "ratio", "hero", (X11 + long_len / 2 + 40, Y11 - 150), K.TAKEAWAY, fade(t, c["bracket"], 0.35),
+                align="centre", runs=[("24", "hero"), ("\u2009x", "unit")] if spec["strings"]["ratio"] == "24 x" else None))
+    # the unit's label (attached under it); on 'equator' the shared start (zero) pulses
+    pr.append(T(spec, "ground", "note", (X11 - 6, Y11 + 62), K.INK, fade(t, _cue(spec, "bar", 1))))
+    pr.append(L([(X11 + UNIT11 / 2, Y11 + 10), (X11 + UNIT11 / 2, Y11 + 18)], K.INK, 3, fade(t, _cue(spec, "bar", 1)), name="unit-tick"))
+    z = math.exp(-((t - c["align_zero"] - 0.35) / 0.3) ** 2)
+    if z > 0.02:
+        pr.append(D((X11, Y11), 14 + 30 * z, K.INK, 0.8 * z, ring=3, name="zero-ring"))
+    return pr, {"rot": ROT11 * t, "long_len": long_len, "unit_len": UNIT11, "copies": n,
+                "ratio_shown": fade(t, c["bracket"], 0.35) > 0.02}
+
+
+def _cue(spec, action, k):
+    """Time of the k-th cue with this action (0-based)."""
+    return [float(c["t"]) for c in spec["cues"] if c["action"] == action][k]
+
+
+def picture_11(spec, st, i, n, params):
+    pic = G.view("G-space", params, i, n)
+    img = I.earth_pole(R11, math.radians(st["rot"]), math.radians(-12.0), params["insets"]["earth_v2"])
+    paste_rgba(pic, img, E11[0], E11[1])
+    return pic
+
+
+# ================================================================== shot 14: spin cannot vanish (a cut-away of the planet)
+# Rates are drawing choices (no figure): degrees a second each material turns east; on 'hand' each of air, sea and core
+# gives the same share (SHARE of its rate) and the ground starts to turn. The narration says the three "would hand some of
+# it back to the ground": the ground gains some spin, the three keep most of theirs; nothing more is drawn.
+
+C14 = (1150.0, 470.0)
+R14 = 400.0
+RATE14 = {"air": 9.0, "sea": 7.0, "core": 8.0}
+SHARE14 = 0.2
+LX14 = 640.0                 # right edge of the layer labels
+ARROW_SPAN = 36.0            # half span of a layer's arrow, degrees on the floor
+GIVE_DEG = 10.0              # each of the three arrows gives this much of its span; the ground arrow gets the sum
+
+
+def _hand(spec, t):
+    c = cues(spec)
+    return ease((t - c["ground_arrow_start"]) / 1.4)
+
+
+def flow14(spec, t) -> dict:
+    """Angle (radians) each material has turned east by time t (integral of its rate)."""
+    n = max(1, int(t * 96))
+    ts = np.linspace(0.0, t, n + 1)
+    h = np.array([_hand(spec, x) for x in ts])
+    out = {}
+    for k, r in RATE14.items():
+        out[k] = math.radians(float(np.trapezoid(r * (1 - SHARE14 * h), ts)) if t > 0 else 0.0)
+    out["ground"] = math.radians(float(np.trapezoid(sum(RATE14.values()) * SHARE14 / 3 * h, ts)) if t > 0 else 0.0)
+    return out
+
+
+def _arc_arrow(rho, a0, a1, colour, width, alpha, name, glow=0.7):
+    import cutaway as CW
+    n = max(3, int(abs(a1 - a0) / 2))
+    pts = [CW.floor_to_screen(C14, R14, rho, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
+    return L(pts, colour, width, alpha, glow=glow, head=30, name=name)
+
+
+def scene_14(spec, t):
+    import cutaway as CW
+    c = cues(spec)
+    pr = [tag(spec), eyebrow(spec, "final", fade(t, c["not_final"]))]
+    eb = eyebrow(spec, "final", 1.0)["xy"][1]
+    pr.append(T(spec, "spin", "label", (TAG_XY[0], eb + 34 + CAP["label"]), K.INK, fade(t, c["spin_label"]), hud=True))
+    pr.append(T(spec, "schematic", "credit", (SAFE[2], SAFE[3] - 22), K.INK2, 1.0, align="right", hud=True))
+    t_hand = c["ground_arrow_start"]
+    give = GIVE_DEG * ease((t - t_hand) / 1.0)
+    rows = [("air", "arrow_air", 770), ("sea", "arrow_sea", 698), ("core", "arrow_core", 540)]
+    for key, act, base in rows:
+        a = fade(t, c[act])
+        grow = ease((t - c[act]) / 0.6)
+        if a <= 0:
+            continue
+        rho = CW.LAYER_MID[key]
+        a0 = -ARROW_SPAN + give
+        a1 = a0 + (ARROW_SPAN - a0) * grow if give == 0 else ARROW_SPAN
+        if a1 - a0 > 1:
+            pr.append(_arc_arrow(rho, a0, a1, K.SKY, 7, a, "arrow-" + key, glow=0.45))
+        tail = CW.floor_to_screen(C14, R14, rho, -ARROW_SPAN - 3)
+        pr.append(T(spec, key, "note", (LX14, base), K.INK, a, align="right"))
+        pr.append(L([(LX14 + 14, base - CAP["note"] / 2), (tail[0] - 14, tail[1])], K.INK2, 2.5, 0.8 * a, name="leader-" + key))
+        # a share travels from this layer into the ground (the hand-off), as a glowing packet on the floor
+        k = ["air", "sea", "core"].index(key)
+        s0 = t_hand + 0.15 * k
+        if s0 <= t <= s0 + 1.1:
+            q = ease((t - s0) / 1.0)
+            r = rho + (CW.LAYER_MID["ground"] - rho) * q
+            amid = 8.0 + 10.0 * k
+            pts = [CW.floor_to_screen(C14, R14, r, amid - 5 + 10 * j / 6) for j in range(7)]
+            pr.append(L(pts, K.SKY, 12, math.sin(math.pi * min(1.0, (t - s0) / 1.1)), glow=1.2, name="packet-" + key))
+    # the ground row: 'ground: stopped' until the hand-off, then the ground's own east arrow and 'spin is conserved'
+    gy = 620
+    gt = CW.floor_to_screen(C14, R14, CW.LAYER_MID["ground"], -ARROW_SPAN - 3)
+    a_g = 1.0 - 0.55 * fade(t, t_hand, 0.5) - 0.45 * fade(t, c["ground_arrow_label"], 0.4)
+    pr.append(T(spec, "ground", "note", (LX14, gy), K.INK2, a_g, align="right"))
+    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), (gt[0] - 14, gt[1])], K.INK2, 2.5, 0.8, name="leader-ground"))
+    span = 3 * GIVE_DEG * ease((t - t_hand - 0.5) / 1.0)
+    if span > 0.5:
+        pr.append(_arc_arrow(CW.LAYER_MID["ground"], -span / 2, span / 2, K.SKY, 7, 1.0, "arrow-ground", glow=0.45))
+    pr.append(T(spec, "conserved", "note", (LX14, gy), K.TAKEAWAY, fade(t, c["ground_arrow_label"]), align="right",
+                replaces="ground"))
+    state = {"flow": flow14(spec, t), "band": ease((t - t_hand - 0.4) / 1.0), "give": give, "span": span}
+    return pr, state
+
+
+def picture_14(spec, st, i, n, params, prev=None):
+    import cutaway as CW
+    pic = G.view("G-space", params, i, n)
+    cp = dict(params["cutaway"])
+    img, (x0, y0) = CW.render(C14, R14, cp, st["flow"], glow_band=st["band"])
+    cp_ = np.zeros((H, W, 4), np.float32)
+    hh, ww = img.shape[:2]
+    ya, xa = max(0, y0), max(0, x0)
+    yb, xb = min(H, y0 + hh), min(W, x0 + ww)
+    sub = img[ya - y0:yb - y0, xa - x0:xb - x0]
+    a = sub[..., 3:4]
+    pic[ya:yb, xa:xb] = pic[ya:yb, xa:xb] * (1 - a) + sub[..., :3] * a
+    return pic
+
+
+# ================================================================== registry
+
+def scene(spec, t):
+    return {21: scene_21, 11: scene_11, 14: scene_14}[int(spec["shot"])](spec, t)
+
+
+def picture(spec, state, i, n, params, prev_state=None):
+    s = int(spec["shot"])
+    if s == 21:
+        return picture_21(spec, state, i, n, params, prev=prev_state if i else None)
+    if s == 11:
+        return picture_11(spec, state, i, n, params)
+    return picture_14(spec, state, i, n, params, prev_state)
+
+
+
+
+
+
+# ================================================================== camera, framing, rendering
+
+def camera(spec, params, t):
+    """The spec's camera, its centre clamped so the view never leaves the picture (the pictures have no margin, so a
+    look off centre at scale 1 would show an empty edge)."""
+    keys = F.camera_keys(spec)
+    s, cx, cy = F.camera_at(keys, t, float(spec["duration"]), float(params["camera_base_push"]))
+    hx, hy = W / (2 * s), H / (2 * s)
+    return s, min(max(cx, hx), W - hx), min(max(cy, hy), H - hy)
+
+
+def runs_outside(pts, c, r):
+    """Contiguous runs of points farther than r from c (so a line hidden by a disc is not joined across it)."""
+    out, cur = [], []
+    for p in pts:
+        if math.hypot(p[0] - c[0], p[1] - c[1]) > r:
+            cur.append(p)
+        elif cur:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return [o for o in out if len(o) >= 2]
+
+
+def to_screen(box, cam):
+    s, cx, cy = cam
+    x0, y0, x1, y1 = box
+    return ((x0 - cx) * s + W / 2, (y0 - cy) * s + H / 2, (x1 - cx) * s + W / 2, (y1 - cy) * s + H / 2)
+
+
+def framing_problems(spec, t, params=None) -> list:
+    """Look spec 11.5 / review section 5 point 4: every visible mark and label at least TAG_CLEAR px outside the tag
+    box, inside 90 per cent title-safe (which keeps the caption zone below y 929 clear); stacked text lines at least
+    0.25 em apart. Picture elements (Earth, Sun, cut-away, stars) are not marks and may bleed."""
+    params = params or G.load_params()
+    cam = camera(spec, params, t)
+    prims, _ = scene(spec, t)
+    tb = tag_box(spec)
+    out = []
+    boxes = []
+    for p in prims:
+        if p["alpha"] < 0.02 or (p["k"] == "text" and p["key"] == "case_tag") or p.get("picture"):
+            continue
+        b = prim_box(p) if p.get("hud") else to_screen(prim_box(p), cam)
+        name = p.get("key") or p.get("name") or p["k"]
+        if b[0] < SAFE[0] - 0.5 or b[1] < SAFE[1] - 0.5 or b[2] > SAFE[2] + 0.5 or b[3] > SAFE[3] + 0.5:
+            out.append(f"t={t:.2f} {name} outside title-safe {tuple(round(v) for v in b)}")
+        if b[0] < tb[2] + TAG_CLEAR and b[2] > tb[0] - TAG_CLEAR and b[1] < tb[3] + TAG_CLEAR and b[3] > tb[1] - TAG_CLEAR:
+            out.append(f"t={t:.2f} {name} within {TAG_CLEAR} px of the tag")
+        if p["k"] == "text":
+            boxes.append((b, p))
+    for k, (b, p) in enumerate(boxes):
+        for b2, p2 in boxes[k + 1:]:
+            if p.get("replaces") == p2.get("key") or p2.get("replaces") == p.get("key"):
+                continue                                   # one label turning into the next in the same place
+            ox = min(b[2], b2[2]) - max(b[0], b2[0])
+            if ox <= 0:
+                continue
+            em = max(CAP[text_runs(p)[0][1]], CAP[text_runs(p2)[0][1]]) / 0.727
+            gap = max(b2[1] - b[3], b[1] - b2[3])
+            if gap < LEADING_MIN_EM * em:
+                out.append(f"t={t:.2f} {p['key']} and {p2['key']} stacked {gap:.0f} px apart (< 0.25 em)")
+    return out
+
+
+def strings_shown(spec, t) -> set:
+    prims, _ = scene(spec, t)
+    return {p["text"] for p in prims if p["k"] == "text" and p["alpha"] > 0.02}
+
+
+def render_frame(spec, params, i, n, vig, prev_state=None):
+    t = i / FPS
+    prims, state = scene(spec, t)
+    cam = camera(spec, params, t)
+    pic = picture(spec, state, i, n, params, prev_state)
+    lay = Layer()
+    for p in prims:
+        if p["k"] == "text" and p["key"] == "case_tag":
+            p = dict(p, plate=tag_box(spec))
+        lay.draw(p)
+    obj, glow, hud = lay.arrays(params)
+    pic_w = F.warp(pic, cam)
+    obj_w = F.warp(obj, cam)
+    out = F.finish_frame(params, pic_w, obj_w) + F.warp(glow, cam)
+    if int(spec["shot"]) == 21:
+        out = out + sun_spill(cam)
+    out = out * (1 - hud[..., 3:4]) + hud[..., :3]
+    return F.post(params, out, i, vig), state
+
+
+def inputs(spec, params) -> list:
+    """(path, sha256 wanted) of every file a shot's picture reads."""
+    ip = params["insets"]["earth_v2"]
+    lst = [(ip["map"], ip["map_sha256"]), (ip["clouds"], ip["clouds_sha256"]), (ip["night"], ip["night_sha256"])]
+    if int(spec["shot"]) == 14:
+        cp = params["cutaway"]
+        lst.append((cp["water_mask"], cp["water_mask_sha256"]))
+    return lst
+
+
+def check(spec, params) -> list:
+    errs = []
+    for path, want in inputs(spec, params):
+        if not Path(path).exists():
+            errs.append(f"input missing: {path}")
+        elif G.sha256(path) != want:
+            errs.append(f"input sha256 differs: {path}")
+    for i in range(int(spec["frames"])):
+        errs += framing_problems(spec, i / FPS, params)
+    return errs
+
+
+def run(n: int, out_dir: Path, stills=None):
+    import spec as S
+    spec = S.load_valid(n)
+    params = G.load_params()
+    errs = check(spec, params)
+    if errs:
+        raise F.FinishError("; ".join(errs[:8]))
+    nf = int(spec["frames"])
+    vig = F.vignette_mask(float(params["vignette"]["strength"]))
+    enc = params["encode"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"shot-{n:02d}-finished.mp4"
+    ff = None
+    if stills is None:
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r",
+                               str(FPS), "-i", "-", "-frames:v", str(nf), "-c:v", enc["codec"], "-preset", enc["preset"],
+                               "-crf", str(enc["crf"]), "-pix_fmt", enc["pix_fmt"], "-r", str(FPS), "-movflags",
+                               "+faststart", str(path)], stdin=subprocess.PIPE)
+    want = sorted(stills or range(nf))
+    written = []
+    for i in want:
+        prev = scene(spec, max(0, i - 0.5) / FPS)[1] if i else None
+        frame, _ = render_frame(spec, params, i, nf, vig, prev)
+        if ff:
+            ff.stdin.write(frame.tobytes())
+        else:
+            p = out_dir / f"shot-{n:02d}-v2-f{i:04d}.png"
+            Image.fromarray(frame).save(p)
+            written.append(p)
+    if ff:
+        ff.stdin.close()
+        if ff.wait() != 0:
+            raise F.FinishError("ffmpeg failed")
+        return path
+    return written
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("shot", type=int)
+    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--stills", type=int, nargs="+", metavar="FRAME")
+    a = ap.parse_args(argv)
+    if a.check:
+        import spec as S
+        errs = check(S.load_valid(a.shot), G.load_params())
+        for e in errs:
+            print("picture check:", e)
+        print(f"shot {a.shot:02d}: picture check {'FAILED' if errs else 'ok'}")
+        return 1 if errs else 0
+    print(run(a.shot, a.out, a.stills))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

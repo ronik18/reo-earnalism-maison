@@ -243,6 +243,9 @@ def object_layer(spec, params, i, diagram_u8, tracks):
 def run(n: int, layer_dir: Path, out_dir: Path, stills=None, params_path=None) -> Path | list:
     params = G.load_params(params_path or G.PARAMS)
     spec = load_spec(n)
+    if spec.get("finish", {}).get("picture"):           # look proof v2: the whole shot is drawn by pictures.py
+        import pictures as P
+        return P.run(n, out_dir, stills=stills)
     layer = layer_dir / f"shot-{n:02d}-alpha.mov"
     tracks_p = layer_dir / f"shot-{n:02d}-tracks.json"
     errs = check(spec, params, layer, tracks_p)
@@ -317,6 +320,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.check:
         spec = load_spec(a.shot)
+        if spec.get("finish", {}).get("picture"):
+            import pictures as P
+            return P.main([str(a.shot), "--check"])
         errs = check(spec, G.load_params(), a.layers / f"shot-{a.shot:02d}-alpha.mov", a.layers / f"shot-{a.shot:02d}-tracks.json")
         for e in errs:
             print("finish check:", e)
