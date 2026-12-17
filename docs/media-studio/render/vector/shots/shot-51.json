@@ -1,10 +1,10 @@
 {
   "shot": 51,
   "template": "T7",
-  "duration": 13.2,
+  "duration": 15.9166,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 51; table 1 duration 13.2 s (S61-S62, 33 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 382 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "Could anything really do this?",
@@ -34,44 +34,57 @@
       "t": 0.0,
       "anchor": "t",
       "action": "question",
-      "text": "question"
+      "text": "question",
+      "t_plan": 0.0
     },
     {
-      "t": 2.4,
+      "t": 3.065,
       "anchor": "energy",
       "action": "lead",
-      "text": "lead"
+      "text": "lead",
+      "t_plan": 2.4
     },
     {
-      "t": 4.4,
+      "t": 5.145,
       "anchor": "2.14",
       "action": "energy",
-      "text": "energy"
+      "text": "energy",
+      "t_plan": 4.4
     },
     {
-      "t": 7.2,
+      "t": 8.745,
       "anchor": "equals",
       "action": "equals",
-      "text": "equals"
+      "text": "equals",
+      "t_plan": 7.2
     },
     {
-      "t": 8.0,
+      "t": 9.745,
       "anchor": "360",
       "action": "years",
-      "text": "years"
+      "text": "years",
+      "t_plan": 8.0
     },
     {
-      "t": 10.0,
+      "t": 12.345,
       "anchor": "world's",
       "action": "world",
-      "text": "world"
+      "text": "world",
+      "t_plan": 10.0
     },
     {
-      "t": 12.4,
+      "t": 13.8166,
       "anchor": "2024",
       "action": "rate",
-      "text": "rate"
+      "text": "rate",
+      "t_plan": 12.4
     }
   ],
-  "notes": "One sentence built word by word over three lines at reading size (a single line at this size would not fit the frame). '10^29' is typeset as a superscript. No bars."
+  "notes": "One sentence built word by word over three lines at reading size (a single line at this size would not fit the frame). '10^29' is typeset as a superscript. No bars.",
+  "duration_plan": 13.2,
+  "frames": 382,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 6 (rate) moved from 14.465 to 13.8166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

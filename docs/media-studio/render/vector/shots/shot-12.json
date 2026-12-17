@@ -1,10 +1,10 @@
 {
   "shot": 12,
   "template": "T7",
-  "duration": 8.8,
+  "duration": 6.875,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 12; table 1 duration 8.8 s (S14, 22 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 165 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "ground held still",
@@ -28,31 +28,36 @@
     {
       "t": 0.0,
       "anchor": "t",
-      "action": "full_bar"
+      "action": "full_bar",
+      "t_plan": 0.0
     },
     {
-      "t": 2.4,
+      "t": 1.71,
       "anchor": "stopped",
       "action": "ground_label",
-      "text": "ground"
+      "text": "ground",
+      "t_plan": 2.4
     },
     {
-      "t": 3.2,
+      "t": 2.75,
       "anchor": "weight",
       "action": "weight_label",
-      "text": "weight"
+      "text": "weight",
+      "t_plan": 3.2
     },
     {
-      "t": 5.2,
+      "t": 4.19,
       "anchor": "rise",
       "action": "zoom",
-      "text": "zoom"
+      "text": "zoom",
+      "t_plan": 5.2
     },
     {
-      "t": 7.2,
+      "t": 4.775,
       "anchor": "third",
       "action": "rise_label",
-      "text": "third"
+      "text": "third",
+      "t_plan": 7.2
     }
   ],
   "notes": "The full weight bar is drawn first with no label of its own (the plan words it 'at 100 per cent' as a description, not a label); the rise is its own bar on the zoomed axis, one third of the way to 0.5 per cent. The zoom frame on the end of the full bar is exaggerated in width so it can be seen; it is not a scale.",
@@ -72,5 +77,11 @@
         "value": 0.3333
       }
     ]
-  }
+  },
+  "duration_plan": 8.8,
+  "frames": 165,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 4 (rise_label) moved from 5.47 to 4.775: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

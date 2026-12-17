@@ -133,6 +133,8 @@ class Reg:
     check_safe: bool = True
     static: bool = True
     content: bool = True      # counts toward the fill rule (corner tag, credit and ambient background do not)
+    run: float = 0.0          # entrance length in seconds (0 = present from the first frame); used by the dwell check (K3)
+    ambient: bool = False     # dropped in a transparent render (dot field, star dots)
 
 
 @lru_cache(maxsize=None)
@@ -189,7 +191,7 @@ class Ctx:
         self.items.append((float(start), anim))
 
     def show(self, mob, t, run=K.EASE_IN_RUN, rise=K.SHIFT, slide=None, until=None, kind="gfx", name="", safe=True,
-             content=True):
+             content=True, ambient=False):
         """Add mob, hidden until time t, then a calm eased entrance: fade plus a short travel, 0.4 to 0.6 s."""
         self.mobs.append(mob)
         run = min(max(run, K.ENTER_MIN), K.ENTER_MAX)
@@ -197,7 +199,8 @@ class Ctx:
         if run < 0.25:
             raise LayoutError(f"cue at {t} leaves only {run:.2f} s to appear in a {self.dur} s shot")
         self.add(t, Reveal(mob, run_time=run, rise=rise, slide=slide))
-        r = Reg(mob, float(t), until, kind, name or getattr(mob, "_key", type(mob).__name__), safe, content=content)
+        r = Reg(mob, float(t), until, kind, name or getattr(mob, "_key", type(mob).__name__), safe, content=content, run=run,
+                ambient=ambient)
         self.reg.append(r)
         self._by_mob[id(mob)] = r
         return mob
@@ -216,10 +219,18 @@ class Ctx:
         kw.setdefault("rise", 0.15)
         return self.show(mob, t, kind="text", **kw)
 
-    def static(self, mob, kind="gfx", name="", safe=True):
-        """Present from the first frame (no reveal): only for the shared background."""
+    def static(self, mob, kind="gfx", name="", safe=True, ambient=True):
+        """Present from the first frame (no reveal): the shared background (counts for nothing, dropped when transparent)."""
         self.mobs.append(mob)
-        self.reg.append(Reg(mob, 0.0, None, kind, name, safe, content=False))
+        self.reg.append(Reg(mob, 0.0, None, kind, name, safe, content=False, ambient=ambient))
+        return mob
+
+    def base(self, mob, kind="gfx", name="", safe=True, content=True):
+        """K2: part of the base picture, drawn from frame 0 (axes, ground, planet, empty bars, slots). Only facts are revealed on cue."""
+        self.mobs.append(mob)
+        r = Reg(mob, 0.0, None, kind, name or type(mob).__name__, safe, content=content)
+        self.reg.append(r)
+        self._by_mob[id(mob)] = r
         return mob
 
     def moving(self, mob, t0=0.0, kind="gfx", name=""):
@@ -426,6 +437,71 @@ def _bbox(m):
     return (m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
 
 
+
+def _curves(m, n=28):
+    """Stroke-only curves (Line, Arc, Arrow family members with no fill) of a mobject, as arrays of sample points."""
+    from manim import Line as _L, Arc as _A
+    out = []
+    for f in m.get_family():
+        if isinstance(f, (_L, _A)) and f.get_fill_opacity() == 0 and f.get_stroke_width() > 0 and len(f.points) >= 4:
+            if isinstance(f, _L) and not isinstance(f, _A):
+                pts = np.array([f.get_start(), f.get_end()])
+                pts = np.array([pts[0] + (pts[1] - pts[0]) * a for a in np.linspace(0, 1, 9)])
+            else:
+                pts = np.array([f.point_from_proportion(a) for a in np.linspace(0, 1, n)])
+            out.append((type(f).__name__, pts[:, :2]))
+    return out
+
+
+def _live(a, b):
+    a1 = a.t1 if a.t1 is not None else 1e9
+    b1 = b.t1 if b.t1 is not None else 1e9
+    return not (a.t0 >= b1 or b.t0 >= a1)
+
+
+def _curve_clearance(ctx):
+    """K4: text against strokes, strokes against the case tag, arc against arc, all with a 12 px margin. Positions are the
+    built (initial) ones; a mobject that moves is checked where it starts, and its stand-in box is not examined."""
+    m = K.CLEAR_PX / K.PX_PER_UNIT
+    errs = []
+    gfx = [(r, _curves(r.mob)) for r in ctx.reg if r.kind == "gfx" and hasattr(r.mob, "get_family") and r.name not in ("credit",)]
+    gfx = [(r, c) for r, c in gfx if c]
+    texts = [r for r in ctx.reg if r.kind == "text" and hasattr(r.mob, "get_left")]
+    for tr in texts:
+        l, rt, b, t = _bbox(tr.mob)
+        tag = tr.name.startswith("corner-tag")
+        if tag:
+            l, rt, b, t = l - 0.3, rt + 0.3, b - 0.14, t + 0.14
+        for gr, cs in gfx:
+            if not (tag or _live(tr, gr)) or (not tag and gr.mob is tr.mob):
+                continue
+            if hasattr(gr.mob, "get_family") and tr.mob in gr.mob.get_family():
+                continue
+            if gr.name.startswith("underline:"):      # an emphasis rule under its own word
+                continue
+            for nm, pts in cs:
+                if np.any((pts[:, 0] > l - m) & (pts[:, 0] < rt + m) & (pts[:, 1] > b - m) & (pts[:, 1] < t + m)):
+                    errs.append(f"clearance: {'tag' if tag else 'text'} {tr.name} / {nm} of {gr.name}")
+                    break
+    for i, (ra, ca) in enumerate(gfx):
+        for rb, cb in gfx[i + 1:]:
+            if not _live(ra, rb) or ra.mob is rb.mob or ra.name.startswith("ring-mark:") or rb.name.startswith("ring-mark:"):
+                continue
+            for na, pa in ca:
+                if na == "Line" or na == "DashedLine":
+                    continue
+                for nb, pb in cb:
+                    if nb in ("Line", "DashedLine"):
+                        continue
+                    d = np.min(np.linalg.norm(pa[:, None, :] - pb[None, :, :], axis=2))
+                    if d < m:
+                        errs.append(f"clearance: arc {ra.name} / arc {rb.name} ({d * K.PX_PER_UNIT:.0f} px)")
+                        break
+                else:
+                    continue
+                break
+    return errs
+
 def check_layout(ctx, raise_=True):
     errs, warns = [], []
     for r in ctx.reg:
@@ -444,6 +520,15 @@ def check_layout(ctx, raise_=True):
             bl, br, bb, bt = _bbox(b.mob)
             if min(ar, br) - max(al, bl) > 0.02 and min(at, bt) - max(ab, bb) > 0.02:
                 errs.append(f"text overlap: {a.name} / {b.name}")
+    # K3: every text the plan requires is fully visible (after its entrance) for at least MIN_DWELL_S
+    for r in (texts if ctx.dur >= 2.5 else []):      # a shot under 2.5 s cannot hold 1.5 s after an entrance: its text starts at 0
+        if r.name.startswith("corner-tag") or r.name in ("credit", "settled tag") or r.t0 <= 0 and r.run == 0:
+            continue
+        end = r.t1 if r.t1 is not None else ctx.dur
+        seen = end - (r.t0 + r.run)
+        if seen < K.MIN_DWELL_S - 1e-6:
+            errs.append(f"dwell: {r.name} fully visible only {max(seen, 0):.2f} s (needs {K.MIN_DWELL_S}); reveal it earlier")
+    errs.extend(_curve_clearance(ctx))
     for key, fs in ctx.text_sizes:
         cap = fs * K.CAP_PX_PER_FS / K.HEIGHT_PX
         floor = K.CAP_CREDIT_MIN if key == ctx.spec.get("credit") else K.CAP_BODY_MIN

@@ -1,10 +1,10 @@
 {
   "shot": 14,
   "template": "T3",
-  "duration": 14.7,
+  "duration": 11.625,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 14; table 1 duration 14.7 s (S16, 33 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 279 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "ground: stopped",
@@ -33,49 +33,63 @@
       "t": 0.0,
       "anchor": "t",
       "action": "ground",
-      "text": "ground"
+      "text": "ground",
+      "t_plan": 0.0
     },
     {
-      "t": 2.4,
+      "t": 1.385,
       "anchor": "final",
       "action": "not_final",
-      "text": "final"
+      "text": "final",
+      "t_plan": 2.4
     },
     {
-      "t": 3.2,
+      "t": 2.545,
       "anchor": "spin",
       "action": "spin_label",
-      "text": "spin"
+      "text": "spin",
+      "t_plan": 3.2
     },
     {
-      "t": 5.2,
+      "t": 4.745,
       "anchor": "air",
       "action": "arrow_air",
-      "text": "air"
+      "text": "air",
+      "t_plan": 5.2
     },
     {
-      "t": 6.0,
+      "t": 5.465,
       "anchor": "sea",
       "action": "arrow_sea",
-      "text": "sea"
+      "text": "sea",
+      "t_plan": 6.0
     },
     {
-      "t": 7.2,
+      "t": 6.105,
       "anchor": "core",
       "action": "arrow_core",
-      "text": "core"
+      "text": "core",
+      "t_plan": 7.2
     },
     {
-      "t": 10.0,
+      "t": 8.545,
       "anchor": "hand",
-      "action": "ground_arrow_start"
+      "action": "ground_arrow_start",
+      "t_plan": 10.0
     },
     {
-      "t": 12.8,
+      "t": 9.525,
       "anchor": "ground",
       "action": "ground_arrow_label",
-      "text": "conserved"
+      "text": "conserved",
+      "t_plan": 12.8
     }
   ],
-  "notes": "Ground slab stopped; arrows for air, sea and core all point east (none ever west); the east arrow grows inside the ground slab from 10.0 and carries 'spin is conserved' at 12.8. The plan says the arrows are 'turning'; they are drawn as straight east arrows so that no arrow can read as westward."
+  "notes": "Ground slab stopped; arrows for air, sea and core all point east (none ever west); the east arrow grows inside the ground slab from 10.0 and carries 'spin is conserved' at 12.8. The plan says the arrows are 'turning'; they are drawn as straight east arrows so that no arrow can read as westward.",
+  "duration_plan": 14.7,
+  "frames": 279,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 7 (ground_arrow_label) moved from 9.785 to 9.525: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

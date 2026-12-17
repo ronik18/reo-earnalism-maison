@@ -14,6 +14,7 @@ class ShotScene(Scene):
     spec: dict = None
     still_times: list = None       # seconds; when set, frames are written instead of a video
     still_dir: Path = None
+    transparent: bool = False      # compositor layer: no ground, no ambient dots or stars
     report_path: Path = None       # when set, write the layout report here and do not raise on layout errors
 
     def construct(self):
@@ -27,6 +28,12 @@ class ShotScene(Scene):
             ctx.mobs.append(tag)       # on top of everything else
         if spec.get("credit"):
             kit.credit_line(ctx, spec["credit"])
+        if self.transparent:
+            drop = {id(r.mob) for r in ctx.reg if r.ambient}
+            ctx.mobs = [m for m in ctx.mobs if id(m) not in drop]
+            ctx.items = [(t, a) for t, a in ctx.items if id(a.mobject) not in drop and not (hasattr(a, "mobject") and any(
+                id(x) in drop for x in [a.mobject]))]
+            ctx.reg = [r for r in ctx.reg if not r.ambient]
         errs = kit.check_layout(ctx, raise_=self.report_path is None)
         if self.report_path is not None:
             import json

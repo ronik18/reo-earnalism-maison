@@ -1,10 +1,10 @@
 {
   "shot": 10,
   "template": "T7",
-  "duration": 10.8,
+  "duration": 10.3333,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 10; table 1 duration 10.8 s (S11-S12, 27 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 248 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "0",
@@ -29,52 +29,57 @@
   },
   "cues": [
     {
-      "t": 0.4,
+      "t": 0.365,
       "anchor": "scale",
       "action": "axis",
       "text": [
         "zero",
         "unit"
-      ]
+      ],
+      "t_plan": 0.4
     },
     {
-      "t": 1.2,
+      "t": 1.165,
       "anchor": "equator's",
       "action": "bar",
       "text": "equator",
       "args": {
         "bar": "equator"
-      }
+      },
+      "t_plan": 1.2
     },
     {
-      "t": 3.2,
+      "t": 2.845,
       "anchor": "four",
       "action": "bracket",
-      "text": "ratio"
+      "text": "ratio",
+      "t_plan": 3.2
     },
     {
-      "t": 4.4,
+      "t": 3.965,
       "anchor": "fastest",
       "action": "bar",
       "text": "wind",
       "args": {
         "bar": "wind"
-      }
+      },
+      "t_plan": 4.4
     },
     {
-      "t": 7.6,
+      "t": 7.245,
       "anchor": "that",
       "action": "card",
-      "text": "card"
+      "text": "card",
+      "t_plan": 7.6
     },
     {
-      "t": 10.4,
+      "t": 9.645,
       "anchor": "forecast",
-      "action": "strike",
-      "dur": 0.4
+      "action": "emphasis",
+      "t_plan": 10.4
     }
   ],
-  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label follows the contract (es03: 'fastest wind NASA lists for today's Earth: 100 m/s'); the plan's cue text has the shorter 'fastest wind NASA lists: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at 10.4 the word 'forecast' is struck through.",
+  "notes": "Both bars start on one zero rule in m/s and are drawn in the true ratio 465 : 100. The wind label follows the contract (es03: 'fastest wind NASA lists for today's Earth: 100 m/s'); the plan's cue text has the shorter 'fastest wind NASA lists: 100 m/s'. The plan puts the bracket (3.2) before the wind bar (4.4): the bracket spans the equator bar and a short dashed mark shows the length the wind bar will have. At 7.6 the card replaces the bracket; at the word 'forecast' (plan: struck out) it is emphasised instead: the word turns amber and a rule is drawn under it. A strike line over the word read as an error in the first render, so the plan's strike treatment is replaced by an emphasis that cannot be read as a mistake; the plan's strings are unchanged.",
   "chart": {
     "axis_min": 0,
     "axis_max": 465,
@@ -91,5 +96,8 @@
         "value": 100
       }
     ]
-  }
+  },
+  "duration_plan": 10.8,
+  "frames": 248,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
 }

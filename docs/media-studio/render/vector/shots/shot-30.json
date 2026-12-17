@@ -1,10 +1,10 @@
 {
   "shot": 30,
   "template": "T7",
-  "duration": 16.4,
+  "duration": 15.0416,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 30; table 1 duration 16.4 s (S34, 41 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 361 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "A real example of a long day",
@@ -31,48 +31,59 @@
       "t": 0.0,
       "anchor": "t",
       "action": "title",
-      "text": "title"
+      "text": "title",
+      "t_plan": 0.0
     },
     {
-      "t": 3.6,
+      "t": 2.195,
       "anchor": "moon",
-      "action": "moon"
+      "action": "moon",
+      "t_plan": 3.6
     },
     {
-      "t": 5.6,
+      "t": 3.955,
       "anchor": "air",
       "action": "caption",
-      "text": "air"
+      "text": "air",
+      "t_plan": 5.6
     },
     {
-      "t": 6.4,
+      "t": 5.035,
       "anchor": "day",
-      "action": "day_bar"
+      "action": "day_bar",
+      "t_plan": 6.4
     },
     {
-      "t": 7.6,
+      "t": 6.035,
       "anchor": "twenty-nine",
       "action": "day_label",
-      "text": "day"
+      "text": "day",
+      "t_plan": 7.6
     },
     {
-      "t": 10.4,
+      "t": 7.915,
       "anchor": "nasa",
       "action": "temp_frame",
-      "text": "nasa"
+      "text": "nasa",
+      "t_plan": 10.4
     },
     {
-      "t": 13.6,
+      "t": 10.275,
       "anchor": "minus",
       "action": "label_min",
-      "text": "min"
+      "text": "min",
+      "t_plan": 13.6
     },
     {
-      "t": 14.8,
+      "t": 12.195,
       "anchor": "plus",
       "action": "label_max",
-      "text": "max"
+      "text": "max",
+      "t_plan": 14.8
     }
   ],
-  "notes": "The Moon is a plain grey disc (no craters, no map). The day bar and the temperature bar are single-colour; the temperature bar carries the Moon's equator range with the NASA credit in its caption and no colour scale. Nothing here is Earth's range."
+  "notes": "The Moon is a plain grey disc (no craters, no map). The day bar and the temperature bar are single-colour; the temperature bar carries the Moon's equator range with the NASA credit in its caption and no colour scale. Nothing here is Earth's range.",
+  "duration_plan": 16.4,
+  "frames": 361,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
 }

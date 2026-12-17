@@ -1,10 +1,10 @@
 {
   "shot": 39,
   "template": "T7",
-  "duration": 12.0,
+  "duration": 11.9166,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 39; table 1 duration 12.0 s (S46, 30 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 286 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "limiting case: no motion in the core at all",
@@ -28,36 +28,47 @@
   "cues": [
     {
       "t": 0.0,
-      "anchor": "one",
+      "anchor": "t",
       "action": "tag",
       "text": [
         "limiting",
         "zero"
-      ]
+      ],
+      "t_plan": 0.0
     },
     {
-      "t": 1.2,
+      "t": 1.655,
       "anchor": "lecture",
       "action": "source",
-      "text": "source"
+      "text": "source",
+      "t_plan": 1.2
     },
     {
-      "t": 4.8,
+      "t": 4.855,
       "anchor": "no",
       "action": "words",
-      "text": "words"
+      "text": "words",
+      "t_plan": 4.8
     },
     {
-      "t": 8.8,
+      "t": 7.735,
       "anchor": "fade",
-      "action": "fill"
+      "action": "fill",
+      "t_plan": 8.8
     },
     {
-      "t": 11.2,
+      "t": 9.8166,
       "anchor": "30,000",
       "action": "marker",
-      "text": "end"
+      "text": "end",
+      "t_plan": 11.2
     }
   ],
-  "notes": "The tag and the timescale bar are on screen from the first frame; the '0' end marker with them, the '30,000 years' marker at the word. The plan's cue text for the source line is 'Deguen and Lasbleis'; the contract's full line 'Deguen and Lasbleis, lecture notes' is shown. The bar only fills; no picture of any field."
+  "notes": "The tag and the timescale bar are on screen from the first frame; the '0' end marker with them, the '30,000 years' marker at the word. The plan's cue text for the source line is 'Deguen and Lasbleis'; the contract's full line 'Deguen and Lasbleis, lecture notes' is shown. The bar only fills; no picture of any field.",
+  "duration_plan": 12.0,
+  "frames": 286,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 4 (marker) moved from 9.935 to 9.8166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

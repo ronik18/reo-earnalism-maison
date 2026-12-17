@@ -1,10 +1,10 @@
 {
   "shot": 25,
   "template": "T7",
-  "duration": 6.8,
+  "duration": 6.5,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 25; table 1 duration 6.8 s (S30, 17 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 156 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "the same drift",
@@ -27,25 +27,32 @@
       "t": 0.0,
       "anchor": "t",
       "action": "bar_drift",
-      "text": "drift"
+      "text": "drift",
+      "t_plan": 0.0
     },
     {
-      "t": 2.0,
+      "t": 1.59,
       "anchor": "today's",
       "action": "bar_spin",
-      "text": "spin"
+      "text": "spin",
+      "t_plan": 2.0
     },
     {
-      "t": 4.0,
+      "t": 3.11,
       "anchor": "nasa's",
       "action": "sum_bar",
-      "text": "sum"
+      "text": "sum",
+      "t_plan": 4.0
     },
     {
-      "t": 5.2,
+      "t": 5.11,
       "anchor": "almost",
-      "action": "check"
+      "action": "check",
+      "t_plan": 5.2
     }
   ],
-  "notes": "The plan's cue text calls the first bar 'the same drift' and its content text 'the Sun's drift'; the contract (es06) says 'the Sun's drift', which is used. No number is on the bars. The lengths are schematic and unlabelled (the Sun's drift is about four minutes of 24 hours, a sliver that could not be seen at true scale); the row gives no 'not to scale' caption to add."
+  "notes": "The plan's cue text calls the first bar 'the same drift' and its content text 'the Sun's drift'; the contract (es06) says 'the Sun's drift', which is used. No number is on the bars. The lengths are schematic and unlabelled (the Sun's drift is about four minutes of 24 hours, a sliver that could not be seen at true scale); the row gives no 'not to scale' caption to add.",
+  "duration_plan": 6.8,
+  "frames": 156,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
 }

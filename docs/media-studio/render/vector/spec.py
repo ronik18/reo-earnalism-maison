@@ -9,12 +9,14 @@ import json
 import re
 from pathlib import Path
 
-from tokens import CASE_TAGS, MAX_STILL_GAP_S
+from tokens import CASE_TAGS, MAX_STILL_GAP_S, MIN_DWELL_S, ENTER_MAX
+
+DWELL_START = MIN_DWELL_S + ENTER_MAX      # a text cue starts at least this long before the end of the shot (K3)
 
 TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues",
-            "params", "chart", "timing", "notes", "credit"}
+            "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log"}
 REQUIRED = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues"}
-CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts"}
+CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts", "t_plan", "dur_plan"}
 
 # Allowed cue verbs per template (the scene for each template implements exactly these). A template with
 # params.variant uses the verbs of "TEMPLATE:variant"; without a variant, the plain template entry.
@@ -30,7 +32,7 @@ ACTIONS = {
     "T5": {"section", "arrow_centrifugal", "arrow_spin", "timeline", "marker", "tag", "label"},
     "T6": {"title", "earth_and_stars", "turn", "label_star", "sun_line", "label_sun"},
     "T7": {"title", "bar", "bracket", "align_zero"},
-    "T7:speeds": {"axis", "bar", "bracket", "card", "strike"},
+    "T7:speeds": {"axis", "bar", "bracket", "card", "emphasis"},
     "T7:zoom": {"full_bar", "ground_label", "weight_label", "zoom", "rise_label"},
     "T7:sum": {"bar_drift", "bar_spin", "sum_bar", "check"},
     "T7:moon": {"title", "moon", "caption", "day_bar", "day_label", "temp_frame", "label_min", "label_max"},
@@ -171,6 +173,9 @@ def problems(spec: dict) -> list[str]:
         if t < last_t - 1e-9:
             p.append(f"{where}: cue time {t} is earlier than the cue before ({last_t}); cues must be in order")
         last_t = max(last_t, t)
+        if cue_keys_used(c) and t > max(dur - DWELL_START, 0.0) + 1e-9:
+            p.append(f"{where}: text shown at {t} leaves under {MIN_DWELL_S} s fully visible in a {dur} s shot "
+                     f"(latest start {max(dur - DWELL_START, 0.0):.2f}); reveal it earlier")
         for key in cue_keys_used(c):
             if key not in strings:
                 p.append(f"{where}: text key {key!r} is not in strings")

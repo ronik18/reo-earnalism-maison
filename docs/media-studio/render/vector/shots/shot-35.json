@@ -1,10 +1,10 @@
 {
   "shot": 35,
   "template": "T3",
-  "duration": 12.6,
+  "duration": 12.2083,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 35; table 1 duration 12.6 s (S41, 29 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 293 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "Today's broad pattern of winds",
@@ -30,49 +30,62 @@
   },
   "cues": [
     {
-      "t": 0.0,
+      "t": 0.1883,
       "anchor": "today's",
       "action": "heading",
-      "text": "heading"
+      "text": "heading",
+      "t_plan": 0.0
     },
     {
-      "t": 4.0,
+      "t": 3.9483,
       "anchor": "earth's",
       "action": "tile",
-      "text": "size"
+      "text": "size",
+      "t_plan": 4.0
     },
     {
-      "t": 4.8,
+      "t": 5.3483,
       "anchor": "rotation",
       "action": "tile",
-      "text": "rotation"
+      "text": "rotation",
+      "t_plan": 4.8
     },
     {
-      "t": 5.6,
+      "t": 6.3083,
       "anchor": "heating",
       "action": "tile",
-      "text": "heating"
+      "text": "heating",
+      "t_plan": 5.6
     },
     {
-      "t": 6.8,
+      "t": 7.1483,
       "anchor": "depth",
       "action": "tile",
-      "text": "depth"
+      "text": "depth",
+      "t_plan": 6.8
     },
     {
-      "t": 8.8,
+      "t": 8.9883,
       "anchor": "change",
       "action": "promote",
       "args": {
         "tile": "rotation"
-      }
+      },
+      "t_plan": 8.8
     },
     {
-      "t": 10.4,
+      "t": 10.1083,
       "anchor": "pattern",
       "action": "line",
-      "text": "line"
+      "text": "line",
+      "t_plan": 10.4
     }
   ],
-  "notes": "The plan's cue 10.4 says the line 'the pattern changes' appears; its content text and the contract give the whole line 'change the rotation and the pattern changes', which is shown. No wind arrows, no plate."
+  "notes": "The plan's cue 10.4 says the line 'the pattern changes' appears; its content text and the contract give the whole line 'change the rotation and the pattern changes', which is shown. No wind arrows, no plate.",
+  "duration_plan": 12.6,
+  "frames": 293,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 6 (line) moved from 10.3483 to 10.1083: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

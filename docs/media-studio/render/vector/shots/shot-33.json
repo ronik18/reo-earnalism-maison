@@ -1,10 +1,10 @@
 {
   "shot": 33,
   "template": "T3",
-  "duration": 12.8,
+  "duration": 14.0833,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 33; table 1 duration 12.8 s (S38-S39, 32 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 338 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "The weather",
@@ -27,50 +27,61 @@
   },
   "cues": [
     {
-      "t": 0.0,
+      "t": 0.2117,
       "anchor": "next",
       "action": "title",
-      "text": "title"
+      "text": "title",
+      "t_plan": 0.0
     },
     {
-      "t": 1.2,
+      "t": 1.8917,
       "anchor": "noaa's",
       "action": "noaa_label",
-      "text": "noaa"
+      "text": "noaa",
+      "t_plan": 1.2
     },
     {
-      "t": 3.6,
+      "t": 4.6117,
       "anchor": "heated",
       "action": "heat_band",
-      "text": "heated"
+      "text": "heated",
+      "t_plan": 3.6
     },
     {
-      "t": 5.6,
+      "t": 6.5317,
       "anchor": "without",
       "action": "rotation_off",
-      "text": "full"
+      "text": "full",
+      "t_plan": 5.6
     },
     {
-      "t": 8.0,
+      "t": 9.2517,
       "anchor": "circulate",
-      "action": "loop"
+      "action": "loop",
+      "t_plan": 8.0
     },
     {
-      "t": 9.2,
+      "t": 10.2917,
       "anchor": "poles",
-      "action": "pole_end"
+      "action": "pole_end",
+      "t_plan": 9.2
     },
     {
-      "t": 10.4,
+      "t": 11.0117,
       "anchor": "equator",
-      "action": "equator_end"
+      "action": "equator_end",
+      "t_plan": 10.4
     },
     {
-      "t": 11.6,
+      "t": 11.9717,
       "anchor": "simple",
       "action": "simple_label",
-      "text": "simple"
+      "text": "simple",
+      "t_plan": 11.6
     }
   ],
-  "notes": "The one circulation drawing the contract allows: a single cell on a quarter of a plain planet, up at the equator end, poleward aloft, down at the pole end, back along the surface; no other wind picture. The short label of the plan (1.2) is replaced by the full contract label at 5.6 ('no rotation'). The poles and equator ends are marked with rings, unlabelled (the plan gives them no text). The arrows run along a meridian (equator to pole), not east or west."
+  "notes": "The one circulation drawing the contract allows: a single cell on a quarter of a plain planet, up at the equator end, poleward aloft, down at the pole end, back along the surface; no other wind picture. The short label of the plan (1.2) is replaced by the full contract label at 5.6 ('no rotation'). The poles and equator ends are marked with rings, unlabelled (the plan gives them no text). The arrows run along a meridian (equator to pole), not east or west.",
+  "duration_plan": 12.8,
+  "frames": 338,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
 }

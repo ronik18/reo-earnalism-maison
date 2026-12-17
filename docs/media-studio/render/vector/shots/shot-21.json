@@ -1,10 +1,10 @@
 {
   "shot": 21,
   "template": "T6",
-  "duration": 9.6,
+  "duration": 11.125,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 21 (T6 Orbit); table 1 duration 9.6 s (S25-S26, 24 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "timing": "measured: duration and cue times from timing-v1.json (frames 267 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "The sky",
@@ -27,40 +27,50 @@
   },
   "cues": [
     {
-      "t": 0.0,
+      "t": 0.1833,
       "anchor": "first",
       "action": "title",
-      "text": "title"
+      "text": "title",
+      "t_plan": 0.0
     },
     {
-      "t": 1.2,
+      "t": 1.9033,
       "anchor": "today",
-      "action": "earth_and_stars"
+      "action": "earth_and_stars",
+      "t_plan": 1.2
     },
     {
-      "t": 2.0,
+      "t": 3.1833,
       "anchor": "turn",
       "action": "turn",
-      "dur": 2.0
+      "dur": 2.0,
+      "t_plan": 2.0,
+      "dur_plan": 2.0
     },
     {
-      "t": 4.0,
+      "t": 4.7433,
       "anchor": "23",
       "action": "label_star",
-      "text": "sidereal"
+      "text": "sidereal",
+      "t_plan": 4.0
     },
     {
-      "t": 6.4,
+      "t": 8.1833,
       "anchor": "sun",
       "action": "sun_line",
-      "text": "exaggerated"
+      "text": "exaggerated",
+      "t_plan": 6.4
     },
     {
-      "t": 7.2,
+      "t": 8.8233,
       "anchor": "24",
       "action": "label_sun",
-      "text": "solar"
+      "text": "solar",
+      "t_plan": 7.2
     }
   ],
-  "notes": "Pole-on schematic: a plain Earth disc (no map), invented star dots (no constellation), one turn against a fixed star direction, then a further exaggerated angle to the Sun line. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown."
+  "notes": "Pole-on schematic: a plain Earth disc (no map), invented star dots (no constellation), one turn against a fixed star direction, then a further exaggerated angle to the Sun line. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown.",
+  "duration_plan": 9.6,
+  "frames": 267,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
 }

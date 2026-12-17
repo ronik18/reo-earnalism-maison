@@ -1,12 +1,17 @@
 {
   "shot": 11,
   "template": "T7",
-  "duration": 8.0,
+  "duration": 7.0416,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 11 (T7 Comparison); table 1 duration 8.0 s (S13, 20 words)",
-  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
-  "plan_text": ["Case 1: the ground stops", "Nothing would be flung into space", "escape speed",
-                "speed of the ground at the equator", "24 x"],
+  "timing": "measured: duration and cue times from timing-v1.json (frames 169 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "Nothing would be flung into space",
+    "escape speed",
+    "speed of the ground at the equator",
+    "24 x"
+  ],
   "strings": {
     "case_tag": "Case 1: the ground stops",
     "title": "Nothing would be flung into space",
@@ -14,15 +19,72 @@
     "ground": "speed of the ground at the equator",
     "ratio": "24 x"
   },
-  "chart": {"axis_min": 0, "axis_max": 24, "orientation": "horizontal", "data_row": "A2.10, F-07.2",
-            "bars": [{"id": "escape", "value": 24}, {"id": "ground", "value": 1}]},
-  "params": {"scale_ratio": 24},
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 24,
+    "orientation": "horizontal",
+    "data_row": "A2.10, F-07.2",
+    "bars": [
+      {
+        "id": "escape",
+        "value": 24
+      },
+      {
+        "id": "ground",
+        "value": 1
+      }
+    ]
+  },
+  "params": {
+    "scale_ratio": 24
+  },
   "cues": [
-    {"t": 0.0, "anchor": "t",          "action": "title",      "text": "title"},
-    {"t": 2.8, "anchor": "escape",     "action": "bar",        "text": "escape", "args": {"bar": "escape"}},
-    {"t": 4.0, "anchor": "twenty-four", "action": "bracket",   "text": "ratio"},
-    {"t": 6.4, "anchor": "ground",     "action": "bar",        "text": "ground", "args": {"bar": "ground"}},
-    {"t": 7.6, "anchor": "equator",    "action": "align_zero"}
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "title",
+      "text": "title",
+      "t_plan": 0.0
+    },
+    {
+      "t": 2.6717,
+      "anchor": "escape",
+      "action": "bar",
+      "text": "escape",
+      "args": {
+        "bar": "escape"
+      },
+      "t_plan": 2.8
+    },
+    {
+      "t": 3.7517,
+      "anchor": "twenty-four",
+      "action": "bracket",
+      "text": "ratio",
+      "t_plan": 4.0
+    },
+    {
+      "t": 4.9416,
+      "anchor": "ground",
+      "action": "bar",
+      "text": "ground",
+      "args": {
+        "bar": "ground"
+      },
+      "t_plan": 6.4
+    },
+    {
+      "t": 6.1117,
+      "anchor": "equator",
+      "action": "align_zero",
+      "t_plan": 7.6
+    }
   ],
-  "notes": "Bar lengths are drawn in the true ratio 24 : 1 (escape speed over the equator's speed, A2.10); no other number is shown. Both bars start on one zero rule."
+  "notes": "Bar lengths are drawn in the true ratio 24 : 1 (escape speed over the equator's speed, A2.10); no other number is shown. Both bars start on one zero rule.",
+  "duration_plan": 8.0,
+  "frames": 169,
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "retime_log": [
+    "cue 3 (bar) moved from 5.5517 to 4.9416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
 }

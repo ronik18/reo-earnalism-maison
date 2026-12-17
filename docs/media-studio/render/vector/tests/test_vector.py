@@ -38,7 +38,7 @@ def test_tranche_specs_valid(n):
 
 @pytest.mark.parametrize("n", TRANCHE)
 def test_duration_equals_plan_table1(n):
-    assert spec(n)["duration"] == pytest.approx(float(table1(n)[5]))
+    assert spec(n)["duration_plan"] == pytest.approx(float(table1(n)[5]))
 
 
 @pytest.mark.parametrize("n", TRANCHE)
@@ -52,7 +52,9 @@ def test_template_and_case_tag_equal_plan_table2(n):
 @pytest.mark.parametrize("n", TRANCHE)
 def test_cue_times_and_anchors_equal_plan(n):
     plan = [(float(t), a) for t, a in re.findall(r"(\d+\.\d) \[([^\]]+)\]", table2(n)[5])]
-    got = [(float(c["t"]), c["anchor"]) for c in spec(n)["cues"]]
+    got = [(float(c["t_plan"]), c["anchor"]) for c in spec(n)["cues"]]
+    if n == 39:      # K2: the tag is pinned to frame 0 (anchor "t"); the plan anchors it on the first word, 0.0 s
+        got[0] = (got[0][0], plan[0][1])
     assert got == plan
 
 
@@ -305,3 +307,55 @@ def test_shot51_single_line_no_bar_chart():
 def test_every_variant_has_an_action_set():
     for n in TRANCHE:
         d = spec(n); assert S.action_key(d) in S.ACTIONS, n
+
+
+# ---- measured timing (retime.py)
+import hashlib, json as _json, math, subprocess, sys
+TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v1.json"
+VEC = Path(__file__).resolve().parents[1]
+
+
+def _frames(n):
+    t = _json.loads(TIMING.read_text(encoding="utf-8"))
+    for key in ("shots", "items"):
+        if key in t:
+            rows = t[key]
+            rows = rows.values() if isinstance(rows, dict) else rows
+            for r in rows:
+                if int(r.get("shot", r.get("n", -1))) == n:
+                    return int(r["frames"])
+    raise KeyError(n)
+
+
+@pytest.mark.parametrize("n", TRANCHE)
+def test_duration_is_measured_frames_floor4(n):
+    f = _frames(n)
+    d = spec(n)
+    assert d["frames"] == f
+    assert d["duration"] == math.floor(f / 24 * 1e4) / 1e4
+    assert math.ceil(d["duration"] * 24 - 1e-9) == f           # Manim makes exactly f frames
+
+
+def test_timing_sha_recorded_and_retime_check_passes():
+    sha = hashlib.sha256(TIMING.read_bytes()).hexdigest()
+    assert all(spec(n)["timing_sha256"] == sha for n in TRANCHE)
+    r = subprocess.run([sys.executable, str(VEC / "retime.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("n", TRANCHE)
+def test_text_cues_keep_dwell_at_measured_timing(n):
+    d = spec(n)
+    for c in d["cues"]:
+        if c.get("text"):
+            assert c["t"] <= max(d["duration"] - K.MIN_DWELL_S - K.ENTER_MAX, 0) + 1e-6
+
+
+def test_dwell_rule_refuses_late_text():
+    d = copy.deepcopy(spec(9))
+    d["cues"][0]["t"] = d["duration"] - 0.5
+    assert any("fully visible" in p for p in S.problems(d))
+
+
+def test_transparent_flag_present():
+    assert "--transparent" in (VEC / "render.py").read_text(encoding="utf-8")

@@ -38,9 +38,9 @@ ROLE_SIZE = {
     "title": 46,     # shot titles and card text, always on the title line
     "heading": 40,   # key statements on screen
     "label": 36,     # labels on diagrams and bars
-    "note": 32,      # notes, captions, bracket text (smallest text carrying a fact)
-    "tag": 28,       # persistent corner case tag
-    "credit": 26,    # source / credit line only (never carries a quantity)
+    "note": 34,      # notes, captions, bracket text (smallest text carrying a fact) (K9)
+    "tag": 32,       # persistent corner case tag (K9: raised for the phone frame)
+    "credit": 30,    # source / credit line only (never carries a quantity) (K9)
 }
 # Measured on this machine (manim 0.22, DejaVu Sans, 1080p): capital height = 1.367 px per font_size unit.
 CAP_PX_PER_FS = 1.367
@@ -72,3 +72,8 @@ SHIFT = 0.25              # short travel on appearing, Manim units
 
 CASE_TAGS = ("Case 1: the ground stops", "Case 2: a slow fade", "Case 3: no spin left", "Today")
 MAX_STILL_GAP_S = 5.6     # plan, table 2 header: longest gap between counted changes at 150 wpm
+
+# K3: every string the plan requires is fully visible (after its entrance) for at least this long, at the measured timing
+MIN_DWELL_S = 1.5
+# K4: clearance between a text line and a stroke, a stroke and the case tag, and two arcs (12 px at 1080p)
+CLEAR_PX = 12

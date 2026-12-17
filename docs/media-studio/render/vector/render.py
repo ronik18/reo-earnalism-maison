@@ -27,6 +27,8 @@ def main(argv=None):
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--transparent", action="store_true",
+                    help="transparent background (ProRes 4444 .mov with alpha), dot field and star dots left out, for compositing over a ground")
     ap.add_argument("--report", type=Path, help="write the layout report (fill, text sizes, errors) as JSON; layout errors do not stop the run")
     a = ap.parse_args(argv)
     spec = S.load_valid(a.shot)
@@ -38,10 +40,13 @@ def main(argv=None):
     cfg = dict(pixel_width=W, pixel_height=H, frame_rate=K.FPS, background_color=K.BG, media_dir=str(media),
                disable_caching=True, verbosity="WARNING", progress_bar="none", output_file=f"shot-{a.shot:02d}",
                write_to_movie=not (a.still or a.check), save_last_frame=False)
+    if a.transparent:
+        cfg.update(transparent=True, background_opacity=0.0, format="mov")
     t0 = time.time()
     with tempconfig(cfg):
         sc = ShotScene()
         sc.spec = spec
+        sc.transparent = a.transparent
         if a.still or a.check:
             sc.still_times = a.still or []
             sc.still_dir = a.out
@@ -52,8 +57,9 @@ def main(argv=None):
     if a.still or a.check:
         print(f"shot {a.shot:02d}: {'checked' if a.check else 'stills written'} in {dt:.1f} s")
         return 0
-    found = list(media.rglob(f"shot-{a.shot:02d}.mp4"))
-    dest = a.out / f"shot-{a.shot:02d}.mp4"
+    ext = "mov" if a.transparent else "mp4"
+    found = list(media.rglob(f"shot-{a.shot:02d}.{ext}"))
+    dest = a.out / f"shot-{a.shot:02d}{'-alpha' if a.transparent else ''}.{ext}"
     shutil.move(str(found[0]), dest)
     print(f"shot {a.shot:02d}: {dest} ({W}x{H} @ {K.FPS} fps, {spec['duration']} s planned) rendered in {dt:.1f} s")
     return 0
