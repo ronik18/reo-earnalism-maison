@@ -58,7 +58,7 @@ take the tool stops asking for regeneration and holds the passage for the owner,
 `--accept <passage id>="<reason>"` (recorded in the passage manifest and the `passages_checked` event; an
 accepted passage is joined but never counted as a pass). **Credits:** every run, passing or failing, records a
 `passages_checked` event with its `--credits`, so on a redo give the credits of that regeneration only (the
-account sums the events against the 60,000 monthly limit). When a scene passes it is joined to
+account sums the events; the plan's included credits are the limit, owner 17 Dec 2026). When a scene passes it is joined to
 `film/film-NN/voice/<scene>.wav` (the file `cue` reads; `film --shots` and `cue` need no narration job): the
 seam between passages is the take's own room tone (`eav.retime.room_tone`, −62 to −68 dBFS) sized by the
 punctuation that ends the passage (`।` or `?` 0.8–1.0 s, `!` 1.4–1.6 s, before a heading 2.5–3.0 s, each
@@ -82,7 +82,7 @@ with `voicecheck` and the owner's ear.
 3. **One take, redo only the failures** (owner choice, 26 Nov; best-of-three costs 45k credits per film
    and was rejected). Budget about 15,000–20,000 credits per 20-minute film (v4 costs about one
    credit per character: a 47 s Bengali scene take is about 656). A failed passage is regenerated from
-   the same tagged script (or a corrected one) as a new generation within the monthly 60,000 credits
+   the same tagged script (or a corrected one) as a new generation within the plan's included credits
    (a plan resets on the 23rd), never "retried" blindly.
 4. **Pauses are re-timed by punctuation (`retime`)** and filled with real room tone.
 5. **The redo gate (`voicecheck`)** decides which takes are redone; the owner's ear decides the film.
@@ -490,8 +490,13 @@ The owner approved ElevenLabs (Eleven v3, his Creator plan, whose paid tier carr
 commercial licence for generated audio) as the narration engine for these and future books,
 after the free Parler storyteller audition fell short of a natural, dramatic storytelling voice.
 
-- **Credits only, never money.** Use only the plan's included credits; at most 60,000 credits in a
-  calendar month without asking again; no top-ups, no overage, no usage-based billing.
+- **Credits only, never money.** Use only the plan's included credits; no top-ups, no overage, no
+  usage-based billing. Owner, 17 December 2026: "Allow narration credits, consider no monthly cap but
+  spend judiciously." That replaces the 24 November figure of at most 60,000 credits in a calendar
+  month without asking again: there is no monthly figure now, inside the plan's included credits.
+  Judicious means: read the account's usage before a batch, one generation per take, a short risky
+  passage first, a title's own ceiling (its contract's `hosted_credits_max`) still binds, and every
+  take's credits are logged.
 - **Words are the book's, exactly.** Eleven v3 audio tags (`[softly]`, `[sad]`, `[whispers]`,
   `[trembling voice]`, `[pause]` …) are inserted between the words as performance direction;
   no word is added, dropped, changed or reordered, and tags are stripped before any text check.
@@ -519,7 +524,7 @@ after the free Parler storyteller audition fell short of a natural, dramatic sto
    of the book text stay exactly where they are.
 3. **Generate one take per scene** with the owner-picked voice, `model eleven_v3`,
    generations 1 (never a second generation as a "retry": each one spends credits), the whole
-   tagged script in one call. Check the month stays within 60,000 credits first.
+   tagged script in one call. Read the account's usage first: the month must stay within the plan's included credits.
 4. **Download** each take as `<scene_id>.mp3` (a reel: `reel-N.mp3`) into one folder, and
    note the credits the generations used (account usage before and after).
 5. **Import:**
