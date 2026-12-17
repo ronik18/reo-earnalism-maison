@@ -41,7 +41,7 @@ All three take `--ledger` and `--policy` (defaults: the shared ledger and `refer
 
 Checked before any reservation: at most 40 claims or checklist items; media at most 10,000,000 bytes and 600
 seconds (ffprobe; media that cannot be probed is refused); text at most 400,000 bytes, each evidence excerpt at most
-24,000 bytes; output at most 8,192 tokens (economy 1,024), at least 24 per item; timeout 90 s, never above 300 s;
+24,000 bytes; output at most 8,192 tokens (economy 4,096), at least 24 per item; timeout 90 s, never above 300 s;
 thinking level medium. The media limits were 8,000,000 bytes and 120 s until 17 December 2026: a whole narration
 (about nine minutes) is heard in one request so that its joins are heard too; the reservation is unchanged, since
 it is the model's whole input ceiling whatever the media's length.

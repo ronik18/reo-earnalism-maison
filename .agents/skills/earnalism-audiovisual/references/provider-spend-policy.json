@@ -233,11 +233,11 @@
         "max_evidence_bytes_each": 24000,
         "max_items": 40,
         "max_output_tokens": 8192,
-        "economy_max_output_tokens": 1024,
+        "economy_max_output_tokens": 4096,
         "min_output_tokens_per_item": 24,
         "timeout_s": 90,
         "thinking_level": "medium",
-        "settings_note": "thinking_level medium and max_output_tokens 8192 since 17 Dec 2026: on the narration known-answer controls (production/audiovisual/earth-stops/voice/gemini-review/) minimal thinking caught none of five planted hearing defects and invented differences on clean takes; with high thinking and a 4096 cap one request ended at MAX_TOKENS with no answer. A setting is part of a review's identity: changing it makes a new review, never a cached one",
+        "settings_note": "thinking_level medium and max_output_tokens 8192 since 17 Dec 2026: on the narration known-answer controls (production/audiovisual/earth-stops/voice/gemini-review/) minimal thinking caught none of five planted hearing defects and invented differences on clean takes; with high thinking and a 4096 cap one request ended at MAX_TOKENS with no answer. A setting is part of a review's identity: changing it makes a new review, never a cached one. economy_max_output_tokens 4096 since 17 Dec 2026: at 1024 under medium thinking a five-claim review ended at MAX_TOKENS with no answer (856 thinking tokens; docs/media-studio/gemini/claims-calibration-20261217/); the output cap is a small part of a reservation, which is the model's whole input ceiling",
         "media_resolution": "default",
         "economy_media_resolution": "low",
         "max_media_seconds": 600

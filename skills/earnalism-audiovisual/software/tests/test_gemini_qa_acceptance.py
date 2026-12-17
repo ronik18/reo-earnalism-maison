@@ -88,3 +88,57 @@ def test_malformed_expiry_fails_before_reservation(tmp_path, expiry):
     answer, before = _reserve_at(env, policy, datetime(2026, 12, 17, tzinfo=timezone.utc))
     assert answer['verdict'] == 'refused'
     assert env.ledger.read_bytes() == before
+
+
+def test_unknown_sent_review_cannot_retry_under_another_agent_id(tmp_path, monkeypatch):
+    env = Env(tmp_path)
+    env.baseline()
+    fake = Fake(gr.TransportError('timeout'), None)
+    monkeypatch.setattr(gr, 'TRANSPORT', fake)
+    first_packet = claims_packet(tmp_path / 'first', review_id='claude-unknown')
+    first = gr.run(first_packet, tmp_path / 'first-out',
+                   ledger=env.ledger, policy_path=env.policy_path)
+    assert first[1]['status'] == 'unknown_outcome'
+    other_packet = claims_packet(tmp_path / 'other', review_id='codex-same-review')
+    other = gr.run(other_packet, tmp_path / 'other-out',
+                   ledger=env.ledger, policy_path=env.policy_path)
+    assert other[0] != 0
+    assert len(fake.calls) == 1, 'Changing agent ID must not blindly retry an uncertain send'
+    state = ps.read_states(env.ledger)['gr.claude-unknown#1']
+    assert not state['released'] and state['settles'][-1]['outcome'] == 'unknown'
+
+
+def test_exhausted_known_failures_cannot_reset_retry_limit_with_another_id(tmp_path, monkeypatch):
+    from tests.test_gemini_review import body
+
+    env = Env(tmp_path)
+    env.baseline()
+    bad_answer = (200, body(text='not JSON'))  # known usage, unusable answer
+    fake = Fake(bad_answer, bad_answer, None)
+    monkeypatch.setattr(gr, 'TRANSPORT', fake)
+    packet = claims_packet(tmp_path / 'first', review_id='claude-known-failures')
+    first = gr.run(packet, tmp_path / 'first-out', ledger=env.ledger, policy_path=env.policy_path)
+    assert first[1]['status'] == 'failed' and len(fake.calls) == 2
+    other_packet = claims_packet(tmp_path / 'other', review_id='codex-same-review')
+    other = gr.run(other_packet, tmp_path / 'other-out',
+                   ledger=env.ledger, policy_path=env.policy_path)
+    assert other[0] != 0
+    assert len(fake.calls) == 2, 'Configured max_attempts applies across names for one identity'
+
+
+def test_changed_artifact_remains_eligible_after_another_artifacts_unknown_send(tmp_path, monkeypatch):
+    env = Env(tmp_path)
+    env.baseline()
+    fake = Fake(gr.TransportError('timeout'), None)
+    monkeypatch.setattr(gr, 'TRANSPORT', fake)
+    first_packet = claims_packet(tmp_path / 'first', review_id='claude-unknown')
+    first = gr.run(first_packet, tmp_path / 'first-out',
+                   ledger=env.ledger, policy_path=env.policy_path)
+    assert first[1]['status'] == 'unknown_outcome'
+    changed_packet = claims_packet(tmp_path / 'changed', review_id='codex-changed-artifact',
+                                    candidate='A genuinely corrected script about the river and bridge.\n')
+    changed = gr.run(changed_packet, tmp_path / 'changed-out',
+                     ledger=env.ledger, policy_path=env.policy_path)
+    assert changed[0] == 0 and len(fake.calls) == 2
+    state = ps.read_states(env.ledger)['gr.claude-unknown#1']
+    assert not state['released'] and state['settles'][-1]['outcome'] == 'unknown'

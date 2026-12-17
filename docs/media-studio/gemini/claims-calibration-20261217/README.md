@@ -25,6 +25,7 @@ What this shows and does not show:
   sources and an independent reader; the model's answer is advisory.
 - **A 1,024-token output cap is too small under medium thinking.** The economy profile uses that cap
   (`economy_max_output_tokens`), so a review routed to economy past the soft threshold would most likely end the
-  same way. Open item for the integration owner; until it is fixed, do not rely on the economy route for claims.
+  same way. Fixed the same day: the economy cap is 4,096 (the output cap is a small part of a reservation). The economy
+  route itself has never run against the provider; its first real use is to be read with that in mind.
 
 Result hashes: run 1 `d08aaca335633c78f8b38df27b95e2791c88124e1ec07da6a7184c32929d18e2`; run 2 `900cec936061fde5a1c00f526d45aeba5f042b59df7ed0fa8d397315b6c22950`.

@@ -526,7 +526,8 @@ def test_soft_threshold_routes_to_economy_once(env, fake, capsys, tmp_path):
     env.baseline(str(Decimal("8") - _worst(env, packet) / 2))
     code, text = run_cli(capsys, env.args("run", "--packet", packet, "--out", out))
     assert code == 0, text
-    assert len(f.calls) == 1 and f.calls[0]["body"]["generationConfig"]["maxOutputTokens"] == 1024
+    assert len(f.calls) == 1 and f.calls[0]["body"]["generationConfig"]["maxOutputTokens"] == env.review[
+        "economy_max_output_tokens"]
     assert f.calls[0]["body"]["generationConfig"].get("mediaResolution") is None      # a text candidate has no media
     rows = env.work_rows()
     assert [(r["row"], r["key"]) for r in rows] == [
@@ -568,7 +569,7 @@ def test_soft_threshold_routes_to_the_cheaper_qualified_model(env, fake, capsys,
 
 
 def test_economy_that_cannot_cover_every_item_holds(env, fake, capsys, tmp_path):
-    env.review["min_output_tokens_per_item"] = 300          # 4 items need 1,200 > the economy cap 1,024
+    env.review["min_output_tokens_per_item"] = env.review["economy_max_output_tokens"] // 4 + 1   # 4 items: over the cap
     env.save()
     f = fake(None)
     packet, out = claims_packet(tmp_path / "pk"), tmp_path / "out"
