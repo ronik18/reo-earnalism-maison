@@ -170,6 +170,36 @@ class DecideTests(Base):
         self.t.write("rights/pages/nasa.html", "another page")
         self.assertEqual(self.gate(self.decide(write=False), "assets.rights")["status"], "HOLD")
 
+    def test_made_material_needs_its_generation_record_on_file_and_unchanged(self):
+        # RG-02: a generation record is a file with a hash, not a truthy value
+        row = self.t.assets["assets"][2]                  # the score
+        del row["sha256"]
+        for record in ("rights/does-not-exist.json", {"path": "rights/does-not-exist.json", "sha256": "d" * 64},
+                       {"path": "../../../contracts/publication-policy.json", "sha256": "d" * 64},
+                       {"path": "rights/gen.json"}, {"path": "rights/gen.json", "sha256": "d" * 64}, None, True):
+            self.t.write("rights/gen.json", "{}")
+            row["generation_record"] = record
+            self.t.save()
+            self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD", record)
+        row["generation_record"] = {"path": "rights/gen.json", "sha256": sha(b"{}")}
+        self.t.save()
+        doc = self.decide()
+        self.assertEqual(doc["verdict"], "PASS")
+        self.assertIn("rights/gen.json", doc["evidence_sha256"])
+        self.t.write("rights/gen.json", '{"edited": true}')
+        self.assertFalse(self.verify()["ok"])
+        self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD")
+
+    def test_the_shared_difference_count_must_be_a_whole_number_and_zero(self):
+        # RG-03
+        for value in (-1, True, False, 0.0, "0", None, [0]):
+            self.t.narration["differences_heard_by_both"] = value
+            self.t.save()
+            self.assertEqual(self.gate(self.decide(write=False), "narration.verification")["status"], "HOLD", repr(value))
+        self.t.narration["differences_heard_by_both"] = 2
+        self.t.save()
+        self.assertEqual(self.gate(self.decide(write=False), "narration.verification")["status"], "FAIL")
+
     def test_a_region_an_asset_does_not_cover_is_held(self):
         self.t.assets["assets"][0]["regions"] = ["IN", "US"]
         self.t.save()
@@ -251,6 +281,27 @@ class VerifyTests(Base):
         got = self.verify()
         self.assertFalse(got["ok"])
         self.assertIn("the gates are not what the records give now", got["reasons"])
+
+    def test_rehashed_disclosure_credits_and_other_derived_fields_are_refused(self):
+        # RG-01: only the decision is rewritten, with a correct hash; the records still say otherwise
+        path = rg.decision_path(self.t.root, sha(b"master bytes"))
+        for field, value in (("disclosure", {"synthetic_voice": False, "synthetic_or_altered_picture": "none",
+                                             "platform_label": None}),
+                             ("attribution", []), ("title", "another"),
+                             ("film", {"path": "film/other.mp4", "sha256": sha(b"master bytes"), "bytes": 12})):
+            doc = self.decide()
+            self.assertTrue(self.verify()["ok"])
+            doc[field] = value
+            doc["decision_sha256"] = rg.decision_sha256(doc)
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            got = self.verify()
+            self.assertFalse(got["ok"], field)
+            self.assertTrue(any(field in r for r in got["reasons"]), (field, got["reasons"]))
+        doc = self.decide()
+        doc["note"] = "extra"
+        doc["decision_sha256"] = rg.decision_sha256(doc)
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertFalse(self.verify()["ok"])
 
     def test_an_edited_field_breaks_the_hash(self):
         doc = self.decide()

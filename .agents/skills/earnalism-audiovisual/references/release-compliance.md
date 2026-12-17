@@ -91,7 +91,8 @@ Pure: it reads files and returns; no network, no clock dependence, no write, and
 3. every path in `evidence_sha256` exists under the title root (or the repository for `@repo/` paths) and still has the
    recorded hash: evidence that changed after the decision makes it stale;
 4. all eleven mandatory gates are present, the gates and regions equal what the records give when they are recomputed
-   now, and the verdict recomputed from them equals `verdict` (a decision written or edited by hand, even with a
+   now, as does every other derived field (title, film, disclosure, attribution, tool), and the verdict recomputed
+   from them equals `verdict` (a decision written or edited by hand, even with a
    correct `decision_sha256`, is refused: only the records can produce a PASS);
 5. the regions listed equal the publication policy's active regions as they are now;
 6. `verdict` is `PASS`.
@@ -114,7 +115,7 @@ records and never takes a status from its caller.
   `data`, `font`, `model`, `voice`, `music`, `sound`), `used_in`, `source_url`, `sha256` (or the generation record for
   made material), `licence`, `licence_evidence` (path and hash of the page as read), `commercial_use` (`yes`, `no`,
   `unverified`), `regions` (`all-active` or a list), `attribution` (the credit line, or null), `ai_generated`
-  (true or false), `notes`; made material carries `generation_record` in place of `sha256`. A render made from a data set is "rendered by Earnalism from ... data", never the source's
+  (true or false), `notes`; made material carries `generation_record` (`{"path", "sha256"}` of the generation receipt, a file that exists and still has that hash) in place of `sha256`. A render made from a data set is "rendered by Earnalism from ... data", never the source's
   own image.
 - `disclosure.json`, schema `eav.disclosure/1`: `synthetic_voice`, `synthetic_or_altered_picture`, `platform_label`
   (what the platform's rules ask for this film, with the page read), `description_credits` (the lines for the

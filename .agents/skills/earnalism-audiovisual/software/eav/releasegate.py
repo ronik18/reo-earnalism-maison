@@ -154,8 +154,13 @@ def _asset_problems(reader, row):
         status, opens = "HOLD", opens + [f"{ident}: the licence page as read is not on file with its hash"]
     elif reader.seen[ev["path"]] != ev["sha256"]:
         status, opens = "HOLD", opens + [f"{ident}: the licence evidence file changed since it was recorded"]
-    if not (_SHA.match(str(row.get("sha256"))) or row.get("generation_record")):
-        status, opens = "HOLD", opens + [f"{ident}: neither a sha256 nor a generation record"]
+    if not _SHA.match(str(row.get("sha256"))):
+        # made material: the generation receipt itself must be on file and still be the bytes that were recorded
+        rec = row.get("generation_record")
+        if not isinstance(rec, dict) or not _SHA.match(str(rec.get("sha256"))) or not reader.note(str(rec.get("path") or "")):
+            status, opens = "HOLD", opens + [f"{ident}: neither a sha256 nor a generation record on file with its hash"]
+        elif reader.seen[rec["path"]] != rec["sha256"]:
+            status, opens = "HOLD", opens + [f"{ident}: its generation record changed since it was recorded"]
     if not isinstance(row.get("ai_generated"), bool):
         status, opens = "HOLD", opens + [f"{ident}: ai_generated is not stated"]
     return status, opens
@@ -267,8 +272,8 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
         both = narr.get("differences_heard_by_both")
         hearing = narr.get("hearing") if isinstance(narr.get("hearing"), dict) else {}
         takes = narr.get("takes")
-        if type(both) is not int:
-            status, opens = "HOLD", opens + ["the count of differences heard by both recognisers is not recorded"]
+        if type(both) is not int or both < 0:        # a bool, a float, a string and a negative are not a count
+            status, opens = "HOLD", opens + ["the count of differences heard by both recognisers is not a recorded whole number"]
         elif both > 0:
             status, opens = "FAIL", opens + [f"{both} difference(s) from the script heard by both recognisers"]
         if not isinstance(narr.get("recognisers"), list) or len(set(map(str, narr.get("recognisers") or []))) < 2:
@@ -412,6 +417,12 @@ def verify_decision(decision_path, film_path, repo_root=None) -> dict:
             out["reasons"].append("the gates are not what the records give now")
         if doc.get("verdict") != current["verdict"] or doc.get("verdict") != verdict_of(doc.get("gates") or [], doc.get("regions") or {}):
             out["reasons"].append("the verdict is not the one the gates and regions give")
+        derived = {k: v for k, v in doc.items() if k not in ("decided_at", "decision_sha256")}
+        if derived != current:                # every derived field: title, film, disclosure, attribution, tool, ...
+            fields = sorted(k for k in set(derived) | set(current) if derived.get(k) != current.get(k))
+            out["reasons"].append("the decision differs from what the records give now in: " + ", ".join(fields))
+        if not isinstance(doc.get("decided_at"), str) or set(doc) != set(current) | {"decided_at", "decision_sha256"}:
+            out["reasons"].append("the decision has missing or extra fields")
         if doc.get("verdict") != "PASS":
             out["reasons"].append(f"the verdict is {doc.get('verdict')}, not PASS")
     except Refused as e:
