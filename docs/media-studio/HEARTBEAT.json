@@ -1,20 +1,19 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T20:50:18Z",
+  "heartbeat_at": "2026-12-17T21:27:46Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "febd30ef7d538f1ba5b0f0c35e53c604e5f022b9",
+  "head_when_written": "33fbb824ebb3712be546e7a503099e2ef062b647",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T20:50Z",
-  "next_package": "Hand-backs in the order they come: check, commit by path, act. Done since 20:36Z: script clearance v2 (all five HOLD, none FAIL; S43 and S64 partly), asset and disclosure drafts, plan amendment 4 ADOPTED, amendment 5 (end card) DRAFT, Earth round 8b review (R01 passes; R05, R06 pass on the round 7 files; R02, R03, R04 below), diagram half B review (two near, six below, highs V80 V81). Next: half A review -> ONE fix pass on the diagram shots (brief to write from both reviews; root's ruling on V84: the brake may lead its word so the drift shows 1.5 s) -> retime to the final timing. S43 needs the owner's answer on one hedging word; if approved: script v7.5, one take regenerated, timing v5, contract v3 names v7.5 and is frozen on the owner's words. Cloud source -> decide R04. Music job needs the owner's ownership statement (eav.source-rights/1, owned_original).",
+  "checkpoint_at": "2026-12-17T21:27Z",
+  "next_package": "Hand-backs in the order they come: check, commit by path, act. Done since 20:50Z: sound preparation (f9f755e3), assembly and captions preparation (ce4b2811), plan amendment 3 ADOPTED (3c2e0c89), Earth round 8c (33fbb824: R03 NOT converged under the reviewer's rule, approach stopped; R02 Sun proof passes the stated numbers, blaze shape open), all pushed and verified at 33fbb824. Requests to Codex restated in PR 136 comment 7821516607 (E-2 second render host is the critical path). Assembly dry run found finished clips for 17 of 65 shots: owed are 3 moving clips, 35 plate composites, 9 diagram shots, 4 cards. Owner decisions open: S43 'partly'; the route for R03 and R04 (redesign shots 24 and 34 / real NASA photograph / wait for finer data).",
   "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Narration is at script v7.4 (owner, amendments section D: the two surnames are no longer spoken; standing authority for minor narration refinements is in AGENTS.md and references/autonomy.md). Takes: takes-20261217/takes-v4.json (p08-t05 new). Verified: two recognisers 12 CLEAN, meters, both Gemini models per take and on the whole narration (voice/gemini-review/narration-listening-v7.4-20261217.json). voice/narration-verification.json: hearing HOLD for one reason only, feeling and storytelling quality, which no model can judge (round r13); a person's listening settles it; it does not block the mix. NEXT, in order: (1) hand-backs of the two workers (vector look roll-out; Earth round 8 part two, started 19:21Z, 240-minute box): verify tests, view contact sheets, commit by path, fresh independent review. (2) After the vector hand-back (same files): plan amendment for shot 39 (the on-screen citation 'Deguen and Lasbleis, lecture notes', cue words re-anchored to the new sentence), timing v4 from p08-t05 (52.689 s; was 52.114 s), re-time vector specs and Earth shot files. (3) Contract v3 naming script v7.4 and check-script-v7.4.py, R-C4 without the two names; freeze only with the owner's own words (section D covers the wording; record the reasoning or ask). (4) When a worker slot frees: independent factual read of the C36 sentence (R-A5) and S43, clearance second pass for v7.4 with Codex's EI 2025 figures to confirm for S64 / F-28.2, rights/assets.json, rights/disclosure.json (scratch brief-clearance-v2.md must be retargeted to v7.4). (5) GQ-07: the economy profile's 1,024-token cap fails under medium thinking (docs/media-studio/gemini/claims-calibration-20261217/README.md). (6) Then: music job (Colab first, six tries 3.5 minutes apart, then RunPod inside US$15), moving clips, mix to -14 LUFS, audio-check, assembly, captions, whole-film review with --purpose release, gate, the owner's release decision.",
   "agents_running": [
-    "Earth limb structure proof (R03 layered air on a reduced-size proof, then the R02 Sun re-composite proof; reviewer's rules sent to it; stop rule two failed variants per view)",
-    "roll-out review half A (docs/media-studio/render/vector/evidence/review-look-rollout-A-20261217.md)",
-    "cloud source evaluation and proof (docs/media-studio/render/evidence/cloud-source-evaluation-20261217.md)",
-    "sound preparation (production/audiovisual/earth-stops/sound/)",
-    "assembly preparation (production/audiovisual/earth-stops/assembly/, captions/, release/)",
-    "render and sound tool licence audit (rights/tool-licences.md; the two render rows of rights/assets.json)"
+    "Diagram shots fix pass 1 (vector lane; re-times the lane to timing v4; brief scratch brief-rollout-fix1.md)",
+    "Plate compositing lane, proofs on three shots (docs/media-studio/render/composite/; brief-composite-lane.md)",
+    "Moving Earth clips: pinned snapshot, hash proof against the passing R01, 480x270 motion proof, then a detached low-priority queue for MV-1 and MV-2 (scratch moving/; brief-earth-moving-proof.md)",
+    "Earth lane round 8d: R02 Sun blaze shape on re-composite proofs (stop rule three variants), PL-13 winter Arctic from data, PL-10 night cloud (brief-earth-r02-shape.md)",
+    "NASA astronaut photograph alternatives for the limb shots 23/24 and a real cloud view, verified bytes and licence wording, scratch only (brief-limb-photo-alternatives.md)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
