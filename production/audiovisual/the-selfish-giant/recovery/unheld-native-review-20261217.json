@@ -1,7 +1,7 @@
 {
   "schema": "eav.unheld-native-review/1",
-  "at": "2026-12-17T17:50:41.937224+00:00",
-  "base_commit": "6d5d24a57e9719f7106405fcc925baa8f0d4ae66",
+  "at": "2026-12-17T18:20:03.572342+00:00",
+  "base_commit": "ea6b2dd8d028ef0b5f82d7195313efd857cf6a70",
   "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
   "inputs_sha256": {
     "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
@@ -9,7 +9,7 @@
     "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
     "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
   },
-  "scope": "Eight unheld mapped slots actually inspected natively across two cycles; conditional/rejected still-reuse assessment only, not AV acceptance.",
+  "scope": "Twelve unheld mapped slots inspected natively; conditional/rejected still-reuse assessment only, not AV acceptance.",
   "rows": [
     {
       "key": "f01s001-1",
@@ -98,13 +98,57 @@
       "observation": "Six children walk beside a high wall and a castle with blossom above it, matching the house brief’s after-lessons wall-walk. Expressions vary from wistful to gently smiling, and character/location continuity with the other frames remains unaccepted.",
       "action": "Preserve for reciprocal sequence review. Natural walking, emotional progression, voice/sound and final-size quality require actual footage; no still-only scene acceptance.",
       "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-1--c1.png",
+      "sha256": "1dcc3b6142b65f63166ee63d4e3971f95604fe050d7ce6e58f0b0de0129cb210",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_SEASON_BOUNDARY_COMPOSITION",
+      "observation": "Spring flowers, green meadow and a bird read clearly in the foreground, with a grey castle and bare winter trees beyond. However snow lies visibly in front of the wall and spills toward the foreground path. The requested sharp wall-boundary separation of spring outside and winter only inside is not established from this view.",
+      "action": "Preserve the original as a composition input; resolve the garden boundary in a controlled scene layout before a motion pick. Do not automatically regenerate the whole setting.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-2--c3.png",
+      "sha256": "7fe8f98afd89542a6b25a368689fe63b7b2fc4b901967de1e604c18bcd02bd0c",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "An empty enclosed garden has bare dark trees, frosty branches, grey sky and snow-covered grass. The winter and absence of children are legible. This frame alone cannot identify the tree species, establish the shared garden geography or demonstrate silence and atmosphere through sound.",
+      "action": "Retain conditionally for the winter-interior beat; compare the location to accepted garden references and inspect actual camera motion and audio before acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-3--c1.png",
+      "sha256": "79c40847195f54dbeacc7571eb5af48ff35f747e98cd2fa30c071cd92f81d883",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FLOWER_EMOTIONAL_BEAT",
+      "observation": "The small pale flower is open and largely upright beside a large dark vertical timber or trunk. Frost and grass read clearly, but the specified drooping head and sadness are not established, and the warm sunlight differs from the cold pale cue. The close crop does not settle whether the timber is the intended post.",
+      "action": "Keep as a source image; develop a faithful controlled droop/withdrawal beat and verify it in sequence against the text. No image edit or motion was made.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-6",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-6--c1.png",
+      "sha256": "4c762e1865b767d8d97ff5a493323daa4dd44cda5023e7aa5d1d242d33d8670c",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FROST_CANON_AND_WIND_ACTION",
+      "observation": "The three winter figures are distinct: white-cloaked Snow, a small silver figure with a usable fine paintbrush, and a large grey-furred bearded North Wind. The Frost figure has pointed ears and a conspicuous wing; Snow also has a pointed ear. North Wind holds his fur and does not visibly establish the requested puffed-cheek blowing action. Canon matching remains unresolved.",
+      "action": "Preserve the useful brush and grouping evidence, but reconcile ear/wing identity against the approved character references and the actual Wind action before any pick. No further paid retry is requested.",
+      "accepted_for_motion_or_release": false
     }
   ],
-  "unheld_slots_reviewed_here": 8,
+  "unheld_slots_reviewed_here": 12,
   "previous_held_slots_reviewed": 22,
-  "mapped_slots_now_have_native_observations": 30,
+  "mapped_slots_now_have_native_observations": 34,
   "total_mapped_slots": 62,
-  "remaining_unheld_slots_for_native_review": 32,
+  "remaining_unheld_slots_for_native_review": 28,
   "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
   "thresholds_or_contract_changed": false,
   "old_matrix_picks_holds_and_source_bytes_changed": false,
@@ -130,6 +174,22 @@
       },
       "no_image_mutation": true,
       "new_clean_or_pick": 0
+    },
+    {
+      "at": "2026-12-17T18:20:03.572342+00:00",
+      "execution_kind": "Manual continuation while principal cloud Gemini review was running",
+      "keys": [
+        "f01s005-1",
+        "f01s005-2",
+        "f01s005-3",
+        "f01s005-6"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
     }
   ]
 }
