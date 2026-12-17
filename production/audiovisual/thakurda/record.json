@@ -481334,6 +481334,20 @@
       },
       "path": "edit/edit-thakurda-v2-f01s008-round2a-20261216/f01s008-7--c2.png",
       "sha256": "1bb1750135ecb055f5040ad8e7c29caf3b425667f295062d9f925eeda2706e69"
+    },
+    {
+      "bytes": 64746,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-v2-f01s008-round3a-20261217/inputs.zip",
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-v2-f01s008-round3a-20261217/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-v2-f01s008-round3a-20261217/edit.ipynb",
+      "sha256": "efc0f3dd1623f795a15d2f3fa67b8ec41ebbd642e0ddcc9f1c93c3e36b6365eb"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -530570,6 +530584,26 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-17T00:01:20.899106+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T00:01:21.517621+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round3a-20261217",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
