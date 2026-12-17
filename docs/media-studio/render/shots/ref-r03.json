@@ -1,7 +1,7 @@
 {
  "name": "ref-r03",
  "seed": 103,
- "notes": "Horizon view, looking west, Sun 0.4 deg below the geometric limb (not visible), 8 deg roll. Attribute: twilight gradient, no neon halo (R03).",
+ "notes": "Horizon view, looking west, Sun 0.4 deg below the geometric limb (not visible), 8 deg roll, 120 mm (round 7; was 50 mm). Attribute: twilight gradient, no neon halo (R03).",
  "camera": {
   "position": [
    -0.191115,
@@ -9,11 +9,11 @@
    0.244109
   ],
   "target": [
-   8.680393,
-   0.998333,
-   -4.370651
+   8.649386,
+   0.600194,
+   -4.411211
   ],
-  "lens_mm": 50,
+  "lens_mm": 120,
   "up": [
    -0.179788,
    0.956526,
@@ -60,7 +60,8 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 0.85
+  "saturation": 1.25,
+  "value": 1.0
  },
  "night_lights": {
   "soft": true,
@@ -114,8 +115,9 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.002,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true

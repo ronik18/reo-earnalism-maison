@@ -391,8 +391,13 @@ def build_and_render(v, data_dir, out_dir, frames):
         N, L = nodes_for(dm)
         o_ = N.new("ShaderNodeOutputMaterial"); em_ = N.new("ShaderNodeEmission")
         em_.inputs['Color'].default_value = (1.0, 0.96, 0.9, 1.0)
-        em_.inputs['Strength'].default_value = ES.sun_disc_radiance(ES.effective_sun_strength(v))
+        em_.inputs['Strength'].default_value = ES.sun_disc_radiance(ES.effective_sun_strength(v)) * v['sun_disc']['radiance_scale']
         L.new(em_.outputs[0], o_.inputs['Surface'])
+        if v['sun_disc']['flatten'] < 1.0:      # round 7: vertical flattening along the camera's up (refraction), art-directed
+            cb_ = ES.camera_basis(v['camera'])      # columns: right, up, backward
+            rot_ = Matrix([[cb_[i][0], -cb_[i][2], cb_[i][1]] for i in range(3)])   # X right, Y forward, Z up (det +1)
+            disc.rotation_mode = 'QUATERNION'; disc.rotation_quaternion = rot_.to_quaternion()
+            disc.scale = (1.0, 1.0, v['sun_disc']['flatten'])
         disc.visible_shadow = False; disc.visible_glossy = False; disc.visible_diffuse = False; disc.visible_transmission = False
     if v['bloom']['enabled'] and not analytic:   # analytic pipeline: bloom after the atmosphere, atmosphere_pass.bloom
         ng_ = bpy.data.node_groups.new("EarthComp", 'CompositorNodeTree')
@@ -434,6 +439,11 @@ def build_and_render(v, data_dir, out_dir, frames):
         sc.frame_set(f)
         path = os.path.join(out_dir, f"{v['name']}_{f:04d}" + ("_surface.exr" if analytic else ".png"))
         sc.render.filepath = path
+        if analytic:        # round 7: the first frame wrote the EXR, the next wrote a PNG (Blender 5 reset the format); set it every frame
+            sc.render.image_settings.media_type = 'MULTI_LAYER_IMAGE'
+            sc.render.image_settings.file_format = 'OPEN_EXR_MULTILAYER'
+            sc.render.image_settings.color_depth = '32'
+            sc.render.image_settings.exr_codec = 'ZIP'
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         dt = time.time() - t0

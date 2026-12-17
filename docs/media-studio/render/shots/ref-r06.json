@@ -1,19 +1,19 @@
 {
  "name": "ref-r06",
  "seed": 106,
- "notes": "Dusk terminator across Europe and North Africa. Attribute: day/night boundary with city lights (R06).",
+ "notes": "REFRAMED in round 7 by the data: the 2048 px cloud map holds only to about 15 km per pixel, so the close views of rounds 1 to 6 (3 and 6.5 km per pixel) are now full discs at 85 mm / 9.4 R (median footprint about 15 km per pixel). Full disc over the Mediterranean, Sun 80 deg to the left of the view axis (terminator about 10 deg right of centre), city lights on the night half. Attribute: day and night separation (R06).",
  "camera": {
   "position": [
-   2.122878,
-   0.477032,
-   -0.745541
+   9.054946,
+   1.600926,
+   1.950637
   ],
   "target": [
-   0.947844,
-   0.133022,
-   0.289649
+   0.0,
+   0.0,
+   0.0
   ],
-  "lens_mm": 40,
+  "lens_mm": 85,
   "up": [
    0.397789,
    0.0,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   0.275159,
-   -0.960853,
-   0.032391
+   0.35513,
+   -0.933713,
+   -0.045414
   ],
   "strength": 5.0
  },
@@ -58,7 +58,8 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 0.85
+  "saturation": 1.25,
+  "value": 1.0
  },
  "night_lights": {
   "soft": true,
@@ -109,8 +110,9 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.02,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true

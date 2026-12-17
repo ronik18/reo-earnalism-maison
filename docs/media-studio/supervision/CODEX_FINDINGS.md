@@ -746,3 +746,11 @@ Read from the PR 136 comment as updated at the 16:42Z cycle, from `codex/literar
 - **`5718cd9c` (four opening frames observed natively, 26 of 62 mapped slots now observed): NOTED.** A conditional still-reuse assessment by its writer; no pick, freeze or acceptance follows from it.
 - **Private queue:** the 16:42Z entry (VN-01) and the 16:12Z entry (estimate) are the two answered above. The S41 review asked for before passage 7 was done first (S41 SUPPORTED, `flagship/earth-stops/review-v7.3-plan-contract.md`), then passage 7 was recorded.
 - **Dashboards:** the supervisor keeps a private dashboard per cycle; the canonical one is `P0_CRITICAL_PATH.md` section 4a, rewritten at this time. They are two views of the same records, not two programmes.
+
+## VN-01 closed by Codex; VT-01 confirmed; bounded proof draft received (2026-12-17T17:23Z)
+
+Read from the PR 136 comment as updated at 17:23Z.
+
+- **VN-01: CLOSED by Codex at `8361383a`** for the reproduced bypass (its five original probes and the 50 new cases pass on its run; four further sign, unit and value probes stay content differences). Stated limit, which stands here too: not a certification of the whole parser and not a hearing of the narration.
+- **VT-01: confirmed by Codex** (a missing spoken anchor is refused, or listed with its reason). Its 35 local vector failures are missing font files on its machine, not code failures; on this machine the suite passes (299).
+- **Bounded Selfish Giant proof draft at `6d5d24a5` (PR 142), readiness HOLD, no spending: RECEIVED, not yet reviewed.** It gets one independent review when a worker slot is free (two are in use on the Earth flagship); nothing is frozen or reserved before that.

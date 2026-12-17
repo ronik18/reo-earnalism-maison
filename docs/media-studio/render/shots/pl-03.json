@@ -1,12 +1,12 @@
 {
  "name": "pl-03",
  "seed": 303,
- "notes": "PL-3 graticule view: centred 30 N 20 E (REFRAMED in round 6 from the plan's 45 N: the review found the equator inside the caption zone; at 30 N it sits above y 929 of 1080), 3.0 R, vertical FOV 41 deg, Sun behind the camera and high (subsolar 20 N 20 E). Day map, atmosphere, WGS 84; no clouds, lights, glint or stars.",
+ "notes": "PL-3 graticule view: centred 25 N 20 E (REFRAMED from the plan's 45 N: the round-5 review found the equator inside the caption zone; round 6 used 30 N and the equator sat at y about 870, 55 px above the zone; round 7 decision: 25 N, so it clears y 929 of 1080 by about 100 px), 3.0 R, vertical FOV 41 deg, Sun behind the camera and high (subsolar 20 N 20 E). Day map, atmosphere, WGS 84; no clouds, lights, glint or stars.",
  "camera": {
   "position": [
-   2.83660507,
-   0.888594398,
-   0.405057616
+   2.848448319,
+   0.929926558,
+   0.146897153
   ],
   "target": [
    0.0,
@@ -62,8 +62,8 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 0.85,
-  "value": 0.9
+  "saturation": 1.25,
+  "value": 1.0
  },
  "atmosphere_pass": {
   "planet_radius_km": 6378.137,
@@ -105,8 +105,9 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
   "clouds_in_pass": false

@@ -1,19 +1,19 @@
 {
  "name": "ref-r04",
  "seed": 104,
- "notes": "Oblique view over the Arabian Sea toward South Asia. Attribute: cloud structure over coastlines (R04).",
+ "notes": "REFRAMED in round 7 by the data: the 2048 px cloud map holds only to about 15 km per pixel, so the close views of rounds 1 to 6 (3 and 6.5 km per pixel) are now full discs at 85 mm / 9.4 R (median footprint about 15 km per pixel). Full disc over the Indian Ocean and South Asia, Sun 25 deg right of the view axis, no stars. Attribute: global cloud patterns (R04).",
  "camera": {
   "position": [
-   0.915382,
-   1.547863,
-   -0.613348
+   1.527888,
+   9.17219,
+   -1.377132
   ],
   "target": [
-   0.203158,
-   0.898247,
-   0.389718
+   0.0,
+   0.0,
+   0.0
   ],
-  "lens_mm": 35,
+  "lens_mm": 85,
   "up": [
    0.397789,
    0.0,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   -0.087823,
-   0.969846,
-   0.227344
+   -0.134177,
+   0.959567,
+   0.247442
   ],
   "strength": 5.0
  },
@@ -33,7 +33,7 @@
   "tilt_deg": 23.44,
   "azimuth_deg": 0.0
  },
- "start_lon_deg": 55.0,
+ "start_lon_deg": 78.0,
  "spin": {
   "rate_deg_per_s": [
    [
@@ -54,15 +54,12 @@
   "adaptive_threshold": 0.005
  },
  "layers": {
-  "stars": true,
+  "stars": false,
   "atmosphere": false
  },
- "stars": {
-  "strength": 1.4,
-  "density": 0.9
- },
  "surface": {
-  "saturation": 0.85
+  "saturation": 1.25,
+  "value": 1.0
  },
  "night_lights": {
   "soft": true,
@@ -123,8 +120,9 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true

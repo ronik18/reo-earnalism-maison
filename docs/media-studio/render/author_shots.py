@@ -71,8 +71,11 @@ def shift_target_right(spec, amount):
 
 SHOTS = []
 
+# Round 7 (ART-DIRECTED, README): the day map's grade. Round 6 used saturation 0.85 / value 0.9 and land read blue-grey; AgX then flattens
+# colour. 1.25 / 1.0 lets forest read green and desert tan (review N6). One value for every day view and plate.
+SURF7 = {"saturation": 1.25, "value": 1.0}
 SOFT_LIGHTS = {"soft": True, "ambient": 0.0}
-COMMON = {"surface": {"saturation": 0.85}, "night_lights": dict(SOFT_LIGHTS),
+COMMON = {"surface": dict(SURF7), "night_lights": dict(SOFT_LIGHTS),
           "water": {"roughness_water": 0.6, "level_water": 0.05}, "exposure": -0.5}
 # Limb atmosphere (R02, R03). MODELLED: blue Rayleigh-like scatter layer plus an absorption volume whose per-channel ratio is the
 # Rayleigh 1 : 2.6 : 5.9 (blue removed from the Sun path most). ART-DIRECTED: every density and scale height, the warm aerosol band.
@@ -101,7 +104,10 @@ ATMOSPHERE_PASS = {"planet_radius_km": 6378.137, "top_km": 100.0, "taper_km": 20
                    "strat_aerosol_angstrom": 1.5, "strat_aerosol_g": 0.7,
                    # round 6 (art-directed): the lit disc centre keeps half of the in-scatter, the limb all of it (cos^2 weight);
                    # round 5 read as a milky veil over the day side (independent review of round 5)
-                   "disc_inscatter_scale": 0.5, "disc_inscatter_power": 2.0,
+                   "disc_inscatter_scale": 0.2, "disc_inscatter_power": 2.0,
+                   # round 7 (ART-DIRECTED): the scale holds out to cos(view, normal) 0.12 (about 0.5 per cent of the radius from the limb), so there is no
+                   # pale ring inside the limb (review N5); rays that miss the planet are untouched
+                   "disc_inscatter_limb_cos": 0.12,
                    "night_side_floor": 0.0, "lens_blur_px": 0.0, "clouds_in_pass": False}
 NO_VOLUME = {"atmosphere": False}
 # Clouds (round 4): shell 1.0015 R (about 9.6 km, so shadows sit under their clouds), coverage as optical depth, no procedural grain.
@@ -123,7 +129,7 @@ def r4(spec, exposure):
 
 # R01: full disc, geometry, true geography, natural colour, real cloud cover. Africa / Arabia / India, disc centred and
 # filling about 82 percent of the frame height, Sun from the right, glint kept below clipping.
-SHOTS.append(make("ref-r01", 101, (45.0, 12.0, 10.3), None, (68.0, 14.0), 85, extra={**COMMON, "surface": {"saturation": 0.85, "value": 0.9}},
+SHOTS.append(make("ref-r01", 101, (45.0, 12.0, 10.3), None, (68.0, 14.0), 85, extra={**COMMON, "surface": dict(SURF7)},
                   notes="Full disc, Afro-Eurasia, centred, about 82 percent of frame height. Attribute: geometry, geography, colour, cloud cover (R01)."))
 
 # R02: edge-on sunrise limb from orbital height (~400 km = 0.063 R), looking east; the Sun is placed 0.8 deg above the
@@ -249,10 +255,11 @@ for _s in SHOTS:
 # and listed in the README for the principal. The plan's stills are 3840 x 2160; this lane renders 1920 x 1080 as asked.
 PLATE_SPEC = {
     # name: centre (lon, lat), camera distance R, vertical field of view deg, subsolar (lon, lat), image-up rule
-    "pl-03": {"centre": (20.0, 30.0), "distance": 3.0, "vfov": 41.0, "sun": (20.0, 20.0), "up": "north",
+    "pl-03": {"centre": (20.0, 25.0), "distance": 3.0, "vfov": 41.0, "sun": (20.0, 20.0), "up": "north",
               "plan_fill_pct": 39.5, "plan_height_pct": 95.0,
-              "notes": "PL-3 graticule view: centred 30 N 20 E (REFRAMED in round 6 from the plan's 45 N: the review found the "
-                       "equator inside the caption zone; at 30 N it sits above y 929 of 1080), 3.0 R, vertical FOV 41 deg, Sun "
+              "notes": "PL-3 graticule view: centred 25 N 20 E (REFRAMED from the plan's 45 N: the round-5 review found the equator "
+                       "inside the caption zone; round 6 used 30 N and the equator sat at y about 870, 55 px above the zone; round 7 "
+                       "decision: 25 N, so it clears y 929 of 1080 by about 100 px), 3.0 R, vertical FOV 41 deg, Sun "
                        "behind the camera and high (subsolar 20 N 20 E). Day map, atmosphere, WGS 84; no clouds, lights, glint or stars."},
     "pl-04": {"centre": (0.0, 0.0), "distance": 3.0, "vfov": 41.0, "sun": (-40.0, 0.0), "up": "north",
               "plan_fill_pct": 39.5, "plan_height_pct": 95.0,
@@ -262,13 +269,13 @@ PLATE_SPEC = {
               "plan_fill_pct": 39.5, "plan_height_pct": 95.0, "night_side_floor": 0.03,
               "notes": "PL-5: as PL-4, centred 0 N 90 E, Sun 90 deg to the right of the view axis (subsolar 0 N 180 E), half "
                        "lit, vertical terminator. NIGHT SIDE LIGHTENED (stated floor, night_side_floor 0.03), to be stated in the credit."},
-    "pl-06": {"centre": (0.0, 90.0), "distance": 3.1, "vfov": 41.0, "sun": (0.0, 78.0), "up": "meridian0_down",
-              "plan_fill_pct": 36.7, "plan_height_pct": 91.0,
-              "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock. RE-AIMED in "
-                       "round 6 (plan: Sun 90 deg from the view axis, subsolar latitude 23.44 N, which leaves the upper half of "
-                       "the visible cap in night and the rim unreadable, review defect PL-6-1): subsolar 78 N 0 E, so the Sun is "
-                       "12 deg from the view axis, the whole visible cap (down to 19 N) is lit, the 0 deg meridian side is "
-                       "brightest and the far rim is lit at a low angle. Not the plan's Sun; flagged for the principal."},
+    "pl-06": {"centre": (0.0, 90.0), "distance": 3.1, "vfov": 41.0, "sun": (0.0, 23.44), "up": "meridian0_down",
+              "plan_fill_pct": 36.7, "plan_height_pct": 91.0, "maps": {"day": "day_8k_june", "clouds": "clouds"},
+              "notes": "PL-6 pole-on: 3.1 R over the north pole, vertical FOV 41 deg, 0 deg meridian at 6 o'clock, the PLAN'S Sun (subsolar "
+                       "23.44 N 0 E: 66.56 deg from the view axis, so the pole is lit at 23 deg elevation and the terminator is an arc across "
+                       "the top). Round 6 had moved the Sun to 78 N, which the Earth cannot have; the principal rejected that. June day map "
+                       "(NASA BMNG June 2004, the month in which the pole is lit), seam along the 180 degree meridian repaired in the derived "
+                       "copy. No sea-ice layer: the NASA files in hand carry none. Any rim in night is left to the overlay."},
     "pl-12": {"centre": (0.0, 35.0), "distance": 12.0, "vfov": 38.0, "sun": (35.0, 10.0), "up": "north",
               "plan_fill_pct": 2.6, "plan_height_pct": 24.0,
               "notes": "PL-12 geostationary ring view: planet centred, camera 12 R from the centre and 35 deg above the "
@@ -302,6 +309,7 @@ def make_plate(name, p):
     ap = {**ATMOSPHERE_PASS, "lens_blur_px": PLATE_LENS_BLUR, "night_side_floor": p.get("night_side_floor", 0.0)}
     spec = {
         "name": name, "seed": 300 + int(name[-2:]), "notes": p["notes"],
+        **({"maps": p["maps"]} if "maps" in p else {}),
         "camera": {"position": [round(x, 9) for x in pos], "target": [0.0, 0.0, 0.0],
                    "lens_mm": round(lens_for_vfov(p["vfov"]), 6), "up": [round(x, 9) for x in up], "roll_deg": 0.0},
         "sun": {"direction": [round(x, 9) for x in ES._unit(ES._mv(A, ES.geo_to_local(*p["sun"])))], "strength": 5.0},
@@ -311,7 +319,7 @@ def make_plate(name, p):
         "render": {"width": 1920, "height": 1080, "samples": 48, "adaptive_threshold": 0.005},
         "layers": {"clouds": False, "cloud_shadows": False, "night_lights": False, "specular": False, "stars": False,
                    "atmosphere": False},
-        "surface": {"saturation": 0.85, "value": 0.9},
+        "surface": dict(SURF7),
         "atmosphere_pass": ap, "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": PLATE_EXPOSURE,
     }
     if p["up"] == "meridian0_down":
@@ -350,7 +358,7 @@ def r6_cloud_pass(floor, lens=PLATE_LENS_BLUR):
 
 
 STARS6 = {"strength": 1.4, "density": 0.9}      # as R04: faint invented star points, no constellation
-N_COMMON = {"surface": {"saturation": 0.85, "value": 0.9}, "water": {"roughness_water": 0.6, "level_water": 0.05}}
+N_COMMON = {"surface": dict(SURF7), "water": {"roughness_water": 0.6, "level_water": 0.05}}
 
 
 def centred6(name, seed, centre, distance, vfov, sun, notes, clouds, layers, exposure, floor=0.0, up="north", roll=0.0,
@@ -413,7 +421,7 @@ MV1_NOTES = ("MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 d
              "spin 6 deg/s west to east for 11.2 s then the ground stops, the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per "
              "cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off.")
 MV1 = centred6("mv-1", 411, (20.0, 0.0), 2.95, 43.0, (75.0, 10.0), MV1_NOTES, {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, roll=23.44,
-               extra=N_COMMON, frames=(1, 355), spin=MV1_SPIN)
+               extra=N_COMMON, frames=(1, 360), spin=MV1_SPIN)
 PL2 = centred6("pl-02", 402, (20.0, 0.0), 2.95, 43.0, (75.0, 10.0),
                "PL-2 = frame 355 of MV-1 (t = 14.75 s): the ground has been stopped since 11.2 s, the cloud shell is 21.3 deg east of where it "
                "turned with the ground. " + MV1_NOTES, {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, roll=23.44, extra=N_COMMON,
@@ -422,30 +430,37 @@ PLATES6.append(PL2)
 
 # PL-7: edge-on sunrise limb. 400 km (1.063 R) over 5 N 40 E, heading east, pitch 18.9 deg, 20 deg field of view; the Sun 3 deg below the
 # limb, to the right (CHOSEN: 8 deg of azimuth to the right of the heading); faint stars; clouds with shadows; Sun not drawn (it is below the limb).
-def limb_view(name, seed, cam_geo, lens, heading, pitch, roll, sun_az_offset, sun_below_limb, exposure, floor, notes, extra=None):
+def limb_view(name, seed, cam_geo, lens, heading, pitch, roll, sun_az_offset, sun_below_limb, exposure, floor, notes, extra=None,
+              stars=None, ap_extra=None):
     lon, lat, d = cam_geo
     dep = horizon_dip_deg(d) + sun_below_limb            # the Sun's depression below the camera's horizontal
     slon, slat = point_along(lon, lat, (heading + sun_az_offset) % 360.0, 90.0 + dep)
     s = make(name, seed, cam_geo, None, (slon, slat), lens, up="radial", roll=roll, heading=heading, pitch=pitch,
-             layers={**FULL_CLOUDS, "stars": True}, extra={**N_COMMON, "stars": STARS6, "night_lights": {"soft": True, "ambient": 0.0}, **(extra or {})},
+             layers={**FULL_CLOUDS, "stars": stars is not None},
+             extra={**N_COMMON, **({"stars": stars} if stars else {}), "night_lights": {"soft": True, "ambient": 0.0}, **(extra or {})},
              notes=notes)
     s["render"]["samples"] = 48
-    s.update({"atmosphere_pass": r6_cloud_pass(floor), "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": exposure,
+    s.update({"atmosphere_pass": {**r6_cloud_pass(floor), **(ap_extra or {})}, "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": exposure,
               "maps": {"day": "day_8k", "clouds": "clouds"}, "clouds": {**CLOUDS6, "shell_radius": 1.0005}})
     s["spin"] = {"rate_deg_per_s": [[0.0, 0.0]]}
     return s
 
 
+# Round 7: PL-7 has NO stars (the Sun is up; R02 and R03 show none at sunrise exposure; review N1). PL-8 keeps stars but faint, sparse and behind the
+# air: strength 0.25, density 0.97 (about 3 per cent of the cells hold a star), and star radiance sees T^6 so the lit band hides them (ART-DIRECTED).
+STARS8 = {"strength": 0.25, "density": 0.97}
 PLATES6.append(limb_view(
-    "pl-07", 407, (40.0, 5.0, 1.063), lens_for_vfov(20.0), 90.0, 18.9, 0.0, 8.0, 3.0, 3.5, 0.002,
+    "pl-07", 407, (40.0, 5.0, 1.063), lens_for_vfov(20.0), 90.0, 18.9, 0.0, 8.0, 3.0, 3.5, 0.005,
     "PL-7: edge-on sunrise limb from 400 km over 5 N 40 E, heading east, pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg, the "
     "Sun 3 deg below the limb and 8 deg to the right of the heading (CHOSEN azimuth), not drawn (below the limb); NASA cloud layer as a low "
-    "shell (1.0005 R) with shadows; faint invented stars; night side floor 0.002 (airglow level)."))
+    "shell (1.0005 R) with shadows; NO stars (round 7); night side floor 0.005 (earthshine and airglow level, ART-DIRECTED, raised from 0.002 so the "
+    "day map and cloud layer under the dawn read faintly)."))
 PLATES6.append(limb_view(
-    "pl-08", 408, (60.0, 10.0, 1.094), lens_for_vfov(20.0), 268.0, 22.0, -25.0, 0.0, 8.0, 3.5, 0.002,
+    "pl-08", 408, (60.0, 10.0, 1.094), lens_for_vfov(20.0), 268.0, 22.0, -25.0, 0.0, 8.0, 5.0, 0.0006,
     "PL-8: twilight limb from 600 km over 10 N 60 E, heading west (the dusk side, CHOSEN 268 deg), pitch 22 deg (the horizon dips 23.8 deg), roll -25 "
     "deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg, the Sun 8 deg below the limb straight ahead; NASA cloud layer as a "
-    "low shell with shadows; faint invented stars; night side floor 0.002."))
+    "low shell with shadows; faint sparse invented stars hidden by the air (round 7); exposure +5.0 stops so the band reads, night floor 0.0006 so "
+    "the surface under it stays dark.", stars=STARS8, ap_extra={"star_ray_extinction_power": 6.0}))
 
 # PL-9: Mediterranean day and night composite. 35 N 20 E, 2.95 R, 43 deg, Sun exactly 85 deg to the left of the view axis (west).
 _sl = point_along(20.0, 35.0, 270.0, 85.0)
@@ -466,17 +481,17 @@ PLATES6.append(centred6(
     {}, {**FULL_CLOUDS, "night_lights": True}, 0.0, floor=0.02,
     extra={**N_COMMON, "night_lights": {"strength": 0.6, "gamma": 1.6, "ambient": 0.0, "soft": True}}))
 
-# PL-11: oblique cloud view. 1.35 R over 15 N 70 E, pitched 55 deg toward 10 N 62 E, 38 deg, Sun behind the camera at 40 deg elevation.
-_h = bearing_to(70.0, 15.0, 62.0, 10.0)
-_sl = point_along(70.0, 15.0, (_h + 180.0) % 360.0, 90.0 - 40.0)
-_p11 = make("pl-11", 411, (70.0, 15.0, 1.35), None, _sl, lens_for_vfov(38.0), up="radial", heading=_h, pitch=55.0,
-            layers={**FULL_CLOUDS, "stars": True},
-            extra={**N_COMMON, "stars": STARS6, "night_lights": {"soft": True, "ambient": 0.0}},
-            notes=f"PL-11: oblique cloud view from 1.35 R over 15 N 70 E, heading {_h:.1f} deg (toward 10 N 62 E), pitch 55 deg below the horizontal "
-                  f"(the horizon dips 42.2 deg), vertical FOV 38 deg, Sun behind the camera at 40 deg elevation (subsolar {_sl[1]:.2f} N {_sl[0]:.2f} E). "
-                  "NASA cloud layer with shadows on the 21600 px day map; faint invented stars.")
-_p11.update({"atmosphere_pass": r6_cloud_pass(0.0), "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": -0.3,
-             "maps": {"day": "day_21k", "clouds": "clouds"}, "clouds": {**CLOUDS6, "shell_radius": 1.0015}})
+# PL-11: round 7 REFRAME (forced by the data): the plan's oblique view from 1.35 R put the near clouds at about 3 km per pixel, where the 2048 px
+# cloud map (one texel about 20 km) smears into streaks (review N3). The closest framing at which the map holds is a camera 4.0 R over 15 N 65 E,
+# vertical FOV 33 deg (disc about 88 per cent of the height; ground footprint median about 16 km per pixel, 5th percentile about 11), Sun behind
+# the camera at 40 deg elevation, as the plan says. The camera aims at the planet's centre; the obliqueness is carried by the low Sun.
+_h = bearing_to(65.0, 15.0, 57.0, 10.0)
+_sl = point_along(65.0, 15.0, (_h + 180.0) % 360.0, 90.0 - 40.0)
+_p11 = centred6("pl-11", 411, (65.0, 15.0), 4.0, 33.0, _sl,
+                f"PL-11 (REFRAMED in round 7 by the cloud data's resolution, see the README): camera 4.0 R over 15 N 65 E aimed at the planet's centre, "
+                f"vertical FOV 33 deg, Sun behind the camera at 40 deg elevation (subsolar {_sl[1]:.2f} N {_sl[0]:.2f} E, bearing {(_h + 180.0) % 360.0:.1f}). "
+                "The plan's oblique view from 1.35 R needs a finer cloud map than the 2048 px NASA file; this is the closest framing at which that file holds. "
+                "NASA cloud layer with shadows on the 8192 px day map; no stars.", {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.3, extra=N_COMMON)
 PLATES6.append(_p11)
 
 # PL-13: pole-on at low cloud opacity. 3.1 R over the north pole, 41 deg, the 0 degree meridian at 12 o'clock, Sun 60 deg to the right
@@ -495,7 +510,7 @@ _a = 15.0
 _mv2 = centred6("mv-2", 412, (-10.0, 25.0), 2.0, 40.0, (20.0, 15.0),
                 "MV-2 case one: 2.0 R over 25 N 10 W, aimed 15 deg off the planet-centre direction toward the equator (north up), vertical FOV 40 deg, "
                 "Sun behind and to the right (subsolar 15 N 20 E), ground stopped, the cloud shell drifts east at 6 deg/s. Glint off.",
-                {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, extra=N_COMMON, frames=(1, 221),
+                {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4, extra=N_COMMON, frames=(1, 238),
                 spin={"rate_deg_per_s": [[0.0, 0.0]], "cloud_rate_deg_per_s": [[0.0, 6.0]]})
 _cam = _mv2["camera"]
 _up = ES._unit(_cam["up"]); _pos = _cam["position"]; _d = math.sqrt(sum(x * x for x in _pos))
@@ -506,10 +521,48 @@ _mv2["camera"]["target"] = [round(-_d * math.tan(math.radians(_a)) * _uperp[i], 
 MV2 = _mv2
 
 MV3 = centred6("mv-3", 414, (40.0, 20.0), 5.2, 24.0, (65.0, 15.0),
-               "MV-3 today's Earth: the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with "
-               "the ground (120.6 deg in 20.1 s), 2560 x 1440 as the plan says, glint off.", {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4,
-               extra=N_COMMON, width=2560, height=1440, frames=(1, 482), spin={"rate_deg_per_s": [[0.0, 6.0]]})
+               "MV-3 today's Earth (456 frames, 19.0 s, timing-v2.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with "
+               "the ground (6 deg/s over the timing file's 456 frames, 19.0 s), 2560 x 1440 as the plan says, glint off.", {}, {**FULL_CLOUDS, **GLINT_OFF}, -0.4,
+               extra=N_COMMON, width=2560, height=1440, frames=(1, 456), spin={"rate_deg_per_s": [[0.0, 6.0]]})
 CLIPS = [MV1, MV2, MV3]
+
+
+# ---------------- round 7 ----------------
+# Reframing forced by the data: the 8192 px NASA cloud map is not available, the 2048 px map holds only down to a ground footprint of about 15 km
+# per pixel (median over the disc; R01 and PL-9 at 19 and 15 km). R04 and R06 become full-disc views at R01's scale; PL-11 above. Every figure of
+# this is measured by the footprint script and stated in the README.
+R7_NOTE = ("REFRAMED in round 7 by the data: the 2048 px cloud map holds only to about 15 km per pixel, so the close views of rounds 1 to 6 "
+           "(3 and 6.5 km per pixel) are now full discs at 85 mm / 9.4 R (median footprint about 15 km per pixel). ")
+# R04: global cloud patterns, Indian Ocean and the monsoon, Sun 25 deg right of the axis (a long shadow side), glint on the sea, NO stars (review R04-4).
+SHOTS[3] = r6(r5(r4(make("ref-r04", 104, (78.0, -4.0, 9.4), None, (103.0, 10.0), 85, layers={"stars": False},
+                         extra={**COMMON, "clouds": {"shell_radius": 1.0015}},
+                         notes=R7_NOTE + "Full disc over the Indian Ocean and South Asia, Sun 25 deg right of the view axis, no stars. Attribute: global cloud patterns (R04)."),
+                    R4_EXPOSURE["ref-r04"])))
+SHOTS[3]["water"] = {"roughness_water": 0.3, "level_water": 0.15}
+_sl = point_along(12.0, 35.0, 270.0, 80.0)
+SHOTS[5] = r6(r5(r4(make("ref-r06", 106, (12.0, 35.0, 9.4), None, _sl, 85, extra={**COMMON},
+                         notes=R7_NOTE + "Full disc over the Mediterranean, Sun 80 deg to the left of the view axis (terminator about 10 deg right of centre), "
+                                         "city lights on the night half. Attribute: day and night separation (R06)."),
+                    R4_EXPOSURE["ref-r06"])))
+SHOTS[5]["render"]["volume_bounces"] = 0      # the round-2 diagnosis (mottled terminator noise with a volume bounce) still holds
+# R03: 120 mm (was 50) and pitch 17.8 deg (was 15.5, so the limb stays in frame): the same limb magnified 2.4 times, so the orange troposphere
+# is resolved over about 35 rows instead of 11; the band is still thin (a restrained limb) and no halo is added.
+SHOTS[2] = r6(r5(r4(make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 20.2, -4.0), 120, up="radial",
+                         roll=-8.0, heading=268.0, pitch=17.8,
+                         extra={"atmosphere": ATM_LIMB, **COMMON, "bloom": {"enabled": False}, "exposure": 0.3},
+                         layers={"clouds": False, "cloud_shadows": False, "night_lights": False},
+                         notes="Horizon view, looking west, Sun 0.4 deg below the geometric limb (not visible), 8 deg roll, 120 mm (round 7; was 50 mm). "
+                               "Attribute: twilight gradient, no neon halo (R03)."),
+                    3.5)))
+# R02: round 7 Sun. ART-DIRECTED: emission x 2e-5 (a photograph's Sun is a saturated red-orange glare, not a white disc; through 8 km of tangent
+# air the physical disc is red anyway but clips white at full radiance), flattened to 0.8 vertically (refraction), stronger glare (0.06).
+SHOTS[1]["sun_disc"] = {"enabled": True, "radiance_scale": 2e-5, "flatten": 0.8}
+SHOTS[1]["bloom"] = {"enabled": True, "threshold": 3.0, "strength": 0.06, "size": 0.5}
+# R05, PL-9, PL-10: the night-side floor lights clouds at 0.35 of its value (a cloud top under moon- and airglow is not a white sheet; review R05-2).
+SHOTS[4]["atmosphere_pass"] = {**SHOTS[4]["atmosphere_pass"], "night_side_cloud_floor_scale": 0.35}
+for _s in PLATES6:
+    if _s["name"] in ("pl-09", "pl-10"):
+        _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "night_side_cloud_floor_scale": 0.35}
 
 
 def main():

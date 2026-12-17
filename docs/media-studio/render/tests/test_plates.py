@@ -23,14 +23,14 @@ PLAN = os.path.normpath(os.path.join(RENDER, "..", "flagship", "earth-stops", "d
 # centre (lon, lat), camera distance R, vertical FOV deg, frame fill %, disc share of frame height %, Sun angle from the
 # view axis deg (None where the plan gives no figure), subsolar point (lon, lat) where the plan fixes it.
 PLAN_FIGURES = {
-    "PL-3": {"file": "pl-03", "centre": (20.0, 30.0), "distance": 3.0, "vfov": 41.0, "fill": 39.5, "height": 95,
+    "PL-3": {"file": "pl-03", "centre": (20.0, 25.0), "distance": 3.0, "vfov": 41.0, "fill": 39.5, "height": 95,
              "subsolar": (20.0, 20.0)},
     "PL-4": {"file": "pl-04", "centre": (0.0, 0.0), "distance": 3.0, "vfov": 41.0, "fill": 39.5, "height": 95,
              "sun_angle": 40.0, "sun_side": "left", "subsolar_lat": 0.0},
     "PL-5": {"file": "pl-05", "centre": (90.0, 0.0), "distance": 3.0, "vfov": 41.0, "fill": 39.5, "height": 95,
              "sun_angle": 90.0, "sun_side": "right", "subsolar_lat": 0.0},
     "PL-6": {"file": "pl-06", "centre": None, "distance": 3.1, "vfov": 41.0, "fill": 36.7, "height": 91,
-             "sun_angle": 90.0 - 78.0, "subsolar_lat": 78.0},     # round 6: re-aimed, the plan has 66.56 and 23.44
+             "sun_angle": 90.0 - 23.44, "subsolar_lat": 23.44},   # round 7: the plan's Sun again (the round-6 78 N Sun was rejected: no Earth has it)
     "PL-12": {"file": "pl-12", "centre": (0.0, 35.0), "distance": 12.0, "vfov": 38.0, "fill": 2.6, "height": 24},
 }
 
@@ -132,14 +132,14 @@ def test_sun_direction(pl):
 
 def test_pl3_sun_is_behind_the_camera_and_high():
     """'Behind the camera and high (subsolar point 20 N 20 E)': within 30 deg of the camera's back axis, and high in the
-    sky over the centred point (elevation 80 deg there; round 6 centres 30 N, the plan says 45 N)."""
+    sky over the centred point (elevation 85 deg there; round 7 centres 25 N, the plan says 45 N, round 6 had 30 N)."""
     v = load("pl-03")
     B = ES.camera_basis(v["camera"])
     back = [B[i][2] for i in range(3)]
     s = v["sun"]["direction"]
     assert sum(a * b for a, b in zip(back, s)) > math.cos(math.radians(30))
-    centre = ES.world_point(v, 20.0, 30.0)
-    assert 90.0 - angle_deg(centre, s) == pytest.approx(80.0, abs=1e-3)
+    centre = ES.world_point(v, 20.0, 25.0)
+    assert 90.0 - angle_deg(centre, s) == pytest.approx(85.0, abs=1e-3)
 
 
 def test_north_up_where_the_plan_says_so():
@@ -185,8 +185,10 @@ def test_layers_are_cloud_free_and_night_floor_only_where_stated():
 # plate: (file, camera distance R, vertical FOV deg, plan fill %)
 CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 20.0, 44.0),
                 "PL-8": ("pl-08", 1.094, 20.0, 42.0), "PL-9": ("pl-09", 2.95, 43.0, 37.0), "PL-10": ("pl-10", 2.95, 43.0, 37.0),
-                "PL-11": ("pl-11", 1.35, 38.0, 80.0), "PL-13": ("pl-13", 3.1, 41.0, 36.7)}
-CLIPS = {"MV-1": ("mv-1", 355, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 221, 1920, 1080, 2.0, 40.0), "MV-3": ("mv-3", 482, 2560, 1440, 5.2, 24.0)}
+                "PL-11": ("pl-11", 4.0, 33.0, 80.0), "PL-13": ("pl-13", 3.1, 41.0, 36.7)}
+# round 7: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v2.json, moving_clips), not the plan's
+CLIPS = {"MV-1": ("mv-1", 360, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 238, 1920, 1080, 2.0, 40.0), "MV-3": ("mv-3", 456, 2560, 1440, 5.2, 24.0)}
+TIMING = os.path.normpath(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v2.json"))
 
 
 def clip_rows():
@@ -215,7 +217,8 @@ def test_plan_says_what_the_cloud_plates_and_clips_were_written_from():
         assert rows[pl]["cloud"] != "none" and rows[pl]["fill"] == fill, pl            # the checker treats these as visible-cloud plates
     clips = clip_rows()
     for mv, (f, frames, w, h, dist, fov) in CLIPS.items():
-        assert clips[mv]["frames"] == frames and clips[mv]["cloud"] == "full", mv
+        tm = json.load(open(TIMING, encoding="utf-8"))["moving_clips"][mv]
+        assert tm["frames"] == frames and tm["plan_frames"] == clips[mv]["frames"] and clips[mv]["cloud"] == "full", mv
     text = open(PLAN, encoding="utf-8").read()
     assert "MV-3 at 2560 x 1440" in text and "6 degrees a second" in text
 
@@ -231,7 +234,7 @@ def test_cloud_plate_distance_fov_and_layers(pl):
     assert ly["clouds"] and ly["cloud_shadows"] and ly["surface"] and ly["lighting"] and not ly["atmosphere"]
     assert v["atmosphere_pass"]["clouds_in_pass"] and v["maps"]["clouds"] == "clouds" and v["maps"]["day"] in ES.DAY_MAPS
     assert v["clouds"]["detail_strength"] == 0.0 and v["flattening"] == pytest.approx(ES.WGS84_FLATTENING)
-    assert ly["night_lights"] == (pl in ("PL-9", "PL-10")) and ly["stars"] == (pl in ("PL-7", "PL-8", "PL-11"))
+    assert ly["night_lights"] == (pl in ("PL-9", "PL-10")) and ly["stars"] == (pl == "PL-8")        # round 7: stars off in PL-7 and PL-11, faint and hidden in PL-8
     if pl in ("PL-2", "PL-13"):
         assert not ly["specular"]                                   # the plan's clips run with the glint off; PL-13 has no glint line
     if pl == "PL-1":
@@ -264,7 +267,7 @@ def test_pl2_is_frame_355_of_mv1_with_the_ground_stopped_and_the_clouds_moving()
     a, b = load("pl-02"), load("mv-1")
     for k in ("camera", "sun", "axis", "spin", "start_lon_deg", "clouds", "layers", "exposure"):
         assert a[k] == b[k], k
-    assert a["frames"]["start"] == a["frames"]["end"] == 355 == b["frames"]["end"]
+    assert a["frames"]["start"] == a["frames"]["end"] == 355 and b["frames"]["end"] == 360       # the plan's frame 355 of the timing file's 360
     t = ES.frame_time_s(a, 355)
     ground, stop = ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], t), ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], 11.2)
     assert ground == pytest.approx(6.0 * 11.2, abs=0.01) and stop == pytest.approx(ground, abs=0.01)         # stopped dead at 11.2 s
@@ -332,22 +335,16 @@ def test_pl10_night_side_geometry():
     assert v["night_lights"]["strength"] <= 0.8 and v["atmosphere_pass"]["night_side_floor"] > 0
 
 
-def test_pl11_oblique_cloud_view_geometry():
+def test_pl11_reframed_full_disc_geometry():
+    """Round 7: PL-11 is no longer the plan's oblique view from 1.35 R (the 2048 px cloud map smears there); it is the closest framing at which
+    that map holds: 4.0 R over 15 N 65 E, aimed at the centre, 33 deg, Sun behind the camera at 40 deg elevation (as the plan), 8192 px day map."""
     v = load("pl-11")
-    r, f, h = horizontal_frame(v)
     d = math.dist(v["camera"]["position"], [0, 0, 0])
-    assert d == pytest.approx(1.35) and ES.lonlat_of_world_dir(v, 0.0, v["camera"]["position"]) == pytest.approx((70.0, 15.0), abs=1e-4)
-    assert -elevation_deg(r, f) == pytest.approx(55.0, abs=0.05)
-    assert math.degrees(math.acos(1.0 / d)) == pytest.approx(42.2, abs=0.1)                             # the plan's horizon dip
-    # the heading points at 10 N 62 E: the horizontal view direction lies in the plane of the camera's sub-point and that place
-    tgt = ES.world_point(v, 62.0, 10.0)
-    toward = ES._unit([tgt[i] - sum(a * b for a, b in zip(tgt, r)) * r[i] for i in range(3)])
-    assert angle_deg(toward, h) < 1.0
-    s = v["sun"]["direction"]
-    assert elevation_deg(r, s) == pytest.approx(40.0, abs=0.05)                                         # Sun at 40 deg elevation
-    sh = ES._unit([s[i] - sum(a * b for a, b in zip(s, r)) * r[i] for i in range(3)])
-    assert angle_deg(sh, [-x for x in h]) < 0.1                                                         # behind the camera
-    assert v["maps"]["day"] == "day_21k"
+    assert d == pytest.approx(4.0) and ES.lonlat_of_world_dir(v, 0.0, v["camera"]["position"]) == pytest.approx((65.0, 15.0), abs=1e-4)
+    assert v["camera"]["target"] == [0.0, 0.0, 0.0] and vfov_deg(v) == pytest.approx(33.0, abs=0.01)
+    r = ES._unit(v["camera"]["position"])
+    assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(40.0, abs=0.05)                     # Sun at 40 deg elevation
+    assert v["maps"]["day"] == "day_8k" and not v["layers"]["stars"] and "REFRAMED" in v["notes"]
 
 
 def test_pl13_pole_on_low_cloud():
@@ -369,7 +366,7 @@ def test_pl13_pole_on_low_cloud():
 def test_clip_files_match_the_plan_frames_and_sizes(mv):
     f, frames, w, h, dist, fov = CLIPS[mv]
     v = load(f)
-    assert v["frames"]["end"] - v["frames"]["start"] + 1 == frames == clip_rows()[mv]["frames"]
+    assert v["frames"]["end"] - v["frames"]["start"] + 1 == frames == json.load(open(TIMING, encoding="utf-8"))["moving_clips"][mv]["frames"]
     assert v["frames"]["fps"] == 24 and (v["render"]["width"], v["render"]["height"]) == (w, h)
     assert math.dist(v["camera"]["position"], [0, 0, 0]) == pytest.approx(dist, abs=1e-6) and vfov_deg(v) == pytest.approx(fov, abs=0.01)
     assert v["layers"]["clouds"] and v["layers"]["cloud_shadows"] and not v["layers"]["specular"]       # glint off in all three
@@ -385,12 +382,12 @@ def test_mv2_ground_stopped_clouds_drift_east_six_degrees_a_second():
     assert v["sun"]["direction"] == pytest.approx(ES._unit(ES._mv(ES.axis_matrix(v["axis"]), ES.geo_to_local(20.0, 15.0))), abs=1e-6)
 
 
-def test_mv3_turns_with_the_ground_120_degrees_in_20_seconds():
+def test_mv3_turns_with_the_ground_6_degrees_a_second_over_the_timing_files_456_frames():
     v = load("mv-3")
     assert ES.planet_matrix(v, 7.0) == ES.cloud_matrix(v, 7.0)        # the cloud layer turns with the ground
-    t = ES.frame_time_s(v, 482)
-    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(120.6, abs=0.5)
-    assert ES.facing_longitude_deg(v, t) == pytest.approx(40.0 - 120.6, abs=0.5)                       # moves west across the ground
+    t = ES.frame_time_s(v, 456)
+    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(6.0 * t, abs=0.01) and t == pytest.approx(455 / 24, abs=1e-6)
+    assert ES.facing_longitude_deg(v, t) == pytest.approx(40.0 - 6.0 * t, abs=0.5)                     # moves west across the ground
     pl1 = load("pl-01")
     for k in ("sun", "start_lon_deg", "clouds"):
         assert pl1[k] == v[k], k

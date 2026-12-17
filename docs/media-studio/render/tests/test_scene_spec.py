@@ -237,7 +237,7 @@ def test_measurement_shot_has_no_tilt_and_keeps_wgs84():
 def test_round2_defaults():
     v = ok()
     assert v["view_transform"] == "Standard"
-    assert v["sun_disc"] == {"enabled": False, "distance": 400.0, "scale": 1.0}
+    assert v["sun_disc"] == {"enabled": False, "distance": 400.0, "scale": 1.0, "radiance_scale": 1.0, "flatten": 1.0}   # round 7 added the last two
     assert v["bloom"]["enabled"] is False and v["bloom"]["type"] == "Fog Glow"
     assert v["surface"] == {"saturation": 1.0, "value": 1.0}
     assert v["atmosphere"]["warm_layer"]["density"] == 0.0           # warm band is off unless a shot asks for it
@@ -488,5 +488,5 @@ def test_r04_cloud_shell_is_thin_and_low():
 
 def test_r01_exposed_below_clipping_and_rough_water():
     v = _shot("ref-r01.json")
-    assert v["exposure"] <= -0.4 and v["surface"]["value"] <= 0.92
+    assert v["exposure"] <= -0.4 and v["surface"] == {"saturation": 1.25, "value": 1.0}      # round 7: the surface grade is saturation 1.25, value 1.0 (was 0.85 / 0.9)
     assert v["water"]["roughness_water"] >= 0.5 and v["water"]["level_water"] <= 0.07

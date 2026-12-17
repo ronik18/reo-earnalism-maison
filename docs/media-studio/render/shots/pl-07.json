@@ -1,7 +1,7 @@
 {
  "name": "pl-07",
  "seed": 407,
- "notes": "PL-7: edge-on sunrise limb from 400 km over 5 N 40 E, heading east, pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg, the Sun 3 deg below the limb and 8 deg to the right of the heading (CHOSEN azimuth), not drawn (below the limb); NASA cloud layer as a low shell (1.0005 R) with shadows; faint invented stars; night side floor 0.002 (airglow level).",
+ "notes": "PL-7: edge-on sunrise limb from 400 km over 5 N 40 E, heading east, pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg, the Sun 3 deg below the limb and 8 deg to the right of the heading (CHOSEN azimuth), not drawn (below the limb); NASA cloud layer as a low shell (1.0005 R) with shadows; NO stars (round 7); night side floor 0.005 (earthshine and airglow level, ART-DIRECTED, raised from 0.002 so the day map and cloud layer under the dawn read faintly).",
  "camera": {
   "position": [
    0.781117,
@@ -57,20 +57,16 @@
   "clouds": true,
   "cloud_shadows": true,
   "night_lights": false,
-  "stars": true,
+  "stars": false,
   "atmosphere": false
  },
  "surface": {
-  "saturation": 0.85,
-  "value": 0.9
+  "saturation": 1.25,
+  "value": 1.0
  },
  "water": {
   "roughness_water": 0.6,
   "level_water": 0.05
- },
- "stars": {
-  "strength": 1.4,
-  "density": 0.9
  },
  "night_lights": {
   "soft": true,
@@ -116,9 +112,10 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
-  "night_side_floor": 0.002,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.005,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true
  },

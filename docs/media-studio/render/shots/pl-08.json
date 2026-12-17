@@ -1,7 +1,7 @@
 {
  "name": "pl-08",
  "seed": 408,
- "notes": "PL-8: twilight limb from 600 km over 10 N 60 E, heading west (the dusk side, CHOSEN 268 deg), pitch 22 deg (the horizon dips 23.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg, the Sun 8 deg below the limb straight ahead; NASA cloud layer as a low shell with shadows; faint invented stars; night side floor 0.002.",
+ "notes": "PL-8: twilight limb from 600 km over 10 N 60 E, heading west (the dusk side, CHOSEN 268 deg), pitch 22 deg (the horizon dips 23.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg, the Sun 8 deg below the limb straight ahead; NASA cloud layer as a low shell with shadows; faint sparse invented stars hidden by the air (round 7); exposure +5.0 stops so the band reads, night floor 0.0006 so the surface under it stays dark.",
  "camera": {
   "position": [
    0.569804,
@@ -61,16 +61,16 @@
   "atmosphere": false
  },
  "surface": {
-  "saturation": 0.85,
-  "value": 0.9
+  "saturation": 1.25,
+  "value": 1.0
  },
  "water": {
   "roughness_water": 0.6,
   "level_water": 0.05
  },
  "stars": {
-  "strength": 1.4,
-  "density": 0.9
+  "strength": 0.25,
+  "density": 0.97
  },
  "night_lights": {
   "soft": true,
@@ -116,15 +116,17 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
-  "night_side_floor": 0.002,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0006,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": true
+  "clouds_in_pass": true,
+  "star_ray_extinction_power": 6.0
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 3.5,
+ "exposure": 5.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"

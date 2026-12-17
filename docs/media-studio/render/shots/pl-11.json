@@ -1,31 +1,31 @@
 {
  "name": "pl-11",
  "seed": 411,
- "notes": "PL-11: oblique cloud view from 1.35 R over 15 N 70 E, heading 238.3 deg (toward 10 N 62 E), pitch 55 deg below the horizontal (the horizon dips 42.2 deg), vertical FOV 38 deg, Sun behind the camera at 40 deg elevation (subsolar 33.73 N 121.59 E). NASA cloud layer with shadows on the 21600 px day map; faint invented stars.",
+ "notes": "PL-11 (REFRAMED in round 7 by the cloud data's resolution, see the README): camera 4.0 R over 15 N 65 E aimed at the planet's centre, vertical FOV 33 deg, Sun behind the camera at 40 deg elevation (subsolar 33.73 N 116.59 E, bearing 58.3). The plan's oblique view from 1.35 R needs a finer cloud map than the 2048 px NASA file; this is the closest framing at which that file holds. NASA cloud layer with shadows on the 8192 px day map; no stars.",
  "camera": {
   "position": [
-   0.548179,
-   1.225359,
-   0.14316
+   1.90994331,
+   3.501704392,
+   0.300304683
   ],
   "target": [
-   0.515412,
-   -7.145606,
-   -5.327294
+   0.0,
+   0.0,
+   0.0
   ],
-  "lens_mm": 29.405135136467702,
+  "lens_mm": 34.181427,
   "up": [
-   0.406059,
-   0.907673,
-   0.106045
+   0.397788507,
+   0.0,
+   0.917477141
   ],
   "roll_deg": 0.0
  },
  "sun": {
   "direction": [
-   -0.178852,
-   0.708415,
-   0.682759
+   -0.120684121,
+   0.743691583,
+   0.657539484
   ],
   "strength": 5.0
  },
@@ -33,7 +33,7 @@
   "tilt_deg": 23.44,
   "azimuth_deg": 0.0
  },
- "start_lon_deg": 70.0,
+ "start_lon_deg": 65.0,
  "spin": {
   "rate_deg_per_s": [
    [
@@ -57,24 +57,13 @@
   "clouds": true,
   "cloud_shadows": true,
   "night_lights": false,
-  "stars": true,
-  "atmosphere": false
+  "stars": false,
+  "atmosphere": false,
+  "specular": false
  },
- "surface": {
-  "saturation": 0.85,
-  "value": 0.9
- },
- "water": {
-  "roughness_water": 0.6,
-  "level_water": 0.05
- },
- "stars": {
-  "strength": 1.4,
-  "density": 0.9
- },
- "night_lights": {
-  "soft": true,
-  "ambient": 0.0
+ "maps": {
+  "day": "day_8k",
+  "clouds": "clouds"
  },
  "atmosphere_pass": {
   "planet_radius_km": 6378.137,
@@ -116,8 +105,9 @@
   "strat_aerosol_width_km": 6.0,
   "strat_aerosol_angstrom": 1.5,
   "strat_aerosol_g": 0.7,
-  "disc_inscatter_scale": 0.5,
+  "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
   "clouds_in_pass": true
@@ -125,10 +115,6 @@
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
  "exposure": -0.3,
- "maps": {
-  "day": "day_21k",
-  "clouds": "clouds"
- },
  "clouds": {
   "density": 0.0,
   "opacity": 1.0,
@@ -138,5 +124,13 @@
   "detail_strength": 0.0,
   "interpolation": "catmull_rom",
   "shell_radius": 1.0015
+ },
+ "surface": {
+  "saturation": 1.25,
+  "value": 1.0
+ },
+ "water": {
+  "roughness_water": 0.6,
+  "level_water": 0.05
  }
 }

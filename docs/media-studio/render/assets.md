@@ -78,6 +78,22 @@ not kept). Reproduce with `python fetch_earth_map.py <data dir>`.
 | sha256 | `c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d` |
 | Use | read directly for the two close views (R04, PL-11 and R06); the source of the 8192 working copy |
 
+**world.200406.3x21600x10800.jpg** (Blue Marble Next Generation, June 2004, 21600 x 10800) - ROUND 7
+
+| Item | Value |
+|---|---|
+| URL | https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/june/world.200406.3x21600x10800.jpg |
+| Page that lists it | https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/ |
+| Fetched | fetched 2026-12-17, 15:17:48 to 15:17:49 UTC (Last-Modified Tue, 16 Dec 2025 13:13:07 GMT) |
+| HTTP | HTTP 200 (HTTP/2, content-type image/jpeg) |
+| Bytes | 21,793,655 |
+| Pixel size | 21600 x 10800, RGB JPEG |
+| sha256 | `282608580a290723655bfbe917e69ea2f93f4da068dfa96ff4a152b1c6ec36be` |
+| Use | the day map of PL-6 only (the pole-on plate, lit pole in June, the plan's Sun at subsolar 23.44 N); its 8192 working copy `day_8192_june.png` (0.3 below) |
+
+Same host, page, credit line and usage conditions as the January files above. Projection and orientation as 0.1 (plate carree, north up, longitude -180 to 180 left to right).
+It is not a sea-ice map and carries no Arctic sea ice (the Arctic Ocean is the same flat dark navy as in January, snow only on land and Greenland); no sea-ice layer is in the render path.
+
 **cloud_combined_2048.tif** (Blue Marble cloud composite, 2048 x 1024)
 
 | Item | Value |
@@ -101,8 +117,18 @@ answer 404.
 
 | Derived file (in DATA_DIR, not in the repository) | From | Command | Bytes | sha256 |
 |---|---|---|---|---|
-| `day_8192.png` (8192 x 4096, lossless PNG) | the 21600 file | `python -I derive_day_8k.py world.200401.3x21600x10800.jpg day_8192.png` (Pillow 13.0.0 Lanczos, nothing sharpened) | 21,708,914 | `1df335cd1c3eb07856bb34d09ed18eaf276e0d3cb2f0a8cd7a28d579fa2cbf11` |
+| `day_8192.png` (8192 x 4096, lossless PNG) ROUND 7, wrap-aware and seam-repaired | the 21600 January file | `python -I derive_day_8k.py world.200401.3x21600x10800.jpg day_8192.png` (Pillow Lanczos on a source padded with wrapped columns, after `repair_seam`, below) | 21,710,282 | `1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d` |
+| `day_8192_june.png` (8192 x 4096, lossless PNG) ROUND 7 | the 21600 June file, same command | `python -I derive_day_8k.py world.200406.3x21600x10800.jpg day_8192_june.png` | 20,767,603 | `c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd` |
+| (round 6 `day_8192.png`, superseded: 21,708,914 bytes, `1df335cd1c3eb07856bb34d09ed18eaf276e0d3cb2f0a8cd7a28d579fa2cbf11`, plain Lanczos, seam not repaired) | | | | |
 | `water_mask.png` (heuristic) | `day_8192.png` | `python derive_water_mask.py day_8192.png water_mask.png`; water fraction 0.649 (real: about 0.71), so it misses shallow seas; it only steers specular glint | 1,642,496 | `8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38` |
+
+**The 180 degree meridian seam (round 7, review N11).** Both NASA day files, as fetched, are not continuous across their own left/right edge: the last and first
+column differ by a mean 4.7 levels (0.2 between neighbours) and, in the top rows, a bright grey triangle of streaks (row 0 bright from column 14960 to the edge,
+narrowing to the last 4 columns by row 100, ending at row 382) lies over the dark Arctic Ocean; rows 0 to 119 (latitude 86.7 N and up) also carry stray bright
+pixels. `derive_day_8k.py` `repair_seam` replaces the bright pixels of that region (and of rows 0 to 119) by the same row's median in columns 13000 to 13999
+and cross-fades 40 source columns on each side so both edges meet at their mean; nothing is drawn or invented, the downscale is wrap-aware. After it the edge
+columns differ by 0.25 (neighbours 0.2 to 0.3) and no pixel above luminance 40 remains in the top 145 rows of the 8192 copy. The 21600 files themselves are
+used unchanged (no view now reads them: round 7 reframes R04, R06 and PL-11 so the 8192 copies serve every still).
 
 The cloud map is not resampled or edited. In `earth_spec.cloud_alpha_from_grey` its grey value g becomes cover:
 x = g^gamma, r = clamp((x - lo) / (hi - lo), 0, 1), alpha = r times opacity (or 1 - exp(-density r)); the round 6 shots use gamma

@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (latest first, see "Earth scene, round 6" below; round 6 uses NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
+**Status 2026-12-17 (latest first, see "Earth scene, round 7" below, then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -105,7 +105,85 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
-# Earth scene, round 6 (current state, 17 December 2026)
+# Earth scene, round 7 (current state, 17 December 2026)
+
+Maker's notes, not a review or an acceptance. No still of round 7 has had an independent review; none is accepted for the film. Scratch folders
+`final7/` (R01 to R06) and `plates3/` (PL-1, 2 at frame 355, 3, 6, 7, 8, 9, 10, 11, 13); nothing rendered is in the repository except the two contact sheets
+`evidence/earth-ref-stills-contact-round7.jpg` and `evidence/earth-plates-contact-round7.jpg`. PL-4, PL-5 and PL-12 were NOT re-rendered (not re-rendered in round 6 either). The owner's reference pack
+was used only in scratch (side by side, not saved here).
+
+## Principal decisions applied
+- **PL-6 Sun.** The round-6 Sun at 78 N is dropped; PL-6 has the plan's Sun again (subsolar 23.44 N, sun angle 66.56 deg). Day map: NASA's June Blue Marble
+  `world.200406.3x21600x10800.jpg` (21,793,655 bytes, sha256 `282608580a29...`, fetched 2026-12-17 15:17 UTC from NASA Earth Observatory, recorded in `assets.md`) as an 8192 px copy
+  `day_8192_june.png`. NASA's June file shows no sea ice either (the Arctic Ocean is flat dark navy), so no sea ice is drawn: NOT fixed, see below.
+- **PL-3.** Reframed to centre 25 N 20 E (was 30 N): measured from the spec, the equator crosses the centre meridian at y 832 of 1080 (y 743 at 40 deg of longitude each side), so
+  it clears the caption zone (y 929) by 97 px.
+- **Clouds, the 2048 px map.** The 8192 px cloud map is not available and no other site was tried. The 2048 map is used for full-disc views only; R04, R06 and PL-11 are
+  REFRAMED, a framing change forced by the data, not a taste: the ground footprint (range x pixel angle / cos(incidence), `fp.py`, scratch) was R04 5.3 km per pixel median (p5 3.3),
+  R06 7.4 (4.5), PL-11 3.1 (1.8). Now: **R04 and R06 17.3 km per pixel median (p5 12.2)** (85 mm, camera 9.4 R, full disc), **PL-11 16.3 (p5 10.9)** (camera 4.0 R, vertical FOV 33 deg,
+  full disc, the plan's low Sun behind the camera at 40 deg elevation; the plan's oblique 1.35 R view cannot be made with this map). R01 is 19.1 (p5 13.5), the map's tested limit about 15. No 3840 px still with clouds was rendered.
+  The plan's R04 close-up and PL-11 oblique view therefore are NOT delivered as planned.
+
+## Review ids (round-6 review, `evidence/earth-ref-stills-review-round6-20261217.md`), before -> after, my own measurements
+| Id | Defect | Result |
+|---|---|---|
+| R01 ring / blue cast | pale ring inside the limb, blue on land | FIXED in measurement. Ocean centre (45,60,81) -> (32,40,52) (reference (33,43,56)); ring 0.8 to 0.93 r (62,84,113) -> (41,48,57) (reference (38,47,59)), flat out to the limb; green pixels 755 (0.4 per cent of the disc) -> 39,826 (6.5 per cent; the reference has 13 per cent). Congo forest 30 x 30 px mean (36,59,82) -> (20,35,35): green no longer below blue, though still not clearly green. |
+| R01 green | 49 green pixels against 26,345 | PARTLY: 39,826 now, still half of the reference's share. |
+| R02 Sun | reddened, flattened Sun, broader warm band | NOT fixed to the bar. The Sun disc is now small, flattened (0.8), peach, cut by the limb; clipped pixels 26,442; the red glare and halo around the Sun in the reference are not there (a stronger bloom, 0.35 at threshold 1.5, changed nothing: the Sun is below the threshold). The warm band is the thin red-orange line it was (rows per column with red above blue by 40: 23 -> 23). |
+| R03 band | broader warm troposphere, thin limb | PARTLY: the 120 mm lens makes the warm band about 2.4 times thicker (rows per column with red above blue by 40: 14 -> 33, three columns agree); the limb stays thin; the lower band is still a thin orange line, not the reference's wide yellow-orange body (more aerosol only made it whiter, so no layer was added). |
+| R04 clouds | soft edges, streaks | PARTLY: reframed (above). Edge rise median (`edge.py`, 75 to 155 luminance) 16 -> 9 px; clouds still softer than the 21600 px coast. |
+| R05 night | night-side clouds twice as grey | PARTLY: `night_side_cloud_floor_scale` 0.35; disc-interior dark-side median luminance 9.1 -> 5.9 (mean (10.3,9.3,7.7) -> (8.6,7.5,5.8)). |
+| R06 terminator | comparable | not worked on beyond the reframing to the data limit (single scattering retained, surface grade changed with the rest); the day/night boundary and city lights are as in round 6. |
+| Stars PL-7 | stars behind the atmosphere | FIXED: none (off). Sky peaks above luminance 25: 0 in the top 35 per cent of rows. |
+| Stars PL-8 | faint, sparse, hidden by air; twilight limb reads | PARTLY: strength 0.25, density 0.97, background extinction power 6: 941 peaks per Mpx in the sky (round 6: 2,550); exposure 5.0 and floor 0.0006 so the blue limb and red-brown line read (band p99.9 luminance 65; round 6 peak 12 to 15). |
+| PL-3 | equator in the caption zone | FIXED: y 832 (above). |
+| PL-6 | wrong Sun, sea ice, seam | Sun FIXED (the plan's), seam FIXED (below), dark rim kept, sea ice NOT fixed: neither NASA base map has it and no sea-ice layer from a NASA host is in hand, and I do not invent it. |
+| PL-11 / R04 / R06 clouds | smear | PARTLY, the reframing above. PL-11 edge rise median 43 -> 8 px. |
+| N11 seam | 180 deg meridian seam and a bright polar wedge | FIXED: the edge columns differed by a mean 4.7 levels (neighbouring columns 0.2); after `derive_day_8k.repair_seam` and a wrap-aware downscale 0.25, and no pixel above luminance 40 in the top 145 rows. |
+
+## New art-directed parameters (value and why)
+- `surface` saturation 1.25, value 1.0 (all shots; was 0.85 / 0.9): the earlier grade was the main source of the blue cast on land; the physical Rayleigh veil is kept, the grade no longer darkens and greys the ground.
+- `atmosphere_pass.disc_inscatter_scale` 0.2 (was 0.5) and new `disc_inscatter_limb_cos` 0.12: the in-scatter on surface-hitting rays is held at the scale out to cos(view, normal) = 0.12, then blended to 1 at grazing incidence, so the ring inside the limb goes and the limb band is unchanged. Not physics: the pass has no ozone-lit multiple scattering to place the missing darkness.
+- `sun_disc.radiance_scale` 2e-5 and `flatten` 0.8 (R02 only), `bloom.strength` 0.06: the Sun at 8 km tangent height should be strongly reddened by the path; the single-scattering transmittance gives a white disc at full radiance, so the radiance is lowered to a small peach disc and flattened by refraction.
+- `atmosphere_pass.night_side_cloud_floor_scale` 0.35 (R05, PL-9, PL-10): the stated night floor on cloud pixels only; clouds were twice as grey as the reference.
+- `atmosphere_pass.star_ray_extinction_power` 6.0 (PL-8): the background (stars) sees T^6 so air hides them near the limb; the ground is unchanged.
+- PL-7 night floor 0.005, exposure 3.5, no stars. PL-8 exposure 5.0, floor 0.0006, stars strength 0.25 density 0.97. R03 lens 120 mm, pitch 17.8 deg, roll -8 deg, Sun azimuth moved to keep the band.
+- Water (R04) roughness 0.3, level 0.15.
+
+## Not done, and why
+- No 8192 px clouds (not available), no sea ice (no data), no Sun glare to the reference's level (R02), a wide yellow-orange troposphere band (R03). Nothing was invented where the data is missing.
+- PL-4, PL-5, PL-12 not re-rendered. No moving clip rendered. No 4K still. All 326 tests pass (round-7 run); no independent review of round 7 exists.
+- Timings: R01 surface 112 s; pass times are in `final7/*.timing.jsonl` (scratch).
+
+## Moving shots: cost and options (measured, nothing rendered)
+Frame counts are now the timing file's (`production/audiovisual/earth-stops/timing/timing-v2.json`): MV-1 360, MV-2 238, MV-3 456 (the shot files carry them). Per-frame cost at 1920 x 1080, 4 CPUs:
+MV-1 174 s, MV-2 276 s, MV-3 156 s (surface 59 / 80 / 51 s, pass 115 / 196 / 105 s), about 220 CPU hours in all.
+**Profile of one frame each** (cProfile on the pass on the existing surface EXRs, frames 120, 100, 240, round-7 spec):
+- The pass is 97 to 98 per cent the ground and cloud-shell ray integrations (`trace`: `integrate_ch` 123 s of 134 s on MV-1, 208 of 220 on MV-2; inside it the sun-transmittance lookups 36 / 58 s, the multiple-scattering lookup 30 / 53 s, the ray march 35 / 58 s). The cloud-alpha lookup is about 0.9 s per million points (about 2 s a frame); EXR read 1 to 2 s; composite, bloom, blur, grade and the EXR write about 1 s.
+- Per-frame set-up in the pass: LUT, MS table and sky-irradiance tables are rebuilt every frame: 7.8 to 8.4 s (measured at 96 x 54, where the rays cost nothing).
+- The surface pass at 1080p: 61 s at 48 samples, 45 s at 24, so about 0.67 s per sample and about 29 s of fixed work per frame (scene sync and the 21600 px texture); a second frame in one run cost the same as the first (6.0 s and 5.4 s at 960 x 540, 8 samples), so the fixed part is paid per frame, not once.
+**Frame invariance (measured).** With the camera and Sun fixed the traces do not depend on the frame: with clouds out of the pass, frame 1 against frame 120 differ by at most 1.4e-12 (T), 7e-14 (S), 2e-13 (Ts), 4e-15 (sky), 0 (coverage). Only the cloud alpha (the map turning) and the surface pass change.
+**Options**
+| # | Option | Expected saving | Risk to the picture |
+|---|---|---|---|
+| 1 | Cache the per-pixel traces (ground and cloud-shell T, S, Ts, sky and the shell hit points) once per clip; each frame then only looks up the cloud alpha on the cached hit points and blends | pass 134 / 220 / 117 s -> about 8 to 10 s (alpha about 2 s, blend, composite, grade, I/O); clip total about 55 wall hours -> about 31 (surface pass remains); needs about 0.5 GB per clip at 1080p | None expected (equal to 1e-12 where measured); only valid for a fixed camera and Sun, so not for a push-in (the plan has one for MV-1, not authored) |
+| 2 | Table cache (implemented, switch `EARTH_ATMOSPHERE_CACHE=1`, OFF by default, test `test_round7.py::test_table_cache_is_bit_identical...`) | 7.8 to 8.4 s a frame in a multi-frame run (about 5 per cent of the pass), 0.25 s from the second frame on | none; bit-identical output (tested) |
+| 3 | Pass at half resolution, bilinear up-sampling, full resolution only at the limb and edge band | about 3.5 times on the smooth part (960 x 540 against 480 x 270: 21 s against 12 s, 8 s of it the fixed tables); measured error on a mid frame: away from the limb mean 1e-4 (T), 1e-5 (S), p99 2e-3 (T), max 0.14 | Visible at cloud edges and the limb unless those pixels are traced at full resolution; needs the mask logic; option 1 gives more for no error |
+| 4 | Surface pass: 24 instead of 48 samples with the same adaptive threshold | 16 s a frame (61 -> 45 s) | Noise in clouds and on the water; needs a denoise or a visual check; not measured on a clip |
+| 5 | Surface pass: keep textures and BVH between frames (`render.use_persistent_data`) or rotate the texture mapping instead of the mesh | up to the 29 s fixed part (not measured) | none expected; the picture should be identical; test on a two-frame run before relying on it |
+| 6 | Tile the pass across processes or boxes (it is numpy, row chunks are independent) | linear in the number of CPUs | none; the surface pass already scales the same way |
+| 7 | GPU (Cycles on a GPU box, the pass in CuPy) | not measured | different noise; the pass would need a port |
+With options 1, 2 and 5 together a frame is about 35 s (surface 32 s + pass 3 s), so the three clips are about 17 hours on this box instead of 55; with the surface pass on a GPU much less. Not done here by instruction.
+A bug found while measuring and fixed in `earth_scene.py`: in a multi-frame run the second and later frames wrote a PNG instead of the surface EXR and the run stopped (the image format is now set every frame).
+
+## Tests
+`tests/test_round7.py` (new: new keys and bounds, the limb-cos flat ring, star extinction, the night cloud floor, table-cache bit-identity, seam repair). Changed in kind because a principal decision reverses what they asserted:
+`test_plates.py` (PL-3 centre 25 N and the sun elevation 85 deg; PL-6 the plan's Sun again; PL-11 reframed to 4.0 R; stars only in PL-8; MV frames 360 / 238 / 456 against the timing file; MV-3 turning 6 deg/s over 456 frames),
+`test_scene_spec.py` (sun_disc keys, R01 surface grade, R06 single scattering still asserted), `test_nasa_record.py` (four NASA files, the June one added).
+
+---
+
+# Earth scene, round 6 (history, 17 December 2026; superseded by round 7 above)
 
 Maker's notes, not a review or an acceptance. No still of round 6 has had an independent review; none is accepted for the film.
 Round 6 replaces the estimated cloud layer with NASA's cloud map, moves the day map to the NASA source the owner named, records

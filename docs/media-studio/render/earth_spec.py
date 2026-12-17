@@ -30,12 +30,14 @@ DATA_FILES = {
     "day_5k": "world.200401.3x5400x2700.jpg",      # NASA BMNG January 2004, 5400 x 2700, as fetched
     "day_8k": "day_8192.png",                       # derived: Lanczos downscale of the 21600 original (derive_day_8k.py)
     "day_21k": "world.200401.3x21600x10800.jpg",    # NASA BMNG January 2004, 21600 x 10800, as fetched
+    "day_8k_june": "day_8192_june.png",             # round 7: derived like day_8k from the June 2004 map (PL-6 only; derive_day_8k.py)
+    "day_21k_june": "world.200406.3x21600x10800.jpg",   # round 7: NASA BMNG June 2004, 21600 x 10800, as fetched
     "clouds": "cloud_combined_2048.tif",            # NASA cloud_combined, 2048 x 1024 greyscale composite, as fetched
     "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
     "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
 }
-DAY_MAPS = ("day_5k", "day_8k", "day_21k")
+DAY_MAPS = ("day_5k", "day_8k", "day_21k", "day_8k_june", "day_21k_june")
 
 ENGINES = ("CYCLES",)
 VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")
@@ -313,10 +315,14 @@ def validate(spec, data_dir=None, require_files=True):
 
     # sun disc and bloom (compositor), surface grade, water/specular
     sd = spec.get("sun_disc", {})
-    _check_keys("sun_disc", sd, {"enabled", "distance", "scale"})
+    _check_keys("sun_disc", sd, {"enabled", "distance", "scale", "radiance_scale", "flatten"})
     out["sun_disc"] = {"enabled": _bool("sun_disc.enabled", sd.get("enabled", False)),
                        "distance": _num("sun_disc.distance", sd.get("distance", 400.0), lo=50, hi=900),
-                       "scale": _num("sun_disc.scale", sd.get("scale", 1.0), lo=0.1, hi=20)}
+                       "scale": _num("sun_disc.scale", sd.get("scale", 1.0), lo=0.1, hi=20),
+                       # round 7 (ART-DIRECTED): emission multiplier (a photograph's Sun is a saturated red-orange glare, not a
+                       # white disc) and vertical flattening along the image up direction (refraction squashes a low Sun)
+                       "radiance_scale": _num("sun_disc.radiance_scale", sd.get("radiance_scale", 1.0), lo=1e-5, hi=1.0),
+                       "flatten": _num("sun_disc.flatten", sd.get("flatten", 1.0), lo=0.3, hi=1.0)}
     bl = spec.get("bloom", {})
     _check_keys("bloom", bl, {"enabled", "type", "threshold", "strength", "size"})
     out["bloom"] = {"enabled": _bool("bloom.enabled", bl.get("enabled", False)),
@@ -408,10 +414,15 @@ ATMOSPHERE_PASS_KEYS = {
     "night_side_floor": ("n", 0.0, 0.5),               # STATED night-side lightening: albedo x this on the dark side
     "lens_blur_px": ("n", 0.0, 3.0),                   # ART-DIRECTED lens softness (Gaussian sigma, pixels)
     "clouds_in_pass": ("b", None, None),               # end cloud-covered rays at the cloud shell, light clouds there
+    # round 7 (ART-DIRECTED, listed in the README; each default leaves the round-6 behaviour unchanged)
+    "disc_inscatter_limb_cos": ("n", 0.0, 0.9),        # > 0: the disc scale holds all the way to this cos(view, normal), then blends to 1 at grazing
+    "star_ray_extinction_power": ("n", 1.0, 12.0),     # > 1: radiance of rays that miss the planet (stars) is multiplied by T^power, not T
+    "night_side_cloud_floor_scale": ("n", 0.0, 1.0),   # the night-side floor is multiplied by this on cloud pixels
 }
 
 # keys added after round 5 may be left out of a shot: the default is "no change" (scale 1 = the round-5 in-scatter)
-ATMOSPHERE_PASS_DEFAULTS = {"disc_inscatter_scale": 1.0, "disc_inscatter_power": 2.0}
+ATMOSPHERE_PASS_DEFAULTS = {"disc_inscatter_scale": 1.0, "disc_inscatter_power": 2.0, "disc_inscatter_limb_cos": 0.0,
+                            "star_ray_extinction_power": 1.0, "night_side_cloud_floor_scale": 1.0}
 
 
 def _interp(x):

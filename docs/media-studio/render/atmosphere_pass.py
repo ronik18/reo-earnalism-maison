@@ -45,6 +45,22 @@ import earth_spec as ES  # noqa: E402
 
 E_SUN_DEFAULT = 5.0
 
+# Round 7 switch, OFF by default: reuse the transmittance table, the multiple-scattering table and the sky-irradiance table between frames
+# of one process. They depend only on the atmosphere coefficients, never on the camera, the Sun or the frame, so the result is bit-identical
+# (tests/test_atmosphere_pass.py); only the set-up time per frame is saved. Switch on with EARTH_ATMOSPHERE_CACHE=1 or cache_tables=True.
+CACHE_TABLES = os.environ.get("EARTH_ATMOSPHERE_CACHE") == "1"
+_ATM_CACHE = {}
+
+
+def _atmosphere(ap, cache):
+    if not cache:
+        return Atmosphere(ap)
+    key = json.dumps(ap, sort_keys=True)
+    atm = _ATM_CACHE.get(key)
+    if atm is None:
+        atm = _ATM_CACHE[key] = Atmosphere(ap)
+    return atm
+
 
 # ---------------- spectral data (round 5) ----------------
 # Wavelengths of the three-channel mode (rounds 4 and earlier): the R, G, B coefficients in the spec are for these.
@@ -523,22 +539,28 @@ class CloudCover:
         return r * c["opacity"]
 
 
+def use_sky_tables_early(ap):
+    return bool(ap["sky_irradiance"])
+
+
 def night_mask(mus):
     """1 on the night side, 0 on the day side: smoothstep from Sun zenith cosine 0.05 (day) to -0.10 (night)."""
     x = np.clip((0.05 - mus) / 0.15, 0.0, 1.0)
     return x * x * (3.0 - 2.0 * x)
 
 
-def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
+def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None, cache_tables=None):
     """Return dict of (H, W, 3) arrays T, S, Ts, sky (Lambert factor of sky light plus the stated night-side floor),
     coverage (H, W) of the ground and cloud_alpha (H, W) for the spec's view."""
     ap = v["atmosphere_pass"]
     if ap is None:
         raise ES.SpecError("spec has no atmosphere_pass")
-    atm = Atmosphere(ap)
+    atm = _atmosphere(ap, CACHE_TABLES if cache_tables is None else cache_tables)
     atm.lut()
     if atm.ms_on:
         atm.ms_table()
+    if use_sky_tables_early(ap):
+        atm.sky_irradiance(np.array([0.5]))                       # build the table now so a cache holds it (same values as lazily)
     if rows_per_chunk is None:                                 # keep the per-chunk arrays near the round-4 size
         rows_per_chunk = max(1, (24 * 3) // atm.lam.size)
     t = ES.frame_time_s(v, frame)
@@ -562,7 +584,7 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
         Sm = np.diag([1.0, 1.0, 1.0 / ES.wgs84_scale_z(v["flattening"])])
         to_cloud = Sm @ Cl.T @ Pl @ np.linalg.inv(Sm)          # identity while the clouds turn with the ground
 
-    def sky_of(mus_, hit_):
+    def sky_of(mus_, hit_, floor_scale=1.0):
         """Lambert radiance factor of the sky light (albedo x this = radiance, E_sun x E_sky / pi) plus the STATED
         night-side floor (albedo x night_side_floor on the dark side)."""
         out = np.zeros((mus_.size, 3))
@@ -572,11 +594,13 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
             if use_sky:
                 add += e_sun * atm.sky_irradiance(m) / math.pi
             if floor > 0:
-                add += floor * night_mask(m)[:, None]
+                add += floor * floor_scale * night_mask(m)[:, None]
             out[hit_] = add
         return out
 
     dsc = float(ap["disc_inscatter_scale"]); dpw = float(ap["disc_inscatter_power"])
+    dlc = float(ap.get("disc_inscatter_limb_cos", 0.0))
+    cfs = float(ap.get("night_side_cloud_floor_scale", 1.0))
 
     def veil_scale(d_, r_):
         """Round 6 (art-directed): in-scatter factor 1 - (1 - scale) x cos^power, cos = view-to-normal at the surface hit
@@ -590,7 +614,11 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
         q = o[None, :] + t_[:, None] * d_
         qn = q / np.linalg.norm(q, axis=1, keepdims=True)
         cosv = np.clip(-np.einsum('ij,ij->i', qn, d_) / np.sqrt(a_), 0.0, 1.0)
-        w = np.where(ok & (t_ > 0), cosv ** dpw, 0.0)
+        if dlc > 0:           # round 7: the full disc scale out to cos = dlc, then a smooth blend to no scale at grazing incidence
+            x_ = np.clip(cosv / dlc, 0.0, 1.0)
+            w = np.where(ok & (t_ > 0), x_ * x_ * (3.0 - 2.0 * x_), 0.0)
+        else:
+            w = np.where(ok & (t_ > 0), cosv ** dpw, 0.0)
         return 1.0 - (1.0 - dsc) * w
 
     def trace(dw):
@@ -615,7 +643,7 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
             tq = (-bq - np.sqrt(np.maximum(bq * bq - aq * (a_ - rc * rc), 0.0))) / aq
             q = o[None, :] + tq[:, None] * d[hc]
             al[hc] = clouds.alpha(q @ to_cloud.T)
-        skc = sky_of(mc, hc)
+        skc = sky_of(mc, hc, cfs)
         A = al[:, None]
         return ((1 - A) * Tg + A * Tc, (1 - A) * Sg + A * Sc, (1 - A) * Tsg + A * Tsc, (1 - A) * skg + A * skc,
                 hg, sh, al)
@@ -659,7 +687,7 @@ def compute(v, frame=1, rows_per_chunk=None, log=None, data_dir=None):
     return {"T": T, "S": S, "Ts": Ts, "coverage": cov, "sky": sky, "cloud_alpha": calpha}
 
 
-def composite(combined, emit, res, albedo=None):
+def composite(combined, emit, res, albedo=None, star_power=1.0):
     """Scene-linear composite of the surface pass with the atmosphere pass:
     (sunlit x Ts + albedo x sky + emission) x T + S. albedo is Cycles' diffuse colour pass; sky the Lambert factor
     of the sky irradiance plus the stated night-side floor (zero when both are off)."""
@@ -667,7 +695,11 @@ def composite(combined, emit, res, albedo=None):
     surf = sunlit * res["Ts"] + emit
     if albedo is not None and "sky" in res:
         surf = surf + albedo * res["sky"]
-    return surf * res["T"] + res["S"]
+    T = res["T"]
+    if star_power > 1.0 and "coverage" in res:       # round 7 (ART-DIRECTED): background (star) radiance sees T^power, so air hides it
+        c = np.maximum(res["coverage"], res.get("cloud_alpha", 0.0))[..., None]
+        T = c * T + (1.0 - c) * T ** star_power
+    return surf * T + res["S"]
 
 
 def lens_blur(img, sigma):
@@ -771,7 +803,7 @@ def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=
     if (W, H) != (v["render"]["width"], v["render"]["height"]):      # a test render at another size
         v = {**v, "render": {**v["render"], "width": W, "height": H}}
     res = compute(v, frame, log=log, data_dir=data_dir)
-    img = composite(combined, emit, res, albedo)
+    img = composite(combined, emit, res, albedo, float(v["atmosphere_pass"].get("star_ray_extinction_power", 1.0)))
     if v["bloom"]["enabled"]:
         img = bloom(img, v["bloom"]["threshold"], v["bloom"]["strength"], v["bloom"]["size"])
     img = lens_blur(img, float(v["atmosphere_pass"].get("lens_blur_px", 0.0)))

@@ -40,7 +40,7 @@ def test_every_shot_names_only_registered_maps_and_no_cloud_estimate():
 
 
 def test_fetch_pins_are_nasa_hosts_https_and_match_assets_md():
-    assert len(F.FILES) == 3
+    assert len(F.FILES) == 4          # round 7: the June 2004 day map joined the three round-6 files (PL-6, decision 1)
     for name, url, size, px, sha in F.FILES:
         assert url.startswith("https://assets.science.nasa.gov/"), url
         assert re.fullmatch(r"[0-9a-f]{64}", sha) and size > 1000 and px[0] == 2 * px[1]
