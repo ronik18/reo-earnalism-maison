@@ -1,20 +1,21 @@
 {
- "at": "2026-12-17T07:35Z",
+ "at": "2026-12-17T07:38Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "d1ef920e",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "none expected after this commit",
+ "uncommitted_work": "the two workers' files in flight under docs/media-studio/render/; nothing of the principal's",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "independent comparison of the round 2 Earth stills (read-only except its one review file)"
+  "Earth scene correction round 3 (docs/media-studio/render/, not vector/)",
+  "vector shot kit, first tranche (docs/media-studio/render/vector/ only)"
  ],
  "agents_note": "At most two at once. Worker A (section profiles) is committed (97ba54fd).",
- "next_package": "P0-08 narration takes (frozen contract), P0-05 Earth scene to reference level",
- "next_step": "Generate the 12 narration passages of production/audiovisual/earth-stops/voice/passages-v1.json in the owner's stated English documentary voice (one generation per passage, usage read first, credits inside hosted_credits_max 11,700), store each by sha256 through media-push, measure pace on the first three. In parallel: read the independent comparison of the round 2 Earth stills (docs/media-studio/render/evidence/earth-ref-stills-review-round2-20261217.md when it exists) and plan correction round 3 or the shot files.",
+ "next_package": "P0-05 Earth scene to reference level; vector shots; P0-08 narration HELD for the owner (ElevenLabs month figure)",
+ "next_step": "Narration is HELD: the repository's ElevenLabs ledger for December is above the 60,000 credits the owner allowed without asking; the owner has been asked to allow about 3,800 credits (ceiling 11,700) for the flagship narration. Do not generate a take before the owner's words. Meanwhile: (1) Earth scene correction round 3 is running on the independent review of round 2 (four views BELOW, two NEAR); on hand-back run docs/media-studio/render/tests, look at the round 3 contact sheet, commit by path, and get a fresh independent comparison. (2) A worker is building the vector shot kit and a first tranche of six shots in docs/media-studio/render/vector/ (new folder); on hand-back run its tests, look at its contact sheet, commit by path, then an independent look.",
  "then": "Shot files for the 11 stills and 3 clips of plan v4; a timed GPU frame before the clips (Colab first, six attempts 3.5 minutes apart, then RunPod inside the managed-GPU part); vector shots; mix to the contract's -14 LUFS; audio-check; assembly; independent whole-film review; rights ledger; release package for the owner.",
  "supervisor": "Codex audits, does source QA and private reference-integrity checks, and is assigned the offline F1 core (two new files, own branch); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json"
 }

@@ -1,15 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T07:35:05Z",
+  "heartbeat_at": "2026-12-17T07:37:17Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "b23da33de08e444892c5c20a17b321b5d067516b",
+  "head_when_written": "d8c0a682aaf02823a171c11ab60f627d3e6ec31a",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T07:35Z",
-  "next_package": "P0-08 narration takes (frozen contract), P0-05 Earth scene to reference level",
-  "next_step": "Generate the 12 narration passages of production/audiovisual/earth-stops/voice/passages-v1.json in the owner's stated English documentary voice (one generation per passage, usage read first, credits inside hosted_credits_max 11,700), store each by sha256 through media-push, measure pace on the first three. In parallel: read the independent comparison of the round 2 Earth stills (docs/media-studio/render/evidence/earth-ref-stills-review-round2-20261217.md when it exists) and plan correction round 3 or the shot files.",
+  "checkpoint_at": "2026-12-17T07:38Z",
+  "next_package": "P0-05 Earth scene to reference level; vector shots; P0-08 narration HELD for the owner (ElevenLabs month figure)",
+  "next_step": "Narration is HELD: the repository's ElevenLabs ledger for December is above the 60,000 credits the owner allowed without asking; the owner has been asked to allow about 3,800 credits (ceiling 11,700) for the flagship narration. Do not generate a take before the owner's words. Meanwhile: (1) Earth scene correction round 3 is running on the independent review of round 2 (four views BELOW, two NEAR); on hand-back run docs/media-studio/render/tests, look at the round 3 contact sheet, commit by path, and get a fresh independent comparison. (2) A worker is building the vector shot kit and a first tranche of six shots in docs/media-studio/render/vector/ (new folder); on hand-back run its tests, look at its contact sheet, commit by path, then an independent look.",
   "agents_running": [
-    "independent comparison of the round 2 Earth stills (read-only except its one review file)"
+    "Earth scene correction round 3 (docs/media-studio/render/, not vector/)",
+    "vector shot kit, first tranche (docs/media-studio/render/vector/ only)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
