@@ -1,10 +1,10 @@
 # Script v7 (DRAFT for the owner's approval; reviewed, not approved): What Would Happen If Earth Stopped Rotating?
 
-Working title: What Would Happen If Earth Stopped Rotating? Pillar: What If? Audience: adults, international. Narration: English. Proposed by the freeze-readiness audit as `script-v7-proposed.md`, independently reviewed (`review-v7.md`: accept with fixes, 0 high, 3 medium, 6 low) and corrected by the principal (`review-v7-response.md`) on 17 December 2026; this file is the corrected text. The audit is `freeze-readiness-v6.md` (17 December 2026); `script-v6.md` is untouched and stays the reviewed text. This file is a copy of v6 with only the changes listed below. It is not approved and has had no independent review.
+Working title: What Would Happen If Earth Stopped Rotating? Pillar: What If? Audience: adults, international. Narration: English. Proposed by the freeze-readiness audit as `script-v7-proposed.md`, independently reviewed (`review-v7.md`: accept with fixes, 0 high, 3 medium, 6 low) and corrected by the principal (`review-v7-response.md`) on 17 December 2026; this file is the corrected text, read a second time by an independent reviewer (`review-manifest-v2.md`, part 1: 0 high, 3 medium, 6 low; rows C17 to C20 answer it). The audit is `freeze-readiness-v6.md` (17 December 2026); `script-v6.md` is untouched and stays the reviewed text. This file is a copy of v6 with only the changes listed below. It is not approved by the owner.
 Tags: every sentence ends with its tag in square brackets. `[F-nn]` and `[P-nn]` are rows of `sources.md` (all `opened`; F-36, F-37 and F-38 and items A2.19 and A2.20 are in the section "PASS 8 ADDITIONS (PROPOSED)" at the end of that file); `A2.n` is a numbered calculation in the arithmetic section of `sources.md`. The last item is the class, defined in the "Principal decision, 16 December 2026" section of `acceptance-contract-draft.md`: S sourced, D derived (arithmetic or geometry from opened constants), P principle (qualitative step from an opened principle page, no magnitude beyond what class D computes), M a named model (named in the narration, with what it leaves out). `[meta]` is a framing sentence with no claim about the world. `[unknown]` marks a sentence that says what no opened source models; the checker allows at most three of them in the whole film. Where a sentence mixes a principle with a computed number it is class D and lists the P row it relies on. No class X sentence and no `UNVERIFIED` tag remain. Tags and headings are not spoken words.
 The thought experiment is stated once, in "The question, exactly". The three cases are consistent with it and with conservation of angular momentum (P-03): case one stops only the solid ground; case two is a slowdown whose answer depends on its speed; case three is the planet with no spin left anywhere, and only there does the day stay a year long.
 
-## Change list against script-v6.md (eleven spoken sentences and one tag-only change after the review of 17 December; rows C12 to C16 are the review's fixes; every change is argued in `freeze-readiness-v6.md`)
+## Change list against script-v6.md (rows C12 to C16 are the fixes from the review of the proposed text, rows C17 to C20 those from the second read, both on 17 December; every change is argued in `freeze-readiness-v6.md`)
 
 | # | v6 line | change | why (short) |
 |---|---|---|---|
@@ -24,6 +24,10 @@ The thought experiment is stated once, in "The question, exactly". The three cas
 | C14 | 58 | second clause "and our question leaves its gravity alone" cut; next sentence opens "And" instead of "But" | Review M2: after "almost no air" the clause still implied that Earth keeps its air, which no opened page says. |
 | C15 | 39, 107 | "slowly enough for rock to flow, the rock would" to "slowly enough for the rock to keep pace, it would" | Review L1: "for rock to flow" sat badly beside "rock can flow" in the sentence before. |
 | C16 | 99 | "equals the world's total energy supply in 2024 for roughly 360 million years" to "equals roughly 360 million years of the world's total energy supply at the 2024 rate" | Review L6: plainer; same figure, same rows. |
+| C17 | 32 | "twenty-four times the speed of the spin" to "twenty-four times the speed of the ground at the equator" | Second read P1-8: "the speed of the spin" did not say which speed. Same figure, same rows. |
+| C18 | 41 | "would strip the water of part of what holds it at the equator, and then the sea" to "would leave the sea heaped at the equator with less to hold it there, and then it" | Second read P1-3: the case's one consequence was opaque on a single hearing. Same claim, same rows. |
+| C19 | 56 | "Do the same sum for today's spinning Earth, and it gives" to "Combine that same drift with today's spin, and you get" | Second read P1-1: no sum had been spoken. The drift is the sentence two before; the calculation is A2.18. |
+| C20 | 63 | new framing sentence after NOAA's picture: "That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year." | Second read P1-2 and the earlier L6: a listener could take NOAA's picture as the answer for case three. Scope label only, tagged [meta]; it asserts nothing beyond the year-long day already stated. |
 
 Words: 1,374 in v6; the count block at the end gives the figure for this file. Checker: `check-script-v7.py` (copy of `check-script-v6.py` with the file name changed, nothing else).
 
@@ -47,7 +51,7 @@ That speed shrinks with the cosine of latitude, to about 1,184 kilometres an hou
 Anything not fastened down, a car, a boulder, a person, would start out moving east over the ground at that speed. [P-01, A2.1, D]
 For scale, the equator's figure is more than four times the fastest wind speed NASA lists for today's Earth. [F-04.3, A2.1, A2.10, D]
 That is a starting speed, not a forecast. [meta]
-Nothing would be flung into space, because escape speed is twenty-four times the speed of the spin. [F-07.2, A2.10, D]
+Nothing would be flung into space, because escape speed is twenty-four times the speed of the ground at the equator. [F-07.2, A2.10, D]
 For anything held still on the stopped ground, weight at the equator would rise by only about a third of a percent. [F-06.2, A2.2, D]
 No model we could open says what friction and coastlines would then do to that moving air and sea. [unknown]
 And the stop would not be final, because spin cannot simply vanish: the air, the sea and the core would still carry theirs, and would hand some of it back to the ground. [P-03, P]
@@ -60,7 +64,7 @@ That bulge is due to the centrifugal force of Earth's rotation. [F-10.2, F-10.4,
 Some six hundred million years ago, by one estimate, a day lasted about twenty-two of today's hours. [F-10.7, F-10.8, S]
 Rock in Earth's mantle can flow, so as the spin eased, the bulge could have eased with it. [F-10.4, F-10.6, F-10.3, P]
 If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea. [F-10.3, F-10.4, F-10.6, P-06, P]
-Only a spin-down faster than rock can flow would strip the water of part of what holds it at the equator, and then the sea would tend to move toward the poles, relative to the land. [F-10.2, P-06, P]
+Only a spin-down faster than rock can flow would leave the sea heaped at the equator with less to hold it there, and then it would tend to move toward the poles, relative to the land. [F-10.2, P-06, P]
 
 ## CASE THREE: NO SPIN LEFT
 
@@ -73,7 +77,7 @@ Today one turn against the stars takes 23 hours 56 minutes, yet the Sun needs 24
 With no turning, the stars would stand still in the sky. [F-32, A2.14, D]
 Stop the turning, and the Sun would still move, because we still circle it: a little less than one degree eastward a day against the fixed stars. [F-32, A2.14, D]
 So almost everywhere it would rise in the west, set in the east, and come back round only once a year. [F-13.2, F-31, F-32, A2.4, A2.14, A2.20, D]
-Do the same sum for today's spinning Earth, and it gives NASA's 24-hour day almost to the second. [F-02.2, F-02.3, F-31, A2.4, A2.18, D]
+Combine that same drift with today's spin, and you get NASA's 24-hour day almost to the second. [F-02.2, F-02.3, F-31, A2.4, A2.18, D]
 Almost anywhere you stood, the Sun would be up for about half the year and down for the other half. [F-13.2, A2.12, D]
 The Moon would race ahead of the Sun, round the sky once in about 27 days. [F-15.3, A2.15, D]
 Nothing we could open tells us how hot and how cold that world would get. [unknown]
@@ -86,6 +90,7 @@ So take the Moon only as a sense of scale. [meta]
 
 Next, the weather. [meta]
 NOAA's textbook picture, with the equator heated as today, is that without rotation the atmosphere would only circulate between the poles and the equator in a simple back-and-forth pattern. [F-17.4, S]
+That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. [meta]
 Today's broad pattern of winds is fundamentally a property of Earth's size, rotation rate, heating and the depth of the air, so change the rotation and the pattern changes. [F-17.2, F-17.3, P-04, P]
 
 ### The magnetic field
@@ -139,19 +144,19 @@ Left alone, that braking would end only when a day matched a lengthened month, n
 
 ## Count block (produced by `check-script-v7.py --block`; rerun it from this folder after any edit)
 
-- Spoken words: 1,370 (required 1,300 to 1,400; 9.1 min at 150 words per minute, 9:08). Hook: 37 words. The stop begins after 75 words (about 30 s).
-- Tagged sentences: 74; factual: 51; [meta] framing: 20; [unknown] not-modelled statements: 3 (cap 3).
+- Spoken words: 1,393 (required 1,300 to 1,400; 9.3 min at 150 words per minute, 9:17). Hook: 37 words. The stop begins after 75 words (about 30 s).
+- Tagged sentences: 75; factual: 51; [meta] framing: 21; [unknown] not-modelled statements: 3 (cap 3).
 - Factual sentences by class: S sourced 15; D derived 22; P principle 12; M named model 2; X unsupported 0 (an X sentence is cut, never kept).
 - Checks passed by the script: every sentence ends in a tag; every `F-`/`P-` id in a tag is a row of `sources.md` with `read = opened`; every `A2.n` exists in `sources.md`; no `UNVERIFIED`; every factual sentence carries at least one id and a class letter; `[meta]` and `[unknown]` sentences carry no id; word range; at most three `[unknown]`; no "we have not worked out / computed" family; stop within 75 words; kilometres an hour only; every spoken digit group is a whole number token in `sources.md` and in the rows and A2 items its own sentence cites (not part of a longer number, URL or date), and every spoken number word is covered by the audited list in the script.
 
 Checker output (`python3 -I check-script-v7.py`, run from this folder, exit code 0):
 
 ```text
-spoken words: 1370
-tagged sentences: 74; factual: 51; meta: 20; unknown: 3
+spoken words: 1393
+tagged sentences: 75; factual: 51; meta: 21; unknown: 3
 factual by class: S 15, D 22, P 12, M 2
 words before case one begins: 75 (limit 75, about 30 s)
 hook words (first 15 s, at 150 wpm = 37 words): 37
-minutes at 150 wpm: 9.1
+minutes at 150 wpm: 9.3
 problems: none
 ```

@@ -80,7 +80,7 @@
    "kind": "objective",
    "mandatory": true,
    "text": "Principal decision, 16 December 2026, binding: a factual sentence of the narration is recorded only if it is class S (sourced), D (derived), P (principle) or M (a named model); class X (unsupported) is not spoken and not shown. S: the row is opened with the page's own words quoted; two independent sources where the film leans on the claim, one is enough for a reference constant from NASA, NIST or NOAA. D: the constants' rows, the law by name and the arithmetic written out and rerun by script. P: an opened page that states the principle itself and one sentence in the register showing the step from principle to claim; the narration adds no magnitude that class D has not computed. M: the source is opened, and the narration names it as one model and says what it leaves out. A sentence that cannot be placed in S, D, P or M is cut or reworded, never kept with a warning tag. Class-M material whose source has not been opened stays out until the source is read.",
-   "threshold": "Every factual sentence of script v7 (docs/media-studio/flagship/earth-stops/script-v7.md) carries a class in S, D, P or M; zero class X sentences; zero sentences kept with a warning tag. Count recorded for v7: 74 tagged sentences, 51 factual (S 15, D 22, P 12, M 2), 20 meta, 3 unknown.",
+   "threshold": "Every factual sentence of script v7 (docs/media-studio/flagship/earth-stops/script-v7.md) carries a class in S, D, P or M; zero class X sentences; zero sentences kept with a warning tag. Count recorded for v7 after its second read on 17 December 2026: 1,393 spoken words, 75 tagged sentences, 51 factual (S 15, D 22, P 12, M 2), 21 meta, 3 unknown.",
    "procedure": "Run check-script-v7.py (exit 0 required; it checks tags, classes, opened rows and the count block) and an independent reviewer checks each sentence's class against the register and the step sentence of every class P. Replaces the wording of A1 and A3 of the draft; A1 and A3 below carry that wording."
   },
   {
@@ -125,8 +125,8 @@
    "kind": "objective",
    "mandatory": true,
    "text": "Uncertain topics are voiced as uncertain; no sentence states them as settled. The topics are the magnetic field section, how hot and how cold a year-long day would be, and the weather picture.",
-   "threshold": "every sentence of script v7 on lines 88, 89, 95 to 100 (cites F-17.2, F-17.3, F-17.4, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit or is a source statement as quoted; the three [unknown] sentences (lines 52, 79, 101) are spoken",
-   "procedure": "List these sentences in the final script; the independent reviewer confirms each contains or sits beside an uncertainty marker. Line numbers are those of script-v7.md and move if the script changes."
+   "threshold": "every sentence of script v7 in the sections 'The weather' and 'The magnetic field' (they cite F-17.2, F-17.3, F-17.4, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5) states its limit, is a source statement as quoted, or is a framing sentence that narrows the scope; the three sentences tagged [unknown] are spoken",
+   "procedure": "List these sentences in the final script by section; the independent reviewer confirms each contains or sits beside an uncertainty marker."
   },
   {
    "id": "R-A6",

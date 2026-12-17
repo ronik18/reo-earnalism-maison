@@ -19,3 +19,23 @@ Result after the fixes (`python3 -I check-script-v7.py`, exit 0): 1,370 spoken w
 What the review could not do, and what therefore still rests on the audit alone: the reviewer could not open the NASA Earth fact sheet (F-38) or several other pages from its session; it confirmed A2.19 and A2.20 by its own working and opened arXiv 2504.10941 (F-36).
 
 Open points for the owner at approval: the Phobos clause (keep or cut); "hand some of it back" (L4); the NOAA attribution sentence (L6).
+
+## Second read (2026-12-17): `review-manifest-v2.md`, part 1
+
+An independent reviewer read the corrected text once more while reviewing the shot plan. It found the earlier findings closed, no new error of fact, and the Phobos tag matching its sentence; it listed 0 high, 3 medium and 6 low points for a listener hearing the film once.
+
+| finding | disposition | what changed |
+|---|---|---|
+| P1-1 "Do the same sum" has no sum a listener heard | accepted | "Combine that same drift with today's spin, and you get NASA's 24-hour day almost to the second." (C19) |
+| P1-2 NOAA's picture can be taken as the answer for case three | accepted | new framing sentence, tagged [meta]: "That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year." (C20). This also answers the earlier L6 point about that sentence |
+| P1-3 "what holds it at the equator" is opaque | accepted, in the principal's wording | "would leave the sea heaped at the equator with less to hold it there, and then it would tend to move toward the poles" (C18). The reviewer's "nothing to hold it there" was not used: the claim is about part of the hold |
+| P1-8 "the speed of the spin" | accepted | "the speed of the ground at the equator" (C17) |
+| P1-4 "it" in the keep-pace sentence | not changed | harmless, as the reviewer says |
+| P1-5 "not the Sun" in the question | not changed | the clearer wording is two words longer and the stop must begin within 75 words; listed for the owner |
+| P1-6 "faster than the ground turns" | not changed | true as it stands; listed for the owner |
+| P1-7 two "two thousandths" figures close together | for the shot plan | the two shots use different units and colours |
+| P1-9 "No model we could open", "the pages we read" | owner's style call | listed for the owner |
+
+Result (`python3 -I check-script-v7.py`, exit 0): 1,393 spoken words (limit 1,400), 75 tagged sentences, 51 factual (S 15, D 22, P 12, M 2), 21 framing, 3 not-modelled, problems none.
+
+Open points for the owner at approval, complete list: the Phobos clause (keep or cut; its mechanism rests on one secondary page); "hand some of it back" (L4); "not the Sun" in the question (P1-5); "faster than the ground turns" (P1-6); the narrator's "we could open" phrasing (P1-9). Runtime: the shot-plan review warns that at a slow reading pace the film would pass ten minutes; the pace is measured at the voice audition before the contract is frozen, and a cut for length would come back to the owner.
