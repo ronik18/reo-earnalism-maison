@@ -1,0 +1,560 @@
+{
+ "schema": "eav.prove-contract/1",
+ "version": 1,
+ "title": "What Would Happen If Earth Stopped Rotating?",
+ "production_prompt": "Produce an 8 to 10 minute documentary film that explains, from sourced and computed science, what would happen if Earth stopped rotating, told as three separate cases (sudden stop, gradual slowdown, already stopped), with every factual sentence supported and every globe shot rendered from data.",
+ "audience": {
+  "who": "adults (18+), international",
+  "language": "English narration",
+  "pillar": "What If?",
+  "active_regions": [
+   "IN",
+   "US",
+   "GB",
+   "SG",
+   "PH",
+   "TH"
+  ],
+  "source": "script-v7.md front matter; draft contract E4; AGENTS.md owner amendment of 29 November 2026"
+ },
+ "promise": "",
+ "journey": [],
+ "requirements": [
+  {
+   "id": "R-ref-R01",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R01 for: globe geometry, geography, natural surface colour and cloud coverage on a stable globe",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R02",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R02 for: edge-on sunrise, atmospheric layering and limb scale; light direction, scattering and limb thickness that agree with the view",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R03",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R03 for: twilight gradient and a restrained thin limb with no neon halo or hard outline",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R04",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R04 for: global cloud patterns and planetary staging; separate layers, consistent cloud morphology and movement, restrained optical depth",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R05",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R05 for: night-light emission placed from data with restrained brightness; a composite, not a real-time view",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R06",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R06 for: editorial separation of day and night in a constructed composite; not a single photograph or an exposure benchmark",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-CLASSES",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Principal decision, 16 December 2026, binding: a factual sentence of the narration is recorded only if it is class S (sourced), D (derived), P (principle) or M (a named model); class X (unsupported) is not spoken and not shown. S: the row is opened with the page's own words quoted; two independent sources where the film leans on the claim, one is enough for a reference constant from NASA, NIST or NOAA. D: the constants' rows, the law by name and the arithmetic written out and rerun by script. P: an opened page that states the principle itself and one sentence in the register showing the step from principle to claim; the narration adds no magnitude that class D has not computed. M: the source is opened, and the narration names it as one model and says what it leaves out. A sentence that cannot be placed in S, D, P or M is cut or reworded, never kept with a warning tag. Class-M material whose source has not been opened stays out until the source is read.",
+   "threshold": "Every factual sentence of script v7 (docs/media-studio/flagship/earth-stops/script-v7.md) carries a class in S, D, P or M; zero class X sentences; zero sentences kept with a warning tag. Count recorded for v7: 74 tagged sentences, 51 factual (S 15, D 22, P 12, M 2), 20 meta, 3 unknown.",
+   "procedure": "Run check-script-v7.py (exit 0 required; it checks tags, classes, opened rows and the count block) and an independent reviewer checks each sentence's class against the register and the step sentence of every class P. Replaces the wording of A1 and A3 of the draft; A1 and A3 below carry that wording."
+  },
+  {
+   "id": "R-A1",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every factual sentence of the final narration carries a claim id and a class (S, D, P or M, per R-CLASSES) and maps to a sources.md row with read = opened by a reviewer who read the source text.",
+   "threshold": "zero factual sentences that rest on a search-excerpt or not-found row, at the freeze of the recorded script",
+   "procedure": "Script-to-register diff by script (check-script-v7.py) and the reviewer lists any sentence whose row is search-excerpt or not found."
+  },
+  {
+   "id": "R-A2",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every number spoken or shown appears in sources.md with unit and scenario.",
+   "threshold": "zero spoken or on-screen numbers without a register row or a numbered A2 calculation",
+   "procedure": "Number audit by script (regex on the narration and on the on-screen text) against the register; check-script-v7.py covers the narration, the on-screen text needs its own pass over the shot plan."
+  },
+  {
+   "id": "R-A3",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Each claim the script leans on is supported according to its class (R-CLASSES): two independent sources, or one NASA, NIST or NOAA reference constant, or a recorded exception approved by the principal. Esri and Gizmodo count as one lineage.",
+   "threshold": "every leaned-on claim has the support its class requires; every exception is recorded and approved by the principal",
+   "procedure": "Register review by an independent reviewer."
+  },
+  {
+   "id": "R-A4",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Sudden stop, gradual slowdown and already-stopped are each labelled on screen and in speech, and no sentence mixes them.",
+   "threshold": "each case labelled on screen and in speech; zero sentences that mix the cases",
+   "procedure": "A reviewer reads the script against the sources.md scenario column and the on-screen labels of the shot plan."
+  },
+  {
+   "id": "R-A5",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Disputed claims (magnetic field, climate of a stopped Earth, the Esri map) are voiced as uncertain; no sentence states them as settled.",
+   "threshold": "every sentence resting on F-14, F-17, F-19 or F-20 contains an uncertainty marker",
+   "procedure": "List the sentences that cite F-14, F-17, F-19 and F-20 in the final script; each must contain an uncertainty marker."
+  },
+  {
+   "id": "R-A6",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No claim in the section 'Claims popular videos make that we could NOT support' of sources.md appears in the narration or the captions.",
+   "threshold": "zero matches",
+   "procedure": "Grep of the narration and the captions against that list."
+  },
+  {
+   "id": "R-A7",
+   "area": "fact",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "An independent factual review, by a second model or a human who is not the author, finds no unsupported claim.",
+   "threshold": "no high finding open; the review record is in the title's folder",
+   "procedure": "Independent factual review of the final narration; the record is saved in the title's folder."
+  },
+  {
+   "id": "R-B1",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Globe shots: oblateness from the WGS 84 flattening (F-09) unless the exaggeration is labelled with its factor; rotation direction west to east; axis tilt only as sourced.",
+   "threshold": "render parameters recorded for every globe shot; measured equatorial to polar ratio matches F-09 or the labelled factor",
+   "procedure": "Record the render parameters; measure the equatorial to polar ratio from a rendered frame."
+  },
+  {
+   "id": "R-B2",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No shot shows a final arrangement of land and sea for a stopped Earth as a map (the only published map, Esri's, has not been read at source and none has been computed here). The water-moves-poleward idea is shown only as a cross-section labelled 'schematic, not to scale', with the 21 km radius difference from the register. Any real-Earth map uses a named dataset whose licence is recorded.",
+   "threshold": "zero end-state maps; every cross-section captioned; every real-Earth map has a dataset and licence in the rights record",
+   "procedure": "A reviewer checks every globe and map shot against this rule; the caption is present; the dataset and its licence are in the rights record."
+  },
+  {
+   "id": "R-B3",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Chart shots: axes labelled with units; values equal those in sources.md; y-axes not truncated deceptively.",
+   "threshold": "every chart value equals its register value; every axis labelled; zero truncated y-axes",
+   "procedure": "Check each chart's source data file against the register."
+  },
+  {
+   "id": "R-B4",
+   "area": "visual",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Direction continuity: after the stop, air and water move east relative to the ground in every shot.",
+   "threshold": "zero shots where air or water moves west relative to the ground after the stop",
+   "procedure": "Frame-by-frame review of the shots that show the stop and its aftermath (shots 06 and 08 in the draft's numbering; renumber against the approved shot plan)."
+  },
+  {
+   "id": "R-B5",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No generative shot contains legible text, flags, landmarks or identifiable people.",
+   "threshold": "zero such items in any generative shot",
+   "procedure": "Frame sampling every 1 s plus an OCR pass. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-B6",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Generative shots carry no number or measured quantity.",
+   "threshold": "zero numbers or measured quantities in any generative shot",
+   "procedure": "Manifest check. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-C1",
+   "area": "narration",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate no more than [3%].",
+   "threshold": "word error rate no more than [3%] (bracketed in the draft: not yet decided)",
+   "procedure": "Transcribe the master and diff it to the script."
+  },
+  {
+   "id": "R-C2",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Loudness: integrated [-14 LUFS +/- 1], true peak no higher than [-1 dBTP] (YouTube target), narration-only passages no lower than [-18 LUFS short-term].",
+   "threshold": "integrated [-14 LUFS +/- 1]; true peak no higher than [-1 dBTP]; narration-only short-term no lower than [-18 LUFS] (bracketed in the draft: not yet decided)",
+   "procedure": "ffmpeg ebur128 on the master."
+  },
+  {
+   "id": "R-C3",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Music and effects stay at least [12 LU] below the narration while speech is present.",
+   "threshold": "at least [12 LU] below narration (bracketed in the draft: not yet decided)",
+   "procedure": "Stem measurement."
+  },
+  {
+   "id": "R-C4",
+   "area": "narration",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Pronunciation of units and names (Fraczek, exajoules, Coriolis) is correct.",
+   "threshold": "zero mispronounced units or names",
+   "procedure": "Reviewer listen-through of the whole narration. The names are as in the draft; confirm against v7 which of them are still spoken."
+  },
+  {
+   "id": "R-D1",
+   "area": "animation",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No static hold longer than [6 s]; some change (motion, cut, camera, text) every [6 s].",
+   "threshold": "no run below the motion threshold longer than [6 s] (bracketed in the draft: not yet decided)",
+   "procedure": "Frame-difference script on the master; flags any run below a motion threshold."
+  },
+  {
+   "id": "R-D2",
+   "area": "story",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The hook states the question and a concrete stake within [15 s].",
+   "threshold": "question and a concrete stake stated by [15 s] (bracketed in the draft)",
+   "procedure": "Timestamp check on the master."
+  },
+  {
+   "id": "R-D3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Runtime between [8:00 and 10:00].",
+   "threshold": "duration between [8:00 and 10:00] (bracketed in the draft)",
+   "procedure": "Duration metadata of the master. The shot plan's title and end cards sit outside the narration runtime (see the shot plan's basis)."
+  },
+  {
+   "id": "R-D4",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Lane mix within [+/-5 percentage points] of 55/25/20 or a recorded reason.",
+   "threshold": "within [+/-5 percentage points] of 55/25/20, or a recorded reason (bracketed in the draft; the target is not decided, see the preparation note)",
+   "procedure": "Manifest totals against the rendered timeline."
+  },
+  {
+   "id": "R-D5",
+   "area": "animation",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Temporal coherence: no flicker, morphing or identity drift in generative shots beyond a recorded tolerance.",
+   "threshold": "zero defects beyond the recorded tolerance (the tolerance is not recorded in the draft)",
+   "procedure": "Independent multimodal review at timestamp level."
+  },
+  {
+   "id": "R-E1",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every asset (footage, data, fonts, music, sound effects, voice) has a rights record: source, licence, URL or generator, date.",
+   "threshold": "rights ledger complete; zero blank rows",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E2",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Datasets used (topography, bathymetry, textures) carry licences permitting commercial use with the stated attribution.",
+   "threshold": "every dataset's licence permits commercial use and its attribution is applied",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E3",
+   "area": "rights",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "The narrator voice is a synthetic voice; the YouTube altered-or-synthetic-content disclosure decision is made and logged. Draft proposal: disclose Yes if realistic generated footage of real-looking events or places remains in the final cut (draft shots 02, 05, 06, 08, 12, 14, 17, 21, 22), or if the synthetic voice is deemed realistic; the principal and the owner decide against the current YouTube policy, which was not read.",
+   "threshold": "the decision is recorded in decisions.jsonl with the policy text read",
+   "procedure": "Read the current YouTube disclosure policy, decide, log it in decisions.jsonl."
+  },
+  {
+   "id": "R-E4",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": false,
+   "text": "Publication stays with the owner or a standing authorisation; active regions IN, US, GB, SG, PH, TH; adults only. This is a publication gate, not part of production sign-off.",
+   "threshold": "not part of the production verdict; checked at the release gate (gate c7)",
+   "procedure": "Publication gate (X-C7 and gate c7 hold the release rules)."
+  },
+  {
+   "id": "R-F1",
+   "area": "captions",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Captions: a human-reviewed English SRT/VTT, timing within [200 ms], matching the narration.",
+   "threshold": "timing within [200 ms] (bracketed in the draft); text equals the narration; human-reviewed",
+   "procedure": "Caption diff and spot check."
+  },
+  {
+   "id": "R-F2",
+   "area": "platform",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Title and thumbnail are truthful: the title does not promise a prediction the film does not make; the thumbnail shows only content that is in the film and may not imply an instant event as fact for the gradual case.",
+   "threshold": "principal review passes",
+   "procedure": "Principal review of the title and thumbnail against the film."
+  },
+  {
+   "id": "R-F3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The description lists sources (from sources.md rows with opened) and states which parts are illustrative.",
+   "threshold": "every listed source is an opened row; illustrative parts stated",
+   "procedure": "Text check."
+  },
+  {
+   "id": "R-F4",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The master is 1080p [or higher], 16:9, H.264/AAC, faststart.",
+   "threshold": "1080p or higher (bracketed in the draft), 16:9, H.264/AAC, faststart",
+   "procedure": "ffprobe on the master."
+  },
+  {
+   "id": "R-G1",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The first complete render is kept immutable as the baseline (v1). An independent adversarial multimodal review produces a timestamp-level defect list; corrections are revalidated.",
+   "threshold": "v1 registered by sha256 before any correction; every defect recorded with a timestamp; every correction revalidated",
+   "procedure": "prove-version for v1; prove-score and prove-defect from the independent review; prove-resolve and retest for corrections. The draft gives this bullet no id; it is carried here as G1."
+  },
+  {
+   "id": "R-G2",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The comparison to the references is classified BELOW / COMPARABLE TO / EXCEEDS / INSUFFICIENT EVIDENCE. No superiority claim without inspection evidence.",
+   "threshold": "every comparison carries one of the four classes and its inspection evidence",
+   "procedure": "Recorded with the reference requirements R-ref-R01 to R-ref-R06 and the scorecards. The draft gives this bullet no id; it is carried here as G2."
+  }
+ ],
+ "rejection_criteria": [
+  {
+   "id": "X-C1",
+   "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+  },
+  {
+   "id": "X-C2",
+   "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+  },
+  {
+   "id": "X-C3",
+   "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+  },
+  {
+   "id": "X-C4",
+   "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+  },
+  {
+   "id": "X-C5",
+   "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible, expressive and correctly pronounced; the mix is meaningful; captions are source-bound and in sync; the complete playback of both output compositions is heard, and an automatic speech transcript alone never accepts audio."
+  },
+  {
+   "id": "X-C6",
+   "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+  },
+  {
+   "id": "X-C7",
+   "text": "Release: The exact candidate was reviewed end to end by a person, not by snippets, scores, CI or model agreement; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+  },
+  {
+   "id": "X-EF-H1",
+   "text": "Earth flagship: A claim-to-source ledger with credible scientific references, assumptions and uncertainty; a still alone never supports a causal claim; motion, light, distances and timescales are checked against the stated reference frame."
+  },
+  {
+   "id": "X-EF-H2",
+   "text": "Earth flagship: Earth geometry is stable and coastlines are identifiable; orientation fits the shot and scenario; no melting geography, duplicated planet, texture swimming, cloud teleporting, unexplained cut, reversed physical relationship or wrong annotation."
+  },
+  {
+   "id": "X-EF-H3",
+   "text": "Earth flagship: No visible patch, mask, rectangular blur or grain, seam, edge halo, flicker, compression defect, unintended shake, jitter or inconsistent shadow; the neighbourhood of an edit is inspected as well as the edited object."
+  },
+  {
+   "id": "X-EF-H4",
+   "text": "Earth flagship: A localized repair on a lossless plate leaves equal-sized, equal-mode pixel arrays exactly equal outside the permitted mask or box; a violation is logged and rejected; a re-encoded video gets its own temporal check and no pixel-identity claim."
+  },
+  {
+   "id": "X-EF-H5",
+   "text": "Earth flagship: A heal on a detailed, unevenly lit or high-texture surface that leaves a visible patch is not approved; a patch discontinuity is detected in the check and a safer route is used; reviewer defect types, mapped or not, and out-of-mask changes go into the defect ledger with the rejected evidence kept."
+  },
+  {
+   "id": "X-EF-H6",
+   "text": "Earth flagship: Asset and music provenance is original or cleared; no implied NASA endorsement; each source's notices and rights are applied before publication."
+  },
+  {
+   "id": "X-EF-H7",
+   "text": "Earth flagship: The decoded final footage and audio are reviewed end to end, transitions included; no success is certified from tests, stills or a model score alone."
+  }
+ ],
+ "scenes": [],
+ "scorecard": {
+  "threshold": 90,
+  "dimension_floor_pct": 80,
+  "dimensions": [
+   {
+    "id": "source_accuracy",
+    "name": "Domain and source accuracy",
+    "weight": 25
+   },
+   {
+    "id": "visual_fidelity",
+    "name": "Visual fidelity and craft",
+    "weight": 20
+   },
+   {
+    "id": "motion_continuity",
+    "name": "Actual motion, camera and continuity",
+    "weight": 20
+   },
+   {
+    "id": "story_learning",
+    "name": "Storytelling, learning and emotion",
+    "weight": 15
+   },
+   {
+    "id": "voice_music_captions",
+    "name": "Voice, music and caption quality",
+    "weight": 10
+   },
+   {
+    "id": "platform_composition",
+    "name": "Platform composition and readability",
+    "weight": 10
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "fact",
+   "name": "Factual and source verification",
+   "owner_only": false
+  },
+  {
+   "id": "rights",
+   "name": "Copyright and commercial-use compliance",
+   "owner_only": false
+  },
+  {
+   "id": "pixels",
+   "name": "Pixel preservation and freeze guarantees",
+   "owner_only": false
+  },
+  {
+   "id": "defects",
+   "name": "No open critical audiovisual defect",
+   "owner_only": false
+  },
+  {
+   "id": "inspected",
+   "name": "Complete rendered master inspected",
+   "owner_only": false
+  },
+  {
+   "id": "regression",
+   "name": "Required regression and GPU tests passed",
+   "owner_only": false
+  },
+  {
+   "id": "human",
+   "name": "Human viewer acceptance",
+   "owner_only": true
+  },
+  {
+   "id": "c1",
+   "name": "C1 Source ledger and rights",
+   "owner_only": false
+  },
+  {
+   "id": "c2",
+   "name": "C2 Canon and fidelity",
+   "owner_only": false
+  },
+  {
+   "id": "c3",
+   "name": "C3 Visual craft",
+   "owner_only": false
+  },
+  {
+   "id": "c4",
+   "name": "C4 Repair and freeze",
+   "owner_only": false
+  },
+  {
+   "id": "c5",
+   "name": "C5 Audio and captions",
+   "owner_only": false
+  },
+  {
+   "id": "c6",
+   "name": "C6 Financial, security and operational safety",
+   "owner_only": false
+  },
+  {
+   "id": "c7",
+   "name": "C7 Release",
+   "owner_only": true
+  }
+ ],
+ "budget": {
+  "iterations_max": 1,
+  "colab_cu_max": 0,
+  "modal_usd_max": 0,
+  "hosted_credits_max": 0,
+  "wall_hours_max": 0
+ },
+ "frozen": null,
+ "section": "earth-flagship",
+ "section_profiles": {
+  "version": 1,
+  "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+ },
+ "notes": [
+  "no regression against the best comparable approved baseline: run prove-compare",
+  "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
+  "Prepared 17 December 2026 from docs/media-studio/flagship/earth-stops/acceptance-contract-draft.md (gates A to G as requirements R-A1 to R-G2, plus R-CLASSES for the principal decision of 16 December 2026). Square brackets in R-C1 to R-C3, R-D1 to R-D4, R-F1 and R-F4 mark thresholds the draft left undecided: they must be settled, and the brackets removed, before the freeze. Script v7 is not approved by the owner."
+ ]
+}
