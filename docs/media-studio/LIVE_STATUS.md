@@ -1,4 +1,4 @@
-# Live status — 17 December 2026, 12:56 UTC
+# Live status — 17 December 2026, 15:17 UTC
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
@@ -24,7 +24,7 @@ Package ids are those of `EXECUTION_PLAN.md`.
 | Failed | — | placement job ran out of memory once on 16 Dec (cause fixed in code, fix not yet confirmed on a GPU) |
 
 Nothing is deployed, scheduled, published or purchased. Thakurda Version 1: REJECTED, 41 reasons.
-Running now (2026-12-17T12:56Z): two workers (the Earth round 6 maker; an independent reviewer of look proof v3). No GPU job is open and no Colab session. Since 11:56Z: release gate built, reviewed by Codex and hardened; WS-C and WS-D integrated; private bytes handed to Codex in eleven hash-checked archives; three Selfish Giant sheet jobs collected and settled from their run manifests; timing v2 corrected (shots 31 to 64 had been two words early). Codex works on its own branches (WS-B1, WS-B2 active; WS-C and WS-D integrated).
+Running now (2026-12-17T15:17Z): two workers (the Earth round 7 maker; an independent reviewer of look proof v4). No GPU job is open and no Colab session. Since 12:56Z: script clearance record v1 (five decisions, all HOLD, none FAIL) and a proposed v7.2 wording that waits for the owner; Earth round 6 with NASA's real cloud layer reviewed (R01 to R04 below, R05 and R06 comparable; not accepted); look proof v3 not accepted, v4 made; Codex's CI-01 fix merged; Codex's literary delivery reviewed (draft Selfish Giant contract not ready to freeze). The moving Earth shots cost about 220 CPU hours as measured and are not rendered until a faster route is found.
 
 Owner actions: `P0_CRITICAL_PATH.md` section 7 for the first film (script approval after the fact check; rights and disclosure; a listener for the sound gate; RunPod funding only if a GPU is needed; the release itself), and `PREREQUISITES.md` for the rest. The visual references and the reference-sheet approval are answered. Gemini needs nothing; a live review is not asked for.
 
