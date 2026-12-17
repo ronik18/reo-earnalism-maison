@@ -1,6 +1,8 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": "the workflow stopped before RunPod was contacted (install=success start=success preflight=failure probe=skipped inputs=skipped runpod=skipped)",
+  "finished_at": "2026-12-17T03:18:58+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 4705371,
@@ -14,7 +16,7 @@
   "requested_at": "2026-12-17T03:15:58+00:00",
   "running_at": "2026-12-17T03:18:55+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "status": "refused",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 8.144364
 }
