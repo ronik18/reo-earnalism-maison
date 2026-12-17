@@ -1,17 +1,17 @@
 {
- "at": "2026-12-17T18:56Z",
+ "at": "2026-12-17T19:13Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "7ea0a2ad",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "none of the principal's after this push; two workers have files in flight: look roll-out under docs/media-studio/render/vector/, Earth round 8 part one under docs/media-studio/render/ (limb modules, shots, tests, README); commit each by path after its hand-back",
+ "uncommitted_work": "Earth round 8 part one is committed locally at 1302c128 (maker's state) and goes out with the next push; the look roll-out worker has files in flight under docs/media-studio/render/vector/; commit by path after its hand-back",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
   "vector look roll-out worker (brief-look-rollout.md), time box 240 minutes; edits only docs/media-studio/render/vector/",
-  "Earth round 8 part one, limb atmosphere (brief-earth-round8-limb.md), started 17:47Z, time box 210 minutes; edits docs/media-studio/render/ except vector/ and the review files"
+  "independent review of Earth round 8 part one (brief-earth-round8-review.md), started 2026-12-17T19:13Z; writes only docs/media-studio/render/evidence/earth-ref-stills-review-round8-20261217.md"
  ],
  "agents_note": "At most two at once. Read WORKSTREAMS.json before editing any path; Codex owns WS-B1, WS-B2, WS-C and WS-D paths.",
  "next_package": "P0-05 Earth round 8 (part one limb views running; part two grade, sea ice, frame counts, cache queued) and a fresh independent comparison; look proof v6 hand-back and review; clearance second pass with asset and disclosure records",
