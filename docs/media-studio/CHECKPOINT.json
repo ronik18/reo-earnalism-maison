@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T08:48Z",
+ "at": "2026-12-17T09:03Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "d1ef920e",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -10,8 +10,8 @@
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "Earth scene correction round 3 (docs/media-studio/render/, not vector/)",
-  "look proof on vector shots 21, 11, 14: compositor, grounds, type system (docs/media-studio/render/vector/ only)"
+  "look proof on vector shots 21, 11, 14: compositor, grounds, type system (docs/media-studio/render/vector/ only)",
+  "independent review of the Earth stills, correction round 3 (writes only docs/media-studio/render/evidence/earth-ref-stills-review-round3-20261217.md)"
  ],
  "agents_note": "At most two at once. Worker A (section profiles) is committed (97ba54fd).",
  "next_package": "P0-08 narration (owner listening), P0-05 Earth scene round 3, vector shots tranche 2, P0-09 music route",
