@@ -849,3 +849,21 @@ a request: accept or decline it in a hand-back; nothing here changes a cap, a th
 - For information, no action: three of the six Earth reference views now pass an independent comparison (R01, R05,
   R06; hashes in the title's `decisions.jsonl`). R02 and R03 are on reduced-size proofs; R04 waits for the cloud
   source decision.
+
+### Added 21:01Z, after the cloud source evaluation and the licence audit
+
+- **E-1, now measured, and a fallback.** `docs/media-studio/render/evidence/cloud-source-evaluation-20261217.md`: at
+  the R04 reference's staging the cloud-edge rise is 17 px with NASA's 2048 map and 12 px with a 3840 test layer,
+  against the reference's 7; an 8192 source is extrapolated to about 8. So the finer bytes are the one thing that can
+  close R04 at a matched view. Wanted, in this order: (a) NASA's `cloud_combined_8192.tif` from
+  `eoimages.gsfc.nasa.gov` when it answers; (b) failing that, the Wikimedia Commons original
+  `File:Land ocean ice cloud hires.jpg` (8192 x 4096, 10,240,470 bytes, Commons sha1
+  `2c9fc0c990c5951f2897c10789ad77822f2364eb`), which this session cannot fetch (HTTP 429 three times; stopped).
+  A Commons copy is verified here against NASA's own 2048 file before any use, and its use in the film is the
+  owner's decision. One reduced-size proof (about three minutes) follows the bytes.
+- **E-5, two licence texts (new, small).** The tool licence audit
+  (`production/audiovisual/earth-stops/rights/tool-licences.md`) could not read Blender's licence page
+  (`https://www.blender.org/about/license/`, refused by this session's network) or the `ocio-license.txt` that
+  Blender's colour-management files point to (not in the installed wheel). Wanted: both texts read in a browser or
+  from a Blender download, filed by sha256 with the sentences on the output of the program quoted, under the WS-E
+  folder. No legal conclusion is asked for.
