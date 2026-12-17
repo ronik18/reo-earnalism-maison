@@ -88,7 +88,6 @@ def test_malformed_expiry_fails_before_reservation(tmp_path, expiry):
     answer, before = _reserve_at(env, policy, datetime(2026, 12, 17, tzinfo=timezone.utc))
     assert answer['verdict'] == 'refused'
     assert env.ledger.read_bytes() == before
-<<<<<<< HEAD
 
 
 def test_unknown_sent_review_cannot_retry_under_another_agent_id(tmp_path, monkeypatch):
@@ -143,5 +142,3 @@ def test_changed_artifact_remains_eligible_after_another_artifacts_unknown_send(
     assert changed[0] == 0 and len(fake.calls) == 2
     state = ps.read_states(env.ledger)['gr.claude-unknown#1']
     assert not state['released'] and state['settles'][-1]['outcome'] == 'unknown'
-=======
->>>>>>> origin/claude/wonderful-bardeen-s9k90x
