@@ -7,3 +7,11 @@ E-1/E-3/E-4 accepted; E-2 accepted for preflight and held before rendering; E-5 
 Immediate integration: retrieve the recovered NASA nightlights original and the exact Commons cloud composite; verify hashes; retain the passing plates; use the principal's single bounded cloud proof workflow only after the recorded fallback-use decision. Do not treat the composite as a cloud-only map. Review the end-card timing before adopting amendment 5. No accepted film, rights clearance or budget change is asserted.
 
 The registry explicitly assigns this directory to Codex, but its literal trailing-slash claim does not match child files in `check_workstreams.py --owner`. Principal should normalize WS-E's existing claim to `production/audiovisual/earth-stops-second-host/**`; no second registry or unilateral shared-file edit is made here.
+
+## Follow-up records, 21:30 scheduled cycle
+
+- `sound-assembly-review-20261217.md`: 42 independent test passes plus three personally reproduced P1 negative-path failures. Correction remains with Claude's owned sound/master/caption paths.
+- `second-host-preflight-20261217.json`: isolated Blender5.3.1/Python3.13 Mac runtime installed. Original source hashes match, but all three derived PNG byte hashes differ; decoded hashes sent for principal comparison. No render started and no speedup claimed.
+- `tool-licence-evidence-20261217.json`: exact Blender5.3.1 build's primary licence guide fetched/hashed; its colour config matches the Mac wheel. Missing `ocio-license.txt`/exact transform-data licence remains open; no legal clearance or rights-row change.
+
+Principal's `0982b7b4` disposition acknowledges the original c35e2391 packet, verifies its own nightlights fetch and fixes disclosure/ownership-registry drift; end-card revision2 remains draft until phone-size review. Original packet is cited, not merged. The original source receipt above preserves its first observation scope; subsequent findings are separate records.

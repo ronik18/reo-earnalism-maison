@@ -1,0 +1,37 @@
+{
+  "schema": "earnalism.codex.tool-licence-evidence/1",
+  "at": "2026-12-17T21:41:58.574900+00:00",
+  "status": "PARTIAL_EVIDENCE_NOT_LEGAL_CLEARANCE",
+  "Blender_build_commit": "6dba84d904e6d8ed72ba6c96396bd0417bf821b5",
+  "build_matches_installed_bpy_version": "5.3.1",
+  "official_source_licence_guide": {
+    "url": "https://raw.githubusercontent.com/blender/blender/6dba84d904e6d8ed72ba6c96396bd0417bf821b5/release/license/license.md",
+    "bytes": 186175,
+    "sha256": "8e95c341a29695beb0a08d078ec8e5b8a2d91ea006eef18a6d52e04153920c93",
+    "read_scope": "GPL3section2 on output; OpenColorIO2.5.0 in BSD3Clause dependency table",
+    "output_clause_excerpt": "covered by this License only if the output, given its content, constitutes a covered work",
+    "full_text_private": true,
+    "limitation": "Source guide is not a separate Blender website FAQ or the missing ocio-license.txt. No judgement whether this film constitutes a covered work."
+  },
+  "colour_config": {
+    "url": "https://raw.githubusercontent.com/blender/blender/6dba84d904e6d8ed72ba6c96396bd0417bf821b5/release/datafiles/colormanagement/config.ocio",
+    "sha256": "066a440ed1c02551fa3cacbb3af5d22d2efde7e4da5f2c14dffcca00c47751a0",
+    "matches_Mac_wheel_config_bytes": true,
+    "credits": [
+      "TroySobotka",
+      "EaryChow/AgX"
+    ],
+    "referenced_ocio_license_in_Mac_wheel": false,
+    "referenced_filename_found_in_exact_build_tracked_source_tree": false,
+    "upstream_AgX_GitHub_licence_endpoint": "HTTP404;notinterpretedasnolicenseorpermission"
+  },
+  "website_FAQ": {
+    "url": "https://www.blender.org/about/license/",
+    "direct_fetch": "HTTP403",
+    "indexed_official_page_read_previous_cycle": true,
+    "excerpt": "What you create with Blender is your sole property.",
+    "original_HTML_hash": null,
+    "limitation": "Indexedexcerpt is not a fresh HTML file receipt; no inventedpagehash"
+  },
+  "remaining": "File exact AgX/OCIO transform-data licence text or authoritative rights clarification; do not conflate BSD OpenColorIO code with the authored LUT/config data. No rights row modified."
+}
