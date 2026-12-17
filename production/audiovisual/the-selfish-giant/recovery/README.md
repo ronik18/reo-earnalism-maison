@@ -55,6 +55,25 @@ Before new production, prepare the title's V2 contract from the existing Stories
 profile and submit it for the applicable independent/frozen-contract procedure.
 Do not retroactively certify the old masters under a newly drafted contract.
 
+## Native held-slot review, 17 December
+
+All 22 historically held recovery-map slots now have source/shot-specific native
+still observations in `held-slot-native-review-20261217.json` and the existing
+remediation matrix. They resolve to 13 distinct mapped stills, inspected across
+two cycles; the already recorded young-Giant image observation is reused by hash.
+This cycle also inspected 11 additional climax alternatives. The lifting,
+wall-demolition, age/winter and final-death beats cannot be replaced silently by
+another action's image. Qualifying inserts can be preserved under a reviewed,
+source-faithful replan; this is not a requirement to illustrate every line literally.
+
+The source-pinned contract input validator passes. All 62 historical selections
+and hash identities, all 22 holds and all 40 unheld rows remain unchanged; only
+review status/notes on held rows are updated. No image, pick, freeze, clip or
+master was changed. This is still review, not native-motion, listening, rights or
+full-film acceptance. Some recovered alternatives remain uninspected. LC-03 stays
+open until a bounded production estimate and reciprocal contract review exist;
+there is no new paid job request or inferred regeneration count.
+
 ## Exact source and rights investigation
 
 Edition `55a3f5e3-f713-40b2-a873-942cd97bb1b7`, revision
