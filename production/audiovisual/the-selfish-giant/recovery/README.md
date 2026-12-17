@@ -23,6 +23,15 @@ The principal is preparing private byte delivery; no new credential is requested
 
 Frost redo3 `sheets-selfish-giant-redo3-frost-20261216` was unavailable at the earlier recovery snapshot. Its actual output manifest and three candidate hashes were subsequently recovered. Principal7065ea81 collected and settled it together with the two redo2 legs from their run evidence, without a rerun. The estimated session units are labelled estimates; no candidate was accepted or frozen by collection. Current check-candidates/canon review of the18 newly imported sheets remains WS-B1 work. Preserve those principal settlement records.
 
+All 18 subsequently recovered reference sheets have now been inspected as actual
+1328×1328 images: `../selfish-giant-ref/review/recovered-sheets-20261217.json`.
+Their exact-hash reviews and 27 symptom-learning rows use the existing review
+and learning records; 57 earlier reviews and principal settlement records remain
+unchanged. Frost redo3 ran, but all three images retain pointed ears and a
+staff/two-ended brush against the brief. Some children/winter sheets are
+conditional reuse inputs; none is clean, selected, frozen or accepted as motion.
+No new job, retry or spending request follows from this review.
+
 ## Preservation and remediation
 
 `remediation-matrix-20261217.csv` has all 62 planned shot keys, chosen historical
