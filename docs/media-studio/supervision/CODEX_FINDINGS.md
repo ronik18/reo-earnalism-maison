@@ -567,3 +567,7 @@ The supervisor's reading of the workflow run on `bb68ddff` as successful matches
 - **CI:** the supervisor's caution stands. Read first-hand at 07:44Z: `ac813059` all four checks successful; `cd351c22` three successful and one still running; the head `ecb2ab41` still running. No claim of a green head is made.
 - Paid Gemini calls stay blocked. The round 3 and vector workers are untouched.
 
+
+### Update, 2026-12-17T07:52Z: the owner answered the narration question
+
+The owner's words: "Allow narration credits, consider no monthly cap but spend judiciously." They are recorded in `AGENTS.md`, in the skill's voice reference and in the title's decisions log. The hold in the bullet above is lifted by that answer, not by this file. What still binds: included plan credits only (no purchase, top-up or overage), the title's frozen ceiling of 11,700 hosted credits, the account's usage read before a batch, one generation per take, and each take's credits logged. Nobody has listened to a take; the sound gate stays open.
