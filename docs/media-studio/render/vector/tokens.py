@@ -17,24 +17,49 @@ SAFE_Y = 3.5                              # |y| limit
 # Palette: dark slate ground, soft off-white ink, amber and teal for the two charts (plan), sky for arrows and
 # a warm Sun colour. Chosen from the Okabe-Ito family; amber / teal / sky differ in hue AND in lightness, so they
 # stay apart under the common colour-vision deficiencies.
-BG = "#0E1218"
+BG = "#0B0F17"
 PANEL = "#171E29"
-INK = "#EEF1F5"           # primary text
+INK = "#F3EFE6"           # primary text: warm off-white (look spec 5: ink)
 INK2 = "#AEB8C6"          # secondary text and captions
 LINE = "#6F7B8D"          # quiet structure: axes, ground bars, outlines
 AMBER = "#F0A830"         # chart colour of shot 60 (plan: amber)
 TEAL = "#2EB6AA"          # chart colour of shot 63 (plan: teal)
-SKY = "#5BB8F0"           # motion and direction arrows
-SUN = "#F4D35E"           # Sun marker
+SKY = "#5BB8F0"           # motion and direction arrows (look spec 5: motion and direction, sky blue)
+SUN = "#F7D46A"           # the Sun only (look spec 5: warm yellow, only for the Sun)
+DATA = "#8FA6BF"          # data at rest: bars and quantities that do not move (look spec 5: cool grey-blue)
+STOPPED = "#6A7586"       # stopped or absent: a dim outline, never red (look spec 5)
+TAKEAWAY = AMBER          # the takeaway: amber, once per shot (look spec 5)
 EARTH = "#2D6FA3"         # plain schematic Earth disc (no map, so no land/sea picture)
 EARTH_EDGE = "#7DB4DA"
 
 # Text roles: Manim font_size units. At 1080p one font_size unit gives a capital height of about 1.3 px, so
 # 28 -> 36 px (3.4 per cent of the frame height), 22 -> 29 px (2.6 per cent). The contract names no numeric
 # threshold; these are the lane's own floors, checked by tests and at render time.
-FONT = "DejaVu Sans"
+FONT = "Inter"             # look spec 4: Inter (SIL OFL 1.1), files and sha256 in README
+FONT_DISPLAY = "Inter Display"
+# Face and weight of every role (look spec 4). Hero figure: Inter Display Bold, tabular figures, cap 9 to 11 per cent;
+# unit: Inter Medium at 0.55 of the figure after a thin space; label: Inter Medium; eyebrow: Inter SemiBold, letter-spaced
+# capitals; source and credit: Inter Regular.
+ROLE_FACE = {
+    "hero": (FONT_DISPLAY, "BOLD"),
+    "unit": (FONT, "MEDIUM"),
+    "title": (FONT_DISPLAY, "SEMIBOLD"),
+    "heading": (FONT_DISPLAY, "SEMIBOLD"),
+    "eyebrow": (FONT, "SEMIBOLD"),
+    "label": (FONT, "MEDIUM"),
+    "note": (FONT, "MEDIUM"),
+    "tag": (FONT, "MEDIUM"),
+    "credit": (FONT, "NORMAL"),
+}
+UNIT_SCALE = 0.55
+UNIT_MIN_FS = 26             # a unit after a smaller figure is never set below the body cap-height floor
+THIN_SPACE = "\u2009"
+MINUS = "\u2212"
+EYEBROW_TRACKING = 2600      # Pango letter_spacing, 1/1024 pt
 ROLE_SIZE = {
-    "hero": 64,      # the one focal figure of a shot (e.g. a ratio or an energy)
+    "hero": 76,      # the one focal figure of a shot: cap 9.6 per cent of the frame height (look spec 4: 9 to 11)
+    "unit": 42,      # unit after a hero figure: 0.55 of the hero
+    "eyebrow": 26,   # section or shot title as an eyebrow (look spec 4 says 2.4 per cent; kept at the 3.2 per cent body floor)
     "title": 46,     # shot titles and card text, always on the title line
     "heading": 40,   # key statements on screen
     "label": 36,     # labels on diagrams and bars
@@ -42,10 +67,13 @@ ROLE_SIZE = {
     "tag": 32,       # persistent corner case tag (K9: raised for the phone frame)
     "credit": 30,    # source / credit line only (never carries a quantity) (K9)
 }
-# Measured on this machine (manim 0.22, DejaVu Sans, 1080p): capital height = 1.367 px per font_size unit.
-CAP_PX_PER_FS = 1.367
+# Measured on this machine (manim 0.22, 1080p): capital height = 1.3648 px per font_size unit for Inter and Inter
+# Display (all weights), 1.367 for DejaVu Sans; the smaller (Inter) value is used.
+CAP_PX_PER_FS = 1.3648
 CAP_BODY_MIN = 0.032      # director's floor: body labels at least 3.2 per cent of the frame height (cap height)
-CAP_CREDIT_MIN = 0.022    # small credits at least 2.2 per cent
+CAP_CREDIT_MIN = 0.024    # source and credit at least 2.4 per cent (look spec 4; raised from 2.2)
+HERO_CAP_MIN, HERO_CAP_MAX = 0.09, 0.11   # look spec 4
+CAPTION_ZONE = 0.14       # look spec 2: the lower 14 per cent of the frame carries no required text
 MIN_FACT_FS = 32          # lane floor for text that states a fact or number (cap 4.0 per cent)
 MIN_ANY_FS = 26
 

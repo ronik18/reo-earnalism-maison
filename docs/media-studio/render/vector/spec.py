@@ -14,7 +14,49 @@ from tokens import CASE_TAGS, MAX_STILL_GAP_S, MIN_DWELL_S, ENTER_MAX
 DWELL_START = MIN_DWELL_S + ENTER_MAX      # a text cue starts at least this long before the end of the shot (K3)
 
 TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues",
-            "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log"}
+            "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log",
+            "finish"}
+FINISH_KEYS = {"ground", "camera", "insets"}
+CAMERA_KEYS = {"cue", "t", "scale", "look", "delay"}
+INSET_KEYS = {"kind", "centre", "radius", "track", "sun_deg"}
+GROUNDS = ("G-deep", "G-horizon", "G-orbit")
+
+# Plan v4 amendment 1 (scale labels): the strings of its rule 2 are allowed on screen in the shots its rule 3 names, and
+# in any other vector shot whose notes cite the amendment ("amendment 1 rule 2"). Read from the amendment itself.
+AMENDMENT = Path(__file__).resolve().parents[3] / "media-studio/flagship/earth-stops/direction-manifest-v4-amendment-1.md"
+AMENDMENT_CITE = "amendment 1 rule 2"
+
+
+def amendment_rules(path: Path = AMENDMENT) -> tuple[set, set]:
+    txt = path.read_text(encoding="utf-8")
+    r2 = txt[txt.index("2. Where it cannot"):txt.index("3. The strings")]
+    strings = set(re.findall(r"`([^`]+)`", r2))
+    r3 = txt[txt.index("3. The strings"):]
+    m = re.search(r"in shots ([\d, and]+?) from this amendment", r3)
+    shots = {int(x) for x in re.findall(r"\d+", m.group(1))}
+    return strings, shots
+
+
+MANIFEST = AMENDMENT.parent / "direction-manifest-v4.md"
+
+
+def plan_row_text(n: int) -> str:
+    """Table 2 row of the plan for shot n (empty if not found)."""
+    if not MANIFEST.exists():
+        return ""
+    for l in MANIFEST.read_text(encoding="utf-8").splitlines():
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if len(c) == 9 and c[0].isdigit() and int(c[0]) == n:
+            return l
+    return ""
+
+
+def amendment_allowed(spec: dict) -> set:
+    """Amendment strings this shot may show."""
+    strings, shots = amendment_rules()
+    if spec.get("shot") in shots or AMENDMENT_CITE in spec.get("notes", ""):
+        return strings
+    return set()
 REQUIRED = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues"}
 CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts", "t_plan", "dur_plan"}
 
@@ -142,6 +184,26 @@ def problems(spec: dict) -> list[str]:
             for n in NUM_RE.findall(v):
                 if n not in plan_nums:  # defensive: cannot happen when the string is in plan_text
                     p.append(f"number {n!r} in {k!r} is not in the plan")
+    am_strings, _ = amendment_rules()
+    for s_ in plan:
+        if s_ in am_strings and s_ not in amendment_allowed(spec) and s_ not in plan_row_text(spec.get("shot", -1)):
+            p.append(f"scale label {s_!r} is allowed only in the shots amendment 1 names or where the notes cite "
+                     f"{AMENDMENT_CITE!r}")
+    fin = spec.get("finish")
+    if fin is not None:
+        for k in fin:
+            if k not in FINISH_KEYS:
+                p.append(f"finish: unknown key {k!r}")
+        if fin.get("ground") not in GROUNDS:
+            p.append(f"finish: ground must be one of {GROUNDS}")
+        for k in fin.get("camera", []):
+            for kk in k:
+                if kk not in CAMERA_KEYS:
+                    p.append(f"finish camera: unknown key {kk!r}")
+        for ins in fin.get("insets", []):
+            for kk in ins:
+                if kk not in INSET_KEYS:
+                    p.append(f"finish inset: unknown key {kk!r}")
     lay = spec.get("params", {}).get("layout", "centred")
     if lay not in ("centred", "two_column"):
         p.append(f"params.layout must be 'centred' or 'two_column', not {lay!r}")

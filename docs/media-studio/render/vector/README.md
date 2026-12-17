@@ -1,4 +1,115 @@
-# Vector lane (Manim, deterministic): tranche 3 work (same 18 shots, measured timing, partial kit fixes)
+# Vector lane (Manim, deterministic)
+
+## Look proof v1 (17 December 2026): finishing pass, grounds, type, proved on shots 21, 11, 14
+
+Maker's notes. Nothing here is accepted or verified; an independent reviewer judges the frames (look spec v1 section 9).
+Implements `docs/media-studio/flagship/earth-stops/look-spec-v1.md` sections 2 to 7 and section 10 steps 1 and 2 on three shots
+only. The other fifteen shots still render on the old look (they pick up the new type and colour values but have no finish
+block, no ground plate and no redesign).
+
+### Pipeline
+```
+./render.sh N --transparent          # diagram layer: $VECTOR_OUT/shot-NN-alpha.mov (qtrle argb) + shot-NN-tracks.json
+python finish.py N --check           # finish block, inputs and their sha256, layer frame count
+python finish.py N                   # -> $VECTOR_OUT/shot-NN-finished.mp4 (1920x1080, 24 fps, H.264, exact frame count)
+python finish.py N --stills 0 100    # finished PNG frames instead of the video
+python grounds.py G-orbit 96 out.mp4 # a ground plate on its own
+```
+Use the render venv's python (numpy, Pillow; no new dependency). `finish.py` per frame: ground plate (its own drift plus the
+camera at the parallax rate) -> soft shadow of the object layer -> object layer (raster insets under the diagram, through the
+camera; the corner tag stays fixed) -> bloom from bright strokes -> corner vignette -> grain from a fixed seed per frame.
+
+### Files added
+`finish.py` compositor · `finish-params.json` the one parameter set · `grounds.py` G-deep, G-horizon, G-orbit plates ·
+`insets.py` the pole-on Earth · `tests/test_look.py`. Spec format: new optional key `finish` = `{ground, camera[], insets[]}`
+(camera keys: `cue` index or `t` seconds or `"end"`, `scale`, `look` [x, y] in Manim units, optional `delay`).
+
+### Finish parameters chosen (finish-params.json; tuned once on the three shots, used for all)
+Shadow blur 12 px, 35 per cent, offset 7 px down. Bloom threshold 0.6 of luminance, blurs 6 and 18 px at gains 0.18 and 0.10.
+Grain 1.5 per cent luma (sigma), new per frame from seed 20261217 and the frame index. Corner vignette 12 per cent. Ground
+parallax 0.4 of the camera; a 0.6 per cent linear push under every camera so no frame is still. H.264 crf 16, preset medium,
+yuv420p. Ground drift 1.8 to 2.4 per cent of the frame over the shot.
+
+### Grounds
+- G-deep: blue-black vertical gradient, a soft light upper left, darker corners (vignette), smooth value-noise texture.
+- G-horizon: a section through the outer Earth: layered sky with three haze layers toward the horizon, a lit sea-surface line,
+  the sea darkening with depth, the ground (crust) with fine texture and a lit top edge, a dark depth gap, then a deep warm
+  core glow. Band rows (`bands`: sea top 492 px, ground top 640, gap top 790) are read by shot 14's template, so its rows sit
+  in their bands.
+- G-orbit: dark field, 95 invented star points (seed 303, no constellation), and the limb and airglow arc cut from the Earth
+  lane's own rendered still `/tmp/claude-0/s/225564268549/scratchpad/render/final2/ref-r03_0001.png` (sha256 a81f95ab...8246,
+  checked), rows 560 to 1080, blurred 24 px, screened low in the frame. No synthesised limb was needed.
+
+### Earth inset (shot 21)
+Not a crop of a rendered still: the Earth lane has no pole-on still, and turning its equator-on still (ref-r01) in the picture
+plane would show the wrong spin axis. `insets.earth_pole` draws the planet per frame, orthographic from above the North Pole,
+from the Earth lane's own inputs (`data/land_shallow_topo_3840.jpg`, the NASA Blue Marble map, sha256 2259add1...bf6, and its
+`clouds_map.png`, sha256 1b577b30...de59), lit from the Sun's direction in the shot (26 degrees) with a soft terminator and a
+thin blue rim and halo. It turns with the mark: the template writes the mark's angle per frame (`shot-21-tracks.json`) and the
+inset turns by it, east counter-clockwise. No surface detail is added.
+
+### Type and colour (look spec 4, 5)
+Inter and Inter Display (SIL OFL 1.1), from `/usr/share/fonts/opentype/inter/`. Files used:
+
+| file | sha256 |
+|---|---|
+| Inter-Regular.otf | be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b |
+| Inter-Medium.otf | 1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba |
+| Inter-SemiBold.otf | bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e |
+| Inter-Bold.otf | 00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49 |
+| InterDisplay-SemiBold.otf | 12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f |
+| InterDisplay-Bold.otf | 4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970 |
+
+Roles: hero Inter Display Bold 76 (cap 9.6 per cent), tabular figures; unit Inter Medium at 0.55 of the hero after a thin space
+(never below the body floor: a unit after a label-size figure is 26); title and heading Inter Display SemiBold; eyebrow Inter
+SemiBold, letter-spaced capitals (kept at the 3.2 per cent body floor, larger than the spec's 2.4); label and note Inter
+Medium; credit Inter Regular. All text is set through Pango markup with tabular figures; a hyphen before a digit is set as a
+true minus. Floors: body 3.2 per cent (unchanged), credit raised from 2.2 to 2.4 per cent, dwell 1.5 s, clearance 12 px,
+fill, allowed strings: unchanged or raised. Colours: ink warm off-white #F3EFE6; motion sky blue #5BB8F0; data at rest
+#8FA6BF; takeaway amber #F0A830 (once per shot); Sun #F7D46A (Sun only); stopped or absent: dim outline #6A7586.
+
+### Scale labels (plan v4 amendment 1)
+`spec.py` reads the amendment: its rule 2 strings are allowed in the shots its rule 3 names (12, 21, 25, 62), in a shot whose
+plan row already has them, and in any other shot whose notes cite "amendment 1 rule 2". Shot 21 uses `not to scale` (beside
+the Sun); shot 14 uses `schematic, not to scale` (cited in its notes).
+
+### The three proof shots (scratch outputs; old renders of the same shots, made before any change, in `look/old/`)
+| shot | ground | finished mp4 | sha256 |
+|---|---|---|---|
+| 21 | G-orbit | /tmp/claude-0/s/225564268549/scratchpad/look/new/shot-21-finished.mp4 (267 frames) | 174760b3c9b0a2ea67d29c44bbab2cf394b97acb22bb4ed74335d22c7b7de9c4 |
+| 11 | G-deep | /tmp/claude-0/s/225564268549/scratchpad/look/new/shot-11-finished.mp4 (169 frames) | d134ced87e6d9f4915c6775a4f8152283c31ef2a7922f7e28ed529c6ed602f3f |
+| 14 | G-horizon | /tmp/claude-0/s/225564268549/scratchpad/look/new/shot-14-finished.mp4 (279 frames) | e301c484a39aee3abe1427d35b150d1571cd2bc8aaa920966e5700751fe05b75 |
+
+Evidence: `evidence/look-proof-v1.jpg`, one row per shot: the OLD final frame (rendered before any change), four NEW frames
+at 0, 33, 66 and 100 per cent of the shot, and the new final frame at 480 x 270 at its true size. Finish times on this machine
+(shared with a Blender render): 21 436 s, 11 144 s, 14 227 s.
+
+### What the maker still sees wrong (not a review)
+- 21: the edge-on limb glow low in the frame contradicts the pole-on view of the Earth above it; the night half of the Earth
+  merges into the dark field; the Sun is a small disc with a weak glow; the eyebrow floats alone at the top; the lower right
+  quarter is empty; 'stars invented' is not on screen (no allowed string for this shot).
+- 11: still reads as a chart on a gradient; the slots at frame 0 look like empty boxes; the passing counts are not plan
+  strings; the lift onto the first block has under 1 s before the cut; the short bar label is far from its tiny bar.
+- 14: the section is flat stripes with arrows on top; the hero, heading and scale label are stacked tight; 'schematic, not to
+  scale' is small at 480 x 270; the arrows are thin lines, not objects; air, sea and core show no motion of their own; the
+  ground plate and the diagram drift apart by up to about 6 px at the end of the push.
+- All: no automatic check yet that the camera keeps content out of the corner-tag box and the caption zone (chosen by hand);
+  finishing is about 0.8 to 1.6 s a frame; the other fifteen shots are not finished.
+
+What changed, by shot (review defects fixed in brackets):
+- 21: pole-on lit Earth inset turning with the mark (D14 flat disc); Sun as a glow with `not to scale` beside it from its
+  first frame (D14 unscaled Sun); invented stars moved to the moving ground; eyebrow title; '24 h' as the hero figure in amber,
+  '23 h 56 min' in figure style with smaller units; camera pushes in on the Earth through the turn and pulls back to the Sun
+  when the Sun line arrives; Earth, star and Sun on screen from frame 0 or the title cue (D03 opening).
+- 11: lit bars with depth on G-deep, both empty slots and the zero rule from frame 0 (D03, K2); on 'twenty-four' the long bar
+  divides into 24 blocks each the length of the short bar while the hero counts them (K6, D33: no brace from zero); on
+  'equator' a copy of the short bar lifts onto the first block; camera pulls back as the long bar grows and pushes in at the
+  end. The passing counts '1 x' to '23 x' (about 45 ms each) are not plan strings: flagged for the reviewer.
+- 14: rows in plan order air, sea, ground, core, each in its band of the G-horizon section (D10 order, D11 empty box); on
+  'hand' air, sea and core each give the same share and the ground arrow grows by their sum (D10 nothing handed back);
+  'ground: stopped' fades as the ground arrow starts (D10 contradiction); `schematic, not to scale`.
+
+## Earlier: tranche 3 work (same 18 shots, measured timing, partial kit fixes)
 
 Made by the vector worker, 17 December 2026 (tranche 1: six shots; tranche 2: composition pass on those six, plus twelve new shots on the improved kit). Nothing here is accepted or verified; an independent reviewer judges the frames. Text only (no LaTeX), DejaVu Sans, no generative model, no GPU, no network.
 

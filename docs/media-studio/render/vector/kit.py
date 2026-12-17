@@ -8,11 +8,12 @@ No on-screen text is written here: Ctx.text(key) looks the string up in the spec
 from __future__ import annotations
 import math
 from dataclasses import dataclass, field
+import re
 from functools import lru_cache
 
 import numpy as np
 from manim import (Animation, AnimationGroup, Arc, Arrow, Brace, Circle, DashedLine, Dot, Line, Mobject, RoundedRectangle,
-                   Rectangle, Text, VGroup, UpdateFromAlphaFunc, BOLD, NORMAL, UP, DOWN, LEFT, RIGHT, ORIGIN,
+                   Rectangle, Text, MarkupText, Polygon, VGroup, UpdateFromAlphaFunc, BOLD, NORMAL, UP, DOWN, LEFT, RIGHT, ORIGIN,
                    smooth, linear)
 from manim.utils.rate_functions import ease_in_out_sine
 
@@ -137,19 +138,32 @@ class Reg:
     ambient: bool = False     # dropped in a transparent render (dot field, star dots)
 
 
+_W = {"NORMAL": 400, "MEDIUM": 500, "SEMIBOLD": 600, "BOLD": 700, NORMAL: 400, BOLD: 700}
+
+
+def _esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _figs(s):
+    """Pango markup for a plain line: tabular figures everywhere, a hyphen before a digit set as a true minus."""
+    s = re.sub(r"(^|\s)-(?=\d)", lambda m: m.group(1) + K.MINUS, s)
+    return f'<span font_features="tnum">{_esc(s)}</span>'
+
+
 @lru_cache(maxsize=None)
-def _w(text, fs, weight):
-    return Text(text, font=K.FONT, font_size=fs, weight=weight).width
+def _w(text, fs, weight, face=K.FONT):
+    return MarkupText(_figs(text), font=face, font_size=fs, weight=weight).width
 
 
-def wrap(text, fs, max_w, weight=NORMAL):
+def wrap(text, fs, max_w, weight="MEDIUM", face=K.FONT):
     """Greedy word wrap by measured width. Returns text with newlines (rendered text, same words)."""
-    if _w(text, fs, weight) <= max_w:
+    if _w(text, fs, weight, face) <= max_w:
         return text
     lines, cur = [], ""
     for w in text.split(" "):
         trial = (cur + " " + w).strip()
-        if cur and _w(trial, fs, weight) > max_w:
+        if cur and _w(trial, fs, weight, face) > max_w:
             lines.append(cur)
             cur = w
         else:
@@ -169,21 +183,61 @@ class Ctx:
         self.text_sizes: list[tuple[str, int]] = []
         self.dur = float(spec["duration"])
         self._by_mob: dict = {}
+        self.tracks: dict = {}         # per-frame values a raster inset follows (finish.py), e.g. the Earth's turn
 
     # ---- text
-    def text(self, key, role="label", color=K.INK, weight=NORMAL, width=None, line_spacing=0.9, fs=None, center=False):
+    def text(self, key, role="label", color=K.INK, weight=None, width=None, line_spacing=0.9, fs=None, center=False):
+        """Text of a spec string in its role's face and weight (look spec 4). Numbers get tabular figures, a leading
+        hyphen before a digit is set as a true minus; the raw plan string is what is registered and checked."""
         raw = self.s[key]
         fs = fs or K.ROLE_SIZE[role]
-        shown = wrap(raw, fs, width, weight) if width else raw
-        if center and "\n" in shown:       # centred lines (manim sets multi-line Text flush left)
-            t = VGroup(*[Text(l, font=K.FONT, font_size=fs, color=color, weight=weight) for l in shown.split("\n")])
-            t.arrange(DOWN, buff=0.12)
+        face, rweight = K.ROLE_FACE.get(role, (K.FONT, "MEDIUM"))
+        weight = weight or rweight
+        shown = wrap(raw, fs, width, weight, face) if width else raw
+        lines = shown.split("\n")
+        if role == "eyebrow":
+            mk = lambda l: MarkupText(f'<span text_transform="uppercase" letter_spacing="{K.EYEBROW_TRACKING}">{_esc(l)}</span>',
+                                      font=face, font_size=fs, color=color, weight=weight)
         else:
-            t = Text(shown, font=K.FONT, font_size=fs, color=color, weight=weight, line_spacing=line_spacing)
+            mk = lambda l: MarkupText(_figs(l), font=face, font_size=fs, color=color, weight=weight)
+        if len(lines) > 1:
+            t = VGroup(*[mk(l) for l in lines])
+            t.arrange(DOWN, buff=0.14, aligned_edge=ORIGIN if center else LEFT)
+        else:
+            t = mk(shown)
         t._fs = fs
         t._key = key
+        t.text = shown
         self.rendered.append(raw)
         self.text_sizes.append((key, fs))
+        return t
+
+    def figure(self, key, role="hero", color=K.INK, unit_color=None):
+        """A figure with its unit (look spec 4): numbers in the role face (tabular figures, true minus), each unit in
+        Inter Medium at 0.55 of the figure after a thin space. '23 h 56 min' -> 23 h 56 min with two unit runs."""
+        raw = self.s[key]
+        fs = K.ROLE_SIZE[role]
+        face, weight = K.ROLE_FACE[role]
+        ufs = max(int(round(fs * K.UNIT_SCALE)), K.UNIT_MIN_FS)     # a unit never drops below the body floor
+        uc = unit_color or color
+        parts = re.findall(r"[-+]?\d[\d,.]*|[^\d\s][^\d]*?(?=\s*\d|$)", raw.strip())
+        spans = []
+        for i, ptxt in enumerate(parts):
+            ptxt = ptxt.strip()
+            if re.match(r"^[-+]?\d", ptxt):
+                lead = " " if spans else ""
+                spans.append(f'{lead}<span font_family="{face}" weight="{_W[weight]}" font_features="tnum">'
+                             f'{_esc(ptxt.replace("-", K.MINUS))}</span>')
+            else:
+                spans.append(f'<span font_family="{K.FONT}" weight="500" size="{round(100 * ufs / fs)}%" '
+                             f'foreground="{uc}">{K.THIN_SPACE}{_esc(ptxt)}</span>')
+        t = MarkupText("".join(spans), font=face, font_size=fs, color=color, weight=weight)
+        t._fs = fs
+        t._key = key
+        t.text = raw
+        self.rendered.append(raw)
+        self.text_sizes.append((key, fs))
+        self.text_sizes.append((key + ":unit", ufs)) if any(not re.match(r"^[-+]?\d", x.strip()) for x in parts) else None
         return t
 
     # ---- scheduling
@@ -323,12 +377,15 @@ def part(text_mob, sub):
     """Glyph group of a substring. Text keeps one submobject per non-space character."""
     flat = text_mob.text.replace(" ", "").replace("\n", "")
     want = sub.replace(" ", "")
-    if len(text_mob.submobjects) != len(flat):
-        raise LayoutError(f"cannot index glyphs of {text_mob.text!r}: {len(text_mob.submobjects)} vs {len(flat)}")
+    glyphs = text_mob.submobjects
+    if glyphs and all(isinstance(g, (Text, MarkupText)) for g in glyphs):     # a multi-line group: glyphs of every line
+        glyphs = [c for g in glyphs for c in g.submobjects]
+    if len(glyphs) != len(flat):
+        raise LayoutError(f"cannot index glyphs of {text_mob.text!r}: {len(glyphs)} vs {len(flat)}")
     i = flat.find(want)
     if i < 0:
         raise LayoutError(f"{sub!r} not in {text_mob.text!r}")
-    return VGroup(*text_mob.submobjects[i:i + len(want)])
+    return VGroup(*glyphs[i:i + len(want)])
 
 
 def ambient_background(ctx, duration, seed=3):
@@ -346,7 +403,7 @@ def ambient_background(ctx, duration, seed=3):
 
 # ---------------------------------------------------------------- layout helpers
 
-def title_line(ctx, key, t, role="title", color=K.INK, weight=NORMAL, width=12.2, y=K.TITLE_Y, name="title", x=0.0):
+def title_line(ctx, key, t, role="title", color=K.INK, weight=None, width=12.2, y=K.TITLE_Y, name="title", x=0.0):
     """The shot's title / key line: always centred on the title line (K.TITLE_Y), same place in every shot."""
     txt = ctx.text(key, role, color, weight=weight, width=width)
     txt.move_to([x, y, 0])
@@ -374,7 +431,7 @@ def ratio_brace(ctx, t, x0, x1, y_top, key, mark_x=None, color=K.AMBER, role="he
     at the length of the other bar) so the bracket has something to refer to before the other bar exists."""
     br = Brace(Line([x0, y_top, 0], [x1, y_top, 0]), DOWN, color=color, buff=drop).set_stroke(width=0)
     br.set_fill(color, 1)
-    txt = ctx.text(key, role, color, weight=BOLD)
+    txt = ctx.text(key, role, color)
     txt.next_to(br, DOWN, buff=0.12)
     ctx.show(br, t, run=0.6, rise=0.0, until=until, name=name)
     ctx.show_text(txt, t + 0.1, until=until, name=name + " text")
@@ -551,3 +608,54 @@ def check_layout(ctx, raise_=True):
     if errs and raise_:
         raise LayoutError("; ".join(errs))
     return errs
+
+# ---------------------------------------------------------------- look spec v1: objects with depth, glows, HUD
+
+def _shade(hexc, k):
+    """Lighter (k > 0) or darker (k < 0) version of a hex colour, k a share (0.08 = 8 per cent)."""
+    c = hexc.lstrip("#")
+    rgb = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+    rgb = [min(255, max(0, round(v + (255 - v) * k if k > 0 else v * (1 + k)))) for v in rgb]
+    return "#%02X%02X%02X" % tuple(rgb)
+
+
+def lit_bar(x0, y, length, h, color, depth=0.14, shade=0.08):
+    """A bar built as a lit object (look spec 6.3): the front face shaded top to bottom by `shade`, a lighter top face
+    and a darker end face receding up and to the right by `depth`. Its length is the front face's length."""
+    L = max(length, 1e-3)
+    front = Rectangle(width=L, height=h, stroke_width=0).move_to([x0 + L / 2, y, 0])
+    front.set_fill(color=[_shade(color, -shade), _shade(color, shade)], opacity=1)
+    front.set_sheen_direction(UP)
+    dx, dy = depth * 0.75, depth
+    tl, tr = np.array([x0, y + h / 2, 0]), np.array([x0 + L, y + h / 2, 0])
+    top = Polygon(tl, tr, tr + [dx, dy, 0], tl + [dx, dy, 0], stroke_width=0, fill_color=_shade(color, 0.22),
+                  fill_opacity=1)
+    br = np.array([x0 + L, y - h / 2, 0])
+    end = Polygon(tr, br, br + [dx, dy, 0], tr + [dx, dy, 0], stroke_width=0, fill_color=_shade(color, -0.28),
+                  fill_opacity=1)
+    return VGroup(top, end, front)
+
+
+def grow_lit_bar(x0, y, length, h, color, depth=0.14):
+    def fn(m, a):
+        m.become(lit_bar(x0, y, max(length * a, 1e-3), h, color, depth))
+        m.set_opacity(min(1.0, a * 6))
+    return fn
+
+
+def glow_dot(c, r, color, layers=6, spread=3.2, core_opacity=1.0, halo=0.10):
+    """A point of light: a solid core and soft concentric halos (the compositor's bloom adds the rest)."""
+    g = VGroup()
+    for k in range(layers, 0, -1):
+        rr = r * (1 + (spread - 1) * k / layers)
+        g.add(Circle(radius=rr, stroke_width=0, fill_color=color, fill_opacity=halo * (1 - k / (layers + 1)) ** 1.5).move_to(c))
+    g.add(Circle(radius=r, stroke_width=0, fill_color=color, fill_opacity=core_opacity).move_to(c))
+    return g
+
+
+def hud_box_px(mob):
+    """Pixel box (x0, y0, x1, y1) of a mobject that stays fixed on screen while the compositor's camera moves."""
+    l, r, b, t = _bbox(mob)
+    pad = 0.05
+    return [round(K.WIDTH_PX / 2 + (l - pad) * K.PX_PER_UNIT), round(K.HEIGHT_PX / 2 - (t + pad) * K.PX_PER_UNIT),
+            round(K.WIDTH_PX / 2 + (r + pad) * K.PX_PER_UNIT), round(K.HEIGHT_PX / 2 - (b - pad) * K.PX_PER_UNIT)]

@@ -80,11 +80,49 @@
       "t_plan": 7.6
     }
   ],
-  "notes": "Bar lengths are drawn in the true ratio 24 : 1 (escape speed over the equator's speed, A2.10); no other number is shown. Both bars start on one zero rule.",
+  "notes": "Bar lengths are drawn in the true ratio 24 : 1 (escape speed over the equator's speed, A2.10); both bars start on one zero rule. Look spec v1: the long bar is divided into 24 equal blocks, each the length of the short bar, and on 'equator' a copy of the short bar lifts onto the first block. While the blocks are laid the hero figure counts them (1 x to 23 x, each the number of blocks drawn at that frame, about 45 ms each) and ends on the plan string '24 x'; the passing counts are not plan strings and are flagged for review.",
   "duration_plan": 8.0,
   "frames": 169,
   "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
   "retime_log": [
     "cue 3 (bar) moved from 5.5517 to 4.9416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
-  ]
+  ],
+  "finish": {
+    "ground": "G-deep",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.02,
+        "look": [
+          -0.6,
+          0.2
+        ]
+      },
+      {
+        "cue": 1,
+        "delay": 1.3,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 3,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.03,
+        "look": [
+          -0.5,
+          0.0
+        ]
+      }
+    ]
+  }
 }

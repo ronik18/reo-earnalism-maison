@@ -47,6 +47,8 @@ def main(argv=None):
         sc = ShotScene()
         sc.spec = spec
         sc.transparent = a.transparent
+        if a.transparent:
+            sc.tracks_path = a.out / f"shot-{a.shot:02d}-tracks.json"
         if a.still or a.check:
             sc.still_times = a.still or []
             sc.still_dir = a.out

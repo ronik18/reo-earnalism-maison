@@ -73,7 +73,7 @@ ALLOWED_EXTRA = {9: set(), 11: set(), 17: {"about 22-hour day"}, 20: set(), 21: 
 def test_on_screen_strings_equal_plan_text(n):
     d = spec(n)
     row = " ".join(table2(n))
-    contract = ALLOWED_EXTRA.get(n, set())
+    contract = ALLOWED_EXTRA.get(n, set()) | S.amendment_allowed(d)     # plan v4 amendment 1 scale labels
     for s in d["plan_text"]:
         assert s in row or s in contract, s
     for k, v in d["strings"].items():

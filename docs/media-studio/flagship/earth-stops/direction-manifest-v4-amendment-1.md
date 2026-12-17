@@ -18,3 +18,14 @@ Rule added to the plan, for every vector shot:
 Not changed: every figure, direction, case tag, sentence span and shot length; the strings the contract quotes; the plan's
 numbers table. The plan checker (`check-manifest.py`) does not know these three strings; the vector lane's spec validator takes
 them from this file.
+
+## Two clarifications (root, 17 December 2026, 09:25Z)
+
+Raised by the maker of the look proof on shots 21, 11 and 14.
+
+1. "Any later vector shot" in rule 3 means any vector shot built or revised after this amendment, whatever its number. Shot 14
+   therefore may carry `schematic, not to scale`; its spec notes list the use.
+2. A counter that climbs to a plan figure may show the whole numbers on the way (shot 11: `1 x` up to `24 x`) only when each
+   value shown is true of what is drawn in that same frame (in shot 11, the number of blocks of the short bar's length laid
+   along the long bar so far). The value that stays on screen, and the only one held for the dwell time, is the plan's figure.
+   A counter that is only an effect, with nothing drawn that it counts, is not allowed.

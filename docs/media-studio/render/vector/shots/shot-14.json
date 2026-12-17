@@ -13,7 +13,8 @@
     "air",
     "sea",
     "core",
-    "spin is conserved"
+    "spin is conserved",
+    "schematic, not to scale"
   ],
   "strings": {
     "case_tag": "Case 1: the ground stops",
@@ -23,7 +24,8 @@
     "air": "air",
     "sea": "sea",
     "core": "core",
-    "conserved": "spin is conserved"
+    "conserved": "spin is conserved",
+    "schematic": "schematic, not to scale"
   },
   "params": {
     "variant": "spin"
@@ -33,7 +35,10 @@
       "t": 0.0,
       "anchor": "t",
       "action": "ground",
-      "text": "ground",
+      "text": [
+        "ground",
+        "schematic"
+      ],
       "t_plan": 0.0
     },
     {
@@ -85,11 +90,56 @@
       "t_plan": 12.8
     }
   ],
-  "notes": "Ground slab stopped; arrows for air, sea and core all point east (none ever west); the east arrow grows inside the ground slab from 10.0 and carries 'spin is conserved' at 12.8. The plan says the arrows are 'turning'; they are drawn as straight east arrows so that no arrow can read as westward.",
+  "notes": "Look spec v1, ground G-horizon: a section through the outer Earth read top to bottom as air (sky), sea, ground (crust) and, below a dark depth gap, the core; the rows sit in their bands (order air, sea, ground, core, D10). Arrows for air, sea and core all point east (none ever west). On 'hand' each of the three gives the same share back and the ground arrow grows by their sum, so the total drawn is unchanged (the plan's 'arrows hand a share back'); 'ground: stopped' fades as the ground arrow starts, and 'spin is conserved' labels it. The layer thicknesses and arrow lengths stand for no figure, so the picture carries 'schematic, not to scale' (amendment 1 rule 2; this shot is not named in its rule 3, so the use is listed here). The plan says the arrows are 'turning'; they are drawn as straight east arrows so no arrow can read as westward.",
   "duration_plan": 14.7,
   "frames": 279,
   "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
   "retime_log": [
     "cue 7 (ground_arrow_label) moved from 9.785 to 9.525: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
-  ]
+  ],
+  "finish": {
+    "ground": "G-horizon",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "cue": 2,
+        "scale": 1.02,
+        "look": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "cue": 5,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 6,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.03,
+        "look": [
+          -0.9,
+          0.2
+        ]
+      }
+    ]
+  }
 }

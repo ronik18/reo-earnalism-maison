@@ -16,6 +16,7 @@ class ShotScene(Scene):
     still_dir: Path = None
     transparent: bool = False      # compositor layer: no ground, no ambient dots or stars
     report_path: Path = None       # when set, write the layout report here and do not raise on layout errors
+    tracks_path: Path = None       # when set, write per-frame inset tracks (ctx.tracks) here as JSON
 
     def construct(self):
         spec = S.validate(self.spec)
@@ -25,6 +26,7 @@ class ShotScene(Scene):
         if not settles:
             tag_key = next(k for k, v in spec["strings"].items() if v == spec["case_tag"])
             tag = kit.corner_tag(ctx, tag_key)
+            ctx.hud = [kit.hud_box_px(tag)]
             ctx.mobs.append(tag)       # on top of everything else
         if spec.get("credit"):
             kit.credit_line(ctx, spec["credit"])
@@ -41,6 +43,12 @@ class ShotScene(Scene):
                 "shot": spec["shot"], "template": spec["template"], "layout": spec.get("params", {}).get("layout", "centred"),
                 "fill": ctx.fill, "texts": kit.text_report(ctx), "errors": errs}, indent=1))
         self.ctx = ctx
+        if self.tracks_path is not None:
+            import json
+            n = int(spec.get("frames") or round(spec["duration"] * K.FPS))
+            tr = {k: [round(float(f(i / K.FPS)), 6) for i in range(n)] for k, f in ctx.tracks.items()}
+            tr["_hud"] = getattr(ctx, "hud", [])
+            Path(self.tracks_path).write_text(json.dumps(tr))
         for m in ctx.mobs:
             self.add(m)
         anim = kit.Cued(ctx.items, spec["duration"])

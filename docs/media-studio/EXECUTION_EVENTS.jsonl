@@ -152,3 +152,4 @@
 {"at": "2026-12-17T08:31Z", "package": "P0-05", "event": "review", "detail": "Independent review of 18 vector shots: 16 BELOW, 2 NEAR, 0 MEETS; accepted; look-spec-v1 written. Score route chosen on paper (stems bank, root mix to -14 LUFS).", "model": "principal"}
 {"at": "2026-12-17T09:03Z", "package": "P0-05", "event": "handback", "detail": "Earth scene correction round 3 committed (maker's state, 132 tests); independent comparison against R01 to R06 started.", "model": "principal"}
 {"at": "2026-12-17T09:15Z", "package": "P0-05", "event": "review", "detail": "Earth round 3 independently reviewed: four views below, two meet; round 4 started with an analytic atmosphere pass replacing the volume.", "model": "principal"}
+{"at": "2026-12-17T09:25Z", "package": "P0-06", "event": "handback", "detail": "Look proof on vector shots 21, 11, 14 committed as the maker's state (245 tests); independent look started.", "model": "principal"}

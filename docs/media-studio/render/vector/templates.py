@@ -249,31 +249,55 @@ def t3_newton(ctx):
 # ---- shot 14: the stop is not final
 
 def t3_spin(ctx):
+    """Shot 14 (look spec v1) on G-horizon: a section through the outer Earth, read top to bottom as air (sky), sea,
+    ground and, below a depth gap, the core. Band edges come from finish-params.json (G-horizon), so the rows sit in
+    their bands. Air, sea and core arrows point east from their cues; on 'hand' each hands the same share back and the
+    ground arrow grows by the sum of the three (the total drawn is unchanged), 'ground: stopped' fades as it starts."""
+    import json as _json
+    from pathlib import Path as _P
+    bands = _json.loads((_P(__file__).resolve().parent / "finish-params.json").read_text())["grounds"]["G-horizon"]["bands"]
+    yu = lambda row: (K.HEIGHT_PX / 2 - row) / K.PX_PER_UNIT
+    sea_top, ground_top, gap_top = yu(bands["sea_top"]), yu(bands["ground_top"]), yu(bands["gap_top"])
     gr = one(ctx, "ground")
     nf, sv = one(ctx, "not_final"), one(ctx, "spin_label")
-    y_slab = -2.45
-    slb = slab(-SX, SX, y_slab, 0.84, fill=PANEL, stroke=LINEC, corner=0.12)
-    ctx.show(slb, gr["t"], run=0.6, rise=0.0, name="ground slab")
-    gl = kit.left_label(ctx, keys(gr)[0], gr["t"] + 0.1, -SX + 0.3, y_slab, role="note", color=INK2, name="ground: stopped")
-    hero = ctx.text(keys(nf)[0], "hero", AMBER, weight=BOLD).move_to([0, 2.4, 0])
+    rows = {"arrow_air": (sea_top + 0.45), "arrow_sea": (sea_top + ground_top) / 2,
+            "arrow_core": gap_top - 0.5}
+    y_ground = (ground_top + gap_top) / 2
+    xs, xe, share = -4.3, 4.9, 1.1
+    gl = kit.left_label(ctx, "ground", gr["t"], -SX + 0.1, y_ground, role="note", color=INK2, name="ground: stopped")
+    for k in keys(gr):
+        if k != "ground":
+            sc = ctx.text(k, "credit", INK2).move_to([0, 1.25, 0])
+            ctx.show_text(sc, gr["t"], rise=0.0, name="schematic")
+    hero = ctx.text(keys(nf)[0], "hero", AMBER).move_to([0, 2.42, 0])
     ctx.show_text(hero, nf["t"], name="not final")
-    kit.title_line(ctx, keys(sv)[0], sv["t"], role="heading", y=1.55, name="spin cannot vanish")
-    rows = {"arrow_air": 0.55, "arrow_sea": -0.45, "arrow_core": -1.45}
+    kit.title_line(ctx, keys(sv)[0], sv["t"], role="heading", y=1.72, name="spin cannot vanish")
+    st, lb = one(ctx, "ground_arrow_start"), one(ctx, "ground_arrow_label")
+    t_hand, d_hand = st["t"] + 0.4, 1.6
+    arrows = []
     for act, y in rows.items():
         cu = one(ctx, act)
-        lab = kit.left_label(ctx, keys(cu)[0], cu["t"], -SX, y, role="label", name=keys(cu)[0])
-        a = kit.arrow([-3.3, y, 0], [-3.2, y, 0], SKY)
+        kit.left_label(ctx, keys(cu)[0], cu["t"], -SX + 0.1, y, role="label", name=keys(cu)[0])
+        a = kit.arrow([xs, y, 0], [xs + 0.1, y, 0], SKY)
         ctx.mobs.append(a)
         a.set_stroke(opacity=0)
-        ctx.add(cu["t"], drive(a, kit.grow_arrow(-3.3, y, 9.0), 1.0, smooth))
-        final(ctx, kit.arrow([-3.3, y, 0], [5.7, y, 0], SKY), cu["t"], "arrow " + keys(cu)[0])
-    st, lb = one(ctx, "ground_arrow_start"), one(ctx, "ground_arrow_label")
-    ga = kit.arrow([-1.9, y_slab, 0], [-1.8, y_slab, 0], SKY)
+        ctx.add(cu["t"], drive(a, kit.grow_arrow(xs, y, xe - xs), 1.0, smooth))
+        def give(m, al, y=y):
+            if al <= 0:
+                return
+            L = (xe - xs) - share * al
+            m.become(kit.arrow([xs, y, 0], [xs + L, y, 0], SKY, K.STROKE["arrow"], 0.34))
+        ctx.add(t_hand, drive(a, give, d_hand, smooth))
+        final(ctx, kit.arrow([xs, y, 0], [xe, y, 0], SKY), cu["t"], "arrow " + keys(cu)[0])
+        arrows.append(a)
+    ctx.hide(gl, st["t"], run=0.4)
+    ga = kit.arrow([xs, y_ground, 0], [xs + 0.1, y_ground, 0], SKY)
     ctx.mobs.append(ga)
     ga.set_stroke(opacity=0)
-    ctx.add(st["t"], drive(ga, kit.grow_arrow(-1.9, y_slab, 2.9), lb["t"] - st["t"], smooth))
-    final(ctx, kit.arrow([-1.9, y_slab, 0], [1.0, y_slab, 0], SKY), st["t"], "ground arrow")
-    kit.left_label(ctx, keys(lb)[0], lb["t"], 1.4, y_slab, role="label", color=INK, name="spin is conserved")
+    ctx.add(t_hand, drive(ga, kit.grow_arrow(xs, y_ground, 3 * share), d_hand, smooth))
+    ctx.reg.append(kit.Reg(kit.arrow([xs, y_ground, 0], [xs + 3 * share, y_ground, 0], SKY), t_hand, None, "gfx",
+                           "ground arrow", True))
+    kit.left_label(ctx, keys(lb)[0], lb["t"], xs + 3 * share + 0.45, y_ground, role="label", color=INK, name="spin is conserved")
 
 # ---- shot 33: the one textbook cell
 
@@ -433,27 +457,82 @@ def build_T7(ctx):
 # ---- shot 11: escape speed against the equator's speed
 
 def t7_ratio(ctx):
+    """Shot 11 (look spec v1): two lit bars on one zero rule, drawn in the true ratio. The base picture (zero rule, both
+    empty slots) is there from frame 0. The long bar grows; on 'twenty-four' it is divided into 24 equal blocks, each the
+    length of the short bar, while the hero figure counts the blocks; the short bar grows; on 'equator' a copy of the
+    short bar lifts onto the first block (the short bar repeats along the long one)."""
     ch = ctx.spec["chart"]
     bars = {b["id"]: b for b in ch["bars"]}
     ratio = bars["escape"]["value"] / bars["ground"]["value"]
-    x0, Lmax, h = -5.9, 11.8, 0.9
-    y_long, y_short = 0.75, -2.2
+    n_rep = int(round(ratio))
+    x0, Lmax, h = -5.9, 11.8, 0.8
+    y_long, y_short = 0.75, -1.85
+    short_len = Lmax / ratio
     t_title = one(ctx, "title")
-    kit.title_line(ctx, keys(t_title)[0], t_title["t"], role="title")
+    kit.title_line(ctx, keys(t_title)[0], t_title["t"], role="title", y=2.3)
+    stop = dict(stroke_color=K.STOPPED, stroke_width=K.STROKE["thin"], fill_opacity=0)
+    zero = kit.Line([x0, y_long + h / 2 + 0.3, 0], [x0, y_short - h / 2 - 0.25, 0], color=INK2, stroke_width=K.STROKE["axis"])
+    ctx.base(zero, name="zero rule")
+    ctx.base(Rectangle(width=Lmax, height=h, **stop).move_to([x0 + Lmax / 2, y_long, 0]), name="escape slot")
+    ctx.base(Rectangle(width=short_len, height=h, **stop).move_to([x0 + short_len / 2, y_short, 0]), name="ground slot")
     bl = [c for c in cues(ctx, "bar") if c["args"]["bar"] == "escape"][0]
     bs = [c for c in cues(ctx, "bar") if c["args"]["bar"] == "ground"][0]
-    kit.left_label(ctx, keys(bl)[0], bl["t"], x0, y_long + 0.85, name="escape speed")
-    mk_bar(ctx, bl["t"], x0, y_long, Lmax, h, SKY, 1.4, "escape bar")
-    zr = one(ctx, "align_zero")
-    rule = kit.Line([x0, y_long + h / 2 + 0.04, 0], [x0, y_long - h / 2 - 0.04, 0], color=INK2, stroke_width=K.STROKE["axis"])
-    ctx.show(rule, bl["t"], run=0.5, rise=0.0, name="zero rule")
-    rule2 = kit.Line([x0, y_long - h / 2 - 0.04, 0], [x0, y_short - h / 2 - 0.15, 0], color=INK2, stroke_width=K.STROKE["axis"])
-    ctx.show(rule2, zr["t"], run=0.6, rise=0.0, name="zero rule ext")
+    kit.left_label(ctx, keys(bl)[0], bl["t"], x0 + 0.25, y_long + h / 2 + 0.42, name="escape speed")
+    long_bar = kit.lit_bar(x0, y_long, 1e-3, h, K.DATA)
+    ctx.mobs.append(long_bar)
+    ctx.add(bl["t"], drive(long_bar, kit.grow_lit_bar(x0, y_long, Lmax, h, K.DATA), 1.2, smooth))
+    ctx.reg.append(kit.Reg(kit.lit_bar(x0, y_long, Lmax, h, K.DATA), bl["t"], None, "gfx", "escape bar", True))
+    # 'twenty-four': the long bar divides into n_rep equal blocks, one after another, while the figure counts them
     bk = one(ctx, "bracket")
-    kit.ratio_brace(ctx, bk["t"], x0, x0 + Lmax, y_long - h / 2, keys(bk)[0])
-    short_len = Lmax / ratio
-    mk_bar(ctx, bs["t"], x0, y_short, short_len, h, SKY, 0.8, "ground bar")
-    kit.left_label(ctx, keys(bs)[0], bs["t"], x0 + short_len + 0.35, y_short, name="ground speed")
+    sweep = 1.1
+    seps = VGroup(*[Rectangle(width=0.035, height=h, stroke_width=0, fill_color=K.BG, fill_opacity=1).move_to(
+        [x0 + k * short_len, y_long, 0]) for k in range(1, n_rep)])
+    seps.set_opacity(0)
+    ctx.mobs.append(seps)
+    def show_seps(m, a):
+        k = int(a * (n_rep - 1) + 1e-9)
+        for i, sp in enumerate(m):
+            sp.set_fill(opacity=0.85 if i < k else 0)
+    ctx.add(bk["t"], drive(seps, show_seps, sweep, linear))
+    hero = ctx.figure(keys(bk)[0], "hero", AMBER)          # the plan string, the figure the count ends on
+    anchor = np.array([x0 + Lmax, y_long - h / 2 - 0.62 - hero.height / 2, 0])
+    hero.move_to(anchor + LEFT * hero.width / 2)
+    unit = re.sub(r"^\s*\d+", "", ctx.s[keys(bk)[0]])
+    counts = VGroup()
+    for k in range(1, n_rep):                              # the count of blocks laid so far: k of n_rep, true at its frame
+        m = kit.MarkupText(f'<span font_family="{K.FONT_DISPLAY}" weight="700" font_features="tnum">{k}</span>'
+                           f'<span font_family="{K.FONT}" weight="500" size="{int(K.UNIT_SCALE * 100)}%">'
+                           f'{K.THIN_SPACE}{kit._esc(unit.strip())}</span>', font=K.FONT_DISPLAY,
+                           font_size=K.ROLE_SIZE["hero"], color=AMBER)
+        m.move_to(anchor + LEFT * m.width / 2)
+        counts.add(m)
+    counts.set_opacity(0)
+    ctx.mobs.append(counts)
+    def run_count(m, a):
+        k = int(a * (n_rep - 1) + 1e-9)
+        for i, c in enumerate(m):
+            c.set_opacity(1.0 if (i == k - 1 and a < 1) else 0.0)
+    ctx.add(bk["t"], drive(counts, run_count, sweep, linear))
+    ctx.mobs.append(hero)
+    hero.set_opacity(0)
+    ctx.add(bk["t"] + sweep, drive(hero, lambda m, a: m.set_opacity(1.0 if a > 0 else 0.0), 0.04, linear))
+    ctx.reg.append(kit.Reg(hero, bk["t"], None, "text", "24 x", True, run=sweep))
+    # the short bar, then a copy of it lifting onto the first block
+    kit.left_label(ctx, keys(bs)[0], bs["t"], x0 + 0.25, y_short + h / 2 + 0.42, name="ground speed")
+    sb = kit.lit_bar(x0, y_short, 1e-3, h, K.DATA)
+    ctx.mobs.append(sb)
+    ctx.add(bs["t"], drive(sb, kit.grow_lit_bar(x0, y_short, short_len, h, K.DATA), 0.6, smooth))
+    ctx.reg.append(kit.Reg(kit.lit_bar(x0, y_short, short_len, h, K.DATA), bs["t"], None, "gfx", "ground bar", True))
+    zr = one(ctx, "align_zero")
+    ghost = Rectangle(width=short_len, height=h, stroke_color=INK, stroke_width=K.STROKE["outline"], fill_opacity=0
+                      ).move_to([x0 + short_len / 2, y_short, 0])
+    ghost.set_stroke(opacity=0)
+    ctx.mobs.append(ghost)
+    def lift(m, a):
+        m.move_to([x0 + short_len / 2, y_short + (y_long - y_short) * a, 0])
+        m.set_stroke(opacity=min(1.0, a * 4))
+    ctx.add(zr["t"], drive(ghost, lift, 0.7, smooth))
+    ctx.add(zr["t"], drive(zero, lambda m, a: m.set_stroke(color=INK if a > 0 else INK2, opacity=1.0), 0.3, linear))
 
 # ---- shot 10: two speeds from zero
 
@@ -643,8 +722,8 @@ def t7_line(ctx):
     A = sci_text(ctx, keys(en)[0], K.ROLE_SIZE["hero"], SKY)
     A.move_to([0, 0.2, 0])
     ctx.show_text(A, en["t"], name=keys(en)[0])
-    E = ctx.text(keys(eq)[0], "title", INK, fs=44)
-    Y = ctx.text(keys(yr)[0], "title", AMBER, fs=44, weight=BOLD)
+    E = ctx.text(keys(eq)[0], "title", INK, fs=50)
+    Y = ctx.text(keys(yr)[0], "title", AMBER, fs=50, weight=BOLD)
     gap = 0.45
     x = -(E.width + gap + Y.width) / 2
     for m, cu in ((E, eq), (Y, yr)):
@@ -701,77 +780,74 @@ def build_T5(ctx):
 # ------------------------------------------------------------------ T6 Orbit (shot 21)
 
 def build_T6(ctx):
+    """Shot 21 (look spec v1): the Earth is a raster inset seen from above the North Pole (finish.py, insets.earth_pole),
+    turning with the mark; this layer carries the mark, the fixed star and its line, the Sun as a glow, the angle and the
+    labels. The base picture (Earth, star, Sun) is there from the first frame or the title cue; facts arrive on cue."""
     P = ctx.spec.get("params", {})
     th_s = math.radians(float(P.get("star_angle_deg", 4)))
     delta = math.radians(float(P.get("sun_offset_deg", 22)))   # exaggerated, labelled in the picture
-    n_st, seed = int(P.get("n_stars", 30)), int(P.get("seed", 7))
     C = np.array([-2.6, -0.45, 0.0])
     R = 2.2
     def pol(r, ang):
         return C + np.array([r * math.cos(ang), r * math.sin(ang), 0])
     tt = one(ctx, "title")
-    kit.title_line(ctx, keys(tt)[0], tt["t"], role="title")
+    kit.title_line(ctx, "title", tt["t"], role="eyebrow", color=INK2, y=2.95, name="title")
+    final(ctx, _Box(C, 2 * R, 2 * R), 0.0, "earth inset")         # the planet is drawn by the compositor (insets.py)
     es = one(ctx, "earth_and_stars")
-    disc = Circle(radius=R, fill_color=K.EARTH, fill_opacity=1, stroke_color=K.EARTH_EDGE, stroke_width=K.STROKE["line"]).move_to(C)
-    pole = Dot(C, radius=0.08, color=INK2)
-    ctx.show(VGroup(disc, pole), es["t"], run=0.6, rise=0.0, name="earth")
-    rng = np.random.default_rng(seed)
-    stars = VGroup()
-    tries = 0
-    while len(stars) < n_st and tries < 6000:
-        tries += 1
-        p = np.array([rng.uniform(-6.2, 6.2), rng.uniform(-3.3, 3.0), 0.0])
-        if np.linalg.norm(p - C) < R + 0.9:
-            continue
-        if p[0] > 0.3 and -0.9 < p[1] < 2.9:       # label, Sun and arc zone
-            continue
-        if p[0] < -3.2 and p[1] > 2.4:             # tag zone
-            continue
-        if abs(p[0]) < 1.7 and p[1] > 1.9:         # title zone
-            continue
-        if any(np.linalg.norm(p - s.get_center()) < 0.8 for s in stars):
-            continue
-        stars.add(Dot(p, radius=float(rng.uniform(0.045, 0.075)), color=INK2).set_opacity(0.8))
-    ctx.show(stars, es["t"], run=0.6, rise=0.0, name="star dots", content=False, ambient=True)
-    star_end = pol(4.5, th_s)
-    star_line = kit.guide_line(pol(R + 0.1, th_s), star_end, INK2, dashed=True, width=K.STROKE["axis"])
-    star_dot = Dot(star_end, radius=0.13, color=INK)
-    ctx.show(VGroup(star_line, star_dot), es["t"] + 0.2, run=0.6, rise=0.0, name="star line")
-    mark = VGroup(Line(C, pol(R, th_s), color=INK, stroke_width=K.STROKE["line"]), Dot(pol(R, th_s), radius=0.15, color=INK))
+    star_end = pol(4.45, th_s)
+    star_line = kit.guide_line(pol(R + 0.18, th_s), star_end + LEFT * 0.22, INK2, dashed=True, width=K.STROKE["thin"])
+    star_dot = kit.glow_dot(star_end, 0.075, INK, layers=5, spread=3.0)
+    ctx.base(star_dot, name="fixed star")
+    ctx.show(star_line, es["t"], run=0.6, rise=0.0, name="star line")
+    mark = VGroup(Line(C, pol(R, th_s), color=INK, stroke_width=K.STROKE["axis"]), kit.glow_dot(pol(R, th_s), 0.11, INK, 4, 2.2))
     def set_angle(m, ang):
         m[0].put_start_and_end_on(C, pol(R, ang))
         m[1].move_to(pol(R, ang))
-    ctx.show(mark, es["t"] + 0.3, run=0.5, rise=0.0, name="mark")
+    ctx.show(mark, es["t"] + 0.2, run=0.5, rise=0.0, name="mark")
     tn = one(ctx, "turn")
     tdur = float(tn.get("dur", 2.0))
     ctx.add(tn["t"], drive(mark, lambda m, a: set_angle(m, th_s + TAU * a), tdur, ease_in_out_sine))
     ls = one(ctx, "label_star")
-    l_star = ctx.text(keys(ls)[0], "label", INK)
-    l_star.move_to(star_end + RIGHT * (0.3 + l_star.width / 2))
+    l_star = ctx.figure(keys(ls)[0], "label", INK, unit_color=INK2)
+    l_star.move_to(star_end + RIGHT * (0.42 + l_star.width / 2) + DOWN * 0.02)
     ctx.show_text(l_star, ls["t"], name="23 h 56 min")
     sl = one(ctx, "sun_line")
-    sun_end = pol(5.4, th_s + delta)
-    sun_line = kit.guide_line(pol(R + 0.1, th_s + delta), sun_end, SUN, width=K.STROKE["line"])
-    sun = VGroup(Circle(radius=0.3, fill_color=SUN, fill_opacity=1, stroke_width=0).move_to(sun_end))
-    for k in range(10):
-        ang = k * TAU / 10
-        sun.add(Line(sun_end + 0.42 * np.array([math.cos(ang), math.sin(ang), 0]),
-                     sun_end + 0.62 * np.array([math.cos(ang), math.sin(ang), 0]), color=SUN, stroke_width=K.STROKE["line"]))
-    arc_r = 3.4
-    ang_arc = Arc(radius=arc_r, start_angle=th_s, angle=delta, color=AMBER, stroke_width=K.STROKE["line"]).shift(C)
+    sun_c = pol(5.4, th_s + delta)
+    sun = kit.glow_dot(sun_c, 0.30, SUN, layers=14, spread=3.6, halo=0.30)
+    ctx.show(sun, tt["t"], run=0.6, rise=0.0, name="sun")
+    nts = [k for k in keys(tt) if k != "title"]
+    if nts:                                                 # amendment 1: next to the Sun, as long as the Sun is shown
+        lab = ctx.text(nts[0], "credit", INK2)
+        lab.move_to(sun_c + np.array([-0.75 - lab.width / 2, 0.1, 0]))
+        ctx.show_text(lab, tt["t"], rise=0.0, name="not to scale")
+    sun_line = kit.guide_line(pol(R + 0.18, th_s + delta), sun_c - 1.05 * np.array([math.cos(th_s + delta), math.sin(th_s + delta), 0]),
+                              SUN, width=K.STROKE["line"])
+    arc_r = 3.25
+    ang_arc = Arc(radius=arc_r, start_angle=th_s, angle=delta, color=INK2, stroke_width=K.STROKE["axis"]).shift(C)
     mid = pol(arc_r, th_s + delta / 2)
-    ang_txt = ctx.text(keys(sl)[0], "note", AMBER)
-    ang_txt.move_to([1.85 + ang_txt.width / 2, 0.62, 0])
-    leader = kit.guide_line(mid, [1.65, 0.62, 0], AMBER, width=K.STROKE["thin"])
-    ctx.show(VGroup(sun_line, sun), sl["t"], run=0.6, rise=0.0, name="sun line")
+    ang_txt = ctx.text(keys(sl)[0], "note", INK2)
+    ang_txt.move_to([1.75 + ang_txt.width / 2, 0.55, 0])
+    leader = kit.guide_line(mid + np.array([0.08, 0.0, 0]), [1.55, 0.55, 0], INK2, width=K.STROKE["thin"])
+    ctx.show(sun_line, sl["t"], run=0.6, rise=0.0, name="sun line")
     ctx.show(VGroup(ang_arc, leader), sl["t"] + 0.2, run=0.6, rise=0.0, name="angle arc")
     ctx.show_text(ang_txt, sl["t"] + 0.2, name="angle exaggerated")
     lsn = one(ctx, "label_sun")
-    l_sun = ctx.text(keys(lsn)[0], "label", SUN)
-    l_sun.move_to(sun_end + RIGHT * (0.95 + l_sun.width / 2))
+    l_sun = ctx.figure(keys(lsn)[0], "hero", AMBER)
+    l_sun.move_to(sun_c + np.array([1.05 + l_sun.width / 2, 0.05, 0]))
     ctx.show_text(l_sun, lsn["t"], name="24 h")
+    m0 = sl["t"] + 0.1
     mdur = max(0.1, lsn["t"] - sl["t"] - 0.1)
-    ctx.add(sl["t"] + 0.1, drive(mark, lambda m, a: set_angle(m, th_s + TAU + delta * a), mdur, smooth))
+    ctx.add(m0, drive(mark, lambda m, a: set_angle(m, th_s + TAU + delta * a), mdur, smooth))
+
+    def angle(t):                                           # the mark's angle at time t (same eases as above)
+        if t <= tn["t"]:
+            return th_s
+        if t < tn["t"] + tdur:
+            return th_s + TAU * ease_in_out_sine((t - tn["t"]) / tdur)
+        if t <= m0:
+            return th_s + TAU
+        return th_s + TAU + delta * smooth(min((t - m0) / mdur, 1.0))
+    ctx.tracks["earth_rot_rad"] = angle
 
 # ------------------------------------------------------------------ T4 Chart (shot 60)
 

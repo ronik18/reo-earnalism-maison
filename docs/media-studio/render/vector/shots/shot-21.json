@@ -10,14 +10,16 @@
     "The sky",
     "23 h 56 min",
     "24 h",
-    "angle exaggerated"
+    "angle exaggerated",
+    "not to scale"
   ],
   "strings": {
     "case_tag": "Today",
     "title": "The sky",
     "sidereal": "23 h 56 min",
     "solar": "24 h",
-    "exaggerated": "angle exaggerated"
+    "exaggerated": "angle exaggerated",
+    "notscale": "not to scale"
   },
   "params": {
     "star_angle_deg": 4,
@@ -30,7 +32,10 @@
       "t": 0.1833,
       "anchor": "first",
       "action": "title",
-      "text": "title",
+      "text": [
+        "title",
+        "notscale"
+      ],
       "t_plan": 0.0
     },
     {
@@ -69,8 +74,49 @@
       "t_plan": 7.2
     }
   ],
-  "notes": "Pole-on schematic: a plain Earth disc (no map), invented star dots (no constellation), one turn against a fixed star direction, then a further exaggerated angle to the Sun line. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown.",
+  "notes": "Pole-on view (look spec v1): the Earth is a raster inset seen from above the North Pole, drawn per frame by finish.py from the Earth lane's own colour and cloud maps and lit from the Sun's direction; it turns with the mark (east counter-clockwise). Invented star points come from the G-orbit ground (no constellation); the one fixed star is a glow at the end of the dashed star line. The Sun is a glow at about three Earth radii, so it carries 'not to scale' (plan v4 amendment 1 rule 2, shot 21 named in rule 3) from its first frame. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown.",
   "duration_plan": 9.6,
   "frames": 267,
-  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70"
+  "timing_sha256": "d9cad2cf0a7ca157bc4e4c564fda61fbf44fd4d762cd4bea988e17a8848c0f70",
+  "finish": {
+    "ground": "G-orbit",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 4,
+        "scale": 1.05,
+        "look": [
+          -1.0,
+          -0.3
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.0,
+        "look": [
+          0.3,
+          0.25
+        ]
+      }
+    ],
+    "insets": [
+      {
+        "kind": "earth_pole",
+        "centre": [
+          -2.6,
+          -0.45
+        ],
+        "radius": 2.2,
+        "track": "earth_rot_rad",
+        "sun_deg": 26
+      }
+    ]
+  }
 }
