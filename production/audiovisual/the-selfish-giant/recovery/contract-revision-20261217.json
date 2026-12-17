@@ -1,0 +1,25 @@
+{
+  "schema": "eav.literary-contract-revision/1",
+  "review_source": "b3a61bc4e1c17ab08f89ff411fa97adac39b5a6a",
+  "dispositions": {
+    "LC-01": "CORRECTED, awaiting independent review:15distinctcheckablebeats,sourceparagraph/anchorrefs,3inputpins;readonlyvalidatorwith7mutationchecks.",
+    "LC-02": "CORRECTED, awaiting independent review:house -14+/-1LUFS,-1dBTP,-18short-term,12LUducking;WER<=3percentplusnoomission/listening;caption200ms;MP4H264AAC48k24fps1920x1080faststart;proposedduration900-960s.",
+    "LC-03": "OPEN:actual held-shot/native-motion inspection and bounded canonical-reservation estimate stillneeded. Zero provider budgets and wall_hours_max unchanged; draftNOTFROZEN.",
+    "LC-04": "Firstrelease landscape package mandatory;60s/120sverticalreels separatelytrackedWS-D/F3,notwaived andnotafull15sceneverticalfilm.",
+    "LC-05": "Profiletextunchanged;BengalinotapplicabletopinnedEnglish-onlysource;Englishfullsource/voicebank/listeningtestexplicit.",
+    "LC-06": "NoapprovedAVbaselineexists;L01/L02carryartisticcomparisonweight,notmotion/audioevidence.",
+    "LC-07": "Bothrightsproceduresrequirecurrentrelease-gatePASSfortheexactmasterandrightsrecords."
+  },
+  "source_inputs": "Hash pins and complete32paragraph/15scene fragment binding validated.",
+  "schema_problems": [],
+  "threshold": 90,
+  "dimension_floor": 80,
+  "frozen": false,
+  "budget_authorisation_changed": false,
+  "provider_calls": 0,
+  "tests": {
+    "input_mutation_checks_passed": 7,
+    "seconds": 0.02
+  },
+  "programme_short_form_obligation": "Still tracked, not delivered or silently dropped."
+}

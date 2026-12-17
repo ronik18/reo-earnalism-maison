@@ -21,11 +21,7 @@ hash during private handover; never restore two hashes over the same path. The
 newer master is a review candidate, not presumed to be the better cinematic film.
 The principal is preparing private byte delivery; no new credential is requested.
 
-Frost redo3 `sheets-selfish-giant-redo3-frost-20261216`: queued with an existing
-Colab reservation; no run/output/settlement is recorded. The principal records
-NOT RUN as far as the evidence shows, with an expired waiter. Codex also found
-the exact job and batch Drive folders empty. No duplicate generation was started.
-The integration owner retains reservation settlement and any later dispatch.
+Frost redo3 `sheets-selfish-giant-redo3-frost-20261216` was unavailable at the earlier recovery snapshot. Its actual output manifest and three candidate hashes were subsequently recovered. Principal7065ea81 collected and settled it together with the two redo2 legs from their run evidence, without a rerun. The estimated session units are labelled estimates; no candidate was accepted or frozen by collection. Current check-candidates/canon review of the18 newly imported sheets remains WS-B1 work. Preserve those principal settlement records.
 
 ## Preservation and remediation
 
@@ -116,3 +112,9 @@ Eleven private archives now verify; 765 distinct media hashes include 643 canoni
 The Frost redo3 archive contains three verified images and a COMPLETE manifest whose input hash matches, contrary to the earlier no-output snapshot. This does not prove acceptance, live provider status or financial settlement; the integration owner must reconcile the outstanding reservation. No retry or ledger change was made.
 
 `prove/contract-v1.json` is an UNFROZEN, schema-valid Stories That Stay draft for production Version 2 (90 threshold, 80 dimension floor). Zero provider allocations permit offline preparation only. Principal must independently review and reconcile the bounded production estimate before freeze. See `recovery-validation-20261217.json`; all private media stays outside Git.
+
+## Principal contract review corrections
+
+Corrected LC-01/02/04/05/06/07 against b3a61bc4:15checkable scene beats with exact paragraph anchors; frozen source/plan pins and a read-only input validator; house numeric audio, caption and export checks; English-only applicability; explicit L01/L02 comparison without a fictitious approved master baseline; exact-master release-gate procedures. Vertical60s/120sstoryreels stay programme obligations underWS-D/F3 outside first-landscape acceptance. Seven input-mutation checks pass. All corrections await reciprocal review.
+
+LC-03 remains OPEN: actual native-size held-shot review, native-motion planning and a measured bounded reservation estimate are still required. Provider budgets and wall_hours_max remain zero in this UNFROZEN draft. No paid call or production freeze follows from schema validation. The recovery matrix now distinguishes59original-hash slots from3slots covered conditionally by2NEW CPU-replay candidates, preserving every historical selected hash.

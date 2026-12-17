@@ -40,8 +40,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "Use the exact recorded edition and all 32 source paragraphs; no invented quotation or plot.",
-      "threshold": "Zero unintended omission or altered meaning.",
-      "procedure": "Compare full narration and rendered story against the pinned source, source-comparison-20261217.json and plan.json."
+      "threshold": "Exact source.json, source content and plan.json hashes in the three PIN notes; zero unintended omission or altered meaning.",
+      "procedure": "Run recovery/validate_contract_inputs.py on this title to verify the three frozen input pins, all scene paragraph references and source fragments. Compare the complete narration/rendered story with those pinned inputs; a changed plan/source requires a reviewed contract version."
     },
     {
       "id": "R-cast",
@@ -68,16 +68,16 @@
       "mandatory": true,
       "text": "Preserve qualifying narration, pronunciation, expressive delivery, speaker distinctions and source alignment.",
       "threshold": "No clipped words, omission, distracting artifact or unintended silence.",
-      "procedure": "Listen to every recovered take and full final mix; ASR and metrics alone do not pass."
+      "procedure": "Complete English listen-through of all takes and final master against the pinned source and current voice bank; zero clipped/omitted words and wrong proper names. Also run the separately quantified R-speech-error check; an ASR score never substitutes for listening."
     },
     {
       "id": "R-score",
       "area": "sound",
-      "kind": "subjective",
+      "kind": "objective",
       "mandatory": true,
       "text": "Use verified licensed score, motivated Foley and ambience with clear narration.",
-      "threshold": "No masking, clipping, abrupt cue boundary or unresolved sound provenance.",
-      "procedure": "Full listening, loudness/true-peak checks and hash-bound licence/provenance review."
+      "threshold": "Integrated -14 LUFS +/-1; true peak <= -1 dBTP; narration-only short-term >= -18 LUFS; music/effects >=12 LU below narration while speech is present.",
+      "procedure": "Use eav audio-check on the complete master and narration/music-effects stems at their final mix levels. Use 3s short-term windows that are at least half speech, as in the house Earth contract; complete listening still required."
     },
     {
       "id": "R-pixels",
@@ -95,7 +95,7 @@
       "mandatory": true,
       "text": "Clear the actual audiovisual adaptation, voice, visuals, score, attribution and disclosures for applicable jurisdictions and destinations.",
       "threshold": "No unresolved material rights or accuracy issue.",
-      "procedure": "Principal release compliance record with real evidence; Reader or audiobook clearance does not imply AV release authority."
+      "procedure": "Run eav release-gate on the exact registered master with current hash-bound rights/script-clearance.json, rights/assets.json and rights/disclosure.json and applicable territory records. Require PASS; Reader/audiobook permission or editorial approval is not audiovisual release clearance."
     },
     {
       "id": "R-review",
@@ -111,9 +111,9 @@
       "area": "platform",
       "kind": "objective",
       "mandatory": true,
-      "text": "Deliver landscape and independently composed vertical packages, accurate captions, metadata, thumbnail and credits.",
-      "threshold": "Readable captions, truthful metadata and exact registered master hashes.",
-      "procedure": "Export QC and mobile viewing per composition; publication waits for applicable owner authority."
+      "text": "Deliver the landscape master, accurate English captions, truthful metadata, thumbnail and credits for this first literary release.",
+      "threshold": "Landscape export and caption rows pass; truthful title/thumbnail and credits pass principal visual review.",
+      "procedure": "Run R-export and R-captions objective checks, then inspect captions and thumbnail at mobile viewing size and verify metadata/credits against the actual film. No publication without applicable authority."
     },
     {
       "id": "R-version",
@@ -131,7 +131,7 @@
       "mandatory": true,
       "text": "Edition, translation and adaptation rights are cleared for each jurisdiction.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+      "procedure": "Run eav release-gate on the exact registered master with current hash-bound rights/script-clearance.json, rights/assets.json and rights/disclosure.json and applicable territory records. Require PASS; Reader/audiobook permission or editorial approval is not audiovisual release clearance."
     },
     {
       "id": "R-ST-H2",
@@ -176,7 +176,43 @@
       "mandatory": true,
       "text": "Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+      "procedure": "This pinned source is English only (source.language=en), so Bengali pronunciation is NOT APPLICABLE to this title, without changing the profile text. Test English pronunciation, pacing and narration/dialogue distinctions against the current approved voice bank, exact source and full listen-through; zero unintended omission or wrong name. R-speech-error is an additional measurement."
+    },
+    {
+      "id": "R-speech-error",
+      "area": "narration",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Master speech transcription is checked against the complete pinned English source.",
+      "threshold": "WER <=3% after the house audio-check normalization; every meaning-changing discrepancy or unintended omission remains HOLD regardless of the percentage.",
+      "procedure": "Run eav audio-check and retain both normalized texts and word edit-distance report. Listen to all differences; use the same case/punctuation/number normalization as the frozen Earth contract, not a new normalization chosen to lower WER."
+    },
+    {
+      "id": "R-captions",
+      "area": "captions",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "English SRT/VTT matches the narration and is independently reviewed.",
+      "threshold": "Caption timing within200ms of actual speech; zero unintended text differences or omitted spoken words; mobile legibility reviewed.",
+      "procedure": "Diff the actual caption text against the verified narration, check onset/offset timings and inspect the complete captioned master; ASR-only or a static thumbnail does not pass."
+    },
+    {
+      "id": "R-export",
+      "area": "platform",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Landscape release master uses the existing film export format with a bounded story duration.",
+      "threshold": "MP4, H.264 yuv420p,1920x1080 or larger,16:9,24fps,AAC48kHz,faststart; duration900–960seconds including cards.",
+      "procedure": "Run ffprobe on the actual master and inspect MP4 faststart atom ordering. The proposed900–960s window is based on893.04s of recovered raw takes and the prior912.840604s technical records; do not stretch, pad or omit story merely to meet it."
+    },
+    {
+      "id": "R-vertical-followup",
+      "area": "platform",
+      "kind": "subjective",
+      "mandatory": false,
+      "text": "Prepare one or two independently composed60s/120s vertical story reels as a separately planned follow-up, not a second15-scene vertical master.",
+      "threshold": "A separate reviewed contract and budget before vertical production or acceptance.",
+      "procedure": "Retain the programme’s short-form obligation under WS-D/F3; this first landscape-master contract does not waive it or claim it delivered."
     }
   ],
   "rejection_criteria": [
@@ -237,136 +273,151 @@
     {
       "scene": "f01s001",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "After school the children play in the Giant’s lovely garden: soft grass, twelve peach trees with spring blossom, birdsong and shared joy establish the refuge.",
+        "Source paragraphs: p.1 [1e7fad4b-9022-47be-ba5d-cc2821902afd]; p.2 [5743532d-24a8-4645-8add-1232d8b57674]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No exclusion wall newly erected yet; no wrong fruit species or hostile Giant in this opening refuge."
       ]
     },
     {
       "scene": "f01s002",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The adult Giant returns to his castle after seven years with the Cornish ogre and finds the children playing in his garden.",
+        "Source paragraphs: p.3 [1548aa54-7670-4eac-ba98-e84c5331a2c6]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No elderly Giant, invented battle or companion introduced as present in the garden."
       ]
     },
     {
       "scene": "f01s003",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The Giant angrily drives the children out, claims the garden for himself and builds a high enclosing wall and notice-board.",
+        "Source paragraphs: p.4 [df377a8a-5e91-48d4-905f-bbeacb41bab3]; p.5 [a8018d7a-bd1f-43c4-b9d7-feeff408bd80]; p.6 [f9c87634-bdd8-4f1a-92a4-fc523623a007]; p.7 [5134267e-f5e8-4b37-9884-fadc281fea1f]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No physical harm to children or friendly invitation before his later change of heart."
       ]
     },
     {
       "scene": "f01s004",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The completed notice reads TRESPASSERS WILL BE PROSECUTED; the excluded children try the dusty, stony road and remember the beautiful garden beyond the high wall.",
+        "Source paragraphs: p.8 [34935aa5-6fd8-4557-b316-11eaae35fd51]; p.9 [254b8735-784e-4fe6-8ef8-3afbd8aeac06]; p.10 [d18ba0a1-110c-4fe3-b2ea-0e6437a48cfe]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No happy play inside the closed garden; no invented notice text or soft green playground substituted for the hard road."
       ]
     },
     {
       "scene": "f01s005",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "Spring blooms elsewhere while the empty garden stays winter: the flower retreats at the notice, Snow cloaks the grass, Frost silvers the trees and the fur-wrapped North Wind roars and topples chimney-pots.",
+        "Source paragraphs: p.11 [7234811e-8f61-482e-a8dc-59025eef56d5]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No children returning yet, summer inside the garden, or Frost substituted for the North Wind’s source action."
       ]
     },
     {
       "scene": "f01s006",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "Grey-clad Hail rattles the castle roof and races through the winter garden; the Giant watches his cold white garden from the window and wonders why Spring is late.",
+        "Source paragraphs: p.11 [7234811e-8f61-482e-a8dc-59025eef56d5]; p.12 [35ee97cb-0c97-4801-958b-736fe7dedccf]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No warm garden, spring blossom inside it, or hostile weather redirected at children."
       ]
     },
     {
       "scene": "f01s007",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "Summer and fruit-bearing Autumn pass elsewhere but the garden remains Winter; one morning the Giant hears a linnet at his open bedroom window as Hail and North Wind stop and perfume arrives, then rises to look.",
+        "Source paragraphs: p.13 [b9815e05-8b6b-4e6d-b275-b806d02c7d89]; p.14 [05051903-f904-4b80-8497-50a78f7af568]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No actual royal orchestra in the garden or the boy already in the Giant’s arms."
       ]
     },
     {
       "scene": "f01s008",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "Children have crept through a hole in the wall into the trees; blossoms, birds and flowers return around them, but the farthest corner remains frozen around a tiny crying boy who cannot climb.",
+        "Source paragraphs: p.15 [2f3c4a11-e33f-4cd4-8762-d3dd96043ae4]; p.16 [1c4d6204-db23-4c7a-a65a-352873cd9e82]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No Giant lifting the child yet, all-winter/all-spring garden flattening, or the lonely boy lost among the returning group."
       ]
     },
     {
       "scene": "f01s009",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The tree bends its branches but the tiny boy cannot reach; at the window the Giant recognises his selfishness and resolves to help the boy and remove the wall.",
+        "Source paragraphs: p.16 [1c4d6204-db23-4c7a-a65a-352873cd9e82]; p.17 [3a0288b0-2e39-49e1-8e76-803ae50620cd]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No successful climb without help or completed wall demolition before the Giant goes outside."
       ]
     },
     {
       "scene": "f01s010",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The Giant quietly enters the garden; frightened children flee and Winter returns, but the tear-blinded boy stays. The Giant gently lifts him into the tree, blossom and birds appear, the boy embraces and kisses him, the children return with Spring, and the Giant knocks down the wall with his great axe.",
+        "Source paragraphs: p.18 [cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No dropping or frightening the boy during the lift, kiss without contact, unchanged winter after reconciliation, or axe used against a person."
       ]
     },
     {
       "scene": "f01s011",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "At noon market-goers see the Giant playing with the children in the beautiful garden; at evening the children say goodbye and he asks for the little boy who kissed him.",
+        "Source paragraphs: p.18 [cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6]; p.19 [ff8dd922-34db-4281-bc48-032c374f96ad]; p.20 [34ac476d-f3fb-4dba-a19b-3128593b838f]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No night market substituted for the stated noon, boy still visibly present when the Giant asks where he is, or premature elderly Giant."
       ]
     },
     {
       "scene": "f01s012",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The children do not know where the boy lives; they return after school each day and the kind Giant plays with them, but the boy remains absent and the Giant longs for his first little friend.",
+        "Source paragraphs: p.21 [44a15cd7-9493-4003-8904-2ba2c3e6d268]; p.22 [6c3719b9-cf3c-427f-b5e8-d46922162168]; p.23 [93b5721a-e8fc-494e-8529-8a76f9c0284e]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No invented address, immediate reunion or happy resolution of the Giant’s longing in this interval."
       ]
     },
     {
       "scene": "f01s013",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "Years pass: the Giant is old and feeble, seated in a huge armchair watching children play. On a winter morning he looks out while dressing and accepts Winter as sleeping Spring.",
+        "Source paragraphs: p.24 [6d2fbb5c-feb4-4b89-bab7-116118ab1f85]; p.25 [32d7ef30-e007-4b34-9371-e55776258dda]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No active young Giant substituted for old age, summer substituted for the winter morning, or cross-scene childhood filler hiding the ageing beat."
       ]
     },
     {
       "scene": "f01s014",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "In the farthest winter corner the Giant sees the returning boy beneath a tree with white blossoms, golden branches and silver fruit. He goes out joyfully, then sees nail marks in the boy’s palms and feet and becomes angry on the boy’s behalf.",
+        "Source paragraphs: p.26 [6afc736a-2a4c-4346-9d96-b44bfe9a2ab7]; p.27 [d80b93f0-2ed2-4e4b-a2f5-1e4f85680445]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No ordinary summer orchard, wrong fruit colour, wounds moved to another character or gratuitous graphic injury."
       ]
     },
     {
       "scene": "f01s015",
       "must_show": [
-        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+        "The boy calls the marks the wounds of Love; the Giant kneels in awe and hears the invitation to Paradise. That afternoon the children find the Giant dead beneath the tree, covered in white blossoms; the ending is quiet and source-faithful.",
+        "Source paragraphs: p.28 [518717c7-efb9-4472-a116-4b0b9754cfd5]; p.29 [ef1659f6-6cae-4d9b-997e-0ffee86205ef]; p.30 [63d15f5e-3a88-4b59-9109-a6dc8e50e6b6]; p.31 [d2378984-52b0-49d1-95fa-716e845c1cd4]; p.32 [0b7ac488-4277-4fe1-bb1e-87aa33997c12]. Split fragments are those of the hash-pinned plan."
       ],
       "must_not_show": [
-        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+        "No literal revenge killing, child’s death, invented rescue or replacement of the story’s final death with a different plot."
       ]
     }
   ],
@@ -492,11 +543,16 @@
     "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
   },
   "notes": [
-    "no regression against the best comparable approved baseline: run prove-compare",
+    "No approved audiovisual baseline of this title is accessible: both historical masters are missing and prior QC is technical only. L01 and L02 are the frozen artistic comparison references; they support still attributes only, not motion/audio acceptance. Compare against a later actually approved baseline only under a reviewed contract version.",
     "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
     "DRAFT ONLY. Principal independent review and freeze pending. Contract v1 governs production Version 2 because this title has no earlier contract.",
     "Zero provider budgets permit offline preparation only. Before freeze, principal must reconcile an actual bounded remediation estimate with existing reservation authority; no cap increase or spend is authorised by this draft.",
     "No approved deviations. Historical technical QC is not retrospective cinematic acceptance.",
-    "Historical masters remain absent. 59 of 62 selected original slots recovered; two new CPU replay candidates cover the remaining three slots conditionally, without historical hash aliases."
+    "Historical masters remain absent. 59 of 62 selected original slots recovered; two new CPU replay candidates cover the remaining three slots conditionally, without historical hash aliases.",
+    "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "PIN source.content_sha256 SHA256 8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+    "PIN plan.json SHA256 bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "LC-03 remains OPEN: provider budgets and wall_hours_max are zero in this unfrozen draft until actual22-held-shot/native-motion review, bounded estimate, title-CU allocation and principal reconciliation. No paid dispatch or freeze is authorised.",
+    "The independently composed short-form obligation remains programme work under WS-D/F3. First-release scope is the landscape master, with unchanged cinematic/source/rights hard gates; this is not a quality waiver."
   ]
 }
