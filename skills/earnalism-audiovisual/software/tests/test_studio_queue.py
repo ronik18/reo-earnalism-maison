@@ -45,11 +45,12 @@ class QueueTests(unittest.TestCase):
     def test_expired_unsent_lease_can_resume_and_old_worker_is_fenced(self):
         self.submit()
         first = self.q.claim(now=0, lease_s=10)
-        second = Queue(JsonStore(self.path)).claim(now=10, lease_s=10)
+        self.assertIsNone(Queue(JsonStore(self.path)).claim(now=10, lease_s=10))
+        second = Queue(JsonStore(self.path)).claim(now=40, lease_s=10)
         self.assertNotEqual(first["lease_token"], second["lease_token"])
-        with self.assertRaises(Refused): self.q.mark_dispatched("job", first["lease_token"], now=11)
-        self.q.complete("job", second["lease_token"], "b" * 64, now=11)
-        self.assertIsNone(self.q.claim(now=12))
+        with self.assertRaises(Refused): self.q.mark_dispatched("job", first["lease_token"], now=41)
+        self.q.complete("job", second["lease_token"], "b" * 64, now=41)
+        self.assertIsNone(self.q.claim(now=42))
 
     def test_crash_after_dispatch_never_retries_without_readback(self):
         self.submit()
@@ -143,3 +144,32 @@ class QueueTests(unittest.TestCase):
         self.assertIsNone(q.claim(now=0))
         self.assertNotIn("fixture-diagnostic-canary", self.path.read_text())
         self.assertEqual(q.snapshot(now=0)["jobs"]["upload"]["attempts"], 0)
+
+    def test_wd2_external_work_cannot_complete_before_dispatch(self):
+        allowed = True
+        q = Queue(JsonStore(self.path), eligible=lambda job: allowed)
+        for kind in ("upload", "production"):
+            with self.subTest(kind=kind):
+                allowed = True
+                q.submit(kind, kind, "a" * 64, 0)
+                j = q.claim(now=0)
+                allowed = False
+                with self.assertRaises(Refused): q.complete(kind, j["lease_token"], "b" * 64, now=1)
+                self.assertEqual(q.snapshot(now=1)["jobs"][kind]["state"], "leased")
+                allowed = True
+                q.mark_dispatched(kind, j["lease_token"], now=1)
+                result = q.complete(kind, j["lease_token"], "b" * 64, now=2)
+                self.assertEqual(q.complete(kind, j["lease_token"], "b" * 64, now=3), result)
+
+    def test_wd3_expiry_backoff_persists_across_restart_and_is_bounded(self):
+        self.submit(retry_delay_s=2)
+        self.q.claim(now=0, lease_s=10)
+        self.assertIsNone(Queue(JsonStore(self.path)).claim(now=10, lease_s=10))
+        self.assertEqual(self.q.snapshot(now=10)["jobs"]["job"]["due_at"], 12)
+        self.assertIsNone(self.q.claim(now=11))
+        self.assertEqual(self.q.claim(now=12, lease_s=10)["attempts"], 2)
+        self.assertIsNone(self.q.claim(now=22, lease_s=10))
+        self.assertEqual(self.q.snapshot(now=22)["jobs"]["job"]["due_at"], 26)
+        self.assertEqual(self.q.claim(now=26, lease_s=10)["attempts"], 3)
+        self.assertIsNone(self.q.claim(now=36))
+        self.assertEqual(self.q.snapshot(now=36)["jobs"]["job"]["state"], "dead")

@@ -7,6 +7,7 @@ production tree. The integration owner must freeze a release snapshot for dispat
 from __future__ import annotations
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from eav import prove, youtube_release
@@ -61,7 +62,7 @@ def _snapshot(root):
     return out
 
 
-def build(root, version, channel_id, metadata, *, decision_path=None, verify_decision=None, duration_tolerance=1.0):
+def build(root, version, channel_id, metadata, *, decision_path=None, verify_decision=None, repo_root=None, duration_tolerance=1.0):
     root = Path(root).resolve()
     try:
         before = _snapshot(root)
@@ -73,17 +74,27 @@ def build(root, version, channel_id, metadata, *, decision_path=None, verify_dec
             raise Refused("The film must be registered under the current frozen contract")
         film = _inside(root, entry["film_path"])
         # WS-A3 owns the decision schema and actual evidence validation. A JSON PASS alone is never authority.
+        if verify_decision is None:
+            try:
+                from .releasegate import verify_decision
+            except ImportError:
+                raise Refused("The integration owner's current release-decision verifier is required") from None
         if decision_path is None or not callable(verify_decision):
             raise Refused("The integration owner's current release-decision verifier is required")
         decision_file = _inside(root, decision_path)
         decision_sha = _file_sha(decision_file)
         try:
-            decision = verify_decision(decision_file, entry["film_sha256"])
+            decision = (verify_decision(decision_file, film, repo_root=repo_root) if repo_root is not None
+                        else verify_decision(decision_file, film))
         except Exception:
             raise Refused("The release-decision verifier could not establish current eligibility") from None
-        if (not isinstance(decision, dict) or decision.get("schema") != "eav.release-decision/1"
+        if (not isinstance(decision, dict) or decision.get("ok") is not True
                 or decision.get("verdict") != "PASS" or decision.get("film_sha256") != entry["film_sha256"]):
             raise Refused("A verified PASS release decision for this exact master is required")
+        decision_doc = json.loads(decision_file.read_text(encoding="utf-8"))
+        canonical_sha = decision_doc.get("decision_sha256") if isinstance(decision_doc, dict) else None
+        if not isinstance(canonical_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", canonical_sha):
+            raise Refused("The verified decision must carry its canonical decision hash")
         for item in entry.get("manifest", []):
             if _file_sha(_inside(root, item["path"])) != item["sha256"]:
                 raise Refused("A registered release manifest file changed")
@@ -96,7 +107,8 @@ def build(root, version, channel_id, metadata, *, decision_path=None, verify_dec
         if _file_sha(decision_file) != decision_sha: raise Refused("Release decision changed while preparing the release")
         if after != before: raise Refused("Acceptance evidence changed while preparing the release")
         data = {"schema": SCHEMA, "root": str(root), "version": version, "request": request,
-                "decision_path": decision_file.relative_to(root).as_posix(), "decision_sha256": decision_sha,
+                "decision_path": decision_file.relative_to(root).as_posix(), "decision_sha256": canonical_sha,
+                "decision_file_sha256": decision_sha, "repo_root": str(Path(repo_root).resolve()) if repo_root is not None else None,
                 "evidence": after, "release_key": p.release_key, "metadata_fingerprint": p.fingerprint,
                 "scope": "private upload preparation; not standing public-release authority"}
         data["fingerprint"] = hashlib.sha256(_canonical(data).encode()).hexdigest()
@@ -114,7 +126,7 @@ def plan(record, *, verify_decision=None):
         req = record["request"]
         current = build(record["root"], record["version"], req["channel_id"], req["metadata"],
                         duration_tolerance=req["duration_tolerance"], decision_path=record["decision_path"],
-                        verify_decision=verify_decision)
+                        verify_decision=verify_decision, repo_root=record.get("repo_root"))
         if _canonical(current) != _canonical(record): raise Refused("Release record is stale or changed; rebuild from current evidence")
         return youtube_release.plan(current["request"])
     except Refused: raise

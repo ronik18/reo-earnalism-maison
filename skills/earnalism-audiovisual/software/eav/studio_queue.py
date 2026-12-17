@@ -152,6 +152,8 @@ class Queue:
             if j["state"] in {"leased", "dispatched"} and j["lease_until"] <= now:
                 j["state"] = "needs_reconciliation" if j["state"] == "dispatched" else ("dead" if j["attempts"] >= j["max_attempts"] else "queued")
                 j["reason"] = "lease_expired"
+                if j["state"] == "queued":
+                    j["due_at"] = now + j["retry_delay_s"] * 2 ** (j["attempts"] - 1)
 
     def claim(self, *, now, lease_s=300):
         _number(now); _number(lease_s, 1, 3600)
@@ -189,6 +191,8 @@ class Queue:
             if j and j["state"] == "succeeded" and j.get("lease_token") == token and j.get("result_sha256") == result_sha256:
                 return j
             j = self._owned(d, key, token, now)
+            if j["kind"] in {"upload", "production"} and j["state"] != "dispatched":
+                raise Refused("External work must be durably dispatched before completion")
             j.update(state="succeeded", result_sha256=result_sha256, completed_at=now)
             return j
         return self.store.transact(change)

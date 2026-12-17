@@ -47,11 +47,24 @@ class RecordTests(unittest.TestCase):
                      "tags": ["fixture"], "privacyStatus": "private", "selfDeclaredMadeForKids": False,
                      "containsSyntheticMedia": True}
         self.decision = self.root / "decision.json"
-        self.decision.write_text(json.dumps({"schema": "eav.release-decision/1", "verdict": "PASS", "film_sha256": self.sha}))
+        self.decision.write_text(json.dumps(self.decision_doc()))
 
-    def verify(self, path, sha):
-        # Simulates the integration owner's future live-evidence verifier; production default is refused.
-        return json.loads(path.read_text())
+    def decision_doc(self):
+        d = {"schema": "eav.release-decision/1", "verdict": "PASS",
+             "film": {"path": "film.mp4", "sha256": self.sha}}
+        d["decision_sha256"] = hashlib.sha256(r._canonical(d).encode()).hexdigest()
+        return d
+
+    def verify(self, path, film_path, repo_root=None):
+        # Contract-shaped test double, not the eleven-gate production verifier.
+        d = json.loads(path.read_text())
+        actual = hashlib.sha256(Path(film_path).read_bytes()).hexdigest()
+        digest = d.get("decision_sha256")
+        body = {k: v for k, v in d.items() if k != "decision_sha256"}
+        ok = (d.get("schema") == "eav.release-decision/1" and d.get("verdict") == "PASS"
+              and (d.get("film") or {}).get("sha256") == actual
+              and digest == hashlib.sha256(r._canonical(body).encode()).hexdigest())
+        return {"ok": ok, "verdict": d.get("verdict"), "film_sha256": actual, "reasons": []}
 
     def build(self, **kw):
         args = dict(decision_path="decision.json", verify_decision=self.verify)
@@ -70,8 +83,8 @@ class RecordTests(unittest.TestCase):
             with self.assertRaises(r.Refused): self.build(**kw)
 
     def test_hold_fail_wrong_master_and_wrong_schema_refused(self):
-        for key, val in (("verdict", "HOLD"), ("verdict", "FAIL"), ("film_sha256", "0" * 64), ("schema", "other")):
-            d = {"schema": "eav.release-decision/1", "verdict": "PASS", "film_sha256": self.sha}
+        for key, val in (("verdict", "HOLD"), ("verdict", "FAIL"), ("film", {"sha256": "0" * 64}), ("schema", "other")):
+            d = self.decision_doc()
             d[key] = val
             self.decision.write_text(json.dumps(d))
             with self.assertRaises(r.Refused): self.build()
@@ -129,3 +142,36 @@ class RecordTests(unittest.TestCase):
         def broken(path, sha): raise RuntimeError("fixture-diagnostic-canary")
         with self.assertRaises(r.Refused) as caught: self.build(verify_decision=broken)
         self.assertNotIn("fixture-diagnostic-canary", str(caught.exception))
+
+    def test_wd1_verifier_receives_master_path_and_explicit_ok_is_required(self):
+        seen = []
+        def checker(path, film_path, repo_root=None):
+            seen.append(film_path)
+            return {"ok": False, "verdict": "PASS", "film_sha256": self.sha, "reasons": ["held"]}
+        with self.assertRaises(r.Refused): self.build(verify_decision=checker)
+        self.assertEqual(seen, [self.film.resolve()])
+
+    def test_current_interface_success_binds_canonical_and_file_hashes(self):
+        seen = []
+        def checker(path, film_path, repo_root=None):
+            seen.append((path, film_path, repo_root))
+            return self.verify(path, film_path, repo_root)
+        record = self.build(verify_decision=checker, repo_root=self.root)
+        self.assertEqual(seen, [(self.decision.resolve(), self.film.resolve(), self.root)])
+        self.assertEqual(record["decision_sha256"], self.decision_doc()["decision_sha256"])
+        self.assertEqual(record["decision_file_sha256"], hashlib.sha256(self.decision.read_bytes()).hexdigest())
+        r.plan(record, verify_decision=checker)
+        self.assertEqual(Path(seen[-1][2]), self.root.resolve())
+
+    def test_false_ok_wrong_master_and_non_boolean_ok_cannot_bypass(self):
+        for ok, sha in ((False, self.sha), (1, self.sha), (True, "0" * 64)):
+            def checker(path, film_path):
+                return {"ok": ok, "verdict": "PASS", "film_sha256": sha, "reasons": []}
+            with self.assertRaises(r.Refused): self.build(verify_decision=checker)
+
+    def test_default_verifier_import_is_lazy_and_uses_current_signature(self):
+        from types import SimpleNamespace
+        module = SimpleNamespace(verify_decision=self.verify)
+        with patch.dict("sys.modules", {"eav.releasegate": module}):
+            record = self.build(verify_decision=None)
+        self.assertEqual(record["request"]["film_sha256"], self.sha)
