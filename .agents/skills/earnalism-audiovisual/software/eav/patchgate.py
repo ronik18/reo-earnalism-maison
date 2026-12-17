@@ -283,3 +283,56 @@ def measures(source, candidate, region: np.ndarray) -> dict:
         lost = round(out_j - in_j, 2)
     return {"px": int(region.sum()), "min_side": int(min(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1)),
             "sharpness_ratio": sharp, "boundary_lost": lost}
+
+
+def inspect_patch(source, candidate, region) -> dict:
+    """Paired boundary/detail signals, NOT an acceptance classifier (CPU, no image mutation).
+
+    Compare the same pixels before/after, rather than comparing dissimilar ground
+    inside/outside a patch. Legitimate object removal also removes edges: all changed
+    patches require visual review even when no signal fires. Thresholds are synthetic
+    negative-control thresholds, not a validated production-quality calibration.
+    """
+    fp = footprint(source, candidate)
+    if not fp["comparable"]:
+        return {"verdict": "unreviewed", "detail": fp["detail"], "flags": [], "measures": None}
+    r = np.asarray(region, dtype=bool)
+    if r.shape != fp["changed"].shape or not r.any():
+        return {"verdict": "unreviewed", "detail": "no valid nonempty patch region", "flags": [], "measures": None}
+    if not (fp["changed"] & r).any():
+        return {"verdict": "pass", "detail": "no pixel inside this region changed; not a visual quality verdict",
+                "flags": [], "measures": {"changed_px": 0}}
+    # Crop before filtering to bound work on large production pictures. Pad retains all filter neighbours.
+    ys, xs = np.nonzero(r)
+    y0, y1 = max(0, ys.min() - 4), min(r.shape[0], ys.max() + 5)
+    x0, x1 = max(0, xs.min() - 4), min(r.shape[1], xs.max() + 5)
+    r = r[y0:y1, x0:x1]
+    s = _rgb(_decoded(source)[0])[y0:y1, x0:x1]
+    c = _rgb(_decoded(candidate)[0])[y0:y1, x0:x1]
+    seams = []
+    for axis in (0, 1):
+        a, b = (r[:-1], r[1:]) if axis == 0 else (r[:, :-1], r[:, 1:])
+        cross = a != b
+        if cross.any():
+            sg = np.abs(np.diff(s, axis=axis)).max(axis=2)
+            cg = np.abs(np.diff(c, axis=axis)).max(axis=2)
+            seams.extend(np.maximum(0, cg[cross] - sg[cross]).tolist())
+    core = r & ~_dilate(~r, 3)
+    n = int(core.sum())
+    before = after = ratio = None
+    if n >= 16:
+        before = float(np.sqrt(np.mean((s - _box_blur(s, 2))[core] ** 2)))
+        after = float(np.sqrt(np.mean((c - _box_blur(c, 2))[core] ** 2)))
+        ratio = (after + 0.25) / (before + 0.25)
+    excess = float(np.percentile(seams, 95)) if len(seams) >= 16 else None
+    flags = []
+    if excess is not None and excess > 12: flags.append("new_boundary_seam")
+    if ratio is not None and before >= 1 and ratio < 0.35: flags.append("detail_loss_or_blur")
+    if ratio is not None and after >= 2 and ratio > 2.5: flags.append("texture_excess")
+    m = {"changed_px": int((fp["changed"][y0:y1, x0:x1] & r).sum()), "boundary_pairs": len(seams),
+         "seam_excess_p95": excess, "core_px": n, "source_detail_rms": before,
+         "candidate_detail_rms": after, "detail_ratio": ratio}
+    return {"verdict": "review", "detail": "inspect the full-size patch, texture and boundary; "
+            + (", ".join(flags) if flags else "no heuristic signal; visual acceptance still required"),
+            "flags": flags, "measures": m, "version": 1,
+            "limits": {"seam_excess_p95": 12, "detail_ratio_low": 0.35, "detail_ratio_high": 2.5}}

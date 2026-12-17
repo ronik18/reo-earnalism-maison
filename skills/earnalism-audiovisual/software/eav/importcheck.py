@@ -45,7 +45,7 @@ from PIL import Image
 from . import defects, patchgate
 
 SCHEMA = "eav.import-check/1"
-CHECK_VERSION = 2          # 2 (15 Dec 2026): mask_outside is exact on the decoded files and always present for a masked item
+CHECK_VERSION = 3          # 3: exact outside check plus paired inside-patch review signals
 LOSSLESS = ("PNG",)        # the formats a masked edit may be delivered in
 LEAK_KIND = "mask_leak"    # references/defect-kinds.json
 LEAK_RECOVERY = ("rerun the item (job edit with the same mask; a new seed), or widen the mask in the paper edit if the "
@@ -221,6 +221,14 @@ def check_files(root, job_id, inputs_zip, files: dict, resolve=None, model=None)
             else:
                 row["mask_outside"] = mask_outside(cand, _open(z, item["source"]), item["mask"])
                 row["source_sha256"] = hashlib.sha256(z.read(item["source"])).hexdigest()
+                try:
+                    from .colab_jobs import edit_cell_helpers
+                    source = _open(z, item["source"])
+                    m = item["mask"]
+                    alpha = edit_cell_helpers()["mask_alpha"](source.size, m["boxes"], int(m["grow"]), int(m["feather"]))
+                    row["patch_inside"] = patchgate.inspect_patch(source, cand, np.asarray(alpha) > 0)
+                except (KeyError, TypeError, ValueError):
+                    row["patch_inside"] = {"verdict": "unreviewed", "detail": "the patch region cannot be rebuilt"}
         b = bands(cand)
         row["black_bands"] = ({"verdict": "fail", "sides": b, "recipe": "centre_crop_rescale"} if b
                               else {"verdict": "pass", "sides": {}})

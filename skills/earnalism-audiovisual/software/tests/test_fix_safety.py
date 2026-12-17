@@ -900,6 +900,9 @@ class CollectAndImportTests(MaskedEditBase):
         doc = importcheck.load(self.root, job_id)
         self.assertIsNotNone(doc, out)
         self.assertEqual(doc["check_version"], importcheck.CHECK_VERSION)
+        for candidate in doc["candidates"]:
+            self.assertIn(candidate["patch_inside"]["verdict"], ("review", "pass"))
+            self.assertEqual(len(candidate["source_sha256"]), 64)
         got = {c["file"]: c["mask_outside"]["verdict"] for c in doc["candidates"]}
         self.assertEqual(got, {"anchor-giant-winter--c1.png": "pass", "anchor-giant-winter--c2.png": "fail"})
         self.assertIn(f"Import check (review/import-check-{job_id}.json)", out)
