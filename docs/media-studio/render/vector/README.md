@@ -1,5 +1,54 @@
 # Vector lane (Manim, deterministic)
 
+## Look proof v6 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v5 (V38 to V46 and the open rows)
+
+Frame counts are the re-timed ones (14 = 284, 21 = 263, 11 = 158); defects were located by what happens on screen, not by the review's frame numbers. No spec string or cue word changed (`retime.py --check`: 18 of 18 match timing-v3). The owner's reference pack stays outside the repository; nothing from it is copied here.
+
+### Per defect (maker's disposition; "fixed" means I saw it fixed in the final render, not that it passed a test)
+
+| Id | Result | What was done, or why not |
+|---|---|---|
+| V38 | fixed | Shot 14 ground label reads `ground: stopped` until the hand-off. From the hand-off, `stopped` fades over 0.3 s and the name `ground` stays to the last frame; the arrows and the ground arrow start only after the fade. Frames 207 to 234 viewed one by one. |
+| V39 | partly | Each layer now gives 12 degrees times the hand-off, so the ground arrow ends the smallest in degrees (36 against 64 for air and sea). In pixels the core arrow is still shorter (68 px against 132 for ground), because it sits on a 0.165-radius shell. |
+| V41 | fixed | Cause in `Layer`: drawing an RGBA mark with `ImageDraw` on an RGBA image replaces pixels, so a copy block laid at near-zero alpha wiped the unit block and the arrowhead; the glow was replaced as well. Each primitive is now drawn on its own tile and alpha-composited, the glow is merged by maximum, and the escape head is drawn after the copies. Every frame of the laying (61 to 87) viewed: block and head whole. |
+| V43 | fixed | Cause was vector code, not the source maps: `earth_v2` used ambient 0.012, a wide terminator and an orange terminator tint. Now ambient 0.0003, exposure 1.4, terminator softness 0.3, no tint, light power 1.5 (an optional new `light_pow` parameter, default unchanged). Night half is dark with city lights; no mauve band. Night luma median about 10 at worst. |
+| V42 | partly | The upper leader of the travelled-path arrow is now a short stub, so star line 1 visibly starts at the start dot. The path was not moved closer to the disc (the existing test requires it clear of the disc), and its lower stub still sits on the centre row left of the Earth. |
+| V44 | fixed | `angle exaggerated` (21), the labels air, sea and core (14) and the bracket (11) fade in a short lead before their cue and are full by the end of their word; a test checks this against timing-v3. |
+| V45 | fixed | The conclusion brightening is on the stroke colour; the glow barely moves. |
+| V40 | fixed | Arrowheads in 14 and 21 grow with the shaft's chord length and alpha; no full-size triangle pops in alone. |
+| V09 | not fixed | Moving the figure into the empty upper right needs a composition change (bracket across the planet for the first blocks, or a leader across the bar); the camera and spec are outside this brief. The upper right of shot 11 is still empty. |
+| V17 | not fixed | Leaders to inner shells must cross the outer surface; labels inside the picture would be a redesign. |
+| V18 | not fixed | The section walls are still synthetic fills; a real section needs a 3D render. |
+| V22 | answered | The ground's slow turn is the narrated hand-off itself (about 3 px per 0.75 s, measurable, not visible); it now starts after the 0.3 s fade. |
+| V24 | not fixed | The sea shell stays complete; a break would be an unsourced new drawing, and the `schematic, not to scale` credit stays. |
+| V34 | not fixed | `not final` is plan copy; a fuller string is a plan change, and the narration carries it. |
+| V46 | fixed | The v5 section's misnumbered ids are relabelled, V20 is marked superseded by V38, and the "lowest luma 222, no dips" claim is withdrawn (the review found dips). |
+
+### Tests changed in kind (reason each)
+
+- Ground arrow length (V39): the v5 "arrows visibly shorten" test now also requires the ground arrow to end at most 0.6 of a giver, layers at most 0.88 of their start, sum conserved.
+- `ground: stopped` on every frame (V38) is replaced by two tests: `stopped` is never drawn while the ground arrow has length; `ground` is visible on every frame after it first appears and stays in place.
+- Conclusion glow (V45): colour luma rises by more than 25, glow rises by at most 0.12.
+- Shot 11 bracket (V44): absent before its lead, and the notch is at least as opaque as the figure just after the cue.
+- Added: faint mark over bright mark, whole block and head on every laying frame (fails on the old `Layer`), heads grow with shafts, labels full by the end of their word, path-start stub, night side dark with no mauve.
+
+### Clips (1920x1080, 24 fps, in scratch, not in the repository)
+
+| Shot | Frames | sha256 |
+|---|---|---|
+| 14 | 284 | 9eb8b5a2410033937369b4b60f9c332b2800f00ffea3f09553caaf2547d4763a |
+| 21 | 263 | c08cbd37c39101ea91c986898cb4540ced168f53b36abd8c1e13d7fef47d04d2 |
+| 11 | 158 | 4e728af820d5fb8b1abaa5bedd71808ba8e0eca40655e1d09486b7afcf43cb39 |
+
+Caption zone and outside-safe-box check: 0 frames over luma 120 in all three. Contact sheet: `evidence/look-proof-v6.jpg`. Shared drawing code is used only by shots 11, 14 and 21; the other 15 shots render through Manim and are untouched.
+
+### What still looks wrong to the maker
+
+- 11: the upper right of the frame is empty and the figure sits low (V09).
+- 14: the core arrow is the shortest in pixels, the walls are flat fills, the ground arrow is thin.
+- 21: the lower stub of the path arrow still crosses the Earth's centre row; the terminator is soft but the night side shows only the city-light map.
+- Nothing here is a review; none of it is accepted quality.
+
 ## Look proof v5 (17 December 2026): shots 14, 21, 11 again, answering the reviewer's five fixes and the open defects
 
 Maker's notes. **Not reviewed.** Nothing here is accepted or verified. Same three shots, same pipeline. Where this section and "Look proof v4" below disagree about a shot, this section is current. Evidence sheet: `evidence/look-proof-v5.jpg` (rows 14, 21, 11; first, middle, last frame). No balance, figure or model name is written here.
@@ -11,17 +60,17 @@ Maker's notes. **Not reviewed.** Nothing here is accepted or verified. Same thre
 | Id | Status | How |
 |---|---|---|
 | V31 (21: arc end) | fixed | the arc is centred on the crossing of the Sun line and star line 2 and runs from the star line to the Sun line; test checks both ends within 1 px at 1920x1080 |
-| V32 (21: label on a line) | fixed | `23 h 56 min` sits below star line 2, clear of every line (test: gap of at least 12 px on the last frame); V01 is carried inside it |
+| V31, second half (21: label on a line; this table first called it V32, which is the v4 review's id for the first star line) | fixed | `23 h 56 min` sits below star line 2, clear of every line (test: gap of at least 12 px on the last frame); V01 is carried inside it |
 | V26 (21: travelled path) | fixed, to be judged | the path is the orbit shifted left by 270 px with one head, ending level with the Earth's centre, so it never points into the disc; V06 is merged into it |
-| V33 (21: first star line) | fixed, to be judged | star line 1 starts at the start dot, and both lines end in a small still star mark beyond the arrowhead |
-| V20 (14: ground name) | fixed | label and leader are fully visible from first appearance to the last frame (restored every-frame test) |
-| V15 (14: hand-off glow) | fixed, to be judged | the glow is a thin pale line (4.5 px) and every arrowhead is drawn above it |
+| V32 (21: first star line; first numbered V33 here, which is the v4 review's id for the hand-off glow) | fixed, to be judged | star line 1 starts at the start dot, and both lines end in a small still star mark beyond the arrowhead |
+| V20 (14: ground name) | fixed as asked, then superseded by V38 (high) | label and leader fully visible from first appearance to the last frame; that kept the false word `stopped` on screen beside the growing ground arrow for 2.9 s (review V38); see "Look proof v6" |
+| V33 (14: hand-off glow; first numbered V15 here, a different v4 defect) | fixed, to be judged | the glow is a thin pale line (4.5 px) and every arrowhead is drawn above it |
 | V35 (11: blocks) | fixed | all 24 copies have the same colour, alpha and glow |
 | V36 (11: laying) | fixed | steady laying over about 1.08 s, last copy lands on `twenty-four` |
 | V37 (21: `24 h`) | fixed | 14 to 17 px under star line 1 |
 | V09 (11: bracket and figure) | partly | bracket spans all 24 blocks and `24 x` hangs from its notch; it sits below the bar because above it would cross the planet; the middle of the frame (about x 700-1300, y 250-700) is still empty; planet 2.4 % smaller to keep the label in the safe box |
 | V18 (14: walls) | partly | walls lifted (0.78 to 0.92) and stronger strata; fills are still synthetic |
-| V29 (11: bar legibility) | fixed | on the last frame at 640x360 the lowest luma along the bar is 222 of 255, no dips |
+| V29 (11: bar legibility) | fixed | claim withdrawn (review V46): the lowest luma 222 "no dips" was not what the clip shows; at 640x360 the 24 blocks are separated by 23 dips (luma 116 to 135 against peaks of 237), so they are separable |
 | V17 (14: leaders cross the globe) | not fixed | the core and ground leaders have no route to the labels that avoids the sphere |
 | V24 (14: sea shell) | not fixed | would need a new, unsourced drawing |
 | V22 (14: ground texture rate) | not fixed | low; kept so the ground does not turn faster than the other layers |
@@ -46,7 +95,7 @@ Caption zone and outside-safe-box check: 0 frames over luma 120 in all three.
 
 ### What still looks wrong to the maker
 - 11: the middle of the frame is empty; the bracket is below the bar, not above it.
-- 14: `ground: stopped` sits beside a growing arrow (plan tension); leaders to core and ground cross the globe; wall fills are plain.
+- 14: `ground: stopped` sits beside a growing arrow (a false statement for 2.9 s, review V38); leaders to core and ground cross the globe; wall fills are plain.
 - 21: the star marks are small still marks, not a drawn star field.
 
 ## Look proof v4 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v3 (V19 to V30 and the open v2 rows)

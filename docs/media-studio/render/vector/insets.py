@@ -76,7 +76,7 @@ def earth_pole(radius_px: float, rot_rad: float, sun_rad: float, p: dict) -> np.
     if ts > 0:                                           # v3 (R06): a wide, smooth, slightly reddened terminator
         x_ = np.clip((ndl + ts * 0.5) / ts, 0, 1)
         soft = x_ * x_ * (3 - 2 * x_)
-        light = np.clip(ndl + ts * 0.18, 0, 1) ** 0.9
+        light = np.clip(ndl + ts * 0.18, 0, 1) ** float(p.get("light_pow", 0.9))   # v6 (V43): a longer, softer fall-off than the 0.9 of v3
     else:
         soft = np.clip((ndl + 0.06) / 0.18, 0, 1)
     lit = col * (float(p["ambient"]) + light * soft)[..., None]

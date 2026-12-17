@@ -345,18 +345,27 @@ def test_14_rendered_shells_are_centred_on_the_disc_centre_within_2px():
         assert np.abs(above - lo).sum() < np.abs(above - hi).sum() and np.abs(below - hi).sum() < np.abs(below - lo).sum()
 
 
-def test_14_hand_off_arrows_visibly_shorten_and_the_crust_stays_brown():
+def test_14_hand_off_arrows_visibly_shorten_and_the_ground_arrow_ends_the_smallest_and_the_crust_stays_brown():
+    """v6 (V39; changes the v5 test in kind: v5 required the ground arrow to end about as long as one giver, which made it the
+    largest arrow in the picture): each of air, sea and core gives a share and keeps most of its length, the ground's arrow is
+    exactly the sum of what they gave, and it ends shorter than every one of the three (plan row 14: `a small east arrow`)."""
     d = spec(14)
     c = P.cues(d)
     a0 = P.arrows14(d, c["ground_arrow_start"] - 0.01)
     a1 = P.arrows14(d, float(d["duration"]))
     assert a0["layer"] == 2 * P.ARROW_SPAN and a0["ground"] == 0
-    assert a1["layer"] <= 0.75 * a0["layer"]                                  # each of the three is at least 25 per cent shorter
+    assert a1["layer"] <= 0.88 * a0["layer"]                                  # each of the three is visibly shorter (at least 12 per cent)
     assert abs(3 * a1["layer"] + a1["ground"] - 3 * a0["layer"]) < 1e-9       # and the ground's arrow is exactly what they gave
-    assert a1["ground"] >= 0.8 * a0["layer"]                                  # the ground arrow has become about as long as one of them
+    assert 0 < a1["ground"] <= 0.6 * a1["layer"]                              # ... which is the smallest arrow: less than 60 per cent of a giver's
+    prims, _ = P.scene_14(d, float(d["duration"]))
+    deg = {}
+    for p in prims:
+        if p.get("name", "").startswith("arrow-"):
+            deg[p["name"]] = p
+    assert set(deg) == {"arrow-air", "arrow-sea", "arrow-core", "arrow-ground"}
     assert float(G.load_params()["cutaway"]["ground_glint"]) == 0.0           # no blue on the crust
     assert (c["ground_arrow_start"] + P.HAND_S) < float(d["duration"]) - 0.5   # the whole transfer is seen
-    # comets leave each layer for the ground during the hand-off
+    # the hand-off glow runs along the interfaces during the hand-off
     names = set()
     for i in range(int(c["ground_arrow_start"] * 24), int((c["ground_arrow_start"] + P.HAND_S) * 24)):
         names |= {p["name"] for p in P.scene_14(d, i / 24)[0] if p.get("name", "").startswith("packet-")}
@@ -390,24 +399,65 @@ def test_14_arrows_point_east_and_the_hand_off_conserves_the_drawn_total():
     assert not any(p.get("name") == "arrow-ground" for p in prims)
 
 
-def test_14_ground_is_named_on_every_frame_after_it_first_appears():
-    """v5 (V20; restores the v3 requirement that v4 weakened): from the frame its label first appears to the last frame,
-    `ground: stopped` is on screen at alpha 0.4 or more and its leader to the ground's band is present; once the ground's own
-    arrow grows, that arrow is there too. (Plan row 14 keeps the label on the ground bar while the small east arrow grows.)"""
+def _ground_label_pieces(prims):
+    return [p for p in prims if p["k"] == "text" and p.get("key") == "ground"]
+
+
+def test_14_stopped_is_never_drawn_while_the_ground_arrow_has_length():
+    """v6 (V38; replaces the v5 test that required `ground: stopped` on every frame, which kept a false word on screen for the
+    last 2.9 s beside a growing east arrow). Root's decision: the label reads `ground: stopped` until `hand`; from `hand` the word
+    `stopped` with its colon fades out over about 0.3 s and the name `ground` stays. The ground's arrow starts to grow only
+    after that fade, so on every frame where the arrow has length the word `stopped` is not drawn at all."""
     d = spec(14)
     c = P.cues(d)
-    first = None
+    t_hand = c["ground_arrow_start"]
+    n_len = n_stopped = 0
+    for i in range(int(d["frames"])):
+        t = i / FPS
+        prims, st = P.scene_14(d, t)
+        stopped = [p for p in _ground_label_pieces(prims) if "stopped" in p["shown"]]
+        has_len = st["span"] > 0 or any(p.get("name") == "arrow-ground" for p in prims)
+        if has_len:
+            n_len += 1
+            assert all(p["alpha"] <= 0.003 for p in stopped), t               # not drawn (Layer.draw skips alpha <= 0.003)
+        if stopped and stopped[0]["alpha"] > 0.003:
+            n_stopped += 1
+        if t < t_hand:
+            assert stopped and stopped[0]["alpha"] == 1.0, t                  # until `hand` the whole label is there, at full level
+    assert n_len > 50 and n_stopped > 200
+    # the fade itself: about 0.3 s, from `hand`
+    assert abs(P.STOPPED_FADE - 0.3) < 1e-9
+    a = lambda t: [p for p in _ground_label_pieces(P.scene_14(d, t)[0]) if "stopped" in p["shown"]][0]["alpha"]
+    assert a(t_hand) == 1.0 and 0.2 < a(t_hand + 0.15) < 0.8 and a(t_hand + 0.3) < 1e-9
+    # the arrow has no length before the fade is over, and the shown pieces are the plan's own string split in two
+    assert P.arrows14(d, t_hand + 0.3)["ground"] < 1e-6 and P.arrows14(d, t_hand + 0.5)["ground"] > 0.0
+    prims, _ = P.scene_14(d, 0.5)
+    assert "".join(p["shown"] for p in sorted(_ground_label_pieces(prims), key=lambda p: p["xy"][0])) == d["strings"]["ground"]
+
+
+def test_14_the_name_ground_is_visible_on_every_frame_after_it_first_appears_and_stays_in_place():
+    """v6 (V38; the v4 review asked for the ground to stay NAMED, which is what this checks): from the first frame the label is
+    drawn to the last, the name `ground` is on screen at full level, at one fixed place, with its leader to the ground's
+    band; once the ground's own arrow has grown that arrow is there too."""
+    d = spec(14)
+    c = P.cues(d)
+    first, where = None, set()
     for t in frames(d, 1):
         prims, _ = P.scene_14(d, t)
-        lab = sum(p["alpha"] for p in prims if p.get("key") == "ground")
-        if first is None and lab > 0.02:
+        name = [p for p in _ground_label_pieces(prims) if p["shown"] == "ground"]
+        if first is None and name and name[0]["alpha"] > 0.02:
             first = t
         if first is not None:
-            assert lab >= 0.4, t
+            assert name and name[0]["alpha"] >= 0.99, t
+            where.add(tuple(name[0]["xy"]))
             assert any(p.get("name") == "leader-ground" and p["alpha"] > 0.4 for p in prims), t
         if t >= c["ground_arrow_label"]:
             assert any(p.get("name") == "arrow-ground" for p in prims), t
     assert first is not None and first <= c["ground_arrow_start"]
+    assert len(where) == 1                                                  # in place: the name never moves
+    # the name keeps the place it has inside `ground: stopped` (right edge of the whole string at LX14)
+    x0 = next(iter(where))[0]
+    assert abs(x0 - (P.LX14 - P._advance(d["strings"]["ground"], "note"))) < 1e-6
 
 
 def test_14_hand_off_glow_is_a_thin_pale_line_and_every_arrow_is_drawn_above_it():
@@ -445,10 +495,14 @@ def test_14_not_final_is_a_statement_in_the_label_role_not_a_title_and_conclusio
     cons = [p for p in lines if p["key"] == "conserved"][0]
     assert cons["colour"] == P.K.TAKEAWAY and cons["xy"][0] < 200                    # top left with the statement, not at the ground row
     t0, t1 = c["ground_arrow_label"] - 0.05, c["ground_arrow_label"] + 0.6
+    lum = lambda col: sum(P.hexrgb(col)) / 3.0
     for nm in ("arrow-air", "arrow-sea", "arrow-core", "arrow-ground"):
-        g0 = [p for p in P.scene_14(d, t0)[0] if p.get("name") == nm][0]["glow"]
-        g1 = [p for p in P.scene_14(d, t1)[0] if p.get("name") == nm][0]["glow"]
-        assert g1 > g0 + 0.2, nm
+        p0 = [p for p in P.scene_14(d, t0)[0] if p.get("name") == nm][0]
+        p1 = [p for p in P.scene_14(d, t1)[0] if p.get("name") == nm][0]
+        # v6 (V45; changed in kind from "the glow rises by 0.2 or more"): the arrows light up by brightening the stroke itself
+        # (its colour moves toward white); the glow, which widens an arrow into a soft band, rises by no more than 0.12
+        assert lum(p1["colour"]) > lum(p0["colour"]) + 25, nm
+        assert 0 <= p1["glow"] - p0["glow"] <= 0.12, nm
 
 
 def test_14_hand_off_runs_along_the_layer_boundaries_not_across_the_arrows():
@@ -697,6 +751,204 @@ def test_11_copies_are_laid_over_about_a_second_ending_as_the_figure_lands_and_a
     hero = [p for p in prims if p.get("key") == "ratio"][0]
     assert br["pts"][0][0] < notch["pts"][0][0] < br["pts"][1][0] and abs(notch["pts"][0][0] - hero["xy"][0]) < 1e-9
     assert P.text_box(hero)[1] > notch["pts"][1][1]                  # the figure is under the notch
-    # nothing of the bracket before the figure starts to arrive
-    prims0, _ = P.scene_11(d, c["bracket"] - 0.05)
+    # nothing of the bracket before it starts to arrive, and (v6, V44; changed from "nothing of the bracket before the figure
+    # starts") the bracket is drawn, notch included, before the figure is half in: the figure never hangs from a notch not yet drawn
+    prims0, _ = P.scene_11(d, c["bracket"] - P.LEAD - 0.02)
     assert [p for p in prims0 if p.get("name") == "bracket"][0]["alpha"] < 0.02
+    for t in (c["bracket"] + 0.02, c["bracket"] + 0.1, c["bracket"] + 0.2):
+        pr, _ = P.scene_11(d, t)
+        b_a = [p for p in pr if p.get("name") == "bracket-notch"][0]["alpha"] / 0.9
+        f_a = [p for p in pr if p.get("key") == "ratio"][0]["alpha"]
+        assert b_a >= f_a - 1e-9, t
+    pr, _ = P.scene_11(d, c["bracket"] + 0.1)
+    assert [p for p in pr if p.get("name") == "bracket-notch"][0]["alpha"] > 0.8 * 0.9
+
+
+# ---- v6 additions
+
+def _marks(prims):
+    """The marks layer at 1x as straight RGBA float (what Layer.draw composited), no picture, no finishing."""
+    lay = P.Layer()
+    for p in prims:
+        lay.draw(p)
+    return np.asarray(lay.marks.reduce(2), dtype=np.float32) / 255.0
+
+
+def _components(mask):
+    """Number of 8-connected components of a boolean mask (no scipy here)."""
+    seen = np.zeros_like(mask, bool)
+    n = 0
+    h, w = mask.shape
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if seen[y0, x0]:
+            continue
+        n += 1
+        stack = [(y0, x0)]
+        seen[y0, x0] = True
+        while stack:
+            y, x = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < h and 0 <= xx < w and mask[yy, xx] and not seen[yy, xx]:
+                        seen[yy, xx] = True
+                        stack.append((yy, xx))
+    return n
+
+
+def test_a_faint_mark_drawn_over_a_bright_one_does_not_erase_it():
+    """v6 (V41): PIL replaces pixels when it draws on an RGBA image; a copy of the unit laid at alpha near 0 over the unit block
+    or the arrow head wiped them to transparent. Each primitive is now composited OVER what is there."""
+    under = P.L([(100, 100), (300, 100)], P.K.SKY, 18, 1.0, glow=1.0, caps=False, name="under")
+    over = P.L([(150, 100), (250, 100)], P.K.SKY, 16, 0.02, glow=0.02, caps=False, name="over")
+    head = P.L([(400, 100), (402, 100)], P.K.INK, 3, 1.0, head=34, name="head")
+    over2 = P.L([(380, 100), (440, 100)], P.K.SKY, 16, 0.02, glow=0.02, caps=False, name="over2")
+    lay = P.Layer()
+    for p in (under, over, head, over2):
+        lay.draw(p)
+    m = np.asarray(lay.marks.reduce(2), dtype=np.float32) / 255.0
+    assert m[95:105, 160:240, 3].min() > 0.98                         # the block is still opaque under the faint copy
+    assert np.asarray(lay.glow, dtype=np.float32)[95:105, 160:240, 2].min() >= 235              # and its glow is not replaced by the faint one
+    assert (m[85:115, 395:430, 0] > 0.7).sum() > 150                  # the head is whole under the faint copy
+
+
+def test_11_unit_block_and_arrowhead_are_whole_on_every_frame_of_the_laying():
+    """v6 (V41): on EVERY frame from the start of the laying to a beat after the last copy, the unit block is at full lightness
+    and the arrowhead is one connected piece with most of its area (v5: the block dropped to two thin edges on one frame and the
+    head split into two slivers on about eight)."""
+    d = spec(11)
+    c = P.cues(d)
+    t0 = P._cue(d, "bar", 0)
+    t_end = c["bracket"] + 0.5
+    ref = _marks(P.scene_11(d, 0.0)[0])
+    x0, x1 = int(P.X11 + 6), int(P.X11 + P.UNIT11 - 6)
+    y0, y1 = int(P.Y11 - 5), int(P.Y11 + 5)
+    ref_rgb = (ref[y0:y1, x0:x1, :3] * ref[y0:y1, x0:x1, 3:4]).mean(axis=(0, 1))
+    hl = P.HEAD11
+    tri = [(hl * 0.55, 0.0), (hl * 0.75 * math.cos(2.5), hl * 0.75 * math.sin(2.5)), (hl * 0.75 * math.cos(2.5), -hl * 0.75 * math.sin(2.5))]
+    area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(tri, tri[1:] + tri[:1]))) / 2.0
+    n_head = 0
+    i0, i1 = int((t0 - 0.05) * FPS), int(t_end * FPS) + 1
+    assert i1 - i0 > 30
+    for i in range(i0, i1):
+        t = i / FPS
+        prims, st = P.scene_11(d, t)
+        m = _marks(prims)
+        a = m[y0:y1, x0:x1, 3]
+        rgb = (m[y0:y1, x0:x1, :3] * m[y0:y1, x0:x1, 3:4]).mean(axis=(0, 1))
+        assert a.min() >= 0.97, (i, float(a.min()))                          # the unit block is present, opaque
+        assert (rgb >= 0.97 * ref_rgb).all(), (i, rgb, ref_rgb)              # at the lightness it has before the laying
+        head = [p for p in prims if p.get("name") == "escape-head"]
+        if head and head[0]["alpha"] >= 0.99:
+            head = head[0]
+            n_head += 1
+            hx, hy = head["pts"][-1]
+            win = m[int(hy - 18):int(hy + 14), int(hx - 40):int(hx + 40)]      # clear of the label `escape speed` above and the bracket's tick below
+            white = (win[..., 0] > 0.8) & (win[..., 1] > 0.8) & (win[..., 3] > 0.8)    # the head is ink (F3EFE6); the blocks are sky blue (R 0.36)
+            assert _components(white) == 1, i                                # one piece
+            assert white.sum() >= 0.7 * area, (i, int(white.sum()), area)    # and most of its area
+    assert n_head > 20
+
+
+def test_14_and_21_arrowheads_grow_in_with_their_shaft_and_do_not_pop_in_at_full_size():
+    """v6 (V40): the ground's arrow in 14 and the travelled path in 21 come in with their heads eased over a few frames; the
+    first frame they exist the head is at most a third of its full size, and it is full within 30 frames (14) and 16 frames (21), the head always shorter than the shaft that carries it."""
+    d = spec(14)
+    first = None
+    heads = []
+    for i in range(int(d["frames"])):
+        pr, _ = P.scene_14(d, i / FPS)
+        g = [p for p in pr if p.get("name") == "arrow-ground"]
+        if g:
+            first = first if first is not None else i
+            heads.append(g[0]["head"])
+            full = 26 + 0.5 * g[0]["width"]
+            assert g[0]["head"] <= math.hypot(g[0]["pts"][-1][0] - g[0]["pts"][0][0], g[0]["pts"][-1][1] - g[0]["pts"][0][1]), i   # never longer than its shaft
+    assert heads[0] <= full / 3 and heads == sorted(heads)
+    assert next(k for k, h in enumerate(heads) if h >= 0.99 * (26 + 0.5 * 7.0)) <= 30       # full within 1.25 s of the arrow's start
+    d = spec(21)
+    heads = []
+    for i in range(int(d["frames"])):
+        pr, _ = P.scene_21(d, i / FPS)
+        g = [p for p in pr if p.get("name") == "orbit-step"]
+        if g:
+            heads.append(g[0]["head"])
+            assert g[0]["head"] <= math.hypot(g[0]["pts"][-1][0] - g[0]["pts"][0][0], g[0]["pts"][-1][1] - g[0]["pts"][0][1]), i
+    assert heads[0] <= 26 / 3 and heads == sorted(heads) and max(heads) == 26
+    assert next(k for k, h in enumerate(heads) if h >= 26) <= 16
+
+
+def _timing_words(n):
+    """(text, start, end) of every word of shot n relative to its start, from the pinned timing file."""
+    import json
+    import retime
+    t = json.load(open(retime.TIMING))
+    sh = {s["shot"]: s for s in t["shots"]}[n]
+    w = t["words"]
+    return [(w["text"][i - 1], w["start_s"][i - 1] - sh["start_s"], w["end_s"][i - 1] - sh["start_s"])
+            for i in range(sh["first_word"], sh["last_word"] + 1)]
+
+
+def test_labels_are_full_by_the_end_of_their_word():
+    """v6 (V44): `angle exaggerated` (21: full by the end of `Sun`), the labels `air`, `sea`, `core` (14) and the bracket of 11
+    (before `24 x` is half in) start to fade in a few frames before their word, so each is full when its word ends."""
+    words = {n: _timing_words(n) for n in (14, 21, 11)}
+    end = lambda n, w: next(e for (x, s_, e) in words[n] if x.strip(",.:").lower() == w)
+    d = spec(21)
+    t = end(21, "sun")
+    ex = [p for p in P.scene_21(d, t)[0] if p.get("key") == "exaggerated"][0]
+    assert ex["alpha"] >= 0.97, ex["alpha"]
+    assert not [p for p in P.scene_21(d, P.cues(d)["sun_line"] - P.LEAD - 0.01)[0] if p.get("key") == "exaggerated" and p["alpha"] > 0.02]
+    arc = [p for p in P.scene_21(d, P.cues(d)["sun_line"] + 0.02)[0] if p.get("name") == "angle-arc"][0]
+    assert [p for p in P.scene_21(d, P.cues(d)["sun_line"] + 0.02)[0] if p.get("key") == "exaggerated"][0]["alpha"] > arc["alpha"]   # the note is in before the angle
+    d = spec(14)
+    for key in ("air", "sea", "core"):
+        t = end(14, key)
+        lab = [p for p in P.scene_14(d, t)[0] if p["k"] == "text" and p.get("key") == key][0]
+        assert lab["alpha"] >= 0.97, (key, lab["alpha"])
+
+
+def test_21_the_path_start_has_only_a_short_stub_so_star_line_1_visibly_starts_at_the_start_dot():
+    """v6 (V42): the upper extension of the travelled path lay on star line 1's own row and ran 270 px to the left of the start
+    dot, so at viewing size that line seemed to start at the path. It is now a stub of at most 60 px at the path's start, ending at
+    least 150 px before the start dot, and nothing else is drawn on star line 1's row left of the start dot."""
+    d = spec(21)
+    E0 = (P.S21_SUN[0] - P.S21_D, P.S21_SUN[1])
+    n = 0
+    for t in frames(d, 2):
+        prims, g = P.scene_21(d, t)
+        for p in prims:
+            if p.get("name") == "path-ext-start" and p["alpha"] > 0.02:
+                n += 1
+                (xa, ya), (xb, yb) = p["pts"]
+                assert xb - xa <= 60 and E0[0] - xb >= 150, t
+        for p in prims:
+            if p["k"] == "line" and p["alpha"] > 0.02 and p.get("name") not in ("path-ext-start", "path-ext-head", "orbit", "star-line-start", "orbit-step"):
+                ys = [q[1] for q in p["pts"]]
+                if max(ys) - min(ys) < 2 and abs(ys[0] - E0[1]) < 6:
+                    assert min(q[0] for q in p["pts"]) >= E0[0] - 1, (t, p.get("name"))
+    assert n > 20
+
+
+@pytest.mark.skipif(not Path(G.load_params()["insets"]["earth_v2"]["map"]).exists(), reason="Earth lane maps not on this machine")
+def test_earth_inset_night_side_is_dark_with_city_lights_only_and_no_mauve_at_the_terminator():
+    """v6 (V43): the Earth inset's night half is dark (the median of its pixels, which leaves the city lights out, is under 12 of
+    255), has no lifted grey over the clouds, and the day-night line carries no magenta or mauve band (red and blue both above
+    green) in the shots' two lighting states."""
+    import insets as I
+    p = G.load_params()["insets"]["earth_v2"]
+    for rot, sun in ((100.0, 22.5), (0.0, -12.0)):
+        im = I.earth_pole(190, math.radians(rot), math.radians(sun), p)
+        n = im.shape[0]
+        yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+        x, y = (xx - (n - 1) / 2) / 190.0, -(yy - (n - 1) / 2) / 190.0
+        ndl = x * math.cos(math.radians(sun)) + y * math.sin(math.radians(sun))
+        disc = (x * x + y * y) < 0.96
+        rgb = im[..., :3] * 255
+        night = disc & (ndl < -0.3)
+        luma = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+        assert np.median(luma[night]) < 12, (rot, float(np.median(luma[night])))
+        assert np.percentile(luma[night], 97) < 60                     # clouds are not lifted to grey; only the lights stand out
+        band = disc & (np.abs(ndl) < 0.35)
+        mauve = band & (rgb[..., 0] > rgb[..., 1] + 6) & (rgb[..., 2] > rgb[..., 1] + 6)
+        assert mauve.sum() < 0.01 * band.sum(), (rot, int(mauve.sum()), int(band.sum()))

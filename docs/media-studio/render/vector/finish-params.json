@@ -157,8 +157,8 @@
       "clouds": "/tmp/claude-0/s/225564268549/scratchpad/render/data/clouds_map.png",
       "clouds_sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
       "cloud_gain": 0.7,
-      "ambient": 0.012,
-      "exposure": 1.15,
+      "ambient": 0.0003,
+      "exposure": 1.4,
       "atmosphere": "#5E9BE8",
       "rim_gain": 0.55,
       "halo_px": 18,
@@ -168,9 +168,10 @@
       "night_tint": "#FFC27A",
       "rim_floor": 0.0,
       "halo_floor": 0.0,
-      "term_soft": 0.5,
+      "term_soft": 0.3,
       "term_tint": "#E8744A",
-      "term_tint_gain": 0.07
+      "term_tint_gain": 0.0,
+      "light_pow": 1.5
     }
   },
   "v2_note": "Look proof v2 (pictures.py): G-space and insets.earth_v2 (night lights from the Earth lane's own night_lights.jpg, no lit rim on the night limb).",

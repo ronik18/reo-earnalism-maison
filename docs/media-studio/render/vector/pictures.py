@@ -25,7 +25,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -164,63 +164,94 @@ def eyebrow(spec, key, alpha) -> dict:
 # ------------------------------------------------------------------ drawing
 
 class Layer:
-    """Marks at 2x (RGBA, reduced to 1x), additive glow at 1x (RGB float), the HUD at 1x (RGBA)."""
+    """Marks at 2x (RGBA, reduced to 1x), glow at 1x (RGB, the brightest of the overlapping primitives), the HUD (RGBA, 2x)."""
 
     def __init__(self):
         self.marks = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
-        self.dm = ImageDraw.Draw(self.marks, "RGBA")
         self.glow = Image.new("RGB", (W, H), (0, 0, 0))
-        self.dg = ImageDraw.Draw(self.glow)
         self.hud = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
-        self.dh = ImageDraw.Draw(self.hud, "RGBA")
 
     def draw(self, p):
+        """Draw one primitive. v6 (V41): the primitive is drawn on its own transparent tile and then composited OVER what is
+        already there (marks, HUD) and added by maximum to the glow. v2 to v5 drew straight onto the shared RGBA image, where
+        PIL replaces pixels instead of blending them: a copy of the unit laid at alpha near 0 over the unit block or the arrow
+        head wiped them to transparent for a few frames (review V41)."""
         if p["alpha"] <= 0.003:
             return
+        pad = 40
+        bx = prim_box(p)
+        if p["k"] == "text" and p.get("plate"):
+            px0, py0, px1, py1 = p["plate"]
+            bx = (min(bx[0], px0), min(bx[1], py0), max(bx[2], px1), max(bx[3], py1))
+        x0 = max(0, int(math.floor(bx[0])) - pad)
+        y0 = max(0, int(math.floor(bx[1])) - pad)
+        x1 = min(W, int(math.ceil(bx[2])) + pad)
+        y1 = min(H, int(math.ceil(bx[3])) + pad)
+        if x1 <= x0 or y1 <= y0:
+            return
         hud = p.get("hud")
-        d = self.dh if hud else self.dm
+        tile = Image.new("RGBA", (2 * (x1 - x0), 2 * (y1 - y0)), (0, 0, 0, 0))
+        gtile = Image.new("RGB", (x1 - x0, y1 - y0), (0, 0, 0))
+        d = ImageDraw.Draw(tile, "RGBA")
+        dg = ImageDraw.Draw(gtile)
+        self._paint(p, d, dg, x0, y0)
+        target = self.hud if hud else self.marks
+        target.alpha_composite(tile, dest=(2 * x0, 2 * y0))
+        if not hud and gtile.getbbox():
+            box = (x0, y0, x1, y1)
+            self.glow.paste(ImageChops.lighter(self.glow.crop(box), gtile), box)
+
+    def _paint(self, p, d, dg, ox, oy):
+        """Paint p on the tile (d: RGBA at 2x, dg: glow RGB at 1x) whose top-left is (ox, oy) in layout px."""
         col = hexrgb(p["colour"])
         a = int(round(255 * min(p["alpha"], 1.0)))
+
+        def X(x):
+            return 2 * (x - ox)
+
+        def Y(y):
+            return 2 * (y - oy)
+
         if p["k"] == "text":
             x0, y0, x1, y1 = text_box(p)
             x, base = x0, p["xy"][1]
             if p.get("plate"):                               # the tag's pill
                 px0, py0, px1, py1 = p["plate"]
-                d.rounded_rectangle([2 * px0, 2 * py0, 2 * px1, 2 * py1], radius=2 * 14,
+                d.rounded_rectangle([X(px0), Y(py0), X(px1), Y(py1)], radius=2 * 14,
                                     fill=hexrgb(K.PANEL) + (int(a * 0.92),), outline=hexrgb(K.LINE) + (a,), width=5)
             for txt, role in text_runs(p):
                 f = font(role, 2)
                 if role == "eyebrow":
                     sp = EYEBROW_TRACK * CAP[role] / 0.727
                     for ch in txt:
-                        d.text((2 * x, 2 * base), ch, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
+                        d.text((X(x), Y(base)), ch, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
                         x += font(role).getlength(ch) + sp
                 else:
-                    d.text((2 * x, 2 * base), txt, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
+                    d.text((X(x), Y(base)), txt, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
                     x += _advance(txt, role)
             return
         if p["k"] == "disc":
             (x, y), r = p["c"], p["r"]
             if p.get("ring"):
-                d.ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], outline=col + (a,), width=int(2 * p["ring"]))
+                d.ellipse([X(x - r), Y(y - r), X(x + r), Y(y + r)], outline=col + (a,), width=int(2 * p["ring"]))
             else:
-                d.ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], fill=col + (a,))
+                d.ellipse([X(x - r), Y(y - r), X(x + r), Y(y + r)], fill=col + (a,))
             if p["glow"] > 0:
                 g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
-                self.dg.ellipse([x - r * 1.6, y - r * 1.6, x + r * 1.6, y + r * 1.6], fill=g)
+                dg.ellipse([x - r * 1.6 - ox, y - r * 1.6 - oy, x + r * 1.6 - ox, y + r * 1.6 - oy], fill=g)
             return
         pts = p["pts"]
         segs = visible_segments(p)
         wpx = max(1, int(round(2 * p["width"])))
         for s in segs:
             if len(s) >= 2:
-                d.line([(2 * x, 2 * y) for x, y in s], fill=col + (a,), width=wpx, joint="curve")
+                d.line([(X(x), Y(y)) for x, y in s], fill=col + (a,), width=wpx, joint="curve")
                 if p.get("caps", True) and not p.get("dash"):
                     for (x, y) in (s[0], s[-1]):
-                        d.ellipse([2 * x - wpx / 2, 2 * y - wpx / 2, 2 * x + wpx / 2, 2 * y + wpx / 2], fill=col + (a,))
+                        d.ellipse([X(x) - wpx / 2, Y(y) - wpx / 2, X(x) + wpx / 2, Y(y) + wpx / 2], fill=col + (a,))
             if p["glow"] > 0:
                 g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
-                self.dg.line([(x, y) for x, y in s], fill=g, width=max(1, int(round(p["width"] * 2.2))))
+                dg.line([(x - ox, y - oy) for x, y in s], fill=g, width=max(1, int(round(p["width"] * 2.2))))
         if p.get("head"):
             (xa, ya), (xb, yb) = pts[-2], pts[-1]
             ang = math.atan2(yb - ya, xb - xa)
@@ -228,10 +259,10 @@ class Layer:
             tip = (xb + math.cos(ang) * hl * 0.55, yb + math.sin(ang) * hl * 0.55)
             l_ = (xb + math.cos(ang + 2.5) * hl * 0.75, yb + math.sin(ang + 2.5) * hl * 0.75)
             r_ = (xb + math.cos(ang - 2.5) * hl * 0.75, yb + math.sin(ang - 2.5) * hl * 0.75)
-            d.polygon([(2 * tip[0], 2 * tip[1]), (2 * l_[0], 2 * l_[1]), (2 * r_[0], 2 * r_[1])], fill=col + (a,))
+            d.polygon([(X(tip[0]), Y(tip[1])), (X(l_[0]), Y(l_[1])), (X(r_[0]), Y(r_[1]))], fill=col + (a,))
             if p["glow"] > 0:
                 g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
-                self.dg.polygon([tip, l_, r_], fill=g)
+                dg.polygon([(tip[0] - ox, tip[1] - oy), (l_[0] - ox, l_[1] - oy), (r_[0] - ox, r_[1] - oy)], fill=g)
 
     def arrays(self, params):
         m = np.asarray(self.marks.reduce(2), dtype=np.float32) / 255.0
@@ -350,6 +381,9 @@ SHUTTER = 0.25                      # v3: shutter length in frames for the spin 
 STAR_END = 1694.0                   # v4: the star lines run off frame (arrowheads at the safe edge); no glyph at a finite place
 STAR_MARK_X = 1750.0                # v5 (V32): a still star mark beyond each arrowhead (the lines point at one fixed star)
 PATH_DX = 270.0                     # v5 (V26): the travelled path is drawn this far left of the orbit, beside the Earth's limb
+PATH_STUB = 44.0                    # v6 (V42): the path's upper extension is only this long, so star line 1 visibly starts at the start dot
+LEAD = 0.15                         # v6 (V44): labels and the bracket start to fade in this long before their word, so they are full by its end
+ARC_R21 = 470.0                     # radius of the angle arc
 HERO21_DX, HERO21_DY = 96.0, 178.0  # v5 (V37): '24 h' above the Sun line, off the first star line
 
 
@@ -409,11 +443,15 @@ def scene_21(spec, t):
     # Earth travels (down the orbit) and is level with the centre, so it never points at the disc. Two thin extension lines
     # tie its ends to the start dot and to the Earth's limb, as a dimension does.
     gone = min(1.0, max(0.0, (math.hypot(E[0] - E0[0], E[1] - E0[1]) - (R + 4)) / 30.0))
-    if g["sun_deg"] > 0.6:
+    if g["sun_deg"] > 0.15:
         path = arc_pts(S21_SUN, S21_D, 180.0, a_now, n=80)
         path = [(x - PATH_DX, y) for x, y in path]
-        pr.append(L(path, K.SKY, 5, 0.95, glow=0.6, head=26, name="orbit-step"))
-        pr.append(L([(E0[0] - 12, E0[1]), (path[0][0] - 8, E0[1])], K.DATA, 2.0, 0.55 * gone, dash=(6, 7), name="path-ext-start"))
+        # v6 (V40): the path and its head come in together (no head at full size on the first frame it exists)
+        hs = ease(min(1.0, S21_D * math.radians(g["sun_deg"]) / 65.0))      # the head grows with the path: 26 px once the path is 65 px long
+        pr.append(L(path, K.SKY, 5, 0.95 * ease(min(1.0, g["sun_deg"] / 1.0)), glow=0.6, head=26 * hs, name="orbit-step"))
+        # v6 (V42): the extension that tied the path's start to the start dot lay on star line 1's own row and made that line seem to
+        # start 270 px left of the dot; it is now a short stub at the path's start only (the start dot still has its own line)
+        pr.append(L([(path[0][0] - 8, E0[1]), (path[0][0] - 8 + PATH_STUB, E0[1])], K.DATA, 2.0, 0.55 * gone, dash=(6, 7), name="path-ext-start"))
         pr.append(L([(path[-1][0] + 14, E[1]), (E[0] - R - 14, E[1])], K.DATA, 2.0, 0.55, dash=(6, 7), name="path-ext-head"))
         # V28: the start dot is drawn only once the Earth has left it (no dot over the disc)
         pr.append(D(E0, 6, K.STOPPED, 0.7 * gone, name="earth-start-dot"))
@@ -456,9 +494,12 @@ def scene_21(spec, t):
         # v5 (V31): the angle's vertex is where the Sun line meets the second star line (inside the disc, hidden), so the arc
         # starts exactly on the star line and ends exactly on the Sun line: it overshoots neither
         X = arc_vertex21(E, sd, E_end[1])
-        ra = 470.0
-        pr.append(L(arc_pts(X, ra, 0.0, sd, n=30), K.INK, 3, a_l, name="angle-arc"))
-        pr.append(T(spec, "exaggerated", "note", (X[0] + ra + 26, E_end[1] - 58), K.INK, a_l))
+        pr.append(L(arc_pts(X, ARC_R21, 0.0, sd, n=30), K.INK, 3, a_l, name="angle-arc"))
+    # v6 (V44): `angle exaggerated` starts to fade in LEAD before the Sun line and is full by the end of the word `Sun`
+    a_x = fade(t, c["sun_line"] - LEAD, 0.4)
+    if a_x > 0:
+        X = arc_vertex21(E, g["sun_deg"], E_end[1])
+        pr.append(T(spec, "exaggerated", "note", (X[0] + ARC_R21 + 26, E_end[1] - 58), K.INK, a_x))
     # '24 h' (the takeaway, amber) as the mark meets the Sun direction again: above the Sun line, near the Earth
     a_h = fade(t, c["label_sun"])
     pr.append(T(spec, "solar", "hero", (E[0] + HERO21_DX, E[1] - HERO21_DY), K.TAKEAWAY, a_h,
@@ -607,14 +648,14 @@ def scene_11(spec, t):
     # escape speed: the long arrow leaves the planet from the same point, its label above its head
     g = head11(spec, t)
     n = lay11(spec, t)
-    a_br = fade(t, c["bracket"], 0.35)
+    a_br = fade(t, c["bracket"], 0.35)                 # the figure
+    a_bk = fade(t, c["bracket"] - LEAD, 0.3)           # v6 (V44): the bracket is full before `24 x` starts to arrive, so it hangs from a drawn notch
     if g > 0:
         x_end = X11 + long_len * g
         a_e = fade(t, t_bar0, 0.2)
         # the thin shaft shows only ahead of the last copy laid (no line shows through the gaps between copies, V29)
         x_a = min(x_end, X11 + n * UNIT11)
         pr.append(L([(x_a, Y11), (x_end, Y11)], K.INK, 3, (0.55 * a_e) if x_end - x_a > 1 else 0.0, glow=0.3, caps=False, name="escape"))
-        pr.append(L([(x_end - 8, Y11), (x_end, Y11)], K.INK, 3, a_e, head=HEAD11, name="escape-head"))
         # V30: the label travels in from the right of the planet's limb (and its unit arrows), never from behind them
         pr.append(T(spec, "escape", "note", (max(x_end, X11 + 640), Y11 - 40), K.INK, fade(t, t_bar0, 0.4), align="right"))
     # the copies of the unit laid along it, end to end, each exactly one block, all of one lightness (V35); each fades in
@@ -626,12 +667,15 @@ def scene_11(spec, t):
         fin = ease((t - lay_time11(spec, k)) / 0.06)
         pr.append(_block(a + 3.5, a + UNIT11 - 3.5, Y11, K.SKY, 0.95 * fin, BLOCK_H11 * (1 + 0.5 * echo), "copy",
                          glow=(0.8 + echo) * fin))
+    if g > 0:
+        # v6 (V41): the head is drawn after the copies, so a copy laid at the head's position never covers any of it
+        pr.append(L([(X11 + long_len * g - 8, Y11), (X11 + long_len * g, Y11)], K.INK, 3, fade(t, t_bar0, 0.2), head=HEAD11, name="escape-head"))
     # the figure: '24 x' when the 24th copy lands, on 'twenty-four'. v5 (V09): the plan's bracket spans the whole long arrow
     # (all 24 copies) under it, a notch drops from it to the figure. The planet is in the way above the arrow, so it hangs below.
-    pr.append(L([(X11 + 3.5, YB11), (X11 + long_len - 3.5, YB11)], K.INK, 3.5, 0.9 * a_br, caps=False, name="bracket"))
+    pr.append(L([(X11 + 3.5, YB11), (X11 + long_len - 3.5, YB11)], K.INK, 3.5, 0.9 * a_bk, caps=False, name="bracket"))
     for xx in (X11 + 3.5, X11 + long_len - 3.5):
-        pr.append(L([(xx, YB11 - 6), (xx, YB11)], K.INK, 3.5, 0.9 * a_br, caps=False, name="bracket-tick"))
-    pr.append(L([(XH11, YB11), (XH11, YB11 + 14)], K.INK, 3.5, 0.9 * a_br, caps=False, name="bracket-notch"))
+        pr.append(L([(xx, YB11 - 6), (xx, YB11)], K.INK, 3.5, 0.9 * a_bk, caps=False, name="bracket-tick"))
+    pr.append(L([(XH11, YB11), (XH11, YB11 + 14)], K.INK, 3.5, 0.9 * a_bk, caps=False, name="bracket-notch"))
     pr.append(T(spec, "ratio", "hero", (XH11, YB11 + 14 + 12 + CAP["hero"]), K.TAKEAWAY, a_br,
                 align="centre", runs=[("24", "hero"), ("\u2009x", "unit")] if spec["strings"]["ratio"] == "24 x" else None))
     # the unit's label (V08): the first copy's length is picked out on the bracket's own line by a mark of exactly that
@@ -678,8 +722,11 @@ GROUND_RATE14 = 6.0          # v4 (V22): degrees a second the ground's material 
                              # proportion to the arrow's growth: nothing before the hand-off); a drawing choice, no figure
 LX14 = 640.0                 # right edge of the layer labels
 ARROW_SPAN = 38.0            # half span of a layer's arrow, degrees on the floor
-GIVE_DEG = 22.0              # each of the three arrows gives this much of its length; the ground arrow gets the sum
+GIVE_DEG = 12.0              # v6 (V39): each of the three arrows gives this much of its length (v5: 22); the ground arrow gets the
+                             # sum, so it ends at 36 of 76 degrees while each giver keeps 64: the ground's arrow is the smallest
 HAND_S = 2.0                 # seconds the hand-off takes
+STOPPED_FADE = 0.3           # v6 (V38): from `hand` the word `stopped` (with its colon) fades out over this long, and only then
+                             # does the ground's arrow begin to grow: `stopped` is never on screen while the arrow has length
 HAND_GLOW14 = "#E4F2FF"       # v5 (V33): the hand-off's line of light is paler than the arrows' sky blue
 EDGE_DEG = -45.0             # the wedge's left cut end on the floor (the wedge spans +-45 degrees about the viewer)
 
@@ -690,8 +737,15 @@ def rs14() -> float:
 
 
 def _hand(spec, t):
+    """Share of the hand-off done at time t: it begins once `stopped` has faded (V38) and ends HAND_S after `hand`."""
     c = cues(spec)
-    return ease((t - c["ground_arrow_start"]) / HAND_S)
+    return ease((t - c["ground_arrow_start"] - STOPPED_FADE) / (HAND_S - STOPPED_FADE))
+
+
+def mix_hex(a, b, k):
+    """Colour a moved a share k of the way to colour b (hex strings)."""
+    ra, rb = hexrgb(a), hexrgb(b)
+    return "#%02X%02X%02X" % tuple(int(round(x + (y - x) * min(max(k, 0.0), 1.0))) for x, y in zip(ra, rb))
 
 
 def flow14(spec, t) -> dict:
@@ -706,18 +760,17 @@ def flow14(spec, t) -> dict:
     return out
 
 
-def _arc_arrow(rho, a0, a1, colour, width, alpha, name, glow=0.7):
+def _arc_arrow(rho, a0, a1, colour, width, alpha, name, glow=0.7, head_scale=1.0):
     import cutaway as CW
     n = max(3, int(abs(a1 - a0) / 2))
     pts = [CW.floor_to_screen(C14, rs14(), rho, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
-    return L(pts, colour, width, alpha, glow=glow, head=26 + 0.5 * width, name=name)
+    return L(pts, colour, width, alpha, glow=glow, head=(26 + 0.5 * width) * head_scale, name=name)
 
 
 def arrows14(spec, t) -> dict:
     """Drawn length (degrees on the floor) of each arrow. The three layers start at 2 x ARROW_SPAN and each gives
     GIVE_DEG of it; the ground's arrow is the sum of what they gave (conservation drawn as length)."""
-    c = cues(spec)
-    give = GIVE_DEG * ease((t - c["ground_arrow_start"]) / HAND_S)
+    give = GIVE_DEG * _hand(spec, t)
     return {"give": give, "layer": 2 * ARROW_SPAN - give, "ground": 3 * give}
 
 
@@ -752,7 +805,7 @@ def scene_14(spec, t):
                 pr.append(L(pts, HAND_GLOW14, 4.5, 0.8 * math.sin(math.pi * (t - s0) / life) ** 0.7, glow=0.4, name="packet-" + key))
     rows = [("air", "arrow_air", 770), ("sea", "arrow_sea", 700), ("core", "arrow_core", 540)]
     for key, act, base in rows:
-        a = fade(t, c[act])
+        a = fade(t, c[act] - LEAD, 0.35)                 # v6 (V44): the label and its leader are full by the end of their word (core: 0.2 s long)
         grow = ease((t - c[act]) / 0.6)
         rho = CW.LAYER_MID[key]
         if a > 0:
@@ -760,24 +813,40 @@ def scene_14(spec, t):
             a1 = a0 + (ARROW_SPAN - a0) * grow if give == 0 else ARROW_SPAN
             if a1 - a0 > 1:
                 wd = 6.0 + 3.0 * (a1 - a0) / (2 * ARROW_SPAN)
-                pr.append(_arc_arrow(rho, a0, a1, K.SKY, wd, a, "arrow-" + key, glow=0.45 + 0.6 * a_c))
+                # v6 (V45): the conclusion lights the arrows by brightening the stroke itself (its colour moves toward white,
+                # the glow hardly changes), so they do not widen into soft bands
+                pr.append(_arc_arrow(rho, a0, a1, mix_hex(K.SKY, "#EAF6FF", 0.7 * a_c), wd, a, "arrow-" + key,
+                                     glow=0.45 + 0.1 * a_c))
         end = CW.floor_to_screen(C14, RS, rho, EDGE_DEG)          # leader: from the label, outside the globe, to the cut end
         pr.append(T(spec, key, "note", (LX14, base), K.INK, a, align="right"))
         if a > 0:
             pr.append(L([(LX14 + 14, base - CAP["note"] / 2), end], "#0A0F18", 5.0, 0.55 * a, name="leader-halo-" + key, caps=False))
             pr.append(L([(LX14 + 14, base - CAP["note"] / 2), end], K.INK2, 2.5, 0.9 * a, name="leader-" + key))
-    # the ground row: 'ground: stopped' and its leader on every frame (V20), and, once it grows, the ground's own east arrow
+    # the ground row. v6 (V38, root's decision): the label reads `ground: stopped` until `hand`; from `hand` the word `stopped`
+    # with its colon fades out over STOPPED_FADE and the name `ground` stays where it is to the last frame; its leader to the
+    # ground's band stays too (and moves in to the name once `stopped` is gone). The ground's own east arrow starts to grow
+    # only after `stopped` has faded (arrows14), so `stopped` is never on screen while that arrow has length.
     gy = 625
     gend = CW.floor_to_screen(C14, RS, CW.LAYER_MID["ground"], EDGE_DEG)
-    a_g = 1.0                                               # v5 (V20): the ground stays named to the last frame (plan row 14: the label stays on the ground bar while its small east arrow grows)
-    a_gl = a_g
-    pr.append(T(spec, "ground", "note", (LX14, gy), K.INK2, a_g, align="right"))
-    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55 * a_gl, name="leader-halo-ground", caps=False))
-    pr.append(L([(LX14 + 14, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9 * a_gl, name="leader-ground"))
+    full = spec["strings"]["ground"]
+    cut = full.index(":")
+    name_s, tail_s = full[:cut], full[cut:]
+    x_name = LX14 - _advance(full, "note")                  # the name keeps the place it has inside the whole string
+    a_tail = 1.0 - fade(t, t_hand, STOPPED_FADE)
+    pr.append(T(spec, "ground", "note", (x_name, gy), K.INK2, 1.0, shown=name_s))
+    pr.append(T(spec, "ground", "note", (x_name + _advance(name_s, "note"), gy), K.INK2, a_tail, shown=tail_s))
+    x_lead = LX14 + 14 + (x_name + _advance(name_s, "note") + 14 - (LX14 + 14)) * ease((t - t_hand - STOPPED_FADE) / 0.5)
+    pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55, name="leader-halo-ground", caps=False))
+    pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9, name="leader-ground"))
     span = ar["ground"]
     if span > 0.5:
-        pr.append(_arc_arrow(CW.LAYER_MID["ground"], -span / 2, span / 2, K.SKY, 5.0 + 5.0 * span / (3 * GIVE_DEG), 1.0,
-                             "arrow-ground", glow=0.45 + 0.6 * a_c))
+        # v6 (V40): the arrow and its head come in together with the shaft (no head at full size on the first frame)
+        # (the head grows with the shaft: its size follows the arrow's length in px, so the head is never longer than the shaft)
+        gx0 = CW.floor_to_screen(C14, RS, CW.LAYER_MID["ground"], -span / 2)
+        gx1 = CW.floor_to_screen(C14, RS, CW.LAYER_MID["ground"], span / 2)
+        hs = ease(min(1.0, math.hypot(gx1[0] - gx0[0], gx1[1] - gx0[1]) / 73.0))
+        pr.append(_arc_arrow(CW.LAYER_MID["ground"], -span / 2, span / 2, mix_hex(K.SKY, "#EAF6FF", 0.7 * a_c),
+                             4.5 + 2.5 * span / (3 * GIVE_DEG), min(1.0, hs * 3.0), "arrow-ground", glow=0.45 + 0.1 * a_c, head_scale=hs))
     # the conclusion: the third line of the statement (what is conserved is the total carried by all four arrows)
     pr.append(T(spec, "conserved", "label", (TAG_XY[0], y1 + 168), K.TAKEAWAY, a_c, hud=True))
     state = {"flow": flow14(spec, t), "band": ease((t - t_hand - 0.4) / 1.0), "give": give, "span": span,
