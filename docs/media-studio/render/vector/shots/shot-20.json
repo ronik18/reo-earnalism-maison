@@ -1,0 +1,27 @@
+{
+  "shot": 20,
+  "template": "T9",
+  "duration": 7.0,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 20 (T9 Title card); table 1 duration 7.0 s (S24, 15 words + 1.0 s pause)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": ["Case 3: no spin left", "core", "sea", "air", "spin: none"],
+  "strings": {
+    "card": "Case 3: no spin left",
+    "core": "core",
+    "sea": "sea",
+    "air": "air",
+    "none": "spin: none"
+  },
+  "params": {"settle_s": 0.9},
+  "cues": [
+    {"t": 0.0, "anchor": "case",  "action": "card",        "text": "card"},
+    {"t": 1.6, "anchor": "whole", "action": "pulse"},
+    {"t": 2.4, "anchor": "core",  "action": "layer",       "text": "core"},
+    {"t": 2.8, "anchor": "sea",   "action": "layer",       "text": "sea"},
+    {"t": 3.6, "anchor": "air",   "action": "layer",       "text": "air"},
+    {"t": 4.8, "anchor": "no",    "action": "final_label", "text": "none"},
+    {"t": 6.0, "anchor": "t",     "action": "settle",      "dur": 0.9}
+  ],
+  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change)."
+}

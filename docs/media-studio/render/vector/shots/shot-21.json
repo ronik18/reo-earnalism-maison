@@ -1,0 +1,26 @@
+{
+  "shot": 21,
+  "template": "T6",
+  "duration": 9.6,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 21 (T6 Orbit); table 1 duration 9.6 s (S25-S26, 24 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": ["Today", "The sky", "23 h 56 min", "24 h", "angle exaggerated"],
+  "strings": {
+    "case_tag": "Today",
+    "title": "The sky",
+    "sidereal": "23 h 56 min",
+    "solar": "24 h",
+    "exaggerated": "angle exaggerated"
+  },
+  "params": {"star_angle_deg": 10, "sun_offset_deg": 26, "n_stars": 26, "seed": 7},
+  "cues": [
+    {"t": 0.0, "anchor": "first", "action": "title",           "text": "title"},
+    {"t": 1.2, "anchor": "today", "action": "earth_and_stars"},
+    {"t": 2.0, "anchor": "turn",  "action": "turn",            "dur": 2.0},
+    {"t": 4.0, "anchor": "23",    "action": "label_star",      "text": "sidereal"},
+    {"t": 6.4, "anchor": "sun",   "action": "sun_line",        "text": "exaggerated"},
+    {"t": 7.2, "anchor": "24",    "action": "label_sun",       "text": "solar"}
+  ],
+  "notes": "Pole-on schematic: a plain Earth disc (no map), invented star dots (no constellation), one turn against a fixed star direction, then a further exaggerated angle to the Sun line. The 26 degrees is a drawing choice, labelled 'angle exaggerated', not a figure shown."
+}

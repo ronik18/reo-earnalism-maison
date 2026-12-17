@@ -1,0 +1,201 @@
+"""Shot spec loader and validator for the vector lane. No manim import: fast, used by tests and render.py.
+
+A spec is one JSON file, shots/shot-NN.json. All on-screen text and every number live there; the scenes only
+look strings up by key. Cue times are paper timings (150 words a minute) and are meant to be replaced by
+measured word times: retiming is an edit of the "t" values only.
+"""
+from __future__ import annotations
+import json
+import re
+from pathlib import Path
+
+from tokens import CASE_TAGS, MAX_STILL_GAP_S
+
+TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues",
+            "params", "chart", "timing", "notes", "credit"}
+REQUIRED = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text", "strings", "cues"}
+CUE_KEYS = {"t", "anchor", "action", "text", "args", "dur", "counts"}
+
+# Allowed cue verbs per template (the scene for each template implements exactly these).
+ACTIONS = {
+    "T3": {"ground_bar", "glyph_in", "slide_all", "label"},
+    "T4": {"axis_and_note", "bar_grow", "bar_label", "note_pulse", "timeline", "note", "mark"},
+    "T5": {"section", "arrow_centrifugal", "arrow_spin", "timeline", "marker", "tag", "label"},
+    "T6": {"title", "earth_and_stars", "turn", "label_star", "sun_line", "label_sun"},
+    "T7": {"title", "bar", "bracket", "align_zero"},
+    "T9": {"card", "pulse", "layer", "final_label", "settle"},
+}
+PARAM_KEYS = {
+    "T3": {"glyph_slide", "arrow_len"},
+    "T4": {"timeline_years"},
+    "T5": {"oblateness_schematic", "n_ticks"},
+    "T6": {"star_angle_deg", "sun_offset_deg", "n_stars", "seed"},
+    "T7": {"scale_ratio"},
+    "T9": {"settle_s"},
+}
+CHART_KEYS = {"axis_min", "axis_max", "orientation", "unit_key", "zoomed_label", "bars", "data_row", "colour"}
+BAR_KEYS = {"id", "value", "label", "colour"}
+NUM_RE = re.compile(r"\d[\d,\.]*\d|\d")
+WS = re.compile(r"\s+")
+
+
+class SpecError(ValueError):
+    pass
+
+
+def norm(s: str) -> str:
+    return WS.sub(" ", s).strip()
+
+
+def load(path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def spec_path(n: int, root: Path | None = None) -> Path:
+    root = root or Path(__file__).parent
+    return root / "shots" / f"shot-{n:02d}.json"
+
+
+def cue_keys_used(cue: dict) -> list[str]:
+    t = cue.get("text")
+    if t is None:
+        return []
+    return [t] if isinstance(t, str) else list(t)
+
+
+def counted(cue: dict) -> bool:
+    """A cue counts as a change unless it is a highlight (plan: text starts with ~, or counts=false)."""
+    return cue.get("counts", True) and not cue["action"].startswith("pulse")
+
+
+def max_gap(spec: dict) -> float:
+    ts = sorted({0.0, float(spec["duration"])} | {float(c["t"]) for c in spec["cues"] if counted(c)})
+    return max(b - a for a, b in zip(ts, ts[1:]))
+
+
+def problems(spec: dict) -> list[str]:
+    p: list[str] = []
+    if not isinstance(spec, dict):
+        return ["spec is not an object"]
+    for k in spec:
+        if k not in TOP_KEYS:
+            p.append(f"unknown key {k!r}")
+    for k in REQUIRED - set(spec):
+        p.append(f"missing key {k!r}")
+    if p:
+        return p
+    tpl = spec["template"]
+    if tpl not in ACTIONS:
+        p.append(f"unknown template {tpl!r}")
+        return p
+    if not isinstance(spec["duration"], (int, float)) or spec["duration"] <= 0:
+        p.append("duration must be a positive number")
+        return p
+    dur = float(spec["duration"])
+    tag = spec["case_tag"]
+    if not tag:
+        p.append("missing case tag")
+    elif tag not in CASE_TAGS:
+        p.append(f"case tag {tag!r} is not one of {CASE_TAGS}")
+    plan = [norm(s) for s in spec["plan_text"]]
+    if not plan:
+        p.append("plan_text is empty")
+    if tag and tag not in plan:
+        p.append("case tag is not in plan_text")
+    strings = spec["strings"]
+    if not isinstance(strings, dict):
+        p.append("strings must be an object")
+        strings = {}
+    for k, v in strings.items():
+        if norm(v) not in plan:
+            p.append(f"string {k!r} = {v!r} is not in the plan's on-screen list (plan_text)")
+        else:
+            plan_nums = set(NUM_RE.findall(" ".join(plan)))
+            for n in NUM_RE.findall(v):
+                if n not in plan_nums:  # defensive: cannot happen when the string is in plan_text
+                    p.append(f"number {n!r} in {k!r} is not in the plan")
+    for k in spec.get("params", {}):
+        if k not in PARAM_KEYS[tpl]:
+            p.append(f"unknown param {k!r} for {tpl}")
+    used: set[str] = set()
+    last_t = -1.0
+    for i, c in enumerate(spec["cues"]):
+        where = f"cue {i}"
+        for k in c:
+            if k not in CUE_KEYS:
+                p.append(f"{where}: unknown key {k!r}")
+        for k in ("t", "anchor", "action"):
+            if k not in c:
+                p.append(f"{where}: missing {k!r}")
+        if not all(k in c for k in ("t", "anchor", "action")):
+            continue
+        if c["action"] not in ACTIONS[tpl]:
+            p.append(f"{where}: action {c['action']!r} not allowed for {tpl}")
+        t = c["t"]
+        if not isinstance(t, (int, float)) or t < 0:
+            p.append(f"{where}: bad time {t!r}")
+            continue
+        if t > dur + 1e-9:
+            p.append(f"{where}: cue time {t} is beyond the duration {dur}")
+        if t + float(c.get("dur", 0)) > dur + 1e-9:
+            p.append(f"{where}: cue at {t} with dur {c.get('dur')} runs past the duration {dur}")
+        if t < last_t - 1e-9:
+            p.append(f"{where}: cue time {t} is earlier than the cue before ({last_t}); cues must be in order")
+        last_t = max(last_t, t)
+        for key in cue_keys_used(c):
+            if key not in strings:
+                p.append(f"{where}: text key {key!r} is not in strings")
+            used.add(key)
+    for k, v in strings.items():
+        if v == tag:
+            used.add(k)       # the corner tag (or the card that settles into it) shows this string
+    for k in strings:
+        if k not in used:
+            p.append(f"string {k!r} is never shown by a cue")
+    if tag and tag in plan and not any(v == tag for v in strings.values()):
+        p.append("the case tag text must be one of the strings (the corner tag)")
+    ch = spec.get("chart")
+    if ch is not None:
+        for k in ch:
+            if k not in CHART_KEYS:
+                p.append(f"chart: unknown key {k!r}")
+        if ch.get("axis_min", None) != 0:
+            zl = ch.get("zoomed_label")
+            if not zl or zl not in strings:
+                p.append("chart axis does not start at zero and has no 'zoomed' label string")
+        for b in ch.get("bars", []):
+            for k in b:
+                if k not in BAR_KEYS:
+                    p.append(f"chart bar: unknown key {k!r}")
+            if b.get("value", 0) < 0:
+                p.append("chart bar with a negative value")
+            if "axis_max" in ch and b.get("value", 0) > ch["axis_max"]:
+                p.append("chart bar above axis_max")
+        if "zoomed_label" in ch and ch.get("axis_min", 0) == 0 and ch["zoomed_label"] not in strings:
+            p.append("zoomed_label key not in strings")
+    try:
+        g = max_gap(spec)
+    except (KeyError, TypeError, ValueError):
+        g = 0.0
+    if g > MAX_STILL_GAP_S + 1e-9:
+        p.append(f"pacing: gap of {g:.2f} s between counted changes exceeds {MAX_STILL_GAP_S} s")
+    return p
+
+
+def validate(spec: dict) -> dict:
+    pr = problems(spec)
+    if pr:
+        raise SpecError("; ".join(pr))
+    return spec
+
+
+def load_valid(n: int) -> dict:
+    return validate(load(spec_path(n)))
+
+
+def assert_rendered(spec: dict, rendered: list[str]) -> None:
+    """Every string the scene actually put on screen must be a plan string."""
+    plan = {norm(s) for s in spec["plan_text"]}
+    bad = [r for r in rendered if norm(r) not in plan]
+    if bad:
+        raise SpecError(f"rendered strings not in the plan's list: {bad}")

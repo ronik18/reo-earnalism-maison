@@ -1,0 +1,309 @@
+"""Shared style kit for every vector shot (Manim Community, Text only, no LaTeX, DejaVu Sans).
+
+Everything a template needs: the Ctx (text from the spec, cue-timed animation list, layout registry),
+the corner case tag, lower third, credit line, arrow / bar / axis helpers, eased reveal animations,
+and render-time checks (safe margin, minimum text size, text overlap, rendered strings vs the plan list).
+No on-screen text is written here: Ctx.text(key) looks the string up in the spec.
+"""
+from __future__ import annotations
+import math
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+import numpy as np
+from manim import (Animation, AnimationGroup, Arc, Arrow, Circle, DashedLine, Dot, Line, Mobject, RoundedRectangle,
+                   Rectangle, Text, VGroup, UpdateFromAlphaFunc, BOLD, NORMAL, UP, DOWN, LEFT, RIGHT, ORIGIN,
+                   smooth, linear)
+from manim.utils.rate_functions import ease_in_out_sine
+
+import tokens as K
+import spec as S
+
+# ---------------------------------------------------------------- animations
+
+class Reveal(Animation):
+    """Eased opacity reveal (optionally a small rise or slide). Never touches colour or shape, so it can sit
+    beside a position animation on a different mobject without conflict."""
+
+    def __init__(self, mobject, run_time=K.EASE_IN_RUN, rise=0.0, slide=None, **kw):
+        kw.setdefault("rate_func", smooth)
+        self.rise = rise
+        self.slide = np.array(slide if slide is not None else [0, -rise, 0], dtype=float)
+        self._applied = 0.0
+        super().__init__(mobject, run_time=run_time, **kw)
+
+    def begin(self):
+        self._fam = [m for m in self.mobject.family_members_with_points() if hasattr(m, "fill_rgbas")]
+        self._base = [(m.fill_rgbas[:, 3].copy(), m.stroke_rgbas[:, 3].copy()) for m in self._fam]
+        super().begin()
+
+    def interpolate_mobject(self, alpha):
+        a = self.rate_func(alpha)
+        for m, (f, s) in zip(self._fam, self._base):
+            m.fill_rgbas[:, 3] = f * a
+            m.stroke_rgbas[:, 3] = s * a
+        want = 1.0 - a
+        if np.any(self.slide):
+            self.mobject.shift(self.slide * (want - self._applied))
+            self._applied = want
+
+    def finish(self):
+        self.interpolate_mobject(1.0)
+        super().finish()
+
+
+class Cued(AnimationGroup):
+    """Plays (start_seconds, animation) pairs inside one run of exactly `run_time` seconds."""
+
+    def __init__(self, items, run_time):
+        self._items = list(items)
+        self._rt = float(run_time)
+        super().__init__(*[a for _, a in self._items], run_time=run_time, rate_func=linear)
+
+    def init_run_time(self, run_time):
+        self.build_animations_with_timings()
+        self.max_end_time = self._rt
+        return self._rt
+
+    def build_animations_with_timings(self):
+        n = len(self._items)
+        dtype = [("anim", "O"), ("start", "f8"), ("end", "f8")]
+        self.anims_with_timings = np.zeros(n, dtype=dtype)
+        self.anims_begun = np.zeros(n, dtype=bool)
+        self.anims_finished = np.zeros(n, dtype=bool)
+        for i, (s, a) in enumerate(self._items):
+            self.anims_with_timings["anim"][i] = a
+            self.anims_with_timings["start"][i] = s
+            self.anims_with_timings["end"][i] = s + a.run_time
+
+
+def drive(mob, fn, run_time, rate_func=smooth):
+    """Absolute-state animation: fn(mob, alpha) sets the whole state from alpha (0..1)."""
+    return UpdateFromAlphaFunc(mob, fn, run_time=run_time, rate_func=rate_func)
+
+# ---------------------------------------------------------------- layout registry
+
+class LayoutError(RuntimeError):
+    pass
+
+
+@dataclass
+class Reg:
+    mob: object
+    t0: float
+    t1: float | None
+    kind: str          # 'text' or 'gfx'
+    name: str
+    check_safe: bool = True
+    static: bool = True
+
+
+@lru_cache(maxsize=None)
+def _w(text, fs, weight):
+    return Text(text, font=K.FONT, font_size=fs, weight=weight).width
+
+
+def wrap(text, fs, max_w, weight=NORMAL):
+    """Greedy word wrap by measured width. Returns text with newlines (rendered text, same words)."""
+    if _w(text, fs, weight) <= max_w:
+        return text
+    lines, cur = [], ""
+    for w in text.split(" "):
+        trial = (cur + " " + w).strip()
+        if cur and _w(trial, fs, weight) > max_w:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    lines.append(cur)
+    return "\n".join(lines)
+
+
+class Ctx:
+    def __init__(self, spec):
+        self.spec = spec
+        self.s = spec["strings"]
+        self.items: list = []          # (start, Animation)
+        self.mobs: list = []           # every mobject to add to the scene
+        self.reg: list[Reg] = []
+        self.rendered: list[str] = []  # the strings put on screen (checked against plan_text)
+        self.text_sizes: list[tuple[str, int]] = []
+        self.dur = float(spec["duration"])
+
+    # ---- text
+    def text(self, key, role="label", color=K.INK, weight=NORMAL, width=None, line_spacing=0.9, fs=None):
+        raw = self.s[key]
+        fs = fs or K.ROLE_SIZE[role]
+        shown = wrap(raw, fs, width, weight) if width else raw
+        t = Text(shown, font=K.FONT, font_size=fs, color=color, weight=weight, line_spacing=line_spacing)
+        t._fs = fs
+        t._key = key
+        self.rendered.append(raw)
+        self.text_sizes.append((key, fs))
+        return t
+
+    # ---- scheduling
+    def add(self, start, anim):
+        self.items.append((float(start), anim))
+
+    def show(self, mob, t, run=K.EASE_IN_RUN, rise=0.12, slide=None, until=None, kind="gfx", name="", safe=True):
+        """Add mob, hidden until time t, then eased reveal."""
+        self.mobs.append(mob)
+        run = min(run, self.dur - t)               # a reveal must finish before the shot ends
+        if run < 0.25:
+            raise LayoutError(f"cue at {t} leaves only {run:.2f} s to appear in a {self.dur} s shot")
+        self.add(t, Reveal(mob, run_time=run, rise=rise, slide=slide))
+        self.reg.append(Reg(mob, float(t), until, kind, name or getattr(mob, "_key", type(mob).__name__), safe))
+        return mob
+
+    def show_text(self, mob, t, **kw):
+        return self.show(mob, t, kind="text", **kw)
+
+    def static(self, mob, kind="gfx", name="", safe=True):
+        """Present from the first frame (no reveal): only for the shared background."""
+        self.mobs.append(mob)
+        self.reg.append(Reg(mob, 0.0, None, kind, name, safe))
+        return mob
+
+    def moving(self, mob, t0=0.0, kind="gfx", name=""):
+        """Registered for safe-box checks at its FINAL position only if check is requested elsewhere."""
+        return mob
+
+# ---------------------------------------------------------------- standard pieces
+
+def pill(content, pad_x=0.3, pad_y=0.16, fill=K.PANEL, stroke=K.LINE, radius=0.2, stroke_width=2):
+    w = content.width + 2 * pad_x
+    h = content.height + 2 * pad_y
+    r = RoundedRectangle(corner_radius=min(radius, h / 2 - 0.01), width=w, height=h, fill_color=fill,
+                         fill_opacity=1, stroke_color=stroke, stroke_width=stroke_width)
+    r.move_to(content.get_center())
+    return VGroup(r, content)
+
+
+def corner_tag(ctx, key, t=0.0):
+    """Persistent case tag, top-left inside the safe box (kit constant TAG_ANCHOR)."""
+    txt = ctx.text(key, "tag", K.INK)
+    g = pill(txt, 0.28, 0.14, K.PANEL, K.LINE)
+    g.move_to([-K.SAFE_X, K.SAFE_Y, 0] + np.array([g.width / 2, -g.height / 2, 0]))
+    g._key = key
+    ctx.mobs.append(g)
+    ctx.reg.append(Reg(txt, 0.0, None, "text", "corner-tag:" + key, True))
+    return g
+
+
+def credit_line(ctx, key, t=0.0):
+    """Small source / credit line, bottom-left (no quantity ever goes here)."""
+    txt = ctx.text(key, "credit", K.INK2)
+    txt.move_to([-K.SAFE_X, -K.SAFE_Y, 0] + np.array([txt.width / 2, txt.height / 2, 0]))
+    return ctx.show_text(txt, t, rise=0.0, name="credit")
+
+
+def lower_third(ctx, key, t, width=11.6):
+    """'Not modelled: ...' panel: full-width low band, left rule in amber."""
+    txt = ctx.text(key, "label", K.INK, width=width - 0.8)
+    box = RoundedRectangle(corner_radius=0.12, width=width, height=txt.height + 0.4, fill_color=K.PANEL,
+                           fill_opacity=0.96, stroke_color=K.LINE, stroke_width=2)
+    box.move_to([0, -K.SAFE_Y + 0.55 + box.height / 2, 0])
+    rule = Rectangle(width=0.08, height=box.height - 0.2, fill_color=K.AMBER, fill_opacity=1, stroke_width=0)
+    rule.move_to(box.get_left() + RIGHT * 0.2)
+    txt.move_to(box.get_center() + RIGHT * 0.1)
+    g = VGroup(box, rule, txt)
+    g._key = key
+    ctx.rendered_lt = True
+    ctx.reg.append(Reg(txt, float(t), None, "text", "lower-third", True))
+    ctx.mobs.append(g)
+    ctx.add(t, Reveal(g, run_time=0.6, rise=0.2))
+    return g
+
+
+def arrow(a, b, color=K.SKY, width=K.STROKE["arrow"], tip=0.26):
+    return Arrow(np.array(a, dtype=float), np.array(b, dtype=float), buff=0, color=color, stroke_width=width,
+                 tip_length=tip, max_stroke_width_to_length_ratio=100, max_tip_length_to_length_ratio=0.5)
+
+
+def guide_line(a, b, color=K.LINE, dashed=False, width=K.STROKE["axis"], opacity=1.0):
+    a, b = np.array(a, dtype=float), np.array(b, dtype=float)
+    ln = DashedLine(a, b, color=color, stroke_width=width, dash_length=0.14, dashed_ratio=0.55) if dashed else \
+        Line(a, b, color=color, stroke_width=width)
+    ln.set_stroke(opacity=opacity)
+    return ln
+
+
+def bar_h(x0, y, length, height, color):
+    """Horizontal bar growing from x0 (zero) rightwards."""
+    return Rectangle(width=max(length, 1e-3), height=height, fill_color=color, fill_opacity=1, stroke_width=0
+                     ).move_to([x0 + max(length, 1e-3) / 2, y, 0])
+
+
+def grow_h(bar, x0, y, length, height, color):
+    def fn(m, a):
+        L = max(length * a, 1e-3)
+        m.become(Rectangle(width=L, height=height, fill_color=color, fill_opacity=min(1.0, a * 6),
+                           stroke_width=0).move_to([x0 + L / 2, y, 0]))
+    return fn
+
+
+def grow_v(x, y0, width, height, color):
+    def fn(m, a):
+        H = max(height * a, 1e-3)
+        m.become(Rectangle(width=width, height=H, fill_color=color, fill_opacity=min(1.0, a * 6),
+                           stroke_width=0).move_to([x, y0 + H / 2, 0]))
+    return fn
+
+
+def part(text_mob, sub):
+    """Glyph group of a substring. Text keeps one submobject per non-space character."""
+    flat = text_mob.text.replace(" ", "").replace("\n", "")
+    want = sub.replace(" ", "")
+    if len(text_mob.submobjects) != len(flat):
+        raise LayoutError(f"cannot index glyphs of {text_mob.text!r}: {len(text_mob.submobjects)} vs {len(flat)}")
+    i = flat.find(want)
+    if i < 0:
+        raise LayoutError(f"{sub!r} not in {text_mob.text!r}")
+    return VGroup(*text_mob.submobjects[i:i + len(want)])
+
+
+def ambient_background(ctx, duration, seed=3):
+    """Shared card background: a very faint dot field drifting slowly and constantly."""
+    rng = np.random.default_rng(seed)
+    g = VGroup()
+    for i in range(-9, 10):
+        for j in range(-6, 7):
+            g.add(Dot([i * 1.0 + 0.0, j * 1.0, 0], radius=0.025, color=K.LINE).set_opacity(0.22))
+    g.shift(LEFT * 0.0)
+    ctx.static(g, kind="gfx", name="ambient", safe=False)
+    base = g.get_center().copy()
+    ctx.add(0.0, drive(g, lambda m, a: m.move_to(base + np.array([0.9 * a, 0.35 * a, 0])), duration, linear))
+    return g
+
+# ---------------------------------------------------------------- checks
+
+def _bbox(m):
+    return (m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
+
+
+def check_layout(ctx, allow_warn=False):
+    errs, warns = [], []
+    for r in ctx.reg:
+        if r.check_safe:
+            l, rt, b, t = _bbox(r.mob)
+            if l < -K.SAFE_X - 1e-3 or rt > K.SAFE_X + 1e-3 or b < -K.SAFE_Y - 1e-3 or t > K.SAFE_Y + 1e-3:
+                errs.append(f"outside safe box: {r.name} x[{l:.2f},{rt:.2f}] y[{b:.2f},{t:.2f}]")
+    texts = [r for r in ctx.reg if r.kind == "text"]
+    for i, a in enumerate(texts):
+        for b in texts[i + 1:]:
+            a1 = a.t1 if a.t1 is not None else 1e9
+            b1 = b.t1 if b.t1 is not None else 1e9
+            if a.t0 >= b1 or b.t0 >= a1:
+                continue
+            al, ar, ab, at = _bbox(a.mob)
+            bl, br, bb, bt = _bbox(b.mob)
+            if min(ar, br) - max(al, bl) > 0.02 and min(at, bt) - max(ab, bb) > 0.02:
+                errs.append(f"text overlap: {a.name} / {b.name}")
+    for key, fs in ctx.text_sizes:
+        if fs < K.MIN_ANY_FS:
+            errs.append(f"text {key} size {fs} below floor {K.MIN_ANY_FS}")
+    S.assert_rendered(ctx.spec, ctx.rendered)
+    if errs:
+        raise LayoutError("; ".join(errs))
+    return warns

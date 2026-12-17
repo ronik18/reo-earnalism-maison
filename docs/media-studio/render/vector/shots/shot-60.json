@@ -1,0 +1,35 @@
+{
+  "shot": 60,
+  "template": "T4",
+  "duration": 12.0,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 60 (T4 Chart); table 1 duration 12.0 s (S71, 30 words); values F-23",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": ["Today", "excess over 86,400 s, milliseconds", "0", "1", "2", "3", "about 2 ms",
+                "zoomed: only the excess is plotted, the whole day is 86,400 s", "NASA, 2015",
+                "not exactly 86,400 s", "since around 1820"],
+  "strings": {
+    "case_tag": "Today",
+    "axis_title": "excess over 86,400 s, milliseconds",
+    "tick_0": "0", "tick_1": "1", "tick_2": "2", "tick_3": "3",
+    "bar_label": "about 2 ms",
+    "zoom_note": "zoomed: only the excess is plotted, the whole day is 86,400 s",
+    "nasa": "NASA, 2015",
+    "not_exact": "not exactly 86,400 s",
+    "since": "since around 1820"
+  },
+  "chart": {"axis_min": 0, "axis_max": 3, "orientation": "vertical", "colour": "amber", "unit_key": "axis_title",
+            "zoomed_label": "zoom_note", "data_row": "F-23",
+            "bars": [{"id": "excess", "value": 2, "label": "bar_label"}]},
+  "params": {"timeline_years": [1820, 2015]},
+  "cues": [
+    {"t": 0.0,  "anchor": "t",        "action": "axis_and_note", "text": ["axis_title", "tick_0", "tick_1", "tick_2", "tick_3", "zoom_note"]},
+    {"t": 2.4,  "anchor": "average",  "action": "bar_grow",      "dur": 1.6},
+    {"t": 4.0,  "anchor": "two",      "action": "bar_label",     "text": "bar_label"},
+    {"t": 5.6,  "anchor": "86,400",   "action": "note_pulse",    "args": {"substring": "86,400 s"}},
+    {"t": 7.6,  "anchor": "estimate", "action": "timeline",      "text": "nasa"},
+    {"t": 10.0, "anchor": "86,400",   "action": "note",          "text": "not_exact"},
+    {"t": 11.6, "anchor": "1820",     "action": "mark",          "text": "since"}
+  ],
+  "notes": "Bar value 2 is 'about 2 ms' (F-23) on an axis from 0 to 3 ms with the zoom note. The plan's 'NASA, 2015' marker has no cue time of its own; it is shown with the timeline at 7.6. The 5.6 cue is the plan's '86,400' beat: the figure inside the zoom note is brightened in amber and stays (a highlight, not a flash). The timeline is proportional (1820 to 2015) with no extra year labels. 'Today' tag per the plan."
+}

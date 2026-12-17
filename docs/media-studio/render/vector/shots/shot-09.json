@@ -1,0 +1,24 @@
+{
+  "shot": 9,
+  "template": "T3",
+  "duration": 8.4,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 09 (T3 Vector); table 1 duration 8.4 s (S10, 21 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": ["Case 1: the ground stops", "east", "same starting speed"],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "east": "east",
+    "same_speed": "same starting speed"
+  },
+  "params": {"glyph_slide": 1.8, "arrow_len": 1.7},
+  "cues": [
+    {"t": 0.0, "anchor": "t",       "action": "ground_bar", "text": "east"},
+    {"t": 2.0, "anchor": "car",     "action": "glyph_in",   "args": {"glyph": "car"}},
+    {"t": 2.8, "anchor": "boulder", "action": "glyph_in",   "args": {"glyph": "boulder"}},
+    {"t": 3.6, "anchor": "person",  "action": "glyph_in",   "args": {"glyph": "person"}},
+    {"t": 4.4, "anchor": "start",   "action": "slide_all",  "dur": 2.8},
+    {"t": 7.6, "anchor": "that",    "action": "label",      "text": "same_speed"}
+  ],
+  "notes": "Plan row 09: abstract car, boulder and person glyphs (no faces) slide east over the still ground with arrows of the same length. Wording of the row is followed exactly; the cosine curve the brief mentions for shot 09 is shot 08 in the plan (a plate inset) and is not built here."
+}

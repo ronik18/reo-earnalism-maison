@@ -1,0 +1,29 @@
+{
+  "shot": 17,
+  "template": "T5",
+  "duration": 11.2,
+  "case_tag": "Case 2: a slow fade",
+  "plan_row": "direction-manifest-v4.md table 2, shot 17 (T5 Cross-section); table 1 duration 11.2 s (S19-S20, 28 words)",
+  "timing": "paper timings, 150 words a minute; replace the cue times with measured word times",
+  "plan_text": ["Case 2: a slow fade", "schematic, not to scale", "600 million years ago", "one estimate",
+                "about a 22-hour day", "about 22-hour day",
+                "600 million years ago: about 22-hour day (one estimate)"],
+  "strings": {
+    "case_tag": "Case 2: a slow fade",
+    "schematic": "schematic, not to scale",
+    "ago": "600 million years ago",
+    "estimate": "one estimate",
+    "day": "about 22-hour day"
+  },
+  "params": {"oblateness_schematic": 0.92},
+  "cues": [
+    {"t": 0.0,  "anchor": "t",           "action": "section",           "text": "schematic"},
+    {"t": 2.4,  "anchor": "centrifugal", "action": "arrow_centrifugal"},
+    {"t": 4.0,  "anchor": "rotation",    "action": "arrow_spin"},
+    {"t": 4.4,  "anchor": "some",        "action": "timeline"},
+    {"t": 5.6,  "anchor": "million",     "action": "marker",            "text": "ago"},
+    {"t": 7.6,  "anchor": "estimate",    "action": "tag",               "text": "estimate"},
+    {"t": 9.6,  "anchor": "twenty-two",  "action": "label",             "text": "day"}
+  ],
+  "notes": "Plan cue 9.6 says label 'about a 22-hour day'; contract es04 says the marker reads '600 million years ago: about 22-hour day (one estimate)'. Contract followed: the label reads 'about 22-hour day'. The ellipse is exaggerated and carries the caption; the exaggeration is never shown as a number. The centrifugal and spin arrows are unlabelled because the plan gives them no text."
+}
