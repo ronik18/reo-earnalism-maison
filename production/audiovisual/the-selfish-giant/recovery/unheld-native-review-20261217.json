@@ -1,7 +1,7 @@
 {
   "schema": "eav.unheld-native-review/1",
-  "at": "2026-12-17T17:00:18.769554+00:00",
-  "base_commit": "426c03b9c4ff4f1bb38738719f68eee09fb12bf1",
+  "at": "2026-12-17T17:50:41.937224+00:00",
+  "base_commit": "6d5d24a57e9719f7106405fcc925baa8f0d4ae66",
   "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
   "inputs_sha256": {
     "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
@@ -9,7 +9,7 @@
     "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
     "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
   },
-  "scope": "Four previously unreviewed unheld opening slots. Conditional still-reuse assessment only; no AV or reference-superiority acceptance.",
+  "scope": "Eight unheld mapped slots actually inspected natively across two cycles; conditional/rejected still-reuse assessment only, not AV acceptance.",
   "rows": [
     {
       "key": "f01s001-1",
@@ -54,13 +54,57 @@
       "observation": "Seven schoolchildren stand under blossom branches with perched birds; several faces/gazes tilt upward, while the group is largely presented frontally. The listening pause is plausible as a static composition, but hearing the birds and a natural pause in play require temporal/audio evidence.",
       "action": "Preserve as a conditional source-beat input. Compare cast and place against the new references, then judge motion, listening expression, sound and timing on actual footage.",
       "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s002-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s002-3--c1.png",
+      "sha256": "0e40ec127881d29b78d28f0166448849970e994481f05d620a903cbe0c789972",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "A steep overhead view shows small children on grass beside blossom trees and an intact stone boundary. It can support the Giant-height viewpoint, but the projected scale and period-cap silhouettes still need the agreed world/cast comparison. The partly cropped peripheral child is not by itself an extra-limb defect.",
+      "action": "Preserve for the source POV beat; verify garden geometry/cast/costume and actual motion before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s004-1--c1.png",
+      "sha256": "9ffeb9485bbdeba454db1a335b9d5d08a58c9f15eb6a8f0ef45e3c3d765957f6",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_BOARD_ORIENTATION_REVIEW",
+      "observation": "The gate is closed and a blank wooden board faces the viewer. The requested rear crossbars are not visible, so the requested back-of-sign view is not established. A clean empty board is not proof that the source notice has been communicated.",
+      "action": "Retain as a potential controlled typography plate after an independently reviewed source-faithful shot adjustment; verify exact notice text and perspective. No edit, replan approval or new generation performed.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s004-2--c3.png",
+      "sha256": "e207a01376e5cf6dc243a3dc75f72f3fdc2cdd660045505fe4db6728c5179adb",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_SEASON_AND_ACTION_REVIEW",
+      "observation": "Four unhappy children stand/sit along a stony road outside the wall. Sadness and exclusion read clearly. The written brief requests spring hedgerows, while the image mixes an orange hedge, bare trees and pink blossom; this is not a clean brief match. A pebble-kicking action cannot be certified from the standing pose.",
+      "action": "Resolve seasonal continuity against the whole scene and inspect movement; do not call the source chronology conclusively wrong from this one frame. Preserve as a conditional exclusion-beat input rather than automatically rerolling it.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-3",
+      "source_path": "stills/selfish-giant-stills-film-01-house/f01s004-3.png",
+      "sha256": "8f9cfe295c30711579afd39e215c1d54b8e2ea0a9e70313cd26f45366ae39115",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Six children walk beside a high wall and a castle with blossom above it, matching the house brief’s after-lessons wall-walk. Expressions vary from wistful to gently smiling, and character/location continuity with the other frames remains unaccepted.",
+      "action": "Preserve for reciprocal sequence review. Natural walking, emotional progression, voice/sound and final-size quality require actual footage; no still-only scene acceptance.",
+      "accepted_for_motion_or_release": false
     }
   ],
-  "unheld_slots_reviewed_here": 4,
+  "unheld_slots_reviewed_here": 8,
   "previous_held_slots_reviewed": 22,
-  "mapped_slots_now_have_native_observations": 26,
+  "mapped_slots_now_have_native_observations": 30,
   "total_mapped_slots": 62,
-  "remaining_unheld_slots_for_native_review": 36,
+  "remaining_unheld_slots_for_native_review": 32,
   "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
   "thresholds_or_contract_changed": false,
   "old_matrix_picks_holds_and_source_bytes_changed": false,
@@ -68,5 +112,24 @@
   "motion_audio_or_full_film_accepted": false,
   "rights_or_release_approved": false,
   "new_provider_calls": 0,
-  "new_GPU_jobs": 0
+  "new_GPU_jobs": 0,
+  "batches": [
+    {
+      "at": "2026-12-17T17:50:41.937224+00:00",
+      "scheduled_trigger": "2026-12-17T17:42:16.061Z",
+      "keys": [
+        "f01s002-3",
+        "f01s004-1",
+        "f01s004-2",
+        "f01s004-3"
+      ],
+      "new_native_images": 4,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f",
+        "specs/stills-film-01-house.json": "125c504136b7187f0b4c73a58df7857d9e26c530ff9af9b79b212583f48e951f"
+      },
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0
+    }
+  ]
 }
