@@ -907,5 +907,24 @@
   "by": "root",
   "at": "2026-12-17T16:31:00Z"
  },
- "frozen": null
+ "frozen": {
+  "at": "2026-12-17T17:40:26Z",
+  "by": "root",
+  "sha256": "1dd57bdd05df55ba8c80f84cfd4dd74e0fe078f5f38190327abf3cf8dede4b9a",
+  "relaxations": [
+   "mandatory requirement R-CLASSES changed: threshold \"Every factual sentence of script v7 (docs/media-studio/flagship/earth-stops/sc… -> \"Every factual sentence of script v7.3 (docs/media-studio/flagship/earth-stops/…, procedure \"Run check-script-v7.py (exit 0 required; it checks tags, classes, opened rows … -> \"Run check-script-v7.3.py (exit 0 required; it checks tags, classes, opened row…",
+   "mandatory requirement R-A1 changed: procedure \"Script-to-register diff by script (check-script-v7.py) and the reviewer lists … -> \"Script-to-register diff by script (check-script-v7.3.py) and the reviewer list…",
+   "mandatory requirement R-A2 changed: procedure \"Number audit by script (regex on the narration and on the on-screen text) agai… -> \"Number audit by script (regex on the narration and on the on-screen text) agai…",
+   "mandatory requirement R-A5 changed: threshold \"every sentence of script v7 in the sections 'The weather' and 'The magnetic fi… -> \"every sentence of script v7.3 in the sections 'The weather' and 'The magnetic …",
+   "mandatory requirement R-C4 changed: text \"Pronunciation of every unit, number and proper name in the pronunciation list … -> \"Pronunciation of every unit, number and proper name in the pronunciation list …",
+   "scene es03 changed: must_show [\"The tile 'Case 1: the ground stops' shrinking to the corner tag, and the grou… -> [\"The tile 'Case 1: the ground stops' shrinking to the corner tag, and the grou…, must_not_show [\"Any arrow or motion of air or sea pointing west, or a still cloud layer while… -> [\"Any arrow or motion of air or sea pointing west, or a still cloud layer while…",
+   "scene es07 changed: must_show [\"The lower-third panel 'Not modelled: how hot and how cold that world would ge… -> [\"The lower-third panel 'Not modelled: how hot and how cold that world would ge…, must_not_show [\"Any temperature picture, temperature map or colour scale for a stopped Earth\"… -> [\"Any temperature picture, temperature map or colour scale for a stopped Earth\"…",
+   "scene es08 changed: expectation \"Case three, the weather (shots 33 to 35): it shows NOAA's textbook picture as … -> \"Case three, the weather (shots 33 to 35): it shows the textbook picture as lim…, must_show [\"The single back-and-forth cell between the equator and a pole labelled 'textb… -> [\"The single back-and-forth cell between the equator and a pole labelled 'textb…, must_not_show [\"Wind arrows, jet streams, storm tracks or any weather picture for a planet wh… -> [\"Wind arrows, jet streams, storm tracks or any weather picture for a planet wh…",
+   "scene es09 changed: must_show [\"The title 'The magnetic field' over the pole-on stopped globe, then the quest… -> [\"The title 'The magnetic field' over the pole-on stopped globe, then the quest…, must_not_show [\"Field lines, or any picture of the field fading or surviving on a stopped Ear… -> [\"Field lines, or any picture of the field fading or surviving on a stopped Ear…",
+   "scene es10 changed: must_show [\"The title 'The sea and the Moon' with two bulge outlines labelled 'near side'… -> [\"The title 'The sea and the Moon' with two bulge outlines labelled 'near side'…, must_not_show [\"A final or end-state arrangement of land and sea, or a coastline map, drawn f… -> [\"A final or end-state arrangement of land and sea, or a coastline map, drawn f…",
+   "scene es13 changed: must_show [\"The caption 'Earth held still for the question' and the question 'What would … -> [\"The caption 'Earth held still for the question' and the question 'What would …",
+   "scene es14 changed: must_show [\"Today's Earth turning slowly on the full-disc view, with the label 'time-laps… -> [\"Today's Earth turning slowly on the full-disc view, with the label 'time-laps…, must_not_show [\"A truncated chart axis that makes the excess look large, or a chart without i… -> [\"A truncated chart axis that makes the excess look large, or a chart without i…"
+  ],
+  "owner_quote": "Freeze contract v2"
+ }
 }

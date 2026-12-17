@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-17T17:05Z",
+ "updated_at": "2026-12-17T17:40Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -33,14 +33,14 @@
     "docs/media-studio/render/**",
     "production/audiovisual/earth-stops/**"
    ],
-   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v1.json (script v7; contract-v2.json for script v7.3 is a draft until frozen); independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
+   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v2.json (script v7.3; frozen 17 Dec 2026 17:40Z on the owner's words; v1 is historical); independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
    "dependencies": [
     "8192 px NASA cloud file (host resets the connection)",
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "script v7.3 is the narration text (owner approved the wording; editorial approval only); twelve takes recorded and checked by two recognisers (11 clean, 1 names only), NOT accepted: nothing has listened; plan amendment 2 adopted; contract v2 is a DRAFT (v1, frozen for script v7, still governs); Earth round 7 being made; vector look proof v5 made and under independent review",
-   "next_action": "timing version 3 and six vector re-specs; script clearance second pass with rights/assets.json and rights/disclosure.json; independent comparison of Earth round 7; contract v2 freeze; then music, moving clips, mix, assembly, whole-film review",
+   "status": "contract v2 frozen and governing; script v7.3 is the narration text; twelve takes recorded and machine-checked, NOT accepted: nothing has listened; timing v3 (master 8:50.3); Earth round 7 under independent review; vector look round 6 being made",
+   "next_action": "script clearance second pass with rights/assets.json and rights/disclosure.json; verdicts on Earth round 7 and look round 6; ray-pass cache and timing-v3 lengths for the moving shots; then music, clips, mix, assembly, whole-film review",
    "blocker": "Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
    "evidence": [
     "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
