@@ -61,7 +61,9 @@
      "sha256": "82a43603689ab5de075e553780cbb9489faa7897d38205954224766bbeae7970",
      "ref": "anchor-kailas-formal"
     }
-   }
+   },
+   "shot_traits": "a tuft of short white hair above each ear, thick white eyebrows and a full white moustache curled up at the ends",
+   "shot_noun": "old man"
   },
   "kusum": {
    "speaker": "কুসুম",
@@ -79,7 +81,9 @@
      "sha256": "cc18c7cbe316b84770967a666a21e0df171696074de6b9b0d7ac4fb97a0e3b66",
      "ref": "anchor-kusum-default"
     }
-   }
+   },
+   "shot_traits": "long black hair in a single plait, a small black bindi and a faded blue sari with a narrow white border",
+   "shot_noun": "young woman"
   },
   "narrator": {
    "description": "the narrator, the rich self-made man's only son next door, an M.A., handsome and proud; in f01s027-f01s028 humbled",
@@ -96,7 +100,9 @@
      "sha256": "3c40769d79a4086b8411ab07d93e653e7e09fe025382b684387a030b8568be64",
      "ref": "anchor-narrator-default"
     }
-   }
+   },
+   "shot_traits": "neatly side-parted black hair, a thin black moustache, a long cream silk shirt and a cream shawl",
+   "shot_noun": "young man"
   },
   "ganesh": {
    "description": "Ganesh, Kailas babu's old servant, loyal and as proud of Nayanjor as his master",
@@ -120,7 +126,9 @@
      "sha256": "03ed6a2c2e239bb7f28656123d24ea4de63c46aef81f797d74f8b8233da93226",
      "ref": "anchor-ganesh-formal"
     }
-   }
+   },
+   "shot_traits": "close-cropped grey hair, grey stubble, a plain white vest and a checked cloth over one shoulder",
+   "shot_noun": "old servant"
   },
   "deputy": {
    "speaker": "ডেপুটি বাবু",
@@ -138,7 +146,9 @@
      "sha256": "5c17931ae7d5d1702daab05e7a50f7993dc4f93eec4a48ec88312b571239bcd4",
      "ref": "anchor-deputy-default"
     }
-   }
+   },
+   "shot_traits": "a bald head, grey bushy side-whiskers, round steel-rimmed spectacles and a black buttoned coat",
+   "shot_noun": "portly old man"
   },
   "friend": {
    "description": "the narrator's friend, a Bengali dressed up as the Lieutenant-Governor; he keeps his tall hat on for fear of being caught",
@@ -155,7 +165,9 @@
      "sha256": "462841a5227e696014895dbb5c3ff34c3809fd545fac56d806d614064599a9cd",
      "ref": "anchor-friend-default"
     }
-   }
+   },
+   "shot_traits": "a full black beard, a black silk top hat, a black frock coat with a high white collar and white gloves",
+   "shot_noun": "tall man"
   },
   "chaprasi": {
    "speaker": "চাপ্‌রাসি",
@@ -193,7 +205,9 @@
      "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
      "ref": "anchor-neighbours-default"
     }
-   }
+   },
+   "shot_traits": "white collared shirts, white dhotis and moustaches",
+   "shot_noun": "three men"
   },
   "suppliants": {
    "speaker": "কন্যাদায়গ্রস্ত পিতারা",
