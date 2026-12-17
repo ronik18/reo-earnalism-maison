@@ -1,5 +1,77 @@
 # Vector lane (Manim, deterministic)
 
+## Look roll-out (17 December 2026): the other 15 diagram shots
+
+Scope: shots 06, 09, 10, 12, 17, 20, 25, 30, 32, 33, 35, 39, 51, 60 and 62 now stand on a rendered, lit base picture, the way 21, 14 and 11 do (look-spec section 11). No on-screen string, number, label, cue word or timing was changed: `retime.py --check` still prints `all 18 specs match timing-v3.json`, and every clip has the exact timing-v3 frame count. The code is `rollout.py` (shot builders and the stage, cutaway and planet kits); `pictures.py` routes shots outside 21, 14 and 11 to it, and each spec's `finish` block is `{"ground": "G-space", "picture": "rollout", "camera": [...]}` with a camera scale of at most 1.03. Everything below is the maker's own check: the frames were looked at by the maker and are not reviewed.
+
+### V47 and V48 (shots 14 and 21)
+
+- V48 (21) fixed: the Sun line now arrives first (cue minus 0.30 s), then the arc (minus 0.15 s), then the `angle exaggerated` note (minus 0.05 s). Seen in frames 182, 187, 191, 196 and 200 of the new render.
+- V47 (14) fixed, with one residual: the leader of `ground` now starts on the name and reels in from its old start while `stopped` fades, so it is attached to the name or to the visible word on every frame (new test). For the 0.3 s of the fade (about frames 210 to 217) the leader glides across the half-faded word `stopped`. That one pair is exempt in the no-line-through-label test and is still a visible flaw.
+
+### Plan by builder
+
+Ground is `G-space` for all of them. "Truth rule" is what the picture must not misstate.
+
+| Builder | Shot | Subject | Base picture | What moves | Truth rule |
+|---|---|---|---|---|---|
+| planet_pole | 62 | Tides brake the spin | Pole-on lit Earth plus a lit Moon at the true size ratio (0.2725), direction only | Tide arrows converge on the Moon axis; a spin arrow and an amber brake arrow oppose each other | No distance is drawn or claimed; the Moon is lit from the Sun side the Earth is |
+| planet_pole | 25 | Today: 24-hour day | Lit Earth | Two bars, the Sun's drift against today's spin, a sum row, a check | The drift is drawn true to scale (a sliver of about 4 px against the spin bar) |
+| planet_pole | 10 | Equator speed against wind | Lit Earth with a turn ring | Equator bar of 465 m/s cut into 4 whole 100 m/s wind pieces plus a part; wind bar of 100 m/s | Both bars from one zero at one scale (2.688 px per m/s); `more than 4x` is read off the pieces |
+| planet_pole | 12 | Weight at the equator | Lit Earth held still | Weight bar, then a zoom panel with a ruler of 0 to 0.5 per cent and an amber rise bar | The rise is a third of the ruler; the weight bar is not squeezed to suggest the rise |
+| planet_pole | 32 | The Moon's month against a year | Lit Earth and Moon at the true radius ratio | Month bar 29.53 against year bar 365.25, cut into 12 whole pieces plus a part | The pieces are equal and whole; `about 12 x` matches the count |
+| planet_pole | 60 | The day is not exactly 86,400 s | Lit Earth with a dashed day ring | A feed line into a 0 to 3 ms axis, an amber bar, then a timeline 1820 to 2015 | The bar is the excess only, and the note says so; this shot is exempt from amber-once because two facts carry it |
+| moon | 30 | A real long day: the Moon | Pole-on lit Moon, ground dot turning once | Day bar 29.5 days against a temperature bar -178 C to +117 C | One full turn of the dot spans the day bar; `almost no air` has its own leader |
+| planet_side | 17 | A slow fade: about 22-hour day | Oblate side Earth | Centrifugal arrows both ways, a spin arrow, a timeline of 600 million years | The oblate shape is drawn, the arrows are equal and opposite, and `schematic, not to scale` stays |
+| planet_side | 33 | Weather with no rotation | Cloudless, unturning side Earth | One cell on the limb: up at the equator end, poleward aloft, down at the pole, back along the surface | Beads follow the cell path; `no rotation` turns amber on its cue |
+| planet_side | 35 | Today's wind belts | Plain banded disc, nine equal bands | The bands dim to about 0.45 and a turn arrow carries a leader to `the planet's turning` | `schematic` stays; the picture claims no real band positions |
+| planet_side | 51 | Energy in the spin | Spinning lit Earth | The sentence builds word by word; the figure is `2.14 x 10^29 J` with a raised exponent | The amber figure is the only amber; nothing is drawn to scale |
+| cutaway | 20 | Case 3: layers stop | Cutaway Earth with core, sea and air | Flows ease to rest at `final_label`; the card dissolves into the tag | Core, sea and air all stop; `spin: none` is amber |
+| cutaway | 39 | Limiting case, core | Cutaway Earth | Core flow stops; a timescale bar from 0 to 30,000 years | The bar has a 0 marker and a source credit |
+| stage | 06 | Newton's first law | A lit floor slab, a block, a bus | The block slides at constant speed, an amber force stops it west; air and sea arrows carry on east; a bus brakes and the passenger carries on east | The one west arrow is the force; the passenger offset is capped at 110 px |
+| stage | 09 | Same starting speed | A floor slab, a car, a boulder and a person (no faces) | All three slide 380 px east | The three arrows are the same length and at the same height; the ground bar ends in an east arrow |
+
+### Checks run on every finished clip
+
+For each clip: start, middle, end and event frames were viewed at full size, and per frame: no pixel at luma 120 or more in the caption rows 929 to 1080; none outside x 96 to 1824 (see the two notes below); no line through a label; labels inside the frame; and no pop in the mean absolute frame difference (a pop is a step above three times the local median plus 0.8; the median step is about 4 because of film grain, and no clip has a pop). Each drawn fact was checked against the plan row; none is wrong.
+
+Notes on the side check: the first render of shot 06 had its floor's top edge above luma 120 across the full width; the edge was dimmed in `stage_base` and shot 06 was rendered again (shot 09 shares the kit and was clean). Shot 32's Earth crossed x 96 on its last frames because of the camera push; the planet and Moon were moved right by 22 px and the clip rendered again. In shot 06 the block slides in from the left edge, so frames 14 to 25 touch x below 96; that is an object entering, not text.
+
+### Clips (1920x1080, 24 fps, in scratch, not in the repository)
+
+Contact sheets: `evidence/look-rollout-A.jpg` (62, 25, 10), `-B` (12, 32, 60), `-C` (30, 17, 33), `-D` (35, 51, 06), `-E` (09, 20, 39), `-F` (the 14 and 21 fixes). Start, middle and end frames, maker's frames, not reviewed.
+
+| Shot | Frames | sha256 | Base picture | What I judge still wrong |
+|---|---|---|---|---|
+| 06 | 258 | f267493030a171294973f425fc1f43c163ab844a83167ee3275482e6ea43d6a5 | stage floor slab, block, bus | The sea arrow runs through the block; the block, bus and passenger are simple glyphs |
+| 09 | 184 | a56bb4ae7f9061598956dbc67c7c909a4dbc637082a129cf091bf475a1e3eba6 | stage floor slab, car, boulder, person | Simple glyphs; the person has no face by design |
+| 10 | 234 | 007c22486c015e4ffbf425af5188c82ad2bbb251a4e30dda61d64249f41f0fb7 | pole Earth | Dense: five text blocks; the bar and its label sit close |
+| 12 | 166 | c94a7fc3168bd0e1003c3e253bd21eef22c1bd9e1a88430f0e06237aee222efb | pole Earth | The zoom panel is wordy; the weight bar has no scale marks |
+| 17 | 277 | 79984085f4a52153893ae5fa5a25d52cb5b35b6510a0fd96892be3e95192da78 | oblate side Earth | The spin arrow above the pole reads as a hat; the timeline has no tick for today |
+| 20 | 205 | 038065cdac26359c53981574c84a5715cf77791732907c6ad323339bd9e8f063 | cutaway Earth | The big card's last letters overlap the globe limb for a few seconds before it dissolves (legible, lower contrast); the layers are synthetic fills |
+| 25 | 151 | 8d4d219d7945f6ade81ee61b88bb973f1e1ce82a0fdfdc6af5f14f20c1544d6d | pole Earth | The Earth is not touched by the bars; the lower right is empty |
+| 30 | 380 | c56c2c1812b2b419af048a9ee2faddaf5db3e86a197eba9f656fd08cb19996e5 | pole-on lit Moon | The leader of `almost no air` is thin; the Moon is a shaded disc, not a real map |
+| 32 | 167 | 7d1d36aa518cafd147423e3163d789f10ffc7a6d0b523117375f28435534c53e | lit Earth and Moon | The Moon is small; `take the Moon only` and the month label are close |
+| 33 | 228 | 44bc81c5689cf4cf26d0943cdf8b7657ee85e7cf728fc0c2f7674ec268cbc254 | cloudless side Earth | The cell's arrowheads and beads are clumsy |
+| 35 | 183 | 6f0e7504553cde521a831f99bd7f83d1035c158ecf0cbb2b98e83da5111c6602 | banded disc | The disc is plain, not a lit Earth, by plan (`schematic`); the leader is long |
+| 39 | 273 | ba21d0d09f81a7c1a7f7f4433203782acde64fa6a173f020160b0491e553ec7b | cutaway Earth | Synthetic section fills; the timescale bar sits apart from the Earth |
+| 51 | 382 | 24a463e111b6a69f03a49246c8c0debefe3dfec07182d1e8f868ccb34066f5c9 | lit Earth | The Earth is small beside the text |
+| 60 | 332 | 8e5998f72711ac5e4d1b5dc2e3d0abf7a8aea81d6bdd5af61a99d04106cb3f1f | pole Earth | The most crowded frame of the set: four text blocks and a chart |
+| 62 | 140 | 198506344a6544e688276017447254b8e40a9ccefe21649c1257235884ca4abe | pole Earth and Moon | The lower right is empty; the Moon distance is not drawn |
+| 14 (V47) | 284 | 9bf903f2dbb053a64410097c6a0f8bb344edf83d43a378f0ed993b825447a7bb | cutaway Earth | The 0.3 s leader glide over the fading `stopped` |
+| 21 (V48) | 263 | 7c0a954b22643821808ecde39b755fbd792e3170cd08ab3a9c6bc92fd70015b9 | lit Earth | None found beyond the v6 list |
+
+All 15 shots are done to the quality bar I could check (no wrong fact, unreadable or clipped text, or visible glitch). Not done, because the maker cannot judge it: nothing was checked on a phone screen, and nothing was judged against the private reference pack beyond the five rules of look-spec section 11. These are maker's frames and still need the independent review.
+
+### Tests
+
+`tests/test_rollout.py` is new: for each of the 15 shots the frame count equals timing-v3, the finish block uses `rollout`, framing holds on every frame, nothing is in the caption zone, no line crosses a label, labels are full 0.25 s after their cue (0.9 s for one that opens the shot) and absent 0.4 s before it, every plan string is shown, role sizes are valid, there is one title role, and there is no alpha pop; plus per-shot fact tests (bar proportions, the force pointing west, the passenger carrying east, the core stopping, nine bands that dim, the rise being a third of the ruler, and so on). `tests/test_pictures.py` has two new tests for V47 and V48. The whole suite is 480 passed with none skipped.
+
+Tests changed in kind, with the reason:
+
+- V48: the old "the note is in before the angle" now reads "Sun line first, then arc, then note", with a per-frame monotone alpha test, because that is the order the fix gives.
+- V47: in the no-line-through-label test for shot 14, the pair `ground` with `leader-ground` and `leader-halo-ground` is exempt during the 0.3 s fade of `stopped`, because the reeling leader passes over the fading word; the new attachment test requires the leader to stay on the name or the visible word on every frame.
+
 ## Look proof v6 (17 December 2026): shots 14, 21, 11 again, answering the independent review of v5 (V38 to V46 and the open rows)
 
 Frame counts are the re-timed ones (14 = 284, 21 = 263, 11 = 158); defects were located by what happens on screen, not by the review's frame numbers. No spec string or cue word changed (`retime.py --check`: 18 of 18 match timing-v3). The owner's reference pack stays outside the repository; nothing from it is copied here.

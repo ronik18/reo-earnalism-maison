@@ -80,5 +80,27 @@
   "retime_log": [
     "unspoken cues scaled by 1.2202 (measured 8.5416 s / plan 7.0 s)",
     "cue 5 (final_label) moved from 6.455 to 6.3416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
-  ]
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 8.5,
+        "scale": 1.02,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-17T18:43Z",
+ "updated_at": "2026-12-17T20:35Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -10,7 +10,7 @@
   "Codex delivers on its own branches; a hand-back names the commit, the files, the tests run and their counts. The integration owner reviews, then merges and mirrors; nothing is integrated on a report alone.",
   "Findings and dispositions go in docs/media-studio/supervision/CODEX_FINDINGS.md (existing mechanism). This file is the only registry; LIVE_STATUS.md stays the only dashboard.",
   "A GPU or paid job of any workstream goes through the existing workflows (runpod-jobs, modal-jobs, the Colab runner) and is reserved in the existing ledgers by the integration owner before it starts; a writer asks for one in its hand-back with the job spec and the forecast. No second ledger.",
-  "At most two workers at once per party's own session; Gemini quality reviews are authorised for both parties inside ONE shared budget (owner, 17 Dec 2026: US$8 soft, US$10 hard a month) and are sent only by the integration owner through eav gemini-review and the one ledger, the other party filing hash-bound packets through the exchange (skills/earnalism-audiovisual/references/gemini-review.md); caps, freeze invariants and private media storage are unchanged.",
+  "Independent work runs in parallel (owner, 17 Dec 2026, amendments section E; this replaces the two-workers-at-once rule), one writer per file set; Gemini quality reviews are authorised for both parties inside ONE shared budget (owner, 17 Dec 2026: US$8 soft, US$10 hard a month) and are sent only by the integration owner through eav gemini-review and the one ledger, the other party filing hash-bound packets through the exchange (skills/earnalism-audiovisual/references/gemini-review.md); caps, freeze invariants and private media storage are unchanged.",
   "Media is exchanged by sha256: .media.json manifests in git name the objects; bytes are handed over privately (never a signed link in git, chat, tickets or logs).",
   "Literary work is accepted on the media itself (watched and listened to where accessible), not on documents."
  ],
@@ -291,6 +291,37 @@
    "gpu": null,
    "handoff": "branch head 3c7eee6388dd8109492020594473edb3e70fab93",
    "integration": "integrated on the work branch at 14ea73fd; end-to-end test with the real gate in tests/test_release_integration.py"
+  },
+  {
+   "id": "WS-E",
+   "title": "Earth flagship support: NASA's own cloud bytes from the owner's machine, a second render host, reciprocal review of the rights and sound records",
+   "requirements": [
+    "owner amendment A (cloud asset)",
+    "owner amendment E (specific engineering obstacles)",
+    "P0-05",
+    "P0-07",
+    "P0-10"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "78633c60",
+   "branch": "codex/earth-support-20261217",
+   "claimed_paths": [
+    "production/audiovisual/earth-stops-second-host/ (new)"
+   ],
+   "acceptance": "E-1: NASA's own files of Visible Earth record 57747 (cloud_combined_8192.tif, or the two 21600 hemisphere files) fetched from a NASA-operated host, with sha256, size, dimensions, response headers and time, handed over through the existing private media mechanism; no third-party mirror without a comparison against NASA's own 2048 file. E-2: the deterministic Earth lane set up on the owner's Mac from the pinned inputs, one agreed frame rendered and compared with this session's frame (hash or measured difference), and the measured time per 1080p frame on that machine; rendering of assigned frame ranges only after the stills pass. E-3: reciprocal review of rights/assets.json, rights/disclosure.json and the sound chain's records when they are handed back. No paid call, no new provider, no edit of the render lane's code or of any path outside the claimed folder (records only: hashes, headers, timings; media bytes stay private).",
+   "dependencies": [
+    "WS-A1 pinned inputs (docs/media-studio/render/assets.md) and the private media handoff"
+   ],
+   "status": "REQUESTED 17 Dec 20:35Z (supervision/CODEX_FINDINGS.md, section 'Requests to Codex'); not yet accepted by Codex",
+   "next_action": "Codex accepts or declines each item; E-1 first",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/supervision/CODEX_FINDINGS.md"
+   ],
+   "gpu": null,
+   "handoff": "none yet",
+   "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
   }
  ]
 }

@@ -85,5 +85,27 @@
   "notes": "The Moon is a plain grey disc (no craters, no map). The day bar and the temperature bar are single-colour; the temperature bar carries the Moon's equator range, marked 'at the Moon's equator' (plan v4 amendment 2: no agency credit), and no colour scale. Nothing here is Earth's range.",
   "duration_plan": 16.4,
   "frames": 380,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3"
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 15.8,
+        "scale": 1.03,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
 }

@@ -315,3 +315,30 @@ Going forward, I authorize similar minor narration refinements autonomously wher
 experience without altering scientific meaning, source fidelity, attribution or legal compliance.
 
 Continue production without waiting for further approval on such editorial refinements.
+
+## E. Convergence on the first release (received in the session on 17 December 2026 at about 20:20 UTC)
+
+Sent after the dashboard of 20:11 UTC (`P0_CRITICAL_PATH.md` section 4a):
+
+The current dashboard indicates substantial engineering progress but insufficient convergence towards a
+publication-ready AV.
+
+Prioritize the shortest dependency-complete path to the first premium cinematic release.
+
+For the four remaining Earth benchmark views, identify the precise root causes of failure, preserve the qualifying
+results, and use targeted, inexpensive proofs to establish convergence before further full rendering. Do not repeat
+unsuccessful approaches indefinitely.
+
+Where the original NASA cloud asset remains inaccessible, evaluate legally cleared alternatives or scientifically
+faithful shot redesigns that meet or exceed the existing quality contract.
+
+Parallelize all independent work, particularly factual verification, script clearance, contract v3, music
+preparation, timing, asset licensing and final assembly preparation.
+
+Coordinate with Codex to resolve specific engineering obstacles rather than limiting Codex to observational auditing.
+
+Provide a measured critical-path ETA based on the successful proofs, render timings and actual remaining
+dependencies.
+
+Do not lower any acceptance threshold or compromise the cinematic experience. Continue executing rather than
+repeatedly reporting unchanged blockers.

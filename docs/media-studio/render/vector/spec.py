@@ -17,7 +17,7 @@ TOP_KEYS = {"shot", "template", "duration", "case_tag", "plan_row", "plan_text",
             "params", "chart", "timing", "notes", "credit", "frames", "duration_plan", "timing_sha256", "retime_log",
             "finish", "unmeasured_cues"}
 FINISH_KEYS = {"ground", "camera", "insets", "picture"}
-PICTURES = ("earth-orbit", "earth-escape", "cutaway")   # look proof v2: pictures.py draws the whole shot
+PICTURES = ("earth-orbit", "earth-escape", "cutaway", "rollout")   # look proof v2: pictures.py draws the whole shot
 CAMERA_KEYS = {"cue", "t", "scale", "look", "delay"}
 INSET_KEYS = {"kind", "centre", "radius", "track", "sun_deg"}
 GROUNDS = ("G-deep", "G-horizon", "G-orbit", "G-space")

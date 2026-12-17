@@ -1,16 +1,21 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T20:15:06Z",
+  "heartbeat_at": "2026-12-17T20:36:48Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "5631b749570a78f1ce7d1761f4bca19c6f82b429",
+  "head_when_written": "78633c602b7e19aa3ecd0a978ed164a247b564f0",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T20:11Z",
-  "next_package": "P0-05 Earth round 8 part two hand-back and a fresh independent comparison; diagram roll-out hand-back and independent review; re-timing of both lanes from timing v4; amendment 4 read and clearance second pass with asset and disclosure records; contract v3",
+  "checkpoint_at": "2026-12-17T20:36Z",
+  "next_package": "Hand-backs in the order they come: check, commit by path, act. Earth proofs -> independent comparison of the proofs -> full renders only for views whose proof converged. Cloud source -> decide R04 and R03 structure. Roll-out reviews -> one fix pass, then retime both lanes to timing v4. Clearance and amendment 4 -> contract v3 draft is waiting for it. Sound and assembly -> music job needs the owner's ownership statement (eav.source-rights/1, owned_original).",
   "next_step": "Read P0_CRITICAL_PATH.md section 4a, then this. Narration is at script v7.4 (owner, amendments section D: the two surnames are no longer spoken; standing authority for minor narration refinements is in AGENTS.md and references/autonomy.md). Takes: takes-20261217/takes-v4.json (p08-t05 new). Verified: two recognisers 12 CLEAN, meters, both Gemini models per take and on the whole narration (voice/gemini-review/narration-listening-v7.4-20261217.json). voice/narration-verification.json: hearing HOLD for one reason only, feeling and storytelling quality, which no model can judge (round r13); a person's listening settles it; it does not block the mix. NEXT, in order: (1) hand-backs of the two workers (vector look roll-out; Earth round 8 part two, started 19:21Z, 240-minute box): verify tests, view contact sheets, commit by path, fresh independent review. (2) After the vector hand-back (same files): plan amendment for shot 39 (the on-screen citation 'Deguen and Lasbleis, lecture notes', cue words re-anchored to the new sentence), timing v4 from p08-t05 (52.689 s; was 52.114 s), re-time vector specs and Earth shot files. (3) Contract v3 naming script v7.4 and check-script-v7.4.py, R-C4 without the two names; freeze only with the owner's own words (section D covers the wording; record the reasoning or ask). (4) When a worker slot frees: independent factual read of the C36 sentence (R-A5) and S43, clearance second pass for v7.4 with Codex's EI 2025 figures to confirm for S64 / F-28.2, rights/assets.json, rights/disclosure.json (scratch brief-clearance-v2.md must be retargeted to v7.4). (5) GQ-07: the economy profile's 1,024-token cap fails under medium thinking (docs/media-studio/gemini/claims-calibration-20261217/README.md). (6) Then: music job (Colab first, six tries 3.5 minutes apart, then RunPod inside US$15), moving clips, mix to -14 LUFS, audio-check, assembly, captions, whole-film review with --purpose release, gate, the owner's release decision.",
   "agents_running": [
-    "vector look roll-out to the other diagram shots (worker on a cheaper model; brief-look-rollout.md)",
-    "Earth round 8 part two (independent-grade worker; disc views, then the round 8 review's limb items; started 19:21Z, 240-minute box)"
+    "Earth round 8 part two, now proof-first (R01, R02, R03 proofs measured by the reviewers' rule; hand-back about 21:15Z)",
+    "roll-out review half A and half B (independent reviewers; evidence/review-look-rollout-A/B-20261217.md)",
+    "cloud source evaluation and proof (render/evidence/cloud-source-evaluation-20261217.md)",
+    "script clearance second pass for v7.4 with the C36, S43, S64 reads and the amendment 4 read (rights/script-clearance-v2.md)",
+    "asset and disclosure records (rights/assets.json, rights/disclosure.json)",
+    "sound preparation (production/audiovisual/earth-stops/sound/)",
+    "assembly preparation (production/audiovisual/earth-stops/assembly/, captions/)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,

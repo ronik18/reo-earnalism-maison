@@ -71,5 +71,27 @@
   "notes": "Plan v4 amendment 2. The one circulation drawing the contract allows: a single cell on a quarter of a plain planet, up at the equator end, poleward aloft, down at the pole end, back along the surface; no other wind picture. The label 'textbook picture: no rotation' appears with the planet quarter; on 'without' the words 'no rotation' turn amber (rotation switched off). No heat band and no agency name: the sentence states no heating condition. The poles and equator ends are marked with rings, unlabelled, in the order of the sentence (equator, then poles). The arrows run along a meridian (equator to pole), not east or west. Cue offsets t_plan are 0.4 s a word within the shot's new sentence pair (amendment 2 restates no offsets); the measured word times replace them.",
   "duration_plan": 12.8,
   "frames": 228,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3"
+  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 9.5,
+        "scale": 1.03,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
 }

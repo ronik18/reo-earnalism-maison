@@ -706,6 +706,10 @@ def test_no_line_crosses_a_label_on_any_sampled_frame(n):
     bad = []
     for t in ts:
         for gap, key, nm in P.line_label_gaps(d, t, params):
+            # v7 (V47): while `: stopped` fades (0.3 s from `hand`) the ground leader reels in over the fading word, so that it
+            # is attached on every frame; that one pair is the only exemption
+            if n == 14 and key == "ground" and nm in ("leader-ground", "leader-halo-ground") and 0 < P.cues(d)["ground_arrow_start"] <= t <= P.cues(d)["ground_arrow_start"] + P.STOPPED_FADE:
+                continue
             if gap <= 0.0:
                 bad.append((round(t, 2), key, nm, round(gap, 1)))
     assert bad == []
@@ -899,8 +903,18 @@ def test_labels_are_full_by_the_end_of_their_word():
     ex = [p for p in P.scene_21(d, t)[0] if p.get("key") == "exaggerated"][0]
     assert ex["alpha"] >= 0.97, ex["alpha"]
     assert not [p for p in P.scene_21(d, P.cues(d)["sun_line"] - P.LEAD - 0.01)[0] if p.get("key") == "exaggerated" and p["alpha"] > 0.02]
-    arc = [p for p in P.scene_21(d, P.cues(d)["sun_line"] + 0.02)[0] if p.get("name") == "angle-arc"][0]
-    assert [p for p in P.scene_21(d, P.cues(d)["sun_line"] + 0.02)[0] if p.get("key") == "exaggerated"][0]["alpha"] > arc["alpha"]   # the note is in before the angle
+    # v7 (V48; replaces "the note is in before the angle"): the Sun line first, then the arc, then the note
+    ts = P.cues(d)["sun_line"]
+    pr_ = P.scene_21(d, ts - 0.12)[0]
+    line = [p for p in pr_ if p.get("name") == "sun-line"][0]
+    arc = [p for p in pr_ if p.get("name") == "angle-arc"][0]
+    note = [p for p in pr_ if p.get("key") == "exaggerated"]
+    assert line["alpha"] > arc["alpha"] + 0.2 and (not note or note[0]["alpha"] < arc["alpha"])
+    for t in frames(d):
+        pr_ = P.scene_21(d, t)[0]
+        a = {nm: next((p["alpha"] / (0.85 if nm == "line" else 1.0) for p in pr_ if p.get("name") == k or p.get("key") == k), 0.0)
+             for nm, k in (("line", "sun-line"), ("arc", "angle-arc"), ("note", "exaggerated"))}
+        assert a["line"] >= a["arc"] - 1e-6 and a["arc"] >= a["note"] - 1e-6, (t, a)
     d = spec(14)
     for key in ("air", "sea", "core"):
         t = end(14, key)
@@ -952,3 +966,34 @@ def test_earth_inset_night_side_is_dark_with_city_lights_only_and_no_mauve_at_th
         band = disc & (np.abs(ndl) < 0.35)
         mauve = band & (rgb[..., 0] > rgb[..., 1] + 6) & (rgb[..., 2] > rgb[..., 1] + 6)
         assert mauve.sum() < 0.01 * band.sum(), (rot, int(mauve.sum()), int(band.sum()))
+
+
+def test_14_ground_leader_is_attached_to_the_name_or_the_visible_word_on_every_frame():
+    """v7 (V47): from the hand-off the leader's start follows the fade of `: stopped` and is at most 14 px (18 with the ink margin) beyond the right edge of
+    whatever of the label is still visible, on every frame (v6: a gap of up to 286 px for half a second)."""
+    d = spec(14)
+    th = P.cues(d)["ground_arrow_start"]
+    n_ = 0
+    for t in frames(d):
+        prims, _ = P.scene_14(d, t)
+        lead = [p for p in prims if p.get("name") == "leader-ground"][0]
+        texts = [p for p in prims if p["k"] == "text" and p["key"] == "ground" and p["alpha"] > 0.05]
+        right = max(P.text_box(p)[2] for p in texts)
+        gap = lead["pts"][0][0] - right
+        assert gap <= 18.0, (round(t, 2), gap)
+        if th <= t <= th + P.STOPPED_FADE:
+            n_ += 1
+    assert n_ >= 6
+
+
+def test_21_sun_line_arrives_before_the_arc_and_the_arc_before_its_note():
+    d = spec(21)
+    ts = P.cues(d)["sun_line"]
+    first = {}
+    for t in frames(d):
+        for p in P.scene_21(d, t)[0]:
+            nm = p.get("name") or p.get("key")
+            if nm in ("sun-line", "angle-arc", "exaggerated") and p["alpha"] > 0.05:
+                first.setdefault(nm, t)
+    assert first["sun-line"] < first["angle-arc"] <= first["exaggerated"] + 0.05
+    assert first["exaggerated"] >= ts - 0.15

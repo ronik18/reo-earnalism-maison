@@ -86,5 +86,27 @@
   "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
     "cue 6 (rate) moved from 14.4683 to 13.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
-  ]
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 15.9,
+        "scale": 1.03,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
 }

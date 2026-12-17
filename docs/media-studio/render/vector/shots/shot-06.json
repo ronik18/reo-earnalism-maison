@@ -77,5 +77,27 @@
   "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
   "retime_log": [
     "cue 5 (bus) moved from 8.7083 to 8.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
-  ]
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 10.7,
+        "scale": 1.02,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
 }

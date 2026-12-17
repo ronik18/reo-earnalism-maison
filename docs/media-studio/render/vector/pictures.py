@@ -111,7 +111,7 @@ def _advance(txt: str, role: str) -> float:
 
 
 def T(spec, key, role, xy, colour=K.INK, alpha=1.0, shown=None, **kw):
-    s = spec["strings"][key]
+    s = spec["strings"][key] if (key in spec["strings"] or key != "case_tag") else spec["case_tag"]   # shot 20: the card is the tag
     return {"k": "text", "key": key, "text": s, "shown": shown if shown is not None else s, "role": role, "xy": xy,
             "colour": colour, "alpha": float(alpha), **kw}
 
@@ -484,19 +484,21 @@ def scene_21(spec, t):
     a_s = fade(t, c["label_star"])
     pr.append(T(spec, "sidereal", "label", (E_end[0] + R + 70, E_end[1] + 84), K.INK, a_s,
                 runs=_figure_runs(spec["strings"]["sidereal"], "label")))
-    # Sun line, the angle and its label at the plan's cue
-    a_l = fade(t, c["sun_line"])
-    if a_l > 0:
+    # Sun line, the angle and its label at the plan's cue. v7 (V48): in this order and not together: the Sun line first (full as the
+    # word `Sun` starts), then the arc that hangs from it, then the label (full by the end of the word); never an arc on one line
+    a_line = fade(t, c["sun_line"] - 0.30, 0.25)
+    a_arc = fade(t, c["sun_line"] - 0.15, 0.25)
+    if a_line > 0:
         sd = g["sun_deg"]
         p0 = (E[0] + u(sd, R + 20)[0], E[1] + u(sd, R + 20)[1])
         p1 = (S21_SUN[0] - u(sd, 58)[0], S21_SUN[1] - u(sd, 58)[1])
-        pr.append(L([p0, p1], "#FFF4D6", 3, 0.85 * a_l, glow=0.25, dash=(18, 9), name="sun-line"))   # V05: not the amber of the takeaway
+        pr.append(L([p0, p1], "#FFF4D6", 3, 0.85 * a_line, glow=0.25, dash=(18, 9), name="sun-line"))   # V05: not the amber of the takeaway
         # v5 (V31): the angle's vertex is where the Sun line meets the second star line (inside the disc, hidden), so the arc
         # starts exactly on the star line and ends exactly on the Sun line: it overshoots neither
         X = arc_vertex21(E, sd, E_end[1])
-        pr.append(L(arc_pts(X, ARC_R21, 0.0, sd, n=30), K.INK, 3, a_l, name="angle-arc"))
-    # v6 (V44): `angle exaggerated` starts to fade in LEAD before the Sun line and is full by the end of the word `Sun`
-    a_x = fade(t, c["sun_line"] - LEAD, 0.4)
+        pr.append(L(arc_pts(X, ARC_R21, 0.0, sd, n=30), K.INK, 3, a_arc, name="angle-arc"))
+    # v6 (V44): `angle exaggerated` is full by the end of the word `Sun`; v7 (V48): it starts after the arc has started
+    a_x = fade(t, c["sun_line"] - 0.05, 0.3)
     if a_x > 0:
         X = arc_vertex21(E, g["sun_deg"], E_end[1])
         pr.append(T(spec, "exaggerated", "note", (X[0] + ARC_R21 + 26, E_end[1] - 58), K.INK, a_x))
@@ -835,7 +837,10 @@ def scene_14(spec, t):
     a_tail = 1.0 - fade(t, t_hand, STOPPED_FADE)
     pr.append(T(spec, "ground", "note", (x_name, gy), K.INK2, 1.0, shown=name_s))
     pr.append(T(spec, "ground", "note", (x_name + _advance(name_s, "note"), gy), K.INK2, a_tail, shown=tail_s))
-    x_lead = LX14 + 14 + (x_name + _advance(name_s, "note") + 14 - (LX14 + 14)) * ease((t - t_hand - STOPPED_FADE) / 0.5)
+    # v7 (V47): the leader's start reels in with the fade (same 0.3 s), so it is attached to the name or to the end of the visible
+    # word on every frame; before, it hung unattached for 0.5 s and then slid 286 px to the name. (It glides over the word while that
+    # word fades out: the one pair the line-through-label check exempts, and a defect listed in the README.)
+    x_lead = LX14 + 14 + (x_name + _advance(name_s, "note") + 14 - (LX14 + 14)) * ease((t - t_hand) / STOPPED_FADE)
     pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55, name="leader-halo-ground", caps=False))
     pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9, name="leader-ground"))
     span = ar["ground"]
@@ -872,11 +877,18 @@ def picture_14(spec, st, i, n, params, prev=None):
 # ================================================================== registry
 
 def scene(spec, t):
-    return {21: scene_21, 11: scene_11, 14: scene_14}[int(spec["shot"])](spec, t)
+    n = int(spec["shot"])
+    if n not in (21, 11, 14):
+        import rollout as RO                       # look roll-out: the other fifteen diagram shots
+        return RO.SCENES[n](spec, t)
+    return {21: scene_21, 11: scene_11, 14: scene_14}[n](spec, t)
 
 
 def picture(spec, state, i, n, params, prev_state=None):
     s = int(spec["shot"])
+    if s not in (21, 11, 14):
+        import rollout as RO
+        return RO.PICTURES[s](spec, state, i, n, params, prev_state)
     if s == 21:
         return picture_21(spec, state, i, n, params, prev=prev_state if i else None)
     if s == 11:
@@ -1027,6 +1039,9 @@ def render_frame(spec, params, i, n, vig, prev_state=None):
     out = F.finish_frame(params, pic_w, obj_w) + F.warp(glow, cam)
     if int(spec["shot"]) == 21:
         out = out + sun_spill(cam)
+    elif int(spec["shot"]) not in (11, 14):
+        import rollout as RO
+        out = RO.post_marks(spec, state, out, cam)
     out = out * (1 - hud[..., 3:4]) + hud[..., :3]
     return F.post(params, out, i, vig), state
 
@@ -1035,7 +1050,9 @@ def inputs(spec, params) -> list:
     """(path, sha256 wanted) of every file a shot's picture reads."""
     ip = params["insets"]["earth_v2"]
     lst = [(ip["map"], ip["map_sha256"]), (ip["clouds"], ip["clouds_sha256"]), (ip["night"], ip["night_sha256"])]
-    if int(spec["shot"]) == 14:
+    if int(spec["shot"]) not in (21, 11, 14):
+        return lst
+    if int(spec["shot"]) in (14, 20, 39):
         cp = params["cutaway"]
         lst.append((cp["water_mask"], cp["water_mask_sha256"]))
     return lst

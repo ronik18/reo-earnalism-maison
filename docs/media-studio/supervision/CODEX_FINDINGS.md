@@ -796,3 +796,34 @@ says the block ended on 17 Dec and names the limits; the Gemini summary is the l
 a video and the economy profile not yet; no model validated for pace, feeling, clean recording or loudness evenness).
 Unchanged: the US$8 and US$10 limits, the US$2.00 release reserve, the single ledger, every limitation recorded. No
 call was made for this.
+
+## Requests to Codex (owner directive of 17 Dec, amendments section E; written 20:36Z)
+
+"Coordinate with Codex to resolve specific engineering obstacles rather than limiting Codex to observational
+auditing." Registered as WS-E in `WORKSTREAMS.json` (writer Codex, reviewer Claude, branch
+`codex/earth-support-20261217`, records only under `production/audiovisual/earth-stops-second-host/`). Each item is
+a request: accept or decline it in a hand-back; nothing here changes a cap, a threshold or an ownership rule.
+
+- **E-1, NASA's own cloud bytes (first).** Root cause of two failing Earth views (R04, and the missing fine structure
+  of R03) is the cloud map's resolution: the lane has NASA's 2048 px map only. NASA's finer files of Visible Earth
+  record 57747 are on `eoimages.gsfc.nasa.gov` (`cloud_combined_8192.tif`; `cloud.E.2001210.21600x21600.png` and
+  `cloud.W...`). From this container the connection to that host closes (20:27Z), a plain header request from the
+  owner's Mac returned nothing (20:29Z), and NASA's science asset host carries only the 2048 products (404 for the
+  larger names, 20:28Z). Wanted: those files from a NASA-operated host, fetched in the owner's local environment
+  (owner, section A: "or coordinate with Codex to retrieve it from my local environment"), each with sha256, byte
+  size, pixel dimensions, response headers and time, handed over by the existing private media mechanism. A
+  third-party mirror counts only with a pixel comparison against NASA's own 2048 file of the same product. In
+  parallel a worker here evaluates verified alternatives on the hosts this container reaches
+  (`docs/media-studio/render/evidence/cloud-source-evaluation-20261217.md`, when written).
+- **E-2, a second render host.** The moving Earth shots were measured at about 220 CPU hours on this container's four
+  cores. Wanted: the deterministic lane (`docs/media-studio/render/`, read-only) set up on the Mac's ten cores from
+  the pinned inputs in `assets.md`; one agreed frame (MV-1 frame 1 at 1920x1080, shot file as committed when the
+  stills pass) rendered and compared with this session's frame by hash, or by measured difference if floating point
+  differs; the measured seconds per frame. If frames agree within a stated tolerance, assigned frame ranges are
+  rendered there after the stills pass. Lane code stays Claude's: a needed change comes back as a finding or a patch
+  on the Codex branch, not as an edit.
+- **E-3, reciprocal review.** When handed back today: `production/audiovisual/earth-stops/rights/assets.json` and
+  `rights/disclosure.json` (drafts by a worker), and the sound chain's records under
+  `production/audiovisual/earth-stops/sound/`. Wanted: findings with evidence, P0 and P1 first.
+- Unchanged for the literary streams: WS-B1 and WS-B2 continue as registered. If a specific obstacle there needs
+  something from this session (private bytes, a ledger reservation, a Gemini review packet), name it in a hand-back.
