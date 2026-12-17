@@ -1,0 +1,28 @@
+{
+ "body_bytes": 19655,
+ "body_sha256": "45395fe06b696f48fd82ae35731e2f0c2cab639ef12d3a34423795984939130a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r14-h01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"h1\",\n      \"severity\": \"high\",\n      \"locator\": \"03:34\",\n      \"observation\": \"Narrator says 'NASA's 24-hour day' instead of the script text 'the 24-hour day'.\"\n    },\n    {\n      \"check_id\": \"h1\",\n      \"severity\": \"high\",\n      \"locator\": \"03:57-04:07\",\n      \"observation\": \"Narrator says 'Its day lasts about 29 and a half of our hours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius.' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days. The Moon's equator swings from about minus 178 to plus 117 degrees Celsius.'\"\n    },\n    {\n      \"check_id\": \"h3\",\n      \"severity\": \"medium\",\n      \"locator\": \"06:50-06:54\",\n      \"observation\": \"The pause between passage 10 and passage 11 is approximately 3.8 seconds, exceeding the 2.5-second limit.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"h1\",\n      \"answer\": \"no\",\n      \"note\": \"There are wording discrepancies in passage six where phrases were substituted and altered.\"\n    },\n    {\n      \"id\": \"h2\",\n      \"answer\": \"yes\",\n      \"note\": \"All twelve passages are spoken once, complete, and in the specified order.\"\n    },\n    {\n      \"id\": \"h3\",\n      \"answer\": \"no\",\n      \"note\": \"A silence of roughly 3.8 seconds occurs between passages 10 and 11, exceeding 2.5 seconds.\"\n    },\n    {\n      \"id\": \"h4\",\n      \"answer\": \"yes\",\n      \"note\": \"Voice, volume, and pacing remain consistent across all twelve passages.\"\n    },\n    {\n      \"id\": \"h5\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clear and free from synthetic audio artifacts or glitches.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 537,
+  "promptTokenCount": 15886,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2777
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13109
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3747,
+  "totalTokenCount": 20170
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r13-e03",
+ "kind": "media",
+ "title": "One narration take of an English science documentary: the delivery only",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "e1",
+   "ask": "Listen only to the melody of the voice, not to the words. Does the pitch rise and fall the way a person's voice does when telling a story (higher on stressed words, falling at the ends of statements)? Answer no if the voice stays on one note, or nearly one note, throughout."
+  },
+  {
+   "id": "e2",
+   "ask": "Does the delivery sound like an engaged human narrator who understands the text, rather than bored, mechanical or droning, or exaggerated and theatrical? In a finding for this check, describe the delivery in a few words."
+  }
+ ]
+}

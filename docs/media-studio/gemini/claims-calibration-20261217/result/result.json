@@ -1,0 +1,80 @@
+{
+ "asked": {
+  "model": "gemini-3.1-flash-lite",
+  "request_sha256": "f97987e9180592abcc46a94a10d59b441d0905acdf86cfbd02b3a105c09a4156"
+ },
+ "attempts": [
+  {
+   "key": "gr.cal-claims-20261217-1#1",
+   "outcome": "failed"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "script.md",
+  "role": "script",
+  "sha256": "9ceec0b53df2d660c5b92951befaa3592e787be5e057b0d9570b566d1e71e929"
+ },
+ "counts": null,
+ "final_key": "gr.cal-claims-20261217-1#1",
+ "identity": "2d6c54d38aa629b1425668de5f6239ba4cbd5ad5be8984f6875cf1ad092f3ac0",
+ "injection_suspected": null,
+ "input_token_bounds": {
+  "text": 1048576
+ },
+ "items": null,
+ "kind": "claims",
+ "max_output_tokens": 1024,
+ "media_resolution": null,
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../packet/packet.json",
+  "sha256": "a6eeecbe6e4d3805b4bd167ad74af5be05a7b6d91275622fc65ec1c2ff220de2"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [
+  "unusable answer (finish_reason: MAX_TOKENS): settled failed with its usage",
+  "--no-retry: no second attempt"
+ ],
+ "request_sha256": "f97987e9180592abcc46a94a10d59b441d0905acdf86cfbd02b3a105c09a4156",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "8a434d361943952759c4d236019b1e405ec53c67f1eec828c5be33f230af03e8",
+ "result_sha256": "d08aaca335633c78f8b38df27b95e2791c88124e1ec07da6a7184c32929d18e2",
+ "review_id": "cal-claims-20261217-1",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "F1",
+   "sha256": "282883a470ed2f01e1f5e9f755005aff71f37ef8f4db3e24e6f525d891a70b1d",
+   "tier": "primary"
+  },
+  {
+   "id": "F2",
+   "sha256": "2b201b07cc7a9bded5b307820bc3a3f547fc7f4c16e340b3201e1efced22233d",
+   "tier": "primary"
+  },
+  {
+   "id": "F3",
+   "sha256": null,
+   "tier": "secondary"
+  }
+ ],
+ "status": "failed",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 879
+  },
+  "output_tokens": 1009
+ },
+ "usage_usd": "0.001734",
+ "worst_case_usd": "0.263680",
+ "written_at": "2026-12-17T19:40:31Z"
+}

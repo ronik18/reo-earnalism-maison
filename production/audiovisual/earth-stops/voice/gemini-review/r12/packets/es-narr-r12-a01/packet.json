@@ -1,0 +1,54 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r12-a01",
+ "kind": "media",
+ "title": "One narration take of an English science documentary, with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "2136196993f10ccd4489d724bcd3376de22835284fbe02d26620c815f66f6352"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "w1",
+   "ask": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard."
+  },
+  {
+   "id": "w2",
+   "ask": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not."
+  },
+  {
+   "id": "w3",
+   "ask": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?"
+  },
+  {
+   "id": "w4",
+   "ask": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?"
+  },
+  {
+   "id": "w5",
+   "ask": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?"
+  },
+  {
+   "id": "w6",
+   "ask": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?"
+  },
+  {
+   "id": "w7",
+   "ask": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?"
+  },
+  {
+   "id": "w8",
+   "ask": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+  }
+ ]
+}

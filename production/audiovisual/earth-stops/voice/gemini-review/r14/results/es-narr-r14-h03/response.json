@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4515,
+ "body_sha256": "d1c6d82b5bea77a3c02649209fb3b454664c4245a15bdd2d7ec721524425c63c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r14-h03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"h1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator accurately reads all words from the script in order without additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"h2\",\n      \"answer\": \"yes\",\n      \"note\": \"All twelve passages are spoken once, complete, and in the specified sequence.\"\n    },\n    {\n      \"id\": \"h3\",\n      \"answer\": \"yes\",\n      \"note\": \"All pauses between passages are around one second (well under 2.5 seconds), and all joins are clean without clicks, pops, or overlapping voices.\"\n    },\n    {\n      \"id\": \"h4\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration maintains a consistent voice, tone, loudness, and pace across the entire recording.\"\n    },\n    {\n      \"id\": \"h5\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clear and free of synthetic speech glitches, stutters, or metallic artifacts.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 274,
+  "promptTokenCount": 15773,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2745
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13028
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 622,
+  "totalTokenCount": 16669
+ }
+}

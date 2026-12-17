@@ -1,12 +1,12 @@
 {
  "schema": "eav.narration-verification/1",
  "script": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.3.md",
-  "sha256": "a8f3bfd6e662c371169c2a23e35c57eec74c414be37a5731267c69836fe025d1"
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
+  "sha256": "a667b3a8529c93e6929e71f832b82e25d5fa5411bfc7f291f015c4325c70364c"
  },
  "reading_copy": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.3-reading.md",
-  "sha256": "c36deced6c26a1f035f3ac36ba47804e8dc53c74be13c8a6e9e6da93224477c4",
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4-reading.md",
+  "sha256": "9b2cd14cb7f235b3986c70748d4cb982e9fdbc6a26199fa500468f0cdd22c7db",
   "note": "the script record without its source tags; the takes were checked against this text"
  },
  "recognisers": [
@@ -17,8 +17,8 @@
  "summary": {
   "passages": 12,
   "verdicts": {
-   "CLEAN": 11,
-   "NAME-CHECK": 1,
+   "CLEAN": 12,
+   "NAME-CHECK": 0,
    "ONE-RECOGNISER": 0,
    "DEFECT": 0,
    "NOT-RECORDED": 0
@@ -28,10 +28,9 @@
   "lufs_i_max": -23.6
  },
  "open": [
-  "passage 8: the surnames Deguen and Lasbleis: no recogniser can confirm them, the two models that heard the take write the first as 'DAY-gwen' and disagree on the second, and no reference pronunciation exists (contract R-C4)",
-  "delivery fitted to the meaning, feeling and storytelling quality are not judged by a recogniser, a meter or a validated model check",
-  "the joins between takes and the narration as one piece have not been heard; they go to the mix and the final-master review",
-  "the seven takes made for script v7.3 run 2 to 7 words a minute faster than the takes they replace, with shorter pauses between sentences: measured (119 to 173 words a minute across the twelve takes, inside the 110 to 190 limit)"
+  "delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them: no recogniser, meter or model can (round r13), and no person's listening is recorded",
+  "passage 10 reads 15.9 % under the median pace by written-word count (128 words a minute, inside the 110 to 190 limit); the passage holds two long figures, so the count understates its spoken rate; for a listener",
+  "the narration inside the mix and against picture is not made yet; it goes to the mix and the final-master review"
  ],
  "takes": [
   {
@@ -70,9 +69,9 @@
    "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24"
   },
   {
-   "id": "p08-t04",
-   "file": "voice/takes-20261217/p08-t04.mp3",
-   "sha256": "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114"
+   "id": "p08-t05",
+   "file": "voice/takes-20261217/p08-t05.mp3",
+   "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a"
   },
   {
    "id": "p09-t02",
@@ -96,21 +95,23 @@
   }
  ],
  "derived_from": [
-  "voice/takes-20261217/takes-v3.json",
-  "voice/takes-20261217/narration-verification-v3.json",
+  "voice/takes-20261217/takes-v4.json",
+  "voice/takes-20261217/narration-verification-v4.json",
   "voice/takes-20261217/.media.json",
   "voice/gemini-review/narration-listening-20261217.json",
-  "voice/gemini-review/meters.json"
+  "voice/gemini-review/narration-listening-v7.4-20261217.json",
+  "voice/gemini-review/meters.json",
+  "voice/gemini-review/evenness.json"
  ],
  "hearing": {
   "status": "HOLD",
   "kind": "audio_model",
-  "by": "gemini-3.8-flash and gemini-4-hydrogen (thinking medium) through eav gemini-review, each relied on only for the checks its known-answer controls validated, with the meters of voice/narration_meters.py",
-  "at": "2026-12-17T18:54Z",
-  "record": "voice/gemini-review/narration-listening-20261217.json",
-  "record_sha256": "64f47171f1960e181e4fe4439a32e8e62f51b21ab66e46aefd5658ec67da65fe",
-  "heard": "all twelve selected takes, each whole: no difference from the script, no mispronounced common word, no synthetic artefact, no long silence, no cut-off start or end from either model; pace, clipping, hiss and flatness inside the meters' limits",
-  "note": "held on one item: whether the two surnames in passage 8 are said correctly is not established. Not judged by any validated hearer: delivery fitted to the meaning, feeling and storytelling quality, the joins between takes and the narration as one piece. A model's listening is not the owner's listening and not a release sign-off."
+  "by": "gemini-3.8-flash and gemini-4-hydrogen (thinking medium) through eav gemini-review, each relied on only for the checks its known-answer controls validated, with the meters of voice/narration_meters.py and voice/narration_evenness.py",
+  "at": "2026-12-17T19:40Z",
+  "record": "voice/gemini-review/narration-listening-v7.4-20261217.json",
+  "record_sha256": "be62b412f661f2b27359d7540fa98202187559ee2100533ee413f07032c5c69f",
+  "heard": "all twelve selected takes, each whole, and the joined narration whole (521 s): no difference from script v7.4, no mispronounced common word, no synthetic artefact, no long silence, no bad join, no cut-off start or end from either model; clipping, hiss, flatness, pace limits and loudness evenness inside the meters' limits",
+  "note": "held for one reason: delivery fitted to the meaning, emotional expression and storytelling quality have been judged by nobody able to judge them (both models answer yes on a pitch-flattened control). A person's listening settles it. A model's listening is not the owner's listening and not a release sign-off."
  },
- "written_at": "2026-12-17T18:54Z"
+ "written_at": "2026-12-17T19:40Z"
 }

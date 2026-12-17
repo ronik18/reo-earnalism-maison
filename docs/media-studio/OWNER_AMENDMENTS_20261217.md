@@ -290,3 +290,28 @@ does not constitute legal clearance or override mandatory release gates.
 
 Commit, test and integrate the validated changes using the existing ownership protocol. Continue production without
 unnecessary interruptions.
+
+## D. Passage 8 wording and minor narration refinements (received in the session on 17 December 2026 at about 19:16 UTC)
+
+Asked whether the two surnames in passage 8 should stay in the spoken line (no reference pronunciation of them
+exists and the two listening models heard them differently), the owner answered:
+
+Approved. Remove the surnames Deguen and Lasbleis from the spoken narration in passage 8.
+
+Use this smoother wording:
+
+"A calculation in scientific lecture notes suggests that, if all motion in Earth's core ceased, its magnetic field
+would fade through diffusion over about thirty thousand years."
+
+Retain the subsequent clarification that this is a limiting case, not a forecast for a planet without rotation.
+
+Preserve both researchers' names in a tasteful, legible on-screen citation and retain the complete source reference
+in the video description and scientific evidence ledger.
+
+Regenerate only the affected narration segment, verify it through the authorized Gemini audio review and update the
+relevant timings.
+
+Going forward, I authorize similar minor narration refinements autonomously where they improve the viewer's
+experience without altering scientific meaning, source fidelity, attribution or legal compliance.
+
+Continue production without waiting for further approval on such editorial refinements.

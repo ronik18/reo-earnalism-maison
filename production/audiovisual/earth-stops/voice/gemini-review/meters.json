@@ -135,21 +135,21 @@
    "silences_of_1.5s_or_more": [],
    "outside_limits": []
   },
-  "p08-t04": {
-   "crest_db": 22.42,
-   "peak_db": -1.877501,
-   "rms_db": -24.297174,
-   "noise_floor_db": -83.81897,
-   "duration_s": 52.11,
+  "p08-t05": {
+   "crest_db": 22.93,
+   "peak_db": -1.528864,
+   "rms_db": -24.463458,
+   "noise_floor_db": -83.998125,
+   "duration_s": 52.69,
    "pitch": {
-    "median_hz": 106.5,
-    "sd_semitones": 4.88,
-    "range_5_95_semitones": 15.05,
-    "voiced_frames": 2699
+    "median_hz": 103.9,
+    "sd_semitones": 4.7,
+    "range_5_95_semitones": 15.22,
+    "voiced_frames": 2674
    },
-   "wpm": 155,
-   "longest_pause_in_sentence_s": 0.24,
-   "longest_pause_where": "that | without at 3.28 s",
+   "wpm": 149,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "a | core, at 47.76 s",
    "silences_of_1.5s_or_more": [],
    "outside_limits": []
   },
