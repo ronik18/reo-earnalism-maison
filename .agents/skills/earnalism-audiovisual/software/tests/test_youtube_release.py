@@ -641,6 +641,70 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(y.Refused): self.run_upload()
         self.assertEqual(len(self.fake.calls), count)
 
+    def test_failed_lock_publication_never_dispatches_or_leaves_an_init_file(self):
+        from unittest.mock import patch
+        with patch.object(y.os, "link", side_effect=PermissionError("test publication refused")):
+            with self.assertRaisesRegex(y.Refused, "Private upload journal unavailable"):
+                self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+        self.assertFalse(self.ledger.exists())
+        self.assertFalse(Path(str(self.ledger) + ".lock").exists())
+        self.assertFalse(list(self.root.glob("*.lock.init-*")))
+
+    def test_unpublished_lock_creator_cannot_refuse_a_concurrent_first_upload(self):
+        """Force the old visible-but-unlocked sentinel interleaving, using fakes."""
+        import multiprocessing
+        import time
+        from unittest.mock import patch
+        ctx = multiprocessing.get_context("fork")
+        paused, release_creator, queue = ctx.Event(), ctx.Event(), ctx.Queue()
+        calls = self.root / "initialisation_fake_inserts.txt"
+        p, release, ledger = self.p, self.release, self.ledger
+        class Counted(Fake):
+            def __call__(inner, method, url, headers, body):
+                if method == "POST" and urlsplit(url).path.endswith("/videos"):
+                    with calls.open("a") as f: f.write("insert\n")
+                    time.sleep(0.1)  # deliberate slow fake writer; no network
+                return super().__call__(method, url, headers, body)
+        def worker(pause_creator):
+            original, first = y.fcntl.flock, True
+            def controlled_flock(fd, operation):
+                nonlocal first
+                if pause_creator and first:
+                    first = False
+                    paused.set()
+                    if not release_creator.wait(10):
+                        raise TimeoutError("test lock creator was not released")
+                return original(fd, operation)
+            try:
+                with patch.object(y.fcntl, "flock", controlled_flock):
+                    state = y.execute(p, ledger, Counted(release), lambda: {}, now=NOW, quota_limit=LIMITS)["state"]
+                queue.put((pause_creator, state))
+            except Exception as exc:
+                queue.put((pause_creator, type(exc).__name__ + ": " + str(exc)))
+        children = [ctx.Process(target=worker, args=(flag,)) for flag in (True, False)]
+        try:
+            children[0].start()
+            self.assertTrue(paused.wait(5))
+            children[1].start()
+            children[1].join(5)
+            self.assertEqual(children[1].exitcode, 0)
+            release_creator.set()
+            children[0].join(5)
+            self.assertEqual(children[0].exitcode, 0)
+            states = dict(queue.get(timeout=3) for _ in children)
+            self.assertEqual(calls.read_text().splitlines(), ["insert"])
+            self.assertEqual(y.reconcile(ledger)["quota"]["2026-12-16:video_uploads"]["settled"], 1)
+            self.assertEqual(states, {True: "verified", False: "verified"})
+            self.assertFalse(list(self.root.glob("*.lock.init-*")))
+            self.assertEqual(Path(str(ledger) + ".lock").stat().st_mode & 0o777, 0o600)
+        finally:
+            release_creator.set()
+            for child in children:
+                if child.pid is not None and child.is_alive(): child.terminate(); child.join(3)
+            queue.close()
+
+
     def test_separate_processes_share_one_upload_and_quota(self):
         import multiprocessing
         ctx = multiprocessing.get_context("fork")
