@@ -267,3 +267,44 @@ def test_align_sentences_several_replacements_and_a_split(mt):
     assert mt.align_sentences(old, old) == []
     with pytest.raises(SystemExit):                    # a sentence dropped
         mt.align_sentences(old, old[:2] + old[3:])
+
+
+# --- timing v4 (script v7.4): one sentence of passage 8 in the owner's wording, one take regenerated ---------------
+@pytest.fixture(scope="module")
+def doc4():
+    return json.loads((HERE.parent / "timing-v4.json").read_text(encoding="utf-8"))
+
+
+def test_v4_shots_hold_every_word_once_and_inputs_are_version_4(doc4):
+    assert doc4["words"]["count"] == 1358
+    words = []
+    for s in doc4["shots"]:
+        if s["first_word"]:
+            words += list(range(s["first_word"], s["last_word"] + 1))
+    assert words == list(range(1, 1359))
+    assert sum(s["frames"] for s in doc4["shots"]) == doc4["totals"]["master_frames"]
+    names = set(doc4["inputs_sha256"])
+    for need in ("script-v7.4.md", "script-v7.4-reading.md", "passages-v5.json", "takes-v4.json", "timing-overrides-v4.json"):
+        assert any(n.endswith(need) for n in names), need
+    assert not any(n.endswith(("takes-v3.json", "passages-v4.json")) for n in names)
+
+
+def test_v4_shot_39_speaks_the_owners_sentence_and_names_nobody(doc4):
+    s39 = next(s for s in doc4["shots"] if s["shot"] == 39)
+    said = " ".join(doc4["words"]["text"][s39["first_word"] - 1:s39["last_word"]])
+    assert said.startswith("A calculation in scientific lecture notes suggests that") and "Deguen" not in said
+    assert "Lasbleis" not in " ".join(doc4["words"]["text"])
+
+
+def test_v4_check_agrees_with_written_file_and_an_unknown_anchor_override_is_refused(mt):
+    mt.configure("4")
+    try:
+        text, rep, _d, _R = mt.build()
+        with pytest.raises(SystemExit):
+            mt.check_overrides({"schema": "earth-stops.timing-overrides/1", "anchors": {"39": {"one": {"word": "a"}}}}, set())
+    finally:
+        mt.configure("1")
+    assert text == (TIMING / "timing-v4.json").read_text(encoding="utf-8")
+    assert rep == (TIMING / "timing-v4-report.md").read_text(encoding="utf-8")
+    assert "the cue anchored on 'one' is placed on 'a'" in rep and "the cue anchored on 'no' is placed on 'all'" in rep
+

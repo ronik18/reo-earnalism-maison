@@ -70,8 +70,15 @@ def configure(version):
         OUT_JSON, OUT_REPORT = HERE / "timing-v3.json", HERE / "timing-v3-report.md"
         OVERRIDES = HERE / "timing-overrides-v3.json"
         return
+    if version == "4":      # script v7.4 (the owner's passage 8 sentence of 17 Dec 2026) and the takes of takes-v4.json
+        VERSION, NAME, PASSAGES, READING = "4", "timing-v4", "passages-v5.json", "script-v7.4-reading.md"
+        SCRIPT_NEW, N_WORDS = "script-v7.4.md", 1358
+        TAKE = json.loads((TAKES / "takes-v4.json").read_text(encoding="utf-8"))["selected"]
+        OUT_JSON, OUT_REPORT = HERE / "timing-v4.json", HERE / "timing-v4-report.md"
+        OVERRIDES = HERE / "timing-overrides-v4.json"
+        return
     if version != "2":
-        raise SystemExit(f"STOP: no timing version {version!r} (1, 2 or 3)")
+        raise SystemExit(f"STOP: no timing version {version!r} (1, 2, 3 or 4)")
     VERSION, NAME, PASSAGES, READING = "2", "timing-v2", "passages-v2.json", "script-v7.1-reading.md"
     SCRIPT_NEW, N_WORDS = "script-v7.1.md", 1395
     TAKE = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
@@ -132,7 +139,7 @@ def check_overrides(ov, pause_ids):
         return {}
     if not isinstance(ov, dict) or ov.get("schema") != "earth-stops.timing-overrides/1":
         fail("timing-overrides.json: schema must be earth-stops.timing-overrides/1")
-    extra = set(ov) - {"schema", "pauses", "mv1_stop", "moving_cap"}
+    extra = set(ov) - {"schema", "pauses", "mv1_stop", "moving_cap", "anchors"}
     if extra:
         fail(f"timing-overrides.json: unknown keys {sorted(extra)}")
     if ov.get("mv1_stop", "word") != "word":
@@ -141,6 +148,14 @@ def check_overrides(ov, pause_ids):
     if mc is not None and (not isinstance(mc, dict) or set(mc) != {"s", "by", "at", "reason"} or not isinstance(mc["s"], (int, float))
                            or not 45.0 <= mc["s"] <= 50.0 or not mc["reason"]):
         fail("timing-overrides: moving_cap needs s (45 to 50), by, at and reason, and nothing else")
+    # anchors: a plan cue's anchor word that a later script no longer speaks, mapped to the word that took its place
+    for shot, m in (ov.get("anchors") or {}).items():
+        if not str(shot).isdigit() or not isinstance(m, dict) or not m:
+            fail(f"timing-overrides.json: anchors needs shot numbers and a map for each, not {shot!r}")
+        for old, o in m.items():
+            if not isinstance(o, dict) or set(o) != {"word", "by", "at", "reason"} or not all(
+                    isinstance(o[k], str) and o[k] for k in o):
+                fail(f"timing-overrides.json: anchor {old!r} of shot {shot} needs word, by, at and reason, and nothing else")
     out = {}
     for pid, o in (ov.get("pauses") or {}).items():
         if pid not in pause_ids:
@@ -233,7 +248,7 @@ def load_inputs():
     files = [EARTH / "direction-manifest-v4.md", EARTH / READING, EARTH / "script-v7.md",
              EARTH / "check-manifest.py", VOICE / PASSAGES, TAKES / "takes.json"]
     if SCRIPT_NEW:
-        files += [EARTH / SCRIPT_NEW, TAKES / ("takes-v3.json" if VERSION == "3" else "takes-v2.json")]
+        files += [EARTH / SCRIPT_NEW, TAKES / {"3": "takes-v3.json", "4": "takes-v4.json"}.get(VERSION, "takes-v2.json")]
     files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [TAKES / f"{p}-{take(p)}.mp3" for p in pids]
     overrides = None
     if OVERRIDES.is_file():
@@ -481,6 +496,8 @@ def rules(inp, doc, aux):
     gaps = {}
     standstill = None
     cue_log = {}
+    moved = (inp.get("overrides") or {}).get("anchors") or {}
+    anchors_moved = []
     for s, o in zip(shots, cm.shots):
         n = s["shot"]
         r2 = cm.rows2[n]
@@ -496,7 +513,10 @@ def rules(inp, doc, aux):
                     beyond += 1
                     t = None
             else:
-                hits = [j for j in range(o["w"]) if norm(words[w0 + j]) == norm(anchor)] if w0 is not None else []
+                spoken = (moved.get(str(n)) or {}).get(anchor, {}).get("word", anchor)
+                if spoken != anchor:
+                    anchors_moved.append((n, anchor, spoken))
+                hits = [j for j in range(o["w"]) if norm(words[w0 + j]) == norm(spoken)] if w0 is not None else []
                 if hits:
                     j = min(hits, key=lambda j: (abs(0.4 * j - off), j))
                     t = m_start[w0 + j] / 1000
@@ -516,6 +536,7 @@ def rules(inp, doc, aux):
         if g > worst[0]:
             worst = (g, n)
     out["rd1"] = (worst, resolved, unres, tcues, beyond)
+    out["anchors_moved"] = anchors_moved
     out["gaps"] = gaps
     card_start = shots[-1]["start_s"]
     out["standstill"] = None if standstill is None else card_start - standstill
@@ -649,6 +670,9 @@ def report(inp, doc, aux, R):
     for p in doc["pauses"]:
         if "override" in p:
             L.append(f"- {p['id']} override by {p['override']['by']} ({p['override']['at']}): plan {p['planned_ms'] / 1000:.1f} s, applied {p['applied_ms'] / 1000:.1f} s. {p['override']['reason']}")
+    for n, old_word, new_word in R.get("anchors_moved") or []:
+        o = inp["overrides"]["anchors"][str(n)][old_word]
+        L.append(f"- Shot {n:02d}: the cue anchored on '{old_word}' is placed on '{new_word}' ({o['by']}, {o['at']}): {o['reason']}")
     ins = [p for p in doc["pauses"] if p["note"].startswith("inside")]
     for p in ins:
         L.append(f"- {p['id']} falls inside a passage: the voice left {p['measured_ms'] / 1000:.2f} s against {p['planned_ms'] / 1000:.1f} s planned. Audio not cut; "

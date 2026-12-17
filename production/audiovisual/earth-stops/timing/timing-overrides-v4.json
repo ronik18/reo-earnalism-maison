@@ -1,0 +1,28 @@
+{
+ "schema": "earth-stops.timing-overrides/1",
+ "pauses": {
+  "P12": {
+   "ms": 2000,
+   "by": "root",
+   "at": "2026-12-17T08:14Z",
+   "reason": "the plan's 1.5 s closing hold left 'not at a standstill' on screen 2.82 s before the end card at the measured voice; the plan's rule is at least 3.0 s (decision N-9); the hold is lengthened, the audio is untouched"
+  }
+ },
+ "mv1_stop": "word",
+ "anchors": {
+  "39": {
+   "one": {
+    "word": "a",
+    "by": "root",
+    "at": "2026-12-17T19:45Z",
+    "reason": "script v7.4 (owner's wording, 17 December 2026, change C36) no longer speaks this word in the sentence of shot 39; the cue keeps its place in the sentence (direction-manifest-v4-amendment-4.md)"
+   },
+   "no": {
+    "word": "all",
+    "by": "root",
+    "at": "2026-12-17T19:45Z",
+    "reason": "script v7.4 (owner's wording, 17 December 2026, change C36) no longer speaks this word in the sentence of shot 39; the cue keeps its place in the sentence (direction-manifest-v4-amendment-4.md)"
+   }
+  }
+ }
+}
