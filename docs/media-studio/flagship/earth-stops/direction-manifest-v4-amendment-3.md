@@ -1,8 +1,10 @@
 # Shot plan v4, amendment 3: three plate rows the round 7 review found wrong or undecided (root, 17 December 2026)
 
-Status: DRAFT by root, 17 December 2026, 17:51 UTC. Not adopted until an independent reader has read it (it goes to the
-reviewer of Earth round 8 with the plates). Plan v4 (`direction-manifest-v4.md`) and amendments 1 and 2 are unchanged.
-No picture is accepted by this file.
+Status: ADOPTED by root, 17 December 2026, 21:17 UTC, after the independent reader of Earth round 8 part two read it
+against the renders (`docs/media-studio/render/evidence/earth-ref-stills-review-round8b-20261217.md`: the PL-1 and
+PL-9 sentences match what is rendered; the PL-13 item matches the cause of its defect S5, which stays open and is a
+picture defect, not a plan defect). Drafted by root at 17:51 UTC. Plan v4 (`direction-manifest-v4.md`) and amendments
+1 and 2 are unchanged. No picture is accepted by this file.
 
 ## Why
 
