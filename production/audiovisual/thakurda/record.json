@@ -531888,6 +531888,25 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-17T03:19:32.036574+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round4-20261217",
+        "reason": "refused at the RunPod balance preflight before any pod (workflow run 49966176591); round 4 is rebuilt as two smaller legs",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-17T03:19:32.558794+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-v2-f01s008-round4-20261217",
+        "reason": "refused at the RunPod balance preflight before any pod (workflow run 49966176591); round 4 is rebuilt as two smaller legs"
+      },
+      "result": "superseded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
