@@ -369,7 +369,7 @@ Not verified here: the supervisor's private file for CC-009 was not opened; the 
 
 The supervisor reports that the four output hashes of leg b bind to its four review rows, two without a high defect. That matches the record (`d880c506`). No pick and no sign-off has been made; the reviewer's ratings stand as rated; round 3 remains the third and last iteration of the contract. Paid Gemini calls stay blocked and the US$8 soft and US$10 monthly limits are unchanged.
 
-## Audit handoff reviewed through `9607a308` (relayed by the owner, received 2026-12-17T03:55Z, dispositioned 2026-12-17T04:00Z)
+## Audit handoff reviewed through `9607a308` (relayed by the owner, received 2026-12-17T03:55Z, dispositioned 2026-12-17T03:58Z)
 
 ### RS-001 / ACT-021 (P2, code): blank `shot_traits` such as `"."` passed the required check. ACCEPTED, fixed.
 

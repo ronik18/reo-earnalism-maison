@@ -1,13 +1,13 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T03:59:30Z",
+  "heartbeat_at": "2026-12-17T03:59:50Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "98d86c67e096ece518c7eea008cd3c6ed8f70014",
+  "head_when_written": "eb149a00a6bac99282b5238002d92243d79c87f5",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T04:08Z",
+  "checkpoint_at": "2026-12-17T03:59Z",
   "next_package": "G3",
-  "next_step": "G3 (Thakurda Version 2, scene f01s008): round 4, which the owner asked for (\"One more shot for 4,5,7\"; outside the contract's three iterations), is done and recorded in production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json (rounds 1 to 3: round-results-20261217.json). Three candidates, one per shot, each independently reviewed, 0 clean; shots 5 and 7 now have a candidate without a high defect, shot 4 does not (the foreground neighbour's hair is black, the canon gives short grey). Nine of ten shots have a candidate without a high defect. No pick, adopt, sign-off, clip or master. Waiting on the owner for shot 4: accept as it is, another attempt (the RunPod balance allows only a one-candidate request), or stop. Not waiting on the owner: shot_traits and shot_noun are in the Thakurda world bible since 04:08Z; consider picks through `choose` for the nine shots under the pick hand-over of 6 Dec 2026. RunPod rows of the scene are settled at the workflow's estimates; the owner reads the console bill for modal-settle. The supervisor's findings RS-001 (blank shot_traits such as '.' not refused) and CC-010 (two criteria in the traceability CSV) are dispositioned in supervision/CODEX_FINDINGS.md.",
+  "next_step": "G3 (Thakurda Version 2, scene f01s008): round 4, which the owner asked for (\"One more shot for 4,5,7\"; outside the contract's three iterations), is done and recorded in production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json (rounds 1 to 3: round-results-20261217.json). Three candidates, one per shot, each independently reviewed, 0 clean; shots 5 and 7 now have a candidate without a high defect, shot 4 does not (the foreground neighbour's hair is black, the canon gives short grey). Nine of ten shots have a candidate without a high defect. No pick, adopt, sign-off, clip or master. Waiting on the owner for shot 4: accept as it is, another attempt (the RunPod balance allows only a one-candidate request), or stop. Not waiting on the owner: shot_traits and shot_noun are in the Thakurda world bible since 03:59Z; consider picks through `choose` for the nine shots under the pick hand-over of 6 Dec 2026. RunPod rows of the scene are settled at the workflow's estimates; the owner reads the console bill for modal-settle. The supervisor's findings RS-001 (blank shot_traits such as '.' not refused) and CC-010 (two criteria in the traceability CSV) are dispositioned in supervision/CODEX_FINDINGS.md.",
   "agents_running": [],
   "package_status_counts": {
     "VERIFIED": 5,
