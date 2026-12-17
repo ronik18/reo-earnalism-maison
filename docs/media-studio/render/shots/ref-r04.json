@@ -50,13 +50,17 @@
  "render": {
   "width": 1920,
   "height": 1080,
-  "samples": 48
+  "samples": 48,
+  "adaptive_threshold": 0.005
  },
  "layers": {
   "stars": true
  },
  "stars": {
-  "strength": 0.5,
+  "strength": 1.4,
   "density": 0.9
+ },
+ "surface": {
+  "saturation": 0.85
  }
 }

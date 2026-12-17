@@ -115,7 +115,7 @@ Maker's notes. I built this, so nothing here is a review or an acceptance.
 | `shots/ref-r01.json` .. `ref-r06.json` | Six original framings, one per reference attribute (see table); `move-r01.json` (12-frame timing test); `measure-flattening.json` |
 | `author_shots.py` | Turns "camera over lon/lat at distance d, Sun over lon/lat" into the vectors the JSON holds; regenerates the six `ref-*` files |
 | `fetch_earth_data.py`, `prepare_earth_data.py`, `derive_cloud_map.py`, `derive_water_mask.py` | Pinned fetch, then derived maps (method in each docstring; `assets.md` sections 8 to 13) |
-| `tests/test_scene_spec.py` | 61 tests, no Blender |
+| `tests/test_scene_spec.py` | 107 tests (61 in round 1), no Blender |
 | `earth_spin.py` | Older single-shot script (720p test shot A). Left unchanged. **`earth_scene.py` is canonical for new shots.** |
 | `evidence/earth-ref-stills-contact.jpg` | Contact sheet of OUR six stills only (no reference image), 6 x 640x360 |
 
@@ -180,3 +180,90 @@ discriminate to better than about 1/200.
 - Cloud cover is an estimate derived from a baked composite, not NASA's cloud-only layer (blocked host); no cloud poleward of about 70 degrees; one date.
 - No 8k day map (original throttled), all maps 3840 px. No relief/bump, no ocean waves, no aurora, no refraction, no Sun disc or lens glare, no multiple scattering in the atmosphere, no real day/night calendar.
 - No GPU job was started. No audio, no colour grade, no compositor pass, no 1080x1920 master. Rights: licence recorded, clearance pending.
+
+
+---
+
+# Earth scene, round 2 (2026-12-17, after the independent review)
+
+Maker's notes. Changes are in the scene and the shot specs; no image was retouched. Stills: `final2` in the scratch folder, 1920x1080, 48 samples
+(R06: 160), adaptive threshold 0.005. Our six stills only: `evidence/earth-ref-stills-contact-round2.jpg` (the round-1 sheet is kept).
+Pairs (reference left): `/tmp/claude-0/s/225564268549/scratchpad/render/compare/r0N.jpg`; round 1 pairs are `r0N-round1.jpg`. References stay private.
+
+## What changed
+- **Sun and atmosphere.** `sun_disc` (emissive sphere in the Sun direction, radiance E/solid angle, 0.53 degree diameter, hidden from shadow, glossy and diffuse rays),
+  `bloom` (Blender compositor Glare in the same scene file, threshold 3.0 so only the disc blooms), `atmosphere.warm_layer`, thinner blue layer
+  (shell 1.03, scale height 0.0022 default, 0.005 in R02/R03), `view_transform`. R02 puts the Sun 0.0 to 2 degrees above the limb (tested); R03 puts it 0.4 degrees below.
+- **Glint.** `water.roughness_water` 0.30, `level_water` 0.12 (were about 0.1 and 0.5); R01 reframed so the disc is 82 percent of frame height (tested), centred.
+- **Clouds.** Derived alpha floor 0.12 (was 0.06), gamma 1.3, detail noise (scale 90, strength 0.45) for fine edges, albedo 0.8 (was white), opacity 0.72, cloud shadows kept.
+- **Terminator and lights.** Night lights suppressed over water by the derived water mask (`night_lights.suppress_water`); smoothstep on N.S kept; the teal patch was NOT a day/night
+  blend: it was volume (atmosphere) sampling noise, see "R06" below.
+- **Grain and highlights.** 48 samples with adaptive threshold 0.005 and denoise; `surface.saturation` 0.85 for the desert yellow; Standard view transform for day views,
+  AgX for R05 (night lights roll off; strength 0.6, gamma 1.6).
+
+## Modelled versus art-directed (so a claim ledger can cite it; recorded in the spec keys named)
+| Item | Status | Spec key |
+|---|---|---|
+| WGS 84 flattening, axial tilt 23.44, west-to-east spin, one Sun direction | modelled | `axis`, fixed constants |
+| Blue layer: single scattering, per-channel extinction 1 : 2.6 : 5.9 (Rayleigh-like, wavelength^-4 trend), exponential fall-off with height | modelled (simplified; no multiple scattering, no ozone) | `atmosphere.rayleigh_rgb`, `density`, `scale_height` |
+| Scale heights and densities (0.005 and 10 in R02 and R03; 0.0022 and 22 default) | art-directed (real scale height is 8.5 km = 0.0013 R; the shell is exaggerated for visibility) | `atmosphere.*` |
+| Warm low layer under the blue | ART-DIRECTED stand-in for aerosol and troposphere reddening, not computed from a radiative-transfer model | `atmosphere.warm_layer` |
+| Sun disc size and radiance | modelled (0.53 degrees, E/Omega); colour (1.0, 0.96, 0.9) chosen | `sun_disc` |
+| Bloom | art-directed (compositor Glare, threshold 3.0, strength 0.03) | `bloom` |
+| Terminator softness (smoothstep on N.S) | modelled shape, widths chosen | `night_lights` |
+| Night-light tint, floor, gamma, ambient, over-water suppression | art-directed from data placement (placement is data; colour is a choice) | `night_lights.*` |
+| Cloud pattern | data-derived estimate; detail noise, gamma, opacity, albedo are art-directed | `clouds.*` |
+| Surface saturation 0.85, exposure, view transform, stars | art-directed | `surface`, `view_transform`, `stars` |
+
+## Measured, round 2 (4 CPUs, no GPU; the machine was idle except where noted)
+| Still | Samples | Seconds | Note |
+|---|---|---|---|
+| ref-r01 | 48 | 181.1 | |
+| ref-r02 | 48 | 285.9 | |
+| ref-r03 | 48 | 236.8 | |
+| ref-r04 | 48 | 374.0 | |
+| ref-r05 | 48 | 286.5 | |
+| ref-r06 | 160 | 891.4 | 48 samples took 285.6 s (volume_bounces 0) and still showed mottle |
+| ref-r06 at 48 samples, volume_bounces 1 (round-2 first attempt) | 48 | 378.0 | mottle |
+
+## Review defects: status (5 high, 9 medium, 7 low; names from `evidence/earth-ref-stills-review-20261217.md`)
+High
+1. R01 blown glint disc: **fixed** (soft smear, below clipping, in the 1080p still; checked in Standard).
+2. R02 no Sun, no warm scattering: **fixed in kind, partly in degree** (Sun disc at the limb, bloom, warm band under blue; the reference's band is brighter and more saturated and has a red glare, which we do not have).
+3. R03 no twilight gradient: **partly fixed** (a warm-to-blue gradient exists in thin layers; it is much dimmer and narrower than the reference's orange).
+4. R04 overexposed smeared clouds: **partly fixed** (lower albedo and density, surface shows through, shadows; still soft at 2 to 3 px per source pixel because the source is 3840 px).
+5. R06 mottled patch: **fixed at 160 samples** (cause was atmosphere volume noise, not a texture blend; at 48 samples it remained). A faint blue grain is still visible on close inspection.
+Medium
+- R01 cloud whiteness and no cloud shadow: **fixed** (albedo 0.8, shadows on). R01 desert saturation: **fixed** (0.85; still yellower than the reference).
+- R02 glow twice too thick: **partly fixed** (scale height 0.005 against the previous shell; still thicker than the real atmosphere). R02 speckle: **fixed** (adaptive 0.005 at 48 samples; no grain seen).
+- R03 neon rim and width: **partly fixed** (rim is narrower and warm-edged; not measured against the real thickness). R03 milky surface: **fixed** (dark surface).
+- R04 cloud shadow: **fixed**. R05 clipped highlights: **partly fixed** (strength 0.6 plus AgX; the Nile and the Gulf still reach near-white at the cores).
+- R06 washed day side and green-yellow cast: **partly fixed** (saturation 0.85; atmosphere haze unchanged on the day side).
+Low
+- R01 globe size: **fixed** (82 percent). R01 empty poles: **not fixed** (no data poleward of 70 degrees).
+- R02 faint lights: **not fixed** (a few small lights remain). R04 faint stars: **fixed** (strength 1.4, density 0.9). R04 glint at the frame edge: **not fixed** (a soft glint remains at the bottom of the frame).
+- R05 warm tint: **not fixed** (a choice; the reference is cool). R05 weak land separation and hot spot on the crescent: **partly fixed** (ambient 0.02; a small bright spot remains on the crescent).
+- R06 soft cloud blob at the bottom edge: **not fixed**. R06 sparse European lights: **not fixed** (data limit). R06 clipped Nile lights: **partly fixed**.
+
+## Per-view notes, round 2 (maker's, not a review)
+- **R01: COMPARABLE on geometry, geography, glint and colour; BELOW on cloud fine structure.** The disc fills 82 percent, glint is soft, clouds have grey tones and shadows; the reference has finer swirls.
+- **R02: BELOW, nearer.** Has an actual edge-on sunrise with Sun disc, bloom, blue over a pale-warm band; the reference is brighter, thinner and a saturated orange-red with a red glare.
+- **R03: BELOW.** A twilight gradient exists but is dim and narrow next to the reference's wide orange to blue layers.
+- **R04: BELOW, nearer.** Clouds no longer hide the land; they are soft and blobby at this magnification.
+- **R05: AT on restraint and placement.** Roll-off is better; a hot spot on the crescent and a warm tint remain.
+- **R06: AT.** Day/night separation and lights are in place; the patch is smooth at 160 samples; faint blue grain; day side still pale.
+Nothing is ABOVE its reference. Not checked: audio, vertical masters, claim ledger, long-run stability beyond 8 frames.
+
+## Not done / refused in round 2
+- 8k day map, 8k cloud layer and cloud-only layer: not obtained. Wikimedia originals answered HTTP 429 on one polite attempt each (05:35:57Z, 05:37:27Z, 05:38:58Z); NASA image hosts remain refused by the proxy (403) and were not worked around. The derived cloud layer was kept (`assets.md` section 14).
+- No polar caps or polar cloud; no red glare or lens streaks; no refraction; no multiple scattering; no GPU job; no paid call.
+
+## Stability and render capacity, round 2 (for the render-capacity decision)
+`shots/move-r01.json` (rewritten for round 2): the R01 framing, 8 consecutive frames at 1920x1080, 48 samples, adaptive 0.005, fixed seed (`use_animated_seed` off), spin 24 deg/s = 1 degree per frame, cloud shell drifting 3 deg/s faster. Same frame 1 with seed 7 (`move-r01-seed7`, kept in scratch) for the noise estimate. Numbers are mean absolute differences in 8-bit units over the 30 percent of pixels that are the disc.
+- Seconds per frame: 196.7, 216.2, 264.1, 203.2, 203.8, 199.2, 199.5, 188.0; mean 208.8 s (1670.5 s for 8 frames).
+- Consecutive frames differ by 19.7 (19.99 falling to 19.47), whole frame 5.9. Same frame, two seeds: 2.43 on the disc (0.73 whole frame). So at 1 degree per frame the sampling noise is about an eighth of the motion signal; at a film's slow 0.1 to 0.3 degrees per frame the motion difference falls to roughly 2 to 6 on the disc, the same size as the 2.4 noise, so noise would be visible as shimmer.
+- Second difference: 32.4, 1.64 times the first difference. Motion of about 10 px per frame is far beyond the detail's correlation length, so this metric does not separate noise from motion here; I did not build a motion-compensated test. I did not look at the frames as a clip (stills only; no encode).
+- Does fixed seed plus the denoiser remove flicker? Not shown. A fixed seed makes the noise pattern a fixed screen-space pattern, so the surface slides under static grain instead of the grain changing; that is not flicker but is not clean either, and the two-seed difference of 2.43 says the residual noise is about 1 percent of full scale on average. I did not run a higher sample count on this framing, so I cannot say what count is flicker-free; my estimate is 96 or more samples for slow full-disc shots, and 160 or more for any frame with the terminator or the atmosphere limb in view (R06 at 48 samples still showed blotchy atmosphere noise, at 160 it did not; a 192-sample 960x540 check was smooth).
+- CPU hours for 60 s (1440 frames) at 24 fps on this machine (4 CPUs): 1440 x 208.8 s = 83.5 h at 48 samples for a full-disc R01-like shot. Time scales about linearly with samples (my assumption): 96 samples about 167 h, 160 samples about 280 h; R06-like frames at 160 samples took 891 s each, so 60 s would be 357 h. No GPU job was started; the GPU speed-up is an estimate only.
+
+Reproduce R06 as accepted-by-maker: `earth_scene.py shots/ref-r06.json OUT --data DATA --still 1 --res 1920 1080 --samples 160` (the spec file itself carries 48; `--samples` overrides it).

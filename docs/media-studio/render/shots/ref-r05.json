@@ -50,7 +50,14 @@
  "render": {
   "width": 1920,
   "height": 1080,
-  "samples": 48
+  "samples": 48,
+  "adaptive_threshold": 0.005
  },
- "layers": {}
+ "layers": {},
+ "night_lights": {
+  "strength": 0.6,
+  "gamma": 1.6,
+  "ambient": 0.02
+ },
+ "view_transform": "AgX"
 }

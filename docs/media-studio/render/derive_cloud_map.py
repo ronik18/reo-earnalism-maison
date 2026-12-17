@@ -10,7 +10,7 @@ Method (an estimate, NOT NASA's own cloud-only layer; I did not find one that th
   The cloudy image is clear surface plus white cloud:  C = a*W + (1-a)*S   with W the cloud colour (0.96).
   Per pixel a = (C - S) / (W - S) in linear light, using the channel where the clear surface S is darkest
   (the widest gap, so surface differences between the two products leak in least), clipped to 0..1.
-  Values below 0.06 are set to zero and the rest rescaled, then a 0.6 px blur. Where the clear surface is
+  Values below 0.12 are set to zero and the rest rescaled, then a 0.6 px blur. Where the clear surface is
   itself bright in every channel (darkest channel above 0.35 linear: ice caps, Greenland) cloud cannot be
   separated from snow and a = 0. Poleward of 60 deg the result is faded to zero at 72 deg. Those regions get
   no cloud, which is the honest limit of the method.
@@ -27,7 +27,7 @@ def srgb_to_lin(x):
     return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 
 
-def derive(cloudy, clear, white=0.96, floor=0.06, ice_min=0.35):
+def derive(cloudy, clear, white=0.96, floor=0.12, ice_min=0.35):
     c = srgb_to_lin(np.asarray(cloudy, dtype=np.float64) / 255.0)
     s = srgb_to_lin(np.asarray(clear, dtype=np.float64) / 255.0)
     w = srgb_to_lin(np.float64(white))

@@ -32,6 +32,9 @@ DATA_FILES = {
 }
 
 ENGINES = ("CYCLES",)
+VIEW_TRANSFORMS = ("Standard", "AgX", "Khronos PBR Neutral", "Filmic")
+BLOOM_TYPES = ("Fog Glow", "Bloom")
+SUN_ANGULAR_RADIUS_RAD = math.radians(0.53) / 2.0
 
 LAYERS = ("clouds", "cloud_shadows", "night_lights", "atmosphere", "specular", "stars")
 
@@ -109,7 +112,8 @@ def validate(spec, data_dir=None, require_files=True):
     """
     _check_keys("", spec, {"name", "seed", "camera", "sun", "axis", "start_lon_deg", "spin", "frames",
                            "render", "layers", "maps", "atmosphere", "night_lights", "clouds", "stars",
-                           "flattening", "exposure", "notes"},
+                           "flattening", "exposure", "notes", "view_transform", "sun_disc", "bloom", "surface",
+                           "water"},
                 required=("name", "camera", "sun", "frames", "render"))
     out = {}
     if not isinstance(spec["name"], str) or not spec["name"] or not all(c.isalnum() or c in "-_" for c in spec["name"]):
@@ -120,6 +124,10 @@ def validate(spec, data_dir=None, require_files=True):
     if not isinstance(out["notes"], str):
         raise SpecError("notes: expected a string")
     out["exposure"] = _num("exposure", spec.get("exposure", 0.0), lo=-6, hi=6)
+    vt = spec.get("view_transform", "Standard")
+    if vt not in VIEW_TRANSFORMS:
+        raise SpecError(f"view_transform: {vt!r} not in {VIEW_TRANSFORMS}")
+    out["view_transform"] = vt
 
     # camera
     c = spec["camera"]
@@ -171,7 +179,7 @@ def validate(spec, data_dir=None, require_files=True):
     # render
     r = spec["render"]
     _check_keys("render", r, {"width", "height", "samples", "engine", "denoise", "max_bounces", "volume_bounces",
-                              "film_transparent"}, required=("width", "height"))
+                              "film_transparent", "adaptive_threshold", "volume_step_rate"}, required=("width", "height"))
     out["render"] = {"width": _num("render.width", r["width"], lo=64, hi=7680, integer=True),
                      "height": _num("render.height", r["height"], lo=64, hi=4320, integer=True),
                      "samples": _num("render.samples", r.get("samples", 32), lo=1, hi=4096, integer=True),
@@ -179,7 +187,9 @@ def validate(spec, data_dir=None, require_files=True):
                      "denoise": _bool("render.denoise", r.get("denoise", True)),
                      "max_bounces": _num("render.max_bounces", r.get("max_bounces", 2), lo=0, hi=32, integer=True),
                      "volume_bounces": _num("render.volume_bounces", r.get("volume_bounces", 1), lo=0, hi=8, integer=True),
-                     "film_transparent": _bool("render.film_transparent", r.get("film_transparent", False))}
+                     "film_transparent": _bool("render.film_transparent", r.get("film_transparent", False)),
+                     "adaptive_threshold": _num("render.adaptive_threshold", r.get("adaptive_threshold", 0.01), lo=0.0, hi=0.2),
+                     "volume_step_rate": _num("render.volume_step_rate", r.get("volume_step_rate", 1.0), lo=0.05, hi=4.0)}
     if out["render"]["engine"] not in ENGINES:
         raise SpecError(f"render.engine: {out['render']['engine']!r} not in {ENGINES}")
 
@@ -210,34 +220,48 @@ def validate(spec, data_dir=None, require_files=True):
 
     # atmosphere
     at = spec.get("atmosphere", {})
-    _check_keys("atmosphere", at, {"shell_radius", "scale_height", "density", "rayleigh_rgb", "anisotropy"})
+    _check_keys("atmosphere", at, {"shell_radius", "scale_height", "density", "rayleigh_rgb", "anisotropy", "warm_layer"})
     rgb = _vec3("atmosphere.rayleigh_rgb", at.get("rayleigh_rgb", [0.17, 0.44, 1.0]))
-    out["atmosphere"] = {"shell_radius": _num("atmosphere.shell_radius", at.get("shell_radius", 1.035), lo=1.005, hi=1.2),
-                         "scale_height": _num("atmosphere.scale_height", at.get("scale_height", 0.0035), lo=0.0005, hi=0.05),
-                         "density": _num("atmosphere.density", at.get("density", 35.0), lo=0, hi=5000),
+    out["atmosphere"] = {"shell_radius": _num("atmosphere.shell_radius", at.get("shell_radius", 1.03), lo=1.005, hi=1.2),
+                         "scale_height": _num("atmosphere.scale_height", at.get("scale_height", 0.0022), lo=0.0005, hi=0.05),
+                         "density": _num("atmosphere.density", at.get("density", 22.0), lo=0, hi=5000),
                          "rayleigh_rgb": rgb,
                          "anisotropy": _num("atmosphere.anisotropy", at.get("anisotropy", 0.0), lo=-0.9, hi=0.9)}
+    wl = at.get("warm_layer", {})
+    _check_keys("atmosphere.warm_layer", wl, {"density", "scale_height", "rgb", "anisotropy"})
+    out["atmosphere"]["warm_layer"] = {
+        "density": _num("atmosphere.warm_layer.density", wl.get("density", 0.0), lo=0, hi=5000),
+        "scale_height": _num("atmosphere.warm_layer.scale_height", wl.get("scale_height", 0.0012), lo=0.0002, hi=0.02),
+        "rgb": _vec3("atmosphere.warm_layer.rgb", wl.get("rgb", [1.0, 0.42, 0.12])),
+        "anisotropy": _num("atmosphere.warm_layer.anisotropy", wl.get("anisotropy", 0.6), lo=-0.9, hi=0.9)}
+    if any(x < 0 for x in out["atmosphere"]["warm_layer"]["rgb"]) or any(x < 0 for x in rgb):
+        raise SpecError("atmosphere: colour components must not be negative")
     # night lights
     nl = spec.get("night_lights", {})
-    _check_keys("night_lights", nl, {"strength", "terminator_cos_full", "terminator_cos_zero", "gamma", "floor", "ceiling", "ambient"})
+    _check_keys("night_lights", nl, {"strength", "terminator_cos_full", "terminator_cos_zero", "gamma", "floor", "ceiling", "ambient", "suppress_water"})
     out["night_lights"] = {"strength": _num("night_lights.strength", nl.get("strength", 0.8), lo=0, hi=50),
                            "terminator_cos_full": _num("night_lights.terminator_cos_full", nl.get("terminator_cos_full", -0.12), lo=-1, hi=1),
                            "terminator_cos_zero": _num("night_lights.terminator_cos_zero", nl.get("terminator_cos_zero", 0.03), lo=-1, hi=1),
                            "gamma": _num("night_lights.gamma", nl.get("gamma", 1.5), lo=0.2, hi=4),
                            "floor": _num("night_lights.floor", nl.get("floor", 0.02), lo=0, hi=1),
                            "ceiling": _num("night_lights.ceiling", nl.get("ceiling", 0.6), lo=0, hi=1),
-                           "ambient": _num("night_lights.ambient", nl.get("ambient", 0.012), lo=0, hi=0.2)}
+                           "ambient": _num("night_lights.ambient", nl.get("ambient", 0.012), lo=0, hi=0.2),
+                           "suppress_water": _bool("night_lights.suppress_water", nl.get("suppress_water", True))}
     if out["night_lights"]["floor"] >= out["night_lights"]["ceiling"]:
         raise SpecError("night_lights: floor must be below ceiling")
     if out["night_lights"]["terminator_cos_full"] >= out["night_lights"]["terminator_cos_zero"]:
         raise SpecError("night_lights: terminator_cos_full must be below terminator_cos_zero")
     # clouds
     cl = spec.get("clouds", {})
-    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "shadow_offset_note"})
-    out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.006), lo=1.0005, hi=1.05),
-                     "opacity": _num("clouds.opacity", cl.get("opacity", 0.95), lo=0, hi=1),
-                     "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.08), lo=0, hi=1),
-                     "contrast_hi": _num("clouds.contrast_hi", cl.get("contrast_hi", 0.92), lo=0, hi=1)}
+    _check_keys("clouds", cl, {"shell_radius", "opacity", "contrast_lo", "contrast_hi", "albedo", "gamma", "detail_scale", "detail_strength"})
+    out["clouds"] = {"shell_radius": _num("clouds.shell_radius", cl.get("shell_radius", 1.01), lo=1.0005, hi=1.05),
+                     "opacity": _num("clouds.opacity", cl.get("opacity", 0.72), lo=0, hi=1),
+                     "contrast_lo": _num("clouds.contrast_lo", cl.get("contrast_lo", 0.14), lo=0, hi=1),
+                     "contrast_hi": _num("clouds.contrast_hi", cl.get("contrast_hi", 1.0), lo=0, hi=1),
+                     "albedo": _num("clouds.albedo", cl.get("albedo", 0.8), lo=0.05, hi=1),
+                     "gamma": _num("clouds.gamma", cl.get("gamma", 1.3), lo=0.3, hi=4),
+                     "detail_scale": _num("clouds.detail_scale", cl.get("detail_scale", 90.0), lo=1, hi=2000),
+                     "detail_strength": _num("clouds.detail_strength", cl.get("detail_strength", 0.45), lo=0, hi=1)}
     if out["clouds"]["contrast_lo"] >= out["clouds"]["contrast_hi"]:
         raise SpecError("clouds: contrast_lo must be below contrast_hi")
     # stars
@@ -246,6 +270,31 @@ def validate(spec, data_dir=None, require_files=True):
     out["stars"] = {"strength": _num("stars.strength", st.get("strength", 0.6), lo=0, hi=10),
                     "density": _num("stars.density", st.get("density", 0.885), lo=0.5, hi=0.99)}
 
+    # sun disc and bloom (compositor), surface grade, water/specular
+    sd = spec.get("sun_disc", {})
+    _check_keys("sun_disc", sd, {"enabled", "distance", "scale"})
+    out["sun_disc"] = {"enabled": _bool("sun_disc.enabled", sd.get("enabled", False)),
+                       "distance": _num("sun_disc.distance", sd.get("distance", 400.0), lo=50, hi=900),
+                       "scale": _num("sun_disc.scale", sd.get("scale", 1.0), lo=0.1, hi=20)}
+    bl = spec.get("bloom", {})
+    _check_keys("bloom", bl, {"enabled", "type", "threshold", "strength", "size"})
+    out["bloom"] = {"enabled": _bool("bloom.enabled", bl.get("enabled", False)),
+                    "type": bl.get("type", "Fog Glow"),
+                    "threshold": _num("bloom.threshold", bl.get("threshold", 2.0), lo=0, hi=1e6),
+                    "strength": _num("bloom.strength", bl.get("strength", 0.2), lo=0, hi=1),
+                    "size": _num("bloom.size", bl.get("size", 0.5), lo=0, hi=1)}
+    if out["bloom"]["type"] not in BLOOM_TYPES:
+        raise SpecError(f"bloom.type: {out['bloom']['type']!r} not in {BLOOM_TYPES}")
+    sf = spec.get("surface", {})
+    _check_keys("surface", sf, {"saturation", "value"})
+    out["surface"] = {"saturation": _num("surface.saturation", sf.get("saturation", 1.0), lo=0, hi=2),
+                      "value": _num("surface.value", sf.get("value", 1.0), lo=0.1, hi=2)}
+    wt = spec.get("water", {})
+    _check_keys("water", wt, {"roughness_water", "roughness_land", "level_water", "level_land"})
+    out["water"] = {"roughness_water": _num("water.roughness_water", wt.get("roughness_water", 0.30), lo=0.02, hi=1),
+                    "roughness_land": _num("water.roughness_land", wt.get("roughness_land", 0.75), lo=0.02, hi=1),
+                    "level_water": _num("water.level_water", wt.get("level_water", 0.12), lo=0, hi=1),
+                    "level_land": _num("water.level_land", wt.get("level_land", 0.2), lo=0, hi=1)}
     if layers["cloud_shadows"] and not layers["clouds"]:
         raise SpecError("layers: cloud_shadows needs clouds")
     if layers["specular"] and not (maps["day"] in ("day_4k", "day_8k")):
@@ -271,7 +320,7 @@ def required_files(v):
         need.append("clouds")
     if v["layers"]["night_lights"]:
         need.append("night")
-    if v["layers"]["specular"]:
+    if v["layers"]["specular"] or (v["layers"]["night_lights"] and v["night_lights"]["suppress_water"]):
         need.append("water_mask")
     return need
 
@@ -414,3 +463,19 @@ def camera_basis(cam):
     u2 = [-sa * r[i] + ca * u[i] for i in range(3)]
     b = [-x for x in f]
     return [[r2[i], u2[i], b[i]] for i in range(3)]
+
+
+def sun_disc_radiance(strength):
+    """Emission strength that makes a disc of the Sun's angular size deliver `strength` W/m2: L = E / Omega."""
+    omega = math.pi * math.sin(SUN_ANGULAR_RADIUS_RAD) ** 2
+    return strength / omega
+
+
+def sun_disc_world(v):
+    d = v["sun_disc"]["distance"]
+    return [x * d for x in v["sun"]["direction"]]
+
+
+def sun_disc_radius(v):
+    """World radius of the disc so that it subtends the Sun's angular radius (x scale) at its distance."""
+    return v["sun_disc"]["distance"] * math.tan(SUN_ANGULAR_RADIUS_RAD) * v["sun_disc"]["scale"]

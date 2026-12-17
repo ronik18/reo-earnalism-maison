@@ -50,7 +50,12 @@
  "render": {
   "width": 1920,
   "height": 1080,
-  "samples": 48
+  "samples": 48,
+  "adaptive_threshold": 0.005,
+  "volume_bounces": 0
  },
- "layers": {}
+ "layers": {},
+ "surface": {
+  "saturation": 0.85
+ }
 }

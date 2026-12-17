@@ -159,7 +159,7 @@ Generic User-Agent `render-lane-fetch/1.0 (automated; low volume)`. No TLS or pr
 | Day colour map | `land_shallow_topo_3840.jpg` | `File:Land shallow topo 2048.jpg` (section 1) | 1,105,175 | `2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6` |
 | Cloud composite (input only) | `raw/cloud_composite_3840.jpg` | `File:Land ocean ice cloud hires.jpg` | 2,818,328 | `4dd4d32a751f4efb4f65e1a7d619fc872e65869c6bedf5d5b22479fe7a4b7944` |
 | Night lights | `night_lights.jpg` | `File:The earth at night.jpg` | 683,992 | `b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb` |
-| Cloud cover (derived) | `clouds_map.png` | derived from the two maps above by `derive_cloud_map.py` | 3,573,718 | `ebd1270b81d11ba83ac4aa70b5d2d380a8b9f942bc17e25ef118b559588dafcd` |
+| Cloud cover (derived) | `clouds_map.png` | derived from the two maps above by `derive_cloud_map.py` | 3,396,868 | `1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59` (round 2, floor 0.12; round 1 was 3,573,718 bytes, `ebd1270b81d11ba83ac4aa70b5d2d380a8b9f942bc17e25ef118b559588dafcd`) |
 | Water mask (derived) | `water_mask.png` | derived from the day map by `derive_water_mask.py` | 179,299 | `0effdef30924cbe8836375b6dee5d2e401564c7cd4aa6f04c5aa0220d7aab85f` |
 
 The three downloaded files are pinned in `fetch_earth_data.py` (it checks size and sha256, exits non-zero on mismatch).
@@ -182,8 +182,8 @@ here, not pinned in code. All three downloads are Commons' own 3840 px thumbnail
   were not rate limited (the Commons API answered "too many requests" for most of the session).
 - Therefore `clouds_map.png` is an ESTIMATE of cloud cover obtained from the composite and the cloud-free day map: for each pixel
   `a = (C - S) / (W - S)` in linear light, with C the cloudy pixel, S the clear surface, W = 0.96, using the channel where S is
-  darkest, floor 0.06, no cloud where the clear surface is already bright (ice) and a fade to zero between 60 and 72 degrees of
-  latitude (method and weaknesses are in the docstring of `derive_cloud_map.py`). Mean alpha 0.224. It is not NASA's own cloud layer.
+  darkest, floor 0.12 (round 2; round 1 used 0.06), no cloud where the clear surface is already bright (ice) and a fade to zero between 60 and 72 degrees of
+  latitude (method and weaknesses are in the docstring of `derive_cloud_map.py`). Mean alpha 0.211 (round 2; 0.224 in round 1). It is not NASA's own cloud layer.
   Visible faults: edges of cloud over desert and coast are noisy, thin cirrus is under-estimated, and there are no clouds poleward of
   about 70 degrees. The pattern (swirls, fronts, tropical clusters) is real weather from the composite's date, not invented.
 - Resolution: 3840 px wide. Close views look soft (section 12).
@@ -225,3 +225,19 @@ every attempt, a background retry with 100 s gaps was still failing when this wa
 at most one 429. NASA hosts `assets.science.nasa.gov` and `svs.gsfc.nasa.gov` returned HTTP 403 from the proxy (one request each);
 `science.nasa.gov` returned 200 for the two pages above. No host was probed beyond that. Attribution line (section 4) is unchanged
 and should now also credit NASA Earth Observatory for the night lights ("Earth at night", Suomi NPP VIIRS).
+
+## 14. Round 2 data attempts, 2026-12-17
+
+One polite single attempt per original, no retry loop, no other host tried:
+
+| Time (UTC) | File | Request | Result |
+|---|---|---|---|
+| 05:35:57 | day map original (21600 px, 57.6 MB) | upload.wikimedia.org | HTTP 429 |
+| 05:37:27 | night map original (13500 px, 7.8 MB) | upload.wikimedia.org | HTTP 429 |
+| 05:38:58 | cloud composite original (8192 px) | upload.wikimedia.org | HTTP 429 |
+
+NASA image hosts remained refused by the proxy (HTTP 403, round 1); not retried and not worked around. Outcome: no 8k day map and no cloud-only
+layer. The derived cloud layer is kept but rebuilt with a higher floor (0.12): the round-1 floor let desert speckle through as thin cloud
+alpha, which produced the teal mottled patch at the R06 terminator. The scene adds fine detail noise on top of the derived alpha
+(`clouds.detail_scale`, `detail_strength`); that detail is invented texture, not data, and is recorded as art-directed in the README.
+Water mask unchanged (`water_mask.png`, sha256 `0effdef3...` as in the table in section 8).

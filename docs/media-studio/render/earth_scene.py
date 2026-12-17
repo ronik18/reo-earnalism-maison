@@ -80,6 +80,8 @@ def build_and_render(v, data_dir, out_dir, frames):
     sc.cycles.max_bounces = r['max_bounces']
     sc.cycles.transparent_max_bounces = 12
     sc.cycles.volume_bounces = r['volume_bounces']
+    sc.cycles.volume_step_rate = r['volume_step_rate']
+    sc.cycles.volume_preview_step_rate = r['volume_step_rate']
     sc.cycles.seed = v['seed']
     sc.cycles.use_animated_seed = False
     sc.render.resolution_x, sc.render.resolution_y = r['width'], r['height']
@@ -88,7 +90,10 @@ def build_and_render(v, data_dir, out_dir, frames):
     sc.render.film_transparent = r['film_transparent']
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_depth = '16' if r['film_transparent'] else '8'
-    sc.view_settings.view_transform = 'Standard'
+    sc.view_settings.view_transform = v['view_transform']
+    sc.view_settings.look = 'None'
+    sc.cycles.adaptive_threshold = r['adaptive_threshold']
+    sc.cycles.use_adaptive_sampling = r['adaptive_threshold'] > 0
     sc.view_settings.exposure = v['exposure']
     os.makedirs(out_dir, exist_ok=True)
 
@@ -176,14 +181,17 @@ def build_and_render(v, data_dir, out_dir, frames):
     bsdf.inputs['Roughness'].default_value = 0.7
     uv = uv_from_object(N, L)
     day = image_node(N, v['maps']['day'], True)
-    L.new(uv, day.inputs['Vector']); L.new(day.outputs['Color'], bsdf.inputs['Base Color'])
+    L.new(uv, day.inputs['Vector'])
+    hs = N.new("ShaderNodeHueSaturation")      # art-directed: desert/vegetation saturation and value trim
+    hs.inputs['Saturation'].default_value = v['surface']['saturation']; hs.inputs['Value'].default_value = v['surface']['value']
+    L.new(day.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
     if layers['specular']:
         wm = image_node(N, 'water_mask', False)
         L.new(uv, wm.inputs['Vector'])
-        rr = N.new("ShaderNodeMapRange"); rr.inputs['To Min'].default_value = 0.72; rr.inputs['To Max'].default_value = 0.22
+        rr = N.new("ShaderNodeMapRange"); rr.inputs['To Min'].default_value = v['water']['roughness_land']; rr.inputs['To Max'].default_value = v['water']['roughness_water']
         L.new(wm.outputs['Color'], rr.inputs['Value'])   # mask is grey: red channel feeds Value
         L.new(rr.outputs['Result'], bsdf.inputs['Roughness'])
-        ior = N.new("ShaderNodeMapRange"); ior.inputs['To Min'].default_value = 0.25; ior.inputs['To Max'].default_value = 0.28
+        ior = N.new("ShaderNodeMapRange"); ior.inputs['To Min'].default_value = v['water']['level_land']; ior.inputs['To Max'].default_value = v['water']['level_water']
         L.new(wm.outputs['Color'], ior.inputs['Value'])
         L.new(ior.outputs['Result'], bsdf.inputs['Specular IOR Level'])
     else:
@@ -213,7 +221,16 @@ def build_and_render(v, data_dir, out_dir, frames):
         sc2.inputs[0].default_value = (1.0, 0.80, 0.52)      # warm sodium-lamp tint, a restrained choice
         sm = N.new("ShaderNodeMath"); sm.operation = 'MULTIPLY'
         L.new(gm.outputs[0], sm.inputs[0]); L.new(msk.outputs['Result'], sm.inputs[1])
-        L.new(sm.outputs[0], sc2.inputs['Scale'])
+        if v['night_lights']['suppress_water']:      # no emission over open water (offshore flares and ships are dropped)
+            wm2 = image_node(N, 'water_mask', False); L.new(uv, wm2.inputs['Vector'])
+            wsep = N.new("ShaderNodeRGBToBW"); L.new(wm2.outputs['Color'], wsep.inputs['Color'])
+            land = N.new("ShaderNodeMapRange"); land.inputs['From Min'].default_value = 0.25; land.inputs['From Max'].default_value = 0.0
+            L.new(wsep.outputs[0], land.inputs['Value'])
+            sm2 = N.new("ShaderNodeMath"); sm2.operation = 'MULTIPLY'
+            L.new(sm.outputs[0], sm2.inputs[0]); L.new(land.outputs['Result'], sm2.inputs[1])
+            L.new(sm2.outputs[0], sc2.inputs['Scale'])
+        else:
+            L.new(sm.outputs[0], sc2.inputs['Scale'])
         # very faint dark-side tone from the day colours (stand-in for airglow/earthshine; invented level)
         amb = N.new("ShaderNodeVectorMath"); amb.operation = 'SCALE'
         amb.inputs['Scale'].default_value = v['night_lights']['ambient']
@@ -236,7 +253,7 @@ def build_and_render(v, data_dir, out_dir, frames):
         cm = bpy.data.materials.new("CloudMat"); cloud.data.materials.append(cm)
         N, L = nodes_for(cm)
         out = N.new("ShaderNodeOutputMaterial")
-        cb = N.new("ShaderNodeBsdfDiffuse"); cb.inputs['Color'].default_value = (0.96, 0.97, 0.98, 1)
+        cb = N.new("ShaderNodeBsdfDiffuse"); a_ = v['clouds']['albedo']; cb.inputs['Color'].default_value = (a_, a_, a_ * 1.01 if a_ < 0.99 else a_, 1)
         tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
         rmp = N.new("ShaderNodeMapRange")
         rmp.inputs['From Min'].default_value = v['clouds']['contrast_lo']; rmp.inputs['From Max'].default_value = v['clouds']['contrast_hi']
@@ -246,7 +263,19 @@ def build_and_render(v, data_dir, out_dir, frames):
             ct = image_node(N, 'clouds', False)
             L.new(uvc, ct.inputs['Vector'])
             amt = N.new("ShaderNodeRGBToBW"); L.new(ct.outputs['Color'], amt.inputs['Color'])
-            L.new(amt.outputs[0], rmp.inputs['Value'])
+            gam = N.new("ShaderNodeMath"); gam.operation = 'POWER'; gam.inputs[1].default_value = v['clouds']['gamma']
+            L.new(amt.outputs[0], gam.inputs[0])
+            # fine detail: a high-frequency noise modulates the alpha so edges break up (art-directed, not data)
+            tcd = N.new("ShaderNodeTexCoord")
+            dn_ = N.new("ShaderNodeTexNoise"); dn_.inputs['Scale'].default_value = v['clouds']['detail_scale']
+            dn_.inputs['Detail'].default_value = 5; dn_.inputs['Roughness'].default_value = 0.6
+            L.new(tcd.outputs['Object'], dn_.inputs['Vector'])
+            md = N.new("ShaderNodeMapRange"); md.inputs['To Min'].default_value = 1.0 - v['clouds']['detail_strength']
+            md.inputs['To Max'].default_value = 1.0 + v['clouds']['detail_strength']
+            L.new(dn_.outputs['Fac'], md.inputs['Value'])
+            mm = N.new("ShaderNodeMath"); mm.operation = 'MULTIPLY'
+            L.new(gam.outputs[0], mm.inputs[0]); L.new(md.outputs['Result'], mm.inputs[1])
+            L.new(mm.outputs[0], rmp.inputs['Value'])
         else:   # INVENTED procedural cloud pattern, not data
             tc = N.new("ShaderNodeTexCoord")
             cn = N.new("ShaderNodeTexNoise"); cn.inputs['Scale'].default_value = 4.5; cn.inputs['Detail'].default_value = 6
@@ -264,22 +293,36 @@ def build_and_render(v, data_dir, out_dir, frames):
         N, L = nodes_for(am)
         out = N.new("ShaderNodeOutputMaterial")
         tc = N.new("ShaderNodeTexCoord")
-        ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
-        alt = N.new("ShaderNodeMath"); alt.operation = 'SUBTRACT'; alt.inputs[1].default_value = 1.0
-        alt.use_clamp = False
-        mxh = N.new("ShaderNodeMath"); mxh.operation = 'MAXIMUM'; mxh.inputs[1].default_value = 0.0
-        dv = N.new("ShaderNodeMath"); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = a['scale_height']
-        ng = N.new("ShaderNodeMath"); ng.operation = 'MULTIPLY'; ng.inputs[1].default_value = -1.0
-        ex = N.new("ShaderNodeMath"); ex.operation = 'EXPONENT'
-        dn = N.new("ShaderNodeMath"); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = a['density']
+        def density(scale_h, dens):
+            """density(r) = dens * exp(-max(r - 1, 0) / scale_h), r from the object-space radius (equatorial radius = 1)."""
+            ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+            alt = N.new("ShaderNodeMath"); alt.operation = 'SUBTRACT'; alt.inputs[1].default_value = 1.0
+            mxh = N.new("ShaderNodeMath"); mxh.operation = 'MAXIMUM'; mxh.inputs[1].default_value = 0.0
+            dv = N.new("ShaderNodeMath"); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = scale_h
+            ng = N.new("ShaderNodeMath"); ng.operation = 'MULTIPLY'; ng.inputs[1].default_value = -1.0
+            ex = N.new("ShaderNodeMath"); ex.operation = 'EXPONENT'
+            dn = N.new("ShaderNodeMath"); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = dens
+            L.new(tc.outputs['Object'], ln.inputs[0]); L.new(ln.outputs['Value'], alt.inputs[0])
+            L.new(alt.outputs[0], mxh.inputs[0]); L.new(mxh.outputs[0], dv.inputs[0])
+            L.new(dv.outputs[0], ng.inputs[0]); L.new(ng.outputs[0], ex.inputs[0]); L.new(ex.outputs[0], dn.inputs[0])
+            return dn.outputs[0]
+        # blue Rayleigh-like layer (modelled: per-channel extinction ratio, exponential fall-off with height)
         vs = N.new("ShaderNodeVolumeScatter")
         vs.inputs['Color'].default_value = (*a['rayleigh_rgb'], 1.0)
         vs.inputs['Anisotropy'].default_value = a['anisotropy']
-        L.new(tc.outputs['Object'], ln.inputs[0]); L.new(ln.outputs['Value'], alt.inputs[0])
-        L.new(alt.outputs[0], mxh.inputs[0]); L.new(mxh.outputs[0], dv.inputs[0])
-        L.new(dv.outputs[0], ng.inputs[0]); L.new(ng.outputs[0], ex.inputs[0])
-        L.new(ex.outputs[0], dn.inputs[0]); L.new(dn.outputs[0], vs.inputs['Density'])
-        L.new(vs.outputs[0], out.inputs['Volume'])
+        L.new(density(a['scale_height'], a['density']), vs.inputs['Density'])
+        wl = a['warm_layer']
+        if wl['density'] > 0:
+            # warm low band (ART-DIRECTED stand-in for the aerosol/troposphere layer that reddens a low Sun): a thinner,
+            # denser layer with a warm albedo and forward scattering; not derived from a radiative-transfer model
+            vw = N.new("ShaderNodeVolumeScatter")
+            vw.inputs['Color'].default_value = (*wl['rgb'], 1.0); vw.inputs['Anisotropy'].default_value = wl['anisotropy']
+            L.new(density(wl['scale_height'], wl['density']), vw.inputs['Density'])
+            addv = N.new("ShaderNodeAddShader")
+            L.new(vs.outputs[0], addv.inputs[0]); L.new(vw.outputs[0], addv.inputs[1])
+            L.new(addv.outputs[0], out.inputs['Volume'])
+        else:
+            L.new(vs.outputs[0], out.inputs['Volume'])
         atm.visible_shadow = False
         atm.visible_glossy = False
 
@@ -287,6 +330,31 @@ def build_and_render(v, data_dir, out_dir, frames):
     sun = bpy.data.lights.new("Sun", 'SUN'); sun.energy = v['sun']['strength']; sun.angle = math.radians(0.53)
     so = bpy.data.objects.new("Sun", sun); sc.collection.objects.link(so)
     so.rotation_euler = Vector([-x for x in sun_dir]).to_track_quat('-Z', 'Y').to_euler()
+    if v['sun_disc']['enabled']:
+        # visible Sun: a small emissive sphere in the Sun direction with the physical radiance of the Sun
+        # (E / solid angle), world-fixed, invisible to shadow rays so it does not change the lighting
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=ES.sun_disc_radius(v), segments=48, ring_count=24, location=tuple(ES.sun_disc_world(v)))
+        disc = bpy.context.object; disc.name = "SunDisc"
+        dm = bpy.data.materials.new("SunDiscMat"); disc.data.materials.append(dm)
+        N, L = nodes_for(dm)
+        o_ = N.new("ShaderNodeOutputMaterial"); em_ = N.new("ShaderNodeEmission")
+        em_.inputs['Color'].default_value = (1.0, 0.96, 0.9, 1.0)
+        em_.inputs['Strength'].default_value = ES.sun_disc_radiance(v['sun']['strength'])
+        L.new(em_.outputs[0], o_.inputs['Surface'])
+        disc.visible_shadow = False; disc.visible_glossy = False; disc.visible_diffuse = False; disc.visible_transmission = False
+    if v['bloom']['enabled']:
+        ng_ = bpy.data.node_groups.new("EarthComp", 'CompositorNodeTree')
+        sc.compositing_node_group = ng_
+        ng_.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        rl = ng_.nodes.new('CompositorNodeRLayers')
+        gl = ng_.nodes.new('CompositorNodeGlare')
+        go = ng_.nodes.new('NodeGroupOutput')
+        gl.inputs['Type'].default_value = v['bloom']['type']
+        gl.inputs['Threshold'].default_value = v['bloom']['threshold']
+        gl.inputs['Strength'].default_value = v['bloom']['strength']
+        gl.inputs['Size'].default_value = v['bloom']['size']
+        ng_.links.new(rl.outputs['Image'], gl.inputs['Image'])
+        ng_.links.new(gl.outputs['Image'], go.inputs[0])
     c = v['camera']
     cam = bpy.data.cameras.new("Cam"); cam.sensor_width = c['sensor_mm']; cam.lens = c['lens_mm']
     cam.clip_start = 0.05; cam.clip_end = 1000

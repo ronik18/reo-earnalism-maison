@@ -227,3 +227,153 @@ def test_every_shot_file_validates(path):
 def test_measurement_shot_has_no_tilt_and_keeps_wgs84():
     v = ES.load(os.path.join(os.path.dirname(HERE), "shots", "measure-flattening.json"), require_files=False)
     assert v["axis"]["tilt_deg"] == 0.0 and v["flattening"] == ES.WGS84_FLATTENING and "ortho_scale" in v["camera"]
+
+
+# ---- round 2 keys: each new key has a default, a valid value and refusals ----
+def test_round2_defaults():
+    v = ok()
+    assert v["view_transform"] == "Standard"
+    assert v["sun_disc"] == {"enabled": False, "distance": 400.0, "scale": 1.0}
+    assert v["bloom"]["enabled"] is False and v["bloom"]["type"] == "Fog Glow"
+    assert v["surface"] == {"saturation": 1.0, "value": 1.0}
+    assert v["atmosphere"]["warm_layer"]["density"] == 0.0           # warm band is off unless a shot asks for it
+    assert v["night_lights"]["suppress_water"] is True
+    assert v["render"]["adaptive_threshold"] == 0.01
+    assert v["clouds"]["albedo"] == 0.8 and v["clouds"]["opacity"] == 0.72
+    assert v["water"]["roughness_water"] == 0.30 and v["water"]["level_water"] == 0.12
+
+
+def _set(path, value):
+    s = base()
+    d = s
+    for k in path[:-1]:
+        d = d.setdefault(k, {})
+    d[path[-1]] = value
+    return s
+
+
+@pytest.mark.parametrize("path,value", [
+    (("view_transform",), "Filmicc"),
+    (("view_transform",), 3),
+    (("sun_disc", "enabled"), "yes"),
+    (("sun_disc", "distance"), 10),
+    (("sun_disc", "scale"), 0),
+    (("sun_disc", "radius"), 1),
+    (("bloom", "type"), "Streaks"),
+    (("bloom", "strength"), 1.5),
+    (("bloom", "threshold"), -1),
+    (("bloom", "colour"), 1),
+    (("surface", "saturation"), 3),
+    (("surface", "hue"), 0),
+    (("water", "roughness_water"), 0.0),
+    (("water", "level_water"), 2),
+    (("water", "gloss"), 1),
+    (("atmosphere", "warm_layer", "density"), -1),
+    (("atmosphere", "warm_layer", "rgb"), [1, -0.2, 0]),
+    (("atmosphere", "warm_layer", "rgb"), [1, 0]),
+    (("atmosphere", "warm_layer", "extra"), 1),
+    (("atmosphere", "warm_layer", "scale_height"), 0.0),
+    (("atmosphere", "rayleigh_rgb"), [0.1, -0.1, 1.0]),
+    (("clouds", "albedo"), 0.0),
+    (("clouds", "gamma"), 0),
+    (("clouds", "detail_strength"), 1.5),
+    (("night_lights", "suppress_water"), 1),
+    (("render", "adaptive_threshold"), -0.1),
+])
+def test_round2_keys_refuse_bad_values(path, value):
+    with pytest.raises(ES.SpecError):
+        ES.validate(_set(path, value), require_files=False)
+
+
+@pytest.mark.parametrize("path,value", [
+    (("view_transform",), "AgX"), (("view_transform",), "Khronos PBR Neutral"),
+    (("sun_disc", "enabled"), True), (("bloom", "enabled"), True), (("bloom", "type"), "Bloom"),
+    (("surface", "saturation"), 0.85), (("water", "roughness_water"), 0.4),
+    (("atmosphere", "warm_layer", "density"), 120.0), (("atmosphere", "warm_layer", "rgb"), [1, 0.3, 0.05]),
+    (("clouds", "albedo"), 0.7), (("night_lights", "suppress_water"), False),
+])
+def test_round2_keys_accept_good_values(path, value):
+    v = ES.validate(_set(path, value), require_files=False)
+    d = v
+    for k in path:
+        d = d[k]
+    assert d == value
+
+
+def test_water_mask_needed_for_suppressed_night_lights(tmp_path):
+    s = base(); s["layers"]["night_lights"] = True
+    (tmp_path / ES.DATA_FILES["day_4k"]).write_bytes(b"x"); (tmp_path / ES.DATA_FILES["night"]).write_bytes(b"x")
+    with pytest.raises(ES.SpecError, match="water_mask"):
+        ES.validate(s, data_dir=str(tmp_path))
+    s["night_lights"] = {"suppress_water": False}
+    ES.validate(s, data_dir=str(tmp_path))
+
+
+def test_sun_disc_is_physical():
+    # radiance x solid angle recovers the lamp's irradiance; the disc subtends the Sun's 0.53 deg diameter
+    omega = math.pi * math.sin(ES.SUN_ANGULAR_RADIUS_RAD) ** 2
+    assert ES.sun_disc_radiance(5.0) * omega == pytest.approx(5.0)
+    s = base(); s["sun_disc"] = {"enabled": True, "distance": 400.0}
+    v = ok(s)
+    assert math.degrees(2 * math.atan(ES.sun_disc_radius(v) / 400.0)) == pytest.approx(0.53, abs=1e-3)
+    p = ES.sun_disc_world(v)
+    assert math.sqrt(sum(x * x for x in p)) == pytest.approx(400.0)
+    assert [x / 400.0 for x in p] == pytest.approx(v["sun"]["direction"])
+
+
+def _shot(name):
+    return ES.load(os.path.join(os.path.dirname(HERE), "shots", name), require_files=False)
+
+
+def test_r02_is_an_edge_on_sunrise_with_the_sun_at_the_limb():
+    v = _shot("ref-r02.json")
+    cam = v["camera"]
+    r_cam = math.sqrt(sum(x * x for x in cam["position"]))
+    dip = math.degrees(math.acos(1.0 / r_cam))                      # geometric horizon below the local horizontal
+    up = [x / r_cam for x in cam["position"]]
+    s = v["sun"]["direction"]
+    elev = math.degrees(math.asin(sum(a * b for a, b in zip(up, s))))   # Sun elevation above the camera's local horizontal
+    assert v["sun_disc"]["enabled"] and v["bloom"]["enabled"]
+    assert -dip < elev < -dip + 2.0, (elev, dip)                    # visible, within 2 deg above the limb
+    assert v["atmosphere"]["warm_layer"]["density"] > 0
+    assert 1.05 < r_cam < 1.08                                      # ISS-like altitude, ~400 km
+
+
+def test_r03_sun_is_just_below_the_limb():
+    v = _shot("ref-r03.json")
+    cam = v["camera"]; r_cam = math.sqrt(sum(x * x for x in cam["position"]))
+    dip = math.degrees(math.acos(1.0 / r_cam))
+    up = [x / r_cam for x in cam["position"]]
+    elev = math.degrees(math.asin(sum(a * b for a, b in zip(up, v["sun"]["direction"]))))
+    assert elev < -dip - 0.0 and elev > -dip - 2.0
+    assert not v["sun_disc"]["enabled"] and v["atmosphere"]["warm_layer"]["density"] > 0
+
+
+def test_r01_disc_fills_80_to_85_percent_of_height():
+    v = _shot("ref-r01.json")
+    cam = v["camera"]; d = math.sqrt(sum(x * x for x in cam["position"]))
+    sensor_h = cam["sensor_mm"] * 9.0 / 16.0
+    half_v = math.atan(sensor_h / 2 / cam["lens_mm"])
+    frac = math.asin(1.0 / d) / half_v
+    assert 0.80 <= frac <= 0.85, frac
+
+
+def test_glint_is_soft_in_every_shot():
+    for p in SHOTS:
+        v = ES.load(p, require_files=False)
+        assert v["water"]["roughness_water"] >= 0.25 and v["water"]["level_water"] <= 0.15
+
+
+def test_volume_step_rate_default_and_range():
+    assert ok()["render"]["volume_step_rate"] == 1.0
+    for bad in (0.0, 9.0, "fast"):
+        s = base(); s["render"]["volume_step_rate"] = bad
+        with pytest.raises(ES.SpecError):
+            ES.validate(s, require_files=False)
+    s = base(); s["render"]["volume_step_rate"] = 0.25
+    assert ES.validate(s, require_files=False)["render"]["volume_step_rate"] == 0.25
+
+
+def test_r06_uses_single_scattering_atmosphere():
+    # round 2: one volume bounce made mottled noise over the terminator; R06 is authored with none
+    assert _shot("ref-r06.json")["render"]["volume_bounces"] == 0

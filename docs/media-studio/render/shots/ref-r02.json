@@ -1,7 +1,7 @@
 {
  "name": "ref-r02",
  "seed": 102,
- "notes": "Horizon view, looking east from 400 km, Sun at the limb. Attribute: thin layered atmosphere (R02).",
+ "notes": "Horizon view, looking east from 400 km, Sun disc 0.8 deg above the geometric limb. Attribute: thin layered atmosphere (R02).",
  "camera": {
   "position": [
    0.916462,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   -0.526243,
-   0.819152,
-   0.228162
+   -0.574895,
+   0.779338,
+   0.249256
   ],
   "strength": 5.0
  },
@@ -50,11 +50,33 @@
  "render": {
   "width": 1920,
   "height": 1080,
-  "samples": 48
+  "samples": 48,
+  "adaptive_threshold": 0.005
  },
  "layers": {},
  "atmosphere": {
-  "density": 60.0,
-  "anisotropy": 0.5
- }
+  "density": 10.0,
+  "scale_height": 0.005,
+  "anisotropy": 0.3,
+  "warm_layer": {
+   "density": 300.0,
+   "scale_height": 0.001,
+   "rgb": [
+    1.0,
+    0.3,
+    0.05
+   ],
+   "anisotropy": 0.4
+  }
+ },
+ "sun_disc": {
+  "enabled": true
+ },
+ "bloom": {
+  "enabled": true,
+  "threshold": 3.0,
+  "strength": 0.03,
+  "size": 0.5
+ },
+ "exposure": -1.2
 }

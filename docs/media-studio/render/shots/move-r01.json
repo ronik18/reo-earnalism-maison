@@ -1,17 +1,17 @@
 {
  "name": "move-r01",
  "seed": 101,
- "notes": "Moving-shot timing and stability test: ref-r01 framing, 12 consecutive frames, spin 24 deg/s (1 deg per frame), cloud shell drifts 3 deg/s east of the surface. Not a film shot.",
+ "notes": "Moving-shot stability test (round 2): ref-r01 framing, 8 consecutive frames, spin 24 deg/s (1 deg per frame), cloud shell drifts 3 deg/s east of the surface. Not a film shot.",
  "camera": {
   "position": [
-   10.400594,
-   10.028995,
-   -1.223483
+   7.388008,
+   7.124044,
+   -0.869095
   ],
   "target": [
-   -0.648754,
-   0.707107,
-   0.281279
+   0.0,
+   0.0,
+   0.0
   ],
   "lens_mm": 85,
   "up": [
@@ -45,13 +45,17 @@
  },
  "frames": {
   "start": 1,
-  "end": 12,
+  "end": 8,
   "fps": 24
  },
  "render": {
   "width": 1920,
   "height": 1080,
-  "samples": 48
+  "samples": 48,
+  "adaptive_threshold": 0.005
  },
- "layers": {}
+ "layers": {},
+ "surface": {
+  "saturation": 0.85
+ }
 }

@@ -54,7 +54,7 @@ def make(name, seed, cam_geo, target_geo, sun_geo, lens, up="north", roll=0.0, h
         "axis": axis, "start_lon_deg": lon_c,
         "spin": {"rate_deg_per_s": [[0.0, 0.0]]},
         "frames": {"start": 1, "end": 1, "fps": 24},
-        "render": {"width": 1920, "height": 1080, "samples": 48},
+        "render": {"width": 1920, "height": 1080, "samples": 48, "adaptive_threshold": 0.005},
         "layers": layers or {},
     }
     if extra:
@@ -71,36 +71,48 @@ def shift_target_right(spec, amount):
 
 SHOTS = []
 
-# R01: full disc, geometry, true geography, natural colour, real cloud cover. Africa / Europe / Indian Ocean,
-# globe left of centre, Sun from the right, thin crescent of night at the left limb.
-s = make("ref-r01", 101, (45.0, 12.0, 14.5), None, (68.0, 14.0), 85,
-         notes="Full disc, Afro-Eurasia, globe left of centre. Attribute: geometry, geography, colour, cloud cover (R01).")
-shift_target_right(s, 1.0)
-SHOTS.append(s)
+COMMON = {"surface": {"saturation": 0.85}}
 
-# R02: edge-on sunrise limb from orbital height (~400 km = 0.063 R), looking east, Sun about 15 deg below the camera horizon, just above the geometric limb.
-SHOTS.append(make("ref-r02", 102, (20.0, 0.0, 1.063), None, (20.0 + 90 + 15.0, 0.0), 35, up="radial",
-                  heading=90.0, pitch=10.5, extra={"atmosphere": {"density": 60.0, "anisotropy": 0.5}},
-                  notes="Horizon view, looking east from 400 km, Sun at the limb. Attribute: thin layered atmosphere (R02)."))
+# R01: full disc, geometry, true geography, natural colour, real cloud cover. Africa / Arabia / India, disc centred and
+# filling about 82 percent of the frame height, Sun from the right, glint kept below clipping.
+SHOTS.append(make("ref-r01", 101, (45.0, 12.0, 10.3), None, (68.0, 14.0), 85, extra=dict(COMMON),
+                  notes="Full disc, Afro-Eurasia, centred, about 82 percent of frame height. Attribute: geometry, geography, colour, cloud cover (R01)."))
 
-# R03: sunset limb, rolled horizon, wider lens, Sun below the limb, twilight gradient.
-SHOTS.append(make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 14.0, -4.0), 28, up="radial",
-                  roll=-8.0, heading=268.0, pitch=9.5, extra={"atmosphere": {"density": 50.0, "anisotropy": 0.5}},
-                  notes="Horizon view, looking west, Sun 14 deg below the camera horizontal, 8 deg roll, 8 deg roll. Attribute: twilight gradient, no neon halo (R03)."))
+# R02: edge-on sunrise limb from orbital height (~400 km = 0.063 R), looking east; the Sun is placed 0.8 deg above the
+# geometric limb, drawn as a disc with the Sun's real angular size, with a restrained compositor bloom.
+SHOTS.append(make("ref-r02", 102, (20.0, 0.0, 1.063), None, (20.0 + 90 + 18.8, 0.0), 35, up="radial",
+                  heading=90.0, pitch=10.5,
+                  extra={"atmosphere": {"density": 10.0, "scale_height": 0.005, "anisotropy": 0.3,
+                                        "warm_layer": {"density": 300.0, "scale_height": 0.0010, "rgb": [1.0, 0.30, 0.05], "anisotropy": 0.4}},
+                         "sun_disc": {"enabled": True}, "bloom": {"enabled": True, "threshold": 3.0, "strength": 0.03, "size": 0.5},
+                         "exposure": -1.2},
+                  notes="Horizon view, looking east from 400 km, Sun disc 0.8 deg above the geometric limb. Attribute: thin layered atmosphere (R02)."))
 
-# R04: oblique close view from 0.85 R above the surface, global cloud structure over real coastlines, stars on.
+# R03: sunset limb, rolled horizon, wider lens, Sun just below the limb (hidden), twilight gradient from the warm layer.
+SHOTS.append(make("ref-r03", 103, (105.0, 8.0, 1.063), None, (105.0 - 90 - 20.2, -4.0), 28, up="radial",
+                  roll=-8.0, heading=268.0, pitch=7.5,
+                  extra={"atmosphere": {"density": 10.0, "scale_height": 0.005, "anisotropy": 0.3,
+                                        "warm_layer": {"density": 300.0, "scale_height": 0.0010, "rgb": [1.0, 0.30, 0.05], "anisotropy": 0.4}},
+                         "bloom": {"enabled": False}, "exposure": -0.2},
+                  notes="Horizon view, looking west, Sun 0.4 deg below the geometric limb (not visible), 8 deg roll. Attribute: twilight gradient, no neon halo (R03)."))
+
+# R04: oblique close view from 0.9 R above the surface, global cloud structure over real coastlines, stars on.
 SHOTS.append(make("ref-r04", 104, (55.0, -6.0, 1.9), (88.0, 26.0, 1.0), (100.0, 10.0), 35,
                   layers={"stars": True},
-                  extra={"stars": {"strength": 0.5, "density": 0.9}},
+                  extra={"stars": {"strength": 1.4, "density": 0.9}, **COMMON},
                   notes="Oblique view over the Arabian Sea toward South Asia. Attribute: cloud structure over coastlines (R04)."))
 
 # R05: night side, restrained city lights; Sun behind the planet leaves a thin lit crescent at one limb.
 SHOTS.append(make("ref-r05", 105, (75.0, 30.0, 3.9), None, (75.0 + 168.0, -8.0), 35,
+                  extra={"night_lights": {"strength": 0.6, "gamma": 1.6, "ambient": 0.02}, "view_transform": "AgX"},
                   notes="Night side over Eurasia, Sun behind the planet. Attribute: night lights, restrained brightness (R05)."))
 
 # R06: terminator with city lights, oblique over the Mediterranean at dusk.
 SHOTS.append(make("ref-r06", 106, (12.0, 4.0, 2.3), (10.0, 40.0, 1.0), (12.0 - 88.0, 8.0), 40,
+                  extra=dict(COMMON),
                   notes="Dusk terminator across Europe and North Africa. Attribute: day/night boundary with city lights (R06)."))
+# Single scattering only: with one volume bounce the atmosphere gives mottled noise over the terminator (diagnosed round 2).
+SHOTS[-1]["render"]["volume_bounces"] = 0
 
 
 def main():
