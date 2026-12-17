@@ -108,3 +108,11 @@ to the principal's release compliance record. No release is authorized here.
 
 No paid call, GPU job, reservation change, publication or claim of AV acceptance
 was made by this recovery package. Media-dependent ETA is pending byte delivery.
+
+## Verified recovery update, 17 December 2026
+
+Eleven private archives now verify; 765 distinct media hashes include 643 canonical matches. All 15 narration takes decode (44.1 kHz, 893.04 raw seconds); this is not listening acceptance. Fifty-nine of the 62 selected slots recover exact original hashes. Two missing touch-up assets were replayed locally using the recorded operations, with zero outside-mask pixel changes, but their hashes differ: they are NEW candidates, not recovered historical files. Both were viewed as native stills; complete film/acting/listening acceptance remains pending. Neither historical master was found.
+
+The Frost redo3 archive contains three verified images and a COMPLETE manifest whose input hash matches, contrary to the earlier no-output snapshot. This does not prove acceptance, live provider status or financial settlement; the integration owner must reconcile the outstanding reservation. No retry or ledger change was made.
+
+`prove/contract-v1.json` is an UNFROZEN, schema-valid Stories That Stay draft for production Version 2 (90 threshold, 80 dimension floor). Zero provider allocations permit offline preparation only. Principal must independently review and reconcile the bounded production estimate before freeze. See `recovery-validation-20261217.json`; all private media stays outside Git.

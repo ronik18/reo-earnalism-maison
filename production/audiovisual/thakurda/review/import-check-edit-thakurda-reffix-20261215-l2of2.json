@@ -1,6 +1,6 @@
 {
   "schema": "eav.import-check/1",
-  "check_version": 2,
+  "check_version": 3,
   "job": "edit-thakurda-reffix-20261215-l2of2",
   "ref_min": 0.4,
   "candidates": [
@@ -44,6 +44,28 @@
         }
       },
       "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 59898,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 1.0551054378326155,
+          "detail_ratio": 0.15331767008286726
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -89,6 +111,28 @@
         }
       },
       "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 59930,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 1.0156331506785925,
+          "detail_ratio": 0.1486806507862908
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -140,6 +184,26 @@
         }
       },
       "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 56882,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 5.6258728337064685,
+          "detail_ratio": 0.49702118193443207
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -191,6 +255,26 @@
         }
       },
       "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 57049,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 5.752000004203351,
+          "detail_ratio": 0.5076898735703032
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -242,6 +326,26 @@
         }
       },
       "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 86321,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 7.717941047145579,
+          "detail_ratio": 0.8164295979967816
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -293,6 +397,26 @@
         }
       },
       "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 86285,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 7.665318005177807,
+          "detail_ratio": 0.811037614202611
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}

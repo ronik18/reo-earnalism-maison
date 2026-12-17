@@ -1,0 +1,502 @@
+{
+  "schema": "eav.prove-contract/1",
+  "version": 1,
+  "title": "The Selfish Giant",
+  "production_prompt": "Premium production Version 2: source-faithful cinematic recovery, with new hashes for new files.",
+  "audience": {
+    "language": "en",
+    "description": "General literary viewers; platform audience classification pending."
+  },
+  "promise": "An emotionally concrete, coherent and source-faithful cinematic telling of Wilde’s story.",
+  "journey": [
+    "Garden joy",
+    "Exclusion and lasting winter",
+    "The boy and the Giant’s change",
+    "Shared garden and old age",
+    "Source-faithful final return and resolution"
+  ],
+  "requirements": [
+    {
+      "id": "R-ref-L01",
+      "area": "reference",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "meets or exceeds reference L01 for: mood, naturalistic light and contemplative posture; art direction, not the look of any particular novel's characters",
+      "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+      "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+    },
+    {
+      "id": "R-ref-L02",
+      "area": "reference",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "meets or exceeds reference L02 for: quiet interior composition, everyday gesture and period atmosphere",
+      "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+      "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+    },
+    {
+      "id": "R-source",
+      "area": "fact",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Use the exact recorded edition and all 32 source paragraphs; no invented quotation or plot.",
+      "threshold": "Zero unintended omission or altered meaning.",
+      "procedure": "Compare full narration and rendered story against the pinned source, source-comparison-20261217.json and plan.json."
+    },
+    {
+      "id": "R-cast",
+      "area": "consistency",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Preserve identity, age, relationships, props and seasonal continuity.",
+      "threshold": "No wrong character, anatomy, location or season.",
+      "procedure": "Native-size review of all 62 slots, 22 holds and three cross-scene substitutions; compare to approved bible."
+    },
+    {
+      "id": "R-motion",
+      "area": "animation",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Show natural native acting wherever character action or emotion carries the story.",
+      "threshold": "No camera pan substituted for acting or temporal identity drift.",
+      "procedure": "Full temporal playback of every shot, transition and complete master, recorded by independent reviewer with timecodes."
+    },
+    {
+      "id": "R-audio",
+      "area": "narration",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Preserve qualifying narration, pronunciation, expressive delivery, speaker distinctions and source alignment.",
+      "threshold": "No clipped words, omission, distracting artifact or unintended silence.",
+      "procedure": "Listen to every recovered take and full final mix; ASR and metrics alone do not pass."
+    },
+    {
+      "id": "R-score",
+      "area": "sound",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Use verified licensed score, motivated Foley and ambience with clear narration.",
+      "threshold": "No masking, clipping, abrupt cue boundary or unresolved sound provenance.",
+      "procedure": "Full listening, loudness/true-peak checks and hash-bound licence/provenance review."
+    },
+    {
+      "id": "R-pixels",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Keep frozen originals immutable and preserve all pixels outside authorised masks and boxes exactly.",
+      "threshold": "Zero outside-pixel changes, including alpha/mode; no stale report.",
+      "procedure": "Hash originals/derivatives; current import/check line and adversarial freeze/mask regressions."
+    },
+    {
+      "id": "R-rights",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Clear the actual audiovisual adaptation, voice, visuals, score, attribution and disclosures for applicable jurisdictions and destinations.",
+      "threshold": "No unresolved material rights or accuracy issue.",
+      "procedure": "Principal release compliance record with real evidence; Reader or audiobook clearance does not imply AV release authority."
+    },
+    {
+      "id": "R-review",
+      "area": "visual",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Inspect the exact complete master against the frozen Stories That Stay rubric.",
+      "threshold": "At least 90 overall and 80 per dimension, all hard gates pass and zero critical/high defects.",
+      "procedure": "Independent full audiovisual playback at native resolution plus the owner viewer gate; no stills, unit tests or self-scores as substitutes."
+    },
+    {
+      "id": "R-delivery",
+      "area": "platform",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Deliver landscape and independently composed vertical packages, accurate captions, metadata, thumbnail and credits.",
+      "threshold": "Readable captions, truthful metadata and exact registered master hashes.",
+      "procedure": "Export QC and mobile viewing per composition; publication waits for applicable owner authority."
+    },
+    {
+      "id": "R-version",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Register every new master and replayed derivative under its own actual hash.",
+      "threshold": "Never alias a reassembly to either missing historical master.",
+      "procedure": "Verify bytes and hashes; preserve historical records unchanged."
+    },
+    {
+      "id": "R-ST-H1",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Edition, translation and adaptation rights are cleared for each jurisdiction.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H2",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Alignment with the source text is exact where the title requires it.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H3",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No invented quotation or plot change unless it is labelled and authorised.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H4",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No wrong relationship, location, prop or person; no overacting.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H5",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No unintended narration omission; narration and character dialogue are told apart.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H6",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    }
+  ],
+  "rejection_criteria": [
+    {
+      "id": "X-C1",
+      "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+    },
+    {
+      "id": "X-C2",
+      "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+    },
+    {
+      "id": "X-C3",
+      "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+    },
+    {
+      "id": "X-C4",
+      "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+    },
+    {
+      "id": "X-C5",
+      "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible, expressive and correctly pronounced; the mix is meaningful; captions are source-bound and in sync; the complete playback of both output compositions is heard, and an automatic speech transcript alone never accepts audio."
+    },
+    {
+      "id": "X-C6",
+      "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+    },
+    {
+      "id": "X-C7",
+      "text": "Release: The exact candidate was reviewed end to end by a person, not by snippets, scores, CI or model agreement; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+    },
+    {
+      "id": "X-ST-H1",
+      "text": "Stories That Stay: Edition, translation and adaptation rights are cleared for each jurisdiction."
+    },
+    {
+      "id": "X-ST-H2",
+      "text": "Stories That Stay: Alignment with the source text is exact where the title requires it."
+    },
+    {
+      "id": "X-ST-H3",
+      "text": "Stories That Stay: No invented quotation or plot change unless it is labelled and authorised."
+    },
+    {
+      "id": "X-ST-H4",
+      "text": "Stories That Stay: No wrong relationship, location, prop or person; no overacting."
+    },
+    {
+      "id": "X-ST-H5",
+      "text": "Stories That Stay: No unintended narration omission; narration and character dialogue are told apart."
+    },
+    {
+      "id": "X-ST-H6",
+      "text": "Stories That Stay: Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced."
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "f01s001",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s002",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s003",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s004",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s005",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s006",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s007",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s008",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s009",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s010",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s011",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s012",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s013",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s014",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    },
+    {
+      "scene": "f01s015",
+      "must_show": [
+        "Faithfully cover this scene’s exact source beats and anchors in plan.json."
+      ],
+      "must_not_show": [
+        "Unreviewed cross-scene filler, wrong cast or season, invented plot."
+      ]
+    }
+  ],
+  "scorecard": {
+    "threshold": 90,
+    "dimension_floor_pct": 80,
+    "dimensions": [
+      {
+        "id": "source_accuracy",
+        "name": "Domain and source accuracy",
+        "weight": 25
+      },
+      {
+        "id": "visual_fidelity",
+        "name": "Visual fidelity and craft",
+        "weight": 20
+      },
+      {
+        "id": "motion_continuity",
+        "name": "Actual motion, camera and continuity",
+        "weight": 20
+      },
+      {
+        "id": "story_learning",
+        "name": "Storytelling, learning and emotion",
+        "weight": 15
+      },
+      {
+        "id": "voice_music_captions",
+        "name": "Voice, music and caption quality",
+        "weight": 10
+      },
+      {
+        "id": "platform_composition",
+        "name": "Platform composition and readability",
+        "weight": 10
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "fact",
+      "name": "Factual and source verification",
+      "owner_only": false
+    },
+    {
+      "id": "rights",
+      "name": "Copyright and commercial-use compliance",
+      "owner_only": false
+    },
+    {
+      "id": "pixels",
+      "name": "Pixel preservation and freeze guarantees",
+      "owner_only": false
+    },
+    {
+      "id": "defects",
+      "name": "No open critical audiovisual defect",
+      "owner_only": false
+    },
+    {
+      "id": "inspected",
+      "name": "Complete rendered master inspected",
+      "owner_only": false
+    },
+    {
+      "id": "regression",
+      "name": "Required regression and GPU tests passed",
+      "owner_only": false
+    },
+    {
+      "id": "human",
+      "name": "Human viewer acceptance",
+      "owner_only": true
+    },
+    {
+      "id": "c1",
+      "name": "C1 Source ledger and rights",
+      "owner_only": false
+    },
+    {
+      "id": "c2",
+      "name": "C2 Canon and fidelity",
+      "owner_only": false
+    },
+    {
+      "id": "c3",
+      "name": "C3 Visual craft",
+      "owner_only": false
+    },
+    {
+      "id": "c4",
+      "name": "C4 Repair and freeze",
+      "owner_only": false
+    },
+    {
+      "id": "c5",
+      "name": "C5 Audio and captions",
+      "owner_only": false
+    },
+    {
+      "id": "c6",
+      "name": "C6 Financial, security and operational safety",
+      "owner_only": false
+    },
+    {
+      "id": "c7",
+      "name": "C7 Release",
+      "owner_only": true
+    }
+  ],
+  "budget": {
+    "iterations_max": 1,
+    "colab_cu_max": 0,
+    "modal_usd_max": 0,
+    "hosted_credits_max": 0,
+    "wall_hours_max": 0
+  },
+  "frozen": null,
+  "section": "stories-that-stay",
+  "section_profiles": {
+    "version": 1,
+    "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+  },
+  "notes": [
+    "no regression against the best comparable approved baseline: run prove-compare",
+    "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
+    "DRAFT ONLY. Principal independent review and freeze pending. Contract v1 governs production Version 2 because this title has no earlier contract.",
+    "Zero provider budgets permit offline preparation only. Before freeze, principal must reconcile an actual bounded remediation estimate with existing reservation authority; no cap increase or spend is authorised by this draft.",
+    "No approved deviations. Historical technical QC is not retrospective cinematic acceptance.",
+    "Historical masters remain absent. 59 of 62 selected original slots recovered; two new CPU replay candidates cover the remaining three slots conditionally, without historical hash aliases."
+  ]
+}

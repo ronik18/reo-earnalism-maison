@@ -80,3 +80,11 @@ canonical reservation; the owner's one round-5 retry is exhausted.
 Current blocker: private pixels not available to Codex. No proof image has been
 made or reviewed, no new paid run started, and the scene remains HELD. The shared
 29-row traceability matrix remains owned by Claude; this package does not edit it.
+
+## Recovered-byte proof, 17 December 2026
+
+Personally viewed frozen neighbour 97fe4147..., original room a48d434b... and actual round5 shot4 49e06eab.... The round5 foreground man uses the young left neighbour’s dark hair and face, rather than the ash-grey-haired, black-moustached right neighbour requested in the spec. The multi-person reference is an ambiguous conditioning input; this is a supported root-cause hypothesis, not a measured model-internal cause.
+
+`prepare_identity_reference.py` isolates the intended right head at native coordinates [865,295,1130,615]. Its 265x320 output is an exact decoded crop, personally viewed; original bytes remain unchanged. Four checks pass: idempotent crop, wrong-source refusal, source-as-output refusal and different-existing-output refusal. Hashes are in `identity-proof-receipt.json`. This is a clearer conditioning reference, NOT a completed or accepted shot; no flip, warp, generation or pose fabrication. The pilot remains HOLD pending a faithful controlled composition and reciprocal full-scene acceptance. No sixth paid retry is authorised here.
+
+Current CHECK_VERSION 3 rerun: 16/17 original reports, 90 exact candidate hashes, 50 masked patch rows with exact outside preservation. The in-job release report remains blocked by missing evidence. `review/revalidation-20261217.json` records exact input bindings and before/after hashes. The 18 frozen references were not modified or re-approved. Real patch observations remain VALIDATION PENDING: all matched historical labels are defective and no accepted-patch set is established. In particular a4752dce... has obvious facial patch distortion on native crop inspection yet no automatic flags; changed-patch human review remains mandatory.
