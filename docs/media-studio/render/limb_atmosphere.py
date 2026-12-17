@@ -407,7 +407,8 @@ class LimbAtmosphere(AP.Atmosphere):
 
     # ---- tables on disk ----
     def cache_key(self):
-        la = {k: x for k, x in self.la.items() if k != "cloud_tops"}     # the tables are cloud-free (attach_clouds)
+        # the tables are cloud-free (attach_clouds) and do not depend on the Sun's image-only roll-off shape (round 8d key)
+        la = {k: x for k, x in self.la.items() if k not in ("cloud_tops", "sun_bloom_across_limb_sigma_sun_radii")}
         blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": la}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:20]
 
@@ -585,13 +586,60 @@ def gaussian_blur_fft(img, sigma):
     return np.maximum(out, 0.0)
 
 
+def anisotropic_blur_fft(img, sigma_along, sigma_across, tangent):
+    """Gaussian blur of an (H, W, 3) image with sigma_along px along the unit image vector tangent = (tx, ty) (x right, y down)
+    and sigma_across px perpendicular to it; zero-padded grid, energy kept, no wrap. Deterministic."""
+    H, W, _ = img.shape
+    tx, ty = float(tangent[0]), float(tangent[1])
+    fy = np.fft.fftfreq(2 * H)[:, None]; fx = np.fft.rfftfreq(2 * W)[None, :]
+    ft = fx * tx + fy * ty
+    fn = -fx * ty + fy * tx
+    G = np.exp(-2.0 * math.pi ** 2 * (sigma_along ** 2 * ft * ft + sigma_across ** 2 * fn * fn))
+    out = np.zeros_like(img)
+    for c in range(3):
+        pad = np.zeros((2 * H, 2 * W)); pad[:H, :W] = img[..., c]
+        out[..., c] = np.fft.irfft2(np.fft.rfft2(pad) * G, s=(2 * H, 2 * W))[:H, :W]
+    return np.maximum(out, 0.0)
+
+
+def limb_tangent_at(v, x, y, h=2.0):
+    """Unit image vector (x right, y down) along the planet's limb at pixel (x, y): perpendicular to the image gradient of the
+    view ray's closest-approach radius in the spheroid's scaled frame (its level lines run parallel to the limb). Pure
+    geometry: the camera, the flattening and the frame time only."""
+    t = ES.frame_time_s(v, 1)
+    M = AP.scaled_frame(v, t)
+    o = M @ np.array(v["camera"]["position"], dtype=np.float64)
+    xs = np.array([x + h, x - h, x, x]); ys = np.array([y, y, y + h, y - h])
+    d = AP.pixel_dirs(v, xs, ys).reshape(-1, 3) @ M.T
+    tc = -(d @ o) / np.einsum('ij,ij->i', d, d)
+    rt = np.linalg.norm(o[None, :] + tc[:, None] * d, axis=1)
+    gx, gy = (rt[0] - rt[1]) / (2 * h), (rt[2] - rt[3]) / (2 * h)
+    n = math.hypot(gx, gy)
+    if n == 0.0:
+        return np.array([1.0, 0.0])
+    tvec = np.array([-gy, gx]) / n
+    return tvec if tvec[0] >= 0 else -tvec
+
+
 def sun_bloom(sun_img, v):
-    """ART-DIRECTED narrow roll-off of the Sun layer only: (1 - w) sun + w blur(sun, sigma x Sun radius). Energy kept."""
+    """ART-DIRECTED narrow roll-off of the Sun layer only: (1 - w) sun + w blur(sun, sigma x Sun radius). Energy kept.
+    Round 8d (optional key sun_bloom_across_limb_sigma_sun_radii): the blur is anisotropic, sigma along the local limb tangent at
+    the Sun's image (its luminance-weighted centroid) and the stated smaller sigma across it, because forward-scattered sunlight
+    comes from the thin limb air seen edge-on. Absent = the isotropic blur, unchanged."""
     la = v["limb_atmosphere"]
     w, sg = la["sun_bloom_weight"], la["sun_bloom_sigma_sun_radii"]
     if w <= 0 or sg <= 0 or not sun_img.any():
         return sun_img
-    return (1.0 - w) * sun_img + w * gaussian_blur_fft(sun_img, sg * SUN_RADIUS_RAD / AP_pixel_angle(v))
+    px_per_r = SUN_RADIUS_RAD / AP_pixel_angle(v)
+    across = la.get("sun_bloom_across_limb_sigma_sun_radii")
+    if across is None:
+        return (1.0 - w) * sun_img + w * gaussian_blur_fft(sun_img, sg * px_per_r)
+    lum = sun_img @ W709
+    yy, xx = np.nonzero(lum > 0)
+    wt = lum[yy, xx]
+    cx, cy = float((xx * wt).sum() / wt.sum()) + 0.5, float((yy * wt).sum() / wt.sum()) + 0.5
+    tvec = limb_tangent_at(v, cx, cy)
+    return (1.0 - w) * sun_img + w * anisotropic_blur_fft(sun_img, sg * px_per_r, across * px_per_r, tvec)
 
 
 def base_chromaticity(sun_img):

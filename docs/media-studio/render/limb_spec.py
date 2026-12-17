@@ -89,7 +89,12 @@ CLOUD_TOP_KEYS = {
     "albedo": ("n", 0.1, 1.0), "step_km": ("n", 0.25, 10.0), "max_steps": ("n", 16, 2000),
     "normal_dx_km": ("n", 1.0, 50.0), "shadow_steps": ("n", 0, 64), "shadow_step_km": ("n", 0.5, 50.0), "edge_km": ("n", 0.05, 5.0),
 }
-OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops")
+#   sun_bloom_across_limb_sigma_sun_radii (round 8d, R02 Sun shape): the Sun-only roll-off becomes an anisotropic Gaussian aligned with
+#          the local limb tangent at the Sun's image: sigma along the limb = sun_bloom_sigma_sun_radii, across the limb = this value
+#          (in Sun radii; at most the along value). Forward-scattered sunlight comes from the thin limb air seen edge-on, so it spreads
+#          along the band, not into a disc. Absent = the isotropic roll-off as before (bit for bit); needs draw_sun and a bloom.
+SUN_ACROSS_KEY = "sun_bloom_across_limb_sigma_sun_radii"
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY)
 
 
 def _num(path, x, lo, hi):
@@ -135,6 +140,8 @@ def validate_structure(la, top_km):
         if ct["top_max_km"] <= ct["base_km"]:
             raise LimbSpecError("limb_atmosphere.cloud_tops: top_max_km must be above base_km")
         out["cloud_tops"] = ct
+    if la.get(SUN_ACROSS_KEY) is not None:
+        out[SUN_ACROSS_KEY] = _num(f"limb_atmosphere.{SUN_ACROSS_KEY}", la[SUN_ACROSS_KEY], 0.05, 2.0)
     return out
 
 
@@ -184,6 +191,11 @@ def validate_limb_atmosphere(la, ap):
     if out["ozone_peak_km"] + 3.0 * out["ozone_sigma_km"] > ap["top_km"]:
         raise LimbSpecError(f"{path}: the ozone layer must end (peak + 3 sigma) below atmosphere_pass.top_km")
     out.update(validate_structure(la, ap["top_km"]))
+    if SUN_ACROSS_KEY in out:
+        if not (out["draw_sun"] and out["sun_bloom_weight"] > 0 and out["sun_bloom_sigma_sun_radii"] > 0):
+            raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: needs draw_sun and a Sun bloom (weight and sigma above 0)")
+        if out[SUN_ACROSS_KEY] > out["sun_bloom_sigma_sun_radii"]:
+            raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: must not exceed sun_bloom_sigma_sun_radii (the along-limb sigma)")
     if out.get("cloud_tops") and ap.get("clouds_in_pass"):
         raise LimbSpecError(f"{path}.cloud_tops: replaces the cloud shell; set atmosphere_pass.clouds_in_pass to false")
     return out

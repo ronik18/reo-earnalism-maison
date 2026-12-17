@@ -105,6 +105,114 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 8d: R02 Sun shape, PL-13 Arctic, PL-10 night cloud (17 December 2026, 21:25 to 21:45 UTC)
+
+Maker's notes, not a review. NO full still was rendered and NO shot file was changed: the R02 shape proof did not pass (stop rule),
+PL-13 has no January sea-ice field in the lane, and PL-10's fix is proposed, not applied. Scratch (not in git): tools
+`r8d/tools/`, R02 re-composites `r8d/r02/`, PL-10 proof `r8d/pl10/`, side by sides `r8d/proofs/`.
+
+## R02 Sun shape (review S1; release-blocking)
+
+Targets, measured on the reference (720 x 480; it carries no labels, so nothing was masked) in limb-aligned rows: the limb edge
+per column is the lowest row with R >= 150 and R - B >= 60, fitted with a quadratic over columns more than 0.15 H from the Sun
+(fit rms 0.42 px; ours 0.43 px); per cent of frame height H.
+- Blaze at half maximum (luminance above the band's own profile, the median over the far columns at the same offset from the
+  edge; 4-connected region at half the largest excess): width 10.21, height 5.83, width / height 1.75.
+- Fully white run along the limb (all channels >= 245, connected to the Sun, on rows that are not white far from the Sun):
+  width 6.04, height 2.29, width / height 2.64, rows -1.88 to +0.21 from the edge. This is the measure that sees the shape by
+  eye: the round 8c proof (scale 0.03, isotropic bloom 0.8 r, weight 0.8) has 5.37 x 5.19, width / height 1.04 (round).
+- Vertical profile through the Sun's column, luminance at -3, -2, -1, 0, +1, +2, +3, +4, +6 per cent of H from the edge: 253,
+  250, 254, 253, 240, 201, 171, 138, 92; colours below the edge (255, 238, 223), (249, 193, 144), (255, 154, 96), (254, 111, 60),
+  (224, 59, 33).
+- S1 numbers (round 8c, at the Sun's centre 1258, 661, r 22.5 px): mean within 0.02 H at least (250, 240, 230); width at
+  luminance 220 or more 7 to 9 per cent of H; largest one-pixel step across the core row 16 or less; 0 clipped (any channel
+  250 or more) beyond 3 r; rings 5 to 6 r (109, 63, 67) and 9 to 11 r (54, 30, 32), glow box (46.9, 4.7, 0.0) and reach 8.4 r
+  unchanged.
+
+Control added (opt-in, absent = off): `limb_atmosphere.sun_bloom_across_limb_sigma_sun_radii`. The Sun-only roll-off becomes an
+anisotropic Gaussian, sigma along the local limb tangent = `sun_bloom_sigma_sun_radii`, across it = this value (at most the
+along value); energy kept. The tangent is pure geometry (`limb_tangent_at`: perpendicular to the image gradient of the view
+ray's closest-approach radius in the spheroid frame, at the Sun layer's luminance centroid); at R02 it is (0.99972, 0.02349),
+1.35 degrees, equal to the planet edge found by bisection within 0.1 degree (test). Physical motive: forward-scattered sunlight
+comes from the thin limb air seen edge-on, so it spreads along the band, not into a disc. Refraction flattening needed no new
+control: the drawn Sun layer is already refracted ray by ray (43 x 11 px, half maximum 37 x 6 px); the isotropic bloom is what
+made it round. The new key is left out of the table cache key (the tables do not depend on it).
+
+Proofs: re-composites of the cached Sun layer (`r8c/r02/sun_layer.npy`) on the round 8b linear file, 7 to 9 s each; the
+isotropic path re-run with the new code is byte-identical to the round 8c proof `g_0.03_0.8.png`. Three variants (the brief's
+limit); v2 and v3 add an inner glare core with the existing keys (strength 0.0035 + core, halo weight 0.0035 / that, so the Moffat
+part is unchanged; the review's S1 fix names the inner glare 0 to 3 r).
+
+| variant (scale; along, across r; weight; glare core energy, sigma r) | white run w x h, w/h | half max w x h, w/h | profile +1/+2/+3/+4/+6 | mean 0.02 H | width 220 | step | clipped > 3 r | ring 5-6 r; glow box; reach |
+|---|---|---|---|---|---|---|---|---|
+| reference | 6.04 x 2.29, 2.64 | 10.21 x 5.83, 1.75 | 240/201/171/138/92 | (S1 target 250, 240, 230) | 7-9 (ref 8.3) | <= 16 | 0 | (109, 63, 67); (46.9, 4.7, 0.0); 8.4 |
+| round 8c proof (0.03; 0.8 iso; 0.8; none) | 5.37 x 5.19, 1.04 | 10.19 x 4.35, 2.34 | 253/240/207/129/41 | (255, 255, 251) | 8.61 | 3.2 | 0 | unchanged |
+| v1 (0.03; 0.8, 0.25; 0.8; none) | 6.94 x 2.04, 3.41 | 10.00 x 1.67, 6.00 | 124/64/58/52/39 | (253, 237, 229) | 10.0 | 3.4 | 6 | (109, 63, 67); (46.8, 4.7, 0.0); 8.4 |
+| v2 (0.03; 0.7, 0.3; 0.8; 0.015, 1.2) | 6.76 x 2.96, 2.28 | 12.59 x 5.83, 2.16 | 243/233/219/192/82 | (255, 253, 251) | 10.0 | 2.4 | 300 | (109, 63, 67); (49.1, 5.4, 0.0); 8.4 |
+| v3 (0.03; 0.55, 0.25; 0.8; 0.008, 1.2) | 6.02 x 2.41, 2.50 | 11.57 x 5.56, 2.08 | 229/218/199/166/65 | (255, 250, 246) | 8.61 | 3.2 | 90 | (109, 63, 67); (48.2, 5.1, 0.0); 8.4 |
+
+Verdict: NOT PASSED; stopped after three variants; no shot file changed, no full still. v3 meets the shape targets within 25 per
+cent on the white run (6.02 against 6.04; w/h 2.50 against 2.64), the half-maximum blaze (w/h 2.08 against 1.75, +19 per cent) and
+the profile from +1 to +4 per cent of H (-5 to +20 per cent), and the S1 mean, width and step, but it fails S1's "0 clipped beyond
+3 r" (90 px, red channel only, at 3.0 to 3.3 r along the band on both sides of the Sun, rows 656 to 667), its glow box moved by
+(+1.3, +0.4, 0), the profile at +6 per cent is 29 per cent low, and the glow under the Sun is too pale: at +3 per cent (255, 186,
+170) against (255, 154, 96). By eye (`r8d/proofs/r02_shape_sbs.png`) the anisotropic roll-off gives the flattened white core the
+reference has (v1), but without a core glare it sits on a dark ground (v1 profile +1 per cent 124 against 240), and the inner
+glare that fills the glow is round and pink-white after AgX, so v2 and v3 read as a flat core inside a round pale halo, not the
+reference's flat blaze over an orange-red column. What is missing: the glow under the blaze has the reference's red-orange only
+where AgX does not desaturate it, so a fix needs the inner glow's colour held (a hue-keeping treatment of the glare core, or the
+glare core taken from the deeper, redder rows of the Sun), and the along-band clipping needs the along-limb sigma and the
+radiance scale traded against the white run; that is a new round of variants, not this one.
+
+## PL-13 January Arctic (S5, S6): stopped, no data in the lane
+
+The lane holds no January sea-ice field. Its January map (`world.200401.3x21600x10800.jpg`, BMNG base map) shows the Arctic
+Ocean as open water (assets.md 0.2: the BMNG base maps carry no sea ice); the one ice field it holds is the 2002 Blue Marble
+`land_ocean_ice_2048.tif` (assets.md 0.5), which is not a January field. No proof was made and the S6 dither was not applied.
+Needed (request to the other agent; NOT verified here, no network): a NASA January sea-ice concentration field for the northern
+hemisphere, for example the NSIDC DAAC product NSIDC-0051 ("Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS
+Passive Microwave Data", version 2, page https://nsidc.org/data/nsidc-0051), its monthly north file for January 2004 to match the
+base map (25 km polar stereographic; file name and size to be read from that page; the download needs an Earthdata login). It
+would be reprojected to plate carree and composited over water like `derive_sea_ice.py`, with the credit and usage conditions read
+first-hand. Alternatively the coordinator may decide to apply the recorded 2002 composite to PL-13 under the PL-6 credit (the
+review's own suggestion); that is not a January extent.
+
+## PL-10 night-side cloud (S7): cause found, fix proposed and proved at reduced size, not applied
+
+Cause: commit `a3e0e564` (round 8 part 2), the hue-limited surface grade `author_shots.SURF8` (lines 625 to 632) with
+`water_value` 3.5 and `water_saturation` 0.5, applied in `earth_scene.hue_limited_grade` (the water branch, line 184). The water
+mask (`water_mask.png`) marks 61 per cent of western Siberia (55 to 65 N, 60 to 90 E) and 46 per cent of central Siberia (55 to
+70 N, 90 to 120 E) as water: the January snow cover passes its rule. The grade lifts those texels' value 3.5 times, the Diffuse
+Colour pass rises (Siberia box albedo (0.655, 0.683, 0.706) -> (0.943, 0.979, 1.010)), and the pass's night-side floor lights
+the albedo, so the night side brightens (linear (0.0080, 0.0079, 0.0072) -> (0.0120, 0.0118, 0.0107)). On the day map, the mean
+value over those two regions is 0.511 and 0.569 under round 7's grade, 1.25 and 1.19 under SURF8, and 0.517 and 0.574 under SURF8
+without the water lift. The review's premise that the final8 R05 copy kept round 7's grade does not hold: it was rendered at 20:04,
+before R05 was returned to round 7 at 20:20, and its albedo ratios by hue band (vegetation 1.38, arid 1.05, other 1.43, grey 1.03)
+equal PL-10's (1.40, 1.05, 1.46, 1.03); the delivered R05 is the round 7 file, unchanged.
+Smallest change: PL-10's surface block with `water_value` 1.0 and `water_saturation` 1.0 (shot file only; no code, no other
+file's bytes change). Reduced proof (480 x 270, 92 s wall with other renders running; surface 28.8 s): Siberia box (scaled) (7.4, 7.2, 6.3); round 7
+full size (7.2, 7.1, 6.3), box-downscaled (7.4, 7.3, 6.5); round 8 (12.3, 12.1, 10.9). Not applied: the delivered PL-10 would no
+longer match its shot file until it is re-rendered. Side effect to note: PL-10 loses the water lift on real ocean too (round 7's
+ocean level), and the mask's misclassification affects every view that uses the water lift (all disc views carry SURF8) wherever
+snow passes as water; that wants a corrected mask, which would change the bytes of passing files and is not done here.
+
+## Tests
+
+`tests/test_sun_shape.py` (new, 7 tests): no shot file sets the key; the key is validated (range, needs the Sun and a bloom, not
+above the along sigma, refused on R03); off = the git-HEAD `sun_bloom` and `sun_and_glare` bit for bit; the table cache key does
+not depend on it and equals HEAD's; the anisotropic blur keeps energy and has its stated sigmas (and equals the isotropic blur at
+equal sigmas); the tangent follows the planet edge in the R02 frame; the roll-off flattens a round source along the tangent only.
+No existing test changed. Lane total 371 passed, 0 skipped with `RENDER_PYTHON` and `EARTH_DATA_DIR` set (518 s); 356 passed, 15 skipped without them (207 s). The passing files are untouched: `final8/ref-r01_0001.png` sha256 `5d4ea94219356a04d64ddb5512546165ab7325b4df35255582622df1ed59c47e`,
+`final7/ref-r05_0001.png` `dbd6441522f5369bf90ccda4bcc7622750b43f77aaf11aa8fcb7f78872783c7a`, `final7/ref-r06_0001.png`
+`3138ea52185f7e37f9da1dcc05a9321cdcb416d01254019cf50fec7bbc844da7`; R01, R05 and R06 carry no `limb_atmosphere`, so the changed module
+is never loaded for them, and `test_limb_round8.py::test_disc_views_atmosphere_output_is_unchanged` passes.
+
+| Item | Status | Spec key |
+|---|---|---|
+| Sun-only roll-off aligned with the limb tangent (along / across sigma) | ART-DIRECTED values; the alignment and the narrow across-limb spread are motivated by forward scattering in the edge-on limb layer, not computed from it | `limb_atmosphere.sun_bloom_across_limb_sigma_sun_radii` (unused by any shot) |
+
+---
+
 # Earth scene, round 8: limb structure (R03 proof, R02 Sun proof; 17 December 2026, 20:41 to 21:20 UTC)
 
 Maker's notes, not a review or an acceptance. Reduced-size proofs only; NO full still was rendered and NO shot file was changed:
