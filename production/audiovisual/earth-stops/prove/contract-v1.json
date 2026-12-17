@@ -232,9 +232,9 @@
    "area": "narration",
    "kind": "subjective",
    "mandatory": true,
-   "text": "Pronunciation of units and names (Fraczek, exajoules, Coriolis) is correct.",
+   "text": "Pronunciation of every unit, number and proper name in the pronunciation list of voice/audition-plan.md section 4 is correct (among them Phobos, Deguen and Lasbleis, WGS 84 and the units of speed, length and time).",
    "threshold": "zero mispronounced units or names",
-   "procedure": "Reviewer listen-through of the whole narration. The names are as in the draft; confirm against v7 which of them are still spoken."
+   "procedure": "Reviewer listen-through of the whole narration against the pronunciation list of voice/audition-plan.md section 4."
   },
   {
    "id": "R-D1",
@@ -551,7 +551,7 @@
   "iterations_max": 3,
   "colab_cu_max": 0,
   "modal_usd_max": 0,
-  "hosted_credits_max": 0,
+  "hosted_credits_max": 11700,
   "wall_hours_max": 0
  },
  "frozen": null,
