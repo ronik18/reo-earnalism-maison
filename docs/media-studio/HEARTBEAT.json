@@ -1,15 +1,16 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-17T05:43:36Z",
+  "heartbeat_at": "2026-12-17T05:47:59Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "de6bee290c90bdc58ce918621869c5244e1b41bd",
+  "head_when_written": "d1ef920ede6026225a514fba4084e7cf19ff02e1",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-17T05:21Z",
+  "checkpoint_at": "2026-12-17T05:47Z",
   "next_package": "G1",
-  "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. Done since the last checkpoint: P0-01 section profiles committed; P0-02 script v7 audited, independently reviewed and corrected (script-v7.md, review-v7.md, review-v7-response.md); the script is with the owner for approval (P0-03) with three open points (Phobos clause; 'hand some of it back'; the NOAA attribution sentence). Next, in order: (1) on worker B's hand-back review and commit the Earth render work (P0-05), then an independent comparison of the six Earth stills against R01 to R06 (pack in the session scratch folder only; ZIP sha256 877ccace...186e6); (2) F1: the supervisor's f549d34c is re-reviewed (CODEX_FINDINGS.md, last section: no P1; N-1 and N-2 open); when its next commit arrives re-check that diff only, then integrate (merge the two files, mirror, CLI); PR 139 stays draft; (3) after the owner approves the script: prove-init --section earth-flagship, carry gates A to G, set the Earth-plate share from render timings, independent review of the shot plan, freeze (P0-04), then the voice audition (P0-08). G3 is held: job edit-thakurda-v2-f01s008-round5-20261217 is built; thirteen Colab attempts over two rounds got no A100 and the RunPod request was refused at the balance preflight; nothing spent; retry Colab at a later checkpoint.",
+  "next_step": "Owner's P0 mandate of 17 Dec 2026: follow P0_CRITICAL_PATH.md. State: P0-01 done (unverified by the supervisor); P0-02 script v7 audited, reviewed twice and corrected (script-v7.md, 1,393 words; reading copy script-v7-reading.md); P0-03 the script is with the owner for approval, open points listed at the end of review-v7-response.md; P0-04 contract prepared and not frozen (production/audiovisual/earth-stops/prove/contract-v1.json; thresholds decided except the Earth-plate share, proposed 35 per cent; budget figures for narration credits, Colab units and wall hours still to set); P0-05 Earth scene committed, independent comparison says R01 to R04 BELOW with 5 high defects, correction round running; P0-06 shot plan v2 independently reviewed (review-manifest-v2.md: accept with fixes, 2 high, 13 medium), v3 being written under the principal's decisions (still plates by default, at most 45 s of moving render, every reference R01 to R06 exposed, case tags, timing at 150 and 140 words a minute); P0-07 decision taken in principle: still plates for the stopped planet, moving renders only where rotation is the subject, a GPU of any class on Colab first for the moving seconds. Next, in order: (1) collect the RunPod run for shot 4 and have its candidate reviewed independently (no pick without that); (2) review and commit the two workers' hand-backs, then a fresh independent comparison of the round 2 stills; (3) F1: when the supervisor's next commit arrives re-check that diff only (N-1, N-2), then integrate; PR 139 stays draft; (4) after the owner approves the script: voice audition on one paragraph to measure the pace (the plan passes ten minutes at a slow pace), set the budget figures and the share, freeze the contract (P0-04).",
   "agents_running": [
-    "B: Earth render lane to reference level, docs/media-studio/render/ only (cheaper model)"
+    "Earth scene correction round, docs/media-studio/render/ only (cheaper model)",
+    "shot plan v3 from the independent review, two new files in flagship/earth-stops/ (cheaper model)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
