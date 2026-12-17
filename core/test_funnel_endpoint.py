@@ -25,6 +25,7 @@ def body(*rows):
 
 VIEW = {"event": "title_viewed", "title": EN}
 LIMITER_INSTANT = 1795000900.25  # 40.25 s after a minute starts (1795000860 is a multiple of 60)
+HELD_DAY = date(2026, 11, 18)  # a fixed day for the view to read as today
 
 
 class FunnelEndpointTests(TestCase):
@@ -49,10 +50,13 @@ class FunnelEndpointTests(TestCase):
         self.assertEqual(resolve(URL).route, "api/v1/funnel/events")
 
     def test_json_batch_increments_daily_counter(self):
-        r = self.post(body(VIEW, VIEW))
+        # The view stamps the row with date.today() when it serves the request. Reading date.today() again here
+        # fails if midnight passes between the two reads, so the day the view reads is held at a fixed one.
+        with mock.patch("core.views.date", SimpleNamespace(today=lambda: HELD_DAY)):
+            r = self.post(body(VIEW, VIEW))
         self.assertEqual(r.status_code, 204)
         row = FunnelDailyCount.objects.get(event="title_viewed")
-        self.assertEqual((row.count, row.region, row.day, str(row.title)), (2, "IN", date.today(), EN))
+        self.assertEqual((row.count, row.region, row.day, str(row.title)), (2, "IN", HELD_DAY, EN))
 
     def test_beacon_text_plain_counts_once(self):
         self.assertEqual(self.post(body(VIEW), content_type="text/plain;charset=UTF-8").status_code, 204)
