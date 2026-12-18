@@ -1,0 +1,685 @@
+{
+ "schema": "eav.compliance-retrospective/1",
+ "prepared_at_utc": "2026-12-18T04:46:30.719450+00:00",
+ "status": "ALL_THREE_TITLES_HOLD_FOR_COMPLETE_RELEASE",
+ "is_release_decision": false,
+ "freshness": "As-of lane snapshots only. Root must rebind actual current canonical records; do not import a stale PASS.",
+ "titles": {
+  "earth-stops": {
+   "title": "earth-stops",
+   "advisory_verdict": "HOLD",
+   "is_release_decision": false,
+   "lane": "Canonical Integration Lane, read-only pinned inspection",
+   "review_head": "9b89ed9ec7844850f4047bbbdc88f3704629a14b",
+   "scope": "Retrospective research snapshot; rebind to current Integration Lane before implementation or release.",
+   "record_bindings": [
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/source.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/plan.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/prove/contract-v1.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/prove/contract-v3.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/rights/script-clearance.json",
+     "present": true,
+     "sha256": "05aa724328ad245fdecc54b219882dd95292a975de44117668025857ead28aa1",
+     "git_blob": "f53fa7ce3f900239c5f39a5fb209c6852ce25b7c"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/rights/assets.json",
+     "present": true,
+     "sha256": "6755cd8e987680fa5ab00c658670859bc96118c5e447ec8c6143b680540d1f40",
+     "git_blob": "8a45b3f01f93bf89e4348e341c181fec40316a0d"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/earth-stops/rights/disclosure.json",
+     "present": true,
+     "sha256": "f61935287082591870ac9410204c609fde663ed3b3e56afa0f628d84e0a2846b",
+     "git_blob": "440050e13a4ad26bc64f8e49ef2164e61433ef15"
+    }
+   ],
+   "verified_subfacts": [
+    "Both current Anthropic consumer and API terms support compliant ordinary output reuse; mode ambiguity alone need not block the script. Exclusive copyright is separate and is not established here.",
+    "Exact eleven_v4 is documented; Starter paid commercial permission and Voice Library general licensing are verified. Actual paid status at generation and exact Magellan conditions remain unverified.",
+    "Energy Institute2025 primary report was obtained from official coauthorKPMG:2024TES592.22EJ verified on physicalPDF16/printed14. This does not bind a later script revision automatically.",
+    "Dry-run frame/duration/encoding findings are technical placeholder evidence only.",
+    "Current canonical factual verification is recorded PASS for exact script-v7.5 hash838090f1; this research independently verified S64, not every new final-film claim."
+   ],
+   "missing_or_unverified": [
+    "No exact complete candidate with final video/audio/caption/thumbnail/title/description review has been accepted by this research.",
+    "Actual public social reach is not limited by the website six-region whitelist; no effective per-video geographic containment verified.",
+    "Provider/policy research is not current account eligibility or a complete used-asset licence inventory.",
+    "Historical local clearance observation was bound to script v7.4. Integration Lane reports fresh canonical v7.5 clearance and owns binding its current exact bytes; this snapshot has not independently rebound that record.",
+    "All actual used visual, music, sound, font, source-data and generated-output rights need current inventory and exact-master binding.",
+    "Instagram policy-body/account-capability gaps remain as named in the platform research, not an assertion that all policy checks failed.",
+    "Pinned canonical script clearance binds v7.5; assets record still names script-v7.4.md. Principal must reconcile exact used assets and current script before release; no automatic clearance from current factual PASS."
+   ],
+   "smallest_next_actions": [
+    "Reconcile the current principal script and rights records with these verified sources and the current Integration Lane hashes.",
+    "Obtain actual selected-take paid-period and applicable exact voice conditions from existing authorised account/generation evidence; do not infer from a current plan.",
+    "Finish actual candidate/packaging and independent full playback review, then run the integrated existing eleven gates."
+   ],
+   "mapped_obligations": [
+    {
+     "number": 1,
+     "requirement_id": "LC-01",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 2,
+     "requirement_id": "LC-02",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 3,
+     "requirement_id": "LC-03",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 4,
+     "requirement_id": "LC-04",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 5,
+     "requirement_id": "LC-05",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 6,
+     "requirement_id": "LC-06",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 7,
+     "requirement_id": "LC-07",
+     "status": "NOT_APPLICABLE_TO_BOOK_TRANSLATION_LAYER",
+     "reason": "Science film is not a literary book adaptation; article/quotation/dataset provenance remains mandatory underLC-02/06."
+    },
+    {
+     "number": 8,
+     "requirement_id": "LC-08",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 9,
+     "requirement_id": "LC-09",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 10,
+     "requirement_id": "LC-10",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 11,
+     "requirement_id": "LC-11",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 12,
+     "requirement_id": "LC-12",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 13,
+     "requirement_id": "LC-13",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 14,
+     "requirement_id": "LC-14",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 15,
+     "requirement_id": "LC-15",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    }
+   ],
+   "evidence_ids": [
+    "provider-anthropic-consumer",
+    "provider-anthropic-commercial",
+    "provider-elevenlabs-terms",
+    "provider-elevenlabs-publishing-help",
+    "provider-elevenlabs-models",
+    "science-ei2025-primary-report"
+   ],
+   "exact_script": {
+    "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
+    "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+   },
+   "recorded_decisions": {
+    "factual_verification": "PASS",
+    "originality": "HOLD",
+    "ownership": "HOLD",
+    "legal_release": "HOLD",
+    "editorial_approval": "HOLD"
+   }
+  },
+  "the-selfish-giant": {
+   "title": "the-selfish-giant",
+   "advisory_verdict": "HOLD",
+   "is_release_decision": false,
+   "lane": "WS-B literary review",
+   "review_head": "68a3026ff2b8a76a9d66350732787982d845036d",
+   "scope": "Retrospective research snapshot; rebind to current Integration Lane before implementation or release.",
+   "record_bindings": [
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/source.json",
+     "present": true,
+     "sha256": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/plan.json",
+     "present": true,
+     "sha256": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/prove/contract-v1.json",
+     "present": true,
+     "sha256": "cb90c653c1fa2a9baec2ca3a9807d58272f2757c053a23bcb6fdd55974032838"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/prove/contract-v3.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/rights/script-clearance.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/rights/assets.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/the-selfish-giant/rights/disclosure.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    }
+   ],
+   "verified_subfacts": [
+    "Exact original-language source and body comparison are recorded.",
+    "Original-text economic expiry is supported in the named six territories; no invented estate permission is required for that PD layer.",
+    "The PD finding does not clear separate illustrations, covers, new AV assets, attribution obligations or all social distribution territories."
+   ],
+   "missing_or_unverified": [
+    "No exact complete candidate with final video/audio/caption/thumbnail/title/description review has been accepted by this research.",
+    "Actual public social reach is not limited by the website six-region whitelist; no effective per-video geographic containment verified.",
+    "Provider/policy research is not current account eligibility or a complete used-asset licence inventory.",
+    "Selfish Giant title records were not observed in the local canonical review checkout; canonical Git blob absence was not verified. Literary lane has a draft/unfrozen recovered contract.",
+    "No per-title assets/script-clearance/disclosure/source-rights records found in the inspected literary snapshot. Two imported cover hashes are not a licence or proof of final use.",
+    "Children, nail-wound imagery, religious ending and death require actual audience/content-context assessment of the finished adaptation; this is not an automatic prohibition."
+   ],
+   "smallest_next_actions": [
+    "Persist evidence-backed PD/source-layer records with exact edition/body hashes; translator N/A for the pinned original-language text, not automatically for future translated assets.",
+    "Reconcile all actually used covers, illustrations and new AV assets with their source/licence/creator terms and actual social exposure.",
+    "Complete current exact-master and packaging review; obtain only actual missing authority/decisions, not an invented PD licence."
+   ],
+   "mapped_obligations": [
+    {
+     "number": 1,
+     "requirement_id": "LC-01",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 2,
+     "requirement_id": "LC-02",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 3,
+     "requirement_id": "LC-03",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 4,
+     "requirement_id": "LC-04",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 5,
+     "requirement_id": "LC-05",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 6,
+     "requirement_id": "LC-06",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 7,
+     "requirement_id": "LC-07",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 8,
+     "requirement_id": "LC-08",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 9,
+     "requirement_id": "LC-09",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 10,
+     "requirement_id": "LC-10",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 11,
+     "requirement_id": "LC-11",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 12,
+     "requirement_id": "LC-12",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 13,
+     "requirement_id": "LC-13",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 14,
+     "requirement_id": "LC-14",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 15,
+     "requirement_id": "LC-15",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    }
+   ],
+   "source_identity": {
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "revision_id": "3988156b-2eee-4839-b542-2d3b8b253307",
+    "language": "en",
+    "content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4"
+   },
+   "original_text_economic_terms": {
+    "status": "SUPPORTED_EXPIRED_IN_NAMED_SIX_TERRITORIES_ONLY",
+    "territories": [
+     "IN",
+     "US",
+     "GB",
+     "SG",
+     "PH",
+     "TH"
+    ],
+    "permission_required_for_that_PD_layer": false,
+    "translator": "N/A for the pinned original-language text; additional translations/dubs/subtitles need their own actual chain.",
+    "exclusive_ownership_claimed": false,
+    "whole_master_or_worldwide_clearance": false
+   },
+   "exact_original_edition": "Oscar Wilde, The Happy Prince and Other Tales, David Nutt, London,1910 seventh impression; original first edition May1888. The32 retained paragraphs match the PG902 body after documented normalization. Do not describe1910 source bytes as an1888 first-edition scan.",
+   "evidence_ids": [
+    "literary-pg902",
+    "literary-india-chapter-v",
+    "literary-followup-us-title17-chapter3",
+    "literary-gb-sg-primary-read-notes",
+    "literary-followup-ph-ipcode",
+    "literary-followup-th-copyright-act-2025"
+   ]
+  },
+  "thakurda": {
+   "title": "thakurda",
+   "advisory_verdict": "HOLD",
+   "is_release_decision": false,
+   "lane": "WS-B literary review",
+   "review_head": "68a3026ff2b8a76a9d66350732787982d845036d",
+   "scope": "Retrospective research snapshot; rebind to current Integration Lane before implementation or release.",
+   "record_bindings": [
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/source.json",
+     "present": true,
+     "sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/plan.json",
+     "present": true,
+     "sha256": "192f87972f47b12c8de58ee5979c286c1ecce0df498c1aa86041818e3acc75e7"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/prove/contract-v1.json",
+     "present": true,
+     "sha256": "76fc5a4c80128cd1343c3fbd371494b9fbb654ac67ebd1f44e39b2f92d9d0b1d"
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/prove/contract-v3.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/rights/script-clearance.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/rights/assets.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    },
+    {
+     "repository_relative_path": "production/audiovisual/thakurda/rights/disclosure.json",
+     "sha256": null,
+     "observation": "OBSERVED_LOCAL_ABSENT_CANONICAL_NOT_CHECKED",
+     "canonical_git_blob_absence_verified": false
+    }
+   ],
+   "verified_subfacts": [
+    "Exact original-language source and body comparison are recorded.",
+    "Original-text economic expiry is supported in the named six territories; no invented estate permission is required for that PD layer.",
+    "The PD finding does not clear separate illustrations, covers, new AV assets, attribution obligations or all social distribution territories.",
+    "Actual source titlepage has now been inspected and hashed; the earlier historical statement that scan images were not viewed remains preserved, superseded for the titlepage only.",
+    "Canonical and literary source/plan/frozen v1 contract bytes matched at the research snapshot. Existing letter comparison is source-fidelity evidence, not AV acceptance."
+   ],
+   "missing_or_unverified": [
+    "No exact complete candidate with final video/audio/caption/thumbnail/title/description review has been accepted by this research.",
+    "Actual public social reach is not limited by the website six-region whitelist; no effective per-video geographic containment verified.",
+    "Provider/policy research is not current account eligibility or a complete used-asset licence inventory.",
+    "No per-title assets/script-clearance/disclosure/source-rights records found in the inspected snapshot.",
+    "Historical v1 prove review recorded rejection; current repaired final candidate and end-to-end acceptance are not established by these source comparisons."
+   ],
+   "smallest_next_actions": [
+    "Persist evidence-backed PD/source-layer records with exact edition/body hashes; translator N/A for the pinned original-language text, not automatically for future translated assets.",
+    "Reconcile all actually used covers, illustrations and new AV assets with their source/licence/creator terms and actual social exposure.",
+    "Complete current exact-master and packaging review; obtain only actual missing authority/decisions, not an invented PD licence."
+   ],
+   "mapped_obligations": [
+    {
+     "number": 1,
+     "requirement_id": "LC-01",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 2,
+     "requirement_id": "LC-02",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 3,
+     "requirement_id": "LC-03",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 4,
+     "requirement_id": "LC-04",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 5,
+     "requirement_id": "LC-05",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 6,
+     "requirement_id": "LC-06",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 7,
+     "requirement_id": "LC-07",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 8,
+     "requirement_id": "LC-08",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 9,
+     "requirement_id": "LC-09",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 10,
+     "requirement_id": "LC-10",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 11,
+     "requirement_id": "LC-11",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 12,
+     "requirement_id": "LC-12",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 13,
+     "requirement_id": "LC-13",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 14,
+     "requirement_id": "LC-14",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    },
+    {
+     "number": 15,
+     "requirement_id": "LC-15",
+     "status": "ADVISORY_TITLE_EVIDENCE_INCOMPLETE",
+     "reason": "Complete current candidate-bound title evidence not established by this research snapshot; this is not an implementation or test-coverage verdict. See verified_subfacts for completed checks."
+    }
+   ],
+   "source_identity": {
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+    "language": "bn",
+    "content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4"
+   },
+   "original_text_economic_terms": {
+    "status": "SUPPORTED_EXPIRED_IN_NAMED_SIX_TERRITORIES_ONLY",
+    "territories": [
+     "IN",
+     "US",
+     "GB",
+     "SG",
+     "PH",
+     "TH"
+    ],
+    "permission_required_for_that_PD_layer": false,
+    "translator": "N/A for the pinned original-language text; additional translations/dubs/subtitles need their own actual chain.",
+    "exclusive_ownership_claimed": false,
+    "whole_master_or_worldwide_clearance": false
+   },
+   "exact_original_edition": "Rabindranath Tagore, Galpa-Dashak. Actual titlepage PDF3 inspected: Calcutta; printer Gopalchandra Ray/Sahitya Press; publisher Kalidas Chakravarti;1302B.S.(1895-96), catalogued as1895. Story scan pages129-146 correspond to printed pages121-138.",
+   "evidence_ids": [
+    "literary-followup-thakurda-original-titlepage3",
+    "literary-india-chapter-v",
+    "literary-followup-us-title17-chapter3",
+    "literary-gb-sg-primary-read-notes",
+    "literary-followup-ph-ipcode",
+    "literary-followup-th-copyright-act-2025"
+   ]
+  }
+ },
+ "original_text_term_matrix": [
+  {
+   "region": "IN",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "CopyrightAct1957 section22",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "1960-12-31",
+    "thakurda": "2001-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  },
+  {
+   "region": "US",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "17USC304 and305;104A(a)(1)(B), officialCircular38B",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "2005-12-31",
+    "thakurda": "1991-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  },
+  {
+   "region": "GB",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "CDPA1988 section12(2),(6)",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "1970-12-31",
+    "thakurda": "2011-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  },
+  {
+   "region": "SG",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "CopyrightAct2021 section114(1)(a),115;117(2)(b)",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "1970-12-31",
+    "thakurda": "2011-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  },
+  {
+   "region": "PH",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "IPCodeRA8293 sections213.1 and214",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "1950-12-31",
+    "thakurda": "1991-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  },
+  {
+   "region": "TH",
+   "status": "PASS_ORIGINAL_TEXT_ECONOMIC_TERM_EXPIRED_ONLY",
+   "basis": "CopyrightActBE2537 section19,25,26",
+   "conservative_end_no_later_than": {
+    "the-selfish-giant": "1950-12-31",
+    "thakurda": "1991-12-31"
+   },
+   "permission_required_for_PD_original_text": false,
+   "scope": "Original literary economic rights only; not whole-master, moral-rights or worldwide clearance."
+  }
+ ],
+ "public_policy_source_gaps": [
+  {
+   "item": "Instagram Content Monetization Policies full current body",
+   "status": "HOLD",
+   "why": "Official source located via Meta lesson but direct retrieval is a title-only app shell and web open unavailable; prohibited-format/category details are not restated from third parties."
+  },
+  {
+   "item": "Instagram Partner Monetization Policies and product-specific country/follower/age thresholds",
+   "status": "HOLD",
+   "why": "Full policy body unavailable; Meta lesson establishes the applicable policy families and need to check Account Status, not this account admission or numeric feature criteria."
+  },
+  {
+   "item": "Ordinary Instagram organic country allowlisting / rights-management territory features for this account",
+   "status": "HOLD",
+   "why": "No authoritative ordinary-account geographic containment capability verified; age-by-country and paid-ad targeting must not be treated as a geofence."
+  },
+  {
+   "item": "Current Instagram age/public/copyright/recommendation origin policy bodies",
+   "status": "HOLD_ORIGIN_BODY_ONLY",
+   "why": "Official extracted/indexed text is retained separately, but fresh origin HTML contains no body; require live official UI/body verification before certifying a setting or final policy-dependent release."
+  },
+  {
+   "item": "Detailed current Meta music-specific rules and Instagram terms body",
+   "status": "HOLD",
+   "why": "Direct snapshots are shells; no generic platform music-library or export licence is asserted."
+  },
+  {
+   "item": "Current channel/account country, monetization status, plan, strikes/claims, Content Manager access, minimum age and disclosure capability",
+   "status": "NOT_INSPECTED",
+   "why": "Task is public policy research only; no authenticated account action or current-account eligibility claim."
+  }
+ ],
+ "separate_decisions": [
+  "Commercial use authority",
+  "Third-party infringement risk",
+  "Public-domain scope",
+  "Exclusive copyright/protectability",
+  "Audience/content classification",
+  "Platform publication compliance",
+  "Requested monetization/account admission",
+  "Actual final AV acceptance",
+  "Owner publication authority"
+ ],
+ "no_clearance_or_account_eligibility_claim": true,
+ "coverage_scope": "Mapped obligations are advisory per-title evidence checks, not a code implementation or test-coverage verdict. Verified subfacts remain valid within their stated scope."
+}

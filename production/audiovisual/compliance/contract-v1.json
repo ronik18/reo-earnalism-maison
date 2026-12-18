@@ -1,0 +1,342 @@
+{
+  "schema": "eav.compliance-obligation-map/1",
+  "version": 1,
+  "date": "2026-12-18",
+  "status": "PREPARED_FOR_ROOT_INTEGRATION_NOT_IMPLEMENTATION_OR_RELEASE_ACCEPTANCE",
+  "authority": "Owner permanent compliance extension, mapped by Root Integration on 18 December 2026. The fifteen obligations below are paraphrases, not verbatim owner quotations.",
+  "integration": "Extend the existing eleven release gates only. LC numbers are traceability obligations, not a second release engine or fifteen replacement gates.",
+  "existing_gate_ids": [
+    "prove.verdict",
+    "script.facts",
+    "script.originality",
+    "script.ownership",
+    "assets.rights",
+    "voice.licence",
+    "music.licence",
+    "sound.licence",
+    "narration.verification",
+    "regions.eligibility",
+    "disclosure.attribution"
+  ],
+  "responsibility_model": {
+    "code": "Root Integration implements only after the shared-file ownership claim; independent reviewer checks the change.",
+    "records": "The production principal/title producer maintains exact input and candidate records; routine verified updates do not need repeated owner permission.",
+    "named_decisions": "A named qualified reviewer records who, when, scope, evidence and disposition. Owner/legal decisions are required only for irreducible authority or an actual unresolved consequential choice; public-source verification is not owner-only."
+  },
+  "requirements": [
+    {
+      "number": 1,
+      "id": "LC-01",
+      "mapped_obligation": "Read current canonical state",
+      "existing_gates": [
+        "prove.verdict",
+        "script.facts",
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence",
+        "narration.verification",
+        "regions.eligibility",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Recompute current hashes and reject stale or missing mandatory inputs.",
+      "record_responsibility": "Canonical title, frozen prove contract, script clearance, assets, disclosure and applicable policy revisions.",
+      "named_decision_responsibility": "Root Integration names the authoritative revision; do not rely on an old lane snapshot."
+    },
+    {
+      "number": 2,
+      "id": "LC-02",
+      "mapped_obligation": "Complete every used source and asset chain",
+      "existing_gates": [
+        "script.facts",
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Reconcile the used-in inventory against the exact candidate and packaging; require provenance, rights basis, scope and evidence for every used item.",
+      "record_responsibility": "Script/book/translation, dataset, image, footage, font, 3D model, texture, weights, software output, voice, music, SFX, thumbnail and metadata; explicit none-used where appropriate.",
+      "named_decision_responsibility": "Named rights reviewer resolves each actual chain; no blanket rights inference from a generated-output label."
+    },
+    {
+      "number": 3,
+      "id": "LC-03",
+      "mapped_obligation": "Verify actual provider, model and generation conditions",
+      "existing_gates": [
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence"
+      ],
+      "code_responsibility": "Bind provider terms revision, exact model/voice, generation date and necessary plan entitlement to each generated asset.",
+      "record_responsibility": "Authoritative terms snapshots and generation receipts; necessary account-plan evidence at generation, not merely current subscription.",
+      "named_decision_responsibility": "Use real account evidence only where material. Ordinary Anthropic consumer/API output-use convergence does not require a fresh mode attestation."
+    },
+    {
+      "number": 4,
+      "id": "LC-04",
+      "mapped_obligation": "Separate commercial authority, infringement, public domain and exclusivity",
+      "existing_gates": [
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "regions.eligibility"
+      ],
+      "code_responsibility": "Store four distinct dispositions; require exclusivity evidence only when exclusivity is claimed or required by the actual offer.",
+      "record_responsibility": "Commercial-use authority; third-party infringement risk; substantiated public-domain status; copyright subsistence/exclusivity and claim scope.",
+      "named_decision_responsibility": "A named reviewer may leave AI exclusivity undetermined without blocking authorized use when other necessary rights and risk checks are satisfied. PD originals do not need invented estate permission."
+    },
+    {
+      "number": 5,
+      "id": "LC-05",
+      "mapped_obligation": "Create independently; use benchmark attributes only",
+      "existing_gates": [
+        "script.originality",
+        "assets.rights",
+        "prove.verdict"
+      ],
+      "code_responsibility": "Require benchmark references to identify assessed attributes and distinguish comparison from copied or licensed production inputs.",
+      "record_responsibility": "Independent production review covering expression, script, assets and shot sequence; lawful source adaptation identified explicitly.",
+      "named_decision_responsibility": "Named creative reviewer assesses borrowing and contribution. Authorized PD literary adaptation is not automatically prohibited copying."
+    },
+    {
+      "number": 6,
+      "id": "LC-06",
+      "mapped_obligation": "Apply category-specific editorial truth standards",
+      "existing_gates": [
+        "script.facts",
+        "script.originality",
+        "prove.verdict"
+      ],
+      "code_responsibility": "Require editorial category and claim classes with source or rationale; do not report fiction/tradition/reconstruction as observed fact.",
+      "record_responsibility": "Science, hypothetical, history, literature, philosophy and mythology; fact, hypothesis, reconstruction, tradition and fiction.",
+      "named_decision_responsibility": "Named domain/editorial reviewer records the relevant truth standard and resolves material factual issues."
+    },
+    {
+      "number": 7,
+      "id": "LC-07",
+      "mapped_obligation": "Pin literary edition, translation and audiovisual adaptation",
+      "existing_gates": [
+        "script.facts",
+        "script.ownership",
+        "assets.rights",
+        "regions.eligibility"
+      ],
+      "code_responsibility": "Match exact source/edition/revision/body hashes and applicable territory basis; validate translator N/A only for proven original-language source.",
+      "record_responsibility": "Per-layer source, translation and adaptation chain, including The Selfish Giant and Thakurda.",
+      "named_decision_responsibility": "Named rights/source reviewer records expiry, licence or other applicable basis. Do not demand original-text permission where PD is substantiated."
+    },
+    {
+      "number": 8,
+      "id": "LC-08",
+      "mapped_obligation": "Review cultural, historical, personal and audience risks",
+      "existing_gates": [
+        "script.facts",
+        "prove.verdict",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Require candidate-specific review and disposition of applicable sensitive categories; do not synthesize a PASS from a generic declaration.",
+      "record_responsibility": "Culture, history, geography, religion, factual support, defamation, privacy, likeness and child safety.",
+      "named_decision_responsibility": "Named domain/ethical reviewer assesses actual content. Escalate only a material issue requiring facts, authority or legal judgment."
+    },
+    {
+      "number": 9,
+      "id": "LC-09",
+      "mapped_obligation": "Check YouTube and Instagram publication rules",
+      "existing_gates": [
+        "prove.verdict",
+        "script.originality",
+        "assets.rights",
+        "regions.eligibility",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Require per-destination policy assessment and relevant actual account/settings evidence; separate publication from monetization requests.",
+      "record_responsibility": "Copyright, synthetic disclosure, audience classification, advertiser suitability, original/reused-content value and requested monetization program.",
+      "named_decision_responsibility": "Named platform reviewer records classification and rationale. Public thresholds never prove account admission; not-made-for-kids is not an 18+ restriction."
+    },
+    {
+      "number": 10,
+      "id": "LC-10",
+      "mapped_obligation": "Assess actual social distribution, not website geography",
+      "existing_gates": [
+        "regions.eligibility",
+        "assets.rights",
+        "script.ownership"
+      ],
+      "code_responsibility": "Default ordinary public/unlisted social reach to potentially worldwide unless effective account/video containment is verified; compare rights scope with that reach.",
+      "record_responsibility": "Destination, action, visibility, rights territory and verified containment capability/configuration if relied upon.",
+      "named_decision_responsibility": "Owner chooses any necessary concrete restricted distribution or other consequential scope change; no silent shrinking. Six-country website eligibility is not social containment."
+    },
+    {
+      "number": 11,
+      "id": "LC-11",
+      "mapped_obligation": "Keep immutable candidate-bound evidence",
+      "existing_gates": [
+        "prove.verdict",
+        "script.facts",
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence",
+        "narration.verification",
+        "regions.eligibility",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Hash every relevant input, decision and output; invalidate affected decisions after changes and prevent unverified records from becoming release PASS.",
+      "record_responsibility": "Per-title source/licence snapshots, generation receipts, asset hashes, rights classes, credits, disclosure, fact citations and final-master clearance.",
+      "named_decision_responsibility": "Principal maintains records; named reviewers sign actual decisions. Full third-party snapshots stay private; Git stores sanitized catalogue metadata and hashes."
+    },
+    {
+      "number": 12,
+      "id": "LC-12",
+      "mapped_obligation": "Detect changes and operate the post-publication lifecycle",
+      "existing_gates": [
+        "prove.verdict",
+        "script.facts",
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence",
+        "narration.verification",
+        "regions.eligibility",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Compare terms/policy and candidate revisions before publication; route material changes, claims and corrections for reassessment.",
+      "record_responsibility": "Freshness check, licence/policy changes, claim/takedown intake, material corrections and affected-version linkage.",
+      "named_decision_responsibility": "Root coordinates review and affected future holds; preserve valid unchanged evidence. Do not autonomously dispute, delete or republish on a stale inference."
+    },
+    {
+      "number": 13,
+      "id": "LC-13",
+      "mapped_obligation": "Do not invent disputes or exclusive ownership authority",
+      "existing_gates": [
+        "script.ownership",
+        "assets.rights",
+        "prove.verdict"
+      ],
+      "code_responsibility": "Require explicit authority and supporting evidence for disputes, counter-notices and exclusive ownership claims.",
+      "record_responsibility": "Claim scope, platform notice, evidence-backed disposition and named authority for any requested consequential response.",
+      "named_decision_responsibility": "Owner authorizes actual dispute/counter-notice actions; a named rights reviewer assesses the basis. Do not treat every tracking/monetizing claim as infringement or a strike."
+    },
+    {
+      "number": 14,
+      "id": "LC-14",
+      "mapped_obligation": "Test fail-closed behavior with valid controls",
+      "existing_gates": [
+        "prove.verdict",
+        "script.facts",
+        "script.originality",
+        "script.ownership",
+        "assets.rights",
+        "voice.licence",
+        "music.licence",
+        "sound.licence",
+        "narration.verification",
+        "regions.eligibility",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Run focused negative and positive tests for missing/stale inputs, unsupported ownership, unauthorized assets, incompatible commercial terms, territory/voice mismatch and missing disclosure.",
+      "record_responsibility": "Adversarial results on the implemented version, including valid PD and non-exclusive commercial-use controls.",
+      "named_decision_responsibility": "Independent code reviewer verifies behavior. No fabricated PASS and no implementation-only test substitutes for final-content acceptance."
+    },
+    {
+      "number": 15,
+      "id": "LC-15",
+      "mapped_obligation": "Review the actual final release package independently",
+      "existing_gates": [
+        "prove.verdict",
+        "narration.verification",
+        "script.facts",
+        "script.originality",
+        "assets.rights",
+        "disclosure.attribution"
+      ],
+      "code_responsibility": "Bind independent end-to-end review to the final video, audio, captions, thumbnail, title and description hashes for each destination composition.",
+      "record_responsibility": "Actual complete playback/listening and packaging reviews; technical checks, samples, dry runs and intermediate scores remain separate evidence.",
+      "named_decision_responsibility": "Named independent reviewer records the actual review. Owner release authority remains separate; no new approval requirement is inferred for routine verification."
+    }
+  ],
+  "rights_disposition_model": {
+    "commercial_use_authority": [
+      "permitted",
+      "forbidden",
+      "unverified"
+    ],
+    "infringement_risk": [
+      "resolved_for_scope",
+      "material_open",
+      "known_violation"
+    ],
+    "public_domain": [
+      "substantiated_for_scope",
+      "not_applicable",
+      "unverified"
+    ],
+    "exclusive_copyright": [
+      "substantiated_for_claim",
+      "not_claimed",
+      "undetermined",
+      "contradicted"
+    ],
+    "rule": "A provider output assignment is not statutory copyright subsistence or a non-infringement guarantee. A PD original needs no economic-copyright licence. Undetermined exclusivity is not automatically a release blocker when no exclusive claim/contract depends on it."
+  },
+  "verdict_semantics": {
+    "PASS": "All existing mandatory gates are current and satisfied for the exact candidate and intended delivery; this package issues no such decision.",
+    "HOLD": "Material missing, stale or unverified evidence; identify the smallest concrete closure action.",
+    "FAIL": "Known violation or incompatible required use, not merely a missing record.",
+    "scope": "No complete-master or worldwide clearance follows from six-territory original-text expiry, public terms or policy research."
+  },
+  "acceptance_controls": [
+    {
+      "case": "Missing or stale material evidence",
+      "expected": "HOLD; no verified release PASS."
+    },
+    {
+      "case": "Known forbidden commercial use or intended territory",
+      "expected": "FAIL for the affected delivery."
+    },
+    {
+      "case": "Substantiated original-text PD, no estate licence file",
+      "expected": "Do not fail solely for absence of permission; assess remaining layers."
+    },
+    {
+      "case": "Ordinary Anthropic consumer/API ambiguity with both use authorities evidenced",
+      "expected": "No mode-only blocker; preserve actual applicable compliance conditions."
+    },
+    {
+      "case": "AI exclusivity undetermined, not claimed or contractually required",
+      "expected": "Do not fail solely for uncertain copyright subsistence."
+    },
+    {
+      "case": "Paid now, audio generated on Free before subscription",
+      "expected": "No retroactive commercial licence."
+    },
+    {
+      "case": "Valid library voice permission",
+      "expected": "Do not invent an additional direct voice-actor permission requirement."
+    },
+    {
+      "case": "Website six regions, public social delivery without proven geofence",
+      "expected": "Assess potentially worldwide reach; insufficient scope => HOLD."
+    },
+    {
+      "case": "Final metadata/captions/thumbnail changed after review",
+      "expected": "Affected review becomes stale; reuse unaffected valid evidence."
+    },
+    {
+      "case": "Dry-run placeholder technically passes",
+      "expected": "Never substitute for real final AV acceptance."
+    }
+  ],
+  "implementation_status": "Root owns implementation, test execution, independent code review and integration; this data package does not claim those are done."
+}
