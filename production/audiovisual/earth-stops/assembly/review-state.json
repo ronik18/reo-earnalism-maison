@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:53:44Z",
+ "as_of_utc": "2026-12-18T22:59:53Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -918,7 +918,7 @@
   "16": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot16-r3-20261218.md",
    "builds": {
     "c5d9ce933a9f5ad4f09936e0ef7401a009f55ca593de8f39c5bb1737d975ff7c": {
      "disposition": "SENT_BACK",
@@ -926,9 +926,9 @@
      "note": "package C group A review: FIX NEEDED. R16-01 Medium ('about 21 km' and 'schematic, not to scale' 26 px apart and reading as one phrase); R16-02 Medium (the globe shrinks about 3.6 per cent at the cut from 15, whose push ends at zoom 1.04 while 16 starts at 1.0); R15-01 applies (same plate); R16-03 and R15-02 Low. Root's fix order is in decisions.jsonl."
     },
     "d53ea306ad216909c3310d4e7bed1986e28a0d44eee41e691f26553761afbac1": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
-     "note": "package C round 3 build, maker's state, stored and with the independent group A reviewer; not accepted."
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot16-r3-20261218.md",
+     "note": "round 3, independent re-review: SEND BACK for one Medium (R3-01: from frame 30 the caption sits 28 px above the credit in the same grey, size and right edge, so the margin reads as one paragraph and 'not to scale' may be taken as describing the to-scale globe). Closed: R16-02 (15's last frame and 16's first match, limb on identical pixels), R16-01 (47 px, caption grey), R15-02 in 16 (four-line credit). R15-01 down to Low: the one-level dither is present and invisible as noise; it softens the Atlantic contours but cannot remove them; a platform encode test is still owed. Low R3-02: the credit reflows at the 15 to 16 cut. Root's fix order is in decisions.jsonl."
     }
    },
    "open_items": [
