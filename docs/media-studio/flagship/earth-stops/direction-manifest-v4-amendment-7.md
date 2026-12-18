@@ -43,3 +43,15 @@ faults in the plan itself:
 
 The narration, the timing, the cue words of the three shots, the latitude-band inset, the year clock, the caption
 'view from a point 400 km above 5 N, held still', the contract's threshold for a reference row.
+
+## Also: the crops of MV-2 (shots 05, 13) and the frame of PL-2 (added 18 December after the motion review)
+
+From `docs/media-studio/render/evidence/moving-clips-motion-review-20261218.md` (no High defect; these are its M1, M2
+and L3):
+
+7. **MV-2 is rendered at 2560 x 1440**, as MV-3 is. Shot 07 uses the full frame. Shot 05's 'crop of the lower third'
+   becomes: a crop of no more than 1.25 times on the equator band, with the push toward the equator. Shot 13's 'cropped
+   on the upper part' becomes: a crop of no more than 1.25 times on the upper part, with a slow push. Both crops are
+   placed on the picture as rendered and neither enlarges a pixel of the 2560 frame.
+8. **PL-2**, the held still of shot 03 (also shots 04 and 53), is frame 358 of MV-1 as timed for timing v4: the last
+   frame of shot 02. The plan's '355' was the frame count of an earlier timing.
