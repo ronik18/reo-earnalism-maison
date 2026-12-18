@@ -46,6 +46,29 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-18T07:52:07.940491+00:00",
+      "detail": {
+        "bytes": 9899,
+        "job_id": "music-4285f52d",
+        "key": "exports/colab-exchange/earth-stops/music-4285f52d/inputs.zip",
+        "sha256": "4c64040126bb2a7e53998a727f65893bb1081b37e3e03c480e4bd5b476fb3f45"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-18T07:52:43.471081+00:00",
+      "detail": {
+        "expires_at": "2026-12-18T13:52:03.700109+00:00",
+        "inputs_key": "exports/colab-exchange/earth-stops/music-4285f52d/inputs.zip",
+        "inputs_sha256": "4c64040126bb2a7e53998a727f65893bb1081b37e3e03c480e4bd5b476fb3f45",
+        "job_id": "music-4285f52d",
+        "outputs_key": "exports/colab-exchange/earth-stops/music-4285f52d/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",

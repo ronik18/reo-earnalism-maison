@@ -168,3 +168,25 @@ Treat 20–21 December 2026 as the previous conditional candidate-master estimat
 Do not stop at a proposed plan. Continue actual implementation, rendering, independent review, corrections and release preparation until all necessary deliverables are complete or a genuinely irreducible blocker remains.
 
 How it is read (root's note, not the owner's words): the message sets priority and pace. It grants no new spending, no new provider, no lowered threshold and no publication: publication stays with "the existing approved release authority and verified platform controls", which today means the owner's release decision and the versioned standing authorisation of 16 December, neither of which exists yet for this film.
+
+## K. Release sprint: connectivity, handoffs and ownership (owner, 18 December 2026, about 07:39 UTC)
+
+Saved word for word.
+
+The immediate priority remains the accelerated Earth Flagship Release Sprint.
+The latest canonical checkpoint at fe006a2c reports that the owner's computer signed off at 12:06 PM IST, interrupting Codex's second-host work, the 4K asset transfer and the music job.
+Verify the actual current connectivity and execution state immediately. Reconnect or resume the existing authorized runtime where available.
+Coordinate the following in parallel:
+
+1. Complete all outstanding 4K asset handoffs and obtain confirmed receipt.
+2. Complete R03 and R04 reference acceptance.
+3. Accelerate remaining motion and composite production.
+4. Dispatch the prepared music job using the approved execution and fallback policy.
+5. Close CRR-01, CRR-02 and the release-origin test failure.
+6. Complete the final contract freeze, whole-film review and release preparation.
+
+If an execution host remains unavailable, establish the safest supported alternative within existing budgets and owner authority. Do not fabricate attempts, duplicate running jobs or bypass financial controls.
+Acknowledge the previously issued accelerated production mandates in the canonical programme records, establish exact ownership and report the revised critical-path ETA.
+Continue all other unblocked production immediately. Do not lower cinematic quality, scientific accuracy, copyright or legal compliance requirements.
+
+Acknowledgement (root's note, not the owner's words): the mandates of sections J and K are acknowledged here and in `AGENTS.md`. Connectivity as verified: the owner's computer answered again at 07:29Z on 18 December and is attached to the principal's session; the music job's Colab attempts started at 07:29:55Z (decisions.jsonl). Ownership is in `WORKSTREAMS.json`; the estimate is in `P0_CRITICAL_PATH.md` section 4b.

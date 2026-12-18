@@ -236,3 +236,21 @@ def test_head_off_by_default_and_rock_label_option_and_layout_keys():
     ball = ball_only(14.8)
     top = np.nonzero(ball[:, int(L["c"][0]), 3] > 127)[0].min()
     assert abs(top - L["ball_top"]) < 4                          # the round ball's top is where the layout says
+
+
+def test_18_L6_the_bulge_tint_lights_the_equatorial_bulge_not_the_whole_ball():
+    """18-L6: the 'bulge' cue tints only the equatorial bulge of both layers. Same time, tint 0 against tint 1: the polar cap
+    does not change (3 levels at most), the equatorial rows lift by 10 or more, and the mean lift over the ball stays modest."""
+    import numpy as np
+    import cutaway as C
+    W, t = 440, 5.5
+    f = C.section_schedule(t)["f"]
+    a = C._section_ball(W, t, f, 0.0, 1.0)
+    b = C._section_ball(W, t, f, 1.0, 1.0)
+    L = C.section_layout(W)
+    cy, R = L["c"][1], L["R"]
+    d = ((b[..., :3] - a[..., :3]) * 255).mean(-1)
+    m = a[..., 3] > 0.9
+    lat = (cy - np.mgrid[0:d.shape[0], 0:d.shape[1]][0]) / R
+    assert d[m & (np.abs(lat) > 0.75)].mean() <= 3.5
+    assert d[m & (np.abs(lat) < 0.2)].mean() >= 8.0

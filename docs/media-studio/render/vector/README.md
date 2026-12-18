@@ -1,5 +1,21 @@
 # Vector lane (Manim, deterministic)
 
+## Fix pass 4 (18 December 2026): the carried lows
+
+Maker's own check; nothing here is reviewed or accepted. Reviews: `evidence/review-fix3-clips-20261218.md`, composite review 5 (18-L6).
+
+| Finding | Answer | Measured |
+|---|---|---|
+| V118 (shot 35) | Fixed: the amber takeaway moved up 12 px (baseline 890, was 902). | Descenders end about 915, 14 px above the caption zone (were 2). About 52 px under `schematic`'s baseline to the takeaway's cap top (the review asked for 50). |
+| V119 and V99 (shots 35, 17) | Not fixed; answered. Shot 35's disc cannot grow without breaking V107 or V118: the vertical room is the heading and turn arrow above (disc top no higher than y 295) and, below, `schematic` 24 px clear of the limb plus 50 px to the takeaway, which must stay above y 915. That leaves a disc diameter of about 430 (R 215). Shot 17 is bound the same way (R 280: the spin arrow under the tag above, `schematic` and the caption zone below). A larger planet needs the takeaway moved into the right column or a second line, which is a plan-string and layout ruling for root. The V99 target (R 320 to 340) stays open at Medium, partly. | R 215 (35), 280 (17), 270 (33), 300 (51). |
+| V120 (shot 62) | Note corrected: the title-to-limb gap is 30 px at the last frame, not 65 (my figure was the geometry at the title's end; the camera moves in by the last frame). No clip change. | Reviewer's measure stands. |
+| V121 (shot 17) | Fixed: the spin arrow is flatter (ellipse height 6, was 28) with a smaller head (18, was 26) and sits higher (40 px over the pole limb, was 34). The 40 px tag clearance is why it cannot sit higher: the box is 202 to 248, 13 px above the limb (was -3, touching). | Framing and tag tests pass on every frame. |
+| 18-L6 (inset 18) | The inset is drawn here (`cutaway.py`), so it is answered here. Since 18-H2 the tint (`_section_ball`) lights only the equatorial bulge: the sea's surface band (Gaussian in latitude, 0.38 rad) and the sea and rock regions that lie outside the round body. The review measured an older build (the cue at 4.26 s lifting the whole ball). Measured now, same time (5.5 s), tint 0 against tint 1, rows by latitude: poles 0 to 0.3 levels (cap above 0.75: 3.2), mid-latitudes 2 to 19, equator rows 10 to 38. The map is in the scratch folder, not the repo. No change to the drawing. New test `test_18_L6_the_bulge_tint_lights_the_equatorial_bulge_not_the_whole_ball`. | See left. |
+
+Clips rebuilt (v5 specs, proof rate, `nice -n 10`, one process): 17 (278 frames, `1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44`) and
+35 (208, `c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf`); caption zone and side margins clear, largest mean frame step under 5. The edits are
+confined to `scene_17` and `scene_35`, so no other clip changes; nothing was written to `production/audiovisual/earth-stops/media/`.
+
 ## Fix pass 3 (18 December 2026): the review of the eleven fix-pass-2 clips
 
 Maker's own check; nothing here is reviewed or accepted. Review: `evidence/review-fix2-clips-20261218.md`.

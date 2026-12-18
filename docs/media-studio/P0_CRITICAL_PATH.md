@@ -76,24 +76,29 @@ adaptations, titles and thumbnails (P1, made from the accepted master before rel
 for generative lanes; E1 durable runtime; F1 adapter and F2 analytics; H1, I1; the other five sections' pilot
 previews; Thakurda Version 2 (held, section 5).
 
-## 4b. Dashboard for both agents, 2026-12-18T07:16Z (asked for by the owner; replaces 4a where they differ)
+## 4b. Dashboard for both agents, 2026-12-18T07:45Z (seventh pass; asked for by the owner, mandate J item 10; replaces 4a where they differ)
+
+**Since this dashboard (2026-12-18T08:01Z):** contract v3 frozen (`34192c2d…`); music job running on a Colab L4 session (fifth counted attempt); nine 4K plates received and verified, review at that size running; shot 24 built and under independent finished-shot review; the other implementer's gate implementation (`d176d0a3`) under adversarial re-attack; composite and diagram roll-outs started. Details: `CONTINUATION.md` section 1, first bullet.
 
 Sources: `CHECKPOINT.json`, `WORKSTREAMS.json`, `supervision/CODEX_FINDINGS.md`, pull requests 136 and 142, the Earth
-title's `decisions.jsonl`, the provider ledger, `CONTINUATION.md` (the durable checkpoint). Remote head before this pass `cf536529`; two commits are local (`ad5899ed`, `bb49fe7b`) and are pushed with the commit that carries this pass.
-Nothing below is an acceptance unless it says ACCEPTED, and a test count is never an acceptance of footage.
+title's `decisions.jsonl` (187 rows at 07:33Z), the provider ledger, `CONTINUATION.md` (the durable checkpoint) and, for the
+shot board, the files named under it. Remote head before this pass `fe006a2c`; one commit is local (`dcb581ce`: the owner's
+accelerated production mandate J recorded, shot 24's corner tag 'Today', draft contract v3 scene items, music job dispatch
+started) and is pushed with the commit that carries this pass. Nothing below is an acceptance unless it says ACCEPTED, a
+clip verdict is never film acceptance, and a test count is never an acceptance of footage.
 
 | Workstream | Owner | Branch (head) | Now |
 |---|---|---|---|
-| WS-A1 Earth flagship | Claude | `claude/wonderful-bardeen-s9k90x` (`cf536529`) | PL-7 (R02): COMPARABLE on all seven attributes at 1080 and at 4K, the qualifying plate (not re-made; finished shots 23 and 56 still to be judged); PL-8 (R03): BELOW, rendered route stopped after round 12; shot 24 on the NASA photograph approved by the owner (about 07:14Z, six conditions; rights row, build and skill rule in work; R03 stays BELOW until the finished shot is judged and contract v3 is frozen); composite fix pass 4 committed (`bb49fe7b`), review 5 running, amendment 6 revision 4 a draft; eleven diagram clips accepted as clips; moving clips rendering (MV-1 about 158 of 370 at 07:14Z, MV-2 and MV-3 queued) |
-| WS-A2 shared state, skill, mirror | Claude | same | gate rules version 2 and the music and AI-origin rights fields committed (`2f53f78d`), no independent review of them yet; skill backlog finished (`f9560246`, pushed): prove-freeze refuses an all-zero budget or open holds and an attribute row must keep the standard procedure (353 tests passed in five files; closes LR-02 on the skill's side; no independent review yet); music stems job built, not dispatched (blocked on six Colab attempts; the owner's computer stopped answering at 04:52Z and signed off at 06:36Z, no machine attached); contract v3 stays a draft |
+| WS-A1 Earth flagship | Claude | `claude/wonderful-bardeen-s9k90x` (`fe006a2c`, plus `dcb581ce` local) | the shot board below is the picture state. PL-7 (R02): COMPARABLE on all seven attributes at 1080 and at 4K, not re-made; finished shots 23 and 56 not built yet. PL-8 (R03): rendered route stopped; shot 24 is the owner-approved NASA photograph `iss071e067117`: rights row `nasa-iss071e067117` committed (`85278390`; the archive file, the www.nasa.gov file and the copy held are the same bytes; United States only, IN, GB, SG, PH, TH and worldwide social platforms open and on hold in the gate), corner tag 'Today' (draft amendment 7 revision 3), a first build exists in the composite worker's scratch (07:30Z), not stored, not reviewed. Composite review 5 filed: shots 18, 29, 31 FIT, accepted as clips by root; amendment 6 revision 4 ADOPTABLE WITH CHANGES (seven wording changes, with the composite worker for revision 5; not adopted); roll-out of the lane rules GO WITH CHANGES. Diagram lane: a batch of carried lows (V118 to V121, V99, 18-L6) in work. Moving clips: MV-1 at frame 180 of 370 at 07:39Z, MV-2 (238) and MV-3 (430) queued |
+| WS-A2 shared state, skill, mirror | Claude | same | skill: the owner's standing rule on photographs in place of renders, reference comparison for photographs and two lessons committed (`3dfc5e62`, mirror identical); gate rules version 2 (`2f53f78d`) and the prove-freeze refusals (`f9560246`) have no independent review yet; draft contract v3 regenerated (scene es06 names the photograph; R-E7 has the corner-tag clause; `prove-check --contract 3` prints eight 'changed' lines: the seven of before and scene es06); an independent re-read of contract v3 is running (it writes nothing in the repository), freeze only if it says so and then with the owner's quotes. Music job `music-4285f52d`: dispatch started (the owner's computer attached again at 07:29Z): Colab attempt 1 at 07:29:55Z, attempt 2 at about 07:33:25Z (a request started by mistake at 07:31:12Z was stopped and is not counted); six attempts 3.5 minutes apart, then RunPod through the runpod-jobs workflow. Outcome: in progress, see `production/audiovisual/earth-stops/decisions.jsonl` for the outcome |
 | WS-A3 release gate | Claude, then Codex | same | gate, its tests, `release-compliance.md` and the publishing boundary files passed to WS-F (Codex) at `2f53f78d` (commit `d2374021`); the mirror, `eav/cli.py` and the Earth rights records stay with the integration owner; Earth's read is HOLD, no FAIL |
 | WS-A4 acceptance of literary deliveries | Claude | same | Codex's hand-back `e4b4de7c` re-reviewed: ACCEPT AFTER CHANGES, records only; record corrections LR2-01 to LR2-05 owed by Codex |
 | WS-B1 The Selfish Giant | Codex | `codex/literary-v2-20261217` | hand-back re-reviewed (ACCEPT AFTER CHANGES, records only); contract draft unfrozen; no Version 2 media accepted |
 | WS-B2 Thakurda pilot scene | Codex | same | scene f01s008 HELD (shot 4 high defect); no media accepted |
 | WS-C reference fixes | Codex | integrated at 85a24186 | detector thresholds synthetic: VALIDATION PENDING |
 | WS-D release infrastructure | Codex | integrated at 223ec184 | offline only; nothing activated |
-| WS-E Earth support (second host) | Codex | `codex/earth-support-20261217` (`5868b9c2`; no new comment or push since 05:27Z) | admitted for whole stills; the second agent works on the owner's computer, signed off at 06:36Z, so its items wait: nine finished 4K stills (upload link expired; a new one on request), one 1920x1080 proof of the R04 matched close view (R04 BELOW), the patch for `tests/test_release_origin.py` (the only failing test in CI; PR 136 comment 7832046248), NASA's archive originals (comment 7832765334); PL-7 4K plate exists (made here); only PL-01 received |
-| WS-F compliance contract and evidence | Codex | `codex/release-compliance-20261218` | records at `60181e06` independently reviewed: ACCEPT AFTER CHANGES, records only (2 P0, 9 P1, 9 P2, 5 P3; CRR-01 to CRR-25); owns the gate module and publishing boundary files since `d2374021`; implementation branch owed, then the principal re-attacks it |
+| WS-E Earth support (second host) | Codex | `codex/earth-support-20261217` (`5868b9c2`; no new push since 05:27Z) | admitted for whole stills only. Requests on PR 136 comment 7833614430, NO ANSWER YET: package P5 (MV-3 whole on the second host, with this container's queue as the fallback), the R04 matched proof at 1080 first, delivery of the nine 3840 plates by the private transfer, the gate implementation for CRR-01 and CRR-02, the patch for `tests/test_release_origin.py`. Received so far: the PL-01 3840 candidate and the held R04 proof, NOT reviewed |
+| WS-F compliance contract and evidence | Codex | `codex/release-compliance-20261218` (still `60181e06`, the commit already reviewed) | records reviewed: ACCEPT AFTER CHANGES, records only (2 P0, 9 P1, 9 P2, 5 P3; CRR-01 to CRR-25); owns the gate module and publishing boundary files since `d2374021`; implementation branch owed, then the principal re-attacks it |
 
 **ACCEPTED (independently verified, in the stated scope):**
 
@@ -102,68 +107,178 @@ Nothing below is an acceptance unless it says ACCEPTED, and a test count is neve
 | Reference views R01, R05, R06 | comparable to their references; not re-made |
 | Script v7.5 factual verification | PASS, 53 of 53 rows SUPPORTED (S43 independent read; S64 by Codex's primary-source receipt and root's arithmetic). Editorial approval, originality, ownership and legal release stay HOLD |
 | Narration take (passage 7) by two recognisers and the meters | machine-verified; the validated panel model found no defect; feeling is NOT judged (a person must listen) |
-| Composite shot 31 | FIT by the third and fourth independent reviews (picture only; not sound, not the phone, not the platform's re-encode). Rebuilt since in fix pass 4 (`bb49fe7b`) for the new clearance rule; the rebuilt clip is NOT re-reviewed (review 5 running) |
-| Diagram clips 10, 11, 12, 14, 17, 21, 33, 35, 39, 51, 62 | ACCEPT AS A CLIP by independent review (`27ba818a` for 10, 17, 35, 62); a clip verdict is not film acceptance |
-| Sunrise plate PL-7 (R-ref-R02) | COMPARABLE on all seven attributes at 1080 (`a5a3d11d`) and at 4K (`ad5899ed`); records sound; a plate, not a finished shot; counts only when contract v3 is frozen; shot 56 push limit about 1.1x at 4K |
+| Composite clips 18, 29, 31 | FIT by the fifth independent review (`render/composite/evidence/review5-fix4-20261218.md`; clips in `composite-proofs-fix4`; picture only: not sound, not shot 53, not the phone, not the platform's re-encode, not plate fitness); accepted as clips by root. A clip verdict is not film acceptance |
+| Diagram clips 10, 11, 12, 14, 17, 21, 33, 35, 39, 51, 62 | ACCEPT AS A CLIP by independent review (`review-fix2-clips-20261218.md`, `review-fix3-clips-20261218.md`); a clip verdict is not film acceptance |
+| Sunrise plate PL-7 (R-ref-R02) | COMPARABLE on all seven attributes at 1080 and at 4K; records sound; a plate, not a finished shot; counts only when contract v3 is frozen; shot 56 push limit about 1.1x at 4K |
 | Moving clip MV-1 motion | FIT on proof and on full-size frames 1 to 28; no High defect in MV-1, MV-2, MV-3 proofs |
 | Second host as a source of whole stills | admitted; R01 rebuilt from root's reference and the 712 signed rows (RGB sha256 equal). Each still needs its own review |
 | Frozen contract | v2 stays the frozen contract |
+
+That is 14 clips accepted as clips (11 diagram, 3 composite), 128.4 s of the 535.6 s master (24 per cent of the running time). No film is accepted.
 
 **MADE BUT NOT ACCEPTED:**
 
 | Item | State |
 |---|---|
-| Limb plate PL-8 (R03) and shot 24 | PL-8 BELOW; the rendered route is STOPPED after rounds 10, 11 and 12 (`3b97bc04`); the threshold is not lowered. Redesign APPROVED by the owner at about 07:14Z (`OWNER_AMENDMENTS_20261218B.md` section I; `47d8e535`): the real NASA photograph `iss071e067117` (ISS, 8 May 2024), 5120 px window reduced to 3840, crop and resampling only; the proxy verdict (COMPARABLE on all five attributes, two Medium notes: pale cool band, block churn in a low-rate clip) does NOT count. Six owner conditions: verified source, provenance, commercial-use and territory evidence with URL, hash and attribution in the rights ledger; the owner's caption on every frame; no misrepresentation as a stopped Earth (hypotheticals in the schematic inset); photograph unaltered beyond crop and resampling, no NASA endorsement; independent review of the finished shot against all R03 attributes, accuracy and the unchanged threshold; compression, continuity and licensing defects resolved. Amendment 7 revision 2 and the draft contract (R-ref-R03 re-framed, new mandatory row R-E7) are committed as drafts (`767138da`); not frozen. In work: rights row `nasa-iss071e067117` (the approval is not a rights clearance; usage outside the United States and commercial use HOLD until evidenced), the composite lane's shot 24 build with a full-rate encode, the skill's standing photograph rule. NASA's archive host is not reachable from here; the owner is asked to allow it, and the second agent was asked for the original |
-| Composite shots 29, 31 and 18 | review 4 (`bc5a568e`): shot 31 fit; 18 and 29 fit after fixes; amendment 6 revision 3 not adoptable as it stood. Fix pass 4 (`bb49fe7b`; lane tests 179 passed): shot 18 dial and inset on one spin schedule, 'rock can flow' set by the composite lane, clearance from the visible atmosphere edge, credit record keyed to the render's sha256, inset labels and phone-size rule, lit-face test for 'night side'; shot 29 whole-line entrance; shot 31 nudged. Clips in `composite-proofs-fix4` (shot 18 288 frames, 29 101, 31 74); NOT reviewed, review 5 running; amendment 6 revision 4 DRAFT; shot 53's clip unjudged (waits for MV-1 frame 358) |
-| Diagram shots (18) | eleven clips accepted as clips (10, 11, 12, 14, 17, 21, 33, 35, 39, 51, 62); fix pass 3 (`d9e5e36f`) fixed V105 (WGS 84 flattening, no factor label; frozen row R-B1 as written), clearances on 10, 35, 62, a new shot 18 inset proof; lane tests 535 passed; a clip verdict is not film acceptance; shot 60 not rebuilt for timing v5; V67, V93, V104, V82 not attempted; low 18-L6 to go with the next batch |
+| Shot 24 on the NASA photograph | owner-approved with six conditions (`OWNER_AMENDMENTS_20261218B.md` section I); rights row committed with evidence (United States only; the other five regions and worldwide social platforms open and on hold in the gate); `rights/disclosure.json` says shot 24 is a real photograph of today's Earth; the first build is in the composite worker's scratch only; R-ref-R03 stays BELOW until the finished shot is judged and contract v3 is frozen; the earlier proxy verdict (COMPARABLE on five attributes) does not count |
+| Limb plate PL-8 (R03) | BELOW; rendered route STOPPED after rounds 10, 11 and 12 (`3b97bc04`); threshold not lowered |
+| Diagram clips 6, 9, 20, 25, 30, 32, 60 | rebuilt in fix pass 1 (`diagram-clips-fix1`) after the roll-out reviews judged them BELOW (shots 6, 9, 30, 32, 60 each had a High); not re-reviewed since; shot 60 not rebuilt for timing v5 (cue shift under one frame); V82 (shot 9) never attempted |
+| Composite shot 53 | spec only; the stale fix-pass-1 proof is on plate frame 355; waits for MV-1 frame 358 |
 | PL-01 at 3840x2160 and the held R04 proof from the second host | received, NOT reviewed |
-| Contract v3 | draft (untracked on purpose, not frozen); its freeze waits for the finished shot 24 to be judged, amendment 7 (revision 2, draft) and a short independent re-read, then the owner's quotes of amendment sections D, F and G item 1 |
+| Contract v3 | draft (untracked on purpose, not frozen); freeze waits for the finished shot 24 to be judged, amendment 7 (revision 3, draft), the re-read now running, then the owner's quotes of amendment sections D, F and G item 1 |
 | Narration master v5, timing v5, captions v5, cue sheet v4 | built and machine-checked; no listen; captions need human review |
-| Moving clips | MV-1 about 158 of 370 frames at 07:14Z, none accepted as a clip |
-| Plan amendment 6 | DRAFT (revision 3 not adoptable as it stood; revision 4 is a draft under review 5); amendments 5 and 7 are drafts |
+| Moving clips | MV-1 at 180 of 370 frames, none accepted as a clip |
+| Plan amendments 5, 6 (revision 4), 7 (revision 3) | DRAFTS, not adopted; amendment 4 is adopted |
 | Codex's literary hand-back `e4b4de7c` | re-reviewed: ACCEPT AFTER CHANGES, records only; not accepted as media |
 
-**NOT STARTED:** R04 passing evidence (R04 is BELOW; the matched close-view shot file is committed at `d1673e87`; a 1080 matched-view proof is asked of the second agent); music stems (the job `music-4285f52d` is BUILT
-and not dispatched: six Colab attempts come first and the owner's computer, which runs them, stopped answering at 04:52Z; RunPod
-only after the sixth answer); the mix; the master; assembly; the whole-film review; any The Selfish Giant or Thakurda Version 2
-media accepted; the release decision.
+### Shot board (reconciled 2026-12-18T07:45Z)
 
-Technical tests are not media acceptance: the lanes' suites pass (for example Earth 404 passed with 17 skipped at round
-12, diagram 535, composite 179) and say only that the code does what it was written to do.
+Built from the files, not from earlier summaries: the plan `direction-manifest-v4.md` (65 rows; amendment 4 adopted; 5, 6, 7
+drafts), the diagram lane (`render/vector/shots/*.json`, README, `evidence/`), the composite lane (`render/composite/shots/*.json`,
+README, `evidence/`), the Earth lane (`render/shots/`, README), every stored `media/*/.media.json` and `ffprobe` of the stored
+clips, `decisions.jsonl` (the latest row that speaks of a shot wins), `timing/timing-v5.json` (durations) and the moving queue's
+`queue.log`. The film is delivered at 1920x1080 (contract row R-F4: 1920x1080 or larger); every stored clip is 1920x1080 at 24 fps,
+so it is at delivery size. A plate's 3840 size matters only for a push past 1.0 native (plan v4, `render/README.md` section '3840 needs').
+No shot spec exists in any lane for a shot marked NOT STARTED. Shots 41, 52, 58 and 65 are cards: the diagram lane has the T9
+template (its shot 20 uses it) and no spec for them. Template names are those of table 2 of the plan.
 
-Readiness: Earth, not ready (pictures: 17 of 65 shots have clips, eleven diagram clips accepted as clips, none accepted as a film; no music, mix or master);
-The Selfish Giant, not ready (hand-back not reviewed; contract not frozen); Thakurda, not ready (pilot scene held).
+| Shot | Template; lane | Picture inputs and whether they exist (1080 = 1920x1080 film delivery size) | State | Blocks it now | s (frames) |
+|---|---|---|---|---|---|
+| 01 | T1 Plate + T2 Overlay; moving + overlay | MV-1 frames 1-251: 181 of 370 MV-1 frames exist at 07:41Z (1080; 1-48 stored); frames 182-251 missing | NOT STARTED (no overlay spec) | MV-1 frames 182-251 | 10.46 (251) |
+| 02 | T1 Plate + T2 Overlay; moving + overlay | MV-1 frames 252-358: none exist | NOT STARTED (no overlay spec) | MV-1 frames 252-358 | 4.46 (107) |
+| 03 | T1 Plate + T2 Overlay; composite | PL-2 = MV-1 frame 358 (not rendered; frame 355 of an older timing was made, stale, not stored) | NOT STARTED | MV-1 frame 358 | 9.21 (221) |
+| 04 | T1 Plate + T2 Overlay; composite | PL-2 = MV-1 frame 358 (as shot 3) | NOT STARTED | MV-1 frame 358 | 9.08 (218) |
+| 05 | T1 Plate + T2 Overlay; moving + overlay | MV-2 frames 1-103 (2560x1440 queued; none exist); crop <=1.25x (draft am. 7 item 7) | NOT STARTED (no overlay spec) | MV-2 not started in the queue; am. 7 draft | 4.29 (103) |
+| 06 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (1 High V80, 3 Medium, 3 Low), `render/vector/evidence/review-look-rollout-B-20261217.md` | independent re-review | 10.75 (258) |
+| 07 | T1 Plate + T2 Overlay; moving + overlay | MV-2 frames 1-226 (2560x1440; none exist) | NOT STARTED (no overlay spec) | MV-2 | 9.42 (226) |
+| 08 | T1 Plate + T2 Overlay; composite | PL-3 1080 stored (fit at plate level, round 8b); 3840 none; 9.75 s drift | NOT STARTED | 3840 PL-3 (plan asks 3840) | 9.75 (234) |
+| 09 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (1 High V81, 1 Medium); V82 never attempted | independent re-review; V82 | 7.71 (185) |
+| 10 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix3` | REVIEWED: ACCEPT AS A CLIP (`review-fix3-clips-20261218.md`) | none (lows only) | 9.75 (234) |
+| 11 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 6.54 (157) |
+| 12 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 6.92 (166) |
+| 13 | T1 Plate + T2 Overlay; moving + overlay | MV-2 frames 39-180 (reuse; 2560x1440; none exist); crop <=1.25x (draft am. 7) | NOT STARTED (no overlay spec) | MV-2; am. 7 draft | 5.92 (142) |
+| 14 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 11.79 (283) |
+| 15 | T1 Plate + T2 Overlay; composite | PL-4 1080 stored (re-rendered 8g; not in the round 8b review); 3840 none; 7.04 s push | NOT STARTED | 3840 PL-4 | 7.04 (169) |
+| 16 | T1 Plate + T5 Cross-section; composite | PL-4 1080 stored; 3840 none; T5 oblate inset part not built; 15.08 s drift | NOT STARTED | 3840 PL-4; inset part | 15.08 (362) |
+| 17 | T5 Cross-section; diagram | vector only; clip 1080 `diagram-clips-fix3` | REVIEWED: ACCEPT AS A CLIP (`review-fix3-clips-20261218.md`) | none (carried: V99 Medium, V121 Low) | 11.58 (278) |
+| 18 | T1 Plate + T5 Cross-section; composite | PL-5 1080 stored (the 8g plate); vector lane inset part; clip 1080 ProRes `composite-proofs-fix4` | REVIEWED: FIT (`render/composite/evidence/review5-fix4-20261218.md`; accepted as a clip by root) | none (18-L6 Low is the diagram lane's) | 12.00 (288) |
+| 19 | T1 Plate + T5 Cross-section; composite | PL-5 1080 stored; 3840 none; inset part = shot 18's (exists); 11.62 s push | NOT STARTED | 3840 PL-5; shot 19 lag judged on its own (review 5) | 11.62 (279) |
+| 20 | T9 Title card; diagram (T9 card) | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (2 Medium, 4 Low), `review-look-rollout-B-20261217.md` | independent re-review | 8.50 (204) |
+| 21 | T6 Orbit; diagram | vector only (Earth inset); clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 10.96 (263) |
+| 22 | T6 Orbit; diagram | vector only | NOT STARTED (no spec; T6) | none | 12.58 (302) |
+| 23 | T1 Plate + T8 Inset; composite | PL-7 1080 and 3840 both stored (`limb-round12`, `limb-round12-4k`); limb parts exist (`limbparts.py`) | NOT STARTED (no composite spec) | none technical; am. 7 draft; R02 judged on the finished shot | 3.12 (75) |
+| 24 | T1 Plate + T8 Inset; composite (photograph) | NASA photograph ISS071-E-067117: source 8256x5504 stored (`shot24-photo-proof`), 1080 shot built; limb parts exist | PROOF CLIP BUILT (maker's scratch only, 07:30Z, not stored, not reviewed; spec uncommitted) | independent review; full-rate encode check; rights open outside the US | 3.67 (88) |
+| 25 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (2 Medium, 1 Low), `review-look-rollout-A-20261217.md` | independent re-review | 6.33 (152) |
+| 26 | T1 Plate + T8 Inset; composite | PL-9 1080 stored (R06 passes); 3840 none; T8 inset part: limb parts exist for 23, 24, 56 only; 3.79 s | NOT STARTED | none for a 1080 build within native scale; 3840 for the plan's push | 3.79 (91) |
+| 27 | T1 Plate + T8 Inset; composite | PL-10 1080 stored (R05 passes); 3840 none; T8 inset part not established; 1.71 s | NOT STARTED | none for a 1080 build within native scale | 1.71 (41) |
+| 28 | T6 Orbit; diagram | vector only | NOT STARTED (no spec; T6) | none | 5.54 (133) |
+| 29 | T1 Plate + T2 Overlay; composite | PL-9 then PL-10, 1080 stored; clip 1080 ProRes `composite-proofs-fix4` | REVIEWED: FIT (`review5-fix4-20261218.md`; accepted as a clip by root) | none (29-N5 is an amendment 6 adoption step) | 4.21 (101) |
+| 30 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (1 High V51, 4 Low), `review-look-rollout-A-20261217.md` | independent re-review | 15.88 (381) |
+| 31 | T1 Plate + T2 Overlay; composite | PL-1 1080 stored (R01 passes); clip 1080 ProRes `composite-proofs-fix4` | REVIEWED: FIT (`review5-fix4-20261218.md`; accepted as a clip by root) | none (PL-1 3840 candidate from the second host received, not reviewed; the clip stays within native) | 3.08 (74) |
+| 32 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix1` | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (1 High V52, 1 Medium, 1 Low), `review-look-rollout-A-20261217.md` | independent re-review | 6.92 (166) |
+| 33 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 9.75 (234) |
+| 34 | T1 Plate + T2 Overlay; composite | PL-11 1080 stored but not fit (R04 BELOW, frozen row, matched-view proof owed); 3840 none | NOT STARTED | R04; 3840 PL-11 | 6.50 (156) |
+| 35 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix3` | REVIEWED: ACCEPT AS A CLIP (`review-fix3-clips-20261218.md`) | none (carried: V99 Medium, V118-V120 Low) | 8.67 (208) |
+| 36 | T1 Plate + T2 Overlay; composite | PL-6 crop (PL-13 dropped, draft am. 6 reading 11) then PL-5; 1080 stored; 3840 none | NOT STARTED | 3840 PL-6 and PL-5 | 6.62 (159) |
+| 37 | T1 Plate + T5 Cross-section; moving + overlay | MV-3 frames 70-209 (2560x1440; none exist); T5 cross-section inset part not built | NOT STARTED (no overlay spec) | MV-3; inset part | 5.83 (140) |
+| 38 | T5 Cross-section; diagram | vector only | NOT STARTED (no spec; T5) | none | 5.46 (131) |
+| 39 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`; am. 4 met) | none (lows only) | 11.38 (273) |
+| 40 | T1 Plate + T2 Overlay; composite | PL-6 crop (PL-13 dropped); 1080 stored; 3840 none; 5.92 s | NOT STARTED | 3840 PL-6 | 5.92 (142) |
+| 41 | T9 Title card; card | vector only (T9) | NOT STARTED (no spec) | none | 12.29 (295) |
+| 42 | T1 Plate + T2 Overlay; composite | PL-6 to PL-6 crops with a 1.0 s dissolve (draft am. 6 reading 11); 1080 stored; 3840 none | NOT STARTED | 3840 PL-6 | 6.08 (146) |
+| 43 | T1 Plate + T6 Orbit; composite | PL-6 1080 stored; 3840 none; T6 inset part not built; 8.79 s | NOT STARTED | 3840 PL-6; inset part | 8.79 (211) |
+| 44 | T6 Orbit; diagram | vector only | NOT STARTED (no spec; T6) | none | 8.17 (196) |
+| 45 | T1 Plate + T6 Orbit; composite | PL-6 1080 stored; 3840 none; T6 inset part not built; 11.12 s push | NOT STARTED | 3840 PL-6; inset part | 11.12 (267) |
+| 46 | T1 Plate + T6 Orbit; composite | PL-6 1080 stored; black border allows a pull; T6 inset part not built; 4.79 s | NOT STARTED | none for a 1080 build; inset part | 4.79 (115) |
+| 47 | T6 Orbit; diagram | vector only | NOT STARTED (no spec; T6) | none | 6.50 (156) |
+| 48 | T6 Orbit; diagram | vector only | NOT STARTED (no spec; T6) | none | 12.75 (306) |
+| 49 | T1 Plate + T6 Orbit; composite | PL-12 1080 stored (planet 2.6 % of frame; not in the round 8b review); 3840 none; T6 inset part not built | NOT STARTED | 3840 PL-12; inset part | 9.75 (234) |
+| 50 | T1 Plate + T6 Orbit; composite | PL-12 1080 stored; 3840 none; T6 inset part not built; 15.08 s hold | NOT STARTED | 3840 PL-12; inset part | 15.08 (362) |
+| 51 | T7 Comparison; diagram | vector only; clip 1080 `diagram-clips-fix2` | REVIEWED: ACCEPT AS A CLIP (`review-fix2-clips-20261218.md`) | none (lows only) | 15.92 (382) |
+| 52 | T9 Title card; card | vector only (T9) | NOT STARTED (no spec) | none | 9.92 (238) |
+| 53 | T1 Plate + T2 Overlay; composite | PL-2 = MV-1 frame 358 (not rendered); 1080 spec; the fix-pass-1 proof in `composite-proofs-fix1` is on the stale frame 355 | SPEC ONLY (the stale proof was judged FIT AFTER FIXES in review 2; no current clip; clip UNJUDGED) | MV-1 frame 358 | 3.79 (91) |
+| 54 | T1 Plate + T3 Vector; composite | PL-3 1080 stored; 3840 none; T3 vector part; 14.92 s push | NOT STARTED | 3840 PL-3 | 14.92 (358) |
+| 55 | T5 Cross-section; diagram | vector only | NOT STARTED (no spec; T5) | none | 9.00 (216) |
+| 56 | T1 Plate + T8 Inset; composite | PL-7 1080 and 3840 stored; limb parts exist; 6.62 s push (about 1.1x at 4K, reviewer's limit) | NOT STARTED (no composite spec) | none technical; am. 7 draft; R02 judged on the finished shot | 6.62 (159) |
+| 57 | T1 Plate + T6 Orbit; composite | PL-6 1080 stored; 3840 none; T6 inset part not built; 3.42 s | NOT STARTED | none for a 1080 build; inset part | 3.42 (82) |
+| 58 | T9 Title card; card | vector only (T9); 1.83 s | NOT STARTED (no spec) | none (does it read in 1.83 s: not known) | 1.83 (44) |
+| 59 | T1 Plate + T2 Overlay; moving + overlay | MV-3 frames 1-69 (2560x1440; none exist) | NOT STARTED (no overlay spec) | MV-3 | 2.88 (69) |
+| 60 | T4 Chart; diagram | vector only; clip 1080 `diagram-clips-fix1` (v4 cue times; under one frame off v5) | REBUILT SINCE REVIEW (not re-reviewed); roll-out review BELOW (1 High V53, 2 Medium, 1 Low), `review-look-rollout-A-20261217.md` | independent re-review; not rebuilt for v5 | 13.83 (332) |
+| 61 | T1 Plate + T2 Overlay; moving + overlay | MV-3 frames 70-223 (2560x1440; none exist) | NOT STARTED (no overlay spec) | MV-3 | 6.42 (154) |
+| 62 | T3 Vector; diagram | vector only; clip 1080 `diagram-clips-fix3` | REVIEWED: ACCEPT AS A CLIP (`review-fix3-clips-20261218.md`) | none (carried: V67 Low) | 5.83 (140) |
+| 63 | T4 Chart; diagram | vector only | NOT STARTED (no spec; T4) | none | 9.92 (238) |
+| 64 | T1 Plate + T2 Overlay; moving + overlay | MV-3 frames 224-419 (2560x1440; none exist; 1.33x headroom for the 1.08 crop) | NOT STARTED (no overlay spec) | MV-3 | 8.17 (196) |
+| 65 | T9 Title card; card | vector only (T9 end card; 8.00 s) | NOT STARTED (no spec) | none to build; draft am. 5 adopts only after a phone-size view | 8.00 (192) |
 
-P0 blockers, Earth: (1) R02 comparable on the PL-7 plate but not yet judged on the finished shots 23 and 56, R03 below its reference (PL-8 BELOW, rendered route stopped; the shot 24 photograph redesign is approved and in build), (2) R04 BELOW (matched-view proof owed), (3) 48
-shots without a finished clip and none accepted, (4) moving clips still rendering, (5) music not made (job built; waits on the
-six Colab attempts), (6) narration needs a person's listen, (7) release-gate rows on HOLD (music rights, editorial, originality,
-ownership and legal release of the script, the owner's label and voice-use confirmations, tool colour-data licence file), (8)
-compliance: records reviewed (ACCEPT AFTER CHANGES; ten of fifteen obligations map to gates that do not read them, CRR-01; routes
-around the gate open until Codex's implementation is pushed and re-attacked, CRR-02), and the gate rules version 2 not yet
-independently reviewed (nor the prove-freeze refusals of `f9560246`).
+**Counts per state (65 shots).**
 
-Spend counted in the shared ledger this month (counted amounts against caps, not balances; unchanged this stretch): Gemini
-US$1.21 of the US$10 hard limit (US$8 soft; US$2 kept for final-master reviews); managed GPU US$7.47 of US$15; Runway US$0 of
-US$50. The title stands at 8,715 of 11,700 narration credits. The music job reserves 4.85 Colab units of 60 and, on RunPod, up
-to US$2.97 by the code's worst-case rule. The session's own usage allowance is not observable from inside the session.
+| State | Shots | Which |
+|---|---|---|
+| REVIEWED: ACCEPT AS A CLIP | 11 | 10, 11, 12, 14, 17, 21, 33, 35, 39, 51, 62 (diagram) |
+| REVIEWED: FIT | 3 | 18, 29, 31 (composite; accepted as clips by root on review 5) |
+| REVIEWED: NOT FIT (standing) | 0 | the seven BELOW roll-out verdicts belong to clips since rebuilt (next row) |
+| REBUILT SINCE REVIEW (not re-reviewed) | 7 | 6, 9, 20, 25, 30, 32, 60 (diagram, `diagram-clips-fix1`) |
+| PROOF CLIP BUILT | 1 | 24 (maker's scratch only, 07:30Z; not stored, not reviewed) |
+| SPEC ONLY | 1 | 53 |
+| NOT STARTED (no shot spec in any lane) | 42 | 22, 28, 38, 44, 47, 48, 55, 63 (diagram); 41, 52, 58, 65 (cards); 23, 26, 27, 56, 46, 57, 3, 4, 8, 15, 16, 19, 34, 36, 40, 42, 43, 45, 49, 50, 54 (composite); 1, 2, 5, 7, 13, 37, 59, 61, 64 (moving + overlay) |
 
-ETA, measured where it can be and not a promise: 933 moving frames remained at 05:35Z. Measured under load: 215 s a frame on
-average since 02:30Z, 130 s over the last 40, 89 s over the last 20 (MV-1 had about 158 of 370 frames at 07:14Z). Estimate for the three clips about 36 to 53 hours (MV-1 7
-to 10, MV-2 11 to 16, MV-3 19 to 28, taking 1440p as 1.8 times 1080p); about 50 s per 1080p frame and 90 s per 1440p frame
-when the machine is quiet. A candidate master is not realistic before 20 to 21 December, mainly because of render time, and
-also depends on the limb plates converging, the second host, the music and the owner's decisions. For The Selfish Giant and
-Thakurda there is no measured basis for a date.
+**Counts per lane.** Diagram 26 shots (11 accepted as clips, 7 rebuilt and not re-reviewed, 8 not started; shot 20 is a T9 card
+built by this lane and counted here). Composite 26 (3 FIT, 1 proof clip, 1 spec only, 21 not started). Moving clip plus overlay 9
+(all not started). Cards 4 (all not started). Together 65.
 
-Stale or conflicting records found at this read (sixth pass: the fifth pass's statements on round 12, fix pass 3 and review 4 as running were replaced above): the 03:03Z version of this section (S43 hedge and script v7.5 listed as
-open; S64 as undelivered), the S64 and S43 rows of `CONTINUATION.md` (corrected in its third pass), and the table rows of
-`LIVE_STATUS.md` before 4b (history; marked). No overlapping ownership (`check_workstreams.py`: no problems) and no
-duplicated work found.
+**Clip size.** 21 shots have a current clip, and every one is 1920x1080 at 24 fps, the film's delivery size (18 diagram, stored as
+H.264 mp4; 3 composite, stored as ProRes 422 HQ mov); with shot 24's scratch build that is 22. None is at 3840 (the film is not
+delivered at 3840; 3840 matters for plates pushed past native). The files record no clip of a shot at a size below 1920x1080;
+the reduced-size items are plate and motion proofs (PL-8 at 960x540, the R04 close view at 480, MV proofs), not shots. 44 of 65
+shots have no current clip (43 if shot 24's scratch build is counted). Running time covered: 14 accepted clips 128.4 s, the 7
+rebuilt clips 69.9 s, so 198.3 s of 535.6 s (37 per cent) has a clip at all.
 
-Owner decisions recorded (18 December: NASA photograph approved for shot 24 with six conditions; photographic alternatives standing rule). Owner decisions needed now: none that blocks the work in hand. Practical items: the owner is asked to allow NASA's archive host (eol.jsc.nasa.gov) for the cloud session; the owner's computer, which runs the Colab
-attempts, stopped answering at 04:52Z and signed off at 06:36Z; the music job and the second agent's items wait for it (it needs Claude open there, awake and online). Later, at the
-candidate master: the listen, the YouTube label, the voice-use and sound confirmations, the freeze words for contract v3, the
-release decision. Rule: `OWNER_AMENDMENTS_20261218.md` is bound by hash and is never edited again; a later owner message goes
-into a new file.
+**Plate sizes that exist.** 1080: PL-1, 3, 4, 5, 6, 7, 8 (not used), 9, 10, 11, 12 (`plates-1080-round8g`; PL-7 also `limb-round12`).
+3840: PL-7 only (`limb-round12-4k`, reviewed COMPARABLE); the PL-01 3840 candidate from the second host is received and not
+reviewed. PL-2 (frame 358 of MV-1) does not exist; PL-13 is dropped (draft amendment 6 reading 11, root's ruling of 17 December).
+Moving clips: MV-1 frames 1 to 181 exist at 1080 (1 to 48 stored in `moving-mv1-run1`); no MV-2 or MV-3 frame yet.
+
+**Shots with no blocker that a lane could build today (18 not-started shots, plus re-reviews).**
+- Diagram lane, vector only, no input needed: 22, 28, 38, 44, 47, 48, 55, 63 (8 shots).
+- Cards, T9 template exists: 41, 52, 58, 65 (4; the end card 65 follows draft amendment 5, adopted only after a phone-size view; 58 is 1.83 s and it is not known whether it reads).
+- Composite lane with plates that exist at film size: 23 and 56 (PL-7, 3840 stored; amendment 7 is a draft; R02 judged on the finished shots); 26, 27, 46, 57 (1080 plates within native scale: each is 5 s or shorter; the T8 and T6 inset parts for 26, 27, 46 and 57 are not built; PL-9 and PL-10 pass R06 and R05, PL-6 is fit provisionally under its ice credit).
+- Review only, no build: the seven rebuilt diagram clips (6, 9, 20, 25, 30, 32, 60); shot 24's first build when it is stored; the carried lows batch (V118 to V121, V99, 18-L6) is in work.
+
+**Shots waiting on an input (25), grouped.**
+- MV-1 frames (181 of 370 at 07:41Z; 1080): 1 (needs frames up to 251), 2, 3 and 4 (PL-2 is frame 358), 53 (PL-2) = 5 shots, 37.0 s.
+- MV-2 (none; 2560x1440, queued behind MV-1): 5, 7, 13 = 3 shots, 19.6 s; draft amendment 7 item 7 sets their crops.
+- MV-3 (none; 2560x1440, queued behind MV-2): 37, 59, 61, 64 = 4 shots, 23.3 s; 37 also needs a T5 inset part.
+- A 3840 plate from the second host or this container (PL-3: 8, 54; PL-4: 15, 16; PL-5: 19, 36; PL-6: 36, 40, 42, 43, 45; PL-12: 49, 50), 12 shots; 36 needs both PL-6 and PL-5. Inset parts for 16, 43, 45, 49, 50 are also unbuilt.
+- R04 (and a 3840 PL-11): 34.
+- Waiting on amendment adoption besides an input or alone (draft amendments): 5 and 13 (am. 7 item 7 crops), 23, 24, 56 (am. 7), 36, 40, 42 (am. 6 reading 11), 65 (am. 5). A draft amendment does not stop a proof build; it stops acceptance.
+- Waiting on the music: none of the 65 clips; the mix and the master wait on it.
+
+**Found while building the board (two tool gaps, not fixed here).** `production/audiovisual/earth-stops/assembly/plan.py` line 16 still reads
+`timing-v4.json` (12,738 frames) while the narration, captions and lanes are on timing v5 (12,854 frames), so `assemble.py` would
+refuse v5 clips until it is re-pointed. `assemble.py` accepts only H.264 mp4 clips (`bad.append(... not h264)`), and the three composite clips are ProRes
+mov; they need an H.264 conversion step (or a ruling on a codec exception) before assembly. Both are small tooling items for the
+assembly package (section 6 of `CONTINUATION.md` item 10).
+
+**NOT STARTED:** 42 shot builds (the board); R04 passing evidence (R04 is BELOW; the matched close-view shot file is committed at `d1673e87`; a 1080 matched-view proof is asked of the second agent, PR 136 comment 7833614430, no answer yet); music stems (the job is dispatched: six Colab attempts first, RunPod only after the sixth unanswered one; outcome in progress, see `decisions.jsonl`); the mix; the master; assembly; the whole-film review; any The Selfish Giant or Thakurda Version 2 media accepted; the release decision.
+
+Technical tests are not media acceptance: the lanes' suites pass (for example Earth 404 passed with 17 skipped at round 12, diagram 535, composite 179, the principal's runs) and say only that the code does what it was written to do.
+
+Readiness: Earth, not ready (pictures: 21 of 65 shots have a current clip, 14 accepted as clips, 7 rebuilt and not re-reviewed, 44 without a clip; no film accepted; no music, mix or master); The Selfish Giant, not ready (hand-back not reviewed as media; contract not frozen); Thakurda, not ready (pilot scene held).
+
+P0 blockers, Earth: (1) R02 comparable on the PL-7 plate but not yet judged on the finished shots 23 and 56 (not built); R03 BELOW until the finished shot 24 on the photograph is judged (first build exists in scratch, not reviewed) and contract v3 is frozen; (2) R04 BELOW (matched-view proof owed); (3) 44 shots without a current clip, 7 rebuilt and not re-reviewed, none accepted as a film; (4) moving clips rendering (MV-1 181 of 370); (5) music not made (job dispatched, outcome not known); (6) narration needs a person's listen; (7) release-gate rows on HOLD (music rights, editorial, originality, ownership and legal release of the script, the owner's label and voice-use confirmations, tool colour-data licence file, the photograph's use outside the United States); (8) compliance: records reviewed (ACCEPT AFTER CHANGES; ten of fifteen obligations map to gates that do not read them, CRR-01; routes around the gate open until Codex's implementation is pushed and re-attacked, CRR-02), and the gate rules version 2 not yet independently reviewed (nor the prove-freeze refusals of `f9560246`); (9) assembly tool gaps above.
+
+Spend counted in the shared ledger this month (counted amounts against caps, not balances; no paid call since the sixth pass other than whatever the music job settles): Gemini US$1.21 of the US$10 hard limit (US$8 soft; US$2 kept for final-master reviews); managed GPU US$7.47 of US$15; Runway US$0 of US$50. The title stands at 8,715 of 11,700 narration credits. The music job reserves 4.85 Colab units of 60 and, on RunPod, up to US$2.97 by the code's worst-case rule. The session's own usage allowance is not observable from inside the session.
+
+**Revised estimate (seventh pass; an estimate, not a commitment).** Measured, not assumed:
+- Moving clips. `queue.log`: MV-1 frame 181 of 370 at 07:41Z. Seconds per 1080p frame: 87 over the last 10, 76 over the last 20, 72 over the last 40, 100 over the last 80, 116 on average since the restart at 02:27Z (frame 20; the container shares four cores with the lanes' builds and the music job's staging; load average about 6). Assume 70 to 120 s per 1080p frame and 1440p at 1.8 times (the earlier assumption, not measured at full size for MV-2 or MV-3): MV-1 189 frames left, 3.7 to 6.3 h; MV-2 (238), 8.3 to 14.3 h; MV-3 (430), 15.1 to 25.8 h; the three together 27 to 46 h from 07:42Z, that is between about 10:45Z on 19 December and about 06:00Z on 20 December. A quiet machine (50 s at 1080p, 90 s at 1440p) would need about 19 h (about 03:00Z on 19 December). The earlier figure '36 to 53 hours from 05:35Z' (end 17:35Z on 19 December to 10:35Z on 20 December) is replaced by this range; it is shorter because the last hours ran at 70 to 90 s a frame, not the 215 s average the earlier figure used. If the second host takes MV-3 whole (package P5, no answer yet) this container finishes MV-1 and MV-2 in 12 to 21 h, about 19:40Z on 18 December to 04:20Z on 19 December; the second host's speed is not established. The nine 3840 plates cost about 3.5 h of four quiet cores here, 3.5 to 7 h at today's load, if the second host does not deliver them.
+- Lane pace on 17 and 18 December (from the commit history and `decisions.jsonl`): the diagram lane went from the first roll-out review (20:46Z on 17 December) to eleven clips accepted as clips (05:50Z and 07:01Z on 18 December) in about 10 h, through two fix passes and three reviews; seven of its 18 shots are still unreviewed after their one fix pass. The composite lane went from three proofs (22:23Z on 17 December) to three FIT clips (07:26Z on 18 December) in about 9 h, through four fix passes and five reviews. In all, 14 clips accepted as clips by 07:26Z on 18 December, none on 17 December: about one per hour once a lane's rules were settled, and about two build-review-fix cycles per shot. The 18 shots buildable today plus 7 re-reviews and shot 24's review are about 12 to 20 h of lane time with lanes in parallel (measured build wall time: composite 74 to 572 s a clip for 74 to 288 frames, diagram 705 to 2,188 s for 166 to 381 frames under load; reviews took about 1 to 2 h per batch, from the timestamps of the decisions rows); that is work for the rest of 18 December and the morning of 19 December, and it is not the critical path.
+- Critical path: moving frames, then the overlay builds, review and one fix pass of the 12 moving-frame shots (the MV-3 shots 37, 59, 61, 64 last), 3 to 8 h after their frames exist. The 3840 plates and the 12 shots that wait on them can run in parallel if the second host delivers, else they take CPU from the queue.
+- After the last clip: assembly (the two tool gaps above first), the mix (the music stems job; if Colab does not allocate in six attempts, RunPod takes a few hours), whole-film independent review with `--purpose release`, timestamped defects, corrections and a second review: 8 to 16 h.
+- Candidate master (a rendered, assembled film that can be reviewed whole, not an accepted film): best case late on 19 December (everything on this container's quiet-machine pace, one fix pass per shot, the second host delivering MV-3 and the plates); central 20 December; worst case morning of 21 December (loaded pace, two fix passes, no second host). That agrees with the earlier planning figure of 20 to 21 December: the new evidence moves the early edge, by about half a day, and not the late edge. Publication, planned 22 to 24 December, depends on things render speed cannot move: a person's listen to the narration and the mix, the freeze of contract v3 on the owner's quotes and the independent judgement of the finished shots 23, 24 and 56 against R02 and R03, R04 (BELOW; no passing evidence yet), the HOLD rows of the release gate (music rights, script editorial, originality, ownership and legal release, the photograph's use outside the United States, the YouTube label), CRR-01 and CRR-02 closed by Codex's implementation and the principal's re-attack, the platform eligibility checks, and the owner's release decision. Things that could move the estimate: the second host's answer on P5 and the 3840 plates; the music job's Colab allocation; R04 not converging; a second fix cycle on the 12 moving-frame shots; a container restart (every process dies; the queue restarts from the PNGs that exist); the machine's load. 'Never manufacture completion or compromise quality to meet them' (owner, mandate J): no date here is a commitment. For The Selfish Giant and Thakurda there is no measured basis for a date.
+
+Stale or conflicting records found at this read (seventh pass): the sixth pass's 'about 158 of 370 frames', 'eleven diagram clips accepted' (now 14 clips with the composite three), '48 of 65 shots without a clip' (now 44 without a current clip, by a count from the files), 'review 5 running' (filed), 'rights row in work' (committed), 'music job not dispatched' (dispatch started), and the ETA '36 to 53 hours from 05:35Z' (replaced above). The 17-of-65 figure of mandate J's baseline is not reproduced by the files: they give 21 current clips (14 accepted as clips). No overlapping ownership (`check_workstreams.py`: no problems) and no duplicated work found.
+
+Owner decisions recorded (18 December: NASA photograph approved for shot 24 with six conditions; photographic alternatives standing rule; accelerated production mandate J at about 07:28Z, saved word for word in `OWNER_AMENDMENTS_20261218B.md` section J). Owner decisions needed now: none that blocks the work in hand. Practical items: the owner's computer is attached again (07:29Z) and runs the six Colab attempts of the music job; NASA's archive original of the shot 24 photograph was fetched and verified by root (07:26Z). Later, at the candidate master: the listen, the YouTube label, the voice-use and sound confirmations, the freeze words for contract v3, the release decision. Rule: `OWNER_AMENDMENTS_20261218.md` is bound by hash and is never edited again; a later owner message goes into a new file.
 
 ## 4a. Dashboard for both agents, 2026-12-17T20:11Z (asked for by the owner; replaces the 17:06Z dashboard)
 

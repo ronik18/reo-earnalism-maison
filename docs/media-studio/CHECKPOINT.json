@@ -1,36 +1,40 @@
 {
- "at": "2026-12-18T07:19:00Z",
+ "at": "2026-12-18T07:45:00Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "cf536529 (heartbeat; remote head before this pass). Local, pushed with the commit that carries this pass: ad5899ed (4K PL-7 plate check), bb49fe7b (composite fix pass 4), 47d8e535 (shot 24 approval recorded), 767138da (amendment 7 revision 2 draft and the draft contract generator). The fifth pass was commit 6e7f6c95",
+ "last_verified_remote_commit_before_this_checkpoint": "fe006a2c (the sixth pass; remote head verified with git ls-remote at 07:41Z). Local, pushed with the commit that carries the seventh pass: dcb581ce (the owner's accelerated production mandate J recorded, shot 24's corner tag 'Today', draft contract v3 scene items, music job dispatch started). Earlier in this stretch: 85278390 (shot 24 rights row), 3dfc5e62 (skill photograph rule)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "Only the draft production/audiovisual/earth-stops/prove/contract-v3.json (untracked on purpose, not frozen) and this pass's state documents. Earth round 12, diagram fix pass 3 and composite fix pass 4 are committed. Commit each lane by path only after its worker hands back and root has run its tests.",
- "active_external_jobs": [],
+ "uncommitted_work": "Draft production/audiovisual/earth-stops/prove/contract-v3.json (untracked on purpose, not frozen); the composite worker's shot 24 files (docs/media-studio/render/composite/photo.py, photo_measure.py, shots/shot-24.json, tests/test_photo.py, evidence/shot-24-photo-*.jpg, edits to composite README and credits.py); a diagram lane edit (render/vector/rollout.py, tests/test_inset18.py); make_contract_v3.py edits; and this pass's state documents. Commit each lane by path only after its worker hands back and root has run its tests.",
+ "active_external_jobs": [
+  "Music stems job music-4285f52d: dispatch started 07:29Z on the owner's computer; Colab attempt 1 at 07:29:55Z, attempt 2 at about 07:33:25Z (a request started by mistake at 07:31:12Z was stopped and is not counted); six attempts 3.5 minutes apart, then RunPod through the runpod-jobs workflow. Outcome: in progress, see production/audiovisual/earth-stops/decisions.jsonl for the outcome"
+ ],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "Composite review 5: independent review of shots 18, 29 and 31 of fix pass 4 and of amendment 6 revision 4 (an independent reviewer; writes nothing in the repository)",
-  "Shot 24 work, three workers with separate file sets: the rights row nasa-iss071e067117 in rights/assets.json with an evidence note; the composite lane's shot 24 build with a full-rate encode; the standing photograph rule in the skill's references and mirror",
+  "Composite worker: shot 24 on the NASA photograph (first build in scratch at 07:30Z, spec uncommitted; not stored, not reviewed); also amendment 6 revision 5 (seven wording changes of review 5)",
+  "Independent re-read of draft contract v3 (an independent reviewer; writes nothing in the repository); freeze only if it says so, then the owner's quotes",
+  "Diagram lane worker: carried lows (V118 to V121, V99, 18-L6)",
   "Checkpoint writer (this update; the state documents named in its brief)",
-  "Detached render queue, not an agent: moving clips MV-1 (about 158 of 370 frames at 07:14Z), MV-2 (238) and MV-3 (430) queued (scratch moving/full/, log queue.log)",
-  "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F; the second agent works on the owner's computer, which signed off at 06:36Z, so its items wait"
+  "Detached render queue, not an agent: moving clips, MV-1 at frame 181 of 370 at 07:41Z, MV-2 (238) and MV-3 (430) queued (scratch moving/full/, log queue.log)",
+  "Colab attempts of the music job on the owner's computer (not an agent here)",
+  "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F; requests to the second agent (PR 136 comment 7833614430) have no answer yet"
  ],
- "agents_note": "Four workers (composite review 5 and the three shot 24 workers), this checkpoint writer and one render queue are running here; Codex holds six workstreams. Earth round 12, diagram fix pass 3 and composite fix pass 4 have handed back and are committed. The file sets above do not overlap. Commit by path only after each hand-back.",
- "next_package": "Shot 24 on the NASA photograph (approved by the owner at about 07:14Z with six conditions): rights row nasa-iss071e067117, composite build with full-rate encode, skill standing rule, then independent review of the finished shot and the contract v3 freeze; composite review 5 (then fixes and amendment 6 revision 4); roll the composite rules out to limb shots 23 and 56 with the 4K PL-7 plate; pass 18-L6 to the diagram lane; moving clips (store MV-1, shot 53 at frame 358). Contract v3 after shot 24 is judged. Music: six Colab attempts when the owner's computer is back, then RunPod. Compliance: Codex answers CRR-01 to CRR-25 and pushes its gate branch; the principal re-attacks it. Also: R04 matched-view proof at 1080 from the second agent, the patch for tests/test_release_origin.py, NASA's archive originals for the two photographs.",
- "next_step": "Read docs/media-studio/CONTINUATION.md (sixth pass) and P0_CRITICAL_PATH.md section 4b, then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; a later owner message goes into a new file.",
+ "agents_note": "Composite review 5 has handed back (shots 18, 29, 31 FIT; filed in 85278390), the shot 24 rights row and the skill's photograph rule are committed. Running here: the composite worker, the contract v3 re-read, a diagram lane lows batch, this checkpoint writer and one render queue; Codex holds six workstreams. File sets do not overlap. Commit by path only after each hand-back.",
+ "next_package": "Shot board in P0_CRITICAL_PATH.md section 4b (42 shots not started; 18 of them buildable now: diagram shots 22, 28, 38, 44, 47, 48, 55, 63; cards 41, 52, 58, 65; composite shots 23, 56, 26, 27, 46, 57). In order: shot 24 build then its independent review and the contract v3 freeze; composite amendment 6 revision 5 and roll-out; diagram builds and the re-review of the seven rebuilt clips (6, 9, 20, 25, 30, 32, 60); moving clips (store MV-1 runs, shot 53 and shots 3, 4 at MV-1 frame 358, then MV-2, MV-3); 3840 plates and R04 (second agent's answer); music outcome then mix; assembly tool gaps (plan.py reads timing-v4; assemble.py wants H.264 mp4 and the composite clips are ProRes mov); compliance: Codex pushes its gate branch and answers CRR-01 to CRR-25, the principal re-attacks it.",
+ "next_step": "Read docs/media-studio/CONTINUATION.md (seventh pass) and P0_CRITICAL_PATH.md section 4b (dashboard and the shot board), then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; a later owner message goes into a new file (mandate J is in OWNER_AMENDMENTS_20261218B.md).",
  "then": "After the candidate master: independent whole-film review, release gate decision, the owner's listening and release decision; publication stays with the owner.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
-  "independent review of all 18 diagram shots by the look spec (eleven clips are accepted as clips: 10, 11, 12, 14, 17, 21, 33, 35, 39, 51, 62; a clip verdict is not film acceptance)",
-  "independent review of the finished limb shots 23 and 56 (R02) and, if the owner adopts the photograph, shot 24 (R03), after the composite roll-out",
-  "composite review 5 is running; then roll-out to the other plate shots, limb shots 23 and 56 first with the 4K PL-7 plate (push about 1.1x at 4K)",
+  "independent review of the finished shots 23 and 56 (R02) and shot 24 (R03), after their builds",
+  "independent re-review of the seven rebuilt diagram clips 6, 9, 20, 25, 30, 32, 60 (shot 60 rebuilt for timing v5 first); eleven diagram clips and composite 18, 29, 31 are accepted as clips; a clip verdict is not film acceptance",
   "the three v4 moving shot files into the Earth lane through author_shots.py (before any moving clip is accepted)",
-  "3840 plates PL-1, 3 to 6, 9 to 12 after the moving clips (or on the second agent's machine); PL-7 4K plate exists and is not re-made",
+  "3840 plates PL-3, 4, 5, 6, 9, 10, 11, 12 and PL-1 after the moving clips (or on the second agent's machine); PL-7 4K exists and is not re-made",
   "message to Codex: the renderer's own run-to-run noise (15 pixels by one level at 1080p) as the admission baseline for the second host",
-  "independent review of the gate rules version 2 changes (2f53f78d) and of the prove-freeze refusals (f9560246)"
+  "independent review of the gate rules version 2 changes (2f53f78d) and of the prove-freeze refusals (f9560246)",
+  "assembly tooling: plan.py to timing v5; an H.264 step or ruling for the three ProRes composite clips"
  ],
- "dashboard": "P0_CRITICAL_PATH.md section 4b (2026-12-18T07:16Z) is the current dashboard for both agents",
+ "dashboard": "P0_CRITICAL_PATH.md section 4b (seventh pass, with the 65-shot board) is the current dashboard for both agents",
  "worker_register": {
   "at": "2026-12-18T02:38Z",
   "why": "Owner, 18 December 2026: 'Verify that the five active workers have non-overlapping responsibilities and comply with the authorized concurrency and resource limits.'",
@@ -91,35 +95,57 @@
  },
  "continuation": {
   "file": "docs/media-studio/CONTINUATION.md",
-  "written": "2026-12-18 about 03:35Z; brought up to date at about 2026-12-18T07:16Z (sixth pass, with the shot 24 approval delta)",
+  "written": "2026-12-18 about 03:35Z; brought up to date at about 2026-12-18T07:45Z (seventh pass, with the 65-shot board)",
   "media": "nineteen groups stored privately by sha256 (limb-round12 and limb-round12-4k, diagram-clips-fix3, composite-proofs-fix4 and shot24-photo-proof among them); stored folders hold copies, not hard links; manifests under production/audiovisual/earth-stops/media/",
   "not_stored": "MV-1 frames after 48 (steps to store them run by run are in CONTINUATION.md section 6)",
   "document_commit": "the commit that carries this pass (the principal fills in the head)",
-  "ledger_counts": "Gemini US$1.21 of the US$10 hard limit, RunPod US$7.47 of US$15, Runway US$0 of US$50 (counted amounts, not balances; unchanged; no GPU job and no paid call since the fifth pass)"
+  "ledger_counts": "Gemini US$1.21 of the US$10 hard limit, RunPod US$7.47 of US$15, Runway US$0 of US$50 (counted amounts, not balances; unchanged; no paid call since the sixth pass other than whatever the music job settles)"
  },
- "active_external_jobs_note": "None running. The music job music-4285f52d (production/audiovisual/earth-stops/jobs/) is built and NOT dispatched; 4.85 Colab units are reserved under the title's 60-unit cap. Blocked: the six Colab attempts run on the owner's computer, which stopped answering at 04:52Z and signed off at 06:36Z (no machine attached); no attempt made, nothing spent; RunPod only after six answered attempts.",
+ "active_external_jobs_note": "The music job music-4285f52d (production/audiovisual/earth-stops/jobs/): dispatch started 07:29Z; 4.85 Colab units reserved under the title's 60-unit cap; outcome in progress, see decisions.jsonl for the outcome. RunPod only after six answered Colab attempts.",
  "frozen_or_bound_files": {
   "docs/media-studio/OWNER_AMENDMENTS_20261218.md": "sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0, bound by production/audiovisual/earth-stops/rights/script-commission.json; never edit or append; new owner messages go into a new file"
  },
  "moving_clips": {
-  "at": "2026-12-18T07:14:00Z",
-  "mv_1_frames_done": 158,
+  "at": "2026-12-18T07:41:36Z",
+  "mv_1_frames_done": 181,
   "mv_1_frames_total": 370,
-  "note": "105 frames at 05:34Z; 116 at about 05:56Z; about 158 at 07:14Z; MV-2 (238) and MV-3 (430) queued; the queue has run since 02:27Z",
-  "estimate_hours_all_three": "about 36 to 53 from 05:35Z (an estimate under load; 1440p taken as 1.8 times 1080p)",
+  "note": "1-based frame numbers in queue.log; 105 frames at 05:34Z; 116 at about 05:56Z; 158 at 07:14Z; 181 at 07:41Z; MV-2 (238, 2560x1440) and MV-3 (430, 2560x1440) queued; the queue has run since 02:27Z",
+  "seconds_per_1080p_frame": "87 over the last 10, 76 over the last 20, 72 over the last 40, 100 over the last 80, 116 on average since the restart at 02:27Z (load average about 6 on 4 cores)",
+  "estimate_hours_all_three": "27 to 46 from 07:42Z under today's load (70 to 120 s per 1080p frame, 1440p taken as 1.8 times; MV-1 3.7 to 6.3, MV-2 8.3 to 14.3, MV-3 15.1 to 25.8), about 19 on a quiet machine; 12 to 21 here if the second host takes MV-3 (package P5, no answer yet). Replaces '36 to 53 from 05:35Z'. An estimate, not a promise",
   "restart": "CORES=0,1,2,3 setsid nohup bash /tmp/claude-0/s/225564268549/scratchpad/moving/bin/full_queue.sh mv-1:370 mv-2:238 mv-3:430"
  },
  "waiting_on_codex": [
-  "the owner's computer signed off at 06:36Z and no machine is attached; the second agent works there, so its items wait",
-  "nine finished 4K stills upload (the link has expired; a new one on request)",
-  "one 1920x1080 proof of the R04 matched close view (the request stands; R04 is BELOW)",
-  "patch for tests/test_release_origin.py (PR 136 comment 7832046248); the only failing test in CI",
-  "NASA's archive originals for the two photographs (PR 136 comment 7832765334)",
+  "reply to PR 136 comment 7833614430: package P5 (MV-3 whole on the second host, this container's queue as the fallback), the R04 matched close-view proof at 1080 first, delivery of the nine 3840 plates by the private transfer, the gate implementation for CRR-01 and CRR-02 (its compliance branch is still at 60181e06), the patch for tests/test_release_origin.py (the only failing test in CI; earlier request comment 7832046248); no answer yet",
+  "received and not reviewed: the PL-01 3840 candidate and the held R04 proof",
   "record corrections LR2-01 to LR2-05 on PR 142",
-  "gate branch codex/release-compliance-20261218 and answers to CRR-01 to CRR-25",
+  "answers to CRR-01 to CRR-25",
   "primary sources for the limb values taken from memory (PR 136 comment 7831831797)"
  ],
  "owner_decisions_recorded": [
-  "18 December: NASA photograph approved for shot 24 with six conditions; photographic alternatives standing rule (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section I; decisions row owner_approval_shot24_photograph; commit 47d8e535)"
- ]
+  "18 December: NASA photograph approved for shot 24 with six conditions; photographic alternatives standing rule (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section I; decisions row owner_approval_shot24_photograph; commit 47d8e535)",
+  "18 December, about 07:28Z: accelerated production mandate for the Earth flagship, mandate J (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section J; decisions row owner_mandate_accelerated_production; commit dcb581ce)"
+ ],
+ "shot_board": {
+  "at": "2026-12-18T07:45:00Z",
+  "where": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, 'Shot board'",
+  "counts": {
+   "REVIEWED: ACCEPT AS A CLIP": 11,
+   "REVIEWED: FIT": 3,
+   "REBUILT SINCE REVIEW (not re-reviewed)": 7,
+   "PROOF CLIP BUILT": 1,
+   "SPEC ONLY": 1,
+   "NOT STARTED": 42
+  },
+  "by_lane": {
+   "diagram": 26,
+   "composite": 26,
+   "moving + overlay": 9,
+   "card": 4
+  },
+  "clips_current_at_1920x1080": 21,
+  "shots_without_a_current_clip": 44,
+  "buildable_today": 18,
+  "waiting_on_an_input": 25,
+  "a_clip_verdict_is_not_film_acceptance": true
+ }
 }

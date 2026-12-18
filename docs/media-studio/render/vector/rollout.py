@@ -790,7 +790,7 @@ def scene_17(spec, t):
         if a:
             pr.append(a)
     g_sp = hs((t - c["arrow_spin"]) / 0.9)
-    a = ellipse_arrow((C17[0], C17[1] - R17 * ry - 34), 120, 28, 205, 335, DATA, 7, fade(t, c["arrow_spin"] - 0.1, 0.3), "spin-arrow", g=g_sp)   # V103: closer to the pole
+    a = ellipse_arrow((C17[0], C17[1] - R17 * ry - 40), 120, 6, 205, 335, DATA, 7, fade(t, c["arrow_spin"] - 0.1, 0.3), "spin-arrow", g=g_sp, head=18.0)   # V121: 18 px higher so its glow clears the top limb
     if a:
         pr.append(a)
     # the timeline: from `600 million years ago` (left, the marker) to the present (right, unlabelled end)
@@ -962,7 +962,7 @@ def scene_35(spec, t):
     p0, p1 = (X35 - 20, 568.0), (C35[0] + 128, C35[1] - R35 - 18)
     pr.append(L([p0, p1], "#0A0F18", 5.0, 0.55 * a_t, caps=False, name="leader-halo-turning"))
     pr.append(L([p0, p1], INK2, 2.5, 0.9 * a_t, name="leader-turning"))
-    pr.append(T(spec, "line", "note", (145.0, 902.0), AMBER, fade(t, c["line"] - LEAD, 0.35)))   # V107: 20 px lower, the disc 20 px higher: 70 px clear of `schematic`
+    pr.append(T(spec, "line", "note", (145.0, 890.0), AMBER, fade(t, c["line"] - LEAD, 0.35)))   # V107: 20 px lower, the disc 20 px higher: 70 px clear of `schematic`
     return pr, {"dim": 1.0 - 0.55 * hs((t - c["dim"]) / 0.9)}
 
 
