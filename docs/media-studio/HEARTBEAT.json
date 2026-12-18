@@ -1,20 +1,19 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-18T07:02:03Z",
+  "heartbeat_at": "2026-12-18T07:26:10Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "27ba818a350184f3bb82a122d7e21ee76dcf8e01",
+  "head_when_written": "767138da543215efa748f8c6694a202a82c23d73",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-18T06:07:00Z",
-  "next_package": "Act on hand-backs in the order they come: Earth round 12 (PL-7 1080 plate then independent attribute re-review at 1080; PL-8 cloud-top proof then attribute review or a redesign decision), diagram fix pass 3 (then re-review of the four fixed clips), composite review 4 (then fixes and amendment 6). Contract v3 after a passing limb result. Music: six Colab attempts when the owner's computer answers, then RunPod. Compliance: Codex answers CRR-01 to CRR-25 and pushes its gate branch; the principal re-attacks it. Also: choose the R04 longitude, review PL-01 at 3840 and Codex's nine finished stills when uploaded.",
-  "next_step": "Read docs/media-studio/CONTINUATION.md (fifth pass) and P0_CRITICAL_PATH.md section 4b, then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft, and since f9560246 (local) prove-freeze refuses a draft with no spending ceiling above zero or with open holds. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; a later owner message goes into a new file.",
+  "checkpoint_at": "2026-12-18T07:19:00Z",
+  "next_package": "Shot 24 on the NASA photograph (approved by the owner at about 07:14Z with six conditions): rights row nasa-iss071e067117, composite build with full-rate encode, skill standing rule, then independent review of the finished shot and the contract v3 freeze; composite review 5 (then fixes and amendment 6 revision 4); roll the composite rules out to limb shots 23 and 56 with the 4K PL-7 plate; pass 18-L6 to the diagram lane; moving clips (store MV-1, shot 53 at frame 358). Contract v3 after shot 24 is judged. Music: six Colab attempts when the owner's computer is back, then RunPod. Compliance: Codex answers CRR-01 to CRR-25 and pushes its gate branch; the principal re-attacks it. Also: R04 matched-view proof at 1080 from the second agent, the patch for tests/test_release_origin.py, NASA's archive originals for the two photographs.",
+  "next_step": "Read docs/media-studio/CONTINUATION.md (sixth pass) and P0_CRITICAL_PATH.md section 4b, then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; a later owner message goes into a new file.",
   "agents_running": [
-    "Earth lane round 12: PL-7 fixes M1, M2 and blue-noise dither, re-measure at 960x540, then ONE 1080 render if every round 11 number holds; PL-8 cloud-top proof, at most two proof renders (a worker; docs/media-studio/render/ outside vector/ and composite/)",
-    "Diagram fix pass 3: V105, V106, V64, V107, V108, V109, a new shot 18 inset proof sheet, one-line lows (a worker; docs/media-studio/render/vector/** only)",
-    "Composite review 4: independent review of shots 18, 29 and 31, the shot 29 text-before-speech question, draft amendment 6, and whether the rules refuse broken specs (an independent reviewer; writes nothing in the repository)",
+    "Composite review 5: independent review of shots 18, 29 and 31 of fix pass 4 and of amendment 6 revision 4 (an independent reviewer; writes nothing in the repository)",
+    "Shot 24 work, three workers with separate file sets: the rights row nasa-iss071e067117 in rights/assets.json with an evidence note; the composite lane's shot 24 build with a full-rate encode; the standing photograph rule in the skill's references and mirror",
     "Checkpoint writer (this update; the state documents named in its brief)",
-    "Detached render queue, not an agent: moving clips MV-1 (116 of 370 frames at about 05:56Z), MV-2 (238) and MV-3 (430) queued (scratch moving/full/, log queue.log)",
-    "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F"
+    "Detached render queue, not an agent: moving clips MV-1 (about 158 of 370 frames at 07:14Z), MV-2 (238) and MV-3 (430) queued (scratch moving/full/, log queue.log)",
+    "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F; the second agent works on the owner's computer, which signed off at 06:36Z, so its items wait"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
