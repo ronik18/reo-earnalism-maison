@@ -1,0 +1,284 @@
+{
+ "schema": "earth-stops.source-rulings/1",
+ "note": "Root's rulings on which stored build a shot uses and on the colour declaration of clips that carry no tags. A ruling names a clip by sha256; a new build of a shot needs a new ruling. Shots 17 and 35 are deliberately not ruled: their accepted builds are being rebuilt for finding V99 and the rebuilt clips have not been re-reviewed.",
+ "shots": {
+  "10": {
+   "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb",
+   "folder": "diagram-clips-fix3",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "the build an independent review accepted as a clip"
+  },
+  "39": {
+   "sha256": "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0",
+   "folder": "diagram-clips-fix2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "the build an independent review accepted as a clip"
+  },
+  "62": {
+   "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f",
+   "folder": "diagram-clips-fix3",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "the build an independent review accepted as a clip"
+  },
+  "29": {
+   "sha256": "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b",
+   "folder": "composite-proofs-fix4",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "the build an independent review found FIT"
+  },
+  "31": {
+   "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec",
+   "folder": "composite-proofs-fix4",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "the build an independent review found FIT"
+  },
+  "24": {
+   "sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
+   "folder": "composite-shot24-photo-rev2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "revision 2 is the build the independent re-review found COMPARABLE on R-ref-R03 with every on-screen clause of R-E7 met; it stands until revision 3 (three Low fixes) is built and re-reviewed, when a new ruling replaces this one"
+  }
+ },
+ "colour": {
+  "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "7c400c5fd23b44f9ea2abeb34934e4366688504dd8205f6310dda41d8b64cb1e": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "4a801c3a4864f1da93d1adf86214c97ae4cde8e9a4d96a42e8fba163969bcb83": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "c79d29f5e879d1f9bb2bdecbf7e78085ddc5aa054932eef4ac456f5215e86cd6": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "a11d00299c302f1fc540a34ef01f85ae5ba29faf11eb14bf3de989eef97f1968": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "6a42240eefcce0bcb8af04c6a94d589cb30050231507aca9957016883dd44feb": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "2e6ed7defdd124ba9868c5a7bd9f4f2f603562a7077e25633d78788f3e211080": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T09:30Z",
+   "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  }
+ }
+}

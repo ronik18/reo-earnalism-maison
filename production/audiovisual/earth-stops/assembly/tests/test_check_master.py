@@ -75,13 +75,13 @@ def test_boundary_report():
 def test_plate_share_matches_timing_report():
     t, p = P.load_timing(), P.load_plan()
     r = C.plate_share_report(t, p)
-    assert r["counted_frames"] == 5511 and r["master_frames"] == 12738
-    assert abs(r["share"] - 0.4326) < 1e-4 and r["pass"]
+    assert r["counted_frames"] == 5515 and r["master_frames"] == 12854
+    assert abs(r["share"] - 0.4290) < 1e-4 and r["pass"]
     assert 49 not in r["shots_counted"] and 50 not in r["shots_counted"]      # the plan's own 'no': planet under a third of the frame
     assert 1 in r["shots_counted"] and 65 not in r["shots_counted"]
     r2 = C.plate_share_report(t, p, exclude=[34])
     frames34 = next(s["frames"] for s in t["shots"] if s["shot"] == 34)
-    assert r2["counted_frames"] == 5511 - frames34 and 34 not in r2["shots_counted"]
+    assert r2["counted_frames"] == 5515 - frames34 and 34 not in r2["shots_counted"]
 
 
 def test_plate_share_fails_below_35_percent():
@@ -114,31 +114,6 @@ def test_r_f4_rows():
     assert not rows["faststart (moov before mdat)"]
 
 
-def test_validate_refuses_each_fault():
-    t = P.load_timing()
-    want = {s["shot"]: s["frames"] for s in t["shots"]}
-    good = {n: {"frames": f, "width": 1920, "height": 1080, "fps": 24.0, "codec": "h264"} for n, f in want.items()}
-    clips = {n: Path(f"shot-{n:02d}.mp4") for n in want}
-    assert A.validate(t, clips, good, (1920, 1080)) == []
-    c2 = dict(clips)
-    del c2[7]
-    assert any("shot 07: no clip" in x for x in A.validate(t, c2, good, (1920, 1080)))
-    g = {n: dict(v) for n, v in good.items()}
-    g[9]["frames"] += 1
-    assert any("shot 09" in x and "+1" in x for x in A.validate(t, clips, g, (1920, 1080)))
-    g = {n: dict(v) for n, v in good.items()}
-    g[3]["width"], g[3]["height"] = 1280, 720
-    assert any("shot 03" in x and "1280x720" in x for x in A.validate(t, clips, g, (1920, 1080)))
-    g = {n: dict(v) for n, v in good.items()}
-    g[4]["fps"] = 25.0
-    assert any("shot 04" in x and "fps" in x for x in A.validate(t, clips, g, (1920, 1080)))
-    c3 = dict(clips)
-    c3[66] = Path("shot-66.mp4")
-    g = dict(good)
-    g[66] = good[1]
-    assert any("shot 66" in x for x in A.validate(t, c3, g, (1920, 1080)))
-
-
 def test_audio_rules_and_names(tmp_path):
     ok = {"has_audio": True, "duration": 530.75}
     assert A.audio_problem(ok, 530.75, False) is None
@@ -146,15 +121,6 @@ def test_audio_rules_and_names(tmp_path):
     assert A.audio_problem({"has_audio": True, "duration": 521.2}, 530.75, True) is None
     assert A.audio_problem({"has_audio": True, "duration": 540.0}, 530.75, True)
     assert A.audio_problem({"has_audio": False, "duration": 0}, 530.75, True)
-    for nm in ("shot-01.mp4", "02.mp4", "shot-03-finished.mp4", "notes.txt"):
-        (tmp_path / nm).write_bytes(b"")
-    assert sorted(A.find_clips(tmp_path)) == [1, 2, 3]
-    (tmp_path / "shot-01-finished.mp4").write_bytes(b"")
-    try:
-        A.find_clips(tmp_path)
-        assert False
-    except ValueError:
-        pass
 
 
 def test_timing_loader_checks_continuity(tmp_path):
@@ -167,13 +133,6 @@ def test_timing_loader_checks_continuity(tmp_path):
         assert False
     except ValueError:
         pass
-
-
-def test_build_command_flags():
-    cmd = A.build_command("l.txt", "a.wav", "o.mp4", (1920, 1080), "medium", 16, 2, 530.75)
-    s = " ".join(cmd)
-    for x in ("libx264", "-profile:v high", "yuv420p", "+faststart", "-ar 48000", "-c:a aac", "-r 24", "-threads 2"):
-        assert x in s
 
 
 # ---------------------------------------------------------------- the decoder's own success (E3-07)
@@ -277,7 +236,7 @@ def test_main_fails_on_a_trailing_partial_frame(tiny, monkeypatch, tmp_path):
 
 def test_main_expected_count_comes_from_the_timing_file_not_a_constant(tiny, monkeypatch, tmp_path):
     rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny))
-    assert rep["decode"]["expected"] == P.load_timing()["totals"]["master_frames"] == 12738
+    assert rep["decode"]["expected"] == P.load_timing()["totals"]["master_frames"] == 12854
 
 
 def test_main_passes_a_complete_decodable_fixture(tiny, monkeypatch, tmp_path):

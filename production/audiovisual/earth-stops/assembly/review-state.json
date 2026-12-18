@@ -1,0 +1,147 @@
+{
+ "schema": "earth-stops.clip-review-state/1",
+ "as_of_utc": "2026-12-18T08:29Z",
+ "note": "Which stored clip builds an independent review accepted as a clip, copied from the review files named in each row and from the shot board in docs/media-studio/P0_CRITICAL_PATH.md section 4b (07:45Z). A clip verdict is never film acceptance. A shot with no row has never been independently reviewed. A clip whose sha256 is not in a row's accepted list was rebuilt after its review (or after a BELOW review) and counts as STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
+ "shots": {
+  "10": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+  },
+  "17": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+  },
+  "35": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+  },
+  "62": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+  },
+  "11": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "12": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "14": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "21": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "33": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "39": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "51": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "18": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "a20e87c7e392a07d5891641c93324e15d7f710c346eeb40d0a32ac7ae7ff836e"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+  },
+  "29": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+  },
+  "31": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+  },
+  "6": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "9": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "20": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "25": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "30": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "32": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "60": {
+   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+  },
+  "53": {
+   "status": "STALE_PROOF",
+   "accepted_sha256": [],
+   "problem_code": "STALE_PROOF",
+   "problem": "the stored fix-pass-1 proof is built on plate frame 355 of an older timing (PL-2 is now MV-1 frame 358, not yet rendered); never reviewed as a finished shot",
+   "evidence": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, shot 53 (composite shot 53: spec only; the stale fix-pass-1 proof)"
+  }
+ }
+}

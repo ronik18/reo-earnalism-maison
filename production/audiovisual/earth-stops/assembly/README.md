@@ -1,31 +1,85 @@
-# Earth stops: final assembly preparation (captions, assemble, check, dry run)
+# Earth stops: final assembly (EDL, rehearsal, master gate, checks)
 
-Status of this folder (17 December 2026): tools and tests only. Nothing here is a release candidate, nothing is approved, no
-video or audio file is in git. Everything is computed from `timing/timing-v4.json` (64 shots plus the end card, 12,738
-frames at 24 fps = 530.75 s) and `docs/media-studio/flagship/earth-stops/direction-manifest-v4.md`.
+Status (18 December 2026, fix pass 1): tools and tests only. Nothing here is a master or a release candidate, nothing is approved,
+no video or audio file is in git. The film is on timing v5 (65 shots, 12,854 frames at 24 fps = 535.58 s), script v7.5, narration
+master v5 and captions v5. `plan.py` reads `timing/timing-v5.json` by default (any version by argument:
+`P.load_timing(4)`); the direction manifest is `docs/media-studio/flagship/earth-stops/direction-manifest-v4.md`.
 
 ## Run
 
-    # captions
-    python3 captions/make_captions.py            # writes captions/earth-stops-v4.en.srt and .vtt  (--check compares)
-    python3 captions/check_captions.py           # text, timing, line, overlap, length rules; exit 0 = machine rules pass
+    # 1. the edit decision list: one row per shot, its source, its state (READY, MISSING, STALE, AMBIGUOUS)
+    python3 assembly/plan.py --edl OUT/edl-v5.json [--cache OUT/hash-cache.json]      # about 6 min cold (hashes and decodes the clips)
 
-    # master: one finished clip per shot, shot-01.mp4 ... shot-65.mp4, exact frame count, 1920x1080, 24 fps, + one audio file
-    python3 assembly/assemble.py --clips DIR --audio MIX.wav --out master.mp4 [--manifest m.json] [--preset medium] [--pad-audio]
+    # 2. a rehearsal (a flow check: slates where a shot is not ready, a corner mark on every frame, narration master v5 only)
+    taskset -c 0,1 nice -n 15 python3 assembly/assemble.py rehearsal --edl OUT/edl-v5.json --out OUT/rehearsal.mp4 \
+        --captions captions/earth-stops-v5.en.srt [--crf 20] [--preset fast] [--include-rebuilt-clips]
+
+    # 3. the master (refuses unless all 65 shots are READY; the size, crf and preset are not defaulted)
+    python3 assembly/assemble.py master --edl OUT/edl-v5.json --edl-sha256 H --mix MIX.wav --mix-sha256 H \
+        --captions captions/earth-stops-v5.en.srt --size 1920x1080 --crf N --preset P --out OUT/master.mp4
     python3 assembly/check_master.py master.mp4 --report check.json [--exclude-shots 34]
 
-    # dry run (animatic): placeholders and placed narration into scratch
-    python3 assembly/make_dryrun.py --out DIR/clips1080 --size 1920x1080
-    python3 assembly/make_dryrun.py --out DIR/audio --audio-only
+    # captions
+    python3 captions/make_captions.py --check ; python3 captions/check_captions.py
 
     # tests
-    /tmp/claude-0/s/225564268549/scratchpad/venv/bin/python -m pytest -p no:cacheprovider --basetemp=<scratch> -q assembly/tests captions/tests
+    /tmp/claude-0/s/225564268549/scratchpad/venv/bin/python -B -m pytest -p no:cacheprovider --basetemp=<scratch> -q assembly/tests captions/tests
 
-`assemble.py` REFUSES (builds nothing) on a missing shot, a surplus shot number, a clip whose frame count, size, rate or codec is
-wrong, a file with no audio, or audio not within 0.1 s of 530.75 s (`--pad-audio` pads a shorter one with silence, never a
-longer one). It never re-times, trims, pads or scales a clip. Cuts are hard (no overlap). One re-encode: libx264 high,
-yuv420p, 24 fps, 2 s closed GOP, crf 16; AAC 256 kb/s 48 kHz stereo; faststart. The manifest holds every clip's sha256, the
-audio's, the master's, the timing file's, the command line and the ffmpeg version. The master's frame count is verified.
+## The EDL and what each state means
+
+Sources come from the stored `media/*/.media.json` manifests: finished clips `shot-NN.mov` (composite lane, ProRes 422 HQ) and
+`shot-NN-finished.mp4` (diagram lane, H.264), both 1920x1080 at 24 fps; and PNG frame sequences `mv-N_NNNN.png` of the moving clips
+(MV-1 at 1920x1080, MV-2 and MV-3 at 2560x1440, scaled to the film size with no crop, because the plan's crop is a draft; a sequence
+is a raw plate without its overlay, so master mode refuses it). A tar archive of frames is noted, not read.
+
+* READY: the file is stored here, its sha256 equals the manifest's, it decodes, and its frame count is exactly the shot's timing-v5
+  frames (a sequence: every frame of the span is stored and hashes right). `review` says whether an independent review accepted that
+  exact build (`review-state.json`; a clip verdict is never film acceptance).
+* MISSING: no clip stored (or a sequence with frames still to come).
+* STALE: the file differs from its manifest hash, or the frame count, size or rate is wrong, or the build is not the one a review
+  accepted (rebuilt after its review, rebuilt after a BELOW review and not re-reviewed, or a proof on a superseded plate).
+* AMBIGUOUS: two or more different builds are stored for the shot. The EDL lists each with its own problems and picks none; root rules
+  in `source-rulings.json` (`{"shots": {"10": {"sha256": ..., "by": ..., "at": ..., "reason": ...}}}`). `source-rulings-PROPOSED.json`
+  is a proposal only and is not read. The same bytes in two folders are one source.
+
+`review-state.json` is kept by root from the review files it names; this lane only reads it.
+
+## Colour: nothing is left to a decoder's guess
+
+Every input declares range, matrix, primaries and transfer (`colour` in the EDL: from the file's tags, or from a colour ruling).
+A file missing any tag is a finding (`colour_findings`, code UNTAGGED_COLOUR) and its shot is STALE (so a rehearsal slates it and
+master mode refuses) unless `source-rulings.json` holds a colour ruling for that clip's sha256:
+`{"colour": {"<sha256>": {"range": "tv", "matrix": "bt601", "primaries": "bt709", "transfer": "bt709", "by": ..., "at": ..., "reason": ...}}}`
+(all four values, matrix and range among the supported names). The decoder then states `in_color_matrix` and `in_range` in its scale filter
+and converts to the film's bt709, limited range; PNG frames are declared RGB full range. The master and the rehearsal are tagged
+bt709/bt709/bt709, limited range, explicitly, and the build stops if ffprobe does not read those tags back.
+Measured on the stored diagram clips (untagged H.264, 18 December 2026): the encoded background Y is 20 at the top edge and 25 at the
+bottom of the designed G-space ground (#02040A to #060B16); limited range predicts 19.6 and 25.1, full range 4.2 and 10.5, so the clips
+are LIMITED range; BT.601 and BT.709 differ by under 0.3 code values on that dark ground, but flat token colours decide it: sky blue
+#5BB8F0 is found at 658 pixels (shot 11) under BT.601 against 1 under BT.709, amber 920 against 127; the lane's encode is an untagged
+rgb24-to-yuv420p swscale call, whose default is BT.601. `assemble.py check-levels --edl E --video REHEARSAL.mp4` decodes shot 25's first
+frame and one other diagram shot's and compares the space ground with the designed value (within 1 code value), and shot 24's sky
+with its source.
+
+## Rehearsal and master
+
+A REHEARSAL is for looking at the flow. A READY shot plays its clip; any other shot is a plain slate (dark ground, `SHOT nn - NOT
+BUILT` or its state, the reasons, the shot's narration from captions v5, a running frame counter); every frame carries
+`REHEARSAL - NOT A MASTER`. Each shot is decoded to raw frames and streamed into one encoder (nothing of the film is stored), cut
+to exactly its frame count, constant 24 fps; libx264 high, yuv420p, bt709 limited range, 2 s closed GOP, faststart; AAC 256 kb/s
+48 kHz stereo from the narration master v5 (its sha256 is checked against the media manifest, the narration record and the timing
+file's record first, and the build stops if they differ). The captions go in as a separate soft track (mov_text), never burnt in.
+
+MASTER refuses (builds nothing) unless every shot is READY, none is a raw plate, every clip is review-accepted (or
+`--allow-unreviewed-clips`), the EDL's sha256 is given and equal, the mix file is given with its sha256 and equal, the captions and
+`--size`, `--crf`, `--preset` are given (the contract fixes H.264/AAC/faststart and 1920x1080 or larger, 16:9; the rest is left open
+and is not chosen here), and every source still hashes as the EDL recorded. It writes the master and `master.sidecar.json` (master,
+EDL, every source, mix, captions, timing and narration hashes, encoder command and ffmpeg version).
+
+## Earlier tools (timing v4 era), kept
+
+`check_master.py` and `make_dryrun.py` read `plan.py`, so they now run on timing v5; `make_dryrun.py` still uses the v4 placeholder
+recipe and the old narration takes and is not used for the film any more. The measured figures further down are from that v4 dry run.
 
 `check_master.py` states its method in its docstring and prints it: R-F4 from ffprobe plus the atom order (faststart); R-D3 from
 the container duration; frame count against timing v4; per-shot boundaries (mean absolute difference at each of the 64 cuts);
