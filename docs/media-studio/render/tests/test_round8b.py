@@ -140,13 +140,13 @@ def test_pl13_cloud_cover_ramps_to_zero_between_68_and_72_north_only_there():
         ES.validate(c, require_files=False)
 
 
-# ---- item 4: frame counts from timing-v3 ----
-def test_clips_carry_the_timing_v3_frame_counts():
-    t = json.load(open(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v3.json"),
+# ---- item 4: frame counts from the timing file (round 9: timing-v4 plus a 12-frame tail handle) ----
+def test_clips_carry_the_timing_v4_frame_counts_and_handle():
+    t = json.load(open(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v4.json"),
                        encoding="utf-8"))["moving_clips"]
-    for mv, n in (("MV-1", 358), ("MV-2", 226), ("MV-3", 419)):
+    for mv, n in (("MV-1", 358), ("MV-2", 226), ("MV-3", 418)):
         v = shot(mv.lower())
-        assert v["frames"]["end"] - v["frames"]["start"] + 1 == n == t[mv]["frames"], mv
+        assert v["frames"]["end"] - v["frames"]["start"] + 1 == n + 12 and n == t[mv]["frames"], mv
     src = open(os.path.join(RENDER, "author_shots.py"), encoding="utf-8").read()
     assert "timing-v2" not in re.sub(r"#.*", "", src)
 

@@ -1,7 +1,7 @@
 {
  "name": "pl-07",
  "seed": 407,
- "notes": "PL-7: edge-on sunrise limb from 400 km over 5 N 40 E, heading east, pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg, the Sun 3 deg below the limb and 8 deg to the right of the heading (CHOSEN azimuth), not drawn (below the limb); NASA cloud layer as a low shell (1.0005 R) with shadows; NO stars (round 7); night side floor 0.005 (earthshine and airglow level, ART-DIRECTED, raised from 0.002 so the day map and cloud layer under the dawn read faintly).",
+ "notes": "PL-7 (round 9): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg; the Sun rising in the west (the film's stopped Earth), 8 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.3 deg above the hard horizon (subsolar 5.83 N 70.25 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED).",
  "camera": {
   "position": [
    0.781117,
@@ -9,9 +9,9 @@
    -0.237688
   ],
   "target": [
-   -7.178575,
-   5.853939,
-   2.905673
+   3.980368,
+   -8.640929,
+   -1.932485
   ],
   "lens_mm": 57.42172842362931,
   "up": [
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   -0.866297,
-   0.457976,
-   0.199468
+   0.348777,
+   -0.936329,
+   -0.040543
   ],
   "strength": 5.0
  },
@@ -121,7 +121,7 @@
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 3.5,
+ "exposure": 2.75,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"
@@ -134,7 +134,7 @@
   "contrast_hi": 0.85,
   "detail_strength": 0.0,
   "interpolation": "catmull_rom",
-  "shell_radius": 1.0005
+  "shell_radius": 1.0015
  },
  "limb_atmosphere": {
   "model": "spectral_ms_v8",
@@ -157,25 +157,42 @@
   "refraction_bending_rad": 0.0201,
   "refraction_scale_height_km": 8.0,
   "sun_disc_samples": 4,
-  "draw_sun": false,
+  "draw_sun": true,
   "sun_limb_darkening_u": 0.6,
-  "glare_strength": 0.0,
-  "glare_core_sigma_sun_radii": 1.0,
-  "glare_halo_r0_sun_radii": 1.5,
-  "glare_halo_beta": 2.0,
-  "glare_halo_weight": 0.5,
+  "glare_strength": 0.006325,
+  "glare_core_sigma_sun_radii": 1.4,
+  "glare_halo_r0_sun_radii": 3.0,
+  "glare_halo_beta": 1.6,
+  "glare_halo_weight": 0.525691699604743,
   "star_air_lum_lo": 2e-05,
   "star_air_lum_hi": 0.0001,
   "star_gain": 1.0,
   "table_cache": true,
-  "sun_radiance_scale": 1.0,
-  "sun_bloom_sigma_sun_radii": 0.0,
-  "sun_bloom_weight": 0.0,
-  "glare_colour_from_base": false,
+  "sun_radiance_scale": 0.03,
+  "sun_bloom_sigma_sun_radii": 0.55,
+  "sun_bloom_weight": 0.8,
+  "glare_colour_from_base": true,
   "tone_map": "agx",
   "tone_toe": 1.0,
   "tone_white": 0.95,
   "tone_blue_saturation": 1.0,
-  "night_floor_neutral": true
+  "night_floor_neutral": true,
+  "sun_bloom_across_limb_sigma_sun_radii": 0.25,
+  "glare_core_colour_from_disc": true,
+  "forward_peak": {
+   "aerosol": {
+    "weight": 0.2,
+    "g_peak": 0.95
+   },
+   "strat": {
+    "weight": 0.1,
+    "g_peak": 0.9
+   }
+  },
+  "sun_column": {
+   "strength": 0.0005,
+   "across_sigma_sun_radii": 1.5,
+   "length_sun_radii": 5.0
+  }
  }
 }

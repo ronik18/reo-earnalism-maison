@@ -1,7 +1,7 @@
 {
  "name": "mv-2",
  "seed": 412,
- "notes": "MV-2 case one: 2.0 R over 25 N 10 W, aimed 15 deg off the planet-centre direction toward the equator (north up), vertical FOV 40 deg, Sun behind and to the right (subsolar 15 N 20 E), ground stopped, the cloud shell drifts east at 6 deg/s. Glint off.",
+ "notes": "MV-2 case one: 2.0 R over 25 N 10 W, aimed 15 deg off the planet-centre direction toward the equator (north up), vertical FOV 40 deg, Sun behind and to the right (subsolar 15 N 20 E), ground stopped, the cloud shell drifts east at 6 deg/s. Glint off. Timing v4: 226 frames plus a 12-frame tail handle = 238.",
  "camera": {
   "position": [
    1.973993515,
@@ -50,12 +50,12 @@
  },
  "frames": {
   "start": 1,
-  "end": 226,
+  "end": 238,
   "fps": 24
  },
  "render": {
-  "width": 1920,
-  "height": 1080,
+  "width": 2560,
+  "height": 1440,
   "samples": 48,
   "adaptive_threshold": 0.005
  },

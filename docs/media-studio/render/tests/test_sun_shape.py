@@ -40,7 +40,8 @@ def synthetic_sun(H=120, W=200, cx=100.3, cy=60.7, a=9.0, b=2.5):
 def test_no_shot_file_sets_the_sun_shape_key():
     for f in os.listdir(SHOTS):
         if f.endswith(".json"):
-            assert KEY not in (raw(f[:-5]).get("limb_atmosphere") or {}), f
+            # round 9 (README): PL-7 is the one shot that sets it (the round 8c to 8f Sun layer, ruling 3); every other shot leaves it off
+            assert (KEY in (raw(f[:-5]).get("limb_atmosphere") or {})) == (f[:-5] in ("pl-07",)), f
 
 
 def test_sun_shape_key_is_validated():
