@@ -211,9 +211,13 @@ territorially scoped audiovisual rights. A proven public-domain source does not 
 `origin: third_party_published_conditions` supports NASA-like published use conditions without pretending that a
 government agency signs licences. `ownership_claim: none_asserted` makes no ownership claim. Retain actual source
 terms, source- and output-hash evidence and known limitations. `attribution` remains the legacy description credit;
-optional `required_credits: [{text, placement: description|on_screen}]` separates a credit from an on-screen caption.
-An on-screen obligation requires exact-master independent observations of all required frames, matching the asset and
-its use locations. This record is not a substitute for inspecting the film. NASA rows also require a package-bound
+optional `required_credits: [{text, placement: description|on_screen|end_card}]` separates description, shot-caption
+and end-card obligations. Both visual placements require exact-master independent `credit_observations` of all required
+frames, matching the exact text, asset hash, final film hash and use locations. An end-card observation must explicitly
+carry `placement: end_card`; it cannot satisfy a separate shot-caption obligation, and a shot-caption observation cannot
+satisfy an end-card obligation. Existing untagged observations retain their `on_screen` meaning. The observations belong
+to the independently reviewed final package; a credit string or a production intermediate is not a substitute for
+inspecting its actual placement in the final film. NASA rows also require a package-bound
 non-endorsement/representation review and its line in the actual description. Agency provenance is not AI-image provenance.
 No blanket ownership notice or Content ID registration follows from non-exclusive permission or uncertain AI copyright.
 
