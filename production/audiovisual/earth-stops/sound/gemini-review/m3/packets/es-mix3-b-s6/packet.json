@@ -1,0 +1,38 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-mix3-b-s6",
+ "kind": "media",
+ "title": "A passage of an English science documentary soundtrack (narration, music and effects), with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "18b3390251a0c82e28c72945fd05a7bccb25f3114b3ece62647dcd6e9281f042",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "m1",
+   "ask": "Compare the speech with the text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out, repeated or replaced, with the music and effects present? Answer no if even one word differs, and give a finding for each difference with its time in seconds from the start of this recording and the words heard against the words of the text."
+  },
+  {
+   "id": "m2",
+   "ask": "Is every spoken word easily intelligible over the music and sound effects? Answer no if at any moment a word is hard to understand because of the music or an effect, and give a finding for each such moment with its time in seconds from the start of this recording."
+  },
+  {
+   "id": "m3",
+   "ask": "Is the recording free of audible defects: a click or pop, a dropout, clipping or distortion, pumping (the music surging or dipping in step with the speech), an abrupt start or end of a musical or sound element, hum or rumble? Give a finding with its time in seconds from the start of this recording for each fault."
+  },
+  {
+   "id": "m4",
+   "ask": "Does the music under and around the narration rise and fall naturally at each pause in the speech, with no sudden jump, dip, cut or surge? Listen to every pause longer than half a second, within and between passages. Give a finding with its time in seconds from the start of this recording for each pause that sounds unnatural."
+  }
+ ]
+}

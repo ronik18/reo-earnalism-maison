@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One production-intelligence ledger entry",
+  "description": "One line of references/intelligence/ledger.jsonl. Keys appear in the order listed in `required`. Rules a schema cannot state (ids unique and rising, validated and default rules, paths that exist, mutual supersede links) are checked by eav/intelligence.py `problems` and `eav intelligence-check`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "stage",
+    "profiles",
+    "learned_on",
+    "statement",
+    "applies_when",
+    "status",
+    "default_eligible",
+    "automation",
+    "automation_ref",
+    "evidence",
+    "cheapest_adequate",
+    "cost_note",
+    "supersedes",
+    "superseded_by",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PI-[0-9]{4,}$"
+    },
+    "kind": {
+      "enum": [
+        "technique",
+        "failed_experiment",
+        "creative_decision",
+        "reference_evaluation",
+        "defect_diagnosis",
+        "quality_control",
+        "recovery_method",
+        "research_protocol",
+        "compliance_procedure",
+        "cost_measure",
+        "coordination_rule"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "research",
+        "script",
+        "narration",
+        "picture_render",
+        "picture_generation",
+        "composite",
+        "diagram",
+        "sound",
+        "assembly",
+        "review",
+        "rights",
+        "release",
+        "operations",
+        "spend"
+      ]
+    },
+    "profiles": {
+      "anyOf": [
+        {
+          "const": [
+            "all"
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "earth-flagship",
+              "science-of-everything",
+              "what-if",
+              "forgotten-worlds",
+              "stories-that-stay",
+              "mythology"
+            ]
+          }
+        }
+      ],
+      "description": "section profile ids of references/section-profiles.json, or [\"all\"]"
+    },
+    "learned_on": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "what to do or not do; at most two sentences, imperative"
+    },
+    "applies_when": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the condition, one sentence"
+    },
+    "status": {
+      "enum": [
+        "validated",
+        "failed",
+        "proposed",
+        "superseded"
+      ]
+    },
+    "default_eligible": {
+      "type": "boolean"
+    },
+    "automation": {
+      "enum": [
+        "none",
+        "script",
+        "eav_command",
+        "contract_row",
+        "skill_reference"
+      ]
+    },
+    "automation_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "kind",
+          "pointer"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "repository-relative path that exists"
+          },
+          "kind": {
+            "enum": [
+              "independent_review",
+              "acceptance",
+              "measurement",
+              "decision",
+              "owner_words",
+              "test",
+              "failed_attempt"
+            ]
+          },
+          "pointer": {
+            "type": "string",
+            "minLength": 1,
+            "description": "a short locator: a decisions.jsonl `at` and `kind`, a heading, a finding id"
+          }
+        }
+      }
+    },
+    "cheapest_adequate": {
+      "enum": [
+        "script",
+        "cheap_model",
+        "mid_model",
+        "premium_model",
+        "unknown"
+      ]
+    },
+    "cost_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^PI-[0-9]{4,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^PI-[0-9]{4,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "validated"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "default_eligible": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "automation": {
+            "const": "none"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "automation_ref": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "automation": {
+            "enum": [
+              "script",
+              "eav_command",
+              "contract_row",
+              "skill_reference"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "automation_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "superseded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "superseded_by": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

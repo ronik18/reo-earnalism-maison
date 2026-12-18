@@ -1,0 +1,28 @@
+{
+ "body_bytes": 9724,
+ "body_sha256": "2bcac8b53373e30d876530636a371518b1b55f244ec0568a2c280affb457bb6f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-mix3-a04#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"t1\",\n      \"answer\": \"yes\",\n      \"note\": \"And then it would tend to move toward the poles relative to the land. Case three: Suppose the whole planet has no spin left. First, the sky. Today one turn against the stars takes twenty-three hours\"\n    },\n    {\n      \"id\": \"t2\",\n      \"answer\": \"no\",\n      \"note\": \"There is no interrupting clause between about 8.5 s and 11.5 s. The narrator pauses between 'Suppose the whole planet' (ending around 8.8 s) and 'has no spin left' (starting around 11.4 s), with only background ambient audio and music playing during that interval.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 197,
+  "promptTokenCount": 1196,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 488
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 708
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1822,
+  "totalTokenCount": 3215
+ }
+}

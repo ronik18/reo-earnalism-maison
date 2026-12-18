@@ -14019,6 +14019,8 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _grow
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
             "gemini-review": lambda a: _growth("gemini_review", "cmd", a),
+            "intelligence-check": lambda a: _growth("intelligence", "cmd_check", a),
+            "intelligence-query": lambda a: _growth("intelligence", "cmd_query", a),
             "audio-check": lambda a: _growth("audiocheck", "cmd", a),
             "release-gate": lambda a: _growth("releasegate", "cmd", a),
             "bench-plan": lambda a: _growth("benchplan", "cmd", a),
@@ -14864,6 +14866,17 @@ def _parser():
     s = add("retro", help="what happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl, "
                           "the overrule and rework rates, a lesson candidate for any pattern seen twice (eav/learn_ledger.py)")
     s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
+    from . import intelligence as _intelligence   # light: json, re and pathlib only
+    s = sub.add_parser("intelligence-check", help="check the production-intelligence ledger (references/intelligence/): "
+                                                 "schema, ids, status and default rules, evidence paths, supersede links")
+    s.add_argument("--ledger", help="the ledger file (default: the skill's references/intelligence/ledger.jsonl)")
+    s = sub.add_parser("intelligence-query", help="the ledger entries for one stage, one compact JSON line each "
+                                                 "(id, statement, applies_when, status, automation_ref)")
+    s.add_argument("--stage", required=True, choices=_intelligence.STAGES)
+    s.add_argument("--profile", help="a section profile id, or all (entries for every profile always match)")
+    s.add_argument("--defaults-only", action="store_true", help="only entries that may be used as a default")
+    s.add_argument("--status", nargs="+", choices=_intelligence.STATUSES,
+                   help="only these statuses (default: every status except superseded)")
     for module in LANE_MODULES:   # reference pipeline lanes (14 Dec 2026): each registers its own commands
         try:
             lane = importlib.import_module(f"eav.{module}")
