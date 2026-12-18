@@ -485,6 +485,49 @@ def test_damaged_event_log_refuses_append(title, damage):
     e["id"] = "e2"
     with pytest.raises(rg.Refused): rg.record_compliance_event(root, e, now=NOW)
 
+def test_event_log_uses_one_exclusive_create_then_one_existing_open(title, monkeypatch):
+    root, _ = title
+    e = event(root)
+    original = os.open
+    calls = []
+    flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK
+    def observed(path, actual_flags, mode=0o777, *, dir_fd=None):
+        if path == "publication-events.jsonl":
+            calls.append(actual_flags)
+            assert dir_fd is not None
+            assert actual_flags & os.O_NOFOLLOW and actual_flags & os.O_NONBLOCK
+        return original(path, actual_flags, mode, dir_fd=dir_fd)
+    monkeypatch.setattr(rg.os, "open", observed)
+    first = rg.record_compliance_event(root, e, now=NOW)
+    assert rg.record_compliance_event(root, e, now=NOW) == first
+    assert calls == [flags | os.O_CREAT | os.O_EXCL, flags | os.O_CREAT | os.O_EXCL, flags]
+
+
+def test_event_log_disappearance_during_existing_handoff_refuses_without_retry(title, monkeypatch):
+    import errno
+    root, _ = title
+    e = event(root)
+    original = os.open
+    calls = []
+    flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK
+    def vanished(path, actual_flags, mode=0o777, *, dir_fd=None):
+        if path == "publication-events.jsonl":
+            calls.append(actual_flags)
+            assert dir_fd is not None
+            if actual_flags & os.O_CREAT:
+                assert actual_flags & os.O_EXCL
+                raise FileExistsError(errno.EEXIST, "synthetic competing creator", path)
+            raise FileNotFoundError(errno.ENOENT, "synthetic disappearance before open-existing", path)
+        return original(path, actual_flags, mode, dir_fd=dir_fd)
+    monkeypatch.setattr(rg.os, "open", vanished)
+    with pytest.raises(rg.Refused, match="event log is unavailable") as got:
+        rg.record_compliance_event(root, e, now=NOW)
+    assert isinstance(got.value.__cause__, FileNotFoundError)
+    assert got.value.__cause__.errno == errno.ENOENT
+    assert calls == [flags | os.O_CREAT | os.O_EXCL, flags]
+    assert not (root / "rights/publication-events.jsonl").exists()
+
+
 def test_concurrent_events_are_serialized_and_hash_chained(title):
     root, _ = title
     e = event(root)

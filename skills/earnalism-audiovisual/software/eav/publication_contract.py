@@ -126,6 +126,7 @@ class _Check:
         self.deadlines = []
         self.human_only = False
         self.required_sources = set()
+        self.required_ai_sources = set()
         self.gates = {g: {"status": "PASS", "open": [], "evidence": []} for g in GATES}
         self.publication = {"artifacts": {}, "package_sha256": None, "metadata_sha256": None, "metadata_record_sha256": None, "distribution": [], "targets": [], "platforms": [], "platform": None, "channel_id": None}
 
@@ -744,6 +745,8 @@ class _Check:
                 self.add(gid, row["kind"] + ": " + row["state"], "FAIL" if row["state"] == "confirmed_violation" else "HOLD")
 
     def script(self, doc, distribution):
+        # Commission is a creation route, not evidence that the script is non-AI.
+        # Known AI source hashes must reach inventory's existing generation checks.
         gid = "script.ownership"
         script_sha = self.ref(gid, doc.get("script"), "cleared script")
         if script_sha:
@@ -759,6 +762,13 @@ class _Check:
                 self.add(gid, "original creation record lacks script binding/provenance route")
             self.decision(gid, source.get("creation_review"), "original authorship/generation/commission provenance")
             self.ref(gid, source.get("creation_receipt"), "actual original creation/commission receipt")
+            assisted = source.get("ai_assisted")
+            if route == "commission" and type(assisted) is not bool:
+                self.add(gid, "commissioned script AI assistance is not typed")
+            if route == "generation" or assisted is True:
+                if script_sha:
+                    self.required_ai_sources.add(script_sha)
+                self.ai_present = True
             comparison = source.get("benchmark_comparison")
             self.decision("script.originality", comparison, "benchmark attributes/no-copy comparison")
             if not isinstance(comparison, dict) or comparison.get("script_sha256") != script_sha or comparison.get("attributes_only") is not True or comparison.get("copied_content") is not False or not isinstance(comparison.get("references"), list) or not comparison["references"]:
@@ -929,6 +939,11 @@ class _Check:
             if type(ai) is not bool:
                 self.add(gid, ident + ": AI provenance not typed")
             self.ai_present = self.ai_present or ai is True
+            if actual in self.required_ai_sources:
+                if ai is False or origin in ("human_authored", "public_domain"):
+                    self.add(gid, ident + ": known AI script source is falsely labelled non-AI/human or public domain", "FAIL")
+                elif ai is not True or origin not in ("ai_generated", "ai_assisted"):
+                    self.add(gid, ident + ": known AI script source requires a matching AI origin")
             if (ai is False and origin in ("ai_generated", "ai_assisted")) or (ai is True and origin == "human_authored"):
                 self.add(gid, ident + ": AI provenance contradicts declared origin", "FAIL")
             if ai is True or "generation" in row:

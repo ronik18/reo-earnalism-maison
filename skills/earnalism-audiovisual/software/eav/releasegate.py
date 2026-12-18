@@ -906,9 +906,14 @@ def record_compliance_event(title_root, event, now=None):
                                            "nonmaterial_change_verified", "authorized_legal_disposition"):
             raise Refused("resolved event requires a supported lawful disposition")
     with _safe_directory(root, "rights") as directory:
+        flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK
         try:
-            fd = os.open("publication-events.jsonl", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK,
-                         0o600, dir_fd=directory)
+            try:
+                fd = os.open("publication-events.jsonl", flags | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=directory)
+            except FileExistsError:
+                # One creator; contenders open the existing inode without creating
+                # a replacement if it disappears. Keep the same no-follow guard.
+                fd = os.open("publication-events.jsonl", flags, dir_fd=directory)
         except OSError as exc:
             raise Refused("publication event log is unavailable or a symbolic link") from exc
         if not stat.S_ISREG(os.fstat(fd).st_mode) or os.fstat(fd).st_nlink != 1:

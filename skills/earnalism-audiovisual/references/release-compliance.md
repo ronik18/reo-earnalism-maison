@@ -201,7 +201,7 @@ asset reviews. Review decisions bind actual asset/licence/scope hashes. Model ou
 model/version, generation date, applicable terms revision, generation-time plan entitlement and a matching generation
 receipt. Current plan status does not retrospectively license Free output; cancellation need not extinguish previously
 valid continuing permission. A model licence does not itself warrant training-data rights or exclusive output copyright.
-Original scripts require actual authorship/generation/commission provenance and benchmark/no-copy assessment.
+Original scripts require actual authorship/generation/commission provenance and benchmark/no-copy assessment. A commission must explicitly type `ai_assisted` as a boolean; commission alone is not evidence of human authorship. Generation or known AI assistance binds the exact script hash to an AI inventory row and its existing model/version/plan/date, licence, entitlement and matching output receipt checks. Missing chains HOLD; falsely human or public-domain labels FAIL.
 Adaptations require exact edition/language/translation, author/translator term evidence, added-matter dispositions and
 territorially scoped audiovisual rights. A proven public-domain source does not need an invented estate permission.
 

@@ -647,5 +647,127 @@ class FullPublicationIntegrationTests(unittest.TestCase):
         self.assertEqual(len(list((self.root/'release').glob('package-*.json'))),2)
 
 
+    def _set_original_script_route(self, route, **fields):
+        state = self.contract
+        ref = state['script']['original_provenance']
+        source = json.loads(state['reader'].files[ref['path']])
+        for key in ('ai_assisted', 'provider', 'model', 'version', 'actual_plan', 'generated_at', 'entitlement'):
+            source.pop(key, None)
+        source['creation_basis'] = route
+        if route == 'generation':
+            voice = next(row for row in state['assets']['assets'] if row['kind'] == 'voice')
+            gen = voice['generation']
+            source.update({key: deepcopy(gen[key]) for key in ('provider', 'model', 'version', 'actual_plan', 'entitlement')})
+            source['generated_at'] = gen['at']
+        source.update(fields)
+        updated = state['reader'].put(ref['path'], source)
+        state['script']['original_provenance'] = updated
+        # Rebind all source approvals explicitly so these probes reach semantics,
+        # rather than succeeding merely because an old wrapper hash is stale.
+        for name in ('factual_verification', 'originality', 'ownership', 'editorial_approval', 'legal_release'):
+            state['script'][name]['source_record_sha256'] = updated['sha256']
+        state.save()
+
+    def _script_asset(self):
+        return next(row for row in self.contract['assets']['assets'] if row['id'] == 'script-source')
+
+    def _install_script_ai_chain(self):
+        state = self.contract
+        row = self._script_asset()
+        voice = next(asset for asset in state['assets']['assets'] if asset['kind'] == 'voice')
+        row.update(ai_generated=True, origin='ai_assisted', ownership_claim='licensed_use',
+                   generation=deepcopy(voice['generation']))
+        receipt = json.loads(state['reader'].files[voice['generation_record']['path']])
+        receipt['output_sha256'] = row['sha256']
+        row['generation_record'] = state['reader'].put('rights/fixture-script-generation.json', receipt)
+        row['rights_reviews']['commercial_authorization']['generation_at'] = row['generation']['at']
+        return row
+
+    def _assert_script_decision(self, status, gate=None, reason=None):
+        self.contract.save()
+        doc = rg.decide(self.root, self.film, repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual([g['id'] for g in doc['gates']], list(rg.GATES))
+        self.assertEqual(doc['verdict'], status, [g for g in doc['gates'] if g['status'] != 'PASS'])
+        if gate:
+            got = next(g for g in doc['gates'] if g['id'] == gate)
+            self.assertEqual(got['status'], status, got)
+            if reason:
+                self.assertTrue(any(reason in text for text in got['open']), got)
+        verified = rg.verify_decision(rg.decision_path(self.root, self.sha), self.film,
+                                      repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual(verified['ok'], status == 'PASS', verified)
+        published = rg.verify_publication(rg.decision_path(self.root, self.sha), self.film, self.meta,
+                                         channel_id='channel_01', platform='youtube',
+                                         repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual(published['ok'], status == 'PASS', published)
+
+    def test_commission_requires_typed_ai_assistance_after_explicit_rebind(self):
+        for fields in ({}, {'ai_assisted': None}, {'ai_assisted': 'true'}, {'ai_assisted': 0}):
+            with self.subTest(fields=fields):
+                self._set_original_script_route('commission', **fields)
+                self._assert_script_decision('HOLD', 'script.ownership', 'AI assistance is not typed')
+
+    def test_known_ai_script_cannot_use_a_human_or_public_domain_bom_row(self):
+        row = self._script_asset()
+        for route in ('commission', 'generation'):
+            self._set_original_script_route(route, ai_assisted=True)
+            for origin in ('human_authored', 'public_domain'):
+                with self.subTest(route=route, origin=origin):
+                    row.update(ai_generated=False, origin=origin)
+                    self._assert_script_decision('FAIL', 'assets.rights', 'known AI script source is falsely labelled')
+        # The generation route is intrinsically AI even without an assistance flag.
+        self._set_original_script_route('generation')
+        self._assert_script_decision('FAIL', 'assets.rights', 'known AI script source is falsely labelled')
+
+    def test_known_ai_script_reuses_full_existing_generation_rights_checks(self):
+        self._set_original_script_route('commission', ai_assisted=True)
+        good = deepcopy(self._install_script_ai_chain())
+        def missing_generation(row):
+            row.pop('generation')
+        def missing_model(row):
+            row['generation'].pop('model')
+        def missing_plan(row):
+            row['generation'].pop('actual_plan')
+        def missing_date(row):
+            row['generation'].pop('at')
+        def later_licence(row):
+            row['licence_evidence']['effective_from'] = '2026-12-19T00:00:00Z'
+        def no_entitlement(row):
+            row['generation'].pop('entitlement')
+        def uncovered_generation(row):
+            row['generation']['entitlement']['valid_until'] = '2026-12-17T23:00:00Z'
+        def no_receipt(row):
+            row.pop('generation_record')
+        def wrong_receipt(row):
+            row['generation_record'] = self.contract['reader'].put('rights/wrong-script-receipt.json',
+                {'model': row['generation']['model'], 'revision': row['generation']['version'], 'output_sha256': 'f' * 64})
+        cases = ((missing_generation, 'generation provenance missing'),
+                 (missing_model, 'generation model missing/unpinned'),
+                 (missing_plan, 'generation actual_plan missing/unpinned'),
+                 (missing_date, 'generation date'),
+                 (later_licence, 'licence version/effective date not linked'),
+                 (no_entitlement, 'actual-plan entitlement'),
+                 (uncovered_generation, 'entitlement does not cover the generation date'),
+                 (no_receipt, 'generation receipt'),
+                 (wrong_receipt, 'actual generation receipt does not bind'))
+        row = self._script_asset()
+        for mutate, reason in cases:
+            with self.subTest(mutation=mutate.__name__):
+                row.clear(); row.update(deepcopy(good)); mutate(row)
+                self._assert_script_decision('HOLD', 'assets.rights', reason)
+        row.clear(); row.update(deepcopy(good))
+        row['origin'] = 'third_party_licensed'
+        self._assert_script_decision('HOLD', 'assets.rights', 'requires a matching AI origin')
+
+    def test_human_commission_and_complete_ai_script_chains_remain_valid(self):
+        self._set_original_script_route('commission', ai_assisted=False)
+        self._assert_script_decision('PASS')
+        self._install_script_ai_chain()
+        for route in ('commission', 'generation'):
+            with self.subTest(route=route):
+                self._set_original_script_route(route, ai_assisted=True)
+                self._assert_script_decision('PASS')
+
+
 if __name__ == '__main__':
     unittest.main()
