@@ -425,8 +425,9 @@ class LimbAtmosphere(AP.Atmosphere):
     def cache_key(self):
         # the tables are cloud-free (attach_clouds) and do not depend on the Sun's image-only roll-off shape (round 8d key)
         la = {k: x for k, x in self.la.items() if k not in ("cloud_tops", "sun_bloom_across_limb_sigma_sun_radii",
-                                                                "glare_core_colour_from_disc", "sun_column")}
-        blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap)}, "la": la}, sort_keys=True)
+                                                                "glare_core_colour_from_disc", "sun_column",
+                                                                "glare_halo_colour_from_disc", "sun_cloud_occlusion")}
+        blob = json.dumps({"v": VERSION, "ap": {k: self.ap[k] for k in sorted(self.ap) if k != "dither_blue_noise"}, "la": la}, sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:20]
 
     def load_or_build(self, cache_dir):
@@ -532,6 +533,7 @@ def sun_layer(v, atm, log=None, ss=4):
     x0, x1 = int(max(0, px.min() - 8)), int(min(W, px.max() + 8))
     y0, y1 = int(max(0, py.min() - 8)), int(min(H, py.max() + 8))
     offs = (np.arange(ss) + 0.5) / ss
+    occl = sun_cloud_occluder(v) if v["limb_atmosphere"].get("sun_cloud_occlusion") else None
     bx, by = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1))
     bx, by = bx.ravel(), by.ravel()
     acc = np.zeros((bx.size, 3))
@@ -545,11 +547,44 @@ def sun_layer(v, atm, log=None, ss=4):
             mu_c = np.sqrt(np.maximum(1.0 - th[on] ** 2, 0.0))
             ld = 1.0 - u * (1.0 - mu_c)
             T, _, _, _, _ = atm.integrate_ch(o_, d[on], np.array([0.0, 0.0, 1.0]), 0.0, int(v["atmosphere_pass"]["view_samples"]), ms=False)
-            acc[on] += (L0 * ld)[:, None] * np.maximum(T @ atm.W, 0.0)
+            add = (L0 * ld)[:, None] * np.maximum(T @ atm.W, 0.0)
+            if occl is not None:          # round 12 (optional): the cloud shell crossed by the Sun's own ray
+                add = add * occl(o_, d[on], atm)[:, None]
+            acc[on] += add
     img[by, bx] = acc / (ss * ss)
     if log:
         log(f"sun layer: box x {x0}..{x1} y {y0}..{y1}, peak {img.max():.1f}")
     return img, int((img.sum(-1) > 0).sum())
+
+
+def sun_cloud_occluder(v):
+    """Round 12 (optional key sun_cloud_occlusion, PL-7 M2): the Sun's light reaches the camera along the pixel's straight ray
+    (the ray sun_layer integrates). When that ray's tangent point lies below the cloud shell (clouds.shell_radius) it crosses the
+    shell twice, once on the camera's side of the tangent point and once beyond it; the cloud there passes (1 - alpha) of the
+    light at each crossing, alpha being the pass's own coverage (atmosphere_pass.CloudCover, the same map and formula that end
+    the view rays at the shell elsewhere in the frame). Returns f(o, d, atm) -> transmitted fraction per ray. Needs the data
+    directory (EARTH_DATA_DIR) for the cloud map."""
+    base = os.environ.get("EARTH_DATA_DIR")
+    if not base:
+        raise ValueError("sun_cloud_occlusion needs EARTH_DATA_DIR (the cloud map)")
+    cc = AP.CloudCover(v, base)
+    rc = float(v["clouds"]["shell_radius"])
+    to_cloud = cloud_frame(v, 1)
+
+    def f(o, d, atm):
+        dn = d / np.linalg.norm(d, axis=1, keepdims=True)
+        tc = -(dn @ o)
+        pt = o[None, :] + tc[:, None] * dn
+        rt = np.linalg.norm(pt, axis=1)
+        out = np.ones(dn.shape[0])
+        below = (tc > 0) & (rt < rc)
+        if below.any():
+            half = np.sqrt(rc * rc - rt[below] ** 2)
+            for sgn in (-1.0, 1.0):
+                q = pt[below] + (sgn * half)[:, None] * dn[below]
+                out[below] *= 1.0 - cc.alpha(q @ to_cloud.T)
+        return out
+    return f
 
 
 def AP_pixel_angle(v):
@@ -721,7 +756,8 @@ def sun_column(sun_img, v):
     K = sun_column_kernel_fft(H, W, sun_r_px, col, limb_tangent_at(v, cx, cy))
     pad = np.zeros((2 * H, 2 * W)); pad[:H, :W] = lum
     out = np.maximum(np.fft.irfft2(np.fft.rfft2(pad) * K, s=(2 * H, 2 * W))[:H, :W], 0.0)
-    return out[..., None] * base_chromaticity(sun_img)[None, None, :]
+    chroma = disc_chromaticity(sun_img) if v["limb_atmosphere"].get("glare_halo_colour_from_disc") else base_chromaticity(sun_img)
+    return out[..., None] * chroma[None, None, :]
 
 
 def sun_and_glare(v, sun_img):
@@ -739,7 +775,9 @@ def sun_and_glare(v, sun_img):
         s, wh = la["glare_strength"], la["glare_halo_weight"]
         core = glare(sun_img, {**v, "limb_atmosphere": {**la, "glare_strength": s * (1.0 - wh), "glare_halo_weight": 0.0}})
         halo = glare(sun_img, {**v, "limb_atmosphere": {**la, "glare_strength": s * wh, "glare_halo_weight": 1.0}})
-        g = recolour(core, disc_chromaticity(sun_img)) + recolour(halo, base_chromaticity(sun_img))
+        dc = disc_chromaticity(sun_img)
+        hc = dc if la.get("glare_halo_colour_from_disc") else base_chromaticity(sun_img)   # round 12 (optional)
+        g = recolour(core, dc) + recolour(halo, hc)
         return sun_bloom(sun_img * la["sun_radiance_scale"], v) + g
     g = glare(sun_img, v)
     if la["glare_colour_from_base"] and sun_img.any():

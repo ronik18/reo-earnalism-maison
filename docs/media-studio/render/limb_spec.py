@@ -113,7 +113,18 @@ SUN_COLUMN_KEYS = {"strength": ("n", 0.0, 0.05), "across_sigma_sun_radii": ("n",
 #          with height), normalised so the vertical optical depth stays strat_tau_550. PHYSICAL shape (README "Earth scene, round 11").
 #          Absent = the symmetric layer (bit for bit).
 STRAT_UPPER_KEY = "strat_sigma_upper_km"
-OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY, SUN_COLUMN_KEY, STRAT_UPPER_KEY)
+#   glare_halo_colour_from_disc (round 12, PL-7 M1): true = the Moffat halo and the sun_column also take the whole refracted disc's
+#          chromaticity (disc_chromaticity, flux-weighted over every drawn Sun pixel) instead of the lowest quarter's. A camera's
+#          glare and the forward-scattered column carry the light of the whole disc. Absent or false = as before (bit for bit);
+#          true needs glare_core_colour_from_disc.
+GLARE_HALO_DISC_KEY = "glare_halo_colour_from_disc"
+#   sun_cloud_occlusion (round 12, PL-7 M2): true = each Sun sample ray whose tangent point lies below the cloud shell is dimmed by
+#          (1 - alpha) at both of its shell crossings, alpha from the pass's own cloud coverage (limb_atmosphere.sun_cloud_occluder),
+#          before the bloom, glare and column are made from it. PHYSICAL (the shell the frame draws elsewhere). Absent or false =
+#          as before (bit for bit); true needs draw_sun and atmosphere_pass.clouds_in_pass.
+SUN_CLOUD_KEY = "sun_cloud_occlusion"
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY, SUN_COLUMN_KEY, STRAT_UPPER_KEY,
+                 GLARE_HALO_DISC_KEY, SUN_CLOUD_KEY)
 
 
 def _num(path, x, lo, hi):
@@ -166,6 +177,16 @@ def validate_structure(la, top_km):
             raise LimbSpecError(f"limb_atmosphere.{GLARE_DISC_KEY}: expected true or false")
         if la[GLARE_DISC_KEY]:
             out[GLARE_DISC_KEY] = True
+    if la.get(SUN_CLOUD_KEY) is not None:
+        if not isinstance(la[SUN_CLOUD_KEY], bool):
+            raise LimbSpecError(f"limb_atmosphere.{SUN_CLOUD_KEY}: expected true or false")
+        if la[SUN_CLOUD_KEY]:
+            out[SUN_CLOUD_KEY] = True
+    if la.get(GLARE_HALO_DISC_KEY) is not None:
+        if not isinstance(la[GLARE_HALO_DISC_KEY], bool):
+            raise LimbSpecError(f"limb_atmosphere.{GLARE_HALO_DISC_KEY}: expected true or false")
+        if la[GLARE_HALO_DISC_KEY]:
+            out[GLARE_HALO_DISC_KEY] = True
     if la.get(SUN_COLUMN_KEY) is not None:
         out[SUN_COLUMN_KEY] = _keys(f"limb_atmosphere.{SUN_COLUMN_KEY}", la[SUN_COLUMN_KEY], SUN_COLUMN_KEYS)
     if la.get(STRAT_UPPER_KEY) is not None:
@@ -226,6 +247,10 @@ def validate_limb_atmosphere(la, ap):
             raise LimbSpecError(f"{path}.{SUN_ACROSS_KEY}: must not exceed sun_bloom_sigma_sun_radii (the along-limb sigma)")
     if out.get(GLARE_DISC_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"] and out["glare_strength"] > 0):
         raise LimbSpecError(f"{path}.{GLARE_DISC_KEY}: needs draw_sun, glare_colour_from_base and a glare (glare_strength above 0)")
+    if out.get(SUN_CLOUD_KEY) and not (out["draw_sun"] and ap.get("clouds_in_pass")):
+        raise LimbSpecError(f"{path}.{SUN_CLOUD_KEY}: needs draw_sun and atmosphere_pass.clouds_in_pass")
+    if out.get(GLARE_HALO_DISC_KEY) and not out.get(GLARE_DISC_KEY):
+        raise LimbSpecError(f"{path}.{GLARE_HALO_DISC_KEY}: needs {GLARE_DISC_KEY}")
     if out.get(SUN_COLUMN_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"]):
         raise LimbSpecError(f"{path}.{SUN_COLUMN_KEY}: needs draw_sun and glare_colour_from_base (the column takes the base colour)")
     if STRAT_UPPER_KEY in out and out["strat_centre_km"] + 4.0 * out[STRAT_UPPER_KEY] > ap["top_km"]:

@@ -855,7 +855,66 @@ def dither_to_8bit(x):
     return np.clip(np.floor(np.clip(x, 0.0, 1.0) * 255.0 + t), 0, 255).astype(np.uint8)
 
 
-def grade_png(img, path, exposure, look, dither=False):
+_BLUE_NOISE = {}
+
+
+def blue_noise_matrix(n=64, sigma=1.5, seed=20261218):
+    """n x n blue-noise dither thresholds in (0, 1) by Ulichney's void-and-cluster method (1993) on a torus: a seeded
+    random 10 % pattern is relaxed (tightest cluster moved to the largest void until stable), its points are ranked by
+    removing the tightest cluster first, then the rest are ranked by filling the largest void. Every rank 0..n^2-1 is used
+    once; thresholds are (rank + 0.5) / n^2. Deterministic (fixed seed), built once per process (round 12, PL-7 L2)."""
+    key = (n, sigma, seed)
+    if key in _BLUE_NOISE:
+        return _BLUE_NOISE[key]
+    d = np.minimum(np.arange(n), n - np.arange(n)).astype(np.float64)
+    K = np.exp(-(d[:, None] ** 2 + d[None, :] ** 2) / (2.0 * sigma * sigma))
+
+    def energy(p):
+        return np.real(np.fft.ifft2(np.fft.fft2(p) * np.fft.fft2(K)))
+
+    rng = np.random.default_rng(seed)
+    pat = np.zeros((n, n), dtype=bool)
+    pat.flat[rng.choice(n * n, size=max(1, n * n // 10), replace=False)] = True
+    for _ in range(4 * n * n):                       # relax: tightest cluster -> largest void
+        e = energy(pat.astype(np.float64))
+        c = np.argmax(np.where(pat, e, -np.inf)); pat.flat[c] = False
+        e = energy(pat.astype(np.float64))
+        vd = np.argmin(np.where(pat, np.inf, e))
+        if vd == c:
+            pat.flat[c] = True
+            break
+        pat.flat[vd] = True
+    rank = np.zeros(n * n, dtype=np.int64)
+    ones = int(pat.sum())
+    p = pat.astype(np.float64).ravel(); e = energy(p.reshape(n, n)).ravel()
+
+    def kern_at(i):
+        y, x = divmod(i, n)
+        return np.roll(np.roll(K, y, 0), x, 1).ravel()
+
+    q = p.copy(); eq = e.copy()
+    for r in range(ones - 1, -1, -1):                # phase 1: remove tightest cluster
+        c = int(np.argmax(np.where(q > 0, eq, -np.inf)))
+        q[c] = 0.0; eq -= kern_at(c); rank[c] = r
+    for r in range(ones, n * n):                     # phases 2 and 3: fill the largest void
+        vd = int(np.argmin(np.where(p > 0, np.inf, e)))
+        p[vd] = 1.0; e += kern_at(vd); rank[vd] = r
+    m = ((rank.reshape(n, n) + 0.5) / float(n * n))
+    _BLUE_NOISE[key] = m
+    return m
+
+
+def dither_to_8bit_blue(x):
+    """As dither_to_8bit, with the 64 x 64 blue-noise threshold (blue_noise_matrix) tiled over the frame: no fixed
+    crosshatch to beat under a scaled move (round 12, PL-7 L2). The same threshold for the three channels."""
+    H, W = x.shape[:2]
+    m = blue_noise_matrix()
+    n = m.shape[0]
+    t = np.tile(m, (H // n + 1, W // n + 1))[:H, :W, None]
+    return np.clip(np.floor(np.clip(x, 0.0, 1.0) * 255.0 + t), 0, 255).astype(np.uint8)
+
+
+def grade_png(img, path, exposure, look, dither=False, blue=False):
     """Blender colour management: scene-linear Rec.709 float image -> AgX view transform, exposure in stops,
     8-bit sRGB PNG. The same call grades every view. dither: the view transform is written at 16 bits and
     reduced to 8 bits by dither_to_8bit (round 8 part 2)."""
@@ -886,8 +945,12 @@ def grade_png(img, path, exposure, look, dither=False):
         px = np.empty(W * H * im2.channels, dtype=np.float32); im2.pixels.foreach_get(px)
         disp = px.reshape(H, W, im2.channels)[::-1, :, :3].astype(np.float64)
         bpy.data.images.remove(im2)
-        os.remove(out16)
-        Image.fromarray(dither_to_8bit(disp), "RGB").save(path)
+        if blue:                                  # round 12: keep the 16-bit display master, blue-noise 8-bit export
+            os.replace(out16, path[:-4] + "_display16.png")
+            Image.fromarray(dither_to_8bit_blue(disp), "RGB").save(path)
+        else:
+            os.remove(out16)
+            Image.fromarray(dither_to_8bit(disp), "RGB").save(path)
 
 
 def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=None):
@@ -919,7 +982,8 @@ def finish(v, surface_exr, out_dir, frame=1, log=print, exposure=None, data_dir=
         from PIL import Image
         Image.fromarray(LA.srgb_8bit(LA.max_rgb_shoulder(img, ex, la)), "RGB").save(base + ".png")
     else:
-        grade_png(img, base + ".png", ex, v["look"], dither=bool(v["atmosphere_pass"].get("dither_8bit", False)))
+        grade_png(img, base + ".png", ex, v["look"], dither=bool(v["atmosphere_pass"].get("dither_8bit", False)),
+                  blue=bool(v["atmosphere_pass"].get("dither_blue_noise", False)))
     return base + ".png", dt
 
 

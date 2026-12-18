@@ -33,7 +33,9 @@ def raw(name):
 def small_spec(name, **la):
     r = raw(name)
     r["atmosphere_pass"] = {**r["atmosphere_pass"], **SMALL_AP, "clouds_in_pass": False}
-    r["limb_atmosphere"] = {**r["limb_atmosphere"], "n_wavelengths": 8, "table_cache": False, **la}
+    # small specs are cloud-free (clouds_in_pass off), so the round 12 Sun-behind-the-cloud-shell key goes with the shell
+    base = {k: x for k, x in r["limb_atmosphere"].items() if k != "sun_cloud_occlusion"}
+    r["limb_atmosphere"] = {**base, "n_wavelengths": 8, "table_cache": False, **la}
     return ES.validate(r, require_files=False)
 
 

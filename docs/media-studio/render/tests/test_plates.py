@@ -459,4 +459,4 @@ def test_round10_limb_plates_draw_the_limb_at_2_5_to_3_px_per_km_with_a_thin_jun
     la = v["limb_atmosphere"]
     assert la["strat_centre_km"] == 20.5 and la["strat_sigma_km"] == 1.5 and la["strat_tau_550"] == 0.005
     assert la["strat_sigma_upper_km"] == 4.5
-    assert not v["layers"]["stars"] and "(round 11)" in v["notes"]
+    assert not v["layers"]["stars"] and ("(round 12)" if name == "pl-07" else "(round 11)") in v["notes"]

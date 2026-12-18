@@ -460,13 +460,14 @@ ATMOSPHERE_PASS_KEYS = {
     "night_side_cloud_floor_scale": ("n", 0.0, 1.0),   # the night-side floor is multiplied by this on cloud pixels
     # round 8 part 2
     "dither_8bit": ("b", None, None),                  # deterministic ordered (8 x 8 Bayer) dither at the 8-bit step of the PNG (PL-6-2)
+    "dither_blue_noise": ("b", None, None),            # round 12 (PL-7 L2): with dither_8bit, a 64 x 64 blue-noise threshold instead of Bayer
     "trace_cache": ("b", None, None),                  # reuse the frame-invariant ray traces across frames (fixed camera and Sun only)
 }
 
 # keys added after round 5 may be left out of a shot: the default is "no change" (scale 1 = the round-5 in-scatter)
 ATMOSPHERE_PASS_DEFAULTS = {"disc_inscatter_scale": 1.0, "disc_inscatter_power": 2.0, "disc_inscatter_limb_cos": 0.0,
                             "star_ray_extinction_power": 1.0, "night_side_cloud_floor_scale": 1.0,
-                            "dither_8bit": False, "trace_cache": False}
+                            "dither_8bit": False, "dither_blue_noise": False, "trace_cache": False}
 
 
 def _interp(x):
@@ -491,6 +492,8 @@ def validate_atmosphere_pass(ap):
             out[k] = vec
         else:
             out[k] = _num(f"{path}.{k}", ap[k], lo=lo, hi=hi, integer=(kind == "i"))
+    if out["dither_blue_noise"] and not out["dither_8bit"]:
+        raise SpecError(f"{path}.dither_blue_noise: needs dither_8bit")
     if out["taper_km"] >= out["top_km"]:
         raise SpecError(f"{path}: taper_km must be below top_km")
     if out["ozone_centre_km"] + out["ozone_half_width_km"] > out["top_km"]:

@@ -105,6 +105,110 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 12 (18 December 2026, from 05:55 UTC)
+
+Maker's notes, not a review; the independent reviewer judges. They follow `evidence/attr-review-r02-r03-round11-20261218.md` and the
+principal's rulings (`decisions.jsonl`, kind `attr_review_round11`). A proof or plate passing my own measures is not a shot accepted.
+Scratch outputs are in `r12/` (not in git). In the repo there is only the sheet `evidence/pl07-round12-sheet-20261218.jpg` (lane renders
+only, sha256 `a2a76c00…a95a8`) and these numbers.
+
+## PL-7 (job A, 05:55 to 06:16 UTC)
+
+Everything the round 11 review passed is kept. Three new optional keys are added; each is absent in every other shot and leaves the round
+11 behaviour unchanged bit for bit. Two checks show this. `tests/test_round12.py` covers the keys. Re-compositing the round 11 960 proof
+spec with this code reproduced its PNG (sha256 `862ddef9…dbc74`) and its linear EXR (max abs diff 0.0). The Rayleigh scale height (L3),
+the two-sided aerosol key and the Sun geometry are not changed.
+
+- **M1: `limb_atmosphere.glare_halo_colour_from_disc`.** The Moffat halo and the column under the Sun (`sun_column`) take the whole drawn
+  disc's chromaticity (`disc_chromaticity`, flux-weighted over every Sun pixel), as the glare core already did. Before, they took the
+  lowest quarter's colour (`base_chromaticity`). It is a re-composite only. Luminance is unchanged; only the colour changes. The key needs
+  `glare_core_colour_from_disc`.
+- **M2: cover found, so the disc is occulted; `limb_atmosphere.sun_cloud_occlusion`.**
+  - Sampled along the Sun's own rays (the straight pixel rays `sun_layer` integrates; scratch tool `r12/tools/a2_cloud.py`), with the
+    pass's own cloud formula (`atmosphere_pass.CloudCover`, 2048 map). Results from the round 11 960 proof:
+    - 63 of the 306 Sun pixels have their tangent point below the 9.57 km shell (tangents 7.6 to 9.6 km). They carry 9.4 per cent of the
+      disc's luminance.
+    - Their camera-side shell crossings lie at about 6.0 to 6.1 N, 20.7 to 21.7 E. Cover alpha there is 0 to 0.27 (mean 0.22).
+    - The far-side crossings lie at about 6.0 to 6.2 N, 18.9 to 20.0 E, with alpha up to 0.63.
+    - Not clear, so M2 stays open and is fixed.
+  - The fix: each Sun sample ray whose tangent lies below the shell is multiplied by (1 - alpha) at both of its crossings. This uses the
+    same map and formula that end the view rays at the shell elsewhere in the frame. It is applied before the bloom, glare and column are
+    made from the Sun layer.
+  - The far crossing is behind the tangent point. The pass draws no cloud there for view rays. The Sun's light still crosses it, so it
+    is counted.
+  - Effect: the disc loses 6.0 per cent of its flux, all of it from the reddest rows. The lowest rows' own colour is unchanged (Sun
+    layer G/R 0.263, B/R 0.001, at about 7.6 km against the review's 0.26 and 0.02 or less).
+- **L2: `atmosphere_pass.dither_blue_noise`** (needs `dither_8bit`).
+  - The 8-bit export uses a 64 x 64 blue-noise threshold instead of the 8 x 8 Bayer one. The threshold comes from Ulichney's
+    void-and-cluster method with a fixed seed: deterministic, every rank used once, built in under a second.
+  - The 16-bit display image is kept beside the PNG as `<name>_0001_display16.png`. Decoding it as Blender does (float32) and dithering
+    reproduces the PNG exactly. The scene-linear EXR stays the master.
+  - The cache key ignores the new key, so the limb tables are not rebuilt.
+  - Same 16-bit image, dark glow (rows 0 to 160, x 560 to 800), red-channel quantisation residual:
+
+    | measure | Bayer (before) | blue noise (after) |
+    |---|---|---|
+    | spectral peak / mean | 13,993 | 50 |
+    | autocorrelation at lag 8 | 0.60 | 0.00 |
+    | residual energy below 1/8 cycle per px | 1.08 % | 1.30 % |
+    | 8 x 8-mean residual sd | 0.026 codes | 0.029 codes |
+    | exact-black share | 22.6 % | 22.6 % |
+
+    The gain-8 crops are on the sheet.
+
+**A5. Measures at 960 x 540, by the reviewer's rules.** Round 11 is the 960 proof the review passed. Round 12 is a re-composite on the same
+surface pass. The halo is the scene-linear colour 2 to 3 deg above the Sun, where only glare lies.
+
+| measure | round 11 | round 12 | review |
+|---|---|---|---|
+| disc centre G/R, B/R | 0.525, 0.220 | 0.534, 0.227 | 0.50-0.56, 0.18-0.26 |
+| lower rim | 0.361, 0.065 | 0.397, 0.091 (A1 alone: 0.363, 0.066) | 0.34-0.36, 0.05-0.06 (bloom-dominated) |
+| top rim | 0.644, 0.396 | 0.648, 0.401 | 0.64-0.65, 0.39-0.46 |
+| halo, 2 / 2.5 / 3 deg above | 0.290 / 0.289 / 0.289, B/R 0.01 | 0.517 / 0.516 / 0.516, B/R 0.22 | target about 0.5, 0.2 |
+| halo, display | (60,26,0) to (23,7,0) | (48,28,9) to (17,7,1), hue 30 to 22 | yellow-orange |
+| top steepness per H (x 100 to 500) | 1.56, 1.57, 1.61, 1.63, 1.75 | 1.56, 1.56, 1.61, 1.63, 1.76 | R02 1.19-1.38 |
+| extrema per column | 1 (all five) | 1 (all five) | R02 0-1 |
+| clipped px, all / any channel >= 250 | 899 / 2048 | 883 / 1614 | |
+| exact-black share | 19.5 % | 22.7 % | |
+
+What changed and why:
+- **Lower rim.** It moves from G/R 0.361 to 0.397. The cause is M2, not M1: A1 alone reads 0.363. The occluded lowest rows give less
+  light, so the bloom from the paler rows above takes a larger share of the rim pixels. The disc's own colour by tangent height is
+  unchanged (above). I read this as the requested correction, not a regression, and rendered on that reading. The reviewer may judge it
+  otherwise.
+- **Exact-black share.** It rises from 19.5 to 22.7 per cent. The cause is A1: the halo's luminance is unchanged, but it now carries less
+  red far from the Sun, so more faint pixels fall to zero in all three channels. The dither does not cause it (both thresholds give 22.6
+  per cent on the same image).
+
+**The one 1920 x 1080 PL-7 render** (`shots/pl-07.json` as authored, `r12/run/pl07_1080`, nice 19):
+- Run: 06:03:50 to 06:12:32 UTC, 522 s wall (surface pass 193 s).
+- Hashes:
+  - PNG sha256 `6927b51438434436295aff107ebca05961592b21939c3aae70d7c43b6635de96`
+  - linear EXR sha256 `a2e83e41ced65ea88562473cf6553fc4d5175b73b976d6e54b7b63564bc28e22`
+  - 16-bit display master sha256 `fec2b1455802e62191e08edf6709117f4b5ac7c1fb39c4681035da0b5e6a24a2`
+- Same measures at 1080:
+  - Sun centroid (1366.2, 564.8), disc rows 554 to 579.
+  - Centre 0.541 / 0.236; lower rim 0.389 / 0.086; top rim 0.655 / 0.414.
+  - Halo 0.517 / 0.220 at 2 deg and 0.516 / 0.217 at 3 deg; display (47,28,9) to (17,7,1).
+  - Top steepness 1.56, 1.59, 1.63, 1.67, 1.76 per H at x 200 to 1000; 1 extremum per column.
+  - Clipped 3,497 px with all channels at or above 250, and 6,400 with any (round 10 at 1080: 8,522 all).
+  - Exact black 22.7 per cent.
+- No 4K was rendered.
+
+Files changed:
+- `limb_spec.py`: two keys and their checks.
+- `limb_atmosphere.py`: `sun_cloud_occluder`, the `sun_layer` hook, the halo and column colour, the cache key.
+- `earth_spec.py` and `atmosphere_pass.py`: `dither_blue_noise`, `blue_noise_matrix`, `dither_to_8bit_blue`, the master in `grade_png`.
+- `author_shots.py`: the round 12 block.
+- `shots/pl-07.json`.
+- `tests/test_round12.py` (new, 8 tests).
+- `tests/test_plates.py`: the PL-7 notes say round 12.
+- `tests/test_limb_round8.py`: the cloud-free small specs drop the occlusion key along with the shell.
+
+Every other shot file is byte-identical. `shots/ref-r04-close.json` is unchanged (sha256 `94bb357f…19d45`). Suite: 404 passed, 17 skipped.
+
+---
+
 # Earth scene, round 11: PL-7 and PL-8 after the round 10 attribute review, proofs only (18 December 2026, 05:13 to 05:40 UTC)
 
 Maker's notes, not a review; the independent reviewer judges. Follows `evidence/attr-review-r02-r03-round10-20261218.md` (H1, M1, M2,

@@ -823,6 +823,27 @@ def r11_pl08():
 
 PLATES6 = [r11_pl07() if _s["name"] == "pl-07" else r11_pl08() if _s["name"] == "pl-08" else _s for _s in PLATES6]
 
+# ---------------- round 12: PL-7 after the round 11 attribute review (README "Earth scene, round 12") ----------------
+# Everything the round 11 review passed is kept. M1: the glare halo and the column under the Sun take the whole refracted disc's colour
+# (glare_halo_colour_from_disc), as the glare core already did. M2: the cloud map has cover where the Sun's lowest rays cross the 9.6 km
+# shell (measured, README), so the Sun is dimmed by the shell at both crossings of its own rays (sun_cloud_occlusion). L2: the 8-bit
+# export uses a blue-noise threshold instead of the ordered Bayer one, and the 16-bit display master is kept (dither_blue_noise).
+# L3 (the single 8 km Rayleigh scale height) is recorded and not changed, by the principal's ruling.
+R12_PL7_LA = {"glare_halo_colour_from_disc": True, "sun_cloud_occlusion": True}
+
+
+def r12_pl07():
+    s = r11_pl07()
+    s["limb_atmosphere"] = {**s["limb_atmosphere"], **R12_PL7_LA}
+    s["atmosphere_pass"] = {**s["atmosphere_pass"], "dither_blue_noise": True}
+    s["notes"] = (s["notes"].replace("(round 11)", "(round 12)").replace("; ordered 8-bit dither.", ".")
+                  + " Round 12: glare halo and column in the whole disc's colour; the Sun dimmed by the cloud shell its rays cross; "
+                  "blue-noise 8-bit dither with a 16-bit display master.")
+    return s
+
+
+PLATES6 = [r12_pl07() if _s["name"] == "pl-07" else _s for _s in PLATES6]
+
 # ---------------- round 9: the three moving clips as timed for timing v4 (production/audiovisual/earth-stops/timing/timing-v4.json) ----------------
 # Each clip is the timing file's frame count plus a 12-frame tail handle. MV-1: the ground turns at 6 deg/s until 11.76 s (the word 'stops' in
 # timing v4) and brakes linearly to rest by 11.96 s (the plan: it stops in 0.2 s at that word); the cloud shell keeps 6 deg/s. MV-2 is rendered at
