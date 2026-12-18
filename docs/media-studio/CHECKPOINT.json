@@ -104,7 +104,8 @@
  },
  "active_external_jobs_note": "None at 08:26Z. The music job music-4285f52d is DONE and settled (Colab L4, fifth counted attempt, 448 s, 21 stems, 42 files verified, 0.6 units settled against 4.85 reserved, session stopped 08:01:23Z, RunPod not used). Two signed upload entries for the second host's R04 evidence archive (104 members) and a motion-admission proof were issued at about 08:18Z (decision row private_transfer; links expire at 14:17Z); nothing has arrived.",
  "frozen_or_bound_files": {
-  "docs/media-studio/OWNER_AMENDMENTS_20261218.md": "sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0, bound by production/audiovisual/earth-stops/rights/script-commission.json; never edit or append; new owner messages go into a new file"
+  "docs/media-studio/OWNER_AMENDMENTS_20261218.md": "sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0, bound by production/audiovisual/earth-stops/rights/script-commission.json; never edit or append; new owner messages go into a new file",
+  "production/audiovisual/earth-stops/prove/contract-v4.json": "frozen 2026-12-18T10:29:19Z, frozen.sha256 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3; never edit; a change is contract v5 (as v2 and v3)"
  },
  "moving_clips": {
   "at": "2026-12-18T08:24:04Z",
@@ -176,5 +177,11 @@
   "mv3": "2 of 430 on the second host, not resumed at this reading; restart allowed at 8 GiB free (8.14 GiB read at 10:14:44Z)",
   "colab": "single-frame reservation of 09:54Z (1.6 units) not dispatched; released when MV-3 is admitted on the second host"
  },
- "contract_v4": "DRAFT revision 2 (owner sections M and N); with an independent reader; not frozen; v2 and v3 frozen and untouched"
+ "contract_v4": "FROZEN by root 2026-12-18T10:29:19Z, frozen.sha256 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3 (file sha256 2cf38001...c247); supersedes v3; three relaxations recorded with the owner's words (sections M and N); accepts no picture; v2 and v3 frozen and untouched",
+ "mv3_host_admission": {
+  "at": "2026-12-18T10:36Z",
+  "verdict": "ADMIT ON EQUIVALENCE by an independent reviewer, MV-3 only; stills rule unchanged and not met by one pixel; six conditions open (two more frames from both hosts: reference frames 30 and 150 rendering here; temporal check; per-frame settings equal; completeness; one host; no general admission); frames provisional",
+  "colab_reservation": "released unused (no session, no unit)",
+  "evidence": "docs/media-studio/render/evidence/earth-mv3-host-admission-review-20261218.md"
+ }
 }

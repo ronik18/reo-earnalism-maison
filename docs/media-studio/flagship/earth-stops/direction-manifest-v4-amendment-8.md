@@ -1,9 +1,10 @@
 # Shot plan v4, amendment 8: shot 34 shows NASA's 2012 composite of satellite observations in place of plate PL-11 (root, 18 December 2026)
 
-Status: PROPOSED by root, 18 December 2026 (revision 2, 10:15 UTC, after the independent read of the contract v4 draft
-and the owner's answer). Adopted when contract v4 is frozen and the finished shot has been reviewed by the independent
-reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 7 are otherwise unchanged. No picture is accepted by
-this file.
+Status: ADOPTED as the plan of shot 34 under contract v4, which root froze on 18 December 2026 at 10:29 UTC
+(frozen sha256 `d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3`; this file is revision 3 of 10:25 UTC,
+unchanged below this line). Where this file and the frozen contract differ, the contract wins. The finished shot is still
+to be built and then reviewed by the independent reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 7 are
+otherwise unchanged. No picture is accepted by this file.
 
 ## Why
 
@@ -47,36 +48,40 @@ attribute; worse at the rim and in what it can become on movement. It expected m
    `NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.` The exact string is set here and
    in the shot spec; contract v4 (R-E8) fixes what it must say, not its letters, and no later string may say less.
    Agency names in it follow the published-conditions record of the image when it is filed. The rights row carries the
-   same working string.
+   same working string. The caption (and the negative rule of item 4) holds wherever Earnalism publishes the image:
+   the film, thumbnails, shorts and social cuts.
 4. **Tag and lower third.** The 'Today' tag stays. The struck-through textbook lower third ('a picture of a planet heated
-   as ours is today', then 'a day that lasts a year: not that picture') no longer lies over the real image. It is
-   attached to a small inset of the textbook cell of shot 33, marked 'textbook picture', set in the black space at the
-   upper left of the frame, clear of the limb. The inset is on screen from the cut, so the opening words of S40 ('That is
-   a picture ...') point at the textbook inset and not at the satellite image. Why: struck through over a NASA image it
-   could read as rejecting the image, or as saying the image is the textbook model. Nothing on screen or in the
-   narration presents the picture as a stopped Earth. The narration is unchanged.
-5. **Credit.** Description credit, institutional form: `NASA Earth Observatory image, using Suomi NPP VIIRS data,
-   4 January 2012.` plus the film's standing non-endorsement line. The caption and the credit name NASA only: the
-   initials of the satellite's second operating agency stay out of both while the script clearance's
-   identification-clause question is open (the package checker refuses them, fail closed). NASA's page prints a longer
-   credit line that also names an individual; that name is not written here. The exact required wording is settled when
-   the published-conditions record for this image is on file.
+   as ours is today', then 'a day that lasts a year: not that picture') no longer lies over the planet. It sits in a
+   marked inset of the textbook cell of shot 33 ('textbook picture'), in the black space beyond the limb glow at the
+   upper left of the frame, clear of the planet's disc and glow on every frame (the planet slides left during the
+   shot, so the inset is placed for the last frame as well as the first). The inset is on screen from the cut, so the
+   opening words of S40 ('That is a picture ...') point at the textbook inset and not at the satellite image. Why:
+   struck through over a NASA image it could read as rejecting the image, or as saying the image is the textbook model.
+   Nothing on screen or in the narration presents the picture as a stopped Earth. The narration is unchanged.
+5. **Credit.** The published credit line as recorded in the rights row's required credits, in the description and on
+   the end card, plus the film's standing non-endorsement line. Nothing here fixes its wording: it is settled when the
+   published-conditions record for this image (NASA and NOAA) is on file, and the rights row is the place that records
+   it. No personal name is written in this file.
 6. **Plate credit.** Amendment 6's rule that 'stars invented' applies to shot 34 (PL-11) is withdrawn for shot 34 only:
    the composite has no invented stars, and the plan's credit 'rendered from satellite data, not a photograph' does not
    appear on this shot. Both stay as amendment 6 has them for every other shot.
 7. **Reference R04 after this amendment.** Contract v4 judges R04 by its six named attributes at the film's own framing,
    by an independent reviewer: global cloud patterns, planetary staging, separate layers, consistent cloud morphology,
-   restrained optical depth and movement. The five still attributes are judged on the finished shots that show them:
-   shot 34, and every finished shot the plan names as a host of R04 (MV-3, shots 59, 61 and 64; plate PL-1, shot 31) is
-   looked at, with no verdict resting on the best shot alone. Movement is judged only on the actual MV-3 moving footage,
-   never from a still. An attribute that cannot be judged is INSUFFICIENT EVIDENCE, never a pass. The threshold is
-   unchanged: every attribute COMPARABLE or EXCEEDS, and until MV-3 footage exists the row does not pass. This
-   amendment does not decide that shot 34 is where movement is judged; it is judged on MV-3, as the owner said.
+   restrained optical depth and movement. Each still attribute is judged on each of the finished shots that host R04
+   (shot 34; the moving clip MV-3, finished shots 37, 59, 61 and 64, shot 37 being reused MV-3 frames; plate PL-1,
+   shot 31), and the attribute's verdict is the lowest any of them receives. Every attribute is judged at the master's
+   delivery resolution and frame rate, and again if the master size changes. Movement is judged only on the actual MV-3
+   moving footage, never from a still, and the movement record names the MV-3 files watched. An attribute that cannot
+   be judged is INSUFFICIENT EVIDENCE, never a pass. The threshold is unchanged: every attribute COMPARABLE or EXCEEDS,
+   and until MV-3 footage exists the row does not pass.
 8. **Defects carried into the finished-shot review** (from the matched-view review, whose ratings were for crop E at
    1920): D1 (stretched, streaked cloud in the outer limb band) and D2 (wide dim glow outside the limb) are Medium at
    1920. D4 (brushed thin cloud, lower centre) was rated Low only under a bottom panel; with the lower third off the
    picture it is uncovered and counts Medium until the finished shot is judged. D5 (JPEG blocking in smooth ocean) is Low
-   unless the ocean is graded up; no grade is applied. D3 and D6 to D8 are Low. The review found the limb streaks would be
+   unless the ocean is graded up; no grade is applied. D3 and D6 to D8 are Low. Contract v4 (R-E8) requires D1, D2, D4
+   and D5, the cuts 33 to 34 and 34 to 35 and the phone-width view to be recorded with prove-defect at their severity,
+   with a timestamp, at the master's delivery size and at 390 px wide; the contract's standing rule on open defects
+   applies. The review found the limb streaks would be
    High at a native 3840 window: shot 34 is not to be delivered from a native 3840 window, and if a larger master is
    chosen the shot is reviewed again at that size (or the limb band is cropped out).
 9. **Master size.** The first master is 1920 x 1080 by root's ruling; contract R-F4 allows 1920x1080 or larger, and

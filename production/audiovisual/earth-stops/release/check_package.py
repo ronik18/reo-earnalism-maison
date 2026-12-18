@@ -186,7 +186,7 @@ def check_sources(desc: str, ids: list[str], rows, labels_doc, problems: Problem
 
 
 def check_credits(desc: str, asset_files: list[Path], problems: Problems) -> list[str]:
-    """Returns the rights rows' attribution strings (the credit lines the sources publish)."""
+    """Returns the attribution lines of the rights rows whose source publishes its own conditions of use."""
     nd = norm(desc)
     seen = 0
     lines: list[str] = []
@@ -202,7 +202,8 @@ def check_credits(desc: str, asset_files: list[Path], problems: Problems) -> lis
             att = r.get("attribution") if isinstance(r, dict) else None
             if isinstance(att, str) and att.strip():
                 seen += 1
-                lines.append(att)
+                if r.get("origin") == "third_party_published_conditions":
+                    lines.append(att.strip())
                 if norm(att) not in nd:
                     problems.add("credits", f"attribution of rights row {r.get('id')!r} is not in the description, word for word")
     if seen == 0:
@@ -245,15 +246,15 @@ def check_disclosure(desc: str, problems: Problems, credit_lines: list[str] | No
             problems.add("disclosure", f"the description lacks: {name}")
     if "today's Earth" not in desc.replace("\u2019", "'"):
         problems.add("disclosure", "the description does not say the photograph shows today's Earth")
-    # The initials stay refused everywhere (fail-closed fallback of the script clearance, section 7) except
-    # inside a rights row's own credit line reproduced word for word: that line is the credit the source
-    # itself publishes for its image (owner, 18 December 2026, section N: "all required NASA/NOAA credits").
-    # A source citation, a label or the non-endorsement line gets no exemption.
-    rest = URL_RE.sub("", desc)
-    for line in sorted(credit_lines or [], key=len, reverse=True):
-        rest = rest.replace(line, "")
+    # The initials stay refused everywhere (fail-closed fallback of the script clearance, section 7) with one
+    # exemption: a description line that IS, word for word and whole, the attribution line of a rights row whose
+    # source publishes its own conditions (owner, 18 December 2026, section N: "all required NASA/NOAA credits").
+    # A credit line set inside another sentence, a reworded credit, a source citation, a label or the
+    # non-endorsement line gets no exemption.
+    exempt = {line for line in (credit_lines or []) if line}
+    rest = "\n".join(line for line in URL_RE.sub("", desc).splitlines() if line.strip() not in exempt)
     if re.search(r"(?<![A-Za-z])NOAA(?![A-Za-z])", rest):
-        problems.add("noaa", "agency initials NOAA appear in the description outside a rights row's published credit line "
+        problems.add("noaa", "agency initials NOAA appear in the description outside a rights row's own credit line "
                              "(fail-closed fallback of the script clearance, section 7)")
 
 

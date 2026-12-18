@@ -2,7 +2,7 @@ Independent matched-view review of one still against reference R04, by a model r
 
 # R-ref-R04: NASA composite (Suomi NPP VIIRS, 4 January 2012, western hemisphere) as the picture for shot 34
 
-Written 2026-12-18, about 10:30 UTC. Row `R-ref-R04` of `production/audiovisual/earth-stops/prove/contract-v3.json` (read only): "meets or exceeds reference R04 for: global cloud patterns and planetary staging; separate layers, consistent cloud morphology and movement, restrained optical depth". Threshold: COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass. Procedure: side by side at matched view and resolution, independent reviewer; stills support still attributes only. No framing waiver. Comparison method in the contract: matched view (the `ref-compare` checker only takes attribute-method rows and refuses this one, so no record JSON is written).
+Written 2026-12-18, about 09:45 UTC (corrected by root on filing the contract: the first text said 'about 10:30 UTC', which was wrong; the review was filed at 09:49 UTC). Row `R-ref-R04` of `production/audiovisual/earth-stops/prove/contract-v3.json` (read only): "meets or exceeds reference R04 for: global cloud patterns and planetary staging; separate layers, consistent cloud morphology and movement, restrained optical depth". Threshold: COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass. Procedure: side by side at matched view and resolution, independent reviewer; stills support still attributes only. No framing waiver. Comparison method in the contract: matched view (the `ref-compare` checker only takes attribute-method rows and refuses this one, so no record JSON is written).
 
 ## 0. What was judged
 

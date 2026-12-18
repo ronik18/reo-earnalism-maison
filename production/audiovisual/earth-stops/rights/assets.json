@@ -132,7 +132,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -261,7 +261,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -390,7 +390,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -519,7 +519,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -648,7 +648,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -781,7 +781,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    },
    "required_credits": [
@@ -849,7 +849,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    }
   },
@@ -4986,9 +4986,9 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+   "attribution": "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
    "ai_generated": false,
-   "notes": "NASA 'Blue Marble 2012' western-hemisphere composite, bluemarbleearth_npp_8000.jpg: 8000 x 8000 RGB JPEG, 6,418,120 bytes. Source page https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/ (page sha256 ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace); second NASA page https://www.nasa.gov/image-article/blue-marble-2012/ (sha256 b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c). What it is: a composite of Suomi NPP VIIRS satellite swaths of 4 January 2012, projected on a globe by NASA; it is not a single photograph, and NASA added a soft glow outside the limb. The data are from the NASA/NOAA Suomi NPP satellite, so NOAA's terms are also to be read. Credit: both NASA pages print the credit line that this row's attribution field carries word for word; it names both agencies, the centre, the satellite, the instrument and the NASA visualiser, and it is given in the description and on the end card as published (owner, section N: 'all required NASA/NOAA credits'; Codex's record: 'Credit as published'). Alteration: crop and Lanczos resampling only; the window and the drift are the ones direction-manifest-v4-amendment-8.md fixes (no rotation, grade, sharpening, dither or painted pixels). It is captioned on every frame of shot 34 as a composite of satellite observations of 4 January 2012 and as today's rotating Earth, and nothing presents it as a single photograph, a live view or a stopped Earth. Independent matched-view review: docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md (the five still attributes COMPARABLE at 1920, two of them narrowly; movement INSUFFICIENT EVIDENCE, so the reference row does not pass on this picture alone; Medium defects D1 and D2). Authority for the substitution: the owner's approval of 18 December 2026, docs/media-studio/OWNER_AMENDMENTS_20261218B.md sections M and N; that approval is a creative decision and not a rights clearance. This row is HOLD: commercial use is unverified here, no region is listed, and no named review is recorded. Not legal advice and not a clearance. ROOT 2026-12-18T10:23Z: the on-screen caption names NASA only ('NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.'); the description and the end card carry the published credit line. release/check_package.py still refuses the second agency's initials anywhere else in the description (the script clearance's identification-clause question stays open for source citations and the non-endorsement line); it exempts only a rights row's credit line reproduced word for word. Neither agency reviewed or endorsed the film, and the description says so without the initials.",
+   "notes": "NASA 'Blue Marble 2012' western-hemisphere composite, bluemarbleearth_npp_8000.jpg: 8000 x 8000 RGB JPEG, 6,418,120 bytes. Source page https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/ (page sha256 ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace); second NASA page https://www.nasa.gov/image-article/blue-marble-2012/ (sha256 b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c). What it is: a composite of Suomi NPP VIIRS satellite swaths of 4 January 2012, projected on a globe by NASA; it is not a single photograph, and NASA added a soft glow outside the limb. The data are from the NASA/NOAA Suomi NPP satellite, so NOAA's terms are also to be read. Credit: the NASA article prints the credit line that this row's required description credit carries word for word (the attribution field is the description's own line, a short label and that credit); it names both agencies, the centre, the satellite, the instrument and the NASA visualiser, and it is given in the description and on the end card as published (owner, section N: 'all required NASA/NOAA credits'; Codex's record: 'Credit as published'). Alteration: crop and Lanczos resampling only; the window and the drift are the ones direction-manifest-v4-amendment-8.md fixes (no rotation, grade, sharpening, dither or painted pixels). It is captioned on every frame of shot 34 as a composite of satellite observations of 4 January 2012 and as today's rotating Earth, and nothing presents it as a single photograph, a live view or a stopped Earth. Independent matched-view review: docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md (the five still attributes COMPARABLE at 1920, two of them narrowly; movement INSUFFICIENT EVIDENCE, so the reference row does not pass on this picture alone; Medium defects D1 and D2). Authority for the substitution: the owner's approval of 18 December 2026, docs/media-studio/OWNER_AMENDMENTS_20261218B.md sections M and N; that approval is a creative decision and not a rights clearance. This row is HOLD: commercial use is unverified here, no region is listed, and no named review is recorded. Not legal advice and not a clearance. ROOT 2026-12-18T10:23Z: the on-screen caption names NASA only ('NASA composite of satellite observations, 4 January 2012 — today's rotating Earth.'); the description carries the published credit line, and so does the end card (the gate's schema has no end-card placement, so the end card is checked by row R-E8 of contract version 4 and by the finished-film review). release/check_package.py still refuses the second agency's initials anywhere else in the description (the script clearance's identification-clause question stays open for source citations and the non-endorsement line); it exempts only a rights row's credit line reproduced word for word. Neither agency reviewed or endorsed the film, and the description says so without the initials.",
    "origin": "third_party_published_conditions",
    "ownership_claim": "none_asserted",
    "agency": "NASA",
@@ -5078,7 +5078,7 @@
     "open": [
      "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
     ],
-    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
    },
    "required_credits": [
@@ -5087,7 +5087,7 @@
      "placement": "on_screen"
     },
     {
-     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data, 4 January 2012.",
+     "text": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
      "placement": "description"
     }
    ]

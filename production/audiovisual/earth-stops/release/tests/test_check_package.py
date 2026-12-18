@@ -303,33 +303,61 @@ def test_noaa_initials_in_the_description_fail(pkg):
     assert "noaa" in checks(run(pkg))
 
 
-def _add_credit_row(pkg, credit):
+CREDIT_LINE = "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser."
+
+
+def _add_credit_row(pkg, line=CREDIT_LINE, origin="third_party_published_conditions"):
     path = pkg.parent / "assets.json"
     doc = json.loads(path.read_text(encoding="utf-8"))
-    doc["assets"].append({"id": "composite", "attribution": credit})
+    doc["assets"].append({"id": "composite", "attribution": line, "origin": origin})
     path.write_text(json.dumps(doc), encoding="utf-8")
 
 
-def test_noaa_initials_inside_a_rights_rows_credit_line_pass(pkg):
-    credit = "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser"
-    _add_credit_row(pkg, credit)
-    edit(pkg / DESC, "<!-- PASTE-END -->", f"Satellite composite, 4 January 2012: {credit}.\n<!-- PASTE-END -->")
-    assert "noaa" not in checks(run(pkg))
-    assert "credits" not in checks(run(pkg))
+def _add_lines(pkg, text):
+    edit(pkg / DESC, "<!-- PASTE-END -->", text + "\n<!-- PASTE-END -->")
+
+
+def test_noaa_initials_in_a_rights_rows_whole_credit_line_pass(pkg):
+    _add_credit_row(pkg)
+    _add_lines(pkg, CREDIT_LINE)
+    got = checks(run(pkg))
+    assert "noaa" not in got and "credits" not in got
 
 
 def test_noaa_initials_outside_the_credit_line_still_fail(pkg):
-    credit = "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser"
-    _add_credit_row(pkg, credit)
-    edit(pkg / DESC, "<!-- PASTE-END -->", f"Satellite composite, 4 January 2012: {credit}.\nReviewed with NOAA.\n<!-- PASTE-END -->")
+    _add_credit_row(pkg)
+    _add_lines(pkg, CREDIT_LINE + "\nReviewed with NOAA.")
+    assert "noaa" in checks(run(pkg))
+
+
+@pytest.mark.parametrize("wrapped", [
+    "Reviewed and endorsed by " + CREDIT_LINE,
+    "The agencies " + CREDIT_LINE[:-1] + " approved this.",
+    CREDIT_LINE + " NOAA did not endorse this film.",
+])
+def test_a_credit_line_inside_another_sentence_gets_no_exemption(pkg, wrapped):
+    _add_credit_row(pkg)
+    _add_lines(pkg, CREDIT_LINE + "\n" + wrapped)
     assert "noaa" in checks(run(pkg))
 
 
 def test_a_reworded_credit_line_gets_no_exemption(pkg):
-    _add_credit_row(pkg, "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser")
-    edit(pkg / DESC, "<!-- PASTE-END -->", "Satellite composite: NASA and NOAA, Suomi NPP VIIRS.\n<!-- PASTE-END -->")
+    _add_credit_row(pkg)
+    _add_lines(pkg, "Satellite composite: NASA and NOAA, Suomi NPP VIIRS.")
     got = checks(run(pkg))
     assert "noaa" in got and "credits" in got
+
+
+def test_a_row_without_published_conditions_gets_no_exemption(pkg):
+    _add_credit_row(pkg, origin="own_render")
+    _add_lines(pkg, CREDIT_LINE)
+    assert "noaa" in checks(run(pkg))
+
+
+def test_a_row_whose_credit_is_only_the_initials_does_not_whitelist_them(pkg):
+    _add_credit_row(pkg, line="NOAA")
+    _add_lines(pkg, "NOAA\nWeather data from NOAA.")
+    assert "noaa" in checks(run(pkg))
 
 
 def test_lecture_notes_reference_must_be_complete(pkg):
