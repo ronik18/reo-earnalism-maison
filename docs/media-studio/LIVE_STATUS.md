@@ -1,4 +1,4 @@
-# Live status — 17 December 2026, 22:28 UTC (current state: `P0_CRITICAL_PATH.md` section 4a and `CHECKPOINT.json`; the table rows below date from 16 and 17 December and are refreshed only where marked)
+# Live status — 18 December 2026, 02:38 UTC (current state: `P0_CRITICAL_PATH.md` section 4a and `CHECKPOINT.json`; the table rows below date from 16 and 17 December and are refreshed only where marked)
 
 Package ids are those of `EXECUTION_PLAN.md`.
 
