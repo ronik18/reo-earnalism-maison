@@ -85,6 +85,48 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T14:22Z",
    "reason": "the only stored build of shot 33 and the one the independent review of the fix-pass-2 clips accepted as a clip (docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md); recorded so the build is named and not chosen by file time"
+  },
+  "38": {
+   "sha256": "30f32963240119eeb86ec53eed47b67e6f35681332b17d56daf30e51bea112c4",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+  },
+  "44": {
+   "sha256": "9c4d8224fffb9fa99ff6676099ad53a3da37f8012159947e1bd369aabe822fe3",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+  },
+  "47": {
+   "sha256": "1cd157a11177eb5d8668468cbfbfd7ab83750144dc75951b416945fcdce74682",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+  },
+  "55": {
+   "sha256": "dd0a5e2b86dab30264c16f2957aa0c3b5b2e887adf1a22213431fb8dcc25f045",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+  },
+  "65": {
+   "sha256": "818ba26863eaf578027e4de225df83d22beeb4b749407965209938ff16a812bf",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+  },
+  "20": {
+   "sha256": "7b4b474dde8e777a6c74d493b968e0bbf63e6ca4a7d1d2d3cf83ca956fa560dc",
+   "folder": "diagram-clips-fix5",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:36Z",
+   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {
