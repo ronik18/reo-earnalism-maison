@@ -122,13 +122,112 @@ def _job_keys(inputs_zip, kind) -> list:
     return keys
 
 
+def _section_s_items(data):
+    """Declared native sizes only for the hash-bound named exception; never infer a fallback."""
+    if not isinstance(data, dict):
+        raise ImportHeld("built edit job is not an object")
+    rows = data.get("items") or []
+    if "section_s" not in data:
+        if any(isinstance(row, dict) and "native_size" in row for row in rows):
+            raise ImportHeld("native edit size declaration is not bound to section_s")
+        return None
+    contract = data["section_s"]
+    if not isinstance(contract, dict) or not isinstance(rows, list) or len(rows) != 2:
+        raise ImportHeld("section_s requires exactly two declared native variants")
+    if not all(isinstance(row, dict) for row in rows):
+        raise ImportHeld("section_s variant is not an object")
+    variants = {row.get("variant") for row in rows if isinstance(row.get("variant"), str)}
+    if variants != {"neighbour", "kailas"}:
+        raise ImportHeld("section_s requires neighbour and kailas variants")
+    for row in rows:
+        size = row.get("native_size")
+        if (not isinstance(size, dict) or set(size) != {"width", "height"}
+                or any(type(size[k]) is not int or size[k] != 1328 for k in size)
+                or row.get("base") != "f01s008-4" or type(row.get("candidate")) is not int
+                or row["candidate"] != 1 or row.get("canvas") is not None or row.get("mask") is not None
+                or row.get("key") != "f01s008-4--v-" + row["variant"] + "--c1"):
+            raise ImportHeld("section_s invalid native1328 declaration or variant identity")
+    return rows
+
+
+def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
+    """Check returned evidence against the built inputs; this is not visual or rights acceptance."""
+    rows = _section_s_items(data)
+    if rows is None:
+        return None
+    from .colab_jobs import EDIT_REPO, EDIT_PIPELINE, JOB_SCHEMA
+    contract = data["section_s"]
+    revision, files = contract.get("revision"), contract.get("model_files_sha256")
+    if (not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision)
+            or not isinstance(files, dict) or not files):
+        raise ImportHeld("section_s missing pinned revision or model file hashes")
+    for name, want in files.items():
+        if (not isinstance(name, str) or not name or name.startswith("/") or "\\" in name
+                or any(p in ("", ".", "..") for p in name.split("/"))
+                or not isinstance(want, str) or not _SHA.fullmatch(want)):
+            raise ImportHeld("section_s invalid model file hash declaration")
+    if (data.get("schema") != JOB_SCHEMA or data.get("kind") != "edit" or data.get("job_id") != job_id or data.get("title") != "thakurda"
+            or data.get("target") != "film-01" or data.get("model") != EDIT_REPO
+            or data.get("pipeline") != EDIT_PIPELINE or model.get("pipeline") != EDIT_PIPELINE
+            or build.get("kind") != "edit" or build.get("job_id") != job_id or build.get("inputs_sha256") != zip_sha
+            or build.get("model") != {"repo": EDIT_REPO, "revision": revision}
+            or model.get("repo") != EDIT_REPO or model.get("revision") != revision):
+        raise ImportHeld("section_s model/revision/job identity differs from the bound build")
+    if model.get("transformer_precision") != "bf16" or model.get("text_encoder_precision") != "bf16":
+        raise ImportHeld("section_s returned quantized or mismatching model precision; bf16 required")
+    native = model.get("native_size")
+    if (not isinstance(native, dict) or set(native) != {"width", "height"}
+            or any(type(native[k]) is not int or native[k] != 1328 for k in native)):
+        raise ImportHeld("section_s returned native size differs from its bound inputs")
+    pngs = [row["key"] + ".png" for row in rows]
+    receipt_kinds = {"model-pin-receipt.json": "model_pin_receipt",
+                     "section-s-attempt.json": "generation_attempt_receipt"}
+    if set(outputs) != set(pngs) | set(receipt_kinds):
+        raise ImportHeld("section_s needs exactly two variant PNGs and both receipts")
+    receipts = {}
+    for name in receipt_kinds:
+        raw = present[name].read_bytes()
+        if hashlib.sha256(raw).hexdigest() != outputs[name]:
+            raise ImportHeld("section_s receipt sha256 changed during import")
+        try:
+            body = json.loads(raw)
+        except (ValueError, UnicodeError):
+            raise ImportHeld("section_s receipt is not valid JSON: " + name) from None
+        if not isinstance(body, dict) or body.get("input_zip_sha256") != zip_sha:
+            raise ImportHeld("section_s receipt is missing or belongs to another input zip")
+        receipts[name] = body
+    pin = receipts["model-pin-receipt.json"]
+    if (model.get("pin_receipt_sha256") != outputs["model-pin-receipt.json"]
+            or pin.get("repo") != EDIT_REPO or pin.get("resolved_revision") != revision):
+        raise ImportHeld("section_s model-pin receipt hash/repo/revision mismatch")
+    verified = pin.get("files")
+    if not isinstance(verified, dict) or set(verified) != set(files):
+        raise ImportHeld("section_s receipt does not cover every declared model file")
+    for name, want in files.items():
+        row = verified[name]
+        if (not isinstance(row, dict) or row.get("sha256") != want
+                or type(row.get("bytes")) is not int or row["bytes"] < 0):
+            raise ImportHeld("section_s model file receipt mismatch: " + name)
+    attempt = receipts["section-s-attempt.json"]
+    if (attempt.get("outputs") != pngs
+            or attempt.get("state") != "STARTED_OUTCOME_REQUIRES_RECONCILIATION"):
+        raise ImportHeld("section_s attempt receipt does not bind the two expected outputs")
+    return {"receipt_kinds": receipt_kinds, "pngs": pngs,
+            "receipt_hashes": {name: outputs[name] for name in receipt_kinds}}
+
+
 def _edit_sizes(inputs_zip) -> dict:
     """{item key: ((width, height), canvas or None)} of an edit job: a canvas item's output is the canvas size it
     declared; every other item's output is its source still's size (the cell resizes it back with fit_back)."""
     from PIL import Image
     try:
         with zipfile.ZipFile(inputs_zip) as z:
-            items = json.loads(z.read("job.json")).get("items") or []
+            data = json.loads(z.read("job.json"))
+            native = _section_s_items(data)
+            items = data.get("items") or []
+            if native is not None:
+                return {it["key"]: ((it["native_size"]["width"], it["native_size"]["height"]), None)
+                        for it in native}
             sizes, out = {}, {}
             for it in items:
                 canvas = it.get("canvas")
@@ -374,14 +473,27 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     sfx_info = None
     if kind == "sfx":
         sfx_info = _sfx_check(present, _sfx_requested(job["inputs_zip"]))
-    missing = [k for k in _job_keys(job["inputs_zip"], kind)
+    section_s, input_source = None, job["inputs_zip"]
+    if kind == "edit":
+        try:
+            bound_inputs = Path(job["inputs_zip"]).read_bytes()
+            if hashlib.sha256(bound_inputs).hexdigest() != zip_sha:
+                raise ImportHeld("edit input zip changed during import")
+            with zipfile.ZipFile(io.BytesIO(bound_inputs)) as z:
+                data = json.loads(z.read("job.json"))
+            section_s = _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id)
+            if section_s is not None:
+                input_source = io.BytesIO(bound_inputs)
+        except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as e:
+            raise ImportHeld(f"cannot validate bound edit inputs/receipts: {e}") from None
+    missing = [k for k in _job_keys(input_source, kind)
                if not any(Path(name).stem == k for name in outputs)]
     if film:   # every depth-only still of the job needs its depth map (C1)
         missing += [n for n in _depth_names(job["inputs_zip"])
                     if n.rsplit(".", 1)[0] + ".depth.png" not in outputs]
     if missing:
         raise ImportHeld(f"outputs miss job item(s): {', '.join(missing)}")
-    canvases = _edit_check_sizes(present, outputs, job["inputs_zip"]) if kind == "edit" else {}
+    canvases = _edit_check_sizes(present, outputs, input_source) if kind == "edit" else {}
     quality = _edit_canvas_quality(present, canvases, job["inputs_zip"])
     segments = _segment_seconds(job["inputs_zip"], manifest) if kind == "narration" else None
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
@@ -421,13 +533,16 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
                 "needs_review": name in sfx_info["review"]}
 
     sfx_records = sfx_info["records"] if sfx_info is not None else {}
-    artifacts = [record.add_artifact("retouch_mask" if kind == "retouch" and name.endswith("--mask.png")
-                                     else kind, placed(name), meta_of(name))
+    receipt_kinds = section_s["receipt_kinds"] if section_s else {}
+    artifacts = [record.add_artifact(receipt_kinds.get(name, "retouch_mask" if kind == "retouch" and name.endswith("--mask.png")
+                                                     else kind), placed(name), meta_of(name))
                  for name in sorted(outputs)]
     if film:   # the motion gate's verdicts are recorded (hashed), so a deleted or edited one is noticed (I12)
         for mj in sorted((dest / "clips").glob("*.motion.json")):
             record.add_artifact("motion_gate", mj, {"job_id": job_id, "job_kind": kind, "clip": mj.name[:-12] + ".mp4"})
     detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
+    if section_s:
+        detail["section_s_receipts"] = section_s["receipt_hashes"]
     if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
         detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
     if canvases:  # edit outputs made on a portrait canvas, by output file; seam-flagged ones need a full-size look

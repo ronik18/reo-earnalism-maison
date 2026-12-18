@@ -12,12 +12,13 @@ import os
 import tempfile
 import types
 import unittest
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
-from eav import colab_jobs as jobs, shotplan
+from eav import colab_jobs as jobs, shotplan, importer
 from eav.budget import Ledger
 from eav.record import Record
 
@@ -470,6 +471,165 @@ class SectionSRuntimeTests(unittest.TestCase):
         nb = jobs._notebook("edit", "edit-default-proof", "thakurda", "0" * 64, jobs.EDIT_REPO,
                             "resolved-at-run-time", 40, jobs._TEMPLATES / "edit_cell.py.txt", 1000)
         self.assertEqual(digest(nb), "7d53986fe7d31b5bae2b7395dd35a62f12c0f66e04816ca17d0fc11be3f32a77")
+
+
+class SectionSImportTests(unittest.TestCase):
+    """Actual build/import/settle path with synthetic files; no dimension mocks or real approval claims."""
+    def setUp(self):
+        self.fixture = SectionSCompilerTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.root, self.rec = self.fixture.root, self.fixture.rec
+        self.ledger = Ledger(self.root / "import-fixture-ledger.json")
+        self.job_id = "edit-section-s-import-fixture"
+        with patch.object(jobs, "built_from", return_value=None):
+            self.job = jobs.build_job("edit", self.rec, {**self.fixture.spec, "job_id": self.job_id},
+                                      self.ledger, RATES, self.rec.root / "jobs", month="2026-12")
+        self.rec.event("cli", "job_target", {"job_id": self.job_id, "target": "film-01", "kind": "edit"})
+        with zipfile.ZipFile(self.job["inputs_zip"]) as z:
+            self.members = {name: z.read(name) for name in z.namelist()}
+        self.data = json.loads(self.members["job.json"])
+        self.zip_sha = digest(Path(self.job["inputs_zip"]).read_bytes())
+        self.png = png(Image.new("RGB", (1328, 1328), (200, 180, 160)))
+        self.sequence = 0
+
+    def rewrite_job(self, mutate):
+        mutate(self.data)
+        self.members["job.json"] = (json.dumps(self.data, sort_keys=True) + "\n").encode()
+        Path(self.job["inputs_zip"]).write_bytes(jobs._zip_bytes(self.members))
+        self.zip_sha = digest(Path(self.job["inputs_zip"]).read_bytes())
+        build_path = Path(self.job["manifest"])
+        build = json.loads(build_path.read_text())
+        build["inputs_sha256"] = self.zip_sha
+        write_json(build_path, build)
+
+    def outputs(self, receipt_mutate=None, model_mutate=None, attempt_mutate=None, file_mutate=None):
+        self.sequence += 1
+        folder = self.root / ("returned-" + str(self.sequence))
+        folder.mkdir()
+        keys = [row["key"] for row in self.data["items"]]
+        for key in keys:
+            (folder / (key + ".png")).write_bytes(self.png)
+        receipt = {"repo": jobs.EDIT_REPO, "resolved_revision": PIN, "input_zip_sha256": self.zip_sha,
+                   "files": {name: {"sha256": want, "bytes": 1}
+                             for name, want in self.data.get("section_s", self.fixture.spec["section_s"])["model_files_sha256"].items()}}
+        attempt = {"input_zip_sha256": self.zip_sha, "outputs": [key + ".png" for key in keys],
+                   "state": "STARTED_OUTCOME_REQUIRES_RECONCILIATION"}
+        if receipt_mutate:
+            receipt_mutate(receipt)
+        if attempt_mutate:
+            attempt_mutate(attempt)
+        write_json(folder / "model-pin-receipt.json", receipt)
+        write_json(folder / "section-s-attempt.json", attempt)
+        # Same MODEL_INFO shape as the pinned runtime cell; every execution value here is synthetic.
+        model = {"repo": jobs.EDIT_REPO, "revision": PIN, "pipeline": jobs.EDIT_PIPELINE,
+                 "pin_receipt_sha256": digest((folder / "model-pin-receipt.json").read_bytes()),
+                 "native_size": {"width": 1328, "height": 1328},
+                 "diffusers": "0.37.0", "diffusers_pin": "diffusers==0.37.0",
+                 "licences": {jobs.EDIT_REPO: "apache-2.0"}, "gpu": "synthetic-fixture-no-GPU",
+                 "vram_gib": 80.0, "transformer_precision": "bf16", "transformer_kept_bf16": [],
+                 "text_encoder_precision": "bf16", "vae_decode": "float32",
+                 "offload": "enable_model_cpu_offload", "output_size": "native1328; no resizing",
+                 "torch": "synthetic-not-loaded", "cuda": "synthetic-not-loaded",
+                 "seconds_per_image": {key: 1.0 for key in keys},
+                 "peak_vram_gib": {key: 1.0 for key in keys}, "model_load_s": 1.0}
+        if model_mutate:
+            model_mutate(model)
+        if file_mutate:
+            file_mutate(folder)
+        write_json(folder / "manifest.json", {"schema": importer.OUTPUTS_SCHEMA, "job_id": self.job_id,
+                   "kind": "edit", "title": "thakurda", "status": "COMPLETE", "input_zip_sha256": self.zip_sha,
+                   "outputs": {f.name: digest(f.read_bytes()) for f in folder.iterdir()},
+                   "model": model, "packages": {"diffusers": "0.37.0"}})
+        return folder
+
+    def import_actual(self, folder):
+        return importer.import_job(self.rec, self.job, folder, self.ledger, actual_units=0.1)
+
+    def held(self, folder):
+        with self.assertRaises(importer.ImportHeld):
+            self.import_actual(folder)
+        self.assertFalse((self.rec.root / "edit" / self.job_id).exists())
+        self.assertNotEqual(self.ledger._load()[0]["state"], "settled")
+
+    def test_native1328_imports_end_to_end_and_receipts_are_never_candidates(self):
+        expected = importer._edit_sizes(self.job["inputs_zip"])
+        self.assertEqual({size for size, _ in expected.values()}, {(1328, 1328)})
+        artifacts = self.import_actual(self.outputs())
+        self.assertEqual(sorted(a["kind"] for a in artifacts),
+                         ["edit", "edit", "generation_attempt_receipt", "model_pin_receipt"])
+        _, images = jobs._imported_images(self.rec)
+        image_names = [name for (job_id, name) in images if job_id == self.job_id]
+        self.assertEqual(len(image_names), 2)
+        self.assertTrue(all(name.endswith(".png") for name in image_names))
+        self.assertEqual(self.ledger._load()[0]["state"], "settled")
+        for name in image_names:
+            with Image.open(self.rec.root / "edit" / self.job_id / name) as image:
+                self.assertEqual(image.size, (1328, 1328))
+
+    def test_missing_malformed_or_unbound_native_declaration_never_falls_back(self):
+        for mode in ("missing", "malformed", "unbound", "foreign-job"):
+            with self.subTest(mode=mode):
+                original = copy.deepcopy(self.data)
+                def mutate(data):
+                    if mode == "missing":
+                        data["items"][0].pop("native_size")
+                    elif mode == "malformed":
+                        data["items"][0]["native_size"]["width"] = 1312
+                    elif mode == "unbound":
+                        data.pop("section_s")
+                    else:
+                        data["job_id"] = "another-job"
+                self.rewrite_job(mutate)
+                self.held(self.outputs())
+                self.data = original
+                self.rewrite_job(lambda data: None)
+
+    def test_missing_receipt_and_third_image_are_held_even_with_valid_manifest_hashes(self):
+        for mutate in (lambda p: (p / "model-pin-receipt.json").unlink(),
+                       lambda p: (p / "section-s-attempt.json").unlink(),
+                       lambda p: (p / "f01s008-4--v-neighbour--c2.png").write_bytes(self.png)):
+            with self.subTest(mutate=mutate):
+                self.held(self.outputs(file_mutate=mutate))
+
+    def test_swapped_receipts_and_any_declared_file_hash_loss_are_held(self):
+        mutations = [lambda r: r.update(input_zip_sha256="0" * 64),
+                     lambda r: r.update(repo="another/model"),
+                     lambda r: r.update(resolved_revision="0" * 40),
+                     lambda r: r.update(files={}),
+                     lambda r: r["files"]["model_index.json"].update(sha256="0" * 64),
+                     lambda r: r["files"]["model_index.json"].update(bytes=True)]
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                self.held(self.outputs(receipt_mutate=mutate))
+
+    def test_model_receipt_pointer_revision_and_lifted_manifest_size_are_held(self):
+        for mutate in (lambda m: m.update(pin_receipt_sha256="0" * 64),
+                       lambda m: m.update(revision="0" * 40),
+                       lambda m: m.update(native_size={"width": 1024, "height": 1024}),
+                       lambda m: m.update(pipeline="another-pipeline"),
+                       lambda m: m.update(transformer_precision="nf4"),
+                       lambda m: m.update(transformer_precision="int8"),
+                       lambda m: m.update(text_encoder_precision="int8")):
+            with self.subTest(mutate=mutate):
+                self.held(self.outputs(model_mutate=mutate))
+
+    def test_actual_png_size_mismatch_is_held_without_resizing(self):
+        def mutate(folder):
+            key = self.data["items"][0]["key"]
+            (folder / (key + ".png")).write_bytes(png(Image.new("RGB", (1024, 1024))))
+        self.held(self.outputs(file_mutate=mutate))
+
+    def test_build_pin_mismatch_and_attempt_from_another_zip_are_held(self):
+        path = Path(self.job["manifest"])
+        build = json.loads(path.read_text())
+        changed = copy.deepcopy(build)
+        changed["model"]["revision"] = "0" * 40
+        write_json(path, changed)
+        self.held(self.outputs())
+        write_json(path, build)
+        self.held(self.outputs(attempt_mutate=lambda a: a.update(input_zip_sha256="0" * 64)))
+        self.held(self.outputs(attempt_mutate=lambda a: a.update(outputs=["another.png"])))
 
 
 if __name__ == "__main__":
