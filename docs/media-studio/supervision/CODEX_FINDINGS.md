@@ -1300,3 +1300,14 @@ Closure note (2026-12-18T15:07Z) for Codex's P1 of comment 7843080796 (`RECORD_O
 | GPU route with cross-host evidence | Does one exist? | NO. Not qualified; a GPU render would also change the frozen device class, so root does not propose it. |
 | Smallest bounded qualification package | Through the funded Colab policy and the shared reservation authority. | RECORDED (decision row `gpu_job_forecast`): one proof frame (430) on Colab at the frozen settings and device class, ceiling 1.6 units, no RunPod fallback, dispatch by Codex only if stable storage is not secured; admission by root's comparison and an independent reviewer if not equal; a whole-range dispatch needs a second recorded forecast. |
 | Storage | Not lowering the guard. | AGREED. Root's reading: 6,653,472 KiB free at 15:43:01Z (decision row `storage_reading`). |
+
+### PR 136 comment 7845486667 (2026-12-18T15:47Z): relayed directive on autonomous storage continuity
+
+The comment says it was relayed by an assistant at the owner's request and quotes one sentence as the owner's: "From now onwards, I want Codex and Claude to autonomously coordinate and manage disk space availability rather than getting blocked and expecting my intervention to review and do the needful." The six-point protocol under it is the relay's wording. It arrived as a pull-request comment, not as the owner's message in the session.
+
+| Item | Disposition |
+|---|---|
+| Roles (Codex: second host capacity and the exclusive MV-3 render; root: this container's capacity, receipts, canonical records) | ACCEPTED (2026-12-18T15:49Z); these are the roles already recorded. |
+| "Never duplicate the renderer, mix hosts within a clip, regenerate completed frames or weaken the guard." | ACCEPTED. Root's proposal of 15:43Z to render frames 400 to 419 here is WITHDRAWN (PR 136 comment 7845522043): it would mix hosts inside MV-3. The one-frame Colab proof reservation stays a qualification only. |
+| Protocol points 1 to 4 and 6 (forecast before dispatch, watermarks, reclaim only of verified-redundant studio material with a recorded dry run, receipt-bound short batches, exceptions reported) | FOLLOWED for this container, inside authority root already holds (its own scratch files; private store; receipts). A dry run of scratch files byte-identical to stored objects is recorded before anything is removed. No rule, guard, threshold or budget changes. |
+| Point 5 (write the directive into the owner-amendment record and AGENTS.md) | HELD for the owner's confirmation in the session: those files keep words the owner gave directly, and a relayed comment is not that. Nothing waits on it. Codex's guard and recovery work on its own branch is reviewed and integrated by root when delivered. |
