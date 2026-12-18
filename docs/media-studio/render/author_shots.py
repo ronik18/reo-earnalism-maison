@@ -685,6 +685,153 @@ for _s in CLIPS:
     _s["atmosphere_pass"] = {**_s["atmosphere_pass"], "trace_cache": True}
 
 
+# ---------------- round 9: the two limb plates re-authored (README "Earth scene, round 9"; plan v4 amendment 7, draft) ----------------
+# The independent attribute review (evidence/attr-review-r02-r03-20261218.md) found both plates BELOW and two faults of geometry: PL-8 was
+# rendered from 600 km over 10 N 60 E while its caption says 400 km above 5 N (H1), and both plates had the Sun on the wrong side for the
+# film's premise, a stopped Earth on which the Sun rises in the west and sets in the east (H2). Both plates now share ONE camera point,
+# 400 km above 5 N 40 E 'held still', looking opposite ways. Values chosen by the round 9 proofs at 480 x 270 and 960 x 540 (README).
+R9_CAM = (40.0, 5.0, 1.063)
+
+
+def r9_limb(name, seed, heading, pitch, roll, sun_az_offset, sun_below_limb, exposure, floor, la, notes, shell=1.0005, vfov=20.0):
+    """A round 9 limb plate: limb_view at the shared camera point, no stars, the given limb_atmosphere block (round 10: any vertical field)."""
+    s = limb_view(name, seed, R9_CAM, lens_for_vfov(vfov), heading, pitch, roll, sun_az_offset, sun_below_limb, exposure, floor, notes)
+    s["clouds"]["shell_radius"] = shell
+    s["limb_atmosphere"] = la
+    return s
+
+
+def r9_geo(lon, lat):
+    return f"{abs(lat):.2f} {'N' if lat >= 0 else 'S'} {abs(lon):.2f} {'E' if lon >= 0 else 'W'}"
+
+
+def r9_subsolar(heading, sun_az_offset, sun_below_limb):
+    lon, lat, d = R9_CAM
+    return point_along(lon, lat, (heading + sun_az_offset) % 360.0, 90.0 + horizon_dip_deg(d) + sun_below_limb)
+
+
+# PL-7 (shots 23, 56): looking WEST (heading 270), pitch 18.9 deg (limb at 45 per cent of the height, as the plan row), the Sun 8 deg of
+# azimuth to the right of the heading (CHOSEN, as before, so the Sun is off centre and the drift to the left runs away from it) and its
+# centre 0.3 deg above the hard horizon (the disc just clear of the limb; refraction lifts it further). The Sun is drawn by the limb model
+# (behind the air, refracted, its own transmittance) with the round 8e/8f Sun layer: radiance x 0.03, along-limb roll-off 0.55 Sun radii
+# and 0.25 across, glare core in the whole disc's colour (energy 0.003, sigma 1.4 radii), halo in the base colour (0.0035 x 0.95), and the
+# forward-scattered column under the Sun. Night floor as round 8 part 2 (0.006, neutral). From the proofs: exposure 2.75 (3.5 clipped the
+# band at the Sun), the forward-scattering peak of round 8c on the aerosol and stratospheric layers, halo fall-off beta 1.6 (1.1 lit the
+# whole ground brown), and the cloud shell at 1.0015 R (about 9.6 km, the tropospheric deck the ruling asked to test; the band is unchanged).
+R9_PL7 = {"heading": 270.0, "pitch": 18.9, "roll": 0.0, "sun_az_offset": 8.0, "sun_below_limb": -0.3, "exposure": 2.75, "floor": 0.006,
+          "shell": 1.0015, "vfov": 20.0}
+R9_FORWARD_PEAK = {"aerosol": {"weight": 0.2, "g_peak": 0.95}, "strat": {"weight": 0.1, "g_peak": 0.9}}
+R9_PL7_LA = {**LIMB8, "draw_sun": True, "night_floor_neutral": True,
+             "sun_radiance_scale": 0.03, "sun_bloom_sigma_sun_radii": 0.55, "sun_bloom_weight": 0.8,
+             "sun_bloom_across_limb_sigma_sun_radii": 0.25,
+             "glare_strength": 0.0035 * 0.95 + 0.003, "glare_halo_weight": 0.0035 * 0.95 / (0.0035 * 0.95 + 0.003),
+             "glare_core_sigma_sun_radii": 1.4, "glare_halo_r0_sun_radii": 3.0, "glare_halo_beta": 1.6,
+             "glare_colour_from_base": True, "glare_core_colour_from_disc": True, "forward_peak": R9_FORWARD_PEAK,
+             "sun_column": {"strength": 0.0005, "across_sigma_sun_radii": 1.5, "length_sun_radii": 5.0}}
+# PL-8 (shot 24): the same point looking EAST (heading 90), pitch 18.0 deg (horizon dip 19.8; the limb a little below the centre, as
+# round 8's 1.8 deg), roll -25 deg (the limb diagonal, as the plan row), the Sun straight ahead 2 deg below the hard horizon (just set).
+# No stars (a camera exposed for the bright limb records none), no night floor: the ground past the terminator is unlit (finding M1: the
+# floor had lit the day map in colour). Forward-scattering peak as PL-7; cloud shell at 1.0015 R as PL-7 (no change to the band).
+R9_PL8 = {"heading": 90.0, "pitch": 18.0, "roll": -25.0, "sun_az_offset": 0.0, "sun_below_limb": 2.0, "exposure": 4.0, "floor": 0.0,
+          "shell": 1.0015, "vfov": 20.0}
+R9_PL8_LA = {**LIMB8, "forward_peak": R9_FORWARD_PEAK}
+
+
+def r9_pl07(p=None, la=None):
+    p = {**R9_PL7, **(p or {})}
+    slon, slat = r9_subsolar(p["heading"], p["sun_az_offset"], p["sun_below_limb"])
+    notes = (f"PL-7 (round 9): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading {p['heading']:.0f} deg), pitch "
+             f"{p['pitch']} deg (the horizon dips 19.8 deg), vertical FOV {p['vfov']:g} deg; the Sun rising in the west (the film's stopped Earth), "
+             f"{p['sun_az_offset']:.0f} deg of azimuth to the right of the heading (CHOSEN) with its centre {-p['sun_below_limb']:.1f} deg above "
+             f"the hard horizon (subsolar {r9_geo(slon, slat)}), drawn by the limb model; NASA cloud layer as a shell at "
+             f"{p['shell']} R with shadows; NO stars; night side floor {p['floor']} (neutral, earthshine and airglow stand-in, ART-DIRECTED).")
+    return r9_limb("pl-07", 407, p["heading"], p["pitch"], p["roll"], p["sun_az_offset"], p["sun_below_limb"], p["exposure"], p["floor"],
+                   {**R9_PL7_LA, **(la or {})}, notes, shell=p["shell"], vfov=p["vfov"])
+
+
+def r9_pl08(p=None, la=None):
+    p = {**R9_PL8, **(p or {})}
+    slon, slat = r9_subsolar(p["heading"], p["sun_az_offset"], p["sun_below_limb"])
+    notes = (f"PL-8 (round 9): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading "
+             f"{p['heading']:.0f} deg), pitch {p['pitch']} deg (the horizon dips 19.8 deg), roll {p['roll']:.0f} deg (camera clockwise: the "
+             f"limb rises to the right), vertical FOV {p['vfov']:g} deg; the Sun just set in the east (the film's stopped Earth), straight ahead, "
+             f"{p['sun_below_limb']:.1f} deg below the hard horizon (subsolar {r9_geo(slon, slat)}), not drawn; NASA cloud layer as a "
+             f"shell at {p['shell']} R with shadows; NO stars; night side floor {p['floor']} (the ground past the terminator is unlit; no city lights).")
+    return r9_limb("pl-08", 408, p["heading"], p["pitch"], p["roll"], p["sun_az_offset"], p["sun_below_limb"], p["exposure"], p["floor"],
+                   {**R9_PL8_LA, **(la or {})}, notes, shell=p["shell"], vfov=p["vfov"])
+
+
+PLATES6 = [r9_pl07() if _s["name"] == "pl-07" else r9_pl08() if _s["name"] == "pl-08" else _s for _s in PLATES6]
+
+# ---------------- round 10: PL-7 and PL-8 at a longer lens (README "Earth scene, round 10") ----------------
+# Root cause of round 9 (measured): at a 20 deg vertical field the limb is drawn at about 1.3 px per km at 1080, so the lit air is about 50 px
+# tall and no layer resolves. Round 10 changes the lens, not the model: vertical field 10 deg, 2.68 px per km at the limb at 1920 x 1080
+# (range to the limb 2293 km). Same point, story and Sun geometry as round 9. PL-7: pitch so the limb stays at 45 per cent of the height
+# (dip 19.82 - 0.05 x 10 = 19.32 deg), the Sun 4 deg of azimuth right of the heading (8 deg would sit at the frame edge of the narrower
+# field), exposure 1.0 (no clipped pixel beyond 3 Sun radii at proof size). PL-8: pitch keeps the limb 0.9 deg below the centre (round 9's
+# 1.8 deg scaled with the field), roll -25 as before, the Sun 2 deg below the limb as before, exposure 2.0 (no clipping).
+# The one structural change, with a source (README): the stratospheric aerosol (Junge) layer made thin, centre 20.5 km, sigma 1.5 km (about
+# 18 to 23 km between the e-folding points), optical depth kept at 0.005 at 550 nm (background, inside the published 0.002 to 0.01 range).
+# Multiple scattering was already on (spectral_ms_v8); the tropospheric haze (tau 0.1, 1.2 km scale height) is unchanged.
+R10_STRAT = {"strat_centre_km": 20.5, "strat_sigma_km": 1.5}
+R10_PL7 = {"vfov": 10.0, "pitch": 19.32, "sun_az_offset": 4.0, "exposure": 1.0}
+R10_PL8 = {"vfov": 10.0, "pitch": 18.92, "exposure": 2.0}
+R10_NOTE = "Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm)."
+
+
+def r10_note(s):
+    s["notes"] = s["notes"].replace("(round 9)", "(round 10)") + " " + R10_NOTE
+    return s
+
+
+PLATES6 = [r10_note(r9_pl07(R10_PL7, R10_STRAT)) if _s["name"] == "pl-07" else
+           r10_note(r9_pl08(R10_PL8, R10_STRAT)) if _s["name"] == "pl-08" else _s for _s in PLATES6]
+
+# ---------------- round 9: the three moving clips as timed for timing v4 (production/audiovisual/earth-stops/timing/timing-v4.json) ----------------
+# Each clip is the timing file's frame count plus a 12-frame tail handle. MV-1: the ground turns at 6 deg/s until 11.76 s (the word 'stops' in
+# timing v4) and brakes linearly to rest by 11.96 s (the plan: it stops in 0.2 s at that word); the cloud shell keeps 6 deg/s. MV-2 is rendered at
+# 2560 x 1440 (plan v4 amendment 7, item 7). PL-2 keeps its own file as before (frame 355 on the timing-v3 spin; amendment 7 item 8 is root's).
+MV_TAIL_HANDLE = 12
+MV1.update({"spin": {"rate_deg_per_s": [[0.0, 6.0], [11.76, 6.0], [11.96, 0.0]], "cloud_rate_deg_per_s": [[0.0, 6.0]]},
+            "frames": {**MV1["frames"], "end": 358 + MV_TAIL_HANDLE}})
+MV1["notes"] = MV1["notes"].replace(
+    "spin 6 deg/s west to east for 11.2 s then the ground stops,",
+    "spin 6 deg/s west to east until 11.76 s (timing-v4 word 'stops'), then the ground brakes linearly to rest by 11.96 s (plan: stops in "
+    "0.2 s at the word 'stops'),") + " Timing v4: 358 frames plus a 12-frame tail handle = 370."
+MV2["frames"] = {**MV2["frames"], "end": 226 + MV_TAIL_HANDLE}
+MV2["render"] = {**MV2["render"], "width": 2560, "height": 1440}
+MV2["notes"] += " Timing v4: 226 frames plus a 12-frame tail handle = 238."
+MV3["frames"] = {**MV3["frames"], "end": 418 + MV_TAIL_HANDLE}
+MV3["notes"] = ("MV-3 today's Earth (418 frames, 17.42 s, timing-v4.json, plus a 12-frame tail handle = 430): the PL-1 framing (5.2 R, disc 92 "
+                "per cent of the height), spin 6 deg/s west to east, the cloud shell turns with the ground (6 deg/s over the clip), 2560 x 1440 as "
+                "the plan says, glint off.")
+
+# ---------------- round 9: R04 restored to its matched close view (ref-r04-close; ref-r04.json stays as the pinned input of a receipt) ----------------
+# The round 7 full-disc reframe of R04 was forced by the 2048 px cloud map (README "Earth scene, round 7"); R04 has no framing waiver, so its
+# frozen procedure (side by side at matched view) stands. Distance, lens and latitude of the close oblique view of commit aebcdcc6 (0.9 R
+# above 6 S, 35 mm); the aebcdcc6 aim (from 55 E toward 26 N 88 E) put the limb on the opposite side of the frame to R04's, so the view
+# is mirrored about the target's meridian (the Sun mirrored with it, the same Sun-to-view relation) and the aim set by the planet-mask fit
+# against R04 (IoU 0.83; 0.73 for the plain mirror, 0.13 for aebcdcc6 as it was; scale best at 1.9 R of 1.6 to 3.0), then the whole view
+# turned 30 deg west about the spin axis (an exact symmetry: camera up is north): camera over 6 S 88 E, aim 14 N 64 E, Sun 10 N 46 E.
+# Round 10: that ground lay under the heaviest cover of the 8192 composite, so the view is turned again about the spin axis by -170 deg,
+# chosen by the cloud-map scan (README round 10; lowest opaque share): camera over 6 S 82 W, aim 14 N 106 W, Sun 10 N 124 W. Look,
+# atmosphere, surface grade and layers as the head's ref-r04.
+# The cloud map is the registry entry 'clouds_8k' (earth_spec.DATA_FILES): the 8192 composite derived on the second host, NOT NASA's cloud layer.
+REF_R04_CLOSE = json.loads(json.dumps(SHOTS[3]))
+R04_TURN = -170.0
+_w = lambda x: ((x + 180.0) % 360.0) - 180.0
+_c = make("ref-r04", 104, (_w(88.0 + R04_TURN), -6.0, 1.9), (_w(64.0 + R04_TURN), 14.0, 1.0), (_w(46.0 + R04_TURN), 10.0), 35)
+REF_R04_CLOSE.update({"name": "ref-r04-close", "camera": _c["camera"], "sun": _c["sun"], "axis": _c["axis"], "start_lon_deg": _c["start_lon_deg"]})
+REF_R04_CLOSE["maps"] = {**REF_R04_CLOSE["maps"], "clouds": "clouds_8k"}
+REF_R04_CLOSE["notes"] = ("View MATCHED TO R04 (round 9): the close oblique view of rounds 1 to 6 (commit aebcdcc6: 0.9 R, 35 mm), mirrored so the "
+                          "limb falls where R04 has it: 0.9 R above 6 S 82 W looking toward 14 N 106 W, over Mexico, the Gulf of Mexico, Cuba, "
+                          "Central America and the eastern Pacific, subsolar 10 N 124 W, no stars; look, atmosphere and "
+                          "layers as ref-r04. NEEDS THE 8192 CLOUD MAP: maps.clouds = clouds_8k (clouds_composite_8192.png, a composite "
+                          "derived on the second host from a public-domain Blue Marble source, not NASA's cloud layer); with the 2048 map "
+                          "this view is a framing proof only. Attribute: global cloud patterns (R04).")
+SHOTS.append(REF_R04_CLOSE)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for s in SHOTS + PLATES + PLATES6 + CLIPS:

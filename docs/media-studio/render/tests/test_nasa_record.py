@@ -35,7 +35,8 @@ def test_registry_has_no_estimated_cloud_map_and_no_commons_day_map():
 def test_every_shot_names_only_registered_maps_and_no_cloud_estimate():
     for path in sorted(glob.glob(os.path.join(RENDER, "shots", "*.json"))):
         v = ES.load(path, require_files=False)
-        assert v["maps"]["clouds"] == "clouds" and v["maps"]["day"] in ES.DAY_MAPS, path
+        # round 9: only ref-r04-close names the 8192 composite derived on the second host (registry 'clouds_8k', not NASA's layer)
+        assert v["maps"]["clouds"] == ("clouds_8k" if path.endswith("ref-r04-close.json") else "clouds") and v["maps"]["day"] in ES.DAY_MAPS, path
         assert v["clouds"]["detail_strength"] == 0.0 or not v["layers"]["clouds"], path      # no invented cloud detail
 
 

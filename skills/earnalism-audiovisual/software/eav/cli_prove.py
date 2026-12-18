@@ -91,6 +91,7 @@ def cmd_prove_check(args) -> int:
         state = "draft"
         problems += [f"{p} (a relaxation: prove-freeze needs --owner-quote with the owner's own words)"
                      for p in prove.relaxations(args.root, doc)]
+        problems += prove.reference_method_changes(args.root, doc)
     print(f"prove-check: contract v{number} ({state}, sha256 {prove.contract_sha256(doc)[:12]}): "
           + (f"{len(problems)} problem(s)" if problems else "no problem"))
     _listed(problems)

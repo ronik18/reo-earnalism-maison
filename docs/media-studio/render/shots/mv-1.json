@@ -1,7 +1,7 @@
 {
  "name": "mv-1",
  "seed": 411,
- "notes": "MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 deg, Sun 55 deg right of the axis and 10 deg above the equatorial plane (subsolar 75 E 10 N), axis tilt leaning right (roll 23.44 deg, CHOSEN reading of the plan's 'leaning right'), spin 6 deg/s west to east for 11.2 s then the ground stops, the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off.",
+ "notes": "MV-1 hook, equator at 20 E at the start, 2.95 R, vertical FOV 43 deg, Sun 55 deg right of the axis and 10 deg above the equatorial plane (subsolar 75 E 10 N), axis tilt leaning right (roll 23.44 deg, CHOSEN reading of the plan's 'leaning right'), spin 6 deg/s west to east until 11.76 s (timing-v4 word 'stops'), then the ground brakes linearly to rest by 11.96 s (plan: stops in 0.2 s at the word 'stops'), the cloud shell keeps 6 deg/s. The plan's push-in (disc 91 to 95 per cent) is not modelled: this scene module has a static camera, so the clip, if rendered, is pushed in compositing. Glint off. Timing v4: 358 frames plus a 12-frame tail handle = 370.",
  "camera": {
   "position": [
    2.543332171,
@@ -41,11 +41,11 @@
     6.0
    ],
    [
-    11.2,
+    11.76,
     6.0
    ],
    [
-    11.201,
+    11.96,
     0.0
    ]
   ],
@@ -58,7 +58,7 @@
  },
  "frames": {
   "start": 1,
-  "end": 358,
+  "end": 370,
   "fps": 24
  },
  "render": {

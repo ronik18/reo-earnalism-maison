@@ -183,12 +183,14 @@ def test_layers_are_cloud_free_and_night_floor_only_where_stated():
 
 # ======================= round 6: the cloud-dependent plates (PL-1, 2, 7, 8, 9, 10, 11, 13) and the clips =======================
 # plate: (file, camera distance R, vertical FOV deg, plan fill %)
-CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 20.0, 44.0),
-                "PL-8": ("pl-08", 1.094, 20.0, 42.0), "PL-9": ("pl-09", 2.95, 43.0, 37.0), "PL-10": ("pl-10", 2.95, 43.0, 37.0),
+CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 10.0, 44.0),
+                "PL-8": ("pl-08", 1.063, 10.0, 42.0), "PL-9": ("pl-09", 2.95, 43.0, 37.0), "PL-10": ("pl-10", 2.95, 43.0, 37.0),
                 "PL-11": ("pl-11", 4.0, 33.0, 80.0), "PL-13": ("pl-13", 3.1, 41.0, 36.7)}
-# round 8 part 2: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v3.json, moving_clips), not the plan's
-CLIPS = {"MV-1": ("mv-1", 358, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 226, 1920, 1080, 2.0, 40.0), "MV-3": ("mv-3", 419, 2560, 1440, 5.2, 24.0)}
-TIMING = os.path.normpath(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v3.json"))
+# round 9: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v4.json, moving_clips) plus a
+# 12-frame tail handle, not the plan's; MV-2 at 2560 x 1440 (plan v4 amendment 7, item 7)
+HANDLE = 12
+CLIPS = {"MV-1": ("mv-1", 370, 1920, 1080, 2.95, 43.0), "MV-2": ("mv-2", 238, 2560, 1440, 2.0, 40.0), "MV-3": ("mv-3", 430, 2560, 1440, 5.2, 24.0)}
+TIMING = os.path.normpath(os.path.join(RENDER, "..", "..", "..", "production", "audiovisual", "earth-stops", "timing", "timing-v4.json"))
 
 
 def clip_rows():
@@ -218,7 +220,7 @@ def test_plan_says_what_the_cloud_plates_and_clips_were_written_from():
     clips = clip_rows()
     for mv, (f, frames, w, h, dist, fov) in CLIPS.items():
         tm = json.load(open(TIMING, encoding="utf-8"))["moving_clips"][mv]
-        assert tm["frames"] == frames and tm["plan_frames"] == clips[mv]["frames"] and clips[mv]["cloud"] == "full", mv
+        assert tm["frames"] + HANDLE == frames and tm["plan_frames"] == clips[mv]["frames"] and clips[mv]["cloud"] == "full", mv
     text = open(PLAN, encoding="utf-8").read()
     assert "MV-3 at 2560 x 1440" in text and "6 degrees a second" in text
 
@@ -234,7 +236,7 @@ def test_cloud_plate_distance_fov_and_layers(pl):
     assert ly["clouds"] and ly["cloud_shadows"] and ly["surface"] and ly["lighting"] and not ly["atmosphere"]
     assert v["atmosphere_pass"]["clouds_in_pass"] and v["maps"]["clouds"] == "clouds" and v["maps"]["day"] in ES.DAY_MAPS
     assert v["clouds"]["detail_strength"] == 0.0 and v["flattening"] == pytest.approx(ES.WGS84_FLATTENING)
-    assert ly["night_lights"] == (pl in ("PL-9", "PL-10")) and ly["stars"] == (pl == "PL-8")        # round 7: stars off in PL-7 and PL-11, faint and hidden in PL-8
+    assert ly["night_lights"] == (pl in ("PL-9", "PL-10")) and not ly["stars"]       # round 9: PL-8's stars dropped (ruling 4); off everywhere
     if pl in ("PL-2", "PL-13"):
         assert not ly["specular"]                                   # the plan's clips run with the glint off; PL-13 has no glint line
     if pl == "PL-1":
@@ -265,9 +267,11 @@ def test_pl1_centre_sun_and_north_up():
 
 def test_pl2_is_frame_355_of_mv1_with_the_ground_stopped_and_the_clouds_moving():
     a, b = load("pl-02"), load("mv-1")
-    for k in ("camera", "sun", "axis", "spin", "start_lon_deg", "clouds", "layers", "exposure"):
+    for k in ("camera", "sun", "axis", "start_lon_deg", "clouds", "layers", "exposure"):
         assert a[k] == b[k], k
-    assert a["frames"]["start"] == a["frames"]["end"] == 355 and b["frames"]["end"] == 358       # the plan's frame 355 of the timing file's 358
+    # round 9: MV-1 is timed for timing v4 (brake from 11.76 s); PL-2 keeps its delivered file, frame 355 on the timing-v3 spin (stop at 11.2 s)
+    assert a["spin"]["rate_deg_per_s"] == [[0.0, 6.0], [11.2, 6.0], [11.201, 0.0]] and a["spin"]["cloud_rate_deg_per_s"] == [[0.0, 6.0]]
+    assert a["frames"]["start"] == a["frames"]["end"] == 355 and b["frames"]["end"] == 370       # PL-2: the plan's frame 355 of timing v3's 358
     t = ES.frame_time_s(a, 355)
     ground, stop = ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], t), ES.spin_angle_deg(a["spin"]["rate_deg_per_s"], 11.2)
     assert ground == pytest.approx(6.0 * 11.2, abs=0.01) and stop == pytest.approx(ground, abs=0.01)         # stopped dead at 11.2 s
@@ -282,36 +286,54 @@ def test_pl2_is_frame_355_of_mv1_with_the_ground_stopped_and_the_clouds_moving()
     assert (slon, slat) == pytest.approx((75.0, 10.0), abs=1e-4)                                        # 55 deg right, 10 deg up
 
 
-def test_pl7_edge_on_sunrise_limb_geometry():
-    v = load("pl-07")
-    r, f, h = horizontal_frame(v)
-    assert math.dist(v["camera"]["position"], [0, 0, 0]) == pytest.approx(1.063, abs=1e-6)                     # 400 km, as the plan writes it
-    assert ES.lonlat_of_world_dir(v, 0.0, v["camera"]["position"]) == pytest.approx((40.0, 5.0), abs=1e-4)
-    pitch = -elevation_deg(r, f)
-    assert pitch == pytest.approx(18.9, abs=0.05)
-    dip = math.degrees(math.acos(1.0 / math.dist(v["camera"]["position"], [0, 0, 0])))
-    assert dip == pytest.approx(19.9, abs=0.15)                                                         # the plan's 19.9 deg
-    assert 100 * (0.5 - (dip - pitch) / vfov_deg(v)) == pytest.approx(45.0, abs=1.5)                    # limb at 45 per cent of the height
-    assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(-(dip + 3.0), abs=0.05)            # Sun 3 deg below the limb
-    B = ES.camera_basis(v["camera"])
-    assert sum(B[i][0] * v["sun"]["direction"][i] for i in range(3)) > 0                                # on the right
-    assert v["camera"]["roll_deg"] == 0.0 and not v["sun_disc"]["enabled"]
+def ahead_lon_lat(v, h, step=0.01):
+    """Longitude and latitude of the ground point a little way along the horizontal heading h from below the camera."""
+    pos = v["camera"]["position"]
+    return ES.lonlat_of_world_dir(v, 0.0, [pos[i] + step * h[i] for i in range(3)])
 
 
-def test_pl8_twilight_limb_geometry():
-    v = load("pl-08")
+def round9_limb_common(v):
+    """Round 9 (README): PL-7 and PL-8 share one camera point, 400 km above 5 N 40 E 'held still' (findings H1, H2)."""
     r, f, h = horizontal_frame(v)
     d = math.dist(v["camera"]["position"], [0, 0, 0])
-    assert d == pytest.approx(1.094, abs=1e-6)                                                         # 600 km, as the plan writes it
-    assert ES.lonlat_of_world_dir(v, 0.0, v["camera"]["position"]) == pytest.approx((60.0, 10.0), abs=1e-4)
+    assert d == pytest.approx(1.063, abs=1e-6)                                                          # 400 km, as the caption says
+    assert ES.lonlat_of_world_dir(v, 0.0, v["camera"]["position"]) == pytest.approx((40.0, 5.0), abs=1e-4)
     dip = math.degrees(math.acos(1.0 / d))
-    assert dip == pytest.approx(23.8, abs=0.15)
-    assert -elevation_deg(r, f) == pytest.approx(22.0, abs=0.05)
+    assert dip == pytest.approx(19.8, abs=0.05)
+    assert abs(ES.subsolar_point(v, 0.0)[1]) <= 23.44                                                   # a real date's subsolar latitude
+    assert not v["layers"]["stars"] and v["clouds"]["shell_radius"] == pytest.approx(1.0015)
+    return r, f, h, dip
+
+
+def test_pl7_sunrise_limb_looks_west_with_the_sun_just_clear_of_the_limb():
+    v = load("pl-07")
+    r, f, h, dip = round9_limb_common(v)
+    lon, lat = ahead_lon_lat(v, h)
+    assert lon < 40.0 and abs(lat - 5.0) < 0.2                                                          # heading west: the Sun rises in the west
+    pitch = -elevation_deg(r, f)
+    assert pitch == pytest.approx(19.32, abs=0.05)                                                     # round 10: 10 deg field
+    assert 100 * (0.5 - (dip - pitch) / vfov_deg(v)) == pytest.approx(45.0, abs=1.5)                    # limb at 45 per cent of the height
+    assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(-(dip - 0.3), abs=0.05)            # disc centre 0.3 deg above the limb
+    B = ES.camera_basis(v["camera"])
+    assert sum(B[i][0] * v["sun"]["direction"][i] for i in range(3)) > 0                                # on the right
+    la = v["limb_atmosphere"]
+    assert v["camera"]["roll_deg"] == 0.0 and la["draw_sun"] and la["glare_core_colour_from_disc"] and la["sun_column"]
+    assert ES.subsolar_point(v, 0.0) == pytest.approx((-69.81, 2.08), abs=0.01)                        # round 10: late March or mid-September
+
+
+def test_pl8_twilight_limb_looks_east_with_the_sun_two_degrees_below():
+    v = load("pl-08")
+    r, f, h, dip = round9_limb_common(v)
+    lon, lat = ahead_lon_lat(v, h)
+    assert lon > 40.0 and abs(lat - 5.0) < 0.2                                                          # heading east: the Sun sets in the east
+    assert -elevation_deg(r, f) == pytest.approx(18.92, abs=0.05)                                       # round 10: 10 deg field
     assert v["camera"]["roll_deg"] == -25.0                          # camera clockwise: the limb rises toward the right
     s = v["sun"]["direction"]
-    assert elevation_deg(r, s) == pytest.approx(-(dip + 8.0), abs=0.05)                                 # Sun 8 deg below the limb
+    assert elevation_deg(r, s) == pytest.approx(-(dip + 2.0), abs=0.05)                                 # Sun 2 deg below the limb
     sh = ES._unit([s[i] - sum(a * b for a, b in zip(s, r)) * r[i] for i in range(3)])
     assert angle_deg(sh, h) < 0.1                                                                       # straight ahead
+    assert v["atmosphere_pass"]["night_side_floor"] == 0.0 and not v["limb_atmosphere"].get("draw_sun")    # M1: no floor-lit day map
+    assert ES.subsolar_point(v, 0.0) == pytest.approx((151.75, -1.86), abs=0.01)                        # near an equinox
 
 
 def test_pl9_day_and_night_composite_geometry():
@@ -366,7 +388,7 @@ def test_pl13_pole_on_low_cloud():
 def test_clip_files_match_the_plan_frames_and_sizes(mv):
     f, frames, w, h, dist, fov = CLIPS[mv]
     v = load(f)
-    assert v["frames"]["end"] - v["frames"]["start"] + 1 == frames == json.load(open(TIMING, encoding="utf-8"))["moving_clips"][mv]["frames"]
+    assert v["frames"]["end"] - v["frames"]["start"] + 1 == frames == json.load(open(TIMING, encoding="utf-8"))["moving_clips"][mv]["frames"] + HANDLE
     assert v["frames"]["fps"] == 24 and (v["render"]["width"], v["render"]["height"]) == (w, h)
     assert math.dist(v["camera"]["position"], [0, 0, 0]) == pytest.approx(dist, abs=1e-6) and vfov_deg(v) == pytest.approx(fov, abs=0.01)
     assert v["layers"]["clouds"] and v["layers"]["cloud_shadows"] and not v["layers"]["specular"]       # glint off in all three
@@ -382,13 +404,52 @@ def test_mv2_ground_stopped_clouds_drift_east_six_degrees_a_second():
     assert v["sun"]["direction"] == pytest.approx(ES._unit(ES._mv(ES.axis_matrix(v["axis"]), ES.geo_to_local(20.0, 15.0))), abs=1e-6)
 
 
-def test_mv3_turns_with_the_ground_6_degrees_a_second_over_the_timing_files_419_frames():
+def test_mv3_turns_with_the_ground_6_degrees_a_second_over_the_timing_files_frames_and_handle():
     v = load("mv-3")
     assert ES.planet_matrix(v, 7.0) == ES.cloud_matrix(v, 7.0)        # the cloud layer turns with the ground
-    t = ES.frame_time_s(v, 419)
-    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(6.0 * t, abs=0.01) and t == pytest.approx(418 / 24, abs=1e-6)
+    t = ES.frame_time_s(v, 430)
+    assert ES.spin_angle_deg(v["spin"]["rate_deg_per_s"], t) == pytest.approx(6.0 * t, abs=0.01) and t == pytest.approx(429 / 24, abs=1e-6)
     assert ES.facing_longitude_deg(v, t) == pytest.approx(40.0 - 6.0 * t, abs=0.5)                     # moves west across the ground
     pl1 = load("pl-01")
     for k in ("sun", "start_lon_deg", "clouds"):
         assert pl1[k] == v[k], k
     assert pl1["camera"]["position"] == v["camera"]["position"]       # the PL-1 framing
+
+
+def test_mv1_brakes_at_the_timing_v4_word_stops():
+    """Round 9: 6 deg/s until 11.76 s, a linear brake to rest by 11.96 s (the plan's 'stops in 0.2 s'), then the ground holds; clouds keep 6 deg/s."""
+    v = load("mv-1")
+    rate = v["spin"]["rate_deg_per_s"]
+    assert ES.spin_angle_deg(rate, 11.76) == pytest.approx(6.0 * 11.76, abs=1e-9)
+    assert ES.spin_angle_deg(rate, 11.96) == pytest.approx(6.0 * 11.76 + 0.5 * 6.0 * 0.2, abs=1e-9)
+    assert ES.spin_angle_deg(rate, 15.0) == pytest.approx(ES.spin_angle_deg(rate, 11.96), abs=1e-9)
+    assert v["spin"]["cloud_rate_deg_per_s"] == [[0.0, 6.0]]
+
+
+def test_ref_r04_close_is_the_matched_close_view_with_the_heads_look():
+    """Round 9: R04 restored to a close oblique view at aebcdcc6's distance and lens, mirrored to R04's limb side (README round 9);
+    ref-r04.json itself stays the full-disc file of round 7."""
+    c, h = load("ref-r04-close"), load("ref-r04")
+    assert math.dist(c["camera"]["position"], [0, 0, 0]) == pytest.approx(1.9, abs=1e-6) and c["camera"]["lens_mm"] == 35
+    assert ES.lonlat_of_world_dir(c, 0.0, c["camera"]["position"]) == pytest.approx((-82.0, -6.0), abs=1e-4)
+    assert ES.subsolar_point(c, 0.0) == pytest.approx((-124.0, 10.0), abs=1e-4)
+    B = ES.camera_basis(c["camera"])
+    assert sum(-B[i][0] * c["camera"]["position"][i] for i in range(3)) > 0     # the planet centre lies to the right: the limb is on the left
+    for k in ("surface", "water", "exposure", "clouds", "atmosphere_pass", "layers", "look", "view_transform", "night_lights"):
+        assert c[k] == h[k], k
+    assert c["maps"]["clouds"] == "clouds_8k" and h["maps"]["clouds"] == "clouds" and not c["layers"]["stars"]
+    assert ES.DATA_FILES["clouds_8k"] == "clouds_composite_8192.png"
+    assert "MATCHED TO R04" in c["notes"] and "8192" in c["notes"] and "not NASA's cloud layer" in c["notes"]
+
+
+@pytest.mark.parametrize("name", ["pl-07", "pl-08"])
+def test_round10_limb_plates_draw_the_limb_at_2_5_to_3_px_per_km_with_a_thin_junge_layer(name):
+    """Round 10 (README): the longer lens resolves the limb's layers; the stratospheric aerosol layer is thin and keeps its optical depth."""
+    v = load(name)
+    d = math.dist(v["camera"]["position"], [0, 0, 0])
+    f = 540.0 / math.tan(math.radians(vfov_deg(v) / 2.0))                       # px at 1080
+    px_per_km = f / (math.sqrt(d * d - 1.0) * 6378.137)                          # range to the limb
+    assert 2.5 <= px_per_km <= 3.0 and px_per_km == pytest.approx(2.68, abs=0.01)
+    la = v["limb_atmosphere"]
+    assert la["strat_centre_km"] == 20.5 and la["strat_sigma_km"] == 1.5 and la["strat_tau_550"] == 0.005
+    assert not v["layers"]["stars"] and "(round 10)" in v["notes"]

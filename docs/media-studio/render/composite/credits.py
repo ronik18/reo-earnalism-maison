@@ -46,6 +46,12 @@ PLATE_RECORD = {
 }
 CLOUDS_CAPTION_SHOTS = {23, 56}        # shot 36 dropped its caption: it uses PL-6, which has no cloud layer (reading 11)
 
+# 29-N4 (root's decision, 18 Dec 2026): where one unit covers a plate with the composite label (26, 27, 29), the Basis credit and the
+# composite label merge into one line that keeps every element of both ('rendered' and 'composited', 'satellite data', 'not a live
+# view', 'not a photograph'); a unit never repeats a phrase of four or more words.
+MERGED_CREDIT = "rendered and composited from satellite data, not a live view or a photograph"
+MERGED_LINES = ("rendered and composited from satellite data,", "not a live view or a photograph")
+
 UNIT_ROLE = "floor"                    # the look spec's credit floor: 2.4 per cent of the frame height, 26 px cap
 BASIS_LINES = ("rendered from satellite data,", "not a live view or a photograph")   # the one break, after the comma
 SIMILAR_RUN = 4                        # two strings sharing this many words in a row are near-identical
@@ -53,17 +59,16 @@ SIMILAR_RUN = 4                        # two strings sharing this many words in 
 
 def required_lines(spec: dict) -> list:
     """The credit strings the shot must show, in a fixed order, from the plates it uses (and the shot-level cloud caption)."""
-    req = [BASIS_CREDIT]
+    merged = any(PLATE_RECORD[p["id"]].get("lights_caption") for p in spec["plates"])
+    req = [MERGED_CREDIT if merged else BASIS_CREDIT]
     for p in spec["plates"]:
         rec = PLATE_RECORD[p["id"]]
         if rec.get("night_lightened") and NIGHT not in req:
             req.append(NIGHT)
         if rec.get("stars_invented") and STARS not in req:
             req.append(STARS)
-        if rec.get("lights_caption"):
-            for s in (COMPOSITE, LIGHTS):
-                if s not in req:
-                    req.append(s)
+        if rec.get("lights_caption") and LIGHTS not in req:
+            req.append(LIGHTS)
     if int(spec["shot"]) in CLOUDS_CAPTION_SHOTS:
         req.append(CLOUDS)
     return req
@@ -99,6 +104,8 @@ def credit_problems(spec: dict) -> list:
     for k, s in spec["strings"].items():
         if s.startswith("rendered from satellite data") and s != BASIS_CREDIT:
             out.append(f"string {k!r} is {s!r}: the credit is the Basis form {BASIS_CREDIT!r} (amendment 6 reading 1)")
+        if s == COMPOSITE:
+            out.append(f"string {k!r} is the separate composite label: it is merged into {MERGED_CREDIT!r} (29-N4)")
     req = required_lines(spec)
     keys_of = {s: [k for k, v in spec["strings"].items() if v == s] for s in req}
     for need in req:
@@ -119,8 +126,10 @@ def credit_problems(spec: dict) -> list:
         got = " ".join(ln["shown"] for ln in lines if ln["key"] in ks)
         if got != need:
             out.append(f"credit line {need!r} is not whole inside the disclosure unit (it holds {got!r})")
-    if [ln["shown"] for ln in lines if ln["key"] in keys_of.get(BASIS_CREDIT, [])] != list(BASIS_LINES):
-        out.append(f"the Basis credit is two lines broken after the comma, {list(BASIS_LINES)}")
+    first = req[0]
+    want = list(MERGED_LINES if first == MERGED_CREDIT else BASIS_LINES)
+    if [ln["shown"] for ln in lines if ln["key"] in keys_of.get(first, [])] != want:
+        out.append(f"the credit is two lines broken after the comma, {want}")
     for ln in lines:
         if ln["key"] not in spec["strings"]:
             out.append(f"unit line {ln['shown']!r}: key {ln['key']!r} is not a string of the shot")
@@ -131,14 +140,10 @@ def credit_problems(spec: dict) -> list:
     for e in spec["elements"]:
         if e.get("type") == "text" and spec["strings"].get(e.get("key")) in req:
             out.append(f"credit line {spec['strings'][e['key']]!r} is also a separate text element {e['key']!r}: the unit is never split")
-    # never two near-identical lines stacked: strings that share a long run of words keep another line between them
-    seq = [ln["key"] for ln in lines]
+    # a unit never repeats a phrase of four or more words (29-N4): not on adjacent lines only, anywhere
     for a in sorted(unit_keys):
         for b in sorted(unit_keys):
             if a < b and shared_run(spec["strings"][a], spec["strings"][b]) >= SIMILAR_RUN:
-                ia = [i for i, k in enumerate(seq) if k == a]
-                ib = [i for i, k in enumerate(seq) if k == b]
-                if min(abs(i - j) for i in ia for j in ib) < 2:
-                    out.append(f"{spec['strings'][a]!r} and {spec['strings'][b]!r} share {shared_run(spec['strings'][a], spec['strings'][b])} "
-                               "words and are stacked on adjacent lines; put another line between them")
+                out.append(f"{spec['strings'][a]!r} and {spec['strings'][b]!r} share {shared_run(spec['strings'][a], spec['strings'][b])} "
+                           "words: a unit never repeats a phrase of four or more words")
     return out

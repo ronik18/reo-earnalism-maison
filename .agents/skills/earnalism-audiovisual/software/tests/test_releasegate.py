@@ -17,6 +17,16 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+GENERATION = {"model": "org/music-model", "revision": "r" * 40, "weight_sha256": {"w.safetensors": "e" * 64},
+              "seed": 7, "prompt": "a low drone", "steps": 60, "output_sha256": "b" * 64}
+MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim": "owner_authorised_use",
+               "generation_record": {"path": "rights/gen.json", "sha256": sha(json.dumps(GENERATION).encode())},
+               "commercial_use_clause": "Apache-2.0 section 2 grants the right to use the model without a field limit.",
+               "content_id": {"checked": True, "method": "fingerprint search", "result": "no_match", "at": "2026-12-18T04:00Z"},
+               "monetisation": {"youtube": "no claim recorded", "instagram": "no claim recorded"},
+               "attribution_reason": "the licence asks for none on audio", "restrictions": "none stated in the licence as read"}
+
+
 class Title:
     """A title root inside a small repository, with records that give PASS on every gate."""
 
@@ -31,6 +41,7 @@ class Title:
         self.write("script.md", "The script.\n")
         self.write("rights/pages/nasa.html", "licence page")
         self.write("rights/review.md", "review")
+        self.write("rights/gen.json", json.dumps(GENERATION))
         self.clearance = {"schema": rg.CLEARANCE_SCHEMA,
                           "script": {"path": "script.md", "sha256": sha(b"The script.\n")}}
         for name in rg.CLEARANCE_DECISIONS:
@@ -38,13 +49,13 @@ class Title:
                                     "evidence": ["rights/review.md"], "open": []}
         self.assets = {"schema": rg.ASSETS_SCHEMA, "none_used": {"sound": "no effects in this film"}, "assets": [
             self.asset("day-map", "data", attribution="Earth imagery rendered by Earnalism from NASA Blue Marble data."),
-            self.asset("narrator", "voice", ai_generated=True),
-            self.asset("score", "music", ai_generated=True)]}
+            self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use"),
+            self.asset("score", "music", **MODEL_MUSIC)]}
         self.disclosure = {"schema": rg.DISCLOSURE_SCHEMA, "synthetic_voice": True,
                            "synthetic_or_altered_picture": "rendered, not photographed",
                            "platform_label": {"required": True, "page": "rights/pages/nasa.html"},
                            "description_credits": ["Earth imagery rendered by Earnalism from NASA Blue Marble data."],
-                           "on_screen_credits": []}
+                           "synthetic_music_or_sound": True, "on_screen_credits": []}
         self.narration = {"schema": rg.NARRATION_SCHEMA, "script": {"path": "script.md", "sha256": sha(b"The script.\n")},
                           "recognisers": ["whisper-small.en", "parakeet-tdt-0.6b-v2"], "differences_heard_by_both": 0,
                           "takes": [{"id": "p01", "sha256": "a" * 64}],
@@ -181,7 +192,8 @@ class DecideTests(Base):
             row["generation_record"] = record
             self.t.save()
             self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD", record)
-        row["generation_record"] = {"path": "rights/gen.json", "sha256": sha(b"{}")}
+        self.t.write("rights/gen.json", json.dumps(GENERATION))
+        row["generation_record"] = MODEL_MUSIC["generation_record"]
         self.t.save()
         doc = self.decide()
         self.assertEqual(doc["verdict"], "PASS")

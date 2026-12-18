@@ -1,25 +1,27 @@
 {
- "at": "2026-12-18T03:44:02Z",
+ "at": "2026-12-18T04:26:00Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "102a15d0 (two later local commits are pushed with this checkpoint)",
+ "last_verified_remote_commit_before_this_checkpoint": "57ed0429 (Heartbeat; pushed and verified; read with git log -1)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "Files of the three running makers only: docs/media-studio/render/vector/ (diagram lane pass 2), docs/media-studio/render/composite/ and the draft plan amendment 6 (composite fix pass 2), skills/earnalism-audiovisual/ with its mirror (attribute-based reference comparison). Commit each by path only after its worker hands back and root has run its tests. Nothing else is uncommitted.",
+ "uncommitted_work": "Files of the running makers only: docs/media-studio/render/vector/ (diagram lane pass 2 with the cutaway fix), docs/media-studio/render/composite/ and the draft plan amendment 6 (composite fix pass 3), docs/media-studio/render/ outside vector/ and composite/ (Earth lane round 10), skills/earnalism-audiovisual/ with its mirror (music-rights change), and the draft production/audiovisual/earth-stops/prove/contract-v3.json (generated, not frozen). Commit each by path only after its worker hands back and root has run its tests.",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "Independent attribute review of plates PL-7 and PL-8 against R02 and R03 (reviewer; writes only scratch attr-review/)",
-  "Independent motion review of the moving-clip proofs and the full-size frames so far (reviewer; writes only scratch moving-review/)",
-  "Skill: attribute-based reference comparison (maker; skills/earnalism-audiovisual/ and its mirror; brief scratch brief-skill-attrcompare.md)",
-  "Diagram lane pass 2: shot 18's cut-away inset, overlay parts for shots 23, 24, 56, the nine missing clips (maker; docs/media-studio/render/vector/)",
-  "Composite fix pass 2 and shot 18 (maker; docs/media-studio/render/composite/ and the draft amendment 6)",
-  "Detached render queue, not an agent: moving clips MV-1, MV-2, MV-3 at 1080p (scratch moving/full/, log queue.log)"
+  "Earth lane round 10: limb plates PL-7 and PL-8 with a longer lens, at most two proof rounds per plate (maker; docs/media-studio/render/ outside vector/ and composite/)",
+  "Composite fix pass 3 (maker; docs/media-studio/render/composite/ and the draft amendment 6)",
+  "Diagram lane pass 2 with the shot 18 cutaway physics fix (maker; docs/media-studio/render/vector/)",
+  "Skill music-rights writer: truthful rights classes for AI-made music and the review tool's default model (maker; skills/earnalism-audiovisual/ and its mirror, one writer)",
+  "Compliance gate and release-path adversarial review, owner instruction H (read-only reviewer; writes nothing in the repository)",
+  "Independent read of the draft contract v3 (read-only reviewer; writes nothing in the repository)",
+  "Detached render queue, not an agent: moving clips MV-1 (about frame 72 of 370), MV-2 and MV-3 queued (scratch moving/full/, log queue.log)",
+  "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F"
  ],
- "agents_note": "Five agents and one render queue are running; the register below gives each one's file set. Commit by path only after each hand-back.",
- "next_package": "Owner approval F (18 December): R02 and R03 are judged by named attributes at the film's own framing. In hand: the independent attribute review; contract v3 (root writes it when the skill's attribute form lands, then an independent read, then freeze); the skill method; shot 18. Hand-backs in the order they come: check, commit by path, act.",
- "next_step": "Read this, then P0_CRITICAL_PATH.md section 4a (20:11Z, older than this where they differ). DONE, do not restart: script v7.4 narration; timing v4; script clearance v2 (all five HOLD, none FAIL); rights/assets.json and disclosure.json drafts; plan amendments 1 to 4 ADOPTED, amendment 5 DRAFT revision 2; tool licence audit; sound, assembly and captions preparation with the fail-closed fixes of 9a33b01a; Earth rounds 8c and 8d (fa532cab); plate compositing lane with three proofs (3d073dcc, maker's state). OPEN, in dependency order: (1) pictures: 17 of 65 shots have finished clips; composite proofs 18, 29, 31 are under independent review, then the roll-out (1 more buildable now; 28 need new overlay elements from the vector kit's writer after fix pass 1; plates PL-4, PL-5, PL-8, PL-12 must be re-made). Root's rulings on eight plan readings are in decisions.jsonl (paper_edit) and go into plan amendment 6 for an independent read. (2) Earth views: R01, R05, R06 pass and are not re-made. R02: BOTH glow models are closed (rounds 8e, 8f; 01dd2075); no further maker round. Finding of record: the film's own R02 host plate PL-7 draws no Sun disc, and the 'unchanged' box and ring targets were preservation values, not reference values. R02 joins R03 in ONE owner question: judge the reference rows on their named attributes at the film's own framing (contract v3) or keep the matched close view. Owed first: an ADVISORY independent reading of PL-7 and PL-8 (from render/plates6 when round 8g delivers them) against R02 and R03 on the named attributes. R04: needs the 8192 composite held by Codex on the owner's machine. PL-10 fixed (plates5). PL-13 dropped: shots 36, 40, 42 use crops of PL-6 (plan decision N-10; amendment 6 draft reading 11). Composite review done: 31 and 29 fit after fixes, 18 not fit (needs a shaded cut-away inset from the diagram kit and a re-made plate); fix pass running. Reciprocal review of pull request 142 filed (four P1; LC-02 reopened). (3) Second render host (WS-E): Codex rendered R01 on the Mac in 118 s with different bytes; admission rule stated in PR 136 (whole clips only, difference must be rendering noise, own motion review per clip); waiting for its pixel-difference report. (4) Owner decisions open: S43 'partly'; R03 route. (5) timing v5 once: end card 8.0 s plus any narration change; then re-time lanes. (6) contract v3 (scratch make_contract_v3.py) frozen only on the owner's words. (7) music job (needs the owner's ownership statement), mix to -14 LUFS, audio-check, assembly, check_master, captions review, whole-film review with --purpose release, gate, the owner's release decision.",
+ "agents_note": "Five makers or readers and one render queue are running here and Codex holds six workstreams; the file sets above do not overlap. Commit by path only after each hand-back.",
+ "next_package": "Act on hand-backs in the order they come: Earth round 10 (then the independent attribute re-review of PL-7 and PL-8, or a redesign decision), composite fix pass 3 and the vector cutaway fix (then the independent re-review and amendment 6), the skill music-rights change, the contract v3 read (then the freeze only on the owner's quotes of amendment sections D, F and G item 1), the compliance review's findings (file in supervision/CODEX_FINDINGS.md). Also: choose the R04 longitude, review PL-01 at 3840 and Codex's literary hand-back.",
+ "next_step": "Read docs/media-studio/CONTINUATION.md (third pass) and P0_CRITICAL_PATH.md section 4b (18 December 04:26Z), then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft.",
  "then": "After the candidate master: independent whole-film review, release gate decision, the owner's listening and release decision; publication stays with the owner.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
@@ -31,7 +33,7 @@
   "message to Codex: the renderer's own run-to-run noise (15 pixels by one level at 1080p) as the admission baseline for the second host",
   "timing v5 once (end card 8.0 s; any narration change), then re-time the lanes"
  ],
- "dashboard": "P0_CRITICAL_PATH.md section 4b (18 December) is the current dashboard for both agents",
+ "dashboard": "P0_CRITICAL_PATH.md section 4b (18 December 04:26Z) is the current dashboard for both agents",
  "worker_register": {
   "at": "2026-12-18T02:38Z",
   "why": "Owner, 18 December 2026: 'Verify that the five active workers have non-overlapping responsibilities and comply with the authorized concurrency and resource limits.'",
@@ -91,9 +93,10 @@
  },
  "continuation": {
   "file": "docs/media-studio/CONTINUATION.md",
-  "written": "2026-12-18 about 03:35Z",
-  "media": "eleven groups stored privately by sha256 (the nine of 03:35Z plus the pinned render snapshot and the render data); manifests under production/audiovisual/earth-stops/media/",
+  "written": "2026-12-18 about 03:35Z; brought up to date at about 2026-12-18T04:26Z (third pass)",
+  "media": "twelve groups stored privately by sha256 (the eleven of the second pass plus second-host-20261218); manifests under production/audiovisual/earth-stops/media/",
   "not_stored": "MV-1 frames after 48 (steps to store them run by run are in CONTINUATION.md section 6); composite-proofs-fix2/shot-18.mov must be pushed again after its rebuild",
-  "document_commit": "14a51e3e"
+  "document_commit": "57ed0429",
+  "ledger_counts": "Gemini counted US$1.21 of the US$10 hard limit, RunPod US$7.47 of US$15, Runway US$0 of US$50 (counted amounts, not balances)"
  }
 }

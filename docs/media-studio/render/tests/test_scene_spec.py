@@ -199,7 +199,7 @@ def test_camera_basis_orthonormal_and_looks_at_target():
 # ---- shipped shot files ----
 def test_shot_files_exist_and_are_the_six_references():
     names = sorted(os.path.basename(p) for p in SHOTS)
-    assert [n for n in names if n.startswith("ref-r0")] == [f"ref-r0{i}.json" for i in range(1, 7)]
+    assert [n for n in names if n.startswith("ref-r0")] == sorted([f"ref-r0{i}.json" for i in range(1, 7)] + ["ref-r04-close.json"])   # round 9: R04's matched close view
 
 
 @pytest.mark.parametrize("path", SHOTS, ids=[os.path.basename(p) for p in SHOTS])

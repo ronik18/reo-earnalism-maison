@@ -34,7 +34,8 @@ def test_no_shot_file_sets_the_structure_keys():
     for f in os.listdir(SHOTS):
         if f.endswith(".json"):
             la = raw(f[:-5]).get("limb_atmosphere") or {}
-            assert not {"decks", "forward_peak", "cloud_tops"} & set(la), f
+            # round 9 (README): PL-7 and PL-8 set the forward-scattering peak; no shot sets decks or cloud tops
+            assert {"decks", "forward_peak", "cloud_tops"} & set(la) == ({"forward_peak"} if f[:-5] in ("pl-07", "pl-08") else set()), f
 
 
 def test_structure_keys_are_validated():

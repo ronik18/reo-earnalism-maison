@@ -270,3 +270,20 @@ def test_fresh_wer_only_report_stays_incomplete_beside_a_stale_one_and_apart_fro
 def test_a_non_zero_checker_exit_is_never_incomplete_without_a_report():
     assert am.audio_check_verdict(2, None)[0] == "fail"
     assert am.audio_check_verdict(1, WER_ONLY_REPORT)[0] == "incomplete"      # the checker's own WER-only exit
+
+
+def test_e3_09c_a_verdict_needs_a_readable_report_and_one_of_the_checkers_own_exit_codes():
+    # finding E3-09c (second review of the sound chain, 18 December 2026)
+    assert am.audio_check_verdict(0, None)[0] == "fail"                      # exit 0 without a readable report of this run
+    assert am.audio_check_verdict(0, {"overall": "pass"})[0] == "fail"       # a report with no checks is not readable
+    assert am.audio_check_verdict(2, WER_ONLY_REPORT)[0] == "fail"           # a refusal exit beside a fresh WER-only report
+    assert am.audio_check_verdict(-9, PASS_REPORT)[0] == "fail"              # a killed checker beside a passing report
+    assert am.audio_check_verdict(0, WER_ONLY_REPORT)[0] == "fail"           # exit 0 cannot sit beside an unmeasured check
+    assert am.audio_check_verdict(1, WER_ONLY_REPORT) == ("incomplete", ["word_error_rate"], [])   # the stated gap, never a pass
+    assert am.audio_check_verdict(0, PASS_REPORT) == ("pass", [], [])        # the ordinary complete run
+    assert am.audio_check_verdict(1, PASS_REPORT)[0] == "fail"
+
+
+def test_e3_09c_exit_0_without_a_report_makes_the_mixer_exit_nonzero(monkeypatch, tmp_path):
+    rc, rec, _, calls = _drive(monkeypatch, tmp_path, check_rc=0, check_report=None, stale_report=None)
+    assert calls and rc != 0 and rec["audio_check"]["verdict"] == "fail"

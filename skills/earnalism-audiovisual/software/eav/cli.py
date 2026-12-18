@@ -3160,6 +3160,10 @@ def next_action(root, scene=None, prefer=None) -> str:
     if not (root / "record.json").is_file():
         return f"{PROG} init <source.json> --root {root} --slug <maison-edition-slug>"
     rec = Record.load(root)
+    if (rec.data.get("source") or {}).get("kind") == "original_script":   # init-original: no book text, no plan
+        return (f"{PROG} job music --root {root} --film 1 --rates <rates.json> --spec <stems.json> (a spec with no "
+                "\"scene\"), or run the built job; its outputs and manifest are the sound row's generation record "
+                "(references/release-compliance.md)")
     if not (root / "plan.json").is_file():
         return f"{PROG} plan --root {root}"
     jobs = _jobs(rec)
@@ -3741,6 +3745,8 @@ def _rebase_usage(root) -> str:
 
 def cmd_plan(args):
     rec = _record(args.root)
+    if (rec.data.get("source") or {}).get("kind") == "original_script":
+        raise Stop("an original-script title has no book text to plan", "Only a scene-less music job is built here")
     if _jobs(rec):
         raise Stop("jobs were already built from the current plan; re-planning would desynchronise them",
                    f"Correct the text with {_rebase_usage(rec.root)} (the plan is kept by position); "
@@ -3769,9 +3775,28 @@ def cmd_plan(args):
         print("Flagged scenes: " + ", ".join(flags))
 
 
+def _scene_less_original_music(rec, args, kind) -> bool:
+    """A music job with no "scene" under an original-script title (`init-original`): it needs no scene plan, only the
+    owner's commissioned authorisation, re-verified now. Any other job of such a title still needs the plan."""
+    from . import originaltitle
+    if kind != "music" or not originaltitle.is_original(rec) or not getattr(args, "spec", None):
+        return False
+    try:
+        spec = _json(args.spec)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(spec, dict) or "scene" in spec or "scenes" in spec:
+        return False
+    why = originaltitle.rights_problems(rec)
+    if why:
+        raise Stop("job not built: the commissioned authorisation does not hold: " + "; ".join(why),
+                   "The owner re-authorises the script as it is (references/release-compliance.md)")
+    return True
+
+
 def _job_spec(rec, args, kind, target):
-    plan = _plan(rec)
-    lang = plan["language"]
+    plan = None if _scene_less_original_music(rec, args, kind) else _plan(rec)
+    lang = plan["language"] if plan else None
     if kind == "narration" and args.audition:
         spec = _audition_spec(rec, args, plan)
     elif kind == "narration":
@@ -13971,13 +13996,13 @@ def cmd_sound_cues(args):
     return rc
 
 
-SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
+SELF_NEXT = ("init-original", "sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
-ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
+ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare", "ref-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
 
-COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
+COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _growth("originaltitle", "cmd", a), "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
@@ -14196,6 +14221,8 @@ def _parser():
     audiocheck.add_parsers(sub)
     from . import releasegate
     releasegate.add_parsers(sub)
+    from . import originaltitle
+    originaltitle.add_parsers(sub)
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
@@ -14838,7 +14865,7 @@ def _parser():
 
 # The reference pipeline (owner, 14 Dec 2026) is built in lanes that each own one module; a lane's module defines
 # register(add, commands): add(name, **kw) makes a subcommand with --root, and commands maps its name to cmd(args).
-LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove")
+LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove", "cli_refcompare")
 
 
 BUILD_NEXT = ("job", "supersede", "close")   # lesson 13: their "Next:" names the job this run built, else the newest open one

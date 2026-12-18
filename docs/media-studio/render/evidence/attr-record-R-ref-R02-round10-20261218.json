@@ -1,0 +1,63 @@
+{
+ "requirement": "R-ref-R02",
+ "reference": {
+  "id": "R02",
+  "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "render/plates7/pl-07_0001.png",
+   "sha256": "479e2f478cbae6fb8efeef5b775502a159ed5d67d59ad438c673533e1817cffb",
+   "shots": [
+    23,
+    56
+   ]
+  }
+ ],
+ "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the plates)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T05:12:00Z",
+ "attributes": [
+  {
+   "name": "realistic sunrise",
+   "verdict": "BELOW",
+   "evidence": "Sun drawn on the limb with glare, reads as a sunrise at a glance, but the rising Sun and its glow are white to beige where an orbital sunrise seen through 11 to 18 km tangent air is deep orange to red: scene-linear disc centre (row 541 to 547, column 1366) G/R 0.90 to 1.00, B/R 0.96 to 1.20; glow 2.4 deg above and below G/R 0.61, B/R 0.32; display glow (152,116,79). See the scattering attribute for the physics."
+  },
+  {
+   "name": "atmospheric layering",
+   "verdict": "COMPARABLE",
+   "evidence": "Scale-free measure (extrema of ln L, smoothing 0.15 H, prominence 0.15, per 10 observed scale heights H): 1 per column (2.1 to 2.5 per 10 H) at x 200 to 1000, identical at 1080 and resized to the reference's H (10 px); reference R02 at its own scale 0 to 1 (0 to 1.4 per 10 H). Visible zones: blue, white, pale tan, two orange stripes (about 3 and 7 km). Caveat: the white layer's top is a near-step (3.1 to 3.3 per H against R02's 1.2 to 1.4; a real limb can be this sharp, another reference shows 2.0 to 3.1) logged as a Medium defect."
+  },
+  {
+   "name": "physically accurate light scattering",
+   "verdict": "BELOW",
+   "evidence": "Air is right: the lowest layer near the Sun is reddened (linear G/R 0.24, B/R 0.04 at x 1600, row 595) and the blue upper air is right. The Sun layer is not: its centre grazes at about 17.5 km (apparent 0.45 deg above the hard horizon, measured 48.6 px at 107.7 px/deg), where Rayleigh extinction alone with the shot's own coefficients gives B/R about 0.18 and G/R about 0.6 (lower before ozone); measured centre B/R 0.96 to 1.20, upper disc B/R up to 1.38 (bluer than the Sun itself), lower disc (about 11 km) B/R 0.38 against an expected 0.04. The glare and the column inherit this, so the glow reads beige, not the reddened light of a Sun on the limb."
+  },
+  {
+   "name": "limb thickness",
+   "verdict": "COMPARABLE",
+   "evidence": "At 2.68 px per km: hard edge measured rows 604/597/593/593 at x 200/400/600/800, predicted 606.5/598.9/593.6/590.5 (within 1 km); white peak about 18.5 km, white top about 22 km, fade to 3 % of peak about 46 km. Physically right for 400 km and this lens."
+  },
+  {
+   "name": "sunrise edge-on at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Half-maximum core x 1342 to 1391, y 532 to 560 (50 x 29 px against a 57 px disc: flattened 0.58, as refraction does); centre 0.45 deg above the hard horizon (row 594.6 at x 1366); clipped area x 1297 to 1436, y 503 to 590 sits on the band, edge-on."
+  },
+  {
+   "name": "light direction agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Sun centroid x 1366.6 (3.8 deg right of heading; spec 4 deg). Band peak L rises toward it and falls away: 182 (x 40), 211 (840), 223 (1160), 254 (Sun), 232 (1480), 215 (1800); glow and column centred on the Sun's column."
+  },
+  {
+   "name": "limb scale agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Horizon position matches the 400 km, 10 deg field geometry at every column measured within 2.5 px (1 km): 604/597/593/593 against 606.5/598.9/593.6/590.5 at x 200/400/600/800 (curvature 11 px measured against 16 px predicted over that span, 0.05 deg); air band heights consistent with 2.68 px per km."
+  }
+ ],
+ "verdict": "BELOW"
+}

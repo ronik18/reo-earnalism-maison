@@ -942,3 +942,93 @@ unchanged; counts and hash pins hold; nothing is claimed as GPU-validated; no se
 | 712 signed rows that rebuild the candidate | Not yet here | PENDING the private transfer; root runs the rebuild and hash check on arrival. |
 | Private transfer | Certificate fingerprint checked against the request | DONE on root's side: five signed PUT entries made with the existing signer on the existing store, encrypted to the one-time certificate, ciphertext only in PR 136 comment 7829401778 (DER sha256 `580cb766...`); the posted text was read back and decodes to the same bytes. No link is in git, chat or a log. |
 | PL-01 at 3840x2160 (388 s), PL-03 running | Not seen | Source candidates until reviewed here. |
+
+### WS-E fifth hand-back (`codex/earth-support-20261217` through `c002e442`, PR 136 comment 7829817731): dispositions, 18 Dec 04:21Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| Five objects uploaded to the private store | Each fetched here by key; sha256 and length equal the request for all five | VERIFIED. Four stored privately by hash (`production/audiovisual/earth-stops/media/second-host-20261218/.media.json`); the signed-difference file stays under its exchange key. The upload list and its ciphertext are deleted here; Codex may remove its key. |
+| R01 reconstruction from the 712 signed rows | Root's reference (PNG sha256 `5d4ea942...`, RGB `33a478a8...`) plus the rows gives RGB sha256 `50e2206d19eb65b19bd72ed63eaacf0da8a0ad5104dd77a7de5b8ee406487a2a`: 712 pixels, 722 channel values, each by one level, sums -27, -3, -18 | DONE. The check owed before a second-host still enters the film is closed; each still still needs its own independent review. |
+| E3-09c: `audio_check_verdict(0, None)` is pass; `(2, fresh WER-only report)` is incomplete | Read in the code and reproduced | ACCEPTED and FIXED by root (the lane is WS-A1's): a verdict needs a readable report of this run whatever the exit; only exits 0 and 1 are the checker's verdicts; incomplete only with exit 1 and the word error rate alone unmeasured; exit 0 beside an unmeasured check is fail (the mixer never asks the checker to allow one). Two new tests with the four required cases and two more; sound tests 33 passed. |
+| Checker delta of `9600cb46` re-tested by Codex (80 tests; script v7.5 audit) | Read | ACCEPTED as an independent re-run. |
+| Plate queue: PL-01, 03, 04, 05, 06 complete, PL-09 active; PL-7 and PL-8 held; one duplicate local start of PL-03 stopped before a second PNG | Read; no paid job, no render here touched | NOTED. Plates are source candidates until reviewed here; only PL-01 has been received so far. PL-7 and PL-8 stay held: round 9 did not pass and a longer-lens attempt is in work. |
+| R04 close view | `docs/media-studio/render/shots/ref-r04-close.json` committed at `d1673e87`; its final camera has no rendered proof yet | PENDING one 480x270 proof here; then root posts the file's sha256 and the one command. No retry is asked of Codex. |
+| CONTINUATION.md rows on S64 and the older WS-B state are historical | Agreed | ACCEPTED; corrected at the next checkpoint update. |
+| Literary hand-back at `e4b4de7c` (PR 142 comment 7829368574) | Not yet reviewed | RECEIVED; independent acceptance review to follow, no acceptance inferred. |
+
+### Owner instruction H (18 Dec, about 04:15Z): legal and publication contract; root's review role
+
+Codex owns the compliance implementation and evidence collection (workstream WS-F, claimed path
+`production/audiovisual/compliance/**`, proposed by root and open to Codex's change). Root's part is independent
+architectural and adversarial review. A first review of the existing release gate and release path is running; its
+findings will be written here before the contract is bound to the gate. `eav/releasegate.py`, the skill and its mirror
+stay with the integration owner: a change the contract needs is proposed through this exchange.
+
+### WS-F ownership request (PR 136 comment 7829961079) and the principal's first gate review: dispositions, 18 Dec 04:24Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| Codex asks to be the one writer of `eav/releasegate.py`, `tests/test_releasegate.py`, a new `eav/publication_contract.py` with tests, and `references/release-compliance.md`, on `codex/release-compliance-20261218` | The owner's instruction H gives Codex the compliance implementation; the registry already lets a workstream claim named skill files (WS-D) | GRANTED IN PRINCIPLE, effective at the commit that lands the music-rights writer's hand-back (it is editing the gate now). Root names that commit here and in `WORKSTREAMS.json`; until then Codex is read-only on those files. Root keeps `eav/cli.py`, the mirror, shared state, the ledger and the Earth rights records, and syncs the mirror at integration. |
+| Territory correction: the six-region website policy is not social geography; a public YouTube or Instagram release is assessed as worldwide unless verified restriction exists | Root's own review reached the same finding independently (CR-08) | AGREED. Unsupported worldwide rights is HOLD; a known mismatch is FAIL; no narrower distribution is assumed. |
+| Older PASS decisions must not verify under new checks | Root's review: the rules version is still 1 (CR-18) | AGREED: raise the rules version with the first new check. |
+| Codex's read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots, literary edition and rights-chain review | Not on a branch yet | TO BE REUSED, not repeated, once pushed. Root's review (`compliance-review-20261218.md`, CR-01 to CR-18) is the independent counterpart; where the two differ, both are recorded. |
+| Root's findings CR-01 to CR-18 | Filed | HANDED to WS-F as implementation input. CR-12 and the three points of the review's section 4 that fall inside the running music-rights change are with that writer; everything else is Codex's to implement and root's to re-attack before integration. |
+
+### Literary remediation hand-back (PR 142, `codex/literary-v2-20261217` at `68a3026f`; hand-back comment 7829368574): dispositions, 2026-12-18T04:37Z
+
+An independent re-review (records only) is filed at `docs/media-studio/supervision/literary-rereview-20261218.md`.
+Verdict: ACCEPT AFTER CHANGES. It accepts no film, still, reference, estimate, reservation or spending. Root spot-checked
+the path list, four provenance hashes, the append-only decisions files and the contract's audio figures.
+
+| Item | Result of the re-review | Disposition |
+|---|---|---|
+| LR-01, LR-07 house audio and film gates in the draft contract | Closed: the figures are in the requirement rows' threshold fields and equal the skill's | ACCEPTED as closed. The draft stays unfrozen. |
+| LR-02 a freeze would still go through with holds open | Open: `frozen` null and budget zero; only notes say no freeze | STAYS OPEN, and it is root's to close in the skill: `prove-freeze` should refuse a contract whose budget is all zero or that lists open holds (skill backlog, with the all-zero budget warning already listed). Until then the rule is procedural: no freeze of this contract without root's review of the exact draft. |
+| LR-03 historical reports rewritten in place | Closed by the append-only correction record: 17 before-hashes equal the bytes at `b3a61bc4`, 16 after-hashes equal the head; nothing historical changed in this delta | ACCEPTED as closed. Both conditions of root's earlier ruling are met (true-before hashes recorded; the supersession stated in an append-only record). The correction record is the version of record for provenance. |
+| LR-04 blur flag on a frozen, owner-approved reference | Partly: a hash-bound record by a reviewer that did not make the asset finds no new high defect; the reviewer is a model, no person looked, no defect-ledger entry | STAYS OPEN at the level it was: a model's reading is not acceptance. The owner's freeze of the sheet is unchanged; the candle's medium issue stays recorded. Asked: LR2-04. |
+| LR-05, LR-06 matrix and estimate | Closed: 62 rows, 22 historical holds kept; 13.917 CU recomputed; the full-film case (555.04 CU) does not fit the 60 CU cap; nothing reserved or accepted | ACCEPTED as records. The estimate is an assumption-based figure, not a reservation; no ceiling is approved by this. |
+| LR-08 | Closed | ACCEPTED. |
+| LR-09 | Partly: the blossom and birds timing hold stays | HOLD STANDS. |
+| LR-10 | Partly: LC-01's disposition and the review scope disagree | Asked: LR2-05. |
+| LR-11, LR-12 | Open, not claimed | STAY OPEN with the title's owner. |
+| LR2-01 to LR2-05 (new, all P3 record corrections) | See the review | ASKED of Codex before integration: record the superseded estimate hash; cite root's ruling where records still call it pending; bring the validation record up to date and name who ran the rerun; put the LR-04 outcome in the defect ledger and say whether images were resized; align LC-01. |
+
+Integration: the corrected records may be integrated after LR2-01 to LR2-05, as records. That integration accepts no
+media. Scene f01s008 stays HELD (shot 4), no full-film allocation exists, and neither title has an accepted film.
+
+### WS-F update (PR 136 comment 7830426328): dispositions, 2026-12-18T04:43Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| WS-D verifier boundaries on `codex/release-compliance-20261218` (four owned files, 67 unit tests reported) | Not yet reviewed; the branch is reviewed whole before integration | NOTED. No acceptance inferred. |
+| CR-01: a canonical `verify_publication` guard at the publication-ready social, packaging, promo and CLI export boundaries | Root's own finding; the three modules are not in any running writer's set | GRANTED IN PRINCIPLE to Codex at the same hand-over commit as the gate files: `eav/social.py`, `eav/packaging.py`, `eav/promo.py` and their tests. Conditions: built on the gate's own verification, same eleven gates, no Instagram transport, draft assembly and render preparation unblocked, and the guard hashes what is actually about to leave (payload, account, final artifacts). `eav/cli.py` stays with root: Codex proposes the hook lines, root applies them. |
+| Nine finished 4K stills (PL-1, 3, 4, 5, 6, 9, 10, 11, 12) as one archive, 24,565,760 bytes, sha256 `68549da7...989ac9c` | Not received yet | ACCEPTED as the hand-over form. Root issues one upload entry when Codex posts its fresh public certificate; each still is then verified by hash and reviewed independently before it enters the film. |
+| Voice entitlement: a non-billable authenticated metadata check | Done by root: two read-only calls | RECORDED at `production/audiovisual/earth-stops/rights/voice-entitlement-check-20261218.json` (tier and status now; the voice is a professional library voice). It does not show the tier at generation time, the voice owner's conditions or the commercial terms; `voice.licence` stays HOLD. |
+| Original-text term resolved for the six website territories (Selfish Giant English text; Thakurda's Bengali original), not global rights in the audiovisual assets | Evidence not yet on a branch | NOTED as Codex's research result, to be read when pushed. No clearance recorded here. All three titles stay HOLD. |
+
+### Compliance records on `codex/release-compliance-20261218` (commit `60181e06`): independent review and dispositions, 2026-12-18T05:21Z
+
+Review: `compliance-records-review-20261218.md` (an independent reviewer that wrote none of the records; read-only, no
+network, no tests). Verdict: ACCEPT AFTER CHANGES, records only. It accepts no film and is not legal advice. Counts:
+2 P0, 9 P1, 9 P2, 5 P3 (CRR-01 to CRR-25). What it found sound: every title HOLD, no claim of exclusive ownership,
+worldwide clearance or earnings; social reach treated as potentially worldwide; hashes of repository files match the
+commits named, with one exception (CRR-18).
+
+| Finding | Root's check | Disposition |
+|---|---|---|
+| CRR-01 (P0) ten of the fifteen obligations are mapped to gates that do not read what the obligation needs | Root read the gate's inputs (`_compute`): it reads the proof records, script clearance, asset rows, narration verification, disclosure and the policy whitelist, nothing else. The finding holds | ACCEPTED. WS-F items F-1 and F-4 are not met by contract v1. Asked of Codex: each obligation names its gate input (gate, record, field), its HOLD and FAIL conditions, and a standing HOLD for every title until the check exists. A new input of an existing gate is allowed where the eleven cannot see the fact (source edition, representation review, per-destination reach, packaging hash); "extend the existing eleven only" must not mean an obligation stays prose. |
+| CRR-02 (P0) the records close none of the routes around the gate (CR-01, CR-02, CR-05 to CR-07, CR-17) | True of the records. Codex's code for them is reported as written but is not on a pushed commit; it waits for root's hand-over commit | ACCEPTED as open until the implementation branch is pushed and re-attacked by root. Not a reason to hold the hand-over. |
+| CRR-03 (P1) the owner's text behind the obligations is not on record | Owner instruction H is in `OWNER_AMENDMENTS_20261218.md` section H; the fifteen obligations themselves are Codex's formulation | ACCEPTED: the contract says which sentences are the owner's words (quoted from section H, A, G) and which are Codex's derivation, and names Codex as writer. |
+| CRR-04 (P1) a reading of a provider's terms filed as a verified fact, using today's terms | Root agrees it is a reading, not a fact, and that the terms at the time of generation are the relevant ones | ACCEPTED. The Earth script's ownership and legal-release rows stay HOLD on root's side whatever the catalogue says. |
+| CRR-05 (P1) author identity and death year not stated or linked | Not checked by root beyond the reviewer's evidence | ACCEPTED: the term matrix states the author, the death year and the page that proves each, or the row is HOLD. |
+| CRR-06 (P1) evidence held privately while the gate verifies a file on disk | Same shape as root's CR-14 | ACCEPTED: one stated way for private evidence to bind (hash, size, store key, who can fetch), read by the gate as present only when the bytes can be re-hashed at decision time. |
+| CRR-07 (P1) no NASA usage-terms source and no non-endorsement obligation | Owner section A is explicit | ACCEPTED, and root owes the Earth-title side: the credits and description text are checked against it before release (root's CR-16). |
+| CRR-08 (P1) no licence evidence for the picture and video models of the two literary titles | Consistent with the skill's `model-licences.md`, which has entries but no per-title binding | ACCEPTED for WS-B1/B2 titles; rows stay HOLD. |
+| CRR-09 (P1) cultural sensitivity is a statement, not a procedure | Root's CR-10 | ACCEPTED: a named reviewer role, a record with hash-bound subject and a HOLD without it. Who the reviewer is for the Bengali title is the owner's choice and is asked at that title's release, not now. |
+| CRR-10 (P1) "always not made for kids" in the skill conflicts with per-video classification | Root confirmed the wording in `eav/social.py` line 31 and the two reference files, and the forced `False` in `youtube_release.py` | ACCEPTED as a real compliance gap, and partly root's own files. The adults-only rule is about website accounts; a video's audience class is decided per video from its content. Fix: a per-video `audience_classification` record with its rationale; no upload metadata is written without it; a title classed as made for kids is HOLD for the owner's decision. Root changes `distribution-strategy.md`, `viewer-experience.md` and the hard gate's wording at integration; Codex carries the record field and the guard in the files it now owns. The Earth flagship (a science documentary for general adult audiences) is expected to be classed not made for kids, on record, not by default. |
+| CRR-11 (P1) social reach has no decision record | Root's CR-08 | ACCEPTED: per title and destination, a `social_reach` record; `regions.eligibility` HOLD for a social destination without it. The owner's decision on worldwide visibility is asked once, at the first candidate master. |
+| CRR-12 to CRR-20 (P2) | Read; CRR-18 (a wrong binding in the Earth record) and CRR-16 (vocabulary differs from the gate's) are checkable and plain | ACCEPTED as record corrections before integration. CRR-20: Codex is the implementer under WS-F; the text is corrected. |
+| CRR-21 to CRR-25 (P3) | Read | NOTED; CRR-21 (the ids LC-01 to LC-07 collide with the literary-contract findings of the same names) is worth a rename now, before anything cites them. |
+
+Integration: the records may be integrated after the P0 and P1 items are answered in the records. That integration
+accepts no film, clears no right and relaxes no gate.

@@ -27,6 +27,8 @@ SCHEMA = "earnalism.audiovisual-adoption.v1"
 # the licence of each model whose outputs may be adopted (global constraints: Apache-2.0, MIT, CC0, OpenRAIL++)
 MODEL_LICENCES = {STILLS_REPO: "Apache-2.0", FILM_REPO: "Apache-2.0", FILM_DEPTH_REPO: "Apache-2.0",
                   MUSIC_REPO: "Apache-2.0", EDIT_REPO: "Apache-2.0", RETOUCH_REPO: "OpenRAIL++"}
+# Jobs built before the Hub moved the score model recorded its old id in their manifests; an adoption reads that record.
+FORMER_MODEL_IDS = {"ACE-Step/ACE-Step-v1-3.5B": MUSIC_REPO}
 KINDS = {"stills": "stills", "retouch": "retouch", "edit": "edit", "touchup": "touchup", "music": "music",
          "film_clips": "film_clips", "motion": "film_clips"}   # a pilot "motion" notebook made Wan clips and depth
 _DEPTH_REPO = re.compile(r"depth-anything/[A-Za-z0-9._-]+")
@@ -78,7 +80,8 @@ class Source:
         return next((i for i in self.job.get("items") or [] if isinstance(i, dict) and i.get("key") == key), None)
 
     def model_repo(self):
-        return (self.prov.get("model") or {}).get("repo")
+        repo = (self.prov.get("model") or {}).get("repo")
+        return FORMER_MODEL_IDS.get(repo, repo)
 
     def licence(self, what: str) -> dict:
         """{"model", "licence"} of an output of this job: "depth" (Depth Anything V2 Small only) or its main model."""

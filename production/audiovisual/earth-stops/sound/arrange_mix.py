@@ -371,10 +371,15 @@ def check_lengths(expected, **stems):
 
 def audio_check_verdict(returncode, report):
     """('pass'|'incomplete'|'fail', [names of checks not run], [reasons]) from `eav audio-check`'s exit code and its report.
-    'incomplete' only when the word error rate alone was not run (no script or transcript supplied, a stated gap, not a failure);
-    a failed check, any other unmeasured check, a missing report with a non-zero exit, or a non-zero exit with a passing report is 'fail'."""
+    A readable report of this run is needed for every verdict, exit 0 included: no report is 'fail' whatever the exit code.
+    Only exits 0 and 1 are the checker's own verdicts; any other exit code (a refusal, a crash) is 'fail' before anything
+    else is read. 'incomplete' only when the word error rate alone was not run and the checker said so with its exit 1 (no
+    script or transcript supplied, a stated gap, not a failure, and never a pass); a failed check, any other unmeasured
+    check, an exit 0 beside an unmeasured check, or an exit 1 beside a passing report is 'fail'."""
     if not isinstance(report, dict) or "checks" not in report:
-        return ("fail", [], [f"audio-check exit {returncode} and no readable report"]) if returncode else ("pass", [], [])
+        return "fail", [], [f"audio-check exit {returncode} and no readable report"]
+    if returncode not in (0, 1):
+        return "fail", [], [f"audio-check exit {returncode}: not one of the checker's own verdict codes"]
     st = {k: (c or {}).get("status") for k, c in report["checks"].items()}
     failed = [k for k, v in st.items() if v == "fail"]
     not_run = [k for k, v in st.items() if v == "not_run"]
@@ -384,6 +389,8 @@ def audio_check_verdict(returncode, report):
     if other:
         return "fail", [], [f"check not run: {k}" for k in other]
     if not_run:
+        if returncode != 1:
+            return "fail", [], [f"audio-check exit {returncode} beside a check that was not run: {', '.join(not_run)}"]
         return "incomplete", not_run, []
     if returncode:
         return "fail", [], [f"audio-check exit {returncode} with a passing report"]

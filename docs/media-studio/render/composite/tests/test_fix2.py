@@ -149,12 +149,21 @@ def test_a_credit_split_out_of_the_unit_is_refused():
     assert any("night side lightened" in p for p in CR.credit_problems(spec))
 
 
-def test_two_near_identical_lines_stacked_are_refused():
+def test_a_unit_that_repeats_a_phrase_of_four_words_is_refused():
     spec = clone(C.load(29))
-    lines = unit(spec)["lines"]
-    unit(spec)["lines"] = [ln for ln in lines if ln["key"] == "composite"] + [ln for ln in lines if ln["key"] == "credit"] + \
-        [ln for ln in lines if ln["key"] not in ("composite", "credit")]
-    assert any("adjacent lines" in p for p in CR.credit_problems(spec))
+    spec["strings"]["dup"] = "not a live view or a photograph"
+    spec["plan_text"].append("not a live view or a photograph")
+    unit(spec)["lines"].append({"key": "dup", "shown": "not a live view or a photograph"})
+    assert any("never repeats a phrase" in p for p in CR.credit_problems(spec))
+
+
+def test_the_separate_composite_label_is_refused_and_the_merged_line_keeps_every_element():
+    spec = clone(C.load(29))
+    assert spec["strings"]["credit"] == CR.MERGED_CREDIT
+    for w in ("rendered", "composited", "satellite data", "not a live view", "not a photograph"):
+        assert w in CR.MERGED_CREDIT.replace("or a photograph", "not a photograph") or w in CR.MERGED_CREDIT
+    spec["strings"]["composite"] = CR.COMPOSITE
+    assert any("merged" in p for p in CR.credit_problems(spec))
 
 
 def test_the_basis_credit_breaks_after_the_comma_only():
@@ -258,11 +267,26 @@ def _extra_statement(spec, y):
     return bad
 
 
-def test_cutaway_counts_three_rows_and_the_five_row_rule_refuses_a_sixth():
+def test_cutaway_rows_and_the_five_row_rule():
     spec = C.load(18)
     assert R.text_rows([{"k": "cutaway", "alpha": 1.0}]) == [-1000.0, -1100.0, -1200.0]
-    assert C.max_rows(spec) == 5
-    assert any("text rows" in p for p in C.check(_extra_statement(spec, 0.36)))
+    assert R.text_rows([{"k": "cutaway", "alpha": 1.0, "rows": 1}]) == [-1000.0]
+    assert R.text_rows([{"k": "cutaway", "alpha": 1.0, "rows": 0}]) == []
+    assert C.max_rows(spec) <= 5 and C.check(spec) == []
+    bad = clone(spec)
+    next(e for e in bad["elements"] if e["type"] == "cutaway").pop("rock_out")        # the rock label stays: six rows at the end
+    bad["elements"] = [e for e in bad["elements"] if e.get("type") != "cutaway"] + [next(e for e in bad["elements"] if e["type"] == "cutaway")]
+    assert any("text rows" in p for p in C.check(bad))
+
+
+def test_shot_18_has_no_head_and_the_rock_label_leaves_before_the_statement():
+    spec = C.load(18)
+    assert not any(e.get("key") == "slow" for e in spec["elements"]) and "slow" not in spec["strings"]
+    e = next(e for e in spec["elements"] if e["type"] == "cutaway")
+    assert e["rock_out"]["cue"] == "pace" and e["rock_out"]["offset"] < 0
+    gone = C.cue_time(spec, "pace") + e["rock_out"]["offset"] - C.LEAD + C.RUN
+    assert gone < C.cue_time(spec, "pace") - C.LEAD + C.RUN * 0.2 + 0.01
+    assert C.cue_time(spec, "pace") - C.cue_time(spec, "rock") >= 1.5          # 'rock can flow' is read for far more than 1.5 s
 
 
 def test_two_statements_overlapping_in_one_place_are_refused():
@@ -299,7 +323,6 @@ def test_the_inset_follows_the_retimed_cues_not_the_plan_seconds():
 def test_cutaway_arrivals_are_cue_bound_text():
     spec = C.load(18)
     assert R.bound_text(spec, "rock") == "rock can flow" and R.bound_text(spec, "section") == "schematic, not to scale"
-    assert R.bound_text(spec, "slow") == "slow spin-down"
     assert R.bound_text_problems(spec) == [] and R.anchor_problems(spec, C.RT.load_timing(C.TIMING)) == []
 
 
@@ -316,3 +339,73 @@ def test_built_shots_are_unchanged_between_timing_v4_and_v5(n):
 
 def test_the_lane_reads_timing_v5():
     assert C.TIMING.name == "timing-v5.json" and C.sha256(C.TIMING) == C.TIMING_SHA256
+
+
+# ------------------------------------------------------------------ revision 3: text clearance (18-H1, attack A2b)
+
+def test_a_label_moved_onto_the_limb_with_its_leader_end_is_refused():
+    spec = clone(C.load(31))
+    for e in spec["elements"]:
+        if e.get("key") == "label":
+            e["at"]["frame"] = [0.60, 0.30]
+        if e["type"] == "leader":
+            e["to"] = {"frame": [0.62, 0.30]}
+    assert any("lies on the limb" in p or "over the planet" in p for p in C.text_clearance_problems(spec, frames=range(0, 74, 12)))
+
+
+def test_the_statement_of_shot_18_clears_the_limb_on_every_frame():
+    assert C.text_clearance_problems(C.load(18)) == []
+    bad = clone(C.load(18))
+    for e in bad["elements"]:
+        if e.get("key") == "pace":
+            e["at"]["frame"][0] = 0.02                           # starts in the sky and runs onto the limb
+    assert C.text_clearance_problems(bad, frames=range(0, 288, 12))
+
+
+def test_shot_31_label_clears_the_limb_on_every_frame():
+    assert C.text_clearance_problems(C.load(31)) == []
+
+
+def test_a_panels_words_are_held_to_the_limb_rule_its_box_does_not_hide_the_limb():
+    spec = C.load(29)
+    assert C.text_clearance_problems(spec) == []
+    bad = clone(spec)
+    next(e for e in bad["elements"] if e["type"] == "panel")["at"]["frame"] = [0.3, 0.5]      # the caption over the disc, its box behind it
+    probs = C.text_clearance_problems(bad, frames=range(60, 101, 8))
+    assert probs and any("lies on the limb or within 24 px" in p for p in probs)
+
+
+def test_shot_53_is_refused_while_its_plate_is_stale_and_its_text_clears_the_limb():
+    spec = C.load(53)
+    assert any("STALE" in p for p in C.check(spec))
+    assert C.text_clearance_problems(spec) == []
+
+
+def test_panel_words_arrive_in_reading_order_across_a_line_break():
+    spec = C.load(29)
+    assert C.reveal_order_problems(spec) == []
+    # lines two and three share one cue frame: line three must wait for line two (a prefix of the text on every frame)
+    cue = round(C.cue_time(spec, "cold") * C.FPS)
+    assert cue == round(C.cue_time(spec, "would") * C.FPS)
+    for i in range(cue - 2, cue + 14):
+        ws = sorted((q for q in C.scene(spec, i / C.FPS, *_view(spec, i)) if q["k"] == "text" and q.get("piece")),
+                    key=lambda q: (round(q["xy"][1]), q["xy"][0]))
+        al = [q["alpha"] for q in ws]
+        assert all(b <= a + 0.02 for a, b in zip(al, al[1:])), (i, [(q["shown"], round(q["alpha"], 2)) for q in ws])
+
+
+def test_a_mis_indexed_panel_is_refused():
+    spec = clone(C.load(29))
+    e = next(e for e in spec["elements"] if e["type"] == "panel")
+    e["pieces"][-1]["cue"] = "hot"                                   # 'that world would get' on an earlier cue than 'how cold'
+    probs = C.reveal_order_problems(spec)
+    assert probs and any("reading order" in p for p in probs)
+    assert any("reading order" in p for p in C.check(spec))
+
+
+def _view(spec, i):
+    t = i / C.FPS
+    k = C.active_plate(spec, t)
+    p = spec["plates"][k]
+    info = C.plate_info(p, i)
+    return (C.View(info["w"], info["h"], *C.move_at(p, spec, t)), C.cameras(spec)[k], p, i)

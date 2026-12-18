@@ -204,7 +204,7 @@ class ColabJobTests(unittest.TestCase):
         m = self.build("music", {"items": [{"key": "m", "prompt": "p", "seed": 2,
                                             "duration_s": 30}]})
         src = "".join("".join(c["source"]) for c in self.nb(m)["cells"])
-        self.assertIn("ACE-Step/ACE-Step-v1-3.5B", src)
+        self.assertIn("ACE-Music/ACE-Step-v1-3.5B", src)
         self.assertIn("weight_sha256", src)
 
     def test_stills_fit_an_l4(self):
@@ -846,7 +846,7 @@ class AccessPreflightTests(unittest.TestCase):
 
     def test_open_model_runs_without_a_secret(self):
         seen, token = self.run_access("music", secret_error=KeyError("HF_TOKEN"))
-        self.assertEqual(seen["call"], ("ACE-Step/ACE-Step-v1-3.5B", None))
+        self.assertEqual(seen["call"], ("ACE-Music/ACE-Step-v1-3.5B", None))
 
 
 class PositivePromptTests(unittest.TestCase):

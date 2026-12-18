@@ -180,3 +180,24 @@ revenue. Treat this as a measurable business target, not a guaranteed outcome.
 
 Our immediate operational milestone is the first genuinely publication-ready, independently quality-verified cinematic
 AV.
+
+---
+
+## H. Legal, copyright, ethical representation and commercial publication contract: review role (received at about 04:15 UTC)
+
+Coordinate with Codex on the Earnalism Permanent Legal, Copyright, Ethical Representation and Commercial Publication
+Contract.
+
+Codex owns the assigned compliance implementation and evidence collection. Your responsibility is targeted independent
+architectural and adversarial review.
+
+Pay particular attention to copyright provenance, literary adaptations, AI-generated assets, truthful representation,
+cultural sensitivity, YouTube monetization, Instagram compliance and the distinction between the six-country website
+whitelist and globally accessible social media publications.
+
+Verify that no unresolved material rights or compliance issue can bypass the release gate.
+
+Preserve the existing cinematic quality requirements and continue all unblocked P0 production activities. Do not
+duplicate Codex's work or allow routine compliance research to exhaust the remaining Fable allowance.
+
+Record findings in the canonical Claude–Codex exchange and establish a durable continuation checkpoint.

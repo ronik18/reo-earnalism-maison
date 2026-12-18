@@ -265,6 +265,51 @@ one third. Evidence: `evidence/shot-31-fix2-cues.jpg`, `shot-29-fix2-cues.jpg`, 
 plate), `shot-18-fix2-cues.jpg`. Amendment 6 revision 2 (DRAFT) is
 `../../flagship/earth-stops/direction-manifest-v4-amendment-6.md`.
 
+## Fix pass 3 (third independent review, 18 December 2026; root's rulings)
+
+New rule (reading 10, revision 3): `composite.text_clearance_problems`, part of `--check`. No glyph of any statement, label or
+caption (the unit has its own rule; panel words are held to it too, their opaque box does not hide the limb) lies on the limb or within 24 px
+of it on any frame; text over the planet lies wholly on it, more than 24 px from the limb, at contrast 4.5 or more. Ink boxes are per
+glyph (`glyph_boxes`). Tests: a label moved onto the limb with its leader end is refused (review attack A2b); 18's statement pushed onto
+the limb is refused.
+
+- 18-H1 statement: now three lines ('slowly enough' / 'for the rock' / 'to keep pace') wholly on the night side, clear of the limb on every
+  frame (check passes). The two-line form root asked for cannot stand there: it is about 790 px wide and at most 485 px lie on the night side
+  clear of the limb (about 420 px of sky at the left). Three lines is the smallest change that meets the rule.
+- 18-H2 inset physics: the vector lane's (`cutaway.py`); shot 18 is NOT rebuilt. 18-M1/M2 done in the compositor: the kit is called with
+  its captions and dial off; 'slow spin-down' is the head above the ball, 'schematic, not to scale' under it, the dial is the compositor's own
+  element on the ball's axis (about 1.2 times the kit's). 18-L2 notes updated.
+- **What the final 18 rebuild needs from the cutaway:** (1) `section_inset(width, t, *, captions=False, dial=False, rock_label=True, ...)`: a
+  `rock_label` option that draws only 'rock can flow' with its leader beside the wedge (the compositor passes only parameters the kit has, so
+  until it exists that label is absent); (2) `section_layout(width)` to add `rock_label_box` and `ball_top`; (3) the body oblate from frame 0,
+  tint only at 'bulge', rock, cut faces and sea round out together with the dial, no dashed outline before frame 0 (or one from frame 0);
+  (4) the schedule still takes plan seconds; the compositor maps the re-timed cues to them (`cutaway_plan_time`).
+- **18 rows (root's ruling, five-row rule stands):** the head 'slow spin-down' is removed; 'rock can flow' leaves 0.35 s before the statement's
+  last line arrives (`rock_out`, cue 'pace'; about 8 s of reading), so `--check` finds at most five rows on every frame. Sequencing is chosen over
+  a two-line statement because two lines do not fit clear of the limb (about 790 px against 485 px of night side) and three lines at note size
+  read better at 390 px. Spec and check only; the final 18 clip waits for the cutaway (rock_label, `rock_label_box`, `ball_top`).
+- 29-N4: the Basis credit and the composite label merge into one credit ('rendered and composited from satellite data, / not a live view or a
+  photograph'; `credits.MERGED_CREDIT`), the unit never repeats a phrase of four words (replaces the adjacent-line rule), the unit sits
+  24 px lower under the tag. Shot 29 rebuilt: plates shifted a further 180 px right so the longer line clears the planet; 101 frames; contrast 10.47;
+  fill 0.343; cover 0.113; rows 2; framing 0; viewed at full size and 390 px. At 390 px the four lines read as small print under the tag; the
+  merged form is built (no per-plate alternative).
+- Shot 53: spec current (notes, questions); disc shifted about 295 px right (centre 0.31) so the question and the caption stand in empty sky;
+  the plate is marked `stale` and the check REFUSES it until MV-1 frame 358 replaces it (then the same check measures the end of 'rotating?'
+  against the real frame); stills proof only (`evidence/shot-53-fix2-cues.jpg`).
+- **Shot 31 (root's ruling A, no exception to 24 px):** plate centre x 0.4635 to 0.4695 (about 11 px); the label clears the limb on every frame; rebuilt,
+  viewed at full size and 390 px; sha256 00c5c246cb056b496a49341bd3b486ddbfee8005139db9ec67fcf493cf0cc9d5; a passing test replaces the open-problem test.
+- **Shot 29 panel (root's ruling C):** the old one-line panel's opaque box hid the limb under its words (glyph to limb 0 to 5 px, 37 to 75 limb px under
+  the box on frames 58 to 100). The panel exemption is removed from the rule; the panel is three lines ('Not modelled:' / 'how hot and how cold' /
+  'that world would get') at (0.0552, 0.585); nearest glyph to the limb on frames 58 to 100 is 160 px or more; the plates were moved to suit
+  (PL-9's first key cannot go below about 0.2695 at zoom 0.965: the move would leave the plate). Rebuilt, sha256
+  2d5ad987ae92bc076cea9263439c73d12023d5519da3414b6a87b267c1bd9f28, fill 0.343, framing 0, caption zone 0, contrast 10.47.
+- **Reveal order (root, 18 December):** `composite.reveal_order_problems`, part of `--check`: on every frame the visible or fading words of a
+  word-revealed text form a prefix in reading order. Cause of the 29 fault: 'how cold' and 'that world would get' share one cue frame (59,
+  forced move), and each line wiped in over its own width, so the shorter line three ran ahead of line two. Groups that share a cue frame now
+  wipe in reading order across lines (`_travel`), and a line's box height is complete before its first word shows. Tests: a line-broken panel
+  passes, a mis-indexed one is refused. Shot 29 rebuilt, sha256 5436bbd0096b4991c66a9559816d9033889577b903415b7788282e045f69c1f3.
+- Timing is v5 throughout. Last run: see Tests below.
+
 ## Plate shots that remain
 
 Plate state (coordinator, 17 December): PL-1, PL-3 fit; PL-2, PL-6, PL-7, PL-9 provisionally fit; PL-10 re-rendered in
@@ -339,4 +384,4 @@ pins the vector-lane function signatures the compositor imports, the char-for-ch
 counts against timing-v4, the 0.25 s rule, framing on every frame of the built shots, the HOLD refusal of shot 18, plate
 preservation, moves, the native limit, sequences and the 16:9 rule. `tests/test_rules.py` covers R1, R2, R5, R7, dim and
 out; `tests/test_overlay.py` the leader, atmosphere band, panel growth, the 24 px clearance, the dither and the pulse.
-Last run (fix pass 2): 149 passed in about 46 s (pytest, tests/); `tests/test_fix2.py` holds the fix-pass-2 rule tests.
+Last run (fix pass 3): 160 passed in about 80 s; `tests/test_fix2.py` holds the fix-pass rule tests.

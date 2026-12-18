@@ -1,7 +1,7 @@
 {
  "name": "mv-3",
  "seed": 414,
- "notes": "MV-3 today's Earth (419 frames, 17.46 s, timing-v3.json): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with the ground (6 deg/s over the timing file's 419 frames, 17.46 s), 2560 x 1440 as the plan says, glint off.",
+ "notes": "MV-3 today's Earth (418 frames, 17.42 s, timing-v4.json, plus a 12-frame tail handle = 430): the PL-1 framing (5.2 R, disc 92 per cent of the height), spin 6 deg/s west to east, the cloud shell turns with the ground (6 deg/s over the clip), 2560 x 1440 as the plan says, glint off.",
  "camera": {
   "position": [
    4.141769927,
@@ -44,7 +44,7 @@
  },
  "frames": {
   "start": 1,
-  "end": 419,
+  "end": 430,
   "fps": 24
  },
  "render": {

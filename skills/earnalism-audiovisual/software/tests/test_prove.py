@@ -3,6 +3,7 @@
 Every test works in a temporary folder with generic fixture names; nothing under production/ is read or written and no
 network, GPU or paid call is made."""
 import contextlib
+import copy
 import hashlib
 import io
 import json
@@ -10,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from eav import cli, prove
+from eav import cli, prove, sections
 
 NOW = "2026-12-16T10:00:00Z"
 LATER = "2026-12-16T11:30:00Z"
@@ -1933,6 +1934,84 @@ class SectionCliTests(Base):
         self.assertTrue(out.startswith("STOP: "), out)
         self.assertEqual(len(out.strip().splitlines()), 1)
         self.assertEqual(prove.contract_versions(self.root), [])
+
+
+REFROW = {"id": "R-ref-R02", "area": "reference", "kind": "subjective", "mandatory": True,
+          "text": "meets or exceeds reference R02 for: cloud texture and terminator light",
+          "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+          "procedure": "side-by-side at matched view and resolution, independent reviewer"}
+
+
+def with_ref(row=None) -> dict:
+    doc = contract()
+    doc["requirements"].append(copy.deepcopy(row or REFROW))
+    return doc
+
+
+def as_attributes(row, names=("cloud texture", "terminator light"), **over) -> dict:
+    new = copy.deepcopy(row)
+    new.update(comparison="attributes", framing="the film's own shot at its own framing",
+               attributes=[{"name": n, "mandatory": True, "needs_motion": False} for n in names],
+               procedure=sections.REFERENCE_PROCEDURE_ATTRIBUTES, authority="Approved by the owner, 18 December 2026.")
+    new.update(over)
+    return new
+
+
+class ComparisonMethodTests(Base):
+    """Owner, 18 Dec 2026: a reference requirement is compared at a matched view (default) or by attributes."""
+
+    def test_a_requirement_without_the_field_is_matched_view_and_validates_as_before(self):
+        self.assertEqual(prove.comparison_of(REFROW), "matched_view")
+        self.assertEqual(prove.validate_contract(with_ref()), [])
+
+    def test_the_two_forms_validate_and_each_refusal_is_named(self):
+        ok = with_ref(as_attributes(REFROW))
+        self.assertEqual(prove.validate_contract(ok), [])
+
+        def problems(**over):
+            return prove.validate_contract(with_ref(as_attributes(REFROW, **over)))
+        self.assertTrue(any("comparison 'sideways'" in p for p in problems(comparison="sideways")))
+        self.assertTrue(any("needs attributes" in p for p in problems(attributes=[])))
+        self.assertTrue(any("needs a framing" in p for p in problems(framing="")))
+        self.assertTrue(any("keeps the reference threshold unchanged" in p for p in problems(threshold="verdict EXCEEDS")))
+        self.assertTrue(any("'terminator light' is not named in the text" in p
+                            for p in problems(text="meets reference R02 for cloud texture")))
+        stray = with_ref(dict(REFROW, framing="the film's own shot"))
+        self.assertTrue(any("belongs to comparison" in p for p in prove.validate_contract(stray)))
+
+    def test_matched_view_to_attributes_needs_the_owners_words_and_an_authority(self):
+        self.frozen(with_ref())
+        prove.new_version(self.root, "compare R02 by attributes", "root", LATER)
+        edit_contract(self.root, 2, lambda d: d["requirements"].__setitem__(
+            -1, as_attributes(REFROW, authority="")))
+        self.refused("without an authority", prove.freeze, self.root, 2, "root", LATER, owner_quote=OWNER)
+        edit_contract(self.root, 2, lambda d: d["requirements"].__setitem__(-1, as_attributes(REFROW)))
+        self.refused("relaxes v1", prove.freeze, self.root, 2, "root", LATER)
+        got = prove.freeze(self.root, 2, "root", LATER, owner_quote=OWNER)
+        self.assertTrue(any("R-ref-R02 changed" in r and "comparison" in r for r in got["frozen"]["relaxations"]))
+        self.assertEqual(prove.check_frozen(self.root, 2), [])
+
+    def test_a_threshold_changed_with_the_method_and_a_dropped_attribute_are_refused(self):
+        self.frozen(with_ref())
+        prove.new_version(self.root, "compare R02 by attributes", "root", LATER)
+        weaker = as_attributes(REFROW, threshold="verdict COMPARABLE, EXCEEDS or INSUFFICIENT EVIDENCE")
+        edit_contract(self.root, 2, lambda d: d["requirements"].__setitem__(-1, weaker))
+        self.assertTrue(any("threshold" in p for p in
+                            prove.method_problems(prove.load_contract(self.root, 1), prove.load_contract(self.root, 2))))
+        self.refused("keeps the reference threshold unchanged", prove.freeze, self.root, 2, "root", LATER,
+                     owner_quote=OWNER)
+        loud = as_attributes(REFROW, text="meets reference R02 for cloud texture")
+        edit_contract(self.root, 2, lambda d: d["requirements"].__setitem__(-1, loud))
+        self.refused("'terminator light' is not named in the text", prove.freeze, self.root, 2, "root", LATER,
+                     owner_quote=OWNER)
+
+    def test_the_command_check_names_the_missing_authority(self):
+        self.frozen(with_ref())
+        prove.new_version(self.root, "compare R02 by attributes", "root", LATER)
+        edit_contract(self.root, 2, lambda d: d["requirements"].__setitem__(-1, as_attributes(REFROW, authority="")))
+        code, out = run("prove-check", "--root", self.root)
+        self.assertEqual(code, 1)
+        self.assertIn("without an authority", out)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@
             "t": 0.0,
             "zoom": 0.96,
             "centre": [
-              0.4635,
+              0.4695,
               0.5
             ]
           },
@@ -48,7 +48,7 @@
             "t": "end",
             "zoom": 1.0,
             "centre": [
-              0.4635,
+              0.4695,
               0.5
             ]
           }
@@ -119,6 +119,6 @@
       ]
     }
   ],
-  "notes": "Push 0.96 to 1.00 of the plate fitted to the frame, constant rate, centred on the disc: the plate is never upsampled (scale at most 1.0 native on this 1920 plate); below 1.0 the frame shows the plate's own empty space past its edge (allowed only because every border pixel of the plate is black). The marker sits on the lit right limb at position angle 52 degrees and moves with the push. The label and the credit are wrapped into lines that join to the plan strings with single spaces; the credit sits in the lower right margin clear of the disc and above the caption zone.",
+  "notes": "Push 0.96 to 1.00 of the plate fitted to the frame, constant rate, centred on the disc: the plate is never upsampled (scale at most 1.0 native on this 1920 plate); below 1.0 the frame shows the plate's own empty space past its edge (allowed only because every border pixel of the plate is black). The marker sits on the lit right limb at position angle 52 degrees and moves with the push. The label and the credit are wrapped into lines that join to the plan strings with single spaces; the credit sits in the lower right margin clear of the disc and above the caption zone. Fix pass 3 (root's ruling, no exception to the 24 px glyph clearance): the plate centre moves from 0.4635 to 0.4695 (about 11 px of disc to the left) so the label 'Earth: atmosphere' clears the limb by 24 px or more on every frame; the unit stays clear.",
   "questions": []
 }

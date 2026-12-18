@@ -160,7 +160,7 @@
       "unpriced": "context caching, cache storage and any modality or tool without a rate here are unknown prices and are refused",
       "review": {
         "purpose": "eav gemini-review (references/gemini-review.md): an independent, advisory reviewer; every request goes through this ledger as purpose work; limits here are checked before any reservation",
-        "default_model": "gemini-3.1-flash-lite",
+        "default_model": "gemini-3.8-flash",
         "models": {
           "gemini-3.1-flash-lite": {
             "ledger_model_version": "3.1-flash-lite-05-2026",
@@ -199,7 +199,22 @@
               "first_hand": true,
               "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
             },
-            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)",
+            "capability": {
+              "audio": {
+                "status": "validated",
+                "relied_on_for": [
+                  "w1",
+                  "w2",
+                  "w3",
+                  "w5",
+                  "w8"
+                ],
+                "record": "production/audiovisual/earth-stops/voice/gemini-review/narration-listening-20261217.json",
+                "record_sha256": "64f47171f1960e181e4fe4439a32e8e62f51b21ab66e46aefd5658ec67da65fe",
+                "note": "known-answer controls on the Earth narration, 17 Dec 2026 (panel.relied_on_for); other modalities have no record and are refused until a control is run"
+              }
+            }
           },
           "gemini-4-hydrogen": {
             "ledger_model_version": "3.0",
@@ -212,7 +227,21 @@
               "first_hand": true,
               "note": "inputTokenLimit 1048576 and outputTokenLimit 65536 as the API itself reports for this model"
             },
-            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)"
+            "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)",
+            "capability": {
+              "audio": {
+                "status": "validated",
+                "relied_on_for": [
+                  "w1",
+                  "w2",
+                  "w5",
+                  "w8"
+                ],
+                "record": "production/audiovisual/earth-stops/voice/gemini-review/narration-listening-20261217.json",
+                "record_sha256": "64f47171f1960e181e4fe4439a32e8e62f51b21ab66e46aefd5658ec67da65fe",
+                "note": "known-answer controls on the Earth narration, 17 Dec 2026 (panel.relied_on_for); other modalities have no record and are refused until a control is run"
+              }
+            }
           },
           "gemini-4-neon": {
             "ledger_model_version": "3.0",
@@ -240,7 +269,11 @@
         "settings_note": "thinking_level medium and max_output_tokens 8192 since 17 Dec 2026: on the narration known-answer controls (production/audiovisual/earth-stops/voice/gemini-review/) minimal thinking caught none of five planted hearing defects and invented differences on clean takes; with high thinking and a 4096 cap one request ended at MAX_TOKENS with no answer. A setting is part of a review's identity: changing it makes a new review, never a cached one. economy_max_output_tokens 4096 since 17 Dec 2026: at 1024 under medium thinking a five-claim review ended at MAX_TOKENS with no answer (856 thinking tokens; docs/media-studio/gemini/claims-calibration-20261217/); the output cap is a small part of a reservation, which is the model's whole input ceiling",
         "media_resolution": "default",
         "economy_media_resolution": "low",
-        "max_media_seconds": 600
+        "max_media_seconds": 600,
+        "capability_gate": {
+          "enforced": true,
+          "rule": "eav gemini-review run refuses (exit 1, nothing reserved, nothing sent) a model with no validated capability record for the candidate's modality, unless run with --capability-control; the record is the one cited, re-hashed at run time (references/gemini-review.md, known-answer controls)"
+        }
       }
     },
     "runway": {

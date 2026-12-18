@@ -1,0 +1,52 @@
+{
+ "requirement": "R-ref-R03",
+ "reference": {
+  "id": "R03",
+  "sha256": "b39d04f397514c23585bd31a86a5f7de9bcc257d9c90c2d5dc348cd407fe5246"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "r10/run/b8/pl-08_0001.png",
+   "sha256": "2192081d8625ed2bd84645f31597d39b3ff5d5c4aaefcda9266d378b586da02b",
+   "shots": [
+    24
+   ]
+  }
+ ],
+ "framing": "Shot 24 as direction-manifest-v4.md with amendment 7 frames it: plate PL-8 full frame, the view from the same point (400 km above 5 N 40 E) looking east just after sunset, with the plan's slow 2D drift; the lens is the plan's; judged on the plate and again on the finished shot.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the plates)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T05:12:00Z",
+ "attributes": [
+  {
+   "name": "sophisticated twilight gradients",
+   "verdict": "BELOW",
+   "evidence": "960x540 proof (no 1080 plate exists). Display hue run perpendicular to the limb: blue (hue 212) 56 to 23 km, a step to neutral white 15 to 20 km (saturation 0.03 to 0.06, L 220 to 226), pale tan 9 to 14 km, orange 2 to 8 km, red edge under 1 km. The white slab dominates; brightness is flat along the limb (1.09:1 Sun azimuth against 8 deg away) and as bright as the sunlit PL-7 band (227 against 211), so it reads as a daylight limb. Scale-free layering: 1 extremum per column (2.5 per 10 H) against reference R03 at its own scale 2 to 4 (2.5 to 6.8 per 10 H); no cloud-top structure in the low layers."
+  },
+  {
+   "name": "natural atmospheric glow",
+   "verdict": "COMPARABLE",
+   "evidence": "Blue fades smoothly to black from 23 to about 56 km, 1.6 to 3.4 code values per row with no reversal, saturation 0.62 to 0.86; no bloom, nothing clipped (maximum 232)."
+  },
+  {
+   "name": "restrained, realistic limb without artificial outlines",
+   "verdict": "COMPARABLE",
+   "evidence": "No drawn line. Steepest rise above the band peak 3.12 to 3.21 per scale height (the white top at 21.6 to 23 km) against reference R03's 2.04 to 3.06 at its own scale: at the reference's top end, not beyond it by eye at 4x. The red lower edge is the silhouette of the planet (0.7 km)."
+  },
+  {
+   "name": "physically thin limb",
+   "verdict": "COMPARABLE",
+   "evidence": "At 1.345 px per km: lower edge within 2 px (1.5 km) of the predicted horizon (x 480: measured 323, predicted 321 to 324); bright band 0 to 23 km, visible blue to about 56 km: as thin as the air is from 400 km through this lens."
+  },
+  {
+   "name": "no neon halo",
+   "verdict": "COMPARABLE",
+   "evidence": "No glow outside the band, no clipping (max 232), blue saturation at most 0.86 and falling smoothly; no rim brighter than the band."
+  }
+ ],
+ "verdict": "BELOW"
+}

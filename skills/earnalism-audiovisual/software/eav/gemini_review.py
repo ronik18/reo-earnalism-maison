@@ -960,9 +960,37 @@ def bound_exceeded(request, usage, usage_usd, worst_usd) -> bool:
     return usage_usd is not None and worst_usd is not None and Decimal(usage_usd) > Decimal(worst_usd)
 
 
-def _plan(pk, rv, policy, model, max_output_tokens, timeout_s):
+def capability_problem(rv, model, role):
+    """Why `model` has no validated capability record for the candidate's modality, else None. The record is the one the
+    policy cites (known-answer controls, references/gemini-review.md), re-hashed now; nothing here is a second record.
+    Only `capability_gate.enforced: false` (a test fixture) switches it off."""
+    gate = rv.get("capability_gate")
+    if isinstance(gate, dict) and gate.get("enforced") is False:
+        return None
+    modality = MODALITY[role]
+    cap = ((rv.get("models") or {}).get(model) or {}).get("capability")
+    entry = cap.get(modality) if isinstance(cap, dict) else None
+    if not isinstance(entry, dict) or entry.get("status") != "validated" or not entry.get("relied_on_for"):
+        return (f"{model} has no passing capability record for {modality} input: run its known-answer controls first "
+                "(--capability-control) and record the result in the policy, or use a validated model")
+    try:
+        path = (ps.REPO / str(entry.get("record"))).resolve()
+        path.relative_to(ps.REPO.resolve())
+        data = path.read_bytes()
+    except (OSError, ValueError):
+        return f"{model}: the capability record {str(entry.get('record'))[:80]} for {modality} is not readable"
+    if _sha(data) != entry.get("record_sha256") or model.encode() not in data:
+        return f"{model}: the capability record for {modality} changed since it was cited, or does not name the model"
+    return None
+
+
+def _plan(pk, rv, policy, model, max_output_tokens, timeout_s, capability_control=False):
     """The standard request, its worst case and the run's timeout; Refused on any limit."""
-    minfo = model_info(policy, rv, model or rv["default_model"])
+    model = model or rv["default_model"]
+    why = None if capability_control else capability_problem(rv, model, pk["doc"]["candidate"]["role"])
+    if why:
+        raise Refused(why)
+    minfo = model_info(policy, rv, model)
     timeout = rv["timeout_s"] if timeout_s is None else timeout_s
     if not _int(timeout) or timeout < 1 or timeout > TIMEOUT_CEILING_S:
         raise Refused(f"timeout {timeout} s is above the ceiling {TIMEOUT_CEILING_S} s (or not a whole number)")
@@ -1152,14 +1180,15 @@ def identity_finish(ledger, identity, review_id, doc, out, sent=()):
 
 
 def run(packet, out, *, model=None, auth="proxy", on_soft="route", retry=True, ledger=None, policy_path=None,
-        readiness=None, max_output_tokens=None, timeout_s=None, purpose=PURPOSE):
-    """(exit code, result doc or None, printed lines)."""
+        readiness=None, max_output_tokens=None, timeout_s=None, purpose=PURPOSE, capability_control=False):
+    """(exit code, result doc or None, printed lines). capability_control: this run is a known-answer control of the
+    model itself, so the capability gate does not apply to it."""
     lines = []
     try:
         policy = ps.load_policy(policy_path)
         rv = review_policy(policy)
         pk = load_packet(packet, rv)
-        req, worst, timeout = _plan(pk, rv, policy, model, max_output_tokens, timeout_s)
+        req, worst, timeout = _plan(pk, rv, policy, model, max_output_tokens, timeout_s, capability_control)
         if auth not in AUTH_MODES:
             raise Refused(f"auth must be one of {', '.join(AUTH_MODES)}")
         if auth == "env" and not _env_key_present():
@@ -1376,13 +1405,13 @@ def advisory_checks(result_path, expected_candidate_sha256, ledger=None, policy_
 
 # ---------------------------------------------------------------- CLI
 def plan_lines(packet, *, model=None, ledger=None, policy_path=None, readiness=None, max_output_tokens=None,
-               timeout_s=None):
+               timeout_s=None, capability_control=False):
     """(exit code, lines): no reservation, no HTTP."""
     try:
         policy = ps.load_policy(policy_path)
         rv = review_policy(policy)
         pk = load_packet(packet, rv)
-        req, worst, timeout = _plan(pk, rv, policy, model, max_output_tokens, timeout_s)
+        req, worst, timeout = _plan(pk, rv, policy, model, max_output_tokens, timeout_s, capability_control)
     except Refused as e:
         return EXIT_OTHER, [f"STOP: would be refused before any reservation: {r}" for r in e.reasons]
     except (OSError, ValueError) as e:
@@ -1423,7 +1452,7 @@ def cmd(args) -> int:
     if c == "plan":
         code, lines = plan_lines(args.packet, model=args.model, ledger=args.ledger, policy_path=args.policy,
                                  readiness=args.readiness, max_output_tokens=args.max_output_tokens,
-                                 timeout_s=args.timeout_s)
+                                 timeout_s=args.timeout_s, capability_control=args.capability_control)
         print("\n".join(lines))
         from .cli import PROG
         print("Next: " + (f"{PROG} gemini-review run --packet {args.packet} --out <folder>" if code == 0 else
@@ -1433,7 +1462,8 @@ def cmd(args) -> int:
         code, doc, lines = run(args.packet, args.out, model=args.model, auth=args.auth, on_soft=args.on_soft,
                                retry=not args.no_retry, ledger=args.ledger, policy_path=args.policy,
                                readiness=args.readiness, max_output_tokens=args.max_output_tokens,
-                               timeout_s=args.timeout_s, purpose=args.purpose)
+                               timeout_s=args.timeout_s, purpose=args.purpose,
+                               capability_control=args.capability_control)
         print("\n".join(lines))
         from .cli import PROG
         print("Next: " + (f"{PROG} gemini-review check --result {Path(args.out) / RESULT} (advisory only; it approves "
@@ -1468,6 +1498,9 @@ def add_parsers(sub) -> None:
         s.add_argument("--readiness", help="the gemini readiness receipt (default: beside the ledger)")
         s.add_argument("--max-output-tokens", type=int, help="at most the policy's review cap")
         s.add_argument("--timeout-s", type=int, help=f"at most {TIMEOUT_CEILING_S}")
+        s.add_argument("--capability-control", action="store_true",
+                       help="this run is a known-answer control of the model itself: the capability gate (a model "
+                            "with no validated record for the modality is refused) does not apply")
         if name == "run":
             s.add_argument("--out", required=True, help="the review folder (request, response, journal, result)")
             s.add_argument("--auth", choices=AUTH_MODES, default="proxy",

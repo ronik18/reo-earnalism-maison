@@ -1,31 +1,31 @@
 {
  "name": "pl-08",
  "seed": 408,
- "notes": "PL-8: twilight limb from 600 km over 10 N 60 E, heading west (the dusk side, CHOSEN 268 deg), pitch 22 deg (the horizon dips 23.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg, the Sun 8 deg below the limb straight ahead; NASA cloud layer as a low shell with shadows; faint sparse invented stars hidden by the air (round 7); exposure +5.0 stops so the band reads, night floor 0.0006 so the surface under it stays dark.",
+ "notes": "PL-8 (round 10): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading 90 deg), pitch 18.92 deg (the horizon dips 19.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 10 deg; the Sun just set in the east (the film's stopped Earth), straight ahead, 2.0 deg below the hard horizon (subsolar 1.86 S 151.75 E), not drawn; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.0 (the ground past the terminator is unlit; no city lights). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm).",
  "camera": {
   "position": [
-   0.569804,
-   0.933038,
-   -0.03999
+   0.781117,
+   0.680683,
+   -0.237688
   ],
   "target": [
-   5.880231,
-   -6.846297,
-   -3.398756
+   -7.180335,
+   5.850958,
+   2.906122
   ],
-  "lens_mm": 57.42172842362931,
+  "lens_mm": 115.7292795654586,
   "up": [
-   0.520845,
-   0.852869,
-   -0.036554
+   0.734823,
+   0.640342,
+   -0.223601
   ],
   "roll_deg": -25.0
  },
  "sun": {
   "direction": [
-   0.389292,
-   -0.870662,
-   -0.300665
+   -0.820659,
+   0.473078,
+   0.320495
   ],
   "strength": 5.0
  },
@@ -33,7 +33,7 @@
   "tilt_deg": 23.44,
   "azimuth_deg": 0.0
  },
- "start_lon_deg": 60.0,
+ "start_lon_deg": 40.0,
  "spin": {
   "rate_deg_per_s": [
    [
@@ -57,7 +57,7 @@
   "clouds": true,
   "cloud_shadows": true,
   "night_lights": false,
-  "stars": true,
+  "stars": false,
   "atmosphere": false
  },
  "surface": {
@@ -67,10 +67,6 @@
  "water": {
   "roughness_water": 0.6,
   "level_water": 0.05
- },
- "stars": {
-  "strength": 0.25,
-  "density": 0.97
  },
  "night_lights": {
   "soft": true,
@@ -119,14 +115,13 @@
   "disc_inscatter_scale": 0.2,
   "disc_inscatter_power": 2.0,
   "disc_inscatter_limb_cos": 0.12,
-  "night_side_floor": 0.0006,
+  "night_side_floor": 0.0,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": true,
-  "star_ray_extinction_power": 6.0
+  "clouds_in_pass": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 6.0,
+ "exposure": 2.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"
@@ -139,7 +134,7 @@
   "contrast_hi": 0.85,
   "detail_strength": 0.0,
   "interpolation": "catmull_rom",
-  "shell_radius": 1.0005
+  "shell_radius": 1.0015
  },
  "limb_atmosphere": {
   "model": "spectral_ms_v8",
@@ -155,8 +150,8 @@
   "aerosol_ssa": 0.95,
   "aerosol_g": 0.75,
   "strat_tau_550": 0.005,
-  "strat_centre_km": 20.0,
-  "strat_sigma_km": 4.0,
+  "strat_centre_km": 20.5,
+  "strat_sigma_km": 1.5,
   "strat_angstrom": 1.5,
   "strat_g": 0.7,
   "refraction_bending_rad": 0.0201,
@@ -171,7 +166,7 @@
   "glare_halo_weight": 0.5,
   "star_air_lum_lo": 2e-05,
   "star_air_lum_hi": 0.0001,
-  "star_gain": 0.35,
+  "star_gain": 1.0,
   "table_cache": true,
   "sun_radiance_scale": 1.0,
   "sun_bloom_sigma_sun_radii": 0.0,
@@ -181,6 +176,16 @@
   "tone_toe": 1.0,
   "tone_white": 0.95,
   "tone_blue_saturation": 1.0,
-  "night_floor_neutral": false
+  "night_floor_neutral": false,
+  "forward_peak": {
+   "aerosol": {
+    "weight": 0.2,
+    "g_peak": 0.95
+   },
+   "strat": {
+    "weight": 0.1,
+    "g_peak": 0.9
+   }
+  }
  }
 }

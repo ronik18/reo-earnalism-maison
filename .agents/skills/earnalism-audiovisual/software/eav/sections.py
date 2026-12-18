@@ -28,6 +28,16 @@ PROFILE_KEYS = ("id", "name", "role", "allocation", "allocation_note", "prior_sh
 REFERENCE_THRESHOLD = "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass"
 REFERENCE_PROCEDURE = ("side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / "
                        "EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only")
+# The second method (owner, 18 Dec 2026): the reference is a benchmark for named qualities, and the film's own shot is
+# judged at its own framing. The threshold is the same; only the procedure differs. See references/reference-comparison.md.
+COMPARISONS = ("matched_view", "attributes")
+REFERENCE_PROCEDURE_ATTRIBUTES = (
+    "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an "
+    "independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / "
+    "INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a "
+    "mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; "
+    "stills support still attributes only (eav ref-compare check)")
+ATTRIBUTE_KEYS = ("name", "mandatory", "needs_motion")
 
 
 class ProfilesError(ValueError):
@@ -49,6 +59,63 @@ def _twice(ids) -> list:
 
 def _num(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
+
+
+def attribute_problems(attributes, framing) -> list:
+    """Why an `attributes` list and a `framing` sentence are not a sound attribute-mode comparison, as phrases; []
+    when they are. Each attribute is {name, mandatory (default true), needs_motion (default false)}; names are unique
+    and at least one attribute is mandatory, so an overall verdict can never rest on nothing."""
+    problems = []
+    if not _text(framing):
+        problems.append("attribute comparison needs a framing: one sentence saying which picture of the film is judged")
+    if not isinstance(attributes, list) or not attributes:
+        return problems + ["attribute comparison needs attributes: a non-empty list"]
+    names = []
+    for a in attributes:
+        if not isinstance(a, dict):
+            problems.append("every attribute must be an object {name, mandatory, needs_motion}")
+            continue
+        problems += [f"attribute {a.get('name')!r} has unknown key {k!r}" for k in sorted(a) if k not in ATTRIBUTE_KEYS]
+        if not _text(a.get("name")):
+            problems.append("an attribute has no name")
+        names.append(_text(a.get("name")))
+        for key in ("mandatory", "needs_motion"):
+            if key in a and not isinstance(a[key], bool):
+                problems.append(f"attribute {a.get('name')!r}: {key} must be true or false")
+    problems += [f"attribute {n!r} is listed twice" for n in _twice(names) if n]
+    if not any(isinstance(a, dict) and a.get("mandatory", True) is True for a in attributes):
+        problems.append("at least one attribute must be mandatory")
+    return problems
+
+
+def normalise_attributes(attributes) -> list:
+    """The attributes as full objects {name, mandatory, needs_motion}: a bare string is a mandatory still-capable
+    attribute. ProfilesError when the list is not sound."""
+    out = [{"name": a, "mandatory": True, "needs_motion": False} if isinstance(a, str) else
+           ({"name": a.get("name"), "mandatory": a.get("mandatory", True), "needs_motion": a.get("needs_motion", False)}
+            if isinstance(a, dict) else a) for a in (attributes if isinstance(attributes, list) else [])]
+    problems = attribute_problems(out if out else attributes, "x")
+    if problems:
+        raise ProfilesError("; ".join(problems))
+    return [{"name": _text(a["name"]), "mandatory": a["mandatory"], "needs_motion": a["needs_motion"]} for a in out]
+
+
+def attribute_requirement(reference, attributes, framing) -> dict:
+    """A mandatory requirement R-ref-<id> for `reference` (a dict with id and teaches) in attribute mode: the same
+    threshold as a matched-view row, the attribute procedure, the attributes and the framing. Its text names every
+    attribute, so a later version cannot drop one unseen. Example, in a contract:
+      {"id": "R-ref-R02", "area": "reference", "kind": "subjective", "mandatory": true, "comparison": "attributes",
+       "framing": "the film's own full-disc shot of Earth", "attributes": [{"name": "cloud texture", "mandatory": true,
+       "needs_motion": false}], "text": "...", "threshold": REFERENCE_THRESHOLD, "procedure": REFERENCE_PROCEDURE_ATTRIBUTES}"""
+    attrs = normalise_attributes(attributes)
+    if not _text(framing):
+        raise ProfilesError("attribute comparison needs a framing")
+    names = ", ".join(a["name"] for a in attrs)
+    return {"id": f"R-ref-{reference['id']}", "area": "reference", "kind": "subjective", "mandatory": True,
+            "comparison": "attributes", "framing": _text(framing), "attributes": attrs,
+            "text": f"meets or exceeds reference {reference['id']} for these attributes, judged on the film's own shot "
+                    f"at its own framing ({_text(framing)}): {names}. Reference teaches: {reference['teaches']}",
+            "threshold": REFERENCE_THRESHOLD, "procedure": REFERENCE_PROCEDURE_ATTRIBUTES}
 
 
 def _gate_problems(where, gates, ids=None) -> list:
@@ -99,7 +166,9 @@ def _profile_problems(p, position) -> list:
     for r in refs:
         rid = r.get("id")
         problems += [f"{where}: reference {rid} has unknown key {k!r}" for k in sorted(r)
-                     if k not in ("id", "teaches", "credit", "source_url")]
+                     if k not in ("id", "teaches", "credit", "source_url", "attributes", "framing")]
+        if "attributes" in r or "framing" in r:
+            problems += [f"{where}: reference {rid} {m}" for m in attribute_problems(r.get("attributes"), r.get("framing"))]
         for key in ("id", "teaches", "credit"):
             if not _text(r.get(key)):
                 problems.append(f"{where}: reference {rid} has no {key}")
@@ -237,7 +306,8 @@ def contract_seed(section_id, path=None) -> dict:
     scorecard                   the rubric as {threshold, dimension_floor_pct, dimensions}
     gates                       the seven common hard gates (C7, release, is the owner's)
     rejection_criteria          one per hard gate, common and the section's, as X-<gate id>
-    reference_requirements      one mandatory requirement per reference, R-ref-<id>
+    reference_requirements      one mandatory requirement per reference, R-ref-<id> (matched view, unless the
+                                profile's reference lists attributes and a framing: then attribute mode)
     notes                       the baseline rule and the calibration caveat, as the contract's notes"""
     doc, p = load(path), profile(section_id, path)
     rubric, common = doc["rubric"], doc["common"]["hard_gates"]
@@ -245,7 +315,8 @@ def contract_seed(section_id, path=None) -> dict:
              for g in common]
     rejections = [{"id": f"X-{g['id']}", "text": f"{g['name']}: {g['text']}"} for g in common]
     rejections += [{"id": f"X-{g['id']}", "text": f"{p['name']}: {g['text']}"} for g in p["hard_gates"]]
-    requirements = [{"id": f"R-ref-{r['id']}", "area": "reference", "kind": "subjective", "mandatory": True,
+    requirements = [attribute_requirement(r, r["attributes"], r["framing"]) if "attributes" in r else
+                    {"id": f"R-ref-{r['id']}", "area": "reference", "kind": "subjective", "mandatory": True,
                      "text": f"meets or exceeds reference {r['id']} for: {r['teaches']}",
                      "threshold": REFERENCE_THRESHOLD, "procedure": REFERENCE_PROCEDURE}
                     for r in references_for(section_id, path)]

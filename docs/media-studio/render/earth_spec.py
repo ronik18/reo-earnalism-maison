@@ -35,6 +35,11 @@ DATA_FILES = {
     "day_8k_june_ice": "day_8192_june_ice.png",     # round 8 part 2: day_8k_june with the 2002 Blue Marble sea ice over water (derive_sea_ice.py; PL-6)
     "day_8k_ice": "day_8192_ice.png",               # round 8e: day_8k (January 2004) with the same 2002 sea ice over water (derive_sea_ice.py; PL-13 opt-in)
     "clouds": "cloud_combined_2048.tif",            # NASA cloud_combined, 2048 x 1024 greyscale composite, as fetched
+    "clouds_8k": "clouds_composite_8192.png",       # round 9 (ref-r04-close only): an 8192 x 4096 cloud composite DERIVED ON THE SECOND HOST
+                                                    # (an estimate recovered from a public-domain Blue Marble source; NOT NASA's cloud
+                                                    # layer). Equirectangular, longitude -180 at the left edge, north up, 8-bit, single
+                                                    # channel (or RGB with equal channels), values used as stored, as cloud_combined_2048.
+                                                    # Not in this container; a shot naming it needs the file in the data directory.
     "night": "night_lights.jpg",                    # Commons copy of NASA Earth Observatory's Black Marble 2012 (assets.md, 10)
     "night_soft": "night_soft.png",                 # derived locally from the night map, see derive_night_soft.py
     "water_mask": "water_mask.png",                 # derived locally from the 8k day map, see derive_water_mask.py
@@ -239,7 +244,7 @@ def validate(spec, data_dir=None, require_files=True):
             "allow_procedural_clouds": _bool("maps.allow_procedural_clouds", mp.get("allow_procedural_clouds", False))}
     if maps["day"] not in DAY_MAPS:
         raise SpecError(f"maps.day: must be one of {list(DAY_MAPS)}")
-    for role, want in (("clouds", ("clouds",)), ("night", ("night",)), ("water_mask", ("water_mask", "water_mask_capped"))):
+    for role, want in (("clouds", ("clouds", "clouds_8k")), ("night", ("night",)), ("water_mask", ("water_mask", "water_mask_capped"))):
         if maps[role] not in want:
             raise SpecError(f"maps.{role}: only {list(want)} registered")
     out["maps"] = maps

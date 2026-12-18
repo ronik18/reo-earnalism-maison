@@ -24,7 +24,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 1                       # raise when a gate's rule changes: an older decision is then stale
+RULES = 2                       # raise when a gate's rule changes: an older decision is then stale (2: origin and ownership claim)
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -35,6 +35,14 @@ ASSET_KINDS = ("visual", "data", "font", "model", "voice", "music", "sound")
 ASSET_FIELDS = ("id", "kind", "used_in", "source_url", "licence", "licence_evidence", "commercial_use", "regions",
                 "attribution", "ai_generated")
 HEARERS = ("listener", "audio_model")
+# What a music or sound row is and what ownership it claims (references/release-compliance.md, "Origin and ownership").
+ORIGINS = ("human_authored", "ai_generated", "ai_assisted", "script_synthesised", "third_party_licensed", "public_domain")
+OWNERSHIP_CLAIMS = ("none_asserted", "owner_authorised_use", "licensed_use", "dedicated_cc0", "exclusive_owned")
+MODEL_MADE = ("ai_generated", "ai_assisted")          # origins that need the full model-output evidence below
+SOUND_KINDS = ("music", "sound")
+CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
+PLATFORMS = ("youtube", "instagram")
+GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -163,7 +171,123 @@ def _asset_problems(reader, row):
             status, opens = "HOLD", opens + [f"{ident}: its generation record changed since it was recorded"]
     if not isinstance(row.get("ai_generated"), bool):
         status, opens = "HOLD", opens + [f"{ident}: ai_generated is not stated"]
-    return status, opens
+    o_status, o_opens = _origin_problems(reader, row, ident)
+    return _worst([status, o_status]), opens + o_opens
+
+
+def _bound_file(reader, ident, what, entry):
+    """Open items when `entry` ({path, sha256}) is not a file on record with that hash, still unchanged."""
+    if not isinstance(entry, dict) or not _SHA.match(str(entry.get("sha256"))) or not reader.note(str(entry.get("path") or "")):
+        return [f"{ident}: {what} is not on file with its hash"]
+    if reader.seen[entry["path"]] != entry["sha256"]:
+        return [f"{ident}: {what} changed since it was recorded"]
+    return []
+
+
+def _text(value) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _generation_problems(reader, ident, rec):
+    """The generation record of a model-made sound: model id and revision, weight hashes, seed, prompt, steps and the
+    output's sha256, read from the file the row names."""
+    p = reader.path(str(rec.get("path") or "")) if isinstance(rec, dict) else None
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8")) if p else None
+    except (OSError, ValueError):
+        doc = None
+    if not isinstance(doc, dict):
+        return [f"{ident}: the generation record is not a readable JSON object"]
+    if "model" not in doc and "repo" in doc:
+        doc = {**doc, "model": doc["repo"]}
+    bad = [k for k in GENERATION_KEYS if doc.get(k) in (None, "", [], {})]
+    if isinstance(doc.get("weight_sha256"), dict) and not all(_SHA.match(str(v)) for v in doc["weight_sha256"].values()):
+        bad.append("weight_sha256")
+    if not _SHA.match(str(doc.get("output_sha256"))) and "output_sha256" not in bad:
+        bad.append("output_sha256")
+    return [f"{ident}: the generation record lacks {', '.join(sorted(set(bad)))}"] if bad else []
+
+
+def _origin_problems(reader, row, ident):
+    """(status, open items) of a row's origin and ownership claim. FAIL: a record that says model output is human-made or
+    exclusively owned. HOLD: anything required and missing. Never PASS on a licence label alone."""
+    kind, ai = row.get("kind"), row.get("ai_generated")
+    origin, claim = row.get("origin"), row.get("ownership_claim")
+    required = kind in SOUND_KINDS or ai is True
+    if not required and origin is None and claim is None:
+        return "PASS", []
+    status, opens = "PASS", []
+
+    def hold(msg):
+        nonlocal status
+        status = _worst([status, "HOLD"])
+        opens.append(f"{ident}: {msg}")
+
+    def fail(msg):
+        nonlocal status
+        status = "FAIL"
+        opens.append(f"{ident}: {msg}")
+
+    for name, value, allowed in (("origin", origin, ORIGINS), ("ownership_claim", claim, OWNERSHIP_CLAIMS)):
+        if value is None:
+            if required:
+                hold(f"{name} is not stated")
+        elif value not in allowed:
+            hold(f"{name} {value!r} is not one of {', '.join(allowed)}")
+    if ai is True and origin == "human_authored":
+        fail("model output is recorded as human-authored")
+    if ai is True and claim == "exclusive_owned":
+        fail("model output is recorded as exclusively owned")
+    if origin in MODEL_MADE and ai is False:
+        fail(f"origin is {origin} but ai_generated is false")
+    if ai is True and origin == "script_synthesised":
+        fail("a model's output is recorded as made by deterministic code")
+    if ai is True and origin == "public_domain":
+        hold("model output is not accepted as public domain without evidence of its own")
+    words = row.get("owner_words")
+    if claim == "dedicated_cc0" and origin in ("script_synthesised", "human_authored") + MODEL_MADE \
+            and not (isinstance(words, dict) and _text(words.get("quote")) and _text(words.get("at"))):
+        hold("a CC0 dedication by Earnalism itself is the owner's decision: it needs the owner's own words (owner_words: "
+             "quote and at); a third party's dedication, with its evidence, is not affected")
+    if claim == "exclusive_owned":
+        missing = _bound_file(reader, ident, "the ownership evidence", row.get("ownership_evidence"))
+        if missing:
+            status, opens = _worst([status, "HOLD"]), opens + missing
+    if kind not in SOUND_KINDS or status == "FAIL" or origin not in MODEL_MADE + ("script_synthesised",):
+        return status, opens
+    if origin == "script_synthesised":
+        more = _bound_file(reader, ident, "the generating script", row.get("generating_script"))
+        if claim not in ("dedicated_cc0", "owner_authorised_use"):
+            more.append(f"{ident}: a script-made sound needs ownership_claim dedicated_cc0 or owner_authorised_use")
+        words = row.get("owner_words")
+        if not isinstance(words, dict) or not _text(words.get("quote")) or not _text(words.get("at")) \
+                or not reader.note(str(words.get("record") or "")):
+            more.append(f"{ident}: the owner's words (quote, date, record on file) are not cited")
+        return _worst([status, "HOLD" if more else "PASS"]), opens + more
+    more = []         # a model-made sound; the licence as read and the licence itself are checked for every row above
+    rec = row.get("generation_record")
+    more += _bound_file(reader, ident, "the generation record", rec)
+    if not more:
+        more += _generation_problems(reader, ident, rec)
+    if row.get("commercial_use") == "yes" and not _text(row.get("commercial_use_clause")):
+        more.append(f"{ident}: the licence clause that allows commercial use is not quoted (commercial_use_clause)")
+    cid = row.get("content_id")
+    if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
+            or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
+        more.append(f"{ident}: no Content ID check is recorded (checked, method, result, at)")
+    elif cid["result"] == "match":
+        status = "FAIL"
+        opens.append(f"{ident}: the Content ID check recorded a match")
+    elif cid["result"] == "inconclusive":
+        more.append(f"{ident}: the Content ID check was inconclusive")
+    mon = row.get("monetisation")
+    if not isinstance(mon, dict) or not all(_text(mon.get(p)) for p in PLATFORMS):
+        more.append(f"{ident}: no monetisation note for each of {', '.join(PLATFORMS)}")
+    if row.get("attribution") is None and not _text(row.get("attribution_reason")):
+        more.append(f"{ident}: attribution is null without a reason (attribution_reason)")
+    if not _text(row.get("restrictions")):
+        more.append(f"{ident}: redistribution and synchronisation limits are not recorded (restrictions)")
+    return _worst([status, "HOLD" if more else "PASS"]), opens + more
 
 
 def _prove_gate(reader, root, film_sha):
@@ -307,6 +431,13 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
         if disc.get("synthetic_voice") is False and any(r.get("kind") == "voice" and r.get("ai_generated") is True
                                                         for r in good):
             status, opens = "FAIL", opens + ["the voice is recorded as AI-generated and the disclosure says it is not"]
+        made = [r for r in good if r.get("kind") in SOUND_KINDS and (r.get("ai_generated") is True
+                                                                       or r.get("origin") in MODEL_MADE)]
+        if made and disc.get("synthetic_music_or_sound") is False:
+            status, opens = "FAIL", opens + ["music or sound is recorded as model-made and the disclosure says it is not"]
+        elif made and disc.get("synthetic_music_or_sound") is not True:
+            status, opens = _worst([status, "HOLD"]), opens + ["model-made music or sound is not disclosed "
+                                                              "(synthetic_music_or_sound)"]
         for row in good:
             line = row.get("attribution")
             if line and line not in credits:
@@ -314,6 +445,8 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
         if assets is None:
             status, opens = _worst([status, "HOLD"]), opens + ["no assets record to check the credits against"]
         disclosure = {k: disc.get(k) for k in ("synthetic_voice", "synthetic_or_altered_picture", "platform_label")}
+        if "synthetic_music_or_sound" in disc:
+            disclosure["synthetic_music_or_sound"] = disc["synthetic_music_or_sound"]
         attribution = [str(c) for c in credits]
         gates.append(_gate("disclosure.attribution", status, [dsrc, asrc], opens))
 

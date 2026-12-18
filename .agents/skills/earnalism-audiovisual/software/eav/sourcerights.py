@@ -16,6 +16,7 @@ REGION_STATUS = {"public_domain": "public_domain", "owner_licence": "licensed", 
 DRAFT_MARKERS = ("DRAFT_PENDING_OWNER_APPROVAL", "DRAFT")
 REPO = Path(__file__).resolve().parents[4]   # same checkout as make.REPO (not imported: make will import this module)
 POLICY = REPO / "contracts" / "publication-policy.json"
+COMMISSIONED_BASIS = "commissioned_ai_assisted"   # NOT in BASES: it clears no region and no film pipeline accepts it
 TEMPLATE_FIELDS = ("schema", "basis", "by", "quote", "at", "input_sha256", "regions", "evidence", "licence",
                    "owner_approval")
 
@@ -194,4 +195,78 @@ def verify_clearance(clearance: dict, *, policy_path=POLICY, base=None) -> list[
         was = clearance.get("regions") or []
         reasons.append(f"policy_sha256 {clearance.get('policy_sha256')} != the policy now ({policy_sha}); "
                        f"regions then {was}, now {wl}; added {sorted(set(wl) - set(was))}")
+    return reasons
+
+
+def check_commissioned(evidence_path, input_sha256: str) -> dict:
+    """Verify the owner's evidence for an original script Earnalism commissioned and directed through its AI-assisted
+    workflow (basis `commissioned_ai_assisted`). `commissioned` is present only when ok.
+
+    It records the owner's authorisation to proceed and nothing more: `ownership_claim` is `none_asserted`, `exclusive`
+    is false, no region is cleared or owned (`regions_cleared` is always []), and the basis is not in BASES, so `check`,
+    `init` and `make` never accept it as a clearance. Region eligibility stays the release gate's own decision
+    (references/release-compliance.md). It is read by the scene-less music and sound job of a title that has no
+    third-party source text (`eav init-original`)."""
+    ep = Path(evidence_path)
+    if ep.is_symlink() or not ep.is_file():
+        return {"ok": False, "commissioned": None, "reasons": [f"evidence {ep} is not a plain file"]}
+    ep = ep.resolve()
+    try:
+        raw = ep.read_text(encoding="utf-8")
+        d = json.loads(raw)
+    except (OSError, ValueError) as e:
+        return {"ok": False, "commissioned": None, "reasons": [f"evidence {ep} unreadable: {e}"]}
+    if not isinstance(d, dict):
+        return {"ok": False, "commissioned": None, "reasons": [f"evidence {ep} is not an object"]}
+    reasons = []
+    if d.get("schema") != SCHEMA:
+        reasons.append(f"schema must be {SCHEMA}, got {d.get('schema')!r}")
+    for m in DRAFT_MARKERS:
+        if m in raw:
+            reasons.append(f"draft marker {m} in the evidence file; the owner has not approved it")
+            break
+    if d.get("basis") != COMMISSIONED_BASIS:
+        reasons.append(f"basis must be {COMMISSIONED_BASIS}, got {d.get('basis')!r}")
+    for k in ("by", "quote", "at"):
+        if not isinstance(d.get(k), str) or not d[k].strip():
+            reasons.append(f"{k} is empty (the owner's authorising words, who and when)")
+    if d.get("input_sha256") != input_sha256:
+        reasons.append(f"input_sha256 {d.get('input_sha256')} != this script {input_sha256}")
+    if d.get("ownership_claim") != "none_asserted":
+        reasons.append("ownership_claim must be none_asserted: this basis authorises use, it asserts no ownership")
+    if d.get("exclusive") is not False:
+        reasons.append("exclusive must be false")
+    if d.get("third_party_source_text") is not False:
+        reasons.append("third_party_source_text must be false: a title built on another's text needs its own clearance")
+    if d.get("regions"):
+        reasons.append("a commissioned basis clears no region; region eligibility is the release gate's decision")
+    p = _file_sha_problem(ep, d.get("record"), "record (the owner's words as kept)")
+    if p:
+        reasons.append(p)
+    if reasons:
+        return {"ok": False, "commissioned": None, "reasons": reasons}
+    return {"ok": True, "reasons": [], "commissioned": {
+        "basis": COMMISSIONED_BASIS, "ownership_claim": "none_asserted", "exclusive": False, "regions_cleared": [],
+        "evidence_path": stored_path(ep), "evidence_sha256": sha256_file(ep), "input_sha256": input_sha256,
+        "by": d["by"], "at": d["at"], "quote": d["quote"], "record": dict(d["record"])}}
+
+
+def verify_commissioned(block, *, base=None) -> list[str]:
+    """Re-check a commissioned block against the files as they are now. [] means it still holds."""
+    if not isinstance(block, dict) or block.get("basis") != COMMISSIONED_BASIS:
+        return [f"basis must be {COMMISSIONED_BASIS}"]
+    if not block.get("evidence_path") or not block.get("input_sha256"):
+        return ["the commissioned block lacks evidence_path or input_sha256"]
+    ep = resolve_stored(block["evidence_path"], base)
+    res = check_commissioned(ep, block["input_sha256"])
+    reasons = list(res["reasons"])
+    try:
+        now = sha256_file(ep)
+    except OSError:
+        now = None
+    if now != block.get("evidence_sha256"):
+        reasons.append(f"evidence_sha256 {block.get('evidence_sha256')} != the file now ({now}); the owner must re-authorise")
+    if block.get("ownership_claim") != "none_asserted" or block.get("exclusive") is not False \
+            or block.get("regions_cleared") != []:
+        reasons.append("the block asserts ownership, exclusivity or a cleared region, which this basis never does")
     return reasons

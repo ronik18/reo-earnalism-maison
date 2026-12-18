@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T03:29:50Z",
+ "updated_at": "2026-12-18T04:24:50Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -322,6 +322,41 @@
    "gpu": null,
    "handoff": "PR 136 comment 7821247811; branch codex/earth-support-20261217 at c35e2391; dispositions in supervision/CODEX_FINDINGS.md",
    "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
+  },
+  {
+   "id": "WS-F",
+   "title": "Permanent legal, copyright, ethical representation and commercial publication contract: compliance implementation and evidence collection",
+   "requirements": [
+    "owner instruction H (18 December 2026)",
+    "owner clarifications A item 5 (compliance records, PASS/HOLD/FAIL)",
+    "owner authorization G items 2 and 3 (script and music rights evidence)",
+    "U21, U26 (publication authority, platform policy)"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d1673e87",
+   "branch": "codex/release-compliance-20261218 (isolated; named by Codex in PR 136 comment 7829961079; not yet on the remote)",
+   "claimed_paths": [
+    "production/audiovisual/compliance/**"
+   ],
+   "acceptance": "F-1: the contract text, versioned, with every obligation traceable to a check, a record or a named human decision; nothing in it stated as legal advice or as a worldwide clearance. F-2: evidence records by hash for copyright provenance, literary adaptations (source edition, public-domain status per territory), AI-generated and AI-assisted assets (provider and model licence, generation record, disclosure), truthful representation (no NASA endorsement, no invented footage shown as real, synthetic-content labels), cultural sensitivity review, YouTube monetisation and Instagram rules, each dated and sourced from the platform's or rights holder's own page. F-3: the website's six-region whitelist (contracts/publication-policy.json) and the reach of social publication are kept as two separate questions; a film on YouTube or Instagram is treated as visible everywhere unless a platform restriction is set and verified. F-4: no unresolved material rights or compliance issue can reach publication: every obligation maps to a gate of eav/releasegate.py or to a refusal in the release path, proven by adversarial tests; a missing, stale or unreadable record is HOLD or FAIL, never PASS. F-5: the principal's independent architectural and adversarial review has no open High finding.",
+   "dependencies": [
+    "the music-rights hand-back on the work branch (base for Codex's branch)",
+    "WS-D release path (must call the gate itself, findings CR-05 to CR-07)",
+    "contracts/publication-policy.json (root integration; read only)",
+    "the mirror .agents/skills/earnalism-audiovisual/ stays with the integration owner: Codex edits skills/ only and the mirror is synced at integration"
+   ],
+   "status": "2026-12-18T04:24Z: Codex accepted implementation (PR 136 comment 7829961079) and asked for exclusive ownership of eav/releasegate.py, tests/test_releasegate.py, one new helper eav/publication_contract.py with its tests, and references/release-compliance.md. GRANTED IN PRINCIPLE by the integration owner, effective at the commit that lands the music-rights writer's hand-back (that writer is editing releasegate.py now; one writer at a time). Until that commit is named here Codex is read-only on those files. The principal's first adversarial review of the gate and release path is filed (supervision/compliance-review-20261218.md: 4 P0 in structure, 8 P1, 6 P2; no title is near release, every real title is HOLD and no automated upload exists). Codex reports its own read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots and a literary edition and rights-chain review; they are reused, not repeated, once they are on a branch. 2026-12-18T04:43Z: Codex reports (PR 136 comment 7830426328) the WS-D verifier boundaries implemented on its branch (its own four files) and asks for the manual publishing boundary of finding CR-01. GRANTED IN PRINCIPLE at the same hand-over commit as the gate files: eav/social.py, eav/packaging.py, eav/promo.py and their three test files, for one canonical verify_publication guard built on the gate's own verification (same eleven gates, no second framework, no Instagram transport, draft assembly and render preparation stay unblocked). eav/cli.py stays with the integration owner: Codex proposes the exact hook lines for the export commands and root applies them at integration.",
+   "next_action": "Claude: commit the music-rights hand-back, then add the four skill paths to claimed_paths with that commit as base and say so on PR 136; review Codex's delivery (second independent review before integration); sync the mirror at integration. Codex: push its review, snapshots and rights-chain records; implement against the findings of both reviews; raise the gate's rules version so older PASS decisions cannot verify under the new checks.",
+   "blocker": "none",
+   "evidence": [
+    "docs/media-studio/OWNER_AMENDMENTS_20261218.md section H",
+    "docs/media-studio/supervision/compliance-review-20261218.md",
+    "PR 136 comments 7829961079 (Codex) and 7830071212 (Claude)"
+   ],
+   "gpu": "none",
+   "handoff": "hand-back on the PR 136 thread naming commit, files, tests and counts; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md",
+   "integration": "records and contract text merge from Codex's branch after review; gate and skill changes are made by the integration owner only"
   }
  ]
 }

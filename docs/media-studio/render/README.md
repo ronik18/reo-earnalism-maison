@@ -105,6 +105,183 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 10: R04 close view on the 8192 composite, PL-7 and PL-8 at a longer lens (18 December 2026, 04:14 to 05:00 UTC)
+
+Maker's notes, not a review; an independent reviewer judges the result. Scratch outputs in `r10/` (not in git).
+
+**R04 close view.** The derived 8192 cloud composite (`clouds_composite_8192.png`, sha256 `edf908c0…3f09`, 8192 x 4096, 8-bit grey)
+was checked against the 2048 map: box-reduced, correlation 0.998 at zero longitude shift (180 deg roll 0.12, north-south flip 0.19), so
+the left edge is -180 and north is up, as `clouds_8k` requires. A 480 x 270 proof of the committed `ref-r04-close.json` (round 9 view
+over the Arabian Sea) kept the framing (planet-mask overlap with R04 0.83 as predicted; analytic mask against the render 0.991) but lay
+under the heaviest cover of the map. Turning the view about the spin axis changes no framing or lighting geometry, so the longitude
+was chosen by the map: for each 10 deg turn, over the footprint the shot's own rays see, the share of opaque cloud (alpha > 0.7 by the
+shot's own opacity mapping), clear (alpha < 0.15) and land (water mask). Turn 0 had opaque 0.131, clear 0.374. Four candidates were
+rendered at 480 x 270 with the 8192 map and root picked turn -170: camera over 6 S 82 W, aim 14 N 106 W, subsolar 10 N 124 W (Mexico,
+the Gulf of Mexico, Cuba, Central America, the eastern Pacific; opaque 0.037, clear 0.562, land 0.259). Turns that put Iberia and
+north-west Africa (the reference's own ground) in frame were excluded. `author_shots.py` holds the turn as `R04_TURN`; the shot file
+differs from the rendered candidate only in render size and notes. Clouds are the reviewer's to judge.
+
+**PL-7 and PL-8: root cause and the one change.** Round 9 drew the limb at about 1.3 px per km at 1080 (20 deg vertical field, range to
+the limb 2293 km), so the lit air was about 50 px tall and no layer could resolve. Round 10 changes the lens, not the model: vertical
+field 10 deg (lens 115.7 mm on the 36 mm sensor), **2.68 px per km at the limb at 1920 x 1080** (1.34 at the 960 x 540 proofs). One
+structural change with a physical basis: the stratospheric aerosol (Junge) layer, already in the model as a broad Gaussian (centre 20
+km, sigma 4 km), made thin: centre 20.5 km, sigma 1.5 km (about 18 to 23 km), optical depth unchanged at 0.005 at 550 nm, the background
+(non-volcanic) value inside the 0.002 to 0.01 range reported from SAGE II and later limb measurements (Thomason and others; the layer
+itself after Junge, 1961). Multiple scattering was already on (`spectral_ms_v8`); the tropospheric haze (tau 0.1, 1.2 km scale height)
+was not changed. Cloud tops at the limb were not tried: the existing `cloud_tops` key is a heightfield of the same 2048 map, not a
+truthful cheap occluder at this scale.
+
+Numbers for the plan rows (1920 x 1080):
+
+| plate | vertical field | px per km at the limb | limb height (from the bottom, centre column) | planet share of the frame | Sun | lit band (rows above 25 per cent of the band peak) |
+|---|---|---|---|---|---|---|
+| PL-7 | 10 deg | 2.68 | 45.0 per cent | 44.1 per cent | centre 0.3 deg above the hard horizon, 4 deg right of the heading (disc 57 px across at 1080) | 10 per cent of the height |
+| PL-8 | 10 deg | 2.68 | 40.1 per cent (rolled -25 deg) | 39.1 per cent | 2.0 deg below the hard horizon, straight ahead | 11 per cent of the height |
+
+PL-7: heading 270, pitch 19.32 (dip 19.82, limb at 45 per cent), Sun azimuth offset 4 deg (8 deg would sit at the edge of the narrower
+field), exposure 1.0, subsolar 2.08 N 69.81 W (declination as late March or mid-September). PL-8: heading 90, pitch 18.92, roll -25,
+exposure 2.0, subsolar 1.86 S 151.75 E, no stars, ground black.
+
+Proofs at 960 x 540, measured with the round 9 implementation of the reviewer's rules (the Sun/25 deg measure falls outside the narrower
+frame; Sun/8 is measured on the side that stays in frame). Exposure variants are regrades of the same linear render.
+
+| plate | round | setting | Sun/8 | band extrema (3 columns) | hue zones | clipped beyond 3 Sun radii | fade reversals | horizon predicted / measured |
+|---|---|---|---|---|---|---|---|---|
+| PL-7 | before (round 9 q7b, 20 deg) | | 1.109 | 0/0/0 | 3 | 1683 | 0 | 307.4 / 309 |
+| PL-7 | 1 (a7) | 10 deg, thin Junge layer, exposure 2.75 | 1.075 | 1/1/2 | 3/3/2 | 5752 | 0 | |
+| PL-7 | 1 regrades | exposure 1.75 / 1.0 / 0.25 | 1.163 / 1.263 / 1.422 | 2/1/3, 2/1/3, 1/1/3 | 3 to 5 | 331 / 0 / 0 | 0 | |
+| PL-7 | 2 (b7x, ablation) | exposure 1.0, the round 9 broad layer | 1.343 | 0/0/2 | 3/3/5 | 0 | 0 | |
+| PL-7 | 2 (b7, chosen) | exposure 1.0, thin Junge layer | 1.263 | 2/1/3 | 3/3/5 | 0 | 0 | 303.5 / 314 (see below) |
+| PL-8 | before (round 9 q8d, Sun 3 below, 20 deg) | | about 1.03 | 0/1/0 | 3 | 0 | 0 | 497.4 / 497 |
+| PL-8 | 1 (a8) | 10 deg, thin Junge layer, exposure 4.0 | 1.054 | 0/0/0 | 3 | 0 | 1 | 487.2/323.6/181.2 against 486/323/180 |
+| PL-8 | 1 regrades (chosen: 2.0) | exposure 3.0 / 2.0 / 1.0 | 1.082 / 1.128 / 1.215 | 1/0/0, 1/0/0, 1/1/0 | 3 | 0 | 0 or 1 | |
+| PL-8 | 2 (b8) | Sun 1.0 deg below, exposure 2.0 | 1.090 | 1/1/0 | 3 | 0 | 0 or 1 | 487.2/323.6/181.2 against 485/323/179 |
+
+The ablation shows the PL-7 band extrema away from the Sun come from the thin Junge layer (2/1 with it, 0/0 without). The PL-7 edge row
+measured below the predicted horizon at x = 150 is lit ground: with the Sun up, the ground near the limb toward the Sun is in low
+daylight. Looked at, at film framing and at 390 px: PL-7 reads as blue, a pale band, a faint thin dark line, then orange and deeper
+orange layers with the Sun just clear; PL-8 reads as blue over a near-white band over thin orange, still a day-like limb.
+
+**Result.** PL-7 passes, by this measure, each attribute that was BELOW (layering: extrema at every column; sunrise: Sun/8 up from
+1.109 to 1.263 with nothing clipped beyond 3 Sun radii; scattering: smooth fade, no reversals), so it was rendered once at 1920 x 1080
+into `render/plates7/pl-07_0001.png` (sha256 `479e2f47…cffb`, 676 s wall, nice 15). **At 1080 the reviewer's own extrema rule
+(`attr-review/layers.py`, band rows 440 to 700) gives 0 / 2 / 0 local extrema at x = 300 / 960 / 1600** (round 8 plate: 0 / 0 / 0), while
+the same rule on the 960 proof gave 2 / 1 / 3: the rule counts steps larger than 0.5 L per pixel, and at twice the pixels per km the same
+layers make half the step, so the proof-size pass did not carry to 1080 at two of three columns. Sun/8 1.262, nothing clipped beyond 3
+Sun radii, no fade reversals and the hue zones hold at 1080. So PL-7's layering is not shown to pass by the reviewer's literal rule; the
+reviewer has to judge it by eye (the 2x crop shows the pale band, a faint dark line and two orange layers). PL-8 does not pass: **twilight gradients** hold it. The
+band peak is near white (L 206 at exposure 2.0, a pink-white hue), there are three hue zones (blue, white, orange) and no yellow zone,
+and the warm band is a few rows thick at any exposure and at Sun depressions of 1, 2 and 3 deg. No 1080 plate of PL-8 was rendered. What
+I believe would be needed is a redesign decision, not another round: the model's lower band is lit by sunlight that has crossed the
+limb at tangent heights where little reddening is computed, and there is no Earth-shadow (umbra) shaping of the band. Either a twilight
+model in which the band below about 15 km is lit only through the long refracted, ozone- and aerosol-filtered path (a model change,
+with its own validation against measured twilight limb radiances), or a shot redesign (a deeper Sun with the band's warm layer as the
+subject at a still longer lens).
+
+Files: `author_shots.py` (round 10 block, `r9_limb`/`r9_pl07`/`r9_pl08` take a vertical field, default 20 deg and byte-identical for
+round 9; R04's turn), `shots/pl-07.json`, `shots/pl-08.json`, `shots/ref-r04-close.json`, `tests/test_plates.py` (PL-7 and PL-8 at 10
+deg, the new subsolar point, a test of px per km and the thin layer, R04's turn), this section.
+
+---
+
+# Earth scene, round 9: PL-7 and PL-8 re-authored, limb proofs, timing v4 clips (18 December 2026, 02:45 to 03:45 UTC)
+
+Maker's notes, not a review; an independent reviewer judges the result. The work follows the attribute review
+`evidence/attr-review-r02-r03-20261218.md` (findings H1, H2, M1) and root's round 9 rulings. Proofs only; **no 1080 plate was
+rendered** (rule: only a plate that passes every BELOW attribute; neither does). ref-r02, ref-r03, R01, R05, R06 and PL-1 to PL-6,
+PL-9 to PL-12 are unchanged (their shot files are byte-identical; `git diff shots/` shows only pl-07, pl-08, mv-1, mv-2, mv-3).
+
+**Geometry (H1, H2).** Both plates now share one camera point, 400 km (1.063 R) above 5 N 40 E 'held still', horizon dip 19.82 deg,
+vertical field 20 deg, looking opposite ways (`author_shots.r9_pl07`, `r9_pl08`):
+
+| plate | heading | pitch, roll | Sun azimuth, elevation (local) | Sun against the hard horizon | subsolar point (date-like geometry) |
+|---|---|---|---|---|---|
+| PL-7 (shots 23, 56) | 270 (west) | 18.9, 0 | 278, -19.52 | centre 0.3 deg above, drawn (round 8c to 8f Sun layer) | 5.83 N 70.25 W (declination as mid-April or late August) |
+| PL-8 (shot 24) | 90 (east) | 18.0, -25 | 90, -21.82 | 2.0 deg below, not drawn | 1.86 S 151.75 E (near an equinox: early October or mid-March) |
+
+PL-8 has no stars (the 'stars invented' credit goes) and night floor 0: the ground past the terminator is unlit (M1: the floor had
+lit the day map in colour). Every new value is in the shot file; no new code switch was needed (the keys used, `forward_peak`,
+`decks`, `sun_column`, `glare_core_colour_from_disc`, `sun_bloom_across_limb_sigma_sun_radii`, are the lane's existing opt-in keys,
+off by default and tested off bit for bit in rounds 8c to 8f).
+
+**Method.** Proofs at 480 x 270, then 960 x 540 because at 480 the 0 to 10 km layer is about 3 px. Measures: the reviewer's own
+(band contrast at the Sun's azimuth against 8 and 25 deg away, band peak L, local extrema inside the band at three columns, distinct
+hue zones, horizon row against the 400 km prediction, dark-fade smoothness), made resolution independent by mapping pixels to local
+azimuth and elevation through the shot's own camera. The hue-zone count used here is more generous than the reviewer's eye (it counts
+the delivered PL-8 as 4 where the review saw 2), so a zone count is a hint, not a pass. Each proof was looked at at film framing and
+at 390 px wide. Three rounds per plate, the brief's limit.
+
+PL-7 (before: the delivered round 8 plate at 1080, heading east, Sun 3 deg below; after: the chosen proof q7b at 960 x 540):
+
+| round | setting | measure | before | after |
+|---|---|---|---|---|
+| 1 | Sun 0.3 deg above, exposure 3.5 | band contrast Sun/8 deg, Sun/25 deg | 1.058, 2.32 | 1.066, 1.30; band clipped (1428 white px), Moffat halo (beta 1.1) lit the whole ground brown (deep ground L 29.7) |
+| 1 | cloud shell 1.0015 R (about 9.6 km deck, ruling 5) | band peak by azimuth | | identical to 1.0005 R: the shell changes the ground only |
+| 1 | halo beta 2.0 | deep ground L | 2.6 | 16 (haze reduced) |
+| 2 | exposure 2.75, forward-scattering peak (round 8c), halo beta 1.6 | Sun/8, Sun/25, 2 deg/8 | 1.058, 2.32, n/a | 1.109, 1.49, 1.063 |
+| 2 | plus the four round 8c decks (2.5, 6, 12, 22 km; ruling 5's one other layering source) | extrema in the band (3 columns) | 0/0/0 | 0/0/1 (a thin light and a thin dark line at 2x); Sun/8 fell to 1.056 |
+| 3 | Sun centre 0.0 deg (the other elevation), decks, glare in the base colour | Sun/8, look | | 1.069; glare red-orange and reads most like a sunrise, but half the disc is behind the limb, against ruling 3 |
+| 3 | Sun 0.3 deg, same | Sun/8, extrema | | 1.056, 0/0/1 |
+| chosen | q7b: Sun 0.3, exposure 2.75, forward peak, beta 1.6, shell 1.0015, no decks | horizon row predicted / measured (x = 150 of 960) | 614.8 / 611 (1080) | 307.4 / 309; fade 41 rows, 0 reversals; hue zones blue, white, orange |
+
+PL-8 (before: the delivered round 7 / 8 plate, 600 km, Sun 8 deg below; after: the chosen proof s8a at 960 x 540):
+
+| round | setting | measure | before | after |
+|---|---|---|---|---|
+| 1 | Sun 2 deg below, AgX exposure 4.0, floor 0, no stars | band peak L, Sun/8 | 89, 1.107 | 228, 1.03 |
+| 1 | max-RGB shoulder grade instead of AgX | look | | lavender whites, rejected |
+| 2 | shell 1.0005 against 1.0015 | band | | identical |
+| 2 | the round 8c decks | warm band | | thinner; worse for the twilight gradient |
+| 2 | Sun 3 deg below (the other depth) | peak, zones | | 212, still blue, white, orange; orange slightly broader |
+| 2 | AgX regrades at exposure 2.5 and 3.2 | warm band width | | unchanged in rows; only darker |
+| 3 | forward-scattering peak (as PL-7) | peak, Sun/8, extrema | 89, 1.107, 0 | 238, 1.057, 0/1/0 |
+| chosen | s8a | horizon predicted / measured (3 columns) | (600 km plate) | 497.4/323.7/188.0 against 497/324/186; fade 47 to 52 rows, 0 reversals; ground L 0 (M1 resolved) |
+
+**What stopped, and the likely limit.**
+- Layering (R02, BELOW): unmoved after three rounds (0 to 1 local extremum where the attribute needs several). The cloud shell has no
+  effect on the band; the decks add at most one thin line. The likely limit: the model's layers are one-dimensional and horizontally
+  uniform, the cloud cover is a 2048 px map with no height structure seen edge-on, and at this framing 1 km is about 1.3 px at 1080.
+  Physically grounded layering would need cloud tops with height seen at the limb (the `cloud_tops` key exists but is a heightfield of
+  the same map) or a finer vertical aerosol profile from data; neither was in the brief's scope.
+- Realistic sunrise (R02, BELOW): the geometry and the drawn Sun are now right (west, just clear); the band contrast at the Sun moved
+  from 1.058 to 1.109 only, and the glare is tan rather than red at 0.3 deg (little reddening at 10 to 25 km tangent heights). The
+  redder glare of the 0.0 deg proof breaks ruling 3. Clipped pixels beyond 3 Sun radii remain (1683 at 960 x 540).
+- Twilight gradients (R03, BELOW): the band is three zones (blue, white, thin orange) with no yellow zone; with the Sun 2 or 3 deg
+  below the hard horizon the model's warm layer is a few rows thick under a daylight-like white band, so it still reads as a day limb.
+  Exposure and grade do not widen it. Likely limit: the tangent rays at 2 deg depression still meet sunlit air above about 10 km, and
+  the model has no Earth-shadow umbra shaping (refracted, ozone-filtered light into the lower band).
+
+**Moving clips (timing v4).** `shots/mv-1.json`, `mv-2.json`, `mv-3.json` are now authored byte for byte as the queue's pinned
+`moving/shots-v4/` files: frames = timing v4 + a 12-frame tail handle (370, 238, 430); MV-1 brakes linearly from 11.76 s to rest at
+11.96 s (clouds keep 6 deg/s); MV-2 at 2560 x 1440 (amendment 7, item 7). PL-2 keeps its delivered file (frame 355 on the timing v3
+spin); amendment 7 item 8 (PL-2 as frame 358) is root's and was not applied.
+
+**R04 restored to a matched close view (`shots/ref-r04-close.json`; `ref-r04.json` untouched, the pinned input of a receipt).**
+R04 has no framing waiver, so its side-by-side matched view stands; the round 7 full-disc reframe was forced by the 2048 cloud map.
+The new file keeps the distance and lens of the close view of commit `aebcdcc6` (0.9 R above the ground, 35 mm) with the head's look,
+atmosphere, surface grade and layers (no stars). Checked against R04 with a planet mask (ray-sphere silhouette of the shot against
+the reference thresholded on its black sky, 480 x 270): the `aebcdcc6` aim gave IoU 0.13 (the limb on the opposite side of the frame),
+so the view is mirrored about the target's meridian, the Sun with it, and the aim fitted (IoU 0.83; scale best at 1.9 R among 1.6 to
+3.0 R), then turned 30 deg west about the spin axis (an exact symmetry, camera up is north) so the ground is the Arabian Sea, India
+and the Bay of Bengal: camera over 6 S 88 E, aim 14 N 64 E, subsolar 10 N 46 E. Framing proof at 480 x 270 with the 2048 map (scratch
+`r9/run/r04d/`, rendered before the 30 deg turn, which changes no framing): its planet area matches the analytic mask (IoU 0.98);
+clouds not judged. Ground footprint, median (p5): 4.8 (3.1) km per pixel at 1920 x 1080, 2.4 (1.6) at 3840 x 2160, against the
+composite's 4.9 km per pixel at the equator. Cloud map: `maps.clouds` = `clouds_8k`, a new registry entry in `earth_spec.DATA_FILES`
+(file `clouds_composite_8192.png` in the data directory: 8192 x 4096, equirectangular, longitude -180 at the left edge, north up,
+8-bit, single channel greyscale or RGB with equal channels, values used as stored like `cloud_combined_2048.tif`, no gamma applied
+beyond `clouds.gamma` 1.0). It is a composite derived on the second host from a public-domain Blue Marble source, not NASA's cloud
+layer; it is not in this container, so no full render was made here. No other shot names it (tested).
+
+**Tests.** `tests/test_plates.py`: PL-7 and PL-8 geometry rewritten (shared point, heading west/east, Sun +0.3 / -2.0 deg, subsolar
+latitude within 23.44 deg, no stars, the chosen subsolar points), PL-8 distance 1.063, stars off everywhere, clips against timing v4
+plus the handle, PL-2 against its own timing v3 spin, a new MV-1 braking test. `tests/test_round8b.py`: frame counts against timing v4. `test_glare_disc_colour.py`, `test_sun_column.py`, `test_sun_shape.py`, `test_limb_structure.py`: only PL-7 (and PL-8 for the forward peak) set those keys. `test_nasa_record.py`: only ref-r04-close names `clouds_8k`; `test_scene_spec.py`: the reference files include ref-r04-close; a new ref-r04-close test.
+
+Files: `author_shots.py` (round 9 block, the timing v4 block, ref-r04-close), `earth_spec.py` (registry entry `clouds_8k`, accepted only as `maps.clouds`), `shots/ref-r04-close.json` (new), `shots/pl-07.json`, `pl-08.json`, `mv-1.json`, `mv-2.json`,
+`mv-3.json`, the tests above, this section. Proof outputs and measure scripts are in the scratch area
+`r9/` (not in git).
+
+---
+
 # Earth scene, round 8g: current plate set (17 to 18 December 2026, 23:15 to 00:02 UTC)
 
 Maker's notes, not a review. No look tuning: no shot file and no code changed in this round. Output (scratch, not in git):
