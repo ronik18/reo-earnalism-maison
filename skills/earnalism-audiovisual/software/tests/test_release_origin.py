@@ -1,6 +1,7 @@
 """Origin and ownership claims of music and sound rows; the commissioned basis; the scene-less stems job; the score model id.
 
 Rules: references/release-compliance.md, "Origin and ownership". Fixtures come from test_releasegate."""
+from copy import deepcopy
 import json
 import tempfile
 import unittest
@@ -176,6 +177,203 @@ class OriginTests(Base):
                     self.assertNotIn("origin", " ".join(opens), row["id"])
                 else:
                     self.assertIn("origin is not stated", " ".join(opens), row["id"])
+
+
+    def reviewed_basis(self):
+        """Legacy unit fixture only; coupled real-gate controls are below."""
+        from eav.publication_contract import _hash
+        row = self.row(commercial_use_clause=None, commercial_use_basis=rg.OPEN_WEIGHT_BASIS,
+                       exclusive_claim=False, ownership_claim="none_asserted")
+        licence = row["licence_evidence"]
+        licence.update(url="https://example.org/synthetic-primary-card", issuer="Synthetic issuer",
+                       fetched_at="2026-12-17T11:00Z", version="synthetic-card-v1", full_text_verified=True)
+        row["licence_read_at"] = "2026-12-17T11:00Z"
+        row["rights_scope"] = {"scope":"WORLDWIDE", "platforms":["youtube", "instagram"]}
+        evidence = {"path":"rights/review.md", "sha256":sha(b"review")}
+        row["rights_reviews"] = {name:dict(status="PASS", by="synthetic independent reviewer",
+            at="2026-12-17T12:00Z", evidence=[evidence], open=[], asset_sha256=row["sha256"],
+            licence_sha256=licence["sha256"], rights_scope_sha256=_hash(row["rights_scope"]))
+            for name in ("commercial_authorization", "third_party_risk", "exclusive_claims")}
+        row["rights_reviews"]["commercial_authorization"].update(basis=rg.OPEN_WEIGHT_BASIS,
+            generation_record_sha256=row["generation_record"]["sha256"],
+            **{"licence_"+k:licence[k] for k in ("url","issuer","fetched_at","version")})
+        row["rights_reviews"]["exclusive_claims"]["result"] = "not_claimed"
+        self.t.save()
+        return row
+
+    def test_reviewed_absence_basis_passes_without_claiming_an_output_grant(self):
+        row = self.reviewed_basis()
+        self.assertIsNone(row["commercial_use_clause"])
+        self.assertEqual(self.music()["status"], "PASS")
+        self.assertEqual(row["ownership_claim"], "none_asserted")
+
+    def test_a_basis_label_or_apache_text_cannot_replace_reviewed_evidence(self):
+        self.row(commercial_use_clause=None, commercial_use_basis=rg.OPEN_WEIGHT_BASIS)
+        self.assertEqual(self.music()["status"], "HOLD")
+        self.reviewed_basis()
+        self.row(commercial_use_basis="Apache-2.0 permits all outputs", commercial_use_clause="a grant")
+        self.assertEqual(self.music()["status"], "HOLD")
+
+    def test_reviewed_basis_requires_all_three_current_bound_decisions(self):
+        for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+            for key, bad in (("status","HOLD"), ("by",None), ("evidence",[]), ("open",["unresolved"]),
+                             ("asset_sha256","0"*64), ("licence_sha256","0"*64), ("rights_scope_sha256","0"*64)):
+                with self.subTest(name=name,key=key):
+                    row = self.reviewed_basis()
+                    row["rights_reviews"][name][key] = bad
+                    self.t.save()
+                    self.assertEqual(self.music()["status"], "HOLD")
+            row = self.reviewed_basis()
+            row["rights_reviews"][name]["status"] = "FAIL"
+            self.t.save()
+            self.assertEqual(self.music()["status"], "FAIL", name)
+
+    def test_basis_assessment_cannot_be_reused_for_another_receipt_or_licence_version(self):
+        for key in ("basis","generation_record_sha256","licence_url","licence_issuer","licence_fetched_at","licence_version"):
+            row = self.reviewed_basis()
+            row["rights_reviews"]["commercial_authorization"][key] = "different"
+            self.t.save()
+            self.assertEqual(self.music()["status"], "HOLD", key)
+        for key, bad in (("full_text_verified",False), ("issuer",None), ("version",None)):
+            row = self.reviewed_basis()
+            row["licence_evidence"][key] = bad
+            self.t.save()
+            self.assertEqual(self.music()["status"], "HOLD", key)
+
+    def test_reviewed_basis_does_not_override_prohibition_exclusivity_or_content_match(self):
+        self.reviewed_basis()
+        self.row(commercial_use="no")
+        self.assertEqual(self.music()["status"], "FAIL")
+        self.row(commercial_use="yes",ownership_claim="exclusive_owned")
+        self.assertEqual(self.music()["status"], "FAIL")
+        self.row(ownership_claim="none_asserted",exclusive_claim=True)
+        self.assertEqual(self.music()["status"], "HOLD")
+        self.row(exclusive_claim=False,content_id={**MODEL_MUSIC["content_id"],"result":"match"})
+        self.assertEqual(self.music()["status"], "FAIL")
+
+    def generation(self, **changes):
+        doc = deepcopy(GENERATION)
+        doc.update(changes)
+        body = json.dumps(doc)
+        self.t.write("rights/gen.json", body)
+        self.row(generation_record={"path":"rights/gen.json", "sha256":sha(body.encode())})
+        return self.music()
+
+    def test_weight_hashes_are_a_nonempty_map_of_exact_sha256_values(self):
+        for bad in (None, {}, "e"*64, True, [], {"w": True}, {"w": 1}, {"w":"e"*64+"\n"},
+                    {"w":"E"*64}, {"w":"e"*63}, {" ":"e"*64}):
+            with self.subTest(value=bad):
+                gate = self.generation(weight_sha256=bad)
+                self.assertEqual(gate["status"], "HOLD")
+                self.assertIn("weight_sha256", " ".join(gate["open"]))
+        self.assertEqual(self.generation(weight_sha256={"w.safetensors":"e"*64})["status"], "PASS")
+
+    def test_output_digest_is_exact_and_binds_the_asset(self):
+        for bad in (None, True, "b"*64+"\n", "B"*64, "a"*64):
+            gate = self.generation(output_sha256=bad)
+            self.assertEqual(gate["status"], "HOLD", bad)
+            self.assertIn("output_sha256", " ".join(gate["open"]))
+        self.assertEqual(self.generation()["status"], "PASS")
+
+    def test_missing_actual_revision_and_weights_remain_hold_not_a_candidate_substitution(self):
+        for revision in (None, " ", "resolved-at-run-time", "resolved_at_runtime", "latest", "main", "unknown", True):
+            gate = self.generation(revision=revision)
+            self.assertEqual(gate["status"], "HOLD", revision)
+            self.assertIn("revision", " ".join(gate["open"]))
+        self.assertEqual(self.generation(revision=None,weight_sha256=None)["status"], "HOLD")
+
+
+class ReviewedMusicRealGateTests(unittest.TestCase):
+    """Synthetic evidence only: real PROVE plus all eleven gates, no validator doubles."""
+    from tests import test_release_integration as integration
+    decision_doc = integration.RealGateTests.decision_doc
+    decide = integration.RealGateTests.decide
+
+    def setUp(self):
+        self.integration.RealGateTests.setUp(self)
+        state = self.fixture
+        writer = state.reader
+        voice = next(row for row in state.assets["assets"] if row["kind"] == "voice")
+        music = deepcopy(voice)
+        ref = writer.put("fixture/music.wav", b"EXPLICIT SYNTHETIC MUSIC FIXTURE; NOT LISTENABLE MEDIA")
+        music.update(id="music-source",kind="music",sha256=ref["sha256"],dependencies=[],used_in=["video"],
+            ownership_claim="none_asserted",exclusive_claim=False,commercial_use_clause=None,
+            commercial_use_basis=rg.OPEN_WEIGHT_BASIS,attribution_reason="Synthetic test card asks for no credit",
+            restrictions="Synthetic card conduct requirements retained; no exclusive rights asserted",
+            monetisation={"youtube":"Synthetic no claim", "instagram":"Synthetic no claim"},
+            content_id={"checked":True,"method":"Synthetic fingerprint comparison, not global clearance",
+                        "result":"no_match","at":"2026-12-18T04:00:00Z"})
+        generation = dict(GENERATION,model=music["generation"]["model"],revision=music["generation"]["version"],
+                          output_sha256=music["sha256"])
+        music["generation_record"] = writer.put("rights/music-generation.json",generation)
+        for review in music["rights_reviews"].values():
+            review["asset_sha256"] = music["sha256"]
+        music["rights_reviews"]["commercial_authorization"].update(basis=rg.OPEN_WEIGHT_BASIS,
+            generation_record_sha256=music["generation_record"]["sha256"])
+        self.music_row, self.music_generation = music, generation
+        state.assets["assets"].append(music)
+        state.assets["none_used"].pop("music",None)
+        next(row for row in state.assets["assets"] if row["id"]=="video-asset")["dependencies"].append(music["id"])
+        next(row for row in state.inventory["assets"] if row["id"]=="video-asset")["dependencies"] = list(
+            next(row for row in state.assets["assets"] if row["id"]=="video-asset")["dependencies"])
+        state.inventory["assets"].append({"id":music["id"],"file":ref,"dependencies":[]})
+        # This synthetic assembly now includes music; its existing creation review
+        # must bind the same current dependency graph as the authoritative ledger.
+        video = next(row for row in state.assets["assets"] if row["id"]=="video-asset")
+        video["creation"]["upstream_dependencies"] = list(video["dependencies"])
+        video["creation"]["verification"]["upstream_sha256"] = {
+            ident:next(row["sha256"] for row in state.assets["assets"] if row["id"]==ident)
+            for ident in video["dependencies"]}
+        state.disclosure["synthetic_music_or_sound"] = True
+        state.save()
+
+    def music_gate(self):
+        return next(g for g in self.decide()["gates"] if g["id"]=="music.licence")
+
+    def assert_pass(self):
+        doc = self.decide()
+        self.assertEqual([g["id"] for g in doc["gates"]],list(rg.GATES))
+        self.assertEqual(doc["verdict"],"PASS",[(g["id"],g["open"]) for g in doc["gates"] if g["status"]!="PASS"])
+
+    def repin_generation(self):
+        self.music_row["generation_record"] = self.fixture.reader.put("rights/music-generation.json",self.music_generation)
+        self.fixture.save()
+
+    def test_reviewed_basis_and_legacy_explicit_clause_both_pass_real_eleven_gates(self):
+        self.assert_pass()
+        self.music_row.pop("commercial_use_basis")
+        self.music_row["commercial_use_clause"] = "Explicit synthetic fixture commercial-use grant"
+        self.fixture.save()
+        self.assert_pass()
+
+    def test_changed_model_receipt_cannot_reuse_the_previous_commercial_review(self):
+        self.assert_pass()
+        self.music_generation["weight_sha256"] = {"different-weights":"d"*64}
+        self.repin_generation()
+        gate = self.music_gate()
+        self.assertEqual(gate["status"],"HOLD",gate)
+        self.assertIn("actual generation receipt"," ".join(gate["open"]))
+
+    def test_unknown_actual_model_revision_and_weights_still_hold(self):
+        self.music_generation.update(revision=None,weight_sha256=None)
+        self.repin_generation()
+        self.music_row["rights_reviews"]["commercial_authorization"]["generation_record_sha256"] = self.music_row["generation_record"]["sha256"]
+        self.fixture.save()
+        gate = self.music_gate()
+        self.assertEqual(gate["status"],"HOLD",gate)
+        self.assertIn("weight_sha256"," ".join(gate["open"]))
+        self.assertIn("revision"," ".join(gate["open"]))
+
+    def test_unresolved_independent_review_and_false_ai_disclosure_cannot_publish(self):
+        self.music_row["rights_reviews"]["third_party_risk"]["status"] = "HOLD"
+        self.fixture.save()
+        self.assertEqual(self.music_gate()["status"],"HOLD")
+        self.music_row["rights_reviews"]["third_party_risk"]["status"] = "PASS"
+        self.fixture.disclosure["synthetic_music_or_sound"] = False
+        self.fixture.save()
+        doc = self.decide()
+        self.assertEqual(next(g for g in doc["gates"] if g["id"]=="disclosure.attribution")["status"],"FAIL")
+        self.assertEqual(doc["verdict"],"FAIL")
 
 
 class RealEarthRecordSmokeTests(unittest.TestCase):

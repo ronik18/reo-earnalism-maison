@@ -25,7 +25,15 @@ Input rights/publication-contract.json (eav.publication-contract/1) references:
   Rights approvals bind current asset/licence/scope hashes; licence_evidence records
   URL, issuer, fetched_at, full_text_verified and version. Generated material binds
   effective terms and actual provider/model/version/plan/date/entitlement. Derived
-  non-AI material needs tool/version/upstream creation provenance too.
+  non-AI material needs tool/version/upstream creation provenance too. Joined model
+  narration uses script_synthesised + creation (generation omitted): receipt pins the
+  existing narration-master record; narration refs pin selection/timing/verification.
+  Creation verification.narration_sha256 hashes those refs plus assembly=receipt.
+  Fixed voice/narration-verification.json additionally pins master_assembly for this
+  adapter; its output is matched to inventory bytes regardless of kind labels.
+  This bounded adapter activates on that binding, creation.narration or an Earth
+  narration-master receipt. AI voice ancestry is transitive; generic descendants
+  retain their truthful generation/creation routes without Earth-specific schemas.
 - source_record in existing clearance for PD/licensed adaptation: exact edition,
   language/translation, term and first-publication proof, AV basis, new-matter and
   illustrations dispositions, linked scope. Licensed translation needs documented
@@ -84,6 +92,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
+from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
@@ -137,6 +146,9 @@ class _Check:
         self.human_only = False
         self.required_sources = set()
         self.required_ai_sources = set()
+        self.cleared_script_sha = None
+        self.narration_master_ref = None
+        self.narration_master_sha = None
         self.gates = {g: {"status": "PASS", "open": [], "evidence": []} for g in GATES}
         self.publication = {"artifacts": {}, "package_sha256": None, "metadata_sha256": None, "metadata_record_sha256": None, "distribution": [], "targets": [], "platforms": [], "platform": None, "channel_id": None}
 
@@ -799,6 +811,7 @@ class _Check:
         # Known AI source hashes must reach inventory's existing generation checks.
         gid = "script.ownership"
         script_sha = self.ref(gid, doc.get("script"), "cleared script")
+        self.cleared_script_sha = script_sha
         if script_sha:
             self.required_sources.add(script_sha)
         basis = doc.get("copyright_basis")
@@ -910,6 +923,108 @@ class _Check:
         self.scope(doc.get("rights_scope"), distribution, "script")
 
 
+    def narration_chain(self, row, creation, actual, dependencies, indexed, used):
+        """Bind existing selected-takes/assembly records; the join is not an API output."""
+        gid, label = "voice.licence", row["id"] + ": narration assembly"
+        chain = creation.get("narration")
+        if self.narration_master_sha is None:
+            self.add(gid, label + ": fixed narration verification master_assembly binding missing")
+        if not isinstance(chain, dict):
+            self.add(gid, label + ": selected-takes binding missing")
+            return
+        selection_ref, timing_ref = chain.get("selection"), chain.get("timing")
+        selected = self.doc(gid, selection_ref, "earth-stops.takes-selection/2", label + " selection")
+        timing = self.doc(gid, timing_ref, "earth-stops.timing/1", label + " timing")
+        assembly = self.doc(gid, creation.get("receipt"), "earth-stops.narration-master/1", label + " receipt")
+        verification = self.doc(gid, chain.get("verification"), "eav.narration-verification/1",
+                                label + " verification", exact_path="voice/narration-verification.json")
+        approval = creation.get("verification")
+        if not isinstance(approval, dict) or approval.get("narration_sha256") != _hash(dict(chain, assembly=creation.get("receipt"))):
+            self.add(gid, label + ": creation approval does not bind selection/assembly verification/timing")
+        if not isinstance(selection_ref, dict) or not isinstance(timing_ref, dict):
+            return
+        if (assembly.get("sha256") != actual
+                or assembly.get("takes_file") != selection_ref.get("path")
+                or assembly.get("takes_sha256") != selection_ref.get("sha256")
+                or assembly.get("timing_file") != timing_ref.get("path")
+                or assembly.get("timing_sha256") != timing_ref.get("sha256")
+                or not _text(assembly.get("method"))):
+            self.add(gid, label + ": output/selection/timing receipt binding differs")
+        script = verification.get("script")
+        if not isinstance(script, dict) or script.get("sha256") != self.cleared_script_sha:
+            self.add(gid, label + ": narration verification differs from cleared script")
+        reading = verification.get("reading_copy", script)
+        if not isinstance(reading, dict) or selected.get("script") != Path(str(reading.get("path"))).name:
+            self.add(gid, label + ": selection differs from verified reading script")
+        inputs = timing.get("inputs_sha256")
+        def timing_input(ref):
+            if not isinstance(inputs, dict):
+                self.add(gid, label + ": timing input hashes missing")
+                return
+            if not self.ref(gid, ref, label + " timing input"):
+                return
+            try:
+                key = self.reader.path(ref["path"]).relative_to(self.reader.repo).as_posix()
+            except (TypeError, ValueError, AttributeError):
+                key = ref["path"]
+            if inputs.get(key) != ref.get("sha256"):
+                self.add(gid, label + ": timing does not pin exact input " + ref["path"])
+        timing_input(selection_ref)
+        timing_input(script)
+        if reading != script:
+            timing_input(reading)
+        choices, takes, heard, passages = (selected.get("selected"), assembly.get("takes"),
+                                           verification.get("takes"), timing.get("passages"))
+        if (not isinstance(choices, dict) or not choices
+                or any(not _text(k) or not _text(v) for k, v in choices.items())
+                or not isinstance(takes, list) or not isinstance(heard, list) or not isinstance(passages, list)
+                or any(not isinstance(x, dict) for x in takes + heard + passages)):
+            self.add(gid, label + ": malformed selected takes/assembly/verification/timing")
+            return
+        order = sorted(choices)
+        take_ids = [key + "-" + choices[key] for key in order]
+        if ([x.get("id") for x in takes] != order or [x.get("take") for x in takes] != take_ids
+                or [x.get("id") for x in heard] != take_ids or [x.get("id") for x in passages] != order):
+            self.add(gid, label + ": ordered selected takes differ across records")
+            return
+        rate, previous, asset_ids, hashes = assembly.get("sample_rate_hz"), 0, [], set()
+        if type(rate) is not int or rate <= 0:
+            self.add(gid, label + ": sample rate missing")
+            return
+        for take, heard_take, passage in zip(takes, heard, passages):
+            name, digest = take.get("file"), take.get("mp3_sha256")
+            path = str(Path(selection_ref["path"]).parent / name) if _text(name) else None
+            ref = {"path": path, "sha256": digest}
+            matches = [item for item in used if isinstance(item, dict) and isinstance(item.get("file"), dict)
+                       and all(item["file"].get(k) == ref[k] for k in ("path", "sha256"))]
+            source = indexed.get(matches[0].get("id"), {}) if len(matches) == 1 else {}
+            gen = source.get("generation")
+            if (not _text(name) or Path(name).name != name or name != take["take"] + ".mp3"
+                    or heard_take.get("path") != path or heard_take.get("sha256") != digest
+                    or ("file" in heard_take and heard_take["file"] != path)
+                    or not isinstance(digest, str) or digest in hashes
+                    or source.get("sha256") != digest or source.get("kind") != "voice"
+                    or source.get("ai_generated") is not True or source.get("origin") not in ("ai_generated", "ai_assisted")
+                    or not isinstance(gen, dict) or gen.get("model") != selected.get("model_id")):
+                self.add(gid, label + ": take bytes/model/unique dependency differ")
+            if isinstance(digest, str):
+                hashes.add(digest)
+            asset_ids.append(source.get("id"))
+            timing_input(ref)
+            start, end = passage.get("start_ms"), passage.get("end_ms")
+            if (type(start) not in (int, float) or type(end) not in (int, float)
+                    or not math.isfinite(start) or not math.isfinite(end) or start < 0 or end <= start
+                    or any(type(take.get(k)) is not int for k in ("start_sample", "end_sample", "samples"))
+                    or take.get("start_ms_timing") != start
+                    or take.get("start_sample") != round(start * rate / 1000)
+                    or take.get("end_sample") != round(end * rate / 1000)
+                    or take.get("samples") != round((end - start) * rate / 1000)
+                    or take.get("start_sample", -1) < previous):
+                self.add(gid, label + ": ordered sample placement differs from pinned timing")
+            previous = take.get("end_sample") if type(take.get("end_sample")) is int else previous
+        if len(asset_ids) != len(dependencies) or set(asset_ids) != set(dependencies):
+            self.add(gid, label + ": exact selected take dependency set differs")
+
     def inventory(self, bom, ledger, hashes, package_sha, producer, distribution):
         if bom.get("film_sha256") != self.film_sha or package_sha is None or bom.get("package_sha256") != package_sha:
             self.add("assets.rights", "inventory does not bind this master/package")
@@ -930,6 +1045,30 @@ class _Check:
             locations = row.get("used_in")
             if row.get("kind") not in ASSET_KINDS or not (_text(locations) or isinstance(locations, list) and locations and all(_text(x) for x in locations)) or isinstance(locations, str) and locations.casefold() in ("unknown", "all", "any"):
                 self.add("assets.rights", row["id"] + ": unknown asset kind or concrete use locations absent")
+        # Follow known AI voice ancestry across kind labels and deterministic bridges.
+        # This is provenance taint, not a requirement to use the Earth adapter.
+        narration, _ = self.reader.json("voice/narration-verification.json", "eav.narration-verification/1")
+        verified_take_hashes = {take.get("sha256") for take in narration.get("takes", [])
+                               if isinstance(take, dict) and isinstance(take.get("sha256"), str)} if isinstance(narration, dict) and isinstance(narration.get("takes"), list) else set()
+        voice_sources = {key for key, row in indexed.items()
+                         if (row.get("kind") == "voice" or isinstance(row.get("sha256"), str) and row["sha256"] in verified_take_hashes)
+                         and (row.get("ai_generated") is True or row.get("origin") in ("ai_generated", "ai_assisted"))}
+        voice_ancestry = set(voice_sources)
+        for _ in range(len(indexed)):
+            more = {key for key, row in indexed.items() if isinstance(row.get("dependencies"), list)
+                    and any(isinstance(dep, str) and dep in voice_ancestry for dep in row["dependencies"])}
+            if more <= voice_ancestry:
+                break
+            voice_ancestry.update(more)
+        if isinstance(narration, dict) and "master_assembly" in narration:
+            self.narration_master_ref = narration["master_assembly"]
+            master = self.doc("narration.verification", self.narration_master_ref,
+                              "earth-stops.narration-master/1", "fixed narration master assembly")
+            digest = master.get("sha256")
+            if isinstance(digest, str) and SHA.fullmatch(digest):
+                self.narration_master_sha = digest
+            else:
+                self.add("narration.verification", "fixed narration master output hash missing")
         ids, dependencies = set(), {}
         for item in used:
             if not isinstance(item, dict) or not _text(item.get("id")) or item["id"] in ids:
@@ -982,6 +1121,27 @@ class _Check:
             origin = row.get("origin")
             if origin not in ("human_authored", "ai_generated", "ai_assisted", "script_synthesised", "third_party_licensed", "third_party_published_conditions", "public_domain"):
                 self.add(gid, ident + ": asset origin/provenance unknown")
+            model_voice_inputs = ident in voice_ancestry and ident not in voice_sources
+            known_master = actual is not None and actual == self.narration_master_sha
+            if (model_voice_inputs or known_master) and origin in ("human_authored", "public_domain"):
+                self.add(gid, ident + ": known AI voice upstream cannot be relabelled human or public domain", "FAIL")
+            elif model_voice_inputs and origin not in ("script_synthesised", "ai_generated", "ai_assisted"):
+                self.add(gid, ident + ": AI voice ancestry requires generation or deterministic creation provenance")
+            creation = row.get("creation")
+            narration_join = known_master or isinstance(creation, dict) and "narration" in creation
+            if model_voice_inputs and isinstance(creation, dict) and not narration_join:
+                # This adapter is for the existing Earth selection/master schemas;
+                # generic voice processing keeps its existing provenance route.
+                raw = self.bytes(gid, creation.get("receipt"), ident + " creation receipt")
+                try:
+                    receipt = json.loads(raw) if raw is not None else None
+                except (ValueError, TypeError):
+                    receipt = None
+                narration_join = isinstance(receipt, dict) and receipt.get("schema") == "earth-stops.narration-master/1"
+            if known_master and (not isinstance(creation, dict) or creation.get("receipt") != self.narration_master_ref):
+                self.add(gid, ident + ": creation receipt differs from fixed narration master_assembly")
+            if narration_join and (origin != "script_synthesised" or row.get("ai_generated") is not False or "generation" in row):
+                self.add(gid, ident + ": joined model narration must bind deterministic creation, not human authorship or API generation", "FAIL")
             if origin == "script_synthesised" and not isinstance(row.get("generation"), dict):
                 creation = row.get("creation")
                 if not isinstance(creation, dict) or not _text(creation.get("tool")) or not _text(creation.get("tool_version")) or creation.get("upstream_dependencies") != ds:
@@ -994,6 +1154,8 @@ class _Check:
                     expected = {key:indexed.get(key, {}).get("sha256") for key in ds}
                     if not isinstance(verification, dict) or verification.get("asset_sha256") != actual or verification.get("upstream_sha256") != expected or verification.get("tool_version") != creation.get("tool_version"):
                         self.add(gid, ident + ": creation approval not bound to output/tool/upstream bytes")
+                    if narration_join:
+                        self.narration_chain(row, creation, actual, ds, indexed, used)
             ai = row.get("ai_generated")
             if type(ai) is not bool:
                 self.add(gid, ident + ": AI provenance not typed")
@@ -1042,6 +1204,8 @@ class _Check:
                             or receipt.get("output_sha256") != actual):
                         self.add(gid, ident + ": actual generation receipt does not bind model/version/output")
         used_hashes = {indexed[key].get("sha256") for key in ids if key in indexed and isinstance(indexed[key].get("sha256"), str)}
+        if self.narration_master_sha is not None and self.narration_master_sha not in used_hashes:
+            self.add("narration.verification", "fixed narration master is missing from the used-asset graph")
         if not self.required_sources.issubset(used_hashes):
             self.add("assets.rights", "exact script/book/translation sources are missing from the used-asset graph")
         for ident, ds in dependencies.items():

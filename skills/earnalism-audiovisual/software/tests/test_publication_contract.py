@@ -125,6 +125,15 @@ def build(root=None, repo=None):
         if 'generation' in row:
             row['rights_reviews']['commercial_authorization']['generation_at'] = row['generation']['at']
         rows.append(row)
+    # The video is an assembled output containing model-made voice, not a wholly
+    # human-origin asset. Keep its existing deterministic creation route truthful.
+    video_row = next(row for row in rows if row['id']=='video-asset')
+    video_tool = reader.put('fixture/synthetic-video-assembly.py', b'# SYNTHETIC assembly tool, never executed')
+    video_row['origin'] = 'script_synthesised'
+    video_row['creation'] = dict(tool=video_tool['path'],tool_version=video_tool['sha256'],at=AT,
+        upstream_dependencies=video_row['dependencies'][:],receipt=evidence,
+        verification=decision(asset_sha256=video_row['sha256'],tool_version=video_tool['sha256'],
+                              upstream_sha256={'audio-asset':hashes['audio']}))
     assets = {'schema': 'eav.asset-rights/1', 'assets': rows,
               'none_used': {'music': 'Synthetic fixture has no music', 'sound': 'Synthetic fixture has no sound'}}
     script_ref = reader.put('fixture/script.txt', b'Explicit synthetic fixture script')
@@ -229,6 +238,10 @@ def add_source_asset(s, ref, ident, kind):
     s['assets']['assets'].append(row)
     s['inventory']['assets'].append({'id':ident,'file':dict(ref),'dependencies':row['dependencies']})
     s['assets']['assets'][0]['dependencies'].append(ident)
+    video=s['assets']['assets'][0]
+    if isinstance(video.get('creation'),dict):
+        video['creation']['upstream_dependencies']=video['dependencies'][:]
+        video['creation']['verification']['upstream_sha256']={key:next(a['sha256'] for a in s['assets']['assets'] if a['id']==key) for key in video['dependencies']}
 
 
 def adaptation(s, basis):
@@ -959,6 +972,211 @@ class FullPublicationIntegrationTests(unittest.TestCase):
         dest['payload']['containsSyntheticMedia']=False
         self._rebind_actual_payload()
         self._assert_script_decision('FAIL','disclosure.attribution','standing house synthetic-content disclosure')
+
+
+def install_narration_assembly(state):
+    """Twelve tiny SYNTHETIC API outputs and a distinct deterministic joined WAV."""
+    reader, dec = state['reader'], state['decision']
+    master = next(row for row in state['assets']['assets'] if row['id']=='audio-asset')
+    template = deepcopy(master)
+    selected, heard, assembled, passages, input_pins, sources = {}, [], [], [], {}, []
+    for i in range(1,13):
+        passage, take = f'p{i:02}', f'p{i:02}-t01'
+        ref = reader.put('voice/takes/'+take+'.mp3', ('EXPLICIT SYNTHETIC TAKE '+take).encode())
+        row = deepcopy(template)
+        row.update(id=take,sha256=ref['sha256'],dependencies=[],used_in=['narration passage '+passage])
+        row['generation_record'] = reader.put('rights/generation/'+take+'.json',
+            dict(model=row['generation']['model'],revision=row['generation']['version'],output_sha256=ref['sha256']))
+        for review in row['rights_reviews'].values():review['asset_sha256']=ref['sha256']
+        state['assets']['assets'].append(row)
+        state['inventory']['assets'].append(dict(id=take,file=ref,dependencies=[]))
+        sources.append(row);selected[passage]='t01'
+        heard.append(dict(id=take,path=ref['path'],file=ref['path'],sha256=ref['sha256']))
+        start,end=(i-1)*100,(i-1)*100+80
+        passages.append(dict(id=passage,start_ms=start,end_ms=end))
+        assembled.append(dict(id=passage,take=take,file=take+'.mp3',mp3_sha256=ref['sha256'],
+            start_ms_timing=start,start_sample=start*48,end_sample=end*48,samples=(end-start)*48))
+        input_pins[ref['path']]=ref['sha256']
+    script=state['script']['script'];input_pins[script['path']]=script['sha256']
+    selection={'schema':'earth-stops.takes-selection/2','script':Path(script['path']).name,
+               'model_id':'fixture-model','selected':selected}
+    timing={'schema':'earth-stops.timing/1','fps':24,'inputs_sha256':input_pins,'passages':passages}
+    assembly={'schema':'earth-stops.narration-master/1','file':'synthetic-joined.wav (not an API output)',
+              'sha256':master['sha256'],'bytes':len(reader.files[state['pub']['package']['audio']['path']]),
+              'sample_rate_hz':48000,'method':'SYNTHETIC decode/place/room-tone fixture, not real audio processing',
+              'takes':assembled}
+    deps=[row['id'] for row in sources]
+    master.update(origin='script_synthesised',ai_generated=False,dependencies=deps,ownership_claim='owner_authorised_use')
+    master.pop('generation');master.pop('generation_record')
+    next(item for item in state['inventory']['assets'] if item['id']=='audio-asset')['dependencies']=deps[:]
+    tool=reader.put('fixture/synthetic-join.py',b'# SYNTHETIC deterministic join tool, never executed')
+    master['creation']=dict(tool=tool['path'],tool_version=tool['sha256'],at=AT,upstream_dependencies=deps[:],
+        verification=dec(asset_sha256=master['sha256'],tool_version=tool['sha256'],upstream_sha256={row['id']:row['sha256'] for row in sources}))
+    state['narration']['takes']=heard
+    bundle=dict(selection=selection,timing=timing,assembly=assembly,master=master,sources=sources)
+    repin_narration_assembly(state,bundle)
+    return bundle
+
+
+def repin_narration_assembly(state,bundle,*,review=True):
+    """Explicit fixture reapproval only; retain semantic contradictions under test."""
+    reader=state['reader'];creation=bundle['master']['creation']
+    selection=reader.put('voice/takes/takes-v5.json',bundle['selection'])
+    bundle['timing']['inputs_sha256'][selection['path']]=selection['sha256']
+    timing=reader.put('timing/timing-v5.json',bundle['timing'])
+    bundle['assembly'].update(takes_file=selection['path'],takes_sha256=selection['sha256'],
+                              timing_file=timing['path'],timing_sha256=timing['sha256'])
+    creation['receipt']=reader.put('sound/narration-master-v5.json',bundle['assembly'])
+    state['narration']['master_assembly']=dict(creation['receipt'])
+    creation['narration']=dict(selection=selection,timing=timing,
+        verification=reader.put('voice/narration-verification.json',state['narration']))
+    if review:creation['verification']['narration_sha256']=pc._hash(dict(creation['narration'],assembly=creation['receipt']))
+
+
+class NarrationAssemblyTests(unittest.TestCase):
+    setUp=FullPublicationIntegrationTests.setUp
+    _assert_script_decision=FullPublicationIntegrationTests._assert_script_decision
+
+    def install_assembly(self):
+        self.contract=install_contract(self.title,self.meta,'channel_01')
+        return install_narration_assembly(self.contract)
+
+    def test_twelve_generation_outputs_and_distinct_assembly_pass_real_all11_and_exports(self):
+        b=self.install_assembly()
+        self.assertNotIn('generation',b['master'])
+        self.assertNotIn('generation_record',b['master'])
+        self.assertEqual(len(b['sources']),12)
+        self._assert_script_decision('PASS')
+
+    def test_changed_selection_assembly_timing_and_receipts_refuse_after_wrapper_rebind(self):
+        def selection(b,s):b['selection']['selected']['p01']='t99'
+        def duplicate(b,s):b['assembly']['takes'][1]=deepcopy(b['assembly']['takes'][0])
+        def missing(b,s):b['assembly']['takes'].pop()
+        def extra(b,s):b['assembly']['takes'].append(deepcopy(b['assembly']['takes'][-1]))
+        def rejected(b,s):b['assembly']['takes'][0].update(take='p01-t99',file='p01-t99.mp3')
+        def heard_order(b,s):s['narration']['takes'].reverse()
+        def timing(b,s):b['timing']['passages'][0]['end_ms']+=1
+        def placement(b,s):b['assembly']['takes'][1]['start_sample']+=1
+        def unrelated_master(b,s):b['assembly']['sha256']='f'*64
+        def output_list(b,s):
+            b['assembly'].pop('sha256');b['assembly']['output_sha256']=[row['sha256'] for row in b['sources']]
+        def source_hash(b,s):b['assembly']['takes'][0]['mp3_sha256']=b['sources'][1]['sha256']
+        def missing_timing_input(b,s):b['timing']['inputs_sha256'].pop(s['script']['script']['path'])
+        cases=[selection,duplicate,missing,extra,rejected,heard_order,timing,placement,unrelated_master,output_list,source_hash,missing_timing_input]
+        for mutate in cases:
+            with self.subTest(case=mutate.__name__):
+                b=self.install_assembly();mutate(b,self.contract);repin_narration_assembly(self.contract,b)
+                self._assert_script_decision('HOLD','voice.licence','narration assembly')
+
+    def test_missing_changed_binding_files_and_generation_evidence_hold(self):
+        for case in ('selection_file','assembly_file','timing_file','take_file','selection_pin','missing_chain','changed_approval','changed_assembly_approval','missing_receipt','take_entitlement','take_generation_receipt','null_asset','extra_dependency','fixed_master_missing','fixed_master_pin'):
+            with self.subTest(case=case):
+                b=self.install_assembly();s=self.contract;c=b['master']['creation']
+                if case=='selection_file':s['reader'].files['voice/takes/takes-v5.json']=b'changed selection'
+                elif case=='assembly_file':s['reader'].files['sound/narration-master-v5.json']=b'changed assembly'
+                elif case=='timing_file':s['reader'].files['timing/timing-v5.json']=b'changed timing'
+                elif case=='take_file':s['reader'].files[s['narration']['takes'][0]['path']]=b'changed actual take'
+                elif case=='selection_pin':c['narration']['selection']['sha256']='f'*64
+                elif case=='missing_chain':c.pop('narration')
+                elif case=='changed_approval':
+                    b['selection']['updated_at']=AT;repin_narration_assembly(s,b,review=False)
+                elif case=='changed_assembly_approval':
+                    b['assembly']['method']='changed unreviewed assembly';repin_narration_assembly(s,b,review=False)
+                elif case=='missing_receipt':c.pop('receipt')
+                elif case=='take_entitlement':b['sources'][0]['generation'].pop('entitlement')
+                elif case=='take_generation_receipt':b['sources'][0].pop('generation_record')
+                elif case=='fixed_master_missing':
+                    s['narration'].pop('master_assembly')
+                    c['narration']['verification']=s['reader'].put('voice/narration-verification.json',s['narration'])
+                    c['verification']['narration_sha256']=pc._hash(dict(c['narration'],assembly=c['receipt']))
+                elif case=='fixed_master_pin':s['narration']['master_assembly']['sha256']='f'*64
+                elif case=='null_asset':b['sources'][0]['sha256']=None
+                elif case=='extra_dependency':
+                    b['master']['dependencies'].append('script-source')
+                    next(i for i in s['inventory']['assets'] if i['id']=='audio-asset')['dependencies'].append('script-source')
+                    c['upstream_dependencies'].append('script-source')
+                    c['verification']['upstream_sha256']['script-source']=s['script']['script']['sha256']
+                self._assert_script_decision('HOLD','voice.licence')
+
+    def test_unrelated_provider_and_deterministic_voice_graphs_keep_existing_routes(self):
+        for route in ('provider','deterministic'):
+            with self.subTest(route=route):
+                self.contract=install_contract(self.title,self.meta,'channel_01')
+                s=self.contract;r=s['reader'];master=next(a for a in s['assets']['assets'] if a['id']=='audio-asset')
+                source=deepcopy(master);ref=r.put('fixture/other-voice-input',b'UNRELATED SYNTHETIC VOICE INPUT')
+                source.update(id='other-voice-input',sha256=ref['sha256'],used_in=['synthetic voice processor input'])
+                for review in source['rights_reviews'].values():review['asset_sha256']=ref['sha256']
+                source['generation_record']=r.put('rights/other-voice-generation.json',
+                    dict(model=source['generation']['model'],revision=source['generation']['version'],output_sha256=ref['sha256']))
+                s['assets']['assets'].append(source)
+                s['inventory']['assets'].append(dict(id=source['id'],file=ref,dependencies=[]))
+                master['dependencies']=[source['id']]
+                next(a for a in s['inventory']['assets'] if a['id']=='audio-asset')['dependencies']=[source['id']]
+                if route=='deterministic':
+                    master.update(origin='script_synthesised',ai_generated=False)
+                    master.pop('generation');master.pop('generation_record')
+                    tool=r.put('fixture/unrelated-processor.py',b'# SYNTHETIC unrelated voice processing')
+                    master['creation']=dict(tool=tool['path'],tool_version=tool['sha256'],at=AT,upstream_dependencies=[source['id']],
+                        receipt=r.put('fixture/unrelated-creation.json',dict(schema='synthetic.unrelated-processing/1')),
+                        verification=s['decision'](asset_sha256=master['sha256'],tool_version=tool['sha256'],upstream_sha256={source['id']:source['sha256']}))
+                self._assert_script_decision('PASS')
+                master.update(origin='human_authored',ai_generated=False)
+                self._assert_script_decision('FAIL','voice.licence','known AI voice upstream')
+
+    def test_kind_relabel_and_transitive_bridge_cannot_drop_known_ai_voice_ancestry(self):
+        for route in ('kind_relabel','bridge'):
+            with self.subTest(route=route):
+                b=self.install_assembly();s=self.contract;master=b['master'];r=s['reader']
+                if route=='kind_relabel':master['kind']='data'
+                else:
+                    bridge=deepcopy(master);ref=r.put('fixture/joined-intermediate.wav',b'SYNTHETIC intermediate join')
+                    bridge.update(id='joined-intermediate',sha256=ref['sha256'],used_in=['intermediate narration'])
+                    for review in bridge['rights_reviews'].values():review['asset_sha256']=ref['sha256']
+                    assembly=deepcopy(b['assembly']);assembly['sha256']=ref['sha256']
+                    creation=bridge['creation'];creation['receipt']=r.put('sound/intermediate-assembly.json',assembly)
+                    creation['verification']['asset_sha256']=ref['sha256']
+                    creation['verification']['narration_sha256']=pc._hash(dict(creation['narration'],assembly=creation['receipt']))
+                    s['assets']['assets'].append(bridge)
+                    s['inventory']['assets'].append(dict(id=bridge['id'],file=ref,dependencies=bridge['dependencies'][:]))
+                    master['dependencies']=[bridge['id']]
+                    next(x for x in s['inventory']['assets'] if x['id']==master['id'])['dependencies']=[bridge['id']]
+                master.update(origin='human_authored',ai_generated=False);master.pop('creation')
+                self._assert_script_decision('FAIL','assets.rights' if route=='kind_relabel' else 'voice.licence','known AI voice upstream')
+
+    def test_join_cannot_be_relabelled_human_or_an_api_output(self):
+        for route in ('human','api'):
+            with self.subTest(route=route):
+                b=self.install_assembly();master=b['master']
+                if route=='human':master.update(origin='human_authored',ai_generated=False)
+                else:
+                    master.update(origin='ai_generated',ai_generated=True,generation=deepcopy(b['sources'][0]['generation']))
+                    master['generation_record']=self.contract['reader'].put('rights/fake-master-api-receipt.json',
+                        dict(model='fixture-model',revision='fixture-v1',output_sha256=master['sha256']))
+                    master['rights_reviews']['commercial_authorization']['generation_at']=master['generation']['at']
+                self._assert_script_decision('FAIL','voice.licence','joined model narration')
+
+    def test_deterministic_owner_authorised_sound_uses_creation_without_generation_plan(self):
+        s=self.contract;r=s['reader'];ref=r.put('fixture/sound',b'EXPLICIT SYNTHETIC deterministic sound')
+        row=deepcopy(next(a for a in s['assets']['assets'] if a['id']=='video-asset'))
+        row.update(id='deterministic-sound',kind='sound',sha256=ref['sha256'],origin='script_synthesised',
+                   ai_generated=False,ownership_claim='owner_authorised_use',dependencies=[],used_in=['synthetic final mix0.0s'])
+        tool=r.put('fixture/synthetic-sound.py',b'# SYNTHETIC deterministic sound tool, never executed')
+        words=r.put('fixture/owner-authority',b'SYNTHETIC owner permits production use; no CC0 dedication')
+        row['generating_script']=tool;row['owner_words']=dict(quote='SYNTHETIC owner permits production use',at=AT,record=words['path'])
+        row['creation']=dict(tool=tool['path'],tool_version=tool['sha256'],at=AT,upstream_dependencies=[],
+            receipt=r.put('fixture/sound-creation-receipt',b'SYNTHETIC actual deterministic receipt'),
+            verification=s['decision'](asset_sha256=ref['sha256'],tool_version=tool['sha256'],upstream_sha256={}))
+        for review in row['rights_reviews'].values():review['asset_sha256']=ref['sha256']
+        s['assets']['assets'].append(row);s['assets']['none_used'].pop('sound')
+        s['inventory']['assets'].append(dict(id=row['id'],file=ref,dependencies=[]))
+        parent=next(a for a in s['assets']['assets'] if a['id']=='video-asset');parent['dependencies']=parent['dependencies']+[row['id']]
+        next(a for a in s['inventory']['assets'] if a['id']=='video-asset')['dependencies']=parent['dependencies'][:]
+        parent['creation']['upstream_dependencies']=parent['dependencies'][:]
+        parent['creation']['verification']['upstream_sha256'][row['id']]=row['sha256']
+        self.assertNotIn('generation',row)
+        self._assert_script_decision('PASS')
+        row['creation'].pop('receipt')
+        self._assert_script_decision('HOLD','sound.licence','actual creation receipt')
 
 
 if __name__ == '__main__':

@@ -28,7 +28,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 3                       # music provenance + final publication contract; older decisions are stale
+RULES = 4                       # reviewed open-weight music basis; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -47,6 +47,7 @@ SOUND_KINDS = ("music", "sound")
 CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
 PLATFORMS = ("youtube", "instagram")
 GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
+OPEN_WEIGHT_BASIS = "open_weights_no_extra_output_commercial_restriction_identified"
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 def _canonical_repo(module_file):
     """Anchor supported canonical/mirror installs to the canonical skill, never a nearby policy."""
@@ -296,12 +297,14 @@ def _text(value) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _generation_problems(reader, ident, rec):
-    """The generation record of a model-made sound: model id and revision, weight hashes, seed, prompt, steps and the
-    output's sha256, read from the file the row names."""
+def _generation_problems(reader, ident, rec, output_sha256=None):
+    """Check the actual model receipt, not a licence label or a candidate revision."""
     p = reader.path(str(rec.get("path") or "")) if isinstance(rec, dict) else None
     try:
-        doc = json.loads(p.read_text(encoding="utf-8")) if p else None
+        raw = p.read_bytes() if p else b""
+        if hashlib.sha256(raw).hexdigest() != (rec.get("sha256") if isinstance(rec, dict) else None):
+            return [f"{ident}: the generation record changed since it was recorded"]
+        doc = json.loads(raw)
     except (OSError, ValueError):
         doc = None
     if not isinstance(doc, dict):
@@ -309,11 +312,61 @@ def _generation_problems(reader, ident, rec):
     if "model" not in doc and "repo" in doc:
         doc = {**doc, "model": doc["repo"]}
     bad = [k for k in GENERATION_KEYS if doc.get(k) in (None, "", [], {})]
-    if isinstance(doc.get("weight_sha256"), dict) and not all(_SHA.match(str(v)) for v in doc["weight_sha256"].values()):
+    weights = doc.get("weight_sha256")
+    if not isinstance(weights, dict) or not weights or any(
+            not _text(name) or not isinstance(digest, str) or not _SHA.fullmatch(digest)
+            for name, digest in weights.items()):
         bad.append("weight_sha256")
-    if not _SHA.match(str(doc.get("output_sha256"))) and "output_sha256" not in bad:
+    output = doc.get("output_sha256")
+    if not isinstance(output, str) or not _SHA.fullmatch(output) or (output_sha256 is not None and output != output_sha256):
         bad.append("output_sha256")
-    return [f"{ident}: the generation record lacks {', '.join(sorted(set(bad)))}"] if bad else []
+    revision = doc.get("revision")
+    if not _text(revision) or revision.strip().casefold() in (
+            "unknown", "unverified", "latest", "main", "master", "default", "resolved-at-run-time", "resolved_at_runtime"):
+        bad.append("revision")
+    if not _text(doc.get("model")):
+        bad.append("model")
+    return [f"{ident}: the generation record lacks valid {', '.join(sorted(set(bad)))}"] if bad else []
+
+
+def _reviewed_commercial_basis(reader, row, ident):
+    """A bounded terms assessment is not an Apache grant over every output or an ownership claim.
+
+    Reuse the existing independent rights decisions. The publication-contract helper
+    additionally checks their bodies, reviewer independence, dates and distribution.
+    """
+    if row.get("commercial_use_basis") != OPEN_WEIGHT_BASIS:
+        return "HOLD", [f"{ident}: no supported reviewed commercial-use basis or explicit commercial_use_clause"]
+    status, opens = "PASS", []
+    licence = row.get("licence_evidence")
+    scope = row.get("rights_scope")
+    if not isinstance(licence, dict) or licence.get("full_text_verified") is not True or not all(
+            _text(licence.get(k)) for k in ("url", "issuer", "fetched_at", "version")) or not _text(row.get("licence_read_at")):
+        opens.append(f"{ident}: reviewed basis needs the actual primary licence/card body, source, version and read date")
+    scope_sha = hashlib.sha256(json.dumps({k: v for k, v in scope.items() if k != "review"}, sort_keys=True,
+        ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest() if isinstance(scope, dict) else None
+    if not isinstance(row.get("sha256"), str) or not _SHA.fullmatch(row["sha256"]):
+        opens.append(f"{ident}: reviewed basis needs the actual output asset sha256")
+    reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+    for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+        review = reviews.get(name)
+        result, missing = _decision(reader, review, ident + " " + name, "rights/assets.json")
+        status, opens = _worst([status, result]), opens + missing
+        if not isinstance(review, dict) or not isinstance(licence, dict) or scope_sha is None or any((
+                review.get("asset_sha256") != row.get("sha256"),
+                review.get("licence_sha256") != licence.get("sha256"),
+                review.get("rights_scope_sha256") != scope_sha)):
+            opens.append(f"{ident}: {name} does not bind the current asset/licence/scope")
+    authorization = reviews.get("commercial_authorization")
+    rec = row.get("generation_record")
+    if not isinstance(authorization, dict) or authorization.get("basis") != OPEN_WEIGHT_BASIS or not isinstance(rec, dict) \
+            or authorization.get("generation_record_sha256") != rec.get("sha256") or not isinstance(licence, dict) \
+            or any(authorization.get("licence_" + k) != licence.get(k) for k in ("url", "issuer", "fetched_at", "version")):
+        opens.append(f"{ident}: commercial assessment does not bind this basis, actual generation receipt and licence version")
+    exclusive = reviews.get("exclusive_claims")
+    if row.get("exclusive_claim") is not False or not isinstance(exclusive, dict) or exclusive.get("result") != "not_claimed":
+        opens.append(f"{ident}: reviewed open-weight use must not assert exclusive output rights")
+    return _worst([status, "HOLD" if opens else "PASS"]), opens
 
 
 def _origin_problems(reader, row, ident):
@@ -376,9 +429,10 @@ def _origin_problems(reader, row, ident):
     rec = row.get("generation_record")
     more += _bound_file(reader, ident, "the generation record", rec)
     if not more:
-        more += _generation_problems(reader, ident, rec)
-    if row.get("commercial_use") == "yes" and not _text(row.get("commercial_use_clause")):
-        more.append(f"{ident}: the licence clause that allows commercial use is not quoted (commercial_use_clause)")
+        more += _generation_problems(reader, ident, rec, row.get("sha256"))
+    if row.get("commercial_use") == "yes" and (row.get("commercial_use_basis") is not None or not _text(row.get("commercial_use_clause"))):
+        basis_status, basis_opens = _reviewed_commercial_basis(reader, row, ident)
+        status, more = _worst([status, basis_status]), more + basis_opens
     cid = row.get("content_id")
     if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
             or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
