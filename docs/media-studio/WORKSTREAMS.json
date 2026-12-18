@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T19:44Z",
+ "updated_at": "2026-12-18T20:07Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -193,7 +193,10 @@
    "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
    "branch": "codex/literary-v2-20261217",
    "claimed_paths": [
-    "production/audiovisual/thakurda/** except prove/traceability-20261216.json (shared matrix, WS-A2)"
+    "production/audiovisual/thakurda/** except prove/traceability-20261216.json (shared matrix, WS-A2)",
+    "skills/earnalism-audiovisual/software/eav/colab_jobs.py (temporary claim, section S: edit compiler and build plumbing only; isolated branch; returns to WS-A2 when root integrates or declines)",
+    "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt (temporary claim, section S; same terms)",
+    "skills/earnalism-audiovisual/software/tests/test_thakurda_section_s_job.py (new; temporary claim, section S; same terms)"
    ],
    "acceptance": "frozen contract of the title; the eighteen frozen sheets untouched; scene f01s008 shot 4 high defect resolved on the media or the scene honestly held; WS-A4 acceptance",
    "dependencies": [
@@ -212,7 +215,7 @@
     "reservation_authority": "docs/media-studio/spend/provider-ledger.jsonl through the runpod-jobs workflow; Colab first by the owner's standing instruction"
    },
    "handoff": "[2026-12-18T19:37Z, records pass 11] branch head 75b2a226 (draft PR 142): the shot 4 reaction paper edit and its validation file; the text copied here before from WS-B1 (head 5718cd9cdf, Selfish Giant records) was not about this scene and is superseded OLDER TEXT (kept as history; superseded where it differs): branch head 5718cd9cdf (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, bounded proof estimate, native observations of 26 of 62 mapped stills; no new media",
-   "integration": "not started"
+   "integration": "[2026-12-18T20:07Z] Temporary claim granted on three shared-skill paths for the section S job (pull request 136 comment 7851975086): a predeclared and honoured model revision pin with a receipt; explicit native 1328 size; conditioning on a verified derivative of a frozen sheet by parent hash, box and decoded-pixel hash; two variant identities of one shot in one job with exactly one output each. Terms: isolated branch from the work branch head; existing defaults, financial and provider routes unchanged and the existing tests passing unmodified; no CLI, ledger, workflow or mirror edit; root reviews, runs the skill test folder, syncs the mirror and integrates. OLDER TEXT: not started"
   },
   {
    "id": "WS-C",
