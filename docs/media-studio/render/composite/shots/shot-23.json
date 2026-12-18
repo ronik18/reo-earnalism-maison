@@ -57,16 +57,18 @@
   }
  },
  "unit": {
-  "role": "floor",
+  "role": "credit",
   "xy": [
    110,
-   770
+   776
   ],
   "lines": [
    "rendered from satellite data,",
    "not a live view or a photograph",
    "today's clouds, for place only"
-  ]
+  ],
+  "lead_k": 1.15,
+  "gap3": 0
  },
  "viewcap": {
   "text": "view from a point 400 km above 5 N, held still",
@@ -98,8 +100,8 @@
  "west": {
   "text": "west",
   "cue": "rise",
-  "highlight": "west",
-  "baseline": 318
+  "highlight": "rise",
+  "baseline": 780
  },
  "sun_arrow": {
   "cue": "rise",

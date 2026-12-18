@@ -59,18 +59,18 @@
    "at": "2026-12-18T12:10Z"
   },
   "23": {
-   "sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
-   "folder": "composite-rollout1-rev2b",
+   "sha256": "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862",
+   "folder": "composite-rollout-r3",
    "by": "root (integration owner)",
-   "at": "2026-12-18T12:10Z",
-   "reason": "revision 2b is the build the independent re-review judged COMPARABLE on R-ref-R02 with the encode defect closed and only Low findings left (R23-01 to R23-06, tracked, not re-made); docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md"
+   "at": "2026-12-18T21:10Z",
+   "reason": "roll-out round 3 rebuild, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md). Replaces the ruling for the sent-back revision 2b build d2163e07. A clip ruling, not a shot or film acceptance."
   },
   "56": {
-   "sha256": "2d5220ff2b20c02670b6a464846f26d22c9f3c11481936cfb82373e48f9d6a18",
-   "folder": "composite-rollout1-rev2c",
+   "sha256": "c88afe5860697ea941c87ec0f7e17e92a18651d6eb12b7c20783493c535f0724",
+   "folder": "composite-rollout-r3",
    "by": "root (integration owner)",
-   "at": "2026-12-18T13:57Z",
-   "reason": "revision 2c is the build the independent re-check found identical to revision 2b outside the two changed regions (so its COMPARABLE verdict on R-ref-R02 carries over on pixel identity), with both Mediums closed (R56-01 panel 26.0 px clear at the floor, S56-03 two statements) and only Low findings left; the rows count (R56-06) is settled by root's ruling on the lane's row rule and stays flagged for a person's real-time viewing; docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md"
+   "at": "2026-12-18T21:10Z",
+   "reason": "variant of revision 2c ('west' under the rising Sun, matching shot 23 and the scene's words), found identical outside the label and better on placement by the independent re-check (docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md); the R-ref-R02 COMPARABLE verdict carries over on pixel identity of the plate. Revision 2c (2d5220ff, composite-rollout1-rev2c) stays an accepted build and is the fallback if a person's viewing finds the label hard to read over the glare."
   },
   "34": {
    "sha256": "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579",

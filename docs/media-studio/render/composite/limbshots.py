@@ -406,10 +406,21 @@ def spec_problems(spec: dict) -> list:
 # the spec as built (LAYOUT_KEYS, canonical JSON), the plate's sha256, the spec file's sha256 as stored in the revision 2b manifest, and the accepted
 # clip's sha256 (the stored clip is reused through its hash-bound source ruling, not rebuilt). A spec that does not reproduce all of them runs the full check.
 LAYOUT_KEYS = ("shot", "case_tag", "frames", "plate", "unit", "viewcap", "inset", "west", "sun_arrow", "dial", "clock", "cues")
-ACCEPTED_PANEL = {23: {"layout_sha256": "c318b7447050632f692c864c571f82ecef91747f0ca0b8697a8c8122ddc609ba",
-                       "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
-                       "spec_file_sha256": "7f3e0cb1786b96e39f644b2d6fed0403489681193126e351132199e8dd8a1858",
-                       "clip_sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f"}}
+# The record keeps every identity ever ruled on, so that a superseded one is visible and refused. Shot 23's ruling was re-bound by root on the date
+# in "ruled" (read from the system clock when the record was written): the inset, its panel and the plate are unchanged, only the credit unit and
+# the 'west' label moved (R23c-01, R23c-02). The "current" identity is the rebuilt layout, whose clip is a candidate under review, not an accepted
+# clip (clip_sha256 stays empty until an independent re-check accepts one). Shot 56 has no entry: its panel passes the full check, and the variant
+# with 'west' under the Sun needs no exemption.
+ACCEPTED_PANEL = {23: {"current": {"layout_sha256": "0133ee9a93f4e4b4f25c7ef721b1fa396f5d45b52031fc3d5ac9950aa027a9b1",
+                                   "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+                                   "spec_file_sha256": "9f42d84c34d0b43242352e4df6801837bb88375f911f7d22a60590547614aa43",
+                                   "clip_sha256": None, "ruled": "2026-12-18",
+                                   "reason": "unit to the credit size and 'west' under the Sun; the panel is not moved"},
+                       "superseded": [{"layout_sha256": "c318b7447050632f692c864c571f82ecef91747f0ca0b8697a8c8122ddc609ba",
+                                       "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+                                       "spec_file_sha256": "7f3e0cb1786b96e39f644b2d6fed0403489681193126e351132199e8dd8a1858",
+                                       "clip_sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
+                                       "revision": "2b", "superseded_by": "0133ee9a93f4e4b4f25c7ef721b1fa396f5d45b52031fc3d5ac9950aa027a9b1"}]}}
 
 
 def layout_identity(spec: dict) -> str:
@@ -419,8 +430,9 @@ def layout_identity(spec: dict) -> str:
 
 
 def panel_exempt(spec: dict, spec_file: Path = None) -> bool:
-    """True only when the spec in hand is the accepted shot 23 revision 2b: its shot number, layout hash, plate hash and spec-file hash all equal the stored ones."""
-    a = ACCEPTED_PANEL.get(int(spec["shot"]))
+    """True only when the spec in hand is shot 23's current ruled identity: its shot number, layout hash, plate hash and spec-file hash all equal
+    the stored ones. A superseded identity (revision 2b) is no longer accepted."""
+    a = (ACCEPTED_PANEL.get(int(spec["shot"])) or {}).get("current")
     if not a:
         return False
     f = spec_file or spec_path(int(spec["shot"]))
@@ -429,6 +441,20 @@ def panel_exempt(spec: dict, spec_file: Path = None) -> bool:
 
 
 INSET_LABELS_56 = ["at some longitudes, depends", "on how Earth stopped", "rises in the western half", "of the horizon"]   # two statements, A (caps) and B (band)
+
+
+# Named exception (root, 18 December 2026): a compass word has to stand at the Sun's bearing, and the Sun's bearing is inside the glare column,
+# which holds visible plate content (6 of 255 and up) down to about row 860 under the Sun on every frame, so no place under the Sun can keep 24 px
+# from it. For exactly these (shot, part) pairs the 24 px / 6-of-255 clearance is replaced by the contrast gate alone: at least CONTRAST_MIN
+# against the brightest 1 per cent behind the text on every sampled frame where it is whole. Nothing else is exempt.
+GLARE_EXCEPTION = {(23, "west"), (56, "west")}
+
+
+def label_contrast(colour: str, under_lum: np.ndarray) -> float:
+    """WCAG contrast of a label colour (hex) against the brightest 1 per cent of the relative luminance behind it (0..1 values)."""
+    fg = float(C.rel_lum(np.array(P.hexrgb(colour), np.float32)[None] / 255.0)[0])     # colours are 0..255: to 0..1 before rel_lum
+    bg = float(np.percentile(under_lum, 99))
+    return (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
 
 
 def placement_problems(spec: dict, frames=None) -> list:
@@ -453,14 +479,13 @@ def placement_problems(spec: dict, frames=None) -> list:
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
             if b[3] > C.CAPTION_TOP - 24:
                 out.append(f"frame {i}: {p.get('key')} is within 24 px of the subtitle zone")
-            zz = zone if p.get("part") in ("inset", "inset_free") else legacy_zone(ph)
-            if zz[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
+            glare = (int(spec["shot"]), p.get("part")) in GLARE_EXCEPTION
+            zz = zone if p.get("part") in ("inset", "inset_free") else (None if glare else legacy_zone(ph))
+            if zz is not None and zz[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} lies within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
             if p["alpha"] > 0.999:
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
-                bg = float(np.percentile(under, 99))
-                fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
-                ratio = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+                ratio = label_contrast(p["colour"], under)
                 if ratio < C.CONTRAST_MIN:
                     out.append(f"frame {i}: {p.get('key')} contrast {ratio:.2f}")
         gm = sun_geom(spec, i)

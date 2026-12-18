@@ -80,8 +80,8 @@ def test_labels_clear_the_plate_and_overlap_nothing(spec):
     n = int(spec["frames"])
     assert L.placement_problems(spec, frames=[0, n // 3, n - 1]) == []
     bad = clone(spec)
-    bad["west"]["baseline"] = 560                      # on the Sun's glow and the limb
-    assert any("visible content" in p for p in L.placement_problems(bad, frames=[n - 1]))
+    bad["west"]["baseline"] = 560                      # on the Sun's glow and the limb: 'west' is judged by contrast alone, and fails it
+    assert any("contrast" in p for p in L.placement_problems(bad, frames=[n - 1]))
     bad = clone(spec)
     bad["sun_arrow"]["tail_above"] = 40                # the arrow starts inside the Sun's glow core
     assert any("glow core" in p for p in L.placement_problems(bad, frames=[0]))
@@ -188,3 +188,49 @@ def test_two_separate_statements_each_with_a_leader_from_the_globe():
 def test_credit_unit_is_at_least_6_px_cap_at_390():
     s = L.load(56)
     assert s["unit"]["role"] == "credit" and L.P.cap_px("credit") * 390 / 1920 >= 6.0
+
+
+# ------------------------------------------------------------------ the contrast gate is real, and 'west' is judged by it alone (root, 18 December 2026)
+
+def test_label_contrast_known_answers():
+    black, bright = np.zeros((20, 20), np.float32), np.full((20, 20), 0.8, np.float32)
+    assert L.label_contrast("#FFFFFF", black) == pytest.approx(21.0, abs=0.01)          # white on black is the textbook 21:1
+    assert L.label_contrast("#000000", bright) == pytest.approx((0.8 + 0.05) / 0.05, abs=0.01)
+    assert L.label_contrast("#F3EFE6", bright) < L.C.CONTRAST_MIN                        # near-white ink on a bright patch must fail
+    assert L.label_contrast("#101010", bright) >= L.C.CONTRAST_MIN                       # dark ink on the same patch must pass
+    assert L.label_contrast("#F3EFE6", black) >= L.C.CONTRAST_MIN
+
+
+def test_the_glare_exception_is_exactly_west_on_23_and_56():
+    assert L.GLARE_EXCEPTION == {(23, "west"), (56, "west")}
+
+
+def _frames_whole(spec):
+    cue = L.cue(spec, spec["west"]["cue"])
+    return [int(round(cue * L.FPS)) + 6, int(spec["frames"]) - 1]
+
+
+def test_west_stands_under_the_sun_and_passes_45_on_its_worst_frame(spec):
+    fr = _frames_whole(spec)
+    assert spec["west"]["baseline"] == 780 and L.placement_problems(spec, frames=fr) == []
+    for i in fr:
+        lum = L.X.luminance(L.plate_layer(spec, i))
+        p = next(q for q in L.text_prims(spec, i / L.FPS, i) if q.get("part") == "west")
+        x0, y0, x1, y1 = [int(round(v)) for v in L.P.text_box(p)]
+        assert L.label_contrast(p["colour"], lum[y0 - 6:y1 + 6, x0 - 6:x1 + 6]) >= L.C.CONTRAST_MIN
+
+
+def test_the_same_label_in_dim_ink_fails_the_gate(spec):
+    bad = clone(spec)
+    bad["west"]["highlight"] = "west" if spec["west"]["cue"] != "west" else "inset"       # dim ink until its own word
+    last_dim = int(L.word_time(spec, "west") * L.FPS) - 1                                    # the frame before its own word, ink still dim, label whole
+    probs = L.placement_problems(bad, frames=[last_dim])
+    assert any("west contrast" in p for p in probs)
+
+
+def test_the_exception_does_not_reach_other_shots_or_parts(spec, monkeypatch):
+    bad = clone(spec)
+    bad["shot"] = 99                                   # not one of the two pairs: the 24 px clearance applies again
+    assert any("west" in p and "visible content" in p for p in L.placement_problems(bad, frames=[_frames_whole(spec)[1]]))
+    monkeypatch.setattr(L, "GLARE_EXCEPTION", set())
+    assert any("west" in p and "visible content" in p for p in L.placement_problems(spec, frames=[_frames_whole(spec)[1]]))

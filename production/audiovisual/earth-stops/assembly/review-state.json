@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T21:00Z",
+ "as_of_utc": "2026-12-18T21:10Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -182,9 +182,11 @@
    }
   },
   "23": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
    "builds": {
     "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c": {
      "disposition": "SENT_BACK",
@@ -195,11 +197,17 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
      "note": "independent clip review: FIX NEEDED, three Mediums (R23c-01 the disclosure lines are 27 px tall, 5.5 px at 390 px wide, under the lane's 6 px floor and smaller than shot 56's; R23c-02 the label 'west' stands in the sky over the arrow tip, not on the horizon under the rising Sun as contract v4 scene es06 requires; R23c-03 a scene-level question about the labelled latitude inset, ruled by root: met on shots 26 and 27, not required on 23) and Lows. Encoding, levels, captions, register rows and cues pass."
+    },
+    "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
+     "note": "roll-out round 3, independent re-check: ACCEPT AS CLIP. R23c-01 closed (credit and caption lines 33 px, 6.70 px at 390 wide), R23c-02 closed under root's design ruling ('west' centred under the Sun, full ink from f39; reviewer's own contrast on decoded frames worst 5.47 against 4.5), R23c-03 closed by the scene-level ruling; nothing else changed from revision 2b. New Lows: R23r3-01 (a stale note in the spec), R23r3-02 (the builder's contrast figures are higher than the decoded picture's)."
     }
    },
    "open_items": [
-    "R23-05 Low open",
-    "sound, real-time playback by a person, delivery encode, rights rows not assessed"
+    "R23r3-02: reconcile the builder's contrast gate with decoded frames (the named exception for 'west' rests on that margin); ordered as a follow-up, the reviewer's own measurement passes",
+    "R23r3-01 and the earlier Lows R23c-04 to -08 stay as recorded",
+    "sound, sync, real-time playback by a person, rights rows not assessed"
    ]
   },
   "24": {
@@ -590,9 +598,10 @@
   "56": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
+    "c88afe5860697ea941c87ec0f7e17e92a18651d6eb12b7c20783493c535f0724",
     "2d5220ff2b20c02670b6a464846f26d22c9f3c11481936cfb82373e48f9d6a18"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
    "builds": {
     "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb": {
      "disposition": "SENT_BACK",
@@ -608,12 +617,18 @@
      "disposition": "ACCEPTED_AS_CLIP",
      "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
      "note": "independent clip review: ACCEPT AS A CLIP, Lows only ('west' over the arrow tip, which scene es13 allows; arrow aura; heavy text; the cut to 57 judged on build 99181b51). Not assessed: sound, the reference row, real-time viewing."
+    },
+    "c88afe5860697ea941c87ec0f7e17e92a18651d6eb12b7c20783493c535f0724": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
+     "note": "variant of revision 2c with only the label 'west' moved under the rising Sun; independent re-check: identical to the accepted clip outside the label's old and new boxes on all 159 frames; es06 placement BETTER, R02 EQUAL (plate untouched), crowding EQUAL, label contrast WORSE but passing (worst 4.79 at f158 against 4.5; the accepted clip's label reads 13.36). Reviewer's verdict: replace the accepted clip with the variant. Root selects the variant (source-rulings.json); revision 2c stays an accepted build, preserved by hash."
     }
    },
    "open_items": [
     "R56-06 (row rule, Low on the picture): flagged for a person's real-time viewing",
     "Lows S56-02, S56-06, R56-02/03/04",
-    "sound, real-time playback by a person, cut 56 to 57, delivery encode, rights rows not assessed"
+    "sound, real-time playback by a person, cut 56 to 57, delivery encode, rights rows not assessed",
+    "variant: 'west' over the ground glare has a thin contrast margin in the last second (4.79); on the person's real-time viewing list, phone screen included"
    ]
   },
   "57": {

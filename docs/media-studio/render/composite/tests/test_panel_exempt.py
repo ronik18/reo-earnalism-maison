@@ -34,12 +34,26 @@ def under_panel(spec):
     return (b[0] + 20, b[1] + 20, b[0] + 60, b[1] + 60)
 
 
-def test_the_accepted_identity_is_reproduced_from_the_files_as_they_stand():
+def test_the_current_identity_is_reproduced_from_the_files_as_they_stand():
     s = L.load(23)
-    a = L.ACCEPTED_PANEL[23]
+    a = L.ACCEPTED_PANEL[23]["current"]
     assert L.layout_identity(s) == a["layout_sha256"] and s["plate"]["sha256"] == a["plate_sha256"]
-    assert L.C.sha256(L.spec_path(23)) == a["spec_file_sha256"]       # the spec file is as it was when revision 2b was built
+    assert L.C.sha256(L.spec_path(23)) == a["spec_file_sha256"]       # the spec file is as it was when the ruling was re-bound
     assert L.panel_exempt(s)
+    assert a["clip_sha256"] is None                                   # the rebuilt clip is a candidate under review, never recorded as accepted
+    import datetime
+    datetime.date.fromisoformat(a["ruled"])                           # a real calendar date
+
+
+def test_the_superseded_revision_2b_identity_is_recorded_and_no_longer_accepted():
+    rec = L.ACCEPTED_PANEL[23]
+    old = rec["superseded"][0]
+    assert old["layout_sha256"] != rec["current"]["layout_sha256"] and old["superseded_by"] == rec["current"]["layout_sha256"]
+    s = copy.deepcopy(L.load(23))                                     # put the revision 2b unit and 'west' back: the record's old layout
+    s["unit"] = {"role": "floor", "xy": [110, 770], "lines": s["unit"]["lines"]}
+    s["west"]["baseline"], s["west"]["highlight"] = 318, "west"
+    assert L.layout_identity(s) == old["layout_sha256"]               # the superseded record really is that layout
+    assert not L.panel_exempt(s)                                      # and it differs from the current one, so it is no longer exempt
 
 
 def test_d_the_exact_accepted_spec_still_validates_through_the_exemption(monkeypatch):
