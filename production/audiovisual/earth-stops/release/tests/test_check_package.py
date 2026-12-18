@@ -303,6 +303,35 @@ def test_noaa_initials_in_the_description_fail(pkg):
     assert "noaa" in checks(run(pkg))
 
 
+def _add_credit_row(pkg, credit):
+    path = pkg.parent / "assets.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["assets"].append({"id": "composite", "attribution": credit})
+    path.write_text(json.dumps(doc), encoding="utf-8")
+
+
+def test_noaa_initials_inside_a_rights_rows_credit_line_pass(pkg):
+    credit = "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser"
+    _add_credit_row(pkg, credit)
+    edit(pkg / DESC, "<!-- PASTE-END -->", f"Satellite composite, 4 January 2012: {credit}.\n<!-- PASTE-END -->")
+    assert "noaa" not in checks(run(pkg))
+    assert "credits" not in checks(run(pkg))
+
+
+def test_noaa_initials_outside_the_credit_line_still_fail(pkg):
+    credit = "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser"
+    _add_credit_row(pkg, credit)
+    edit(pkg / DESC, "<!-- PASTE-END -->", f"Satellite composite, 4 January 2012: {credit}.\nReviewed with NOAA.\n<!-- PASTE-END -->")
+    assert "noaa" in checks(run(pkg))
+
+
+def test_a_reworded_credit_line_gets_no_exemption(pkg):
+    _add_credit_row(pkg, "NASA/NOAA/GSFC/Suomi NPP/VIIRS/A Visualiser")
+    edit(pkg / DESC, "<!-- PASTE-END -->", "Satellite composite: NASA and NOAA, Suomi NPP VIIRS.\n<!-- PASTE-END -->")
+    got = checks(run(pkg))
+    assert "noaa" in got and "credits" in got
+
+
 def test_lecture_notes_reference_must_be_complete(pkg):
     edit(pkg / DESC, "Marine Lasbleis, ", "")
     assert "lecture_notes" in checks(run(pkg))
