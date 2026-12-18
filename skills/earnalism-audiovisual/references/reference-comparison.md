@@ -55,6 +55,15 @@ files are hashed, and the check re-reads them under `--root`: a changed or missi
 It exits 0 with the verdict, 1 with every problem. `--no-files` skips the hash re-read. The command judges nothing: the
 reviewer does, and Gemini's judgment is never legal clearance.
 
+## When the subject is a photograph
+
+- The row's subject may be a real photograph if the contract's framing names it.
+- It is held to the same measurements as the render it replaces. The threshold does not move.
+- The record's framing must equal the contract row's framing. So the contract row is re-framed first (a draft change,
+  frozen with the owner's words) before the verdict can count.
+- The finished shot is judged again, not only the photograph on its own.
+- Hypothetical labels sit in a marked schematic inset, never on the photograph.
+
 ## What it is not
 
 - Not a way to pass a weaker picture. The quality requirement is the same; only the comparison method is refined.
