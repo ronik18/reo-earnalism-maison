@@ -12,7 +12,7 @@ import plan as P  # noqa: E402
 
 
 def test_script_equals_timing_words():
-    assert M.read_words() == P.load_timing()["words"]["text"]
+    assert M.read_words() == P.load_timing(M.TIMING)["words"]["text"]
 
 
 def test_no_break_inside_number_with_unit_or_fixed_phrase():
@@ -49,7 +49,7 @@ def test_timestamps():
 
 
 def test_written_files_pass_and_are_current():
-    timing = P.load_timing()
+    timing = P.load_timing(M.TIMING)
     cues = M.build(timing)
     assert M.srt(cues) == M.OUT_SRT.read_text(encoding="utf-8")
     assert M.vtt(cues) == M.OUT_VTT.read_text(encoding="utf-8")
@@ -60,7 +60,7 @@ def test_written_files_pass_and_are_current():
 
 
 def test_checker_catches_a_changed_word_a_shift_and_an_overlap():
-    timing = P.load_timing()
+    timing = P.load_timing(M.TIMING)
     words = M.read_words()
     cues = C.parse(M.OUT_SRT.read_text(encoding="utf-8"))
     bad = copy.deepcopy(cues)
@@ -83,7 +83,7 @@ def test_checker_catches_a_changed_word_a_shift_and_an_overlap():
 
 
 def test_last_cue_inside_master():
-    timing = P.load_timing()
+    timing = P.load_timing(M.TIMING)
     cues = C.parse(M.OUT_SRT.read_text(encoding="utf-8"))
     assert cues[-1]["end"] <= timing["totals"]["master_s"]
 
@@ -187,3 +187,62 @@ def test_valid_vtt_demuxes_to_every_cue(tmp_path):
         return len([ln for ln in r.stdout.decode().splitlines() if ln.strip()])
     assert packets(VTT_TEXT) == N_CUES
     assert packets(re.sub(r"(\d\d:\d\d:\d\d)\.(\d{3})", r"\1,\2", VTT_TEXT)) == 0     # what the lenient checker let through
+
+
+# --- reviewer finding E3-08b (P1): WebVTT with an extra row before the timing row ------------------------------------
+import re  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+import pytest  # noqa: E402
+
+
+def _vtt_text():
+    return M.OUT_VTT.read_text(encoding="utf-8")
+
+
+def _run(tmp_path, vtt_text):
+    f = tmp_path / "t.vtt"
+    f.write_text(vtt_text, encoding="utf-8")
+    return C.main(["--srt", str(M.OUT_SRT), "--vtt", str(f)]), f
+
+
+def _ffprobe_cues(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "s:0", "-show_entries", "packet=pts_time",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return len([ln for ln in out.stdout.splitlines() if ln.strip()])
+
+
+def test_vtt_with_an_extra_row_between_identifier_and_timing_row_fails(tmp_path, capsys):
+    bad = re.sub(r"(?m)^(\d+)\n(\d\d:\d\d:\d\d\.\d{3} --> )", r"\1\nan extra row\n\2", _vtt_text())
+    assert bad != _vtt_text()
+    rc, f = _run(tmp_path, bad)
+    out = capsys.readouterr().out
+    assert rc != 0 and "PROBLEM" in out
+    cues, errors = C.parse_strict(bad, "vtt")
+    assert errors and any("row" in e and "timing" in e for e in errors)
+    if shutil.which("ffprobe"):
+        assert _ffprobe_cues(f) == 0           # the demuxer reads no cue from it, as the reviewer found
+
+
+def test_vtt_with_two_rows_before_the_timing_row_fails(tmp_path, capsys):
+    two = re.sub(r"(?m)^\d+\n(\d\d:\d\d:\d\d\.\d{3} --> )", r"first\nsecond\n\1", _vtt_text())
+    rc, _f = _run(tmp_path, two)
+    assert rc != 0
+
+
+def test_vtt_with_valid_identifiers_or_none_passes_and_ffprobe_counts_the_same_cues(tmp_path, capsys):
+    rc, f = _run(tmp_path, _vtt_text())
+    assert rc == 0, capsys.readouterr().out
+    n = len(C.parse(_vtt_text()))
+    if shutil.which("ffprobe"):
+        assert _ffprobe_cues(f) == n
+    bare = re.sub(r"(?m)^\d+\n(\d\d:\d\d:\d\d\.\d{3} --> )", r"\1", _vtt_text())
+    assert bare != _vtt_text()
+    rc2, f2 = _run(tmp_path, bare)
+    assert rc2 == 0, capsys.readouterr().out
+    if shutil.which("ffprobe"):
+        assert _ffprobe_cues(f2) == n
+    named = re.sub(r"(?m)^(\d+)\n(\d\d:\d\d:\d\d\.\d{3} --> )", r"cue-\1\n\2", _vtt_text())
+    rc3, _f3 = _run(tmp_path, named)
+    assert rc3 == 0, capsys.readouterr().out

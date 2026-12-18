@@ -3,10 +3,10 @@
 
     python3 captions/check_captions.py [--srt F] [--vtt F]
 
-Proves, for the SRT and the VTT: (1) the text equals the script v7.4 reading copy word for word after normalising case,
+Proves, for the SRT and the VTT: (1) the text equals the script v7.5 reading copy word for word after normalising case,
 curly quotes and spacing (no word added, dropped, reordered or changed; no bracketed tag); (2) at most 2 lines of 42
 characters; each cue 1.0 to 7.0 s; at most 17 characters a second except where the speech itself is faster (listed);
-(3) each cue starts within 200 ms of its first spoken word and ends within 200 ms of its last (timing v4's word times);
+(3) each cue starts within 200 ms of its first spoken word and ends within 200 ms of its last (timing v5's word times);
 (4) cues in order, no overlap; (5) the last cue ends inside the master's length.  Also runs the skill's own
 qc.check_captions limits (film.CAP_*, at the skill's own 20 characters/s) when the skill's software is importable.
 Exit 0 only when no problem is found.  The R-F1 clause 'human-reviewed' is NOT checked here and stays open.
@@ -75,6 +75,11 @@ def parse_strict(text, fmt):
             continue
         if fmt == "srt" and not (k == 1 and lines[0].strip().isdigit()):
             errors.append(f"SRT block {n}: the timing row is not preceded by a cue number line")
+        if fmt == "vtt" and (k > 1 or (k == 1 and (not lines[0].strip() or "-->" in lines[0]))):
+            # WebVTT: the timing row is row zero of the block, or row one when row zero is the optional cue identifier;
+            # any other row before it is a syntax error (a demuxer reads no cue from such a block: finding E3-08b)
+            errors.append(f"VTT block {n}: the timing row is at row {k}; it must be row 0, or row 1 after a cue identifier")
+            continue
         if k + 1 >= len(lines) or not any(ln.strip() for ln in lines[k + 1:]):
             errors.append(f"{fmt.upper()} block {n}: a cue with no text")
     cues = parse(text)
@@ -162,7 +167,7 @@ def main(argv=None):
     ap.add_argument("--srt", default=str(M.OUT_SRT))
     ap.add_argument("--vtt", default=str(M.OUT_VTT))
     a = ap.parse_args(argv)
-    timing = P.load_timing()
+    timing = P.load_timing(M.TIMING)
     words = M.read_words()
     rc = 0
     cue_sets = {}

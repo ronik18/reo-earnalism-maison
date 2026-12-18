@@ -56,7 +56,8 @@ TAKE = {}
 
 
 def configure(version):
-    global VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE, OUT_JSON, OUT_REPORT, OVERRIDES
+    global VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE, OUT_JSON, OUT_REPORT, OVERRIDES, CARD_MS, CARD_FRAMES
+    CARD_MS, CARD_FRAMES = 4500, 108      # versions 1 to 4; version 5 holds the end card 8.0 s (plan amendment 5, revision 2)
     if version == "1":
         VERSION, NAME, PASSAGES, READING, SCRIPT_NEW, N_WORDS, TAKE = "1", "timing-v1", "passages-v1.json", "script-v7-reading.md", None, 1393, {}
         OUT_JSON, OUT_REPORT, OVERRIDES = HERE / "timing-v1.json", HERE / "timing-v1-report.md", HERE / "timing-overrides.json"
@@ -77,8 +78,16 @@ def configure(version):
         OUT_JSON, OUT_REPORT = HERE / "timing-v4.json", HERE / "timing-v4-report.md"
         OVERRIDES = HERE / "timing-overrides-v4.json"
         return
+    if version == "5":      # script v7.5 (the owner's word "partly" in S43, 18 Dec 2026), takes-v5.json, end card 8.0 s
+        VERSION, NAME, PASSAGES, READING = "5", "timing-v5", "passages-v6.json", "script-v7.5-reading.md"
+        SCRIPT_NEW, N_WORDS = "script-v7.5.md", 1359
+        TAKE = json.loads((TAKES / "takes-v5.json").read_text(encoding="utf-8"))["selected"]
+        OUT_JSON, OUT_REPORT = HERE / "timing-v5.json", HERE / "timing-v5-report.md"
+        OVERRIDES = HERE / "timing-overrides-v5.json"
+        CARD_MS, CARD_FRAMES = 8000, 192
+        return
     if version != "2":
-        raise SystemExit(f"STOP: no timing version {version!r} (1, 2, 3 or 4)")
+        raise SystemExit(f"STOP: no timing version {version!r} (1, 2, 3, 4 or 5)")
     VERSION, NAME, PASSAGES, READING = "2", "timing-v2", "passages-v2.json", "script-v7.1-reading.md"
     SCRIPT_NEW, N_WORDS = "script-v7.1.md", 1395
     TAKE = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
@@ -139,7 +148,7 @@ def check_overrides(ov, pause_ids):
         return {}
     if not isinstance(ov, dict) or ov.get("schema") != "earth-stops.timing-overrides/1":
         fail("timing-overrides.json: schema must be earth-stops.timing-overrides/1")
-    extra = set(ov) - {"schema", "pauses", "mv1_stop", "moving_cap", "anchors"}
+    extra = set(ov) - {"schema", "pauses", "mv1_stop", "moving_cap", "anchors", "natural_gap"}
     if extra:
         fail(f"timing-overrides.json: unknown keys {sorted(extra)}")
     if ov.get("mv1_stop", "word") != "word":
@@ -148,6 +157,11 @@ def check_overrides(ov, pause_ids):
     if mc is not None and (not isinstance(mc, dict) or set(mc) != {"s", "by", "at", "reason"} or not isinstance(mc["s"], (int, float))
                            or not 45.0 <= mc["s"] <= 50.0 or not mc["reason"]):
         fail("timing-overrides: moving_cap needs s (45 to 50), by, at and reason, and nothing else")
+    ng = ov.get("natural_gap")
+    if ng is not None and (not isinstance(ng, dict) or set(ng) != {"ms", "by", "at", "reason"} or not isinstance(ng["ms"], int)
+                           or isinstance(ng["ms"], bool) or not 0 <= ng["ms"] <= 2000
+                           or not all(isinstance(ng[k], str) and ng[k] for k in ("by", "at", "reason"))):
+        fail("timing-overrides.json: natural_gap needs ms (whole number, 0 to 2000), by, at and reason, and nothing else")
     # anchors: a plan cue's anchor word that a later script no longer speaks, mapped to the word that took its place
     for shot, m in (ov.get("anchors") or {}).items():
         if not str(shot).isdigit() or not isinstance(m, dict) or not m:
@@ -248,8 +262,10 @@ def load_inputs():
     files = [EARTH / "direction-manifest-v4.md", EARTH / READING, EARTH / "script-v7.md",
              EARTH / "check-manifest.py", VOICE / PASSAGES, TAKES / "takes.json"]
     if SCRIPT_NEW:
-        files += [EARTH / SCRIPT_NEW, TAKES / {"3": "takes-v3.json", "4": "takes-v4.json"}.get(VERSION, "takes-v2.json")]
+        files += [EARTH / SCRIPT_NEW, TAKES / {"3": "takes-v3.json", "4": "takes-v4.json", "5": "takes-v5.json"}.get(VERSION, "takes-v2.json")]
     files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [TAKES / f"{p}-{take(p)}.mp3" for p in pids]
+    if VERSION == "5":
+        files.append(HERE / "timing-v4.json")           # the report compares against it
     overrides = None
     if OVERRIDES.is_file():
         files.append(OVERRIDES)
@@ -333,6 +349,10 @@ def compute(inp):
         if pass_of[g] == pass_of[g + 1] and g not in planned_at:
             natural.append(word_ms[g + 1][0] - word_ms[g][1])
     natural_ms = int(round(statistics.median(natural)))
+    natural_measured_ms = natural_ms
+    ng = (inp.get("overrides") or {}).get("natural_gap")
+    if ng is not None:
+        natural_ms = ng["ms"]               # pinned by a recorded override (timing v5: keeps every earlier shot where v4 put it)
 
     # --- the narration timeline
     plist, m_start, m_end = [], [0] * N, [0] * N
@@ -436,6 +456,9 @@ def compute(inp):
         "last_word_end_s": last_end / 1000, "master_frames": master_frames, "master_s": round(master_s, 4),
         "master_mmss": mmss(master_s), "plan_master_150_s": round(cm.M150, 1),
     }
+    if (inp.get("overrides") or {}).get("natural_gap") is not None:
+        totals["natural_sentence_gap_measured_s"] = natural_measured_ms / 1000
+        totals["natural_sentence_gap_pinned_by"] = inp["overrides"]["natural_gap"]["reason"]
     doc = {"schema": "earth-stops.timing/1", "fps": FPS,
            "rules": {"words": "generator alignment (scribe.json) per take, whole ms; the last word end is cut back to the end of the decoded take",
                      "passage_edges": f"levels in 10 ms windows, below {SILENCE_DB:.0f} dBFS is silence; at most {KEEP_MS / 1000:.2f} s of silence kept "
@@ -444,7 +467,7 @@ def compute(inp):
                               "natural sentence gap (median of sentence-to-sentence gaps inside takes, planned-pause places left out)",
                      "inside_pause": "a planned pause inside a passage is not made; the voice's own gap is used and reported against the plan",
                      "shot_start": NO_PLAN_RULE, "frames": "shot boundaries on whole frames (round half up), durations sum to the master frame count",
-                     "end_card": "4.5 s = 108 frames, starts when the closing hold after the last word ends"},
+                     "end_card": f"{CARD_MS / 1000:.1f} s = {CARD_FRAMES} frames, starts when the closing hold after the last word ends"},
            "inputs_sha256": inp["hashes"], "passages": plist, "pauses": pauses, "words": words, "shots": shots, "totals": totals}
     return doc, {"m_start": m_start, "m_end": m_end, "first_word": first_word, "bounds": bounds, "sent_last": sent_last,
                  "planned_at": planned_at, "pids": pids}
@@ -699,6 +722,30 @@ def report(inp, doc, aux, R):
         L.append(f"| {s['shot']:02d} | {mmss(s['start_s'])} | {s['plan_150_s']:.1f} | {s['duration_s']:.2f} | {s['difference_s']:+.2f} | "
                  f"{round(s['difference_s'] / s['plan_150_s'] * 100) + 0:+d} | {fl.strip()} |")
     L.append("")
+    if VERSION == "5":
+        old = json.loads((HERE / "timing-v4.json").read_text(encoding="utf-8"))
+        rows = [(o, n) for o, n in zip(old["shots"], shots)]
+        same = [o["shot"] for o, n in rows if (o["start_frame"], o["end_frame"]) == (n["start_frame"], n["end_frame"])]
+        moved = [(o, n) for o, n in rows if n["shot"] < len(shots) and (o["start_frame"], o["end_frame"]) != (n["start_frame"], n["end_frame"])]
+        first_start = next(((o, n) for o, n in rows if o["start_frame"] != n["start_frame"]), None)
+        first_end = next(((o, n) for o, n in rows if o["end_frame"] != n["end_frame"]), None)
+        L.append("## Against timing v4 (script v7.4): what the one word of the changed sentence moves")
+        L.append("")
+        L.append(f"- Shots {same[0]:02d} to {max(k for k in range(1, len(same) + 1) if same[:k] == list(range(same[0], same[0] + k))):02d} keep their timing-v4 start and end frames exactly. "
+                 f"First shot whose end moves: {first_end[1]['shot']:02d} (+{first_end[1]['end_frame'] - first_end[0]['end_frame']} frames; shots 33 to 35 hold passage 7, whose take was made again, and shot 35 holds the changed sentence). "
+                 f"First shot whose start moves: {first_start[1]['shot']:02d} (+{first_start[1]['start_frame'] - first_start[0]['start_frame']} frames). "
+                 f"Shots that differ in start or end: {len(moved) + 1} of {len(shots)} (every shot from {moved[0][1]['shot']:02d} on, the end card included).")
+        L.append(f"- Total {old['totals']['master_frames']} frames ({old['totals']['master_s']} s) in v4, {T['master_frames']} frames ({M:.4f} s) in v5: "
+                 f"{T['master_frames'] - old['totals']['master_frames']:+d} frames = {doc['passages'][7]['start_ms'] - old['passages'][7]['start_ms']:+d} ms from the new take of passage 7 (every passage from 8 on starts that much later) "
+                 f"and {CARD_FRAMES - old['shots'][-1]['frames']:+d} frames for the end card ({old['shots'][-1]['frames']} to {CARD_FRAMES}, plan amendment 5 revision 2).")
+        L.append("")
+        L.append("| Shot | v4 start | v5 start | start moves | v4 end | v5 end | end moves | v4 frames | v5 frames |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
+        for o, n in rows:
+            if n["shot"] in (first_end[1]["shot"] - 1, first_end[1]["shot"], first_start[1]["shot"], first_start[1]["shot"] + 1, len(shots) - 1, len(shots)):
+                L.append(f"| {n['shot']:02d} | {o['start_frame']} | {n['start_frame']} | {n['start_frame'] - o['start_frame']:+d} | {o['end_frame']} | "
+                         f"{n['end_frame']} | {n['end_frame'] - o['end_frame']:+d} | {o['frames']} | {n['frames']} |")
+        L.append("")
     L.append("## Not determined or to note")
     L.append("")
     stop_plan, stop_meas = R["mv1_stop"]
@@ -720,8 +767,9 @@ def build(inp=None):
     R = rules(inp, doc, aux)
     doc["moving_clips"] = R["moving_clips"]
     lines = report(inp, doc, aux, R)
-    if len(lines) >= 120:
-        raise SystemExit(f"STOP: the report has {len(lines)} lines, limit is under 120")
+    limit = 140 if VERSION == "5" else 120
+    if len(lines) >= limit:
+        raise SystemExit(f"STOP: the report has {len(lines)} lines, limit is under {limit}")
     return dumps(doc) + "\n", "\n".join(lines) + "\n", doc, R
 
 

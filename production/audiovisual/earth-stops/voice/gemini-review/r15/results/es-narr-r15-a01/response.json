@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2373,
+ "body_sha256": "c4ef7065dd4cae140d74a62bb49fa93665a94345aff07a72896f100a37f68a34",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r15-a01#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:06.100\",\n      \"observation\": \"Narrator added the word 'simple' at 0:06.100.\"\n    },\n    {\n      \"check_id\": \"w7\",\n      \"severity\": \"info\",\n      \"locator\": \"0:00.000\",\n      \"observation\": \"There is a slight background hiss throughout the recording.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator added the word 'simple' after 'would' (0:06.100).\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are well-placed.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and appropriate.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"no\",\n      \"note\": \"There is a slight background noise present.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 451,
+  "promptTokenCount": 1823,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 598
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1225
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2274
+ }
+}

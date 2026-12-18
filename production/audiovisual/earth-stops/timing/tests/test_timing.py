@@ -308,3 +308,65 @@ def test_v4_check_agrees_with_written_file_and_an_unknown_anchor_override_is_ref
     assert rep == (TIMING / "timing-v4-report.md").read_text(encoding="utf-8")
     assert "the cue anchored on 'one' is placed on 'a'" in rep and "the cue anchored on 'no' is placed on 'all'" in rep
 
+
+
+# --- timing v5 (script v7.5): the owner's word "partly" in sentence S43, passage 7 made again, end card 8.0 s -------
+@pytest.fixture(scope="module")
+def doc5():
+    return json.loads((HERE.parent / "timing-v5.json").read_text(encoding="utf-8"))
+
+
+def test_v5_shots_hold_every_word_once_and_inputs_are_version_5(doc5):
+    assert doc5["words"]["count"] == 1359
+    words = []
+    for s in doc5["shots"]:
+        if s["first_word"]:
+            words += list(range(s["first_word"], s["last_word"] + 1))
+    assert words == list(range(1, 1360))
+    assert sum(s["frames"] for s in doc5["shots"]) == doc5["totals"]["master_frames"]
+    names = set(doc5["inputs_sha256"])
+    for need in ("script-v7.5.md", "script-v7.5-reading.md", "passages-v6.json", "takes-v5.json", "timing-overrides-v5.json",
+                 "timing-v4.json", "p07-t03.mp3"):
+        assert any(n.endswith(need) for n in names), need
+    assert not any(n.endswith(("takes-v4.json", "passages-v5.json", "p07-t02.mp3")) for n in names)
+
+
+def test_v5_changed_sentence_carries_partly_and_end_card_is_eight_seconds(doc5):
+    said = " ".join(doc5["words"]["text"])
+    assert "get their shape partly from the planet's turning" in said
+    card = doc5["shots"][-1]
+    assert card["shot"] == 65 and card["frames"] == 192 and doc5["totals"]["end_card_s"] == 8.0
+
+
+def test_v5_every_shot_before_the_changed_passage_keeps_its_v4_frames(doc5):
+    doc4 = json.loads((HERE.parent / "timing-v4.json").read_text(encoding="utf-8"))
+    p7 = next(p for p in doc5["passages"] if p["id"] == "p07")
+    first_shot_of_p7 = next(s["shot"] for s in doc5["shots"] if s["first_word"] and s["first_word"] == p7["first_word"])
+    assert first_shot_of_p7 == 33
+    for o, n in zip(doc4["shots"][:32], doc5["shots"][:32]):
+        assert (o["start_frame"], o["end_frame"], o["frames"]) == (n["start_frame"], n["end_frame"], n["frames"]), n["shot"]
+    for o, n in zip(doc4["passages"][:6], doc5["passages"][:6]):
+        assert (o["start_ms"], o["end_ms"], o["gap_before_ms"]) == (n["start_ms"], n["end_ms"], n["gap_before_ms"]), n["id"]
+    moved = next(n["shot"] for o, n in zip(doc4["shots"], doc5["shots"]) if o["start_frame"] != n["start_frame"])
+    assert moved == 34
+    assert doc5["totals"]["master_frames"] == 12854 and doc4["totals"]["master_frames"] == 12738
+
+
+def test_v5_natural_gap_override_is_pinned_and_checked(mt):
+    ok = {"schema": "earth-stops.timing-overrides/1", "natural_gap": {"ms": 180, "by": "root", "at": "t", "reason": "r"}}
+    mt.check_overrides(ok, set())
+    for bad in ({"ms": "180", "by": "root", "at": "t", "reason": "r"}, {"ms": 180, "by": "root", "at": "t"},
+                {"ms": 180, "by": "root", "at": "t", "reason": "r", "x": 1}, {"ms": 5000, "by": "root", "at": "t", "reason": "r"}):
+        with pytest.raises(SystemExit):
+            mt.check_overrides({"schema": "earth-stops.timing-overrides/1", "natural_gap": bad}, set())
+
+
+def test_v5_check_agrees_with_written_file(mt):
+    mt.configure("5")
+    try:
+        text, rep, d, _R = mt.build()
+    finally:
+        mt.configure("1")
+    assert text == (TIMING / "timing-v5.json").read_text(encoding="utf-8")
+    assert rep == (TIMING / "timing-v5-report.md").read_text(encoding="utf-8")
+    assert d["totals"]["natural_sentence_gap_s"] == 0.18 and d["totals"]["natural_sentence_gap_measured_s"] == 0.2

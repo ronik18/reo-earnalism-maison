@@ -148,7 +148,7 @@ SECOND = SR  # one second of timing and of audio
 
 
 def _drive(monkeypatch, tmp_path, *, nar_len=SECOND, score_len=SECOND, master_len=SECOND, duck_error=None,
-           check_rc=0, check_report=None, extra_args=()):
+           check_rc=0, check_report=None, extra_args=(), stale_report=None):
     """Run am.main on a one-second timing with fakes; returns (exit code, record dict, names written, check calls)."""
     from eav import mix  # the skill's module, read only; only its two heavy functions are replaced
     music = np.zeros((SECOND, 2), np.float32)
@@ -183,6 +183,9 @@ def _drive(monkeypatch, tmp_path, *, nar_len=SECOND, score_len=SECOND, master_le
         return SimpleNamespace(returncode=check_rc, stdout="x\n", stderr="")
 
     monkeypatch.setattr(am, "eav", fake_eav)
+    if stale_report is not None:                     # an older invocation's report is lying in the output folder
+        (tmp_path / "out").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "out" / "audio-check.json").write_text(json.dumps(stale_report), encoding="utf-8")
     rec = tmp_path / "rec.json"
     argv = ["--stems", "s", "--sfx", "f", "--narration", str(tmp_path / "nar.wav"), "--out", str(tmp_path / "out"),
             "--no-level", "--record", str(rec), *extra_args]
@@ -246,3 +249,24 @@ def test_check_lengths_names_each_stem_and_the_exact_difference():
     assert am.check_lengths(100, narration=100, score=100) == []
     p = am.check_lengths(100, narration=90, score=100, master=101)
     assert len(p) == 2 and "narration" in p[0] and "-10" in p[0] and "master" in p[1] and "+1" in p[1]
+
+
+# reviewer finding E3-09b (P1): only a report written by the current invocation counts
+def test_stale_report_plus_an_early_checker_refusal_exits_nonzero(monkeypatch, tmp_path):
+    rc, rec, _, calls = _drive(monkeypatch, tmp_path, check_rc=2, check_report=None, stale_report=WER_ONLY_REPORT)
+    assert calls and rc != 0
+    assert rec["audio_check"]["verdict"] == "fail" and rec["audio_check"]["exit_code"] == 2
+    assert "report" not in rec["audio_check"]
+
+
+def test_fresh_wer_only_report_stays_incomplete_beside_a_stale_one_and_apart_from_a_technical_failure(monkeypatch, tmp_path):
+    rc, rec, _, _ = _drive(monkeypatch, tmp_path / "a", check_rc=1, check_report=WER_ONLY_REPORT, stale_report=FAIL_REPORT)
+    assert rc == 0 and rec["audio_check"]["verdict"] == "incomplete"
+    assert rec["audio_check"]["report"]["overall"] == "incomplete"          # the fresh report, not the stale failing one
+    rc2, rec2, _, _ = _drive(monkeypatch, tmp_path / "b", check_rc=1, check_report=FAIL_REPORT, stale_report=WER_ONLY_REPORT)
+    assert rc2 != 0 and rec2["audio_check"]["verdict"] == "fail"
+
+
+def test_a_non_zero_checker_exit_is_never_incomplete_without_a_report():
+    assert am.audio_check_verdict(2, None)[0] == "fail"
+    assert am.audio_check_verdict(1, WER_ONLY_REPORT)[0] == "incomplete"      # the checker's own WER-only exit

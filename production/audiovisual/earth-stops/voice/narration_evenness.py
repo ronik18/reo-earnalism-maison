@@ -34,9 +34,10 @@ def main():
     ap.add_argument("--gap", type=float, default=0.8)
     ap.add_argument("--swap", action="append", default=[], help="pNN=FILE: the joined file holds FILE for that passage")
     ap.add_argument("--extra-gap", action="append", default=[], help="pNN=SECONDS added after that passage")
+    ap.add_argument("--version", choices=("4", "5"), default="4", help="4: takes-v4 and passages-v5 (script v7.4); 5: takes-v5 and passages-v6 (script v7.5)")
     args = ap.parse_args()
-    sel = json.loads((HERE / "takes-20261217" / "takes-v4.json").read_text())["selected"]
-    words = {p["id"]: len(p["text"].split()) for p in json.loads((HERE / "passages-v5.json").read_text())["passages"]}
+    sel = json.loads((HERE / "takes-20261217" / f"takes-v{args.version}.json").read_text())["selected"]
+    words = {p["id"]: len(p["text"].split()) for p in json.loads((HERE / ("passages-v5.json" if args.version == "4" else "passages-v6.json")).read_text())["passages"]}
     swap = dict(s.split("=", 1) for s in args.swap)
     extra = {k: float(v) for k, v in (s.split("=", 1) for s in args.extra_gap)}
     rows, t = [], 0.0

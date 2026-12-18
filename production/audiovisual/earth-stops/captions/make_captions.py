@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""English captions (SRT and WebVTT) for the Earth-stops flagship, from the reading script and the word times on timing v4.
+"""English captions (SRT and WebVTT) for the Earth-stops flagship, from the reading script and the word times on timing v5.
 
-    python3 captions/make_captions.py            write captions/earth-stops-v4.en.srt and .vtt
+    python3 captions/make_captions.py            write captions/earth-stops-v5.en.srt and .vtt
     python3 captions/make_captions.py --check    recompute and compare with the written files (exit 1 on a difference)
 
-Inputs (read only): timing/timing-v4.json (1,358 words, first and last word of the generator's own alignment, on the
-master's clock) and docs/media-studio/flagship/earth-stops/script-v7.4-reading.md.  The caption text is the script's
+Inputs (read only): timing/timing-v5.json (1,359 words, first and last word of the generator's own alignment, on the
+master's clock) and docs/media-studio/flagship/earth-stops/script-v7.5-reading.md.  The caption text is the script's
 words, in order, as the script prints them.  No audio tag is in the reading copy and none is added.
 
 Rules (R-F1 and the house limits of the skill's film.CAP_*): at most 2 lines of 42 characters; each cue 1.0 to 7.0 s on
 screen; at most 17 characters a second where the speech allows; a cue starts on its first word and ends on its last word
 plus a hold of at most 0.15 s that never reaches the next cue; breaks at phrase ends (a full stop, colon, comma, then
 before a conjunction) and never inside a number with its unit, a name or a fixed phrase.  The cue boundaries come from a
-dynamic programme over all 1,358 words that minimises the sum of break costs plus a small cost per cue.  Deterministic.
+dynamic programme over all 1,359 words that minimises the sum of break costs plus a small cost per cue.  Deterministic.
 """
 import argparse
 import json
@@ -25,8 +25,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "assembly"))
 import plan as P  # noqa: E402
 
-READING = P.ROOT / "docs/media-studio/flagship/earth-stops/script-v7.4-reading.md"
-OUT_SRT, OUT_VTT = HERE / "earth-stops-v4.en.srt", HERE / "earth-stops-v4.en.vtt"
+READING = P.ROOT / "docs/media-studio/flagship/earth-stops/script-v7.5-reading.md"
+TIMING = P.ROOT / "production/audiovisual/earth-stops/timing/timing-v5.json"      # captions v4 were made from timing-v4.json; those files are kept
+OUT_SRT, OUT_VTT = HERE / "earth-stops-v5.en.srt", HERE / "earth-stops-v5.en.vtt"
 LINE_MAX, LINES_MAX = 42, 2
 DUR_MIN, DUR_MAX = 1.0, 7.0
 CPS_MAX = 17.0
@@ -160,12 +161,12 @@ def segment(words, start, end, hold_cap=HOLD_MAX):
 
 
 def build(timing=None, words=None):
-    timing = timing or P.load_timing()
+    timing = timing or P.load_timing(TIMING)
     tw = timing["words"]
     script = words if words is not None else read_words()
     if script != tw["text"]:
         bad = next(i for i, (a, b) in enumerate(zip(script, tw["text"])) if a != b)
-        raise SystemExit(f"the reading script and timing v4 differ at word {bad + 1}: {script[bad]!r} / {tw['text'][bad]!r}")
+        raise SystemExit(f"the reading script and timing v5 differ at word {bad + 1}: {script[bad]!r} / {tw['text'][bad]!r}")
     start, end = tw["start_s"], tw["end_s"]
     ranges = segment(script, start, end)
     master = timing["totals"]["master_s"]

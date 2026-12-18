@@ -118,10 +118,11 @@ def measure(path, n_words=None, words=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--version", choices=("4", "5"), default="4", help="4: takes-v4 (script v7.4), meters.json; 5: takes-v5 (script v7.5), meters-v5.json")
     ap.add_argument("--controls-round", default="r7", help="the gemini-review round whose control files are measured")
     args = ap.parse_args()
-    passages = {p["id"]: p for p in json.loads((HERE / "passages-v5.json").read_text())["passages"]}
-    selected = json.loads((TAKES / "takes-v4.json").read_text())["selected"]
+    passages = {p["id"]: p for p in json.loads((HERE / ("passages-v5.json" if args.version == "4" else "passages-v6.json")).read_text())["passages"]}
+    selected = json.loads((TAKES / f"takes-v{args.version}.json").read_text())["selected"]
     out = {"schema": "earth-stops.narration-meters/1", "limits": LIMITS, "takes": {}, "controls": {},
            "note": "Measured, not heard. A take inside every limit is measured clean for level, noise, pace, pauses "
                    "and flatness; whether the emphasis fits the meaning is not measured by anything here."}
@@ -145,7 +146,7 @@ def main():
     out["all_takes_inside_limits"] = all(not r["outside_limits"] for r in out["takes"].values())
     print("all takes inside limits:", out["all_takes_inside_limits"])
     if args.write:
-        (HERE / "gemini-review" / "meters.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
+        (HERE / "gemini-review" / ("meters.json" if args.version == "4" else "meters-v5.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
                                                             encoding="utf-8")
     return 0
 

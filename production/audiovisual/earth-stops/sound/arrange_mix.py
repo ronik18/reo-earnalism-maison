@@ -537,6 +537,7 @@ def main(argv):
                 wall["stems_at_master_level_s"] = round(time.time() - t3, 1)
                 t4 = time.time()
                 rep = out / f"{a.tag}audio-check.json"
+                rep.unlink(missing_ok=True)                 # only a report written by this call counts, never an older one (E3-09b)
                 r = eav("audio-check", "--master", str(master), "--narration", str(nar_m), "--music", str(bed_m), "--contract", a.contract, "--out", str(rep))
                 wall["audio_check_s"] = round(time.time() - t4, 1)
                 rec["audio_check"] = {"command": "python3 -m eav.cli audio-check --master M --narration N --music MU --contract prove/contract-v2.json --out R",

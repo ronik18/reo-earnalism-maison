@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the narration master from the twelve selected takes, placed by timing version 4.
 
-  nice -n 10 python3 -I build_narration_master.py [--out DIR] [--timing FILE] [--takes FILE]
+  nice -n 10 python3 -I build_narration_master.py [--out DIR] [--timing FILE] [--takes FILE] [--version 4|5]
 
 Reads (never writes): timing/timing-v4.json, voice/takes-20261217/takes-v4.json and the twelve mp3 files it selects (private media,
 not in git). Writes: DIR/narration-master-v4.wav (48 kHz, 24-bit, mono, exactly master_frames/24 s) and sound/narration-master-v4.json.
@@ -132,11 +132,16 @@ def lag_check(master, recs, window_s=1.5, max_ms=10):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--version", choices=("4", "5"), default="4", help="4: timing v4 and takes-v4 (script v7.4); 5: timing v5 and takes-v5 (script v7.5)")
     ap.add_argument("--out", default=str(SCRATCH))
-    ap.add_argument("--timing", default=str(EARTH / "timing/timing-v4.json"))
-    ap.add_argument("--takes", default=str(EARTH / "voice/takes-20261217/takes-v4.json"))
-    ap.add_argument("--record", default=str(HERE / "narration-master-v4.json"))
+    ap.add_argument("--timing")
+    ap.add_argument("--takes")
+    ap.add_argument("--record")
     a = ap.parse_args(argv)
+    V = a.version
+    a.timing = a.timing or str(EARTH / f"timing/timing-v{V}.json")
+    a.takes = a.takes or str(EARTH / f"voice/takes-20261217/takes-v{V}.json")
+    a.record = a.record or str(HERE / f"narration-master-v{V}.json")
     t0 = time.time()
     timing = json.loads(Path(a.timing).read_bytes())
     takes_doc = json.loads(Path(a.takes).read_bytes())
@@ -146,7 +151,7 @@ def main(argv):
     t_place = time.time() - t0
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    wav = out / "narration-master-v4.wav"
+    wav = out / f"narration-master-v{V}.wav"
     write_wav24(wav, master)
     t_write = time.time() - t0 - t_place
     back = read_wav24(wav)
@@ -175,12 +180,12 @@ def main(argv):
         "digital_zero_longest_run_ms": round(longest * 1000 / SR, 2), "no_digital_zero_over_50_ms": bool(longest * 1000 / SR <= 50.0),
         "integrated_lufs": m["lufs"], "true_peak_dbtp": m["true_peak"], "loudness_range_lu": m["lra"],
     }
-    doc = {"schema": "earth-stops.narration-master/1", "file": "narration-master-v4.wav (private media, outside git)",
+    doc = {"schema": "earth-stops.narration-master/1", "file": f"narration-master-v{V}.wav (private media, outside git)",
            "sha256": sha(wav), "bytes": wav.stat().st_size, "sample_rate_hz": SR, "bit_depth": 24, "channels": 1,
-           "timing_file": "timing/timing-v4.json", "timing_sha256": hashlib.sha256(Path(a.timing).read_bytes()).hexdigest(),
-           "takes_file": "voice/takes-20261217/takes-v4.json", "takes_sha256": hashlib.sha256(Path(a.takes).read_bytes()).hexdigest(),
+           "timing_file": f"timing/timing-v{V}.json", "timing_sha256": hashlib.sha256(Path(a.timing).read_bytes()).hexdigest(),
+           "takes_file": f"voice/takes-20261217/takes-v{V}.json", "takes_sha256": hashlib.sha256(Path(a.takes).read_bytes()).hexdigest(),
            "script": builtin_script(timing), "method": __doc__.split("\n\n")[1].strip() if False else
-           "decode each selected mp3 once to 48 kHz float; set at timing-v4 start_ms (tail_trim_ms cut as timing did); room tone (skill retime.room_tone) "
+           f"decode each selected mp3 once to 48 kHz float; set at timing-v{V} start_ms (tail_trim_ms cut as timing did); room tone (skill retime.room_tone) "
            "in every other span; 5 ms (at most half the take's own edge silence) equal-power edge crossfades; 24-bit mono wav; narration not normalised",
            "takes": rec_takes, "checks": checks,
            "wall_s": {"decode_and_place": round(t_place, 1), "write": round(t_write, 1), "measure": round(t_measure, 1), "total": round(time.time() - t0, 1)},

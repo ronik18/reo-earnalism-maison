@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Check the selected narration takes against the reading copy, from two recognisers' transcripts.
 
-    python3 verify_narration.py --whisper W.json --parakeet P.json [--version 2|3|4] [--write]
+    python3 verify_narration.py --whisper W.json --parakeet P.json [--version 2|3|4|5] [--write]
 
 W.json and P.json map a passage id ("p06") to what that recogniser heard in the SELECTED take of the
 passage (selection: takes-20261217/takes-v2.json, key "selected"). The script text is passages-v2.json.
 Version 3 reads passages-v4.json (script v7.3) and takes-v3.json and writes narration-verification-v3.json;
 version 4 reads passages-v5.json (script v7.4) and takes-v4.json and writes narration-verification-v4.json;
+version 5 reads passages-v6.json (script v7.5) and takes-v5.json and writes narration-verification-v5.json;
 a passage whose selected take is "PENDING", or that a transcript file does not carry, gets the verdict
 NOT-RECORDED, which is never a pass.
 
@@ -201,7 +202,8 @@ def sentence_times(text, words):
 
 VERSIONS = {"2": ("passages-v2.json", "takes-v2.json", "narration-verification-v2.json", "script-v7.1-reading.md"),
             "3": ("passages-v4.json", "takes-v3.json", "narration-verification-v3.json", "script-v7.3-reading.md"),
-            "4": ("passages-v5.json", "takes-v4.json", "narration-verification-v4.json", "script-v7.4-reading.md")}
+            "4": ("passages-v5.json", "takes-v4.json", "narration-verification-v4.json", "script-v7.4-reading.md"),
+            "5": ("passages-v6.json", "takes-v5.json", "narration-verification-v5.json", "script-v7.5-reading.md")}
 
 
 def main(argv=None):
