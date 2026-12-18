@@ -4,7 +4,7 @@
   "duration": 6.9166,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 32; table 1 duration 10.2 s (S36-S37, 23 words)",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 166 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 166 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "about 29.5 days",
@@ -81,7 +81,7 @@
   },
   "duration_plan": 10.2,
   "frames": 166,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
     "cue 4 (caption) moved from 5.26 to 4.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],

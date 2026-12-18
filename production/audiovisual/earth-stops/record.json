@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "bytes": 32995,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.8453333333333335,
+        "inputs_zip": "jobs/music-4285f52d/inputs.zip",
+        "job_id": "music-4285f52d",
+        "job_kind": "music",
+        "manifest": "jobs/music-4285f52d/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-4285f52d/music.ipynb",
+      "sha256": "04ded24492bb2a1f5f3325204729ad824d23f83b6dc1701131185ffc8fdbde32"
+    }
+  ],
+  "created_at": "2026-12-18T05:30:45.518479+00:00",
+  "events": [
+    {
+      "at": "2026-12-18T05:30:45.519518+00:00",
+      "detail": {
+        "basis": "commissioned_ai_assisted",
+        "slug": "earth-stops",
+        "source_kind": "original_script"
+      },
+      "result": "ok",
+      "stage": "init"
+    },
+    {
+      "at": "2026-12-18T05:30:48.972632+00:00",
+      "detail": {
+        "forecast_units": 4.8453333333333335,
+        "job_id": "music-4285f52d",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-18T05:30:48.973381+00:00",
+      "detail": {
+        "job_id": "music-4285f52d",
+        "kind": "music",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    }
+  ],
+  "ledger": "../allowance-ledger.json",
+  "pipeline": "reference-v1",
+  "schema": "earnalism.audiovisual_record.v1",
+  "source": {
+    "commissioned": {
+      "at": "2026-12-18",
+      "basis": "commissioned_ai_assisted",
+      "by": "Ronik Basak, Proprietor of Earnalism",
+      "evidence_path": "production/audiovisual/earth-stops/rights/script-commission.json",
+      "evidence_sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c",
+      "exclusive": false,
+      "input_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+      "ownership_claim": "none_asserted",
+      "quote": "I confirm that Earnalism has commissioned and directed the development of the Earth flagship script through its\nAI-assisted production workflow.\n\nI authorize its continued development, adaptation, narration, production and commercial use on behalf of Earnalism,\nsubject to independently verified rights and compliance.\n\nThis is authorization to proceed, not an unsupported declaration of exclusive copyright ownership or automatic\nworldwide legal clearance.",
+      "record": {
+        "path": "../../../../docs/media-studio/OWNER_AMENDMENTS_20261218.md",
+        "sha256": "9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0"
+      },
+      "regions_cleared": []
+    },
+    "edition_id": "original-earth-stops",
+    "kind": "original_script",
+    "language": null,
+    "public_domain_evidence": false,
+    "rights": {
+      "basis": "commissioned_ai_assisted"
+    },
+    "script": {
+      "path": "docs/media-studio/flagship/earth-stops/script-v7.5.md",
+      "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+    }
+  },
+  "title_caps": "../title-caps.json",
+  "title_slug": "earth-stops"
+}

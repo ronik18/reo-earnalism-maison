@@ -1,0 +1,288 @@
+"""Placeable overlay parts for the limb shots 23, 24 and 56 (fix pass 2, 18 December 2026).
+
+Every function returns an RGBA uint8 array (straight alpha) drawn in output pixels at the kit's type roles and colours, plus
+(where a part has an anchor) a small layout dict, so the compositor can place it with its own time logic. Position and size are
+arguments (or the compositor's choice of where to paste the tile): the plates PL-7 (looking west, Sun just above the horizon) and
+PL-8 (looking east, Sun just set) are being re-authored. Wording is the plan's (plan v4 rows 23, 24, 56); no figure, name or
+string is added: the latitude inset carries the two plan labels, the dials and the year clock carry none. Shots 23 and 56 look
+west, so only a 'west' horizon label exists (no 'east' label is built); shot 24 has 'sets in the east'. No star element.
+
+  lat_inset(width, reveal, band_label, polar_label, wrap)   latitude bands on an equal-area (sine of latitude) vertical scale
+  year_clock(size, progress, alpha)                         one lap
+  sun_arrow(length, angle_deg, grow, alpha, width)          the Sun's direction, a proper arrowhead (tile, info)
+  horizon_label(highlight, alpha)                           'west' with a tick to the horizon (tile, info)
+  limb_label(text, alpha)                                   'sets in the east' with a leader dot (tile, info)
+  spin_dial(size, value, alpha)                             the spin dial (value 0 for shot 56)
+"""
+from __future__ import annotations
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import tokens as K
+
+LAT_LIMIT_DEG = 66.56                                        # the plan's figure: the band within this of the equator
+POLAR_S = math.sin(math.radians(LAT_LIMIT_DEG))              # 0.9175: where the shaded band ends on the sine scale
+STR_BAND = "western half of the horizon"
+STR_POLAR = "at some longitudes, depends on how Earth stopped"
+STR_SETS = "sets in the east"
+STR_WEST = "west"
+S4 = 4                                                       # drawing supersample
+
+
+def _rgb(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _font(role, scale=1.0):
+    import pictures as P
+    return P.font(role, scale=scale)
+
+
+def _arr(im):
+    return np.asarray(im, np.uint8).copy()
+
+
+def _text(im, xy, txt, role, colour, alpha, anchor="ls", k=1.0, shadow=True):
+    f = _font(role, scale=S4 * k)
+    x, y = xy[0] * S4, xy[1] * S4
+    if shadow and alpha > 0.003:
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((x, y), txt, font=f, fill=(0, 0, 0, int(190 * alpha)), anchor=anchor)
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5 * S4 * k)))
+    ImageDraw.Draw(im).text((x, y), txt, font=f, fill=_rgb(colour) + (int(255 * alpha),), anchor=anchor)
+
+
+def _text_w(txt, role, k=1.0):
+    return float(_font(role, scale=k).getlength(txt))
+
+
+def _down(im, w, h):
+    return _arr(im.resize((w, h), Image.LANCZOS))
+
+
+def _mix(c0, c1, t):
+    a, b = _rgb(c0), _rgb(c1)
+    return "#%02X%02X%02X" % tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+
+# ------------------------------------------------------------------------------------------- latitude-band inset
+def lat_layout(width: int = 280, wrap: bool = True) -> dict:
+    """Pixel layout of the latitude inset: the box is `width` px wide; the polar label sits to its right."""
+    k = width / 280.0
+    box_w = width
+    box_h = int(round(1.30 * width))
+    widest = max(_text_w("western half", "credit"), _text_w("of the horizon", "credit"))
+    ts = min(1.0, 0.86 * box_w / widest) if wrap else min(1.0, 0.9 * box_w / _text_w(STR_BAND, "credit"))   # text scale (kit size x ts)
+    strip = (1 - POLAR_S) / 2 * box_h                          # a polar strip's height
+    ts = min(ts, 0.72)
+    lab_w = max(_text_w("at some longitudes,", "credit", ts), _text_w("depends on how Earth stopped", "credit", ts)) if wrap \
+        else _text_w(STR_POLAR, "credit", ts)
+    gap = 46 * k
+    tile_w = int(math.ceil(2 + box_w + gap + lab_w + 6))
+    return {"w": tile_w, "h": box_h + 4, "box": (2, 2, 2 + box_w, 2 + box_h), "k": k, "ts": ts, "strip": strip,
+            "band": (2 + strip, 2 + box_h - strip), "label_x": 2 + box_w + gap, "wrap": wrap, "lab_w": lab_w,
+            "band_mid": 2 + box_h / 2}
+
+
+def lat_inset(width: int = 280, reveal: float = 1.0, band_label: float = 1.0, polar_label: float = 1.0, wrap: bool = True) -> np.ndarray:
+    """The latitude-band inset (shots 23, 24, 56): a box whose vertical scale is the sine of the latitude (equal-area), no
+    coastlines. The band within 66.56 degrees of the equator is shaded (a gradient, lighter toward the equator) and labelled
+    'western half of the horizon' inside the band; the two polar caps are thin hatched strips at the ends of the scale, labelled
+    once 'at some longitudes, depends on how Earth stopped' (a bracket joins the two strips). reveal, band_label and polar_label
+    fade the box and the labels."""
+    L = lat_layout(width, wrap)
+    k = L["k"]
+    ts = L["ts"]
+    w, h = L["w"], L["h"]
+    im = Image.new("RGBA", (w * S4, h * S4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im, "RGBA")
+    x0, y0, x1, y1 = [v * S4 for v in L["box"]]
+    ra = max(0.0, min(1.0, reveal))
+    if ra > 0.003:
+        a = lambda v: int(round(v * ra))                      # noqa: E731
+        d.rounded_rectangle([x0, y0, x1, y1], radius=10 * S4 * k, fill=_rgb(K.PANEL) + (a(205),))
+        ty, by = L["band"][0] * S4, L["band"][1] * S4
+        gh, gw = int(by - ty), int(x1 - x0)
+        u = np.abs((np.arange(gh) + 0.5) / gh - 0.5) * 2
+        al = (0.50 - 0.18 * u * u) * 255 * ra
+        grad = np.zeros((gh, gw, 4), np.uint8)
+        grad[..., :3] = _rgb(K.DATA)
+        grad[..., 3] = al[:, None].astype(np.uint8)
+        im.alpha_composite(Image.fromarray(grad, "RGBA"), dest=(int(x0), int(ty)))
+        for (sy0, sy1) in ((y0, ty), (by, y1)):               # hatched polar strips, 45 degree lines clipped to each strip
+            sw, sh_ = int(x1 - x0), int(sy1 - sy0)
+            strip = Image.new("RGBA", (sw, sh_), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(strip, "RGBA")
+            step = 7 * S4 * k
+            for i in range(-1, int((sw + sh_) / step) + 2):
+                sd.line([i * step, sh_, i * step + sh_, 0], fill=_rgb(K.INK2) + (a(235),), width=max(2, int(2.2 * S4 * k)))
+            im.alpha_composite(strip, dest=(int(x0), int(sy0)))
+        d.rounded_rectangle([x0, y0, x1, y1], radius=10 * S4 * k, outline=_rgb(K.LINE) + (a(255),), width=max(3, int(3 * S4 * k)))
+        for yy in (ty, by):
+            d.line([x0, yy, x1, yy], fill=_rgb(K.INK) + (a(235),), width=max(2, int(2.4 * S4 * k)))
+        ym = (y0 + y1) / 2
+        for xx in np.arange(x0 + 6 * S4 * k, x1 - 6 * S4 * k, 16 * S4 * k):
+            d.line([xx, ym, xx + 8 * S4 * k, ym], fill=_rgb(K.INK2) + (a(150),), width=max(2, int(2 * S4 * k)))
+    if band_label > 0.003:
+        lines = ("western half", "of the horizon") if wrap else (STR_BAND,)
+        lead = 44 * ts
+        cy = L["band_mid"] - (len(lines) - 1) * 0.5 * lead + 10 * ts
+        for i, ln in enumerate(lines):
+            _text(im, ((L["box"][0] + L["box"][2]) / 2, cy + i * lead), ln, "credit", K.INK, band_label * ra, anchor="ms", k=ts)
+    if polar_label > 0.003:
+        lx = L["label_x"]
+        bx = L["box"][2] + 18 * k
+        n_y, s_y = L["box"][1] + L["strip"] / 2, L["box"][3] - L["strip"] / 2
+        col = _rgb(K.INK) + (int(255 * polar_label * ra),)
+        lw = max(3, int(2.6 * S4 * k))
+        xin = L["box"][2] - 4 * k
+        d.line([xin * S4, n_y * S4, bx * S4, n_y * S4], fill=col, width=lw)
+        d.line([xin * S4, s_y * S4, bx * S4, s_y * S4], fill=col, width=lw)
+        d.line([bx * S4, n_y * S4, bx * S4, s_y * S4], fill=col, width=lw)
+        d.line([bx * S4, n_y * S4, (lx - 8 * k) * S4, n_y * S4], fill=col, width=lw)
+        lines = ("at some longitudes,", "depends on how Earth stopped") if wrap else (STR_POLAR,)
+        lead = 44 * ts
+        y_first = max(n_y + 10 * ts, 36 * ts)
+        for i, ln in enumerate(lines):
+            _text(im, (lx, y_first + i * lead), ln, "credit", K.INK, polar_label * ra, anchor="ls", k=ts)
+    return _down(im, w, h)
+
+
+# ------------------------------------------------------------------------------------------------ year clock
+def year_clock(size: int = 150, progress: float = 0.0, alpha: float = 1.0) -> np.ndarray:
+    """A year clock: twelve ticks, one hand and a bright arc sweeping clockwise from the top; one full lap as progress goes 0
+    to 1 (the lap ends where it began). No figure and no label (the plan gives none)."""
+    p = max(0.0, min(1.0, progress))
+    n = size
+    im = Image.new("RGBA", (n * S4, n * S4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im, "RGBA")
+    c = n * S4 / 2
+    r = n * S4 * 0.46
+    A = int(255 * alpha)
+    d.ellipse([c - r, c - r, c + r, c + r], fill=_rgb(K.PANEL) + (int(210 * alpha),), outline=_rgb(K.LINE) + (A,), width=max(3, int(0.022 * n * S4)))
+    for m in range(12):
+        a = math.radians(90 - 30 * m)
+        r0, r1 = r * (0.96 if m else 1.0), r * (0.84 if m else 0.80)
+        d.line([c + r0 * math.cos(a), c - r0 * math.sin(a), c + r1 * math.cos(a), c - r1 * math.sin(a)],
+               fill=_rgb(K.INK2) + (int(215 * alpha),), width=max(2, int(0.016 * n * S4)))
+    ra = r * 0.66
+    lw = max(3, int(0.05 * n * S4))
+    if p > 0.003:
+        d.arc([c - ra, c - ra, c + ra, c + ra], start=-90, end=-90 + 360 * p, fill=_rgb(K.SKY) + (A,), width=lw)
+        for ang in (-90, -90 + 360 * p):
+            a = math.radians(ang)
+            ex, ey = c + ra * math.cos(a), c + ra * math.sin(a)
+            d.ellipse([ex - lw / 2, ey - lw / 2, ex + lw / 2, ey + lw / 2], fill=_rgb(K.SKY) + (A,))
+    a = math.radians(-90 + 360 * p)
+    d.line([c, c, c + r * 0.80 * math.cos(a), c + r * 0.80 * math.sin(a)], fill=_rgb(K.INK) + (A,), width=max(3, int(0.04 * n * S4)))
+    hub = 0.06 * n * S4
+    d.ellipse([c - hub, c - hub, c + hub, c + hub], fill=_rgb(K.INK) + (A,))
+    return _down(im, n, n)
+
+
+# ------------------------------------------------------------------------------------------------- sun arrow
+def sun_arrow(length: int = 300, angle_deg: float = 62.0, grow: float = 1.0, alpha: float = 1.0, width: int = 14) -> tuple:
+    """The Sun's direction as one arrow with a proper filled head (SUN colour: look spec 5 keeps it for the Sun). angle_deg is
+    the screen direction, counter-clockwise from east (90 straight up, right is east). grow 0 to 1 draws the shaft out from the
+    tail (the arrow rises from the horizon at the Sun's position) and shows the head once the shaft has reached it. Returns
+    (rgba, info) with the tail and tip positions inside the tile."""
+    head_l, head_w = 2.7 * width, 2.5 * width
+    pad = int(head_w) + int(width * 4) + 6
+    a = math.radians(angle_deg)
+    ux, uy = math.cos(a), -math.sin(a)
+    tw, th = int(abs(length * ux) + 2 * pad), int(abs(length * uy) + 2 * pad)
+    tail = (pad + (0 if ux >= 0 else -length * ux), pad + (0 if uy >= 0 else -length * uy))
+    tip = (tail[0] + length * ux, tail[1] + length * uy)
+    im = Image.new("RGBA", (tw * S4, th * S4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im, "RGBA")
+    g = max(0.0, min(1.0, grow))
+    A = int(255 * alpha)
+    cur = max(0.0, min(1.0, g / 0.82)) * (length - head_l * 0.85)
+    col = _rgb(K.SUN)
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow, "RGBA")
+    if cur > 0.5:
+        gd.line([tail[0] * S4, tail[1] * S4, (tail[0] + cur * ux) * S4, (tail[1] + cur * uy) * S4], fill=col + (int(110 * alpha),), width=int(width * 2.6 * S4))
+    if g > 0.82:
+        gd.ellipse([(tip[0] - head_w) * S4, (tip[1] - head_w) * S4, (tip[0] + head_w) * S4, (tip[1] + head_w) * S4], fill=col + (int(70 * alpha),))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(width * 0.9 * S4)))
+    if cur > 0.5:
+        d.line([tail[0] * S4, tail[1] * S4, (tail[0] + cur * ux) * S4, (tail[1] + cur * uy) * S4], fill=col + (A,), width=int(width * S4))
+        d.ellipse([(tail[0] - width / 2) * S4, (tail[1] - width / 2) * S4, (tail[0] + width / 2) * S4, (tail[1] + width / 2) * S4], fill=col + (A,))
+    if g > 0.82:
+        ha = min(1.0, (g - 0.82) / 0.18)
+        bx, by = tip[0] - head_l * ux, tip[1] - head_l * uy
+        nx, ny = -uy, ux
+        pts = [tip, (bx + nx * head_w / 2, by + ny * head_w / 2), (bx - nx * head_w / 2, by - ny * head_w / 2)]
+        d.polygon([(x * S4, y * S4) for x, y in pts], fill=col + (int(255 * alpha * ha),))
+    return _down(im, tw, th), {"tail": tail, "tip": tip, "head_len": head_l, "head_w": head_w, "w": tw, "h": th}
+
+
+# ---------------------------------------------------------------------------------------------- labels
+def horizon_label(highlight: float = 0.0, alpha: float = 1.0) -> tuple:
+    """'west' set above the horizon with a short tick down to it (shots 23 and 56 look west; no 'east' label is built).
+    `highlight` (0 to 1) takes the word from the quiet ink to full ink, heavier, with a bar under it (the 'west' cue)."""
+    role = "key" if highlight > 0.5 else "label"
+    w = int(math.ceil(_text_w(STR_WEST, "key"))) + 40
+    h = 120
+    im = Image.new("RGBA", (w * S4, h * S4), (0, 0, 0, 0))
+    hl = max(0.0, min(1.0, highlight))
+    col = _mix(K.INK2, K.INK, hl)
+    _text(im, (w / 2, 58), STR_WEST, role, col, alpha, anchor="ms")
+    d = ImageDraw.Draw(im, "RGBA")
+    A = int(255 * alpha)
+    d.line([w / 2 * S4, 74 * S4, w / 2 * S4, 108 * S4], fill=_rgb(col) + (A,), width=4 * S4)
+    if hl > 0.003:
+        bw = _text_w(STR_WEST, role) / 2
+        d.rounded_rectangle([(w / 2 - bw) * S4, 66 * S4, (w / 2 + bw) * S4, 71 * S4], radius=2.5 * S4, fill=_rgb(K.SKY) + (int(A * hl),))
+    return _down(im, w, h), {"w": w, "h": h, "tick_foot": (w / 2, 108.0), "text_baseline": 58.0}
+
+
+def limb_label(text: str = STR_SETS, alpha: float = 1.0) -> tuple:
+    """'sets in the east' (shot 24): the label with a short leader and a dot at its foot (where the Sun set)."""
+    if text != STR_SETS:
+        raise ValueError("the plan's only limb label is 'sets in the east'")
+    w = int(math.ceil(_text_w(text, "label"))) + 40
+    h = 130
+    im = Image.new("RGBA", (w * S4, h * S4), (0, 0, 0, 0))
+    _text(im, (w / 2, 52), text, "label", K.INK, alpha, anchor="ms")
+    d = ImageDraw.Draw(im, "RGBA")
+    A = int(255 * alpha)
+    d.line([w / 2 * S4, 70 * S4, w / 2 * S4, 112 * S4], fill=_rgb(K.INK) + (A,), width=4 * S4)
+    d.ellipse([(w / 2 - 9) * S4, 112 * S4, (w / 2 + 9) * S4, 129 * S4], fill=_rgb(K.INK) + (A,), outline=(0, 0, 0, int(150 * alpha)), width=2 * S4)
+    return _down(im, w, h), {"w": w, "h": h, "dot": (w / 2, 120.5), "text_baseline": 52.0}
+
+
+# ------------------------------------------------------------------------------------------------ spin dial
+def spin_dial(size: int = 130, value: float = 0.0, alpha: float = 1.0) -> np.ndarray:
+    """The spin dial standing alone (shot 56 holds it at zero): arc track, ticks, needle; at value 0 the needle rests at the
+    left end, the filled arc is empty and the zero tick is heavier. No figures. Same drawing as shot 18's dial."""
+    n = size
+    im = Image.new("RGBA", (n * S4, n * S4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im, "RGBA")
+    c = n * S4 / 2
+    r = n * S4 * 0.47
+    A = int(255 * alpha)
+    lw = max(3, int(0.07 * n * S4))
+    d.ellipse([c - r, c - r, c + r, c + r], fill=(14, 20, 30, int(215 * alpha)), outline=_rgb(K.LINE) + (A,), width=max(3, int(0.03 * n * S4)))
+    A0, A1 = 215.0, -35.0
+    ang = lambda v: A0 + (A1 - A0) * v                         # noqa: E731
+    ra = r * 0.74
+    d.arc([c - ra, c - ra, c + ra, c + ra], start=-A0, end=-A1, fill=_rgb(K.LINE) + (int(160 * alpha),), width=lw)
+    v = max(0.0, min(1.0, value))
+    if v > 0.004:
+        d.arc([c - ra, c - ra, c + ra, c + ra], start=-A0, end=-ang(v), fill=_rgb(K.SKY) + (A,), width=lw + 2)
+    for m in range(11):
+        a = math.radians(ang(m / 10))
+        zero = m == 0
+        r0, r1 = r * (0.99 if (m % 5 == 0) else 0.92), r * (0.70 if zero else 0.84)
+        d.line([c + r0 * math.cos(a), c - r0 * math.sin(a), c + r1 * math.cos(a), c - r1 * math.sin(a)],
+               fill=_rgb(K.INK if zero else K.INK2) + (A,), width=max(3, int((0.055 if zero else 0.03) * n * S4)))
+    a = math.radians(ang(v))
+    d.line([c, c, c + r * 0.64 * math.cos(a), c - r * 0.64 * math.sin(a)], fill=_rgb(K.INK) + (A,), width=lw + 2)
+    hub = r * 0.10
+    d.ellipse([c - hub, c - hub, c + hub, c + hub], fill=_rgb(K.INK) + (A,))
+    return _down(im, n, n)

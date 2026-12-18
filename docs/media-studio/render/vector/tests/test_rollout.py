@@ -14,10 +14,10 @@ import rollout as RO
 
 FPS = 24
 from pathlib import Path as _Path
-TIMING_V4 = _Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v4.json"
+TIMING_V5 = _Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v5.json"
 ROLLOUT = (6, 9, 10, 12, 17, 20, 25, 30, 32, 33, 35, 39, 51, 60, 62)
-FRAMES = {6: 258, 9: 185, 10: 234, 12: 166, 17: 278, 20: 204, 25: 152, 30: 381, 32: 166, 33: 229, 35: 184, 39: 272, 51: 383,
-          60: 332, 62: 141}   # timing-v4
+FRAMES = {6: 258, 9: 185, 10: 234, 12: 166, 17: 278, 20: 204, 25: 152, 30: 381, 32: 166, 33: 234, 35: 208, 39: 273, 51: 382,
+          60: 332, 62: 140}   # timing-v5
 PARAMS = G.load_params()
 
 
@@ -54,7 +54,7 @@ def length(p):
 # ---- every rolled-out shot ------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("n", ROLLOUT)
-def test_frame_count_is_the_timing_v4_count(n):
+def test_frame_count_is_the_timing_v5_count(n):
     d = spec(n)
     assert int(d["frames"]) == FRAMES[n]
     assert int(d["frames"]) == int(math.ceil(float(d["duration"]) * FPS - 1e-9)) or abs(int(d["frames"]) - float(d["duration"]) * FPS) < 1.0
@@ -575,7 +575,7 @@ def test_V84_06_air_sea_hold_to_8_6_s_and_the_bus_brakes_no_earlier_than_the_wor
     d = spec(6)
     for nm in ("air-arrow", "sea-arrow", "ground-bar"):
         assert line(prims(6, RO.HOLD06), nm)[0]["alpha"] >= 0.9
-    tim = json.loads(TIMING_V4.read_text())
+    tim = json.loads(TIMING_V5.read_text())
     row = [r for r in tim["shots"] if r["shot"] == 6][0]
     w0, s0 = row["first_word"] - 1, row["start_frame"] / FPS
     bus = [tim["words"]["start_s"][w0 + j] - s0 for j in range(row["words"]) if tim["words"]["text"][w0 + j].lower() == "bus"]

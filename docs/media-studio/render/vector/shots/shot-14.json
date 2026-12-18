@@ -4,7 +4,7 @@
   "duration": 11.7916,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 14; table 1 duration 14.7 s (S16, 33 words)",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 283 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 283 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "ground: stopped",
@@ -93,7 +93,7 @@
   "notes": "Look spec v1, ground G-horizon: a section through the outer Earth read top to bottom as air (sky), sea, ground (crust) and, below a dark depth gap, the core; the rows sit in their bands (order air, sea, ground, core, D10). Arrows for air, sea and core all point east (none ever west). On 'hand' each of the three gives the same share back and the ground arrow grows by their sum, so the total drawn is unchanged (the plan's 'arrows hand a share back'); 'ground: stopped' fades as the ground arrow starts, and 'spin is conserved' labels it. The layer thicknesses and arrow lengths stand for no figure, so the picture carries 'schematic, not to scale' (amendment 1 rule 2; this shot is not named in its rule 3, so the use is listed here). The plan says the arrows are 'turning'; they are drawn as straight east arrows so no arrow can read as westward.",
   "duration_plan": 14.7,
   "frames": 283,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
     "cue 7 (ground_arrow_label) moved from 9.94 to 9.5916: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],

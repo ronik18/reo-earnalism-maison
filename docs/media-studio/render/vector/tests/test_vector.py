@@ -351,7 +351,7 @@ def test_every_variant_has_an_action_set():
 
 # ---- measured timing (retime.py)
 import hashlib, json as _json, math, subprocess, sys
-TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v4.json"
+TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v5.json"
 VEC = Path(__file__).resolve().parents[1]
 
 

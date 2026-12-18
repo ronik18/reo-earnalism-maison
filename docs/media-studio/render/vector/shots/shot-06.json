@@ -4,7 +4,7 @@
   "duration": 10.75,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 06; table 1 duration 12.0 s (S07, 30 words)",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 258 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 258 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "Newton's first law",
@@ -74,7 +74,7 @@
   "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names.",
   "duration_plan": 12.0,
   "frames": 258,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
     "cue 5 (bus) moved from 8.73 to 8.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],

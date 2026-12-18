@@ -1,5 +1,63 @@
 # Vector lane (Manim, deterministic)
 
+## Fix pass 2 (18 December 2026): shot 18's inset, the limb parts for shots 23, 24 and 56, the nine missing clips
+
+Everything below is the maker's own check; nothing is reviewed or accepted.
+
+### A. Shot 18's cut-away inset (`cutaway.py`, section "Shot 18's inset"; tests `tests/test_inset18.py`, 12)
+
+`section_inset(width=520, t)` returns an RGBA tile (straight alpha, 520 x 816 at the default width) the compositor pastes in place of its
+flat disc (`section_layout(width)` gives the ball centre, dial and caption rows; `section_schedule(t)` what is on screen). The ball is
+two nested oblate spheroids (sea on top, rock below, a small core) ray-cast in numpy with the shot 14 cut-away's removed octant, lit and
+textured: the rock's grain swirls slowly (a roll on the walls, a differential turn on the floor), the sea turns faster, the core glows, the
+outer sea's glints drift east. The flattening is a drawing factor (0.28 at most; exact equal volume, a^2 c = r^3, one flattening for core, rock and sea), never a figure; the caption carries the exaggeration. Cues (plan row 18): 0.0 appears with 'schematic, not to scale';
+1.2 'rock can flow' (leader to the rock on the floor); 3.6 the dial starts to fall; 4.8 the bulges are REVEALED (18-H2: the body is oblate from frame 0, today's shape; the cue only adds the lighter tint, nothing changes shape); 6.0 rock, cut faces and sea round off together (to 0.70 of the drawn flattening by 7.2, 0.60 by 12.8); 7.2 'slow spin-down' is added above 'schematic, not to scale' (amendment 6
+reading 7); 8.8 the dial falls slowly; 12.8 both shrink together to round by 14.4. The dial is 120 px at the default, unlabelled (the plan
+gives it no string), and part of the tile. Three text lines in the tile. Measured: the widest ink line 480 px at width 520 (443 at 480); no
+flat 12 px block in the ball (under 2 per cent with a luma deviation below 0.6); 5th to 95th percentile luma range over 60; no runs of
+identical 8-bit values along a sea row (fixed dither); frame-to-frame change at 1/24 s: 99.9th percentile under 60 (sum of three channels),
+only the silhouette edge moves when the flattening changes; about 1.2 to 1.6 s a frame at width 520. Proof:
+`evidence/inset18-proof-20261218.jpg` (t 3.0, 6.2, 14.8 over PL-5, full size and 390 px wide: legible at 390 px). The dashed outline is today's oblate silhouette held from frame 0 to the end (visible outside the ball as it rounds). Interface kept; new optional arguments: `rock_label=None|True|False` (True draws ONLY 'rock can flow' with its leader when `captions=False`), `head=False` ('slow spin-down' is off by default after root's ruling; `head=True` restores it); `section_layout` adds `rock_label_box` (ink box, tile px) and `ball_top`; `section_schedule` keys: `bulge` is now the fade (not the reveal), the reveal is `tint`. Only shot 18 uses this; shots 14, 20, 39 use `render()`, untouched. Open: on PL-5 the planet's
+limb at the ball's row is at about x 1450 at frame 0, so a ball centred at x 1590 touches it until the drift opens the gap (18-L3 is the
+compositor's crop decision); the plate itself (PL-5, banding) is not this lane's.
+
+### B. Limb parts for shots 23, 24 and 56 (`limbparts.py`; tests `tests/test_limbparts.py`, 8)
+
+Ruling from the coordinator (18 December): PL-7 (shots 23 and 56) is being re-authored to look WEST at a Sun just above the horizon and
+PL-8 (shot 24) to look EAST at a Sun just set, so these parts take their size and position as arguments (the compositor pastes each tile
+where it likes); shots 23 and 56 have a 'west' horizon label only (no 'east' label is built: a view looking west cannot show the east
+horizon); the Sun arrow rises from the horizon at the Sun's position (its `tail` is the anchor); shot 24 has 'sets in the east'; the
+plates carry no stars and no star element was built. Parts: `lat_inset` (sine-of-latitude vertical scale, tested: each hatched polar strip
+is (1 - sin 66.56 deg) / 2 of the height; shaded band 'western half of the horizon'; one label 'at some longitudes, depends on how Earth
+stopped' joined to both strips by a bracket; 4 text lines with wrap, 2 without), `year_clock` (one lap, ticks, no label), `sun_arrow`
+(filled head, grows then heads), `horizon_label` ('west', highlight), `limb_label` ('sets in the east'), `spin_dial` (value 0 for shot 56).
+Proofs over the stand-in plates: single frames of PL-7 and PL-8 with every part placed (scratch `look/fix2/p/limb_pl-07.png`, `limb_pl-08.png`).
+Open: nothing is placed or timed here; the cue timing is the compositor's.
+### C. Timing v5 and the clips (scratch `look/fix2/clips/`, not in the repository)
+
+`retime.py` now reads `timing-v5.json` (sha256 `66f22aa0e159...`); `retime.py --check` prints "all 18 specs match timing-v5.json". Of the specs,
+only 33 (229 to 234 frames), 35 (184 to 208), 39 (272 to 273), 51 (383 to 382), 62 (141 to 140) changed length and 60 (332, same) moved
+cues by under one frame (16 ms); 06 to 32 are unchanged apart from the timing label and hash. Tests name timing-v5 (513 earlier; the suite
+is now 513 + 3 new, see E). Clips rendered with `nice -n 19`, one process at a time, v5 specs, each with the spec's frame count (ffprobe
+decode), no pixel at luma 120 or more below y 929, side margins clear (51: one pixel at x 59, y 560 on the planet's limb in frames 348 to 381):
+33 (234, 646 s, `6a9714984027`), 35 (208, 488 s, `c79d29f5e879`), 12 (166, `d322f9141d43`), 17 (278, `4a801c3a4864`), 14 (283, `495771096c8c`),
+51 (382, 1320 s, `45c95a29f08b`), 10 (234, `7c400c5fd23b`), 11 (157, `2cafe5ea96da`), 21 (263, `ef0038a0f92b`); also rebuilt for v5 (length changed):
+62 (140, 395 s, `2e6ed7defdd1`), 39 (273, 812 s, `e7a0fac9ec0d`). The first renders of 33 and 35 (v4 length) were discarded. NOT rebuilt: 60 (cue
+shift under one frame; its fix-pass-1 clip stands, a rebuild was started and stopped at the time box). Shots 06 to 32 and 20, 25, 30, 32, 06, 09
+clips from fix pass 1 are untouched. Contact sheet of the nine: `evidence/fix2-contact-20261218.jpg` (
+33 f200, 35 f150, 12 f150, 17 f240, 14 f250, 51 f330, 10 f200, 11 f140, 21 f240). Seen on the sheet, not fixed (outside the pass): the
+shot 10 label reads `m/s0` (V64 still open).
+
+### D. Open items of fix pass 1
+
+Not attempted (the render queue held the machine and a spec edit during it would have changed the clips in it): V67, V93, V104, V82 (shot 09).
+
+### E. Tests
+
+`tests/test_inset18.py` 15 (schedule, physics 18-H2, material motion, captions, options), `tests/test_limbparts.py` 8; whole suite 513 passed
+before the 18-H2 and option changes (which added 3); `retime.py --check` and every `pictures.py N --check` pass.
+
+
 ## Fix pass 1 (17 December 2026): the 15 roll-out shots and 14, 21, 11, answering the two independent reviews of the roll-out
 
 Reviews: `evidence/review-look-rollout-A-20261217.md` (V51 to V70) and `evidence/review-look-rollout-B-20261217.md` (V80 to V104).

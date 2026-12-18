@@ -4,7 +4,7 @@
   "duration": 13.8333,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 60 (T4 Chart); table 1 duration 12.0 s (S71, 30 words); values F-23",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 332 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 332 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "excess over 86,400 s, milliseconds",
@@ -69,7 +69,7 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.5467,
+      "t": 1.5633,
       "anchor": "average",
       "action": "bar_grow",
       "dur": 1.6,
@@ -77,14 +77,14 @@
       "dur_plan": 1.6
     },
     {
-      "t": 2.7467,
+      "t": 2.7633,
       "anchor": "two",
       "action": "bar_label",
       "text": "bar_label",
       "t_plan": 4.0
     },
     {
-      "t": 4.6267,
+      "t": 4.6433,
       "anchor": "86,400",
       "action": "note_pulse",
       "args": {
@@ -93,14 +93,14 @@
       "t_plan": 5.6
     },
     {
-      "t": 8.1867,
+      "t": 8.2033,
       "anchor": "estimate",
       "action": "timeline",
       "text": "year",
       "t_plan": 7.6
     },
     {
-      "t": 9.9867,
+      "t": 10.0033,
       "anchor": "86,400",
       "action": "note",
       "text": "not_exact",
@@ -117,9 +117,9 @@
   "notes": "Bar value 2 is 'about 2 ms' (F-23) on an axis from 0 to 3 ms with the zoom note. The marker '2015' (plan v4 amendment 2; was 'NASA, 2015') has no cue time of its own; it is shown with the timeline at 7.6. The 5.6 cue is the plan's '86,400' beat: the figure inside the zoom note is brightened in amber and stays (a highlight, not a flash). The timeline is proportional (1820 to 2015) with no extra year labels. 'Today' tag per the plan.",
   "duration_plan": 12.0,
   "frames": 332,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
-    "cue 6 (mark) moved from 12.6667 to 11.6333: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 6 (mark) moved from 12.6833 to 11.6333: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

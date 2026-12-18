@@ -1,10 +1,10 @@
 {
   "shot": 51,
   "template": "T7",
-  "duration": 15.9583,
+  "duration": 15.9166,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 51; table 1 duration 13.2 s (S61-S62, 33 words)",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 383 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 382 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "Could anything really do this?",
@@ -38,42 +38,42 @@
       "t_plan": 0.0
     },
     {
-      "t": 3.1,
+      "t": 3.075,
       "anchor": "energy",
       "action": "lead",
       "text": "lead",
       "t_plan": 2.4
     },
     {
-      "t": 5.18,
+      "t": 5.155,
       "anchor": "2.14",
       "action": "energy",
       "text": "energy",
       "t_plan": 4.4
     },
     {
-      "t": 8.78,
+      "t": 8.755,
       "anchor": "equals",
       "action": "equals",
       "text": "equals",
       "t_plan": 7.2
     },
     {
-      "t": 9.78,
+      "t": 9.755,
       "anchor": "360",
       "action": "years",
       "text": "years",
       "t_plan": 8.0
     },
     {
-      "t": 12.38,
+      "t": 12.355,
       "anchor": "world's",
       "action": "world",
       "text": "world",
       "t_plan": 10.0
     },
     {
-      "t": 13.7583,
+      "t": 13.7166,
       "anchor": "2024",
       "action": "rate",
       "text": "rate",
@@ -82,10 +82,10 @@
   ],
   "notes": "One sentence built word by word over three lines at reading size (a single line at this size would not fit the frame). '10^29' is typeset as a superscript. No bars.",
   "duration_plan": 13.2,
-  "frames": 383,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "frames": 382,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
-    "cue 6 (rate) moved from 14.5 to 13.7583: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 6 (rate) moved from 14.475 to 13.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

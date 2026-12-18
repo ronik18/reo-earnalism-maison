@@ -1,10 +1,10 @@
 {
   "shot": 62,
   "template": "T3",
-  "duration": 5.875,
+  "duration": 5.8333,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 62; table 1 duration 7.6 s (S73, 19 words)",
-  "timing": "measured: duration and cue times from timing-v4.json (frames 141 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 140 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "biggest influence",
@@ -31,26 +31,26 @@
       ]
     },
     {
-      "t": 1.1783,
+      "t": 1.1533,
       "anchor": "oceans",
       "action": "tide_arrows",
       "t_plan": 1.6
     },
     {
-      "t": 2.0183,
+      "t": 1.9933,
       "anchor": "main",
       "action": "brake",
       "t_plan": 2.8
     },
     {
-      "t": 3.2583,
+      "t": 3.2333,
       "anchor": "moon",
       "action": "moon",
       "text": "moon",
       "t_plan": 4.4
     },
     {
-      "t": 3.675,
+      "t": 3.6333,
       "anchor": "tides",
       "action": "label",
       "text": "title",
@@ -59,10 +59,10 @@
   ],
   "notes": "Pole-on turning Earth (counter-clockwise, west to east seen from the north pole); tide-flow arrows run toward the Moon axis on both sides; the amber brake arrow opposes the blue spin arrow; the Moon is a plain lit sphere at its true size ratio to the Earth (0.2725); its distance is not to scale (about 60 Earth radii in truth), so 'not to scale' stands by the Moon for the whole shot (fix pass 1, V58; amendment 1 rule 2, shot 62 named in rule 3). The plan gives the arrows no text.",
   "duration_plan": 7.6,
-  "frames": 141,
-  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+  "frames": 140,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
   "retime_log": [
-    "cue 4 (label) moved from 5.1783 to 3.675: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (label) moved from 5.1533 to 3.6333: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",
