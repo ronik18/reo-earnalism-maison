@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:34:53Z",
+ "at": "2026-12-18T03:44:02Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "102a15d0 (two later local commits are pushed with this checkpoint)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -92,7 +92,8 @@
  "continuation": {
   "file": "docs/media-studio/CONTINUATION.md",
   "written": "2026-12-18 about 03:35Z",
-  "media": "nine groups, 67 files, stored privately by sha256; manifests under production/audiovisual/earth-stops/media/; media-check ok at 03:45Z",
-  "not_stored": "the pinned render snapshot of a3e0e564 and the render data folder (rebuild by recipe); MV-1 frames after 48; script v7.5, timing v5 and captions v5 (in work)"
+  "media": "eleven groups stored privately by sha256 (the nine of 03:35Z plus the pinned render snapshot and the render data); manifests under production/audiovisual/earth-stops/media/",
+  "not_stored": "MV-1 frames after 48 (steps to store them run by run are in CONTINUATION.md section 6); composite-proofs-fix2/shot-18.mov must be pushed again after its rebuild",
+  "document_commit": "14a51e3e"
  }
 }
