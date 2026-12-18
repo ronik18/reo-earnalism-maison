@@ -131,8 +131,6 @@ def test_framing_on_every_frame(n):
     probs = C.check(spec)
     if n == 53:
         probs = [x for x in probs if "STALE" not in x]          # the plate is stale until MV-1 frame 358 is rendered
-    if n == 31:                                                  # known open: the label is 21.3 px from the limb at the end (rule: 24)
-        probs = [x for x in probs if "'Earth: atmosphere' lies on the limb or within 24 px" not in x]
     assert probs == [], probs[:5]
 
 
@@ -142,8 +140,7 @@ def test_shot_18_is_rebuilt_but_not_accepted():
     assert spec["status"] != "HOLD" and "NOT ACCEPTED" in spec["status"]
     assert spec["hold_reasons"] and spec["waits_for"] == ["independent re-review of the rebuilt shot 18"]
     assert spec["plates"][0]["source"] == "plates6/pl-05_0001.png"
-    probs = C.check(spec)
-    assert probs and all("text rows" in x for x in probs)        # open: seven rows with the current inset (root to rule)
+    assert C.check(spec) == [] and C.max_rows(spec) <= 5
 
 
 # ------------------------------------------------------------------ synthetic plates

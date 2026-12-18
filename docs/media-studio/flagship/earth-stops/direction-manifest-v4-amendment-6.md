@@ -58,7 +58,7 @@ built to one reading.
    leave as the next arrives, so that with the standing disclosure unit the shot never shows more than five rows (reading 10).
 
 7. **Inset captions.** [kept; one addition] 'slow spin-down (schematic, not to scale)' is the inset's caption and sits with the
-   inset: 'schematic, not to scale' from the first frame, 'slow spin-down' added above it at its cue. The same placing holds for
+   inset: 'schematic, not to scale' from the first frame, 'slow spin-down' added above it at its cue [rev 3: in shot 18 the head is removed, see the paper edit of row 18]. The same placing holds for
    the inset captions of 16, 19 ('faster than rock can flow (schematic, not to scale, not a prediction)') and 37.
 
 8. **Inset picture.** [kept] An inset cross-section follows look spec 11.3 like every other sectional picture: a shaded,
@@ -90,8 +90,8 @@ built to one reading.
     lies under the unit on every frame, which covers every plate of the shot. Earlier statements dim or leave.
     [rev 3] For all other text: no glyph of any statement, label or caption lies on the limb or within 24 px of it on any frame;
     text the plan sets over the planet lies wholly on the night side or dark ocean, more than 24 px from the limb, at contrast
-    4.5 or more; the check measures it on every frame like the unit (words inside a panel's box are exempt, a panel without a
-    box is not). Ink boxes are per glyph.
+    4.5 or more; the check measures it on every frame like the unit (the words of a panel are held to it too: an opaque box does
+    not hide the limb, and a rule that passes because a panel hides the limb is refused, root 18 December 2026). Ink boxes are per glyph.
 
 11. **PL-13 is not used.** [changed: the reason, and what replaces the dissolve] Root dropped PL-13 on 17 December 2026 because
     its two proofs (a January Arctic with sea ice, the only ice data in the lane having no texture) were not fit; it was not
@@ -120,3 +120,11 @@ pace' is no longer retired early and holds to the end of the shot. No shot lengt
 The inset carries the takeaway without words: both layers are drawn bulged from the first frame, and the rock body and its
 cut faces round out together with the sea, visibly at phone size (the cut-away's drawing is the vector lane's; shot 18 is
 rebuilt only after it lands).
+
+[rev 3, root's ruling of 18 December 2026, five-row rule stands] Shot 18 loses the head 'slow spin-down' (the statement 'slowly enough for the
+rock to keep pace' and the dial tied to the inset carry it). It keeps 'rock can flow', 'schematic, not to scale', the statement and the
+disclosure unit. Rows are met by sequencing, not by shortening: 'rock can flow' leaves 0.35 s before the statement's last line arrives
+(cue 'pace'), after about 8 s of reading time, so no frame shows more than five baselines (statement 3, 'schematic', the unit; at 'rock can
+flow' the statement is not yet there). The statement stays three lines at the look spec's note size: the two-line form is about
+790 px wide and at most 485 px of night side lie clear of the limb (about 420 px of sky at the left); fitting it in the sky would take
+about 910 px at the left and leave no margin for the inset. Three short lines also read better at 390 px.

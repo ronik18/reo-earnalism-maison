@@ -1,252 +1,241 @@
 {
-  "shot": 18,
-  "template": "T1 Plate + T5 Cross-section",
-  "case_tag": "Case 2: a slow fade",
-  "ref": "-",
-  "plan_row": "Cross-section in an inset disc in the right margin of the plate, 'slow spin-down (schematic, not to scale)': rock layer labelled 'rock can flow', sea layer on top, a spin dial falling slowly; text 'slowly enough for the rock to keep pace'; both bulges shrink together. The plate has no cloud layer; the dark half is lightened (credit says so). | 0.0 [t] cross-section appears with caption 'schematic, not to scale'; 1.2 [mantle] rock layer labelled 'rock can flow'; 3.6 [spin] spin dial starts to fall; 4.8 [bulge] both bulges drawn; 6.0 [eased] bulges shrink a little; 7.2 [if] text 'slow spin-down'; 8.8 [slowly] dial falls slowly; 11.2 [keep] text 'slowly enough for the rock to keep pace'; 12.8 [round] both bulges shrink together; 14.8 [sea] label 'rock and sea round out together' | Both bulges shrink in step as the dial falls; the plate drifts slowly from right to left. | PL-5 (cloud layer off)",
-  "plan_text": [
-    "schematic, not to scale",
-    "rock can flow",
-    "slow spin-down",
-    "slowly enough for the rock to keep pace",
-    "rock and sea round out together",
-    "rendered from satellite data, not a live view or a photograph",
-    "night side lightened"
-  ],
-  "strings": {
-    "scale": "schematic, not to scale",
-    "rock": "rock can flow",
-    "slow": "slow spin-down",
-    "pace": "slowly enough for the rock to keep pace",
-    "credit": "rendered from satellite data, not a live view or a photograph",
-    "lightened": "night side lightened"
+ "shot": 18,
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "ref": "-",
+ "plan_row": "Cross-section in an inset disc in the right margin of the plate, 'slow spin-down (schematic, not to scale)': rock layer labelled 'rock can flow', sea layer on top, a spin dial falling slowly; text 'slowly enough for the rock to keep pace'; both bulges shrink together. The plate has no cloud layer; the dark half is lightened (credit says so). | 0.0 [t] cross-section appears with caption 'schematic, not to scale'; 1.2 [mantle] rock layer labelled 'rock can flow'; 3.6 [spin] spin dial starts to fall; 4.8 [bulge] both bulges drawn; 6.0 [eased] bulges shrink a little; 7.2 [if] text 'slow spin-down'; 8.8 [slowly] dial falls slowly; 11.2 [keep] text 'slowly enough for the rock to keep pace'; 12.8 [round] both bulges shrink together; 14.8 [sea] label 'rock and sea round out together' | Both bulges shrink in step as the dial falls; the plate drifts slowly from right to left. | PL-5 (cloud layer off)",
+ "plan_text": [
+  "schematic, not to scale",
+  "rock can flow",
+  "slow spin-down",
+  "slowly enough for the rock to keep pace",
+  "rock and sea round out together",
+  "rendered from satellite data, not a live view or a photograph",
+  "night side lightened"
+ ],
+ "strings": {
+  "scale": "schematic, not to scale",
+  "rock": "rock can flow",
+  "pace": "slowly enough for the rock to keep pace",
+  "credit": "rendered from satellite data, not a live view or a photograph",
+  "lightened": "night side lightened"
+ },
+ "duration": 15.2,
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "section",
+   "text": "schematic, not to scale"
   },
-  "duration": 15.2,
-  "cues": [
-    {
+  {
+   "t": 1.2,
+   "anchor": "mantle",
+   "action": "rock",
+   "text": "rock can flow"
+  },
+  {
+   "t": 3.6,
+   "anchor": "spin",
+   "action": "dial"
+  },
+  {
+   "t": 4.8,
+   "anchor": "bulge",
+   "action": "bulge"
+  },
+  {
+   "t": 6.0,
+   "anchor": "eased",
+   "action": "shrink"
+  },
+  {
+   "t": 7.2,
+   "anchor": "if",
+   "action": "slow"
+  },
+  {
+   "t": 8.8,
+   "anchor": "slowly",
+   "action": "fall"
+  },
+  {
+   "t": 11.2,
+   "anchor": "keep",
+   "action": "pace",
+   "text": "slowly enough for the rock to keep pace"
+  },
+  {
+   "t": 12.8,
+   "anchor": "round",
+   "action": "round"
+  },
+  {
+   "t": 14.8,
+   "anchor": "sea",
+   "action": "together"
+  }
+ ],
+ "plates": [
+  {
+   "id": "PL-5",
+   "source": "plates6/pl-05_0001.png",
+   "sha256": "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502",
+   "shot_file": "pl-05.json",
+   "from": null,
+   "move": {
+    "ease": "none",
+    "keys": [
+     {
       "t": 0.0,
-      "anchor": "t",
-      "action": "section",
-      "text": "schematic, not to scale"
-    },
-    {
-      "t": 1.2,
-      "anchor": "mantle",
-      "action": "rock",
-      "text": "rock can flow"
-    },
-    {
-      "t": 3.6,
-      "anchor": "spin",
-      "action": "dial"
-    },
-    {
-      "t": 4.8,
-      "anchor": "bulge",
-      "action": "bulge"
-    },
-    {
-      "t": 6.0,
-      "anchor": "eased",
-      "action": "shrink"
-    },
-    {
-      "t": 7.2,
-      "anchor": "if",
-      "action": "slow",
-      "text": "slow spin-down"
-    },
-    {
-      "t": 8.8,
-      "anchor": "slowly",
-      "action": "fall"
-    },
-    {
-      "t": 11.2,
-      "anchor": "keep",
-      "action": "pace",
-      "text": "slowly enough for the rock to keep pace"
-    },
-    {
-      "t": 12.8,
-      "anchor": "round",
-      "action": "round"
-    },
-    {
-      "t": 14.8,
-      "anchor": "sea",
-      "action": "together"
-    }
-  ],
-  "plates": [
-    {
-      "id": "PL-5",
-      "source": "plates6/pl-05_0001.png",
-      "sha256": "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502",
-      "shot_file": "pl-05.json",
-      "from": null,
-      "move": {
-        "ease": "none",
-        "keys": [
-          {
-            "t": 0.0,
-            "zoom": 1.0,
-            "centre": [
-              0.585,
-              0.5
-            ]
-          },
-          {
-            "t": "end",
-            "zoom": 1.0,
-            "centre": [
-              0.64,
-              0.5
-            ]
-          }
-        ]
-      }
-    }
-  ],
-  "elements": [
-    {
-      "type": "cutaway",
-      "id": "inset",
-      "at": {
-        "frame": [
-          0.8229,
-          0.4722
-        ]
-      },
-      "width": 440,
-      "cue": "section",
-      "cue_text": {
-        "rock": "rock"
-      },
-      "kit": {
-        "captions": false,
-        "dial": false
-      }
-    },
-    {
-      "type": "dial",
-      "id": "dial",
-      "with": "inset",
-      "at": {
-        "frame": [
-          0.8229,
-          0.1389
-        ]
-      },
-      "r": 0.055,
-      "cue": "section",
-      "value": [
-        [
-          "section",
-          1.0
-        ],
-        [
-          "dial",
-          1.0
-        ],
-        [
-          "fall",
-          0.72
-        ],
-        [
-          "round+1.6",
-          0.18
-        ]
+      "zoom": 1.0,
+      "centre": [
+       0.585,
+       0.5
       ]
-    },
-    {
-      "type": "text",
-      "key": "slow",
-      "role": "note",
-      "at": {
-        "frame": [
-          0.8229,
-          0.25
-        ]
-      },
-      "align": "centre",
-      "colour": "INK",
-      "cue": "slow"
-    },
-    {
-      "type": "text",
-      "key": "scale",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.8229,
-          0.6963
-        ]
-      },
-      "align": "centre",
-      "colour": "INK2",
-      "cue": "section",
-      "with": "inset"
-    },
-    {
-      "type": "text",
-      "key": "pace",
-      "role": "note",
-      "at": {
-        "frame": [
-          0.1771,
-          0.45
-        ]
-      },
-      "align": "left",
-      "lines": [
-        "slowly enough",
-        "for the rock",
-        "to keep pace"
-      ],
-      "leading": 1.3,
-      "colour": "INK",
-      "cue": "pace"
-    },
-    {
-      "type": "disclosure",
-      "id": "disclosure",
-      "role": "floor",
-      "colour": "INK2",
-      "align": "right",
-      "at": {
-        "frame": [
-          0.95,
-          0.745
-        ]
-      },
-      "leading": 1.3,
-      "lines": [
-        {
-          "key": "credit",
-          "shown": "rendered from satellite data,"
-        },
-        {
-          "key": "credit",
-          "shown": "not a live view or a photograph"
-        },
-        {
-          "key": "lightened",
-          "shown": "night side lightened"
-        }
+     },
+     {
+      "t": "end",
+      "zoom": 1.0,
+      "centre": [
+       0.64,
+       0.5
       ]
+     }
+    ]
+   }
+  }
+ ],
+ "elements": [
+  {
+   "type": "cutaway",
+   "id": "inset",
+   "at": {
+    "frame": [
+     0.8229,
+     0.4722
+    ]
+   },
+   "width": 440,
+   "cue": "section",
+   "cue_text": {
+    "rock": "rock"
+   },
+   "kit": {
+    "captions": false,
+    "dial": false,
+    "rock_label": true
+   },
+   "rock_out": {
+    "cue": "pace",
+    "offset": -0.35
+   }
+  },
+  {
+   "type": "dial",
+   "id": "dial",
+   "with": "inset",
+   "at": {
+    "frame": [
+     0.8229,
+     0.1389
+    ]
+   },
+   "r": 0.055,
+   "cue": "section",
+   "value": [
+    [
+     "section",
+     1.0
+    ],
+    [
+     "dial",
+     1.0
+    ],
+    [
+     "fall",
+     0.72
+    ],
+    [
+     "round+1.6",
+     0.18
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "key": "pace",
+   "role": "note",
+   "at": {
+    "frame": [
+     0.1771,
+     0.45
+    ]
+   },
+   "align": "left",
+   "lines": [
+    "slowly enough",
+    "for the rock",
+    "to keep pace"
+   ],
+   "leading": 1.3,
+   "colour": "INK",
+   "cue": "pace"
+  },
+  {
+   "type": "disclosure",
+   "id": "disclosure",
+   "role": "floor",
+   "colour": "INK2",
+   "align": "right",
+   "at": {
+    "frame": [
+     0.95,
+     0.745
+    ]
+   },
+   "leading": 1.3,
+   "lines": [
+    {
+     "key": "credit",
+     "shown": "rendered from satellite data,"
+    },
+    {
+     "key": "credit",
+     "shown": "not a live view or a photograph"
+    },
+    {
+     "key": "lightened",
+     "shown": "night side lightened"
     }
-  ],
-  "notes": "Shot 18 (fix pass 3, maker's state, NOT built): plate PL-5 plates6, drifting right to left (centre 0.585 to 0.64). The cut-away inset is the vector lane's `cutaway.section_inset` drawn with the kit's captions and dial off; the compositor sets the strings: 'slow spin-down' as the inset's head above the ball (cue 'if'), 'schematic, not to scale' under it (cue 'section'), the spin dial above the ball on its axis (own element, about 1.2 times the kit's), and 'rock can flow' by the kit at its wedge (it needs the kit's `rock_label` option, see README). The statement 'slowly enough for the rock to keep pace' is three lines on the night side, wholly inside the planet and more than 24 px from the limb on every frame (the two-line form is about 790 px wide; at most 485 px lie clear of the limb on the night side, so it cannot stand there). It holds to the end of the shot. Root's ruling of 18 December: the last cue 'sea' keeps its action and has no text; the amber takeaway colour is gone; the inset carries the takeaway (both layers bulged from the first frame, rounding out together: the vector lane's drawing). Rows: statement 3, 'slow spin-down', 'schematic', 'rock can flow' and the unit = 7 baselines, over the five-row rule: open for root.",
-  "questions": [
-    "Seven rows against the rule of five (three statement lines, three inset strings, the unit): root rules on whether the inset's strings, which stand in a column apart from the statement, count as the rule's rows, or the statement shortens.",
-    "PL-5 (plates6) has no recorded fitness verdict."
-  ],
-  "status": "REBUILT, NOT ACCEPTED",
-  "hold_reasons": [
-    "remaining reason 1 of the original HOLD: the independent review of 17 December 2026 judged the first proof NOT FIT; this is a redesign (cut-away inset, plates6 plate, one disclosure unit, one statement at a time) and no independent re-review of it exists yet, so it is the maker's state only"
-  ],
-  "waits_for": [
-    "independent re-review of the rebuilt shot 18"
-  ]
+   ]
+  },
+  {
+   "type": "text",
+   "key": "scale",
+   "role": "credit",
+   "at": {
+    "frame": [
+     0.8229,
+     0.6963
+    ]
+   },
+   "align": "centre",
+   "colour": "INK2",
+   "cue": "section",
+   "with": "inset"
+  }
+ ],
+ "notes": "Shot 18 (maker's state, NOT built; ruling of 18 December): PL-5 plates6, centre 0.585 to 0.64. Cut-away inset by the vector lane's `section_inset`, kit captions and dial off, `rock_label` on; the compositor sets 'schematic, not to scale' (cue 'section') and the dial. The head 'slow spin-down' is removed. 'rock can flow' leaves 0.35 s before the cue 'pace' (`rock_out`), after about 8 s of reading, and the three-line statement 'slowly enough / for the rock / to keep pace' (night side, clear of the limb on every frame, holds to the end) then arrives; with the unit and 'schematic' that is at most five rows on every frame (`--check` passes). A two-line statement does not fit clear of the limb (about 790 px against 485 px of night side). The last cue 'sea' keeps its action and has no text. The final clip waits for the cutaway (rock_label, rock_label_box, ball_top).",
+ "questions": [
+  "PL-5 (plates6) has no recorded fitness verdict.",
+  "The final clip needs the cutaway's rock_label option, rock_label_box and ball_top keys."
+ ],
+ "status": "REBUILT, NOT ACCEPTED",
+ "hold_reasons": [
+  "remaining reason 1 of the original HOLD: the independent review of 17 December 2026 judged the first proof NOT FIT; this is a redesign (cut-away inset, plates6 plate, one disclosure unit, one statement at a time) and no independent re-review of it exists yet, so it is the maker's state only"
+ ],
+ "waits_for": [
+  "independent re-review of the rebuilt shot 18"
+ ]
 }

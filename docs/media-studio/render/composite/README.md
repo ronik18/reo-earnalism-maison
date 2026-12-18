@@ -268,7 +268,7 @@ plate), `shot-18-fix2-cues.jpg`. Amendment 6 revision 2 (DRAFT) is
 ## Fix pass 3 (third independent review, 18 December 2026; root's rulings)
 
 New rule (reading 10, revision 3): `composite.text_clearance_problems`, part of `--check`. No glyph of any statement, label or
-caption (the unit has its own rule; words inside a panel's box are exempt, an unboxed panel is not) lies on the limb or within 24 px
+caption (the unit has its own rule; panel words are held to it too, their opaque box does not hide the limb) lies on the limb or within 24 px
 of it on any frame; text over the planet lies wholly on it, more than 24 px from the limb, at contrast 4.5 or more. Ink boxes are per
 glyph (`glyph_boxes`). Tests: a label moved onto the limb with its leader end is refused (review attack A2b); 18's statement pushed onto
 the limb is refused.
@@ -284,8 +284,10 @@ the limb is refused.
   until it exists that label is absent); (2) `section_layout(width)` to add `rock_label_box` and `ball_top`; (3) the body oblate from frame 0,
   tint only at 'bulge', rock, cut faces and sea round out together with the dial, no dashed outline before frame 0 (or one from frame 0);
   (4) the schedule still takes plan seconds; the compositor maps the re-timed cues to them (`cutaway_plan_time`).
-- **Open for root, 18 rows:** three statement lines, three inset strings and the unit are seven baselines against the rule of five. The inset's
-  strings stand in a column apart from the statement; if they count as the rule's rows, the statement must shorten.
+- **18 rows (root's ruling, five-row rule stands):** the head 'slow spin-down' is removed; 'rock can flow' leaves 0.35 s before the statement's
+  last line arrives (`rock_out`, cue 'pace'; about 8 s of reading), so `--check` finds at most five rows on every frame. Sequencing is chosen over
+  a two-line statement because two lines do not fit clear of the limb (about 790 px against 485 px of night side) and three lines at note size
+  read better at 390 px. Spec and check only; the final 18 clip waits for the cutaway (rock_label, `rock_label_box`, `ball_top`).
 - 29-N4: the Basis credit and the composite label merge into one credit ('rendered and composited from satellite data, / not a live view or a
   photograph'; `credits.MERGED_CREDIT`), the unit never repeats a phrase of four words (replaces the adjacent-line rule), the unit sits
   24 px lower under the tag. Shot 29 rebuilt: plates shifted a further 180 px right so the longer line clears the planet; 101 frames; contrast 10.47;
@@ -294,8 +296,18 @@ the limb is refused.
 - Shot 53: spec current (notes, questions); disc shifted about 295 px right (centre 0.31) so the question and the caption stand in empty sky;
   the plate is marked `stale` and the check REFUSES it until MV-1 frame 358 replaces it (then the same check measures the end of 'rotating?'
   against the real frame); stills proof only (`evidence/shot-53-fix2-cues.jpg`).
-- **Open: shot 31** (judged FIT, not touched): the new rule finds its label 21.3 px from the limb on the last frames (rule 24). One frame-sized
-  nudge of the disc (about 5 px) would close it and needs a rebuild; a test records it as the one open problem.
+- **Shot 31 (root's ruling A, no exception to 24 px):** plate centre x 0.4635 to 0.4695 (about 11 px); the label clears the limb on every frame; rebuilt,
+  viewed at full size and 390 px; sha256 00c5c246cb056b496a49341bd3b486ddbfee8005139db9ec67fcf493cf0cc9d5; a passing test replaces the open-problem test.
+- **Shot 29 panel (root's ruling C):** the old one-line panel's opaque box hid the limb under its words (glyph to limb 0 to 5 px, 37 to 75 limb px under
+  the box on frames 58 to 100). The panel exemption is removed from the rule; the panel is three lines ('Not modelled:' / 'how hot and how cold' /
+  'that world would get') at (0.0552, 0.585); nearest glyph to the limb on frames 58 to 100 is 160 px or more; the plates were moved to suit
+  (PL-9's first key cannot go below about 0.2695 at zoom 0.965: the move would leave the plate). Rebuilt, sha256
+  2d5ad987ae92bc076cea9263439c73d12023d5519da3414b6a87b267c1bd9f28, fill 0.343, framing 0, caption zone 0, contrast 10.47.
+- **Reveal order (root, 18 December):** `composite.reveal_order_problems`, part of `--check`: on every frame the visible or fading words of a
+  word-revealed text form a prefix in reading order. Cause of the 29 fault: 'how cold' and 'that world would get' share one cue frame (59,
+  forced move), and each line wiped in over its own width, so the shorter line three ran ahead of line two. Groups that share a cue frame now
+  wipe in reading order across lines (`_travel`), and a line's box height is complete before its first word shows. Tests: a line-broken panel
+  passes, a mis-indexed one is refused. Shot 29 rebuilt, sha256 5436bbd0096b4991c66a9559816d9033889577b903415b7788282e045f69c1f3.
 - Timing is v5 throughout. Last run: see Tests below.
 
 ## Plate shots that remain

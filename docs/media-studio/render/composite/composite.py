@@ -421,6 +421,30 @@ def _group_width(parts, role, last_in_line) -> float:
     return w
 
 
+def _travel(spec, lines, role, t) -> dict:
+    """Edge travel of every group, in READING ORDER across lines: groups that arrive on one cue (or on one frame, after a forced
+    move) wipe in one after the other, line by line, so a later word is never more visible than an earlier one. {(line, group): px}."""
+    seq = []
+    for li, ln in enumerate(lines):
+        gs = _groups(ln, spec)
+        for gi, (cue, parts) in enumerate(gs):
+            seq.append((li, gi, cue, _group_width(parts, role, gi == len(gs) - 1)))
+    out, i = {}, 0
+    while i < len(seq):
+        key = None if seq[i][2] is None else round(cue_time(spec, seq[i][2]) * FPS)
+        j = i
+        while j < len(seq) and (None if seq[j][2] is None else round(cue_time(spec, seq[j][2]) * FPS)) == key:
+            j += 1
+        a = appear(spec, seq[i][2], t)
+        total = sum(g[3] + WIPE_PX for g in seq[i:j])
+        done = 0.0
+        for li, gi, cue, gw in seq[i:j]:
+            out[(li, gi)] = min(gw + WIPE_PX, max(0.0, a * total - done)) if a < 1.0 else gw + WIPE_PX
+            done += gw + WIPE_PX
+        i = j
+    return out
+
+
 def panel_geometry(spec, e, t) -> dict:
     """A panel grows with its words: top-left fixed at e["at"]["frame"]; per line the box is as wide as the words that have
     arrived. With a box (opacity above 0) the box LEADS the words (29-N3): a group of pieces that arrive on one cue wipes in
@@ -436,18 +460,22 @@ def panel_geometry(spec, e, t) -> dict:
     x0, y0 = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     lines = panel_lines(e)
     widths, vis, full = [], [], []
-    for ln in lines:
+    trav = _travel(spec, lines, role, t)
+    for li, ln in enumerate(lines):
         w, fw = 0.0, 0.0
         gs = _groups(ln, spec)
         for gi, (cue, parts) in enumerate(gs):
             gw = _group_width(parts, role, gi == len(gs) - 1)
             a = appear(spec, cue, t)
-            if a > 0.003:
-                w = max(w, fw + (min(gw, a * (gw + WIPE_PX)) if wipe else gw * a))     # the group sits after the FULL widths before it
+            if (trav[(li, gi)] > 0.003) if wipe else (a > 0.003):
+                w = max(w, fw + (min(gw, trav[(li, gi)]) if wipe else gw * a))     # the group sits after the FULL widths before it
             fw += gw
         widths.append(w)
         full.append(fw)
-        vis.append(max((appear(spec, cue, t) for _, cue in ln), default=0.0))
+        if wipe:     # the line's height is complete before its first word can show (a word shows once the edge is past its end)
+            vis.append(max((min(1.0, trav[(li, gi)] / (2 * WIPE_PX)) for gi in range(len(gs))), default=0.0))
+        else:
+            vis.append(max((appear(spec, cue, t) for _, cue in ln), default=0.0))
     first = vis[0] if vis else 0.0
     n_vis = max(sum(vis), 1e-9)
     h = 2 * pad_y + cap + max(n_vis - 1.0, 0.0) * lead
@@ -467,6 +495,7 @@ def _panel_prims(spec, e, t, alpha):
     a0 = float(alpha) * g["first"]
     out = [{"k": "panel", "name": e["key"] + "-panel", "box": g["box"], "final_box": g["final"], "colour": K.PANEL,
             "alpha": a0 * float(e.get("opacity", 0.86)), "edge": K.LINE, "picture": False}]
+    _tr = _travel(spec, g["lines"], role, t)
     for li, ln in enumerate(g["lines"]):
         x = x0 + g["pad"][0]
         base = y0 + g["pad"][1] + g["cap"] + li * g["lead"]
@@ -475,6 +504,7 @@ def _panel_prims(spec, e, t, alpha):
             a = appear(spec, cue, t)
             gw = _group_width(parts, role, gi == len(gs) - 1)
             text = "".join(parts)
+            tr = _tr[(li, gi)]
             if not g["wipe"]:
                 for part in parts:
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part, "role": role,
@@ -482,13 +512,13 @@ def _panel_prims(spec, e, t, alpha):
                                 "align": "left", "panel": True, "piece": True, "unboxed": float(e.get("opacity", 0.86)) <= 0.0})
                     x += P._advance(part, role)
                 continue
-            edge = a * (gw + WIPE_PX)
+            edge = tr
             pos = 0
             for word in text.split(" "):
                 if word:
                     wx = P._advance(text[:pos], role)
                     wend = P._advance(text[:pos + len(word)], role)
-                    k = min(1.0, max(0.0, (edge - wend) / WIPE_PX)) if a < 1.0 else 1.0
+                    k = min(1.0, max(0.0, (edge - wend) / WIPE_PX))
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": word, "role": role,
                                 "xy": (x + wx, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * k),
                                 "align": "left", "panel": True, "piece": True, "wipe_end": x + wend,
@@ -599,9 +629,12 @@ def cutaway_box(e) -> tuple:
 
 def _cutaway_prims(spec, e, t, alpha):
     cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    ro = e.get("rock_out")                                  # the rock label leaves on a cue (a row for the next statement)
+    rock = 1.0 - (appear(spec, ro["cue"], t, float(ro.get("offset", 0.0))) if ro else 0.0)
+    rock_on = appear(spec, next((a for a in e.get("cue_text", {}) if e["cue_text"][a] == "rock"), None), t) * rock
+    n = 3 if e.get("kit", {}).get("captions", True) else (1 if rock_on >= RU.VISIBLE else 0)
     return [{"k": "cutaway", "name": e["id"], "c": (cx, cy), "width": int(e["width"]), "t_plan": cutaway_plan_time(spec, t),
-             "alpha": float(alpha), "box": cutaway_box(e), "kit": dict(e.get("kit", {})),
-             "rows": 3 if e.get("kit", {}).get("captions", True) else len(e.get("cue_text", {}))}]
+             "alpha": float(alpha), "box": cutaway_box(e), "kit": dict(e.get("kit", {})), "rock_keep": float(rock), "rows": n}]
 
 
 def leader_prims(spec, e, alpha, view, cam, band_px=0.0):
@@ -677,6 +710,10 @@ def draw_special(lay: P.Layer, p: dict):
         import inspect
         ok = inspect.signature(CW.section_inset).parameters
         kw = {k: v for k, v in p.get("kit", {}).items() if k in ok}            # only what the kit offers (captions, dial, ...)
+        sch = CW.section_schedule(p["t_plan"])
+        sch["rock_label"] = sch["rock_label"] * p.get("rock_keep", 1.0)
+        if "schedule" in ok:
+            kw["schedule"] = sch
         rgba = CW.section_inset(width=w, t=p["t_plan"], **kw)              # straight RGBA, uint8
         a = rgba[..., 3:4].astype(np.float32) / 255 * min(p["alpha"], 1.0)
         pm = np.concatenate([rgba[..., :3].astype(np.float32) / 255 * a, a], axis=2)
@@ -1048,9 +1085,34 @@ def _box_dist(boxes, gx, gy):
     return d
 
 
+def reveal_order_problems(spec: dict, cams=None, frames=None, eps: float = 0.02) -> list:
+    """Reveal order (root, 18 December): on every frame the words of a word-revealed text (a panel) that are visible or fading in
+    form a PREFIX of the text in reading order (line by line, left to right): no later word is more visible than an earlier one."""
+    cams = cams or cameras(spec)
+    out, flagged = [], set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        words = {}
+        for q in scene(spec, t, view, cams[k], p, i):
+            if q["k"] == "text" and q.get("piece"):
+                words.setdefault(q["key"], []).append(q)
+        for key, ws in words.items():
+            ws = sorted(ws, key=lambda q: (round(q["xy"][1]), q["xy"][0]))          # reading order
+            for a, b in zip(ws, ws[1:]):
+                if b["alpha"] > a["alpha"] + eps and (key, a["shown"], b["shown"]) not in flagged:
+                    flagged.add((key, a["shown"], b["shown"]))
+                    out.append(f"t={t:.2f} (frame {i}) {key!r}: the word {b['shown']!r} (alpha {b['alpha']:.2f}) is more visible than "
+                               f"the word {a['shown']!r} before it (alpha {a['alpha']:.2f}); words must arrive in reading order")
+    return out
+
+
 def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
-    """Reading 10 (revision 3): no glyph of any statement, label or caption (the disclosure unit has its own rule, the case tag
-    and the words inside a panel's box are exempt) lies on the limb or within CLEAR_PX of it on any frame. Text over the planet
+    """Reading 10 (revision 3): no glyph of any statement, label or caption (the disclosure unit has its own rule and the case tag is exempt; the words of a panel are NOT: its opaque box does not hide
+    the limb from this rule, root's ruling of 18 December) lies on the limb or within CLEAR_PX of it on any frame. Text over the planet
     lies wholly on the planet, more than CLEAR_PX from its edge (night side or dark ocean), at contrast CONTRAST_MIN or more
     against the brightest 1 per cent of what is under it; text off the planet lies wholly off it. Measured on every frame of
     every plate, like the unit; a text counts once it is at alpha 0.3 or more."""
@@ -1065,8 +1127,6 @@ def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
         view = View(info["w"], info["h"], *move_at(p, spec, t))
         for q in scene(spec, t, view, cams[k], p, i):
             if q["k"] != "text" or q.get("unit") or q["key"] == "case_tag" or q["alpha"] < 0.3:
-                continue
-            if q.get("panel") and not q.get("unboxed"):
                 continue
             b = text_box(q)
             g = (b[0] - CLEAR_PX, b[1] - CLEAR_PX, b[2] + CLEAR_PX, b[3] + CLEAR_PX)
@@ -1150,6 +1210,7 @@ def check(spec) -> list:
     for i in range(int(spec["frames"])):
         errs += framing_problems(spec, i / FPS, cams)
     errs += line_problems(spec, cams)
+    errs += reveal_order_problems(spec, cams)
     if not [e for e in errs if "disclosure unit" in e and "exactly one" in e]:
         errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams) + text_clearance_problems(spec, cams)
     return errs
