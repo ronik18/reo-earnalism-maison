@@ -88,8 +88,16 @@ def build(root=None, repo=None):
                    evidence=[dict(evidence)], open=[])
         value.update(extra)
         return value
+    from tests.test_releasegate import region_record, script_record
+    script_ref = reader.put('fixture/script.txt', b'Explicit synthetic fixture script')
+    # CR6-01/05: scope and legal-release PASS cite a registered regional record that says PASS and is bound to this title
+    region_ref = reader.put('rights/regional-record.json', region_record('CAPTURED', 'PASS', title_id=reader.root.name,
+                                                                         script_sha=script_ref['sha256']))
+    script_record_ref = reader.put('rights/script-originality-record.json',
+                                   script_record(script_ref['sha256'], verdict='PASS', nested='PASS'))
     def scope():
-        return {'id':'fixture-scope','basis':'assessment_coverage','scope': 'WORLDWIDE', 'platforms': ['youtube'], 'territories': [], 'review': decision()}
+        return {'id':'fixture-scope','basis':'assessment_coverage','scope': 'WORLDWIDE', 'platforms': ['youtube'], 'territories': [],
+                'review': decision(evidence=[dict(region_ref), dict(evidence)])}
     package = {r: reader.put('fixture/' + r, ('SYNTHETIC role ' + r).encode()) for r in pc.ROLES}
     package['title'] = reader.put('fixture/title', b'Fixture title')
     package['description'] = reader.put('fixture/description', b'Fixture description')
@@ -138,9 +146,10 @@ def build(root=None, repo=None):
                               upstream_sha256={'audio-asset':hashes['audio']}))
     assets = {'schema': 'eav.asset-rights/1', 'assets': rows,
               'none_used': {'music': 'Synthetic fixture has no music', 'sound': 'Synthetic fixture has no sound'}}
-    script_ref = reader.put('fixture/script.txt', b'Explicit synthetic fixture script')
     script = {'schema': 'eav.script-clearance/1', 'script': script_ref, 'copyright_basis': 'original',
               'rights_scope': scope(), **{name: decision() for name in ('factual_verification', 'originality', 'ownership', 'editorial_approval', 'legal_release')}}
+    script['originality']['evidence'] = [dict(script_record_ref), dict(evidence)]
+    script['legal_release']['evidence'] = [dict(region_ref), dict(evidence)]
     provenance = {'schema':'eav.original-script-provenance/1', 'script_sha256':script_ref['sha256'], 'creation_basis':'authorship', 'creation_review':decision(), 'creation_receipt':evidence,
         'benchmark_comparison':decision(script_sha256=script_ref['sha256'], attributes_only=True, copied_content=False, references=[evidence])}
     original_ref = reader.put('rights/original-provenance.json', provenance)
@@ -1391,76 +1400,151 @@ class CR4PublicationTests(unittest.TestCase):
 
 class CR5EvidenceContentTests(unittest.TestCase):
     """CR5-01 in the contract layer: a PASS review is refused when the record it cites says HOLD, or says nothing, about it.
-    Synthetic records only; nothing here is a clearance."""
+    Synthetic records only; nothing here is a clearance. (Rebuilt for rules 6: the old fixtures cited records that held
+    negative words or no title binding, which the gate now refuses.)"""
     ACTIVE = ["IN", "US", "GB", "SG", "PH", "TH"]
     DISTRIBUTION = [{"platform": "youtube", "scope": "WORLDWIDE", "territories": []},
                     {"platform": "instagram", "scope": "WORLDWIDE", "territories": []}]
 
     def setUp(self):
-        from tests.test_releasegate import Title, music_record, region_record
+        from tests.test_releasegate import Title, clean_music_record, music_record, region_record
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.title = Title(self.tmp.name)
-        self.music_record, self.region_record = music_record, region_record
+        self.music_record, self.clean_music_record, self.region_record = music_record, clean_music_record, region_record
+        self.film = hashlib.sha256(b"master bytes").hexdigest()
 
     def put(self, rel, doc):
         body = json.dumps(doc)
         self.title.write(rel, body)
         return {"path": rel, "sha256": hashlib.sha256(body.encode()).hexdigest()}
 
-    def check(self, evidence, scope=None, platforms=("youtube", "instagram")):
+    def checker(self):
         reader = rg._Reader(self.title.root, self.title.repo)
-        chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
-        review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [],
-                  "evidence": evidence}
+        chk = pc._Check(reader, self.film, self.ACTIVE, NOW)
+        chk.cleared_script_sha = hashlib.sha256(b"The script.\n").hexdigest()      # set by script() before the assets run
+        return chk
+
+    def review(self, evidence):
+        return {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [], "evidence": evidence}
+
+    def check(self, evidence, scope=None, platforms=("youtube", "instagram")):
+        chk = self.checker()
         chk.scope({"scope": "WORLDWIDE", "territories": [], "basis": "assessment_coverage",
-                   "platforms": list(platforms), "review": review, **(scope or {})}, self.DISTRIBUTION, "score")
+                   "platforms": list(platforms), "review": self.review(evidence), **(scope or {})}, self.DISTRIBUTION, "score")
         return chk.gates["regions.eligibility"]
+
+    def clean_region(self, **more):
+        doc = self.region_record("CAPTURED", "PASS", title_id="demo", script_sha=hashlib.sha256(b"The script.\n").hexdigest())
+        doc.update(more)
+        return doc
 
     def test_probe_h_worldwide_scope_review_citing_the_music_record_is_refused(self):
         gate = self.check([self.put("compliance/music.json", self.music_record())])
         self.assertEqual(gate["status"], "HOLD")
-        self.assertTrue(any("PASS refused" in o and "has no status for scope" in o for o in gate["open"]), gate["open"])
+        self.assertTrue(any("PASS refused" in o for o in gate["open"]), gate["open"])
 
     def test_scope_review_citing_a_regional_record_needs_every_active_region_and_worldwide_clearance_to_say_pass(self):
         held = self.check([self.put("compliance/regions.json", self.region_record())])
         self.assertEqual(held["status"], "HOLD")
-        self.assertTrue(any("title_clearance" in o for o in held["open"]), held["open"])
-        title_only = self.check([self.put("compliance/regions.json", self.region_record("CAPTURED", "PASS"))])
-        self.assertEqual(title_only["status"], "PASS")                      # the synthetic record says PASS everywhere
-        record = self.region_record("CAPTURED", "PASS")
+        self.assertEqual(self.check([self.put("compliance/regions.json", self.clean_region())])["status"], "PASS")
+        record = self.clean_region()
         record["records"][0]["worldwide_social_distribution_clearance"] = "NOT_ESTABLISHED"
         self.assertEqual(self.check([self.put("compliance/regions.json", record)])["status"], "HOLD")
-        partial = self.region_record("CAPTURED", "PASS", regions=self.ACTIVE[:2])
+        partial = self.region_record("CAPTURED", "PASS", regions=self.ACTIVE[:2], title_id="demo",
+                                     script_sha=hashlib.sha256(b"The script.\n").hexdigest())
         gate = self.check([self.put("compliance/regions.json", partial)])
         self.assertEqual(gate["status"], "HOLD")
         self.assertTrue(any("every active region" in o for o in gate["open"]), gate["open"])
 
-    def test_scope_review_with_an_unknown_schema_note_is_unchanged_and_an_unparseable_json_file_refuses(self):
-        self.assertEqual(self.check([{"path": "rights/review.md", "sha256": hashlib.sha256(b"review").hexdigest()}])["status"], "PASS")
+    def test_scope_review_needs_a_registered_record_prose_alone_is_refused_and_unparseable_json_refuses(self):
+        note = {"path": "rights/review.md", "sha256": hashlib.sha256(b"review").hexdigest()}
+        gate = self.check([note])
+        self.assertEqual(gate["status"], "HOLD")                            # CR6-01(b): prose can never be the only support
+        self.assertTrue(any("registered schema" in o for o in gate["open"]), gate["open"])
+        region = self.put("compliance/regions.json", self.clean_region())
+        self.assertEqual(self.check([region, note])["status"], "PASS")      # in addition to a registered record it is allowed
         self.title.write("compliance/broken.json", "{")
-        gate = self.check([{"path": "compliance/broken.json", "sha256": hashlib.sha256(b"{").hexdigest()}])
+        gate = self.check([region, {"path": "compliance/broken.json", "sha256": hashlib.sha256(b"{").hexdigest()}])
         self.assertEqual(gate["status"], "HOLD")
         self.assertTrue(any("cannot be parsed" in o for o in gate["open"]), gate["open"])
 
     def test_the_four_rights_reviews_of_an_inventory_asset_are_read_against_the_music_record(self):
-        record = self.music_record()
-        for name in ("commercial_authorization", "third_party_risk"):
-            reader = rg._Reader(self.title.root, self.title.repo)
-            chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
+        subject = {"decision": "commercial_authorization", "asset": "score", "asset_sha256": "b" * 64, "registered": True}
+        for record in (self.music_record(), self.clean_music_record(commercial_authorization="PASS_WITH_HOLDS")):
+            chk = self.checker()
             ref = self.put("compliance/music.json", record)
-            review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [], "evidence": [ref]}
-            self.assertFalse(chk.decision("music.licence", review, "score " + name,
-                                          subject={"decision": name, "asset": "score", "asset_sha256": "b" * 64}))
+            self.assertFalse(chk.decision("music.licence", self.review([ref]), "score commercial_authorization", subject=subject))
             self.assertEqual(chk.gates["music.licence"]["status"], "HOLD")
-        passing = self.music_record(commercial_authorization="PASS")
-        reader = rg._Reader(self.title.root, self.title.repo)
-        chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
-        review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [],
-                  "evidence": [self.put("compliance/music.json", passing)]}
-        self.assertTrue(chk.decision("music.licence", review, "score commercial_authorization",
-                                     subject={"decision": "commercial_authorization", "asset": "score", "asset_sha256": "b" * 64}))
+        chk = self.checker()
+        ref = self.put("compliance/music.json", self.clean_music_record())
+        self.assertTrue(chk.decision("music.licence", self.review([ref]), "score commercial_authorization", subject=subject))
         self.assertEqual(chk.gates["music.licence"]["open"], [])
+
+
+class CR6ContractTests(CR5EvidenceContentTests):
+    """CR6 in the contract layer, on the same synthetic records. Inherited tests are not re-run (see load_tests)."""
+
+    def test_cr6_05_a_regional_record_without_this_titles_binding_is_refused(self):
+        script = hashlib.sha256(b"The script.\n").hexdigest()
+        for label, record in (("no binding at all", self.region_record("CAPTURED", "PASS", title_id=None)),
+                              ("title only", self.region_record("CAPTURED", "PASS", title_id="demo")),
+                              ("another title", self.region_record("CAPTURED", "PASS", title_id="other", script_sha=script)),
+                              ("another script", self.region_record("CAPTURED", "PASS", title_id="demo", script_sha="f" * 64))):
+            gate = self.check([self.put("compliance/regions.json", record)])
+            self.assertEqual(gate["status"], "HOLD", label)
+            self.assertTrue(any("bound to this title" in o or "title_id" in o or "script_sha256" in o for o in gate["open"]),
+                            (label, gate["open"]))
+        bound = self.region_record("CAPTURED", "PASS", title_id="demo", script_sha=script)
+        self.assertEqual(self.check([self.put("compliance/regions.json", bound)])["status"], "PASS")
+        bound_to_master = self.region_record("CAPTURED", "PASS", title_id="demo")
+        bound_to_master["master_sha256"] = self.film
+        self.assertEqual(self.check([self.put("compliance/regions.json", bound_to_master)])["status"], "PASS")
+
+    def test_cr6_09_evidence_that_was_not_machine_checked_is_listed_also_on_pass(self):
+        note = {"path": "rights/review.md", "sha256": hashlib.sha256(b"review").hexdigest()}
+        region = self.put("compliance/regions.json", self.clean_region())
+        chk = self.checker()
+        chk.scope({"scope": "WORLDWIDE", "territories": [], "basis": "assessment_coverage", "platforms": ["youtube", "instagram"],
+                   "review": self.review([region, note])}, self.DISTRIBUTION, "score")
+        self.assertEqual(chk.gates["regions.eligibility"]["status"], "PASS")
+        self.assertEqual(chk.gates["regions.eligibility"]["open"], [])
+        self.assertIn("rights/review.md", chk.reader.unchecked)
+        self.assertNotIn("compliance/regions.json", chk.reader.unchecked)
+
+    def test_cr6_01_a_pass_citing_a_record_with_a_negative_value_anywhere_is_refused(self):
+        record = self.clean_region()
+        record["records"][2]["note"] = {"deep": ["NOT_CLEARANCE"]}
+        gate = self.check([self.put("compliance/regions.json", record)])
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("/records[2]/note/deep[0]" in o for o in gate["open"]), gate["open"])
+
+    def test_cr6_08_a_destination_that_requests_monetisation_refuses_an_asset_that_says_not_requested_or_not_eligible(self):
+        for value in ("not_requested", "not_eligible"):
+            s = build()
+            for row in s["assets"]["assets"]:
+                row["monetisation"] = {"youtube": value, "instagram": value}
+            dest = s["metadata"]["destinations"][0]
+            dest["monetization_requested"] = True
+            dest["checks"]["monetization"].update(status="PASS", admitted=True, account_id=dest["account_id"], program="fixture-program")
+            got = result(s)
+            self.assertEqual(got["gates"]["assets.rights"]["status"], "HOLD", value)
+            self.assertTrue(any("requests monetisation on youtube" in o for g in got["gates"].values() for o in g["open"]), value)
+        s = build()                                                              # control: nothing requested, rows unchanged
+        for row in s["assets"]["assets"]:
+            row["monetisation"] = {"youtube": "not_requested", "instagram": "not_requested"}
+        self.assertFalse(any("requests monetisation" in o for g in result(s)["gates"].values() for o in g["open"]))
+
+
+def load_tests(loader, tests, pattern):
+    """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""
+    suite = unittest.TestSuite()
+    for name, case in ((n, c) for n, c in globals().items() if isinstance(c, type) and issubclass(c, unittest.TestCase)):
+        if name == "CR6ContractTests":
+            suite.addTests(loader.loadTestsFromNames([t for t in loader.getTestCaseNames(case) if t.startswith("test_cr6")], case))
+        else:
+            suite.addTests(loader.loadTestsFromTestCase(case))
+    return suite
 
 
 if __name__ == '__main__':

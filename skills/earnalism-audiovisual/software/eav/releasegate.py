@@ -29,7 +29,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 5                       # evidence content read, typed monetisation/Content ID, clause in the licence text; older decisions are stale
+RULES = 6                       # every JSON evidence scanned, registered-record support, per-platform Content ID, clause binding; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -100,6 +100,7 @@ class _Reader:
         self.root, self.repo, self.seen = Path(root).resolve(), Path(repo).resolve() if repo is not None else None, {}
         self.signatures = {}
         self.film_sha = None          # the exact master's sha256, set by _compute; platform checks bind to it
+        self.unchecked = set()        # evidence cited by a decision that is not a record of a registered schema (CR6-09)
 
     @staticmethod
     def signature(path):
@@ -435,7 +436,8 @@ def _three_reviews(reader, row, ident, full=False, scope_sha=None):
     for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
         review = reviews.get(name)
         result, missing = _decision(reader, review, ident + " " + name, "rights/assets.json",
-                                    {"decision": name, "asset": ident, "asset_sha256": row.get("sha256")})
+                                    {"decision": name, "asset": ident, "asset_sha256": row.get("sha256"),
+                                     "registered": row.get("kind") == "music"})
         status, opens = _worst([status, result]), opens + missing
         bound = isinstance(review, dict) and isinstance(licence, dict) and _SHA.fullmatch(str(row.get("sha256"))) is not None \
             and not any((review.get("asset_sha256") != row.get("sha256"), review.get("licence_sha256") != licence.get("sha256")))
@@ -481,12 +483,22 @@ def _reviewed_commercial_basis(reader, row, ident):
 
 
 def _squash(text):
+    # Whitespace runs, including non-breaking spaces, are one space: root accepts that equivalence for a quotation.
     return re.sub(r"\s+", " ", text).strip()
 
 
+def clause_sha256(clause):
+    """What commercial_authorization must carry: the sha256 of the clause as normalised above."""
+    return hashlib.sha256(_squash(clause).encode("utf-8")).hexdigest()
+
+
+CLAUSE_MIN_WORDS = 8
+
+
 def _clause_problems(reader, row, ident):
-    """CR5-04: an explicit commercial_use_clause must be a verbatim passage (whitespace runs aside) of the hash-bound
-    licence evidence text, not any non-empty words."""
+    """CR5-04 and CR6-06: an explicit commercial_use_clause is a verbatim passage of at least CLAUSE_MIN_WORDS words of the
+    hash-bound licence evidence text (matched at word boundaries), and the commercial-authorisation review attests that exact
+    passage by carrying its hash."""
     clause, licence = row.get("commercial_use_clause"), row.get("licence_evidence")
     path = licence.get("path") if isinstance(licence, dict) else None
     p = reader.path(path) if isinstance(path, str) else None
@@ -497,9 +509,16 @@ def _clause_problems(reader, row, ident):
         text = None
     if text is None:
         return [f"{ident}: the licence text the commercial_use_clause must be quoted from cannot be read as bound"]
-    if not _text(clause) or _squash(clause) not in _squash(text):
-        return [f"{ident}: the commercial_use_clause is not a verbatim passage of the hash-bound licence evidence"]
-    return []
+    opens = []
+    if not _text(clause) or len(_squash(clause).split()) < CLAUSE_MIN_WORDS:
+        opens.append(f"{ident}: the commercial_use_clause is shorter than {CLAUSE_MIN_WORDS} words")
+    elif not re.search(r"(?<!\w)" + re.escape(_squash(clause)) + r"(?!\w)", _squash(text)):
+        opens.append(f"{ident}: the commercial_use_clause is not a verbatim passage of the hash-bound licence evidence")
+    reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+    authorization = reviews.get("commercial_authorization")
+    if _text(clause) and (not isinstance(authorization, dict) or authorization.get("clause_sha256") != clause_sha256(clause)):
+        opens.append(f"{ident}: commercial_authorization does not carry the sha256 of the commercial_use_clause")
+    return opens
 
 
 def _bound_evidence(reader, ident, what, refs, subject):
@@ -517,38 +536,63 @@ def _bound_evidence(reader, ident, what, refs, subject):
 
 
 def _content_id_problems(reader, row, ident):
-    """(a match was recorded, open items). CR5-03: only platform checks on the exact master satisfy the gate; an offline
-    corpus scan is a risk note and never a `no_match` for it."""
+    """(a match was recorded, open items). CR5-03 and CR6-07: `content_id` is one entry or a list of entries; every
+    distribution platform needs its own `platform_checks` entry on the exact master, or an evidenced `not_applicable` entry
+    citing a registered record. An offline corpus scan is a risk note and never a `no_match` for the gate."""
     cid = row.get("content_id")
-    if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
-            or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
+    entries = [cid] if isinstance(cid, dict) else cid if isinstance(cid, list) and cid else None
+    if entries is None or not all(isinstance(e, dict) for e in entries):
         return False, [f"{ident}: no Content ID check is recorded (checked, method, result, at)"]
-    if cid["result"] == "match":
-        return True, []
-    opens = []
-    if cid["method"] == "platform_checks":
-        if cid.get("platform") not in PLATFORMS or not _text(cid.get("upload_identity")):
-            opens.append(f"{ident}: platform_checks needs the platform and the upload identity it was run on")
-        if reader.film_sha is None or cid.get("master_sha256") != reader.film_sha:
-            opens.append(f"{ident}: platform_checks is not bound to the exact master sha256 of this decision")
-        opens += _bound_evidence(reader, ident, "the platform Content ID check", cid.get("evidence"),
-                                 {"decision": "content_id", "asset": ident, "asset_sha256": row.get("sha256")})
-    elif cid["method"] == "limited_corpus_scan":
-        if not all(_text(cid.get(k)) for k in ("tool", "version", "corpus")):
-            opens.append(f"{ident}: a limited corpus scan needs its tool, version and corpus")
-        opens += _bound_evidence(reader, ident, "the limited corpus scan", cid.get("evidence"),
-                                 {"decision": "content_id", "asset": ident, "asset_sha256": row.get("sha256")})
-        opens.append(f"{ident}: a limited corpus scan is a risk note, not a platform Content ID result; platform_checks on "
-                     "the exact master is needed")
-    else:
-        opens.append(f"{ident}: the Content ID method must be one of {', '.join(CONTENT_ID_METHODS)}")
-    if cid["result"] == "inconclusive":
-        opens.append(f"{ident}: the Content ID check was inconclusive")
-    return False, opens
+    opens, covered, matched = [], set(), False
+    subject = {"decision": "content_id", "asset": ident, "asset_sha256": row.get("sha256")}
+    for e in entries:
+        if e.get("method") == "not_applicable":
+            if e.get("platform") not in PLATFORMS or not _text(e.get("reason")) or not _text(e.get("at")):
+                opens.append(f"{ident}: a not_applicable Content ID entry needs a platform, a reason and a date")
+                continue
+            bad = _bound_evidence(reader, ident, "the Content ID not-applicable record", e.get("evidence"),
+                                  dict(subject, decision="content_id_not_applicable", platform=e["platform"], registered=True))
+            opens += bad
+            if not bad:
+                covered.add(e["platform"])
+            continue
+        if e.get("checked") is not True or not _text(e.get("method")) or not _text(e.get("at")) \
+                or e.get("result") not in CONTENT_ID_RESULTS:
+            opens.append(f"{ident}: no Content ID check is recorded (checked, method, result, at)")
+            continue
+        if e["result"] == "match":
+            matched = True
+            continue
+        if e["method"] == "platform_checks":
+            problems = []
+            if e.get("platform") not in PLATFORMS or not _text(e.get("upload_identity")):
+                problems.append(f"{ident}: platform_checks needs the platform and the upload identity it was run on")
+            if reader.film_sha is None or e.get("master_sha256") != reader.film_sha:
+                problems.append(f"{ident}: platform_checks is not bound to the exact master sha256 of this decision")
+            problems += _bound_evidence(reader, ident, "the platform Content ID check", e.get("evidence"),
+                                        dict(subject, platform=e.get("platform"), registered=True))
+            if e["result"] == "inconclusive":
+                problems.append(f"{ident}: the Content ID check was inconclusive")
+            opens += problems
+            if not problems:
+                covered.add(e["platform"])
+        elif e["method"] == "limited_corpus_scan":
+            if not all(_text(e.get(k)) for k in ("tool", "version", "corpus")):
+                opens.append(f"{ident}: a limited corpus scan needs its tool, version and corpus")
+            opens += _bound_evidence(reader, ident, "the limited corpus scan", e.get("evidence"), dict(subject))
+            opens.append(f"{ident}: a limited corpus scan is a risk note, not a platform Content ID result; platform_checks "
+                         "on the exact master is needed")
+        else:
+            opens.append(f"{ident}: the Content ID method must be one of {', '.join(CONTENT_ID_METHODS)} or not_applicable")
+    if not matched:
+        opens += [f"{ident}: no platform Content ID check, or evidenced not-applicable entry, for {p}"
+                  for p in PLATFORMS if p not in covered]
+    return matched, opens
 
 
 def _monetisation_problems(reader, row, ident):
-    """CR5-02: each platform's note is one of a closed set; `eligible_assessed` needs hash-bound evidence."""
+    """CR5-02: each platform's note is one of a closed set; `eligible_assessed` needs hash-bound evidence of which at least
+    one record is of a registered schema that itself says PASS for it (CR6-01)."""
     mon = row.get("monetisation")
     if not isinstance(mon, dict):
         return [f"{ident}: no monetisation note for each of {', '.join(PLATFORMS)}"]
@@ -558,7 +602,7 @@ def _monetisation_problems(reader, row, ident):
     if eligible:
         opens += _bound_evidence(reader, ident, "the monetisation assessment", mon.get("evidence"),
                                  {"decision": "monetisation", "asset": ident, "asset_sha256": row.get("sha256"),
-                                  "platforms": eligible})
+                                  "platforms": eligible, "registered": True})
     return opens
 
 
@@ -719,7 +763,8 @@ def _compute(title_root, film_path, repo_root=None, now=None) -> dict:
             script_sha = None
         for name in CLEARANCE_DECISIONS:
             decisions[name] = _decision(reader, clearance.get(name), name, src,
-                                        {"decision": name, "script_sha256": script_sha, "regions": active})
+                                        {"decision": name, "script_sha256": script_sha, "regions": active,
+                                         "registered": name in ("originality", "legal_release")})
     for gid, name in (("script.facts", "factual_verification"), ("script.originality", "originality"),
                       ("script.ownership", "ownership")):
         status, opens = decisions.get(name, ("HOLD", []))
@@ -868,6 +913,7 @@ def _compute(title_root, film_path, repo_root=None, now=None) -> dict:
             "verdict": verdict_of(gates, regions), "regions": regions, "gates": gates, "disclosure": disclosure,
             "attribution": attribution, "publication": extra["publication"],
             "evidence_sha256": dict(sorted(reader.seen.items())),
+            "unchecked_evidence": sorted(reader.unchecked),     # CR6-09: evidence no registered schema read; not an open item
             "tool": {"module": "eav.releasegate", "rules": RULES}}
 
 
