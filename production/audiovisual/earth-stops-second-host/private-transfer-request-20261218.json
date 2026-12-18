@@ -1,0 +1,42 @@
+{
+  "schema": "earnalism.codex.private-transfer-request/1",
+  "recipient_certificate": "transfer-recipient-20261218.crt",
+  "certificate_SHA256_fingerprint": "52:7A:EE:CA:0F:1F:FA:2E:F6:B9:B4:89:D5:39:80:BA:45:A2:5B:FD:5A:87:86:1C:68:29:76:9A:D6:06:08:2E",
+  "transport": "Existing private-store signed PUT links supplied only as OpenSSL CMS DER ciphertext to this one-time recipient. No plaintext signed links in git/chat/logs. Private key owner-local mode0600 in0700 directory; no upload before decrypting and validating exact object identity/length/host.",
+  "ciphertext_schema": "eav.private-uploads/1; entries each{sha256,bytes,upload_url,method:PUT,expires_at}; URLs limited to existing private R2 storage host.",
+  "objects": [
+    {
+      "name": "cloud-composite-original",
+      "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+      "bytes": 10240470,
+      "accepted": false
+    },
+    {
+      "name": "cloud-derived-proof",
+      "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+      "bytes": 16539466,
+      "accepted": false
+    },
+    {
+      "name": "R04-proof-held",
+      "sha256": "100941b5fad1ccdc072695bc06f96794d07409c4566f7c8ca0dab2df3c57d3c5",
+      "bytes": 1250092,
+      "accepted": false
+    },
+    {
+      "name": "R01-numeric-reconstruction",
+      "sha256": "d639eb0199c4c6d320ad58d9db9389ce52bebed12c0e5d6ce2e11fe97f72bade",
+      "bytes": 12450,
+      "accepted": false
+    },
+    {
+      "name": "PL01-4K-candidate",
+      "sha256": "dc6f5e3cf47764acf4907602f1af7188cc9864846043be631dd0c154d21e2b4e",
+      "bytes": 4462578,
+      "accepted": false
+    }
+  ],
+  "status": "REQUESTED; no object upload or principal receipt asserted",
+  "test": "CMS AES-256-CBC envelope encrypt/decrypt roundtrip of nonsensitive fixture passes locally; private key never displayed.",
+  "local_render_state": "PL01 complete388.10s; PL03 active; queue controller paused at safe policy-update boundary; PL07/08 held per latest principal instruction."
+}

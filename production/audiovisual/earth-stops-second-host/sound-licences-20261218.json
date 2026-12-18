@@ -1,0 +1,301 @@
+{
+  "schema": "earth-stops.sound-license-primary-receipts/1",
+  "recorded_at_utc": "2026-12-18T03:31:43.197406+00:00",
+  "delegation": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7829061812 item 3",
+  "pr_description_read": {
+    "url": "https://github.com/ronik18/reo-earnalism-maison/pull/136",
+    "updated_at_utc": "2026-12-18T03:28:14Z"
+  },
+  "scope": "Primary published licence/card receipts for two music-route candidates only. No paid calls, inference, job, ledger, repository change or release clearance.",
+  "review_checkout_commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+  "repository_evidence": [
+    {
+      "path": "production/audiovisual/earth-stops/sound/music-route-v1.md",
+      "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+      "bytes": 11342,
+      "sha256": "4f7569cb25d96c2e52530a73c44783c3c09461f283a250a6c59a04cb7262b3fc"
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+      "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+      "bytes": 170312,
+      "sha256": "b82725d56f5a52441cfaad26b87e2bc0f3b02876a7e019924140470921df0ae2"
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/templates/music_cell.py.txt",
+      "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+      "bytes": 4261,
+      "sha256": "9661f1b50daecc1065c71e7ffa729b52b0be3d9f96142d595412e6a4a5fb5acc"
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/compose.py",
+      "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+      "bytes": 24027,
+      "sha256": "b21cd313a816b9c52d24747a2998ff564cf2d8450ad5f343d9d6132c5a0063b7"
+    }
+  ],
+  "retrievals": {
+    "hf-api": {
+      "url": "https://huggingface.co/api/models/ACE-Step/ACE-Step-v1-3.5B",
+      "resolved_url": "https://huggingface.co/api/models/ACE-Music/ACE-Step-v1-3.5B",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:29:52.797905+00:00",
+      "sha256": "ad16c830806523d3461e7ba1360d66d586e91ffa7f790e1de113edf421aba6e6",
+      "bytes": 2875
+    },
+    "ace-code-license": {
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:29:53.363669+00:00",
+      "sha256": "1402dd74e3b2fecdfc7cd4427a924b93cbd134eb96f09d0df80dcd01fc29102a",
+      "bytes": 11359
+    },
+    "ace-code-readme": {
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:29:53.926355+00:00",
+      "sha256": "7a3de19b5471d434b1222c82f4bd93c0c4de46bf4b3726441f55a2771f52b9eb",
+      "bytes": 18797
+    },
+    "vcsl-commit": {
+      "url": "https://api.github.com/repos/sgossner/VCSL/commits/master",
+      "resolved_url": "https://api.github.com/repos/sgossner/VCSL/commits/master",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:29:54.481457+00:00",
+      "sha256": "1028406d80c3c94ff772c781fb6716e88c9333573c1fe374233979f71f81ef52",
+      "bytes": 12213
+    },
+    "weights-model-card": {
+      "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:30:28.397703+00:00",
+      "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+      "bytes": 3513
+    },
+    "weights-license-probe": {
+      "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/LICENSE",
+      "http_status": 404,
+      "retrieved_at_utc": "2026-12-18T03:30:28.676479+00:00",
+      "result": "not retrieved"
+    },
+    "vcsl-license": {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:30:29.154012+00:00",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    "vcsl-readme": {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/README.md",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-12-18T03:30:29.609026+00:00",
+      "sha256": "6f7214a188f106c917d6503748485413c3e47cf56bce69f82beb9d16aa0894a9",
+      "bytes": 4365
+    }
+  },
+  "ace_step_3_5b": {
+    "configured_weights_repository": "ACE-Step/ACE-Step-v1-3.5B",
+    "resolved_weights_repository": "ACE-Music/ACE-Step-v1-3.5B",
+    "verified_model_revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+    "weights_revision_binding": "Candidate model metadata revision, not a production job revision; notebook resolves model_info.sha at runtime. No weight binaries downloaded or hashed in this receipt.",
+    "model_card_receipt": "weights-model-card",
+    "published_weights_license_declaration": "apache-2.0 in card front matter; Apache 2.0 under Model Details",
+    "separate_weights_license_file": {
+      "present_in_model_api_sibling_listing": false,
+      "probe": "weights-license-probe",
+      "result": "LICENSE at exact revision returns HTTP404; card declaration is the published weights licence evidence, distinct from the actual code licence file"
+    },
+    "configured_code_commit": "1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+    "code_license_receipt": "ace-code-license",
+    "code_license_name": "Apache License Version 2.0, January 2004",
+    "code_readme_receipt": "ace-code-readme",
+    "output_commercial_use_clause": null,
+    "output_commercial_use_finding": "No explicit generated-output commercial-use clause found in this exact weights card, pinned code README or pinned Apache licence. Apache sections2-3 grant rights in the licensed Work and defined Derivative Works, including distribution and sale; they are not a warranty that generated music is free of third-party claims.",
+    "output_ownership_clause": null,
+    "output_ownership_finding": "No express allocation of generated-music ownership or copyrightability found in the reviewed card/licence/README.",
+    "training_data_finding": "No itemized pretraining corpus, per-recording permissions, training-rights warranty or provenance clearance found in the reviewed card/licence/README. Card describes architecture and language performance; code README mentions MERT/m-hubert alignment and data imbalance, not a training-rights grant.",
+    "attribution_and_disclosure": [
+      "Apache section4: distribute licence copy; mark changed files; preserve applicable notices; retain applicable NOTICE attribution if distributed. These conditions concern distribution of the licensed Work/Derivative Works; do not automatically label an audio export as software redistribution.",
+      "Card provides a BibTeX citation but states no separate mandatory output-credit term.",
+      "Card Ethical Considerations asks originality verification and AI disclosure; Out-of-Scope Use rejects generating protected content without permission and misrepresenting AI music as manually created.",
+      "Pinned code README License & Disclaimer likewise asks originality verification, disclosure and permissions for protected styles/materials; authors disclaim misuse responsibility."
+    ],
+    "short_card_quotes": [
+      "Verify originality of generated works",
+      "Disclose AI involvement",
+      "Respect cultural elements and copyrights"
+    ],
+    "other_license_limits": "Apache section6 reserves trademarks; section7 disclaims title/non-infringement warranties. No later ACE-Step1.5 terms used.",
+    "status": "RECEIPTS OBTAINED; output-rights assurance not established by licence label alone"
+  },
+  "vcsl_local_candidate": {
+    "upstream": "https://github.com/sgossner/VCSL",
+    "upstream_and_manifest_revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "license_receipt": "vcsl-license",
+    "readme_receipt": "vcsl-readme",
+    "license": "CC0 1.0 Universal",
+    "actual_kit_path": "skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1",
+    "route_document_path_correction": "music-route-v1.md names an audiovisual assets directory; compose.py KIT actually uses skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1.",
+    "local_receipts": [
+      {
+        "path": "skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1/LICENSE",
+        "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "path": "skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1/README.md",
+        "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+        "bytes": 4365,
+        "sha256": "6f7214a188f106c917d6503748485413c3e47cf56bce69f82beb9d16aa0894a9"
+      },
+      {
+        "path": "skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1/manifest.json",
+        "commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+        "bytes": 10531,
+        "sha256": "b1e624aeb7ebb7a4032f2dcc99a25eb6fd13229331132c1aabc6e62993e12e32"
+      }
+    ],
+    "upstream_license_and_readme_byte_identical_to_local": true,
+    "sample_hash_verification": {
+      "method": "Read committed Git blobs into SHA256 without decoding, exporting or downloading audio; compare SHA256 and byte length to committed manifest",
+      "sample_count": 20,
+      "all_match": true,
+      "samples": [
+        {
+          "file": "piano-Asharp2.wav",
+          "sha256": "6653569508248cff83cffb5ab5448a37ada4e007036d947eaaf6c562c719db8b",
+          "bytes": 3220296,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Asharp3.wav",
+          "sha256": "d6b6618419031245603e88c3245f1f8a4442e39981b103a8fbe5eb5fd5cdd2c3",
+          "bytes": 2234568,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-C3.wav",
+          "sha256": "eb52431464cc160cb7c3576d5087b6cc67326fd903b620088c0874f6bcff4a8e",
+          "bytes": 2374332,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-D3.wav",
+          "sha256": "af2195a00925e777ce32ede7e5fba4f4ea617fa6e7bf9147ba0ab8726f44e195",
+          "bytes": 2256064,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-D4.wav",
+          "sha256": "1cff98cc70bbc9fdfc284cd30cc55450ed68a0cd6fc383b254f6c471fac1914e",
+          "bytes": 1168136,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-E3.wav",
+          "sha256": "3986177d766ad67acaeb8d0d53114c4380dea65bc1632938dc597006e5123771",
+          "bytes": 1680460,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-E4.wav",
+          "sha256": "2bbea3d9e280e7b87605eaa01853b9e81c8ce21eae1db61cfb6fa33b94ca449f",
+          "bytes": 1608616,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Fsharp4.wav",
+          "sha256": "252a182b6030b9e23b5b4702b6e9d38cd90e980d4e179809bd874f3e8c699c1b",
+          "bytes": 1761760,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Gsharp3.wav",
+          "sha256": "a812c31c7f474ee603a7a3eb83e6e285ee87878344ce9a372bd00730281852c5",
+          "bytes": 2157608,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Gsharp4.wav",
+          "sha256": "09f8fc60ff5fde5ca7bc80f189885c2678df7405adf27a251139eae8c39c6390",
+          "bytes": 1381584,
+          "matches_manifest": true
+        },
+        {
+          "file": "harp-D4.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+          "bytes": 1921690,
+          "matches_manifest": true
+        },
+        {
+          "file": "harp-F4.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577",
+          "bytes": 1913498,
+          "matches_manifest": true
+        },
+        {
+          "file": "harp-A4.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+          "bytes": 2143618,
+          "matches_manifest": true
+        },
+        {
+          "file": "harp-C5.wav",
+          "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517",
+          "bytes": 1237142,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-C2.wav",
+          "sha256": "eba9adfb3977605a494830081d4e9e4ff0a4efd017439fe402a208aca9f11d7a",
+          "bytes": 2939740,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-D2.wav",
+          "sha256": "b573344ccba8ac6a0b7717f865da6d30df40a0574bb5884d9292206209316b79",
+          "bytes": 2365360,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-E2.wav",
+          "sha256": "9fca1df9661fc3ea3cc32b5e5e605672a7d63bea56d5f04ca33e1d2eebf34b89",
+          "bytes": 3284080,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-A1.wav",
+          "sha256": "a1e432f8ca90168e957b59d1777c0dcdadeef61ae4344843b1592f89d140a7cb",
+          "bytes": 3614856,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Fsharp2.wav",
+          "sha256": "b2f0d5b6e58a9e05879cf2da90240cd3aa4e8c565e488d77ed5718d430cb59b6",
+          "bytes": 2964540,
+          "matches_manifest": true
+        },
+        {
+          "file": "piano-Gsharp2.wav",
+          "sha256": "053d5e2e25cbff8b3c65905963d1aa184003a1a44268f4ca5cce45e412789296",
+          "bytes": 2431284,
+          "matches_manifest": true
+        }
+      ]
+    },
+    "commercial_use_clause": {
+      "section": "CC0 sections2 Waiver and3 Public License Fallback",
+      "short_quote": "including without limitation commercial, advertising or promotional purposes",
+      "finding": "Express commercial-use waiver/fallback licence for the affirmer rights in the sample Work; README also expressly permits commercial software and says no royalties or credit."
+    },
+    "attribution": "Upstream README says no credit; CC0 imposes no attribution condition. Voluntary provenance credits can still be retained.",
+    "output_ownership": "CC0 addresses rights in the samples; it does not assign copyright in a newly arranged composition or guarantee that composition qualifies for protection.",
+    "training_data": "Not a generative-model licence. README describes recorded samples, reuse of VSCO2CE/other Versilian sets, new recordings and third-party contributions; no AI training dataset applies to this local sample-playing route.",
+    "limits": "CC0 section4 leaves trademark/patent rights unaffected, disclaims title/non-infringement warranties and responsibility for clearing other persons rights.",
+    "status": "PUBLISHED COMMERCIAL SAMPLE-REUSE PERMISSION VERIFIED; no film-specific acceptance or territory clearance asserted"
+  },
+  "integration_note": "Only sanitized receipt/source text should enter the owned WS-E path after root review. These records do not amend canonical music files or approve a score."
+}
