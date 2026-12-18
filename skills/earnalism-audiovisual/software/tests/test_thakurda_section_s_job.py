@@ -1,0 +1,476 @@
+"""Offline compiler/runtime-helper tests: synthetic pictures and review attestations only.
+
+No frozen title picture, model, GPU, network, financial ledger or actual approval is used.
+The fixture's named reviewers are test data and confer no production acceptance.
+"""
+import ast
+import copy
+import hashlib
+import io
+import json
+import os
+import tempfile
+import types
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
+from eav import colab_jobs as jobs, shotplan
+from eav.budget import Ledger
+from eav.record import Record
+
+PIN = "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+RULING = "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719"
+FIDELITY_APPEND = {
+    "neighbour": 'Section S paper edit: shot 4 shows one neighbour naming him as a plan choice that stands for "পাড়ার লোকে"; the source names no individual.',
+    "kailas": 'Section S paper edit: shot 4 shows the person named, receiving the neighbourhood\'s address, as a plan choice; this alternative supersedes the 16 December "neighbour close-up on the quoted line".',
+}
+RATES = {"edit": {"s_per_step": 1.0, "units_per_hour": 3.2,
+                  "units_per_hour_a100": 4.5, "decode_s": 30, "export_s": 20,
+                  "native_size": {"width": 1328, "height": 1328}, "model_revision": PIN}}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def png(image):
+    out = io.BytesIO()
+    image.save(out, format="PNG")
+    return out.getvalue()
+
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, sort_keys=True) + "\n")
+
+
+def runtime_helpers():
+    source = jobs._cell_source(jobs._TEMPLATES / "edit_cell.py.txt", section_s=True)
+    tree = ast.parse(source)
+    names = {"section_s_size", "section_s_items", "section_s_output", "verify_section_s_files", "claim_section_s_attempt"}
+    functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
+    scope = {"hashlib": hashlib, "os": os}
+    exec(compile(ast.Module(body=functions, type_ignores=[]), "actual-section-s-helpers", "exec"), scope)
+    return source, scope
+
+
+class SectionSCompilerTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.rec = Record.create(self.root / "title", "thakurda", {"test_fixture_only": True})
+        self.rec.data["pipeline"] = "reference-v1"
+        self.rec._save()
+        folder = self.rec.root / "sheets" / "sheets-fixture"
+        folder.mkdir(parents=True)
+        self.parent = Image.new("RGB", (24, 24), (101, 111, 121))
+        self.parent.putpixel((4, 5), (4, 5, 6))
+        pics = {"anchor-neighbours-default": self.parent,
+                "anchor-kailas-everyday": Image.new("RGB", (24, 24), "white"),
+                "plate-kailas-room-day": Image.new("RGB", (24, 24), (140, 150, 160))}
+        refs = {"schema": "eav.refs/1", "anchors": {}, "plates": {}}
+        self.rec.event("cli", "job_target", {"job_id": "sheets-fixture", "target": "refs", "kind": "sheets"})
+        for name, image in pics.items():
+            path = folder / (name + "--c1.png")
+            path.write_bytes(png(image))
+            self.rec.add_artifact("sheets", path, {"job_id": "sheets-fixture", "job_kind": "sheets"})
+            refs["anchors" if name.startswith("anchor") else "plates"][name] = {
+                "job": "sheets-fixture", "file": path.name, "sha256": digest(path.read_bytes())}
+        self.rec.event("import", "accepted", {"job_id": "sheets-fixture", "kind": "sheets"})
+        write_json(self.rec.root / "refs/refs.json", refs)
+        crop = self.parent.crop((2, 3, 12, 15))
+        child = self.rec.root / "specs/neighbour-crop.png"
+        child.parent.mkdir(parents=True)
+        child.write_bytes(png(crop))
+        deriv = {"parent_ref": "anchor-neighbours-default", "parent_sha256": digest(png(self.parent)),
+                 "box": [2, 3, 12, 15], "rgb_sha256": digest(crop.tobytes()),
+                 "path": "specs/neighbour-crop.png", "sha256": digest(child.read_bytes())}
+        common = {"key": "f01s008-4", "candidates": 1, "steps": 40, "true_cfg_scale": 4.0,
+                  "seed": 1788442679, "negative": "extra people", "native_size": {"width": 1328, "height": 1328}}
+        self.spec = {"target": "film-01", "min_vram_gib": 70, "gpu_fallback": "none",
+                     "section_s": {"revision": PIN, "model_files_sha256": {"model_index.json": "1" * 64},
+                                   "plan_approvals": {}},
+                     "items": [{**common, "variant": "neighbour", "instruction": "The neighbour speaks right and up.",
+                                "source": {"derivative": deriv}, "refs": []},
+                               {**common, "variant": "kailas", "instruction": "Kailas listens seated, left and down.",
+                                "source": {"ref": "plate-kailas-room-day"},
+                                "refs": [{"ref": "anchor-kailas-everyday"}]}]}
+        self.base_input = {"spine": "Synthetic fixture", "fidelity": "Synthetic test only; neighbours in shots 3, 4, 7 and 9 are named by the visible traits of the frozen neighbours sheet.", "motifs": ["fixture"],
+                           "peak": {"shot": 9, "at": 40}, "length_s": 50,
+                           "timing": [{"start": n * 5, "end": (n + 1) * 5 - .2, "text": f"Word{n}."} for n in range(10)],
+                           "shots": [{"beats": [n, n], "subject": "Two fixture people.", "framing": "medium shot",
+                                      "motion": "static", "layer": "present", "transition_in": "cut", "bible_refs": [],
+                                      **({"plants": [1]} if n == 8 else {})} for n in range(10)]}
+        self.base_input["shots"][7]["subject"] = (
+            "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, "
+            "breaking into a pleased smile, in plain bright daylight")
+        self.text = " ".join(t["text"] for t in self.base_input["timing"])
+        self.save_plan("film/film-01", self.base_input)
+        for item in self.spec["items"]:
+            self.approve_variant(item)
+
+    def save_plan(self, film_dir, inp, binding=None):
+        directory = self.rec.root / film_dir
+        ip = directory / "shots/f01s008.input.json"
+        tp = directory / "shots/f01s008.timing.json"
+        pp = directory / "shots/f01s008.json"
+        write_json(ip, inp)
+        write_json(tp, self.base_input["timing"])
+        plan = shotplan.plan({**inp, "scene_id": "f01s008", "text": self.text}, inp["timing"], {"characters": {}})
+        plan = shotplan.approve(plan, "fixture-producer", "fixture-independent-reviewer", at="2026-12-18T20:00:00Z",
+                                input_sha256=digest(ip.read_bytes()), timing_sha256=digest(tp.read_bytes()))
+        if binding:
+            plan["approved"]["section_s"] = binding
+        write_json(pp, plan)
+        return {"film_dir": film_dir, "plan_file_sha256": digest(pp.read_bytes())}
+
+    def approve_variant(self, item):
+        inp = copy.deepcopy(self.base_input)
+        inp["shots"][3]["subject"] = item["instruction"]
+        inp["shots"][3]["framing"] = "close-up"
+        timing = self.rec.root / "film/film-01/shots/f01s008.timing.json"
+        binding = {"variant": item["variant"], "item_sha256": jobs.section_s_item_sha256(item),
+                   "baseline_timing_sha256": digest(timing.read_bytes())}
+        self.spec["section_s"]["plan_approvals"][item["variant"]] = self.save_plan(
+            "prove/section-s-" + item["variant"], inp, binding)
+
+    def revise_for_ruling(self, item, mutate=None, with_ruling=True):
+        inp = copy.deepcopy(self.base_input)
+        variant = item["variant"]
+        inp["shots"][3]["subject"] = item["instruction"]
+        inp["shots"][3]["framing"] = "close-up"
+        if variant == "kailas":
+            inp["fidelity"] = inp["fidelity"].replace("neighbours in shots 3, 4, 7 and 9", "neighbours in shots 3, 7 and 9", 1)
+        inp["fidelity"] += " " + FIDELITY_APPEND[variant]
+        inp["shots"][7]["subject"] = inp["shots"][7]["subject"].replace("eyebrows lifted", "eyebrows raised", 1)
+        if mutate:
+            mutate(inp)
+        binding = {"variant": variant, "item_sha256": jobs.section_s_item_sha256(item),
+                   "baseline_timing_sha256": digest((self.rec.root / "film/film-01/shots/f01s008.timing.json").read_bytes())}
+        if with_ruling:
+            binding["principal_ruling"] = RULING
+        self.spec["section_s"]["plan_approvals"][variant] = self.save_plan(
+            "prove/section-s-" + variant, inp, binding)
+
+    def test_truncated_approved_baseline_cannot_redefine_the_exception(self):
+        truncated = copy.deepcopy(self.base_input)
+        truncated["shots"] = truncated["shots"][:9]
+        truncated["timing"] = truncated["timing"][:9]
+        truncated["length_s"] = 45
+        truncated["peak"] = {"shot": 8, "at": 36}
+        truncated["shots"][7]["plants"] = [1]
+        self.text = " ".join(row["text"] for row in truncated["timing"])
+        self.save_plan("film/film-01", truncated)
+        # This is a genuinely valid approved fixture plan, not merely malformed JSON.
+        self.assertEqual(len(shotplan.require_approved(self.rec.root / "film/film-01", "f01s008")["shots"]), 9)
+        with self.assertRaisesRegex(ValueError, "ten-shot baseline"):
+            self.compile()
+
+    def test_exact_principal_fidelity_and_row8_changes_compile_without_baseline_overwrite(self):
+        baseline_path = self.rec.root / "film/film-01/shots/f01s008.json"
+        before = baseline_path.read_bytes()
+        for item in self.spec["items"]:
+            self.revise_for_ruling(item)
+        self.assertEqual(len(self.compile()["payload"]["items"]), 2)
+        self.assertEqual(baseline_path.read_bytes(), before)
+        self.assertIn("eyebrows lifted", json.loads(before)["shots"][7]["subject"])
+
+    def test_ruling_never_allows_fidelity_deletion_other_append_or_other_row8_change(self):
+        mutations = [lambda i: i.update(fidelity=FIDELITY_APPEND["neighbour"]),
+                     lambda i: i.update(fidelity=i["fidelity"] + " Another unreviewed sentence."),
+                     lambda i: i["shots"][7].update(subject=i["shots"][7]["subject"].replace("eyebrows raised", "eyebrows arched")),
+                     lambda i: i["shots"][7].update(framing="close-up"),
+                     lambda i: i["shots"][0].update(subject="Another person."),
+                     lambda i: i.update(fidelity=i["fidelity"].replace("neighbours in shots 3, 4, 7 and 9", "neighbours in shots 3, 7 and 9", 1))]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                self.revise_for_ruling(self.spec["items"][0], mutation)
+                with self.assertRaises(ValueError):
+                    self.compile()
+
+    def test_ruling_required_and_B_fidelity_normalization_not_generic(self):
+        self.revise_for_ruling(self.spec["items"][0], with_ruling=False)
+        with self.assertRaisesRegex(ValueError, "fidelity changed outside"):
+            self.compile()
+        self.approve_variant(self.spec["items"][0])
+        self.revise_for_ruling(self.spec["items"][1], lambda i: i.update(
+            fidelity=i["fidelity"].replace("neighbours in shots 3, 7 and 9", "neighbours in shots 3, 4, 7 and 9", 1)))
+        with self.assertRaisesRegex(ValueError, "fidelity changed outside"):
+            self.compile()
+
+    def compile(self, spec=None):
+        return jobs._plan("edit", self.rec, spec or self.spec, RATES)
+
+    def test_one_job_has_exactly_two_outputs_and_correct_lineage_and_native_size(self):
+        plan = self.compile()
+        self.assertEqual(plan["revision"], PIN)
+        self.assertEqual(plan["compute"]["items"], 2)
+        rows = plan["payload"]["items"]
+        self.assertEqual([x["key"] for x in rows], ["f01s008-4--v-neighbour--c1", "f01s008-4--v-kailas--c1"])
+        self.assertEqual({x["base"] for x in rows}, {"f01s008-4"})
+        self.assertEqual([x["candidate"] for x in rows], [1, 1])
+        self.assertEqual(rows[0]["source_derivative"], self.spec["items"][0]["source"]["derivative"])
+        self.assertEqual(rows[0]["refs"], [])
+        self.assertEqual(rows[1]["refs"][0]["ref"], "anchor-kailas-everyday")
+        self.assertTrue(all(x["native_size"] == {"width": 1328, "height": 1328} for x in rows))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(jobs, "built_from", return_value=None):
+            result = jobs._write_notebook_bundle("edit", plan, "section-s-fixture", "thakurda", Path(tmp) / "job", 1000, 70)
+            nb = json.loads(Path(result["notebook"]).read_text())
+        code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn("MODEL_REVISION = '" + PIN + "'", code)
+        self.assertIn("revision=MODEL_REVISION, token=", code)  # pinned licence card, too
+        self.assertIn('from_pretrained(MODEL_SOURCE', code)
+        self.assertIn('local_files_only=True', code)
+
+    def test_actual_build_reserves_only_the_two_compiled_images_and_stays_inert(self):
+        ledger = Ledger(self.root / "fixture-ledger.json")
+        with patch.object(jobs, "built_from", return_value=None):
+            result = jobs.build_job("edit", self.rec, {**self.spec, "job_id": "edit-section-s-fixture"},
+                                    ledger, RATES, self.rec.root / "jobs", month="2026-12")
+        import zipfile
+        with zipfile.ZipFile(result["inputs_zip"]) as z:
+            job = json.loads(z.read("job.json"))
+        self.assertEqual(len(job["items"]), 2)
+        self.assertEqual(job["section_s"]["revision"], PIN)
+        self.assertEqual(json.loads(Path(result["notebook"]).read_text())["cells"][1]["source"], ["RUN = False"])
+        self.assertEqual(len(ledger._load()), 1)  # synthetic ledger only; no provider operation
+
+    def test_stale_template_refused_before_any_reservation(self):
+        template_dir = self.root / "stale-templates"
+        template_dir.mkdir()
+        (template_dir / "edit_cell.py.txt").write_text(
+            (jobs._TEMPLATES / "edit_cell.py.txt").read_text() + "\n# unreviewed drift\n")
+        ledger = Ledger(self.root / "stale-fixture-ledger.json")
+        out = self.rec.root / "stale-jobs"
+        with patch.object(jobs, "_TEMPLATES", template_dir), self.assertRaisesRegex(ValueError, "template sha256 changed"):
+            jobs.build_job("edit", self.rec, {**self.spec, "job_id": "edit-stale-fixture"},
+                           ledger, RATES, out, month="2026-12")
+        self.assertEqual(ledger._load(), [])
+        self.assertFalse(out.exists())
+
+    def test_duplicate_same_shot_without_variants_still_refused(self):
+        spec = copy.deepcopy(self.spec)
+        spec.pop("section_s")
+        spec["items"] = [copy.deepcopy(spec["items"][1])] * 2
+        for item in spec["items"]:
+            item.pop("variant", None)
+            item.pop("native_size", None)
+        with self.assertRaisesRegex(ValueError, "appears twice"):
+            self.compile(spec)
+
+    def test_no_implicit_four_images_or_extra_pilot_or_wrong_size(self):
+        mutations = [lambda s: s["items"][0].update(candidates=2),
+                     lambda s: s["items"][1].pop("candidates"),
+                     lambda s: s["items"][0].pop("steps"),
+                     lambda s: s["items"][1].pop("true_cfg_scale"),
+                     lambda s: s.update(release_check={"stop_after_steps": 10}),
+                     lambda s: s.update(pilot={"job": "other"}),
+                     lambda s: s["items"][0]["native_size"].update(width=1312),
+                     lambda s: s["items"][1]["native_size"].update(height=True),
+                     lambda s: s["items"][0].update(variant="kailas"),
+                     lambda s: s["section_s"].update(revision="main")]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                spec = copy.deepcopy(self.spec)
+                mutation(spec)
+                with self.assertRaises(ValueError):
+                    self.compile(spec)
+
+    def test_missing_or_changed_lineage_never_compiles(self):
+        for field, value in [("parent_sha256", "0" * 64), ("rgb_sha256", "0" * 64),
+                             ("sha256", "0" * 64), ("box", [-1, 3, 12, 15]),
+                             ("path", "../outside.png")]:
+            with self.subTest(field=field):
+                spec = copy.deepcopy(self.spec)
+                spec["items"][0]["source"]["derivative"][field] = value
+                self.approve_variant(spec["items"][0])
+                # Give the mutated item a reviewed fixture binding so the lineage check itself is reached.
+                spec["section_s"]["plan_approvals"] = copy.deepcopy(self.spec["section_s"]["plan_approvals"])
+                with self.assertRaises(ValueError):
+                    self.compile(spec)
+        spec = copy.deepcopy(self.spec)
+        spec["items"][0]["source"]["derivative"].pop("rgb_sha256")
+        with self.assertRaises(ValueError):
+            self.compile(spec)
+
+    def test_swapped_missing_stale_or_prompt_unbound_approvals_refused(self):
+        for mode in ["swapped", "missing", "prompt", "reference", "timing", "symlink"]:
+            with self.subTest(mode=mode):
+                spec = copy.deepcopy(self.spec)
+                refs = spec["section_s"]["plan_approvals"]
+                if mode == "swapped":
+                    refs["neighbour"], refs["kailas"] = refs["kailas"], refs["neighbour"]
+                elif mode == "missing":
+                    refs.pop("neighbour")
+                elif mode == "prompt":
+                    spec["items"][0]["instruction"] += " Different prompt."
+                elif mode == "reference":
+                    spec["items"][0]["source"]["derivative"]["box"] = [1, 2, 3, 4]
+                elif mode == "timing":
+                    path = self.rec.root / refs["neighbour"]["film_dir"] / "shots/f01s008.timing.json"
+                    path.write_text("[]")
+                else:
+                    alias = self.rec.root / "alias"
+                    alias.symlink_to(self.rec.root / refs["neighbour"]["film_dir"], target_is_directory=True)
+                    refs["neighbour"]["film_dir"] = "alias"
+                with self.assertRaises((ValueError, shotplan.NotApproved)):
+                    self.compile(spec)
+                if mode == "timing":
+                    write_json(path, self.base_input["timing"])
+
+    def test_old_geometry_rate_is_not_silently_reused(self):
+        rates = copy.deepcopy(RATES)
+        rates["edit"].pop("native_size")
+        with self.assertRaisesRegex(ValueError, "forecast rate"):
+            jobs._plan("edit", self.rec, self.spec, rates)
+
+    def test_unapproved_candidate_plan_refused_even_with_matching_file_hash(self):
+        ref = self.spec["section_s"]["plan_approvals"]["neighbour"]
+        path = self.rec.root / ref["film_dir"] / "shots/f01s008.json"
+        plan = json.loads(path.read_text())
+        plan.pop("approved")
+        write_json(path, plan)
+        ref["plan_file_sha256"] = digest(path.read_bytes())
+        with self.assertRaises(shotplan.NotApproved):
+            self.compile()
+
+
+class SectionSRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.source, self.helpers = runtime_helpers()
+
+    def test_exact_native_size_no_rounding_or_upscale(self):
+        size = self.helpers["section_s_size"]({"native_size": {"width": 1328, "height": 1328}})
+        self.assertEqual(size, (1328, 1328))
+        self.assertEqual(self.helpers["section_s_output"](Image.new("RGB", size), size).size, size)
+        for actual in [(1024, 1024), (1312, 1328), (1344, 1344)]:
+            with self.subTest(actual=actual), self.assertRaises(RuntimeError):
+                self.helpers["section_s_output"](Image.new("RGB", actual), size)
+        with self.assertRaises(RuntimeError):
+            self.helpers["section_s_size"]({"native_size": {"width": 1344, "height": 1328}})
+
+    def test_every_repository_file_read_back_pin_and_shards_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = {"model_index.json": b'{}', "tokenizer/config.json": b'{}',
+                     "transformer/weights.safetensors": b'fixture-not-real-weights',
+                     "transformer/model.safetensors.index.json": b'{"weight_map":{"x":"weights.safetensors"}}'}
+            for name, data in files.items():
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(data)
+            expected = {name: digest(data) for name, data in files.items()}
+            verify = self.helpers["verify_section_s_files"]
+            receipt = verify(root, expected, PIN, PIN, list(files))
+            self.assertEqual(set(receipt["files"]), set(files))
+            self.assertEqual(receipt["resolved_revision"], PIN)
+            with self.assertRaisesRegex(RuntimeError, "revision mismatch"):
+                verify(root, expected, PIN, "0" * 40, list(files))
+            subset = {"model_index.json": expected["model_index.json"]}
+            with self.assertRaisesRegex(RuntimeError, "entire pinned repository"):
+                verify(root, subset, PIN, PIN, list(files))
+            (root / "tokenizer/config.json").write_bytes(b'changed')
+            with self.assertRaisesRegex(RuntimeError, "sha256 mismatch"):
+                verify(root, expected, PIN, PIN, list(files))
+
+    def test_actual_pin_block_writes_readback_receipt_before_any_generation_and_refuses_reentry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            model = folder / "model"
+            model.mkdir()
+            (model / "model_index.json").write_bytes(b'fixture-only-not-a-real-model')
+            out = folder / "out"
+            out.mkdir()
+            expected = {"model_index.json": digest((model / "model_index.json").read_bytes())}
+            rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
+                     "native_size": {"width": 1328, "height": 1328}} for v in ("neighbour", "kailas")]
+            calls = []
+            class Api:
+                def model_info(self, repo, **kw):
+                    calls.append((repo, kw))
+                    return types.SimpleNamespace(sha=PIN, siblings=[types.SimpleNamespace(rfilename=n) for n in expected])
+            def snapshot(repo, **kw):
+                calls.append((repo, kw))
+                return str(model)
+            scope = {**self.helpers, "JOB": {"items": rows, "section_s": {"revision": PIN, "model_files_sha256": expected}},
+                     "MODEL_REVISION": PIN, "MODEL_REPO": jobs.EDIT_REPO, "OUT_DIR": out, "INPUT_ZIP_SHA256": "a" * 64,
+                     "HfApi": Api, "snapshot_download": snapshot, "json": json}
+            start = self.source.index('contract = JOB["section_s"]')
+            end = self.source.index('gpu = torch.cuda.get_device_properties(0)', start)
+            block = self.source[start:end]
+            exec(compile(block, "actual-pinned-runtime-block", "exec"), scope)
+            self.assertEqual(calls[0][1], {"revision": PIN, "files_metadata": True})
+            self.assertEqual(calls[1][1]["revision"], PIN)
+            receipt_bytes = (out / "model-pin-receipt.json").read_bytes()
+            receipt = json.loads(receipt_bytes)
+            self.assertEqual(receipt["resolved_revision"], PIN)
+            self.assertEqual(receipt["files"]["model_index.json"]["sha256"], expected["model_index.json"])
+            self.assertEqual(scope["PIN_RECEIPT_SHA256"], digest(receipt_bytes))
+            with self.assertRaisesRegex(RuntimeError, "existing/unknown outcome"):
+                exec(compile(block, "actual-pinned-runtime-block", "exec"), scope)
+            self.assertEqual(len(calls), 2)  # no second model lookup/download, never generation
+            self.assertLess(self.source.index("verify_section_s_files(MODEL_SOURCE"),
+                            self.source.index("QwenImageTransformer2DModel.from_pretrained(MODEL_SOURCE"))
+            self.assertLess(self.source.index('with (OUT_DIR / "model-pin-receipt.json").open("x")'),
+                            self.source.index('latents = pipe(image='))
+
+    def test_runtime_refuses_four_images_wrong_variant_or_extra_key(self):
+        rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
+                 "native_size": {"width": 1328, "height": 1328}} for v in ("neighbour", "kailas")]
+        validate = self.helpers["section_s_items"]
+        self.assertEqual(len(validate(rows)), 2)
+        for bad in [rows * 2, [rows[0], rows[0]], [dict(rows[0], key="wrong"), rows[1]],
+                    [dict(rows[0], candidate=2), rows[1]], [dict(rows[0], candidate=True), rows[1]]]:
+            with self.subTest(bad=bad), self.assertRaises(RuntimeError):
+                validate(bad)
+
+    def test_hf_snapshot_symlinks_only_resolve_into_same_pinned_repository_blobs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "models--Qwen--fixture"
+            snapshot = repo / "snapshots" / PIN
+            blobs = repo / "blobs"
+            snapshot.mkdir(parents=True)
+            blobs.mkdir()
+            blob = blobs / "fixture-blob"
+            blob.write_bytes(b'fixture-only')
+            path = snapshot / "config.json"
+            path.symlink_to(blob)
+            expected = {"config.json": digest(blob.read_bytes())}
+            verify = self.helpers["verify_section_s_files"]
+            self.assertEqual(set(verify(snapshot, expected, PIN, PIN, list(expected))["files"]), set(expected))
+            outside = Path(tmp) / "outside-same-bytes"
+            outside.write_bytes(blob.read_bytes())
+            path.unlink()
+            path.symlink_to(outside)
+            with self.assertRaisesRegex(RuntimeError, "symlink escapes pinned repository blobs"):
+                verify(snapshot, expected, PIN, PIN, list(expected))
+
+    def test_atomic_attempt_claim_only_one_winner_unknown_is_never_resent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "attempt.json"
+            def claim(_):
+                try:
+                    self.helpers["claim_section_s_attempt"](path, "a" * 64, ["a.png", "b.png"])
+                    return True
+                except FileExistsError:
+                    return False
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                self.assertEqual(sorted(pool.map(claim, range(2))), [False, True])
+            before = path.read_bytes()
+            self.assertFalse(claim(None))
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_default_generation_cell_and_notebook_match_exact_registered_base(self):
+        cell = jobs._cell_source(jobs._TEMPLATES / "edit_cell.py.txt")
+        self.assertEqual(digest(cell.encode()), "c3769cbc4aa7d960e28be037e128c8c83827ccf21d6e2a2be4c28f003227a375")
+        nb = jobs._notebook("edit", "edit-default-proof", "thakurda", "0" * 64, jobs.EDIT_REPO,
+                            "resolved-at-run-time", 40, jobs._TEMPLATES / "edit_cell.py.txt", 1000)
+        self.assertEqual(digest(nb), "7d53986fe7d31b5bae2b7395dd35a62f12c0f66e04816ca17d0fc11be3f32a77")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -826,8 +826,187 @@ PACKAGES = {"film_clips": ("diffusers", "transformers", "accelerate", "safetenso
 MANIFEST_RESERVE_S = 60
 
 
-def _cell_source(template: Path) -> str:
+# Only the named opt-in job gets these cell changes. The checked-in default template stays byte-identical.
+# Refuse drift rather than silently patching a different upstream cell.
+_SECTION_S_CELL_EDITS = (
+    (r'''def edit_size(width, height, area=1024 * 1024, multiple=32):
+''', r'''def section_s_size(item):
+    size = item.get("native_size")
+    if (not isinstance(size, dict) or set(size) != {"width", "height"}
+            or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+        raise RuntimeError("section_s requires exact native1328, never rounded")
+    return size["width"], size["height"]
+
+
+def section_s_items(items):
+    if (not isinstance(items, list) or len(items) != 2 or not all(isinstance(i, dict) for i in items)
+            or {i.get("variant") for i in items if isinstance(i.get("variant"), str)} != {"neighbour", "kailas"}
+            or any(i.get("base") != "f01s008-4" or type(i.get("candidate")) is not int
+                   or i["candidate"] != 1 or i.get("canvas") or i.get("mask") for i in items)):
+        raise RuntimeError("section_s runtime cardinality/variant mismatch")
+    expected = []
+    for item in items:
+        section_s_size(item)
+        key = "f01s008-4--v-" + item["variant"] + "--c1"
+        if item.get("key") != key:
+            raise RuntimeError("section_s unexpected variant output key")
+        expected.append(key + ".png")
+    return expected
+
+
+def section_s_output(image, size):
+    if image.size != tuple(size):
+        raise RuntimeError("section_s decoded size mismatch; no resizing allowed")
+    return image.convert("RGB")
+
+
+def verify_section_s_files(root, expected, declared_revision, resolved_revision, repository_files):
+    """Read back EVERY pinned repository file, not just selected shards/configs."""
+    from pathlib import Path
+    import json
+    if declared_revision != resolved_revision:
+        raise RuntimeError("section_s resolved model revision mismatch")
+    if not isinstance(expected, dict) or not expected or set(expected) != set(repository_files):
+        raise RuntimeError("section_s model file manifest must cover the entire pinned repository")
+    root = Path(root).resolve()
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    if actual != set(expected):
+        raise RuntimeError("section_s downloaded model file set mismatch")
+    verified = {}
+    for name, want in sorted(expected.items()):
+        if (not isinstance(name, str) or name.startswith("/") or "\\" in name
+                or any(p in ("", ".", "..") for p in name.split("/"))):
+            raise RuntimeError("section_s invalid model file path")
+        path = root / name
+        if path.is_symlink():
+            blobs = root.parent.parent / "blobs"
+            if (root.name != declared_revision or root.parent.name != "snapshots" or blobs.is_symlink()
+                    or not blobs.is_dir() or not path.resolve().is_relative_to(blobs.resolve())):
+                raise RuntimeError("section_s snapshot symlink escapes pinned repository blobs")
+        elif not path.resolve().is_relative_to(root):
+            raise RuntimeError("section_s model file escapes pinned snapshot")
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(chunk)
+        if h.hexdigest() != want:
+            raise RuntimeError("section_s model file sha256 mismatch: " + name)
+        verified[name] = {"sha256": h.hexdigest(), "bytes": path.stat().st_size}
+        if name.endswith(".safetensors.index.json"):
+            index = json.loads(path.read_text())
+            weights = index.get("weight_map")
+            if not isinstance(weights, dict) or not weights:
+                raise RuntimeError("section_s model shard index missing weight_map")
+            parent = path.relative_to(root).parent
+            if any((parent / shard).as_posix() not in expected for shard in weights.values()):
+                raise RuntimeError("section_s model shard index contains unverified file")
+    return {"resolved_revision": resolved_revision, "files": verified}
+
+
+def claim_section_s_attempt(path, input_sha256, keys):
+    """An existing/unknown attempt never becomes an automatic retry."""
+    import json
+    with path.open("x") as f:
+        f.write(json.dumps({"input_zip_sha256": input_sha256, "outputs": keys,
+                            "state": "STARTED_OUTCOME_REQUIRES_RECONCILIATION"}, sort_keys=True) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def edit_size(width, height, area=1024 * 1024, multiple=32):
+'''),
+    (r'''revision = HfApi().model_info(MODEL_REPO).sha
+''', r'''from huggingface_hub import snapshot_download
+import json
+contract = JOB["section_s"]
+section_s_items(JOB["items"])
+if ((OUT_DIR / "section-s-attempt.json").exists() or (OUT_DIR / "model-pin-receipt.json").exists()
+        or any(OUT_DIR.glob("*.png"))):
+    raise RuntimeError("section_s existing/unknown outcome; reconcile, never automatically retry")
+if contract["revision"] != MODEL_REVISION:
+    raise RuntimeError("section_s job/notebook revision mismatch")
+_info = HfApi().model_info(MODEL_REPO, revision=MODEL_REVISION, files_metadata=True)
+revision = _info.sha
+if revision != MODEL_REVISION:
+    raise RuntimeError("section_s resolved model revision mismatch")
+_expected_files = contract["model_files_sha256"]
+_repo_files = [f.rfilename for f in _info.siblings]
+if set(_expected_files) != set(_repo_files):
+    raise RuntimeError("section_s expected hashes do not cover every pinned repository file")
+MODEL_SOURCE = snapshot_download(MODEL_REPO, revision=revision, allow_patterns=list(_expected_files))
+PIN_RECEIPT = verify_section_s_files(MODEL_SOURCE, _expected_files, MODEL_REVISION, revision, _repo_files)
+PIN_RECEIPT.update(repo=MODEL_REPO, input_zip_sha256=INPUT_ZIP_SHA256)
+_receipt = json.dumps(PIN_RECEIPT, sort_keys=True, indent=2) + "\n"
+with (OUT_DIR / "model-pin-receipt.json").open("x") as _f:
+    _f.write(_receipt)
+    _f.flush()
+    os.fsync(_f.fileno())
+PIN_RECEIPT_SHA256 = hashlib.sha256(_receipt.encode()).hexdigest()
+'''),
+    (r'''MADE_WITH = {"revision": revision, "transformer_precision": PRECISION}
+''', r'''MADE_WITH = {"revision": revision, "transformer_precision": PRECISION,
+             "pin_receipt_sha256": PIN_RECEIPT_SHA256}
+if PRECISION != "bf16":
+    raise RuntimeError("section_s only runs bf16")
+'''),
+    (r'''EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
+''', r'''EXPECTED = section_s_items(JOB["items"])
+'''),
+    (r'''    kw = {"revision": revision, "torch_dtype": torch.bfloat16}
+''', r'''    kw = {"revision": revision, "torch_dtype": torch.bfloat16, "local_files_only": True}
+'''),
+    (r'''    transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_REPO, subfolder="transformer", **kw)
+''', r'''    transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_SOURCE, subfolder="transformer", **kw)
+'''),
+    (r'''    pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, transformer=transformer,
+                                                     torch_dtype=torch.bfloat16)
+''', r'''    pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_SOURCE, revision=revision, transformer=transformer,
+                                                     torch_dtype=torch.bfloat16, local_files_only=True)
+'''),
+    (r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+''', r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": 1328, "height": 1328},
+'''),
+    (r'''              "output_size": "source size (LANCZOS)",
+''', r'''              "output_size": "native1328; no resizing",
+'''),
+    (r'''        width, height = edit_size(*src.size)
+    gen = torch.Generator("cpu").manual_seed(item["seed"])
+''', r'''        width, height = section_s_size(item)
+    if item is todo[0]:
+        claim_section_s_attempt(OUT_DIR / "section-s-attempt.json", INPUT_ZIP_SHA256, EXPECTED)
+    gen = torch.Generator("cpu").manual_seed(item["seed"])
+'''),
+    (r'''        final = fit_back(out, src.size)
+''', r'''        final = section_s_output(out, (width, height))
+'''),
+    (r'''if SECONDS:
+''', r'''_actual_png = {p.name for p in OUT_DIR.glob("*.png")}
+if not _actual_png.issubset(set(EXPECTED)) or (not INCOMPLETE and _actual_png != set(EXPECTED)):
+    raise RuntimeError("section_s output cardinality mismatch")
+if SECONDS:
+'''),
+)
+
+
+def _section_s_cell(text):
+    if hashlib.sha256(text.encode("utf-8")).hexdigest() != "c3769cbc4aa7d960e28be037e128c8c83827ccf21d6e2a2be4c28f003227a375":
+        raise ValueError("section_s edit template sha256 changed; re-qualify the exact source")
+    for old, new in _SECTION_S_CELL_EDITS:
+        if text.count(old) != 1:
+            raise ValueError("section_s edit template changed; re-review its exact replacement")
+        text = text.replace(old, new, 1)
+    import ast
+    ast.parse(text)  # inspect the assembled Python before any inert bundle or reservation is written
+    return text
+
+
+def _cell_source(template: Path, section_s: bool = False) -> str:
     text = template.read_text(encoding="utf-8")
+    if section_s:
+        if template.name != "edit_cell.py.txt":
+            raise ValueError("section_s only changes the edit cell")
+        text = _section_s_cell(text)
     if _JOIN_MARK in text:
         text = text.replace(_JOIN_MARK, _JOIN_SOURCE.read_text(encoding="utf-8") + "\n")
     return text
@@ -994,7 +1173,7 @@ def _release_check_cells(template: Path) -> list:
 
 
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
-              min_vram=0, clip_s=None, sfx=False, fallback=None, release_check=None) -> bytes:
+              min_vram=0, clip_s=None, sfx=False, fallback=None, release_check=None, section_s=None) -> bytes:
     retouch, edit, film, sheets = kind == "retouch", kind == "edit", kind == "film_clips", kind == "sheets"
     cpu = kind == "sfx"   # a CPU-only runtime: no GPU cell, no model access, no accelerator
     config = (_GUARD +
@@ -1051,6 +1230,11 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"cannot be imported.\n\n**Disconnected?** Run all again: finished items are kept "
              f"(`progress.jsonl`, checked by sha256) and the run continues where it stopped, "
              f"within the same reserved time (`sessions.jsonl` counts what earlier runs used).\n")
+    if section_s:
+        intro = intro.split("**Disconnected?**", 1)[0] + (
+            "**Section S, one attempt only:** exactly two named images; no automatic resume or retry. "
+            "An existing receipt, image or attempt marker requires reconciliation by the job owner. "
+            "First image or an unknown outcome cannot authorize another run, seed or resend.\n")
     if cpu:
         intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
                  f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
@@ -1075,14 +1259,15 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
     parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN),
              *([] if cpu else [("code", _GPU), ("code", _ACCESS)]),
-             *([("code", _LICENCE)] if retouch or edit or film or sheets else []),
+             *([("code", _LICENCE.replace("model_info(_repo, token=", "model_info(_repo, revision=MODEL_REVISION, token=")
+                        if section_s else _LICENCE)] if retouch or edit or film or sheets else []),
              *([("code", _EDIT_PREFLIGHT)] if edit else []),
              *([("code", _SHEETS_PREFLIGHT)] if sheets else []),
              *([("code", _FILM_PREFLIGHT)] if film else []), ("code", _CLOCK),
              ("code", _VERIFY),
              *([("code", (_TEMPLATES / "sfx_cell.py.txt").read_text(encoding="utf-8"))] if film and sfx else []),
              *[("code", t) for t in (_release_check_cells(template) if release_check and edit
-                                     else _template_cells(kind, template))],
+                                     else [_cell_source(template, section_s=True)] if section_s else _template_cells(kind, template))],
              ("code", _MANIFEST)]
     nb = {"nbformat": 4, "nbformat_minor": 5,
           "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
@@ -1671,6 +1856,155 @@ class _PlannedShots:
         return True
 
 
+def _section_s_contract(record, spec: dict):
+    """Opt-in plumbing for the named two-image exception, never spending or media approval."""
+    contract = spec.get("section_s")
+    rows = spec.get("items") or []
+    if contract is None:
+        if any(isinstance(i, dict) and ("variant" in i or "native_size" in i) for i in rows):
+            raise ValueError("variant/native_size requires the section_s contract")
+        return None
+    if (not isinstance(contract, dict) or set(contract) != {"revision", "model_files_sha256", "plan_approvals"}
+            or not isinstance(contract.get("revision"), str)
+            or not re.fullmatch(r"[0-9a-f]{40}", contract["revision"])):
+        raise ValueError("section_s needs an exact revision and complete model_files_sha256")
+    files = contract["model_files_sha256"]
+    if not isinstance(files, dict) or not files:
+        raise ValueError("section_s needs complete model_files_sha256")
+    for name, digest in files.items():
+        if (not isinstance(name, str) or not name or "\\" in name or name.startswith("/")
+                or any(p in ("", ".", "..") for p in name.split("/"))
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError("section_s model file paths/hashes invalid")
+    if (record.data.get("title_slug") != "thakurda" or spec.get("target") != "film-01"
+            or min_vram_gib(spec) < EDIT_BF16_FROM_GIB or spec.get("gpu_fallback") != "none"
+            or spec.get("release_check") is not None or spec.get("pilot") is not None):
+        raise ValueError("section_s is thakurda film-01, bf16 without fallback/pilot/release_check")
+    if not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(i, dict) for i in rows):
+        raise ValueError("section_s requires exactly two named items")
+    if {i.get("variant") for i in rows if isinstance(i.get("variant"), str)} != {"neighbour", "kailas"}:
+        raise ValueError("section_s requires neighbour and kailas variants")
+    for item in rows:
+        size = item.get("native_size")
+        if (item.get("key") != "f01s008-4" or not {"steps", "true_cfg_scale", "seed"}.issubset(item)
+                or type(item.get("candidates")) is not int
+                or item["candidates"] != 1 or item.get("mask") is not None or item.get("canvas") is not None
+                or not isinstance(size, dict) or set(size) != {"width", "height"}
+                or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+            raise ValueError("section_s each variant needs one image, native1328, no mask/canvas")
+        if item["variant"] == "neighbour":
+            if (not isinstance(item.get("source"), dict) or set(item["source"]) != {"derivative"}
+                    or item.get("refs") != []):
+                raise ValueError("section_s neighbour conditions only on the verified derivative")
+        elif item.get("source") != {"ref": "plate-kailas-room-day"} or item.get("refs") != [{"ref": "anchor-kailas-everyday"}]:
+            raise ValueError("section_s kailas conditions only on the frozen room and Kailas anchor")
+    try:
+        _section_s_plans(record, rows, contract["plan_approvals"])
+    except (OSError, KeyError, TypeError) as exc:
+        raise ValueError("section_s plan evidence missing or malformed") from exc
+    return {"revision": contract["revision"], "model_files_sha256": dict(files),
+            "plan_approvals": dict(contract["plan_approvals"])}
+
+
+def section_s_item_sha256(item: dict) -> str:
+    """Exact prompt, refs/lineage, native size, seed and settings reviewed for this variant."""
+    return hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _section_s_film_dir(root: Path, rel):
+    if not isinstance(rel, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise ValueError("section_s plan directory must be within the title")
+    directory = root / rel
+    for path in (directory, directory / "shots/f01s008.json", directory / "shots/f01s008.input.json",
+                 directory / "shots/f01s008.timing.json"):
+        if not path.resolve().is_relative_to(root):
+            raise ValueError("section_s plan path escapes title root")
+        if any(p.is_symlink() for p in [path, *path.parents] if p != root and p.is_relative_to(root)):
+            raise ValueError("section_s plan paths must not contain symlinks")
+    return directory
+
+
+# Exact delegated paper-edit ruling, PR142 comment7852639719 (18 Dec2026); not a generic drift waiver.
+_SECTION_S_RULING = "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719"
+_SECTION_S_FIDELITY_APPEND = {
+    "neighbour": 'Section S paper edit: shot 4 shows one neighbour naming him as a plan choice that stands for "পাড়ার লোকে"; the source names no individual.',
+    "kailas": 'Section S paper edit: shot 4 shows the person named, receiving the neighbourhood\'s address, as a plan choice; this alternative supersedes the 16 December "neighbour close-up on the quoted line".',
+}
+
+
+def _section_s_fidelity(before, after, variant, ruling):
+    if before == after:
+        return True
+    if ruling != _SECTION_S_RULING or not isinstance(before, str):
+        return False
+    prefix = before
+    if variant == "kailas":
+        prefix = prefix.replace("neighbours in shots 3, 4, 7 and 9", "neighbours in shots 3, 7 and 9", 1)
+    return after == prefix + " " + _SECTION_S_FIDELITY_APPEND[variant]
+
+
+def _section_s_plans(record, rows, approvals):
+    from . import shotplan
+    if not isinstance(approvals, dict) or set(approvals) != {"neighbour", "kailas"}:
+        raise ValueError("section_s needs both fresh plan_approvals")
+    root = record.root.resolve()
+    baseline_dir = _section_s_film_dir(root, "film/film-01")
+    baseline = shotplan.require_approved(baseline_dir, "f01s008")
+    baseline_input = json.loads((baseline_dir / "shots/f01s008.input.json").read_text())
+    if (len(baseline_input.get("shots", [])) != 10 or len(baseline.get("shots", [])) != 10
+            or [shot.get("n") for shot in baseline["shots"]] != list(range(1, 11))):
+        raise ValueError("section_s requires the actual ten-shot baseline/input/plan")
+    timing_sha = hashlib.sha256((baseline_dir / "shots/f01s008.timing.json").read_bytes()).hexdigest()
+    for item in rows:
+        variant = item["variant"]
+        ref = approvals[variant]
+        if not isinstance(ref, dict) or set(ref) != {"film_dir", "plan_file_sha256"}:
+            raise ValueError("section_s invalid plan approval ref")
+        directory = _section_s_film_dir(root, ref["film_dir"])
+        plan_path = directory / "shots/f01s008.json"
+        plan_bytes = plan_path.read_bytes()
+        if hashlib.sha256(plan_bytes).hexdigest() != ref["plan_file_sha256"]:
+            raise ValueError("section_s approved plan file sha256 mismatch")
+        plan = shotplan.require_approved(directory, "f01s008")
+        if plan != json.loads(plan_bytes) or plan_path.read_bytes() != plan_bytes:
+            raise ValueError("section_s approved plan changed during compilation")
+        binding = plan["approved"].get("section_s")
+        expected_binding = {"variant": variant, "item_sha256": section_s_item_sha256(item),
+                            "baseline_timing_sha256": timing_sha}
+        if binding not in (expected_binding, {**expected_binding, "principal_ruling": _SECTION_S_RULING}):
+            raise ValueError("section_s plan approval does not bind this variant/prompt/refs/timing")
+        if plan["approved"].get("timing_sha256") != timing_sha:
+            raise ValueError("section_s candidate timing differs from the baseline")
+        candidate_input = json.loads((directory / "shots/f01s008.input.json").read_text())
+        if len(candidate_input.get("shots", [])) != len(baseline_input.get("shots", [])):
+            raise ValueError("section_s candidate shot count changed")
+        if candidate_input.get("fidelity") != plan.get("fidelity"):
+            raise ValueError("section_s input/plan fidelity differs")
+        # Shot4 treatment plus exact A3/B4/G1 ruling only; no baseline rewrite or generic editorial waiver.
+        permitted = {"subject", "framing", "bible_refs"}
+        for source in ("input", "plan"):
+            before = baseline_input if source == "input" else baseline
+            after = candidate_input if source == "input" else plan
+            if not _section_s_fidelity(before.get("fidelity"), after.get("fidelity"), variant,
+                                       binding.get("principal_ruling")):
+                raise ValueError("section_s fidelity changed outside principal ruling7852639719")
+            a = {k: v for k, v in before.items() if k not in ("shots", "approved", "fidelity")}
+            b = {k: v for k, v in after.items() if k not in ("shots", "approved", "fidelity")}
+            if a != b or len(before["shots"]) != len(after["shots"]):
+                raise ValueError("section_s non-shot plan/input fields changed")
+            for index, (old, new) in enumerate(zip(before["shots"], after["shots"])):
+                if index == 3:
+                    old = {k: v for k, v in old.items() if k not in permitted}
+                    new = {k: v for k, v in new.items() if k not in permitted}
+                if index == 7 and old != new and binding.get("principal_ruling") == _SECTION_S_RULING:
+                    subject = old.get("subject")
+                    if isinstance(subject, str) and subject.count("eyebrows lifted") == 1:
+                        old = {**old, "subject": subject.replace("eyebrows lifted", "eyebrows raised", 1)}
+                if old != new:
+                    raise ValueError("section_s baseline timing/shot preservation failed")
+
+
 def _edit_items(record, spec: dict) -> tuple:
     """Validate an edit spec against the record; returns (job items, zip members).
 
@@ -1691,6 +2025,7 @@ def _edit_items(record, spec: dict) -> tuple:
     (refpipe-freeze --replace), not edited. Its refs are frozen anchors or its own source, as above.
 
     Any item may carry "mask" (_edit_mask): the cell repaints only those boxes and keeps the source elsewhere."""
+    section_s = _section_s_contract(record, spec)
     target = spec.get("target")
     jobs, files = _imported_images(record)
     reference = refpolicy.pipeline_of(getattr(record, "root", None)) == refpolicy.PIPELINE
@@ -1759,9 +2094,10 @@ def _edit_items(record, spec: dict) -> tuple:
         key = s.get("key") if isinstance(s, dict) else None
         if not isinstance(key, str) or CANDIDATE_SUFFIX.search(key) or key.endswith("--mask"):
             raise ValueError(f"edit key {key!r} must be a still key (no --cN or --mask)")
-        if key in seen:
-            raise ValueError(f"edit key {key!r} appears twice; one item per still")
-        seen.add(key)
+        identity = (key, s["variant"]) if section_s else key
+        if identity in seen:
+            raise ValueError(f"edit key {key!r} appears twice; one item per still/variant")
+        seen.add(identity)
         if key not in film_keys:
             raise ValueError(f"edit key {key!r} is not a still of {target}")
         source_ref = {}
@@ -1770,7 +2106,40 @@ def _edit_items(record, spec: dict) -> tuple:
             raise ValueError(f"edit {key!r}: a reference fix starts from a recorded candidate {{job, file}} of an "
                              f"imported {', '.join(REFS_FIX_KINDS)} job of {target} (a frozen reference is replaced "
                              "by a new pick, never edited)")
-        if is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
+        if section_s and s["variant"] == "neighbour":
+            from PIL import Image
+            d = s["source"]["derivative"]
+            required = {"parent_ref", "parent_sha256", "box", "rgb_sha256", "path", "sha256"}
+            if not isinstance(d, dict) or set(d) != required or d.get("parent_ref") != "anchor-neighbours-default":
+                raise ValueError("section_s derivative needs verified frozen-parent lineage")
+            _, job, name, parent, parent_sha = frozen(key, "derivative parent", {"ref": d["parent_ref"]}, "anchors")
+            if parent_sha != d["parent_sha256"]:
+                raise ValueError("section_s derivative parent sha256 mismatch")
+            box = d["box"]
+            if not isinstance(box, list) or len(box) != 4 or any(type(v) is not int for v in box):
+                raise ValueError("section_s derivative box must contain four integers")
+            with Image.open(io.BytesIO(parent)) as im:
+                if not (0 <= box[0] < box[2] <= im.width and 0 <= box[1] < box[3] <= im.height):
+                    raise ValueError("section_s derivative box outside frozen parent")
+                crop = im.convert("RGB").crop(tuple(box))
+            if hashlib.sha256(crop.tobytes()).hexdigest() != d["rgb_sha256"]:
+                raise ValueError("section_s derivative decoded-pixel hash mismatch")
+            rel = d["path"]
+            if not isinstance(rel, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+                raise ValueError("section_s derivative path must be inside the title root")
+            path = (record.root / rel).resolve()
+            if not path.is_relative_to(record.root.resolve()) or not path.is_file():
+                raise ValueError("section_s derivative path is not a file inside the title root")
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != d["sha256"]:
+                raise ValueError("section_s derivative file sha256 mismatch")
+            with Image.open(io.BytesIO(data)) as child:
+                if child.format != "PNG" or child.mode != "RGB" or child.size != crop.size or child.tobytes() != crop.tobytes():
+                    raise ValueError("section_s derivative is not the exact RGB frozen-parent crop")
+            name = "section-s-neighbour.png"
+            source_ref = {"source_derivative": dict(d)}
+        elif is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
             plate, job, name, data, digest = frozen(key, "source", s["source"], "plates")
             source_ref = {"source_ref": plate}
         else:
@@ -1833,7 +2202,9 @@ def _edit_items(record, spec: dict) -> tuple:
                             "trim": dict(EDIT_CANVAS_TRIM)}} if canvas else {}
         if mask:
             extra = {"mask": {**mask, "strength": EDIT_MASK_STRENGTH}}
-        items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1,
+        variant = {"variant": s["variant"], "native_size": dict(s["native_size"])} if section_s else {}
+        output_key = f"{key}--v-{s['variant']}" if section_s else key
+        items += [{"key": f"{output_key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1, **variant,
                    "source": source, "source_job": job, "source_file": name, "source_sha256": digest, **source_ref,
                    "refs": refs, "instruction": instruction + " " + keep, "negative": negative,
                    "steps": steps, "true_cfg_scale": float(cfg), **extra} for c in range(1, n + 1)]
@@ -2404,15 +2775,22 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                 "licences": {"recorded": dict(SHEETS_LICENCES), "allowlist": list(SHEETS_LICENCE_ALLOWLIST)}}
     if kind == "edit":
         _check_model(kind, spec, EDIT_REPO)
+        section_s = _section_s_contract(record, spec)
+        if section_s:
+            _cell_source(_TEMPLATES / "edit_cell.py.txt", section_s=True)  # validate source/AST before reserving
+        if section_s and (rates.get("edit", {}).get("native_size") != {"width": 1328, "height": 1328}
+                          or rates.get("edit", {}).get("model_revision") != section_s["revision"]):
+            raise ValueError("section_s forecast rate must explicitly bind native1328 and model revision")
         items, members = _edit_items(record, spec)
         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
         placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
         release_check = edit_release_check(spec)   # likewise: only a job that asks for the in-job release check
         return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE,
+                            **({"section_s": section_s} if section_s else {}),
                             **({"placement": placement} if placement != EDIT_PLACEMENTS[0] else {}),
                             **({"release_check": release_check} if release_check else {}),
                             **({"pilot": pilot["job"]} if pilot.get("job") else {})},   # lesson 2: the batch's pilot
-                "files": members, "repo": EDIT_REPO, "revision": "resolved-at-run-time",
+                "files": members, "repo": EDIT_REPO, "revision": section_s["revision"] if section_s else "resolved-at-run-time",
                 "steps": compute["steps"], "compute": compute, "diffusers": EDIT_DIFFUSERS,
                 "licences": {"recorded": dict(EDIT_LICENCES), "allowlist": list(EDIT_LICENCE_ALLOWLIST)}}
     raise ValueError(f"unknown job kind: {kind!r}")
@@ -2825,7 +3203,7 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     nb = _notebook(kind, job_id, title, zip_sha, plan["repo"], plan["revision"],
                    plan["steps"], _TEMPLATES / f"{kind}_cell.py.txt", deadline_s, min_vram, plan.get("clip_s"),
                    sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"),
-                   release_check=plan["payload"].get("release_check"))
+                   release_check=plan["payload"].get("release_check"), section_s=plan["payload"].get("section_s"))
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": kind,
                 "title": title, "inputs_sha256": zip_sha,
                 "notebook_sha256": hashlib.sha256(nb).hexdigest(),
