@@ -1,0 +1,148 @@
+{
+  "schema": "eav.script-originality-evidence-handoff/1",
+  "popular_treatments": {
+    "schema": "eav.script-bounded-originality-comparison/1",
+    "at": "2026-12-18T19:09:28.856902+00:00",
+    "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+    "sentences": 77,
+    "normalization": "lowercase, apostrophe-normalized word tokens; no semantic equivalence assumed",
+    "records": [
+      {
+        "id": "esri",
+        "source_url": "https://www.esri.com/news/arcuser/0610/nospin.html",
+        "at": "2026-12-18T19:09:24.612194+00:00",
+        "status": "HOLD_BODY_UNAVAILABLE",
+        "error_type": "HTTPError",
+        "http_status": 403
+      },
+      {
+        "id": "smithsonian",
+        "source_url": "https://howthingsfly.si.edu/ask-an-explainer/if-earth-stopped-rotating-its-axis-what-would-happen",
+        "at": "2026-12-18T19:09:24.614690+00:00",
+        "http_status": 200,
+        "final_url": "https://howthingsfly.si.edu/ask-an-explainer/if-earth-stopped-rotating-its-axis-what-would-happen",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 25668,
+        "raw_sha256": "3ca4864eac270c1e6136d094139b3e00accead0bac21a0e9c7ef6d3d5c25dcf8",
+        "body_bytes": 1770,
+        "body_sha256": "eb1caf1ee8d0dea0fdcb19500e455a05e7ea8a7d5b0bddbd9d252117120ed782",
+        "body_tokens": 282,
+        "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
+        "longest_run_words": 3,
+        "script_run": "at the equator",
+        "runs_at_least8": []
+      },
+      {
+        "id": "sciencefocus",
+        "source_url": "https://www.sciencefocus.com/planet-earth/the-thought-experiment-what-would-happen-if-the-earth-stopped-spinning",
+        "at": "2026-12-18T19:09:24.615132+00:00",
+        "http_status": 200,
+        "final_url": "https://www.sciencefocus.com/planet-earth/the-thought-experiment-what-would-happen-if-the-earth-stopped-spinning",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 1115803,
+        "raw_sha256": "360b9226e6add4e260b5e6c91c2954143c3ed52aee4bf4e203de6b0e32fb9381",
+        "body_bytes": 2385,
+        "body_sha256": "0929c8b24f0c8bb7417fd857da4c06c04fe7c08db63e0f208b25d318f40e026d",
+        "body_tokens": 392,
+        "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
+        "longest_run_words": 4,
+        "script_run": "what would happen if",
+        "runs_at_least8": []
+      },
+      {
+        "id": "livescience",
+        "source_url": "https://www.livescience.com/what-if-earth-stopped-spinning.html",
+        "at": "2026-12-18T19:09:24.615411+00:00",
+        "http_status": 200,
+        "final_url": "https://www.livescience.com/what-if-earth-stopped-spinning.html",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 1915567,
+        "raw_sha256": "1d5d36f6ac713391ed828f91dc766ef88e0e0184a5209c34dcce21a34b5904e4",
+        "body_bytes": 16437,
+        "body_sha256": "8dc539980aa86597e597e0017d45fdd5624882b87d43dff1b47e8760e3f03134",
+        "body_tokens": 2541,
+        "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
+        "longest_run_words": 6,
+        "script_run": "so what would happen if earth",
+        "runs_at_least8": []
+      }
+    ],
+    "decision": "HOLD_PENDING_INDEPENDENT_CONTEXT_AND_UNINSPECTED_CORPUS",
+    "limits": [
+      "Four named accessible popular treatments only; unavailable bodies are not counted as compared.",
+      "No YouTube transcript/video, competitor visual or full-web comparison performed.",
+      "Matching scientific facts, numbers, titles or short common phrases are not infringement determinations.",
+      "No statement of exclusive copyright, worldwide legal clearance or final AV acceptance."
+    ],
+    "new_paid_calls": 0
+  },
+  "v75_S43_primary_source_recomputation": {
+    "schema": "eav.script-v75-comparison-extension/1",
+    "at": "2026-12-18T19:10:46.088065+00:00",
+    "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+    "records": [
+      {
+        "id": "esri-direct",
+        "source_url": "https://www.esri.com/about/newsroom/arcuser/what-would-happen-if-earth-stopped-spinning",
+        "at": "2026-12-18T19:10:44.503545+00:00",
+        "status": "HOLD_BODY_UNAVAILABLE",
+        "error_type": "HTTPError",
+        "http_status": 403
+      },
+      {
+        "id": "F-17.4",
+        "source_url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html",
+        "at": "2026-12-18T19:10:44.504931+00:00",
+        "http_status": 200,
+        "final_url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 33524,
+        "raw_sha256": "dc242236aac89250b700295c0090b10ca2d51b5555883cc6d0a5c047cd1bb3d3",
+        "body_bytes": 3195,
+        "body_sha256": "7f9091f9a9452648fe29c81ac66c1cc0ab5e5f94e28587470b890b0d6323d0da",
+        "body_tokens": 479,
+        "longest_run_words": 3,
+        "S43_longest_run_words": 2,
+        "runs_at_least8": []
+      },
+      {
+        "id": "F-17.5",
+        "source_url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+        "at": "2026-12-18T19:10:44.505127+00:00",
+        "http_status": 200,
+        "final_url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 32658,
+        "raw_sha256": "7cc9f103fde017ab1abe7a25381e203286d3e7c0b0bcb5b5b3f49022f129f993",
+        "body_bytes": 3023,
+        "body_sha256": "34a8fc3306e5f222a8071f1107b0583b60281ca63ac6e5679c2d0943fd75c6e4",
+        "body_tokens": 446,
+        "longest_run_words": 3,
+        "S43_longest_run_words": 2,
+        "runs_at_least8": []
+      },
+      {
+        "id": "F-17.6",
+        "source_url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+        "at": "2026-12-18T19:10:44.505466+00:00",
+        "http_status": 200,
+        "final_url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+        "status": "BOUNDED_TEXT_COMPARISON_EXECUTED",
+        "raw_bytes": 28346,
+        "raw_sha256": "880ea025257d44c94391073fdbccca827c85f64e35decc6bdc65498c4fdbe40b",
+        "body_bytes": 3360,
+        "body_sha256": "97c938282e6bf8608b2ed7758ecd6437dcd66d2507a4d3f75f561aacb30847db",
+        "body_tokens": 536,
+        "longest_run_words": 4,
+        "S43_longest_run_words": 2,
+        "runs_at_least8": []
+      }
+    ],
+    "S43_recomputed_directly_not_inferred_from_insertion": true,
+    "prior_insertion_argument": "Adding one word need not only break matches; it can complete a source phrase. Direct recomputation is used instead.",
+    "semantic_and_global_originality_verdict": "HOLD_PENDING_CONTEXTUAL_REVIEW;not inferred from run threshold",
+    "limits": "Exact77 tagged sentences; visible HTML corpus may retain navigation; no competitor videos/transcripts/images compared; scientific commonality is not infringement determination; no new release clearance.",
+    "new_paid_calls": 0
+  },
+  "whole_originality_or_legal_clearance": "HOLD; scoped corpus checks only"
+}

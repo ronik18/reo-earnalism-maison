@@ -1,0 +1,47 @@
+{
+  "schema": "eav.ws-f-evidence-independent-validation/1",
+  "at": "2026-12-18T19:14:14.788935+00:00",
+  "owner": "Codex WS-F",
+  "reviewer_required": "Claude integration owner",
+  "actual_validation": {
+    "retained_raw_derived_official_snapshots_independently_rehashed": 18,
+    "all18_music_rows_ContentID_checked_false_result_null": true,
+    "all18_music_commercial_dispositions_HOLD_preserved": true,
+    "exact_v75_script_SHA256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+    "three_popular_bodies_compared_77_sentences": true,
+    "S43_direct_NOAA_three_body_comparison": true,
+    "Esri_raw_body_unavailable": true,
+    "PH_TH_statutory_captures_only_IN_SG_HOLD": true,
+    "private_paths_signed_links_and_credentials_excluded": true
+  },
+  "actual_media_listening_or_watch": false,
+  "copyright_platform_territorial_master_release_acceptance": false,
+  "integration": "Supporting evidence for the existing eleven-gate system, not a parallel gate or automatic title clearance. Canonical title rights and final-master decisions remain integration-owned.",
+  "files": [
+    {
+      "path": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+      "bytes": 43826,
+      "sha256": "80877f70b7221a524034143c6aee5a236c3db31b666d9df8ae7142b744ce6d68"
+    },
+    {
+      "path": "production/audiovisual/compliance/instagram-synthetic-policy-20261219.json",
+      "bytes": 8646,
+      "sha256": "5112e6c67fd8f8488e341bd85098cc04b2838d52c100b9748bf9a47fc905789e"
+    },
+    {
+      "path": "production/audiovisual/compliance/regional-copyright-captures-20261219.json",
+      "bytes": 12338,
+      "sha256": "b084cd6ee8dd9a9fa062d6493acdd43e01d60e7a5e84e6e69f65566641c0fd0e"
+    },
+    {
+      "path": "production/audiovisual/compliance/earth-script-originality-comparison-20261219.json",
+      "bytes": 7476,
+      "sha256": "ae0f20a467c808c12b58f2d8d5ab34336e1d8cf725548ae89f60ee6256d3ef23"
+    },
+    {
+      "path": "production/audiovisual/compliance/ws-e-existing-source-index-20261219.json",
+      "bytes": 1361,
+      "sha256": "b8549cfab291003d42e8de4842445d59f59883defc7ed57883146a56dd9d1cee"
+    }
+  ]
+}

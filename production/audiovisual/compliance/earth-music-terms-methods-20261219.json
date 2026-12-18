@@ -1,0 +1,888 @@
+{
+  "schema": "eav.ws-f-music-evidence/1",
+  "at": "2026-12-18T19:08:46.934254+00:00",
+  "canonical_head": "97a456544394b731692d77287fcf97cf5df1fb1f",
+  "assignment_comment": 7850482024,
+  "rights_assets_sha256": "847b2e419999d02b3b786128b3b0418b9278d97218ef75a0e5e547d802cda4af",
+  "verdict": "SCOPED_RECORD_AND_TERMS_METHOD_PASS; OUTPUT_CLEARANCE_AND_MONETISATION_HOLD",
+  "scope": "18 used ACE-Step stems. Independent source/terms/method review only; no listening, audio or weight download, similarity scan, account action, paid/model call, shared edit or whole-release clearance.",
+  "source_documents": [
+    {
+      "path": "production/audiovisual/earth-stops/jobs/music-4285f52d/run-manifest.json",
+      "accessible": true,
+      "sha256": "8531e5efa785d509c77e1a56d5e2752989186ea848f775fd9c8abe8a7f1d05ee",
+      "git_blob": "46890eb4b7369b2dbb394af2a57a19e23f22cf89",
+      "bytes": 5904
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/licences/ace-step-v1-3.5b-82cd0d7b-model-card.md",
+      "accessible": true,
+      "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+      "git_blob": "54282c2816e4f28d6ce93bc705761a599546c9a9",
+      "bytes": 3513
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/licences/ace-step-v1-3.5b-82cd0d7b-fetch-record.json",
+      "accessible": true,
+      "sha256": "3b6d36a7a66c4e5c27adb169cde954d716f8e5579e8b0522d00fa1a5a07b47aa",
+      "git_blob": "ce0ad258f01bb91409238af12545d7b2e9a4d993",
+      "bytes": 2258
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/licences/apache-2.0-LICENSE-2.0.txt",
+      "accessible": true,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-still-drone.json",
+      "accessible": true,
+      "sha256": "542f38963cb2f4adf21e6ec2dc09d300f5ca711f4caa15a424c2c9592b84e511",
+      "git_blob": "64398c6f9dceeb7537ab8ab506eab9288609861e",
+      "bytes": 3249
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-dry-drone.json",
+      "accessible": true,
+      "sha256": "1a9db08bf30d19f5c767507eb2fc39b537af91be79546043b366e45f2f94da2c",
+      "git_blob": "6274628f5ae49b56556613f489100922a407f812",
+      "bytes": 3240
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-round-drone.json",
+      "accessible": true,
+      "sha256": "65a179d749b26a59bad0834aacdbcaa5b9c8c0ed950b2b81df3a285eb4ce652d",
+      "git_blob": "46ce2eb9076bf24a7e02c27b6bb7f2b258ed2453",
+      "bytes": 3246
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-cold-drone.json",
+      "accessible": true,
+      "sha256": "eee855bdb5fe647da9f9085de6f01cc646ec001b1fbc0b1ba73970226ea92348",
+      "git_blob": "4444f8de270375827644d075bbec969d31eb49a9",
+      "bytes": 3260
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-deep-drone.json",
+      "accessible": true,
+      "sha256": "16bb9839a380d867feb7d522c600b441432dbaf9978878170a8e56af17514ee3",
+      "git_blob": "71a3a0686393d8e4fbd40050064e102e0f1fff0f",
+      "bytes": 3227
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-tide-drone.json",
+      "accessible": true,
+      "sha256": "862b180584df71e2f8953b7c49fea2996fbe9d1bee01fa3b55f8087efd9bb1da",
+      "git_blob": "95f55d9d660f131fd5e8a533c4ebc95602a72495",
+      "bytes": 3251
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-warm-drone.json",
+      "accessible": true,
+      "sha256": "1d4203397349f9c724c75ea52b769779cb5eaf6ab6a9987681c41bca68c7e0f9",
+      "git_blob": "ca6d1459ebf8ac099cfaac83883b8e8ce6a28ce1",
+      "bytes": 3228
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-still-solo.json",
+      "accessible": true,
+      "sha256": "89c5be17d19694a4ebc38fd04f5612883d45ef73e158f612c63198cd3e79f6bd",
+      "git_blob": "3bad14ceadb2ddbb00ce94c675212792972d3faf",
+      "bytes": 3264
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-dry-phrase.json",
+      "accessible": true,
+      "sha256": "f9f3df90f126a9465e5b7eebe9024f0cb9126f571a112dfaea4faa5520c54cfa",
+      "git_blob": "b0f93c2a5cf863413d4edaab62f5b68d7d596df5",
+      "bytes": 3251
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-dry-solo.json",
+      "accessible": true,
+      "sha256": "d8a74c8753566cbee34a40312e596a7ad42308500f449b412559775539df74d3",
+      "git_blob": "071d3a0fc1a2f556a042844d1b93c1ca74195bee",
+      "bytes": 3255
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-round-solo.json",
+      "accessible": true,
+      "sha256": "41107548acf49935b4d6920ccee5dcbc274e6513e0e34f3be1f33357e455cf6e",
+      "git_blob": "1c0bb138df414c0bfc663c35a2d734d98a2b4587",
+      "bytes": 3261
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-cold-phrase.json",
+      "accessible": true,
+      "sha256": "6b264ac5dbb17c812b6884a324931d0e91ff18e122fa12bd023f94bad37fc75c",
+      "git_blob": "3117ed8dcfbb359fed1a08b400eef5d3e4a11db5",
+      "bytes": 3271
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-deep-solo.json",
+      "accessible": true,
+      "sha256": "b5ebdd19084e4f3844f3521d744ccde234e0f233f283f8c7ba96e93a1da34764",
+      "git_blob": "81f2b2514abce7ffa47c8bb44aa089d3c20009df",
+      "bytes": 3242
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-tide-phrase.json",
+      "accessible": true,
+      "sha256": "a8d2a581fd13778c30ffa77bae7df30603eba116e3e4323622e11601354d2ab1",
+      "git_blob": "247ac99a090d24cdefd71c7d4de155ad96d3feb2",
+      "bytes": 3262
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-round-phrase.json",
+      "accessible": true,
+      "sha256": "668b4c09679da556867b2b741ec96dfe9e0de33ea1739176f4846e0047d4775d",
+      "git_blob": "48cea61ce2a26d199acf6ff5f4f7f304e7faf066",
+      "bytes": 3257
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-cold-solo.json",
+      "accessible": true,
+      "sha256": "c4327d91ba176ce4504ee5dee597e1c910b27b9796de4908ceb379a006c77749",
+      "git_blob": "9a93a63445bfb06e796a2490d49bf61c0cd5967d",
+      "bytes": 3275
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-warm-solo.json",
+      "accessible": true,
+      "sha256": "959f423e05d9b11aad0a08f0db0c31b766ca473ab0dc9888d54ae55fe90b5f81",
+      "git_blob": "5b757929ec1e675814a9832d83b492bb57d37fcd",
+      "bytes": 3243
+    },
+    {
+      "path": "production/audiovisual/earth-stops/rights/generation/music-ace-step-warm-phrase.json",
+      "accessible": true,
+      "sha256": "8bd759fc08abceb876493b28f0be9979b905ce4787bf400748502931d9f3fb8a",
+      "git_blob": "5476ae6fa817c7f5afc3be4f1615b7055deba0ca",
+      "bytes": 3239
+    }
+  ],
+  "official_source_pins": [
+    {
+      "id": "weights_card",
+      "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+      "final_url": "https://huggingface.co/api/resolve-cache/models/ACE-Music/ACE-Step-v1-3.5B/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md?%2FACE-Music%2FACE-Step-v1-3.5B%2Fresolve%2F82cd0d7b6322bd28cd4e830fe675ddb6180ce36c%2FREADME.md=&etag=%2254282c2816e4f28d6ce93bc705761a599546c9a9%22",
+      "fetched_at": "2026-12-18T19:04:45.077386+00:00",
+      "http_status": 200,
+      "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+      "bytes": 3513,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "id": "code_license",
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+      "final_url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+      "fetched_at": "2026-12-18T19:04:45.078322+00:00",
+      "http_status": 200,
+      "sha256": "1402dd74e3b2fecdfc7cd4427a924b93cbd134eb96f09d0df80dcd01fc29102a",
+      "bytes": 11359,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "id": "code_readme",
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+      "final_url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+      "fetched_at": "2026-12-18T19:04:45.078535+00:00",
+      "http_status": 200,
+      "sha256": "7a3de19b5471d434b1222c82f4bd93c0c4de46bf4b3726441f55a2771f52b9eb",
+      "bytes": 18797,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "id": "apache_terms",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "final_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "fetched_at": "2026-12-18T19:04:45.078677+00:00",
+      "http_status": 200,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "content_type": "text/plain"
+    },
+    {
+      "id": "youtube_content_id",
+      "url": "https://support.google.com/youtube/answer/2605065?hl=en",
+      "final_url": "https://support.google.com/youtube/answer/2605065?hl=en",
+      "fetched_at": "2026-12-18T19:04:45.319397+00:00",
+      "http_status": 200,
+      "sha256": "2e43f5c94cae01ece42a7330589117b997ab498ac3acd121fedafa16a602d62d",
+      "bytes": 1656914,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "youtube_checks",
+      "url": "https://support.google.com/youtube/answer/57407?hl=en",
+      "final_url": "https://support.google.com/youtube/answer/57407?hl=en",
+      "fetched_at": "2026-12-18T19:04:45.475476+00:00",
+      "http_status": 200,
+      "sha256": "f3cc695b8273629b28dcfae9cb16b1440e6fe3381bb7106a0b89c282e36d25d7",
+      "bytes": 1686799,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "youtube_monetization",
+      "url": "https://support.google.com/youtube/answer/2490020?hl=en",
+      "final_url": "https://support.google.com/youtube/answer/2490020?hl=en",
+      "fetched_at": "2026-12-18T19:04:45.695110+00:00",
+      "http_status": 200,
+      "sha256": "4f0a3bdee1c1bad12b44b9cf3d1e4ca8b08018ab530e97562b431bdd3a8949a9",
+      "bytes": 1661995,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "youtube_ai_disclosure",
+      "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "final_url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "fetched_at": "2026-12-18T19:04:45.708654+00:00",
+      "http_status": 200,
+      "sha256": "258f8462889840eabdc033f03ebee61ffbcc98578f69611076fd6e47011f8daa",
+      "bytes": 1675478,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "meta_music_guidelines",
+      "url": "https://www.facebook.com/legal/music_guidelines",
+      "final_url": "https://www.facebook.com/legal/music_guidelines",
+      "fetched_at": "2026-12-18T19:04:46.300004+00:00",
+      "http_status": 200,
+      "sha256": "58c7ebed0b5ec98aab8f85d7db0822147a2181dccfa42c555df15be0f6817926",
+      "bytes": 428779,
+      "content_type": "text/html; charset=\"utf-8\""
+    }
+  ],
+  "reused_provenance": {
+    "path": "production/audiovisual/earth-stops-second-host/music-run-provenance-recovered-20261218.json",
+    "head": "182e3d27d52997f305bb2ad90b1fb91485ca983d",
+    "git_blob": "2ddcff585bc9fe5d7ae3cb19902c6ece55366889",
+    "sha256": "d13cabb7499e5880d51404bc97a8ecf64bd2e79d13e0fe10907723f761059763",
+    "scope": "Existing manifest recovery reused, not re-run. Fresh metadata cross-check confirms18 receipt/output/revision/four-weight/params pins. Archive membership remains principal-reported, not independently re-extracted here."
+  },
+  "runtime": {
+    "model": "ACE-Step/ACE-Step-v1-3.5B",
+    "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+    "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+    "four_weight_hashes": {
+      "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+      "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+      "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+      "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+    },
+    "code_package": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+    "gpu": "NVIDIA L4",
+    "run_manifest_sha256": "8531e5efa785d509c77e1a56d5e2752989186ea848f775fd9c8abe8a7f1d05ee",
+    "generation_time_limit": "Row times derive from archive member mtimes within the reported18Dec session; not independently attested generation wall clocks.",
+    "actual_plan": "Recorded route is open weights run by Earnalism, not a hosted music subscription. A hosted generation subscription is N/A to this licence basis; actual Colab tier/billing not inspected and does not establish output rights."
+  },
+  "scoped_licence_dispositions": {
+    "first_party_bytes": {
+      "status": "PASS_SCOPED",
+      "finding": "Fresh exact-revision card matches retained card SHA; code licence/README match the actual code commit. Apache issuer text matches retained terms SHA. No ACE1.5 substitution.",
+      "code_terms_difference": "Code LICENSE uses the same Apache terms and fills only the appendix copyright template with2025 Timedomain Inc. and stepfun. It is not byte-identical to the issuer template; both hashes are recorded separately."
+    },
+    "commercial_basis": {
+      "status": "PASS_SCOPED_TERMS_METHOD_ONLY",
+      "existing_basis_value": "open_weights_no_extra_output_commercial_restriction_identified",
+      "finding": "The actual-revision card declares Apache2.0; the code licence grants permissions over the licensed Work under its conditions. No additional commercial-output prohibition was identified in the read card, pinned code README or licence. No express output-commercial or ownership clause was identified either.",
+      "limit": "Silence neither prohibits output use nor establishes an output grant or blanket clearance. Do not invent a requirement for a nonexistent output clause. Final commercial authorization depends on the actual work, lawful use, bounded third-party assessment and applicable release scope."
+    },
+    "weights_software_vs_outputs": {
+      "status": "PASS_SCOPED_DISTINCTION",
+      "finding": "Apache sections1/2/4 concern the licensed Work/covered derivatives and its distribution; section6 limits trademark permission and section7 disclaims warranties. This does not warrant training rights, output originality, copyrightability or ownership. Whether a particular output incorporates protected material is not answered by the model licence."
+    },
+    "attribution": {
+      "status": "PASS_SCOPED_METHOD",
+      "finding": "Retain applicable Apache licence/notice duties if distributing code/weights/covered derivatives. No unconditional output attribution clause was identified in the documents read; this is not a finding that every generated recording is free of third-party credits or restrictions."
+    },
+    "third_party_and_training": {
+      "status": "HOLD_OUTPUT_RISK_REVIEW",
+      "finding": "Card/README instruct originality/copyright care but provide no itemized training-corpus rights warranty or clearance of these18 recordings. No training/weight or audio audit performed."
+    },
+    "copyrightability_exclusive_ownership": {
+      "status": "NOT_ESTABLISHED; NOT_CLAIMED",
+      "finding": "All18 rows claim none_asserted with exclusive_claim false. Recording that absence is supported; no exclusive ownership, public-domain dedication or copyrightability finding is made."
+    }
+  },
+  "prompt_review": {
+    "status": "PASS_SCOPED_METADATA_ONLY",
+    "count": 18,
+    "finding": "Normalized prompts use generic moods, instruments and harmony; no named artist/song imitation target or quoted third-party lyrics observed. All lyrics fields are instrumental. This does not prove the actual audio lacks vocals, a recognizable melody/sample or derivative material."
+  },
+  "content_id_method_notes": {
+    "completed_offline": "Provenance, exact receipt/output pins, prompt and terms/policy review. This is not a Content ID database scan and has no no-match result. Keep checked:false/result:null for actual screening.",
+    "possible_offline_next": "A capable listener and an existing authorized fingerprint/similarity tool against a named, lawfully available corpus can provide limited risk evidence. Record tool/version/corpus/date/output hashes/hits and limits. A no-hit result means only no match in that corpus. None was run here.",
+    "platform_only": "After an authorized delivery through the existing release path, capture exact final candidate/platform identity/hash, UTC Checks completion and claims/status in YouTube Studio. This review performs no upload and provides no bypass of upstream gates. Checks are nonfinal, not rights guarantees.",
+    "reference_enrollment": "Do not enroll these underscores as exclusive Content ID reference recordings based on Apache or generation provenance. Exclusive rights are not established; YouTube separately lists soundbeds/production loops as unsuitable references. Reference enrollment and ordinary soundtrack use are different decisions.",
+    "claims_disputes": "No automatic dispute, ownership claim or claim suppression. Preserve any real notice and territorial/reference details; unresolved material claims HOLD the affected publication until an authorized lawful disposition."
+  },
+  "official_platform_facts": [
+    {
+      "url": "https://support.google.com/youtube/answer/2605065?hl=en",
+      "section": "Guidelines for Content ID",
+      "finding": "Reference enrollment requires exclusive rights in claimed territories; nonexclusive/open-licensed references and soundbeds/production loops are among ineligible examples. This does not itself ban ordinary lawful soundtrack use."
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/57407?hl=en",
+      "section": "Checks",
+      "finding": "Upload checks screen for copyright and applicable ad suitability; results are not final. No-claim status is not legal clearance or future immunity."
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/2490020?hl=en",
+      "section": "What kind of content can I monetize?",
+      "finding": "Commercial rights to audio/visual elements and original/non-repetitious content are required. A model licence is not channel or video monetization eligibility."
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "section": "Disclosure examples and labels",
+      "finding": "AI-generated music appears among disclosure examples; disclosure alone does not reduce monetization eligibility. Bind actual applicable upload disclosure to the reviewed final package."
+    }
+  ],
+  "instagram_disposition": {
+    "status": "HOLD_POLICY_BODY_AND_ACCOUNT_ASSESSMENT",
+    "source": "https://www.facebook.com/legal/music_guidelines",
+    "limitation": "Web read led to login/temporary block. Fresh HTTP200 snapshot yielded only Facebook as visible parsed text: not a verified body. No Instagram account/tier/monetization tool or actual target eligibility inspected.",
+    "finding": "Do not infer permission or monetization from AI origin, assume existing account eligibility, or demand invented permission for genuinely own material. Complete the actual rights and target-policy assessment using accessible primary evidence."
+  },
+  "per_stem": [
+    {
+      "id": "music-ace-step-still-drone",
+      "asset_sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-still-drone.json",
+        "sha256": "542f38963cb2f4adf21e6ec2dc09d300f5ca711f4caa15a424c2c9592b84e511"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:56:32Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-dry-drone",
+      "asset_sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-dry-drone.json",
+        "sha256": "1a9db08bf30d19f5c767507eb2fc39b537af91be79546043b366e45f2f94da2c"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:57:08Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-round-drone",
+      "asset_sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-round-drone.json",
+        "sha256": "65a179d749b26a59bad0834aacdbcaa5b9c8c0ed950b2b81df3a285eb4ce652d"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:57:52Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-cold-drone",
+      "asset_sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-cold-drone.json",
+        "sha256": "eee855bdb5fe647da9f9085de6f01cc646ec001b1fbc0b1ba73970226ea92348"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:58:38Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-deep-drone",
+      "asset_sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-deep-drone.json",
+        "sha256": "16bb9839a380d867feb7d522c600b441432dbaf9978878170a8e56af17514ee3"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:59:38Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-tide-drone",
+      "asset_sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-tide-drone.json",
+        "sha256": "862b180584df71e2f8953b7c49fea2996fbe9d1bee01fa3b55f8087efd9bb1da"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T08:00:10Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-warm-drone",
+      "asset_sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-warm-drone.json",
+        "sha256": "1d4203397349f9c724c75ea52b769779cb5eaf6ab6a9987681c41bca68c7e0f9"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T08:00:43Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-still-solo",
+      "asset_sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-still-solo.json",
+        "sha256": "89c5be17d19694a4ebc38fd04f5612883d45ef73e158f612c63198cd3e79f6bd"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:56:42Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-dry-phrase",
+      "asset_sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-dry-phrase.json",
+        "sha256": "f9f3df90f126a9465e5b7eebe9024f0cb9126f571a112dfaea4faa5520c54cfa"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:57:42Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-dry-solo",
+      "asset_sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-dry-solo.json",
+        "sha256": "d8a74c8753566cbee34a40312e596a7ad42308500f449b412559775539df74d3"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:57:25Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-round-solo",
+      "asset_sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-round-solo.json",
+        "sha256": "41107548acf49935b4d6920ccee5dcbc274e6513e0e34f3be1f33357e455cf6e"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:58:03Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-cold-phrase",
+      "asset_sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-cold-phrase.json",
+        "sha256": "6b264ac5dbb17c812b6884a324931d0e91ff18e122fa12bd023f94bad37fc75c"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:59:28Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-deep-solo",
+      "asset_sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-deep-solo.json",
+        "sha256": "b5ebdd19084e4f3844f3521d744ccde234e0f233f283f8c7ba96e93a1da34764"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:59:49Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-tide-phrase",
+      "asset_sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-tide-phrase.json",
+        "sha256": "a8d2a581fd13778c30ffa77bae7df30603eba116e3e4323622e11601354d2ab1"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T08:00:31Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-round-phrase",
+      "asset_sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-round-phrase.json",
+        "sha256": "668b4c09679da556867b2b741ec96dfe9e0de33ea1739176f4846e0047d4775d"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:58:14Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-cold-solo",
+      "asset_sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-cold-solo.json",
+        "sha256": "c4327d91ba176ce4504ee5dee597e1c910b27b9796de4908ceb379a006c77749"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T07:59:03Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-warm-solo",
+      "asset_sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-warm-solo.json",
+        "sha256": "959f423e05d9b11aad0a08f0db0c31b766ca473ab0dc9888d54ae55fe90b5f81"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T08:00:55Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    },
+    {
+      "id": "music-ace-step-warm-phrase",
+      "asset_sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+      "generation_record": {
+        "path": "rights/generation/music-ace-step-warm-phrase.json",
+        "sha256": "8bd759fc08abceb876493b28f0be9979b905ce4787bf400748502931d9f3fb8a"
+      },
+      "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
+      "generation_at_as_recorded": "2026-12-18T08:01:07Z",
+      "record_consistency": "PASS_SCOPED",
+      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "exclusive_claims": {
+        "status": "PASS_SCOPED",
+        "result": "not_claimed"
+      },
+      "commercial_authorization": "HOLD",
+      "third_party_risk": "HOLD",
+      "content_id": {
+        "checked": false,
+        "result": null,
+        "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+        "status": "NOT_SCANNED"
+      },
+      "monetisation": {
+        "youtube": "HOLD",
+        "instagram": "HOLD"
+      },
+      "remaining": "Actual output originality/recognizable material and listening unassessed; exact final-package/account eligibility not established."
+    }
+  ],
+  "concrete_handoff": [
+    "Use this source-bound terms finding with the existing open-weights basis; no extra output prohibition found, but not final commercial PASS.",
+    "Independent capable review of all18 actual output hashes for recognizable/derivative material and their use in exact master remains; prompts alone do not close originality or listening.",
+    "Complete named commercial/third-party/territorial and final-package reviews in the existing rights rows, separate from account monetization and Content ID enrollment.",
+    "Record actual limited method/results only. Do not convert this offline method note into checked/no-claim, exclusive copyright, public-domain, worldwide or platform-revenue clearance."
+  ],
+  "checks": {
+    "generation_receipt_hashes": 18,
+    "revision_four_weights_output_params_run_bindings": 18,
+    "instrumental_lyrics_metadata": 18,
+    "actual_listening_similarity_platform_checks": 0,
+    "paid_provider_calls": 0,
+    "shared_edits": 0
+  },
+  "overall_remaining": "Music publication/monetisation and third-party risk remain HOLD. There is usable first-party terms evidence and no invented explicit-output-clause requirement; actual output evidence is still owed."
+}
