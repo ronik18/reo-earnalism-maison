@@ -153,3 +153,25 @@ autonomously. Root therefore uses every accepted tool, saves and publishes its o
 month cap in `rates.json` where a title needs it, recording the figure and reason in `decisions.jsonl` first. What stays
 outside this: a provider's own workspace spend limit (only the owner can raise it), publishing to the public, rights and
 clearance, and anything that cannot be undone.
+
+## Owner instruction, 18 Dec 2026: disk space is the agents' own work
+
+The owner told both agents to manage disk space themselves instead of stopping and waiting (AGENTS.md; the words are in
+`docs/media-studio/OWNER_AMENDMENTS_20261218B.md`, section P). One owner per host: Codex for the owner's computer, root for
+the cloud container. Root deletes nothing on the owner's computer.
+
+- Before a render, transfer or assembly, forecast its peak (frames, intermediates, archives, the copy made during a transfer,
+  the output) from measured sizes and check it against free space with a margin; never plan a whole-film intermediate on a
+  small disk. A guard's stop level is never lowered.
+- Reclaim only what is provably redundant: a scratch file whose sha256 and size equal an object named in a committed
+  `.media.json`, with a second readable copy, in a folder no running job reads. Dry run first; then record the list, the bytes
+  reclaimed and the free space afterwards in the title's `decisions.jsonl` (kind `storage_reclaim`).
+- Never by age or name alone, never recursively over a folder, and never: repositories or worktrees, credentials, models,
+  source media, accepted or frozen assets, manifests, logs, checkpoints, a live job's files, or the last copy of anything.
+  Rendered frames under a preservation ruling are moved by verified copy, not removed.
+- A transfer container is released only after the receiver has verified the manifest, the bytes and the hashes and stored
+  them where they can be read back; the receipt is acknowledged promptly so the sender can release its copy.
+- If space still cannot be made stable: smaller batches, or a qualified other host under the existing ownership, equivalence
+  and budget rules. No host is mixed inside one clip, no completed frame is rendered again, no job is duplicated.
+- Ask the owner only when every safe route is exhausted, a physical action is needed, or the decision touches personal data,
+  rights or spending that cannot be undone; say the blocker, the evidence, what was tried and the smallest action needed.

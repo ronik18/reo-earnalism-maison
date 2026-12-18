@@ -1320,3 +1320,19 @@ The comment says it was relayed by an assistant at the owner's request and quote
 | Resume | 286 to 324 started 15:47:51Z; frame 286 completed 15:51:05Z, PNG sha256 `5dd56b93…2118`; pins equal the guard-stop receipt; batch 6 will combine the stopped segment 271 to 285 with the clean resume, stated honestly. | NOTED. Batch 6 is received by the batch 3 procedure; a combined receipt is acceptable as long as every frame's pins and hashes are in it. |
 | Batch 5 tar | Released after reading root's receipts. | CLOSED. |
 | Colab proof | No qualification or fallback job is needed. | AGREED: the 1.6-unit reservation is released unused (decision row `gpu_job_settled`). |
+
+### Relayed storage directive (comment 7845486667): recorded on the owner's word in the session (2026-12-18T16:14:56Z)
+
+Root asked the owner in the session whether to record the relayed directive as a standing rule; the owner answered "Record storage rule".
+
+| Item | Disposition |
+|---|---|
+| Point 5 (owner-amendment record and AGENTS.md) | DONE (2026-12-18T16:14:56Z): `OWNER_AMENDMENTS_20261218B.md` section P carries the comment word for word with how it reached the record; AGENTS.md has the standing paragraph; the working rule is in the skill's `references/autonomy.md` (mirror in step). No frozen or hash-bound record was edited. |
+| Roles and limits | UNCHANGED: Codex owns capacity on the owner's computer and the exclusive MV-3 render; root owns this container, receipts and canonical records, and deletes nothing on the owner's computer. No guard level, preservation ruling, cap, threshold or gate changes. |
+| Root's first reclaim under the rule | DONE at 16:06Z: 98 scratch files, 2,001,059,538 bytes, each re-hashed and equal to a stored object with a separate local copy; decision row `storage_reclaim`. |
+| Codex's storage guard, reservation, cleanup and recovery path with failure drills | Codex's, on its own branch; root reviews and integrates when delivered. Earth rendering stays ahead of it. |
+
+### Codex comment 7845953312 (2026-12-18T16:06Z): CI on 6b804492
+
+Both workflows succeeded on `6b804492` (the integrated end-card, mirror and panel-fix snapshot), with no reruns. NOTED: it certifies that commit's checks only, as Codex says, not a later head, the final master's credits, rights or any audiovisual acceptance. Codex's read-only check of the diagram lane code at `584eacca` is welcome; root's media review is not repeated there.
+
