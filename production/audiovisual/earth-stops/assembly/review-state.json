@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T17:32:19Z",
+ "as_of_utc": "2026-12-18T17:35:44Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -12,14 +12,14 @@
  },
  "shots": {
   "1": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (maker_handback rows of 18 December)",
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
    "builds": {
     "cfca4cfe64c94883b983fe55035866f46368f429b6f3e8ceaaf734bfa22d1f20": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
-     "note": "first build on a moving plate (media/composite-moving1), maker's state; handed to an independent review on 2026-12-18T17:12Z; nothing is accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+     "note": "first moving-plate set: FIX NEEDED. R01-01 Medium: 'air moves with you' arrives at 8.08 s instead of 6.96 s, so es01 must_show 3 is not met for the air tag. Lows: title shrink earlier than timing v5's cue; three-frame cross-over of the title; spaced hyphen; lit planet smaller than the geometric disc."
     }
    }
   },
@@ -347,14 +347,14 @@
    }
   },
   "37": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (maker_handback rows of 18 December)",
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
    "builds": {
     "50069e19bb920e86ee25da8e96888c467677493df707cc9a66633828c5f42b79": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
-     "note": "first build on a moving plate (media/composite-moving1), maker's state; handed to an independent review on 2026-12-18T17:12Z; nothing is accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+     "note": "first moving-plate set: FIX NEEDED. R37-01 Medium: the inset's colours and fill state contradict shot 38 across the direct cut. Lows: leader ends off the limb; crop near-centred where the plan asks upper-left; spin arrow faint at 390 px. es09 parts met; R04 movement COMPARABLE on this shot."
     }
    }
   },
@@ -579,14 +579,16 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
   },
   "59": {
-   "status": "WITH_REVIEWER",
-   "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (maker_handback rows of 18 December)",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "0c28b57856da0eb78d89dd46777ba364d777a61c2e97aa5978e771151fcbb9d4"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
    "builds": {
     "0c28b57856da0eb78d89dd46777ba364d777a61c2e97aa5978e771151fcbb9d4": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
-     "note": "first build on a moving plate (media/composite-moving1), maker's state; handed to an independent review on 2026-12-18T17:12Z; nothing is accepted"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+     "note": "first moving-plate set: ACCEPT AS A CLIP, Lows only (spaced hyphen in 'time-lapse'; credit breaks as 'not a / photograph'; 21 words on a 2.9 s shot; green inland water in the plate still visible). es14 met; R04 movement COMPARABLE on this shot. A tidied build may replace it after a narrow re-check."
     }
    }
   },

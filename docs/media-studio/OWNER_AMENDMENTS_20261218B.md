@@ -367,3 +367,14 @@ stop level, a preservation ruling for rendered frames, a spending cap, a quality
 P0 action" paragraph describes the state at 15:47 UTC; the render had resumed at frame 286 by 15:51 UTC, and the rule itself
 says to continue from the actual verified state. Point 5's wider work (the storage guard, reservation, cleanup and recovery
 path with its failure drills) is Codex's on its own branch; root reviews and integrates it.
+
+## Q. Mac restarted; recovery and resume of the clip render (owner, 18 December 2026, about 17:32 UTC)
+
+My Mac has been restarted. Autonomously coordinate the session recovery, verify storage availability, preserved production assets, runtime, input hashes and exclusive rendering ownership. Resume from the first missing frame without regenerating completed frames. Continue the remaining rendering and all P0 work in parallel under the standing autonomous storage-management directive.
+
+Root's note (not the owner's words). The restart is the one step root had put to the owner. The instruction sets the order of
+the recovery (verify, then resume at the first missing frame) and widens no authority: the exclusive renderer and the capacity
+on that computer stay Codex's, root reads there and deletes nothing, no completed frame is regenerated, no host is mixed inside
+a clip, and the guard's stop level, the pins, the spending caps and every quality threshold are unchanged. Root's read-only
+reading at 2026-12-18T17:33:24Z: boot at 17:30:50Z, 18,407,584 KiB free on the data volume, no swap in use, no local snapshot,
+no render process running. The request to verify and resume from frame 314 went to Codex in pull request 136 comment 7848313708.
