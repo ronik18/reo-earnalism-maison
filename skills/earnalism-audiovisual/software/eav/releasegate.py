@@ -22,13 +22,14 @@ import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 SCHEMA = "eav.release-decision/1"
 CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 3                       # music provenance + final publication contract; older decisions are stale
+RULES = 4                       # reviewed open-weight music basis; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -47,6 +48,7 @@ SOUND_KINDS = ("music", "sound")
 CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
 PLATFORMS = ("youtube", "instagram")
 GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
+OPEN_WEIGHT_BASIS = "open_weights_no_extra_output_commercial_restriction_identified"
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 def _canonical_repo(module_file):
     """Anchor supported canonical/mirror installs to the canonical skill, never a nearby policy."""
@@ -296,12 +298,14 @@ def _text(value) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _generation_problems(reader, ident, rec):
-    """The generation record of a model-made sound: model id and revision, weight hashes, seed, prompt, steps and the
-    output's sha256, read from the file the row names."""
+def _generation_problems(reader, ident, rec, output_sha256=None):
+    """Check the actual model receipt, not a licence label or a candidate revision."""
     p = reader.path(str(rec.get("path") or "")) if isinstance(rec, dict) else None
     try:
-        doc = json.loads(p.read_text(encoding="utf-8")) if p else None
+        raw = p.read_bytes() if p else b""
+        if hashlib.sha256(raw).hexdigest() != (rec.get("sha256") if isinstance(rec, dict) else None):
+            return [f"{ident}: the generation record changed since it was recorded"]
+        doc = json.loads(raw)
     except (OSError, ValueError):
         doc = None
     if not isinstance(doc, dict):
@@ -309,11 +313,144 @@ def _generation_problems(reader, ident, rec):
     if "model" not in doc and "repo" in doc:
         doc = {**doc, "model": doc["repo"]}
     bad = [k for k in GENERATION_KEYS if doc.get(k) in (None, "", [], {})]
-    if isinstance(doc.get("weight_sha256"), dict) and not all(_SHA.match(str(v)) for v in doc["weight_sha256"].values()):
+    weights = doc.get("weight_sha256")
+    if not isinstance(weights, dict) or not weights or any(
+            not _text(name) or name != name.strip() or any(ord(c) < 32 for c in name)
+            or not isinstance(digest, str) or not _SHA.fullmatch(digest) or digest == "0" * 64
+            for name, digest in weights.items()):
         bad.append("weight_sha256")
-    if not _SHA.match(str(doc.get("output_sha256"))) and "output_sha256" not in bad:
+    output = doc.get("output_sha256")
+    if not isinstance(output, str) or not _SHA.fullmatch(output) or output == "0" * 64 or (output_sha256 is not None and output != output_sha256):
         bad.append("output_sha256")
-    return [f"{ident}: the generation record lacks {', '.join(sorted(set(bad)))}"] if bad else []
+    revision = doc.get("revision")
+    # Reject mutable Git refs and explicit absence/sentinel values. A version token
+    # passing this syntax check still needs actual, hash-bound provenance review.
+    if not _text(revision) or revision != revision.strip() or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+:-]*", revision) \
+            or revision.casefold() in ("head", "unknown", "unverified", "latest", "main", "master", "default", "none", "null", "na",
+                "n/a", "n.a.", "not-applicable", "not_available", "resolved-at-run-time", "resolved_at_runtime") \
+            or (isinstance(revision,str) and re.match(r"(?:head|latest|unknown|unverified|tbd|todo|current|stable)(?:$|[-_.:])", revision, re.I)) \
+            or revision in ("0" * 40, "0" * 64):
+        bad.append("revision")
+    if "resolved_repository" in doc or "repo" in doc:
+        repository = doc.get("resolved_repository",doc.get("repo"))
+        if not _text(repository) or not isinstance(revision,str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+            bad.append("revision")
+    if not _text(doc.get("model")) or doc["model"].strip().casefold() in ("unknown", "unverified", "none", "null", "n/a"):
+        bad.append("model")
+    if type(doc.get("seed")) is not int or doc["seed"] < 0:
+        bad.append("seed")
+    if type(doc.get("steps")) is not int or doc["steps"] <= 0:
+        bad.append("steps")
+    if not _text(doc.get("prompt")):
+        bad.append("prompt")
+    return [f"{ident}: the generation record lacks valid {', '.join(sorted(set(bad)))}"] if bad else []
+
+
+def _open_weight_provenance(reader, row, ident, authorization):
+    """Only the reviewed open-weight alternative needs retained self-hosted run lineage.
+
+    These are consistency checks on evidence, not authentication of a document's
+    author or proof that a licence assertion is legally or scientifically true.
+    """
+    opens = []
+    rec = row.get("generation_record")
+    try:
+        raw = reader.path(rec["path"]).read_bytes()
+        doc = json.loads(raw) if hashlib.sha256(raw).hexdigest() == rec["sha256"] else None
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        doc = None
+    if not isinstance(doc,dict):
+        return [f"{ident}: reviewed basis lacks a bound generation record"]
+    operator = doc.get("operator")
+    if not _text(operator) or operator.strip().casefold() in ("unknown","unverified","none","null","n/a","tbd"):
+        opens.append(f"{ident}: actual generation operator is not recorded")
+    elif not isinstance(authorization,dict) or not _text(authorization.get("by")) or authorization["by"].strip().casefold() == operator.strip().casefold():
+        opens.append(f"{ident}: commercial assessment must be independent of the actual generation operator")
+    mode = "self_hosted_open_weights"
+    if doc.get("execution_mode") != mode or not isinstance(authorization,dict) or authorization.get("execution_mode") != mode:
+        opens.append(f"{ident}: reviewed basis requires evidenced self_hosted_open_weights execution")
+    licence = row.get("licence_evidence")
+    if row.get("licence") not in ("Apache-2.0","MIT","BSD-2-Clause","BSD-3-Clause","ISC") or not isinstance(licence,dict) or licence.get("spdx_id") != row.get("licence"):
+        opens.append(f"{ident}: reviewed open-weight basis needs matching supported SPDX licence evidence")
+    repository = doc.get("resolved_repository",doc.get("repo",doc.get("model")))
+    revision = doc.get("revision")
+    if not isinstance(repository,str) or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repository) \
+            or not isinstance(revision,str) or not re.fullmatch(r"[0-9a-f]{40}",revision) or revision == "0"*40:
+        opens.append(f"{ident}: reviewed basis needs the actual repository and immutable 40-hex revision")
+    else:
+        raw_url = licence.get("url") if isinstance(licence,dict) else None
+        try:
+            url = urlsplit(raw_url if isinstance(raw_url,str) else "")
+        except ValueError:
+            url = urlsplit("")
+        prefixes = ("/"+repository+"/resolve/"+revision+"/", "/"+repository+"/blob/"+revision+"/")
+        decoded_path = unquote(url.path)
+        if url.scheme != "https" or url.netloc != "huggingface.co" or url.query or url.fragment \
+                or any(part in (".","..") for part in decoded_path.split("/")) or "\\" in decoded_path or not any(
+                url.path.startswith(prefix) and len(url.path)>len(prefix) for prefix in prefixes):
+            opens.append(f"{ident}: licence body is not pinned to the same first-party HF repository/revision")
+    ref = doc.get("run_manifest")
+    missing = _bound_file(reader,ident,"the actual generation run manifest",ref)
+    opens += missing
+    manifest = None
+    if not missing:
+        try:
+            raw = reader.path(ref["path"]).read_bytes()
+            manifest = json.loads(raw) if hashlib.sha256(raw).hexdigest() == ref["sha256"] else None
+        except (OSError,ValueError,TypeError,KeyError,AttributeError):
+            pass
+    if not isinstance(manifest,dict) or manifest.get("schema") != "earnalism.audiovisual-outputs.v1" or manifest.get("status") != "COMPLETE":
+        opens.append(f"{ident}: actual run manifest is missing, changed or not COMPLETE")
+    else:
+        model = manifest.get("model")
+        if not isinstance(model,dict) or model.get("repo") != repository or model.get("revision") != revision or model.get("weight_sha256") != doc.get("weight_sha256"):
+            opens.append(f"{ident}: actual run model/revision/weight hashes differ from the generation record")
+        output = doc.get("output_file")
+        outputs = manifest.get("outputs")
+        if not _text(output) or Path(output).is_absolute() or ".." in Path(output).parts or not isinstance(outputs,dict) or outputs.get(Path(output).name) != doc.get("output_sha256"):
+            opens.append(f"{ident}: actual run manifest does not bind the named generated output digest")
+    return opens
+
+
+def _reviewed_commercial_basis(reader, row, ident):
+    """A bounded terms assessment is not an Apache grant over every output or an ownership claim.
+
+    Reuse the existing independent rights decisions. The publication-contract helper
+    additionally checks their bodies, reviewer independence, dates and distribution.
+    """
+    if row.get("commercial_use_basis") != OPEN_WEIGHT_BASIS:
+        return "HOLD", [f"{ident}: no supported reviewed commercial-use basis or explicit commercial_use_clause"]
+    status, opens = "PASS", []
+    licence = row.get("licence_evidence")
+    scope = row.get("rights_scope")
+    if not isinstance(licence, dict) or licence.get("full_text_verified") is not True or not all(
+            _text(licence.get(k)) for k in ("url", "issuer", "fetched_at", "version")) or not _text(row.get("licence_read_at")):
+        opens.append(f"{ident}: reviewed basis needs the actual primary licence/card body, source, version and read date")
+    scope_sha = hashlib.sha256(json.dumps({k: v for k, v in scope.items() if k != "review"}, sort_keys=True,
+        ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest() if isinstance(scope, dict) else None
+    if not isinstance(row.get("sha256"), str) or not _SHA.fullmatch(row["sha256"]):
+        opens.append(f"{ident}: reviewed basis needs the actual output asset sha256")
+    reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+    for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+        review = reviews.get(name)
+        result, missing = _decision(reader, review, ident + " " + name, "rights/assets.json")
+        status, opens = _worst([status, result]), opens + missing
+        if not isinstance(review, dict) or not isinstance(licence, dict) or scope_sha is None or any((
+                review.get("asset_sha256") != row.get("sha256"),
+                review.get("licence_sha256") != licence.get("sha256"),
+                review.get("rights_scope_sha256") != scope_sha)):
+            opens.append(f"{ident}: {name} does not bind the current asset/licence/scope")
+    authorization = reviews.get("commercial_authorization")
+    rec = row.get("generation_record")
+    if not isinstance(authorization, dict) or authorization.get("basis") != OPEN_WEIGHT_BASIS or not isinstance(rec, dict) \
+            or authorization.get("generation_record_sha256") != rec.get("sha256") or not isinstance(licence, dict) \
+            or any(authorization.get("licence_" + k) != licence.get(k) for k in ("url", "issuer", "fetched_at", "version")):
+        opens.append(f"{ident}: commercial assessment does not bind this basis, actual generation receipt and licence version")
+    opens += _open_weight_provenance(reader,row,ident,authorization)
+    exclusive = reviews.get("exclusive_claims")
+    if row.get("exclusive_claim") is not False or not isinstance(exclusive, dict) or exclusive.get("result") != "not_claimed":
+        opens.append(f"{ident}: reviewed open-weight use must not assert exclusive output rights")
+    return _worst([status, "HOLD" if opens else "PASS"]), opens
 
 
 def _origin_problems(reader, row, ident):
@@ -365,6 +502,14 @@ def _origin_problems(reader, row, ident):
         return status, opens
     if origin == "script_synthesised":
         more = _bound_file(reader, ident, "the generating script", row.get("generating_script"))
+        if not more:
+            script = row["generating_script"]
+            try:
+                raw = reader.path(script["path"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != script["sha256"] or not raw.strip():
+                    more.append(f"{ident}: the generating script is empty or changed since review")
+            except OSError:
+                more.append(f"{ident}: the generating script is unreadable")
         if claim not in ("dedicated_cc0", "owner_authorised_use"):
             more.append(f"{ident}: a script-made sound needs ownership_claim dedicated_cc0 or owner_authorised_use")
         words = row.get("owner_words")
@@ -376,9 +521,10 @@ def _origin_problems(reader, row, ident):
     rec = row.get("generation_record")
     more += _bound_file(reader, ident, "the generation record", rec)
     if not more:
-        more += _generation_problems(reader, ident, rec)
-    if row.get("commercial_use") == "yes" and not _text(row.get("commercial_use_clause")):
-        more.append(f"{ident}: the licence clause that allows commercial use is not quoted (commercial_use_clause)")
+        more += _generation_problems(reader, ident, rec, row.get("sha256"))
+    if row.get("commercial_use") == "yes" and (row.get("commercial_use_basis") is not None or not _text(row.get("commercial_use_clause"))):
+        basis_status, basis_opens = _reviewed_commercial_basis(reader, row, ident)
+        status, more = _worst([status, basis_status]), more + basis_opens
     cid = row.get("content_id")
     if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
             or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
@@ -976,7 +1122,7 @@ def revalidate_sources(title_root, fetch=None, now=None):
     No retries, paid API requests, account credentials or automatic disputes.
     Existing scheduling may call this function; it does not start a second scheduler.
     """
-    from urllib.parse import urlsplit, parse_qsl, unquote
+    from urllib.parse import unquote, urlsplit, parse_qsl, unquote
     from urllib.request import Request, urlopen
     from .publication_contract import _time, _hash
     allowed = {"support.google.com", "www.youtube.com", "developers.google.com", "about.fb.com",
