@@ -1,0 +1,14 @@
+{
+  "schema": "eav.private-upload-receipt/1",
+  "name": "compliance-r04-primary-evidence-v2",
+  "sha256": "11f84a5d71a82fd235a759cbf515bcaf62cf3547e75db1dc0f0e5c7d7839e1ad",
+  "bytes": 95621120,
+  "ciphertext_sha256": "80b69b5d45dd1f35a63bdecd4fadd706fefc5ababfb978d67f6b307dd0537c33",
+  "source_comment": 7835227819,
+  "attempts": 1,
+  "status": "UPLOADED",
+  "at": "2026-12-18T08:42:10.771006+00:00",
+  "principal_hash_verification": "PENDING",
+  "http_status": 200,
+  "one_time_private_key": "Removed after bothauthorizeduploads succeeded; no decryptedlistwritten"
+}

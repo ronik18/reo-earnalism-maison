@@ -1,0 +1,45 @@
+[
+  {
+    "name": "day_8192.png",
+    "mode": "RGB",
+    "size": [
+      8192,
+      4096
+    ],
+    "file_sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+    "decoded_native_mode_sha256": "830e4a0e591cfac1da36ade2e3fd082df2305b378a067c7b9242ac9d98bd451d",
+    "principal_decoded_sha256": "830e4a0e591cfac1da36ade2e3fd082df2305b378a067c7b9242ac9d98bd451d",
+    "equal": true
+  },
+  {
+    "name": "water_mask.png",
+    "mode": "L",
+    "size": [
+      8192,
+      4096
+    ],
+    "file_sha256": "482bd732fa34da65abe1da925df12c8d35b789f997ff66d718b28f19fcff1aec",
+    "decoded_native_mode_sha256": "c8dad674499c904b097a0473563c637e5cbed72bf67f9449c5923227f526040e",
+    "principal_decoded_sha256": "14f0fc7f93fb1fdd6536b1d93e269cc82638d178bdb24f8b53caaeed86526313",
+    "equal": false
+  },
+  {
+    "name": "night_soft.png",
+    "mode": "L",
+    "size": [
+      3840,
+      1920
+    ],
+    "file_sha256": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5",
+    "decoded_native_mode_sha256": "7a696ad8862c02e5012037f15aea3bcbf979140746e75c62491e5c2254ecc5e5",
+    "principal_decoded_sha256": "7a696ad8862c02e5012037f15aea3bcbf979140746e75c62491e5c2254ecc5e5",
+    "equal": true
+  },
+  {
+    "role": "productionreplacementwater",
+    "file_sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+    "decoded_native_mode_sha256": "14f0fc7f93fb1fdd6536b1d93e269cc82638d178bdb24f8b53caaeed86526313",
+    "equal": true,
+    "source": "Previouslyexistingpinnedcopy; qualificationinputrecordunchanged; allthreeproductiondecodedinputs matchprincipal7834708970"
+  }
+]

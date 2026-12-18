@@ -1,0 +1,147 @@
+{
+  "schema": "eav.second-host-motion-run/1",
+  "status": "STOPPED_RECONCILE_BEFORE_RESUME",
+  "authority": "PR136 comment7835227819; MV3 exclusively assigned, cloudMV1 only; prior7834708970 confirms MV3removed from cloudqueue",
+  "clip": "MV3",
+  "frames_requested": [
+    1,
+    48
+  ],
+  "whole_clip_assignment": [
+    1,
+    430
+  ],
+  "source_code": "a3e0e564",
+  "shot_sha256": "5fb3c6d48f529e54188a4cb818c24e8d5a11c40e4c29b6dc82b11655f4d269d1",
+  "input_pins": {
+    "day_8192.png": {
+      "sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+      "decoded_sha256": "830e4a0e591cfac1da36ade2e3fd082df2305b378a067c7b9242ac9d98bd451d",
+      "mode": "RGB",
+      "size": [
+        8192,
+        4096
+      ]
+    },
+    "water_mask.png": {
+      "sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+      "decoded_sha256": "14f0fc7f93fb1fdd6536b1d93e269cc82638d178bdb24f8b53caaeed86526313",
+      "mode": "L",
+      "size": [
+        8192,
+        4096
+      ]
+    },
+    "night_soft.png": {
+      "sha256": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5",
+      "decoded_sha256": "7a696ad8862c02e5012037f15aea3bcbf979140746e75c62491e5c2254ecc5e5",
+      "mode": "L",
+      "size": [
+        3840,
+        1920
+      ]
+    },
+    "cloud_combined_2048.tif": {
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "decoded_sha256": "dd6681f9eb6de2ddecae100429a5aa759055138d36116d58dcd8698fa6b43825",
+      "mode": "RGB",
+      "size": [
+        2048,
+        1024
+      ]
+    }
+  },
+  "code_pins": {
+    "atmosphere_pass.py": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61",
+    "fetch_earth_data.py": "b85e9d17f7480585d6af24de5546267e255396d148fe0287cdccc321cd488caf",
+    "day_length_chart.py": "6479cf3e5d481781e96997e3903d7d2af673ca65b9937a84d5c3874fee73bd3c",
+    "derive_sea_ice.py": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887",
+    "derive_day_8k.py": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15",
+    "derive_water_mask.py": "3114b5eec3b69fc3164ca728f5ad85e05117bf5ab92335b956963fee1d6532cc",
+    "fetch_earth_map.py": "b9d99eacc53bc5df051ad242d51c54056bc08f90f9599d4bf3173f52e5850c91",
+    "prepare_earth_data.py": "0f74fc1d4817f06a268fbe7e6189b6fbcde4568c63ae32263c3c08a8ba88bfc8",
+    "check_registration.py": "d6e08008244ff918b9f3a5702f655a061010dd9fc6102385ce100ca9867f53cd",
+    "author_shots.py": "50a002a642afd258f017d21601d4c8cdfa67df6fa9f88dbca3ec983f9dfc76bb",
+    "clean_cloud_map.py": "2a1a127171206112caa01a42509710b19be6112f425dddd2554a71cd844d1ccc",
+    "earth_spec.py": "17cf8590a3a12adac65996a633972f3747504bb684bbb91aff53e63b7a760f4f",
+    "derive_night_soft.py": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9",
+    "limb_spec.py": "5e1b108925cba60513303f500a93d708820d8a131bc622f6d4af9dadd092b855",
+    "derive_cloud_map.py": "9be984c978f0580843b36370d1231a88af5834dced55cfef854b737c5418afc9",
+    "limb_atmosphere.py": "50e8ccb33bf3ac13a925359298ba0bf3e3206808140b8b1e4177a08b53ddd5cc",
+    "earth_scene.py": "5866a34b202be165a683a2c5ef3a1b53aeba803e2b43410168c2e4db4ae0e470",
+    "earth_spin.py": "de8cdf526745be50455f84410d2d9ab312d1a1698cac7385e495b508fbae07ec"
+  },
+  "started_at": "2026-12-18T08:48:21.241964+00:00",
+  "frames": {
+    "1": {
+      "PNG_sha256": "a10a4fd70cd4e4c50a27970c97488b71b208fb5253deb548126b25a9f7a4ff33",
+      "RGB_sha256": "21b487d21286cf3a122bfad1847c3b19f25d28112286ff8d3fb4b07671250818",
+      "bytes": 2160870,
+      "timing": {
+        "frame": 1,
+        "t_s": 0.0,
+        "seconds": 60.14,
+        "w": 2560,
+        "h": 1440,
+        "samples": 48,
+        "engine": "CYCLES-CPU",
+        "layers": [
+          "surface",
+          "clouds",
+          "cloud_shadows",
+          "lighting"
+        ],
+        "surface_seconds": 60.14,
+        "atmosphere_seconds": 105.15,
+        "pipeline": "surface EXR + analytic atmosphere + AgX"
+      }
+    },
+    "2": {
+      "PNG_sha256": "29e4d80cdabab1d0035588c0f5c4b8db3d351d0bd162cf1ddd93911ad50d4eda",
+      "RGB_sha256": "b49d99f38c57b9ffa74ea2858c1f213d389c1e3638d4868a6d3d8ca5519d63f2",
+      "bytes": 2160670,
+      "timing": {
+        "frame": 2,
+        "t_s": 0.0417,
+        "seconds": 57.93,
+        "w": 2560,
+        "h": 1440,
+        "samples": 48,
+        "engine": "CYCLES-CPU",
+        "layers": [
+          "surface",
+          "clouds",
+          "cloud_shadows",
+          "lighting"
+        ],
+        "surface_seconds": 57.93,
+        "atmosphere_seconds": 1.8,
+        "pipeline": "surface EXR + analytic atmosphere + AgX"
+      }
+    }
+  },
+  "accepted": false,
+  "admission": "Principal independently comparing qualification frame; not claimed admitted",
+  "bounded_run_limit_seconds": 4200,
+  "paid_calls": 0,
+  "qualified_frame430_not_reused": "Original qualification used different water-mask decode; production uses the exactmatchingexisting pinned map. No original/source file changed. Finalframe430 requires consistentproductioninputs.",
+  "intermediate_cleanup": "Only this run surface/linear/coverage intermediates after corresponding validPNG and timingrecord; PNGs neverdeleted here",
+  "pid": 74800,
+  "last_completed_at": "2026-12-18T08:52:38.852295+00:00",
+  "completed_count": 2,
+  "stopping_reason": "LOW_DISK_HEADROOM",
+  "return_code": -15,
+  "elapsed_seconds": 319.8498586250935,
+  "finished_at": "2026-12-18T08:53:41.090609+00:00",
+  "peak_observed_scratch_bytes": 66464615,
+  "min_free_bytes": 6381264896,
+  "inputs_unchanged": true,
+  "independent_motion_acceptance": false,
+  "resume_status": "BLOCKED: actualfreebelow6GiB; noautomaticretry; owneraskedtofree3GB, existingcloudfallbackneedsregistryreconciliation",
+  "remaining_frame_CPU_estimate": {
+    "frames": 666,
+    "one_warm_observation_seconds": 59.73,
+    "approximate_hours": 11.05,
+    "limit": "ONEwarmframe, notmedian; excludescoldstarts,transfer,assembly,review andhostrecovery"
+  }
+}

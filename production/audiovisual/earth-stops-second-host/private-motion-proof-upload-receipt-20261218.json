@@ -1,0 +1,14 @@
+{
+  "schema": "eav.private-upload-receipt/1",
+  "name": "earth-mv3-frame430-qualification",
+  "sha256": "3543af4a3d9ca6ff176c3ae06e3aeb455128d2b9f15d7ff30e9928b974df0a8f",
+  "bytes": 2120625,
+  "ciphertext_sha256": "80b69b5d45dd1f35a63bdecd4fadd706fefc5ababfb978d67f6b307dd0537c33",
+  "source_comment": 7835227819,
+  "attempts": 1,
+  "status": "UPLOADED",
+  "at": "2026-12-18T08:42:21.225334+00:00",
+  "principal_hash_verification": "PENDING",
+  "http_status": 200,
+  "one_time_private_key": "Removed after bothauthorizeduploads succeeded; no decryptedlistwritten"
+}

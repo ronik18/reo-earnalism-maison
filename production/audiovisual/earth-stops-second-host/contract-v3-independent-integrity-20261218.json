@@ -1,0 +1,26 @@
+{
+  "schema": "eav.independent-contract-freeze-verification/1",
+  "at": "2026-12-18T08:53:34.649202+00:00",
+  "source_commit": "8f5a9e8fb75e3b737c5b047e8b3fc76a6e388b9a",
+  "checks": {
+    "v3_frozen_digest_matches": true,
+    "v2_frozen_digest_matches": true,
+    "v3_digest_matches_reported": true,
+    "supersedes_binds_v2": true,
+    "no_requirement_removed": true,
+    "unchanged_scorecard": true,
+    "unchanged_gates": true,
+    "unchanged_budget": true,
+    "unchanged_rejection_criteria": true
+  },
+  "canonical_check_frozen_problems": [],
+  "v3_requirements": 42,
+  "new_requirements": [
+    "R-E6",
+    "R-E7"
+  ],
+  "actual_media_acceptance": false,
+  "scope": "Hash/supersedes/corethreshold/gate/budget/rejection integrity and actual canonical frozen check; not a new third complete semantic review, not a film acceptance",
+  "full_v1_v2_v3_chain_materialized": true,
+  "verification_attempt_note": "Initial isolated copy lackedv1; retrieved exactsourcev1 to verify the complete ancestry, no contract edits"
+}
