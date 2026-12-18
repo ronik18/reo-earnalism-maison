@@ -64,6 +64,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T12:10Z",
    "reason": "revision 2b is the build the independent re-review judged COMPARABLE on R-ref-R02 with the encode defect closed and only Low findings left (R23-01 to R23-06, tracked, not re-made); docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md"
+  },
+  "56": {
+   "sha256": "2d5220ff2b20c02670b6a464846f26d22c9f3c11481936cfb82373e48f9d6a18",
+   "folder": "composite-rollout1-rev2c",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T13:57Z",
+   "reason": "revision 2c is the build the independent re-check found identical to revision 2b outside the two changed regions (so its COMPARABLE verdict on R-ref-R02 carries over on pixel identity), with both Mediums closed (R56-01 panel 26.0 px clear at the floor, S56-03 two statements) and only Low findings left; the rows count (R56-06) is settled by root's ruling on the lane's row rule and stays flagged for a person's real-time viewing; docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md"
   }
  },
  "colour": {
