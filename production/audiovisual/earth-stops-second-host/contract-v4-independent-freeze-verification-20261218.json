@@ -1,0 +1,118 @@
+{
+  "schema": "eav.independent-freeze-verification/1",
+  "canonical_commit": "c71e930f06bdbdd11df2a65dde68511b9f2f3678",
+  "verdict": "VERIFIED_BOUNDED_FREEZE_INTEGRITY_AND_RECORDED_AUTHORITY",
+  "independent_auditor": "Codex assembly_review; root reviewed hash-bound receipt",
+  "audit_receipt_sha256": "955fe875412b783f2a6910c65558e03615809675c6d5854fe0441ad8bfd132cb",
+  "scope": "Contract integrity and declared changes only. No picture, motion, audio, rights or publication acceptance.",
+  "sources": [
+    {
+      "path": "production/audiovisual/earth-stops/prove/contract-v1.json",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/contract-v1.json",
+      "sha256": "31f3ef145f44b8f258166dec25797f432f33c1186e02cd25c28b4026ac507a15",
+      "bytes": 57803
+    },
+    {
+      "path": "production/audiovisual/earth-stops/prove/contract-v2.json",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/contract-v2.json",
+      "sha256": "5067e327f8ece55f56700025f8ce07bd1ec7f66faec7f24b276e0ff030783be3",
+      "bytes": 67276
+    },
+    {
+      "path": "production/audiovisual/earth-stops/prove/contract-v3.json",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/contract-v3.json",
+      "sha256": "00278967d8baafce98f69786f28cc50ed6b25a1795b7b0bf15655d8fd80a22cb",
+      "bytes": 88725
+    },
+    {
+      "path": "production/audiovisual/earth-stops/prove/contract-v4.json",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/contract-v4.json",
+      "sha256": "2cf38001d1eb385caef7637b6897b0ccb22e406ce0f7d92c8150424f0775c247",
+      "bytes": 99862
+    },
+    {
+      "path": "production/audiovisual/earth-stops/prove/make_contract_v4.py",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/make_contract_v4.py",
+      "sha256": "32b473bd349e9368d2810e085f998ed53c82f0b564a9b1bb96794a83c5a0073f",
+      "bytes": 21597
+    },
+    {
+      "path": "production/audiovisual/earth-stops/prove/test_contract_v4.py",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/production/audiovisual/earth-stops/prove/test_contract_v4.py",
+      "sha256": "8593e01e158c5ebb13b7fd46c1bd56ac66e35480eb336e0c31efa7c886e6be3e",
+      "bytes": 13381
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/prove.py",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/skills/earnalism-audiovisual/software/eav/prove.py",
+      "sha256": "6e2e0e1b1f6219eb60424c025020b06d872a0ff8690cf07cf50b078819f5dd26",
+      "bytes": 114364
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/sections.py",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/skills/earnalism-audiovisual/software/eav/sections.py",
+      "sha256": "9a155191faacd9aca747dd8f3f646696b2326831b248c6b897244fa760edf418",
+      "bytes": 19758
+    },
+    {
+      "path": "docs/media-studio/OWNER_AMENDMENTS_20261218B.md",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/docs/media-studio/OWNER_AMENDMENTS_20261218B.md",
+      "sha256": "a711d5fb49e6e391fa9be196af52a65b01c06868fa84e16de05818551352bdde",
+      "bytes": 19190
+    },
+    {
+      "path": "docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-8.md",
+      "url": "https://github.com/ronik18/reo-earnalism-maison/blob/c71e930f06bdbdd11df2a65dde68511b9f2f3678/docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-8.md",
+      "sha256": "dfe16f8f4140e4d9fea6a4d2274ae0d3e5af0363a1fd2ff7a400ae7bf6798dc5",
+      "bytes": 9062
+    }
+  ],
+  "contract_v4_raw_sha256": "2cf38001d1eb385caef7637b6897b0ccb22e406ce0f7d92c8150424f0775c247",
+  "contract_v4_prove_contract_sha256": "d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3",
+  "freeze_at": "2026-12-18T10:29:19Z",
+  "offline_verification": {
+    "existing_prove_check_frozen": "v1/v2/v3/v4 all return []",
+    "existing_prove_validate_contract": "v1/v2/v3/v4 all return []",
+    "existing_v4_tests": "14 passed in0.44s; independently executed by assembly_review",
+    "root_personally_repeated_tests": false
+  },
+  "prior_snapshot_comparison": {
+    "prior_commit": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48",
+    "v2_unchanged_git_blob": "f475119c",
+    "v2_raw_sha256": "5067e327f8ece55f56700025f8ce07bd1ec7f66faec7f24b276e0ff030783be3",
+    "v3_unchanged_git_blob": "e8179619",
+    "v3_raw_sha256": "00278967d8baafce98f69786f28cc50ed6b25a1795b7b0bf15655d8fd80a22cb",
+    "scope_limit": "Exact two canonical snapshots, not an assertion over all history"
+  },
+  "semantic_result": {
+    "old_requirements_identical": 40,
+    "old_requirement_count": 42,
+    "changed_existing_rows": [
+      "R-ref-R04 procedure/attributes/framing/authority",
+      "R-E5 caption exception"
+    ],
+    "new_mandatory_row": "R-E8",
+    "all_42_existing_thresholds_unchanged": true,
+    "R04_text_and_threshold_character_equal": true,
+    "R04_named_attributes": 6,
+    "movement_needs_actual_moving_footage": true,
+    "insufficient_evidence_never_PASS": true,
+    "declared_relaxations_equal_validate_supersession_entries": 3,
+    "owner_N_conditions_present": 8,
+    "scorecard_thresholds": [
+      90,
+      80
+    ],
+    "existing_gates_unchanged": 14,
+    "existing_rejections_unchanged": 16,
+    "budget_factual_source_other_reference_gates_unchanged": true,
+    "direction_amendment_8_agrees": true
+  },
+  "limits": [
+    "Published owner authority was read from canonical sectionsM/N; no new approval is inferred.",
+    "R-E8 adds source/caption/crop-only/finished-encode/phone/cut/first-viewer/credit/commercial-region requirements; evidence must still pass.",
+    "No actual AV playback or rights clearance was performed by this freeze audit."
+  ],
+  "paid_generation_calls": 0,
+  "canonical_source_modified": false
+}
