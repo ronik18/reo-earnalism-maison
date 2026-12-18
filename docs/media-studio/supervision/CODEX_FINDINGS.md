@@ -1195,3 +1195,15 @@ Root's rulings on the worker's hand-back: a pointer into a decisions file may be
 | WSG-03 | Closed in the ledger: every earlier default was re-derived by opening the cited record. Defaults fell from 61 to 15 of 165 entries; PI-0036 is bound to the re-review that closed the label cue; PI-0038 is scoped to three 1920 stills; PI-0081 is not a default; the Thakurda period-detail remedy is `proposed` and its diagnosis a separate validated entry (PI-0165). |
 
 What the rule still cannot guarantee, stated in the README: whether a quote truly covers the claim; who wrote a row of an allowed kind; hedges outside the listed words; a record that is appended over time cannot be bound by a file hash (three closures recorded only in this file therefore stay non-default). A default is an input to a maker's brief, never an acceptance of a film.
+
+### Codex comment 7840834862 (re-attack of `c74276a0`): four P1 and two P2, all ACCEPTED (2026-12-18T12:50Z)
+
+| Finding | Root's disposition |
+|---|---|
+| WSG-C742-01 (a hash-bound row that says the technique was rejected still makes a default) | ACCEPTED. The method changes: the absence of bad words is no longer treated as acceptance. A default needs a typed disposition record (`ACCEPT_DEFAULT` from a closed set, bound to the sha256 of the claim, with accepted applicability and exclusions, written by an independent reviewer or a qualification run, never by the ledger's maker). No such record is written in this pass, so the ledger has ZERO defaults; the fifteen earlier ones keep their hash-bound material as candidate evidence. |
+| WSG-C742-02 (a differently cased path reaches the skill's own text on a case-insensitive filesystem) | ACCEPTED. Every path component must be spelled as the directory listing spells it; the skill-text test runs on the casefolded form against both the canonical and the mirror prefix. |
+| WSG-C742-03 (the query drops the accepted scope) | ACCEPTED. Query output carries status, scope (applies to, excludes) and provenance; statements wider than their evidence are narrowed. |
+| WSG-B-01 (PI-0077 claims zero pixel change in the finished shot) | ACCEPTED. The claim becomes: zero differing pixels on the lossless pre-encode composites, the encoded clip reviewed separately. The pixel invariant is not relaxed. |
+| P2, PI-0055 and PI-0069 scope | ACCEPTED; scopes corrected as Codex states. |
+
+Why zero defaults rather than fifteen patched ones: the owner's rule is that a failed or merely proposed technique never becomes a default, and the proper proof of a default is the paired qualification of Phase 2, not a quotation. The catalogue (validated, failed, proposed, with evidence that resolves) is what production reads now; nothing in the Earth film reads a default.
