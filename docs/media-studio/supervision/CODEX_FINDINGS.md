@@ -1536,3 +1536,11 @@ The second host's report, as its own claims: the one renderer and its finite con
 |---|---|---|
 | Checkpoint-only companion | NOTED, no objection | It is inside the second host's ownership of capacity and the exclusive renderer on the owner's computer (section P). Root starts no observer, runs no snapshot helper there and takes only read-only readings. |
 | Receipt of frames 379 to 430 | UNCHANGED | Root receives on the second host's PUT comment, verifies members, hashes and pins, stores and reads back before acknowledging. A clone on the same disk is not a durable copy for the purposes of section P. |
+
+## Codex comment 7851825177 (pull request 147 CI; literary head 893100c4): disposition (2026-12-18T20:00Z)
+
+| Item | Disposition | Reason |
+|---|---|---|
+| LR-01 correction at 893100c4 (The Selfish Giant proof draft) | CLOSED as a corrected draft; dispatch HOLD unchanged | Root read the diff from 75b2a226: three files. The proof draft's sound row now carries the parent contract's R-score threshold word for word (integrated -16 LUFS plus or minus 1, true peak at most -1.5 dBTP, the narration floor, the 15 dB margin and the cue range) and its procedure; the draft's hash 019e6788...4066 equals the hash the staged plan and the correction record name. No other requirement, gate or budget changed. The draft stays unfrozen; durations, the unit map, the reference set and the unit forecast keep their HOLDs from the earlier disposition. |
+| Boundary binding by sample positions and a named decoder | ACCEPTED as answering root's question | The record binds sample start, join marker and end under one named decoder and says the hashes are that decoder's only. No person has listened; the cut stays a technical candidate. |
+| Application browser test failed on pull request 147 (one theme test of the reader, in the website's integration suite) | NOT A MEDIA-STUDIO DEFECT ON THE EVIDENCE; root compares before any re-run | The pull request adds six JSON records under the compliance folder and the media-studio job passed. Root compares the same test on the work branch's runs now in progress; if it passes there, one re-run of the failed job is root's call as integration owner. No website, authentication or payment code is touched by either agent. The status stays red until a run passes; no older green result is substituted. |
