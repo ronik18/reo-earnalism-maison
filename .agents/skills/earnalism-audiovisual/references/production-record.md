@@ -163,6 +163,9 @@ sorted, no clock, so the same files give the same bytes). JSON, text, notebooks 
   manifest. Idempotent; never deletes or untracks a local file. `--tracked` also takes git-tracked media (the
   migration of the media already in git; `software/scripts/migrate_tracked_media.py` drives it folder by folder,
   resumably, with a progress log, and writes the paths root untracks in one commit).
+  A file over 256 MiB is stored as 128 MiB part objects (`<key>.part-0001-of-000N`; the REST path refuses one very
+  large PUT) and its manifest entry gains `parts`; a push that stops midway records nothing and resumes, and
+  `media-pull` verifies each part and the whole file.
 - `eav media-pull --root R [PATH ...]` restores every manifest entry missing locally or with another sha256,
   verified, written to a hidden sibling and renamed into place; a matching local file is never rewritten. A fresh
   checkout runs it before any tool that reads a title's media.

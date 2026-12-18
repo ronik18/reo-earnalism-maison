@@ -159,6 +159,207 @@ class MediaStoreTests(unittest.TestCase):
         self.assertIn("missing in R2", out)
 
 
+class SplitFileTests(unittest.TestCase):
+    """A file above PART_THRESHOLD is stored as part objects (tiny sizes here) and reassembled on pull."""
+    BODY = b"".join(bytes([c]) * 256 for c in (1, 2, 3))  # 768 bytes, three different parts
+    git, write, push = MediaStoreTests.git, MediaStoreTests.write, MediaStoreTests.push
+
+    def setUp(self):
+        MediaStoreTests.setUp(self)
+        for name, value in (("PART_THRESHOLD", 300), ("PART_BYTES", 256)):
+            p = mock.patch.object(mediastore, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.big = self.write("film_clips/j1/clips/big.wav", self.BODY)
+        self.folder = self.big.parent
+        self.sha = _sha(self.BODY)
+        self.whole = f"media/sha256/{self.sha[:2]}/{self.sha}.wav"
+        self.keys = [f"{self.whole}.part-000{i}-of-0003" for i in (1, 2, 3)]
+
+    def push_big(self):
+        return self.push(self.big)[1]
+
+    def test_split_push_stores_parts_and_records_them(self):
+        stats = self.push_big()
+        self.assertEqual(sorted(self.r2.store), self.keys)  # no whole object
+        self.assertEqual(b"".join(self.r2.store[k] for k in self.keys), self.BODY)
+        self.assertEqual([len(self.r2.store[k]) for k in self.keys], [256, 256, 256])
+        self.assertEqual((stats["files"], stats["uploaded"], stats["parts_uploaded"], stats["split_files"]),
+                         (1, 1, 3, 1))
+        entry = mediastore.read_manifest(self.folder)["big.wav"]
+        self.assertEqual((entry["sha256"], entry["bytes"], entry["key"]), (self.sha, 768, self.whole))
+        self.assertEqual([p["bytes"] for p in entry["parts"]], [256, 256, 256])
+        self.assertEqual(entry["parts"][0]["sha256"], _sha(self.BODY[:256]))
+        again = self.push_big()
+        self.assertEqual((again["parts_uploaded"], again["present"], again["manifests"]), (0, 1, 0))
+
+    def test_uneven_last_part(self):
+        body = self.BODY[:700]
+        self.big.write_bytes(body)
+        self.push_big()
+        entry = mediastore.read_manifest(self.folder)["big.wav"]
+        self.assertEqual([p["bytes"] for p in entry["parts"]], [256, 256, 188])
+
+    def test_file_at_the_threshold_is_not_split(self):
+        self.big.write_bytes(b"x" * 300)
+        self.push_big()
+        entry = mediastore.read_manifest(self.folder)["big.wav"]
+        self.assertNotIn("parts", entry)
+        self.assertEqual(self.r2.store[entry["key"]], b"x" * 300)
+        self.big.write_bytes(b"y" * 301)
+        self.push_big()
+        self.assertIn("parts", mediastore.read_manifest(self.folder)["big.wav"])
+
+    def test_push_resumes_after_a_failed_part(self):
+        real = mediastore.Bucket.put
+        calls = []
+
+        def flaky(bucket, key, body, sha, verify="readback"):
+            calls.append(key)
+            if len(calls) == 3:
+                raise mediastore.MediaError("connection reset")
+            return real(bucket, key, body, sha, verify)
+        with mock.patch.object(mediastore.Bucket, "put", flaky):
+            with self.assertRaises(mediastore.MediaError):
+                self.push_big()
+        self.assertFalse((self.folder / ".media.json").exists())  # nothing recorded
+        self.assertEqual(sorted(self.r2.store), self.keys[:2])
+        stats = self.push_big()
+        self.assertEqual(stats["parts_uploaded"], 1)
+        self.assertEqual(sorted(self.r2.store), self.keys)
+        self.assertIn("parts", mediastore.read_manifest(self.folder)["big.wav"])
+
+    def test_a_part_with_the_wrong_size_is_uploaded_again(self):
+        self.push_big()
+        self.r2.store[self.keys[1]] = b"short"
+        stats = self.push_big()
+        self.assertEqual(stats["parts_uploaded"], 1)
+        self.assertEqual(len(self.r2.store[self.keys[1]]), 256)
+
+    def test_part_that_does_not_read_back_is_refused(self):
+        class Corrupting(FakeR2):
+            def open(self, req, timeout=None):
+                if req.get_method() == "PUT" and ".part-0002" in req.full_url:
+                    req.data = b"z" * len(req.data)
+                return super().open(req, timeout)
+        self.r2 = Corrupting()
+        with self.assertRaises(mediastore.MediaError):
+            self.push_big()
+        self.assertFalse((self.folder / ".media.json").exists())
+
+    def test_one_part_is_in_memory_at_a_time(self):
+        sizes = []
+        real = mediastore.Bucket.put
+
+        def spy(bucket, key, body, sha, verify="readback"):
+            sizes.append(len(body))
+            return real(bucket, key, body, sha, verify)
+        with mock.patch.object(mediastore.Bucket, "put", spy):
+            self.push_big()
+        self.assertEqual(sizes, [256, 256, 256])
+
+    def test_pull_reassembles_and_verifies_the_whole_file(self):
+        self.push_big()
+        self.big.unlink()
+        stats = mediastore.pull(self.repo, [self.folder], mediastore.Bucket(), log=None)
+        self.assertEqual((stats["restored"], stats["bytes"]), (1, 768))
+        self.assertEqual(self.big.read_bytes(), self.BODY)
+        self.assertEqual(list(self.folder.glob(".*.eav-part")), [])
+        kept = mediastore.pull(self.repo, [self.folder], mediastore.Bucket(), log=None)
+        self.assertEqual(kept["restored"], 0)
+
+    def test_pull_refuses_a_corrupted_part_and_leaves_nothing(self):
+        self.push_big()
+        self.big.unlink()
+        self.r2.store[self.keys[1]] = b"q" * 256  # right size, wrong bytes
+        with self.assertRaises(mediastore.MediaError):
+            mediastore.pull(self.repo, [self.folder], mediastore.Bucket(), log=None)
+        self.assertFalse(self.big.exists())
+        self.assertEqual(list(self.folder.glob(".*.eav-part")), [])
+
+    def test_pull_refuses_a_missing_part(self):
+        self.push_big()
+        self.big.unlink()
+        del self.r2.store[self.keys[2]]
+        with self.assertRaises((mediastore.MediaError, modal_requests.R2Error)):
+            mediastore.pull(self.repo, [self.folder], mediastore.Bucket(), log=None)
+        self.assertFalse(self.big.exists())
+        self.assertEqual(list(self.folder.glob(".*.eav-part")), [])
+
+    def test_pull_refuses_when_the_whole_hash_differs(self):
+        self.push_big()
+        self.big.unlink()
+        man = self.folder / ".media.json"
+        data = json.loads(man.read_text())
+        parts = data["files"]["big.wav"]["parts"]
+        parts[0], parts[1] = parts[1], parts[0]  # every part still matches its own hash
+        k = self.keys
+        self.r2.store[k[0]], self.r2.store[k[1]] = self.r2.store[k[1]], self.r2.store[k[0]]
+        man.write_text(json.dumps(data))
+        with self.assertRaises(mediastore.MediaError):
+            mediastore.pull(self.repo, [self.folder], mediastore.Bucket(), log=None)
+        self.assertFalse(self.big.exists())
+        self.assertEqual(list(self.folder.glob(".*.eav-part")), [])
+
+    def test_check_needs_every_part_and_not_the_whole_object(self):
+        self.push_big()
+        res = mediastore.check(self.repo, [self.folder], mediastore.Bucket())
+        self.assertEqual(res["missing"], [])
+        del self.r2.store[self.keys[1]]
+        res = mediastore.check(self.repo, [self.folder], mediastore.Bucket())
+        self.assertEqual(len(res["missing"]), 1)
+        self.assertIn(".part-0002-of-0003", res["missing"][0])
+        self.r2.store[self.keys[1]] = b"short"  # wrong size
+        self.assertEqual(len(mediastore.check(self.repo, [self.folder], mediastore.Bucket())["missing"]), 1)
+
+    def test_check_with_sha_reads_the_parts(self):
+        self.push_big()
+        self.r2.store[self.keys[0]] = b"w" * 256
+        res = mediastore.check(self.repo, [self.folder], mediastore.Bucket(), verify_sha=True)
+        self.assertEqual(len(res["missing"]), 1)
+        self.assertIn("another sha256", res["missing"][0])
+        self.assertEqual(mediastore.check(self.repo, [self.folder], mediastore.Bucket())["missing"], [])
+
+    def test_cli_summary_mentions_parts_only_for_split_files(self):
+        code, out = run("media-push", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("3 part(s) uploaded", out)
+        code, out = run("media-check", "--root", self.root)
+        self.assertEqual(code, 0, out)
+
+    def test_old_manifest_without_parts_is_unchanged(self):
+        self.push(self.root / "film_clips" / "j1" / "depth")
+        man = self.root / "film_clips" / "j1" / "depth" / ".media.json"
+        before = man.read_bytes()
+        entry = mediastore.read_manifest(man.parent)["d.wav"]
+        self.assertEqual(sorted(entry), ["bytes", "key", "sha256"])
+        self.assertEqual(mediastore.check(self.repo, [man.parent], mediastore.Bucket())["missing"], [])
+        self.push(self.root / "film_clips" / "j1" / "depth")
+        self.assertEqual(man.read_bytes(), before)
+
+    def test_malformed_parts_are_refused(self):
+        self.push_big()
+        man = self.folder / ".media.json"
+        good = json.loads(man.read_text())
+        parts = good["files"]["big.wav"]["parts"]
+        for bad in ([], "x", [{"sha256": "nope", "bytes": 256}] * 3, [dict(parts[0], bytes=-1)],
+                    parts[:2], [parts[0], parts[1], dict(parts[2], bytes=100)],
+                    [dict(parts[0], bytes=True)] + parts[1:], [1, 2, 3]):
+            data = json.loads(man.read_text())
+            data["files"]["big.wav"]["parts"] = bad
+            man.write_text(json.dumps(data))
+            with self.assertRaises(mediastore.MediaError, msg=repr(bad)):
+                mediastore.read_manifest(self.folder)
+
+    def test_part_keys_have_a_prefix_and_sort(self):
+        self.assertEqual(mediastore.key_prefix(self.keys[0]), f"media/sha256/{self.sha[:2]}/")
+        self.assertEqual(sorted(self.keys), self.keys)
+        with self.assertRaises(mediastore.MediaError):
+            mediastore.part_key(self.whole, 4, 3)
+        with self.assertRaises(mediastore.MediaError):
+            mediastore.key_prefix(self.whole + ".part-1-of-3")
+
+
 class ModalInputsTests(unittest.TestCase):
     """modal-request stores the job's inputs.zip and records it; the workflow's modal-inputs step
     fetches and verifies it; an older request (no inputs record) keeps the checkout's file."""

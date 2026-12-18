@@ -1,0 +1,28 @@
+{
+ "files": {
+  "shot-54.mov": {
+   "bytes": 420090810,
+   "key": "media/sha256/67/67843d3958addad7fcaa0a21e7ad6a7c5374fffd913ac59e6cddf6d17c2c7acc.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "cd6b546b532ff9919a3e81aff71dd8ceb318947297e42c8b41959eafcc1d7476"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "86551677c0564604c910d6367cbf27104f2928a0bb0e90ae29690e79290c6ad6"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "71cfbf96ef35bf6801d7584c664e9e152f3d0a6b2d30d90aaf76fbf83ef69b1b"
+    },
+    {
+     "bytes": 17437626,
+     "sha256": "cc8ad10f1aad77c720b0f611734558e994bb31c3d4abcd66ca3c4f9f14a15dd0"
+    }
+   ],
+   "sha256": "67843d3958addad7fcaa0a21e7ad6a7c5374fffd913ac59e6cddf6d17c2c7acc"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
