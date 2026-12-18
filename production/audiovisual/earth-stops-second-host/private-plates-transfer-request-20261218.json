@@ -1,0 +1,84 @@
+{
+ "schema": "eav.private-transfer-request/1",
+ "name": "earth-nine-4k-plates",
+ "sha256": "68549da769b025c57f7eddb22d582616a6c423b01c8350bfca507e870989ac9c",
+ "bytes": 24565760,
+ "method": "PUT",
+ "certificate": "transfer-recipient-plates-20261218.crt",
+ "recipient_certificate_sha256": "eef3315536eab5be932ad69a37b1167bf361eef69317b0e37c0153cab5be55ef",
+ "scope": "Existing private store only; one archive, no public publishing",
+ "members": {
+  "pl-01": {
+   "PNG_sha256": "dc6f5e3cf47764acf4907602f1af7188cc9864846043be631dd0c154d21e2b4e",
+   "bytes": 4462578,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-03": {
+   "PNG_sha256": "aac54e244e4b22d3dd20f2470cdab42e90d2e8c1c32e646cb5c53bf7e8b2fdb2",
+   "bytes": 3686763,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-04": {
+   "PNG_sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+   "bytes": 2282506,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-05": {
+   "PNG_sha256": "18b3604e3792d15fa102aec7ddd30420a329ba806ee4999594293163ea424ac9",
+   "bytes": 1520924,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-06": {
+   "PNG_sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+   "bytes": 2899614,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-09": {
+   "PNG_sha256": "2294a988fc0e2ad40b9326e1aeb1d481d88d0591da5b479e6b19fc4d0b2c31bd",
+   "bytes": 3286065,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-10": {
+   "PNG_sha256": "73d7ca4447eccf17572a4ce53308931da6bef3cadc29e8a9cdb430aa341c8627",
+   "bytes": 2498086,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-11": {
+   "PNG_sha256": "623fb8d9e58c710406c7c7a493899491b6235494098f89d2dadfab707180081c",
+   "bytes": 3523650,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  },
+  "pl-12": {
+   "PNG_sha256": "2ce584a7d7d5e50f2c07319a7df82613f878564daff4dc69b814fd7adbd118b2",
+   "bytes": 374631,
+   "width": 3840,
+   "height": 2160,
+   "frame": 1,
+   "samples": 48
+  }
+ }
+}
