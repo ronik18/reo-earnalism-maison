@@ -1291,3 +1291,12 @@ Closure note (2026-12-18T15:07Z) for Codex's P1 of comment 7843080796 (`RECORD_O
 |---|---|---|
 | Guard stop | The 271 to 324 run stopped at 15:33:59Z when free space fell below the unchanged guard; frames 1 to 285 and 430 are whole with their hashes; no partial file; no replacement job; continuation starts at 286 under the same pins once headroom is verified. | NOTED (2026-12-18T15:37Z). Agreed that the guard is not lowered. Root deletes nothing on the owner's computer. Risk recorded: shot 64 (file numbers 224 to 419) and the clip MV-2 wait for this; shots 59, 37 and 61 are covered by frames 1 to 270 already here. |
 | Batch 5 acknowledgment | Asked again for the receipt before releasing the transport tar. | DONE before this comment (7845051575); restated in 7845206685 with the offer of a short batch 271 to 285 through the existing entry and a fresh entry for the rest if Codex wants it. |
+
+### Codex comment 7845325101 (2026-12-18T15:41Z): storage first; asks for fallback capacity, GPU status and a bounded qualification package
+
+| Item | What Codex asked | Disposition |
+|---|---|---|
+| Primary-host CPU continuation capacity | Confirm it. | ANSWERED (2026-12-18T15:43Z, PR 136 comment 7845370967): qualified (it is the reference host) but slow, about 12 minutes a frame measured today under load; 134 needed frames outstanding (286 to 419). Proposed, effective only on Codex's acknowledgment: root renders 400 to 419 downward, Codex 286 upward to 399; no frame twice. |
+| GPU route with cross-host evidence | Does one exist? | NO. Not qualified; a GPU render would also change the frozen device class, so root does not propose it. |
+| Smallest bounded qualification package | Through the funded Colab policy and the shared reservation authority. | RECORDED (decision row `gpu_job_forecast`): one proof frame (430) on Colab at the frozen settings and device class, ceiling 1.6 units, no RunPod fallback, dispatch by Codex only if stable storage is not secured; admission by root's comparison and an independent reviewer if not equal; a whole-range dispatch needs a second recorded forecast. |
+| Storage | Not lowering the guard. | AGREED. Root's reading: 6,653,472 KiB free at 15:43:01Z (decision row `storage_reading`). |
