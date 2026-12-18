@@ -1903,6 +1903,8 @@ class SectionCliTests(Base):
     def test_a_seeded_contract_freezes_and_a_floor_holds_in_its_verdict(self):
         run("prove-init", "--root", self.root, "--title", "sample-title", "--prompt", "A short film",
             "--section", "earth-flagship")
+        self.assertEqual(run("prove-freeze", "--root", self.root, "--by", "root")[0], 2)      # the skeleton budget is zero
+        edit_contract(self.root, 1, lambda d: d["budget"].update(wall_hours_max=24))
         self.assertEqual(run("prove-freeze", "--root", self.root, "--by", "root")[0], 0)
         self.assertEqual(prove.check_frozen(self.root, 1), [])
 

@@ -78,7 +78,13 @@ SPEND_KEYS = {"iterations": "iterations_max", "colab_cu": "colab_cu_max", "modal
               "hosted_credits": "hosted_credits_max", "wall_hours": "wall_hours_max"}
 CONTRACT_KEYS = ("schema", "version", "title", "production_prompt", "audience", "promise", "journey", "requirements",
                  "rejection_criteria", "scenes", "scorecard", "gates", "budget", "notes", "supersedes", "frozen",
-                 "section", "section_profiles")
+                 "section", "section_profiles", "open_holds", "holds")
+# What prove-freeze will not freeze (freeze() only; a frozen contract is read as it is). A budget whose spending
+# ceilings are all zero: iterations_max is a count that validation already holds at 1 or more, so it does not count as
+# a ceiling; colab_cu_max, modal_usd_max, hosted_credits_max and wall_hours_max do. And a draft that lists open holds
+# in its top-level "open_holds" or "holds" (a list of strings; an empty list is none).
+SPENDING_CEILINGS = tuple(k for k in BUDGET_KEYS if k != "iterations_max")
+HOLD_KEYS = ("open_holds", "holds")
 REQUIREMENT_KEYS = ("id", "area", "text", "kind", "mandatory", "threshold", "procedure", "approved_deviations",
                     "comparison", "attributes", "framing", "authority")
 # What a new contract version may not change in a requirement that stays mandatory without the owner's words.
@@ -422,6 +428,9 @@ def _comparison_problems(r) -> list:
     if r.get("threshold") != sections.REFERENCE_THRESHOLD:
         problems.append("an attribute comparison keeps the reference threshold unchanged: "
                         f"{sections.REFERENCE_THRESHOLD!r}")
+    if r.get("procedure") != sections.REFERENCE_PROCEDURE_ATTRIBUTES:
+        problems.append("an attribute comparison keeps the attribute procedure unchanged: "
+                        "sections.REFERENCE_PROCEDURE_ATTRIBUTES, word for word")
     text = _text(r.get("text")).lower()
     problems += [f"attribute {a['name']!r} is not named in the text" for a in r.get("attributes") or []
                  if isinstance(a, dict) and _text(a.get("name")) and _text(a.get("name")).lower() not in text]
@@ -480,7 +489,7 @@ def validate_contract(doc) -> list:
         problems.append("audience must be an object")
     if not isinstance(doc.get("promise", ""), str):
         problems.append("promise must be a string")
-    for key in ("journey", "notes"):
+    for key in ("journey", "notes") + HOLD_KEYS:
         if key in doc and not _strings(doc[key]):
             problems.append(f"{key} must be a list of strings")
 
@@ -800,6 +809,19 @@ def _frozen_before(root, version) -> list:
     return shown
 
 
+def freeze_holds(doc) -> list:
+    """What stops a draft being frozen whatever else is valid, as sentences; [] when nothing does. No ceiling above
+    zero (SPENDING_CEILINGS) in a budget that has them, and a non-empty open_holds or holds list. No override."""
+    out = []
+    budget = doc.get("budget")
+    if isinstance(budget, dict) and not any(_num(budget.get(k)) and budget[k] > 0 for k in SPENDING_CEILINGS):
+        out.append("the budget sets no spending ceiling above zero (" + ", ".join(SPENDING_CEILINGS) + " are all zero)")
+    for key in HOLD_KEYS:
+        if isinstance(doc.get(key), list) and doc[key]:
+            out.append(f"open holds: {key} lists {len(doc[key])}")
+    return out
+
+
 def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
     """Freeze a draft contract: validate it, then write its "frozen" block {at, by, sha256}. Refused when it is frozen
     already or not valid. A contract is frozen once: when a film version, a later contract or a ledger row shows that
@@ -822,6 +844,7 @@ def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
     problems = validate_contract(doc)
     if doc.get("version") != version:
         problems.append(f"the file contract-v{version}.json says it is version {doc.get('version')!r}")
+    problems += freeze_holds(doc)
     if problems:
         raise Refused(f"contract v{version} cannot be frozen: " + "; ".join(problems))
     by = _need(by, "who freezes the contract (by)")

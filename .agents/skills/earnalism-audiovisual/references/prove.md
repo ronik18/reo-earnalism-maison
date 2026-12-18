@@ -35,6 +35,11 @@ with an unchanged skill does not need PROVE; its own gates (the quality rubric, 
    contract that a film version is registered under or that a later contract was written after, and refuses any
    contract while test, score or gate rows exist and none is frozen, even with the owner's words. A change is a new
    contract version.
+   It also refuses, with no override, a draft whose budget sets no spending ceiling above zero (`colab_cu_max`,
+   `modal_usd_max`, `hosted_credits_max`, `wall_hours_max` all 0; `iterations_max` is a count and does not count) and a
+   draft whose top-level `open_holds` or `holds` list is not empty. `prove-check` prints a warning line for either, and
+   reports an attribute-mode reference row whose `procedure` or `threshold` is not the standard text, word for word.
+   These rules apply when a draft is frozen, never when a frozen contract is read.
 3. **Baseline v1.** `prove-version --version v1` registers the film as it stands, by its sha256
    (`--predates-contract` when the film was made before the contract was written). The entry also carries the sha256
    of the contract it was registered under; a contract frozen with another sha256 stops every command that reads it

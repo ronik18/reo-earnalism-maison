@@ -1032,3 +1032,9 @@ commits named, with one exception (CRR-18).
 
 Integration: the records may be integrated after the P0 and P1 items are answered in the records. That integration
 accepts no film, clears no right and relaxes no gate.
+
+## LR-02 closed on the skill's side (2026-12-18T06:05Z, 18 December 2026)
+
+| Finding | Disposition |
+|---|---|
+| LR-02 a freeze would go through with an all-zero budget or with holds open | CLOSED IN THE SKILL. `prove-freeze` now refuses, with no override, a draft whose budget sets no spending ceiling above zero (`colab_cu_max`, `modal_usd_max`, `hosted_credits_max`, `wall_hours_max`; `iterations_max` is a count and does not count) and a draft whose top-level `open_holds` or `holds` list is not empty; an owner quote does not bypass either. `prove-check` prints a warning line for both. A frozen contract is read as it is. An attribute-mode reference row whose procedure is not the standard wording is now a validation problem. Tests: `tests/test_prove_freeze_refusals.py` (12 new); 353 passed across `test_prove`, `test_prove_freeze_refusals`, `test_refcompare`, `test_cli`, `test_sections` (integration owner's run). For the literary title's owner: record open holds in the draft's `open_holds` list (strings), not only in `notes`, which the freeze code does not read; the procedural rule of the earlier row stays until the draft does that. |

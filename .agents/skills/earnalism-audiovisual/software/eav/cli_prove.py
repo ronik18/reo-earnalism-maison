@@ -95,6 +95,8 @@ def cmd_prove_check(args) -> int:
     print(f"prove-check: contract v{number} ({state}, sha256 {prove.contract_sha256(doc)[:12]}): "
           + (f"{len(problems)} problem(s)" if problems else "no problem"))
     _listed(problems)
+    for warning in prove.freeze_holds(doc):
+        print(f"  warning: {warning}" + ("" if doc.get("frozen") else "; prove-freeze will refuse this contract"))
     return 1 if problems else 0
 
 
