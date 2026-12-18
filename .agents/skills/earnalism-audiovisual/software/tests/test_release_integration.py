@@ -23,7 +23,7 @@ class RealGateTests(unittest.TestCase):
         t.clearance = {"schema": rg.CLEARANCE_SCHEMA, "script": {"path": "script.md", "sha256": sha(b"The script.\n")},
                        **{name: dict(ok) for name in rg.CLEARANCE_DECISIONS}}
         t.assets = {"schema": rg.ASSETS_SCHEMA, "none_used": {"sound": "none", "music": "none"},
-                    "assets": [t.asset("day-map", "data"), t.asset("narrator", "voice", ai_generated=True)]}
+                    "assets": [t.asset("day-map", "data"), t.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use")]}
         t.disclosure = {"schema": rg.DISCLOSURE_SCHEMA, "synthetic_voice": True, "synthetic_or_altered_picture": "rendered",
                         "platform_label": "required", "description_credits": [], "on_screen_credits": []}
         t.narration = {"schema": rg.NARRATION_SCHEMA, "script": {"path": "script.md", "sha256": sha(b"The script.\n")},

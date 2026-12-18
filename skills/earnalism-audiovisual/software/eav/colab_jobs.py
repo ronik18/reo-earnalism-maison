@@ -32,7 +32,7 @@ NARRATION_REVISION = "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
 STILLS_REPO = "black-forest-labs/FLUX.1-schnell"
 STILLS_STEPS = 4
 # Resolved to an exact commit (plus weight hashes) by the notebook at run time.
-MUSIC_REPO = "ACE-Step/ACE-Step-v1-3.5B"
+MUSIC_REPO = "ACE-Music/ACE-Step-v1-3.5B"   # the Hub moved it from the ACE-Step/ namespace (read 18 Dec 2026)
 MUSIC_STEPS = 60
 # Retouch (owner 2026-11-25): redraw only small masked regions of an already-chosen still with an
 # open inpainting model; the masks come from text-prompted segmentation. Both exact revisions are

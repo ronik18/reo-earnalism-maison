@@ -163,19 +163,46 @@ model whose entry is not fully filled. Rules, caps and gates: [hosted clips](hos
 
 ## ACE-Step v1 3.5B (the score model): what is read and what is not
 
-Read 17 December 2026 through the Hub connector: the model repository `ACE-Music/ACE-Step-v1-3.5B` (the older
-`ACE-Step/ACE-Step-v1-3.5B` id resolves to it; last updated 22 May 2025) carries the card metadata
-`license: apache-2.0`. This is a reading of the card's metadata for this skill's use, not legal advice.
+Hub id `ACE-Music/ACE-Step-v1-3.5B` (the Hub moved it from the `ACE-Step/` namespace; the old id still redirects, and
+`colab_jobs.MUSIC_REPO` now names the new one). Read at first hand on 18 December 2026, 04:20 UTC, with curl from this
+runtime, at revision `82cd0d7b6322bd28cd4e830fe675ddb6180ce36c` (last modified 22 May 2025). This is a reading of what the
+repository publishes for this skill's use, not legal advice.
+
+| What | Received | Bytes | sha256 |
+| --- | --- | --- | --- |
+| `https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/raw/main/README.md` (the model card), HTTP 200 | 18 Dec 2026 04:20 UTC | 3513 | `b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f` |
+| `https://huggingface.co/api/models/ACE-Music/ACE-Step-v1-3.5B` (metadata), HTTP 200 | 18 Dec 2026 04:20 UTC | 2875 | `ad16c830806523d3461e7ba1360d66d586e91ffa7f790e1de113edf421aba6e6` |
+| `.../raw/main/LICENSE`, HTTP 404; the repository lists no licence file (14 files, none named LICENSE) | 18 Dec 2026 04:20 UTC | none | none |
+
+The files are kept outside git (receipts of this session); only the hashes are recorded here. Licence tag: `license:
+apache-2.0` in the card's front matter; "**License:** Apache 2.0" under Model Details. The card says nothing else about
+licence terms, so the weights' published licence evidence is the card's declaration alone.
+
+Quoted exactly from the card:
+
+- Commercial use: no sentence speaks of commercial use or of the ownership of generated music.
+- Training data: no sentence speaks of the training data or its rights.
+- Out-of-scope use: "The model should not be used for: - Generating copyrighted content without permission - Creating
+  harmful or offensive content - Misrepresenting AI-generated music as human-created".
+- User responsibility: "Users should: - Verify originality of generated works - Disclose AI involvement - Respect
+  cultural elements and copyrights - Avoid harmful content generation".
+
+Cross-check with the second reader's receipts (`production/audiovisual/earth-stops-second-host/sound-licences-20261218.json`
+on `origin/codex/earth-support-20261217`, read through git): the same card hash, byte length and revision, the same absent
+LICENSE (HTTP 404), and the same finding that no generated-output clause exists. It also hashed the pinned code
+repository's Apache-2.0 `LICENSE` (sha256 `1402dd74e3b2fecdfc7cd4427a924b93cbd134eb96f09d0df80dcd01fc29102a`, 11359 bytes) and
+README; this reading did not open those and relies on that record for them. No disagreement.
 
 - **What that supports.** Apache-2.0 places no field-of-use limit on running the model, and the skill only runs the
-  unmodified model in its own job and publishes audio; it does not ship, host or fine-tune the weights.
-- **Reported by the supervisor, not read here.** The card's body asks users to verify the originality of what they
-  generate and to disclose AI involvement, and the code repository's `LICENSE` file is Apache-2.0. Both are the
-  supervisor's reading of 17 December 2026; the principal has not opened either text.
+  unmodified model in its own job and publishes audio; it does not ship, host or fine-tune the weights. It is not a
+  statement that the output is owned, copyrightable or free of third-party claims.
+- **What a release row must therefore say.** `origin` `ai_generated`, `ownership_claim` `owner_authorised_use` (never
+  `exclusive_owned`), `commercial_use_clause` quoting the grant relied on (Apache-2.0 sections 2 and 3 as to the licensed
+  Work, with the card's absence of any output clause stated), `restrictions` "none stated in the licence as read", a
+  Content ID check, and the synthetic-music disclosure ([release compliance](release-compliance.md)).
 - **Not yet bound, and required before a score made with it is released.** The music notebook pins the code to one
-  commit and resolves the weight revision when it runs. The licence and identity of those exact files (the pinned code
-  commit and the weight revision and file hashes the job records) are bound to the job's receipt when the job runs;
-  until then this section covers the repository as read, not the files a job used.
+  commit and resolves the weight revision when it runs; the job's generation record carries the revision and the weight
+  hashes it used. Until a job has run, this section covers the repository as read, not the files a job used.
 - **Not settled by a licence.** Whether generated music is original enough to publish, and how AI involvement is
   disclosed, are the owner's calls (rights and the synthetic-content disclosure). A stem that resembles a known work is
   rejected at the listen, whatever the licence says.

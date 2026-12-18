@@ -70,6 +70,10 @@ class Env:
         # the suite's arithmetic was written for these two settings; the shipped values have their own test
         self.shipped_settings = {k: self.review[k] for k in ("thinking_level", "max_output_tokens")}
         self.review.update(thinking_level="minimal", max_output_tokens=4096)
+        # the suite's arithmetic was also written for the flash-lite default and without the capability gate; the
+        # shipped default and the gate have their own tests (test_gemini_capability_gate.py)
+        self.shipped_default, self.shipped_gate = self.review["default_model"], self.review.pop("capability_gate", None)
+        self.review.update(default_model=LITE, capability_gate={"enforced": False})
         self.save()
 
     def save(self):

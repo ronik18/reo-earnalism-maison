@@ -120,6 +120,14 @@ only when the same model, under the same settings, has caught planted defects fo
    neither a validated check nor a meter covers is written down as not inspected.
 4. The verdict record names, per attribute, who covered it: a validated model check, a measurement, or nobody.
 
+The rule is enforced, not only written. The policy (`provider-spend-policy.json`, review block) names the default
+model, `gemini-3.8-flash`, and gives each validated model a `capability` entry per modality that cites the record of its
+controls by path and sha256 (today: audio, the Earth narration record of 17 December). `gemini-review run` and `plan`
+refuse, before any reservation and with nothing sent, a model that has no validated entry for the candidate's modality
+(`gemini-3.1-flash-lite` failed its audio controls; image, video and text have no record for any model yet), or whose
+cited record changed or does not name it. `--capability-control` marks a run that is the known-answer control of the
+model itself and skips the gate; record its result in the policy afterwards.
+
 First use, the Earth flagship's narration (`production/audiovisual/earth-stops/voice/gemini-review/`): five models
 were screened. None reported hard clipping or added hiss and none reported a monotone; those are read by
 `voice/narration_meters.py`. Pronunciation, glitches, a mid-sentence silence and a cut-off ending were caught by a

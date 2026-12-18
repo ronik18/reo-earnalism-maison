@@ -298,7 +298,7 @@ def test_importer_refuses_a_local_job_that_names_another_model(tmp_path):
     root, run_, jid = _imported_ready(tmp_path)
     folder = root / "jobs" / jid / "outputs"
     man = json.loads((folder / "manifest.json").read_text())
-    man["model"] = {"model": "ACE-Step/ACE-Step-v1-3.5B"}
+    man["model"] = {"model": "ACE-Music/ACE-Step-v1-3.5B"}
     (folder / "manifest.json").write_text(json.dumps(man))
     code, out = run_("import", jid, "--root", root, "--from", folder)
     assert code == 4 and "compose" in out.lower()

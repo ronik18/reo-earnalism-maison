@@ -7,7 +7,7 @@ closed on material unresolved rights or accuracy issues." "Never substitute my a
 itself is capable of performing."
 
 This page is the contract of `eav/releasegate.py` (workstream WS-A3). Status of the code: **built and tested offline
-(17 December 2026, `tests/test_releasegate.py`); no real title has a decision yet**, so nothing has produced a PASS.
+(17 December 2026, `tests/test_releasegate.py`; rules version 2 on 18 December adds origin and ownership, `tests/test_release_origin.py`, and makes every earlier decision stale); no real title has a decision yet**, so nothing has produced a PASS.
 Command: `eav release-gate --title-root <title root> --film <master>` writes the decision and exits 0 only for PASS;
 with `--verify` it checks the decision on file for that exact master.
 
@@ -115,7 +115,7 @@ records and never takes a status from its caller.
   `data`, `font`, `model`, `voice`, `music`, `sound`), `used_in`, `source_url`, `sha256` (or the generation record for
   made material), `licence`, `licence_evidence` (path and hash of the page as read), `commercial_use` (`yes`, `no`,
   `unverified`), `regions` (`all-active` or a list), `attribution` (the credit line, or null), `ai_generated`
-  (true or false), `notes`; made material carries `generation_record` (`{"path", "sha256"}` of the generation receipt, a file that exists and still has that hash) in place of `sha256`. A render made from a data set is "rendered by Earnalism from ... data", never the source's
+  (true or false), `notes`; for `music`, `sound` and model-made rows also `origin` and `ownership_claim` (below); made material carries `generation_record` (`{"path", "sha256"}` of the generation receipt, a file that exists and still has that hash) in place of `sha256`. A render made from a data set is "rendered by Earnalism from ... data", never the source's
   own image.
 - `disclosure.json`, schema `eav.disclosure/1`: `synthetic_voice`, `synthetic_or_altered_picture`, `platform_label`
   (what the platform's rules ask for this film, with the page read), `description_credits` (the lines for the
@@ -126,6 +126,54 @@ records and never takes a status from its caller.
   feeling: without a recorded hearing the gate is HOLD.
 - The existing source record (`eav.source-rights/1`) and fact check stay as they are for literary titles and feed the
   same gates.
+
+### Origin and ownership of music, sound and any model-made row (rules version 2, 18 December 2026)
+
+Owner, 18 December 2026: pipeline music and sound are authorised "within existing approved budgets", and "Do not falsely
+classify AI-assisted music as exclusively human-authored or exclusively owned." Two more fields say what a row is and what
+ownership it claims; they are **required** on every `music` and `sound` row and on every row with `ai_generated` true
+(any other row may carry them, and an unknown value is HOLD):
+
+- `origin`: `human_authored`, `ai_generated`, `ai_assisted`, `script_synthesised` (deterministic code, no model),
+  `third_party_licensed`, `public_domain`.
+- `ownership_claim`: `none_asserted`, `owner_authorised_use`, `licensed_use`, `dedicated_cc0`, `exclusive_owned`.
+
+FAIL: `ai_generated` true with origin `human_authored` or with claim `exclusive_owned`; origin `ai_generated` or
+`ai_assisted` with `ai_generated` false; `ai_generated` true with origin `script_synthesised`; a recorded Content ID
+match; music or sound recorded as model-made while `disclosure.json` says `synthetic_music_or_sound` is false.
+HOLD: a required field missing; `ai_generated` true with origin `public_domain`; `exclusive_owned` without
+`ownership_evidence` (`{"path", "sha256"}`, a file that exists with that hash); `dedicated_cc0` by Earnalism itself
+(origin `human_authored`, `script_synthesised` or model-made) without `owner_words` (`quote` and `at`, the owner's own
+words and the date), because dedicating Earnalism's work to the public domain is the owner's decision; a third party's
+dedication, with its evidence, is not affected. Pictures are not covered by the disclosure link here.
+
+A **model-made** (`ai_generated` or `ai_assisted`) `music` or `sound` row passes only with every part on file, none
+inferred from a licence label: the model licence as read (`licence_evidence`, hash); `generation_record` (`{"path",
+"sha256"}`) whose JSON holds `model` (or `repo`), `revision`, `weight_sha256` (file: sha256), `seed`, `prompt`,
+`steps` and `output_sha256`; `commercial_use` `yes`, the one passing word, with the clause relied on quoted in
+`commercial_use_clause`; `content_id` `{checked: true, method, result: no_match|match|inconclusive, at}` (unchecked or
+inconclusive is HOLD); `monetisation` with a note for `youtube` and for `instagram`; `attribution` text, or null with
+`attribution_reason`; `restrictions` (redistribution and synchronisation limits, or "none stated in the licence as
+read"). `disclosure.json` carries `synthetic_music_or_sound` true.
+
+A `script_synthesised` `music` or `sound` row passes with `generating_script` (`{"path", "sha256"}`), `ownership_claim`
+`dedicated_cc0` or `owner_authorised_use`, and `owner_words` (`quote`, `at`, and `record`, a file on record with the
+owner's words kept).
+
+### The commissioned basis for an original script
+
+`eav.source-rights/1` accepts a basis `commissioned_ai_assisted` through `sourcerights.check_commissioned` only; it is not
+in `BASES`, so `check`, `init` and `make` never read it as a clearance. It carries the owner's authorising words
+(`by`, `quote`, `at`, `record` with its hash), `ownership_claim` `none_asserted`, `exclusive` false,
+`third_party_source_text` false, the script's `input_sha256`, and no `regions`. It is authorisation to proceed, not a
+declaration of ownership and not clearance: no region is "owned" or "cleared" by it, and region eligibility stays this
+gate's decision. `owned_original` is unchanged and still needs the owner's ownership sign-off.
+`eav init-original --root R --slug S --script script.md --rights rights.json` writes a `record.json` for such a title
+(no book text, no plan), after which `eav job music --root R --film 1 --rates rates.json --spec stems.json` builds the
+scene-less stems job from a spec with no `"scene"` (budget, ledger, forbidden-model and weight-hash rules unchanged; the
+authorisation and the script's hash are re-checked at every build). Any other job of such a title still needs a plan and
+is refused. The score model's Hub id is `ACE-Music/ACE-Step-v1-3.5B` (moved from the `ACE-Step/` namespace); reading
+`model-licences.md` for it is required before a score made with it is released.
 
 ## 4. What a HOLD is worth
 
