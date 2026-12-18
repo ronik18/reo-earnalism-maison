@@ -419,3 +419,30 @@ Fix pass 4, later finding (diagram lane V116/V117): shot 18's label 'rock can fl
 leader from a point inside the rock (`leader` with `inset`: a start inside the named inset's ball is a feature; a bare frame point is still refused). The kit's own
 label (cap 37 px, 7.6 px at 390) is refused by `phone_problems` (statements and labels at least 8 px at 390; credit-role captions at least 6). Real gaps to the
 visible atmosphere edge on the composited frames 36 to 287 (not an assumed drift): ball, outline and leader column 48 px or more, label 72 px, caption 42 px, unit 74 px.
+
+## Shot 24 on the NASA photograph (18 December 2026)
+
+`photo.py` (with `shots/shot-24.json`, `photo_measure.py`, `tests/test_photo.py`, `credits.PHOTO_RECORD`) builds shot 24 on NASA photograph
+ISS071-E-067117 (owner approval of 18 December 2026; amendment 7 revision 2, item 2). Run it with `python -I`: the source is an untrusted
+download. `photo.py 24 --check | --out DIR | --still4k DIR | --integrity`.
+
+- The picture layer is a 16:9 window of 5120 source px (box 1568,1524 to 6688,4404, drifting right 384 px to 1952,1524 to 7072,4404 at a
+  constant rate over the 88 frames of timing v5), cut and resampled with Lanczos, and nothing else. `--check` refuses any other operation
+  or field on the photo, any window under 3840 px (it would enlarge a source pixel at 3840 delivery) or outside the source.
+- The caption is the owner's wording, word for word, in two lines (role credit, 32 px cap, 24 px or more above the subtitle zone), on every
+  frame; the corner tag is `Today`. Everything hypothetical (the mark 'schematic: a stopped Earth', the latitude bands with the plan's two
+  labels, 'sets in the east' at its cue, the year clock from 'come' to 'year') is inside one inset whose lower edge keeps 24 px or more from
+  the photograph's visible band on every frame. The latitude inset's own small labels are not used: the two plan labels are set in the
+  credit role beside the box (interface note below).
+- Credit record: keyed to the source sha256 and the crop boxes. The archive's own credit line goes in the credits and the description, not on screen.
+- Integrity: before encoding, every pixel whose overlay alpha is zero equals the photograph rebuilt from the source (0 differing pixels in
+  139,475,952 free pixels over 88 frames). After the ProRes 422 HQ encode: see the hand-back (`photo_measure.py`).
+- Rows: by baseline there are 8 rows on screen; by the lane's convention (the inset is one bounded unit, as the cut-away inset counts three)
+  the shot has 5. This convention needs the principal's ruling.
+- Interface request for the diagram lane (not blocking): a `lat_inset` variant whose two plan labels are set outside the box at the credit
+  role, or a width-to-height aspect other than 1.3, so the labels can be legible at 390 px inside the box.
+
+### From review 5 (18 December 2026)
+- 18-L8: the inset's gaps are to be reported for every frame of shot 18, not frames 36 to 287: frame 0 is the tightest (ball 46 px, caption 35.5 px from the
+  visible atmosphere edge), still above the rule.
+- Roll-out condition: record limb-shot gaps over every frame of each shot. Shot 19's lag is judged on its own.

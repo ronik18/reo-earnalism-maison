@@ -1,6 +1,6 @@
-# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revision 3 and revision 4, 18 December 2026)
+# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revisions 3, 4 and 5, 18 December 2026)
 
-Status: DRAFT, revision 4, prepared for root to adopt after a short independent read. Not adopted. Revision 4 applies root's acceptance of the findings of the
+Status: DRAFT, revision 5, prepared for root to adopt. Not adopted. Revision 5 applies the fifth independent review's wording changes (`docs/media-studio/render/composite/evidence/review5-fix4-20261218.md`, filed by the principal); its changes are marked [changed in rev 5] and are wording only: no clip or spec changes. Revision 4 applies root's acceptance of the findings of the
 fourth independent review (`docs/media-studio/render/composite/evidence/review4-fix3-20261218.md`); its changes are marked [changed in rev 4]; the history of
 revisions 1 to 3 below is kept. Revision 3 applies root's rulings on the third independent
 review (`docs/media-studio/render/composite/evidence/review3-fix2-20261218.md`); its changes are marked [rev 3]. Revision 2 answers the independent re-review of the
@@ -9,7 +9,7 @@ fix-pass-1 proofs (`docs/media-studio/render/composite/evidence/review2-fix1-202
 1 to 5 are unchanged. No picture is accepted by this file.
 
 Marks: **[kept]** the reading stands as in revision 1; **[changed]** rewritten or extended in revision 2 (what changed is said
-in the line that follows it); **[changed in rev 4]** rewritten or extended in revision 4.
+in the line that follows it); **[changed in rev 4]** rewritten or extended in revision 4; **[changed in rev 5]** reworded in revision 5.
 
 ## Why
 
@@ -35,7 +35,8 @@ built to one reading.
    'how cold' (one event), because its own word falls inside the reading tail. Nothing of the night side appears while the
    voice says "hot". The panel grows with its words: no empty box waits on screen. [changed, additions only] Every word of the
    panel lies inside the panel box on every frame: the box leads, and each group of words wipes in behind the box edge, so no
-   box edge cuts a word.
+   box edge cuts a word. [changed in rev 5] The wipe is the rule for words that arrive on their own spoken word; a forced line (one the reading tail moves
+   earlier than its word) arrives whole in one entrance: the box opens, then the words of the line fade in together, none cut by a box edge.
    [changed in rev 4] Reveal order and timing. On every frame the visible words of a word-revealed panel (words fading in included) are a prefix
    in reading order: no later word is more visible than an earlier one. A word arrives on its spoken word where the reading tail allows; words the
    tail forces earlier arrive together, as whole lines, in one entrance at the latest legal frame, never as a reveal faster than speech (no
@@ -73,7 +74,8 @@ built to one reading.
 
 8. **Inset picture.** [kept] An inset cross-section follows look spec 11.3 like every other sectional picture: a shaded,
    curved cut-away with motion in the material, large enough to read at phone size. The flat disc of the first proof is not
-   rolled out. The bulge is drawn only from its cue and its change is visible at phone size.
+   rolled out. [changed in rev 5] In shot 18 both layers are drawn bulged from the first frame (revision 3); the 'bulge' cue does not draw the bulge, it brings in the bulge tint
+   (over the whole ball until the diagram lane's 18-L6 is done), and the change of shape, the flattening following the spin, is visible at phone size.
    [changed in rev 4] R-B1 governs rendered globes (plates and realistic globes): they carry the WGS 84 flattening. A stylised cut-away inset captioned 'schematic, not to scale' is a diagram, not a globe shot, and may draw an exaggerated outline only inside the captioned inset. This reading is the principal's and is put to the independent re-read of contract v3; if that read disagrees, a factor label is added inside the inset.
 
 9. **Checks before building.** [changed] The compositor checks, before a shot is built: one new element in any 0.4 s (look
@@ -123,9 +125,9 @@ built to one reading.
     - N-10's "crop and camera path differ at every reuse" holds for 40, 42, 43, 45, 46 and 57.
 
 No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1, the merged credit of reading 10,
-'rock and sea round out together' and 'slow spin-down' removed from shot 18 by the paper edit below, the added credit line
+'rock and sea round out together' and 'slow spin-down' removed from shot 18 by the paper edit below, [changed in rev 5] the row 18 statement's cue moved from 'keep' to 'slowly' (revision 4), the added credit line
 in reading 4 (a string the Basis already contains), the caption dropped from shot 36 by reading 11, and, [changed in rev 4] when a starless PL-7 and PL-8 render
-is accepted and used, the stars credit withdrawn from 23, 24 and 56 by draft amendment 7 (not before). No shot length changes; readings 2 and 3 move cues inside their shots.
+is accepted and used, the stars credit withdrawn from 23, 24 and 56 by draft amendment 7 (not before). No shot length changes; readings 2 and 3 move cues inside their shots. [changed in rev 5] The row 18 paper edit of revision 4 moves one cue: the statement, from [keep] to the spoken word 'slowly'.
 
 ## Revision 2, paper edit of plan row 18 (root's ruling, 18 Dec 2026) [changed]
 
@@ -142,7 +144,7 @@ rebuilt only after it lands).
 [rev 3, root's ruling of 18 December 2026, five-row rule stands] Shot 18 loses the head 'slow spin-down' (the statement 'slowly enough for the
 rock to keep pace' and the dial tied to the inset carry it). It keeps 'rock can flow', 'schematic, not to scale', the statement and the
 disclosure unit. Rows are met by sequencing, not by shortening: 'rock can flow' leaves 0.35 s before the statement's last line arrives
-(cue 'pace'), after about 8 s of reading time, so no frame shows more than five baselines (statement 3, 'schematic', the unit; at 'rock can
+(cue 'pace'), after about 8 s of reading time [changed in rev 5: superseded by revision 4: with the statement on 'slowly' the rock label is read for about 5.8 s], so no frame shows more than five baselines (statement 3, 'schematic', the unit; at 'rock can
 flow' the statement is not yet there). The statement stays three lines at the look spec's note size: the two-line form is about
 790 px wide and at most 485 px of night side lie clear of the limb (about 420 px of sky at the left); fitting it in the sky would take
 about 910 px at the left and leave no margin for the inset. Three short lines also read better at 390 px.
@@ -151,15 +153,15 @@ about 910 px at the left and leave no margin for the inset. Three short lines al
 
 Root's rulings on the fourth review (18 December 2026), applied to row 18:
 
-- The inset's rock body, cut faces and sea round out together with the sea, visibly at phone size, in step with the dial: the flattening follows the spin on
+- [changed in rev 5] The inset's rock body and cut faces round out together with the sea, visibly at phone size, in step with the dial: the flattening follows the spin on
   every frame (the drawn flattening is f0 times the square of the dial's value), and the dial never falls faster after 'slowly' than before it (one
   schedule, one steady rate of fall from its cue 'spin' to the word 'sea', no ease and no key between). The ball is on screen from the first frame; its caption
   and dial fade in with it.
 - 'rock can flow' leaves 0.35 s before the statement arrives (the statement's three lines arrive in one entrance on one cue), not "before the statement's
   last line arrives".
 - The statement's cue is re-anchored from the plan row's [keep] to the spoken word 'slowly' (root's choice, conditional on the five-text-row rule, the
-  1.5 s reading rule and the 0.35 s departure of 'rock can flow' all still holding; the compositor checks all three: at most five rows on every frame, the
-  statement at full alpha for about 4.5 s, 'rock can flow' leaving 0.35 s before the cue). The machine-readable edit follows; if it is removed the plan row's
+  1.5 s reading rule and the 0.35 s departure of 'rock can flow' all still holding, and every lane check passing on every frame (root's ruling b), among them: at most five rows, the
+  statement at full alpha for about 4.3 s (measured: fully shown from 7.67 s to 12.0 s) [changed in rev 5], 'rock can flow' leaving 0.35 s before the cue). The machine-readable edit follows; if it is removed the plan row's
   own cue [keep] applies again and the cue returns to it:
 
 PAPER-EDIT shot 18: [11.2 keep] -> [8.8 slowly]

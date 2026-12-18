@@ -1,0 +1,178 @@
+"""Shot 24 on the NASA photograph: the picture is crop and Lanczos resample only; the caption is whole on every frame; everything
+hypothetical is inside the inset; the credit record is keyed to the source and the crop; the tag is 'Today'."""
+import copy
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "vector")]
+import photo as X       # noqa: E402
+import credits as CR    # noqa: E402
+
+pytestmark = pytest.mark.skipif(not (X.ROOT / "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg").exists(),
+                                reason="the source photograph is not in this checkout")
+
+
+@pytest.fixture(scope="module")
+def spec():
+    return X.load()
+
+
+def clone(s):
+    return copy.deepcopy(s)
+
+
+def test_spec_is_ok(spec):
+    assert X.check(spec) == []
+    assert spec["frames"] == 88 and spec["case_tag"] == "Today"
+
+
+def test_any_operation_but_crop_and_resample_is_refused(spec):
+    for op in ("sharpen", "grade", "gain", "denoise", "deblock", "dither", "grain"):
+        bad = clone(spec)
+        bad["photo"]["ops"] = ["crop", "resample", op]
+        assert any("only" in p for p in X.spec_problems(bad)), op
+    bad = clone(spec)
+    bad["photo"]["resample"] = "bicubic"
+    assert any("Lanczos" in p for p in X.spec_problems(bad))
+    bad = clone(spec)
+    bad["photo"]["sharpen"] = 0.3
+    assert any("unknown fields" in p for p in X.spec_problems(bad))
+
+
+def test_a_window_that_would_enlarge_a_pixel_at_4k_is_refused(spec):
+    bad = clone(spec)
+    bad["photo"]["window"]["w"] = 3200
+    assert any("enlarged at 3840" in p for p in X.spec_problems(bad))
+    ok = clone(spec)
+    ok["photo"]["window"]["w"] = 3840
+    ok["photo"]["window"]["y0"] = 1700
+    assert not any("enlarged" in p for p in X.spec_problems(ok))
+    out = clone(spec)
+    out["photo"]["window"]["drift_px"] = 4000
+    assert any("leaves the source" in p for p in X.spec_problems(out))
+
+
+def test_the_window_scale_never_enlarges_at_1080_or_3840(spec):
+    for i in range(spec["frames"]):
+        b = X.window_box(spec, i)
+        assert (b[2] - b[0]) >= 3840 and 1920 / (b[2] - b[0]) < 1 and 3840 / (b[2] - b[0]) <= 0.75 + 1e-9
+
+
+def test_caption_is_exact_and_on_every_frame(spec):
+    assert spec["caption"]["text"] == "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth."
+    for i in range(spec["frames"]):
+        lines = [p for p in X.frame_prims(spec, i) if p.get("part") == "caption"]
+        assert [p["shown"] for p in lines] == spec["caption"]["lines"] and all(p["alpha"] == 1.0 for p in lines), i
+    bad = clone(spec)
+    bad["caption"]["text"] = bad["caption"]["text"].replace("\u2019", "'")
+    assert X.caption_problems(bad)
+    bad = clone(spec)
+    bad["caption"]["lines"][1] = "an orbital sunset on a stopped Earth."
+    assert X.caption_problems(bad)
+
+
+def test_caption_size_zone_and_phone_rule(spec):
+    assert X.P.cap_px("credit") >= X.PHONE_CAP_MIN
+    for p in X.static_prims(spec):
+        if p.get("part") == "caption":
+            b = X.P.text_box(p)
+            assert b[3] <= X.C.CAPTION_TOP - X.CLEAR and b[0] >= X.P.SAFE[0] and b[2] <= X.P.SAFE[2]
+    bad = clone(spec)
+    bad["caption"]["baselines"] = [900, 944]
+    assert X.caption_problems(bad)
+
+
+def test_everything_hypothetical_is_inside_the_inset(spec):
+    box = tuple(spec["inset"]["box"])
+    for i in (0, 20, 40, 87):
+        for p in X.frame_prims(spec, i):
+            if p["k"] == "text" and p.get("part") == "inset":
+                assert X._inside(X.P.text_box(p), box)
+    bad = clone(spec)
+    bad["inset"]["sets_xy"] = [300, 700]                                      # a label on the photograph
+    assert any("outside the inset" in p for p in X.inset_problems(bad, frames=[87]))
+    bad = clone(spec)
+    bad["inset"]["clock"]["xy"] = [100, 600]
+    assert any("clock" in p for p in X.inset_problems(bad, frames=[87]))
+
+
+def test_the_inset_clears_the_band_and_the_caption(spec):
+    assert X.clearance_problems(spec, frames=[0, 30, 60, 87]) == []
+    bad = clone(spec)
+    bad["inset"]["box"][3] = 520                                              # down onto the limb band
+    assert any("band" in p for p in X.clearance_problems(bad, frames=[0]))
+    bad = clone(spec)
+    bad["caption"]["baselines"] = [400, 444]
+    assert any("covers the caption" in p for p in X.clearance_problems(bad, frames=[0]))
+
+
+def test_the_tag_is_today_and_nothing_outside_the_inset_names_the_stopped_earth(spec):
+    assert spec["case_tag"] == "Today" and X.tag_problems(spec) == []
+    bad = clone(spec)
+    bad["case_tag"] = "Case 3: no spin left"
+    assert any("tagged 'Today'" in p for p in X.tag_problems(bad))
+    bad = clone(spec)
+    bad["caption"]["lines"][1] = "a year on a stopped Earth."
+    # caption lines are the exact string: they fail on the caption rule too
+    assert X.caption_problems(bad)
+
+
+def test_forbidden_wording_is_refused(spec):
+    for s in ("view from a point 400 km above 5 N, held still", CR.BASIS_CREDIT, CR.CLOUDS, CR.STARS, "NASA endorses this film"):
+        bad = clone(spec)
+        bad["inset"]["sets_label"] = s
+        assert X.inset_problems(bad, frames=[0]), s
+    bad = clone(spec)
+    bad["inset"]["heading"] = "schematic"
+    assert any("mark" in p for p in X.inset_problems(bad, frames=[0]))
+
+
+def test_no_compass_word_outside_the_inset(spec):
+    bad = clone(spec)
+    bad["caption"]["lines"] = ["NASA photograph from the ISS, 8 May 2024 \u2014 looking west", "x"]
+    assert X.caption_problems(bad)
+    assert not any(p["k"] == "text" and X.COMPASS.search(p["shown"]) for p in X.static_prims(spec) if p.get("part") != "inset")
+
+
+def test_the_credit_record_is_keyed_to_the_source_and_the_crop(spec):
+    ph = spec["photo"]
+    boxes = {"first": X.window_box(spec, 0), "last": X.window_box(spec, 87)}
+    assert CR.photo_credit_problems(ph["sha256"], boxes, spec["caption"]["text"]) == []
+    assert CR.photo_credit_problems("0" * 64, boxes, spec["caption"]["text"])
+    moved = {"first": (1568, 1524, 6688, 4404), "last": (2000, 1524, 7120, 4404)}
+    assert any("keyed to the crop" in p for p in CR.photo_credit_problems(ph["sha256"], moved, spec["caption"]["text"]))
+    assert any("wording" in p for p in CR.photo_credit_problems(ph["sha256"], boxes, "NASA photograph"))
+    bad = clone(spec)
+    bad["photo"]["window"]["drift_px"] = 300
+    assert any("keyed to the crop" in p for p in X.spec_problems(bad))
+    assert "Earth Science and Remote Sensing Unit" in CR.PHOTO_RECORD[ph["sha256"]]["credits_and_description"]
+
+
+def test_the_picture_is_untouched_away_from_overlays(spec):
+    r = X.integrity(spec, frames=[0, 1, 43, 87])
+    assert r["differing_pixels"] == 0 and r["max_diff"] == 0 and r["free_pixels"] > 1_500_000 * 4
+    fr, a, ph = X.render_frame(spec, 5, True)
+    rebuilt = X.photo_layer(spec, 5)
+    assert np.array_equal(fr[a <= 0], rebuilt[a <= 0])
+    # a processed photograph is caught: add a sharpen to the rebuilt layer and the free pixels differ
+    from PIL import ImageFilter, Image
+    sharp = np.asarray(Image.fromarray(rebuilt).filter(ImageFilter.UnsharpMask(2, 80, 0)))
+    assert not np.array_equal(fr[a <= 0], sharp[a <= 0])
+
+
+def test_timing_cues_and_the_clock_lap(spec):
+    assert X.timing_problems(spec) == []
+    assert X.clock_state(spec, X.cue(spec, "year"))["progress"] == 1.0 and X.clock_state(spec, X.cue(spec, "come"))["progress"] == 0.0
+    assert X.dynamic_prims(spec, 0.0)[0]["alpha"] < 1.0 and X.dynamic_prims(spec, X.cue(spec, "set") + 0.3)[0]["alpha"] == 1.0
+
+
+def test_4k_still_uses_the_photograph_at_its_own_scale(spec):
+    ph = X.photo_layer(spec, 0, (3840, 2160))
+    assert ph.shape == (2160, 3840, 3)
+    fr = X.render_still_4k(spec, 0)
+    assert fr.shape == (2160, 3840, 3)

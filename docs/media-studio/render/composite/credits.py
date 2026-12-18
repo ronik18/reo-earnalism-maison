@@ -172,3 +172,32 @@ def credit_problems(spec: dict) -> list:
                 out.append(f"{spec['strings'][a]!r} and {spec['strings'][b]!r} share {shared_run(spec['strings'][a], spec['strings'][b])} "
                            "words: a unit never repeats a phrase of four or more words")
     return out
+
+
+# ------------------------------------------------------------------ the photograph of shot 24 (owner approval 18 December 2026)
+# The record is keyed to the SOURCE file's sha256 and to the crop boxes cut from it (as the plates' record is keyed to the render's
+# sha256). A photograph with no entry, or a crop box that differs from the recorded ones, is refused by photo.py --check.
+PHOTO_CAPTION = "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth."
+PHOTO_RECORD = {
+    "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd": {
+        "id": "ISS071-E-067117", "archive_id": "ISS071-E-67117", "size": [8256, 5504], "taken": "2024-05-08",
+        "on_screen_caption": PHOTO_CAPTION,
+        # the archive's own credit line, required in the film's credits and in the description (not on screen)
+        "credits_and_description": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "boxes": {"first": [1568, 1524, 6688, 4404], "last": [1952, 1524, 7072, 4404]},
+        "forbidden_on_shot": ["view from a point 400 km above 5 N, held still", BASIS_CREDIT, CLOUDS, STARS, COMPOSITE, LIGHTS, NIGHT],
+    },
+}
+
+
+def photo_credit_problems(src_sha: str, boxes: dict, caption: str) -> list:
+    rec = PHOTO_RECORD.get(src_sha)
+    if rec is None:
+        return [f"photograph {src_sha[:12]}... is not in the credit record (credits.PHOTO_RECORD): decide its credit first"]
+    out = []
+    if caption != rec["on_screen_caption"]:
+        out.append(f"the caption is {caption!r}, not the owner's wording {rec['on_screen_caption']!r}")
+    for k, b in rec["boxes"].items():
+        if [round(float(v), 3) for v in boxes.get(k, [])] != [float(v) for v in b]:
+            out.append(f"crop box {k!r} is {boxes.get(k)}, the record for this source has {b}: the credit record is keyed to the crop")
+    return out
