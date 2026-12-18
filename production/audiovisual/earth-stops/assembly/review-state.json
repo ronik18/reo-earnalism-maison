@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:47Z",
+ "as_of_utc": "2026-12-18T19:55Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -926,6 +926,71 @@
     "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
     "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
    ]
+  },
+  "36": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "builds": {
+    "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
+     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+    }
+   },
+   "open_items": []
+  },
+  "40": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "builds": {
+    "95050475186686804583c31bae90aa1762813173564dd81cc85c0d1fcd4b4cc2": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
+     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+    }
+   },
+   "open_items": []
+  },
+  "42": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "builds": {
+    "703ecb239a2a0a7c287649d3970517cfa2e1a3151d71edd2666bae7586371c9d": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
+     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+    }
+   },
+   "open_items": []
+  },
+  "43": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "builds": {
+    "d16f03585b4b48c295b42ffce460e79ddbd1da2dbb764a3ff95dd4ae24880ebb": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
+     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+    }
+   },
+   "open_items": []
+  },
+  "45": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "builds": {
+    "f1c160b6b868f810c7614533a9d962edba71dacbf5cd665a2a57834fc3a5766c": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
+     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+    }
+   },
+   "open_items": []
   }
  },
  "pending_prove_defects": [
@@ -975,11 +1040,6 @@
   5,
   7,
   13,
-  36,
-  40,
-  42,
-  43,
-  45,
   64
  ]
 }
