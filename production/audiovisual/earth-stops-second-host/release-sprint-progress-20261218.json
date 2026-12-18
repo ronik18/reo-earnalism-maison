@@ -1,0 +1,50 @@
+{
+  "schema": "eav.release-sprint-progress/1",
+  "at": "2026-12-18T08:20:25.372035+00:00",
+  "canonical_remote_HEAD": "8f5a9e8fb75e3b737c5b047e8b3fc76a6e388b9a",
+  "canonical_checkpoint_at": "2026-12-18T07:45:00Z",
+  "newer_coordination_comment": 7834319830,
+  "connectivity": {
+    "Codex_workspace": "AVAILABLE",
+    "native_Chrome": "AVAILABLE",
+    "Colab_Pro_plus_home": "SIGNED_IN_AND_LOADED",
+    "Codex_GPU_allocation_attempts": 0,
+    "Codex_music_dispatches": 0,
+    "Claude_desktop_bridge": "NOT_INDEPENDENTLY_OBSERVED"
+  },
+  "owner_mandate_acknowledgement": {
+    "canonical_AGENTS_blob": "9bb4808f1afb501c2837266fc8052c89feac8077",
+    "canonical_source": "docs/media-studio/OWNER_AMENDMENTS_20261218B.md sections J,K; AGENTS.md records both",
+    "status": "ACKNOWLEDGED_IN_CANONICAL_PROGRAMME"
+  },
+  "deliveries": {
+    "nine_4k_plates": "RECEIPT_VERIFIED; creative review pending",
+    "R04": "ONE_MATCHED_PROOF_RENDER_COMPLETE; private proof/map/provenance delivery and independent acceptance pending",
+    "R03": "BOUNDED_PUBLISHED_CONDITIONS_ASSESSMENT_DELIVERED; finished-shot review pending",
+    "music": "PRINCIPAL_REPORTS_RUNNING_EXCLUSIVELY: Colab L4 fifth attempt07:50:35Z, started07:53:45Z; no duplicate Codex dispatch or RunPod",
+    "contract_v3": "PRINCIPAL_REPORTS_FROZEN SHA34192c2d2a5b0ec7fc6842b90f77c7732277fcdcf6f28b0e38074fc182b2d96c; not whole-film acceptance",
+    "WSF": "PR143 code4a697a45 pushed; known-AI source and concurrent event-create corrections; root164tests+59subtestsPASS8.32s; exactheadCI and principal CRR re-attack/mirror/integration pending",
+    "cloud_provenance": "Complete3input DAG, exactderivedestimate/script/source conditions and historicaltimestamp gaps delivered; cloudmapedf908c0 alreadyhashverifiedbyprincipal7830071212",
+    "R04_private_archive": "109files+MANIFEST,95,621,120B,SHA11f84a5d71a82fd235a759cbf515bcaf62cf3547e75db1dc0f0e5c7d7839e1ad; v2request withsamepubliccert, no upload dispatched"
+  },
+  "ownership": {
+    "canonical_shared_state_mirror_Earth": "Claude",
+    "WS_E_WS_F_isolated_delivery": "Codex",
+    "motion_queue": "Claude; MV2 exclusive whole-clip proposal7834385728 pending; no Codex moving frame rendered",
+    "music": "Claude only, do not dispatch",
+    "bounded_motion_qualification": "Explicit principal7834319830item6: exactlyMV3frame430 once; startedafterinputdifferencesdisclosed; notproduction/admission/wholecliptakeover"
+  },
+  "ETA": {
+    "candidate": "20-21 December remains conditional planning window; no acceleration credit from unadmitted second host",
+    "publication": "22-24 December historical conditional window; no firm commitment before final gates",
+    "motion_measured_input": "Principal snapshot MV1 past186/370 at65-100s per1080 frame; 238+430 native1440 frames queued",
+    "serial_remaining_render_hours_estimate": [
+      25,
+      38.5
+    ],
+    "serial_estimate_limit": "Uses1.8 pixel scaling for1440, not measured native1440 throughput; snapshot ages during running queue",
+    "critical_path": "Admitted motion throughput, remaining finished-shot acceptance/R03/R04, score/mix, assembly, whole-film review, exact final-package clearance and owner release"
+  },
+  "financial": "No Codex paid inference/GPU/generation/purchase/recharge/cap change; private transfer storage charges unreconciled; existing single provider ledger remains authoritative",
+  "no_publication": true
+}

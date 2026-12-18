@@ -1,0 +1,29 @@
+{
+  "name": "compliance-r04-primary-evidence-v2",
+  "sha256": "11f84a5d71a82fd235a759cbf515bcaf62cf3547e75db1dc0f0e5c7d7839e1ad",
+  "bytes": 95621120,
+  "members": 109,
+  "new_cloud_evidence_entries": 5,
+  "reuse_existing_cloud_map_sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+  "principal_previous_map_receipt": 7830071212,
+  "no_cloud_map_reupload_needed": true,
+  "schema": "eav.private-transfer-request/1",
+  "method": "PUT",
+  "status": "READY_FOR_PRIVATE_HANDOFF",
+  "supersedes": {
+    "commit": "3f435bae",
+    "path": "production/audiovisual/compliance/private-evidence-transfer-request-20261218.json",
+    "archive_sha256": "d48d0aba58decac5d3893768c08a758e1a00168c0d939f3ea2f6dca121e34c71",
+    "reason": "No upload dispatched. Adds requested cloud provenance/source snapshots and exact clear input; cloud map itself already independently received in7830071212."
+  },
+  "certificate": {
+    "commit": "3f435bae",
+    "path": "production/audiovisual/compliance/transfer-recipient-evidence-20261218.crt",
+    "sha256": "05491d10a2a86727750230b8f50f78cef2e6ef1b94d81c9f59f7302be7ef81df"
+  },
+  "contents": "86 existing policy/source snapshots +17science snapshots +matchedR04 PNG +5cloud provenance/source/script entries;109files plusMANIFEST",
+  "contains_private_benchmark_images": false,
+  "contains_credentials": false,
+  "safe_extract": "Only listed regular files, reject absolute/traversal/symlink entries; verify all bytes/SHA before binding. Keep raw snapshots private/ignored.",
+  "created_at": "2026-12-18T08:27:19.120763+00:00"
+}
