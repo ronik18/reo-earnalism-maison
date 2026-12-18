@@ -7,9 +7,22 @@ R1  The reading tail of a composited label is the compositor's own entrance plus
     forces it earlier; every forced move is written in the spec (`forced_moves`, `retime_log`) and in the manifest.
 R2  `--check` refuses (a) more than one new element in any 0.4 s, (b) a plate cut that is not on its anchor word, (c) a cue
     earlier than its word that has no recorded tail reason.
-R7  `--check` refuses more than five rows of text on screen at once. A row is one baseline: strings set on one baseline with a
-    clear gap between them are one row (the tag is a pill, not text). The standing disclosure unit (credits.py) counts as ONE
-    item however many baselines it has (amendment 6 reading 10, revision 2).
+R7  `--check` refuses more than five ITEMS of text on screen at once. An item is one baseline of text (strings set on one baseline
+    with a clear gap between them are one item; the corner tag is a pill, not text), with exactly three exceptions, written here and
+    implemented once, in `row_report` (limbshots.rows() calls it):
+      (a) the standing disclosure unit (credits.py) counts as ONE item however many baselines it has (amendment 6 reading 10);
+      (b) one statement wrapped over exactly two baselines with tight leading, attached to one leader or enclosed in one panel,
+          counts as ONE item; at most two such statements may be on screen at once (a third is refused, and its baselines then count
+          as plain baselines); every frame that uses this exception is reported with its plain baseline count and its word count, and
+          needs an independent reviewer's reading at 1920, 480 and 390 px and a person's real-time viewing;
+      (c) a one-word label naming a schematic panel ('schematic') is a tag, not counted;
+      (d) the standing source caption of a photograph or composite shot is one item, as the disclosure unit is, when `caption_unit_problems`
+          finds all of: it is the one sentence the contract requires for that shot (the caller passes the required string), set as one
+          block with tight leading, in one place (one x), and unchanged (text, place, alpha 1) from the first frame to the last. A caption
+          that changes during the shot, or has a second sentence in the block, is not one unit and counts per baseline.
+    (root's rulings of 18 December 2026: the re-check of shot 56 revision 2c, finding R56-06; the source caption of shots 24 and 34.)
+    Every frame that uses (b), or whose caption unit has more than two baselines, is flagged for a person's real-time viewing; the
+    report carries the item count, the plain baseline count and the word count beside each other.
 
 Fix pass 2 (independent re-review of 18 December 2026) adds, each with a test that a breaking spec is refused by `--check`:
 R2  (d) every cue's anchor and plan time are the plan row's own, read from plan v4 and not from the spec's copy of the row
@@ -216,12 +229,35 @@ def cut_problems(spec: dict) -> list:
 
 # ------------------------------------------------------------------ R7: lines of text at once
 
-def text_rows(prims: list) -> list:
-    """Baselines (px) of the text on screen, one entry per row; the tag and text that has faded out are not counted. The
-    disclosure unit (prims flagged "unit") counts as one item: one entry, however many baselines it spans."""
+def row_report(prims: list) -> dict:
+    """The one implementation of R7. Text prims carry optional flags: unit (the disclosure unit, exception a), statement (an id) with
+    attached ('leader' or 'panel') (exception b), tag_label (a one-word label naming a schematic panel, exception c).
+    Returns items (the count the limit applies to), baselines_plain (every baseline of text on screen, the tag excluded, the unit
+    counted as one item), words, statements, exception_b (a list of statement ids that use exception b) and rows (one baseline per
+    item, as text_rows returns it)."""
     vis = [p for p in prims if p["k"] == "text" and p["key"] != "case_tag" and p["alpha"] >= VISIBLE]
-    ys = sorted(float(p["xy"][1]) for p in vis if not p.get("unit"))
-    rows: list = []
+    plain, rows, words = [], [], 0
+    stm: dict = {}
+    for p in vis:
+        words += sum(1 for w in str(p.get("shown", p.get("text", ""))).split() if any(ch.isalnum() for ch in w))
+        if p.get("unit") or p.get("caption_unit_checked"):
+            continue
+        if p.get("tag_label") and len(str(p.get("shown", p.get("text", ""))).split()) == 1:
+            continue                                                    # (c) a one-word label naming a schematic panel is a tag
+        if p.get("statement") is not None:
+            stm.setdefault(p["statement"], []).append(p)
+            continue
+        plain.append(float(p["xy"][1]))
+    ok = [k for k, v in stm.items() if len(v) == 2 and all(q.get("attached") in ("leader", "panel") for q in v)]
+    allowed = sorted(ok, key=str)[:2]                                    # (b) at most two wrapped statements
+    for k, v in stm.items():
+        ys = sorted(float(q["xy"][1]) for q in v)
+        if k in allowed:
+            rows_y = [ys[0]]
+        else:
+            rows_y = ys                                                 # not an exception: plain baselines
+        plain.extend(rows_y)
+    ys = sorted(plain)
     for y in ys:
         if rows and y - rows[-1] <= ROW_TOL:
             continue
@@ -229,15 +265,85 @@ def text_rows(prims: list) -> list:
     unit = [float(p["xy"][1]) for p in vis if p.get("unit")]
     if unit:
         rows.append(min(unit))
+    cap = [float(p["xy"][1]) for p in vis if p.get("caption_unit_checked")]
+    if cap:
+        rows.append(min(cap))
+    extra = 0
     for p in prims:                                    # the cut-away inset sets three strings under its ball
         if p["k"] == "cutaway" and p["alpha"] >= VISIBLE:
-            rows += [-1000.0 - 100 * j for j in range(int(p.get("rows", 3)))]
-    return rows
+            n = int(p.get("rows", 3))
+            rows += [-1000.0 - 100 * j for j in range(n)]
+            extra += n
+    base: list = []
+    for y in sorted(float(p["xy"][1]) for p in vis if not p.get("unit")):
+        if not base or y - base[-1] > ROW_TOL:
+            base.append(y)
+    plain_n = len(base) + (1 if unit else 0) + extra
+    cap_baselines = len({round(y, 1) for y in cap})
+    flag = bool(allowed) or cap_baselines > 2
+    return {"items": len(rows), "baselines_plain": plain_n, "words": words, "statements": len(stm), "exception_b": allowed,
+            "caption_unit_baselines": cap_baselines, "needs_real_time_viewing": flag, "rows": rows}
+
+
+def text_rows(prims: list) -> list:
+    """Baselines (px) of the items on screen, one entry per item (see row_report); the tag, a one-word 'schematic' label and text that
+    has faded out are not counted; the disclosure unit and a two-baseline statement with a leader or panel count as one item each."""
+    return row_report(prims)["rows"]
 
 
 def row_problems(prims: list, t: float) -> list:
-    n = len(text_rows(prims))
-    return [f"t={t:.2f} {n} text rows on screen (at most {MAX_LINES}; the disclosure unit counts as one)"] if n > MAX_LINES else []
+    r = row_report(prims)
+    out = []
+    ok = [k for k in {p.get("statement") for p in prims if p.get("statement") is not None}]
+    if len(r["exception_b"]) < len([k for k in ok if _stm_ok(prims, k)]):
+        out.append(f"t={t:.2f} more than two wrapped statements on screen (exception (b) allows two); the third is counted as plain baselines")
+    if r["items"] > MAX_LINES:
+        out.append(f"t={t:.2f} {r['items']} text items on screen (at most {MAX_LINES}; the disclosure unit counts as one, a two-baseline "
+                   f"statement with a leader or panel counts as one, at most two; {r['baselines_plain']} plain baselines, {r['words']} words)")
+    return out
+
+
+def caption_unit_problems(frames_prims: list, required: str, lead_max: float = 1.3) -> list:
+    """Exception (d). frames_prims: for every frame of the shot, the caption's text prims (each with shown, xy, role, alpha). required: the
+    one sentence the contract requires. Empty when the caption is one unit: the lines join (single spaces) to the required sentence and
+    to nothing more, one x, tight leading (baseline gap at most lead_max times the font size, cap height / 0.727), the same text, place
+    and role with alpha 1 on every frame."""
+    import pictures as _P
+    out = []
+    if not frames_prims or not frames_prims[0]:
+        return ["no caption on the first frame"]
+    first = [(p["shown"], tuple(p["xy"]), p["role"]) for p in frames_prims[0]]
+    joined = " ".join(t for t, _, _ in first)
+    if " ".join(joined.split()) != " ".join(required.split()):
+        out.append(f"the caption block reads {joined!r}, not the one required sentence {required!r} (a second sentence or other text is not one unit)")
+    if len({xy[0] for _, xy, _ in first}) != 1:
+        out.append("the caption lines are not in one place (one x)")
+    ys = [xy[1] for _, xy, _ in first]
+    for (t, xy, role), y1 in zip(first, ys[1:]):
+        fs = _P.CAP[role] / 0.727
+        if (y1 - xy[1]) > lead_max * fs + 1e-6:
+            out.append(f"the caption's leading {y1 - xy[1]:.1f} px is over {lead_max} times its font size ({fs:.1f} px): not tight")
+    for i, fr in enumerate(frames_prims):
+        cur = [(p["shown"], tuple(p["xy"]), p["role"]) for p in fr]
+        if cur != first or any(p["alpha"] < 0.999 for p in fr):
+            out.append(f"frame {i}: the caption is not unchanged from the first frame (text, place or strength differs)")
+            break
+    return out
+
+
+def mark_caption_unit(frames_prims: list, required: str, last_prims: list, part: str = "caption") -> tuple:
+    """(prims, problems): last_prims with the caption's prims flagged as one unit when caption_unit_problems is empty; otherwise unflagged,
+    so row_report counts them per baseline."""
+    cap = [[p for p in fr if p.get("part") == part] for fr in frames_prims]
+    probs = caption_unit_problems(cap, required)
+    if probs:
+        return last_prims, probs
+    return [dict(p, caption_unit_checked=True) if p.get("part") == part else p for p in last_prims], []
+
+
+def _stm_ok(prims, k) -> bool:
+    v = [p for p in prims if p.get("statement") == k and p["k"] == "text" and p["alpha"] >= VISIBLE]
+    return len(v) == 2 and all(q.get("attached") in ("leader", "panel") for q in v)
 
 
 # ------------------------------------------------------------------ fix pass 2: the plan row's own cues

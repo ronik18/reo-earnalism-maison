@@ -216,7 +216,7 @@ def test_rows_group_text_on_one_baseline():
 
 def test_more_than_five_lines_at_once_is_refused():
     prims = [_prim(100 + 50 * k, f"l{k}") for k in range(6)]
-    assert R.row_problems(prims, 1.0) and "6 text rows" in R.row_problems(prims, 1.0)[0]
+    assert R.row_problems(prims, 1.0) and "6 text items" in R.row_problems(prims, 1.0)[0]
     assert R.row_problems(prims[:5], 1.0) == []
 
 

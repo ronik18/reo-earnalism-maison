@@ -201,9 +201,9 @@ def text_prims(spec: dict, t: float, i: int = None) -> list:
         out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + (14 if j == 2 else 0)), K.INK2, 1.0, unit=True), part="unit"))
     ins = spec["inset"]
     ia = alpha_at(spec, ins["cue"], t)
-    out.append(dict(X._prim("heading", ins["heading"], "inset", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, ia), part="inset"))
+    out.append(dict(X._prim("heading", ins["heading"], "inset", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, ia), part="inset", tag_label=True))
     for j, ln in enumerate(ins.get("labels", [])):
-        out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, ia), part="inset_free"))
+        out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, ia), part="inset_free", statement=ln.get("s"), attached="leader"))
     w = spec["west"]
     wa = alpha_at(spec, w["cue"], t)
     hl = alpha_at(spec, w["highlight"], t)
@@ -401,7 +401,33 @@ def spec_problems(spec: dict) -> list:
     return out
 
 
-RECORD_ONLY_PANEL = {23}    # shot 23's stored layout (revision 2b, taken as the clip) is not re-made: its panel's 8-bit clearance is reported by limb_clearance.py only
+# Shot 23's stored layout (revision 2b, taken as the clip) is not re-made: its panel's 8-bit clearance is reported by limb_clearance.py only. The
+# exemption is bound to that exact identity and to nothing else (root, 18 December 2026): the shot number, the sha256 of the layout-relevant content of
+# the spec as built (LAYOUT_KEYS, canonical JSON), the plate's sha256, the spec file's sha256 as stored in the revision 2b manifest, and the accepted
+# clip's sha256 (the stored clip is reused through its hash-bound source ruling, not rebuilt). A spec that does not reproduce all of them runs the full check.
+LAYOUT_KEYS = ("shot", "case_tag", "frames", "plate", "unit", "viewcap", "inset", "west", "sun_arrow", "dial", "clock")
+ACCEPTED_PANEL = {23: {"layout_sha256": "3f9108ecd9abf177130be11c754848d870efbd2694d8bd9ac4780d918a9c1f96",
+                       "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+                       "spec_file_sha256": "7f3e0cb1786b96e39f644b2d6fed0403489681193126e351132199e8dd8a1858",
+                       "clip_sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f"}}
+
+
+def layout_identity(spec: dict) -> str:
+    import hashlib
+    body = json.dumps({k: spec[k] for k in LAYOUT_KEYS if k in spec}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def panel_exempt(spec: dict, spec_file: Path = None) -> bool:
+    """True only when the spec in hand is the accepted shot 23 revision 2b: its shot number, layout hash, plate hash and spec-file hash all equal the stored ones."""
+    a = ACCEPTED_PANEL.get(int(spec["shot"]))
+    if not a:
+        return False
+    f = spec_file or spec_path(int(spec["shot"]))
+    return (layout_identity(spec) == a["layout_sha256"] and spec["plate"]["sha256"] == a["plate_sha256"]
+            and f.exists() and C.sha256(f) == a["spec_file_sha256"])
+
+
 INSET_LABELS_56 = ["at some longitudes, depends", "on how Earth stopped", "rises in the western half", "of the horizon"]   # two statements, A (caps) and B (band)
 
 
@@ -453,11 +479,7 @@ def placement_problems(spec: dict, frames=None) -> list:
         if out:
             break
     ib = tuple(spec["inset"]["box"])
-    for i in (frames if int(spec["shot"]) not in RECORD_ONLY_PANEL else []):
-        i = min(max(i, 0), nf - 1)
-        if forbidden_zone(plate_layer(spec, i))[int(ib[1]):int(ib[3]) + 1, int(ib[0]):int(ib[2]) + 1].any():
-            out.append(f"frame {i}: the inset panel is within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
-            break
+    out += panel_problems(spec, frames)
     for i in frames:                                                   # leaders and statements: 24 px from the visible edge, exact distance
         i = min(max(i, 0), nf - 1)
         vis = visible_mask(plate_layer(spec, i))
@@ -477,6 +499,19 @@ def placement_problems(spec: dict, frames=None) -> list:
         if p.get("part") == "inset" and p["alpha"] > 0.02 and not X._inside(P.text_box(p), ib):
             out.append(f"{p['key']} is outside the inset panel")
     return out
+
+
+def panel_problems(spec: dict, frames) -> list:
+    """The inset panel keeps CLEAR px from the plate's visible content on every sampled frame, unless the spec is the accepted identity (panel_exempt)."""
+    if panel_exempt(spec):
+        return []
+    nf = int(spec["frames"])
+    ib = tuple(spec["inset"]["box"])
+    for i in frames:
+        i = min(max(i, 0), nf - 1)
+        if forbidden_zone(plate_layer(spec, i))[int(ib[1]):int(ib[3]) + 1, int(ib[0]):int(ib[2]) + 1].any():
+            return [f"frame {i}: the inset panel is within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})"]
+    return []
 
 
 def arrow_box(spec: dict, i: int) -> tuple:
@@ -499,9 +534,13 @@ def legibility_problems(spec: dict) -> list:
 
 
 def rows(spec: dict) -> dict:
-    """Rows on screen at the end of the shot by the lane convention (tag and the inset's 'schematic' marking not counted): the viewpoint
-    caption 1, the unit 1, 'west' 1, the inset's two statements on shot 56 (each may take two lines) and none on shot 23."""
-    return {"rows": 3 + len({lb.get("s") for lb in spec["inset"].get("labels", [])})}
+    """Text items on screen at the end of the shot by rules.row_report (R7, the one implementation): the corner tag and the one-word
+    'schematic' label are not counted, the unit is one item, a two-baseline statement with a leader is one item (at most two)."""
+    nf = int(spec["frames"])
+    r = RU.row_report(text_prims(spec, nf / FPS, nf - 1))
+    return {"rows": r["items"], "baselines_plain": r["baselines_plain"], "words": r["words"], "exception_b_statements": r["exception_b"],
+            "uses_exception_b": bool(r["exception_b"]),
+            "needs_real_time_viewing_and_three_size_review": r["needs_real_time_viewing"]}
 
 
 def words_on_screen(spec: dict) -> int:
@@ -520,8 +559,12 @@ def timing_problems(spec: dict) -> list:
     for c in spec["cues"]:
         if c.get("word_t") is not None and c["t"] > c["word_t"] + RU.FRAME_TOL:
             out.append(f"cue {c['action']} is later than its word")
-    if rows(spec)["rows"] > RU.MAX_LINES:
-        out.append(f"{rows(spec)['rows']} text rows (at most {RU.MAX_LINES})")
+    rp = rows(spec)
+    if rp["uses_exception_b"]:
+        print(f"limb check: shot {spec['shot']} uses the wrapped-statement exception (b): {rp['rows']} items, {rp['baselines_plain']} plain baselines, "
+              f"{rp['words']} words at the densest frame; needs an independent reading at 1920, 480 and 390 px and a person's real-time viewing")
+    if rp["rows"] > RU.MAX_LINES:
+        out.append(f"{rp['rows']} text items (at most {RU.MAX_LINES}; {rp['baselines_plain']} plain baselines, {rp['words']} words)")
     # revision 2: the arrow is whole on the word 'rise', the clock completes on the word 'year' (within 2 frames)
     sa = spec["sun_arrow"]
     t1 = word_time(spec, sa["done"])

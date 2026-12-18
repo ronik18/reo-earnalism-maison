@@ -96,13 +96,17 @@ def moon_angle(spec, t) -> float:
     return m["a0"] + (m["a1"] - m["a0"]) * sweep(spec, m["cue"], "end", t) if m.get("cue") else m["a0"]
 
 
-def ring_points(spec, a0=0, a1=360, n=720):
+def plate_off(spec, i: int) -> tuple:
+    """Screen offset of the globe's centre (plate pixel 1920, 1080 at 4K: the pole of the pole-on plate) from its place at zoom 1 (960, 540)."""
+    bx0, by0, bx1, by1 = L.window_box(spec, i)
+    k = W / (bx1 - bx0)
+    return ((1920 - bx0) * k - 960.0, (1080 - by0) * k - 540.0)
+
+
+def ring_points(spec, a0=0, a1=360, n=720, off=(0.0, 0.0)):
     r = spec["ring"]
-    pts = []
-    for k in range(n + 1):
-        p = _pol(r["c"], r["r"], a0 + (a1 - a0) * k / n)
-        pts.append(p)
-    return pts
+    c = (r["c"][0] + off[0], r["c"][1] + off[1])
+    return [_pol(c, r["r"], a0 + (a1 - a0) * k / n) for k in range(n + 1)]
 
 
 def inside_band(p) -> bool:
@@ -275,7 +279,7 @@ def text_prims(spec: dict, t: float) -> list:
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
-    ring = spec.get("ring")
+    off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
     for e in spec["elements"]:
         ty = e["type"]
         a = fade(spec, e.get("cue"), t)
@@ -290,18 +294,18 @@ def canvas(spec: dict, i: int) -> Image.Image:
             g = sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
             arrow(cv, tuple(e["from"]), tuple(e["to"]), e["colour"], 1.0 if e.get("done") else a, e.get("width", 10), e.get("head", 34), g if e.get("done") else 1.0)
         elif ty == "ring":
-            ring = e
-            pts = ring_points(spec, 0, 360, 900)
+            pts = ring_points(spec, 0, 360, 900, off)
             for run in runs(pts, inside_band):
                 poly(cv, run, K.LINE, a * 0.9, 3, dash=(18, 12))
             m = moon_angle(spec, t)
-            mp = _pol(ring["c"], ring["r"], m)
+            mp = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], m)
             disc(cv, mp, 24, K.BG, a * 0.9)
             disc(cv, mp, 19, K.INK2, a, K.INK, 2)
         elif ty == "bulge":
             m = moon_angle(spec, t) - e.get("lag_deg", 0.0)
-            pts = ellipse_pts(spec["ring"]["c"], e["a"], e["b"], m)
-            poly(cv, pts, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
+            pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], m)
+            for run in runs(pts, inside_band):
+                poly(cv, run, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
         elif ty == "sunmark":
             c = tuple(e["c"])
             poly(cv, [(c[0] + e["r"] * math.cos(2 * math.pi * k / 120), c[1] + e["r"] * math.sin(2 * math.pi * k / 120)) for k in range(121)],
@@ -314,7 +318,7 @@ def canvas(spec: dict, i: int) -> Image.Image:
         elif ty == "spin":
             s = sweep(spec, e["cue"], e["done"], t)
             if s > 0.003:
-                c, r = tuple(e["c"]), e["r"]
+                c, r = (e["c"][0] + off[0], e["c"][1] + off[1]), e["r"]
                 a0 = e.get("a0", 90.0)
                 span = e["span"] * s
                 pts = [_pol(c, r, a0 + span * k / 80) for k in range(81)]
@@ -330,8 +334,10 @@ def canvas(spec: dict, i: int) -> Image.Image:
                 tile(cv, (min(p[0] for p in tri), min(p[1] for p in tri), max(p[0] for p in tri), max(p[1] for p in tri)),
                      lambda d, q, tri=tri, aa=min(1, s * 4): d.polygon([q(p) for p in tri], fill=col(K.SKY, aa)))
         elif ty == "leader":
-            poly(cv, [tuple(e["from"]), tuple(e["to"])], K.INK, a, 3)
-            disc(cv, tuple(e["from"]), 5, K.INK, a)
+            dx, dy = off if e.get("follows_plate") else (0.0, 0.0)
+            to = (e["to"][0] + dx, e["to"][1] + dy)
+            poly(cv, [tuple(e["from"]), to], K.INK, a, 3)
+            disc(cv, to, 5, K.INK, a)
     lay = P.Layer()
     for p in text_prims(spec, t):
         lay.draw(p)
@@ -398,17 +404,22 @@ def legibility_problems(spec: dict) -> list:
 
 
 def rows(spec: dict) -> dict:
-    """Text rows on screen at the end: the corner tag not counted; the unit counts 1 (one block); each text element counts once."""
-    return {"rows": 1 + len([e for e in spec["elements"] if e["type"] == "text"])}
+    """Items by rules.row_report (R7, the one implementation) at the end of the shot: the tag is not counted, the unit is one item.
+    Package B uses plain baselines only (no wrapped statement), so items equal baselines plus the unit."""
+    r = RU.row_report(text_prims(spec, int(spec["frames"]) / FPS))
+    return {"rows": r["items"], "baselines_plain": r["baselines_plain"], "words": r["words"], "exception_b_statements": r["exception_b"],
+            "uses_exception_b": bool(r["exception_b"])}
 
 
-def words_on_screen(spec: dict) -> int:
-    n = 0
-    for p in text_prims(spec, int(spec["frames"]) / FPS):
-        if p["alpha"] > 0.02:
-            txt = spec["case_tag"] if p.get("part") == "tag" else p["shown"]
-            n += sum(1 for w in txt.split() if any(ch.isalnum() for ch in w))
-    return n
+def densest(spec: dict) -> dict:
+    """The plain baseline count and the word count at the densest frame (the most words on screen), over every frame."""
+    best = None
+    for i in range(int(spec["frames"])):
+        r = RU.row_report(text_prims(spec, i / FPS))
+        key = (r["words"], r["baselines_plain"])
+        if best is None or key > best[0]:
+            best = (key, i, r)
+    return {"frame": best[1], "words": best[2]["words"] + len(spec["case_tag"].split()), "words_include_tag": True, "baselines_plain": best[2]["baselines_plain"], "items": best[2]["items"]}
 
 
 def timing_problems(spec: dict) -> list:
@@ -419,8 +430,9 @@ def timing_problems(spec: dict) -> list:
     for c in spec["cues"]:
         if c.get("word_t") is not None and c["t"] > c["word_t"] + RU.FRAME_TOL:
             out.append(f"cue {c['action']} is later than its word")
-    if rows(spec)["rows"] > RU.MAX_LINES:
-        out.append(f"{rows(spec)['rows']} text rows (at most {RU.MAX_LINES})")
+    d = densest(spec)
+    if d["items"] > RU.MAX_LINES:
+        out.append(f"frame {d['frame']}: {d['items']} text items (at most {RU.MAX_LINES}; {d['baselines_plain']} plain baselines, {d['words']} words)")
     return out
 
 
@@ -443,24 +455,26 @@ def text_distances(spec: dict, frames=None) -> dict:
     return {k: {"worst_distance_px": v[0], "frame": v[1]} for k, v in worst.items()}
 
 
-def shape_distances(spec: dict, frames=None) -> dict:
+def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
     """For the drawn shapes (ring, Moon, bulge outlines, arrows, clock, markers): the nearest approach of sampled points to the visible edge."""
     nf = int(spec["frames"])
     frames = frames if frames is not None else sorted(set(range(0, nf, max(1, nf // 12))) | {nf - 1})
     res = {}
     for i in frames:
         t = i / FPS
-        vis = L.visible_mask(L.plate_layer(spec, i))
+        ph_ = L.plate_layer(spec, i)
+        vis = L.visible_mask(ph_) if floor is None else (L.luma8(ph_) >= floor)
+        off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
         for e in spec["elements"]:
             pts = []
             if e["type"] == "ring":
-                pts = [p for p in ring_points(spec, 0, 360, 360) if inside_band(p)]
-                m = _pol(e["c"], e["r"], moon_angle(spec, t))
+                pts = [p for p in ring_points(spec, 0, 360, 360, off) if inside_band(p)]
+                m = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], moon_angle(spec, t))
                 for nm, ps in (("moon", [m]),):
                     d = min(L.box_distance(vis, (p[0] - 24, p[1] - 24, p[0] + 24, p[1] + 24)) for p in ps)
                     res.setdefault("moon", []).append(d)
             elif e["type"] == "bulge":
-                pts = ellipse_pts(spec["ring"]["c"], e["a"], e["b"], moon_angle(spec, t) - e.get("lag_deg", 0.0), 120)
+                pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], moon_angle(spec, t) - e.get("lag_deg", 0.0), 120)
                 pts = [p for p in pts if inside_band(p)]
             elif e["type"] in ("arrow", "sunmark", "clock", "marker"):
                 c = e.get("c") or e.get("from")
@@ -565,9 +579,12 @@ def build(spec: dict, out_dir: Path) -> dict:
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
          "credit_lines": spec["unit"]["lines"],
          "encoder": {"name": L.ENCODER, "extra": "-bits_per_mb 8000", "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "declared": {"rule": "24 px at VISIBLE_LUMA_8BIT applies to opaque panels and text standing in the sky; an element inside the halo or on the planet's ground is measured and declared here (no pass or fail)",
+                      "text_worst_distance_px_floor_6": text_distances(spec),
+                      "shapes_nearest_px": {f"floor_{f}": shape_distances(spec, None, f) for f in (6, 10, 20)}},
          "code": C.code_revision(), "code_files_read_by_the_build": L.modules_read()}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
-                          "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec)}
+                          "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec), "densest_frame": densest(spec)}
     (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
     m["frame_records"]["file_sha256"] = C.sha256(out_dir / f"shot-{n:02d}.frame-records.json")
     (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
@@ -592,7 +609,7 @@ def main(argv=None) -> int:
         print(f"shot {a.shot}: {'FAILED' if errs else 'ok'}")
         return 1 if errs else 0
     if a.report:
-        print(json.dumps({"text": text_distances(spec), "shapes": shape_distances(spec), "rows": rows(spec), "words": words_on_screen(spec),
+        print(json.dumps({"text": text_distances(spec), "shapes": shape_distances(spec), "rows": rows(spec), "densest": densest(spec),
                           "cues": [(c["action"], c["t"], c.get("word_t")) for c in spec["cues"]]}, indent=1))
         return 0
     if a.integrity:

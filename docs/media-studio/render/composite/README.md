@@ -588,3 +588,69 @@ from them equal revision 2b's.
 - The year clock carries no label ('a year' would make six text rows, over R7's five), and 'equator' is not added for the same reason.
 - Each pre-encode frame's sha256 is stored in the frame record (`pre_encode_frame_sha256`), and the manifest names the sha256 of every code file of
   the render tree that the build imported (`code_files_read_by_the_build`) and of the frame-records file.
+
+## Package B: shots 26, 27, 46 and 57 (18 December 2026, maker's state, not accepted)
+
+`pkgb.py N --check | --out DIR | --integrity | --report | --still DIR --frame F` (python -I); `pkgb_measure.py N CLIP`; specs `shots/shot-26.json`,
+`shot-27.json`, `shot-46.json`, `shot-57.json`; tests `tests/test_pkgb.py`, `tests/test_rows.py`. Same method as shots 23 and 56: the 4K plate cut by a
+window (zoom 1.05 or 1.06, never above the review's limit for the plate) and Lanczos to 1920 x 1080, nothing else; overlays on a 2x canvas, straight alpha;
+encoder `prores-hq-bpm8000`; per-frame pre-encode hashes and the sha256 of every imported render-tree file in the manifest. Picture away from overlays
+equals the plate's window on all 329 frames (0 differing pixels). The plates are the 4K second-host files the independent 4K review judged by file hash
+(`earth-plates-4k-review-20261218.md`: PL-9 FIT WITH LIMITS, W at least 2560; PL-10 FIT TO BUILD ON, drifts only; PL-6 FIT WITH LIMITS, windows with the
+pole or ice at least 3200 px wide, zoom at most 1.2); the 1080 round-8g files, which the credit record is keyed on, are named in each spec and manifest.
+The 1080 PL-10 file has no independent verdict of its own (the 4K review judged it from scratch), which is why the build uses the 4K file.
+
+What the shots show: 26 observer marker on the lit side, yellow Sun arrow, year clock whose upper half fills from the cue 'Sun' to the word 'half', label
+'about half the year', the merged credit unit; 27 the night side with the same unit, the clock's lower half filling from 'down' to 'half.'; 46 the sky ring
+(clipped between y 200 and the caption zone, because the globe fills the plate and a full ring leaves the frame), the Moon marker advancing from 'follows',
+the tidal-bulge outline following it, 'assumes the water follows the Moon,' at 'That', 'ignores the Sun's tides' with a dashed, struck-through Sun marker at
+'ignores'; 57 ring, Moon marker, a trailing bulge outline labelled 'exaggerated', a spin arrow growing from 'begin' to 'up' with its label 'direction only'
+and a leader. Every credit unit stands from frame 0 at full alpha.
+
+Declared deviations and gaps (none decided by the maker as an acceptance): (1) the labelled latitude inset (786 x 493 px at its kit size) does not fit beside
+the globe of PL-9 (free sky strips 340 px wide), so shot 26 is built without it; making it smaller would set its type under the floor; the split the
+amendment names (the inset gets a beat of its own) is the way, and is the principal's call. (2) The reading tail pushes a text cue to at most 2.04 s on
+shot 26, so the label 'about half the year' arrives with the Sun arrow at 1.91 s (the plan's separate 'up' and 'half' arrivals would be closer than 0.4 s);
+the clock fills across 'Sun' to 'half'. (3) The lower-third caption of shot 46 stands in the top band, since the globe fills the lower part of the plate; the
+sky ring and the bulge outline are clipped between y 200 and 929 and so are open at the top; the bulge outline lies 3 to 5 px from the lit limb, over the
+24 px rule for panels and text, and the Moon marker touches the ring by function (shapes are measured and declared, not gated). (4) The Moon, Sun and
+observer markers are unlabelled because the plan names no label; shot 27's clock has no label for the same reason. (5) Shot 57's 'slow rotation drift of
+the crop' is not built: a rotation is a resample other than the crop and Lanczos window; the spin arrow carries the idea. (6) The corner tag crosses the
+limb on shot 26 (as it is fixed by the kit). (7) After encoding the largest difference from the pre-encode frame away from overlays is 19 to 27 code values
+at the night lights and the ice edge (mean 0.23 to 0.32, p99.9 at most 9): codec behaviour at high-contrast detail, not a block pattern; block-boundary ratios in
+the limb bands change by at most 0.006 at 8 px and 0.004 at 16 px.
+
+## Rulings of 18 December 2026 after the re-check of shot 56 revision 2c
+
+Row rule (R7, rules.py docstring, `rules.row_report`, `rules.text_rows`, `limbshots.rows()` and `pkgb.rows()` are one implementation): the limit stays five
+ITEMS on screen at once. An item is one baseline of text, with exactly three exceptions: (a) the standing disclosure unit is one item; (b) one statement
+wrapped over exactly two baselines with tight leading, attached to one leader or enclosed in one panel, is one item, and at most two such statements may be
+on screen at once (a third is refused and its baselines count as plain baselines); (c) a one-word label naming a schematic panel ('schematic') is a tag and is
+not counted. For any frame that uses exception (b) the check prints the plain baseline count and the word count at the densest frame and the manifest carries
+both (`frame_records.rows`: items, baselines_plain, words, exception_b_statements); such a frame needs an independent reviewer's reading at 1920, 480 and 390
+px and a person's real-time viewing. Shot 56 revision 2c: 5 items, 8 plain baselines, 50 words at the densest frame, exception (b) used for its two
+statements. Package B uses plain baselines only (3 items on 26, 46, 57; 1 on 27).
+
+Clearance rule, in the words of the ruling: 24 px at `VISIBLE_LUMA_8BIT` applies to opaque panels and to text standing in the sky beside the limb's fade. An
+element that sits inside the Sun's halo or on the planet's ground is measured and DECLARED in the manifest with its contrast and its distance at floors 6, 10
+and 20, and is judged by the reviewer on measured harm; the check does not pass or fail it. (Package B manifests carry `declared`: every text's worst distance
+at floor 6, and the nearest approach of each drawn shape at floors 6, 10 and 20.)
+
+Year clock on shot 56 (correction of the record): the first ink is at frame 127, not 116 (nothing is drawn before 126, alpha 0.0008 there; alpha 0.04 and a
+largest 8-bit difference of 10 at frame 127; 0.13 and 30 at 128). The reviewer's frame 128 is the first frame over their 12-code threshold; the maker's
+'from frame 116' was wrong (it came from the start of the fade window, 0.15 s before the cue, not from the first visible ink). The clip is not re-made.
+
+Row rule, exception (d) (root's ruling of 18 December 2026, rules.py `caption_unit_problems`, `mark_caption_unit`, `row_report`): the standing source caption of a
+photograph or composite shot counts as ONE item, as the disclosure unit does, on conditions all checked in code: it is the one sentence the contract requires for
+that shot (shot 24: R-E7's string; shot 34: R-E8's string), set as one block with tight leading (a baseline gap of at most 1.3 times the font size), in one place
+(one x), unchanged (text, place, role, alpha 1) from the first frame to the last. A caption that changes during the shot, or has a second sentence in the block, is
+not one unit and counts per baseline; any other multi-baseline text keeps the existing exceptions only. `row_report` returns, beside the item count, the plain
+baseline count and the word count, and `needs_real_time_viewing`: true whenever the caption unit has more than two baselines or exception (b) is used. Shot 34
+revision 2b by this rule: 4 items (caption unit, inset heading, two wrapped statements), 9 plain baselines, 32 words, flag set (tests/test_rows.py). Only the checker
+and its records change: shots 23, 24, 34 and 56 are not re-rendered or re-encoded, and photo.py and its checks are untouched.
+
+Shot 23's panel exemption (root, 18 December 2026; limbshots.py `ACCEPTED_PANEL`, `layout_identity`, `panel_exempt`, `panel_problems`): the inset-panel clearance check is skipped
+only for the accepted revision 2b identity, which is the shot number 23, the sha256 of the spec's layout-relevant content as built (`LAYOUT_KEYS`, canonical JSON:
+3f9108ec...), the plate sha256 (6e94edf4...), the spec file's sha256 as stored in the revision 2b manifest (7f3e0cb1...; the file on disk still has it, so the identity
+is reproduced) and the accepted clip sha256 (d2163e07...). Any other spec, or another shot number with the same layout, runs the full check and reports the real
+shortfall. The stored clip is reused through its hash-bound source ruling; it is not rebuilt. Tests: tests/test_panel_exempt.py (synthetic plates, no rendering).

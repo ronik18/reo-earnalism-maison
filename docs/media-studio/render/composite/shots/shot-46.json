@@ -50,7 +50,7 @@
      "t": "end",
      "zoom": 1.05,
      "centre": [
-      0.488,
+      0.5,
       0.5
      ]
     }
@@ -60,10 +60,10 @@
  "unit": {
   "role": "credit",
   "xy": [
-   1500,
-   700
+   1520,
+   722
   ],
-  "lead_k": 1.12,
+  "lead_k": 1.05,
   "lines": [
    "rendered from",
    "satellite",
@@ -81,51 +81,16 @@
     960,
     540
    ],
-   "r": 530
+   "r": 545
   },
   {
    "id": "bulge",
    "type": "bulge",
    "cue": "that",
-   "a": 514,
-   "b": 503,
+   "a": 534,
+   "b": 524,
    "lag_deg": 0.0,
    "colour": "#5BB8F0"
-  },
-  {
-   "id": "capA",
-   "type": "text",
-   "cue": "that",
-   "text_cue": true,
-   "role": "inset",
-   "lines": [
-    "assumes the",
-    "water follows",
-    "the Moon,"
-   ],
-   "xy": [
-    96,
-    636
-   ],
-   "colour": "#F3EFE6",
-   "lead_k": 1.2
-  },
-  {
-   "id": "capB",
-   "type": "text",
-   "cue": "ignores",
-   "text_cue": true,
-   "role": "inset",
-   "lines": [
-    "ignores the",
-    "Sun's tides"
-   ],
-   "xy": [
-    96,
-    826
-   ],
-   "colour": "#F3EFE6",
-   "lead_k": 1.2
   },
   {
    "id": "sunmark",
@@ -136,6 +101,36 @@
     250
    ],
    "r": 34
+  },
+  {
+   "id": "capA",
+   "type": "text",
+   "cue": "that",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "assumes the water follows the Moon,"
+   ],
+   "xy": [
+    760,
+    112
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "capB",
+   "type": "text",
+   "cue": "ignores",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ignores the Sun's tides"
+   ],
+   "xy": [
+    760,
+    170
+   ],
+   "colour": "#F3EFE6"
   }
  ],
  "notes": [
@@ -146,9 +141,9 @@
    960,
    540
   ],
-  "r": 530,
-  "a0": 222,
-  "a1": 152,
+  "r": 545,
+  "a0": -30,
+  "a1": 25,
   "cue": "follows"
  }
 }
