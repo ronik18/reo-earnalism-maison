@@ -1,12 +1,12 @@
 {
  "schema": "eav.narration-verification/1",
  "script": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
-  "sha256": "a667b3a8529c93e6929e71f832b82e25d5fa5411bfc7f291f015c4325c70364c"
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
+  "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
  "reading_copy": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4-reading.md",
-  "sha256": "9b2cd14cb7f235b3986c70748d4cb982e9fdbc6a26199fa500468f0cdd22c7db",
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5-reading.md",
+  "sha256": "60e0a6105ec9c268b0ff11a76532a97209ddf8a6279001e599baa949a346126c",
   "note": "the script record without its source tags; the takes were checked against this text"
  },
  "recognisers": [
@@ -23,13 +23,14 @@
    "DEFECT": 0,
    "NOT-RECORDED": 0
   },
-  "overall_wpm": 158.7,
+  "overall_wpm": 158.4,
   "lufs_i_min": -25.7,
   "lufs_i_max": -23.6
  },
  "open": [
   "delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them: no recogniser, meter or model can (round r13), and no person's listening is recorded",
   "passage 10 reads 15.9 % under the median pace by written-word count (128 words a minute, inside the 110 to 190 limit); the passage holds two long figures, so the count understates its spoken rate; for a listener",
+  "the v7.5 joined narration has not been heard whole by a validated model (p07-t03 alone was, round r16); optional, one request",
   "the narration inside the mix and against picture is not made yet; it goes to the mix and the final-master review"
  ],
  "takes": [
@@ -64,9 +65,9 @@
    "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a"
   },
   {
-   "id": "p07-t02",
-   "file": "voice/takes-20261217/p07-t02.mp3",
-   "sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24"
+   "id": "p07-t03",
+   "file": "voice/takes-20261217/p07-t03.mp3",
+   "sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56"
   },
   {
    "id": "p08-t05",
@@ -95,23 +96,33 @@
   }
  ],
  "derived_from": [
-  "voice/takes-20261217/takes-v4.json",
-  "voice/takes-20261217/narration-verification-v4.json",
+  "voice/takes-20261217/takes-v5.json",
+  "voice/takes-20261217/narration-verification-v5.json",
   "voice/takes-20261217/.media.json",
   "voice/gemini-review/narration-listening-20261217.json",
   "voice/gemini-review/narration-listening-v7.4-20261217.json",
-  "voice/gemini-review/meters.json",
-  "voice/gemini-review/evenness.json"
+  "voice/gemini-review/meters-v5.json",
+  "voice/gemini-review/evenness-v5.json",
+  "voice/gemini-review/r15/manifest.json",
+  "voice/gemini-review/r16/manifest.json"
  ],
  "hearing": {
   "status": "HOLD",
   "kind": "audio_model",
-  "by": "gemini-3.8-flash and gemini-4-hydrogen (thinking medium) through eav gemini-review, each relied on only for the checks its known-answer controls validated, with the meters of voice/narration_meters.py and voice/narration_evenness.py",
-  "at": "2026-12-17T19:40Z",
-  "record": "voice/gemini-review/narration-listening-v7.4-20261217.json",
-  "record_sha256": "be62b412f661f2b27359d7540fa98202187559ee2100533ee413f07032c5c69f",
-  "heard": "all twelve selected takes, each whole, and the joined narration whole (521 s): no difference from script v7.4, no mispronounced common word, no synthetic artefact, no long silence, no bad join, no cut-off start or end from either model; clipping, hiss, flatness, pace limits and loudness evenness inside the meters' limits",
-  "note": "held for one reason: delivery fitted to the meaning, emotional expression and storytelling quality have been judged by nobody able to judge them (both models answer yes on a pitch-flattened control). A person's listening settles it. A model's listening is not the owner's listening and not a release sign-off."
+  "by": "gemini-3.8-flash (validated panel model, thinking medium) for the new take p07-t03; the 17 December panel verdict for the unchanged takes and joined narration; the meters and two local recognisers",
+  "at": "2026-12-18T04:10Z",
+  "record": "voice/gemini-review/r16/manifest.json",
+  "record_sha256": "b073f64bee46401d8f6e8f9833c713cef5b797b50e868385cce0ae4f40259ee4",
+  "heard": "p07-t03 (the new take of passage 7, S43 with 'partly') was heard once, whole, by gemini-3.8-flash on 18 December (round r16, result sha256 8b9bb3eb38de8f27c78987a5d0a534b3b70733a9296430db71804fdf42ff6593, US$0.004305): yes on all eight checks (wording matches the script, pronunciation clear, no synthetic artefacts, pace steady, pauses at clause boundaries, delivery engaged, recording clean, recording complete), no finding. Relied on for wording, pronunciation, artefacts, silences and cut-offs, as validated on 17 December; not for pace, noise or delivery (the meters measure those). The unchanged takes and the joined narration of v7.4 were heard whole on 17 December (narration-listening-v7.4-20261217.json); the v7.5 joined narration (p07-t03 inside the whole) has not been heard whole by a model, and the join into the neighbours is measured only (evenness, level).",
+  "note": "HOLD stays: delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them (a model answers yes even to a flattened reading, round r13); only a person's listening settles it. A model's listening is not the owner's listening and not a release sign-off.",
+  "unrelied": {
+   "round": "r15",
+   "model": "gemini-3.1-flash-lite",
+   "reason": "run by mistake on the policy default; that model failed the 17 December known-answer controls, so its answers are not relied on",
+   "answers_on_file": "w1 no ('simple' added at 0:06), w7 no (slight hiss); both contradicted by both recognisers and the meters",
+   "record": "voice/gemini-review/r15/manifest.json",
+   "cost_usd": "0.001282"
+  }
  },
- "written_at": "2026-12-17T19:40Z"
+ "written_at": "2026-12-18T04:10Z"
 }

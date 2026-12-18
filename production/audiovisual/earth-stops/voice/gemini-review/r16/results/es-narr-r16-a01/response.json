@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4790,
+ "body_sha256": "2087f1ac900d2aa02a1521656078195a57d33a4213a41b1371fda27fd72ffc8d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r16-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Matches the script text verbatim.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Pronunciation is clear and intelligible.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"No synthetic artifacts detected.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Pacing is steady and natural.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses occur appropriately at clause boundaries.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Tone is appropriately engaged for documentary narration.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Audio quality is clean without notable noise.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Recording begins and ends completely without cutoffs.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 168,
+  "promptTokenCount": 1845,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1247
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 598
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 611,
+  "totalTokenCount": 2624
+ }
+}
