@@ -142,6 +142,51 @@ v3['notes'] = v3['notes'] + [
      "named is still judged (those outside the owner's named attributes are carried as attributes of their own, so each has "
      "a verdict), the framing is the plan's with amendment 7, an attribute that cannot be assessed keeps INSUFFICIENT EVIDENCE, and R-ref-R01, R04, R05 and "
      "R06 keep the matched-view procedure. No threshold is lowered; two requirements are added.")]
+# Shot 24 is a photograph (owner, 18 December 2026, section I): the scene items and the prompt say so.
+assert v3['production_prompt'].endswith('and every globe shot rendered from data.')
+v3['production_prompt'] = v3['production_prompt'][:-1] + (
+    ", except shot 24, which shows a captioned NASA photograph of today's Earth with the stopped-Earth material in a "
+    "schematic inset.")
+es06 = [s for s in v3['scenes'] if s['scene'] == 'es06'][0]
+def swap(lst, old, new):
+    k = lst.index(old); lst[k] = new
+swap(es06['must_show'],
+     "The edge-on sunrise limb with the caption 'view from a point 400 km above 5 N, held still', the labels 'west' and "
+     "'east' and the Sun arrow rising on the west side",
+     "The edge-on sunrise limb with the caption 'view from a point 400 km above 5 N, held still', the label 'west' on "
+     "the horizon under the rising Sun and the Sun arrow rising on the west side (amendment 7: a view about 35 degrees "
+     "wide looking west cannot show the eastern horizon)")
+swap(es06['must_show'],
+     "The twilight limb with the label 'sets in the east' and a year clock completing one lap at 'a year', with 'stars "
+     "invented' in the plate credit",
+     "Shot 24: NASA photograph ISS071-E-067117 of an orbital sunset, with the caption 'NASA photograph from the ISS, "
+     "8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth.' on every frame, and one inset marked "
+     "'schematic: a stopped Earth' that holds the latitude bands, the label 'sets in the east' and a year clock "
+     "completing one lap at 'a year'")
+swap(es06['must_show'],
+     "Corner tags: 'Today' on shots 21 and 25 (today's Earth and the check sum), 'Case 3: no spin left' on shots 22 to 24 "
+     "and 26 to 28",
+     "Corner tags: 'Today' on shots 21, 24 and 25 (today's Earth, the photograph of today's Earth and the check sum), "
+     "'Case 3: no spin left' on shots 22, 23 and 26 to 28")
+es06['must_not_show'].append(
+    "The photograph of shot 24 without its caption, with the caption 'view from a point 400 km above 5 N, held still', "
+    "with a case 3 corner tag, or with any label, arrow, leader or compass direction on the photograph that presents it "
+    "as a view of a stopped Earth; a NASA insignia or logotype")
+e7 = [r for r in v3['requirements'] if r['id'] == 'R-E7'][0]
+assert e7['threshold'].startswith("on the finished shot 24 and on the master, all of: ")
+e7['threshold'] = e7['threshold'].replace(
+    "and no label, arrow or leader points into the photograph;",
+    "the shot's corner tag is 'Today', and no label, arrow, leader or compass direction lies on or points into the "
+    "photograph;")
+assert "corner tag is 'Today'" in e7['threshold']
+v3['notes'] = v3['notes'] + [
+    ("Shot 24 and the scene items (version 3): the picture is a photograph, so es06 names it as one; the label 'east' "
+     "leaves shot 23 (amendment 7 item 3) and 'stars invented' leaves the credit of shots 23, 24 and 56 (amendment 7 "
+     "item 4: the plate has no stars and the photograph is not a plate). The corner tag of shot 24 is 'Today' by the "
+     "plan's own rule that the tag names the subject of the picture; the case is carried inside the inset by its "
+     "marking. R-B1 speaks of rendered globe shots: shot 24 has no render parameters, its picture is tested by R-E7 "
+     "(integrity against the source file) and by R-ref-R03, and nothing in R-B1 is waived for any rendered shot. "
+     "Must-not-show 'Any generative shot' and 'A ground-level view' apply to shot 24 unchanged.")]
 v3['supersedes'] = {"version": 2, "sha256": hashlib.sha256(raw).hexdigest(),
                     "reason": ("The owner approved a new wording for one sentence of passage 8 on 17 December 2026 (script v7.4, "
                                "change C36): the two authors' surnames are no longer spoken and are credited on screen and in "

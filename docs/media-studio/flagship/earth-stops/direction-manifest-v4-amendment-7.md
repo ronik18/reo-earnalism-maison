@@ -1,6 +1,6 @@
 # Shot plan v4, amendment 7: the sunrise plate PL-7, the photograph of shot 24, and shots 23, 24, 56 (root, 18 December 2026)
 
-Status: DRAFT by root, revision 2 of 18 December 2026, 07:25 UTC (revision 1: 02:46 UTC). Revision 2 replaces the rendered
+Status: DRAFT by root, revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
 twilight plate PL-8 by a NASA photograph on the owner's approval (section 'Revision 2' below; each changed item is
 marked). Not adopted: it is adopted only after the finished shots 23, 24 and 56 have been judged by the independent
 reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
@@ -44,6 +44,9 @@ faults in the plan itself:
    - Everything that speaks of the stopped Earth sits inside one schematic inset, marked 'schematic: a stopped Earth':
      the latitude-band inset of shot 23, the label 'sets in the east', and the year clock that completes one lap at
      'a year'. No label, arrow or leader points into the photograph, and nothing names a compass direction on it.
+   - [added in rev 3] Corner tag: 'Today', not 'Case 3: no spin left'. The plan's rule is that the tag names the
+     subject of the picture, and the picture is a photograph of today's rotating Earth; the case is carried inside
+     the inset by its marking. Shots 22, 23 and 26 to 28 keep 'Case 3: no spin left'.
    - The narration is unchanged ('set in the east, and come back ...' is the stopped-Earth sentence begun in shot 23,
      spoken in the conditional). The caption and the inset keep the picture and the hypothesis apart.
    - Credit: 'NASA' for the photograph, in the shot's caption and in the film's credits and description; no NASA
@@ -94,3 +97,10 @@ finished shot's independent review against all R03 attributes and scientific acc
 the block churn the reviewer saw in a low-rate proxy; the rights row in `rights/assets.json` (use outside the United
 States is not established by NASA's page and stays on hold there); NASA's archive original, requested through the
 second agent. Draft contract v3 carries the photograph in row R-ref-R03 and the conditions in the new row R-E7.
+
+## Revision 3 (18 December 2026): corner tag; archive original
+
+Shot 24's corner tag is 'Today' (item 2), so that no label outside the schematic inset presents the photograph as a
+stopped Earth. Since revision 2: NASA's archive original was fetched and is the same file as the copy held (same
+sha256); the rights row `nasa-iss071e067117` and its evidence note are in `rights/`; use outside the United States
+stays open and on hold in the release gate.

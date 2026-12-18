@@ -22,3 +22,149 @@ Approved. Use NASA photograph ISS071-E-067117, dated 8 May 2024, for shot 24, su
 
 I authorize this creative substitution without further routine approval. Update the production contract, provenance records and compliance ledger, and continue all unblocked production activities immediately.
 For future equivalent decisions, autonomously select verified, commercially permitted photographic alternatives when they demonstrably outperform synthetic rendering, provided factual representation, copyright compliance and cinematic quality are preserved.
+
+## J. Accelerated production mandate for the Earth flagship (owner, 18 December 2026, about 07:28 UTC)
+
+Saved word for word.
+
+Act as Earnalism's principal studio director, chief cinematic architect and production integration authority.
+Our immediate overriding operational milestone is to complete and publish the first exceptionally high-quality Earth flagship AV, “What Would Happen If Earth Stopped Rotating?”, as soon as technically and legally possible.
+Treat this as an accelerated production mandate, not another research, planning or architectural expansion exercise.
+
+1. Resume from the latest canonical state
+
+Read the latest remote HEAD, P0_CRITICAL_PATH.md, CHECKPOINT.json, CONTINUATION.md, WORKSTREAMS.json, HEARTBEAT.json, production decisions, acceptance contracts, compliance records and Claude–Codex exchanges.
+Reconcile the actual completed, accepted, running and remaining work.
+Do not restart completed tasks or rely on stale dashboard entries. Preserve every independently accepted asset.
+As a historical baseline only, the last dashboard reported:
+
+* 53 of 53 scientific statements verified.
+* Script v7.5, narration master v5, timing v5 and captions v5.
+* Four of six Earth reference views comparable at plate level.
+* R03 photographic alternative comparable across five attributes.
+* 11 independently accepted diagram clips.
+* 17 of 65 finished picture-clip slots.
+* Nine completed 4K plates reported by Codex.
+* Motion rendering in progress.
+* Music job prepared but not dispatched.
+* No final master or publication clearance.
+
+Replace these figures with newer evidence wherever available.
+
+2. Close the remaining visual P0 requirements
+
+Prioritize the shortest technically valid route to the frozen quality benchmark.
+
+* Preserve R01, R05 and R06.
+* Complete independent acceptance of the R02 4K plate and finished shots 23 and 56.
+* Incorporate the authorized NASA photograph into shot 24 for R03, subject to verified rights, accurate on-screen attribution and independent finished-shot acceptance.
+* Never represent an actual orbital sunset photograph as evidence of the hypothetical stopped Earth.
+* Resolve R04 through an independently verified, scientifically accurate and commercially cleared cloud-detail solution.
+* Complete composite shot 18's scientific and motion corrections.
+* Close remaining diagram and composite defects.
+
+Where an approach has repeatedly failed, change the underlying method rather than spending additional attempts on minor parameter variations.
+Use deterministic rendering, licensed photographic alternatives, procedural composition and generative approaches according to demonstrated suitability.
+Do not lower the quality threshold or silently drop mandatory attributes.
+
+3. Maximize real production throughput
+
+Coordinate with Codex to accelerate every independent critical-path activity.
+Prioritize:
+
+* Delivery and review of completed 4K assets.
+* Parallel execution of independent shots.
+* Existing secondary-host capacity.
+* CPU/GPU utilization and safe resource scheduling.
+* Reuse of accepted assets, caching and exact-hash deduplication.
+* Frame-level checkpointing and interruption recovery.
+* Targeted correction instead of unnecessary full-scene regeneration.
+
+Maintain one authoritative job registry. Do not duplicate paid jobs or invalidate accepted work.
+If speed can be improved by several hours without compromising quality, implement the necessary bounded optimization.
+
+4. Complete audio production immediately
+
+Dispatch the prepared music and stems job through the existing authorized Colab-to-RunPod fallback policy once the prerequisites are satisfied.
+Coordinate with Codex to resolve any machine availability or execution dependency.
+Complete:
+
+* Commercially cleared cinematic music.
+* Ambient soundscapes and sound effects.
+* Narration pacing and emotional storytelling.
+* Musical transitions synchronized to the visual narrative.
+* Professional audio mix and mastering.
+* Narration intelligibility and applicable loudness requirements.
+
+Use Gemini only within its validated perceptual capabilities and authorized budget.
+Where emotional storytelling cannot be reliably judged by an automated reviewer, obtain a qualified independent listener. Do not fabricate acceptance or treat transcript accuracy as emotional-delivery approval.
+
+5. Finalize the acceptance contract
+
+Resolve all legitimate outstanding contract amendments and complete the contract v3 independent review and freeze under recorded owner authority.
+Preserve the mandatory acceptance criteria:
+
+* Overall score of at least 90/100.
+* Minimum 80% in every mandatory dimension.
+* No unresolved high-severity defects.
+* All hard gates passed.
+* No regression against accepted reference-quality assets.
+* Exact provenance and reproducible production evidence.
+
+Do not bypass freeze protections, evidence requirements or budget controls.
+
+6. Complete the actual film
+
+Accelerate the remaining picture production, transitions, motion clips, credits, captions, final mix, editing and assembly.
+Produce the complete publication candidate with:
+
+* The agreed cinematic visual quality.
+* Scientific accuracy and truthful hypothetical representations.
+* Natural pacing and engaging storytelling.
+* Consistent color, lighting and visual continuity.
+* Readable typography on mobile and larger displays.
+* Clean, accurate subtitles and source attribution.
+* Professionally mastered audio.
+* Honest and compelling title, thumbnail and description.
+
+Prepare appropriate YouTube and Instagram adaptations from the accepted film without degrading quality or losing necessary disclosures and credits.
+
+7. Legal and compliance coordination
+
+Codex owns the assigned compliance implementation workstream.
+Coordinate actively and independently review its implementation, especially the outstanding P0 findings CRR-01 and CRR-02.
+Verify that the complete release path cannot bypass any mandatory rights, accuracy, disclosure or platform gate.
+Ensure copyright, AI output-use rights, voice, music, NASA imagery, territorial eligibility, representation and monetization requirements are supported by evidence.
+Keep legal clearance separate from creative approval, and preserve the distinction between a website's six-country whitelist and actual social-media distribution.
+
+8. Final acceptance and publication preparation
+
+Independently assess the complete rendered audiovisual master, not merely its individual components or technical tests.
+Require timestamped defect findings, targeted remediation and re-review.
+Bind the final acceptance and release decision to the exact master hash and accompanying publication assets.
+Prepare the final release package immediately once every mandatory gate passes.
+Public publication is authorized only through the existing approved release authority and verified platform controls. If a separate final owner release decision is still mandatory, present it as one consolidated, evidence-backed approval request.
+Never publish a HOLD or FAIL candidate.
+
+9. Fable-independent continuity
+
+Do not let Fable allowance exhaustion halt the production programme.
+Before approaching the usage limit:
+
+* Push verified checkpoints.
+* Preserve completed media and job recovery information.
+* Record exact next executable actions.
+* Transfer independently executable work to Codex through the canonical ownership protocol.
+* Enable another available capable model to continue suitable assigned work where supported.
+
+Do not assume that model switching is automatic.
+
+10. Execution priority and reporting
+
+Pause nonessential P1/P2 expansion that does not contribute to first-film delivery.
+Continue separately owned literary work only where it does not consume resources needed on the Earth critical path.
+Refresh the dashboard at major milestones with actual accepted clips, remaining shot counts, running jobs, unresolved release blockers and revised evidence-based ETA.
+Treat 20–21 December 2026 as the previous conditional candidate-master estimate and 22–24 December as a planning window for potential publication. Attempt to improve these dates, but never manufacture completion or compromise quality to meet them.
+Do not stop at a proposed plan. Continue actual implementation, rendering, independent review, corrections and release preparation until all necessary deliverables are complete or a genuinely irreducible blocker remains.
+
+How it is read (root's note, not the owner's words): the message sets priority and pace. It grants no new spending, no new provider, no lowered threshold and no publication: publication stays with "the existing approved release authority and verified platform controls", which today means the owner's release decision and the versioned standing authorisation of 16 December, neither of which exists yet for this film.
