@@ -9,7 +9,12 @@ import hashlib
 import io
 import json
 import os
+import sys
 import tempfile
+import textwrap
+import threading
+import fcntl
+import shutil
 import types
 import unittest
 import zipfile
@@ -51,7 +56,7 @@ def write_json(path, obj):
 def runtime_helpers():
     source = jobs._cell_source(jobs._TEMPLATES / "edit_cell.py.txt", section_s=True)
     tree = ast.parse(source)
-    names = {"section_s_size", "section_s_items", "section_s_output", "verify_section_s_files", "claim_section_s_attempt"}
+    names = {"section_s_size", "section_s_items", "section_s_output", "verify_section_s_files", "claim_section_s_attempt", "write_section_s_pin_receipt", "close_section_s_attempt"}
     functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     scope = {"hashlib": hashlib, "os": os}
     exec(compile(ast.Module(body=functions, type_ignores=[]), "actual-section-s-helpers", "exec"), scope)
@@ -388,7 +393,9 @@ class SectionSRuntimeTests(unittest.TestCase):
             out.mkdir()
             expected = {"model_index.json": digest((model / "model_index.json").read_bytes())}
             rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
-                     "native_size": {"width": 1328, "height": 1328}} for v in ("neighbour", "kailas")]
+                     "native_size": {"width": 1328, "height": 1328}, "instruction": "fixture instruction",
+                     "instruction_sha256": digest(b"fixture instruction"), "keep_clause": ""}
+                    for v in ("neighbour", "kailas")]
             calls = []
             class Api:
                 def model_info(self, repo, **kw):
@@ -402,26 +409,31 @@ class SectionSRuntimeTests(unittest.TestCase):
                      "HfApi": Api, "snapshot_download": snapshot, "json": json}
             start = self.source.index('contract = JOB["section_s"]')
             end = self.source.index('gpu = torch.cuda.get_device_properties(0)', start)
-            block = self.source[start:end]
+            block = textwrap.dedent("    " + self.source[start:end])
             exec(compile(block, "actual-pinned-runtime-block", "exec"), scope)
             self.assertEqual(calls[0][1], {"revision": PIN, "files_metadata": True})
             self.assertEqual(calls[1][1]["revision"], PIN)
-            receipt_bytes = (out / "model-pin-receipt.json").read_bytes()
+            # Successful pin verification only prepares bytes; no attempt is burned before later checks.
+            self.assertFalse((out / "model-pin-receipt.json").exists())
+            self.assertFalse((out / "section-s-attempt.json").exists())
+            receipt_bytes = scope["_receipt"].encode()
             receipt = json.loads(receipt_bytes)
             self.assertEqual(receipt["resolved_revision"], PIN)
             self.assertEqual(receipt["files"]["model_index.json"]["sha256"], expected["model_index.json"])
             self.assertEqual(scope["PIN_RECEIPT_SHA256"], digest(receipt_bytes))
+            self.helpers["write_section_s_pin_receipt"](out / "model-pin-receipt.json", scope["_receipt"])
             with self.assertRaisesRegex(RuntimeError, "existing/unknown outcome"):
                 exec(compile(block, "actual-pinned-runtime-block", "exec"), scope)
-            self.assertEqual(len(calls), 2)  # no second model lookup/download, never generation
+            self.assertEqual(len(calls), 2)
             self.assertLess(self.source.index("verify_section_s_files(MODEL_SOURCE"),
                             self.source.index("QwenImageTransformer2DModel.from_pretrained(MODEL_SOURCE"))
-            self.assertLess(self.source.index('with (OUT_DIR / "model-pin-receipt.json").open("x")'),
-                            self.source.index('latents = pipe(image='))
+            self.assertLess(self.source.index('claim_section_s_attempt(OUT_DIR'), self.source.index('latents = pipe(**call_args)'))
 
     def test_runtime_refuses_four_images_wrong_variant_or_extra_key(self):
         rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
-                 "native_size": {"width": 1328, "height": 1328}} for v in ("neighbour", "kailas")]
+                 "native_size": {"width": 1328, "height": 1328}, "instruction": "fixture instruction",
+                     "instruction_sha256": digest(b"fixture instruction"), "keep_clause": ""}
+                    for v in ("neighbour", "kailas")]
         validate = self.helpers["section_s_items"]
         self.assertEqual(len(validate(rows)), 2)
         for bad in [rows * 2, [rows[0], rows[0]], [dict(rows[0], key="wrong"), rows[1]],
@@ -464,6 +476,62 @@ class SectionSRuntimeTests(unittest.TestCase):
             before = path.read_bytes()
             self.assertFalse(claim(None))
             self.assertEqual(path.read_bytes(), before)
+
+    def test_real_call_preparation_is_before_marker_and_refusal_records_no_generation(self):
+        tree = ast.parse(self.source)
+        guarded = next(n for n in tree.body if isinstance(n, ast.Try))
+        call_else = next(n.orelse for n in ast.walk(guarded) if isinstance(n, ast.If)
+                         and any(isinstance(x, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "call_args" for t in x.targets) for x in n.orelse))
+        for missing_ref in (True, False):
+            with self.subTest(missing_ref=missing_ref), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                item = {"refs": [{"member": "ref.png"}], "instruction": "reviewed", "negative": "extra",
+                        "true_cfg_scale": 4.0, "steps": 40}
+                records, calls = [], []
+                def pipe(**kwargs):
+                    self.assertTrue((out / "section-s-attempt.json").is_file())
+                    calls.append(kwargs)
+                    return types.SimpleNamespace(images="synthetic latent; no model")
+                scope = {**self.helpers, "OUT_DIR": out, "INPUT_ZIP_SHA256": "a" * 64,
+                         "EXPECTED": ["a.png", "b.png"], "item": item, "todo": [item],
+                         "IMAGES": {} if missing_ref else {"ref.png": "reference"}, "first": "source",
+                         "width": 1328, "height": 1328, "gen": "generator", "STEP_HOOK": {}, "pipe": pipe,
+                         "_receipt": "fixture pin bytes", "SECTION_S_PREEXISTING": False,
+                         "SECTION_S_GENERATION_BEGAN": False, "SECTION_S_MODEL_LOAD_BEGAN": False,
+                         "_append": lambda name, row: records.append((name, row))}
+                block = ast.Try(body=call_else, handlers=guarded.handlers, orelse=[], finalbody=[])
+                code = compile(ast.fix_missing_locations(ast.Module(body=[block], type_ignores=[])), "actual-call-boundary", "exec")
+                if missing_ref:
+                    with self.assertRaises(KeyError):
+                        exec(code, scope)
+                    self.assertFalse((out / "section-s-attempt.json").exists())
+                    self.assertFalse((out / "model-pin-receipt.json").exists())
+                    self.assertEqual(records[0][1]["state"], "NO_GENERATION_STARTED")
+                    self.assertFalse(records[0][1]["generation_started"])
+                    self.assertEqual(calls, [])
+                else:
+                    exec(code, scope)
+                    self.assertEqual(len(calls), 1)
+                    self.assertTrue(scope["SECTION_S_GENERATION_BEGAN"])
+                    self.assertEqual(records, [])
+
+    def test_actual_attempt_closes_only_complete_native_outputs_with_both_hash_maps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); path = root / "section-s-attempt.json"; keys = ["a.png", "b.png"]
+            self.helpers["claim_section_s_attempt"](path, "a" * 64, keys)
+            (root / keys[0]).write_bytes(png(Image.new("RGB", (1328, 1328), "white")))
+            with self.assertRaises(FileNotFoundError):
+                self.helpers["close_section_s_attempt"](path, "a" * 64, keys)
+            self.assertEqual(json.loads(path.read_text())["state"], "STARTED_OUTCOME_REQUIRES_RECONCILIATION")
+            (root / keys[1]).write_bytes(png(Image.new("RGB", (1328, 1328), "blue")))
+            closed = self.helpers["close_section_s_attempt"](path, "a" * 64, keys)
+            self.assertEqual(closed["state"], "COMPLETE")
+            for name in keys:
+                self.assertEqual(closed["output_sha256"][name], digest((root / name).read_bytes()))
+                with Image.open(root / name) as image:
+                    self.assertEqual(closed["output_rgb_sha256"][name], digest(image.tobytes()))
+            with self.assertRaises(FileExistsError):
+                self.helpers["claim_section_s_attempt"](path, "a" * 64, keys)
 
     def test_default_generation_cell_and_notebook_match_exact_registered_base(self):
         cell = jobs._cell_source(jobs._TEMPLATES / "edit_cell.py.txt")
@@ -513,8 +581,11 @@ class SectionSImportTests(unittest.TestCase):
         receipt = {"repo": jobs.EDIT_REPO, "resolved_revision": PIN, "input_zip_sha256": self.zip_sha,
                    "files": {name: {"sha256": want, "bytes": 1}
                              for name, want in self.data.get("section_s", self.fixture.spec["section_s"])["model_files_sha256"].items()}}
-        attempt = {"input_zip_sha256": self.zip_sha, "outputs": [key + ".png" for key in keys],
-                   "state": "STARTED_OUTCOME_REQUIRES_RECONCILIATION"}
+        with Image.open(io.BytesIO(self.png)) as decoded:
+            rgb_hash = digest(decoded.tobytes())
+        attempt = {"input_zip_sha256": self.zip_sha, "outputs": [key + ".png" for key in keys], "state": "COMPLETE",
+                   "output_sha256": {key + ".png": digest(self.png) for key in keys},
+                   "output_rgb_sha256": {key + ".png": rgb_hash for key in keys}}
         if receipt_mutate:
             receipt_mutate(receipt)
         if attempt_mutate:
@@ -620,6 +691,14 @@ class SectionSImportTests(unittest.TestCase):
             (folder / (key + ".png")).write_bytes(png(Image.new("RGB", (1024, 1024))))
         self.held(self.outputs(file_mutate=mutate))
 
+    def test_unknown_attempt_and_stale_raw_or_decoded_maps_are_held(self):
+        for mutate in (lambda a: a.update(state="STARTED_OUTCOME_REQUIRES_RECONCILIATION"),
+                       lambda a: a.update(output_sha256={}),
+                       lambda a: a["output_sha256"].update({self.data["items"][0]["key"] + ".png": "0" * 64}),
+                       lambda a: a["output_rgb_sha256"].update({self.data["items"][1]["key"] + ".png": "0" * 64})):
+            with self.subTest(mutate=mutate):
+                self.held(self.outputs(attempt_mutate=mutate))
+
     def test_build_pin_mismatch_and_attempt_from_another_zip_are_held(self):
         path = Path(self.job["manifest"])
         build = json.loads(path.read_text())
@@ -630,6 +709,181 @@ class SectionSImportTests(unittest.TestCase):
         write_json(path, build)
         self.held(self.outputs(attempt_mutate=lambda a: a.update(input_zip_sha256="0" * 64)))
         self.held(self.outputs(attempt_mutate=lambda a: a.update(outputs=["another.png"])))
+
+
+class SectionSOneRunTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = SectionSCompilerTests(); self.fixture.setUp(); self.addCleanup(self.fixture.doCleanups)
+        self.rec, self.root = self.fixture.rec, self.fixture.root
+        self.ledger = Ledger(self.root / "one-run-fixture-ledger.json")
+
+    def build(self, job_id, route=None, record=None, out=None, **extra):
+        return jobs.build_job("edit", record or self.rec, {**self.fixture.spec, "job_id": job_id, **extra},
+                              self.ledger, RATES, out or self.rec.root / "jobs", month="2026-12", route=route)
+
+    def outcome(self, first, mutate=None, dispatcher="fixture-dispatcher", event=True):
+        sha = digest(Path(first["inputs_zip"]).read_bytes())
+        if event:
+            self.rec.event("job", "section_s_dispatch", {"job_id": first["job_id"], "dispatcher": dispatcher,
+                           "authority_sha256": jobs._SECTION_S_AUTHORITY, "input_zip_sha256": sha,
+                           "route": "colab", "allocation_only": True})
+        from datetime import datetime, timezone, timedelta
+        start = datetime(2026, 12, 18, 20, tzinfo=timezone.utc)
+        flags = {"gpu_allocated": False, "model_loaded": False, "generation_started": False, "attempt_marker_possible": False}
+        body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                "job_id": first["job_id"], "input_zip_sha256": sha, "dispatcher": dispatcher,
+                "outcome": "NO_GPU_NO_MODEL", **flags,
+                "attempts": [{"attempt": i + 1, "at": (start + timedelta(seconds=210*i)).isoformat(), **flags} for i in range(6)]}
+        if mutate: mutate(body)
+        path = self.rec.root / "prove/void-outcome.json"; write_json(path, body)
+        return {"path": path.relative_to(self.rec.root).as_posix(), "sha256": digest(path.read_bytes())}
+
+    def test_full_runtime_cells_close_outputs_and_preflight_refusal_never_marks_attempt(self):
+        from tests.test_edit_resume import Fakes
+        from tests._notebook_cells import pipeline
+        import importlib.metadata
+        import contextlib
+        model = self.root / "fake-model-snapshot"; model.mkdir()
+        (model / "model_index.json").write_bytes(b"synthetic model metadata; no actual weights")
+        self.fixture.spec["section_s"]["model_files_sha256"] = {
+            "model_index.json": digest((model / "model_index.json").read_bytes())}
+        built = self.build("section-s-runtime-fixture")
+        nb = json.loads(Path(built["notebook"]).read_text())
+        cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+        for bad_precision in (False, True):
+            with self.subTest(bad_precision=bad_precision):
+                out = self.root / ("runtime-bad" if bad_precision else "runtime-good"); out.mkdir()
+                shutil.copy2(built["inputs_zip"], out / "inputs.zip")
+                fakes = Fakes(vram_gib=24 if bad_precision else 80, revision=PIN)
+                modules = fakes.modules()
+                modules["huggingface_hub"].HfApi = lambda: types.SimpleNamespace(
+                    model_info=lambda *a, **k: types.SimpleNamespace(sha=PIN, siblings=[types.SimpleNamespace(rfilename="model_index.json")]))
+                modules["huggingface_hub"].snapshot_download = lambda *a, **k: str(model)
+                g = {}
+                try:
+                    with patch.dict(sys.modules, modules), contextlib.redirect_stdout(io.StringIO()), \
+                         patch.object(importlib.metadata, "distribution", lambda name: types.SimpleNamespace(version="0.37.0", read_text=lambda _: None)):
+                        run, config, clock, verify, generate, manifest = pipeline(cells)
+                        exec(run, g); g["RUN"] = True; exec(config, g)
+                        g.update(DRIVE_JOB_DIR=str(out), DEADLINE_SECONDS=1000, LICENCES={jobs.EDIT_REPO: "apache-2.0"})
+                        exec(clock, g); exec(verify, g)
+                        if bad_precision:
+                            with self.assertRaisesRegex(RuntimeError, "only runs bf16"):
+                                exec(generate, g)
+                        else:
+                            exec(generate, g); exec(manifest, g)
+                finally:
+                    if "STOP_GUARD" in g: g["STOP_GUARD"].cancel()
+                    if "HEARTBEAT_STOP" in g: g["HEARTBEAT_STOP"].set()
+                if bad_precision:
+                    self.assertEqual(fakes.calls, [])
+                    self.assertEqual(fakes.loads, [])
+                    self.assertFalse((out / "section-s-attempt.json").exists())
+                    self.assertFalse((out / "model-pin-receipt.json").exists())
+                    rows = [json.loads(line) for line in (out / "progress.jsonl").read_text().splitlines()]
+                    refused = [r for r in rows if r.get("event") == "section_s_no_generation"]
+                    self.assertEqual(refused[-1]["state"], "NO_GENERATION_STARTED")
+                    self.assertFalse(refused[-1]["generation_started"])
+                else:
+                    self.assertEqual(len(fakes.calls), 2)
+                    attempt = json.loads((out / "section-s-attempt.json").read_text())
+                    self.assertEqual(attempt["state"], "COMPLETE")
+                    for name in attempt["outputs"]:
+                        self.assertEqual(attempt["output_sha256"][name], digest((out / name).read_bytes()))
+                        with Image.open(out / name) as image:
+                            self.assertEqual(image.size, (1328, 1328))
+                            self.assertEqual(attempt["output_rgb_sha256"][name], digest(image.tobytes()))
+                    self.assertEqual(json.loads((out / "manifest.json").read_text())["status"], "COMPLETE")
+
+    def test_other_job_id_after_build_settle_alternate_out_and_stale_record_is_refused(self):
+        stale = Record.load(self.rec.root)
+        first = self.build("section-s-first", out=self.rec.root / "alternate-output")
+        self.ledger.settle(first["job_id"], 0)
+        for record in (self.rec, stale):
+            with self.subTest(record=record), self.assertRaisesRegex(ValueError, "already has a built"):
+                self.build("section-s-r1", record=record)
+        self.assertEqual(len(self.ledger._load()), 1)
+
+    def test_missing_built_zip_never_forgets_the_durable_record(self):
+        first = self.build("section-s-first")
+        shutil.rmtree(Path(first["inputs_zip"]).parent)
+        with self.assertRaisesRegex(ValueError, "prior edit inputs missing"):
+            self.build("section-s-r1")
+        self.assertEqual(len(self.ledger._load()), 1)
+
+    def test_duplicate_after_actual_import_is_refused(self):
+        other = SectionSImportTests(); other.setUp(); self.addCleanup(other.doCleanups)
+        other.import_actual(other.outputs())
+        ref = SectionSOneRunTests.outcome(types.SimpleNamespace(rec=other.rec), other.job)
+        with self.assertRaisesRegex(ValueError, "already recorded|prior import"):
+            jobs.record_section_s_void(other.rec, other.job_id, "fixture-dispatcher", ref)
+        with self.assertRaisesRegex(ValueError, "already has a built"):
+            jobs.build_job("edit", other.rec, {**other.fixture.spec, "job_id": "section-s-another"}, other.ledger,
+                           RATES, other.rec.root / "jobs", month="2026-12")
+
+    def test_concurrent_actual_builds_with_separate_stale_records_have_one_winner(self):
+        a, b = Record.load(self.rec.root), Record.load(self.rec.root)
+        entered, release, second_at_lock = threading.Event(), threading.Event(), threading.Event()
+        original_build, original_flock = jobs._build_job, fcntl.flock
+        lock_path = self.rec.root.resolve() / ".section-s-build.lock"
+        def delayed(*args, **kwargs):
+            if args[2]["job_id"] == "section-s-thread-a":
+                entered.set(); self.assertTrue(release.wait(5))
+            return original_build(*args, **kwargs)
+        def observe(fd, mode):
+            if (mode == fcntl.LOCK_EX and threading.current_thread().name.startswith("second-builder")
+                    and lock_path.exists() and os.fstat(fd.fileno() if hasattr(fd, "fileno") else fd).st_ino == lock_path.stat().st_ino):
+                second_at_lock.set()
+            return original_flock(fd, mode)
+        with patch.object(jobs, "_build_job", side_effect=delayed), patch.object(fcntl, "flock", side_effect=observe):
+            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="first-builder") as one, ThreadPoolExecutor(max_workers=1, thread_name_prefix="second-builder") as two:
+                first = one.submit(self.build, "section-s-thread-a", record=a)
+                self.assertTrue(entered.wait(5))
+                second = two.submit(self.build, "section-s-thread-b", record=b)
+                self.assertTrue(second_at_lock.wait(5))
+                release.set(); first.result(timeout=5)
+                with self.assertRaises(ValueError): second.result(timeout=5)
+        self.assertEqual(len(self.ledger._load()), 1)
+
+    def test_only_exact_dispatcher_six_no_gpu_no_model_void_permits_one_runpod_replacement(self):
+        first = self.build("section-s-first")
+        ref = self.outcome(first)
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        self.build("section-s-fallback", route="runpod")
+        with self.assertRaises(ValueError): self.build("section-s-third", route="runpod")
+        self.assertEqual(len(self.ledger._load()), 2)
+
+    def test_no_void_modal_gpu_placement_and_malformed_items_are_clearly_refused(self):
+        for route in ("runpod", "modal"):
+            with self.subTest(route=route), self.assertRaises(ValueError): self.build("section-s-first", route=route)
+        for fields in ({"placement": "gpu"}, {"items": None}, {"items": [None, {}]}, {"items": "two"}):
+            with self.subTest(fields=fields), self.assertRaises(ValueError): self.build("section-s-first", **fields)
+        self.assertEqual(self.ledger._load(), [])
+
+    def test_void_unknown_flags_wrong_actor_missing_attempts_or_marker_are_refused(self):
+        first = self.build("section-s-first")
+        ref = self.outcome(first)
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "other-dispatcher", ref)
+        for mutate in (lambda d: d.update(model_loaded=None), lambda d: d.update(gpu_allocated=0),
+                       lambda d: d.update(attempt_marker_possible=True), lambda d: d["attempts"].pop(),
+                       lambda d: d["attempts"][1].update(at=d["attempts"][0]["at"]),
+                       lambda d: d["attempts"][0].update(model_loaded=True)):
+            with self.subTest(mutate=mutate):
+                ref = self.outcome(first, mutate=mutate, event=False)
+                with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        ref = self.outcome(first, event=False)
+        (Path(first["inputs_zip"]).parent / "section-s-attempt.json").write_text("unknown")
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+
+    def test_packet_final_instructions_are_exact_reviewed_text_and_hash_without_false_keep(self):
+        result = self.build("section-s-first")
+        with zipfile.ZipFile(result["inputs_zip"]) as z: data = json.loads(z.read("job.json"))
+        build = json.loads(Path(result["manifest"]).read_text())
+        for raw, compiled in zip(self.fixture.spec["items"], data["items"]):
+            self.assertEqual(compiled["instruction"], raw["instruction"])
+            self.assertEqual(compiled["keep_clause"], "")
+            self.assertEqual(compiled["instruction_sha256"], digest(raw["instruction"].encode()))
+            self.assertEqual(build["section_s"]["instructions"][compiled["variant"]]["instruction"], compiled["instruction"])
 
 
 if __name__ == "__main__":

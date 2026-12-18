@@ -209,9 +209,26 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
                 or type(row.get("bytes")) is not int or row["bytes"] < 0):
             raise ImportHeld("section_s model file receipt mismatch: " + name)
     attempt = receipts["section-s-attempt.json"]
-    if (attempt.get("outputs") != pngs
-            or attempt.get("state") != "STARTED_OUTCOME_REQUIRES_RECONCILIATION"):
-        raise ImportHeld("section_s attempt receipt does not bind the two expected outputs")
+    if attempt.get("outputs") != pngs or attempt.get("state") != "COMPLETE":
+        raise ImportHeld("section_s attempt receipt must close the two expected outputs")
+    raw_hashes, rgb_hashes = attempt.get("output_sha256"), attempt.get("output_rgb_sha256")
+    if (not isinstance(raw_hashes, dict) or set(raw_hashes) != set(pngs)
+            or not isinstance(rgb_hashes, dict) or set(rgb_hashes) != set(pngs)):
+        raise ImportHeld("section_s completed attempt needs both exact output hash maps")
+    from PIL import Image
+    for name in pngs:
+        raw = present[name].read_bytes()
+        if raw_hashes[name] != outputs[name] or hashlib.sha256(raw).hexdigest() != raw_hashes[name]:
+            raise ImportHeld("section_s completed attempt raw output hash mismatch: " + name)
+        try:
+            with Image.open(io.BytesIO(raw)) as image:
+                if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
+                    raise ImportHeld("section_s completed output must be native RGB PNG: " + name)
+                digest = hashlib.sha256(image.tobytes()).hexdigest()
+        except (OSError, ValueError) as error:
+            raise ImportHeld("section_s completed output cannot be decoded: " + name) from None
+        if digest != rgb_hashes[name]:
+            raise ImportHeld("section_s completed attempt decoded output hash mismatch: " + name)
     return {"receipt_kinds": receipt_kinds, "pngs": pngs,
             "receipt_hashes": {name: outputs[name] for name in receipt_kinds}}
 
