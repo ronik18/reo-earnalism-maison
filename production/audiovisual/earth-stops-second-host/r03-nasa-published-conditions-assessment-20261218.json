@@ -1,0 +1,149 @@
+{
+  "schema": "eav.nasa-r03-published-conditions-assessment/1",
+  "prepared_at_utc": "2026-12-18T07:46:15Z",
+  "reviewer": "Codex, independent source-text/evidence assessment; no legal clearance or release authority exercised",
+  "scope": "ISS071-E-67117, existing approved photographic use in Earth shot24 only. Evidence-only; no Earth record edit, original-image retrieval, account action or publication.",
+  "outcome": "SUPPORTS_CONDITIONAL_WORLDWIDE_DISTRIBUTION_AS_PUBLISHED_CONDITIONS_ASSESSMENT_FOR_THIS_ASSET",
+  "not_a_gate_pass": true,
+  "baseline": {
+    "canonical_commit": "fe006a2c",
+    "note_path": "production/audiovisual/earth-stops/rights/nasa-iss071e067117-evidence.md",
+    "note_git_blob": "58f25ac1fc7d65d3b949dfa06f959d5cfffc7d6e",
+    "note_sha256_as_bound_by_canonical_ledger": "6e93b4dd1d38416bc6685687d2455bac1ef64727cceaf56fb90ce5d334eb3bab",
+    "photo_sha256_already_verified_in_note": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+    "original_retrieval": "DONE previously; not repeated here",
+    "visual_fact_basis": "Relies on the pinned note's documented whole-frame/used-window visual inspection, including brightened views. No new photo inspection or pixel-by-pixel certification claimed."
+  },
+  "assessment": {
+    "territory": "The FAQ publishes reproduction/distribution conditions without a territorial restriction. Together with the item-specific NASA credit and absence of a third-party copyright notice, this supports a documented assessment covering worldwide publication under those conditions. It is not an express worldwide copyright licence, a proof of worldwide public-domain status, or a guarantee against every local law/third-party claim.",
+    "policy_route": "Use origin=third_party_published_conditions. Assess the permission/conditions route separately from public-domain law. Nothing in the read sources establishes a blanket requirement to hire counsel in each destination country or obtain a NASA statement naming each country.",
+    "commercial_case": "Assume commercial use. The described scene is commercial editorial use within a science film, not merely noncommercial use; revenue need not be queried. Commercial editorial content and a separate advertisement/merchandise use have different conditions. This assessment does not automatically clear a thumbnail, paid advertisement or NASA-themed promotional campaign.",
+    "person_name": "The note records no person, mark or name displayed in the used image, and no photographer name shown or spoken. A nonpublished EXIF photographer name alone is not the photographed-person/advertised-personality trigger in the cited policies. Preserve provenance privately; do not invent an individual likeness release solely for that metadata. An actual contrary ownership notice or public use of a person's name/likeness would change the facts.",
+    "altered_picture": "Crop/resampling/2D drift of the authentic photo, accurately described as an orbital sunset on today's rotating Earth, need an integrity/truthfulness review of the final shot. No read condition requires a new NASA permission request merely for those specified operations. Keep the stopped-Earth hypothetical in the separately identified schematic.",
+    "ai_section": "The source's SI section concerns NASA data incorporated into SI development/models and their outputs. An unrelated synthetic narration voice does not by itself make this unchanged photographic asset an SI-generated image. Do not attribute generated imagery/model claims to NASA or imply NASA review. If this photograph is later used as generative-model input/output, reassess the changed use.",
+    "exclusivity": "No NASA-material exclusive claim, Content ID reference registration or blanket ownership notice. Lack of NASA indemnification is a disclosed allocation of risk, not by itself a prohibition on the published permitted use."
+  },
+  "sources": [
+    {
+      "id": "nasa-astronaut-faq",
+      "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+      "live_equivalent_read": "https://eol.jsc.nasa.gov/FAQ/",
+      "locator": "Conditions of use: opening text; numbered1–7,9–10; credit section",
+      "snapshot_sha256_recorded_by_principal": "413348e05957e98745ee608ed161650945f8c63f95061a10343df9c08ecc9b88",
+      "snapshot_bytes_recorded": 135392,
+      "raw_snapshot_rehashed_here": false,
+      "short_paraphrase": "NASA publishes conditional reuse/distribution, requires source acknowledgement, forbids implied endorsement and false rights claims, disclaims exclusivity/indemnification, and identifies copyright notices or visible persons as separate cases. Photo number/site are recommended identification details; no territory restriction is stated."
+    },
+    {
+      "id": "nasa-media-guidelines",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "locator": "NASA Images and Media Usage Guidelines; COMMERCIAL USE; identifiable persons; SI Applications",
+      "existing_private_snapshot_sha256_locally_previously_verified": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "existing_snapshot_capture_utc": "2026-12-18T07:02:33.987054+00:00",
+      "pinned_note_later_snapshot_sha256": "a9172cfec30289a75e0c623d45f3fbfb5e73248b7300bf4cc350ac9ab4d8d3b7",
+      "short_paraphrase": "The policy distinguishes US copyright status from factual/editorial and commercial reuse conditions. NASA acknowledgement, no misleading endorsement and third-party/person/identifier limits apply. Its SI section addresses NASA data incorporated into models/outputs; honest original-photo attribution remains distinct."
+    },
+    {
+      "id": "nasa-advertising-guidelines",
+      "url": "https://www.nasa.gov/nasa-brand-center/advertising-guidelines/",
+      "locator": "Advertising Requests; Submitting an Advertising Request",
+      "evidence_class": "OFFICIAL_RENDERED_TEXT_READ_NOT_NEW_RAW_SNAPSHOT",
+      "short_paraphrase": "NASA-related advertisements have a separate notification/approval process and restrictions on agency identifiers and employee names/likenesses. The described editorial scene is not automatically that advertising use; do not extend this assessment to marketing placements without review."
+    }
+  ],
+  "section8_dispositions": [
+    {
+      "item": 1,
+      "disposition": "REPLACE_BLANKET_COUNTRY_COUNSEL_REQUIREMENT",
+      "action": "Record a bounded published-conditions worldwide-use assessment, not worldwide PD. Escalate a concrete adverse right/law/notice; no such territorial exception was identified in the read conditions."
+    },
+    {
+      "item": 2,
+      "disposition": "COMMERCIAL_CASE_SELECTED",
+      "action": "Assess the stricter commercial editorial case now. No owner monetization clarification is needed."
+    },
+    {
+      "item": 3,
+      "disposition": "NO_RIGHTS_BLOCKER_ESTABLISHED",
+      "action": "An unknown larger/raw original is a quality/provenance note; verified public bytes already match the approved source. No new download needed."
+    },
+    {
+      "item": 4,
+      "disposition": "NO_PERSONALITY_TRIGGER_ON_RECORDED_FACTS",
+      "action": "EXIF-only photographer identification is not a displayed person's name/likeness. Do not publish that name or infer endorsement; revisit only if actual conflicting ownership/personality facts emerge."
+    },
+    {
+      "item": 5,
+      "disposition": "FINAL_INTEGRITY_REVIEW_REQUIRED",
+      "action": "Check exact crop, caption, separation of hypothetical schematic and final credits. This is a candidate check, not an automatic new permission request."
+    },
+    {
+      "item": 6,
+      "disposition": "NO_AUTOMATIC_PHOTO_SI_TRIGGER",
+      "action": "Synthetic narration alone supplies no identified reason to treat an authentic ungenerated photo as an SI output. New generative processing changes the scope."
+    },
+    {
+      "item": 7,
+      "disposition": "NO_NEW_UNBOUNDED_SEARCH_REQUIREMENT",
+      "action": "Existing documented visual/source checks are usable evidence; no Commons lookup or exhaustive pixel search is required by the cited conditions. Actual new marks/notices would require review."
+    }
+  ],
+  "recommended_ledger_fields": {
+    "id": "nasa-iss071e067117",
+    "origin": "third_party_published_conditions",
+    "agency": "NASA",
+    "commercial_use": "yes",
+    "ai_generated": false,
+    "exclusive_claim": false,
+    "rights_reviews": {
+      "commercial_authorization": "Named review of this commercial editorial use, bound to actual asset/source-policy/scope hashes; do not infer from US PD.",
+      "public_domain_status": "N/A for worldwide-PD route: use authority assessed under NASA's published conditions; no worldwide PD claim.",
+      "third_party_risk": "Bounded source/visual/context review of no identified third-party notice, person/marks, misleading use or adverse right; not a warranty.",
+      "exclusive_claims": {
+        "result": "not_claimed"
+      }
+    },
+    "rights_scope": {
+      "id": "nasa-iss071e067117-editorial-published-conditions",
+      "basis": "assessment_coverage",
+      "scope": "WORLDWIDE",
+      "territories": [],
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "review": "Recommended assessment scope for this asset/use only. Root must record actual named, evidence-bound disposition; this report sets no PASS. This does not clear other layers or the entire film."
+    },
+    "legacy_regions": "If the named review accepts this conditions route, populate actual active website regions from canonical policy on that same basis; do not leave US-only solely because US PD was the wrong route, and do not use all-active as a substitute for the explicit scope assessment.",
+    "licence": "NASA published Conditions of use of astronaut photographs; not a signed licence or public-domain-worldwide assertion.",
+    "licence_evidence": "Point to principal's existing full private FAQ snapshot hash413348e0…ecc9b88, with authoritative URL/issuer, actual receipt timestamp and snapshot version. Include actual media-guidelines snapshot as reviewed evidence. This report/internal note is not the licence body.",
+    "required_credits": [
+      {
+        "placement": "description",
+        "text": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.",
+        "source": "NASA FAQ"
+      },
+      {
+        "placement": "description",
+        "text": "Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+        "source": "Recommended source identification, already in approved ledger credit"
+      },
+      {
+        "placement": "on_screen",
+        "text": "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.",
+        "source": "Existing owner-required shot caption, all used frames"
+      }
+    ],
+    "non_endorsement": "Use the helper's actual decision wrapper with a truthful line in the exact final description and package_sha256 binding. NASA does not endorse this production is a suitable house line; the policy does not mandate those exact words.",
+    "final_review": "Bind actual used source/output dependencies and exact final-master credit_observations (asset_sha256,film_sha256,used_in,all_required_frames=true). Do not fabricate those observations before playback."
+  },
+  "remaining_material_checks": [
+    "Actual final shot conforms to approved crop/photographic-only operations and does not present the image as a stopped-Earth observation.",
+    "Required on-screen caption on all used frames, source credit and no-endorsement statement present in the actual final package; root's final reviewer records hash-bound observations.",
+    "No new third-party notice, identified person/mark, generative transformation or advertising use has changed the reviewed facts.",
+    "Separate film/script/music/voice/other-asset rights and destination package gates remain independently necessary."
+  ],
+  "next_integration_action": "Root may use this bounded assessment to replace unsupported US-only/country-counsel/monetization/name-ambiguity blockers with the named published-conditions route and actual final-condition checks. Preserve the historical evidence note and append a superseding disposition; no automatic legal PASS.",
+  "no_earth_record_edit": true,
+  "no_automatic_legal_or_release_pass": true
+}
