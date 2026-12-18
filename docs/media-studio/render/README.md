@@ -1,6 +1,6 @@
 # Deterministic render lane (package D4)
 
-**Status 2026-12-17 (round 8f, below: the R02 forward-scattered column did not meet every target, so R02 goes to the owner; the capped water mask did not hold PL-10's Siberia box; the PL-13 ice proof was not fit and PL-13's shot file is back to its delivered plate; round 8e before it; latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
+**Status 2026-12-17 (round 8g, below: the current 1080 plate set PL-1 and PL-3 to PL-12, with PL-4, PL-5, PL-11 and PL-12 re-rendered, no look change, and the 3840 needs; round 8f, below: the R02 forward-scattered column did not meet every target, so R02 goes to the owner; the capped water mask did not hold PL-10's Siberia box; the PL-13 ice proof was not fit and PL-13's shot file is back to its delivered plate; round 8e before it; latest first: the four limb views R02, R03, PL-7, PL-8 are in "Earth scene, round 8: limb views" below; every other view is in "Earth scene, round 7", then round 6; rounds 6 and 7 use NASA maps, the dataset lines in this header are round 4):** the Earth scene is a reusable module
 (`earth_scene.py` + JSON shot specs + `earth_spec.py` validator) with a real cloud estimate, night lights, specular water,
 and, since round 4, a deterministic analytic single-scattering atmosphere pass (`atmosphere_pass.py`, tests in
 `tests/test_atmosphere_pass.py`) composited on a linear Cycles surface pass and graded once with AgX; six 1920x1080 reference-view stills. Still TESTED, not accepted for a film: the maker's
@@ -102,6 +102,97 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 - The setup snippet was not tested on a truly cold machine (see above). Licence texts of installed packages were not audited.
 - Renders are not bit-reproducible across CPUs (Cycles denoiser). The worker committed nothing; the principal committed this folder in `cbbaa8d7` after the checks in `assets.md` section 7.
 
+
+---
+
+# Earth scene, round 8g: current plate set (17 to 18 December 2026, 23:15 to 00:02 UTC)
+
+Maker's notes, not a review. No look tuning: no shot file and no code changed in this round. Output (scratch, not in git):
+`render/plates6/` holds the whole current still set PL-1 and PL-3 to PL-12 at 1920 x 1080 (PNG, coverage, linear and surface EXR,
+log, timing). PL-2 (frame 355 of MV-1) and PL-13 (not used, plan amendment 6 reading 11) are out of scope. Renders: `earth_scene.py`
+end to end, `nice -n 15`, one at a time, 48 samples, data `data6`, while a moving-clip queue and other jobs held the load average at
+13 to 15 on the 4 cores (so every wall time below is about 2.5 to 3.5 times this box's quiet time: PL-8 surface plus pass 200 s in
+round 7, 580 s now; PL-5 114 s in round 5, 284 s now).
+
+How "current" was decided: the shot file's last commit against the file time of the delivered PNG, then what changed in that commit
+and in the code since (`limb_atmosphere.py`, `limb_spec.py` and `earth_spec.py` changed after round 8 part 2 only by opt-in keys that
+no plate sets, tested off bit for bit; `earth_scene.py` in 8f only reads `maps.water_mask`, default the same pinned file; the
+`data6` maps all predate the renders). Where doubt remained, the plate was rendered again and the bytes compared.
+
+| plate | shots (plan v4, amendment 6) | delivered file (scratch) | sha256 | rendered in | current? | why |
+|---|---|---|---|---|---|---|
+| PL-1 | 31 | `plates4/pl-01_0001.png` | `0668022b…d0b3` | round 8 part 2 (20:01) | current, copied | shot file last changed in `a3e0e564` (round 8 part 2), rendered from it; nothing since |
+| PL-3 | 08, 54 | `plates4/pl-03_0001.png` | `2489d101…46a0` | round 8 part 2 (19:55) | current, copied | as PL-1 |
+| PL-4 | 15, 16 | `plates1/pl-04_0001.png` | `f5c23652…00fe` | round 5 (10:48) | STALE, rendered | shot file changed in rounds 6, 7 and 8 part 2 (hue-limited grade SURF8); never re-rendered |
+| PL-5 | 18, 19, 36 | `plates1/pl-05_0001.png` | `d7ee1652…313a` | round 5 (10:50) | STALE, rendered | as PL-4 |
+| PL-6 | 42, 43, 45, 46, 57; 36, 40, 42 as crops (reading 11) | `plates4/pl-06_0001.png` | `0b91ff32…0976` | round 8 part 2 (19:44) | current, copied | shot file last changed in `a3e0e564` (ice composite, dither); ice map 19:34 |
+| PL-7 | 23, 56 | `plates4/pl-07_0001.png` | `1b7e03e5…2731` | round 8 part 2 pass (19:51) on the round 7 surface (`plates3`, 16:10) | current, copied (verified) | the pass re-run in this round with today's code on the same surface gives the same bytes; the surface keys are unchanged since round 7 (only `night_side_floor`, a pass key, moved) |
+| PL-8 | 24 | `plates4/pl-08.png` | `53f0ecaa…d700` | round 8 part 1 (18:20) on the round 7 surface | current (verified by re-render) | made by a side script before the round 8 part 1 commit, so it was re-rendered end to end: the new file is byte-identical (same sha256), so the old one was current |
+| PL-9 | 26, 29 | `plates4/pl-09_0001.png` | `018ccb25…7a78` | round 8 part 2 (20:18) | current, copied | as PL-1 |
+| PL-10 | 27, 29 | `plates5/pl-10_0001.png` | `7ea487bc…e7ca` | round 8e (22:16) | current, copied | shot file last changed in `d0e433fa` (round 8e, water lift off), rendered from it |
+| PL-11 | 34 | `plates3/pl-11_0001.png` | `94370609…b851` | round 7 (16:35) | STALE, rendered | shot file changed in `a3e0e564` (SURF8); not re-rendered then |
+| PL-12 | 49, 50 | `plates1/pl-12_0001.png` | `b636c9de…97c5` | round 5 (10:52) | STALE, rendered | as PL-4 |
+
+Rendered in this round (1920 x 1080, `plates6/`), in the brief's order; wall time from start to finish of `earth_scene.py`:
+
+| plate | wall | surface / pass | sha256 | against the old file |
+|---|---|---|---|---|
+| PL-8 | 636.9 s | 374.7 / 204.9 s | `53f0ecaa9305eca0edbeb4f4e0ec80bdb1e1b2b27be8efa468bed3423c9cd700` | byte-identical |
+| PL-7 | not rendered (current); pass check 223 s | - / 222.2 s | `1b7e03e54d5756c541e127434c2c3ad46b50b8118f01c96c9d377eba48832731` | byte-identical |
+| PL-5 | 306.3 s | 185.3 / 99.2 s | `25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502` | mean difference 7.0 levels from round 5; 0 clipped |
+| PL-4 | 285.0 s | 170.1 / 94.1 s | `63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f` | 18.1; 0 clipped |
+| PL-12 | 113.6 s | 73.5 / 18.1 s | `2360ec03371bd1e52a81d9e07e26f6a5f7ab3227efacecd789ff2addea3ecb93` | 1.1; 0 clipped |
+| PL-11 | 331.8 s | 187.5 / 102.6 s | `ae02dedeec772d3aa8679072c4b87f7889feded91c0735ba54cf71630d07f26f` | 1.5 from round 7; 0 clipped |
+
+Copied unchanged into `plates6/` (same bytes): PL-1 `0668022bbe342934f6e0b9f9e191e834a61cf99966d439dbf926af98e330d0b3`, PL-3
+`2489d101254c0f7c76064050078c34606af5bebef02caa1f7b5b05d8184f46a0`, PL-6 `0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976`,
+PL-7 `1b7e03e5…` (above), PL-9 `018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87`, PL-10
+`7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca`. The compositor's `composite/shots/shot-18.json` still names the
+stale round 5 PL-5 (`plates1/pl-05_0001.png`, `d7ee1652…`); the current PL-5 is `plates6/pl-05_0001.png` (`25e59fad…`). Not
+changed here (the compositor's file).
+
+## PL-6 crops for shots 36, 40, 42 (PL-13's framing)
+
+Measured on PL-6's coverage pass: the disc is 984 px tall (rows 48 to 1031, columns 468 to 1451), centred (959.5, 539.5), 91.1 per
+cent of H, and every border pixel of the PNG is 0 (space). PL-13's planned framing (pole-on, disc 91 per cent of H) is therefore PL-6's
+whole frame: crop 1920 x 1080 at (0, 0), zoom 1.0, turned 180 degrees about the centre if the 0 degree meridian is wanted at 12
+o'clock as the PL-13 row says (that turn also moves PL-6's terminator arc from the top to the bottom; PL-13's own Sun, 60 degrees to
+the right, cannot come from PL-6). At 1920 there is no headroom: any crop tighter than the whole frame (for example to make 36, 40
+and 42 differ from 43 to 57, or a push past the fitted frame) upsamples, and the compositor caps a 1920 plate at zoom 1.0; moves
+below 1.0 are possible because the border is black (the disc then falls below 91 per cent, 87.5 per cent at 0.96). Shots 36 (6.0 s),
+40 (6.4 s) and 42 (7.4 s) are all longer than 5 s, so by the review's R8 a 3840 PL-6 is needed: it allows zoom up to 2.0 at native
+scale. Estimate (not rendered): PL-6 took 150 s at 1080 in round 8 (surface 72.8 s, pass 60.1 s), so about 10 min at 3840 x 2160,
+about 25 to 35 min at this round's load.
+
+## 3840 needs (shot longer than 5 s or a push over 4 per cent; plan v4 table 1 and 2 rows)
+
+Estimate = 4 x the measured 1080 wall time (surface and pass both scale with the pixel count; the 4 x is an assumption, not measured
+at 3840). The plan states no push percentages; the composite proofs move 1920 plates 3.6 to 5 per cent. Nothing was rendered at 3840.
+
+| plate | shots, length (150 wpm), move | 3840 needed? | 1080 time used | estimate at 3840 |
+|---|---|---|---|---|
+| PL-1 | 31, 3.2 s, push in | yes: PL-1's plan row asks 3840 for the push (proof: 0.96 to 1.0, 4 per cent) | 344 s (round 8) | about 23 min |
+| PL-3 | 08 8.8 s drift; 54 15.6 s push | yes | 245 s (round 8) | about 16 min |
+| PL-4 | 15 6.0 s push; 16 10.4 s drift | yes | 285 s (8g) | about 19 min |
+| PL-5 | 18 15.2 s drift; 19 15.9 s push; 36 6.0 s drift | yes | 306 s (8g) | about 20 min |
+| PL-6 | 43 10.0, 45 12.4 push, 46 5.2 pull, 57 4.4 drift; 36, 40, 42 crops | yes | 150 s (round 8) | about 10 min |
+| PL-7 | 23 3.6 s drift; 56 8.8 s push | yes (56) | 385 s (round 8: surface 55 s, pass 330 s) | about 26 min |
+| PL-8 | 24, 4.8 s, drift | no by length; the drift's size is not stated | 637 s (8g); 233 s (round 8) | 16 to 42 min if wanted |
+| PL-9 | 26 5.6 s drift; 29 6.0 s push | yes | 341 s (round 8) | about 23 min |
+| PL-10 | 27 2.4 s drift; 29 6.0 s (the plate after the cut) | yes by the shot's length (29) | 662 s (8e, loaded) | about 44 min |
+| PL-11 | 34, 8.4 s, drift | yes | 332 s (8g) | about 22 min |
+| PL-12 | 49 6.0 s push; 50 15.4 s hold | yes | 114 s (8g) | about 8 min |
+
+All ten that need it: about 3.5 hours of wall time on these 4 shared cores at the loads measured (less on a quiet box); one at a time,
+disk about 0.15 GB per plate at 3840 for the PNG and EXRs (estimate). Memory: the limb pass keeps about 0.23 GB of arrays at 1080
+(`pl-07_res.npz`), so about 1 GB at 3840.
+
+## Tests
+
+No test changed. Lane total 379 passed, 17 skipped without `RENDER_PYTHON` and `EARTH_DATA_DIR` (133 s); 396 passed, 0 skipped
+with both set (422 s); basetemp and `__pycache__` deleted afterwards. R01, R05 and R06 keep their bytes (`final8/ref-r01_0001.png`
+`5d4ea942…`, `final7/ref-r05_0001.png` `dbd64415…`, `final7/ref-r06_0001.png` `3138ea52…`, re-hashed); `shots/` and the code are
+byte-identical to HEAD (`git diff --stat HEAD` empty).
 
 ---
 

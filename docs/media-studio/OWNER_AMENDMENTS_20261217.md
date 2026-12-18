@@ -1,6 +1,6 @@
 # Owner amendments of 17 December 2026 (after the P0 mandate)
 
-Three messages from the owner, received in the session on 17 December 2026 at about 10:05 UTC, 10:20 UTC and (section C)
+Messages from the owner (sections A to F; each section gives its own time; section F is of 18 December 2026). The first three were received on 17 December 2026 at about 10:05 UTC, 10:20 UTC and (section C)
 17:55 UTC. Each is kept word for word below. Neither cancels an earlier requirement; both say so. How they are carried out is recorded in
 `P0_CRITICAL_PATH.md`, `WORKSTREAMS.json` and the Earth title's `decisions.jsonl`.
 
@@ -342,3 +342,29 @@ dependencies.
 
 Do not lower any acceptance threshold or compromise the cinematic experience. Continue executing rather than
 repeatedly reporting unchanged blockers.
+
+## F. Attribute-based comparison for R02 and R03 (received in the session on 18 December 2026 at about 02:25 UTC)
+
+Sent in answer to root's question whether R02 and R03 may be judged on their named attributes at the film's own
+framing instead of the reference's close view:
+
+Approved. Evaluate R02 and R03 against their named visual attributes at the film's own scientifically appropriate
+cinematic framing.
+
+* R02: Realistic sunrise, atmospheric layering, physically accurate light scattering and limb thickness.
+* R03: Sophisticated twilight gradients, natural atmospheric glow and a restrained, realistic limb without artificial
+  outlines.
+
+The resulting visual experience must meet or exceed the respective reference standards. This is a refinement of the
+comparison methodology, not a relaxation of the quality requirements.
+
+Obtain independent verification and record the decision in contract v3. Where mandatory attributes cannot be
+assessed, retain the insufficient-evidence verdict.
+
+Preserve qualifying assets, resolve shot 18 independently and continue all remaining production activities without
+unnecessary iterations or manual approvals.
+
+Verify that the five active workers have non-overlapping responsibilities and comply with the authorized concurrency
+and resource limits.
+
+Permanently incorporate attribute-based reference comparison into the EAV skill for future productions.

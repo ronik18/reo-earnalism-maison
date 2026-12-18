@@ -4,7 +4,7 @@
   "duration": 6.9166,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 12; table 1 duration 8.8 s (S14, 22 words)",
-  "timing": "measured: duration and cue times from timing-v3.json (frames 166 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v4.json (frames 166 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "ground held still",
@@ -32,21 +32,21 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.7117,
+      "t": 1.7333,
       "anchor": "stopped",
       "action": "ground_label",
       "text": "ground",
       "t_plan": 2.4
     },
     {
-      "t": 2.8317,
+      "t": 2.8533,
       "anchor": "weight",
       "action": "weight_label",
       "text": "weight",
       "t_plan": 3.2
     },
     {
-      "t": 4.1117,
+      "t": 4.1333,
       "anchor": "rise",
       "action": "zoom",
       "text": "zoom",
@@ -80,9 +80,9 @@
   },
   "duration_plan": 8.8,
   "frames": 166,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
   "retime_log": [
-    "cue 4 (rise_label) moved from 5.5517 to 4.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (rise_label) moved from 5.5733 to 4.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

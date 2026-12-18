@@ -170,6 +170,7 @@ class Layer:
         self.marks = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
         self.glow = Image.new("RGB", (W, H), (0, 0, 0))
         self.hud = Image.new("RGBA", (2 * W, 2 * H), (0, 0, 0, 0))
+        self.amber = Image.new("L", (W, H), 0)     # fix pass 1 (V54): where amber marks and their glow lie (hue-preserving roll-off)
 
     def draw(self, p):
         """Draw one primitive. v6 (V41): the primitive is drawn on its own transparent tile and then composited OVER what is
@@ -190,6 +191,8 @@ class Layer:
         if x1 <= x0 or y1 <= y0:
             return
         hud = p.get("hud")
+        if not hud and str(p["colour"]).upper() == K.TAKEAWAY.upper():
+            self._mask_amber(p, bx)
         tile = Image.new("RGBA", (2 * (x1 - x0), 2 * (y1 - y0)), (0, 0, 0, 0))
         gtile = Image.new("RGB", (x1 - x0, y1 - y0), (0, 0, 0))
         d = ImageDraw.Draw(tile, "RGBA")
@@ -200,6 +203,14 @@ class Layer:
         if not hud and gtile.getbbox():
             box = (x0, y0, x1, y1)
             self.glow.paste(ImageChops.lighter(self.glow.crop(box), gtile), box)
+
+    def _mask_amber(self, p, bx):
+        """Mark the area an amber primitive and its glow and bloom can light (V54), generously: its box grown by the glow width
+        and the widest bloom blur."""
+        grow = AMBER_MASK_PAD + (1.1 * float(p.get("glow_w") or p.get("width", 0.0) * 2.2) if p["k"] == "line" else 0.0)
+        if p["k"] == "disc":
+            grow += 0.6 * p["r"]
+        ImageDraw.Draw(self.amber).rectangle([bx[0] - grow, bx[1] - grow, bx[2] + grow, bx[3] + grow], fill=255)
 
     def _paint(self, p, d, dg, ox, oy):
         """Paint p on the tile (d: RGBA at 2x, dg: glow RGB at 1x) whose top-left is (ox, oy) in layout px."""
@@ -251,7 +262,7 @@ class Layer:
                         d.ellipse([X(x) - wpx / 2, Y(y) - wpx / 2, X(x) + wpx / 2, Y(y) + wpx / 2], fill=col + (a,))
             if p["glow"] > 0:
                 g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
-                dg.line([(x - ox, y - oy) for x, y in s], fill=g, width=max(1, int(round(p["width"] * 2.2))))
+                dg.line([(x - ox, y - oy) for x, y in s], fill=g, width=max(1, int(round(p.get("glow_w") or p["width"] * 2.2))))
         if p.get("head"):
             (xa, ya), (xb, yb) = pts[-2], pts[-1]
             ang = math.atan2(yb - ya, xb - xa)
@@ -263,6 +274,9 @@ class Layer:
             if p["glow"] > 0:
                 g = tuple(int(c * p["glow"] * p["alpha"]) for c in col)
                 dg.polygon([(tip[0] - ox, tip[1] - oy), (l_[0] - ox, l_[1] - oy), (r_[0] - ox, r_[1] - oy)], fill=g)
+
+    def amber_mask(self) -> np.ndarray:
+        return np.asarray(self.amber, dtype=np.float32)[..., None] / 255.0
 
     def arrays(self, params):
         m = np.asarray(self.marks.reduce(2), dtype=np.float32) / 255.0
@@ -727,6 +741,7 @@ ARROW_SPAN = 38.0            # half span of a layer's arrow, degrees on the floo
 GIVE_DEG = 12.0              # v6 (V39): each of the three arrows gives this much of its length (v5: 22); the ground arrow gets the
                              # sum, so it ends at 36 of 76 degrees while each giver keeps 64: the ground's arrow is the smallest
 HAND_S = 2.0                 # seconds the hand-off takes
+LEADER_IN14 = 0.15           # fix pass 1 (V60): the name's own leader fades in over this long once `stopped` is gone
 STOPPED_FADE = 0.3           # v6 (V38): from `hand` the word `stopped` (with its colon) fades out over this long, and only then
                              # does the ground's arrow begin to grow: `stopped` is never on screen while the arrow has length
 HAND_GLOW14 = "#E4F2FF"       # v5 (V33): the hand-off's line of light is paler than the arrows' sky blue
@@ -840,9 +855,15 @@ def scene_14(spec, t):
     # v7 (V47): the leader's start reels in with the fade (same 0.3 s), so it is attached to the name or to the end of the visible
     # word on every frame; before, it hung unattached for 0.5 s and then slid 286 px to the name. (It glides over the word while that
     # word fades out: the one pair the line-through-label check exempts, and a defect listed in the README.)
-    x_lead = LX14 + 14 + (x_name + _advance(name_s, "note") + 14 - (LX14 + 14)) * ease((t - t_hand) / STOPPED_FADE)
-    pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55, name="leader-halo-ground", caps=False))
-    pr.append(L([(x_lead, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9, name="leader-ground"))
+    # fix pass 1 (V60, root's ruling): the leader no longer slides across the fading word. It cross-fades: the old leader (from the
+    # end of `stopped`) fades out with the word, at the word's own level, and the new leader (from the name's edge) fades in only
+    # once the word is gone, so no line is ever drawn over a visible letter. Neither moves.
+    x_old, x_new = LX14 + 14, x_name + _advance(name_s, "note") + 14
+    a_new = fade(t, t_hand + STOPPED_FADE, LEADER_IN14) if t_hand > 0 else 0.0
+    for xl, al, part_ in ((x_old, a_tail, "old"), (x_new, a_new, "new")):
+        if al > 0.003:
+            pr.append(L([(xl, gy - CAP["note"] / 2), gend], "#0A0F18", 5.0, 0.55 * al, name="leader-halo-ground", caps=False, part=part_))
+            pr.append(L([(xl, gy - CAP["note"] / 2), gend], K.INK2, 2.5, 0.9 * al, name="leader-ground", part=part_))
     span = ar["ground"]
     if span > 0.5:
         # v6 (V40): the arrow and its head come in together with the shaft (no head at full size on the first frame)
@@ -1023,6 +1044,28 @@ def strings_shown(spec, t) -> set:
     return {p["text"] for p in prims if p["k"] == "text" and p["alpha"] > 0.02}
 
 
+AMBER_MASK_PAD = 48.0      # fix pass 1 (V54): px around an amber mark that its bloom (blur up to 16 px) can reach
+AMBER_KNEE, AMBER_CEIL = 0.85, 0.935   # the roll-off starts at the knee and never reaches the ceiling (grain and vignette stay below 255)
+
+
+def amber_rolloff(out: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """Hue-preserving roll-off of amber marks (V54). The additive glow and bloom pushed the red channel of an amber stroke past
+    1.0 and the clip then turned the stroke lemon yellow (cores near (255, 250, 90) beside amber text at (242, 175, 62)). Inside the
+    amber mask only, and only for warm saturated pixels (blue under half of red, green under 0.9 of red), a pixel whose brightest
+    channel m passes the knee is scaled as a whole, R, G and B by the same factor, to K + (C - K)(1 - exp(-(m - K)/(C - K))):
+    the ratio of the channels (the hue) is kept and no channel reaches the ceiling. Every pixel outside the mask, and every
+    cool or neutral pixel inside it, is returned unchanged, bit for bit."""
+    m = out.max(axis=2, keepdims=True)
+    r = np.maximum(out[..., :1], 1e-6)
+    warm = (out[..., 2:3] < 0.5 * r) & (out[..., 1:2] < 0.9 * r)
+    sel = (mask > 0.5) & warm & (m > AMBER_KNEE)
+    if not sel.any():
+        return out
+    K_, C_ = AMBER_KNEE, AMBER_CEIL
+    m2 = K_ + (C_ - K_) * (1.0 - np.exp(-(np.maximum(m, K_) - K_) / (C_ - K_)))
+    return np.where(sel, out * (m2 / np.maximum(m, 1e-6)), out)
+
+
 def render_frame(spec, params, i, n, vig, prev_state=None):
     t = i / FPS
     prims, state = scene(spec, t)
@@ -1037,6 +1080,7 @@ def render_frame(spec, params, i, n, vig, prev_state=None):
     pic_w = F.warp(pic, cam)
     obj_w = F.warp(obj, cam)
     out = F.finish_frame(params, pic_w, obj_w) + F.warp(glow, cam)
+    out = amber_rolloff(out, F.warp(lay.amber_mask(), cam))
     if int(spec["shot"]) == 21:
         out = out + sun_spill(cam)
     elif int(spec["shot"]) not in (11, 14):

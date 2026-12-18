@@ -4,7 +4,7 @@
   "duration": 10.75,
   "case_tag": "Case 1: the ground stops",
   "plan_row": "direction-manifest-v4.md table 2, shot 06; table 1 duration 12.0 s (S07, 30 words)",
-  "timing": "measured: duration and cue times from timing-v3.json (frames 258 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v4.json (frames 258 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 1: the ground stops",
     "Newton's first law",
@@ -31,27 +31,27 @@
       "t_plan": 0.0
     },
     {
-      "t": 1.9483,
+      "t": 1.97,
       "anchor": "body",
       "action": "block",
       "text": "east",
       "t_plan": 2.0
     },
     {
-      "t": 3.8683,
+      "t": 3.89,
       "anchor": "unless",
       "action": "force",
       "t_plan": 4.4
     },
     {
-      "t": 6.2683,
+      "t": 6.29,
       "anchor": "air",
       "action": "air",
       "text": "air",
       "t_plan": 6.8
     },
     {
-      "t": 6.8283,
+      "t": 6.85,
       "anchor": "sea",
       "action": "sea",
       "text": "sea",
@@ -65,7 +65,7 @@
       "t_plan": 10.0
     },
     {
-      "t": 9.8683,
+      "t": 9.89,
       "anchor": "brakes",
       "action": "brake",
       "t_plan": 11.6
@@ -74,9 +74,9 @@
   "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names.",
   "duration_plan": 12.0,
   "frames": 258,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
   "retime_log": [
-    "cue 5 (bus) moved from 8.7083 to 8.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 5 (bus) moved from 8.73 to 8.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

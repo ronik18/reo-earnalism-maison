@@ -696,7 +696,7 @@ def t7_daybars(ctx):
 def t7_timescale(ctx):
     tg, sr, wd, fl, mk = (one(ctx, a) for a in ("tag", "source", "words", "fill", "marker"))
     x0, L = -5.9, 11.8
-    k_tag, k_zero = keys(tg)
+    k_tag, k_zero = keys(tg)[:2]          # fix pass 1: the tag cue may also carry the scale label (pictures path draws it)
     ttxt = ctx.text(k_tag, "note", INK).move_to([0, 2.35, 0])
     pl = kit.pill(ttxt, 0.45, 0.22, PANEL, AMBER, radius=0.3, stroke_width=K.STROKE["outline"])
     ctx.show(pl, tg["t"], run=0.5, rise=0.0, name="limiting case tag")

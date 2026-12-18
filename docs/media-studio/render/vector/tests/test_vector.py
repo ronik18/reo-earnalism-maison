@@ -70,6 +70,9 @@ def test_cue_times_and_anchors_equal_plan(n):
         return
     if n == 39:      # K2: the tag is pinned to frame 0 (anchor "t"); the plan anchors it on the first word, 0.0 s
         got[0] = (got[0][0], plan[0][1])
+        # plan v4 amendment 4 (adopted): `0.0 [one]` becomes `[A]` and `4.8 [no]` becomes `4.8 [all]`
+        plan = [(t_, {"one": "A", "no": "all"}.get(a, a)) for t_, a in plan]
+        got[0] = (got[0][0], "A")
     assert got == plan
 
 
@@ -348,7 +351,7 @@ def test_every_variant_has_an_action_set():
 
 # ---- measured timing (retime.py)
 import hashlib, json as _json, math, subprocess, sys
-TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v3.json"
+TIMING = Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v4.json"
 VEC = Path(__file__).resolve().parents[1]
 
 

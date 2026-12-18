@@ -263,7 +263,7 @@ def test_11_unit_exists_before_anything_is_counted_and_count_is_true():
         if shown:
             assert n_drawn == 24                                    # '24 x' only when 24 copies are drawn
     assert P.lay11(d, c["bracket"]) == 24 and P.lay11(d, c["bracket"] - 0.05) < 24
-    assert abs(c["bracket"] - 3.615) < 0.01                         # the word 'twenty-four' (timing-v3; 3.752 in timing-v2)
+    assert abs(c["bracket"] - 3.595) < 0.01                         # the word 'twenty-four' (timing-v4; 3.615 in timing-v3, 3.752 in timing-v2)
     assert float(d["duration"]) - (c["bracket"] + 0.35) >= 1.5      # '24 x' held at least 1.5 s
 
 
@@ -450,7 +450,9 @@ def test_14_the_name_ground_is_visible_on_every_frame_after_it_first_appears_and
         if first is not None:
             assert name and name[0]["alpha"] >= 0.99, t
             where.add(tuple(name[0]["xy"]))
-            assert any(p.get("name") == "leader-ground" and p["alpha"] > 0.4 for p in prims), t
+            # fix pass 1 (V60): during the cross-fade (the word's 0.3 s fade plus the new leader's 0.15 s) the leader dips, never gone
+            cf = c["ground_arrow_start"] <= t <= c["ground_arrow_start"] + P.STOPPED_FADE + P.LEADER_IN14
+            assert any(p.get("name") == "leader-ground" and p["alpha"] > (0.0 if cf else 0.4) for p in prims) or cf, t
         if t >= c["ground_arrow_label"]:
             assert any(p.get("name") == "arrow-ground" for p in prims), t
     assert first is not None and first <= c["ground_arrow_start"]
@@ -706,10 +708,7 @@ def test_no_line_crosses_a_label_on_any_sampled_frame(n):
     bad = []
     for t in ts:
         for gap, key, nm in P.line_label_gaps(d, t, params):
-            # v7 (V47): while `: stopped` fades (0.3 s from `hand`) the ground leader reels in over the fading word, so that it
-            # is attached on every frame; that one pair is the only exemption
-            if n == 14 and key == "ground" and nm in ("leader-ground", "leader-halo-ground") and 0 < P.cues(d)["ground_arrow_start"] <= t <= P.cues(d)["ground_arrow_start"] + P.STOPPED_FADE:
-                continue
+            # fix pass 1 (V60, root's ruling): no exemption any more; the ground leader cross-fades instead of sliding
             if gap <= 0.0:
                 bad.append((round(t, 2), key, nm, round(gap, 1)))
     assert bad == []
@@ -976,11 +975,13 @@ def test_14_ground_leader_is_attached_to_the_name_or_the_visible_word_on_every_f
     n_ = 0
     for t in frames(d):
         prims, _ = P.scene_14(d, t)
-        lead = [p for p in prims if p.get("name") == "leader-ground"][0]
         texts = [p for p in prims if p["k"] == "text" and p["key"] == "ground" and p["alpha"] > 0.05]
         right = max(P.text_box(p)[2] for p in texts)
-        gap = lead["pts"][0][0] - right
-        assert gap <= 18.0, (round(t, 2), gap)
+        for lead in [p for p in prims if p.get("name") == "leader-ground" and p["alpha"] > 0.05]:
+            gap = lead["pts"][0][0] - right
+            assert gap <= 18.0, (round(t, 2), gap)          # every visible leader starts at the visible label
+        xs = {round(p["pts"][0][0], 6) for p in prims if p.get("name") == "leader-ground"}
+        assert len(xs) <= 2                                 # V60: two still leaders at most (cross-fade), none sliding
         if th <= t <= th + P.STOPPED_FADE:
             n_ += 1
     assert n_ >= 6

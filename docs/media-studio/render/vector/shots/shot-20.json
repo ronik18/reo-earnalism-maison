@@ -1,71 +1,76 @@
 {
   "shot": 20,
   "template": "T9",
-  "duration": 8.5416,
+  "duration": 8.5,
   "case_tag": "Case 3: no spin left",
   "plan_row": "direction-manifest-v4.md table 2, shot 20 (T9 Title card); table 1 duration 7.0 s (S24, 15 words + 1.0 s pause)",
-  "timing": "measured: duration and cue times from timing-v3.json (frames 205 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v4.json (frames 204 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Case 3: no spin left",
     "core",
     "sea",
     "air",
-    "spin: none"
+    "spin: none",
+    "schematic, not to scale"
   ],
   "strings": {
     "card": "Case 3: no spin left",
     "core": "core",
     "sea": "sea",
     "air": "air",
-    "none": "spin: none"
+    "none": "spin: none",
+    "schematic": "schematic, not to scale"
   },
   "params": {
     "settle_s": 0.9
   },
   "cues": [
     {
-      "t": 0.215,
+      "t": 0.195,
       "anchor": "case",
       "action": "card",
-      "text": "card",
+      "text": [
+        "card",
+        "schematic"
+      ],
       "t_plan": 0.0
     },
     {
-      "t": 2.375,
+      "t": 2.355,
       "anchor": "whole",
       "action": "pulse",
       "t_plan": 1.6
     },
     {
-      "t": 3.495,
+      "t": 3.475,
       "anchor": "core",
       "action": "layer",
       "text": "core",
       "t_plan": 2.4
     },
     {
-      "t": 4.215,
+      "t": 4.195,
       "anchor": "sea",
       "action": "layer",
       "text": "sea",
       "t_plan": 2.8
     },
     {
-      "t": 4.935,
+      "t": 4.915,
       "anchor": "air",
       "action": "layer",
       "text": "air",
       "t_plan": 3.6
     },
     {
-      "t": 6.3416,
+      "t": 6.3,
       "anchor": "no",
       "action": "final_label",
       "text": "none",
       "t_plan": 4.8
     },
     {
-      "t": 7.3214,
+      "t": 7.2857,
       "anchor": "t",
       "action": "settle",
       "dur": 0.9,
@@ -73,13 +78,13 @@
       "dur_plan": 0.9
     }
   ],
-  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change).",
+  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change). Fix pass 1 (V90): the shells' thicknesses stand for no figure, so the cut-away carries 'schematic, not to scale' next to it for the whole shot (amendment 1 rule 2; use listed here as rule 3 asks).",
   "duration_plan": 7.0,
-  "frames": 205,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "frames": 204,
+  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
   "retime_log": [
-    "unspoken cues scaled by 1.2202 (measured 8.5416 s / plan 7.0 s)",
-    "cue 5 (final_label) moved from 6.455 to 6.3416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "unspoken cues scaled by 1.2143 (measured 8.5 s / plan 7.0 s)",
+    "cue 5 (final_label) moved from 6.435 to 6.3: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

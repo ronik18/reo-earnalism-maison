@@ -1,19 +1,21 @@
 {
   "shot": 62,
   "template": "T3",
-  "duration": 5.8333,
+  "duration": 5.875,
   "case_tag": "Today",
   "plan_row": "direction-manifest-v4.md table 2, shot 62; table 1 duration 7.6 s (S73, 19 words)",
-  "timing": "measured: duration and cue times from timing-v3.json (frames 140 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "timing": "measured: duration and cue times from timing-v4.json (frames 141 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
   "plan_text": [
     "Today",
     "biggest influence",
-    "Tides: the main brake"
+    "Tides: the main brake",
+    "not to scale"
   ],
   "strings": {
     "case_tag": "Today",
     "moon": "biggest influence",
-    "title": "Tides: the main brake"
+    "title": "Tides: the main brake",
+    "notscale": "not to scale"
   },
   "params": {
     "variant": "tides"
@@ -23,41 +25,44 @@
       "t": 0.0,
       "anchor": "t",
       "action": "earth",
-      "t_plan": 0.0
+      "t_plan": 0.0,
+      "text": [
+        "notscale"
+      ]
     },
     {
-      "t": 1.1467,
+      "t": 1.1783,
       "anchor": "oceans",
       "action": "tide_arrows",
       "t_plan": 1.6
     },
     {
-      "t": 1.9867,
+      "t": 2.0183,
       "anchor": "main",
       "action": "brake",
       "t_plan": 2.8
     },
     {
-      "t": 3.2267,
+      "t": 3.2583,
       "anchor": "moon",
       "action": "moon",
       "text": "moon",
       "t_plan": 4.4
     },
     {
-      "t": 3.6333,
+      "t": 3.675,
       "anchor": "tides",
       "action": "label",
       "text": "title",
       "t_plan": 7.2
     }
   ],
-  "notes": "Pole-on turning Earth (counter-clockwise, west to east seen from the north pole); tide-flow arrows run toward the Moon axis on both sides; the amber brake arrow opposes the blue spin arrow; the Moon is a plain disc, not to scale. The plan gives the arrows no text.",
+  "notes": "Pole-on turning Earth (counter-clockwise, west to east seen from the north pole); tide-flow arrows run toward the Moon axis on both sides; the amber brake arrow opposes the blue spin arrow; the Moon is a plain lit sphere at its true size ratio to the Earth (0.2725); its distance is not to scale (about 60 Earth radii in truth), so 'not to scale' stands by the Moon for the whole shot (fix pass 1, V58; amendment 1 rule 2, shot 62 named in rule 3). The plan gives the arrows no text.",
   "duration_plan": 7.6,
-  "frames": 140,
-  "timing_sha256": "5965df4f0738fd3999dcdd04bccf106aa1eef7093075f838f8e0044afa83def3",
+  "frames": 141,
+  "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
   "retime_log": [
-    "cue 4 (label) moved from 5.1467 to 3.6333: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+    "cue 4 (label) moved from 5.1783 to 3.675: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
   ],
   "finish": {
     "ground": "G-space",

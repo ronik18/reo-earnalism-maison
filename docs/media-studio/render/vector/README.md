@@ -1,5 +1,120 @@
 # Vector lane (Manim, deterministic)
 
+## Fix pass 1 (17 December 2026): the 15 roll-out shots and 14, 21, 11, answering the two independent reviews of the roll-out
+
+Reviews: `evidence/review-look-rollout-A-20261217.md` (V51 to V70) and `evidence/review-look-rollout-B-20261217.md` (V80 to V104).
+Nothing here is accepted; the dispositions are the maker's, and each row names the frames to open. Frame numbers are of the
+finished clips at timing-v4.
+
+### A. Re-timed to timing-v4
+
+`retime.py` now reads `production/audiovisual/earth-stops/timing/timing-v4.json` (sha256 `a237a9870a70...`, 12738 frames) and
+rewrote all 18 specs; `retime.py --check` prints "all 18 specs match timing-v4.json". Shot 39's spoken anchors are `A` and `all`
+(amendment 4; the word `no` is not in its v4 sentence); its tag stays pinned to frame 0. Frame counts that changed: 09 185,
+17 278, 20 204, 25 152, 30 381, 32 166, 33 229, 35 184, 39 272, 51 383, 62 141, 11 157, 14 283 (06 258, 10 234, 12 166, 21 263,
+60 332 unchanged). `tests/test_vector.py` and `tests/test_rollout.py` now name timing-v4.
+
+### B. Strings added (amendment 1 rule 3 only; no other on-screen string was added, removed or reworded)
+
+| Shot | String | Where |
+|---|---|---|
+| 20 | `schematic, not to scale` | lower right under the cutaway, every frame from 0 |
+| 39 | `schematic, not to scale` | centred under the cutaway, every frame from 0; the source line below it is unchanged (on to the last frame, caption size, never covered) |
+| 25 | `not to scale` | beside the enlarged drift piece, in both rows |
+| 62 | `not to scale` | centred under the Moon, every frame from 0 |
+| 30 | `-178 C` typeset with a true minus (U+2212); the spec string is unchanged | temperature bar |
+
+### C. Per defect (maker's disposition)
+
+High
+
+| Id | Shot | Disposition | Before | After | Open |
+|---|---|---|---|---|---|
+| V51 | 30 | FIXED | ground dot turned clockwise on screen | every frame-to-frame step counter-clockwise (screen angle), one turn across the day bar, starting at the lit limb and going down first (`ang = 180 + 360 g`); test `test_V51_...` | 150, 190, 250 |
+| V52 | 32 | FIXED | the planet turned through the shot | `rot` is 0.0 on all 166 frames; test `test_V52_...` | 0, 90, 165 |
+| V53 | 60 | FIXED | timeline sat in the bar's column, crossing it | timeline on its own row at y 820, 100 px under the 0 tick, from x 900 (92 px right of the bar's edge at 808) to 1705; test `test_V53_V55_...` | 197, 260, 331 |
+| V80 | 06 | FIXED | block and force still on screen when the ground bar came | block last visible frame 136, ground bar first frame 142; test `test_V80_V83_...` | 130, 142, 166 |
+| V81 | 09 | FIXED | ground bar ended in an east arrow that read as the ground moving | ground bar headless at alpha 0.6, no ground arrow; `east` is its own marker 300 px or more above the ground; test `test_V81_...` | 0, 120, 184 |
+
+Medium
+
+| Id | Shot | Disposition | Before | After | Open |
+|---|---|---|---|---|---|
+| V54 | 62, 12, 60, 10 (kit) | FIXED | amber stroke cores clipped to R 255 and went yellow-white | kit rule `amber_rolloff` in `pictures.py`: inside an amber mask (amber primitives grown by 48 px plus their glow), warm pixels over 0.85 are scaled as a whole toward 0.935, so the hue is kept. Pixels at R 255 on the last frame: 10 3908 to 0, 12 9443 to 2, 17 2976 to 0, 51 4405 to 0, 60 5682 to 0, 62 240 to 0. Core hue (G, B at R 255): 60 182.3, 62.4 to 178.2, 51.4; 12 184.0, 63.0 to 179.8, 53.8; 62 196, 70 to 181.7, 55.0; rendered amber text measures 179.8, 54.0 (within 12 levels). Regression on the same specs, old kit against new: 14 (212, 230, 282) and 21 (190, 200) 0 pixels changed; 21 262 9727 pixels changed, all inside the amber text plus 6 px (R 255 7955 to 103, text cores); 10, 12, 17, 51, 62 0 changed pixels outside amber strokes and glow; 60 only the bar's own glow at x 671 to 709 (at most 28 levels). Tests `test_V54_...` (unit rule and a rendered frame of 60) | 60 331, 12 165, 62 140, 21 262 |
+| V55 | 60 | FIXED | thin capped amber line with a wide flat halo on the axis | a 48 px block 40 px clear of the axis, no caps, glow width 62 px at 0.7 | 120, 331 |
+| V56 | 25 | FIXED | drift drawn true at 3.1 px, unreadable once the spin bar joins | drift drawn enlarged as a 72 px piece in both rows with `not to scale` beside it (amendment 1 rule 3); spec notes say 3.1 px true | 42, 100, 151 |
+| V57 | 25 | PARTLY | bars on an empty field, never touching the planet | dashed leads from the limb to each bar's start in both rows; the field below is still mostly dark (not measured again) | 60, 151 |
+| V58 | 62 | FIXED | Moon read as at scale distance | `not to scale` under the Moon from frame 0 (amendment 1 rule 3) | 0, 140 |
+| V59 | 32 | FIXED | the takeaway dimmed with the rest | `dim = 1.0`; ratio and Earth full on the last frame; test `test_V52_...` | 120, 165 |
+| V82 | 06, 09 | FIXED (06), NOT ATTEMPTED (09) | 06 on a bare floor slab | 06 is a horizon section: sky gradient with stars thinning to the horizon, haze, a sea band with depth and a lit surface line, ground with strata to the frame foot. 09 keeps its slab | 06 0, 150, 257 |
+| V83 | 06 | FIXED | force arrow stayed after the block stopped | force arrow last frame 114; block at rest at 114.96 (force + 0.9 s) | 100, 114, 115 |
+| V84 | 06 | PARTLY (ruling) | passenger drift on screen under 1 s | the bus brakes 0.20 s before its cue word `brakes`, exactly at the start of the word `bus` (9.69 s); passenger drift on screen 1.02 s. Reaching 1.5 s would need braking 0.48 s before `bus` begins, which the ruling forbids; air, sea and ground hold full to 8.6 s; test `test_V84_...` | 232, 245, 257 |
+| V89 | 20 | PARTLY | `ft` and the halo of `le` on the globe limb for about 7.8 s | globe moved 110 px right (centre 1260, 480): the card's last letter now clears the globe's disc by about 5 px but still sits on the outer atmosphere glow | 60, 150 |
+| V90 | 20, 39 | FIXED | cutaway with no scale statement | `schematic, not to scale` on every frame (amendment 1 rule 2 cited in both specs); test `test_V90_...` | 20 0, 204; 39 0, 271 |
+| V91 | 39 | FIXED | air and sea flowed and stopped as if the case stops them | air, sea and ground flow 0 on every frame; only the core moves and stops; test `test_V91_...` | 0, 100, 271 |
+| V97 | 33 | FIXED | four arrows with four corner heads, `up` head pointing east | one rounded closed loop with two heads (mid-aloft poleward, mid-surface back to the equator); rings off the heads | 160, 200, 228 |
+| V99 | 17, 33, 35, 51 | PARTLY | planet R 200 to 240 at the left | R 280 (17), 270 (33), 230 (35), 300 (51), centred nearer x 560; the brief's R 320 to 340 does not fit the text columns of 17, 33 and 51 inside title-safe (51 needs about 1075 px of text) | last frames |
+| V100 | 35 | FIXED | plain flat banded disc | the nine bands lie over the lit side Earth (tint 0.55) | 0, 100, 183 |
+
+Low
+
+| Id | Shot | Disposition | Before | After | Open |
+|---|---|---|---|---|---|
+| V60 | 14 | FIXED | leader slid from the old name to the new | the old leader fades with the old name and the new one fades in over 0.15 s; the test's exemption is removed; no leader starts more than 18 px past visible text | 212, 214, 216 |
+| V61 | 30 | FIXED | dot popped in | dot fades in over 0.3 s; test `test_V61_...` | 137, 138, 145 |
+| V62 | 30 | FIXED | leader not attached | vertical leader from 9 px above the label to 3 px past the limb | 100, 379 |
+| V63 | 30 | FIXED | hyphen for minus | U+2212 in `-178 C` (typeset only) | 264, 379 |
+| V64 | 10 | PARTLY | descenders 4 px from the bar glow; `m/s` read as the wind bar's label | equator label set 56 px above the bar; `m/s` right-aligned beside the 0; five text blocks remain | 100, 233 |
+| V65 | 12 | FIXED | leader ended on the lower-right limb | leader ends at the person dot at 3 o'clock | 41, 165 |
+| V66 | 60 | PARTLY | note broken mid-phrase, crowded column | a 26 px paragraph gap after "plotted,"; the column is still one column | 331 |
+| V67 | 62 | NOT ATTEMPTED | lower right empty | - | - |
+| V68 | README, specs | FIXED | 25 "about 4 px", 12 "a third of the ruler", 62 "cut by the frame" | rows and comments corrected (3.1 px enlarged to 72 px; two thirds of the ruler; Moon whole in frame) | - |
+| V70 | 12 | NO CHANGE (ruling) | - | - | - |
+| V85 | 06 | FIXED | force arrow amber | force arrow white (amber kept for the takeaway) | 100 |
+| V86 | 06 | PARTLY | block fades in while entering across x < 96 | block opaque from its first frame on screen; the bus still fades in near the left edge | 8, 205 |
+| V88 | 09 | FIXED | slide eased to a stop before the end | constant speed from the `slide_all` cue to the last frame (slide 0.115, 0.392, 0.668, 0.945 at frames 120, 140, 160, 180: equal steps); test `test_V88_...` | 111, 150, 184 |
+| V93 | 20 | NOT ATTEMPTED | card dissolves while the tag fades in | - | 176, 197 |
+| V94 | 20 | FIXED | core arrow a bright blob | glow 0.22 | 84, 160 |
+| V96 | 39 | FIXED | fill bar glow heavy | glow 0.25 | 180, 271 |
+| V98 | 33 | FIXED | end label popped | fades in over 0.3 s | 168, 228 |
+| V101 | 35 | FIXED | `schematic` 210 px from the disc on a 340 px leader | centred 46 px under the disc, no leader | 30, 183 |
+| V103 | 17 | PARTLY | spin arrow 40 to 60 px above the pole; amber twice | spin arrow centre 34 px above the axis top; marker dot white (amber once); the `22`/`-hour` gaps not changed | 96, 277 |
+| V104 | 51 | NOT ATTEMPTED | word fades trail the voice | - | - |
+| V69, V87, V92, V95, V102 | - | NOT ATTEMPTED (brief: leave) | - | - | - |
+
+### D. Clips (1920x1080, 24 fps, in scratch `look/fix1/clips/`, not in the repository)
+
+Rendered with `pictures.py N --out look/fix1/clips` at `nice -n 10`, at most two renders at once, on a 4-core machine shared
+with the Earth lane (load average 6 to 16 through the pass), so the seconds are wall clock under that load. Each clip has the
+timing-v4 frame count (ffprobe decode count) and was checked for the caption zone (no pixel at luma 120 or more below y 929 on
+any frame), the side margins and frame-to-frame pops.
+
+| Shot | Frames | Seconds (wall) | sha256 | Caption zone | Side margins | Pops |
+|---|---|---|---|---|---|---|
+| 30 | 381 | 2188 | `0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355` | clear | clear | none |
+| 32 | 166 | 705 | `42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868` | clear | clear | none |
+| 60 | 332 | 2171 | `72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73` | clear | clear | none |
+| 06 | 258 | 1112 | `9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c` | clear | 63 frames: the block and the bus entering at the left edge (objects, V86) | none |
+| 09 | 185 | 843 | `ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805` | clear | clear | none |
+| 39 | 272 | 1673 | `a11d00299c302f1fc540a34ef01f85ae5ba29faf11eb14bf3de989eef97f1968` | clear | clear | none |
+| 20 | 204 | 1800 | `ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4` | clear | clear | none |
+| 25 | 152 | 1088 | `e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a` | clear | clear | none |
+| 62 | 141 | 1086 | `6a42240eefcce0bcb8af04c6a94d589cb30050231507aca9957016883dd44feb` | clear | clear | none |
+
+Not re-rendered as clips in the time box (the shared machine ran at about four times the expected seconds per frame): 33, 35,
+12, 17, 14, 51, 10, 11, 21. Their changes are in the code and the specs, covered by the tests, and were checked on rendered
+stills (`look/fix1/st/`); the bloom regression above was measured on stills of 10, 12, 14, 17, 21, 51, 60 and 62. They need one
+render each (`pictures.py N`) before review. A contact sheet of six re-rendered clips is `evidence/fix1-contact-20261217.jpg`
+(30 f250, 32 f165, 60 f331, 06 f180, 09 f184, 39 f271).
+
+### E. Tests
+
+New in `tests/test_rollout.py`: V51 (direction measured on the dot's screen angle), V61, V52/V59, V53/V55, V80/V83, V84 (the
+brake against the word `bus` in timing-v4), V81, V88, V91, V90, V58, and two for the amber rule (the unit rule, and a rendered
+frame of 60 comparing the bar's core hue with its label's within 12 levels and no channel at 255). Changed: the 25 test (drift
+enlarged, `not to scale` in both rows), the 39 test (air and sea flow 0), the 06 test (passenger from `brake06`), the 14 leader
+tests (no exemption; cross-fade). Whole suite: 493 passed, none skipped.
+
 ## Look roll-out (17 December 2026): the other 15 diagram shots
 
 Scope: shots 06, 09, 10, 12, 17, 20, 25, 30, 32, 33, 35, 39, 51, 60 and 62 now stand on a rendered, lit base picture, the way 21, 14 and 11 do (look-spec section 11). No on-screen string, number, label, cue word or timing was changed: `retime.py --check` still prints `all 18 specs match timing-v3.json`, and every clip has the exact timing-v3 frame count. The code is `rollout.py` (shot builders and the stage, cutaway and planet kits); `pictures.py` routes shots outside 21, 14 and 11 to it, and each spec's `finish` block is `{"ground": "G-space", "picture": "rollout", "camera": [...]}` with a camera scale of at most 1.03. Everything below is the maker's own check: the frames were looked at by the maker and are not reviewed.
@@ -15,21 +130,21 @@ Ground is `G-space` for all of them. "Truth rule" is what the picture must not m
 
 | Builder | Shot | Subject | Base picture | What moves | Truth rule |
 |---|---|---|---|---|---|
-| planet_pole | 62 | Tides brake the spin | Pole-on lit Earth plus a lit Moon at the true size ratio (0.2725), direction only | Tide arrows converge on the Moon axis; a spin arrow and an amber brake arrow oppose each other | No distance is drawn or claimed; the Moon is lit from the Sun side the Earth is |
-| planet_pole | 25 | Today: 24-hour day | Lit Earth | Two bars, the Sun's drift against today's spin, a sum row, a check | The drift is drawn true to scale (a sliver of about 4 px against the spin bar) |
+| planet_pole | 62 | Tides brake the spin | Pole-on lit Earth plus a lit Moon at the true size ratio (0.2725), direction only | Tide arrows converge on the Moon axis; a spin arrow and an amber brake arrow oppose each other | No distance is claimed: `not to scale` stands under the Moon (fix pass 1); the Moon is lit from the Sun side the Earth is |
+| planet_pole | 25 | Today: 24-hour day | Lit Earth | Two bars, the Sun's drift against today's spin, a sum row, a check | The drift is 3.1 px at true scale; since fix pass 1 it is drawn enlarged as a 72 px piece with `not to scale` beside it in both rows |
 | planet_pole | 10 | Equator speed against wind | Lit Earth with a turn ring | Equator bar of 465 m/s cut into 4 whole 100 m/s wind pieces plus a part; wind bar of 100 m/s | Both bars from one zero at one scale (2.688 px per m/s); `more than 4x` is read off the pieces |
-| planet_pole | 12 | Weight at the equator | Lit Earth held still | Weight bar, then a zoom panel with a ruler of 0 to 0.5 per cent and an amber rise bar | The rise is a third of the ruler; the weight bar is not squeezed to suggest the rise |
+| planet_pole | 12 | Weight at the equator | Lit Earth held still | Weight bar, then a zoom panel with a ruler of 0 to 0.5 per cent and an amber rise bar | The rise (about a third of a per cent) is two thirds of the 0 to 0.5 per cent ruler; the weight bar is not squeezed to suggest the rise |
 | planet_pole | 32 | The Moon's month against a year | Lit Earth and Moon at the true radius ratio | Month bar 29.53 against year bar 365.25, cut into 12 whole pieces plus a part | The pieces are equal and whole; `about 12 x` matches the count |
 | planet_pole | 60 | The day is not exactly 86,400 s | Lit Earth with a dashed day ring | A feed line into a 0 to 3 ms axis, an amber bar, then a timeline 1820 to 2015 | The bar is the excess only, and the note says so; this shot is exempt from amber-once because two facts carry it |
-| moon | 30 | A real long day: the Moon | Pole-on lit Moon, ground dot turning once | Day bar 29.5 days against a temperature bar -178 C to +117 C | One full turn of the dot spans the day bar; `almost no air` has its own leader |
+| moon | 30 | A real long day: the Moon | Pole-on lit Moon, ground dot turning once | Day bar 29.5 days against a temperature bar -178 C to +117 C | One full counter-clockwise turn of the dot spans the day bar, starting at the lit limb; `almost no air` has its own leader |
 | planet_side | 17 | A slow fade: about 22-hour day | Oblate side Earth | Centrifugal arrows both ways, a spin arrow, a timeline of 600 million years | The oblate shape is drawn, the arrows are equal and opposite, and `schematic, not to scale` stays |
 | planet_side | 33 | Weather with no rotation | Cloudless, unturning side Earth | One cell on the limb: up at the equator end, poleward aloft, down at the pole, back along the surface | Beads follow the cell path; `no rotation` turns amber on its cue |
-| planet_side | 35 | Today's wind belts | Plain banded disc, nine equal bands | The bands dim to about 0.45 and a turn arrow carries a leader to `the planet's turning` | `schematic` stays; the picture claims no real band positions |
+| planet_side | 35 | Today's wind belts | Plain banded disc, nine equal bands | The bands dim to about 0.45 and a turn arrow carries a leader to `the planet's turning` | `schematic` stays; since fix pass 1 the bands lie over the lit side Earth; the picture claims no real band positions |
 | planet_side | 51 | Energy in the spin | Spinning lit Earth | The sentence builds word by word; the figure is `2.14 x 10^29 J` with a raised exponent | The amber figure is the only amber; nothing is drawn to scale |
-| cutaway | 20 | Case 3: layers stop | Cutaway Earth with core, sea and air | Flows ease to rest at `final_label`; the card dissolves into the tag | Core, sea and air all stop; `spin: none` is amber |
-| cutaway | 39 | Limiting case, core | Cutaway Earth | Core flow stops; a timescale bar from 0 to 30,000 years | The bar has a 0 marker and a source credit |
-| stage | 06 | Newton's first law | A lit floor slab, a block, a bus | The block slides at constant speed, an amber force stops it west; air and sea arrows carry on east; a bus brakes and the passenger carries on east | The one west arrow is the force; the passenger offset is capped at 110 px |
-| stage | 09 | Same starting speed | A floor slab, a car, a boulder and a person (no faces) | All three slide 380 px east | The three arrows are the same length and at the same height; the ground bar ends in an east arrow |
+| cutaway | 20 | Case 3: layers stop | Cutaway Earth with core, sea and air | Flows ease to rest at `final_label`; the card dissolves into the tag | Core, sea and air all stop; `spin: none` is amber; `schematic, not to scale` stands under the cutaway (fix pass 1) |
+| cutaway | 39 | Limiting case, core | Cutaway Earth | Core flow stops; a timescale bar from 0 to 30,000 years | Only the core moves (air and sea are still: the ground still turns in this case); the bar has a 0 marker and a source credit; `schematic, not to scale` (fix pass 1) |
+| stage | 06 | Newton's first law | A horizon section (sky, sea, ground) since fix pass 1, a block, a bus | The block slides at constant speed, a white force arrow stops it west and goes when it is at rest; air and sea arrows carry on east; a bus brakes and the passenger carries on east | The one west arrow is the force; the passenger offset is capped at 110 px |
+| stage | 09 | Same starting speed | A floor slab, a car, a boulder and a person (no faces) | All three slide 380 px east | The three arrows are the same length and at the same height; since fix pass 1 the ground bar is headless and dim and `east` is its own marker, and the slide runs at constant speed to the last frame |
 
 ### Checks run on every finished clip
 
