@@ -550,6 +550,8 @@ class SectionSImportTests(unittest.TestCase):
         self.addCleanup(self.fixture.doCleanups)
         self.root, self.rec = self.fixture.root, self.fixture.rec
         self.ledger = Ledger(self.root / "import-fixture-ledger.json")
+        self.rec.data["ledger"] = os.path.relpath(self.ledger.path, self.rec.root)
+        self.rec._save()
         self.job_id = "edit-section-s-import-fixture"
         with patch.object(jobs, "built_from", return_value=None):
             self.job = jobs.build_job("edit", self.rec, {**self.fixture.spec, "job_id": self.job_id},
@@ -786,6 +788,8 @@ class SectionSOneRunTests(unittest.TestCase):
         self.fixture = SectionSCompilerTests(); self.fixture.setUp(); self.addCleanup(self.fixture.doCleanups)
         self.rec, self.root = self.fixture.rec, self.fixture.root
         self.ledger = Ledger(self.root / "one-run-fixture-ledger.json")
+        self.rec.data["ledger"] = os.path.relpath(self.ledger.path, self.rec.root)
+        self.rec._save()
 
     def build(self, job_id, route=None, record=None, out=None, **extra):
         return jobs.build_job("edit", record or self.rec, {**self.fixture.spec, "job_id": job_id, **extra},
@@ -886,7 +890,7 @@ class SectionSOneRunTests(unittest.TestCase):
         other.import_actual(other.outputs())
         ref = SectionSOneRunTests.outcome(types.SimpleNamespace(rec=other.rec), other.job)
         with self.assertRaisesRegex(ValueError, "already recorded|prior import|started/spent"):
-            jobs.record_section_s_void(other.rec, other.job_id, "fixture-dispatcher", ref)
+            jobs.record_section_s_void(other.rec, other.job_id, "fixture-dispatcher", ref, ledger=other.ledger)
         with self.assertRaisesRegex(ValueError, "already has a built"):
             jobs.build_job("edit", other.rec, {**other.fixture.spec, "job_id": "section-s-another"}, other.ledger,
                            RATES, other.rec.root / "jobs", month="2026-12")
@@ -918,7 +922,7 @@ class SectionSOneRunTests(unittest.TestCase):
     def test_only_exact_dispatcher_six_no_gpu_no_model_void_permits_one_runpod_replacement(self):
         first = self.build("section-s-first")
         ref = self.outcome(first)
-        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
         self.build("section-s-fallback", route="runpod")
         with self.assertRaises(ValueError): self.build("section-s-third", route="runpod")
         self.assertEqual(len(self.ledger._load()), 2)
@@ -933,17 +937,17 @@ class SectionSOneRunTests(unittest.TestCase):
     def test_void_unknown_flags_wrong_actor_missing_attempts_or_marker_are_refused(self):
         first = self.build("section-s-first")
         ref = self.outcome(first)
-        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "other-dispatcher", ref)
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "other-dispatcher", ref, ledger=self.ledger)
         for mutate in (lambda d: d.update(model_loaded=None), lambda d: d.update(gpu_allocated=0),
                        lambda d: d.update(attempt_marker_possible=True), lambda d: d["attempts"].pop(),
                        lambda d: d["attempts"][1].update(at=d["attempts"][0]["at"]),
                        lambda d: d["attempts"][0].update(model_loaded=True)):
             with self.subTest(mutate=mutate):
                 ref = self.outcome(first, mutate=mutate, event=False)
-                with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+                with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
         ref = self.outcome(first, event=False)
         (Path(first["inputs_zip"]).parent / "section-s-attempt.json").write_text("unknown")
-        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
 
     def test_packet_final_instructions_are_exact_reviewed_text_and_hash_without_false_keep(self):
         result = self.build("section-s-first")
@@ -1000,7 +1004,7 @@ class SectionSRegisterTests(unittest.TestCase):
         jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "dispatcher")
         self.assertEqual(self.register()["runs"][0]["state"], "attempt_started")
         with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "dispatcher")
-        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {})
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {}, ledger=self.ledger)
         with self.assertRaises(ValueError): self.case.build("section-s-new")
 
     def test_actual_budget_refusal_creates_no_intent_bundle_or_reservation_then_valid_build_is_allowed(self):
@@ -1010,6 +1014,7 @@ class SectionSRegisterTests(unittest.TestCase):
         with self.assertRaises(jobs.BudgetExceeded):
             self.case.build("section-s-budget-refused")
         self.assertNotIn("section_s_run", Record.load(self.rec.root).data)
+        self.assertFalse((self.rec.root / ".section-s-authority.json").exists())
         self.assertFalse((self.rec.root / "jobs").exists())
         self.assertEqual(self.ledger._load(), [])
         self.assertFalse(any(e["result"] == "section_s_run" for e in Record.load(self.rec.root).data["events"]))
@@ -1029,12 +1034,12 @@ class SectionSRegisterTests(unittest.TestCase):
         self.assertIs(jobs.mark_section_s_return(stale, first["job_id"]), True)
         self.assertEqual(count, len(Record.load(self.rec.root).data["events"]))
         with self.assertRaises(ValueError): self.case.build("section-s-new")
-        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {})
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {}, ledger=self.ledger)
 
     def test_void_fallback_register_binds_identical_contract_and_return_spends_it(self):
         first = self.case.build("section-s-first")
         ref = self.case.outcome(first)
-        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
         self.assertEqual(self.register()["runs"][0]["state"], "void")
         changed = copy.deepcopy(self.case.fixture.spec)
         changed["items"][0]["seed"] += 1
@@ -1093,6 +1098,154 @@ jobs.build_job("edit",rec,json.loads(Path(sys.argv[2]).read_text()),Ledger(sys.a
         with self.assertRaises(ValueError): self.case.build("section-s-after-crash")
         with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, "section-s-crash", "dispatcher")
         self.assertEqual(len(self.ledger._load()), 1)
+
+
+class SectionSR3Tests(unittest.TestCase):
+    def setUp(self):
+        self.case = SectionSOneRunTests(); self.case.setUp(); self.addCleanup(self.case.doCleanups)
+        self.rec, self.ledger = self.case.rec, self.case.ledger
+
+    def void(self, first, ref):
+        return jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
+
+    def test_ordinary_missing_or_bad_archives_do_not_block_build_start_or_void(self):
+        for name in ("ordinary-missing", "ordinary-bad"):
+            path = self.rec.root / (name + ".ipynb"); path.write_text("{}")
+            if name.endswith("bad"): (self.rec.root / (name + ".zip")).write_bytes(b"invalid")
+            self.rec.add_artifact("colab_job", path, {"job_id": name, "job_kind": "edit",
+                                 "inputs_zip": name + ".zip", "manifest": name + ".json"})
+        first = self.case.build("section-s-real")
+        ref = self.case.outcome(first)
+        self.void(first, ref)
+        second = self.case.build("section-s-fallback", route="runpod")
+        jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "fixture-dispatcher")
+
+    def test_real_S_archive_is_required_even_if_artifact_marker_removed(self):
+        first = self.case.build("section-s-real")
+        Path(first["inputs_zip"]).unlink()
+        data = json.loads(self.rec.path.read_text())
+        for artifact in data["artifacts"]:
+            if artifact["kind"] == "colab_job": artifact["meta"].pop("section_s_authority", None)
+        write_json(self.rec.path, data)
+        with self.assertRaises(ValueError):
+            jobs.mark_section_s_attempt_started(Record.load(self.rec.root), first["job_id"], "actor")
+
+    def test_closed_or_superseded_events_refuse_void_and_fallback(self):
+        for event in ("closing", "closed", "superseding", "superseded"):
+            with self.subTest(event=event):
+                other = SectionSOneRunTests(); other.setUp(); self.addCleanup(other.doCleanups)
+                first = other.build("section-s-event"); ref = other.outcome(first)
+                other.rec.event("job", event, {"job_id": first["job_id"]})
+                with self.assertRaises(ValueError):
+                    jobs.record_section_s_void(other.rec, first["job_id"], "fixture-dispatcher", ref, ledger=other.ledger)
+                with self.assertRaises(ValueError): other.build("section-s-fallback", route="runpod")
+
+    def test_positive_settlement_or_missing_ledger_cannot_void(self):
+        first = self.case.build("section-s-paid"); ref = self.case.outcome(first)
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        self.ledger.settle(first["job_id"], .1)
+        before = self.ledger.path.read_bytes()
+        with self.assertRaises(ValueError): self.void(first, ref)
+        self.assertEqual(before, self.ledger.path.read_bytes())
+        with self.assertRaises(ValueError): self.case.build("section-s-fallback", route="runpod")
+
+    def test_close_API_spends_register_and_independent_authority(self):
+        first = self.case.build("section-s-closed")
+        self.assertTrue(jobs.mark_section_s_closed(self.rec, first["job_id"]))
+        disk = Record.load(self.rec.root)
+        self.assertEqual(disk.data["section_s_run"]["runs"][0]["state"], "spent")
+        self.assertEqual(json.loads((self.rec.root / ".section-s-authority.json").read_text()), disk.data["section_s_run"])
+        with self.assertRaises(ValueError): self.case.build("section-s-next")
+
+    def test_clean_Record_edit_out_cannot_reset_independent_authority(self):
+        first = self.case.build("section-s-first")
+        disk = json.loads(self.rec.path.read_text()); disk.pop("section_s_run")
+        disk["artifacts"] = [a for a in disk["artifacts"] if (a.get("meta") or {}).get("job_id") != first["job_id"]]
+        disk["events"] = [e for e in disk["events"] if (e.get("detail") or {}).get("job_id") != first["job_id"]]
+        write_json(self.rec.path, disk); before = self.ledger.path.read_bytes()
+        with self.assertRaises(ValueError): self.case.build("section-s-reset", record=Record.load(self.rec.root))
+        self.assertEqual(before, self.ledger.path.read_bytes())
+        with self.assertRaises(ValueError): jobs.mark_section_s_return(Record.load(self.rec.root), first["job_id"])
+
+    def test_missing_or_changed_independent_authority_refuses(self):
+        first = self.case.build("section-s-first"); marker = self.rec.root / ".section-s-authority.json"
+        raw = marker.read_bytes(); marker.unlink()
+        with self.assertRaises(ValueError): self.case.build("section-s-missing")
+        marker.write_bytes(raw + b" ")  # harmless JSON whitespace preserves exact semantic state
+        jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "actor")
+        marker.write_text("{}")
+        with self.assertRaises(ValueError): jobs.mark_section_s_closed(self.rec, first["job_id"])
+
+    def test_void_outcome_and_attempt_schema_are_closed(self):
+        first = self.case.build("section-s-schema")
+        for where in ("top", "attempt"):
+            def mutate(body):
+                (body if where == "top" else body["attempts"][0])["extra"] = True
+            ref = self.case.outcome(first, mutate=mutate, event=where == "top")
+            with self.assertRaisesRegex(ValueError, "outcome is unknown|allocation attempt"):
+                self.void(first, ref)
+        ref = self.case.outcome(first, event=False)
+        self.void(first, ref)
+        self.case.build("section-s-valid-fallback", route="runpod")
+
+
+    def test_marker_Record_interrupted_transition_holds_instead_of_restarting(self):
+        first = self.case.build("section-s-crash-transition")
+        with patch.object(self.rec, "event", side_effect=OSError("synthetic crash before Record save")):
+            with self.assertRaises(OSError): jobs.mark_section_s_closed(self.rec, first["job_id"])
+        self.assertEqual(Record.load(self.rec.root).data["section_s_run"]["runs"][0]["state"], "built")
+        self.assertEqual(json.loads((self.rec.root / ".section-s-authority.json").read_text())["runs"][0]["state"], "spent")
+        with self.assertRaises(ValueError): self.case.build("section-s-after-interruption")
+
+    def test_unknown_settlement_or_wrong_pinned_ledger_is_not_void(self):
+        first = self.case.build("section-s-unknown"); ref = self.case.outcome(first)
+        raw = self.ledger.path.read_bytes()
+        rows = self.ledger._load(); rows[0]["units"] = None
+        self.ledger.path.write_text(json.dumps(rows) + "\n")
+        with self.assertRaises(ValueError): self.void(first, ref)
+        self.ledger.path.write_bytes(raw)
+        self.rec.data["ledger"] = "another-ledger.json"; self.rec._save()
+        with self.assertRaises(ValueError): self.void(first, ref)
+
+
+    def test_actual_process_settlement_cannot_interleave_void_check_and_transition(self):
+        first = self.case.build("section-s-race-settle"); ref = self.case.outcome(first)
+        original_evidence, original_event = jobs._section_s_void_evidence, self.rec.event
+        children = []
+        source = """import sys,fcntl
+from pathlib import Path
+from eav.budget import Ledger
+path=Path(sys.argv[1])
+with open(str(path.resolve())+'.lock','a') as stream:
+    try: fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError: print('BLOCKED',flush=True)
+    else: print('NOT_BLOCKED',flush=True);sys.exit(3)
+Ledger(path).settle(sys.argv[2],.1)
+print('SETTLED',flush=True)
+"""
+        def evidence(*args, **kwargs):
+            result = original_evidence(*args, **kwargs)
+            child = subprocess.Popen([sys.executable, "-B", "-c", source, str(self.ledger.path), first["job_id"]],
+                                     cwd=Path(jobs.__file__).resolve().parent.parent,
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            children.append(child)
+            self.assertEqual(child.stdout.readline().strip(), "BLOCKED")
+            self.assertIsNone(child.poll())
+            return result
+        def event(stage, result, detail):
+            if result == "section_s_void": self.assertIsNone(children[0].poll())
+            return original_event(stage, result, detail)
+        with patch.object(jobs, "_section_s_void_evidence", evidence), patch.object(self.rec, "event", event):
+            self.void(first, ref)
+        self.assertEqual(len(children), 1)
+        child = children[0]
+        try: stdout, stderr = child.communicate(timeout=10)
+        finally:
+            if child.poll() is None: child.kill(); child.wait()
+        self.assertEqual(child.returncode, 0, stderr)
+        self.assertEqual(stdout.strip(), "SETTLED")
+        # Cross-process financial mutation can complete only after the void transition releases its lock.
+        with self.assertRaises(ValueError): self.case.build("section-s-fallback-after-settle", route="runpod")
 
 
 if __name__ == "__main__":

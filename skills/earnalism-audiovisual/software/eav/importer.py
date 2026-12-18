@@ -12,6 +12,7 @@ import re
 import shutil
 import tempfile
 import zipfile
+import zlib
 from pathlib import Path
 
 from . import compose, cue, motiongate
@@ -273,6 +274,53 @@ def _section_s_input_lineage(record, job_id, data, bound_inputs, expected):
         raise ImportHeld("section_s conditioning provenance is unreadable or incomplete") from None
 
 
+def _section_s_png_complete(raw):
+    """Bounded RGB8 scanline proof: Pillow may zero-pad a valid but short IDAT stream."""
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("PNG signature")
+    offset, chunks, header, ended = 8, [], None, False
+    while offset < len(raw):
+        length = int.from_bytes(raw[offset:offset + 4], "big")
+        tag = raw[offset + 4:offset + 8]
+        end = offset + 12 + length
+        if end > len(raw) or len(tag) != 4:
+            raise ValueError("incomplete PNG chunk")
+        body = raw[offset + 8:offset + 8 + length]
+        if zlib.crc32(tag + body) & 0xffffffff != int.from_bytes(raw[end - 4:end], "big"):
+            raise ValueError("PNG chunk CRC")
+        if offset == 8:
+            if tag != b"IHDR" or length != 13:
+                raise ValueError("PNG header")
+            header = body
+        elif tag == b"IHDR":
+            raise ValueError("duplicate PNG header")
+        if tag == b"IDAT":
+            chunks.append(body)
+        if tag == b"IEND":
+            if length or end != len(raw):
+                raise ValueError("PNG ending")
+            ended = True
+        offset = end
+    if not ended or header is None or header[:8] != (1328).to_bytes(4, "big") * 2 or header[8:12] != bytes((8, 2, 0, 0)) or header[12] not in (0, 1):
+        raise ValueError("native RGB8 PNG header")
+    passes = [(0, 0, 1, 1)] if header[12] == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
+    rows = []
+    for x, y, dx, dy in passes:
+        width, height = max(0, (1328 - x + dx - 1) // dx), max(0, (1328 - y + dy - 1) // dy)
+        if width:
+            rows.extend([1 + width * 3] * height)
+    expected = sum(rows)
+    decoder = zlib.decompressobj()
+    pixels = decoder.decompress(b"".join(chunks), expected + 1)
+    if len(pixels) != expected or not decoder.eof or decoder.unused_data or decoder.unconsumed_tail:
+        raise ValueError("PNG scanline data is incomplete or excessive")
+    cursor = 0
+    for length in rows:
+        if pixels[cursor] > 4:
+            raise ValueError("PNG scanline filter")
+        cursor += length
+
+
 def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
     """Check returned evidence against the built inputs; this is not visual or rights acceptance."""
     rows = _section_s_items(data)
@@ -348,11 +396,13 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
         if raw_hashes[name] != outputs[name] or hashlib.sha256(raw).hexdigest() != raw_hashes[name]:
             raise ImportHeld("section_s completed attempt raw output hash mismatch: " + name)
         try:
+            _section_s_png_complete(raw)
             with Image.open(io.BytesIO(raw)) as image:
+                image.load()
                 if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
                     raise ImportHeld("section_s completed output must be native RGB PNG: " + name)
                 digest = hashlib.sha256(image.tobytes()).hexdigest()
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, zlib.error) as error:
             raise ImportHeld("section_s completed output cannot be decoded: " + name) from None
         if digest != rgb_hashes[name]:
             raise ImportHeld("section_s completed attempt decoded output hash mismatch: " + name)

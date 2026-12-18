@@ -1,12 +1,15 @@
 """Section S adoption must use this Record's actual importer result; no provider calls."""
 import copy
+import io
+import struct
+import zlib
 import json
 import shutil
 import unittest
 import zipfile
 from pathlib import Path
 
-from eav import adopt, colab_jobs
+from eav import adopt, colab_jobs, importer
 from eav.record import Record
 from tests import test_thakurda_section_s_job as fixture
 
@@ -127,11 +130,86 @@ class SectionSAdoptSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(adopt.Refused, "both bound receipt artifacts"):
             self.record_source()
 
+    def laundered_folder(self, keep=None, renamed=False):
+        folder = self.folder()
+        with zipfile.ZipFile(folder / "inputs.zip") as archive:
+            members = {n: archive.read(n) for n in archive.namelist()}
+        job = json.loads(members["job.json"]); job.pop("section_s")
+        for item in job["items"]:
+            for key in ("variant", "native_size", "source_derivative"):
+                if key != keep:
+                    item.pop(key, None)
+            if keep != "key":
+                item["key"] = item["key"].replace("--v-", "--ordinary-")
+        members["job.json"] = json.dumps(job).encode()
+        (folder / "inputs.zip").write_bytes(colab_jobs._zip_bytes(members))
+        man = json.loads((folder / "manifest.json").read_bytes())
+        man["input_zip_sha256"] = fixture.digest((folder / "inputs.zip").read_bytes())
+        if renamed:
+            man["job_id"] = "renamed-ordinary-folder"
+        fixture.write_json(folder / "manifest.json", man)
+        return folder, man["job_id"]
+
+    def test_stripped_top_key_still_refuses_each_item_marker(self):
+        for marker in ("variant", "native_size", "source_derivative", "key"):
+            with self.subTest(marker=marker):
+                folder, jid = self.laundered_folder(keep=marker)
+                with self.assertRaisesRegex(adopt.Refused, "must pass import_job"):
+                    adopt.folder_source(folder, jid, "raw-folder")
+
+    def test_stripped_all_markers_refuses_actual_destination_registered_job(self):
+        folder, jid = self.laundered_folder()
+        with self.assertRaisesRegex(adopt.Refused, "must pass import_job"):
+            adopt.folder_source(folder, jid, "raw-folder", destination_root=self.f.rec.root)
+
+    def test_stripped_register_retains_authority_event_refusal(self):
+        folder, jid = self.laundered_folder()
+        disk = Record.load(self.f.rec.root); disk.data.pop("section_s_run")
+        fixture.write_json(disk.path, disk.data)
+        with self.assertRaisesRegex(adopt.Refused, "must pass import_job"):
+            adopt.folder_source(folder, jid, "raw-folder", destination_root=disk.root)
+
+    def test_clean_record_reset_cannot_hide_independent_authority(self):
+        folder, jid = self.laundered_folder()
+        disk = Record.load(self.f.rec.root)
+        disk.data.pop("section_s_run"); disk.data["events"] = []; disk.data["artifacts"] = []
+        fixture.write_json(disk.path, disk.data)
+        self.assertTrue((disk.root / ".section-s-authority.json").is_file())
+        with self.assertRaisesRegex(adopt.Refused, "authority requires reconciliation"):
+            adopt.folder_source(folder, jid, "raw-folder", destination_root=disk.root)
+
+    def test_existing_register_missing_independent_authority_is_held(self):
+        folder, jid = self.laundered_folder()
+        (self.f.rec.root / ".section-s-authority.json").unlink()
+        with self.assertRaisesRegex(adopt.Refused, "authority requires reconciliation"):
+            adopt.folder_source(folder, jid, "raw-folder", destination_root=self.f.rec.root)
+
+    def test_renamed_folder_matching_registered_return_hash_is_refused(self):
+        folder, jid = self.laundered_folder(renamed=True)
+        name = self.f.data["items"][0]["key"] + ".png"
+        record_file = self.f.rec.root / "registered-return.png"
+        shutil.copy2(folder / name, record_file)
+        self.f.rec.add_artifact("edit", record_file, {"job_id": self.f.job_id})
+        with self.assertRaisesRegex(adopt.Refused, "must pass import_job"):
+            adopt.folder_source(folder, jid, "raw-folder", destination_root=self.f.rec.root)
+
+    def test_short_idat_self_consistent_receipts_import_is_held(self):
+        # Actual importer, self-consistent receipt hashes; Pillow itself pads the missing scanlines.
+        self.f.png = SectionSPNGCompletenessTests.png(0, b"\0" + b"\x80" * (1328 * 3))
+        folder = self.f.outputs()
+        with self.assertRaisesRegex(importer.ImportHeld, "cannot be decoded"):
+            self.f.import_actual(folder)
+        self.assertNotEqual(self.f.ledger._load()[0]["state"], "settled")
+
     def test_non_section_s_folder_and_record_behavior_is_unchanged(self):
         folder = self.folder()
         with zipfile.ZipFile(folder / "inputs.zip") as z:
             members = {name: z.read(name) for name in z.namelist()}
         ordinary = json.loads(members["job.json"]); ordinary.pop("section_s")
+        for item in ordinary["items"]:
+            for key in ("variant", "native_size", "source_derivative"):
+                item.pop(key, None)
+            item["key"] = item["key"].replace("--v-", "--ordinary-")
         members["job.json"] = (json.dumps(ordinary) + "\n").encode()
         (folder / "inputs.zip").write_bytes(colab_jobs._zip_bytes(members))
         manifest = json.loads((folder / "manifest.json").read_text())
@@ -141,6 +219,8 @@ class SectionSAdoptSourceTests(unittest.TestCase):
         name = self.f.data["items"][0]["key"] + ".png"
         self.assertEqual(source.file(name)[1], fixture.digest(self.f.png))
         other = Record.create(self.f.root / "ordinary-other", "ordinary", {})
+        ordinary_source = adopt.folder_source(folder, self.f.job_id, "ordinary-folder", destination_root=other.root)
+        self.assertEqual(ordinary_source.file(name)[1], fixture.digest(self.f.png))
         dest = other.root / "edit" / self.f.job_id; dest.mkdir(parents=True)
         shutil.copy2(folder / name, dest / name)
         artifact = other.add_artifact("edit", dest / name, {"job_id": self.f.job_id, "job_kind": "edit",
@@ -148,6 +228,38 @@ class SectionSAdoptSourceTests(unittest.TestCase):
         row = {**self.row(), "inputs_zip": folder / "inputs.zip"}
         source = adopt.record_source(other.root, row, [artifact], ordinary, "../ordinary-other")
         self.assertEqual(source.file(name)[1], fixture.digest(self.f.png))
+
+
+class SectionSPNGCompletenessTests(unittest.TestCase):
+    @staticmethod
+    def png(interlace, pixels):
+        def chunk(tag, body):
+            return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xffffffff)
+        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1328, 1328, 8, 2, 0, 0, interlace))
+                + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
+
+    def test_complete_native_rgb_and_adam7_streams(self):
+        from PIL import Image
+        for interlace in (0, 1):
+            passes = [(0,0,1,1)] if interlace == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
+            pixels = b"".join((b"\0" + bytes(((1328-x+dx-1)//dx)*3)) * ((1328-y+dy-1)//dy) for x,y,dx,dy in passes)
+            raw = self.png(interlace, pixels)
+            with self.subTest(interlace=interlace):
+                self.assertIsNone(importer._section_s_png_complete(raw))
+                with Image.open(io.BytesIO(raw)) as image:
+                    image.load(); self.assertEqual(image.size, (1328,1328)); self.assertEqual(image.mode, "RGB")
+
+    def test_short_extra_bad_filter_and_corrupt_streams_refused(self):
+        complete = (b"\0" + bytes(1328*3)) * 1328
+        for kind, pixels in (("one-row", complete[:3985]), ("short", complete[:-1]),
+                             ("excess", complete+b"x"), ("invalid-filter", b"\5"+complete[1:])):
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                importer._section_s_png_complete(self.png(0, pixels))
+        valid = self.png(0, complete)
+        for kind, raw in (("truncated", valid[:-1]), ("CRC", valid[:29]+b"BAD!"+valid[33:]),
+                          ("trailing", valid+b"junk")):
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                importer._section_s_png_complete(raw)
 
 
 if __name__ == "__main__":

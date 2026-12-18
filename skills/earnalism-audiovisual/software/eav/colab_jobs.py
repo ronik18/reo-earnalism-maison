@@ -3070,12 +3070,19 @@ def _section_s_lock(record):
 def _section_s_prior_jobs(record):
     """Successful built evidence survives folder deletion, settle, import and a new process/job id."""
     found = {}
+    register = record.data.get("section_s_run") or {}
+    marked_ids = {r.get("job_id") for r in register.get("runs", []) if isinstance(r, dict)}
+    marked_ids.update((e.get("detail") or {}).get("job_id") for e in record.data.get("events", [])
+                      if (e.get("detail") or {}).get("section_s_authority",
+                         (e.get("detail") or {}).get("authority_sha256")) == _SECTION_S_AUTHORITY)
     for artifact in record.data.get("artifacts", []):
         meta = artifact.get("meta") or {}
         if artifact.get("kind") != "colab_job" or meta.get("job_kind") != "edit":
             continue
+        marked = meta.get("section_s_authority") == _SECTION_S_AUTHORITY or meta.get("job_id") in marked_ids
+        if not marked:
+            continue  # Ordinary cloud archives are not required to identify this named exception.
         path = _section_s_root_file(record, meta.get("inputs_zip"))
-        marked = meta.get("section_s_authority") == _SECTION_S_AUTHORITY
         if not path.is_file():
             raise ValueError("section_s ambiguous prior edit inputs missing; cannot forget a possible built run")
         raw = path.read_bytes()
@@ -3105,9 +3112,35 @@ def _section_s_prior_jobs(record):
     return list(found.values())
 
 
+def _section_s_authority_file(record):
+    return _section_s_root_file(record, ".section-s-authority.json")
+
+
+def _section_s_write_authority(record, register):
+    # Under the existing title flock. Persist before Record: interrupted transitions HOLD.
+    path = _section_s_authority_file(record)
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("x") as stream:
+        stream.write(json.dumps(register, sort_keys=True) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp, path)
+    fd = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def _section_s_register(record):
-    """The one title-owned run register lives in the existing tracked Record, not a counter file."""
+    """The tracked Record register is corroborated by the independent title authority marker."""
     register = record.data.get("section_s_run")
+    authority = _section_s_authority_file(record)
+    if authority.exists():
+        if json.loads(authority.read_text()) != register:
+            raise ValueError("section_s independent authority differs from Record; reconciliation required")
+    elif register is not None:
+        raise ValueError("section_s independent authority is missing; reconciliation required")
     audit = [e.get("detail") for e in record.data.get("events", [])
              if e.get("stage") == "job" and e.get("result") == "section_s_run"]
     if register is None:
@@ -3156,6 +3189,7 @@ def _section_s_register(record):
 
 
 def _section_s_save_register(record, register, action):
+    _section_s_write_authority(record, register)
     record.data["section_s_run"] = register
     current = register["runs"][-1]
     record.event("job", "section_s_run", {"authority_sha256": _SECTION_S_AUTHORITY,
@@ -3229,6 +3263,12 @@ def mark_section_s_return(record, job_id):
                           and (e.get("detail") or {}).get("authority_sha256",
                               (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY
                           for e in disk.get("events", []))
+    authority = _section_s_authority_file(record)
+    if authority.exists():
+        independent = json.loads(authority.read_text())
+        if not isinstance(independent, dict):
+            raise ValueError("section_s independent authority is malformed")
+        hinted = hinted or any(r.get("job_id") == job_id for r in independent.get("runs", []) if isinstance(r, dict))
     if not hinted:
         return False
     with _section_s_lock(record):
@@ -3250,7 +3290,39 @@ def mark_section_s_return(record, job_id):
         return True
 
 
-def _section_s_void_evidence(record, prior, dispatcher, ref):
+def mark_section_s_closed(record, job_id):
+    """Close/supersede caller invokes before ending a job, even without returned files."""
+    return mark_section_s_return(record, job_id)
+
+
+def _section_s_void_ledger(record, ledger):
+    from .budget import Ledger
+    pinned = record.data.get("ledger")
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s void requires the actual pinned ledger")
+    if (not isinstance(pinned, str) or not pinned or Path(pinned).is_absolute()
+            or ledger.path.resolve() != (record.root / pinned).resolve()):
+        raise ValueError("section_s void ledger differs from the pinned ledger")
+    return ledger
+
+
+def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
+    ledger = _section_s_void_ledger(record, ledger)
+    try:
+        rows = ledger._load()
+    except (OSError, ValueError, TypeError) as error:
+        raise ValueError("section_s void ledger evidence is unreadable") from error
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("section_s void ledger evidence is malformed")
+    entries = [e for e in rows if e.get("job_id") == prior["job_id"]]
+    if (len(entries) != 1 or entries[0].get("state") not in ("reserved", "settled")
+            or type(entries[0].get("units")) not in (int, float) or not math.isfinite(entries[0]["units"])
+            or entries[0]["units"] < 0
+            or (entries[0]["state"] == "settled" and entries[0]["units"] > 0)):
+        raise ValueError("section_s void has missing ledger evidence or positive settlement")
+    if any(e.get("stage") == "job" and e.get("result") in ("closing", "closed", "superseding", "superseded")
+           and (e.get("detail") or {}).get("job_id") == prior["job_id"] for e in record.data.get("events", [])):
+        raise ValueError("section_s closed/superseded job cannot be voided")
     if not isinstance(dispatcher, str) or not dispatcher.strip() or not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
         raise ValueError("section_s void requires dispatcher and hash-bound outcome evidence")
     dispatches = [e["detail"] for e in record.data.get("events", [])
@@ -3272,14 +3344,15 @@ def _section_s_void_evidence(record, prior, dispatcher, ref):
              "job_id": prior["job_id"], "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
              "outcome": "NO_GPU_NO_MODEL", "gpu_allocated": False, "model_loaded": False,
              "generation_started": False, "attempt_marker_possible": False}
-    if not isinstance(outcome, dict) or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
+    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"attempts"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
         raise ValueError("section_s void outcome is unknown or generation/model/GPU may exist")
     attempts = outcome.get("attempts")
     if not isinstance(attempts, list) or len(attempts) != 6:
         raise ValueError("section_s void needs exactly six allocation attempts")
     last = None
     for index, attempt in enumerate(attempts, 1):
-        if (not isinstance(attempt, dict) or type(attempt.get("attempt")) is not int or attempt["attempt"] != index
+        if (not isinstance(attempt, dict) or set(attempt) != {"attempt", "at", "gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible"}
+                or type(attempt.get("attempt")) is not int or attempt["attempt"] != index
                 or any(attempt.get(k) is not False for k in ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible"))):
             raise ValueError("section_s void allocation attempt is not a known no-GPU/no-model outcome")
         if not isinstance(attempt.get("at"), str):
@@ -3309,7 +3382,7 @@ def _section_s_void_evidence(record, prior, dispatcher, ref):
     return {"dispatcher": dispatcher, "evidence": dict(ref)}
 
 
-def record_section_s_void(record, job_id, dispatcher, evidence):
+def record_section_s_void(record, job_id, dispatcher, evidence, *, ledger=None):
     """Explicit dispatcher action, never automatic. Records only a qualified six-no-GPU outcome."""
     with _section_s_lock(record):
         register, run = _section_s_registered_job(record, job_id)
@@ -3319,17 +3392,18 @@ def record_section_s_void(record, job_id, dispatcher, evidence):
         prior = _section_s_prior_jobs(record)
         if len(prior) != 1 or prior[0]["job_id"] != job_id:
             raise ValueError("section_s void is only for the single original Colab packet")
-        checked = _section_s_void_evidence(record, prior[0], dispatcher, evidence)
-        if any(e.get("result") == "section_s_void" for e in record.data.get("events", [])):
-            raise ValueError("section_s void already recorded")
-        record.event("job", "section_s_void", {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY,
-                                                "input_zip_sha256": prior[0]["inputs_sha256"], **checked})
-        register = json.loads(json.dumps(register))
-        register["runs"][0].update(state="void", dispatcher=dispatcher, void_evidence=dict(evidence))
-        _section_s_save_register(record, register, "void")
+        with _section_s_void_ledger(record, ledger).locked():
+            checked = _section_s_void_evidence(record, prior[0], dispatcher, evidence, ledger)
+            if any(e.get("result") == "section_s_void" for e in record.data.get("events", [])):
+                raise ValueError("section_s void already recorded")
+            record.event("job", "section_s_void", {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY,
+                                                    "input_zip_sha256": prior[0]["inputs_sha256"], **checked})
+            register = json.loads(json.dumps(register))
+            register["runs"][0].update(state="void", dispatcher=dispatcher, void_evidence=dict(evidence))
+            _section_s_save_register(record, register, "void")
 
 
-def _section_s_build_guard(record, route):
+def _section_s_build_guard(record, route, ledger=None):
     if route not in ("colab", "runpod"):
         raise ValueError("section_s is Colab first; Modal/unknown routes are refused")
     register = _section_s_register(record)
@@ -3350,7 +3424,8 @@ def _section_s_build_guard(record, route):
              and e.get("result") == "section_s_void" and (e.get("detail") or {}).get("job_id") == prior[0]["job_id"]]
     if len(voids) != 1 or voids[0].get("authority_sha256") != _SECTION_S_AUTHORITY or voids[0].get("input_zip_sha256") != prior[0]["inputs_sha256"]:
         raise ValueError("section_s prior run is not explicitly void")
-    _section_s_void_evidence(record, prior[0], voids[0].get("dispatcher"), voids[0].get("evidence"))
+    with _section_s_void_ledger(record, ledger).locked():
+        _section_s_void_evidence(record, prior[0], voids[0].get("dispatcher"), voids[0].get("evidence"), ledger)
     if run["void_evidence"] != voids[0].get("evidence") or run["dispatcher"] != voids[0].get("dispatcher"):
         raise ValueError("section_s void register and audit evidence differ")
 
@@ -3396,7 +3471,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     if declared_route is not None and declared_route != effective_route:
         raise ValueError("section_s route arguments disagree")
     with _section_s_lock(record):
-        _section_s_build_guard(record, effective_route)
+        _section_s_build_guard(record, effective_route, ledger)
         return _build_job(kind, record, {**spec, "route": effective_route}, ledger, rates, out,
                           month, effective_route, chunk, replace, redo)
 
