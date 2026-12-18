@@ -9,6 +9,10 @@
   "sha256": "60e0a6105ec9c268b0ff11a76532a97209ddf8a6279001e599baa949a346126c",
   "note": "the script record without its source tags; the takes were checked against this text"
  },
+ "master_assembly": {
+  "path": "sound/narration-master-v5.json",
+  "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa"
+ },
  "recognisers": [
   "whisper small.en (sherpa-onnx, local)",
   "parakeet tdt 0.6b v2 (sherpa-onnx, local)"
@@ -136,5 +140,10 @@
    "cost_usd": "0.001282"
   }
  },
- "written_at": "2026-12-18T04:10Z"
+ "written_at": "2026-12-18T04:10Z",
+ "generator": {
+  "kind": "model",
+  "provider": "ElevenLabs",
+  "model": "eleven_v4"
+ }
 }

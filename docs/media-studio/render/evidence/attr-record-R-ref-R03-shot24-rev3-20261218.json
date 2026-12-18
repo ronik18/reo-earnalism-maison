@@ -1,0 +1,62 @@
+{
+ "requirement": "R-ref-R03",
+ "reference": {
+  "id": "R03",
+  "sha256": "b39d04f397514c23585bd31a86a5f7de9bcc257d9c90c2d5dc348cd407fe5246"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "composite-shot24-photo-rev3/shot-24.mov",
+   "sha256": "ca95c44188ed49d14d93e42536a85f650f4091b2f1fcd86d770cf5ef1aced954",
+   "shots": [
+    24
+   ]
+  }
+ ],
+ "framing": "Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames it: NASA photograph ISS071-E-067117 (International Space Station, 8 May 2024, an orbital sunset; source file sha256 cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd), full frame, a 16:9 window 5120 px wide of the photograph reduced to the film's size by crop and resampling only, never enlarged, with the plan's slow 2D drift, the corner tag 'Today' and the caption of R-E7; the view and the lens are the photograph's own (411 km and 116 mm by NASA's archive record); judged on the still and again on the finished shot, and it passes only with the finished shot judged.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the clips, the plate or the composite)",
+  "independent": true,
+  "maker": false
+ },
+ "attributes": [
+  {
+   "name": "sophisticated twilight gradients",
+   "verdict": "COMPARABLE",
+   "evidence": "Revision 3 clip (hash verified), photograph layer unchanged in method (16:9 window 5120 source px drifting 384 px, crop and Lanczos only). All 88 frames decoded and compared with my own rebuild (PIL Lanczos with box x0 = 1568 + 384 i / 87): free-area mean 0.18 of an 8-bit level, 99.9th percentile 2.82 to 2.93, max 15.0 (frame 0 at (992,561), saturated red band, 4:2:2 chroma). Deep red at the horizon through orange and yellow to a cool upper blue, smooth vertical transitions; the upper blue is paler and cooler than the reference's, the photograph's own (carried as S24-03). Inset covers no glow: brightest photograph value under the box 4 of 255; box bottom 50 px above the first 6/255 pixel."
+  },
+  {
+   "name": "natural atmospheric glow",
+   "verdict": "COMPARABLE",
+   "evidence": "Glow is the photograph's own, ungraded; falls off naturally upward and along the limb; mean RGB shift +0.01 / -0.01 / -0.01 of a level; no added bloom."
+  },
+  {
+   "name": "restrained, realistic limb without artificial outlines",
+   "verdict": "COMPARABLE",
+   "evidence": "Limb is the photograph's own; no drawn line; no overlay touches or points at the limb (overlays: tag, top-right inset, caption)."
+  },
+  {
+   "name": "physically thin limb",
+   "verdict": "COMPARABLE",
+   "evidence": "At about 4.27 px per km (5120 px window of the 411 km, 116 mm frame) the bright layering stays a thin band across the frame; thickness unchanged by crop and resampling."
+  },
+  {
+   "name": "no neon halo",
+   "verdict": "COMPARABLE",
+   "evidence": "No saturated halo or glow ring along the limb or around overlays; 4x crops of the band show decode and rebuild indistinguishable."
+  },
+  {
+   "name": "no hard outline",
+   "verdict": "COMPARABLE",
+   "evidence": "Edge profile of the limb monotonic as in the rebuild; Lanczos reduction 2.67x only, no sharpening."
+  },
+  {
+   "name": "finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, with no banding, ringing, halo or block artefact added by resampling, overlays or encoding",
+   "verdict": "COMPARABLE",
+   "evidence": "All 88 encoded frames decoded (bt709 limited) and compared with an independent rebuild, inspected at 1920 and 390 px, 4x native band crops and 12x gain crops of the dark sky. Band: decode and rebuild indistinguishable at 4x; codec error has no block period (ratio 0.84 to 0.87 in x, 0.92 to 0.94 in y) although the decoded band's boundary ratio is 1.06 to 1.09 (x) and 1.12 to 1.15 (y) against 1.00 to 1.03 rebuilt, from about 20 per cent smoothing of the photograph's fine grain; not visible. Banding: dark sky at 12x gain shows the photograph's own quantisation steps identically in decode and rebuild; none added. Temporal: churn in the band 1.58 of a 10-bit code per frame; frame-to-frame change lower after encode (3.7 against 4.6), no shimmer seen. Dark ground: means equal within 0.01 of a code, noise std 0.38 against 0.51 (codec flattening of near-black noise, not visible). Encode beside the caption (on the photograph's black ground, outside the limb): mosquito and block lifts up to 7.6 levels as an 8x8 block mean, 17.5 at a pixel, and undershoot to luma 13 (11,263 to 11,544 pixels per frame below 64, 1 to 4 outside 20 to 984); invisible at 1x on a normal display, visible only at 4x to 8x gain; finding R24-01 (Low): re-encode at the bits_per_mb 8000 setting used for 23 and 56. Not done: real-time playback by a person; pre-encode pixel identity not re-derivable (lossless frames not kept, and the photo.py on disk differs from the revision 3 hash)."
+  }
+ ],
+ "verdict": "COMPARABLE",
+ "at": "2026-12-18T12:10:00Z"
+}

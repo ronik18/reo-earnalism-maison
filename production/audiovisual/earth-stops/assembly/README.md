@@ -1,14 +1,16 @@
-# Earth stops: final assembly (EDL, rehearsal, master gate, checks)
+# Earth stops: final assembly (EDL, shot board, rehearsal, master gate, checks)
 
-Status (18 December 2026, fix pass 1): tools and tests only. Nothing here is a master or a release candidate, nothing is approved,
-no video or audio file is in git. The film is on timing v5 (65 shots, 12,854 frames at 24 fps = 535.58 s), script v7.5, narration
-master v5 and captions v5. `plan.py` reads `timing/timing-v5.json` by default (any version by argument:
-`P.load_timing(4)`); the direction manifest is `docs/media-studio/flagship/earth-stops/direction-manifest-v4.md`.
+Status (18 December 2026, refresh 2): tools, tests and records only. Nothing here is a master or a release candidate, nothing is
+approved, no video or audio file is in git. The film is on timing v5 (65 shots, 12,854 frames at 24 fps = 535.58 s), script v7.5,
+narration master v5 and captions v5. `plan.py` reads `timing/timing-v5.json` by default (any version by argument:
+`P.load_timing(4)`); the direction manifest is `docs/media-studio/flagship/earth-stops/direction-manifest-v4.md` with amendments 1 to 8.
+No encode and no rehearsal build was run in this refresh; the shot board below is paper (hashes, container headers and the review
+files), the newest one is `shot-board-<UTC date>T<hhmm>Z.json` with its summary `shot-board.md`.
 
 ## Run
 
-    # 1. the edit decision list: one row per shot, its source, its state (READY, MISSING, STALE, AMBIGUOUS)
-    python3 assembly/plan.py --edl OUT/edl-v5.json [--cache OUT/hash-cache.json]      # about 6 min cold (hashes and decodes the clips)
+    # 1. the edit decision list and the shot board: one row per shot, its source, its state
+    python3 assembly/plan.py --edl OUT/edl-v5.json --board OUT/board.json [--cache OUT/hash-cache.json]   # several minutes cold (hashes and decodes), seconds warm
 
     # 2. a rehearsal (a flow check: slates where a shot is not ready, a corner mark on every frame, narration master v5 only)
     taskset -c 0,1 nice -n 15 python3 assembly/assemble.py rehearsal --edl OUT/edl-v5.json --out OUT/rehearsal.mp4 \
@@ -29,20 +31,65 @@ master v5 and captions v5. `plan.py` reads `timing/timing-v5.json` by default (a
 
 Sources come from the stored `media/*/.media.json` manifests: finished clips `shot-NN.mov` (composite lane, ProRes 422 HQ) and
 `shot-NN-finished.mp4` (diagram lane, H.264), both 1920x1080 at 24 fps; and PNG frame sequences `mv-N_NNNN.png` of the moving clips
-(MV-1 at 1920x1080, MV-2 and MV-3 at 2560x1440, scaled to the film size with no crop, because the plan's crop is a draft; a sequence
-is a raw plate without its overlay, so master mode refuses it). A tar archive of frames is noted, not read.
+(MV-1 at 1920x1080, MV-2 and MV-3 at 2560x1440, scaled to the film size with no crop; a sequence is a raw plate without its overlay,
+so master mode refuses it). A tar archive of frames is noted, not read (today the only stored moving frames are 48 frames of MV-1
+in one tar; the rest are in render scratch or still rendering).
 
-* READY: the file is stored here, its sha256 equals the manifest's, it decodes, and its frame count is exactly the shot's timing-v5
-  frames (a sequence: every frame of the span is stored and hashes right). `review` says whether an independent review accepted that
-  exact build (`review-state.json`; a clip verdict is never film acceptance).
+The EDL has four states, which `assemble.py` reads:
+
+* READY: the file is stored here, its sha256 equals the manifest's, it decodes, its frame count is exactly the shot's timing-v5
+  frames, size and rate are right, and its colour is tagged or ruled (a sequence: every frame of the span is stored and hashes right).
+  `review` says whether an independent review accepted that exact build.
 * MISSING: no clip stored (or a sequence with frames still to come).
-* STALE: the file differs from its manifest hash, or the frame count, size or rate is wrong, or the build is not the one a review
-  accepted (rebuilt after its review, rebuilt after a BELOW review and not re-reviewed, or a proof on a superseded plate).
-* AMBIGUOUS: two or more different builds are stored for the shot. The EDL lists each with its own problems and picks none; root rules
-  in `source-rulings.json` (`{"shots": {"10": {"sha256": ..., "by": ..., "at": ..., "reason": ...}}}`). `source-rulings-PROPOSED.json`
-  is a proposal only and is not read. The same bytes in two folders are one source.
+* STALE: the file differs from its manifest hash, or the frame count, size or rate or colour is wrong, or the build is not the one
+  a review accepted (sent back, superseded, rebuilt after its review, or a proof on a superseded plate).
+* AMBIGUOUS: two or more different builds are stored for the shot and no ruling names one. The EDL lists each with its own problems
+  and picks none; root rules in `source-rulings.json` (`{"shots": {"10": {"sha256": ..., "by": ..., "at": ..., "reason": ...}}}`).
+  The same bytes in two folders are one source.
 
-`review-state.json` is kept by root from the review files it names; this lane only reads it.
+## The shot board
+
+`plan.py --board OUT.json` (`plan.board_of`) reads the EDL and says, shot by shot, what the film can be assembled from now, in six
+board states (`plan.board_state`):
+
+| Board state | Meaning |
+|---|---|
+| READY-ACCEPTED | READY, and an independent review accepted this exact build as a clip (`review-state.json`) |
+| READY-UNREVIEWED | READY, but no clip acceptance: never reviewed, with a reviewer, or reviewed without a clip verdict |
+| IN-FIX | the stored build was sent back; a fix pass is under way |
+| MISSING | no usable clip stored |
+| STALE | any other problem: a proof on a superseded plate, a changed file, a wrong frame count |
+| AMBIGUOUS | several different builds and no ruling; the board lists every candidate and picks none |
+
+Each board row also carries the decoded frame count and the container's packet count (`ffprobe -count_packets`, no decode) against
+the timing's, the colour basis (tagged or ruled), the review disposition and evidence, every candidate with its problems, and, for
+the nine shots that use the moving clips, the clip, the file numbers, the clip size and the plan's crop words. A clip acceptance is
+never a shot or film acceptance; sound, cuts and real screens were not judged by those reviews.
+
+## review-state.json (kept by root; this lane only reads it)
+
+One row per reviewed shot: `status` (ACCEPTED_AS_CLIP, SENT_BACK, WITH_REVIEWER, STALE_PROOF), `accepted_sha256` (only builds a review
+file or a root ruling accepted as clips), `evidence`, and `builds`, each build's own disposition: ACCEPTED_AS_CLIP, SENT_BACK,
+SUPERSEDED, REVIEWED_NOT_ACCEPTED (judged without a clip verdict, never counts as accepted), WITH_REVIEWER (built, review not
+answered). A build the row does not name counts as rebuilt after its review and is STALE until re-reviewed. `never_reviewed_shots`
+lists the shots with no row. The tests tie every hash in it to a stored manifest entry of the same shot.
+
+## Rulings (source-rulings.json, adopted; source-rulings-PROPOSED.json, never read)
+
+The adopted file holds root's choices between stored builds of one shot and the colour declarations of untagged clips (see Colour).
+The proposed file is the lane's own suggestion for root, with a `for_root` section for the shots it will not propose for.
+
+## Moving clips: what the assembler has and lacks
+
+Timing v5 needs MV-1 358 frames (shots 01: file numbers 1-251, 02: 252-358), MV-2 226 (05: 1-103, 07: 1-226, 13: 39-180), MV-3 419
+(59: 1-69, 37: 70-209, 61: 70-223, 64: 224-419); the shots 03, 04 and 53 hold frame 358 of MV-1 as a still (PL-2). Supported now:
+a complete, hash-checked `mv-N_NNNN.png` sequence in one folder, scaled to the film size by Lanczos with the declared colour, played in a
+rehearsal. Missing for the moving shots: a finished composite clip made from the frames (the overlay, the crops of shots 05, 13, 37 and
+64, the pushes and the 1.08 reverse push are the composite lane's work; the assembler plays finished 1920x1080 clips); reading
+frames from a tar archive or an unpacked batch folder with a manifest (second-host batches arrive as archives); a still
+read from one frame for PL-2; no crop or push in the decoder (by design: the plan's crop is a draft); frame numbering is 1-based and
+the timing's span is 0-based, handled; the clips are rendered longer than the film needs (MV-1 370, MV-2 238, MV-3 430 frames
+against 358, 226, 419), so a sequence folder holding the spare frames is fine and only the span is read.
 
 ## Colour: nothing is left to a decoder's guess
 
@@ -77,9 +124,6 @@ and is not chosen here), and every source still hashes as the EDL recorded. It w
 EDL, every source, mix, captions, timing and narration hashes, encoder command and ffmpeg version).
 
 ## Earlier tools (timing v4 era), kept
-
-`check_master.py` and `make_dryrun.py` read `plan.py`, so they now run on timing v5; `make_dryrun.py` still uses the v4 placeholder
-recipe and the old narration takes and is not used for the film any more. The measured figures further down are from that v4 dry run.
 
 `check_master.py` states its method in its docstring and prints it: R-F4 from ffprobe plus the atom order (faststart); R-D3 from
 the container duration; frame count against timing v4; per-shot boundaries (mean absolute difference at each of the 64 cuts);
@@ -119,6 +163,16 @@ overlay inside shot 01 and an end card that is shot 65. `film.captions` places c
 (R1) measures similarity of zoom/pan-aligned frames at 4 fps; R-D1 here asks for a plain frame-difference aid at 24 fps with
 timecodes, so `check_master.py` has its own. The skill's audio mix (`mix.py`, loudness limiting) is not run: the mix does not exist yet.
 
+## Earlier passes
+
+* Fix pass 1 (18 December, early): the EDL, rehearsal and master gate, colour declarations, tests; first source rulings; first
+  review state of 18 shots.
+* Timing v4 era: `check_master.py` and `make_dryrun.py` (a dry run of 17 finished vector clips and placeholders, 1,053 MB at
+  1920x1080) are kept below; `make_dryrun.py` still uses the v4 placeholder recipe and the old narration takes and is not used for
+  the film any more. The measured figures are from that v4 dry run.
+* Refresh 2 (18 December, midday): the review state rebuilt for 65 shots from the review files of that day, per-build dispositions,
+  the shot board, packet counts, the proposed rulings brought up to date.
+
 ## Measured dry run (this machine: 4 cores, shared, nice 10, ffmpeg -threads 2, one job at a time)
 
 Placeholders: 17 finished vector clips (the 15 in `look/rollout/clips` plus shots 14 and 21 from `look/rollout/fix`; their frames
@@ -147,13 +201,3 @@ moving clips and PL-2), 07, 08, 11, 15-16, 18-19, 22, 36, 41, 43-46, 48-50, 52, 
 change at the cut (2, 3, 4, 5, 16, 19, 46 and 50: neighbouring shots that share one still, as the plan intends; real clips will
 show a change).
 
-## What a real assembly still needs
-
-Finished clips for 48 of 65 shots at timing v4's exact frames: the 17 diagram clips must be re-timed to v4 (they are v3 lengths);
-the vector shots still to be made (11, 22, 28, 38, 44, 47, 48, 55, 63); the cards 41, 52, 58 and the end card 65 (108 frames); every
-Earth plate shot (35) as a finished composite with overlays, and the three moving clips MV-1 (358 frames), MV-2 (226) and MV-3 (418)
-that supply shots 01, 02, 05, 07, 13, 37, 59, 61, 64. The title overlay (inside shot 01) and the end
-card (shot 65, 108 frames) with credits. The mix: narration, music and sound on the 530.75 s clock (the file `--audio` is
-one finished mix, the exact length; the placed narration here has no music, no room tone and no loudness work). The English
-captions reviewed by a human, then muxed or uploaded as the sidecar. Shot 34 has no plate until PL-11 is fit.
-Then the contract's own checks on the real master: eav audio-check (R-C1), the independent look at R-D1 and R-D4 conditions.

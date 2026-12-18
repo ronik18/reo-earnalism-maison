@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.licence-fetch-record/1",
+ "what": "First-party fetches of the ACE-Step weights repository at the retained revision (the revision the production job recorded in its own run manifest). Made by a records worker for root; fetched over HTTPS from huggingface.co only; a same-host redirect was followed for the card.",
+ "repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+ "entries": [
+  {
+   "what": "model card (README.md)",
+   "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+   "http_status": 200,
+   "fetched_at": "2026-12-18T11:55:41Z",
+   "bytes": 3513,
+   "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+   "stored_as": "rights/licences/ace-step-v1-3.5b-82cd0d7b-model-card.md",
+   "same_bytes_as": "the earlier receipt 'weights model card' of the sound-licences record (sha256 and byte count identical)",
+   "read": "read in full by the records worker; front matter declares `license: apache-2.0`, the Model Details section declares `License: Apache 2.0`; the card states no wording on commercial use, ownership or copyrightability of generated music; Ethical Considerations ask users to verify originality, disclose AI involvement, respect cultural elements and copyrights; Out-of-Scope Use lists generating copyrighted content without permission and misrepresenting AI-generated music as human-created"
+  },
+  {
+   "what": "LICENSE file of the weights repository",
+   "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/LICENSE",
+   "http_status": 404,
+   "fetched_at": "2026-12-18T11:55:41Z",
+   "bytes": 15,
+   "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+   "stored_as": null,
+   "finding": "the weights repository has no LICENSE file at this revision (the response body is the 15 bytes 'Entry not found'); the declaration in the model card is the only first-party licence statement for the weights; the Apache-2.0 legal text of the code repository at commit 1bee4c9f is Codex's earlier receipt (sha256 1402dd74...), not fetched here"
+  }
+ ],
+ "not_fetched": "no other host was tried"
+}

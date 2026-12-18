@@ -1,0 +1,29 @@
+{
+ "schema": "earth-stops.voice-take-record/1",
+ "what": "One API generation of the narration voice (one selected take). A record of what the title's own files say about this take, written by a records worker for root; nothing here comes from the provider's current account state except plan_read_later.",
+ "take": "p02-t01",
+ "passage": "p02",
+ "provider": "ElevenLabs",
+ "model": "eleven_v4",
+ "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "flow_id": "WIUHhYFCUWvvEyVuucFD",
+ "revision": null,
+ "revision_note": "no model version string is recorded in any file of the title; eleven_v4 is the model id as recorded",
+ "output_file": "voice/takes-20261217/p02-t01.mp3",
+ "output_sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+ "output_bytes": 287170,
+ "duration_s": 16.849,
+ "credits": 108,
+ "session_id": "S3zXLnBcn405jYrc841D",
+ "node_id": "UEFGmJWyPPOb2HinHVEg",
+ "generation_id": "QflNtjLIMGRw2cDK2Az9",
+ "generated_at": "2026-12-17T07:57:19Z",
+ "generated_at_source": "takes.json passages.p02.generated_at",
+ "logged_at": "2026-12-17T08:15Z",
+ "logged_in": "decisions.jsonl line 15 (kind narration); the time the batch was written to the log, not the provider's time for this take",
+ "values_come_from": "takes.json (first takes of script v7) (voice/takes-20261217/takes.json sha256 db024b76ab7caa0f49d91a45b424ab342b1092417cd56269aa530667b9e6d8ff); the digest equals the one listed in voice/narration-verification.json",
+ "not_recorded": [
+  "model version string",
+  "plan in force when the take was generated"
+ ]
+}

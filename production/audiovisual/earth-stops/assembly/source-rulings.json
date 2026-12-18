@@ -38,11 +38,32 @@
    "reason": "the build an independent review found FIT"
   },
   "24": {
-   "sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
-   "folder": "composite-shot24-photo-rev2",
+   "sha256": "ca95c44188ed49d14d93e42536a85f650f4091b2f1fcd86d770cf5ef1aced954",
+   "folder": "composite-shot24-photo-rev3",
    "by": "root (integration owner)",
-   "at": "2026-12-18T09:30Z",
-   "reason": "revision 2 is the build the independent re-review found COMPARABLE on R-ref-R03 with every on-screen clause of R-E7 met; it stands until revision 3 (three Low fixes) is built and re-reviewed, when a new ruling replaces this one"
+   "at": "2026-12-18T12:10Z",
+   "reason": "revision 3 replaces revision 2 as the working build: the independent re-review found it COMPARABLE on all seven R-ref-R03 attributes with no on-screen clause of R-E7 failing; it stands until revision 4 (the same picture rebuilt with kept frame hashes and the higher-rate encode that closes R24-01, and the drift at the cut from shot 23 looked at) is built and re-checked; docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md"
+  },
+  "17": {
+   "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
+   "folder": "diagram-clips-rollout2",
+   "by": "root (integration owner)",
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds",
+   "at": "2026-12-18T12:10Z"
+  },
+  "35": {
+   "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544",
+   "folder": "diagram-clips-rollout2",
+   "by": "root (integration owner)",
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds",
+   "at": "2026-12-18T12:10Z"
+  },
+  "23": {
+   "sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
+   "folder": "composite-rollout1-rev2b",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T12:10Z",
+   "reason": "revision 2b is the build the independent re-review judged COMPARABLE on R-ref-R02 with the encode defect closed and only Low findings left (R23-01 to R23-06, tracked, not re-made); docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md"
   }
  },
  "colour": {
