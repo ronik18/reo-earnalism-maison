@@ -1100,3 +1100,24 @@ first on that head in a separate checkout, then on this branch after the merge. 
 
 Targeted tests on the merged tree passed (the nine merged test files, the kit, style and title-literal tests, the new
 draft-kit test). The whole suite runs in CI on the merge commit. The merge clears no right and accepts no film.
+
+
+## PR 144 at `d19f3984`: fourth adversarial review, MERGE AFTER FIXES (11:00Z, 18 December 2026)
+
+Codex's follow-up (narration assembly bound to the release evidence; a "reviewed open-weight basis" for music) was
+attacked by an independent reviewer on a detached copy, with the real `releasegate.decide` and no validator doubles:
+121 tests and 113 subtests pass there. The review is `compliance-review4-20261218.md`. No P0. Not merged yet.
+
+| Finding | What the probe showed | Root's disposition |
+|---|---|---|
+| CR4-02 (P1) the new basis accepts rights reviews signed by the producer | Three music rights reviews, and creation verifications, signed by the producer: PASS (M04, M06, S01). The code comment says independence is checked elsewhere; it is not | ACCEPTED. Blocks the merge: it is the only thing the new code accepts that the old code refused. Fix in Codex's files (WS-F): the three reviews of this basis and the creation verifications must be independent of the producer, with a test for each. |
+| CR4-01 (P1) the narration chain is opt-in | Without `master_assembly` and `creation.narration` the generic route gives PASS with a heard AI take that has no ledger row, with all twelve takes missing, and with every take relabelled human (N01, N02, N03b, N05b). The merge base behaves the same, so it is not a regression | ACCEPTED. Does not block the merge (nothing gets worse), but no title's narration may rest on a gate PASS until it is closed: every take named in the narration verification is a voice row inside the audio role's dependencies, the record types each take's generator, and `master_assembly` is mandatory for more than one take. The Earth title's real records give HOLD today under both versions. |
+| CR4-03 (P2) weak pins on the basis | `HEAD`, `refs/heads/main`, `n/a` as a revision, all-zero weight digests, a licence card fetched after the run, a proprietary service's terms: all PASS (M01, M02, M03, M05) | ACCEPTED. Asked of Codex with the CR4-02 fix where cheap: a revision is a full commit id, a digest is not all zeros, the licence receipt is not later than the release decision's own evidence date, and the generation record names the job's run manifest by hash (the Earth music records carry `run_manifest` since `85919cdd`). |
+| CR4-04 (P2) the "deterministic sound" route proves nothing deterministic | Third-party bytes with a free-text receipt, or an empty script, PASS (S01, S02) | ACCEPTED, tracked; before the first release decision the script's hash and a rebuild check are required. |
+| CR4-05 (P2) four sentences of the reference promise what the code does not do | Read against the code | ACCEPTED: the text is corrected in the same fix, toward the code's real behaviour or the code toward the text, never left as it is. |
+| CR4-06 to CR4-08 (P3) | Two scope-hash functions; `@repo/` paths in the narration chain; the new code does not yet run on the Earth title, which has no publication contract record | TRACKED. The last is root's work after the merge: section 4 of the review lists the record edits (a publication contract, the narrator row split into twelve take rows and a master row, `master_assembly`, the music and sound fields). |
+
+What the commit gets right, by probe: rules version 4 makes earlier decisions stale; the music generation record is
+hash-bound and its output digest must equal the row's bytes; a relabelled bridge row of any kind, up to three hops,
+now FAILs. No condition was loosened apart from the intended basis. The merge follows Codex's fix of CR4-02 and a
+re-run of M04, M06 and S01; this review clears no right and accepts no film.

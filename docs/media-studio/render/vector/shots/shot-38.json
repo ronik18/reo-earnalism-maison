@@ -1,0 +1,82 @@
+{
+  "shot": 38,
+  "template": "T5",
+  "duration": 5.4583,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 38",
+  "plan_text": [
+    "Today",
+    "schematic, not to scale"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "caption": "schematic, not to scale"
+  },
+  "params": {
+    "variant": "core"
+  },
+  "cues": [
+    {
+      "t": 0.2183,
+      "anchor": "Rotation",
+      "action": "section",
+      "t_plan": 0.0,
+      "text": [
+        "caption"
+      ]
+    },
+    {
+      "t": 2.4583,
+      "anchor": "liquid",
+      "action": "liquid",
+      "t_plan": 2.0
+    },
+    {
+      "t": 3.5783,
+      "anchor": "columns",
+      "action": "columns",
+      "t_plan": 3.2
+    },
+    {
+      "t": 4.5383,
+      "anchor": "axis",
+      "action": "axis",
+      "t_plan": 4.4
+    }
+  ],
+  "notes": "Polar cross-section drawn flat at the true shell proportions (outer core 0.546, inner core 0.19 of the radius), 'schematic, not to scale' in the plan row; spin arrow round the axis, the outer core filled as liquid iron at its cue, six convection columns drawn in along the axis (arrows alternate up and down), then the axis line. The plan gives liquid iron, the columns and the core no labels, so none is drawn.",
+  "duration_plan": 4.8,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 131,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 131 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

@@ -15,9 +15,10 @@ import rollout as RO
 FPS = 24
 from pathlib import Path as _Path
 TIMING_V5 = _Path(__file__).resolve().parents[5] / "production/audiovisual/earth-stops/timing/timing-v5.json"
-ROLLOUT = (6, 9, 10, 12, 17, 20, 25, 30, 32, 33, 35, 39, 51, 60, 62)
+ROLLOUT = (6, 9, 10, 12, 17, 20, 22, 25, 28, 30, 32, 33, 35, 38, 39, 41, 44, 47, 48, 51, 52, 55, 58, 60, 62, 63, 65)
 FRAMES = {6: 258, 9: 185, 10: 234, 12: 166, 17: 278, 20: 204, 25: 152, 30: 381, 32: 166, 33: 234, 35: 208, 39: 273, 51: 382,
-          60: 332, 62: 140}   # timing-v5
+          60: 332, 62: 140,
+          22: 302, 28: 133, 38: 131, 41: 295, 44: 196, 47: 156, 48: 306, 52: 238, 55: 216, 58: 44, 63: 238, 65: 192}   # timing-v5
 PARAMS = G.load_params()
 
 

@@ -42,6 +42,12 @@ class FinishError(RuntimeError):
     pass
 
 
+
+# 18 December 2026: every clip is encoded RGB -> YUV with the BT.709 matrix, limited range, and tagged as such (earlier clips
+# were converted with the converter's default BT.601 limited range and carry no colour tags).
+ENC_TAGS = ["-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+            "-color_trc", "bt709", "-color_range", "tv"]
+
 def u2px(x, y):
     return W / 2 + x * PX, H / 2 - y * PX
 
@@ -270,7 +276,7 @@ def compose(spec, params, frames_iter, nframes, tracks, out_path: Path, stills=N
         out_path.parent.mkdir(parents=True, exist_ok=True)
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                                "-r", str(fps), "-i", "-", "-frames:v", str(nframes), "-c:v", enc["codec"], "-preset",
-                               enc["preset"], "-crf", str(enc["crf"]), "-pix_fmt", enc["pix_fmt"], "-r", str(fps),
+                               enc["preset"], "-crf", str(enc["crf"]), *ENC_TAGS, "-pix_fmt", enc["pix_fmt"], "-r", str(fps),
                                "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     want = set(stills or [])
     count = 0

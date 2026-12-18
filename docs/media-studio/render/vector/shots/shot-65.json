@@ -1,0 +1,97 @@
+{
+  "shot": 65,
+  "template": "T9",
+  "duration": 8.0,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 65",
+  "plan_text": [
+    "Today",
+    "Earnalism",
+    "Maps: NASA Visible Earth and NASA Earth Observatory.",
+    "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
+    "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "earnalism": "Earnalism",
+    "maps": "Maps: NASA Visible Earth and NASA Earth Observatory.",
+    "views": "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
+    "courtesy": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+  },
+  "params": {
+    "variant": "end"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earnalism",
+      "t_plan": 0.0,
+      "text": [
+        "earnalism"
+      ]
+    },
+    {
+      "t": 1.0,
+      "anchor": "t",
+      "action": "maps",
+      "t_plan": 1.0,
+      "text": [
+        "maps"
+      ]
+    },
+    {
+      "t": 2.5,
+      "anchor": "t",
+      "action": "views",
+      "t_plan": 2.5,
+      "text": [
+        "views"
+      ]
+    },
+    {
+      "t": 4.0,
+      "anchor": "t",
+      "action": "courtesy",
+      "t_plan": 4.0,
+      "text": [
+        "courtesy"
+      ]
+    }
+  ],
+  "notes": "End card (8.0 s, no narration). The plan v4 row text is out of date (amendment 5 draft, not adopted): the credit lines used are disclosure.json's on_screen_credits ('Maps: ...', 'Views rendered by Earnalism. ...') plus NASA Johnson Space Center's courtesy line for the shot 24 photograph, added on the coordinator's instruction; the shot 24 caption and the researchers' citation live in their own shots (amendment 4 puts the citation in shot 39). Lines enter one at a time (1.0, 2.5, 4.0 s) so that no still stretch passes 5.6 s; amendment 5 had them together at 1.0 s. No NASA logo or insignia; the courtesy line does not imply endorsement ('No NASA endorsement implied' stands in the second line).",
+  "duration_plan": 8.0,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 192,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 192 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

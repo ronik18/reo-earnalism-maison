@@ -1,0 +1,110 @@
+{
+  "shot": 52,
+  "template": "T9",
+  "duration": 9.9166,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 52",
+  "plan_text": [
+    "Case 3: no spin left",
+    "To stop the whole planet",
+    "something outside Earth",
+    "take that spin away",
+    "This film does not claim any way to make it happen",
+    "Something outside Earth would have to take that spin away"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "s1": "To stop the whole planet",
+    "s2": "something outside Earth",
+    "s3": "take that spin away",
+    "s4": "This film does not claim any way to make it happen"
+  },
+  "params": {
+    "variant": "swap"
+  },
+  "cues": [
+    {
+      "t": 0.1983,
+      "anchor": "To",
+      "action": "to",
+      "t_plan": 0.0,
+      "text": [
+        "s1"
+      ]
+    },
+    {
+      "t": 1.9583,
+      "anchor": "something",
+      "action": "something",
+      "t_plan": 2.0,
+      "text": [
+        "s2"
+      ]
+    },
+    {
+      "t": 3.8783,
+      "anchor": "take",
+      "action": "take",
+      "t_plan": 4.4,
+      "text": [
+        "s3"
+      ]
+    },
+    {
+      "t": 5.6783,
+      "anchor": "This",
+      "action": "this",
+      "t_plan": 6.0,
+      "text": [
+        "s4"
+      ]
+    },
+    {
+      "t": 6.8783,
+      "anchor": "claim",
+      "action": "claim",
+      "t_plan": 7.6
+    },
+    {
+      "t": 7.8783,
+      "anchor": "make",
+      "action": "make",
+      "t_plan": 9.2
+    }
+  ],
+  "notes": "Card on the slow star ground. The plan row names its heading 'Something outside Earth would have to take that spin away' but its cue strings are 'To stop the whole planet', 'something outside Earth', 'take that spin away': the cue strings are what is drawn (they are the spoken words). At [this] the card swaps to 'This film does not claim any way to make it happen', its words entering in turn to [make]; 'claim' turns amber at its cue.",
+  "duration_plan": 11.9,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 238,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 238 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

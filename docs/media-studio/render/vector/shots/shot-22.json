@@ -1,0 +1,136 @@
+{
+  "shot": 22,
+  "template": "T6",
+  "duration": 12.5833,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 22",
+  "plan_text": [
+    "Case 3: no spin left",
+    "no turning",
+    "stop the turning",
+    "a little less than one degree a day",
+    "east",
+    "against the fixed stars",
+    "a little less than one degree a day, eastward, against the fixed stars"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "noturn": "no turning",
+    "stop": "stop the turning",
+    "degree": "a little less than one degree a day",
+    "east": "east",
+    "fixed": "against the fixed stars"
+  },
+  "params": {
+    "variant": "sunstars"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earth",
+      "t_plan": 0.0,
+      "text": [
+        "noturn"
+      ]
+    },
+    {
+      "t": 1.4967,
+      "anchor": "stars",
+      "action": "stars",
+      "t_plan": 1.6
+    },
+    {
+      "t": 4.0567,
+      "anchor": "Stop",
+      "action": "stop",
+      "t_plan": 4.4,
+      "text": [
+        "stop"
+      ]
+    },
+    {
+      "t": 5.4167,
+      "anchor": "Sun",
+      "action": "sun",
+      "t_plan": 6.4
+    },
+    {
+      "t": 7.6567,
+      "anchor": "circle",
+      "action": "circle",
+      "t_plan": 9.2
+    },
+    {
+      "t": 8.6967,
+      "anchor": "little",
+      "action": "little",
+      "t_plan": 10.4
+    },
+    {
+      "t": 9.6567,
+      "anchor": "degree",
+      "action": "degree",
+      "t_plan": 12.0,
+      "text": [
+        "degree"
+      ]
+    },
+    {
+      "t": 10.1367,
+      "anchor": "eastward",
+      "action": "eastward",
+      "t_plan": 12.4,
+      "text": [
+        "east"
+      ]
+    },
+    {
+      "t": 10.3833,
+      "anchor": "fixed",
+      "action": "fixed",
+      "t_plan": 14.4,
+      "text": [
+        "fixed"
+      ]
+    }
+  ],
+  "notes": "Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim.",
+  "duration_plan": 15.2,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 302,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 302 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 8 (fixed) moved from 11.5767 to 10.3833: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}
