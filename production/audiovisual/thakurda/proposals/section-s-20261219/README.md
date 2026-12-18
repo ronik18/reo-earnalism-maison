@@ -3,7 +3,7 @@
 UNAPPROVED PAPER PACKAGE. No generation, reservation, media acceptance or publication approval.
 This folder adds two alternatives without changing the default scene input, approved plan, frozen references,
 original narration, literary meaning, timing or other nine shots. Integration is expected against literary head
-`893100c479edd2ca07096341bfeaa97fe5141387`; the integration owner verifies CAS and source pins before committing.
+`734f6992723716c3ac16a4a81c550aba19ccbaca`; the integration owner verifies CAS and source pins before committing.
 
 The exact two regenerated plans are `A_NEIGHBOUR.plan.UNAPPROVED.json` and
 `B_KAILAS.plan.UNAPPROVED.json`. `NEW_PLAN_APPROVAL_REQUEST.json` binds both input, rows, plan-file and
@@ -27,3 +27,5 @@ are included. Source URLs and capture hashes are provenance pointers, not model/
 
 Review both exact plan hashes at the resulting commit before selecting a candidate. If neither qualifies,
 retain HOLD with measured causes; no further paid attempt is authorized by this package.
+
+Corrections under principal PR142 comment7852639719 are applied: A1–A3, B1–B4, the three prompt-governance sentences removed, and the shot5 record location corrected to centre-left. G1 is its own append-only numbered title decision: both proposal inputs/rows/plans use eyebrows raised. Default input/rows and the approved plan are unchanged; the proposed adoption must not reuse the prior approval. Only exact authorized fields differ. Current mechanical self-checks are in PREPARATION_VALIDATION and PLANNER_EXECUTION_CHECKS; previous peer checks are historical and corrected-hash review is PENDING. No model call or still regeneration occurred.

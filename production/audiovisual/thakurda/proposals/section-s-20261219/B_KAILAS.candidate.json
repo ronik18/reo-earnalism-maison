@@ -2,8 +2,8 @@
   "id": "B_KAILAS",
   "status": "PAPER_CANDIDATE_PREPARED_NOT_DISPATCHED",
   "shot": "f01s008-4",
-  "subject": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, in a three-quarter seated reaction close-up with his seat relationship visible, looking screen-left and slightly down toward the neighbour speaking off screen, his expression tender and engaged rather than the proud chin-raised shot 1 or pleased shot 8, in plain bright daylight",
-  "framing": "close-up",
+  "subject": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight",
+  "framing": "medium close-up",
   "conditioning": [
     {
       "role": "identity",
@@ -17,7 +17,7 @@
     }
   ],
   "conditioning_must_not_expand": true,
-  "prompt": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, in a three-quarter seated reaction close-up with his seat relationship visible, looking screen-left and slightly down toward the neighbour speaking off screen, his expression tender and engaged rather than the proud chin-raised shot 1 or pleased shot 8, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues. Maintain the source speaking/listening relationship across shots 3 to 4 to 5. No standing substitution, pasted face, forced rotation or hidden continuity repair. The still must satisfy the fixed section 4 criteria; no present acceptance is implied.",
+  "prompt": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues.",
   "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
   "parameters_proposed_not_approved": {
     "model": "Qwen/Qwen-Image-Edit-2511",
@@ -31,5 +31,15 @@
     "precision": "bf16",
     "min_vram_gib": 70
   },
-  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024."
+  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024.",
+  "principal_corrections": {
+    "source": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+    "status": "APPLIED_TO_PAPER_ONLY_NOT_APPROVED",
+    "ids": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ]
+  }
 }

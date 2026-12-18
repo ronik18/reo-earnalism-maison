@@ -13,10 +13,10 @@
     "Exact pinned model/runtime and actual native decode verification",
     "Conservative two-image worst-case forecast including cold load/decode/export/disk/cleanup",
     "Canonical ledger verification and reservation within unchanged existing authorized ceilings before dispatch",
-    "Colab first; established fallback workflow only after its existing allocation conditions are met",
+    "Colab first; failover only if no GPU was allocated and no model was loaded; no started run is re-dispatched on another host",
     "No overlap or interference with active Earth or The Selfish Giant jobs"
   ],
-  "one_run_guard": "Exactly one run of two named alternatives under sectionS; first actual candidate image consumes the exception. Unknown outcomes reconcile; no automatic resubmission, extra seed, reroll, pilot or release-check image.",
+  "one_run_guard": "Exactly one run of two named alternatives under sectionS; first actual candidate image consumes the exception. Unknown outcomes reconcile; no automatic resubmission, extra seed, reroll, pilot or release-check image. If only one image is returned, the exception is still spent and the missing alternative is not generated later.",
   "reservation": "NONE",
   "generation_dispatches": 0,
   "account_balances": "NOT_INCLUDED_NOT_VERIFIED_BY_THIS_RECORD"

@@ -1,6 +1,6 @@
 {
   "schema": "eav.thakurda-section-s-public-source-pins/1",
-  "review_baseline_head": "893100c479edd2ca07096341bfeaa97fe5141387",
+  "review_baseline_head": "734f6992723716c3ac16a4a81c550aba19ccbaca",
   "canonical_source_ref": "89df5eb9",
   "public_sources": [
     {
@@ -58,5 +58,15 @@
     "section": 4
   },
   "source_identity_validation": "Prepared source copy hashes checked against pinned guarded inputs/rows. Latest public branch CAS and unchanged source/ref binding must be rechecked by integration owner; this preparation did not mutate or fetch branch state.",
-  "raw_capture_policy": "No raw HF/model/source captures, media or private machine paths included."
+  "raw_capture_policy": "No raw HF/model/source captures, media or private machine paths included.",
+  "correction_authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+  "G1_actual_title_decisions_base": {
+    "path": "production/audiovisual/thakurda/decisions.jsonl",
+    "source_head": "734f6992723716c3ac16a4a81c550aba19ccbaca",
+    "source_git_blob": "e9717b7b4d5aa5c52f430cfaa6f89fb34e1bdc43",
+    "source_sha256": "b7d5959a2b846770ad2d5e5b709c0e7653e6da1b8dff1af48c03f40869011faa",
+    "append_only_candidate_sha256": "f3765fcdf7993a4558aae842e157317be8012502763e029c09f35b2337e461ed",
+    "edit_id": "G1-7852639719"
+  },
+  "preservation": "All18refs/fixedcriteria/defaultapprovedplan remain unchanged; optionalG1onlydefaultinputpatch isprivate/notinpublicset. Proposal8other shotsandalltimings unchanged; explicitshot8phrase+shot4/fidelitychangesonly."
 }

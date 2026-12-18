@@ -2,7 +2,7 @@
   "schema": "eav.peer-paper-mechanical-validation/1",
   "recorded_utc": "2026-12-18T20:17:35.852634+00:00",
   "actor_role": "Codex separate peer mechanical checker",
-  "status": "22ASSERTIONS_AND_TWO_PURE_PLANS_REEXECUTED; NOT_CINEMATIC_SOURCE_OR_NATIVE_MEDIA_ACCEPTANCE",
+  "status": "HISTORICAL_PEER_CHECK_OF_PREVIOUS_734HASHES; CORRECTED_HASHES_NEED_SAME_REVIEWER_REPEAT",
   "assertions": [
     "A_NEIGHBOUR guarded input reproduces exact candidate",
     "A_NEIGHBOUR guarded rows reproduce exact candidate",
@@ -65,5 +65,11 @@
   "provider_calls": 0,
   "generation_dispatches": 0,
   "media_reads_or_decodes": 0,
-  "model_loads": 0
+  "model_loads": 0,
+  "corrected_hash_review": {
+    "status": "PENDING",
+    "authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+    "requested_review_source": "docs/media-studio/supervision/literary-section-s-plan-review-20261218.md",
+    "no_current_peer_approval_from_this_writer": true
+  }
 }

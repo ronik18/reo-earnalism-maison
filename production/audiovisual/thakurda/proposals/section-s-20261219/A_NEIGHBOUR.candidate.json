@@ -2,7 +2,7 @@
   "id": "A_NEIGHBOUR",
   "status": "PAPER_CANDIDATE_PREPARED_NOT_DISPATCHED",
   "shot": "f01s008-4",
-  "subject": "the rightmost neighbour of the frozen group sheet, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders reaction close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight",
+  "subject": "the black-moustached neighbour, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight",
   "framing": "close-up",
   "conditioning": [
     {
@@ -17,7 +17,7 @@
     }
   ],
   "conditioning_must_not_expand": true,
-  "prompt": "the rightmost neighbour of the frozen group sheet, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders reaction close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues. Maintain the source speaking/listening relationship across shots 3 to 4 to 5. No standing substitution, pasted face, forced rotation or hidden continuity repair. The still must satisfy the fixed section 4 criteria; no present acceptance is implied.",
+  "prompt": "the black-moustached neighbour, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues.",
   "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
   "parameters_proposed_not_approved": {
     "model": "Qwen/Qwen-Image-Edit-2511",
@@ -31,5 +31,14 @@
     "precision": "bf16",
     "min_vram_gib": 70
   },
-  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024."
+  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024.",
+  "principal_corrections": {
+    "source": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+    "status": "APPLIED_TO_PAPER_ONLY_NOT_APPROVED",
+    "ids": [
+      "A1",
+      "A2",
+      "A3"
+    ]
+  }
 }
