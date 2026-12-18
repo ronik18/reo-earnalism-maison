@@ -19,3 +19,7 @@ Principal's `0982b7b4` disposition acknowledges the original c35e2391 packet, ve
 ## Completed agreed one-frame benchmark
 
 `second-host-benchmark-20261217.json`: exactly R01 frame1 at1920×1080/48samples on the pinned code and principal-confirmed decoded inputs. Completed in118.38seconds, source code unchanged, no provider call. PNG and decoded RGB both differ from the reference; count/max pixel differences remain unknown until reference bytes can be compared. No production admission or clip-range dispatch. The earlier preflight record preserves the diagnosed input mismatch; principal's sparse correction was verified and applied only to private benchmark inputs.
+
+## 18 December cross-host qualification and correction delta
+
+`cross-host-admission-20261218.json`: original private reference verified by full PNG/RGB pins; 712 pixels differ by exactly one level, max 1, mean channel difference 0.0001160622; no visible structure at required 4x gain. Agreed PR136 numeric/visual conditions met for assigned whole stills. This is not creative or motion acceptance. R04 proof is next; moving clips remain exclusively with Claude. `followup-review-20261218.md` records two remaining reproducible checker P1 gaps after 74 passing tests.

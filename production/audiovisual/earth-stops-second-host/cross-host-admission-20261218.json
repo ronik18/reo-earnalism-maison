@@ -1,0 +1,39 @@
+{
+  "schema": "earnalism.codex.cross-host-comparison/1",
+  "at": "2026-12-18T03:16:52.143879+00:00",
+  "candidate_PNG_sha256": "477c57d3fb46ffb54edd4148b7e535e2fbbd2a7a53684a4eaba810c83a9f1e86",
+  "reference_browser_export_PNG_sha256": "5d4ea94219356a04d64ddb5512546165ab7325b4df35255582622df1ed59c47e",
+  "reference_RGB_sha256": "33a478a83a8a34c3a43ea09da7a5d1701e1592b6afed9d75b51133c685670616",
+  "reference_RGB_matches_principal_pin": true,
+  "candidate_RGB_sha256": "50e2206d19eb65b19bd72ed63eaacf0da8a0ad5104dd77a7de5b8ee406487a2a",
+  "size": [
+    1920,
+    1080
+  ],
+  "pixels": 2073600,
+  "differing_pixels": 712,
+  "differing_channel_values": 722,
+  "max_absolute_8bit_difference": 1,
+  "mean_absolute_8bit_channel_difference": 0.0001160622427983539,
+  "maximum_difference_histogram_per_pixel": {
+    "0": 2072888,
+    "1": 712
+  },
+  "changed_bbox": [
+    559,
+    101,
+    1384,
+    961
+  ],
+  "numeric_admission_conditions": {
+    "max_at_most_2": true,
+    "mean_below_0_01": true
+  },
+  "source_capture": "Private principal reference obtained through browser image clipboard; full PNG and decoded RGB match principal pins. No additional outbound private paths.",
+  "structure_verdict": "PASS: Codex inspected native 1920x1080 absolute RGB difference at exactly 4x gain; no visible limb, terminator or cloud-edge structure. Maximum unamplified difference is one 8-bit level.",
+  "production_admitted": true,
+  "wall_seconds": 118.38379904185422,
+  "no_rerender": true,
+  "admission_scope": "Numerical and visual conditions of PR136 comment 7828297950 met; assigned R04 still and whole 4K stills only. No film, reference-superiority or motion acceptance.",
+  "comparison_map_sha256": "495f614001f3d93b1feb687940f904dda2d647b83d28ad1d5122aa2c889b6b46"
+}
