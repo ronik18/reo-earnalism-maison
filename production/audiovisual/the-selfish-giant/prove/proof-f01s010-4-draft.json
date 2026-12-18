@@ -2,7 +2,7 @@
   "schema": "eav.prove-contract/1",
   "version": 1,
   "title": "The Selfish Giant — f01s010-4 bounded private shot proof (DRAFT)",
-  "production_prompt": "Prove the complete source-faithful lift and placement of one boy, then blossom, birds and song, embrace and kiss, in two sequential stages with one native clip per complete source unit; a bounded shot proof only, not acceptance of the whole scene or film.",
+  "production_prompt": "Prove complete source units004 and005, the gentle lift and placement then blossom, birds and song, embrace and kiss, as sequential stages with continuous uncut narration. Qualify one native picture clip per unit where feasible or several at source clause boundaries if needed; clip count and forecast await word alignment and reciprocal review. This is a bounded shot proof, never scene or film acceptance.",
   "audience": {
     "language": "en",
     "description": "Private production and reciprocal review; no public posting or full-film clearance."
@@ -19,7 +19,7 @@
       "area": "fact",
       "kind": "objective",
       "mandatory": true,
-      "text": "This bounded two-unit shot proof uses two sequential native clips and never certifies the whole81second scene or full film.",
+      "text": "This bounded two-unit staged shot proof never certifies the whole81second scene or full film; native clip count is not yet qualified.",
       "threshold": "No scene/film/release/pick/freeze acceptance inferred from proof results.",
       "procedure": "Bind the reviewed candidate hash, source beat and proof scope in every verdict; the complete parent contract and source remain mandatory."
     },
@@ -47,8 +47,8 @@
       "kind": "subjective",
       "mandatory": true,
       "text": "The lift is native coherent motion, not a pan or zoom over a still.",
-      "threshold": "One native clip for complete unit004 in stage A, then one native clip for complete unit005 in stage B; one planned take per stage, zero generation retries; no high anatomy, contact, identity or temporal defect.",
-      "procedure": "Qualify each exact native route, frame geometry and resource forecast before freeze or dispatch. Independently inspect A in full before B may be proposed; B needs its own reviewed forecast and remaining aggregate fit. Inspect both entire native clips and final-size composition, every contact/transition frame and their join. Proof PASS requires both stages and join PASS; A alone is diagnostic only. After two same-method failures change method, never a third parameter-only attempt; the current zero-retry/one-take bound is stricter and grants no second attempt."
+      "threshold": "Complete unit004 in stage A, then complete unit005 in stage B; one or several qualified native picture clips per unit, with uncut complete narration and every internal clause join reviewed. Native clip/take count remains unset before alignment and route review; zero generation retries; no high anatomy, contact, identity or temporal defect.",
+      "procedure": "First word-align the unchanged source take and independently review complete source coverage and safe boundaries. Qualify exact native routes, frame geometry, clip/take count and aggregate forecast before freeze or dispatch; no counts are approved here. Independently inspect whole A before B is proposed. If a qualified route cannot cover a unit in one native clip, several clips may cover its source clauses, with narration uncut, every clip passing and every internal join reviewed like the unit boundary. Proof PASS requires complete A, complete B and their actual joined audiovisual proof PASS; A alone is diagnostic. After two same-method failures change method, never a third parameter-only attempt; zero retries still grants no extra attempt."
     },
     {
       "id": "R-timing",
@@ -56,8 +56,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "The source action and intended speech fit naturally without story compression.",
-      "threshold": "Logical source-duration cap24.790seconds for both complete units (1093239samples at44100Hz); native and delivery frame geometry remain unqualified before freeze/dispatch; no speed-up, stretching, padding, clipped words, dropped actions or internal source-unit truncation.",
-      "procedure": "Use the exact sample bounds in pinned source-unit-timing-disposition-20261218.json: unit0041396426:1785609, unit0051785609:2489665 at44100Hz. Independently listen and qualify natural speech/action/breath fit and the unit-boundary cut. Logical24.790s is not a qualified native frame count or route forecast. If frame-grid, natural action or aggregate forecast cannot fit, HOLD for reciprocal revision of the unspent proposal; do not force audio or omit blossom, birds, embrace or kiss."
+      "threshold": "Complete-source natural duration and word-safe sample boundaries must be re-derived and reviewed before freeze or dispatch. Historical silence-derived8.825/15.965/24.790second spans are not verified word boundaries, natural durations or a duration cap. No speed-up, stretching, padding, clipped words, dropped action or source-unit truncation.",
+      "procedure": "Treat timing-disposition345e0a46 and its sample spans as immutable historical silence-segmentation candidates, not safe cuts. The advisory Gemini review and root energy addendum identify two later boundary conflicts; model locators and energy intervals do not name words or authorise replacement cutpoints. Require word-level alignment of the exact unchanged take, source-text comparison and independent complete listening/boundary review; then re-derive both complete-unit durations, every clause join and total duration before qualifying frame geometry or forecasts. The full take contains all words; no script omission is asserted. If natural action or reviewed aggregate fit fails, HOLD for reciprocal revision; never force narration to old or new clip geometry."
     },
     {
       "id": "R-speech",
@@ -66,7 +66,7 @@
       "mandatory": true,
       "text": "Reuse only qualifying narration of the exact pinned source excerpt; no new hosted generation.",
       "threshold": "WER<=3% with no meaning-changing discrepancy or unintended omission, complete independent listening, and new hosted credits0.",
-      "procedure": "The excerpt is the complete two source sentences recorded below, units004 and005. Reuse the pinned source take and exact recorded sample bounds without modifying audio; independently listen to both whole units and their join before freeze. This paper update claims no listening or audio acceptance."
+      "procedure": "The literal excerpt remains the complete two source sentences, units004 and005, verified in the pinned script/source. Reuse the unchanged pinned full take; no word may be cut to match a visual clip. Historical silence spans are not safe narration boundaries. Word-align and independently review both complete units and all internal/unit joins before freeze. The existing advisory audio review is not a person’s listening, whole-narration acceptance or a delivery-quality pass."
     },
     {
       "id": "R-audio",
@@ -101,8 +101,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "No operation exceeds the reviewed proposal or duplicates an existing job.",
-      "threshold": "One3candidate G4/bf16 still batch, then stage A one native clip and stage B one native clip, one planned take per stage; zero generation retries; proposed14CU/1.8activecompute hours aggregate, hosted/Modal0. No allocation or dispatch authority.",
-      "procedure": "Principal qualifies exact-route timing and native frame geometry, independently reviews the forecast and reserves only through existing edition/title/month/provider ledgers after funding and active-job checks. No motion before qualified references and a qualifying still. Stage A is complete004; its single8.825011337868482s native clip is not the old121-frame-per-clip forecast and remains unqualified. Stage B complete005 has proposed reservation0 until A passes full independent review, its own forecast is reviewed and both stages fit remaining14CU/1.8h aggregate ceilings. Missing fit, pricing, funding or geometry is HOLD. Colab-first six failed allocation attempts remain distinct from zero generation retries; RunPod needs current quote/funding and unchanged managed-GPU bounds. No third same-method attempt after two failures; no extra attempt is authorised by this ceiling. Gemini QA only through eav gemini-review/shared budget; none invoked here."
+      "threshold": "One3candidate G4/bf16 still batch; native clip/take count and route forecasts remain unqualified pending alignment and reciprocal review; zero generation retries. Proposed14CU/1.8activecompute hours aggregate, hosted/Modal0, unchanged. No allocation or dispatch authority.",
+      "procedure": "Principal requires word-aligned complete-source duration, qualified references/still, exact native route/frame geometry, reviewed clip/take counts and aggregate forecast before freeze, reservation or dispatch through existing ledgers and current funding/active-job checks. Original121-frame-per-clip arithmetic and historical silence durations do not qualify a route. Stage B proposed reservation remains0 until whole A passes independent review, B has its own aligned/reviewed route forecast and remaining aggregate14CU/1.8h fit. Multiple native clips are a permitted method choice, not extra take/spend authority. Zero generation retries remains; after two same-method failures change method, no third parameter-only attempt. Six Colab allocation attempts remain separate. RunPod requires current quote/funding inside unchanged financial bounds. Gemini QA only through the shared eav gemini-review budget; no call is made by this paper update."
     },
     {
       "id": "R-rights",
@@ -120,7 +120,7 @@
       "mandatory": true,
       "text": "A second reviewer judges the actual proof against the frozen StoriesThatStay bar.",
       "threshold": "No open high defect, score>=90 and every dimension>=80% of its possible score; all mandatory gates retained.",
-      "procedure": "Principal independently watches/hears both complete stage candidates and their joined final proof. Both stages plus join must pass; A alone is diagnostic, never proof, scene or film acceptance. Unavailable media, unqualified reference, unscorable audio, unqualified route/frame geometry or forecast remains VALIDATION PENDING/HOLD, never a guessed pass."
+      "procedure": "Principal independently watches/hears every native clip, complete A, complete B and their joined final AV proof, including every internal clause join and the unit boundary. Both complete stages plus join must pass; A alone is diagnostic, never proof/scene/film acceptance. Unaligned boundaries, unqualified references/geometry/forecast, unavailable media or unscorable audio remains VALIDATION PENDING/HOLD. Advisory model/energy results cannot replace person listening, word alignment or AV review."
     },
     {
       "id": "R-ST-H1",
@@ -365,8 +365,8 @@
     "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
   },
   "notes": [
-    "DRAFT ONLY; revised under principal PR136 comment7839572463 and source-unit timing disposition at105aa077f. This filename is outside automatic contract-vN discovery and cannot replace or freeze the parent. Principal reviews integration placement and both complete stages plus join before any freeze/reservation.",
-    "READINESS HOLD: source-unit/excerpt sample binding is resolved on paper only. Qualified boy/prime-Giant/location references, independent full listening, natural action/breath fit, both exact native-route/frame geometries and reviewed forecasts remain unqualified. Do not freeze, reserve or dispatch from this draft.",
+    "DRAFT ONLY; boundary correction after principal comment7840086990 and advisory review at2e573b9eed03. Prior staged plan4f08a615 was structurally accepted, but its silence-based timing candidates are stale. This filename remains outside automatic contract-vN discovery; parent/source/audio and historical timing record stay unchanged.",
+    "READINESS HOLD: complete literal two-sentence excerpt is source/script-bound, but semantic word/sample boundaries and natural durations are unresolved. New word alignment, independent listening/action fit, references, clip counts, geometry, exact-route forecasts and rights remain HOLD. No freeze/reservation/dispatch.",
     "SOURCE EXCERPT: And the Giant stole up behind him and took him gently in his hand, and put him up into the tree. And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.",
     "SOURCE PARAGRAPH:18; anchor cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6. The parent retains the entire story and this full scene; the proof is not permission to omit other beats.",
     "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
@@ -383,7 +383,10 @@
     "PIN jobs/narration-elevenlabs-db5b38b5/scripts/f01s010.txt SHA256 c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
     "PIN source.excerpt_sha256 SHA256 5f6b3a1f3c68f47eca75513ec826318dd4745db79fb3b0378b7f0b7506daf889",
     "PRINCIPAL DISPOSITION: https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7839572463 (18December2026,11:53:05Z): complete units004/005 retained; sequential native stages A then B, both plus join required. Paper plan only, no acceptance or dispatch.",
-    "LR-09 PAPER BINDING RESOLVED: complete lift+blossom/birds/embrace/kiss excerpt and both exact sample spans now bound; 242frames/two121-frame arithmetic was invalid for24.790s and is retired. Natural action, listening, native frame geometry and route forecasts remain HOLD; no217/385frame geometry or validated single-clip stage A forecast is asserted.",
-    "Historical13.917CU/6333s estimate is not a qualified forecast for this revised staged route. Proposed aggregate14CU/1.8h ceilings remain unchanged, current reservations0; B proposed reservation0 until its own reviewed forecast after A PASS and remaining aggregate fit. One planned take per stage and zero generation retries remain stricter than the standing two-failure same-method stop."
+    "LR-09 REOPENED FOR SEMANTIC TIMING: only the literal complete excerpt/source-script binding remains resolved on paper. The old8.825/15.965/24.790s sample arithmetic is historically correct for silence segmentation, not complete-unit word boundaries or a duration cap. Word-level alignment and re-derived complete-unit durations are mandatory before freeze; no model/energy cutpoint is adopted. The full take contains all script words.",
+    "Historical121-frame and13.917CU/6333s estimates do not qualify the revised route. Native clip/take count and forecasts stay unset until alignment/review; aggregate14CU/1.8h ceilings and zero generation retries remain unchanged; B proposed reservation0. Several native clips may cover source clauses if needed, with continuous uncut narration and every internal join reviewed; this authorises no extra job or spending.",
+    "CURRENT PRINCIPAL DISPOSITION: https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7840086990; re-derive word boundaries/durations before freeze; complete units retained, multiple qualified native clips allowed if needed, every clause join reviewed, narration uncut.",
+    "ADVISORY AUDIO EVIDENCE: review_id sg-source-units004-005-audio-20261218-v1; tool result_sha25622eed119c840964296de0a3fd1ff3f077c10e4f55cadf6f5d83cbdd15e6da810. Summary/result/root-addendum at canonical2e573b9eed03 report two boundary findings; no actual audio, AV, rights or release acceptance follows.",
+    "ADVISORY RESULT FILE SHA256 f92db43ecccf38a2cf9557bbcc8fc432de71db066f7986430a38e7d34ea5072e"
   ]
 }

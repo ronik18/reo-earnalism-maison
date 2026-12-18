@@ -1,17 +1,18 @@
 {
   "schema": "eav.staged-proof-plan/1",
-  "at_utc": "2026-12-18T11:58:22.005992+00:00",
+  "at_utc": "2026-12-18T12:21:38.380191+00:00",
   "status": "DRAFT_HOLD_NO_FREEZE_RESERVATION_OR_DISPATCH",
-  "source_commit": "105aa077f8a7b66da3b82dac14703e2a563dd076",
-  "principal_disposition": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7839572463",
+  "source_commit": "4f08a6156d46c64ac794c53978884a5cdf8dd581",
+  "principal_disposition": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7840086990",
   "proof": {
     "path": "prove/proof-f01s010-4-draft.json",
-    "sha256": "bee2bf725e8a6fa21446d49d3d42cda2169ac3c3e6e79ce522a3c7b07763919f",
+    "sha256": "3c748fff2bbeb4d925b37f7cf65f7ca1fd9a52d34707b9f9af853453a2281a53",
     "frozen": false
   },
   "timing_disposition": {
     "path": "prove/source-unit-timing-disposition-20261218.json",
-    "sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f"
+    "sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+    "usage": "IMMUTABLE_HISTORICAL_SILENCE_SEGMENTATION_ONLY_NOT_WORD_SAFE_BOUNDARIES"
   },
   "source": {
     "path": "source.json",
@@ -22,14 +23,16 @@
     "excerpt_sha256": "5f6b3a1f3c68f47eca75513ec826318dd4745db79fb3b0378b7f0b7506daf889",
     "script_path": "jobs/narration-elevenlabs-db5b38b5/scripts/f01s010.txt",
     "script_sha256": "c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
-    "whole_two_sentences_verified_in_source_and_tag_stripped_script": true
+    "whole_two_sentences_verified_in_source_and_tag_stripped_script": true,
+    "word_alignment_verified": false
   },
   "take": {
     "path": "jobs/narration-elevenlabs-db5b38b5/takes/f01s010.mp3",
     "sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
     "sample_rate_hz": 44100,
-    "binary_audio_read_or_modified": false,
-    "listening_status": "HOLD_NOT_PERFORMED"
+    "listening_status": "HOLD_WORD_ALIGNMENT_AND_PERSON_LISTENING_NOT_COMPLETED",
+    "advisory_audio_review_exists": true,
+    "binary_audio_read_or_modified_by_this_update": false
   },
   "stages": [
     {
@@ -37,39 +40,96 @@
       "complete_unit": "f01s010-004",
       "source_text": "And the Giant stole up behind him and took him gently in his hand, and put him up into the tree.",
       "source_text_sha256": "10b48ce8f03487e2a5c6ad933de09871beecff7c26de81cbe6f7bedfae424a17",
-      "take_start_sample": 1396426,
-      "take_end_sample": 1785609,
-      "samples": 389183,
-      "duration_seconds_exact": "389183/44100",
-      "duration_seconds": 8.825011337868482,
-      "planned_native_clips": 1,
-      "planned_takes": 1,
+      "take_start_sample": null,
+      "take_end_sample": null,
+      "samples": null,
+      "duration_seconds_exact": null,
+      "duration_seconds": null,
+      "planned_native_clips": null,
+      "planned_takes": null,
       "generation_retries": 0,
       "native_frame_count": null,
-      "native_route_forecast": "HOLD_UNQUALIFIED",
+      "native_route_forecast": "HOLD_UNQUALIFIED_PENDING_ALIGNMENT_AND_REVIEW",
       "proposed_reservation_cu": 0,
-      "dispatch_requires": "Qualified references/still, independent listening/natural timing, exact single-native-clip route/frame geometry and reviewed forecast inside aggregate ceilings."
+      "dispatch_requires": "Word alignment, independently reviewed complete source coverage and natural timing, qualified references/still, exact route/frame geometry, reviewed clip/take counts and aggregate forecast within unchanged ceilings.",
+      "historical_silence_segmentation": {
+        "status": "STALE_CANDIDATE_NOT_WORD_BOUNDARIES_OR_NATURAL_DURATION",
+        "source_timing_sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+        "take_start_sample": 1396426,
+        "take_end_sample": 1785609,
+        "samples": 389183,
+        "duration_seconds_exact": "389183/44100",
+        "duration_seconds": 8.825011337868482
+      },
+      "word_alignment_status": "HOLD_REQUIRED_BEFORE_FREEZE",
+      "clip_policy": "Prefer one qualified native clip for the complete unit if feasible; otherwise several source-clause clips may cover it with continuous uncut narration, every clip PASS and every internal join reviewed. No count approved yet."
     },
     {
       "stage": "B",
       "complete_unit": "f01s010-005",
       "source_text": "And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.",
       "source_text_sha256": "b6b2b7b1044952e4d90eb6919c58e90d686ce3cb946c82953781c9df91d0a91f",
-      "take_start_sample": 1785609,
-      "take_end_sample": 2489665,
-      "samples": 704056,
-      "duration_seconds_exact": "176014/11025",
-      "duration_seconds": 15.96498866213152,
-      "planned_native_clips": 1,
-      "planned_takes": 1,
+      "take_start_sample": null,
+      "take_end_sample": null,
+      "samples": null,
+      "duration_seconds_exact": null,
+      "duration_seconds": null,
+      "planned_native_clips": null,
+      "planned_takes": null,
       "generation_retries": 0,
       "native_frame_count": null,
-      "native_route_forecast": "HOLD_UNQUALIFIED",
+      "native_route_forecast": "HOLD_UNQUALIFIED_PENDING_ALIGNMENT_AND_REVIEW",
       "proposed_reservation_cu": 0,
-      "dispatch_requires": "Stage A independent full PASS, own qualified route/frame geometry and reviewed forecast, remaining aggregate fit; proposed reservation stays0 until then."
+      "dispatch_requires": "Whole A independent PASS; then B own aligned complete-source route/clip-count/geometry forecast and remaining aggregate fit; B proposed reservation stays0.",
+      "historical_silence_segmentation": {
+        "status": "STALE_CANDIDATE_NOT_WORD_BOUNDARIES_OR_NATURAL_DURATION",
+        "source_timing_sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+        "take_start_sample": 1785609,
+        "take_end_sample": 2489665,
+        "samples": 704056,
+        "duration_seconds_exact": "176014/11025",
+        "duration_seconds": 15.96498866213152
+      },
+      "word_alignment_status": "HOLD_REQUIRED_BEFORE_FREEZE",
+      "clip_policy": "Prefer one qualified native clip for the complete unit if feasible; otherwise several source-clause clips may cover it with continuous uncut narration, every clip PASS and every internal join reviewed. No count approved yet."
     }
   ],
   "logical_timeline": {
+    "A_start_seconds_exact": null,
+    "A_end_seconds_exact": null,
+    "B_start_seconds_exact": null,
+    "B_end_seconds_exact": null,
+    "total_samples": null,
+    "total_seconds_exact": null,
+    "total_seconds": null,
+    "internal_action_timestamps": null,
+    "status": "HOLD_WORD_ALIGNMENT_REQUIRED_NO_QUALIFIED_DURATION_CAP",
+    "sequence": "Complete source unit004, then complete005; exact word-safe boundaries/durations and visual clause joins require alignment plus review, not model/energy timestamps.",
+    "native_or_delivery_frame_geometry": "HOLD_UNQUALIFIED_BEFORE_FREEZE_AND_DISPATCH"
+  },
+  "acceptance": "Each native clip PASS, both complete source stages independently PASS, every internal clause join and final unit join PASS in actual AV proof; narration remains continuous and uncut. A alone diagnostic only; all inherited gates/rejections/score/reference/rights bars retained.",
+  "financial_bounds": {
+    "iterations_max": 1,
+    "colab_cu_max": 14,
+    "modal_usd_max": 0,
+    "hosted_credits_max": 0,
+    "wall_hours_max": 1.8
+  },
+  "reservations_changed": 0,
+  "stage_B_proposed_reservation_cu": 0,
+  "method_failure_rule": "Zero generation retries; clip/take counts not yet qualified or authorised. After two same-method failures change method; no third parameter-only attempt. Several native picture clips are not an automatic extra-take/spend authority.",
+  "old_estimate": "Historical121frame clips,13.917CU/6333s and silence-derived8.825/15.965/24.790s do not qualify current duration, route or native clip count; no new forecast is asserted.",
+  "LR09": "Literal excerpt/source-script binding retained; semantic boundary/duration binding reopened and HOLD pending word alignment. References, listening, natural action, route/frame geometry, forecasts and rights remain HOLD.",
+  "operations": {
+    "paid_jobs": 0,
+    "provider_calls": 0,
+    "QA_calls": 0,
+    "source_audio_parent_edits": 0,
+    "frozen_or_accepted": false,
+    "scope": "This paper correction only; the earlier advisory QA was executed by the integration owner and is recorded under advisory_review, with its title decision log separately owned by root."
+  },
+  "historical_silence_segmentation_timeline": {
+    "status": "HISTORICAL_ARITHMETIC_ONLY_NOT_SOURCE_DURATION_OR_CAP",
     "A_start_seconds_exact": "0",
     "A_end_seconds_exact": "389183/44100",
     "B_start_seconds_exact": "389183/44100",
@@ -80,24 +140,38 @@
     "internal_action_timestamps": null,
     "native_or_delivery_frame_geometry": "HOLD_QUALIFY_BEFORE_FREEZE_AND_DISPATCH; no invented native frame counts or forced audio fit"
   },
-  "acceptance": "Both complete stages independently PASS plus actual joined AV proof and unit-boundary continuity PASS; A alone diagnostic only. Every inherited gate/rejection/score/reference/rights bar retained.",
-  "financial_bounds": {
-    "iterations_max": 1,
-    "colab_cu_max": 14,
-    "modal_usd_max": 0,
-    "hosted_credits_max": 0,
-    "wall_hours_max": 1.8
+  "advisory_review": {
+    "review_id": "sg-source-units004-005-audio-20261218-v1",
+    "tool_result_sha256": "22eed119c840964296de0a3fd1ff3f077c10e4f55cadf6f5d83cbdd15e6da810",
+    "sources": [
+      {
+        "path": "docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/summary.md",
+        "url": "https://github.com/ronik18/reo-earnalism-maison/blob/2e573b9eed03/docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/summary.md",
+        "sha256": "b495167ee4260a4fe88766065c3020859b16d00eb07bdf4c41e397566e3a805f",
+        "bytes": 3337
+      },
+      {
+        "path": "docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/result.json",
+        "url": "https://github.com/ronik18/reo-earnalism-maison/blob/2e573b9eed03/docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/result.json",
+        "sha256": "f92db43ecccf38a2cf9557bbcc8fc432de71db066f7986430a38e7d34ea5072e",
+        "bytes": 4526
+      },
+      {
+        "path": "docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/root-addendum.md",
+        "url": "https://github.com/ronik18/reo-earnalism-maison/blob/2e573b9eed03/docs/media-studio/supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/root-addendum.md",
+        "sha256": "ee0c7c9a53875908164c56f42ed57ab3d6c9849767d6e29fb57f0b24c5e7afd3",
+        "bytes": 2168
+      }
+    ],
+    "boundary_findings": "Two later historical boundaries are challenged by advisory model reading and separate energy measurement; neither supplies word-safe replacement cutpoints.",
+    "source_omission_claim": false,
+    "full_take_words": "All script words reported present and unaltered; the proposed historical window, not the full take, cut the last clause.",
+    "acceptance": "NONE; no person listening, semantic alignment or AV acceptance inferred."
   },
-  "reservations_changed": 0,
-  "stage_B_proposed_reservation_cu": 0,
-  "method_failure_rule": "After two same-method failures change method; no third parameter-only attempt. Current one planned take/stage and zero retries do not authorise a second failure/attempt.",
-  "old_estimate": "121frames/clip and13.917CU/6333s not qualified for a single8.825s A clip or15.965s B clip. No validated forecast asserted.",
-  "LR09": "Excerpt/sample binding resolved on paper; listening, natural action, references, route/frame geometry, forecasts and rights readiness remain HOLD.",
-  "operations": {
-    "paid_jobs": 0,
-    "provider_calls": 0,
-    "QA_calls": 0,
-    "source_audio_parent_edits": 0,
-    "frozen_or_accepted": false
-  }
+  "alignment_requirements": [
+    "Align exact unchanged take words to the complete literal units and adjoining context.",
+    "Independently review word coverage, safe boundaries, natural delivery/action fit and every planned clause/unit join.",
+    "Re-derive complete-unit and total durations, then qualify native frame geometry, clip/take counts and forecasts before freeze/dispatch.",
+    "Do not adopt energy or model locators as new cuts; do not cut narration, stretch, speed-up or drop any action/word to fit clips."
+  ]
 }
