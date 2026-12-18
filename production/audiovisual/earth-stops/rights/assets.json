@@ -103,6 +103,27 @@
    "notes": "The Blue Marble 2002 land, ocean and sea ice, 2048x1024 RGB TIFF, 2,714,554 bytes. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. The composite shows a 2002 file's ice extent on a 2004 base; it is not a measured June extent and must not be captioned as one."
   },
   {
+   "id": "nasa-iss071e067117",
+   "kind": "visual",
+   "used_in": "shot 24 (the photograph itself, on screen for the whole shot, in place of plate PL-8)",
+   "source_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS071&roll=E&frame=67117",
+   "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+   "licence": "NASA astronaut-photography archive, Conditions of use of astronaut photographs (NASA does not license its material; it generally has no objection to reproduction and use provided NASA's endorsement is not stated or implied, the use does not mislead, and NASA is acknowledged; 'NASA material is not protected by copyright unless noted'; not marked as copyrighted) and NASA Images and Media Usage Guidelines (United States: generally not subject to copyright; use without explicit permission if factual and not implying endorsement; NASA acknowledged as source). Pages read 2026-12-18.",
+   "licence_evidence": {
+    "path": "rights/nasa-iss071e067117-evidence.md",
+    "sha256": "6e93b4dd1d38416bc6685687d2455bac1ef64727cceaf56fb90ce5d334eb3bab"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "US"
+   ],
+   "attribution": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+   "ai_generated": false,
+   "notes": "NASA astronaut photograph ISS071-E-67117, taken from the International Space Station on 8 May 2024 at 23:06:50 GMT (archive record: nadir 25.1 N 42.4 W, altitude 411 km, annotated No, cropped No, no photographer named). JPEG, 8256 x 5504 px, 1,729,636 bytes. File addresses: https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS071/ISS071-E-67117.JPG (largest file the archive offers) and https://www.nasa.gov/wp-content/uploads/2024/05/iss071e067117.jpg, linked from the second page https://www.nasa.gov/image-detail/iss071e067117/ (\"Image Credit: NASA\", \"Taken May 8, 2024\", \"Size 8256x5504px\"). Both NASA files and the production's copy have this sha256 (archive file fetched and hashed by the principal, the www.nasa.gov file fetched and hashed by the reader, 2026-12-18); whether a larger or raw original exists elsewhere is not established. Origin and ownership: a NASA photograph used under NASA's published conditions of use; Earnalism owns no copyright in it and claims no exclusivity. The schema has no value for 'a third party's work used under published conditions, not a licence'; third_party_licensed is the nearest and is used with ownership_claim none_asserted (NASA states that it does not license its material). Integrity: crop and Lanczos-type resampling only (a 16:9 window 5120 px wide, source box 1568,1524 to 6688,4404, reduced to the film's size; the drift is cut from a larger window of the same file, no enlargement); no retouching, sharpening, denoising, regrading or generated pixels. On-screen caption on every frame of the shot, the owner's wording: “NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.”; the attribution above is the archive's requested courtesy line with the photo number and website, for the film's credits and description. Hypothetical stopped-Earth material stays in a separate schematic inset. No NASA insignia or logotype is used and no wording may suggest NASA's endorsement. People and marks: no person, spacecraft structure, insignia, name tag, watermark or text seen in the whole frame or the used window (visual check at reduced size, plain and brightened). The file's EXIF description names a crew member as photographer; the name is not written here and is not shown or spoken; credits follow NASA's pages. Commercial use: NASA's terms allow use without further permission if no endorsement is stated or implied and the use does not mislead; whether a monetised film counts as commercial in NASA's sense is not decided here. Regions: US only, as for the other NASA rows. The archive's terms state no territorial limit and assert no copyright, but they are NASA's statement about its own material, not a legal position for each country, and the gate reads a listed region as cleared; IN, GB, SG, PH, TH and worldwide social platforms stay open until counsel for each region (or a NASA statement addressed to use there) establishes them. Not legal advice and not a clearance; the open items are listed in rights/nasa-iss071e067117-evidence.md section 8.",
+   "origin": "third_party_licensed",
+   "ownership_claim": "none_asserted"
+  },
+  {
    "id": "night-lights-commons",
    "kind": "data",
    "used_in": [
