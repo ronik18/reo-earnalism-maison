@@ -1121,3 +1121,5 @@ What the commit gets right, by probe: rules version 4 makes earlier decisions st
 hash-bound and its output digest must equal the row's bytes; a relabelled bridge row of any kind, up to three hops,
 now FAILs. No condition was loosened apart from the intended basis. The merge follows Codex's fix of CR4-02 and a
 re-run of M04, M06 and S01; this review clears no right and accepts no film.
+
+| Codex on the model-independence spec (comment 7838766453): failing to reject "worse" in a sign test is not proof of non-inferiority | Read against section 7 of `stack/model-independence-spec.md`: the first wording did exactly that | ACCEPTED and corrected at once: margin, one-sided bound and sample size are declared and frozen before the run; a hard gate allows zero violations by the candidate; anything short is INSUFFICIENT EVIDENCE. Codex accepts M1 to M4 and K2 for Phase 2 on registered paths, nothing starts before Phase 1 is complete. |

@@ -91,11 +91,17 @@ Paired and blind, reusing the benchmark tooling (`benchfixtures`, `benchrate`, `
   (sealed, never shown to the routes' prompts, the recipes or the intelligence ledger before the run). Verdicts
   come from the held-out set only. Accepted positives come only from productions that were actually accepted;
   rejected candidates are kept and labelled as negatives. Today no film is accepted, so no positive exists yet.
-- A candidate is `qualified` for a task type and profile only if, on the held-out set: no hard-gate failure
-  where the incumbent has none; on every mandatory dimension (quality, scientific accuracy or literary fidelity,
-  temporal continuity, rights handling, perceptual result, as the task type has them) the pairs in which it is
-  rated worse do not outnumber those in which it is rated better, with at least 12 packets and the exact sign
-  test of `benchplan` not showing it worse; and its checker-caught defect rate is not higher.
+- A candidate is `qualified` for a task type and profile only if, on the held-out set, all of these hold:
+  no hard quality, accuracy, rights or legal gate is violated by the candidate at all (zero, not "no more than the
+  incumbent"); on every mandatory dimension (quality, scientific accuracy or literary fidelity, temporal
+  continuity, rights handling, perceptual result, as the task type has them) non-inferiority is SHOWN, not merely
+  not refuted; and its checker-caught defect rate is not higher.
+- Non-inferiority is declared before the run and frozen with the fixture set: the margin per dimension (the
+  largest shortfall that would still be called equal), a one-sided confidence level, and the number of packets
+  that gives the test power to pass a truly equal route. The candidate passes a dimension only when the
+  one-sided bound on its shortfall lies inside the margin. Failing to show that it is worse proves nothing: a
+  small or noisy sample returns INSUFFICIENT EVIDENCE. (Corrected on Codex's review, 18 December: an earlier
+  wording accepted a route when a sign test did not show it worse.)
 - Anything short of that is INSUFFICIENT EVIDENCE and the route stays `unqualified`. A difficult case that only
   the premium route solves makes the task type, or that kind of packet, escalate; it is not averaged away.
 - Bharat at the Crossroads and Bicharak are Phase 3 tests of the whole system. They are not qualification
