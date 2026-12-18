@@ -1,0 +1,190 @@
+{
+  "schema": "eav.nasa-published-conditions-family/1",
+  "family": "BlueMarble2002 sea-ice visualization source and local composite",
+  "observed_at_utc": "2026-12-18T09:05:35.159667+00:00",
+  "authority": {
+    "url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7835617830",
+    "updated_at_utc": "2026-12-18T08:58:48Z",
+    "canonical_source_commit": "096e20ad38740ea1d7aecbb5494a69dfb56d292d",
+    "owner": "WS-E evidence only; principal writes Earth rights rows at integration."
+  },
+  "status": "BOUNDED_SOURCE_ASSESSMENT_COMPLETE; LOCAL_EXACT_DERIVATION_BINDING_PARTIAL",
+  "source_records": [
+    {
+      "source_id": "nasa-bluemarble2002-land-ocean-ice",
+      "source_media": {
+        "file_name": "land_ocean_ice_2048.tif",
+        "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+        "bytes": 2714554,
+        "dimensions": [
+          2048,
+          1024
+        ],
+        "mode": "RGBX",
+        "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+        "verification": "File hash and image header only; pixels not regenerated."
+      },
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "source_page_sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "source_locator": "Land/ocean/ice product family; current page JPEG preview/product-detail link; exact TIFF URL/hash constants in derive_sea_ice.py.",
+      "source_name_precision": "This is a land/ocean/ice RGBX visualization. The rendered sea-ice overlay is extracted from its bright neutral northern pixels; it is not a separate measured June 2004 sea-ice dataset.",
+      "historical_retrieval_at_utc": null,
+      "timestamp_limit": "Original exact acquisition UTC not found; actual TIFF hash and dimensions reverified now.",
+      "published_conditions": {
+        "terms_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+        "item_credit_page_sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+        "credit_line_proposed": "NASA Goddard Space Flight Center; BlueMarble2002, Reto St\u00f6ckli and Robert Simmon. Modified sea-ice visualization by Earnalism.",
+        "credit_basis": "Official page names NASA GSFC, Reto St\u00f6ckli(image) and Robert Simmon(enhancements), plus data/technical contributors; general NASA guidelines ask source acknowledgement. No unique standalone sea-ice credit sentence was found.",
+        "condition_scope": "NASA-only published-use assessment of this identified source; no worldwide-public-domain or exclusivity claim.",
+        "item_page_availability_statement": "The official2002 collection page offers these images freely to educators, scientists, museums and the public. This availability statement is read together with NASA media-use conditions; it is not relabelled an unconditional worldwide public-domain dedication."
+      }
+    }
+  ],
+  "local_derivative": {
+    "media": {
+      "file_name": "day_8192_june_ice.png",
+      "sha256": "ebaa98fc161489c9a200b96296f1d3c36dbc9650692da274984dd96dd499ef45",
+      "bytes": 21187151,
+      "dimensions": [
+        8192,
+        4096
+      ],
+      "mode": "RGB",
+      "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+      "verification": "File hash and image header only; pixels not regenerated."
+    },
+    "use_in_current_MV3": "Not used by the current January-day/cloud-TIFF MV3 run.",
+    "canonical_producer_distinction": "Principal reported a separate canonical June-ice PNG prefix a3d25.... It is not declared byte-identical to local ebaa98fc..., and its own production manifest must bind that canonical derivative.",
+    "recipe": {
+      "repository_path": "docs/media-studio/render/derive_sea_ice.py",
+      "sha256": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887",
+      "bytes": 4784,
+      "steps": [
+        "Verify source TIFF bytes/hash/size against pinned constants.",
+        "Select source 2048 pixels whose minimum RGB channel>=200, channel spread<=40 and latitude>=50degreesN.",
+        "Bilinearly upsample binary coverage and source RGB to8192 \u00d7 4096, wrapping longitude and clamping latitude.",
+        "Multiply coverage by a January-day-derived heuristic water mask; composite June 2004 RGB*(1-c)+2002 ice RGB*c, round to8-bit PNG."
+      ],
+      "physical_limit": "Mixes a2002 visualization with aJune 2004 base and aJanuary-derived water mask. Not a measured June ice extent or climate forecast."
+    },
+    "dependencies": [
+      {
+        "source": "nasa-bmng-200406",
+        "record": "nasa-daymaps-published-conditions-20261218.json",
+        "local_working_copy": {
+          "file_name": "day_8192_june.png",
+          "sha256": "1a225cbc4cf7603ce99792e8845cb1f9473072f0306288fe20a8397b78bb96ac",
+          "bytes": 21075955,
+          "dimensions": [
+            8192,
+            4096
+          ],
+          "mode": "RGB",
+          "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+          "verification": "File hash and image header only; pixels not regenerated."
+        }
+      },
+      {
+        "water_mask_candidates": [
+          {
+            "file_name": "water_mask.png",
+            "sha256": "482bd732fa34da65abe1da925df12c8d35b789f997ff66d718b28f19fcff1aec",
+            "bytes": 1630384,
+            "dimensions": [
+              8192,
+              4096
+            ],
+            "mode": "L",
+            "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+            "verification": "File hash and image header only; pixels not regenerated.",
+            "variant": "Original local preparation water mask"
+          },
+          {
+            "file_name": "water_mask.png",
+            "sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+            "bytes": 1630758,
+            "dimensions": [
+              8192,
+              4096
+            ],
+            "mode": "L",
+            "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+            "verification": "File hash and image header only; pixels not regenerated.",
+            "variant": "Later patched/pinned local water mask"
+          }
+        ],
+        "recipe": {
+          "repository_path": "docs/media-studio/render/derive_water_mask.py",
+          "sha256": "0b02442a2363caaaf99632bb4d373758bab7de72735f2982929720482e155c0e",
+          "bytes": 2387,
+          "limit": "Colour heuristic plus0.75px box blur, not a surveyed coastline; later local patch is a distinct candidate."
+        }
+      }
+    ],
+    "exact_local_binding_status": "UNVERIFIED which of the two local water-mask variants fed this exactebaa98fc PNG. No timestamp inference or re-derivation performed.",
+    "lineage_gap_disposition": "Principal retains canonical producer-lineage ownership. This local pixel-input gap does not establish a new copyright-permission requirement for the independently verified NASA source."
+  },
+  "family_assessment": {
+    "status": "PUBLISHED_CONDITIONS_ASSESSMENT; FINAL_USE_CHECKS_PENDING",
+    "provider": "NASA",
+    "origin_recommendation": "third_party_published_conditions",
+    "ownership_claim_recommendation": "none_asserted",
+    "use_case_assessed": "COMMERCIAL_EDITORIAL: informational source-derived imagery within an original monetized educational film; apply the stricter nonendorsement conditions.",
+    "permission_basis": "NASA published media guidelines permit factual informational use with acknowledgement and no implied endorsement. Commercial uses must not imply endorsement; protected identifiers and third-party works are separate.",
+    "territory_assessment": "Published informational-use permission contains no territorial restriction; supports conditional worldwide online-distribution assessment of the identified NASA layer. This is not a worldwide public-domain assertion or a guarantee about every jurisdiction.",
+    "not_established": [
+      "Exclusive ownership or an Earnalism right to register NASA source imagery in Content ID.",
+      "NASA endorsement, permission to use protected insignia or unrelated third-party works.",
+      "Clearance of the full film, soundtrack, people, captions, promotional assets or other sources.",
+      "Final scientific/creative/reference acceptance or proof that an edited visualization is an observed contemporary photograph."
+    ],
+    "actual_final_use_checks": [
+      "Bind the exact source/derivative row hashes and full private terms snapshot in the existing gate.",
+      "Include the specified source credit and state material transformations without implying NASA endorsement.",
+      "Check actual final imagery, captions and description as informational/editorial content; separately assess any promotional thumbnail/advertisement rather than assuming coverage.",
+      "Represent the actual worldwide social scope; do not substitute website geography or invent geoblocking."
+    ],
+    "not_required_by_this_evidence": "No evidence here establishes a need for a new NASA licence application, an owner reclassification question, or separate per-country counsel as a routine prerequisite. Genuine identified third-party/permission conflicts still require disposition."
+  },
+  "source_condition_evidence": [
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "bytes": 332226,
+      "retrieved_at_utc": "2026-12-18T08:21:12.653503+00:00",
+      "locator": "Land/ocean/ice source product; Credits section",
+      "reuse": "Existing cloud-provenance snapshot, already included in private evidence-v2."
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "retrieved_at_utc": "2026-12-18T07:02:33Z",
+      "timestamp_source": "Existing WS-F catalogue/root receipt; reused snapshot, not a new fetch.",
+      "locator": "NASA Images and Media Usage Guidelines; factual informational-use permission, acknowledgement, commercial-use/nonendorsement and third-party clauses",
+      "reuse": "Already transferred in private evidence-v2; do not duplicate-capture."
+    }
+  ],
+  "actual_final_use_checks": [
+    "Credit the2002 NASA source andJune 2004 BMNG base; acknowledge modification.",
+    "Avoid describing the overlay as observedJune 2004 ice extent, actual stopping-Earth prediction or an untouched NASA image.",
+    "Bind whichever canonical derivative is actually used to its own production manifest and exact source hashes; do not substitute the local candidate.",
+    "Apply the existing final-scene, scientific, rights and publication gates; this record supplies source evidence only."
+  ],
+  "safeguards": {
+    "original_media_downloads": 0,
+    "new_derivations": 0,
+    "renders": 0,
+    "paid_calls": 0,
+    "rights_or_shared_state_edits": 0,
+    "clearance_or_exclusivity_claim": false
+  },
+  "root_independent_review": {
+    "at": "2026-12-18T09:13:18.970906+00:00",
+    "reviewer": "Codex root after separate source collection",
+    "verified": "JSON parsed;5newrawsnapshot hashes andcreditlocators independentlychecked; source-family/variant/transform distinctions read. No newmedia generation or legal/releasePASS.",
+    "copy_policy_interpretation": "Verified NASA-work reproduction, direct-host provenance, mechanical copy/derivative and copyrightpermission are distinct. Principal applies exact existing NASA-source wording to the actual asset; do not invent a new owner approval or rerender requirement merely for a verified mechanical copy. Escalate only an express download-host-only restriction or a concrete unverified/change in source rights.",
+    "release_limits": "Actualsource-to-usedasset binding, truthfuldates/transformcredits, final-frame/scientificreview and allotherfilmrights remainrequired. R04/PL11stopped; rejectedcandidate sources are not automaticallyfinal-usedassets."
+  }
+}

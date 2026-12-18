@@ -1,0 +1,14 @@
+{
+  "schema": "eav.private-transfer-request/1",
+  "name": "nasa-source-conditions-evidence",
+  "method": "PUT",
+  "sha256": "c6a7fe940704e181e68f0f087f3b1849d812c03ec92fee8a49343897d311bd83",
+  "bytes": 227375,
+  "members": 10,
+  "certificate": "transfer-recipient-nasa-source-20261218.crt",
+  "certificate_sha256": "97578a7502b610224d1f01cf2d7a2217c7e7e0daee05b63b0abc7960997b6454",
+  "contains_credentials": false,
+  "contains_private_reference_or_media_images": false,
+  "destination": "Existing private store only; returnoneCMSencryptedentry, noplaintextsignedlinks",
+  "status": "READY_FOR_PRIVATE_HANDOFF"
+}

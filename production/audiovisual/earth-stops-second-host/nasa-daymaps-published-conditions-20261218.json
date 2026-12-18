@@ -1,0 +1,211 @@
+{
+  "schema": "eav.nasa-published-conditions-family/1",
+  "family": "BlueMarbleNextGeneration day maps",
+  "observed_at_utc": "2026-12-18T09:05:35.159667+00:00",
+  "authority": {
+    "url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7835617830",
+    "updated_at_utc": "2026-12-18T08:58:48Z",
+    "canonical_source_commit": "096e20ad38740ea1d7aecbb5494a69dfb56d292d",
+    "owner": "WS-E evidence only; principal writes Earth rights rows at integration."
+  },
+  "status": "BOUNDED_SOURCE_ASSESSMENT_COMPLETE; NOT_A_RELEASE_DECISION",
+  "source_records": [
+    {
+      "source_id": "nasa-bmng-200401",
+      "source_month": "January 2004",
+      "source_media": {
+        "file_name": "world.200401.3x21600x10800.jpg",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "bytes": 23716627,
+        "dimensions": [
+          21600,
+          10800
+        ],
+        "mode": "RGB",
+        "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+        "verification": "File hash and image header only; pixels not regenerated."
+      },
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+      "mirror_status": "Direct official NASA asset bytes matching the existing fetch recipe; not a Commons thumbnail.",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "source_page_sha256": "bb92a2203b9460f6ce97a49390a71129386592ec0e1e8c84d7fb914c308667cc",
+      "source_locator": "January / Global /21600 \u00d7 10800 JPEG link",
+      "published_conditions": {
+        "terms_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+        "item_credit_page_sha256": "fb44299f99ca1729f4a6846d2b58cc38a2289321fdf1a9448c8f08a7f7f65f20",
+        "item_credit_locator": "Credits",
+        "credit_line_requested": "NASA Earth Observatory",
+        "creator_credit": "Reto St\u00f6ckli, NASA Earth Observatory/NASA Goddard Space Flight Center",
+        "condition_scope": "Item-specific credit request plus general NASA published conditions; no separate item-specific restrictive licence found in these pages."
+      },
+      "historical_original_retrieval_at_utc": null,
+      "timestamp_limit": "Exact prior image retrieval timestamp is not in the located receipt; current file verification and new page fetch times are distinct.",
+      "local_derived_working_copy": {
+        "file_name": "day_8192.png",
+        "sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+        "bytes": 21904687,
+        "dimensions": [
+          8192,
+          4096
+        ],
+        "mode": "RGB",
+        "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+        "verification": "File hash and image header only; pixels not regenerated."
+      },
+      "transform": {
+        "repository_path": "docs/media-studio/render/derive_day_8k.py",
+        "sha256": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15",
+        "bytes": 4338,
+        "evidence": "Private copy pinned by all-4k-plates-20261218.json source_code; actual implementation read, no rerun.",
+        "steps": [
+          "Decode the21600 \u00d7 10800 NASA JPEG as RGB.",
+          "repair_seam: replace bright high-Arctic wedge/top-row pixels using row medians and crossfade40source pixels at both longitude edges; this changes source pixels.",
+          "Pad675wrapped source columns on each side, Lanczos resize to8704\u00d74096, crop256output columns each side to8192 \u00d7 4096.",
+          "Save8-bit RGB PNG at compression level6; no second JPEG generation."
+        ],
+        "prose_correction": "The script header describes only a downscale/no-colour-change operation; its executable main also calls repair_seam. This record follows the actual implementation.",
+        "limitations": [
+          "Seam repair is a documented visual correction, not a new satellite observation or untouched original.",
+          "File hashes depend on encoder/library versions; different PNG hashes are not assumed decoded-identical.",
+          "No new derivation was executed for this assessment."
+        ]
+      },
+      "derived_lineage_evidence": "Existing source hash pins and private recipe; January output hash also appears in the historical derive-day command log. June per-run execution manifest is not independently located here.",
+      "canonical_binding_limit": "Local derivative file is inventoried, not silently equated to any different canonical producer PNG hash. Principal binds the actual final asset/lineage at integration.",
+      "classification": "Monthly composite visualization, not a real-time unmodified photograph or a physical simulation of Earth stopping."
+    },
+    {
+      "source_id": "nasa-bmng-200406",
+      "source_month": "June 2004",
+      "source_media": {
+        "file_name": "world.200406.3x21600x10800.jpg",
+        "sha256": "282608580a290723655bfbe917e69ea2f93f4da068dfa96ff4a152b1c6ec36be",
+        "bytes": 21793655,
+        "dimensions": [
+          21600,
+          10800
+        ],
+        "mode": "RGB",
+        "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+        "verification": "File hash and image header only; pixels not regenerated."
+      },
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/june/world.200406.3x21600x10800.jpg",
+      "mirror_status": "Direct official NASA asset bytes matching the existing fetch recipe; not a Commons thumbnail.",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "source_page_sha256": "bb92a2203b9460f6ce97a49390a71129386592ec0e1e8c84d7fb914c308667cc",
+      "source_locator": "June / Global /21600 \u00d7 10800 JPEG link",
+      "published_conditions": {
+        "terms_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+        "item_credit_page_sha256": "fb44299f99ca1729f4a6846d2b58cc38a2289321fdf1a9448c8f08a7f7f65f20",
+        "item_credit_locator": "Credits",
+        "credit_line_requested": "NASA Earth Observatory",
+        "creator_credit": "Reto St\u00f6ckli, NASA Earth Observatory/NASA Goddard Space Flight Center",
+        "condition_scope": "Item-specific credit request plus general NASA published conditions; no separate item-specific restrictive licence found in these pages."
+      },
+      "historical_original_retrieval_at_utc": null,
+      "timestamp_limit": "Exact prior image retrieval timestamp is not in the located receipt; current file verification and new page fetch times are distinct.",
+      "local_derived_working_copy": {
+        "file_name": "day_8192_june.png",
+        "sha256": "1a225cbc4cf7603ce99792e8845cb1f9473072f0306288fe20a8397b78bb96ac",
+        "bytes": 21075955,
+        "dimensions": [
+          8192,
+          4096
+        ],
+        "mode": "RGB",
+        "verified_at_utc": "2026-12-18T09:05:35.159667+00:00",
+        "verification": "File hash and image header only; pixels not regenerated."
+      },
+      "transform": {
+        "repository_path": "docs/media-studio/render/derive_day_8k.py",
+        "sha256": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15",
+        "bytes": 4338,
+        "evidence": "Private copy pinned by all-4k-plates-20261218.json source_code; actual implementation read, no rerun.",
+        "steps": [
+          "Decode the21600 \u00d7 10800 NASA JPEG as RGB.",
+          "repair_seam: replace bright high-Arctic wedge/top-row pixels using row medians and crossfade40source pixels at both longitude edges; this changes source pixels.",
+          "Pad675wrapped source columns on each side, Lanczos resize to8704\u00d74096, crop256output columns each side to8192 \u00d7 4096.",
+          "Save8-bit RGB PNG at compression level6; no second JPEG generation."
+        ],
+        "prose_correction": "The script header describes only a downscale/no-colour-change operation; its executable main also calls repair_seam. This record follows the actual implementation.",
+        "limitations": [
+          "Seam repair is a documented visual correction, not a new satellite observation or untouched original.",
+          "File hashes depend on encoder/library versions; different PNG hashes are not assumed decoded-identical.",
+          "No new derivation was executed for this assessment."
+        ]
+      },
+      "derived_lineage_evidence": "Existing source hash pins and private recipe; January output hash also appears in the historical derive-day command log. June per-run execution manifest is not independently located here.",
+      "canonical_binding_limit": "Local derivative file is inventoried, not silently equated to any different canonical producer PNG hash. Principal binds the actual final asset/lineage at integration.",
+      "classification": "Monthly composite visualization, not a real-time unmodified photograph or a physical simulation of Earth stopping."
+    }
+  ],
+  "family_assessment": {
+    "status": "PUBLISHED_CONDITIONS_ASSESSMENT; FINAL_USE_CHECKS_PENDING",
+    "provider": "NASA",
+    "origin_recommendation": "third_party_published_conditions",
+    "ownership_claim_recommendation": "none_asserted",
+    "use_case_assessed": "COMMERCIAL_EDITORIAL: informational source-derived imagery within an original monetized educational film; apply the stricter nonendorsement conditions.",
+    "permission_basis": "NASA published media guidelines permit factual informational use with acknowledgement and no implied endorsement. Commercial uses must not imply endorsement; protected identifiers and third-party works are separate.",
+    "territory_assessment": "Published informational-use permission contains no territorial restriction; supports conditional worldwide online-distribution assessment of the identified NASA layer. This is not a worldwide public-domain assertion or a guarantee about every jurisdiction.",
+    "not_established": [
+      "Exclusive ownership or an Earnalism right to register NASA source imagery in Content ID.",
+      "NASA endorsement, permission to use protected insignia or unrelated third-party works.",
+      "Clearance of the full film, soundtrack, people, captions, promotional assets or other sources.",
+      "Final scientific/creative/reference acceptance or proof that an edited visualization is an observed contemporary photograph."
+    ],
+    "actual_final_use_checks": [
+      "Bind the exact source/derivative row hashes and full private terms snapshot in the existing gate.",
+      "Include the specified source credit and state material transformations without implying NASA endorsement.",
+      "Check actual final imagery, captions and description as informational/editorial content; separately assess any promotional thumbnail/advertisement rather than assuming coverage.",
+      "Represent the actual worldwide social scope; do not substitute website geography or invent geoblocking."
+    ],
+    "not_required_by_this_evidence": "No evidence here establishes a need for a new NASA licence application, an owner reclassification question, or separate per-country counsel as a routine prerequisite. Genuine identified third-party/permission conflicts still require disposition."
+  },
+  "source_condition_evidence": [
+    {
+      "file": "nasa-bmng-base-map.html",
+      "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "retrieved_at_utc": "2026-12-18T09:01:32.498408+00:00",
+      "http_status": 200,
+      "bytes": 384483,
+      "sha256": "bb92a2203b9460f6ce97a49390a71129386592ec0e1e8c84d7fb914c308667cc"
+    },
+    {
+      "file": "nasa-bmng-overview.html",
+      "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+      "retrieved_at_utc": "2026-12-18T09:02:06.772516+00:00",
+      "http_status": 200,
+      "bytes": 372307,
+      "sha256": "fb44299f99ca1729f4a6846d2b58cc38a2289321fdf1a9448c8f08a7f7f65f20"
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "retrieved_at_utc": "2026-12-18T07:02:33Z",
+      "timestamp_source": "Existing WS-F catalogue/root receipt; reused snapshot, not a new fetch.",
+      "locator": "NASA Images and Media Usage Guidelines; factual informational-use permission, acknowledgement, commercial-use/nonendorsement and third-party clauses",
+      "reuse": "Already transferred in private evidence-v2; do not duplicate-capture."
+    }
+  ],
+  "scope_limits": [
+    "January and June are separate original sources, with separate exact raw hashes.",
+    "This record does not adopt/regrade/re-render either map, alter rights rows or certify source superiority.",
+    "Historical retrieval-time and local/canonical derivative-lineage gaps are metadata gaps, not invented copyright-permission requirements."
+  ],
+  "safeguards": {
+    "original_media_downloads": 0,
+    "new_derivations": 0,
+    "renders": 0,
+    "paid_calls": 0,
+    "rights_or_shared_state_edits": 0,
+    "clearance_or_exclusivity_claim": false
+  },
+  "root_independent_review": {
+    "at": "2026-12-18T09:13:18.970906+00:00",
+    "reviewer": "Codex root after separate source collection",
+    "verified": "JSON parsed;5newrawsnapshot hashes andcreditlocators independentlychecked; source-family/variant/transform distinctions read. No newmedia generation or legal/releasePASS.",
+    "copy_policy_interpretation": "Verified NASA-work reproduction, direct-host provenance, mechanical copy/derivative and copyrightpermission are distinct. Principal applies exact existing NASA-source wording to the actual asset; do not invent a new owner approval or rerender requirement merely for a verified mechanical copy. Escalate only an express download-host-only restriction or a concrete unverified/change in source rights.",
+    "release_limits": "Actualsource-to-usedasset binding, truthfuldates/transformcredits, final-frame/scientificreview and allotherfilmrights remainrequired. R04/PL11stopped; rejectedcandidate sources are not automaticallyfinal-usedassets."
+  }
+}

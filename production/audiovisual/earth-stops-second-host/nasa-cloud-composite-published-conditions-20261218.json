@@ -1,0 +1,306 @@
+{
+  "schema": "eav.nasa-published-conditions-family/1",
+  "at_utc": "2026-12-18T09:06:27.044595+00:00",
+  "reviewer": "Codex WS-E, public-source/byte-provenance assessment; not legal clearance",
+  "principal_request": {
+    "url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7835617830",
+    "canonical_commit": "096e20ad38740ea1d7aecbb5494a69dfb56d292d",
+    "authority_scope": "Principal requests bounded source-specific conditions evidence; principal fills rights rows at integration."
+  },
+  "status": "SOURCE_CONDITIONS_ASSESSED_FINAL_CANDIDATE_NOT_APPROVED",
+  "is_release_decision": false,
+  "commercial_classification": "COMMERCIAL_EDITORIAL (stricter case assumed; no monetization/subscription question needed)",
+  "account_or_model_subscription": "N/A: these are published NASA data/image works, not provider/model generations",
+  "shared_conditions": [
+    {
+      "id": "NASA-C1",
+      "requirement": "Use source imagery factually and avoid misleading attribution or implied NASA endorsement.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C2",
+      "requirement": "Acknowledge NASA and preserve the source-specific contributor credits below.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C3",
+      "requirement": "Review any specifically marked third-party copyright, identifiable person or protected identifier separately.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C4",
+      "requirement": "Commercial editorial use is the assessed case; advertising/merchandise and new generative uses are outside this assessment.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    }
+  ],
+  "territory_assessment": {
+    "assessment": "SUPPORTS_CONDITIONAL_WORLDWIDE_COMMERCIAL_EDITORIAL_USE_OF_THE_IDENTIFIED_NASA_WORK",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "platforms": [
+      "youtube",
+      "instagram"
+    ],
+    "territories": [],
+    "reason": "The read published-use conditions state no geographical restriction for the described editorial reuse. This is a bounded conditions assessment, not a worldwide public-domain determination, signed licence, indemnity or complete-film clearance. No source requirement for country-by-country counsel was identified.",
+    "integration": "Principal records actual named hash-bound rights/scope decisions and final conditions; this record supplies no machine/legal PASS."
+  },
+  "general_limits": [
+    "No exclusive copyright claim, Content ID registration or blanket ownership of NASA material.",
+    "No NASA approval, sponsorship or endorsement is implied. Source credit is factual acknowledgement.",
+    "Published source conditions do not establish scientific accuracy of an inferred map, optical realism, current observations, final AV acceptance or all other film rights.",
+    "No new media download, render, source substitution or source/rights adoption occurs in this evidence task."
+  ],
+  "source_modification_or_render": false,
+  "rights_ledger_changes": false,
+  "source_snapshots_in_git": false,
+  "family": "Blue Marble2002 composite and cloud layers",
+  "source_evidence": [
+    {
+      "id": "nasa-media-guidelines-334560d5",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "retrieved_at_utc": "2026-12-18T07:02:33.987054+00:00",
+      "reused_existing_private_snapshot": true,
+      "locator": "NASA Images and Media Usage Guidelines: informational/factual use, COMMERCIAL USE, identifiable persons, SI Applications",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "raw_in_git": false
+    },
+    {
+      "id": "nasa-blue-marble-2002-bd16f5d5",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "bytes": 332226,
+      "retrieved_at_utc": "2026-12-18T08:21:12.653503+00:00",
+      "reused_existing_private_snapshot": true,
+      "locator": "Introduction, product links, Credits; published26May2002",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "raw_in_git": false
+    },
+    {
+      "id": "commons-cloud-oldid1273566804-c18475e7",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
+      "sha256": "c18475e7a7c2841a0fa083dcc1d23c300ddc3d28bb7f21d90841ddb76ef2f8bc",
+      "bytes": 106971,
+      "retrieved_at_utc": "2026-12-18T08:21:12.653088+00:00",
+      "reused_existing_private_snapshot": true,
+      "locator": "Summary, NASA creation/credits, JPEG90% description, Licensing, File history",
+      "source_class": "PINNED_COMMUNITY_FILE_PAGE_NOT_WORLDWIDE_RIGHTS_AUTHORITY",
+      "raw_in_git": false
+    }
+  ],
+  "existing_DAG_record": {
+    "record": "production/audiovisual/earth-stops-second-host/cloud-composite-provenance-20261218.json",
+    "sha256": "bc45b83a2664e646ff656dd09fcf710db9afd78d052e68c774d27750112b6ae0",
+    "bytes": 14631
+  },
+  "credit_blocks": [
+    {
+      "id": "bm2002-source-credit",
+      "source_evidence_id": "nasa-blue-marble-2002-bd16f5d5",
+      "institution": "NASA Goddard Space Flight Center",
+      "image_credit": "Reto St\u00f6ckli (land surface, shallow water, clouds)",
+      "enhancements_credit": "Robert Simmon (ocean color, compositing,3D globes,animation)",
+      "data_support": [
+        "MODIS Land Group",
+        "MODIS Science Data Support Team",
+        "MODIS Atmosphere Group",
+        "MODIS Ocean Group"
+      ],
+      "additional_data": [
+        "USGS EROS Data Center (topography)",
+        "USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica)",
+        "Defense Meteorological Satellite Program (city lights)"
+      ],
+      "use": "Preserve relevant published source credits in description/end credits; these named contributors are source attribution, not an assertion they endorse this production.",
+      "suggested_transformed_credit": "Earth/cloud visualization by Earnalism, derived from NASA GSFC Blue Marble2002 data; image Reto St\u00f6ckli, enhancements Robert Simmon. See source contributor credits. NASA does not endorse this production.",
+      "exact_wording_limit": "The source lists credits; it does not prescribe this suggested Earnalism sentence verbatim. Do not import astronaut-archive courtesy wording into this unrelated source family."
+    }
+  ],
+  "source_items": [
+    {
+      "id": "composite-jpeg",
+      "identity": "BlueMarble2002 land/ocean/ice/cloud composite; Commons page declares JPEG compression at90% quality.",
+      "file_name": "Land_ocean_ice_cloud_hires.jpg",
+      "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+      "bytes": 10240470,
+      "dimensions": [
+        8192,
+        4096
+      ],
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
+      "historical_media_retrieval_at_utc": null,
+      "media_pin_basis": "Existing three-input DAG and prior local verification, not a new download. Exact historic retrieval timestamp remains unrecorded.",
+      "actual_DAG_role": "High-resolution cloud-bearing composite used for residual-detail estimation, not a directly observed cloud mask.",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NASA-C4"
+      ],
+      "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "source_page_snapshot_sha256": "c18475e7a7c2841a0fa083dcc1d23c300ddc3d28bb7f21d90841ddb76ef2f8bc",
+      "credit_block": "bm2002-source-credit",
+      "third_party_notice_check": "NASA collection credits its data/visualization contributors and states public availability; no image-specific third-party copyright restriction was identified in the read source body. Contributor names alone are not treated as a separate permission prerequisite. Protected marks/personality and any later actual notice remain separate.",
+      "assessment": "SUPPORTS_PUBLISHED_CONDITIONS_ROUTE_FOR_IDENTIFIED_NASA_WORK",
+      "limits": [
+        "Commons declares US-only PD-USNASA; that label is not a worldwide grant. The assessed use authority is the identified NASA work\u2019s published conditions.",
+        "Commons describes JPEG90% conversion. Its file is not byte/pixel-identical to the separate NASA2048 TIFF reference; do not call it native NASA8192 cloud-only data.",
+        "Principal must retain the actual reproduction/transform path and resolve application of the existing NASA-source-only production instruction; this permission assessment neither waives that instruction nor demands new country counsel."
+      ],
+      "origin": "NASA-work reproduction via Wikimedia Commons, not direct NASA-hosted original bytes",
+      "copy_layer_status": "COPY_CHAIN_KNOWN; OWNER_NASA_ONLY_ADOPTION_NOT_DECIDED_HERE"
+    },
+    {
+      "id": "nasa-clear-composite",
+      "identity": "NASA BlueMarble2002 clear land/ocean/ice reference,2048\u00d71024.",
+      "file_name": "land_ocean_ice_2048.tif",
+      "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+      "bytes": 2714554,
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "historical_media_retrieval_at_utc": null,
+      "media_pin_basis": "Existing three-input DAG and prior local verification, not a new download. Exact historic retrieval timestamp remains unrecorded.",
+      "actual_DAG_role": "Upsampled clear composite, supplying the least-reflective-channel baseline.",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NASA-C4"
+      ],
+      "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "source_page_snapshot_sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "credit_block": "bm2002-source-credit",
+      "third_party_notice_check": "NASA collection credits its data/visualization contributors and states public availability; no image-specific third-party copyright restriction was identified in the read source body. Contributor names alone are not treated as a separate permission prerequisite. Protected marks/personality and any later actual notice remain separate.",
+      "assessment": "SUPPORTS_PUBLISHED_CONDITIONS_ROUTE_FOR_IDENTIFIED_NASA_WORK",
+      "limits": [
+        "This clear land/ocean/ice composite is a reference input to cloud estimation, not a cloud mask. Its sea-ice use is assessed in the coordination agent\u2019s separate record.",
+        "Preserve this exact input hash when binding the three-input derived product; no 2004/modern observation date is inferred."
+      ]
+    },
+    {
+      "id": "nasa-cloud-base",
+      "identity": "NASA BlueMarble cloud composite,2048\u00d71024; original serialized RGB with all three decoded channels equal, verified locally.",
+      "file_name": "cloud_combined_2048.tif",
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "bytes": 2687040,
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "historical_media_retrieval_at_utc": null,
+      "media_pin_basis": "Existing three-input DAG and prior local verification, not a new download. Exact historic retrieval timestamp remains unrecorded.",
+      "actual_DAG_role": "Authoritative low-resolution cloud coverage base retained; high-resolution detail is gated onto this base.",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NASA-C4"
+      ],
+      "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "source_page_snapshot_sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "credit_block": "bm2002-source-credit",
+      "third_party_notice_check": "NASA collection credits its data/visualization contributors and states public availability; no image-specific third-party copyright restriction was identified in the read source body. Contributor names alone are not treated as a separate permission prerequisite. Protected marks/personality and any later actual notice remain separate.",
+      "assessment": "SUPPORTS_PUBLISHED_CONDITIONS_ROUTE_FOR_IDENTIFIED_NASA_WORK",
+      "limits": [
+        "NASA describes a historical cloud composite using visible imagery from two days and polar thermal infrared from a third; exact cloud acquisition dates are not supplied by the read collection text.",
+        "2048 source coverage is not measured cloud-top height and must not be described as native8192 detail."
+      ]
+    }
+  ],
+  "reference_only_source": {
+    "id": "nasa-land-ocean-ice-cloud-2048-reference",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.tif",
+    "sha256": "147d36c3392888b8de391222c961511e2109e68f082835668c00157d85a822dc",
+    "bytes": 3987426,
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "source_page_snapshot_sha256": "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+    "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "conditions_refs": [
+      "NASA-C1",
+      "NASA-C2",
+      "NASA-C3",
+      "NASA-C4"
+    ],
+    "credit_block": "bm2002-source-credit",
+    "use_status": "REFERENCE_COMPARISON_ONLY_NOT_A_FOURTH_DERIVATION_INPUT",
+    "comparison_limit": "Existing comparison supports identification of the same NASA composition; differing-resolution/recompressed pixels are not asserted identical."
+  },
+  "derived_used_or_candidate_assets": [
+    {
+      "id": "cloud-cover-estimate-8192",
+      "file_aliases": [
+        "clouds_composite_8192.png",
+        "cloud_derived_8192.png"
+      ],
+      "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+      "bytes": 16539466,
+      "dimensions": [
+        8192,
+        4096
+      ],
+      "mode": "L",
+      "source_ids": [
+        "composite-jpeg",
+        "nasa-clear-composite",
+        "nasa-cloud-base"
+      ],
+      "derivation_recipe": {
+        "name": "eav-r04-proof-20261218.py",
+        "sha256": "cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
+        "bytes": 5998,
+        "located_privately": true,
+        "execution_in_this_task": false,
+        "validation": "Script read and hash matched historical proof receipt; media hashes verified, derivation not independently rerun."
+      },
+      "transform_summary": "Clear-image residual estimated from the composite, gated onto the upsampled2048 cloud base; quantized single-channel PNG. Detailed three-input equations and verification are in the pinned existing DAG record.",
+      "truthful_identity": "Earnalism-derived cloud-cover estimate; not an original NASA8192 cloud-only product or a measured cloud-top-height field.",
+      "credit_block": "bm2002-source-credit",
+      "required_transform_disclosure": "Identify the derived estimate and renderer as Earnalism work based on NASA data. Never credit generated/inferred detail as a NASA observation.",
+      "current_quality_disposition": "MATCHED_R04_BELOW_REFERENCE; NOT_ACCEPTED",
+      "provenance_vs_quality": "Rights-source assessment does not cure coastline/land leakage, edge morphology or glint defects recorded by the principal."
+    },
+    {
+      "id": "raw-cloud2048-in-shader",
+      "source_ids": [
+        "nasa-cloud-base"
+      ],
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "use_status": "Canonical096e20ad ledger says cloud layer of Earth renders; principal binds actual final shot dependency list.",
+      "transform_summary": "Documented grey-to-cover curve and render appearance are derived display operations; final output remains separately reviewed.",
+      "credit_block": "bm2002-source-credit"
+    }
+  ],
+  "stop_instruction": {
+    "status": "STOP_ALL_FURTHER_R04_OR_PL11_RENDERS",
+    "source_comment": "7835617830",
+    "matched_proof_sha256": "2e288c3e61176767f9996d7da998d7b97e414fa6fbbc359a3923a0058e0ae4a9",
+    "review_result": "BELOW",
+    "no_processing_approval_inferred": true,
+    "photographic_replacement_research": "Principal-owned; outside this task."
+  },
+  "unobtained_source": {
+    "id": "native-nasa-cloud8192",
+    "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.tif",
+    "sha256": null,
+    "status": "NOT_OBTAINED_NOT_AN_INPUT; no repeat request in this task"
+  },
+  "root_independent_review": {
+    "at": "2026-12-18T09:13:18.970906+00:00",
+    "reviewer": "Codex root after separate source collection",
+    "verified": "JSON parsed;5newrawsnapshot hashes andcreditlocators independentlychecked; source-family/variant/transform distinctions read. No newmedia generation or legal/releasePASS.",
+    "copy_policy_interpretation": "Verified NASA-work reproduction, direct-host provenance, mechanical copy/derivative and copyrightpermission are distinct. Principal applies exact existing NASA-source wording to the actual asset; do not invent a new owner approval or rerender requirement merely for a verified mechanical copy. Escalate only an express download-host-only restriction or a concrete unverified/change in source rights.",
+    "release_limits": "Actualsource-to-usedasset binding, truthfuldates/transformcredits, final-frame/scientificreview and allotherfilmrights remainrequired. R04/PL11stopped; rejectedcandidate sources are not automaticallyfinal-usedassets."
+  }
+}

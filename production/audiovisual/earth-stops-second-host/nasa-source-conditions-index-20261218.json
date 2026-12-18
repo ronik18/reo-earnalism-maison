@@ -1,0 +1,71 @@
+{
+  "schema": "eav.nasa-source-conditions-index/1",
+  "at": "2026-12-18T09:13:18.970906+00:00",
+  "principal_request": 7835617830,
+  "source_code_branch": "codex/earth-support-20261217",
+  "records": [
+    {
+      "path": "production/audiovisual/earth-stops-second-host/nasa-daymaps-published-conditions-20261218.json",
+      "sha256": "258e6c87cf9304e773a7597f6e4ccadd96ce49952b78fa025b9039e44a0335af",
+      "bytes": 14253
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/nasa-seaice-published-conditions-20261218.json",
+      "sha256": "b823fdf47010e36445af61825c99f36fafa18977a777e9ef86600b011fdc7397",
+      "bytes": 12277
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/nasa-cloud-composite-published-conditions-20261218.json",
+      "sha256": "7213edb61a4db9747ec9480bce87aaa56bf3b696247c48fc09704df9f04263fa",
+      "bytes": 18415
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/nasa-nightlights-published-conditions-20261218.json",
+      "sha256": "4ee93b937e6cb2e7e481468405c501180f5ac528e2c5bd2098b8042b68aeb99d",
+      "bytes": 14412
+    }
+  ],
+  "new_private_snapshots": [
+    {
+      "name": "nasa-bmng-base-map.html",
+      "sha256": "bb92a2203b9460f6ce97a49390a71129386592ec0e1e8c84d7fb914c308667cc",
+      "bytes": 384483
+    },
+    {
+      "name": "nasa-bmng-overview.html",
+      "sha256": "fb44299f99ca1729f4a6846d2b58cc38a2289321fdf1a9448c8f08a7f7f65f20",
+      "bytes": 372307
+    },
+    {
+      "name": "nightlights-maps.html",
+      "sha256": "0b3bedcd0c5954baeae0f6f602a0b0b15a7be0f5fb1aebeb49a66c6a60fe0100",
+      "bytes": 323885,
+      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "at": "2026-12-18T09:03:06.266853+00:00"
+    },
+    {
+      "name": "nightlights-79765.html",
+      "sha256": "bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1",
+      "bytes": 383552,
+      "url": "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+      "at": "2026-12-18T09:03:06.267310+00:00"
+    },
+    {
+      "name": "commons-nightlights.html",
+      "sha256": "d47267b660776493ebac5a166820854b588bef88fb906ec62f288d0050528f04",
+      "bytes": 88610,
+      "url": "https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg",
+      "at": "2026-12-18T09:03:06.267451+00:00"
+    }
+  ],
+  "reuse_existing_private_snapshot_hashes": [
+    "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+    "c18475e7a7c2841a0fa083dcc1d23c300ddc3d28bb7f21d90841ddb76ef2f8bc"
+  ],
+  "raw_snapshot_store": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/<sha256>; restoreprivately,nevercommitrawbodies",
+  "private_transfer_request": "nasa-source-evidence-transfer-request-20261218.json",
+  "principal_next": "Fill actualEarthrightsrows once underreviewedPR143schema; sourcepermission assessment isnotfilmclearance. Use per-sourcecredits; do not claimworldwidePD, exclusivity, liveimagery ormeasuredJune2004seaice.",
+  "production_rule": "No furtherR04/PL11render. Photographicreplacementmustrespectversionedfreeze/ownerstandingauthority and unchangedR04bar; v3productionprompt currentlyexceptsshot24 only.",
+  "no_paid_calls": true
+}

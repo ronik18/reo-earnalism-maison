@@ -1,0 +1,237 @@
+{
+  "schema": "eav.nasa-published-conditions-family/1",
+  "at_utc": "2026-12-18T09:06:27.044595+00:00",
+  "reviewer": "Codex WS-E, public-source/byte-provenance assessment; not legal clearance",
+  "principal_request": {
+    "url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7835617830",
+    "canonical_commit": "096e20ad38740ea1d7aecbb5494a69dfb56d292d",
+    "authority_scope": "Principal requests bounded source-specific conditions evidence; principal fills rights rows at integration."
+  },
+  "status": "SOURCE_CONDITIONS_ASSESSED_FINAL_CANDIDATE_NOT_APPROVED",
+  "is_release_decision": false,
+  "commercial_classification": "COMMERCIAL_EDITORIAL (stricter case assumed; no monetization/subscription question needed)",
+  "account_or_model_subscription": "N/A: these are published NASA data/image works, not provider/model generations",
+  "shared_conditions": [
+    {
+      "id": "NASA-C1",
+      "requirement": "Use source imagery factually and avoid misleading attribution or implied NASA endorsement.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C2",
+      "requirement": "Acknowledge NASA and preserve the source-specific contributor credits below.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C3",
+      "requirement": "Review any specifically marked third-party copyright, identifiable person or protected identifier separately.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    },
+    {
+      "id": "NASA-C4",
+      "requirement": "Commercial editorial use is the assessed case; advertising/merchandise and new generative uses are outside this assessment.",
+      "policy_id": "nasa-media-guidelines-334560d5"
+    }
+  ],
+  "territory_assessment": {
+    "assessment": "SUPPORTS_CONDITIONAL_WORLDWIDE_COMMERCIAL_EDITORIAL_USE_OF_THE_IDENTIFIED_NASA_WORK",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "platforms": [
+      "youtube",
+      "instagram"
+    ],
+    "territories": [],
+    "reason": "The read published-use conditions state no geographical restriction for the described editorial reuse. This is a bounded conditions assessment, not a worldwide public-domain determination, signed licence, indemnity or complete-film clearance. No source requirement for country-by-country counsel was identified.",
+    "integration": "Principal records actual named hash-bound rights/scope decisions and final conditions; this record supplies no machine/legal PASS."
+  },
+  "general_limits": [
+    "No exclusive copyright claim, Content ID registration or blanket ownership of NASA material.",
+    "No NASA approval, sponsorship or endorsement is implied. Source credit is factual acknowledgement.",
+    "Published source conditions do not establish scientific accuracy of an inferred map, optical realism, current observations, final AV acceptance or all other film rights.",
+    "No new media download, render, source substitution or source/rights adoption occurs in this evidence task."
+  ],
+  "source_modification_or_render": false,
+  "rights_ledger_changes": false,
+  "source_snapshots_in_git": false,
+  "family": "Night Lights2012 original processing and copied/softened derivatives",
+  "source_evidence": [
+    {
+      "id": "nasa-media-guidelines-334560d5",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "retrieved_at_utc": "2026-12-18T07:02:33.987054+00:00",
+      "reused_existing_private_snapshot": true,
+      "locator": "NASA Images and Media Usage Guidelines: informational/factual use, COMMERCIAL USE, identifiable persons, SI Applications",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "raw_in_git": false
+    },
+    {
+      "id": "nightlights-maps",
+      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "sha256": "0b3bedcd0c5954baeae0f6f602a0b0b15a7be0f5fb1aebeb49a66c6a60fe0100",
+      "bytes": 323885,
+      "retrieved_at_utc": "2026-12-18T09:03:06.266853+00:00",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "private_archive_member": "nightlights-maps.html",
+      "raw_in_git": false
+    },
+    {
+      "id": "nightlights-79765",
+      "url": "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+      "sha256": "bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1",
+      "bytes": 383552,
+      "retrieved_at_utc": "2026-12-18T09:03:06.267310+00:00",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "private_archive_member": "nightlights-79765.html",
+      "raw_in_git": false
+    },
+    {
+      "id": "commons-nightlights",
+      "url": "https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg",
+      "sha256": "d47267b660776493ebac5a166820854b588bef88fb906ec62f288d0050528f04",
+      "bytes": 88610,
+      "retrieved_at_utc": "2026-12-18T09:03:06.267451+00:00",
+      "source_class": "COMMUNITY_FILE_PAGE_NOT_WORLDWIDE_RIGHTS_AUTHORITY",
+      "private_archive_member": "commons-nightlights.html",
+      "raw_in_git": false
+    }
+  ],
+  "credit_blocks": [
+    {
+      "id": "nightlights2012-source-credit",
+      "source_evidence_id": "nightlights-79765",
+      "source_credit_line": "NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+      "source_credit_locator": "References & Resources credit preceding Downloads; 2012 map79765, not the2016/reprocessed map section.",
+      "suggested_transformed_credit": "Night-light visualization derived and softened by Earnalism from the NASA Earth Observatory2012 map; preserve the source credit above. Display brightness/glow are presentation choices. NASA does not endorse this production."
+    }
+  ],
+  "existing_provenance_record": {
+    "record": "production/audiovisual/earth-stops-second-host/source-receipt-20261217.json",
+    "sha256": "ce81002c59e53ecf77aff34e501f0cb5c004e78822195cd3d47086766f073a9b",
+    "bytes": 8079
+  },
+  "existing_preflight_record": {
+    "record": "production/audiovisual/earth-stops-second-host/second-host-preflight-20261217.json",
+    "sha256": "aae891d134932ad81b2f735796f022d0b4c98e0dc20e6997c91887b88966326a",
+    "bytes": 3232
+  },
+  "new_raw_snapshot_archive": {
+    "file_name": "eav-nasa-nightlights-source-snapshots-20261218.tar.gz",
+    "sha256": "2a08223e075f6dd0660ae088d232373b127669d79c634d2efd4a80de3639d821",
+    "bytes": 114180,
+    "members": [
+      "nightlights-maps.html",
+      "nightlights-79765.html",
+      "commons-nightlights.html",
+      "DOWNLOADS.json"
+    ],
+    "storage_class": "PRIVATE_RAW_SOURCE_HTML_ARCHIVE_NOT_FOR_GIT",
+    "excludes_existing_snapshot_hashes": [
+      "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bd16f5d5d63bd0c0f7bcc75fb0d18af4031948de719f5df1ece0254c8c90f232",
+      "c18475e7a7c2841a0fa083dcc1d23c300ddc3d28bb7f21d90841ddb76ef2f8bc"
+    ]
+  },
+  "source_items": [
+    {
+      "id": "nasa-nightlights2012-original13500",
+      "file_name": "dnb_land_ocean_ice.2012.13500x6750.jpg",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg",
+      "sha256": "43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2",
+      "sha1": "56e946df013b79d2abed501f06d9533b4f75667e",
+      "bytes": 7813537,
+      "dimensions": [
+        13500,
+        6750
+      ],
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+      "source_page_snapshot_sha256": "bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1",
+      "download_index_snapshot_sha256": "0b3bedcd0c5954baeae0f6f602a0b0b15a7be0f5fb1aebeb49a66c6a60fe0100",
+      "source_link_check": "Both newly archived NASA pages link this exact13500 JPEG URL under original2012 processing /3km download, distinct from2016 and newer reprocessed2012 variants. Link bytes were not downloaded again.",
+      "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NASA-C4"
+      ],
+      "credit_block": "nightlights2012-source-credit",
+      "assessment": "SUPPORTS_CONDITIONAL_COMMERCIAL_EDITORIAL_USE_UNDER_NASA_PUBLISHED_CONDITIONS",
+      "third_party_notice_check": "The exact NASA page credits NASA Earth Observatory/RobertSimmon and VIIRS data courtesy of ChrisElvidge(NOAA NGDC); no source-specific third-party copyright restriction was identified in the read source body. Credit the partners; do not infer their endorsement.",
+      "limits": [
+        "Composite of April/October2012 observations, not a current live night photograph or per-city calibrated radiance product after display transforms.",
+        "NASA-host original is recovered evidence. This record does not assert that every current render has substituted these direct NASA bytes for the older Commons reduction."
+      ]
+    },
+    {
+      "id": "commons-nightlights2012-reduction3840",
+      "file_name": "night_lights.jpg",
+      "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
+      "bytes": 683992,
+      "dimensions": [
+        3840,
+        1920
+      ],
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:The_earth_at_night.jpg&oldid=929532353",
+      "source_page_snapshot_sha256": "d47267b660776493ebac5a166820854b588bef88fb906ec62f288d0050528f04",
+      "snapshot_url_detail": "Fetched current file page exposes permanent oldid929532353; the raw snapshot hash pins the actual captured current response.",
+      "conditions_snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NASA-C4"
+      ],
+      "credit_block": "nightlights2012-source-credit",
+      "NASA_work_chain": "Existing NASA source SHA1 matches the Commons original metadata SHA1. Current file page names NASA Earth Observatory and lists original13500x6750, plus3840 reduction. Existing thumbnail hashes/pixel comparison bind the copied derivative, not an assertion it is direct NASA13500 bytes.",
+      "assessment": "NASA_WORK_PUBLISHED_CONDITIONS_ROUTE_SUPPORTED; OWNER_DIRECT_SOURCE_ADOPTION_REMAINS_DISTINCT",
+      "copy_conditions": "Commons marks US-only PD-USNASA and warns about protected marks/other agency material. No separate creative adaptation/licence claim was identified for this size reduction. The Commons PD label is not worldwide permission authority.",
+      "limits": [
+        "The3840 copy is not pixel-identical to a newly performed reduction of the NASA original; prior comparison mean difference1.34/255 is provenance evidence, not a new acceptance threshold.",
+        "Current principal keeps two previously passing views pending release-gate decision and uses NASA bytes for future views; this task neither remakes them nor authorizes a source-policy exception."
+      ]
+    }
+  ],
+  "derived_used_or_candidate_assets": [
+    {
+      "id": "night-soft-second-host",
+      "file_name": "night_soft.png",
+      "sha256": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5",
+      "bytes": 483893,
+      "dimensions": [
+        3840,
+        1920
+      ],
+      "mode": "L",
+      "source_ids": [
+        "commons-nightlights2012-reduction3840"
+      ],
+      "recipe_name": "derive_night_soft.py",
+      "recipe_sha256": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9",
+      "recipe_executed_in_this_task": false,
+      "transform_summary": "sRGB decode; linearRec709 luminance; floor0.02/ceiling0.6 normalized core; display glow with Gaussian2px/6px blur weighted0.45/0.25;8bit greyscale.",
+      "credit_block": "nightlights2012-source-credit",
+      "truthful_identity": "Earnalism soft/glow night-light visualization derived from a historical composite, not untouched NASA radiance measurements.",
+      "derivation_integrity_limit": "Exact final shader tint/strength are additional presentation choices. Source code states these glow radii in source pixels; do not present their footprint as validated atmospheric optics.",
+      "legacy_canonical_variant": {
+        "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e",
+        "status": "DIFFERENT_SERIALIZED_FILE_IN_CANONICAL096e20ad_LEDGER; do not silently substitute this hash for b927... or assert pixel identity without a matching decoded comparison receipt."
+      },
+      "current_use_limit": "Existing second-host preflight and current private MV3 data match b927...; principal binds actual final used variant before clearance. No rerender/rewrite performed."
+    }
+  ],
+  "unresolved_final_use_checks": [
+    "Bind the exact actual night-light source/derived variant to each final shot and dependency graph; retain the specific NASA credit, historical composite date and Earnalism presentation disclosure.",
+    "Existing source-policy/adoption status for Commons-derived passing views is principal-owned and is separate from the published-conditions use authority.",
+    "Review final metadata/credits and nonendorsement; no unsupported imagery-as-photograph or absolute radiance claim."
+  ],
+  "root_independent_review": {
+    "at": "2026-12-18T09:13:18.970906+00:00",
+    "reviewer": "Codex root after separate source collection",
+    "verified": "JSON parsed;5newrawsnapshot hashes andcreditlocators independentlychecked; source-family/variant/transform distinctions read. No newmedia generation or legal/releasePASS.",
+    "copy_policy_interpretation": "Verified NASA-work reproduction, direct-host provenance, mechanical copy/derivative and copyrightpermission are distinct. Principal applies exact existing NASA-source wording to the actual asset; do not invent a new owner approval or rerender requirement merely for a verified mechanical copy. Escalate only an express download-host-only restriction or a concrete unverified/change in source rights.",
+    "release_limits": "Actualsource-to-usedasset binding, truthfuldates/transformcredits, final-frame/scientificreview and allotherfilmrights remainrequired. R04/PL11stopped; rejectedcandidate sources are not automaticallyfinal-usedassets."
+  }
+}
