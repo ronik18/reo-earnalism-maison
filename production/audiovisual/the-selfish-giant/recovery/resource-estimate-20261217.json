@@ -183,5 +183,13 @@
   "historical_input_sha256": {
     "production/audiovisual/the-selfish-giant/prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e",
     "production/audiovisual/the-selfish-giant/recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0"
+  },
+  "superseded_sha256": "900fc041705386acc7f62ff3965062cfdb30f571c088142c1e6e4ea7bd1b69f9",
+  "superseded_commit": "a0ae406b471cc9a36df05ecc3b65de90b45b7c41",
+  "revision_provenance": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "finding": "LR2-01",
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "scope": "Records the replaced 17 December proposal bytes. Current14CU remains an unaccepted/unreserved proposal; no cap, funding or allocation changed."
   }
 }

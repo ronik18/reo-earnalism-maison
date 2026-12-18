@@ -8,8 +8,22 @@
   "reviewer": {
     "identity": "Codex independent coordination child agent",
     "original_asset_creator": false,
-    "method": "Image-capable model viewed both full native1328x1328 images and260x360 native contextual crops; no resizing or enhancement.",
-    "human_review": false
+    "method": "Image-capable Codex model inspected exact hash-bound originals (1328x1328 supplied pixels) and unscaled260x360 contextual crops emitted in memory. The assistant requested no resize or enhancement; backend/model-internal image preprocessing is unobservable.",
+    "human_review": false,
+    "resize_disclosure": {
+      "assistant_resampled": false,
+      "assistant_crop_resized": false,
+      "supplied_full_dimensions": [
+        1328,
+        1328
+      ],
+      "supplied_crop_dimensions": [
+        260,
+        360
+      ],
+      "model_internal_input_resized": "UNKNOWN",
+      "reason": "Tool results show supplied dimensions; the assistant cannot independently inspect backend/model image resizing. Earlier no-resizing wording meant no assistant-requested resampling, not a guarantee about model preprocessing."
+    }
   },
   "candidate_key": "plate-narrator-house-day--c2",
   "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
@@ -108,7 +122,8 @@
         1328,
         1328
       ],
-      "resize": false
+      "resize": false,
+      "resize_scope": "No assistant resampling; model-internal preprocessing unknown."
     },
     {
       "role": "contextual native source and candidate crops emitted in memory",
@@ -122,7 +137,8 @@
         260,
         360
       ],
-      "resize": false
+      "resize": false,
+      "resize_scope": "No assistant resampling; model-internal preprocessing unknown."
     }
   ],
   "visible_observations": [
@@ -146,5 +162,13 @@
   "provider_calls": 0,
   "paid_calls": 0,
   "observed_checkout_head_at_receipt_verification": "13e819ac21f7d23fcf396daafd8e3db8bad561b7",
-  "image_binding_blobs_unchanged_from_reviewed_head": true
+  "image_binding_blobs_unchanged_from_reviewed_head": true,
+  "record_correction": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "finding": "LR2-04",
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "ledger_observation": "learning/defects.jsonl",
+    "no_new_viewing": true,
+    "acceptance": "No high patch defect established by model viewing; no human viewing or media acceptance. Existing owner freeze and medium candle issue unchanged."
+  }
 }

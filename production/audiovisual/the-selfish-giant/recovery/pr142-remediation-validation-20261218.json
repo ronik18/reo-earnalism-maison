@@ -33,12 +33,11 @@
     "System python3 is3.9; CLI import fails at existing PEP604 annotation. Python3.12 CLI import lacks numpy. Direct production eav.prove.validate_contract ran under Python3.12 without mocking. No dependencies installed."
   ],
   "remaining": [
-    "LR-03 integration-owner sanction/versioning decision pending; original false-provenance file preserved with explicit correction/supersession link.",
     "LC-02 reciprocal review and exact-master audio/QC/listening evidence OPEN.",
     "LC-03 exact-route runtime, current ledger/funding, complete film bound and principal approval OPEN.",
     "LR-09 blossom/birds excerpt/narration timing mismatch OPEN.",
-    "LR-04 frozen patch requires actual native inspection and owner disposition; not inspected in this remediation.",
-    "LR-11 reproducible synthetic tests and LR-12 reciprocal still-reuse review remain outside this record correction."
+    "LR-11 reproducible synthetic tests and LR-12 reciprocal still-reuse review remain outside this record correction.",
+    "LR-04 was inspected by a Codex image-capable model, recorded in thakurda/review/native-patch-review-LR04-20261218.json and learning/defects.jsonl. No new high patch defect was established; no human viewing, media acceptance or freeze change. Model-internal resizing is unknown."
   ],
   "proposed_CU_ceiling_not_allocation": 14,
   "sensitivity_new_CU_not_dispatch_plan": 555.035323,
@@ -68,6 +67,31 @@
     "true_before_and_current_hash_bindings_passed": 16,
     "preserved_historical_matrix_rows": 62,
     "environment": "existing gemini-adapter-audit Python3.12 venv",
-    "scope": "Root reran actual production validators and mutation suite; no AV acceptance. Initial probe used wrong report path and failed before checking; corrected to review/import-check-JOB.json and all16 passed."
+    "scope": "Root reran actual production validators and mutation suite; no AV acceptance. Initial probe used wrong report path and failed before checking; corrected to review/import-check-JOB.json and all16 passed.",
+    "agent": "Codex root agent (/root) in this conversation; not the Claude principal/integration owner",
+    "independence_scope": "A separate Codex root agent reran deterministic tests after the literary implementation child. This is automated test reproduction, not a human or principal acceptance review."
+  },
+  "principal_provenance_ruling": {
+    "source_commit": "9b89ed9e",
+    "document": "docs/media-studio/supervision/CODEX_FINDINGS.md",
+    "section": "Literary remediation hand-back, 2026-12-18T04:37Z, LR-03 disposition",
+    "comment_url": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "disposition": "ACCEPTED AS CLOSED: true-before hashes and append-only supersession conditions are met; correction record is the version of record for provenance. No media acceptance."
+  },
+  "record_correction": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "findings": [
+      "LR2-02",
+      "LR2-03"
+    ],
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "no_new_media_inspection": true,
+    "verification": {
+      "by": "Codex literary implementation child, direct deterministic command execution; not principal acceptance",
+      "metadata_checker": "PASS;16before/currentpairs,9correctedbindings,62historicalrows and currentpins",
+      "source_pin_mutation_tests_passed": 7,
+      "source_pin_mutation_tests_failed": 0,
+      "git_diff_check": "PASS"
+    }
   }
 }

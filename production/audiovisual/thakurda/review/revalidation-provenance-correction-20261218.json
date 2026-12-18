@@ -295,7 +295,14 @@
     "rerun_code_commit": "973f765f071bb667b17ae35cd371f6356ef36229",
     "corrected_jobs": 9,
     "reason": "Nine v2 entries accidentally recorded post-rerun bytes/version as before evidence. Corrected from the delivery merge base; original reports and all verdicts are unchanged by this correction.",
-    "historical_report_rewrite_policy": "INTEGRATION OWNER CONFIRMATION PENDING; no claim that in-place historical rewriting is sanctioned."
+    "historical_report_rewrite_policy": "PRINCIPAL RULING SATISFIED; LR-03 accepted as closed at9b89ed9e. True-before hashes and append-only supersession are recorded; this correction is the provenance version of record. No new report rewrite or media acceptance.",
+    "principal_ruling": {
+      "source_commit": "9b89ed9e",
+      "document": "docs/media-studio/supervision/CODEX_FINDINGS.md",
+      "section": "Literary remediation hand-back, 2026-12-18T04:37Z, LR-03 disposition",
+      "comment_url": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+      "disposition": "ACCEPTED AS CLOSED: true-before hashes and append-only supersession conditions are met; correction record is the version of record for provenance. No media acceptance."
+    }
   },
   "supersedes_provenance_only_of": "review/revalidation-20261217.json",
   "original_revalidation_sha256": "c3fd79f25928e83c574ba53fa8c4b3bbcb476e8b2afa55bddc6849d84c1ae8bb"

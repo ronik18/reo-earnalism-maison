@@ -2,7 +2,7 @@
   "schema": "eav.literary-contract-revision/1",
   "review_source": "b3a61bc4e1c17ab08f89ff411fa97adac39b5a6a",
   "dispositions": {
-    "LC-01": "CORRECTED, awaiting independent review:15distinctcheckablebeats,sourceparagraph/anchorrefs,3inputpins;readonlyvalidatorwith7mutationchecks.",
+    "LC-01": "CLOSED AS RECORDS in principal reciprocal review cd3f487b8fe98fe1aa309fb9da1b4e9135dba39b, as already recorded in reciprocal_review_scope:15distinctcheckablebeats, sourceparagraph/anchorrefs,3inputpins and readonlyvalidator. This is not audiovisual acceptance or freeze authority.",
     "LC-02": "REOPENED by LR-01/LR-07: draft corrected to house film -16+/-1LUFS,<=-1.5dBTP,>=15dB residual voice margin,16-18dB voice/music and named house QC gates. Reciprocal review and actual-master evidence remain OPEN; prior closure is historical, not current acceptance.",
     "LC-03": "OPEN: dated matrix carries22historicalholds+24restrictedplanninginputs(23HOLD+1pose-only); sensitivity recomputed at G4 rate. Proposed14CU bounded proof remains unaccepted with exact-route timing/readiness unverified; full-film zero allocations and UNFROZEN state unchanged.",
     "LC-04": "Firstrelease landscape package mandatory;60s/120sverticalreels separatelytrackedWS-D/F3,notwaived andnotafull15sceneverticalfilm.",
@@ -38,5 +38,11 @@
     "draft_frozen": false,
     "provider_calls": 0,
     "budget_authorisation_changed": false
+  },
+  "record_alignment": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "finding": "LR2-05",
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "scope": "LC-01 current disposition now matches historical reciprocal_review_scope; LC-02 remains reopened and LC-03 open, draft UNFROZEN. LC-04 toLC-07 had no contradictory awaiting-review text and are unchanged."
   }
 }
