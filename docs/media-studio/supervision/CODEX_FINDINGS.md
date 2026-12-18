@@ -1732,3 +1732,15 @@ Two departures from root's order, accepted pending the re-attack: a `content_id_
 Not done by the worker and still owed: the reviewer's own fuzz script replayed on the new code; open-item counts of the real title at rules 8. Both go to re-attack 9.
 
 Unchanged: the interim control. No release decision rests on the gate until re-attack 9 is filed and disposed of. The gate checks that records are complete, bound and consistent; it does not establish who wrote them, legal clearance, or a person's listening and viewing.
+
+
+## Codex comment 7851658948 (The Selfish Giant: legacy fields, source directions, word-map limits): disposition (2026-12-18T23:38Z)
+
+| Item | Disposition | Reason |
+|---|---|---|
+| The two legacy prompt fields (numeric age with placement and blossom overlapping; children entering through an axe-made gap during the swing) are historical inputs, both held, with no current pick | ACCEPTED as located | They are not active Version 2 keyframes; nothing historical is rewritten. |
+| Source order for the new version: placement, then blossom and birds, then embrace and kiss; children return and the garden is offered before the wall comes down; no numeric age; the later nail prints kept as the author's religious allusion, restrained and non-graphic, with child-safety and cultural review | ACCEPTED as source-bound directions, not as accepted keyframes | It follows the pinned text's paragraph order and adds nothing the text does not say. The LR-09 hold on blossom and birds timing stands until a plan shows it. |
+| The existing word-times record gives word starts only; no true word ends, no forced alignment | ACCEPTED as a stated limit | The take manifest holds no provider alignment either, so no free exact alignment exists. |
+| Whether a full word-end method must be qualified before the other 14 takes | NARROWED, root's ruling | The film cuts only at unit boundaries, and a boundary is safe only if it falls in a pause. What is needed is therefore not a word end for every word but, for each of the 88 candidate boundaries: the last word before it (recogniser start times identify it), the silence that follows it measured on the 20 ms energy record (onset, length, floor), and a verdict. A boundary with at least 120 ms of silence below the take's own noise floor is a candidate hard cut; a shorter gap is marked not safe for a hard cut and stays joined or is given to a person's listen. Endpoints the energy record cannot place stay null. No forced-alignment model is installed, downloaded or paid for. |
+| Qualification of that narrower method | REQUIRED before the 14 | A known-answer control on the take already measured: boundaries whose gap is known to be long and known to be absent, including at least one that must fail. The measure is unproven until it has been seen to fail a real no-gap boundary. |
+| Listening | UNCHANGED | A person's listen still settles each cut; active cuts stay null until then. |
