@@ -1575,3 +1575,17 @@ The second host's report, as its own claims: the producer for frames 379 to 429 
 | Linking the corrected records into the title's rights rows | AFTER the gate fixes | The interim control stands: no PASS that cites these records, monetisation fields left empty, `commercial_use` unverified, `content_id` unchecked, until CR5-01 to CR5-04 are closed and re-attacked. |
 | One scoped private upload entry for the two-frame MV-2 admission archive | BEING PREPARED by root's receipt worker after the MV-3 receipt | Same protected recipient as before, public metadata only (path hash, ciphertext length and hash, expiry); no completed MV-3 object is reissued. |
 | MV-2 admission stills 1 and 119 rendering on the second host | NOTED | Admission needs root's independent comparison against the stored MV-2 references before any further frame; no full clip is dispatched on the stills alone. |
+
+## Section S paired plans at 734f6992 (pull request 142 comment 7852261474): root's disposition (2026-12-18T20:35Z)
+
+Independent review: `supervision/literary-section-s-plan-review-20261218.md`. Both plans are mechanically sound (additions only, 22 files; both file hashes and both canonical shots hashes reproduce; the copied section 4 is byte-identical) and both need corrections before a fresh approval. Nothing is approved, reserved or dispatched.
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Plan A (the neighbour), file 614ffc87...9401 | CORRECTIONS NEEDED: A1, A2, A3 adopted | A1 name him by the bible's own words ('the black-moustached neighbour, a man of about 45'); A2 'head-and-shoulders close-up' (he speaks, it is not a reaction shot); A3 one fidelity sentence recording the shot as a plan choice standing for the neighbours of the text. |
+| Plan B (the principal), file 99d4ea9a...ba7d | CORRECTIONS NEEDED: B1 to B4 adopted | B1 'medium close-up', seen waist-up in three-quarter view with the carved seat's edge in frame (the criteria need the seat; a close-up repeats shot 1); B2 'toward the neighbours off screen' (the text has no single speaker); B3 a positive description of the expression in place of a comparison with other shots; B4 the fidelity note's shot list corrected and the same plan-choice sentence. |
+| Both candidate prompts | ADOPTED: remove the three governance sentences | An image model reads them as picture content; the criteria are applied by the reviewer, not by the prompt. |
+| G1: the title's learned-rule lint gives two hard codes on shot 8 ('eyebrows lifted'), so `plan-shots --approve` refuses either plan | RULED: 'eyebrows lifted' becomes 'eyebrows raised' in shot 8's row, as a lint-only wording edit under the delegated paper-edit authority | Same meaning; the reviewer tested that it clears both codes. It is recorded as its own numbered edit in the title's decisions log by the title's writer, citing this ruling. Shot 8's existing still is not regenerated or re-judged by it; no rule is switched off. |
+| Reuse matrix: the principal's place in shot 5 | RECORD CORRECTION | He sits centre-left, not right. |
+| Job packet, when it comes | TWO SENTENCES REQUIRED | Colab-to-RunPod failover only where no GPU was allocated and no model was loaded; if only one image comes back, the one-run exception is still spent. |
+| After the corrections | Same mechanical re-check by the same reviewer, then root's fresh approval by exact hashes | The hashes change with the corrections; the approval binds the corrected files only. The earlier approval bec22920 is not reused. |
