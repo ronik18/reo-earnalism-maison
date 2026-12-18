@@ -1,0 +1,965 @@
+"""Permanent offline publication-contract regressions; ALL evidence is SYNTHETIC.
+
+No actual media review, licence, plan entitlement, scheduler, account eligibility or
+publication acceptance is asserted. Fixture files are tiny arbitrary test bytes.
+The real Reader/helper/baseline gate/verifier run; PROVE may be patched only in
+focused integration tests. Transport is an explicit local Fake with no network.
+
+Reusable API: install_contract(title, metadata, channel_id, film_path=None).
+The title has root and optionally repo/film. Returned InstalledContract is a dict
+with attribute aliases (publication, clearance, assets, disclosure, narration)
+and save(). It preserves existing film/PROVE bytes. Call save() after deliberate
+fixture edits to repin file wrappers; it does not grant changed licence/source/
+payload approval. Use NOW for deterministic freshness and monitor deadlines.
+"""
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+from eav import publication_contract as pc
+from eav import releasegate as rg
+from pathlib import Path
+from collections.abc import MutableMapping
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+NOW = datetime(2026, 12, 18, 4, 30, tzinfo=timezone.utc)
+AT = '2026-12-18T04:00:00Z'
+
+
+class _Files(MutableMapping):
+    """Test-only mutable view of actual files; no production adapter."""
+    def __init__(self, root):
+        self.root = root
+        self.names = set()
+    def __getitem__(self, key):
+        return (self.root / key).read_bytes()
+    def __setitem__(self, key, value):
+        path = self.root / key
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(value)
+        self.names.add(key)
+    def __delitem__(self, key):
+        (self.root / key).unlink(); self.names.remove(key)
+    def __iter__(self):
+        return iter(self.names)
+    def __len__(self):
+        return len(self.names)
+
+
+class DiskReader:
+    """Fixture writer delegating every evaluation read to the REAL releasegate reader."""
+    def __init__(self, root=None, repo=None):
+        self.temporary = TemporaryDirectory(prefix='eav-publication-test-') if root is None else None
+        self.root = Path(root or self.temporary.name)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.repo = Path(repo or self.root)
+        self.files = _Files(self.root)
+        self.real = rg._Reader(self.root, self.repo)
+        self.seen = self.real.seen
+    def reset(self):
+        self.real = rg._Reader(self.root, self.repo)
+        self.seen = self.real.seen
+
+    def __del__(self):
+        temporary = getattr(self, "temporary", None)
+        if temporary is not None:
+            temporary.cleanup()
+
+    def put(self, path, value):
+        raw = value if isinstance(value, bytes) else json.dumps(value, sort_keys=True).encode()
+        self.files[path] = raw
+        return {'path':path,'sha256':hashlib.sha256(raw).hexdigest()}
+    def note(self, path):
+        return self.real.note(path)
+    def json(self, path, schema):
+        return self.real.json(path, schema)
+    def path(self, path):
+        return self.real.path(path)
+
+
+def build(root=None, repo=None):
+    reader = DiskReader(root, repo)
+    evidence = reader.put('fixture-evidence.txt', b'EXPLICIT SYNTHETIC TEST EVIDENCE; NO REAL REVIEW OR LICENCE')
+    def decision(**extra):
+        return dict(status='PASS', by='fixture-independent-reviewer', at=AT,
+                    evidence=[dict(evidence)], open=[], **extra)
+    def scope():
+        return {'id':'fixture-scope','basis':'assessment_coverage','scope': 'WORLDWIDE', 'platforms': ['youtube'], 'territories': [], 'review': decision()}
+    package = {r: reader.put('fixture/' + r, ('SYNTHETIC role ' + r).encode()) for r in pc.ROLES}
+    package['title'] = reader.put('fixture/title', b'Fixture title')
+    package['description'] = reader.put('fixture/description', b'Fixture description')
+    licence = dict(evidence, url='https://example.com/fixture-licence', issuer='EXPLICIT SYNTHETIC ISSUER', fetched_at=AT, full_text_verified=True, version='fixture-v1', effective_from='2026-01-01T00:00:00Z')
+    for role in ('video', 'audio'):
+        package[role]['duration_s'] = 2.0
+    package['captions'].update(language='en', format='srt')
+    package['thumbnail']['mime'] = 'image/png'
+    film = package['video']['sha256']
+    hashes = {r: package[r]['sha256'] for r in pc.ROLES}
+    pkg = pc._hash(hashes)
+    entitlement = decision(provider='fixture-provider', model='fixture-model', version='fixture-v1',
+                           plan='fixture-plan', valid_from='2026-12-17T00:00:00Z', valid_until='2026-12-19T00:00:00Z')
+    rows = []
+    for role in pc.ROLES:
+        row = {'id': role + '-asset', 'kind': 'voice' if role == 'audio' else 'visual' if role in ('video', 'thumbnail') else 'data',
+               'sha256': hashes[role], 'origin':'ai_generated' if role == 'audio' else 'human_authored', 'used_in':[role+': synthetic fixture artifact'], 'dependencies': ['audio-asset'] if role == 'video' else [],
+               'source_url':'https://example.com/synthetic-fixture-only', 'regions':'all-active','attribution':None,
+               'ownership_claim':'licensed_use' if role == 'audio' else 'none_asserted',
+               'licence': 'SYNTHETIC FIXTURE LICENCE', 'licence_evidence': licence,
+               'licence_read_at': AT, 'commercial_use': 'yes', 'ai_generated': role == 'audio',
+               'exclusive_claim': False, 'rights_scope': scope(),
+               'rights_reviews': {k: decision() for k in ('commercial_authorization', 'public_domain_status', 'third_party_risk', 'exclusive_claims')}}
+        row['rights_reviews']['public_domain_status'] = decision(reason='Fixture licence route; PD not claimed')
+        row['rights_reviews']['public_domain_status']['status'] = 'N/A'
+        row['rights_reviews']['exclusive_claims']['result'] = 'not_claimed'
+        if role == 'audio':
+            row['generation'] = dict(provider='fixture-provider', model='fixture-model', version='fixture-v1',
+                                     actual_plan='fixture-plan', at='2026-12-18T03:00:00Z', entitlement=entitlement)
+            row['generation_record'] = reader.put('rights/fixture-generation.json', {'model':'fixture-model','revision':'fixture-v1','provider':'fixture-provider','output_sha256':hashes[role]})
+        scope_sha = pc._hash({k:v for k,v in row['rights_scope'].items() if k != 'review'})
+        for review in row['rights_reviews'].values():
+            review.update(asset_sha256=row['sha256'], licence_sha256=licence['sha256'], rights_scope_sha256=scope_sha)
+        row['rights_reviews']['commercial_authorization'].update(**{'licence_'+k:licence[k] for k in ('url','issuer','fetched_at','version')})
+        if 'generation' in row:
+            row['rights_reviews']['commercial_authorization']['generation_at'] = row['generation']['at']
+        rows.append(row)
+    assets = {'schema': 'eav.asset-rights/1', 'assets': rows,
+              'none_used': {'music': 'Synthetic fixture has no music', 'sound': 'Synthetic fixture has no sound'}}
+    script_ref = reader.put('fixture/script.txt', b'Explicit synthetic fixture script')
+    script = {'schema': 'eav.script-clearance/1', 'script': script_ref, 'copyright_basis': 'original',
+              'rights_scope': scope(), **{name: decision() for name in ('factual_verification', 'originality', 'ownership', 'editorial_approval', 'legal_release')}}
+    provenance = {'schema':'eav.original-script-provenance/1', 'script_sha256':script_ref['sha256'], 'creation_basis':'authorship', 'creation_review':decision(), 'creation_receipt':evidence,
+        'benchmark_comparison':decision(script_sha256=script_ref['sha256'], attributes_only=True, copied_content=False, references=[evidence])}
+    original_ref = reader.put('rights/original-provenance.json', provenance)
+    script['original_provenance'] = original_ref
+    for key in ('factual_verification','originality','ownership','editorial_approval','legal_release'):
+        script[key].update(script_sha256=script_ref['sha256'], source_record_sha256=original_ref['sha256'])
+    checks = {k: decision() for k in ('ai_disclosure', 'audience', 'made_for_kids', 'age_restriction', 'advertiser_suitability', 'originality', 'monetization', 'copyright_claims')}
+    checks['ai_disclosure'].update(uses_ai=True, required=True, selected=True, reason='Synthetic realistic voice in this syntax fixture')
+    checks['audience'].update(classification='adult', reason='SYNTHETIC adult-oriented fixture rationale; not a real audience assessment')
+    checks['made_for_kids']['selected'] = False
+    checks['age_restriction']['selected'] = False
+    checks['monetization'].update(status='N/A', reason='This fixture requests unmonetized publication; no YPP admission asserted')
+    payload = {'title':'Fixture title','description':'Fixture description','categoryId':'27','defaultLanguage':'en','tags':['fixture'], 'containsSyntheticMedia':True,'selfDeclaredMadeForKids':False,'privacyStatus':'public'}
+    payload_sha = pc._hash(payload)
+    for check in checks.values():
+        check['payload_sha256'] = payload_sha
+    metadata = {'schema': 'eav.publication-metadata/1', 'film_sha256': film,
+                'artifact_metadata': {'captions': {'language':'en','format':'srt'}, 'thumbnail': {'mime':'image/png'}},
+                'role_sha256': {r: hashes[r] for r in pc.METADATA_ROLES}, 'destinations': [
+        {'platform': 'youtube', 'account_id': 'fixture-account', 'visibility': 'public', 'payload':payload,
+         'distribution': {'scope': 'WORLDWIDE', 'territories': []}, 'monetization_requested': False,
+         'policies': ['fixture-policy'], 'checks': checks}]}
+    inventory = {'schema': 'eav.publication-inventory/1', 'film_sha256': film, 'package_sha256': pkg,
+                 'assets': [{'id': r['id'], 'file': package[role], 'dependencies': r['dependencies']} for r, role in zip(rows, pc.ROLES)],
+                 'role_assets': {r: [r + '-asset'] for r in pc.ROLES}}
+    inventory['completeness_review'] = decision(kind='person', film_sha256=film, package_sha256=pkg,
+        assets_sha256=pc._hash({'assets': inventory['assets'], 'role_assets': inventory['role_assets']}))
+    policy = {'id': 'fixture-policy', 'url': 'https://support.google.com/youtube/answer/14328491?hl=en',
+              'snapshot': evidence, 'full_text_verified': True, 'fetched_at': AT, 'revalidated_at': AT,
+              'valid_until': '2026-12-19T04:00:00Z', 'revalidate_within_days': 1,
+              'topics': ['copyright', 'synthetic', 'audience', 'ads', 'originality', 'distribution', 'monetization'],
+              'platforms': ['youtube'], 'review': decision()}
+    pub = {'schema': pc.SCHEMA, 'film_sha256': film, 'producer': 'fixture-producer', 'package': package,
+           'metadata': {}, 'inventory': {}, 'assets_record': {}, 'script_clearance': {},
+           'categories': ['science', 'hypothetical'], 'editorial': {'science': decision(), 'hypothetical': decision()},
+           'context': {k: decision(kind='person', film_sha256=film, package_sha256=pkg,
+               communities_and_practices=['SYNTHETIC fixture people/settings'],
+               reviewer_competence='SYNTHETIC relevant domain competence, not a real qualification',
+               findings=['SYNTHETIC complete candidate reviewed; no material issue in this fixture'],
+               disposition='no_material_issue', **({'depicts_children':False} if k=='child_safety' else {})) for k in pc.CONTEXT}, 'policies': [policy], 'issues': [], 'automatic_disputes': False,
+           'independent_review': decision(kind='person', film_sha256=film, package_sha256=pkg,
+               metadata_sha256=None, reviewed_role_sha256=hashes,
+               coverage={'video': {'method': 'full_playback', 'duration_s': 2.0, 'observed_s': 2.0},
+                         'audio': {'method': 'full_listen', 'duration_s': 2.0, 'observed_s': 2.0}})}
+    for category, representation in (('science','facts_with_uncertainty'),('hypothetical','counterfactual_with_assumptions')):
+        pub['editorial'][category].update(representation=representation, source_citations=[evidence], audience_signposting=package['description'])
+    pub['acceptance_contract'] = reader.put('prove/fixture-contract.json', {'schema':'eav.prove-contract/1','requirements':[],'human_only_review':False})
+    pcm = hashlib.sha256(b'SYNTHETIC PCM fingerprint').hexdigest()
+    audio_provenance = {'schema':'eav.master-audio-extraction/1', 'video':package['video'], 'audio':package['audio'],
+        'method':'decoded_master_audio','tool_version':'fixture-extractor-v1','master_pcm_sha256':pcm,'extracted_pcm_sha256':pcm,
+        'master_audio_samples':96000,'audio_samples':96000,'sample_rate_hz':48000,'video_duration_s':2.0,
+        'verification':decision(film_sha256=film,audio_sha256=hashes['audio'],master_pcm_sha256=pcm)}
+    pub['audio_provenance'] = reader.put('rights/audio-extraction.json', audio_provenance)
+    events = reader.put('rights/publication-events.jsonl', b'')
+    monitor = {'schema':'eav.publication-monitor/1','film_sha256':film,'payload_sha256_by_target':{'youtube:fixture-account':payload_sha},'events_sha256':events['sha256'],
+        'checked_at':'2026-12-18T04:25:00Z','valid_until':'2026-12-18T04:40:00Z','review':decision(),
+        'sources':[{'platform':'youtube','account_id':'fixture-account','method':'synthetic_fixture_only','limitations':'EXPLICIT SYNTHETIC INPUT; NOT AN ACTUAL API POLL','evidence':evidence,'performed_at':'2026-12-18T04:24:00Z'}],
+        'recurrence':{'mechanism':'synthetic_fixture_mechanism','armed':True,'cadence_seconds':600,'next_due':'2026-12-18T04:35:00Z','evidence':evidence,'review':decision()}}
+    pub['monitoring'] = {'events':events, 'receipt':reader.put('rights/monitor-receipt.json',monitor)}
+    disclosure = {'schema':'eav.disclosure/1','synthetic_voice':True,'synthetic_music_or_sound':False,
+                  'synthetic_or_altered_picture':'Explicit synthetic fixture','platform_label':{'required':True},
+                  'description_credits':[],'on_screen_credits':[]}
+    state = dict(reader=reader, pub=pub, metadata=metadata, inventory=inventory, assets=assets, script=script, film=film, decision=decision, monitor=monitor, audio_provenance=audio_provenance, disclosure=disclosure)
+    add_source_asset(state, script_ref, 'script-source', 'script')
+    refresh(state)
+    return state
+
+
+def refresh(s):
+    """Rebind fixture refs after intentional test edits, exercising validators past stale-hash rejection."""
+    p, r = s['pub'], s['reader']
+    p['metadata'] = r.put('rights/metadata.json', s['metadata'])
+    s['inventory']['completeness_review']['assets_sha256'] = pc._hash({'assets':s['inventory']['assets'],'role_assets':s['inventory']['role_assets']})
+    p['inventory'] = r.put('rights/inventory.json', s['inventory'])
+    p['assets_record'] = r.put('rights/assets.json', s['assets'])
+    p['script_clearance'] = r.put('rights/script-clearance.json', s['script'])
+    if isinstance(p.get('independent_review'), dict):
+        p['independent_review']['metadata_record_sha256'] = p['metadata']['sha256']
+        p['independent_review']['reviewed_payload_sha256'] = {d['platform']+':'+d['account_id']:pc._hash(d['payload']) for d in s['metadata']['destinations']}
+    p['monitoring']['receipt'] = r.put('rights/monitor-receipt.json', s['monitor'])
+    p['audio_provenance'] = r.put('rights/audio-extraction.json', s['audio_provenance'])
+    r.put('rights/disclosure.json', s['disclosure'])
+    r.put('rights/publication-contract.json', p)
+
+
+def result(s):
+    refresh(s)
+    s["reader"].reset()
+    return pc.evaluate(s['reader'], s['film'], ['IN', 'US', 'GB', 'SG', 'PH', 'TH'], now=NOW)
+
+
+def add_source_asset(s, ref, ident, kind):
+    row = deepcopy(s['assets']['assets'][-1])
+    row.update(id=ident, kind=kind, sha256=ref['sha256'], dependencies=[], ai_generated=False, origin='human_authored', used_in=['video: exact source input'])
+    for review in row['rights_reviews'].values():
+        review['asset_sha256'] = ref['sha256']
+    s['assets']['assets'].append(row)
+    s['inventory']['assets'].append({'id':ident,'file':dict(ref),'dependencies':row['dependencies']})
+    s['assets']['assets'][0]['dependencies'].append(ident)
+
+
+def adaptation(s, basis):
+    dec, r = s['decision'], s['reader']
+    evidence = {'path':'fixture-evidence.txt','sha256':hashlib.sha256(r.files['fixture-evidence.txt']).hexdigest()}
+    book = r.put('fixture/book-source', b'EXPLICIT SYNTHETIC SOURCE EDITION')
+    add_source_asset(s, book, 'book-source', 'book')
+    term = {'basis':'SYNTHETIC TERM BASIS','facts':evidence,'review':dec()}
+    translation = dec(applies=False, reason='Pinned original edition; no translation used')
+    translation['status'] = 'N/A'
+    if basis == 'licensed_translation':
+        translated = r.put('fixture/translation-source', b'EXPLICIT SYNTHETIC TRANSLATION EDITION')
+        add_source_asset(s, translated, 'translation-source', 'translation')
+        translation = dec(applies=True,translator='Fixture Translator',edition_id='fixture-translation-v1',language='en',source=translated,term=deepcopy(term))
+    source = {'schema':'eav.adaptation-source/1','source':book,
+        'edition':{'id':'fixture-edition-v1','title':'Fixture Book','author':'Fixture Author','language':'en','publisher':'Fixture Publisher','publication_date':'1900-01-01'},
+        'first_publication':dec(date='1900-01-01',territory='GB'),'author_term':term,'translation':translation,
+        'new_matter':{'illustrations':dec(reason='No protected illustrations in this fixture'),'other_new_matter':dec(reason='No added new matter in this fixture')},
+        'territorial_scope_id':s['script']['rights_scope']['id'], 'av_rights_basis':'public_domain' if basis == 'public_domain_adaptation' else 'licensed_grant'}
+    for review in source['new_matter'].values(): review['status']='N/A'
+    source_ref = r.put('rights/source-edition.json',source)
+    s['script'].update(copyright_basis=basis,source_record=source_ref)
+    for key in ('factual_verification','originality','ownership','editorial_approval','legal_release'):
+        s['script'][key].update(source_record_sha256=source_ref['sha256'])
+    if basis == 'public_domain_adaptation':
+        s['script']['public_domain_review']=dec(source_record_sha256=source_ref['sha256'])
+    else:
+        actions=['audiovisual_adaptation'] + (['translation'] if basis=='licensed_translation' else [])
+        s['script']['adaptation_grant']=dec(source_record_sha256=source_ref['sha256'],actions=actions)
+    return source
+
+
+def exercise():
+    s = build()
+    positive = result(s)
+    assert all(g['status'] == 'PASS' for g in positive['gates'].values())
+    assert set(positive['publication']['artifacts']) == set(pc.ROLES)
+    assert positive['publication']['artifacts']['captions']['language'] == 'en'
+    assert positive['publication']['artifacts']['captions']['format'] == 'srt'
+    assert positive['publication']['artifacts']['thumbnail']['mime'] == 'image/png'
+    assert positive['publication']['platform'] == 'youtube' and positive['publication']['channel_id'] == 'fixture-account'
+    checks = 1
+    def negative(change, gate, status='HOLD'):
+        nonlocal checks
+        s = build(); change(s); got = result(s)
+        assert got['gates'][gate]['status'] == status, got['gates'][gate]
+        checks += 1
+    negative(lambda s: s['pub']['independent_review']['coverage']['audio'].update(observed_s=.1), 'prove.verdict')
+    negative(lambda s: s['pub']['independent_review']['coverage']['video'].update(method='sampled_frames'), 'prove.verdict')
+    negative(lambda s: s['pub']['independent_review'].update(by='fixture-producer'), 'prove.verdict')
+    negative(lambda s: s['pub']['independent_review']['reviewed_role_sha256'].pop('title'), 'prove.verdict')
+    negative(lambda s: s['pub']['policies'][0].update(valid_until='2026-12-18T04:01:00Z'), 'disclosure.attribution')
+    negative(lambda s: s['pub']['policies'][0].update(full_text_verified=False), 'disclosure.attribution')
+    negative(lambda s: s['pub']['policies'][0].update(topics=['synthetic']), 'disclosure.attribution')
+    negative(lambda s: s['pub']['package']['captions'].update(language='bn'), 'disclosure.attribution')
+    negative(lambda s: s['script']['rights_scope'].update(platforms=['instagram'], basis='licence_limit'), 'regions.eligibility', 'FAIL')
+    negative(lambda s: s['metadata']['destinations'][0].update(monetization_requested=True), 'prove.verdict')
+    negative(lambda s: s['script']['rights_scope'].update(scope='UNKNOWN'), 'regions.eligibility')
+    negative(lambda s: s['script']['rights_scope'].update(scope='LIMITED', basis='licence_limit', territories=['IN']), 'regions.eligibility', 'FAIL')
+    negative(lambda s: s['metadata']['destinations'][0]['distribution'].update(scope='RESTRICTED', territories=['IN']), 'regions.eligibility')
+    negative(lambda s: s['assets']['assets'][1]['generation']['entitlement'].update(plan='different-plan'), 'voice.licence')
+    negative(lambda s: s['assets']['assets'][1]['generation'].update(version='latest'), 'voice.licence')
+    negative(lambda s: s['reader'].files.update({'fixture/captions': b'changed actual bytes'}), 'prove.verdict')
+    negative(lambda s: s['inventory']['assets'][0]['dependencies'].append('missing-dependency'), 'assets.rights')
+    negative(lambda s: s['script']['factual_verification'].update(status=True), 'script.facts')
+    negative(lambda s: s['assets']['assets'][1]['generation']['entitlement'].update(valid_until='2026-12-17T12:00:00Z'), 'voice.licence')
+    negative(lambda s: s['assets']['assets'][0]['rights_reviews']['exclusive_claims'].update(result='unsupported'), 'assets.rights', 'FAIL')
+    negative(lambda s: s['assets']['assets'][0].update(commercial_use='no'), 'assets.rights', 'FAIL')
+    negative(lambda s: s['pub']['issues'].append({'kind':'claim','state':'open','review':s['decision']()}), 'assets.rights')
+    negative(lambda s: s['pub'].update(automatic_disputes=True), 'assets.rights', 'FAIL')
+    negative(lambda s: s['metadata']['destinations'][0]['checks']['ai_disclosure'].update(uses_ai=False), 'disclosure.attribution', 'FAIL')
+    negative(lambda s: s['pub']['context']['privacy'].update(status='N/A', reason=''), 'prove.verdict')
+    negative(lambda s: s['script'].update(copyright_basis='licensed_translation', adaptation_grant=s['decision']()), 'script.ownership')
+    s = build(); adaptation(s, 'public_domain_adaptation')
+    assert all(g['status'] == 'PASS' for g in result(s)['gates'].values()); checks += 1
+    # A missing or malformed top-level record cannot raise or create a PASS.
+    for shape in (None, [], True, {}, {'schema':pc.SCHEMA,'categories':[{}]}, {'schema':pc.SCHEMA,'package':[]}, {'schema':pc.SCHEMA,'metadata':{'path':[]}}):
+        s = build(); s['reader'].put('rights/publication-contract.json', shape)
+        got = pc.evaluate(s['reader'], s['film'], ['IN'], now=NOW)
+        assert any(g['status'] != 'PASS' for g in got['gates'].values()); checks += 1
+    # Preserve an already confirmed FAIL even if later malformed data throws.
+    s = build(); s['pub']['automatic_disputes']=True; s['pub']['categories']=[{}]
+    got=result(s); assert got['gates']['assets.rights']['status']=='FAIL'; checks += 1
+    assert checks == 36
+
+
+
+def revision_probes():
+    count = 0
+    def run(label, mutate=None, gate=None, expected='HOLD'):
+        nonlocal count
+        s=build()
+        if mutate: mutate(s)
+        got=result(s)
+        if gate:
+            assert got['gates'][gate]['status']==expected, (label,got['gates'][gate])
+        else:
+            assert all(g['status']=='PASS' for g in got['gates'].values()), (label,{k:v for k,v in got['gates'].items() if v['status']!='PASS'})
+        count+=1
+        return s,got
+    s,got=run('exact-payload-not-wrapper')
+    target=got['publication']['targets'][0]
+    assert target['metadata_sha256']==pc._hash(s['metadata']['destinations'][0]['payload'])
+    assert target['metadata_sha256']!=got['publication']['metadata_record_sha256']
+    assert got['evidence_sha256']==dict(sorted(s['reader'].seen.items()))
+    assert got['valid_until']=='2026-12-18T04:35:00Z'
+    run('actual-title-tamper',lambda s:s['metadata']['destinations'][0]['payload'].update(title='unreviewed'), 'disclosure.attribution')
+    run('actual-ai-flag',lambda s:s['metadata']['destinations'][0]['payload'].update(containsSyntheticMedia=False),'disclosure.attribution','FAIL')
+    run('actual-kids-flag',lambda s:s['metadata']['destinations'][0]['payload'].update(selfDeclaredMadeForKids=True),'disclosure.attribution','FAIL')
+    run('actual-privacy-flag',lambda s:s['metadata']['destinations'][0]['payload'].update(privacyStatus='private'),'disclosure.attribution','FAIL')
+    run('payload-review-hash',lambda s:s['metadata']['destinations'][0]['payload'].update(tags=['changed']), 'disclosure.attribution')
+    def restricted(s):
+        d=s['metadata']['destinations'][0]; sha=pc._hash(d['payload']);dec=s['decision']
+        d['distribution']={'scope':'RESTRICTED','territories':['IN'],
+            'capability':dec(kind='youtube_content_manager',account_id='fixture-account',available=True),
+            'applied':dec(account_id='fixture-account',film_sha256=s['film'],metadata_sha256=sha,territories=['IN'])}
+        s['script']['rights_scope'].update(scope='LIMITED',territories=['IN'])
+    run('noncircular-restricted-positive',restricted)
+    run('six-country-assessment-not-global-prohibition',lambda s:s['script']['rights_scope'].update(scope='LIMITED',basis='assessment_coverage',territories=['IN','US','GB','SG','PH','TH']), 'regions.eligibility')
+    run('plan-expired-now-valid-at-generation',lambda s:s['assets']['assets'][1]['generation']['entitlement'].update(valid_until='2026-12-18T04:00:00Z'))
+    run('explicit-licence-prohibition',lambda s:s['script']['rights_scope'].update(scope='LIMITED',basis='licence_limit',territories=['IN']), 'regions.eligibility','FAIL')
+    def model_review(s,human_only=False):
+        dec=s['decision']; r=s['reader']; review=s['pub']['independent_review']
+        cap={'schema':'eav.reviewer-capability/1','reviewer_id':'fixture-validated-model','provider':'fixture-provider','model':'fixture-model','version':'fixture-v1',
+             'modalities':['video','audio','image','text'],'full_video_input':True,'full_audio_input':True,'validation':dec()}
+        review.update(kind='multimodal_model',by='fixture-validated-model',provider='fixture-provider',model='fixture-model',version='fixture-v1',capability=r.put('fixture/reviewer-capability.json',cap))
+        review['coverage']['video']['method']='full_video_analysis';review['coverage']['audio']['method']='full_audio_analysis'
+        controls = r.put('fixture/known-answer-controls.json', {'model':'fixture-model','explicit_synthetic_controls':True})
+        capabilities = {mode:{'status':'validated','relied_on_for':['fixture-known-answer'],'record':controls['path'],'record_sha256':controls['sha256']} for mode in ['video','audio','image','text']}
+        r.put('skills/earnalism-audiovisual/references/provider-spend-policy.json', {'schema':'eav.provider-spend-policy/1','providers':{'fixture-provider':{'review':{'capability_gate':{'enforced':True},'models':{'fixture-model':{'ledger_model_version':'fixture-v1','capability':capabilities}}}}}})
+        if human_only:s['pub']['acceptance_contract']=r.put('prove/fixture-contract.json',{'schema':'eav.prove-contract/1','requirements':[],'human_only_review':True})
+    run('validated-full-multimodal-review',model_review)
+    run('human-only-existing-contract',lambda s:model_review(s,True),'prove.verdict')
+    def no_cap(s):model_review(s);s['pub']['independent_review'].pop('capability')
+    run('unvalidated-model-review',no_cap,'prove.verdict')
+    run('unrelated-audio',lambda s:s['audio_provenance'].update(audio=s['reader'].put('fixture/unrelated-audio',b'unrelated')), 'narration.verification')
+    run('declared-short-audio',lambda s:s['pub']['package']['audio'].update(duration_s=.001), 'narration.verification')
+    def no_monitor(s):s['pub'].pop('monitoring')
+    s=build();no_monitor(s);s['reader'].put('rights/publication-contract.json',s['pub']);got=pc.evaluate(s['reader'],s['film'],['IN'],now=NOW)
+    assert got['gates']['prove.verdict']['status']=='HOLD';count+=1
+    def events(s,resolve=False,illegal=False,broken=False,stale=False):
+        dec=s['decision'];rows=[];prev='0'*64
+        states=['open','resolved'] if resolve else ['open']
+        for n,state in enumerate(states):
+            review=dec()
+            row={'id':'event-'+str(n),'issue_id':'fixture-claim','at':AT,'kind':'claim','state':state,'review':review,'previous_sha256':prev}
+            if state=='resolved':
+                review.update(lawful_disposition=not illegal,reason='SYNTHETIC lawful rights disposition')
+                row['resolution']='rights_verified'
+            row['event_sha256']=pc._hash(row);prev=row['event_sha256'];rows.append(row)
+        if broken:rows[0]['previous_sha256']='f'*64
+        raw=b''.join((json.dumps(row,sort_keys=True)+'\n').encode() for row in rows)
+        ref=s['reader'].put('rights/publication-events.jsonl',raw)
+        if not stale:
+            s['pub']['monitoring']['events']=ref;s['monitor']['events_sha256']=ref['sha256']
+    run('event-append-invalidates-receipt',lambda s:events(s,stale=True),'prove.verdict')
+    run('verified-open-event-holds',events,'assets.rights')
+    run('lawful-resolution-supersedes-open',lambda s:events(s,resolve=True))
+    run('invalid-resolution-cannot-clear',lambda s:events(s,resolve=True,illegal=True),'prove.verdict')
+    run('broken-chain',lambda s:events(s,broken=True),'prove.verdict')
+    def licence_swap(s):
+        old=s['assets']['assets'][0]['licence_evidence'];new=dict(old,**s['reader'].put('fixture/replaced-licence',b'x'))
+        s['assets']['assets'][0]['licence_evidence']=new
+    run('licence-swap-reuses-old-review',licence_swap,'assets.rights')
+    def only_audio(s):
+        item=next(a for a in s['inventory']['assets'] if a['id']=='audio-asset')
+        s['inventory']['assets']=[item];s['inventory']['role_assets']={role:['audio-asset'] for role in pc.ROLES}
+    run('all-roles-point-only-to-audio',only_audio,'assets.rights')
+    run('adaptation-source-missing',lambda s:s['script'].update(copyright_basis='public_domain_adaptation',public_domain_review=s['decision']()),'script.ownership')
+    def no_av(s):adaptation(s,'licensed_translation');s['script']['adaptation_grant']['actions']=['translation']
+    run('translation-grant-not-AV-grant',no_av,'script.ownership')
+    def omit_source(s):
+        s['inventory']['assets']=[a for a in s['inventory']['assets'] if a['id']!='script-source']
+        s['assets']['assets'][0]['dependencies']=[];s['inventory']['assets'][0]['dependencies']=[]
+    run('source-missing-from-graph',omit_source,'assets.rights')
+    run('non-AI-derived-no-receipt',lambda s:s['assets']['assets'][0].update(origin='derived'),'assets.rights')
+    run('unknown-asset-kind',lambda s:s['assets']['assets'][0].update(kind='other'),'assets.rights')
+    run('issuer-not-recorded',lambda s:s['assets']['assets'][0]['licence_evidence'].update(issuer=''),'assets.rights')
+    def tiny(s):
+        ref=s['reader'].put('fixture/tiny-cc0',b'CC0')
+        for row in s['assets']['assets']:
+            row['licence_evidence']=dict(row['licence_evidence'],**ref)
+            for review in row['rights_reviews'].values():review['licence_sha256']=ref['sha256']
+    run('no-invented-licence-length-rule',tiny)
+    assert count == 30
+    return count
+
+
+
+
+class InstalledContract(dict):
+    """Mutable synthetic fixture state, not production authorization."""
+    def __getattr__(self, name):
+        if name in self:
+            return self[name]
+        raise AttributeError(name)
+    def save(self):
+        refresh(self)
+        if 'disclosure' in self:
+            self['reader'].put('rights/disclosure.json', self['disclosure'])
+        if 'narration' in self:
+            self['reader'].put('voice/narration-verification.json', self['narration'])
+        return self
+
+
+def install_contract(title, metadata, channel_id, *, film_path=None):
+    """Install a COMPLETE synthetic contract around existing title/PROVE bytes.
+
+    title.root and title.film (or film_path) are required; title.repo is optional.
+    Use NOW in decide/build/verify/plan/transport to test the fixed monitor window.
+    No existing PROVE/frozen contract bytes are changed. This is test data ONLY.
+    """
+    root = Path(title.root)
+    repo = Path(getattr(title, 'repo', root))
+    film = Path(film_path or title.film)
+    rel = film.resolve().relative_to(root.resolve()).as_posix()
+    actual_sha = hashlib.sha256(film.read_bytes()).hexdigest()
+    state = InstalledContract(build(root=root, repo=repo))
+    old_sha = state['film']
+    def replace_hashes(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if item == old_sha:
+                    value[key] = actual_sha
+                else:
+                    replace_hashes(item)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                if item == old_sha:
+                    value[i] = actual_sha
+                else:
+                    replace_hashes(item)
+    for key in ('pub','metadata','inventory','assets','audio_provenance','monitor'):
+        replace_hashes(state[key])
+    state['film'] = actual_sha
+    video = state['pub']['package']['video']
+    video['path'] = rel
+    video['sha256'] = actual_sha
+    role_hashes = {role:value['sha256'] for role,value in state['pub']['package'].items()}
+    pkg = pc._hash(role_hashes)
+    state['inventory']['package_sha256'] = pkg
+    state['inventory']['completeness_review']['package_sha256'] = pkg
+    state['pub']['independent_review'].update(package_sha256=pkg, reviewed_role_sha256=role_hashes)
+    # The existing acceptance fixture registers a six-second synthetic master.
+    duration = 6.0
+    for role in ('video','audio'):
+        state['pub']['package'][role]['duration_s'] = duration
+        state['pub']['independent_review']['coverage'][role].update(duration_s=duration,observed_s=duration)
+    state['audio_provenance'].update(video_duration_s=duration, master_audio_samples=288000,audio_samples=288000)
+    state['audio_provenance']['verification']['film_sha256'] = actual_sha
+    # Preserve and inspect the real frozen contract used by PROVE, when present.
+    candidates = sorted((root/'prove').glob('contract-v*.json'))
+    if candidates:
+        state['pub']['acceptance_contract'] = {'path':candidates[-1].relative_to(root).as_posix(), 'sha256':hashlib.sha256(candidates[-1].read_bytes()).hexdigest()}
+    payload = deepcopy(metadata)
+    destination = state['metadata']['destinations'][0]
+    destination.update(account_id=channel_id, visibility=payload['privacyStatus'], payload=payload)
+    payload_sha = pc._hash(payload)
+    destination['checks']['ai_disclosure'].update(selected=payload['containsSyntheticMedia'])
+    destination['checks']['made_for_kids'].update(selected=payload['selfDeclaredMadeForKids'])
+    destination['checks']['audience']['classification'] = 'child_directed' if payload['selfDeclaredMadeForKids'] else 'adult'
+    for check in destination['checks'].values():
+        check['payload_sha256'] = payload_sha
+    reader = state['reader']
+    for role in ('title','description'):
+        updated = reader.put('fixture/'+role, payload[role].encode('utf-8'))
+        state['pub']['package'][role].update(updated)
+        state['metadata']['role_sha256'][role] = updated['sha256']
+        state['pub']['independent_review']['reviewed_role_sha256'][role] = updated['sha256']
+        row = next(a for a in state['assets']['assets'] if a['id']==role+'-asset')
+        row['sha256'] = updated['sha256']
+        for review in row['rights_reviews'].values():
+            review['asset_sha256'] = updated['sha256']
+    pkg = pc._hash({role:ref['sha256'] for role,ref in state['pub']['package'].items()})
+    state['inventory']['package_sha256'] = pkg
+    state['inventory']['completeness_review']['package_sha256'] = pkg
+    state['pub']['independent_review']['package_sha256'] = pkg
+    for review in state['pub']['context'].values():
+        review.update(film_sha256=actual_sha, package_sha256=pkg)
+    state['monitor']['payload_sha256_by_target'] = {'youtube:'+channel_id:payload_sha}
+    state['monitor']['sources'][0]['account_id'] = channel_id
+    state['disclosure'] = {'schema':rg.DISCLOSURE_SCHEMA, 'synthetic_voice':True,
+        'synthetic_or_altered_picture':'Explicit synthetic fixture, not real imagery',
+        'synthetic_music_or_sound':False, 'platform_label':{'required':True},
+        'description_credits':[], 'on_screen_credits':[]}
+    take = state['pub']['package']['audio']
+    state['narration'] = {'schema':rg.NARRATION_SCHEMA, 'script':deepcopy(state['script']['script']),
+        'recognisers':['fixture-asr-one','fixture-asr-two'], 'differences_heard_by_both':0,
+        'takes':[dict(id='fixture-take',path=take['path'],sha256=take['sha256'])],
+        'hearing':dict(state['decision'](),kind='listener')}
+    state['publication'] = state['pub']
+    state['clearance'] = state['script']
+    state['film_path'] = film
+    state['film_sha256'] = actual_sha
+    title.clearance, title.assets = state['clearance'], state['assets']
+    title.disclosure, title.narration = state['disclosure'], state['narration']
+    title.film = film
+    state.save()
+    return state
+
+
+class PublicationContractTests(unittest.TestCase):
+    def test_original_36_negative_and_positive_cases_use_real_reader_and_disk(self):
+        exercise()
+    def test_30_revision_cases_use_real_reader_and_disk(self):
+        revision_probes()
+    def test_full_fixture_exposes_actual_refs_and_baseline_fields(self):
+        state = build()
+        self.assertIsInstance(state['reader'].real, rg._Reader)
+        for ref in state['pub']['package'].values():
+            self.assertEqual(hashlib.sha256(state['reader'].path(ref['path']).read_bytes()).hexdigest(),ref['sha256'])
+        voice = next(row for row in state['assets']['assets'] if row['kind']=='voice')
+        self.assertEqual(voice['origin'],'ai_generated')
+        self.assertEqual(voice['ownership_claim'],'licensed_use')
+        generation = json.loads(state['reader'].path(voice['generation_record']['path']).read_text())
+        self.assertEqual(generation['output_sha256'],voice['sha256'])
+        for row in state['assets']['assets']:
+            self.assertTrue(set(rg.ASSET_FIELDS).issubset(row))
+
+    def test_rationale_credits_and_model_provenance_cannot_be_omitted_or_misrepresented(self):
+        state = build()
+        state['metadata']['destinations'][0]['checks']['audience'].pop('reason')
+        self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+        state = build()
+        next(a for a in state['assets']['assets'] if a['id']=='video-asset')['attribution'] = 'Required real final credit'
+        self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+        state = build()
+        voice = next(a for a in state['assets']['assets'] if a['kind']=='voice')
+        voice.update(ai_generated=False, origin='human_authored')
+        self.assertEqual(result(state)['gates']['voice.licence']['status'], 'FAIL')
+        state = build()
+        state['assets']['assets'][0]['source_url'] = 'https://visibleearth.nasa.gov/example'
+        self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+        state = build()
+        state['pub']['content_id_registration'] = True
+        self.assertEqual(result(state)['gates']['assets.rights']['status'], 'HOLD')
+
+    def test_title_local_capability_declaration_cannot_replace_canonical_policy(self):
+        state = build()
+        dec=state['decision']; reader=state['reader']; review=state['pub']['independent_review']
+        cap={'schema':'eav.reviewer-capability/1','reviewer_id':'unapproved-model','provider':'unapproved',
+             'model':'unapproved-model','version':'fixed-v1','modalities':['video','audio','image','text'],
+             'full_video_input':True,'full_audio_input':True,'validation':dec()}
+        review.update(kind='multimodal_model',by='unapproved-model',provider='unapproved',model='unapproved-model',
+                      version='fixed-v1',capability=reader.put('fixture/unapproved-capability.json',cap))
+        review['coverage']['video']['method']='full_video_analysis'
+        review['coverage']['audio']['method']='full_audio_analysis'
+        got=result(state)['gates']['prove.verdict']
+        self.assertEqual(got['status'],'HOLD')
+        self.assertTrue(any('canonical capability policy' in x for x in got['open']))
+
+
+class FullPublicationIntegrationTests(unittest.TestCase):
+    """Real helper+eleven baseline gates+verifier+record+local fake transport."""
+    def setUp(self):
+        from tests import test_release_record as record_tests
+        self.decision_doc = record_tests.RecordTests.decision_doc.__get__(self)
+        record_tests.RecordTests.setUp(self)  # real synthetic frozen PROVE; no verifier patch on this class
+        (self.root/'contracts').mkdir(exist_ok=True)
+        (self.root/'contracts/publication-policy.json').write_text(json.dumps({'whitelist':['IN','US','GB','SG','PH','TH']}))
+        trust = patch.object(rg,'_TRUSTED_REPO',self.root)
+        trust.start(); self.addCleanup(trust.stop)
+        self.title = SimpleNamespace(root=self.root,repo=self.root,film=self.film)
+        self.contract = install_contract(self.title,self.meta,'channel_01')
+    def canonical_decision(self):
+        result = rg.decide(self.root,self.film,repo_root=self.root,now=NOW.isoformat())
+        self.assertEqual(result['verdict'],'PASS',[g for g in result['gates'] if g['status']!='PASS'])
+        return result
+    def record(self):
+        from eav import release_record
+        decision = self.canonical_decision()
+        path = rg.decision_path(self.root,self.sha).relative_to(self.root).as_posix()
+        record = release_record.build(self.root,'v1','channel_01',self.meta,decision_path=path,repo_root=self.root,now=NOW)
+        self.assertEqual(record['decision_sha256'],decision['decision_sha256'])
+        return record
+    def test_actual_helper_baseline_verifier_record_and_offline_transport_pass(self):
+        from eav import release_record, youtube_release
+        from tests.test_youtube_release import Fake, LIMITS
+        record=self.record()
+        plan=release_record.plan(record,now=NOW)
+        verified=rg.verify_publication(rg.decision_path(self.root,self.sha),self.film,self.meta,channel_id='channel_01',platform='youtube',repo_root=self.root,now=NOW)
+        self.assertTrue(verified['ok'],verified)
+        transport=Fake(record['request'])
+        # Freeze wall-clock guard only; every gate/verifier remains the real implementation.
+        from datetime import datetime as RealDatetime
+        class FrozenDatetime(RealDatetime):
+            @classmethod
+            def now(cls,tz=None):
+                return cls.fromtimestamp(NOW.timestamp(),tz or timezone.utc)
+        with patch.object(rg,'datetime',FrozenDatetime):
+            outcome=youtube_release.execute(plan,self.root/'offline-ledger.jsonl',transport,
+                lambda:{'Authorization':'Bearer synthetic-offline-only'},now=FrozenDatetime.fromtimestamp(NOW.timestamp(),timezone.utc),quota_limit=LIMITS)
+        self.assertEqual(outcome['state'],'verified',outcome)
+        self.assertEqual(transport.inserts,1)
+        self.assertTrue(transport.calls)
+    def test_mutated_actual_metadata_is_refused_by_real_verifier_and_record(self):
+        from eav import release_record
+        self.record()
+        changed=deepcopy(self.meta);changed['description']='unreviewed metadata change'
+        got=rg.verify_publication(rg.decision_path(self.root,self.sha),self.film,changed,channel_id='channel_01',platform='youtube',repo_root=self.root,now=NOW)
+        self.assertFalse(got['ok'])
+        with self.assertRaises(release_record.Refused):
+            release_record.build(self.root,'v1','channel_01',changed,decision_path=rg.decision_path(self.root,self.sha).relative_to(self.root).as_posix(),repo_root=self.root,now=NOW)
+
+    def test_two_reviewed_accounts_export_separately_and_idempotently(self):
+        from types import SimpleNamespace
+        from contextlib import redirect_stdout
+        import io
+        state = self.contract
+        second = deepcopy(state['metadata']['destinations'][0]); second['account_id']='channel_02'
+        state['metadata']['destinations'].append(second)
+        state['monitor']['payload_sha256_by_target']['youtube:channel_02']=pc._hash(second['payload'])
+        source=deepcopy(state['monitor']['sources'][0]); source['account_id']='channel_02'
+        state['monitor']['sources'].append(source); state.save(); self.canonical_decision()
+        payload=self.root/'payload.json'; payload.write_text(json.dumps(self.meta))
+        args=SimpleNamespace(title_root=str(self.root),film=str(self.film),verify=True,metadata=str(payload),
+            account_id='channel_01',platform='youtube',export_package=True,revalidate_sources=False,record_event=None)
+        from datetime import datetime as RealDatetime
+        class Frozen(RealDatetime):
+            @classmethod
+            def now(cls,tz=None): return cls.fromtimestamp(NOW.timestamp(),tz or timezone.utc)
+        with patch.object(rg,'datetime',Frozen), redirect_stdout(io.StringIO()):
+            self.assertEqual(rg.cmd(args),0)
+            args.account_id='channel_02'
+            self.assertEqual(rg.cmd(args),0); self.assertEqual(rg.cmd(args),0)
+        self.assertEqual(len(list((self.root/'release').glob('package-*.json'))),2)
+
+
+    def _set_original_script_route(self, route, **fields):
+        state = self.contract
+        ref = state['script']['original_provenance']
+        source = json.loads(state['reader'].files[ref['path']])
+        for key in ('ai_assisted', 'provider', 'model', 'version', 'actual_plan', 'generated_at', 'entitlement'):
+            source.pop(key, None)
+        source['creation_basis'] = route
+        if route == 'generation':
+            voice = next(row for row in state['assets']['assets'] if row['kind'] == 'voice')
+            gen = voice['generation']
+            source.update({key: deepcopy(gen[key]) for key in ('provider', 'model', 'version', 'actual_plan', 'entitlement')})
+            source['generated_at'] = gen['at']
+        source.update(fields)
+        updated = state['reader'].put(ref['path'], source)
+        state['script']['original_provenance'] = updated
+        # Rebind all source approvals explicitly so these probes reach semantics,
+        # rather than succeeding merely because an old wrapper hash is stale.
+        for name in ('factual_verification', 'originality', 'ownership', 'editorial_approval', 'legal_release'):
+            state['script'][name]['source_record_sha256'] = updated['sha256']
+        state.save()
+
+    def _script_asset(self):
+        return next(row for row in self.contract['assets']['assets'] if row['id'] == 'script-source')
+
+    def _install_script_ai_chain(self):
+        state = self.contract
+        row = self._script_asset()
+        voice = next(asset for asset in state['assets']['assets'] if asset['kind'] == 'voice')
+        row.update(ai_generated=True, origin='ai_assisted', ownership_claim='licensed_use',
+                   generation=deepcopy(voice['generation']))
+        receipt = json.loads(state['reader'].files[voice['generation_record']['path']])
+        receipt['output_sha256'] = row['sha256']
+        row['generation_record'] = state['reader'].put('rights/fixture-script-generation.json', receipt)
+        row['rights_reviews']['commercial_authorization']['generation_at'] = row['generation']['at']
+        return row
+
+    def _assert_script_decision(self, status, gate=None, reason=None):
+        self.contract.save()
+        doc = rg.decide(self.root, self.film, repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual([g['id'] for g in doc['gates']], list(rg.GATES))
+        self.assertEqual(doc['verdict'], status, [g for g in doc['gates'] if g['status'] != 'PASS'])
+        if gate:
+            got = next(g for g in doc['gates'] if g['id'] == gate)
+            self.assertEqual(got['status'], status, got)
+            if reason:
+                self.assertTrue(any(reason in text for text in got['open']), got)
+        verified = rg.verify_decision(rg.decision_path(self.root, self.sha), self.film,
+                                      repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual(verified['ok'], status == 'PASS', verified)
+        platform = self.contract['metadata']['destinations'][0]['platform']
+        published = rg.verify_publication(rg.decision_path(self.root, self.sha), self.film, self.meta,
+                                         channel_id='channel_01', platform=platform,
+                                         repo_root=self.root, now=NOW.isoformat())
+        self.assertEqual(published['ok'], status == 'PASS', published)
+        from eav import social
+        class Frozen(datetime):
+            @classmethod
+            def now(cls, tz=None): return cls.fromtimestamp(NOW.timestamp(), tz or timezone.utc)
+        with patch.object(rg, 'datetime', Frozen):
+            if status == 'PASS':
+                exported = social.manual_export(self.root, self.film, decision_path=rg.decision_path(self.root, self.sha),
+                    metadata=self.meta, account_id='channel_01', platform=platform)
+                self.assertEqual(exported['status'], 'READY_FOR_OWNER_RELEASE')
+            else:
+                with self.assertRaises(rg.Refused):
+                    social.manual_export(self.root, self.film, decision_path=rg.decision_path(self.root, self.sha),
+                        metadata=self.meta, account_id='channel_01', platform=platform)
+
+    def test_commission_requires_typed_ai_assistance_after_explicit_rebind(self):
+        for fields in ({}, {'ai_assisted': None}, {'ai_assisted': 'true'}, {'ai_assisted': 0}):
+            with self.subTest(fields=fields):
+                self._set_original_script_route('commission', **fields)
+                self._assert_script_decision('HOLD', 'script.ownership', 'AI assistance is not typed')
+
+    def test_known_ai_script_cannot_use_a_human_or_public_domain_bom_row(self):
+        row = self._script_asset()
+        for route in ('commission', 'generation'):
+            self._set_original_script_route(route, ai_assisted=True)
+            for origin in ('human_authored', 'public_domain'):
+                with self.subTest(route=route, origin=origin):
+                    row.update(ai_generated=False, origin=origin)
+                    self._assert_script_decision('FAIL', 'assets.rights', 'known AI script source is falsely labelled')
+        # The generation route is intrinsically AI even without an assistance flag.
+        self._set_original_script_route('generation')
+        self._assert_script_decision('FAIL', 'assets.rights', 'known AI script source is falsely labelled')
+
+    def test_known_ai_script_reuses_full_existing_generation_rights_checks(self):
+        self._set_original_script_route('commission', ai_assisted=True)
+        good = deepcopy(self._install_script_ai_chain())
+        def missing_generation(row):
+            row.pop('generation')
+        def missing_model(row):
+            row['generation'].pop('model')
+        def missing_plan(row):
+            row['generation'].pop('actual_plan')
+        def missing_date(row):
+            row['generation'].pop('at')
+        def later_licence(row):
+            row['licence_evidence']['effective_from'] = '2026-12-19T00:00:00Z'
+        def no_entitlement(row):
+            row['generation'].pop('entitlement')
+        def uncovered_generation(row):
+            row['generation']['entitlement']['valid_until'] = '2026-12-17T23:00:00Z'
+        def no_receipt(row):
+            row.pop('generation_record')
+        def wrong_receipt(row):
+            row['generation_record'] = self.contract['reader'].put('rights/wrong-script-receipt.json',
+                {'model': row['generation']['model'], 'revision': row['generation']['version'], 'output_sha256': 'f' * 64})
+        cases = ((missing_generation, 'generation provenance missing'),
+                 (missing_model, 'generation model missing/unpinned'),
+                 (missing_plan, 'generation actual_plan missing/unpinned'),
+                 (missing_date, 'generation date'),
+                 (later_licence, 'licence version/effective date not linked'),
+                 (no_entitlement, 'actual-plan entitlement'),
+                 (uncovered_generation, 'entitlement does not cover the generation date'),
+                 (no_receipt, 'generation receipt'),
+                 (wrong_receipt, 'actual generation receipt does not bind'))
+        row = self._script_asset()
+        for mutate, reason in cases:
+            with self.subTest(mutation=mutate.__name__):
+                row.clear(); row.update(deepcopy(good)); mutate(row)
+                self._assert_script_decision('HOLD', 'assets.rights', reason)
+        row.clear(); row.update(deepcopy(good))
+        row['origin'] = 'third_party_licensed'
+        self._assert_script_decision('HOLD', 'assets.rights', 'requires a matching AI origin')
+
+    def test_human_commission_and_complete_ai_script_chains_remain_valid(self):
+        self._set_original_script_route('commission', ai_assisted=False)
+        self._assert_script_decision('PASS')
+        self._install_script_ai_chain()
+        for route in ('commission', 'generation'):
+            with self.subTest(route=route):
+                self._set_original_script_route(route, ai_assisted=True)
+                self._assert_script_decision('PASS')
+
+
+    def _category(self, category):
+        state = self.contract
+        review = deepcopy(state['pub']['editorial']['science'])
+        review['representation'] = ('original_fiction' if category in ('literature', 'mythology')
+            and state['script']['copyright_basis'] == 'original_fiction' else pc.REPRESENTATION[category])
+        state['pub']['categories'] = [category]
+        state['pub']['editorial'][category] = review
+
+    def _rebind_actual_payload(self):
+        state = self.contract
+        dest = state['metadata']['destinations'][0]
+        digest = pc._hash(dest['payload'])
+        for review in dest['checks'].values():
+            review['payload_sha256'] = digest
+        state['monitor']['payload_sha256_by_target'] = {dest['platform'] + ':' + dest['account_id']: digest}
+        self.meta = deepcopy(dest['payload'])
+        state.save()
+
+    def _instagram(self):
+        state = self.contract
+        dest = state['metadata']['destinations'][0]
+        text = {role: state['reader'].files[state['pub']['package'][role]['path']].decode()
+                for role in ('title', 'description')}
+        dest.update(platform='instagram', payload={'caption':text['title']+'\n'+text['description']},
+                    caption_text_spans={'title':[0,len(text['title'])],
+                    'description':[len(text['title'])+1,len(text['title'])+1+len(text['description'])]})
+        state['script']['rights_scope']['platforms'] = ['youtube','instagram']
+        for row in state['assets']['assets']:
+            row['rights_scope']['platforms'] = ['youtube','instagram']
+            scope_sha = pc._hash({k:v for k,v in row['rights_scope'].items() if k != 'review'})
+            for review in row['rights_reviews'].values():
+                review['rights_scope_sha256'] = scope_sha
+        state['pub']['policies'][0].update(platforms=['instagram'],url='https://www.facebook.com/legal/terms')
+        state['monitor']['sources'][0]['platform'] = 'instagram'
+        self._rebind_actual_payload()
+
+    def test_literary_categories_and_used_books_cannot_skip_source_clearance(self):
+        for category in ('literature','mythology'):
+            with self.subTest(category=category):
+                self._category(category)
+                self._assert_script_decision('HOLD','script.ownership','requires adaptation evidence')
+        self._category('science')
+        ref = self.contract['reader'].put('fixture/background-book', b'SYNTHETIC book or translation input')
+        add_source_asset(self.contract,ref,'background-source','book')
+        for kind in ('book','translation'):
+            with self.subTest(kind=kind):
+                self.contract['assets']['assets'][-1]['kind'] = kind
+                self._assert_script_decision('HOLD','script.ownership','requires adaptation evidence')
+
+    def test_exact_literary_adaptation_remains_valid(self):
+        adaptation(self.contract,'public_domain_adaptation')
+        self._category('literature')
+        self._assert_script_decision('PASS')
+
+    def test_original_fiction_requires_independent_bound_no_prior_source_review(self):
+        state = self.contract
+        state['script']['copyright_basis'] = 'original_fiction'
+        review = state['decision'](kind='person', no_preexisting_source_adapted=True,
+            reason='SYNTHETIC independently created fiction; no pre-existing text, tale or translation adapted',
+            script_sha256=state['script']['script']['sha256'],
+            source_record_sha256=state['script']['original_provenance']['sha256'])
+        state['script']['original_fiction_review'] = review
+        self._category('literature')
+        self._assert_script_decision('PASS')
+        good = deepcopy(review)
+        for change in ({'by':state['pub']['producer']},{'no_preexisting_source_adapted':False},
+                       {'no_preexisting_source_adapted':'true'},{'script_sha256':'f'*64},
+                       {'source_record_sha256':'f'*64},{'reason':''}):
+            with self.subTest(change=change):
+                review.clear();review.update(deepcopy(good));review.update(change)
+                self._assert_script_decision('HOLD','script.ownership','original fiction lacks independent')
+        state['script'].pop('original_fiction_review')
+        self._assert_script_decision('HOLD','script.ownership','original fiction lacks independent')
+
+    def test_context_mandatory_categories_and_child_triggers_cannot_be_waived(self):
+        state = self.contract
+        adaptation(state,'public_domain_adaptation')
+        for category in ('literature','mythology','history','philosophy'):
+            self._category(category)
+            for topic in ('cultural','religion'):
+                with self.subTest(category=category,topic=topic):
+                    review = state['pub']['context'][topic];good=deepcopy(review)
+                    review.update(status='N/A',disposition='not_applicable',
+                        reason='SYNTHETIC independent candidate-specific waiver attempt for a mandatory topic')
+                    self._assert_script_decision('HOLD','prove.verdict')
+                    review.clear();review.update(good)
+        child = state['pub']['context']['child_safety']
+        child.update(status='N/A',disposition='not_applicable',depicts_children=True,
+            reason='SYNTHETIC independent waiver attempt despite the depicted children or general audience')
+        self._assert_script_decision('HOLD','prove.verdict')
+        child['depicts_children'] = False
+        state['metadata']['destinations'][0]['checks']['audience'].update(classification='general',reason='SYNTHETIC general audience')
+        self._assert_script_decision('HOLD','prove.verdict')
+
+    def test_context_pass_needs_independence_meaningful_fields_and_typed_children(self):
+        state=self.contract;review=state['pub']['context']['ethics'];good=deepcopy(review)
+        review['by']=state['pub']['producer']
+        self._assert_script_decision('HOLD','prove.verdict','independent reviewer distinct')
+        for field in ('communities_and_practices','reviewer_competence','findings','disposition','film_sha256','package_sha256'):
+            with self.subTest(field=field):
+                review.clear();review.update(deepcopy(good));review.pop(field)
+                self._assert_script_decision('HOLD','prove.verdict','meaningful candidate-bound context')
+        review.clear();review.update(good)
+        child=state['pub']['context']['child_safety']
+        for flag in (None,'false',0):
+            with self.subTest(depicts_children=flag):
+                child['depicts_children']=flag
+                self._assert_script_decision('HOLD','prove.verdict','typed depicts_children')
+
+    def test_context_producer_cannot_self_waive_ethics_even_for_science(self):
+        review = self.contract['pub']['context']['ethics']
+        review.update(status='N/A', disposition='not_applicable',
+            reason='SYNTHETIC claim that this science candidate has no applicable ethics concerns',
+            by=self.contract['pub']['producer'])
+        self._assert_script_decision('HOLD','prove.verdict','independent reviewer distinct')
+        review['by']='fixture-independent-reviewer'
+        review['reason']='n/a'
+        self._assert_script_decision('HOLD','prove.verdict','candidate-specific N/A applicability reason')
+        review['reason']='SYNTHETIC independent candidate-specific applicability findings'
+        review.pop('findings')
+        self._assert_script_decision('HOLD','prove.verdict','meaningful candidate-bound context')
+
+    def test_genuinely_inapplicable_context_still_accepts_evidenced_waivers(self):
+        for topic in ('ethics','cultural','religion','child_safety'):
+            self.contract['pub']['context'][topic].update(status='N/A',disposition='not_applicable',
+                reason='SYNTHETIC independent applicability assessment of this adult science fixture; no topic-specific risk or children represented')
+        self._assert_script_decision('PASS')
+
+    def test_synthetic_voice_cannot_export_false_youtube_disclosure_after_rebind(self):
+        state=self.contract;dest=state['metadata']['destinations'][0]
+        dest['checks']['ai_disclosure'].update(required=False,selected=False)
+        dest['payload']['containsSyntheticMedia']=False
+        self._rebind_actual_payload()
+        self._assert_script_decision('FAIL','disclosure.attribution','known AI or synthetic media disclosure omitted')
+
+    def test_instagram_known_synthetic_disclosure_cannot_be_waived(self):
+        self._instagram()
+        self._assert_script_decision('PASS')
+        state=self.contract;check=state['metadata']['destinations'][0]['checks']['ai_disclosure']
+        check.update(required=False,selected=False)
+        self._assert_script_decision('FAIL','disclosure.attribution','known AI or synthetic media disclosure omitted')
+        # Even non-AI synthetic voice/music declared by the actual disclosure record
+        # cannot disappear merely because the used-asset AI flags are false.
+        for row in state['assets']['assets']:
+            row.update(ai_generated=False,origin='human_authored')
+            row.pop('generation',None);row.pop('generation_record',None)
+        check['uses_ai']=False
+        for field in ('synthetic_voice','synthetic_music_or_sound'):
+            with self.subTest(field=field):
+                state['disclosure'].update(synthetic_voice=False,synthetic_music_or_sound=False)
+                state['disclosure'][field]=True
+                self._assert_script_decision('FAIL','disclosure.attribution','known AI or synthetic media disclosure omitted')
+
+    def test_youtube_standing_yes_remains_required_for_non_ai_upload(self):
+        state=self.contract
+        for row in state['assets']['assets']:
+            row.update(ai_generated=False,origin='human_authored')
+            row.pop('generation',None);row.pop('generation_record',None)
+        state['disclosure'].update(synthetic_voice=False,synthetic_music_or_sound=False)
+        dest=state['metadata']['destinations'][0]
+        dest['checks']['ai_disclosure'].update(uses_ai=False,required=False,selected=True)
+        self._assert_script_decision('PASS')
+        dest['checks']['ai_disclosure']['selected']=False
+        dest['payload']['containsSyntheticMedia']=False
+        self._rebind_actual_payload()
+        self._assert_script_decision('FAIL','disclosure.attribution','standing house synthetic-content disclosure')
+
+
+if __name__ == '__main__':
+    unittest.main()

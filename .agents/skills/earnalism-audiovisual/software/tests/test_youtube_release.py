@@ -9,13 +9,33 @@ from pathlib import Path
 import tempfile
 from threading import Event
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlsplit
-from eav import youtube_release as y
+from eav import youtube_release as y, releasegate
 
 NOW = datetime(2026, 12, 17, 5, tzinfo=timezone.utc)
 LIMITS = {"general": 10000, "video_uploads": 100}
 AUTH_CANARY = "test-auth-canary-never-persist"
 SESSION = "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=test-session-canary"
+
+
+def publication_fixture(path, film_path, metadata, channel_id=None, platform="youtube", repo_root=None, now=None):
+    """Canonical-API unit double only: not rights, policy, independent AV or release acceptance.
+
+    Unit transport tests exercise the caller boundary and state machine. Full legal
+    acceptance needs the real publication-contract fixture in test_release_integration.
+    """
+    picture = b"\x89PNG\r\n\x1a\n" + b"x" * 10
+    captions = b"1\n00:00:00,000 --> 00:00:01,000\nHello\n"
+    artifacts = {role: {"path": "fixture-" + role, "sha256": "a" * 64}
+                 for role in ("video", "audio", "captions", "thumbnail", "title", "description")}
+    artifacts["video"].update(path=str(film_path), sha256=sha256(Path(film_path).read_bytes()).hexdigest())
+    artifacts["thumbnail"].update(sha256=sha256(picture).hexdigest(), mime="image/png")
+    artifacts["captions"].update(sha256=sha256(captions).hexdigest(), language="en", format="srt")
+    return {"ok": True, "verdict": "PASS", "film_sha256": artifacts["video"]["sha256"], "reasons": [],
+            "publication": {"package_sha256": "c" * 64,
+                            "metadata_sha256": sha256(y._canonical(metadata).encode()).hexdigest(),
+                            "channel_id": channel_id, "platform": platform, "artifacts": artifacts}}
 
 
 class Fake:
@@ -102,10 +122,40 @@ class ReleaseTests(unittest.TestCase):
                                      "defaultLanguage": "en", "tags": ["science", "planet Earth"],
                                      "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
                         "duration_seconds": 6}
+        self.canonical = patch.object(releasegate, "verify_publication", publication_fixture, create=True)
+        self.canonical.start(); self.addCleanup(self.canonical.stop)
+        self.claim_log = self.root / 'unit-claim-log.txt'; self.claim_log.write_text('no claim')
+        self.policy_evidence = self.root / 'unit-policy.txt'; self.policy_evidence.write_text('current policy')
+        self.guard_clock, self.guard_expiry = [0], [100]
+        self.guard_api = patch.object(releasegate, 'publication_guard', self.publication_guard_fixture, create=True)
+        self.guard_api.start(); self.addCleanup(self.guard_api.stop)
+        self.decision = self.root / "decision.json"
+        doc = {"schema": "eav.release-decision/1", "unit_fixture": True}
+        doc["decision_sha256"] = sha256(y._canonical(doc).encode()).hexdigest()
+        self.decision.write_text(json.dumps(doc))
+        self.bind(self.release)
         self.p = y.plan(self.release)
         self.fake = Fake(self.release)
         self.ledger = self.root / "ledger.jsonl"
         self.auth = lambda: {"Authorization": AUTH_CANARY}
+
+    def bind(self, release):
+        """Explicit synthetic re-approval when a state-machine test changes its request."""
+        release["publication"] = y.publication_binding(self.decision, release["film_path"], release["metadata"],
+                                                     release["channel_id"])
+        return release
+
+    def publication_guard_fixture(self, decision_path, film_path, metadata, channel_id, platform):
+        """API-shape double only; real canonical stat/deadline implementation is tested separately."""
+        paths = (self.claim_log, self.policy_evidence, self.decision)
+        def signature(path):
+            st = path.stat()
+            return (str(path.resolve()), st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        before = [signature(path) for path in paths]
+        def checkpoint():
+            if self.guard_clock[0] >= self.guard_expiry[0] or [signature(path) for path in paths] != before:
+                raise ValueError('synthetic control evidence changed or expired')
+        return checkpoint
 
     def run_upload(self, **kw):
         return y.execute(self.p, self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS, **kw)
@@ -165,7 +215,7 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(k=k), self.assertRaises(y.Refused):
                 y.plan(r)
         r = deepcopy(self.release); r["metadata"]["description"] = "অ" * 5000
-        y.plan(r)  # opened reference says characters, not UTF-8 bytes
+        y.plan(self.bind(r))  # format-only unit control with explicit synthetic re-approval
         r["metadata"]["description"] += "অ"
         with self.assertRaises(y.Refused):
             y.plan(r)
@@ -309,7 +359,7 @@ class ReleaseTests(unittest.TestCase):
         other = deepcopy(self.release); other["channel_id"] = "channel_02"
         f = Fake(other); f.channel = "channel_02"
         with self.assertRaises(y.Refused):
-            y.execute(y.plan(other), self.ledger, f, self.auth, now=NOW, quota_limit=limits)
+            y.execute(y.plan(self.bind(other)), self.ledger, f, self.auth, now=NOW, quota_limit=limits)
         self.assertEqual(f.calls, [])
 
     def test_quota_day_uses_pacific_midnight(self):
@@ -439,7 +489,7 @@ class ReleaseTests(unittest.TestCase):
         denied = Denied(self.release)
         self.assertEqual(y.execute(self.p, self.ledger, denied, self.auth, now=NOW, quota_limit=LIMITS)["state"], "reserved")
         fixed = deepcopy(self.release); fixed["metadata"]["tags"] = ["corrected"]
-        self.p = y.plan(fixed); fake.release = fixed
+        self.p = y.plan(self.bind(fixed)); fake.release = fixed
         self.assertEqual(self.run_upload()["state"], "verified")
         self.assertEqual(fake.inserts, 2)
         other = self.root / "denied.jsonl"
@@ -551,7 +601,7 @@ class ReleaseTests(unittest.TestCase):
                 other = deepcopy(self.release); other["channel_id"] = "channel_02"
                 otherfake = Fake(other); otherfake.channel = "channel_02"
                 otherfake.response = otherfake.resource(); otherfake.response["snippet"]["channelId"] = "channel_02"
-                self.assertEqual(y.execute(y.plan(other), ledger, otherfake, self.auth,
+                self.assertEqual(y.execute(y.plan(self.bind(other)), ledger, otherfake, self.auth,
                                            now=NOW, quota_limit=LIMITS)["state"], "verified")
                 self.assertEqual(otherfake.inserts, 1)
 
@@ -627,9 +677,9 @@ class ReleaseTests(unittest.TestCase):
 
     def test_equal_numeric_plan_inputs_have_one_identity(self):
         other = deepcopy(self.release); other["duration_seconds"] = 6.0; other["duration_tolerance"] = 1
-        self.assertEqual(y.plan(other), self.p)
+        self.assertEqual(y.plan(self.bind(other)), self.p)
         self.run_upload()
-        y.execute(y.plan(other), self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        y.execute(y.plan(self.bind(other)), self.ledger, self.fake, self.auth, now=NOW, quota_limit=LIMITS)
         self.assertEqual(self.fake.inserts, 1)
 
     def test_reconcile_missing_path_has_no_filesystem_side_effects(self):
@@ -734,3 +784,142 @@ class ReleaseTests(unittest.TestCase):
             for c in children:
                 if c.is_alive(): c.terminate(); c.join(3)
             queue.close()
+
+    def test_naked_acceptance_and_replaced_legal_plan_refuse_before_effects(self):
+        naked = deepcopy(self.release); naked.pop('publication')
+        with self.assertRaises(y.Refused): y.plan(naked)
+        altered = self.p.publication
+        altered['publication']['package_sha256'] = 'f' * 64
+        with self.assertRaises(y.Refused):
+            y.execute(replace(self.p, publication_json=y._canonical(altered)), self.ledger,
+                      self.fake, self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(self.fake.calls, [])
+        self.assertFalse(self.ledger.exists())
+
+    def test_missing_revoked_or_exceptional_canonical_api_blocks_plan_and_execute(self):
+        for api in (None, lambda *a, **kw: {'ok': False, 'verdict': 'HOLD'},
+                    lambda *a, **kw: (_ for _ in ()).throw(RuntimeError(AUTH_CANARY))):
+            with patch.object(releasegate, 'verify_publication', api):
+                with self.assertRaises(y.Refused): y.plan(self.release)
+                with self.assertRaises(y.Refused) as caught: self.run_upload()
+                self.assertNotIn(AUTH_CANARY, str(caught.exception))
+        self.assertEqual(self.fake.calls, [])
+        self.assertFalse(self.ledger.exists())
+
+    def test_metadata_destination_and_package_context_are_not_replaceable(self):
+        for name, value in (('title', 'Unreviewed'), ('description', 'Unreviewed'), ('containsSyntheticMedia', False)):
+            request = deepcopy(self.release); request['metadata'][name] = value
+            with self.subTest(name=name), self.assertRaises(y.Refused): y.plan(request)
+        request = deepcopy(self.release); request['channel_id'] = 'another_channel'
+        with self.assertRaises(y.Refused): y.plan(request)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_revocation_while_waiting_for_journal_lock_blocks_quota_and_transport(self):
+        from contextlib import contextmanager
+        original = y._Journal.locked
+        @contextmanager
+        def revoked_after_lock(journal, *args, **kwargs):
+            with original(journal, *args, **kwargs) as locked:
+                with patch.object(releasegate, 'verify_publication', return_value={'ok': False, 'verdict': 'HOLD'}):
+                    yield locked
+        with patch.object(y._Journal, 'locked', revoked_after_lock):
+            with self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+        self.assertFalse(self.ledger.exists())
+
+    def test_unreviewed_attachment_or_caption_language_never_sends(self):
+        self.run_upload(); count = len(self.fake.calls)
+        picture = self.root / 'different.png'; picture.write_bytes(b'\x89PNG\r\n\x1a\nwrong')
+        with self.assertRaises(y.Refused):
+            y.set_thumbnail(self.p, self.ledger, picture, self.fake, self.auth,
+                            sha256=sha256(picture.read_bytes()).hexdigest(), now=NOW, quota_limit=LIMITS)
+        caption = self.root / 'captions.srt'; caption.write_text('1\n00:00:00,000 --> 00:00:01,000\nHello\n')
+        with self.assertRaises(y.Refused):
+            y.insert_caption(self.p, self.ledger, caption, self.fake, self.auth,
+                             sha256=sha256(caption.read_bytes()).hexdigest(), language='bn', name='Bengali',
+                             now=NOW, quota_limit=LIMITS)
+        self.assertEqual(len(self.fake.calls), count)
+
+    def test_revocation_before_ready_transition_does_not_mark_verified(self):
+        eligible = [True]
+        def canonical(*args, **kwargs):
+            return publication_fixture(*args, **kwargs) if eligible[0] else {'ok': False, 'verdict': 'HOLD'}
+        original = self.fake.__class__.__call__
+        class Revoking(Fake):
+            def __call__(inner, method, url, headers, body):
+                result = original(self.fake, method, url, headers, body)
+                if method == 'GET' and urlsplit(url).path.endswith('/videos'): eligible[0] = False
+                return result
+        with patch.object(releasegate, 'verify_publication', canonical):
+            with self.assertRaises(y.Refused):
+                y.execute(self.p, self.ledger, Revoking(self.release), self.auth, now=NOW, quota_limit=LIMITS)
+        self.assertNotIn('verified', [row['state'] for row in self.rows()])
+
+    def test_unavailable_or_invalid_checkpoint_factory_blocks_all_effects(self):
+        for factory in (None, lambda *a, **kw: None, lambda *a, **kw: lambda: False):
+            with patch.object(releasegate, 'publication_guard', factory):
+                with self.assertRaises(y.Refused): self.run_upload()
+        self.assertEqual(self.fake.calls, [])
+        self.assertFalse(self.ledger.exists())
+
+    def test_claim_or_policy_mutation_between_chunks_stops_before_next_request(self):
+        original = Fake.__call__
+        for evidence in (self.claim_log, self.policy_evidence):
+            with self.subTest(evidence=evidence.name):
+                ledger = self.root / (evidence.name + '.journal.jsonl')
+                transport = Fake(self.release)
+                class Mutating(Fake):
+                    def __call__(inner, method, url, headers, body):
+                        answer = original(transport, method, url, headers, body)
+                        if method == 'PUT': evidence.write_text('control changed after first chunk')
+                        return answer
+                with self.assertRaises(y.Refused):
+                    y.execute(self.p, ledger, Mutating(self.release), self.auth,
+                              now=NOW, quota_limit=LIMITS, chunk_size=256 * 1024)
+                self.assertEqual(sum(c[0] == 'PUT' for c in transport.calls), 1)
+                self.assertEqual(transport.inserts, 1)
+                rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+                self.assertTrue(any(r.get('event') == 'quota_settled' and r['quota']['units'] == 0 for r in rows))
+                self.assertNotIn('verified', [r['state'] for r in rows])
+
+    def test_checkpoint_expiry_between_chunks_stops_without_rehash_or_retry(self):
+        original = Fake.__call__
+        transport = Fake(self.release)
+        class Expiring(Fake):
+            def __call__(inner, method, url, headers, body):
+                answer = original(transport, method, url, headers, body)
+                if method == 'PUT': self.guard_clock[0] = self.guard_expiry[0]
+                return answer
+        with self.assertRaises(y.Refused):
+            y.execute(self.p, self.ledger, Expiring(self.release), self.auth,
+                      now=NOW, quota_limit=LIMITS, chunk_size=256 * 1024)
+        self.assertEqual(sum(c[0] == 'PUT' for c in transport.calls), 1)
+        self.assertEqual(transport.inserts, 1)
+
+    def test_guard_after_auth_blocks_transport_and_guard_has_no_per_chunk_full_verify(self):
+        count = [0]
+        def auth():
+            count[0] += 1
+            if count[0] == 2: self.claim_log.write_text('claim arrived during credential lookup')
+            return {}
+        with self.assertRaises(y.Refused):
+            y.execute(self.p, self.ledger, self.fake, auth, now=NOW, quota_limit=LIMITS)
+        self.assertEqual(self.fake.inserts, 0)
+        self.assertEqual(len(self.fake.calls), 1)  # channels only; insert was never sent
+
+    def test_full_verifier_count_does_not_grow_per_chunk(self):
+        canonical_calls, at_chunks = [], []
+        original = Fake.__call__
+        def canonical(*args, **kwargs):
+            canonical_calls.append(1)
+            return publication_fixture(*args, **kwargs)
+        class Counted(Fake):
+            def __call__(inner, method, url, headers, body):
+                if method == 'PUT': at_chunks.append(len(canonical_calls))
+                return original(self.fake, method, url, headers, body)
+        with patch.object(releasegate, 'verify_publication', canonical):
+            result = y.execute(self.p, self.ledger, Counted(self.release), self.auth,
+                               now=NOW, quota_limit=LIMITS, chunk_size=256 * 1024)
+        self.assertEqual(result['state'], 'verified')
+        self.assertEqual(len(at_chunks), 3)
+        self.assertEqual(len(set(at_chunks)), 1)

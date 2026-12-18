@@ -1,0 +1,368 @@
+{
+  "schema": "eav.compliance-record-review-dispositions/1",
+  "at_utc": "2026-12-18T07:10:22.805836+00:00",
+  "review_source": "docs/media-studio/supervision/compliance-records-review-20261218.md",
+  "scope": "Records-only response; statuses describe record corrections, never legal/code/film acceptance.",
+  "findings": [
+    {
+      "id": "CRR-01",
+      "status": "RECORD_MAP_CORRECTED_CODE_ACCEPTANCE_PENDING",
+      "disposition": "Every PC row names the actual helper, record, field and HOLD/FAIL condition. Observed code hashes do not establish all-tests acceptance.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-02",
+      "status": "ONE_DOOR_AND_CANONICAL_POLICY_MAPPED_INTEGRATION_PENDING",
+      "disposition": "One-door verification and trusted policy inputs are mapped. Root must verify actual CLI/manual/transport callers; helper existence alone closes no bypass.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-03",
+      "status": "VERBATIM_SOURCE_PERSISTED",
+      "disposition": "The exact fifteen requirements supplied by root are copied byte for byte and bound by SHA256 and line. Codex mappings are labelled separately.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-04",
+      "status": "ASSESSMENT_RECLASSIFIED_HISTORICAL_BINDING_HOLD",
+      "disposition": "Anthropic interpretation moved from verified subfacts to a named researcher assessment. Actual generation dates/applicable historical terms remain HOLD; no legal clearance or new mode attestation is invented.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-05",
+      "status": "AUTHOR_FACTS_LINKED_FIRST_PUBLICATION_LIMITS_EXPLICIT",
+      "disposition": "Wilde1900 and Tagore1941 are linked to primary death facts and source authorship. Giant first-edition1888 front matter is pinned; Thakurda first story publication remains unestablished.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-06",
+      "status": "PRIVATE_STORE_DEFINED_HYDRATED_WHERE_AVAILABLE",
+      "disposition": "Matching nonempty snapshots are hydrated into the ignored private hash store with direct Reader references. Internal catalog/notes cannot replace a licence body. Principal still must bind actual asset licence references.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-07",
+      "status": "NASA_SOURCE_ARCHIVED_FINAL_CREDITS_HOLD",
+      "disposition": "NASA first-party media usage bytes are archived with a credit/nonendorsement procedure. Final credits and actual territorial use remain unreviewed; no worldwide clearance is issued.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-08",
+      "status": "CURRENT_MODEL_SOURCES_PINNED_GENERATION_BINDING_HOLD",
+      "disposition": "Six official revision-pinned model cards, available licence texts and Runway terms are archived. Actual selected output/model revision/generation date/plan binding remains HOLD.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-09",
+      "status": "PROCEDURE_AND_TITLE_TRIGGERS_RECORDED_REVIEW_HOLD",
+      "disposition": "Candidate evidence fields, reviewer competence, trigger list and criteria are specified. No actual qualified reviewer disposition is invented.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-10",
+      "status": "PER_VIDEO_RECORD_ADDED_INTEGRATION_WORDING_PENDING",
+      "disposition": "Per-title audience classification/rationale records stay HOLD. Manual helpers were handed back to root; forced-false/always wording in other owned files remains integration work.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-11",
+      "status": "PER_TITLE_SOCIAL_REACH_HOLD_RECORDED",
+      "disposition": "Every title has per-destination unknown account/visibility/containment and layer-scope records. No global rights assessment or owner quote is fabricated; bind existing authority where applicable.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-12",
+      "status": "SOURCE_CLASSES_CORRECTED",
+      "disposition": "Official Meta announcements/training are distinct from policies; KPMG is labelled the official coauthor host. Origin-unavailable paraphrases identify the supporting cached extracts.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-13",
+      "status": "EMPTY_PARAPHRASES_FILLED",
+      "disposition": "Every catalog entry has a scoped summary, including failed-source limits; no missing body is described as verified text.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-14",
+      "status": "GB_SG_ASSESSMENTTEXTNOTPINNED",
+      "disposition": "Existing primary-page observations remain valid research context. Unarchived law text is explicitly an assessment, never a regional PASS.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-15",
+      "status": "CATALOG_IDS_AND_TIMESTAMPS_CORRECTED",
+      "disposition": "The duplicate UK XML id has a unique suffix. A missing capture timestamp has timestamp_kind=none.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-16",
+      "status": "VOCABULARY_ALIGNED",
+      "disposition": "commercial_use uses yes/no with unknown or missing evidence HOLD; exclusivity result values match the helper. Economic-term matrix labels never begin PASS.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-17",
+      "status": "ATTRIBUTION_INTEGRITY_AND_MARKETING_PROCEDURE_ADDED_HOLD",
+      "disposition": "Author attribution/integrity and actual faithful/complete/abridged marketing require a named review. PH attribution evidence is linked; unarchived provisions such as India57 remain a source gap.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-18",
+      "status": "CANONICAL_GIT_PRESENCE_VERIFIED",
+      "disposition": "Every listed path is checked with git ls-tree at its pinned head. Earth v1 contract blob49fd68e5 is present and hashed; v3 is absent from that pinned tree.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-19",
+      "status": "EXCLUSIVITY_ACTION_LIMITS_RECORDED",
+      "disposition": "Unsupported Content ID registration, blanket all-rights-reserved credits and exclusive claims are prohibited. Authorized nonexclusive commercial use remains separate.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-20",
+      "status": "OWNERSHIP_ALIGNED_TO_HANDOFF",
+      "disposition": "Codex registered ownership at2f53 and explicit hand-back to root are distinguished. This writer owns only compliance records now.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-21",
+      "status": "PC_NAMESPACE_APPLIED",
+      "disposition": "PC-01 through PC-15 replace the colliding literary finding identifiers in all owned mappings and links.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-22",
+      "status": "EARTH_APPLICABILITY_ASSESSOR_NAMED",
+      "disposition": "The Earth book-layer applicability assessment names Codex as record maintainer; source quotations remain covered by PC-02/06. No rights-reviewer N/A approval is invented.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-23",
+      "status": "SOURCE_ADDED_MATTER_LIMITS_RECORDED_HOLD",
+      "disposition": "PG/Wikisource branding and added matter are separate from the original text. The titlepage rendering is not full PDF provenance; original scan chain and final fidelity remain HOLD.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-24",
+      "status": "EXACT_VOICE_LISTING_DATE_GAP_EXPLICIT",
+      "disposition": "Magellan id is identified, but exact listing/custom conditions and selected-take paid-period receipts remain unverified. No redundant direct voice-actor permission is invented.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    },
+    {
+      "id": "CRR-25",
+      "status": "PLATFORM_SOURCE_GAPS_FILLED_AS_RESEARCH",
+      "disposition": "Current YouTube Terms, Community overview, spam/deceptive, misinformation, Shorts remix and branded-content snapshots are cataloged. Actual account/settings/final-content review remains HOLD; own-site promotion is not assumed third-party sponsorship.",
+      "evidence_records": [
+        "contract-v1.json",
+        "evidence-catalog-20261218.json",
+        "retrospective-20261218.json"
+      ]
+    }
+  ],
+  "remaining_holds": [
+    "Exact final candidate and all six role reviews",
+    "Actual per-layer social rights scope and account/settings",
+    "Actual generation-time model/plan/voice/license binding",
+    "Unarchived GB/SG primary-law bytes and missing moral-rights provisions",
+    "Thakurda first-story publication and full scan provenance",
+    "Root independent code tests/caller integration; records do not certify implementation"
+  ],
+  "no_legal_clearance": true,
+  "no_owner_attestation_invented": true,
+  "updated_at": "2026-12-18T08:57:39.837489+00:00",
+  "review3_source": "docs/media-studio/supervision/compliance-review3-20261218.md at242fa197; PR1367834871010",
+  "review3_dispositions": [
+    {
+      "id": "CR3-01",
+      "severity": "P1",
+      "status": "CORRECTED_PENDING_PRINCIPAL_REATTACK",
+      "disposition": "Literary/mythological category or usedbook/translation requires exactadaptation route, or independent script/sourcebound original_fiction no-prior-source assessment; real11gate/verifier/export negatives andvalidcontrols."
+    },
+    {
+      "id": "CR3-02",
+      "severity": "P1",
+      "status": "CORRECTED_PENDING_PRINCIPAL_REATTACK",
+      "disposition": "PASSandN/Acontext require independent candidate-bound findings/competence/communities/disposition; mandatoryculture/religioncategorytriggers, typeddepicts_children andnonadulttrigger; producerethicsN/Aandindependentmandatorywaiversrefused."
+    },
+    {
+      "id": "CR3-03",
+      "severity": "P1",
+      "status": "CORRECTED_PENDING_PRINCIPAL_REATTACK",
+      "disposition": "ActualdisclosureandknownAIprovenance drivefalse-selectionFAIL; standingYouTubecontainsSyntheticMedia true required; bothverifiersandactualmanualexport negatives/validcontrol."
+    },
+    {
+      "id": "CR3-04",
+      "severity": "P2",
+      "status": "INTEGRATION_OWNER_OWNS_CLI_CORRECTION",
+      "disposition": "Principalretainedcli.py andconfirmedwillfixdraftbanners/unsupportedclaims atintegration; Codex doesnot editunclaimedpath."
+    },
+    {
+      "id": "CR3-05",
+      "severity": "P2",
+      "status": "OPEN_TRACKED_SCHEMA_HARDENING",
+      "disposition": "Picture/platform-labelenum migration notinthisP1patch; existingfinalpackage/source/independentreview stillrequired. Keep exactsemanticrecordreview pending; do not claim arbitrarytruthylabel provesaccuracy."
+    },
+    {
+      "id": "CR3-06",
+      "severity": "P2",
+      "status": "OPEN_TRACKED_PROVENANCE_AND_MIX_BINDING",
+      "disposition": "Richer humancreationreceipts andactualmix-stemclosure needcoordinationwithcurrentmusic/asset writers; no overlappingformat rewrite here. KnownAI script chain is separatelyfixed; no claim flagsproveorigin oractualscorecompleteness."
+    },
+    {
+      "id": "CR3-07",
+      "severity": "P2",
+      "status": "PRINCIPAL_GOVERNANCE_DISPOSITION_PENDING",
+      "disposition": "Exactfinaldestination/ownerrelease authority remainsmandatory; reviewedWORLDWIDErightsscope doesnotrelyonwebsitewhitelist. Do notinventa secondcountryconsent framework; principalcanbindactualstandingpublicationauthority through existingrecords. No scopeexpandedorpublicationmade."
+    },
+    {
+      "id": "CR3-08",
+      "severity": "P2",
+      "status": "PARTLY_CORRECTED_MANUAL_SELECTION_STEPS_OPEN",
+      "disposition": "KnownAIselectedfalse nowFAILsalsoforInstagram; explicitpayload-boundownerUIselectioninstructions remainanexistingmanualexportimprovement, notverifiedliveplatformstate."
+    },
+    {
+      "id": "CR3-09",
+      "severity": "P2",
+      "status": "CORRECTED_PENDING_PRINCIPAL_REVIEW",
+      "disposition": "Supportedcanonical/mirror installs anchortocanonicalskill/repo; caller/title/planted.agents/contracts cannotretargetpolicy. Normal/mirror/absence/standalone negativecontrols."
+    },
+    {
+      "id": "CR3-10",
+      "severity": "P2",
+      "status": "OPEN_TRACKED_REVIEWER_AUTHENTICATION_LIMIT",
+      "disposition": "Currenthash-boundby/at/evidence wrappers arenot authenticated revieweridentity. A newcanonicalidentityregistry isnotcreatedinthiscriticalpatch; anyupgrade mustreuseexistingidentitymechanism underprincipalownership. Ownerapprovalaloneisnotclaimedasfactual/legal evidence."
+    },
+    {
+      "id": "CR3-11",
+      "severity": "P2",
+      "status": "OPEN_TRACKED_CREDIT_SEMANTICS",
+      "disposition": "Source/agency/transformationsemanticcreditchecks remainindependentfinalconditions; currentpresencecheckisnotrepresentedassufficientlegalproof. Broaderagency/mirrorinferenceandwholeline hardening deferredratherthanblindlyclearingactualtitles."
+    },
+    {
+      "id": "CR3-12",
+      "severity": "P3",
+      "status": "RETAINED_DOCUMENTED_TEST_CLOCK_SEAM",
+      "disposition": "Deterministiccallerclock remainsforofflineplanning/tests; actualtransportguard usesrealclockandrefusesexpiredpublication. Notanacceptedlivebypass; no needlessclockframeworkadded."
+    },
+    {
+      "id": "CR3-13",
+      "severity": "P3",
+      "status": "OPEN_TRACKED_OWNER_REHASH_INSTRUCTIONS",
+      "disposition": "Contentaddressedmanualpackagealreadybindsexacthashes; upload-timeownerrehashcommands remainP3, notclaimedcodeenforcedatmanualupload."
+    },
+    {
+      "id": "CR3-14",
+      "severity": "P3",
+      "status": "CORRECTED",
+      "disposition": "PC09diagnosticfragmentnowexactper-video audience classification and rationale not stated."
+    },
+    {
+      "id": "CR3-15",
+      "severity": "P3",
+      "status": "OPEN_TRACKED_LEGACY_REGION_DECLARATION",
+      "disposition": "Retireall-active/optionalper-regionlegalrecordinboundedmigration; currentdecisionbindsactualpolicyhashandactualsocialscope separately. Nofuturepolicyeditcankeepexistingsealeddecisionvalid."
+    },
+    {
+      "id": "CR3-16",
+      "severity": "P3",
+      "status": "CORRECTED_PENDING_PRINCIPAL_REVIEW",
+      "disposition": "SeparateactualEarthfourrecordsmokecopiesHEADbytes, readsrealassetsandreturnsHOLDforunregisteredmasterwithoutwritingoriginals; stablefixtureandliveledgercompleteness remainseparate."
+    }
+  ]
+}

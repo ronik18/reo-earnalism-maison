@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from eav import prove, release_record as r
+from eav import prove, release_record as r, releasegate
+from tests.test_youtube_release import publication_fixture
 
 NOW = "2026-12-17T11:00:00Z"
 
@@ -48,6 +49,12 @@ class RecordTests(unittest.TestCase):
                      "containsSyntheticMedia": True}
         self.decision = self.root / "decision.json"
         self.decision.write_text(json.dumps(self.decision_doc()))
+        self.rights = self.root / "unit-rights-evidence.txt"
+        self.rights.write_text("synthetic rights evidence, not legal acceptance")
+        # Do not install a fake verifier when another test borrows this PROVE fixture.
+        if isinstance(self, RecordTests):
+            self.canonical = patch.object(releasegate, "verify_publication", self.verify_publication, create=True)
+            self.canonical.start(); self.addCleanup(self.canonical.stop)
 
     def decision_doc(self):
         d = {"schema": "eav.release-decision/1", "verdict": "PASS",
@@ -67,19 +74,26 @@ class RecordTests(unittest.TestCase):
         return {"ok": ok, "verdict": d.get("verdict"), "film_sha256": actual, "reasons": []}
 
     def build(self, **kw):
-        args = dict(decision_path="decision.json", verify_decision=self.verify)
+        args = dict(decision_path="decision.json")
         args.update(kw)
         return r.build(self.root, "v1", "channel_01", self.meta, **args)
+
+    def verify_publication(self, path, film_path, metadata, channel_id=None, platform="youtube", repo_root=None, now=None):
+        decision = self.verify(path, film_path, repo_root)
+        out = publication_fixture(path, film_path, metadata, channel_id, platform, repo_root, now)
+        out.update(decision)
+        out["publication"]["package_sha256"] = hashlib.sha256(self.rights.read_bytes()).hexdigest()
+        return out
 
     def test_current_acceptance_derives_repeatable_private_plan(self):
         record = self.build()
         self.assertEqual(self.build(), record)
-        plan = r.plan(record, verify_decision=self.verify)
+        plan = r.plan(record)
         self.assertEqual(plan.release_key, record["release_key"])
         self.assertEqual(record["request"]["metadata"]["privacyStatus"], "private")
 
     def test_no_decision_verifier_and_missing_decision_refused(self):
-        for kw in ({"verify_decision": None}, {"decision_path": None}, {"decision_path": "missing.json"}):
+        for kw in ({"verify_decision": self.verify}, {"decision_path": None}, {"decision_path": "missing.json"}):
             with self.assertRaises(r.Refused): self.build(**kw)
 
     def test_hold_fail_wrong_master_and_wrong_schema_refused(self):
@@ -93,14 +107,14 @@ class RecordTests(unittest.TestCase):
         record = self.build()
         prove.record_gate(self.root, "human", "v1", False, "review.txt", "fixture", owner_quote="Synthetic hold", now=NOW)
         with self.assertRaises(r.Refused): self.build()
-        with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+        with self.assertRaises(r.Refused): r.plan(record)
 
     def test_changed_master_manifest_and_frozen_contract_each_hold(self):
         record = self.build()
         for path in (self.film, self.ev, prove.contract_path(self.root, 1)):
             old = path.read_bytes()
             path.write_bytes(old + b"changed")
-            with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+            with self.assertRaises(r.Refused): r.plan(record)
             path.write_bytes(old)
 
     def test_ledger_and_decision_changes_make_record_stale(self):
@@ -108,13 +122,13 @@ class RecordTests(unittest.TestCase):
         for path in (prove.tests_path(self.root), self.decision):
             old = path.read_bytes()
             path.write_bytes(old + b"\n")
-            with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+            with self.assertRaises(r.Refused): r.plan(record)
             path.write_bytes(old)
 
     def test_tampered_record_and_public_metadata_refused(self):
         record = self.build()
         record["evidence"] = {}
-        with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify)
+        with self.assertRaises(r.Refused): r.plan(record)
         self.meta["privacyStatus"] = "public"
         with self.assertRaises(r.Refused): self.build()
 
@@ -126,52 +140,66 @@ class RecordTests(unittest.TestCase):
             self.ev.symlink_to(p)
             with self.assertRaises(r.Refused): self.build()
 
-    def test_decision_mutation_during_verification_is_refused(self):
-        def mutate(path, sha):
-            d = self.verify(path, sha)
+    def test_decision_mutation_during_canonical_verification_is_refused(self):
+        def mutate(path, film, metadata, **kw):
+            got = self.verify_publication(path, film, metadata, **kw)
             path.write_text(path.read_text() + "\n")
-            return d
-        with self.assertRaises(r.Refused): self.build(verify_decision=mutate)
+            return got
+        with patch.object(releasegate, "verify_publication", mutate):
+            with self.assertRaises(r.Refused): self.build()
 
     def test_malformed_ledger_does_not_leak_internal_contents(self):
         prove.tests_path(self.root).write_text('["fixture-canary"]\n')
         with self.assertRaises(r.Refused) as caught: self.build()
         self.assertNotIn("fixture-canary", str(caught.exception))
 
-    def test_verifier_exception_fails_closed_without_diagnostic_exposure(self):
-        def broken(path, sha): raise RuntimeError("fixture-diagnostic-canary")
-        with self.assertRaises(r.Refused) as caught: self.build(verify_decision=broken)
+    def test_canonical_exception_fails_closed_without_diagnostic_exposure(self):
+        with patch.object(releasegate, "verify_publication", side_effect=RuntimeError("fixture-diagnostic-canary")):
+            with self.assertRaises(r.Refused) as caught: self.build()
         self.assertNotIn("fixture-diagnostic-canary", str(caught.exception))
 
-    def test_wd1_verifier_receives_master_path_and_explicit_ok_is_required(self):
+    def test_canonical_verifier_receives_exact_metadata_channel_master_and_clock(self):
         seen = []
-        def checker(path, film_path, repo_root=None):
-            seen.append(film_path)
-            return {"ok": False, "verdict": "PASS", "film_sha256": self.sha, "reasons": ["held"]}
-        with self.assertRaises(r.Refused): self.build(verify_decision=checker)
-        self.assertEqual(seen, [self.film.resolve()])
-
-    def test_current_interface_success_binds_canonical_and_file_hashes(self):
-        seen = []
-        def checker(path, film_path, repo_root=None):
-            seen.append((path, film_path, repo_root))
-            return self.verify(path, film_path, repo_root)
-        record = self.build(verify_decision=checker, repo_root=self.root)
-        self.assertEqual(seen, [(self.decision.resolve(), self.film.resolve(), self.root)])
-        self.assertEqual(record["decision_sha256"], self.decision_doc()["decision_sha256"])
-        self.assertEqual(record["decision_file_sha256"], hashlib.sha256(self.decision.read_bytes()).hexdigest())
-        r.plan(record, verify_decision=checker)
-        self.assertEqual(Path(seen[-1][2]), self.root.resolve())
+        def checker(path, film, metadata, **kw):
+            seen.append((path, film, metadata, kw))
+            return self.verify_publication(path, film, metadata, **kw)
+        with patch.object(releasegate, "verify_publication", checker):
+            record = self.build(repo_root=self.root)
+            r.plan(record)
+        self.assertGreaterEqual(len(seen), 6)
+        self.assertTrue(all(film == self.film.resolve() and metadata == self.meta and
+                            kw['channel_id'] == 'channel_01' and kw['platform'] == 'youtube' and
+                            Path(kw['repo_root']).resolve() == self.root.resolve() for _, film, metadata, kw in seen))
+        self.assertEqual(record['decision_sha256'], self.decision_doc()['decision_sha256'])
+        self.assertEqual(record['decision_file_sha256'], hashlib.sha256(self.decision.read_bytes()).hexdigest())
 
     def test_false_ok_wrong_master_and_non_boolean_ok_cannot_bypass(self):
-        for ok, sha in ((False, self.sha), (1, self.sha), (True, "0" * 64)):
-            def checker(path, film_path):
-                return {"ok": ok, "verdict": "PASS", "film_sha256": sha, "reasons": []}
-            with self.assertRaises(r.Refused): self.build(verify_decision=checker)
+        for ok, digest in ((False, self.sha), (1, self.sha), (True, '0' * 64)):
+            def checker(path, film, metadata, **kw):
+                out = self.verify_publication(path, film, metadata, **kw)
+                out.update(ok=ok, film_sha256=digest)
+                return out
+            with patch.object(releasegate, 'verify_publication', checker):
+                with self.assertRaises(r.Refused): self.build()
 
-    def test_default_verifier_import_is_lazy_and_uses_current_signature(self):
-        from types import SimpleNamespace
-        module = SimpleNamespace(verify_decision=self.verify)
-        with patch.dict("sys.modules", {"eav.releasegate": module}):
-            record = self.build(verify_decision=None)
-        self.assertEqual(record["request"]["film_sha256"], self.sha)
+    def test_unavailable_canonical_api_and_arbitrary_callbacks_refuse(self):
+        with patch.object(releasegate, 'verify_publication', None):
+            with self.assertRaises(r.Refused): self.build()
+        with self.assertRaises(r.Refused): self.build(verify_decision=lambda *a, **k: {'ok': True})
+        record = self.build()
+        with self.assertRaises(r.Refused): r.plan(record, verify_decision=self.verify_publication)
+
+    def test_legal_change_after_first_verified_result_does_not_return_record(self):
+        calls = []
+        def change_after_verify(path, film, metadata, **kw):
+            out = self.verify_publication(path, film, metadata, **kw)
+            calls.append(1)
+            if len(calls) == 1: self.rights.write_text('changed concurrently after verification')
+            return out
+        with patch.object(releasegate, 'verify_publication', change_after_verify):
+            with self.assertRaises(r.Refused): self.build()
+        self.assertGreaterEqual(len(calls), 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

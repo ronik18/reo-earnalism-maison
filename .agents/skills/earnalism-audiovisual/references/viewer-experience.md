@@ -82,7 +82,7 @@ below, grouped by what the viewer would have met.
    broken captions, a missing translation label.
 6. **Not cleared, not labelled, not for this audience.** No rights evidence, a missing licence record, no AI disclosure
    in the metadata, a shot design the reference pipeline refuses, a face in a political-history film, no owner
-   clearance, an upload not set to "not made for kids" (the `audience_fit.*` hard gates).
+   clearance, an upload whose audience class is not recorded for that video (the `audience_fit.*` hard gates).
 7. **Nobody looked.** The anomaly review, the owner's sheet picks, the owner's listen and the owner's watch are hard
    gates that no command passes for a person (`visual.anomaly_review`, `visual.reference_picks`, `audio.owner_listen`,
    `audience_fit.owner_watch`). A gate that did not run, and anything nobody saw or heard, is unassessed, never a pass.
@@ -176,7 +176,7 @@ Is the piece cleared, labelled and designed for the adult audience and the activ
 | `audience_fit.shot_design` | hard_gate | film, fable, history | On reference-v1 a shot plan with more than 3 faces, an animal group over 2, lettering, a pointed weapon, a wound or a blood-coloured stain is refused at approval (V2, V3, V4). | `plan-shots` (`eav.shotlint.lint`: V2, V3, V4) | – |
 | `audience_fit.faceless_history` | hard_gate | history | A political-history film shows no face: the faceless gate and the shot-plan lint hold the release pack. | `facegate`, `series-pack` (`eav.seriespack.SCHEMA`: faceless gate, L12) | – |
 | `audience_fit.clearance` | hard_gate | all | The per-title clearance (audio, video, series sensitivity) and the active-region publication scope are the owner's records; nothing is staged or published without them. | human: `owner_clearance` | – |
-| `audience_fit.adults_only_upload` | hard_gate | all | Every upload is set to not made for kids, with the AI toggle on and the specific how-it-was-made line. social writes the checklist; the upload is the owner's. | human: `owner_upload` | – |
+| `audience_fit.adults_only_upload` | hard_gate | all | Every upload carries the audience class recorded for that video with its reason (the adults-only rule is about website accounts, not a video's audience); a video classed as made for kids is held for the owner's audience-policy decision. The AI toggle is on and the specific how-it-was-made line is present. social writes the draft checklist; the upload is the owner's. | human: `owner_upload` | – |
 | `audience_fit.packaging` | scored | film, fable, history | Title length, one subject, legibility at small size, Bengali conjuncts, no logo. Advice only; the pick is the owner's. | `packaging` (`eav.packaging.SCHEMA`: packaging checks (advisory)) | `picture.packaging` |
 | `audience_fit.reference_benchmark` | scored | film, fable, history | The observed targets of the owner's reference videos: observed, not proven to cause retention. Advice only. | `benchmark` (`eav.benchmark.SCHEMA`: reference benchmark (advisory)) | `story.benchmark` |
 | `audience_fit.shorts_plan` | scored | Short | Two native vertical Shorts per episode on the reel route, each ending on an open loop or the next episode. A plan only. | `season` (`eav.season.SCHEMA`: season plan (advisory)) | – |

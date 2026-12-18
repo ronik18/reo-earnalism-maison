@@ -10,7 +10,8 @@ from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
 from tests.test_releasegate import GENERATION, MODEL_MUSIC, Base, sha
 
 SOFTWARE = Path(__file__).resolve().parents[1]
-EARTH = SOFTWARE.parents[2] / "production" / "audiovisual" / "earth-stops" / "rights" / "assets.json"
+EARTH_RECORDS = ("rights/assets.json", "rights/disclosure.json", "rights/script-clearance.json",
+                 "voice/narration-verification.json")
 
 
 class OriginTests(Base):
@@ -157,24 +158,59 @@ class OriginTests(Base):
 
     def test_other_rows_judge_as_before_and_rules_moved_on(self):
         doc = self.decide()
-        self.assertEqual(doc["tool"]["rules"], 2)
+        self.assertEqual(doc["tool"]["rules"], rg.RULES)
         self.assertEqual(self.gate(doc, "assets.rights")["status"], "PASS")   # a visual row with neither new field
         self.t.assets["assets"][0].update(ai_generated=True)                  # a model's picture needs them too
         self.t.save()
         self.assertEqual(self.gate(self.decide(write=False), "assets.rights")["status"], "HOLD")
 
-    def test_the_earth_titles_present_assets_file_still_loads_and_its_visual_rows_are_unchanged(self):
-        doc = json.loads(EARTH.read_text(encoding="utf-8"))
+    def test_stable_fixture_rows_preserve_legacy_visual_handling_and_require_ai_origin(self):
+        # Deliberately independent of the live Earth's evolving rights records.
+        from tests.test_releasegate import Title
         with tempfile.TemporaryDirectory() as tmp:
-            from tests.test_releasegate import Title
             t = Title(tmp)
             reader = rg._Reader(t.root, t.repo)
-            for row in doc["assets"]:
+            for row in (t.asset("licensed-data", "data"), t.asset("generated-picture", "visual", ai_generated=True)):
                 status, opens = rg._asset_problems(reader, row)
-                if row["kind"] in ("data", "font", "visual") and row["ai_generated"] is False:
+                if row["ai_generated"] is False:
                     self.assertNotIn("origin", " ".join(opens), row["id"])
-                if row["ai_generated"] is True:
+                else:
                     self.assertIn("origin is not stated", " ".join(opens), row["id"])
+
+
+class RealEarthRecordSmokeTests(unittest.TestCase):
+    def test_real_earth_records_load_read_only_and_unregistered_master_holds(self):
+        # Unlike the stable origin fixture, this smoke loads the actual checkout's records.
+        # The deliberate missing acceptance is the synthetic master, not incomplete live rights.
+        repo = rg.find_repo_root(SOFTWARE)
+        self.assertIsNotNone(repo, "canonical repository policy is required for the real-record smoke")
+        actual = repo / "production/audiovisual/earth-stops"
+        originals = {rel: (actual / rel).read_bytes() for rel in EARTH_RECORDS}
+        assets = json.loads(originals["rights/assets.json"])
+        self.assertEqual(assets["schema"], rg.ASSETS_SCHEMA)
+        self.assertIsInstance(assets["assets"], list)
+        self.assertTrue(assets["assets"], "real Earth asset ledger must be populated")
+        reader = rg._Reader(actual, repo)
+        for row in assets["assets"]:
+            status, opens = rg._asset_problems(reader, row)
+            self.assertIn(status, rg.STATUSES, row.get("id"))
+            self.assertIsInstance(opens, list)
+        with tempfile.TemporaryDirectory() as tmp:
+            title = Path(tmp)
+            for rel, data in originals.items():
+                target = title / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            master = title / "unregistered-smoke-master.mp4"
+            master.write_bytes(b"UNREGISTERED SYNTHETIC MASTER; NOT EARTH PRODUCTION MEDIA")
+            doc = rg.decide(title, master, write=False)
+            self.assertEqual([g["id"] for g in doc["gates"]], list(rg.GATES))
+            self.assertEqual(next(g for g in doc["gates"] if g["id"] == "prove.verdict")["status"], "HOLD")
+            # A newly recorded real rights violation may correctly FAIL; neither outcome can publish.
+            self.assertIn(doc["verdict"], ("HOLD", "FAIL"))
+            self.assertEqual(doc["evidence_sha256"]["rights/assets.json"], sha(originals["rights/assets.json"]))
+            self.assertFalse((title / "release").exists())
+        self.assertEqual(originals, {rel: (actual / rel).read_bytes() for rel in EARTH_RECORDS})
 
 
 class CommissionedBasisTests(unittest.TestCase):

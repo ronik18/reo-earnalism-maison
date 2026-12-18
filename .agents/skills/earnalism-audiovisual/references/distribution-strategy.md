@@ -58,7 +58,8 @@ of growth: our own first ten uploads are the test (section 6). Read this before 
   - use wording that makes AI content look human-made;
   - leave the toggle off "because it is animation".
 - The same applies on Instagram, Facebook and every audio platform (Spotify's AI-narration disclosure).
-- Audience is always **"No, it's not made for kids"**: adults only, under the house policy.
+- Audience is decided per video from its content and recorded with its reason; the adults-only house policy is about
+  website accounts, not a video's audience. A video classed as made for kids is held for the owner's decision.
 
 ## 5. Rules for reach
 

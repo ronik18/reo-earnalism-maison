@@ -139,6 +139,11 @@ def test_no_pack_names_a_title(packs):
 # file and line text)
 KNOWN_NON_PACK = {("budget.py", 'bills.get("history", [])'), ("budget.py", 'bills.setdefault("history", [])'),
                   ("spoken.py", 'doc.items() if k != "history"}'), ("spoken.py", 'doc.get("history") or []')}
+# Exact declarative editorial taxonomy lines, not style-pack selections or branches.
+EDITORIAL_CATEGORY_LINES = {
+    ('publication_contract.py', 'CATEGORIES = {"science", "hypothetical", "history", "literature", "philosophy", "mythology"}'),
+    ('publication_contract.py', '"history": "history_with_labelled_reconstruction", "literature": "fictional_adaptation",'),
+}
 
 
 def test_no_code_branches_on_a_pack_id():
@@ -148,6 +153,8 @@ def test_no_code_branches_on_a_pack_id():
         for node in ast.walk(ast.parse("\n".join(lines))):
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in ids:
                 line = lines[node.lineno - 1]
+                if (p.name, line.strip()) in EDITORIAL_CATEGORY_LINES:
+                    continue
                 if any(p.name == f and frag in line for f, frag in KNOWN_NON_PACK):
                     continue
                 pytest.fail(f"{p.name}:{node.lineno} holds the pack id {node.value!r}: {line.strip()}")

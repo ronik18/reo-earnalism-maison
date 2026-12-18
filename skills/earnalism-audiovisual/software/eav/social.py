@@ -22,13 +22,16 @@ YOUTUBE_DESCRIPTION_LIMIT = 5000
 # every word must stay true of every film the kit is written for.
 HOW_MADE = ("How it was made: the narration reads the text of this edition; the pictures and the voice are made with "
             "AI tools; Earnalism plans every scene and checks the finished film before release.")
-UPLOAD_CHECKLIST = """# YouTube upload checklist: {target}
+UPLOAD_CHECKLIST = """DRAFT — no publication clearance. Final export requires the canonical `release-gate --verify --export-package` for this exact candidate and destination.
+
+# YouTube upload checklist: {target}
 
 Standing rules (references/distribution-strategy.md). Tick each one in YouTube Studio; nothing here is posted for you.
 
 - [ ] Altered or synthetic content: **Yes**, on every upload (house rule, even where YouTube exempts stylised animation;
       the AI narrator's voice is synthetic). Never switched off or contested to hide it.
-- [ ] Audience: **No, it's not made for kids** (adults-only house policy).
+- [ ] Audience: {audience}
+      Keep the per-video rationale with the reviewed package; website account ages do not determine this selection.
 - [ ] Description pasted unchanged from `{description}` (it carries the AI credits and the "How it was made" line).
 - [ ] Title from the owner's packaging pick (`make/packaging/{target}/pick.json`): Bengali title || author || romanised
       title, one subject, no clickbait the film does not pay off.
@@ -99,9 +102,19 @@ def film_description(title: str, author: str, url: str, marks: list, credits: li
     return text
 
 
-def upload_checklist(target: str, description: str) -> str:
+def upload_checklist(target: str, description: str, *, audience=None) -> str:
     """The per-film upload checklist the kit writes beside the description (distribution strategy, 12 Dec 2026)."""
-    return UPLOAD_CHECKLIST.format(target=target, description=description)
+    assessed = "HOLD — record this video’s audience classification, made-for-kids selection and factual rationale."
+    if (isinstance(audience, dict) and audience.get("classification") in
+            ("adult", "teen", "general", "child_directed", "mixed_child_directed")
+            and isinstance(audience.get("reason"), str) and audience["reason"].strip()
+            and type(audience.get("selected")) is bool
+            and audience["selected"] == (audience["classification"] in ("child_directed", "mixed_child_directed"))):
+        selection = "Yes, made for kids" if audience["selected"] else "No, not made for kids"
+        assessed = f"{selection}; {audience['classification']}: {audience['reason']}"
+        if audience["selected"]:
+            assessed = "HOLD — owner audience-policy disposition required. " + assessed
+    return UPLOAD_CHECKLIST.format(target=target, description=description, audience=assessed)
 
 
 def reel_post(caption: str, url: str, clickable: bool) -> str:
@@ -222,3 +235,31 @@ def quote_card(quote: str, attribution: str, footer: str, font_path: Path, foote
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "PNG")
     return {"size": [CARD, CARD], "font_size": size, "lines": len(lines)}
+
+
+def manual_export(root, film_path, *, decision_path=None, metadata=None, account_id=None, platform="youtube"):
+    """Return the exact reviewed package for manual release; no upload or release consent.
+
+    Draft generation stays separate. Every candidate, including a derived promo,
+    needs its own current final-master/package review and actual destination payload.
+    """
+    from . import releasegate
+    if (not decision_path or not isinstance(metadata, dict) or not metadata
+            or not isinstance(account_id, str) or not account_id.strip()):
+        raise releasegate.Refused("manual export requires a current release decision, actual metadata and destination account")
+    try:
+        root = Path(root).resolve()
+        decision = Path(decision_path).resolve()
+        candidate = Path(film_path).resolve()
+        candidate.relative_to(root)
+        if decision.parent.parent != root:
+            raise ValueError("decision belongs to another title")
+    except (TypeError, ValueError, OSError) as exc:
+        raise releasegate.Refused("manual export candidate and decision must belong to this title root") from exc
+    got = releasegate.verify_publication(decision, candidate, metadata, channel_id=account_id, platform=platform)
+    if not got.get("ok"):
+        raise releasegate.Refused("manual export refused: " + "; ".join(got.get("reasons") or ["current publication review is required"]))
+    if platform == "youtube" and metadata.get("selfDeclaredMadeForKids") is True:
+        raise releasegate.Refused("manual export HOLD: child-directed selection requires an owner audience-policy disposition")
+    return {"schema": "eav.manual-export/1", "status": "READY_FOR_OWNER_RELEASE", "platform": platform,
+            "account_id": account_id, "film_sha256": got["film_sha256"], "publication": got["publication"]}

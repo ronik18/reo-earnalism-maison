@@ -198,7 +198,7 @@
    "judges": "The per-title clearance (audio, video, series sensitivity) and the active-region publication scope are the owner's records; nothing is staged or published without them.",
    "enforced_by": {"type": "human", "sitting": "owner_clearance"}},
   {"id": "audience_fit.adults_only_upload", "dimension": "audience_fit", "categories": ["literary_film", "fable", "history_episode", "short_reel"], "kind": "hard_gate",
-   "judges": "Every upload is set to not made for kids, with the AI toggle on and the specific how-it-was-made line. social writes the checklist; the upload is the owner's.",
+   "judges": "Every upload carries the audience class recorded for that video with its reason (the adults-only rule is about website accounts, not a video's audience); a video classed as made for kids is held for the owner's audience-policy decision. The AI toggle is on and the specific how-it-was-made line is present. social writes the draft checklist; the upload is the owner's.",
    "enforced_by": {"type": "human", "sitting": "owner_upload"}},
   {"id": "audience_fit.packaging", "dimension": "audience_fit", "categories": ["literary_film", "fable", "history_episode"], "kind": "scored",
    "judges": "Title length, one subject, legibility at small size, Bengali conjuncts, no logo. Advice only; the pick is the owner's.",

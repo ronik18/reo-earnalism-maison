@@ -13508,8 +13508,16 @@ def _public_text(text: str, where: str) -> str:
         raise Stop(str(e), "Remove the website's address from that text (contracts/public-site.json keeps it hidden)")
 
 
+def _draft_kit_text(text: str) -> str:
+    """A kit text under the draft line the upload checklist opens with (compliance review CR-01, 18 Dec 2026).
+
+    The kit is written before any release decision, so every text in it says so on its first line. The cleared
+    copy of a post is the one `release-gate --verify --export-package` writes for the exact candidate."""
+    return social.UPLOAD_CHECKLIST.splitlines()[0] + "\n\n" + text
+
+
 def cmd_social(args):
-    """Write the posting kit: tagged links, film descriptions, reel posts and quote cards."""
+    """Write the DRAFT posting kit: tagged links, film descriptions, reel posts and quote cards."""
     rec = _record(args.root)
     plan = _plan(rec)
     _film_score_gate(rec, args, "social")  # a film description ships the film: its score passes (or accepted)
@@ -13535,7 +13543,9 @@ def cmd_social(args):
         units = [u for u in src["units"] if u["unit_id"] in f["unit_ids"]]
         marks = social.chapters(units, f["scenes"], timing)
         music = _music_licence(art["meta"]["score"]["route"])
-        credits = [f"Text: {args.author}, public domain in our publishing regions.",
+        # No rights wording here (CR3-04, 18 Dec 2026): a draft is written before any release decision, so it names
+        # the author and claims nothing; the rights line of the cleared post comes from the gate's export package.
+        credits = [f"Text: {args.author}.",
                    "Narration: Earnalism Voice (AI narration).",
                    f"Music: {music['source_and_licence'].split(',')[0]}, {music['licence']}.",
                    "Visuals: AI-generated illustrations.",
@@ -13545,8 +13555,8 @@ def cmd_social(args):
             links[f"youtube-{t}"] = link
         path = out / f"youtube-{t}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(_public_text(social.film_description(args.title, args.author, link, marks, credits, tags),
-                                     path.name), encoding="utf-8")
+        path.write_text(_draft_kit_text(_public_text(
+            social.film_description(args.title, args.author, link, marks, credits, tags), path.name)), encoding="utf-8")
         written.append((path, {"target": t, "chapters": len(marks)}))
         checklist = out / f"youtube-{t}-checklist.md"
         checklist.write_text(_public_text(social.upload_checklist(t, path.name), checklist.name), encoding="utf-8")
@@ -13562,7 +13572,8 @@ def cmd_social(args):
                 links[key] = link
             path = out / f"{key}.txt"
             text = site.strip_tags(caption.read_text(encoding="utf-8"))   # reel.caption keeps every brand tag
-            path.write_text(_public_text(social.reel_post(text, link, clickable), path.name), encoding="utf-8")
+            path.write_text(_draft_kit_text(_public_text(social.reel_post(text, link, clickable), path.name)),
+                            encoding="utf-8")
             written.append((path, {"target": folder.name, "platform": platform}))
     for i, quote in enumerate(args.quote or [], 1):
         text = social.verify_quote(quote, src["units"])
@@ -13582,8 +13593,9 @@ def cmd_social(args):
         rec.add_artifact("social_kit", path, meta)
     rec.event("social", "kit_written", {"files": len(written), "site": args.site if public else None,
                                         "website_public": public})
-    print(f"Social kit: {len(written)} file(s) in {out}. Nothing is posted; posting needs the owner's "
-          "destination instruction and turning on each platform's AI-content label.")
+    print(f"Social kit (DRAFT, no publication clearance): {len(written)} file(s) in {out}. Nothing is posted; "
+          "posting needs the owner's destination instruction and turning on each platform's AI-content label, and "
+          "the cleared copy comes only from `release-gate --verify --export-package` for the exact candidate.")
 
 
 def _retouch_target(args) -> str:

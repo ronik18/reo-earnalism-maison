@@ -89,7 +89,111 @@ def _hash(value):
 
 
 def _canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def publication_binding(decision_path, film_path, metadata, channel_id, *, repo_root=None, now=None):
+    """Derive bindings only through the canonical publication verifier; no caller-supplied PASS or callback.
+
+    This adapter checks the verifier's identity/context contract, not legal policy. All eleven gates,
+    independent reviews, freshness and package membership remain the canonical verifier's responsibility.
+    """
+    try:
+        from . import releasegate
+        verifier = getattr(releasegate, "verify_publication", None)
+        if not callable(verifier):
+            raise Refused("The canonical publication verifier is unavailable")
+        path = Path(decision_path).resolve()
+        before = path.read_bytes()
+        doc = json.loads(before)
+        canonical_sha = doc.get("decision_sha256") if isinstance(doc, dict) else None
+        if not _hash(canonical_sha) or canonical_sha != sha256(
+                _canonical({k: v for k, v in doc.items() if k != "decision_sha256"}).encode()).hexdigest():
+            raise Refused("A canonical release decision hash is required")
+        instant = _clock(now() if callable(now) else now) if now is not None else None
+        result = verifier(path, Path(film_path).resolve(), metadata, channel_id=channel_id,
+                          platform="youtube", repo_root=repo_root, now=instant)
+        publication = result.get("publication") if isinstance(result, dict) else None
+        if (not isinstance(result, dict) or result.get("ok") is not True or result.get("verdict") != "PASS"
+                or result.get("film_sha256") != _hash_file(film_path) or not isinstance(publication, dict)):
+            raise Refused("A current canonical PASS for the exact publication package is required")
+        if (not _hash(publication.get("package_sha256"))
+                or publication.get("metadata_sha256") != sha256(_canonical(metadata).encode()).hexdigest()
+                or publication.get("channel_id") != channel_id or publication.get("platform") != "youtube"):
+            raise Refused("Publication package, exact metadata and destination bindings are required")
+        artifacts = publication.get("artifacts")
+        if not isinstance(artifacts, dict) or any(
+                not isinstance(artifacts.get(role), dict) or not _hash(artifacts[role].get("sha256"))
+                or not isinstance(artifacts[role].get("path"), str) or not artifacts[role]["path"]
+                for role in ("video", "audio", "captions", "thumbnail", "title", "description")):
+            raise Refused("All six reviewed publication artifact bindings are required")
+        if path.read_bytes() != before:
+            raise Refused("Release decision changed during publication verification")
+        # JSON round-trip prevents a caller or verifier retaining mutable references into a Plan.
+        return json.loads(_canonical({"decision_path": str(path),
+                    "repo_root": str(Path(repo_root).resolve()) if repo_root is not None else None,
+                    "decision_sha256": canonical_sha, "decision_file_sha256": sha256(before).hexdigest(),
+                    "publication": publication}))
+    except Refused:
+        raise
+    except Exception:
+        raise Refused("Publication eligibility could not be established") from None
+
+
+def _hash_file(path):
+    value = sha256()
+    with open(path, "rb") as stream:
+        while block := stream.read(1024 * 1024):
+            value.update(block)
+    return value.hexdigest()
+
+
+def _publication(release, now=None):
+    expected = release.get("publication")
+    if not isinstance(expected, dict):
+        raise Refused("A canonical publication binding is required; supplied acceptance is not clearance")
+    try:
+        current = publication_binding(expected["decision_path"], release["film_path"], release["metadata"],
+                                      release["channel_id"], repo_root=expected["repo_root"], now=now)
+        if _canonical(expected) != _canonical(current):
+            raise Refused("Publication evidence, package or destination changed; rebuild the release")
+        return current
+    except Refused:
+        raise
+    except Exception:
+        raise Refused("A complete current publication binding is required") from None
+
+
+def _current_publication(p, now=None):
+    if not isinstance(p, Plan):
+        raise Refused("A validated publication plan is required")
+    return _publication({"publication": p.publication, "film_path": p.film_path,
+                         "metadata": p.metadata, "channel_id": p.channel_id}, now)
+
+
+def _publication_guard(p):
+    """Operation-local cheap checkpoints; the canonical gate owns evidence/deadline semantics."""
+    try:
+        from . import releasegate
+        factory = getattr(releasegate, "publication_guard", None)
+        if not callable(factory):
+            raise Refused("The canonical publication revocation guard is unavailable")
+        checkpoint = factory(p.publication["decision_path"], Path(p.film_path), p.metadata,
+                             p.channel_id, "youtube")
+        if not callable(checkpoint):
+            raise Refused("A canonical publication checkpoint is required")
+        def checked():
+            try:
+                if checkpoint() is False:
+                    raise ValueError()
+            except Exception:
+                raise Refused("Publication evidence changed or expired; reconcile before continuing") from None
+        checked()
+        return checked
+    except Refused:
+        raise
+    except Exception:
+        raise Refused("Publication revocation protection could not be established") from None
 
 
 def _clock(now):
@@ -163,18 +267,23 @@ class Plan:
     duration_seconds: float
     duration_tolerance: float
     calls: tuple
+    publication_json: str
 
     @property
     def metadata(self):
         return json.loads(self.metadata_json)
 
+    @property
+    def publication(self):
+        return json.loads(self.publication_json)
 
-def plan(release):
+
+def plan(release, *, now=None):
     """Validate accepted bytes and explicit metadata, without contacting any service."""
-    return _plan(release)
+    return _plan(release, now=now)
 
 
-def _plan(release, verified_file=None):
+def _plan(release, verified_file=None, now=None):
     if not isinstance(release, dict):
         raise Refused("A release record is required")
     accept, meta = release.get("acceptance"), release.get("metadata")
@@ -202,12 +311,14 @@ def _plan(release, verified_file=None):
     if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in (duration, tolerance)) or tolerance > 2:
         raise Refused("Finite duration and a tolerance at most two seconds are required")
     duration, tolerance = float(duration), float(tolerance)
+    publication = _publication(release, now)
     key = sha256((channel + ":" + digest).encode()).hexdigest()
     fingerprint = sha256(_canonical({"metadata": meta, "duration": duration, "tolerance": tolerance,
-                                    "contract": accept["contract_sha256"]}).encode()).hexdigest()
+                                    "contract": accept["contract_sha256"], "publication": publication}).encode()).hexdigest()
     return Plan(key, fingerprint, channel, str(p), digest, accept["contract_sha256"], "ACCEPTED", size,
                 _canonical(meta), duration, tolerance,
-                (("channels.list", "general", 1), ("videos.insert", "video_uploads", 1), ("videos.list", "general", 1)))
+                (("channels.list", "general", 1), ("videos.insert", "video_uploads", 1), ("videos.list", "general", 1)),
+                _canonical(publication))
 
 
 class _Journal:
@@ -215,6 +326,12 @@ class _Journal:
         self.path, self.clock = Path(path), now
         _clock(now() if callable(now) else now)
         self.rows = []
+        self.publication_checkpoint = None
+
+    def check_publication(self):
+        if not callable(self.publication_checkpoint):
+            raise Refused("A current operation-local publication checkpoint is required")
+        self.publication_checkpoint()
 
     @property
     def now(self):
@@ -416,6 +533,7 @@ class _Journal:
                 raise QuotaRefused("Daily quota bucket would be exceeded")
 
     def call(self, p, transport, auth, method, url, body, headers, bucket, cost, limits):
+        self.check_publication()  # cheap stat/deadline checks, never a full master hash per chunk
         if (not isinstance(limits, dict) or type(limits.get(bucket)) is not int or limits[bucket] < 0):
             raise Refused("A daily quota limit for this bucket is required")
         day = self.now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
@@ -431,14 +549,20 @@ class _Journal:
             if not isinstance(h, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in h.items()):
                 raise ValueError()
             h = dict(h); h.update(headers)
+        except Exception:
+            raise TransportUnknown("Transport outcome unknown; reconcile the existing operation") from None
+        self.check_publication()  # auth lookup may have waited or changed current control evidence
+        try:
             answer = transport(method, url, h, body)
             status, response_headers, data = answer
             if type(status) is not int or not 100 <= status <= 599 or not isinstance(response_headers, dict):
                 raise ValueError()
         except Exception:
-            # The reservation remains held; nothing from auth/provider enters the error.
+            # Check revocation even after an uncertain send. Its reservation stays held either way.
+            self.check_publication()
             raise TransportUnknown("Transport outcome unknown; reconcile the existing operation") from None
         self.add(p, state, "call_settled", quota=q, event="quota_settled")
+        self.check_publication()  # retain the known call receipt, but forbid any subsequent effect on drift
         return status, {str(k).lower(): v for k, v in response_headers.items()}, data
 
 
@@ -481,15 +605,15 @@ def _duration(value):
 
 
 @contextmanager
-def _accepted_bytes(p):
+def _accepted_bytes(p, now=None):
     if not isinstance(p, Plan):
         raise Refused("A validated plan is required")
     with _media(p.film_path, p.film_sha256, 256 * 1024**3) as media:
         checked = _plan({"film_path": p.film_path, "film_sha256": p.film_sha256, "channel_id": p.channel_id,
                         "acceptance": {"verdict": p.acceptance_verdict, "contract_sha256": p.contract_sha256,
                                        "film_sha256": p.film_sha256}, "metadata": p.metadata,
-                        "duration_seconds": p.duration_seconds, "duration_tolerance": p.duration_tolerance},
-                        (media.path, media.signature[2]))
+                        "duration_seconds": p.duration_seconds, "duration_tolerance": p.duration_tolerance,
+                        "publication": p.publication}, (media.path, media.signature[2]), now=now)
         if checked != p:
             raise Refused("Plan differs from the accepted film record")
         yield media
@@ -586,6 +710,7 @@ def _verify(j, p, transport, auth, limits):
         return j.add(p, "refused", "inspect_remote_duration")
     if abs(duration - p.duration_seconds) > p.duration_tolerance:
         return j.add(p, "refused", "inspect_remote_duration")
+    _current_publication(p, now=j.now)
     return j.add(p, "verified", "remote_private_verified")
 
 
@@ -693,7 +818,9 @@ def _start(j, p, media, transport, auth, quota_limit, chunk_size, max_chunks):
 
 def execute(p, ledger_path, transport, auth, *, now, quota_limit, chunk_size=8 * 1024**2, max_chunks=32):
     _chunk_bounds(chunk_size, max_chunks)
-    with _accepted_bytes(p) as media, _Journal(ledger_path, now).locked() as j:
+    with _accepted_bytes(p, now) as media, _Journal(ledger_path, now).locked() as j:
+        _current_publication(p, now=j.now)
+        j.publication_checkpoint = _publication_guard(p)
         return _start(j, p, media, transport, auth, quota_limit, chunk_size, max_chunks)
 
 
@@ -709,7 +836,9 @@ def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_li
     if release_key != p.release_key:
         raise Refused("Release identity differs")
     _chunk_bounds(chunk_size, max_chunks)
-    with _accepted_bytes(p) as media, _Journal(ledger_path, now).locked() as j:
+    with _accepted_bytes(p, now) as media, _Journal(ledger_path, now).locked() as j:
+        _current_publication(p, now=j.now)
+        j.publication_checkpoint = _publication_guard(p)
         row = j.current(p)
         if not row:
             raise Refused("No existing operation to resume")
@@ -735,7 +864,9 @@ def resume(ledger_path, release_key, transport, auth, *, expected, now, quota_li
 
 
 def verify(video_id, expected, transport, auth, *, ledger_path, now, quota_limit):
-    with _accepted_bytes(expected), _Journal(ledger_path, now).locked() as j:
+    with _accepted_bytes(expected, now), _Journal(ledger_path, now).locked() as j:
+        _current_publication(expected, now=j.now)
+        j.publication_checkpoint = _publication_guard(expected)
         row = j.current(expected)
         if not row or row.get("video_id") != video_id:
             raise Refused("No bound video identity")
@@ -743,8 +874,16 @@ def verify(video_id, expected, transport, auth, *, ledger_path, now, quota_limit
 
 
 def _attachment(p, ledger_path, path, digest, transport, auth, now, limits, kind, language=None, name=None, review_sha256=None):
-    with _accepted_bytes(p):
+    with _accepted_bytes(p, now):
         pass
+    binding = _current_publication(p, now)
+    reviewed = binding["publication"]["artifacts"]["captions" if kind == "caption" else "thumbnail"]
+    if reviewed["sha256"] != digest:
+        raise Refused("Attachment is not the independently reviewed publication artifact")
+    if kind == "caption" and ((reviewed.get("language") is not None and reviewed["language"] != language)
+            or (reviewed.get("format") is not None and
+                (reviewed["format"] not in ("srt", "vtt") or Path(path).suffix.lower() != "." + reviewed["format"]))):
+        raise Refused("Caption language or format differs from the reviewed artifact")
     if review_sha256 is not None and not _hash(review_sha256):
         raise Refused("Invalid caption review hash")
     maximum = (20 if kind == "caption" else 50) * 1024**2
@@ -757,8 +896,13 @@ def _attachment(p, ledger_path, path, digest, transport, auth, now, limits, kind
     else:
         if not (raw.startswith(b"\x89PNG\r\n\x1a\n") or raw.startswith(b"\xff\xd8\xff")):
             raise Refused("A PNG or JPEG thumbnail is required")
+        if reviewed.get("mime") is not None and reviewed["mime"] != (
+                "image/png" if raw.startswith(b"\x89PNG") else "image/jpeg"):
+            raise Refused("Thumbnail format differs from the reviewed artifact")
     effect = sha256(_canonical([kind, language, name]).encode()).hexdigest()
     with _Journal(ledger_path, now).locked() as j:
+        _current_publication(p, now=j.now)
+        j.publication_checkpoint = _publication_guard(p)
         row = j.current(p)
         prior = [r for r in j.rows if r["release_key"] == p.release_key and r.get("effect") == effect]
         if prior:
@@ -794,6 +938,7 @@ def _attachment(p, ledger_path, path, digest, transport, auth, now, limits, kind
             return j.add(p, "verified", "inspect_existing_effect", effect=effect, effect_digest=digest, event="effect_failed", retry_safe=False) | {"action_required": "inspect_existing_effect"}
         if kind == "thumbnail" and (not isinstance(value.get("items"), list) or not value["items"]):
             return j.add(p, "verified", "inspect_existing_effect", effect=effect, effect_digest=digest, event="effect_failed", retry_safe=False) | {"action_required": "inspect_existing_effect"}
+        _current_publication(p, now=j.now)
         return j.add(p, "caption_inserted" if kind == "caption" else "thumbnail_set", "effect_recorded", effect=effect, effect_digest=digest, event="effect_completed")
 
 

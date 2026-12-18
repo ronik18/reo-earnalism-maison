@@ -1,0 +1,1917 @@
+{
+  "schema": "eav.compliance-evidence-catalog/1",
+  "prepared_at_utc": "2026-12-18T04:46:30.719450+00:00",
+  "publication_rule": "Sanitized public metadata and short paraphrases only. Full copyrighted HTML/PDF/source snapshots and internal receipts stay in private evidence storage. No account secrets, signed URLs or private machine paths.",
+  "timestamp_rule": "Recorded request/capture UTC is retained where available. Filesystem mtime is explicitly labelled where the original retrieval omitted timestamps; it is not represented as an HTTP retrieval timestamp.",
+  "evidence_class_rule": "Origin bytes, rendered/indexed extracts and researcher notes are distinct. HTTP200 shells, empty202 responses and failed downloads do not certify the policy body.",
+  "research_receipts": [
+    {
+      "id": "eav-provider-terms-evidence-20261218",
+      "sha256": "2fc2357e9bf08d26edd0f42234bcb0eb39683559982dee4c5858f4ce8589bff1",
+      "storage_class": "PRIVATE_RESEARCH_RECEIPT",
+      "used_for": "Curated source facts only; no blanket release acceptance."
+    },
+    {
+      "id": "eav-literary-compliance-retro-20261218",
+      "sha256": "7fc0c410132f7c784520bf5fbeb31fcdb496898522a687b9f0357bdcc1dfc5b7",
+      "storage_class": "PRIVATE_RESEARCH_RECEIPT",
+      "used_for": "Curated source facts only; no blanket release acceptance."
+    },
+    {
+      "id": "eav-platform-compliance-evidence-20261218",
+      "sha256": "159630899b0a8c7eba943f2b5192d03ad8fde6d6411194b8ce24a210eb52e9ec",
+      "storage_class": "PRIVATE_RESEARCH_RECEIPT",
+      "used_for": "Curated source facts only; no blanket release acceptance."
+    },
+    {
+      "id": "eav-e4-primary-20261218",
+      "sha256": "64e59f9ef45f9612210dd31663df0e8d1434278f69d48bcacd0c474ab7e9df33",
+      "storage_class": "PRIVATE_RESEARCH_RECEIPT",
+      "used_for": "S64 denominator/source evidence only; current exact script needs separate hash binding."
+    }
+  ],
+  "entries": [
+    {
+      "id": "provider-anthropic-consumer",
+      "public_url": "https://www.anthropic.com/legal/consumer-terms",
+      "snapshot_sha256": "e6bc46418f7c901ffc18351918581b20cf62fac3b86be3270c11523a519ccaa5",
+      "snapshot_bytes": 511356,
+      "snapshot_at_utc": "2026-12-18T04:36:53.890435+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-anthropic-consumer",
+      "short_paraphrase": "Consumer terms identify individual Claude service use, assign provider output rights if any, require necessary input rights and compliance, and impose noncommercial restrictions for special evaluation use. Commercial reuse and historical applicability require a separate scope-specific assessment; this text snapshot is not legal clearance.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/e6bc46418f7c901ffc18351918581b20cf62fac3b86be3270c11523a519ccaa5",
+        "sha256": "e6bc46418f7c901ffc18351918581b20cf62fac3b86be3270c11523a519ccaa5"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-anthropic-commercial",
+      "public_url": "https://www.anthropic.com/legal/commercial-terms",
+      "snapshot_sha256": "54bc6edf5aec94b26de62139dd2b09721fca8d07d478b182ac10890daa382205",
+      "snapshot_bytes": 214128,
+      "snapshot_at_utc": "2026-12-18T04:36:51.443596+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-anthropic-commercial",
+      "short_paraphrase": "Allows services to power customer products and services offered to end users.; Between the parties and subject to law, the customer retains inputs and owns outputs; Anthropic disclaims and assigns its output rights, if any, subject to compliance.; Law, Usage Policy, supported regions and specific terms apply. Evaluate outputs and independently check accuracy. Restrictions on competing AI and service resale are separate from commercial film reuse.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/54bc6edf5aec94b26de62139dd2b09721fca8d07d478b182ac10890daa382205",
+        "sha256": "54bc6edf5aec94b26de62139dd2b09721fca8d07d478b182ac10890daa382205"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-anthropic-service-specific",
+      "public_url": "https://www.anthropic.com/legal/service-specific-terms",
+      "snapshot_sha256": "ee22adc25a5846fae5056a741a4603234fbd04efe13c4a9ba446d6adc80c1ade",
+      "snapshot_bytes": 151228,
+      "snapshot_at_utc": "2026-12-18T04:36:50.766749+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-anthropic-service-specific",
+      "short_paraphrase": "Work, preview/beta, marketplace and special-access features can carry extra terms. Do not confuse these with ordinary consumer/API output rights. Bespoke cloud contracts were not reviewed.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/ee22adc25a5846fae5056a741a4603234fbd04efe13c4a9ba446d6adc80c1ade",
+        "sha256": "ee22adc25a5846fae5056a741a4603234fbd04efe13c4a9ba446d6adc80c1ade"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-terms",
+      "public_url": "https://elevenlabs.io/terms-of-use",
+      "snapshot_sha256": "5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+      "snapshot_bytes": 481214,
+      "snapshot_at_utc": "2026-12-18T04:36:50.782713+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-terms",
+      "short_paraphrase": "Free users are limited to non-commercial purposes. Paid subscribers may use services commercially, subject to the prohibited-use policy.; Downloaded output may be used outside the service. Between the parties, users retain input/output rights. Necessary third-party rights, review and actually applicable voice/model conditions remain relevant.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+        "sha256": "5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-publishing-help",
+      "public_url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "snapshot_sha256": "085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+      "snapshot_bytes": 270836,
+      "snapshot_at_utc": "2026-12-18T04:36:54.250240+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-publishing-help",
+      "short_paraphrase": "Paid plans include commercial permission except Beta, subject to necessary rights, law and terms. Qualifying paid-period output remains usable indefinitely. Later upgrades do not license output generated outside a paid period. Attribution depends on the agreement.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+        "sha256": "085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-voice-library-addendum",
+      "public_url": "https://elevenlabs.io/vla",
+      "snapshot_sha256": "01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+      "snapshot_bytes": 345656,
+      "snapshot_at_utc": "2026-12-18T04:36:54.250399+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-voice-library-addendum",
+      "short_paraphrase": "The Library contains provider and user models. Sharing authorizes others to use them under the Terms/VLA; the sharer warrants necessary rights and permissions.; Output generated before the withdrawal notice ends remains available afterward. Ending sharing does not undo previous licensing. Future voice access and existing output rights are distinct.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+        "sha256": "01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-voice-library-docs",
+      "public_url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-library/",
+      "snapshot_sha256": "7a579094d370a8020b6aafed289edae0f5052a983a8c87c9ca2c95253e78ce5d",
+      "snapshot_bytes": 374996,
+      "snapshot_at_utc": "2026-12-18T04:36:53.998801+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-voice-library-docs",
+      "short_paraphrase": "The community Library shares verified Professional Voice Clones. API access is unavailable to Free users; some voices are paid-only or use credit multipliers. Creating a clone differs from using a shared Library voice.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7a579094d370a8020b6aafed289edae0f5052a983a8c87c9ca2c95253e78ce5d",
+        "sha256": "7a579094d370a8020b6aafed289edae0f5052a983a8c87c9ca2c95253e78ce5d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-models",
+      "public_url": "https://elevenlabs.io/docs/overview/models",
+      "snapshot_sha256": "9a3b138fdeedcfc85dda39ba603070ba006e639d149f531f917299c04ffb3710",
+      "snapshot_bytes": 857256,
+      "snapshot_at_utc": "2026-12-18T04:36:55.846296+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-models",
+      "short_paraphrase": "The models table explicitly documents eleven_v4, separately from eleven_v3, and recommends it for professional content, audiobooks and video narration. This proves the public identifier, not Earth account entitlements or generation-time status.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9a3b138fdeedcfc85dda39ba603070ba006e639d149f531f917299c04ffb3710",
+        "sha256": "9a3b138fdeedcfc85dda39ba603070ba006e639d149f531f917299c04ffb3710"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-pricing",
+      "public_url": "https://elevenlabs.io/pricing",
+      "snapshot_sha256": "2ea271d425d2cc96f2ed07834691b9ed2307323e92552147986b56ab0395c7b6",
+      "snapshot_bytes": 690715,
+      "snapshot_at_utc": "2026-12-18T04:36:55.776147+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-pricing",
+      "short_paraphrase": "Starter lists a Commercial License. Creator adds Professional Voice Cloning creation. That does not mean using every shared professional voice requires Creator. Pricing proves no account history.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/2ea271d425d2cc96f2ed07834691b9ed2307323e92552147986b56ab0395c7b6",
+        "sha256": "2ea271d425d2cc96f2ed07834691b9ed2307323e92552147986b56ab0395c7b6"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-service-specific",
+      "public_url": "https://elevenlabs.io/service-specific-terms",
+      "snapshot_sha256": "7b5fbc31682e5c5b914a3f3110d8024262b777fff7c0516eafa2daa20c8f61a0",
+      "snapshot_bytes": 315477,
+      "snapshot_at_utc": "2026-12-18T04:36:55.635558+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-service-specific",
+      "short_paraphrase": "Links the applicable Creative, API and other product terms. Applicable supplemental terms can override general terms.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7b5fbc31682e5c5b914a3f3110d8024262b777fff7c0516eafa2daa20c8f61a0",
+        "sha256": "7b5fbc31682e5c5b914a3f3110d8024262b777fff7c0516eafa2daa20c8f61a0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-creative",
+      "public_url": "https://elevenlabs.io/creative-terms",
+      "snapshot_sha256": "aff547c6b8ed50c256801558fcd89caf789aebfc7ec8cf1a56492539f7ca5d2e",
+      "snapshot_bytes": 362389,
+      "snapshot_at_utc": "2026-12-18T04:36:55.761533+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-creative",
+      "short_paraphrase": "Actual offering and applicable model/provider terms govern output. Dubbing v2 and sound effects have separate restrictions; those are not automatically TTS restrictions. No Dubbing v2 use is asserted for Earth.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/aff547c6b8ed50c256801558fcd89caf789aebfc7ec8cf1a56492539f7ca5d2e",
+        "sha256": "aff547c6b8ed50c256801558fcd89caf789aebfc7ec8cf1a56492539f7ca5d2e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-api",
+      "public_url": "https://elevenlabs.io/elevenapi-terms",
+      "snapshot_sha256": "e6828e26fa4205ae58734ac742f106b47284f28afa01b82c5a36e8679bc1d184",
+      "snapshot_bytes": 354988,
+      "snapshot_at_utc": "2026-12-18T04:36:56.481655+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-api",
+      "short_paraphrase": "API use inherits applicable service/model terms, entitlements and underlying content terms. API access does not replace paid-plan commercial-use conditions.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/e6828e26fa4205ae58734ac742f106b47284f28afa01b82c5a36e8679bc1d184",
+        "sha256": "e6828e26fa4205ae58734ac742f106b47284f28afa01b82c5a36e8679bc1d184"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-beta",
+      "public_url": "https://elevenlabs.io/bsa",
+      "snapshot_sha256": "f70f66d8b4e23f713cc6482d9d2241e038e2f56e94a598e85899d894de75191a",
+      "snapshot_bytes": 340816,
+      "snapshot_at_utc": "2026-12-18T04:36:56.535351+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-beta",
+      "short_paraphrase": "Non-general or alpha/beta/pilot/preview services are testing access. Commercial or production use is forbidden; paid status alone does not cure Beta use.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/f70f66d8b4e23f713cc6482d9d2241e038e2f56e94a598e85899d894de75191a",
+        "sha256": "f70f66d8b4e23f713cc6482d9d2241e038e2f56e94a598e85899d894de75191a"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "provider-elevenlabs-prohibited-use",
+      "public_url": "https://elevenlabs.io/use-policy",
+      "snapshot_sha256": "21df576613cbe750d6645b3cf110f79b305d7dee0f145ab9a86ccc43afe03c40",
+      "snapshot_bytes": 424213,
+      "snapshot_at_utc": "2026-12-18T04:36:56.976336+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "provider-elevenlabs-prohibited-use",
+      "short_paraphrase": "Commercial permission remains subject to necessary rights, consent and policy restrictions. This research does not adjudicate final script/voice compliance.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/21df576613cbe750d6645b3cf110f79b305d7dee0f145ab9a86ccc43afe03c40",
+        "sha256": "21df576613cbe750d6645b3cf110f79b305d7dee0f145ab9a86ccc43afe03c40"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-pg902",
+      "public_url": "https://www.gutenberg.org/cache/epub/902/pg902.txt",
+      "snapshot_sha256": "77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da",
+      "snapshot_bytes": 112604,
+      "snapshot_at_utc": "2026-12-18T04:18:53.962536+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-pg902",
+      "short_paraphrase": "PG902 contains the Happy Prince collection front matter: first edition May1888, seventh impression March1910, London DavidNutt; SelfishGiant original English by OscarWilde. Text source and PG-added licence/trademark matter are separate.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PUBLIC_TEXT_COPY_WITH_SEPARATE_GUTENBERG_ADDED_MATTER",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da",
+        "sha256": "77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-pg902-catalog",
+      "public_url": "https://www.gutenberg.org/ebooks/902",
+      "snapshot_sha256": "17b847d882ab56695b32540aeafb4b593d125a6dfda22558de4bd64d78f72252",
+      "snapshot_bytes": 25061,
+      "snapshot_at_utc": "2026-12-18T04:18:55.334997+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-pg902-catalog",
+      "short_paraphrase": "Project Gutenberg catalog identifies ebook902 and Wilde; its US public-domain statement is not worldwide clearance.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "GUTENBERG_US_CATALOG_NOT_WORLDWIDE_AUTHORITY",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/17b847d882ab56695b32540aeafb4b593d125a6dfda22558de4bd64d78f72252",
+        "sha256": "17b847d882ab56695b32540aeafb4b593d125a6dfda22558de4bd64d78f72252"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-us-copyright-basics",
+      "public_url": "https://www.copyright.gov/what-is-copyright/",
+      "snapshot_sha256": "569bf44d4511febac27cbead2ee569dd4c68a6efa80417979146376a6ee5774f",
+      "snapshot_bytes": 41074,
+      "snapshot_at_utc": "2026-12-18T04:18:55.704734+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-us-copyright-basics",
+      "short_paraphrase": "US Copyright Office explains copyright protection of original expression; it does not independently authenticate authorship or grant third-party rights.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PUBLIC_SOURCE_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/569bf44d4511febac27cbead2ee569dd4c68a6efa80417979146376a6ee5774f",
+        "sha256": "569bf44d4511febac27cbead2ee569dd4c68a6efa80417979146376a6ee5774f"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-us-derivative-works",
+      "public_url": "https://www.copyright.gov/eco/help-limitation.html",
+      "snapshot_sha256": "d5d16517d4224241b074b6658348a0d1dade463344c790e83fc561e55240a165",
+      "snapshot_bytes": 26682,
+      "snapshot_at_utc": "2026-12-18T04:18:55.927176+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-us-derivative-works",
+      "short_paraphrase": "Copyright Office distinguishes preexisting material from new copyrightable authorship in a derivative work; source permission/PD and new contributions are separate.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PUBLIC_SOURCE_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/d5d16517d4224241b074b6658348a0d1dade463344c790e83fc561e55240a165",
+        "sha256": "d5d16517d4224241b074b6658348a0d1dade463344c790e83fc561e55240a165"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-india-chapter-iii",
+      "public_url": "https://copyright.gov.in/Copyright_Act_1957/chapter_iii.html",
+      "snapshot_sha256": "10db1ed281459be930e1d133e4b665c412353471620de456fd45d5b02aa00014",
+      "snapshot_bytes": 19015,
+      "snapshot_at_utc": "2026-12-18T04:18:56.905685+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-india-chapter-iii",
+      "short_paraphrase": "India Act s14 lists literary-work economic rights including adaptation/translation; PD expiry and separate new matter must be assessed for the exact source.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/10db1ed281459be930e1d133e4b665c412353471620de456fd45d5b02aa00014",
+        "sha256": "10db1ed281459be930e1d133e4b665c412353471620de456fd45d5b02aa00014"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-india-chapter-v",
+      "public_url": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html",
+      "snapshot_sha256": "87edb85c6014f6a6415051b982461a708dd901d65b6a6047fc5f5b8080960fe3",
+      "snapshot_bytes": 12814,
+      "snapshot_at_utc": "2026-12-18T04:18:57.206961+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-india-chapter-v",
+      "short_paraphrase": "India Act s22 gives the identified-author published literary-work life-plus60 term counted from the beginning of the calendar year following death.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/87edb85c6014f6a6415051b982461a708dd901d65b6a6047fc5f5b8080960fe3",
+        "sha256": "87edb85c6014f6a6415051b982461a708dd901d65b6a6047fc5f5b8080960fe3"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-wipo-wct-berne",
+      "public_url": "https://www.wipo.int/edocs/pubdocs/en/wipo_pub_226.pdf",
+      "snapshot_sha256": "dc23cc85bf323fc6605429fa1440d0df7db36ce6b9ac02ddc192e66139f19c6b",
+      "snapshot_bytes": 292211,
+      "snapshot_at_utc": "2026-12-18T04:18:57.896065+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-wipo-wct-berne",
+      "short_paraphrase": "WIPO treaty compilation provides international context; Berne6bis separates author attribution/integrity from economic rights. It is not a substitute for each territory’s implementing law.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PUBLIC_SOURCE_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/dc23cc85bf323fc6605429fa1440d0df7db36ce6b9ac02ddc192e66139f19c6b",
+        "sha256": "dc23cc85bf323fc6605429fa1440d0df7db36ce6b9ac02ddc192e66139f19c6b"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-bn-wikisource-oldid1624860",
+      "public_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BE&oldid=1624860",
+      "snapshot_sha256": "9fcaf26317a2bb2d09f52fbd983d2eefcc23cca42983416fe14810b194517e4a",
+      "snapshot_bytes": 144815,
+      "snapshot_at_utc": "2026-12-18T04:18:58.910105+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-bn-wikisource-oldid1624860",
+      "short_paraphrase": "Pinned Bengali Wikisource revision1624860 transcribes Thakurda from GalpaDashak; this community copy is not itself proof of global copyright expiry or scan chain.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PINNED_COMMUNITY_TRANSCRIPTION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9fcaf26317a2bb2d09f52fbd983d2eefcc23cca42983416fe14810b194517e4a",
+        "sha256": "9fcaf26317a2bb2d09f52fbd983d2eefcc23cca42983416fe14810b194517e4a"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-thakurda-original-titlepage3",
+      "public_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95_-_%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0.pdf/page3-1920px-%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95_-_%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0.pdf.jpg",
+      "snapshot_sha256": "8f2cbd5f073d9a546bb58c46acba426778e9db1fbbe8111dcaac6d7d03ea3e3c",
+      "snapshot_bytes": 168493,
+      "snapshot_at_utc": "2026-12-18T04:23:52.000861+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-thakurda-original-titlepage3",
+      "short_paraphrase": "Viewed rendered PDFpage3 title leaf: GalpaDashak, RabindranathTagore, Calcutta, printerGopalchandraRay/SahityaPress and publisherKalidasChakravarti,1302BS. This is a1920px page rendering, not original PDF bytes or an independently verified first story publication.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "COMMUNITY_SCAN_PAGE_RENDERING_NOT_FULL_PDF_PROVENANCE",
+      "scan_origin": "Wikimedia Commons scan of GalpaDashak, associated Wikisource index; original uploader/source provenance and full PDF bytes not independently pinned in this pass.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/8f2cbd5f073d9a546bb58c46acba426778e9db1fbbe8111dcaac6d7d03ea3e3c",
+        "sha256": "8f2cbd5f073d9a546bb58c46acba426778e9db1fbbe8111dcaac6d7d03ea3e3c"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-gb-cdpa-section12",
+      "public_url": "https://www.legislation.gov.uk/ukpga/1988/48/section/12",
+      "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_bytes": 0,
+      "snapshot_at_utc": "2026-12-18T04:23:52.242519+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "NO_USABLE_ORIGIN_BODY",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-gb-cdpa-section12",
+      "short_paraphrase": "Empty202 origin response; no usable legal text archived. Separate primary-page observation notes support only an unpinned research assessment.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "literary-followup-sg-copyright-section114",
+      "public_url": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=pr114-",
+      "snapshot_sha256": null,
+      "snapshot_bytes": 0,
+      "snapshot_at_utc": null,
+      "timestamp_kind": "none",
+      "evidence_status": "NO_USABLE_ORIGIN_BODY",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-sg-copyright-section114",
+      "short_paraphrase": "403/no origin bytes archived; no pinned legal text. Research notes separately record a primary-page observation of identified-author term provisions.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "literary-followup-ph-ipcode",
+      "public_url": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf?forcedownload=1",
+      "snapshot_sha256": "d86b6e75e6a0ee3cc319d9fb9c8645d18460fbdeb692f771f846989fe507331e",
+      "snapshot_bytes": 2888606,
+      "snapshot_at_utc": "2026-12-18T04:23:53.947051+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-ph-ipcode",
+      "short_paraphrase": "Philippine IP Code213.1/214: identified-author literary term life-plus50 with next-calendar-year computation;193.1/198.1 preserve attribution separately. PhysicalPDF103 term,97 attribution.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/d86b6e75e6a0ee3cc319d9fb9c8645d18460fbdeb692f771f846989fe507331e",
+        "sha256": "d86b6e75e6a0ee3cc319d9fb9c8645d18460fbdeb692f771f846989fe507331e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-th-copyright-act",
+      "public_url": "https://www.ipthailand.go.th/images/26669/2566/laws/COPYRIGHT%20ACT%20B.E.%202537%20%281994%29.pdf",
+      "snapshot_sha256": null,
+      "snapshot_bytes": 0,
+      "snapshot_at_utc": null,
+      "timestamp_kind": "none",
+      "evidence_status": "NO_USABLE_ORIGIN_BODY",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-th-copyright-act",
+      "short_paraphrase": "Failed404 request, no usable source. Use separately fetched2025 DIP-hosted Act translation, not this locator.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "literary-followup-us-uraa-circ38b",
+      "public_url": "https://www.copyright.gov/circs/circ38b.pdf",
+      "snapshot_sha256": "8fa4bea09add40392b090a5816ca328fd5e1d232c4d49bf73df6230e2dbe9947",
+      "snapshot_bytes": 484230,
+      "snapshot_at_utc": "2026-12-18T04:23:55.120904+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-us-uraa-circ38b",
+      "short_paraphrase": "Copyright Office Circular38B describes restored foreign copyright and remaining US term; foreign restoration does not imply perpetual protection or revive an already expired full95-year term.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PUBLIC_SOURCE_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/8fa4bea09add40392b090a5816ca328fd5e1d232c4d49bf73df6230e2dbe9947",
+        "sha256": "8fa4bea09add40392b090a5816ca328fd5e1d232c4d49bf73df6230e2dbe9947"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-tagore-nobel-facts",
+      "public_url": "https://www.nobelprize.org/prizes/literature/1913/tagore/facts/",
+      "snapshot_sha256": "a15e0df4a0fc75bc26006d69ef00b838361fefd53f856507171c6c4ba7e6c3b7",
+      "snapshot_bytes": 190098,
+      "snapshot_at_utc": "2026-12-18T04:23:55.456158+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-tagore-nobel-facts",
+      "short_paraphrase": "Nobel Foundation identifies RabindranathTagore; died7August1941 inCalcutta. Author-death evidence supports term arithmetic, not complete AV clearance.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "AUTHORITATIVE_INSTITUTIONAL_AUTHOR_FACTS",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/a15e0df4a0fc75bc26006d69ef00b838361fefd53f856507171c6c4ba7e6c3b7",
+        "sha256": "a15e0df4a0fc75bc26006d69ef00b838361fefd53f856507171c6c4ba7e6c3b7"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-gb-cdpa-section12-xml",
+      "public_url": "https://www.legislation.gov.uk/ukpga/1988/48/section/12/data.xml",
+      "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_bytes": 0,
+      "snapshot_at_utc": "2026-12-18T04:25:10.495002+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "NO_USABLE_ORIGIN_BODY",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-gb-cdpa-section12",
+      "short_paraphrase": "Empty202 XML response; cannot serve as archived legislation or licence evidence.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "literary-followup-sg-copyright-current",
+      "public_url": "https://sso.agc.gov.sg/Act/CA2021?ViewType=Pdf",
+      "snapshot_sha256": null,
+      "snapshot_bytes": 0,
+      "snapshot_at_utc": null,
+      "timestamp_kind": "none",
+      "evidence_status": "NO_USABLE_ORIGIN_BODY",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-sg-copyright-current",
+      "short_paraphrase": "403/no current Act PDF archived. Do not label this missing snapshot a verified legal source.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "literary-followup-th-copyright-act-2025",
+      "public_url": "https://www.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf",
+      "snapshot_sha256": "fea0fcbb48aec51697bf207341dd6a33dc9c272b4af212380a25cbf8a74203a6",
+      "snapshot_bytes": 604955,
+      "snapshot_at_utc": "2026-12-18T04:25:11.058190+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-th-copyright-act-2025",
+      "short_paraphrase": "Official Thai DIP-hosted English translation ss19,25,26: life-plus50/yearend for identified authors; subsequent publication after expiry does not revive protection. Informational English translation; Thai text governs.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/fea0fcbb48aec51697bf207341dd6a33dc9c272b4af212380a25cbf8a74203a6",
+        "sha256": "fea0fcbb48aec51697bf207341dd6a33dc9c272b4af212380a25cbf8a74203a6"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-wilde-death-archives",
+      "public_url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/identity-and-community/the-life-and-court-trials-of-oscar-wilde/",
+      "snapshot_sha256": "c95790096179c7cd0b2a7818b9b79bc4d2472628309f217d2fb0fc5a4616af93",
+      "snapshot_bytes": 83736,
+      "snapshot_at_utc": "2026-12-18T04:25:12.615951+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-wilde-death-archives",
+      "short_paraphrase": "UK National Archives identifies OscarWilde’s death certificate dated30November1900, catalogueRG35/35. This supports deathyear1900.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "AUTHORITATIVE_INSTITUTIONAL_AUTHOR_FACTS",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/c95790096179c7cd0b2a7818b9b79bc4d2472628309f217d2fb0fc5a4616af93",
+        "sha256": "c95790096179c7cd0b2a7818b9b79bc4d2472628309f217d2fb0fc5a4616af93"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-us-title17-chapter1",
+      "public_url": "https://www.copyright.gov/title17/92chap1.html",
+      "snapshot_sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e",
+      "snapshot_bytes": 642177,
+      "snapshot_at_utc": "2026-12-18T04:25:13.114308+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-us-title17-chapter1",
+      "short_paraphrase": "17USC104A addresses foreign restoration and remaining term; source-country publication/restoration facts must be checked separately from US-only Gutenberg notices.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e",
+        "sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-followup-us-title17-chapter3",
+      "public_url": "https://www.copyright.gov/title17/92chap3.html",
+      "snapshot_sha256": "46e20410dc3dd74d5c51e7c99e64e8cf62f7c7a138e5f19f72c8ca8637c2c30a",
+      "snapshot_bytes": 71044,
+      "snapshot_at_utc": "2026-12-18T04:25:13.370724+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+      "snapshot_kind": "raw_http_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-followup-us-title17-chapter3",
+      "short_paraphrase": "17USC304/305 provide applicable renewed pre1978 term and calendar-yearend computation; a conservative95-year outer bound for the pinned old editions does not clear later illustrations/translations.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/46e20410dc3dd74d5c51e7c99e64e8cf62f7c7a138e5f19f72c8ca8637c2c30a",
+        "sha256": "46e20410dc3dd74d5c51e7c99e64e8cf62f7c7a138e5f19f72c8ca8637c2c30a"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "literary-gb-sg-primary-read-notes",
+      "public_url": null,
+      "snapshot_sha256": "2d08951e13e02406c889864047d397b2bdbb5c1bd5e8ad58911245e24958e7e9",
+      "snapshot_bytes": 1356,
+      "snapshot_at_utc": "2026-12-18T04:27:07.295163+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_TEXT_READ_RESEARCH_NOTES_NOT_RAW_ORIGIN",
+      "snapshot_kind": "researcher_paraphrase",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "literary-gb-sg-primary-read-notes",
+      "short_paraphrase": "Researcher observed official UKCDPA12 and SingaporeCA2021ss114/115/117 text through web rendering; raw law bytes were not archived. Notes are assessment evidence, not a pinned primary-law snapshot.",
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1988/48/section/12",
+        "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-"
+      ],
+      "read_method": "Official web-tool section/extraction; note hash is not a raw origin-body hash.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "ASSESSMENTTEXTNOTPINNED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/2d08951e13e02406c889864047d397b2bdbb5c1bd5e8ad58911245e24958e7e9",
+        "sha256": "2d08951e13e02406c889864047d397b2bdbb5c1bd5e8ad58911245e24958e7e9"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-copyright",
+      "public_url": "https://support.google.com/youtube/answer/2797466?hl=en",
+      "snapshot_sha256": "b1400c73d6ff340db390b2cde3892b3d2efce26c8580eb23efc0be1373019eb3",
+      "snapshot_bytes": 1667413,
+      "snapshot_at_utc": "2026-12-18T04:19:07.230567+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-copyright",
+      "short_paraphrase": "Uploaders must establish permission, a valid licence, public-domain status or an applicable exception; country rules differ and YouTube does not decide ownership. These routes do not guarantee avoiding claims or strikes.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/b1400c73d6ff340db390b2cde3892b3d2efce26c8580eb23efc0be1373019eb3",
+        "sha256": "b1400c73d6ff340db390b2cde3892b3d2efce26c8580eb23efc0be1373019eb3"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-synthetic-disclosure",
+      "public_url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "snapshot_sha256": "69d044df0797eb79c7bf6178a7da8333a45fa137ae4c3eef543fada4ee8964c6",
+      "snapshot_bytes": 1675504,
+      "snapshot_at_utc": "2026-12-18T04:19:08.359175+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-synthetic-disclosure",
+      "short_paraphrase": "Realistic AI-generated or materially altered content requires upload disclosure through AI use, and the examples include AI music. Disclosure alone does not reduce audience or earnings eligibility, while persistent nondisclosure can trigger penalties.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/69d044df0797eb79c7bf6178a7da8333a45fa137ae4c3eef543fada4ee8964c6",
+        "sha256": "69d044df0797eb79c7bf6178a7da8333a45fa137ae4c3eef543fada4ee8964c6"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-made-for-kids",
+      "public_url": "https://support.google.com/youtube/answer/9528076?hl=en",
+      "snapshot_sha256": "49bd0e3b60e788370ba7c04fd4977b53c37695c021df15f8d9ebe251788230f0",
+      "snapshot_bytes": 1668878,
+      "snapshot_at_utc": "2026-12-18T04:19:06.887903+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-made-for-kids",
+      "short_paraphrase": "Every creator must classify each video accurately using its intended/actual audience and child-directed factors, including mixed audiences. Family suitability or incidental child viewing alone does not make a video child-directed, and general-audience content is classified not made for kids.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/49bd0e3b60e788370ba7c04fd4977b53c37695c021df15f8d9ebe251788230f0",
+        "sha256": "49bd0e3b60e788370ba7c04fd4977b53c37695c021df15f8d9ebe251788230f0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-advertiser-suitability",
+      "public_url": "https://support.google.com/youtube/answer/6162278?hl=en",
+      "snapshot_sha256": "3d9b1bbfe100f910e3e2507009e1e11c2b5340ffc689e624b147e6a7c26ae453",
+      "snapshot_bytes": 1774584,
+      "snapshot_at_utc": "2026-12-18T04:19:11.568731+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-advertiser-suitability",
+      "short_paraphrase": "Advertiser guidelines assess the complete video and its thumbnail, title, description and tags, with separate full, limited and no-ad outcomes. Context matters for potentially sensitive material; documentary or educational framing does not automatically establish suitability.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/3d9b1bbfe100f910e3e2507009e1e11c2b5340ffc689e624b147e6a7c26ae453",
+        "sha256": "3d9b1bbfe100f910e3e2507009e1e11c2b5340ffc689e624b147e6a7c26ae453"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-channel-monetization",
+      "public_url": "https://support.google.com/youtube/answer/1311392?hl=en",
+      "snapshot_sha256": "9bd82a8eddb4fdd4315211ec22f936465e294e07a7c55fcd1a944377984562fc",
+      "snapshot_bytes": 1690759,
+      "snapshot_at_utc": "2026-12-18T04:19:14.754191+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-channel-monetization",
+      "short_paraphrase": "Channel review covers original value, generic/repetitive templates, manipulative or off-putting content, and AI personas presenting human expert advice on sensitive subjects. Permission or absence of claims does not establish reused-content monetization eligibility, which requires meaningful creative or educational contribution.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9bd82a8eddb4fdd4315211ec22f936465e294e07a7c55fcd1a944377984562fc",
+        "sha256": "9bd82a8eddb4fdd4315211ec22f936465e294e07a7c55fcd1a944377984562fc"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-ypp-eligibility",
+      "public_url": "https://support.google.com/youtube/answer/72851?hl=en",
+      "snapshot_sha256": "aa22c537688686dae4dbe9727bf996c9f191ad931f68a678fee8aac332aa9a04",
+      "snapshot_bytes": 1672118,
+      "snapshot_at_utc": "2026-12-18T04:19:14.606408+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-ypp-eligibility",
+      "short_paraphrase": "Ad revenue eligibility requires 1,000 subscribers and either 4,000 qualified watch hours in 12 months or 10 million qualified Shorts views in 90 days, plus policy/country/security/access/AdSense requirements and platform review. The page also announces revised terms effective 1 February 2027 with acceptance requested by 31 January 2027; that future change is not treated as already effective.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/aa22c537688686dae4dbe9727bf996c9f191ad931f68a678fee8aac332aa9a04",
+        "sha256": "aa22c537688686dae4dbe9727bf996c9f191ad931f68a678fee8aac332aa9a04"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-expanded-ypp",
+      "public_url": "https://support.google.com/youtube/answer/13429240?hl=en",
+      "snapshot_sha256": "10509a936e4158a765cf72f57119a86f4b2ed9e8a593ed9577e4bfe68e02fa2e",
+      "snapshot_bytes": 1674672,
+      "snapshot_at_utc": "2026-12-18T04:19:15.009131+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-expanded-ypp",
+      "short_paraphrase": "Expanded YPP offers earlier fan-funding/Shopping access in eligible countries at 500 subscribers, 3 valid public uploads in 90 days, and either 3,000 qualified watch hours in 12 months or 3 million qualified Shorts views in 90 days. This lower tier is distinct from ad revenue sharing and is not evidence that this channel is admitted or any module is enabled.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/10509a936e4158a765cf72f57119a86f4b2ed9e8a593ed9577e4bfe68e02fa2e",
+        "sha256": "10509a936e4158a765cf72f57119a86f4b2ed9e8a593ed9577e4bfe68e02fa2e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-territory-blocking",
+      "public_url": "https://support.google.com/youtube/answer/6303378?hl=en",
+      "snapshot_sha256": "9a1043b4a6f8aa7e5fee565732152219cf68941dceab5357458749953420ded1",
+      "snapshot_bytes": 1660586,
+      "snapshot_at_utc": "2026-12-18T04:19:18.614965+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-territory-blocking",
+      "short_paraphrase": "The documented territory-blocking and block-outside-ownership features are restricted to partners using YouTube Studio Content Manager. Ordinary Studio channel access, channel country and monetization market eligibility do not establish those rights-management capabilities.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9a1043b4a6f8aa7e5fee565732152219cf68941dceab5357458749953420ded1",
+        "sha256": "9a1043b4a6f8aa7e5fee565732152219cf68941dceab5357458749953420ded1"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-copyright-claims",
+      "public_url": "https://support.google.com/youtube/answer/6013276?hl=en",
+      "snapshot_sha256": "ea4166bafcf42c2cecc773d2fe4f641228315f6817ab99117e9c2e5a8f469238",
+      "snapshot_bytes": 1682248,
+      "snapshot_at_utc": "2026-12-18T04:19:18.478065+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-copyright-claims",
+      "short_paraphrase": "Content ID claims may block, monetize or track a video differently by territory and are distinct from takedowns/strikes. Active claims on 1 to 3 minute Shorts can block viewing, so the exact destination version and claim disposition matter.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/ea4166bafcf42c2cecc773d2fe4f641228315f6817ab99117e9c2e5a8f469238",
+        "sha256": "ea4166bafcf42c2cecc773d2fe4f641228315f6817ab99117e9c2e5a8f469238"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-copyright-dispute",
+      "public_url": "https://support.google.com/youtube/answer/2797454?hl=en",
+      "snapshot_sha256": "7e21168135c5798b400a5c141b214441b96ccdd83125b90bffb804bfbc6b8e73",
+      "snapshot_bytes": 1679054,
+      "snapshot_at_utc": "2026-12-18T04:19:23.319290+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-copyright-dispute",
+      "short_paraphrase": "A dispute needs a valid rights/exception/misidentification basis; credit, owning a copy or disabling monetization are not valid reasons. The claimant reviews it and can seek takedown, and a submitted dispute cannot be cancelled.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7e21168135c5798b400a5c141b214441b96ccdd83125b90bffb804bfbc6b8e73",
+        "sha256": "7e21168135c5798b400a5c141b214441b96ccdd83125b90bffb804bfbc6b8e73"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-public-visibility",
+      "public_url": "https://support.google.com/youtube/answer/157177?hl=en",
+      "snapshot_sha256": "2aedb047d506be8bc4e347d8e1b9439563bbeffc22982ffe68adc8639ba767c9",
+      "snapshot_bytes": 1668176,
+      "snapshot_at_utc": "2026-12-18T04:19:21.284774+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-public-visibility",
+      "short_paraphrase": "Public videos can be viewed and shared by anyone on YouTube; public is the stated default for creators aged 18 or older. Unlisted videos can be viewed and reshared by anyone with the link, so unlisted is not geographic confinement.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/2aedb047d506be8bc4e347d8e1b9439563bbeffc22982ffe68adc8639ba767c9",
+        "sha256": "2aedb047d506be8bc4e347d8e1b9439563bbeffc22982ffe68adc8639ba767c9"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-meta-ai-labels",
+      "public_url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+      "snapshot_sha256": "e2a6abd0136b45ca012acf3263f64cb13e90a2208820a0e79b3acd3c34804973",
+      "snapshot_bytes": 358033,
+      "snapshot_at_utc": "2026-12-18T04:19:21.996411+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_ANNOUNCEMENT_OR_TRAINING_TEXT",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-meta-ai-labels",
+      "short_paraphrase": "Meta labels qualifying AI-generated media and its 2 December 2026 update makes undisclosed realistic AI content, and in some cases profiles, ineligible for recommendations until disclosure or successful review. AI labels do not excuse other policy violations.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ANNOUNCEMENT",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/e2a6abd0136b45ca012acf3263f64cb13e90a2208820a0e79b3acd3c34804973",
+        "sha256": "e2a6abd0136b45ca012acf3263f64cb13e90a2208820a0e79b3acd3c34804973"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-recommendations",
+      "public_url": "https://srt.facebook.com/help/instagram/313829416281232/",
+      "snapshot_sha256": "3288b8f66916b545ace40feaae01e6118c45181c6ca811f195156739fb942a7b",
+      "snapshot_bytes": 423026,
+      "snapshot_at_utc": "2026-12-18T04:19:22.369953+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-recommendations",
+      "short_paraphrase": "Origin body unavailable. The prior substantive observation rests only on platform-ig-recommendations-indexed, platform-ig-recommendations-rendered (indexed/rendered extract may be cached), not a current origin-policy verification. Official rendered Help text excludes low-value repurposed content and undisclosed photorealistic AI imagery/video or realistic AI audio from recommendations. Recommendation eligibility is separate from copyright permission and from a guarantee of monetization.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "supporting_extract_ids": [
+        "platform-ig-recommendations-indexed",
+        "platform-ig-recommendations-rendered"
+      ],
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/3288b8f66916b545ace40feaae01e6118c45181c6ca811f195156739fb942a7b",
+        "sha256": "3288b8f66916b545ace40feaae01e6118c45181c6ca811f195156739fb942a7b"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-public-reels",
+      "public_url": "https://srt.facebook.com/help/instagram/1392551434468488/",
+      "snapshot_sha256": "466489017c317fb85186e7ac482423d69120d6a121e6679d9881c322af6af811",
+      "snapshot_bytes": 421426,
+      "snapshot_at_utc": "2026-12-18T04:19:23.267520+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-public-reels",
+      "short_paraphrase": "Origin body unavailable. The prior substantive observation rests only on platform-ig-public-reels-indexed (indexed/rendered extract may be cached), not a current origin-policy verification. The official Help indexed text says public-account Reels can be seen/shared by anyone on Instagram and public cross-recommended Reels can reach anyone on Facebook. Private followers-only visibility is an audience control, not evidence of a country whitelist.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "supporting_extract_ids": [
+        "platform-ig-public-reels-indexed"
+      ],
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/466489017c317fb85186e7ac482423d69120d6a121e6679d9881c322af6af811",
+        "sha256": "466489017c317fb85186e7ac482423d69120d6a121e6679d9881c322af6af811"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-minimum-age",
+      "public_url": "https://srt.facebook.com/help/instagram/853772598370828/",
+      "snapshot_sha256": "853e6c30418f43126489ffa28ced97bd651f3997ed0b6a49065d44896f39387d",
+      "snapshot_bytes": 423693,
+      "snapshot_at_utc": "2026-12-18T04:19:23.657240+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-minimum-age",
+      "short_paraphrase": "Origin body unavailable. The prior substantive observation rests only on platform-ig-minimum-age-indexed (indexed/rendered extract may be cached), not a current origin-policy verification. Official Help indexed text describes a professional-account minimum age with a global default and country-specific age overrides. Those are age controls and do not demonstrate an ordinary-account territory allowlist or a YouTube-style made-for-kids selector.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "supporting_extract_ids": [
+        "platform-ig-minimum-age-indexed"
+      ],
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/853e6c30418f43126489ffa28ced97bd651f3997ed0b6a49065d44896f39387d",
+        "sha256": "853e6c30418f43126489ffa28ced97bd651f3997ed0b6a49065d44896f39387d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-copyright-appeal",
+      "public_url": "https://srt.facebook.com/help/instagram/1445818549016877/",
+      "snapshot_sha256": "7c6c4c45df087fcfeae86b6be0fd57f85c0846e6b817e7d371302b43ccea65ee",
+      "snapshot_bytes": 421921,
+      "snapshot_at_utc": "2026-12-18T04:19:24.116293+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-copyright-appeal",
+      "short_paraphrase": "Origin body unavailable. The prior substantive observation rests only on platform-ig-copyright-appeal-indexed, platform-ig-copyright-appeal-rendered (indexed/rendered extract may be cached), not a current origin-policy verification. Official rendered Help text says an intellectual-property removal notification may identify the claimant and provide the route to seek resolution or appeal. The actual notice and applicable procedure must be reviewed before acting; no dispute or appeal was submitted here.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "supporting_extract_ids": [
+        "platform-ig-copyright-appeal-indexed",
+        "platform-ig-copyright-appeal-rendered"
+      ],
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7c6c4c45df087fcfeae86b6be0fd57f85c0846e6b817e7d371302b43ccea65ee",
+        "sha256": "7c6c4c45df087fcfeae86b6be0fd57f85c0846e6b817e7d371302b43ccea65ee"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-terms",
+      "public_url": "https://srt.facebook.com/help/instagram/581066165581870/",
+      "snapshot_sha256": "aed9229d02bf26c578f45dfcb85ade4bcd0dbea7377910781162c541727cc225",
+      "snapshot_bytes": 426708,
+      "snapshot_at_utc": "2026-12-18T04:19:24.834511+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-terms",
+      "short_paraphrase": "Full policy body not verified; do not infer permission from an app shell.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/aed9229d02bf26c578f45dfcb85ade4bcd0dbea7377910781162c541727cc225",
+        "sha256": "aed9229d02bf26c578f45dfcb85ade4bcd0dbea7377910781162c541727cc225"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-content-monetization",
+      "public_url": "https://srt.facebook.com/help/instagram/2635536099905516/",
+      "snapshot_sha256": "2f08c823ea0ccb799b9a64b8a1b8c0654c04e678229aeb4d7e0a7ca89900039d",
+      "snapshot_bytes": 421589,
+      "snapshot_at_utc": "2026-12-18T04:19:25.088210+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-content-monetization",
+      "short_paraphrase": "Full policy body not verified; do not infer permission from an app shell.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/2f08c823ea0ccb799b9a64b8a1b8c0654c04e678229aeb4d7e0a7ca89900039d",
+        "sha256": "2f08c823ea0ccb799b9a64b8a1b8c0654c04e678229aeb4d7e0a7ca89900039d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-partner-monetization",
+      "public_url": "https://srt.facebook.com/help/instagram/512371932629820/",
+      "snapshot_sha256": "dbd2e0cbf2c6aab734d6d5e6861203de3a01899e347ba2311bafc8a4f2654bbe",
+      "snapshot_bytes": 426096,
+      "snapshot_at_utc": "2026-12-18T04:19:25.408116+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-partner-monetization",
+      "short_paraphrase": "Full policy body not verified; do not infer permission from an app shell.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/dbd2e0cbf2c6aab734d6d5e6861203de3a01899e347ba2311bafc8a4f2654bbe",
+        "sha256": "dbd2e0cbf2c6aab734d6d5e6861203de3a01899e347ba2311bafc8a4f2654bbe"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-meta-monetization-lesson",
+      "public_url": "https://business-auth.facebook.com/business/learn/lessons/understand-monetization-eligibility-status",
+      "snapshot_sha256": "f0bbc879e178fafd96f7c95baf3aaf65ca06c3e5542111a53e5a4c8b0f706d8e",
+      "snapshot_bytes": 342336,
+      "snapshot_at_utc": "2026-12-18T04:19:26.459596+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_ANNOUNCEMENT_OR_TRAINING_TEXT",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-meta-monetization-lesson",
+      "short_paraphrase": "Instagram monetization must satisfy both Partner and Content Monetization Policies, and actual eligibility is checked through Account Status. Licensed or sourced footage still needs meaningful added value and clear original contribution; permission alone does not establish earning eligibility.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_TRAINING_PAGE",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/f0bbc879e178fafd96f7c95baf3aaf65ca06c3e5542111a53e5a4c8b0f706d8e",
+        "sha256": "f0bbc879e178fafd96f7c95baf3aaf65ca06c3e5542111a53e5a4c8b0f706d8e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-community-guidelines",
+      "public_url": "https://srt.facebook.com/help/instagram/477434105621119/",
+      "snapshot_sha256": "3bd5c4b6ef445baa79ca52297ee7a3afdc0aecd8398b785f2554b22ed952b745",
+      "snapshot_bytes": 427571,
+      "snapshot_at_utc": "2026-12-18T04:19:26.303122+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-community-guidelines",
+      "short_paraphrase": "Full policy body not verified; do not infer permission from an app shell.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/3bd5c4b6ef445baa79ca52297ee7a3afdc0aecd8398b785f2554b22ed952b745",
+        "sha256": "3bd5c4b6ef445baa79ca52297ee7a3afdc0aecd8398b785f2554b22ed952b745"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-meta-music-guidelines",
+      "public_url": "https://www.facebook.com/legal/music_guidelines",
+      "snapshot_sha256": "8bbcece6bc1358f50854ac0c8a230c72f417516ca56fedf4c44c7149126dd6d4",
+      "snapshot_bytes": 413909,
+      "snapshot_at_utc": "2026-12-18T04:19:26.154223+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-meta-music-guidelines",
+      "short_paraphrase": "Full policy body not verified; do not infer permission from an app shell.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/8bbcece6bc1358f50854ac0c8a230c72f417516ca56fedf4c44c7149126dd6d4",
+        "sha256": "8bbcece6bc1358f50854ac0c8a230c72f417516ca56fedf4c44c7149126dd6d4"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-meta-intellectual-property",
+      "public_url": "https://www.meta.com/help/policies/3234337743488413/",
+      "snapshot_sha256": "682612f48281cde24ec2881260c89af7e298823e52db85ad4e885659bfc4bedf",
+      "snapshot_bytes": 1001150,
+      "snapshot_at_utc": "2026-12-18T04:21:34.650159+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_BODY_UNAVAILABLE",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-meta-intellectual-property",
+      "short_paraphrase": "Origin body unavailable. The prior substantive observation rests only on platform-meta-intellectual-property-rendered (indexed/rendered extract may be cached), not a current origin-policy verification. Official rendered Meta Help prohibits infringing intellectual property and warns repeat infringements can restrict or disable accounts. Removal notices may provide claimant details and an appeal path; the policy does not determine ownership of any film here.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "supporting_extract_ids": [
+        "platform-meta-intellectual-property-rendered"
+      ],
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/682612f48281cde24ec2881260c89af7e298823e52db85ad4e885659bfc4bedf",
+        "sha256": "682612f48281cde24ec2881260c89af7e298823e52db85ad4e885659bfc4bedf"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-yt-age-restricted",
+      "public_url": "https://support.google.com/youtube/answer/2802167?hl=en",
+      "snapshot_sha256": "a9c63da531bf5e9bd30f7220f1e06e7241e1fb4df28a7f3ca237b7f6985c4d2e",
+      "snapshot_bytes": 1663239,
+      "snapshot_at_utc": "2026-12-18T04:21:35.753875+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+      "snapshot_kind": "raw_http_html",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-yt-age-restricted",
+      "short_paraphrase": "Made-for-kids settings do not control age restrictions; age-restricted videos cannot be watched by under 18 or signed-out viewers. Age-restricted content can have limited or no advertising depending on ad suitability.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/a9c63da531bf5e9bd30f7220f1e06e7241e1fb4df28a7f3ca237b7f6985c4d2e",
+        "sha256": "a9c63da531bf5e9bd30f7220f1e06e7241e1fb4df28a7f3ca237b7f6985c4d2e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-minimum-age-indexed",
+      "public_url": "https://srt.facebook.com/help/instagram/853772598370828/",
+      "snapshot_sha256": "d94aa50fb04c10e560864f520b4774b69365f0c506e06bb83e236acd3fe198e9",
+      "snapshot_bytes": 1459,
+      "snapshot_at_utc": "2026-12-18T04:20:58.854Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_INDEXED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-minimum-age-indexed",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/d94aa50fb04c10e560864f520b4774b69365f0c506e06bb83e236acd3fe198e9",
+        "sha256": "d94aa50fb04c10e560864f520b4774b69365f0c506e06bb83e236acd3fe198e9"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-public-reels-indexed",
+      "public_url": "https://srt.facebook.com/help/instagram/1392551434468488/",
+      "snapshot_sha256": "7bf639a7a093f0b304c069d663554a3f1ec13630d91ea0ae22a7a4c1f407535d",
+      "snapshot_bytes": 2699,
+      "snapshot_at_utc": "2026-12-18T04:20:58.854Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_INDEXED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-public-reels-indexed",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7bf639a7a093f0b304c069d663554a3f1ec13630d91ea0ae22a7a4c1f407535d",
+        "sha256": "7bf639a7a093f0b304c069d663554a3f1ec13630d91ea0ae22a7a4c1f407535d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-recommendations-indexed",
+      "public_url": "https://srt.facebook.com/help/instagram/313829416281232/",
+      "snapshot_sha256": "56df639e24af651cce36725cf32a9dc03043fc06cb198651ef52cdb68c20c710",
+      "snapshot_bytes": 8738,
+      "snapshot_at_utc": "2026-12-18T04:20:58.854Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_INDEXED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-recommendations-indexed",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/56df639e24af651cce36725cf32a9dc03043fc06cb198651ef52cdb68c20c710",
+        "sha256": "56df639e24af651cce36725cf32a9dc03043fc06cb198651ef52cdb68c20c710"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-copyright-appeal-indexed",
+      "public_url": "https://srt.facebook.com/help/instagram/1445818549016877/",
+      "snapshot_sha256": "978329dcb7a0ab2f69c8aa6dde1f5e563ba63e9afdace7a4b255e9310db5f8fb",
+      "snapshot_bytes": 1762,
+      "snapshot_at_utc": "2026-12-18T04:20:58.854Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_INDEXED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-copyright-appeal-indexed",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/978329dcb7a0ab2f69c8aa6dde1f5e563ba63e9afdace7a4b255e9310db5f8fb",
+        "sha256": "978329dcb7a0ab2f69c8aa6dde1f5e563ba63e9afdace7a4b255e9310db5f8fb"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-meta-intellectual-property-rendered",
+      "public_url": "https://www.meta.com/help/policies/3234337743488413/",
+      "snapshot_sha256": "7e39f242cf121827c5bf7f9dd4c3bfdbcf607ddd447534fd7180c34949acd8f9",
+      "snapshot_bytes": 9912,
+      "snapshot_at_utc": "2026-12-18T04:22:04.412Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_RENDERED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-meta-intellectual-property-rendered",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7e39f242cf121827c5bf7f9dd4c3bfdbcf607ddd447534fd7180c34949acd8f9",
+        "sha256": "7e39f242cf121827c5bf7f9dd4c3bfdbcf607ddd447534fd7180c34949acd8f9"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-copyright-appeal-rendered",
+      "public_url": "https://srt.facebook.com/help/instagram/1445818549016877/",
+      "snapshot_sha256": "b95bfbe03a56bb6f65d12deb54e3f0f5e804c8f7333768000aaa8ad4b56a55bc",
+      "snapshot_bytes": 3311,
+      "snapshot_at_utc": "2026-12-18T04:22:04.412Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_RENDERED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-copyright-appeal-rendered",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/b95bfbe03a56bb6f65d12deb54e3f0f5e804c8f7333768000aaa8ad4b56a55bc",
+        "sha256": "b95bfbe03a56bb6f65d12deb54e3f0f5e804c8f7333768000aaa8ad4b56a55bc"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "platform-ig-recommendations-rendered",
+      "public_url": "https://srt.facebook.com/help/instagram/313829416281232/",
+      "snapshot_sha256": "63c6e930e79b321939a4c1d8614688de7e81bb157ff307750c24f3fbe20eddd8",
+      "snapshot_bytes": 10577,
+      "snapshot_at_utc": "2026-12-18T04:22:04.412Z",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "OFFICIAL_RENDERED_EXTRACT",
+      "snapshot_kind": "web_tool_primary_extract_not_origin_body",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "platform-ig-recommendations-rendered",
+      "short_paraphrase": "Exact text returned by web tool from official URL; may be cached/indexed and is not a byte-exact origin policy body.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "INDEXED_OR_RENDERED_EXTRACT_MAY_BE_CACHED",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/63c6e930e79b321939a4c1d8614688de7e81bb157ff307750c24f3fbe20eddd8",
+        "sha256": "63c6e930e79b321939a4c1d8614688de7e81bb157ff307750c24f3fbe20eddd8"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "science-ei2025-primary-report",
+      "public_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf",
+      "snapshot_sha256": "5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822",
+      "snapshot_bytes": 5509262,
+      "snapshot_at_utc": "2026-12-18T03:24:58.483990+00:00",
+      "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+      "evidence_status": "ORIGIN_PDF_AND_RELEVANT_PAGES_VERIFIED",
+      "snapshot_kind": "official_coauthor_primary_report_pdf",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "science-ei2025-primary-report",
+      "short_paraphrase": "EI2025,74th edition, official coauthor KPMG copy.2024 total energy supply592.22EJ; physicalPDF16/printed14 fuel table, PDF15/printed13 total, PDF71/printed69 methodology. Not a2026release-data substitution.",
+      "use_limit": "Research evidence, not a legal clearance or account eligibility decision.",
+      "source_class": "PRIMARY_REPORT_ON_OFFICIAL_COAUTHOR_HOST",
+      "host_relationship": "KPMG is the report’s official coauthor; this is not the EnergyInstitute origin host.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822",
+        "sha256": "5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "nasa-media-guidelines",
+      "public_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "snapshot_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "snapshot_bytes": 319377,
+      "snapshot_at_utc": "2026-12-18T07:02:33.987054+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "nasa-media-guidelines",
+      "short_paraphrase": "NASA generally permits factual/editorial imagery use subject to source acknowledgement and no endorsement implication; third-party content, logos/identifiers and identifiable persons have separate restrictions. US government-origin statements are not worldwide clearance.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+        "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "runway-commercial-help",
+      "public_url": "https://help.runwayml.com/hc/en-us/articles/21668707517587-Can-I-use-the-content-I-made-in-Runway-for-commercial-purposes",
+      "snapshot_sha256": "9a78292f46b1832130170208e26042edd1b74c113c1df4cddb41a8d7fc7f4531",
+      "snapshot_bytes": 30661,
+      "snapshot_at_utc": "2026-12-18T07:02:33.987499+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "runway-commercial-help",
+      "short_paraphrase": "Runway help states generated content may be used commercially without a non-commercial restriction from Runway; compliant terms and third-party rights remain separate.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9a78292f46b1832130170208e26042edd1b74c113c1df4cddb41a8d7fc7f4531",
+        "sha256": "9a78292f46b1832130170208e26042edd1b74c113c1df4cddb41a8d7fc7f4531"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "runway-terms",
+      "public_url": "https://runwayml.com/terms-of-use/",
+      "snapshot_sha256": "c5cb3c240eafb36594fe5c70bfe23d333c536a887cdc955ddc757ce857dbffea",
+      "snapshot_bytes": 857247,
+      "snapshot_at_utc": "2026-12-18T07:02:33.987648+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "runway-terms",
+      "short_paraphrase": "Current terms lastupdated23October2026 permit commercial use of Outputs subject to agreement compliance and necessary input rights; current reading does not prove actual model/account/generation-date applicability.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/c5cb3c240eafb36594fe5c70bfe23d333c536a887cdc955ddc757ce857dbffea",
+        "sha256": "c5cb3c240eafb36594fe5c70bfe23d333c536a887cdc955ddc757ce857dbffea"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-terms",
+      "public_url": "https://www.youtube.com/static?template=terms",
+      "snapshot_sha256": "144ddc8a3306a240eeaf7f544723fd14c944b695168d20121503bc58c7ad3946",
+      "snapshot_bytes": 34619,
+      "snapshot_at_utc": "2026-12-18T07:02:33.987783+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-terms",
+      "short_paraphrase": "YouTube Terms require necessary rights to supplied content and grant YouTube a worldwide nonexclusive service licence; no owner exclusive-copyright inference follows.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/144ddc8a3306a240eeaf7f544723fd14c944b695168d20121503bc58c7ad3946",
+        "sha256": "144ddc8a3306a240eeaf7f544723fd14c944b695168d20121503bc58c7ad3946"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-community-guidelines",
+      "public_url": "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
+      "snapshot_sha256": "7a447967949960ccd95c74e157e36980c081599932a74483a8507b5b56b3d101",
+      "snapshot_bytes": 143447,
+      "snapshot_at_utc": "2026-12-18T07:02:33.987963+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-community-guidelines",
+      "short_paraphrase": "Official overview points to Community Guidelines and platform enforcement; this overview is not the full text of every individual policy.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/7a447967949960ccd95c74e157e36980c081599932a74483a8507b5b56b3d101",
+        "sha256": "7a447967949960ccd95c74e157e36980c081599932a74483a8507b5b56b3d101"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-spam-deceptive",
+      "public_url": "https://support.google.com/youtube/answer/2801973?hl=en",
+      "snapshot_sha256": "b0578c80ee20b97552daf8b0136c2773da86ef9483b4ed272719f9f9ca947de0",
+      "snapshot_bytes": 1659832,
+      "snapshot_at_utc": "2026-12-18T07:02:33.988065+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-spam-deceptive",
+      "short_paraphrase": "Current spam/deceptive policy applies to content, thumbnails and related surfaces, including private/unlisted material; disclosure does not excuse a policy violation. Review actual misleading packaging independently.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/b0578c80ee20b97552daf8b0136c2773da86ef9483b4ed272719f9f9ca947de0",
+        "sha256": "b0578c80ee20b97552daf8b0136c2773da86ef9483b4ed272719f9f9ca947de0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-misinformation",
+      "public_url": "https://support.google.com/youtube/answer/10834785?hl=en",
+      "snapshot_sha256": "cbc45c44c7777c2b4dd1a41c4ceedc06ea6b083499c94ec9dddb2681f94874c0",
+      "snapshot_bytes": 1661500,
+      "snapshot_at_utc": "2026-12-18T07:02:34.619938+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-misinformation",
+      "short_paraphrase": "YouTube prohibits certain misleading/deceptive content carrying serious risk of egregious real-world harm, with context exceptions. Not every scientific uncertainty is automatically a policy violation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/cbc45c44c7777c2b4dd1a41c4ceedc06ea6b083499c94ec9dddb2681f94874c0",
+        "sha256": "cbc45c44c7777c2b4dd1a41c4ceedc06ea6b083499c94ec9dddb2681f94874c0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-paid-promotion",
+      "public_url": "https://support.google.com/youtube/answer/154235?hl=en",
+      "snapshot_sha256": "bfe902e981028b6cfbaafeae2af2a84e9d3d50b0931ef403030d65d82b9dfcba",
+      "snapshot_bytes": 1669336,
+      "snapshot_at_utc": "2026-12-18T07:02:34.654100+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-paid-promotion",
+      "short_paraphrase": "Current help requires disclosure for branded content, sponsorships, endorsements or other commercial relationships. Assess the actual relationship; own-site links alone are not assumed third-party sponsorship.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/bfe902e981028b6cfbaafeae2af2a84e9d3d50b0931ef403030d65d82b9dfcba",
+        "sha256": "bfe902e981028b6cfbaafeae2af2a84e9d3d50b0931ef403030d65d82b9dfcba"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "yt-shorts-remix",
+      "public_url": "https://support.google.com/youtube/answer/10623810?hl=en",
+      "snapshot_sha256": "ae47a7bb891867ac4644ff78271d708ca31f01c7a52cfb1b12f9c1abcab461a5",
+      "snapshot_bytes": 1702879,
+      "snapshot_at_utc": "2026-12-18T07:02:34.874329+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "ORIGIN_BYTES_RESEARCH_VERIFIED",
+      "source_class": "OFFICIAL_ORIGIN_BYTES",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "yt-shorts-remix",
+      "short_paraphrase": "Shorts remix tools incorporate source audio/video with source attribution and limits; availability in a remix tool is not proof every external upload/music use is licensed.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/ae47a7bb891867ac4644ff78271d708ca31f01c7a52cfb1b12f9c1abcab461a5",
+        "sha256": "ae47a7bb891867ac4644ff78271d708ca31f01c7a52cfb1b12f9c1abcab461a5"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "india-author-special-rights",
+      "public_url": "https://copyright.gov.in/Copyright_Act_1957/chapter_xii.html",
+      "snapshot_sha256": null,
+      "snapshot_bytes": null,
+      "snapshot_at_utc": "2026-12-18T07:02:34.947737+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "HOLD_ORIGIN_UNAVAILABLE",
+      "source_class": "UNAVAILABLE_ORIGIN",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "india-author-special-rights",
+      "short_paraphrase": "Origin request failed; India s57 attribution/integrity basis still needs an archived primary provision before a territory-specific moral-rights disposition.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "hydration_status": "HOLD_NO_NONEMPTY_MATCHING_LOCAL_SNAPSHOT"
+    },
+    {
+      "id": "flux-schnell-api",
+      "public_url": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell",
+      "snapshot_sha256": "272967c4c950e70f11ccb315d451deee8d5ad66d2185b38452ddf665d3bed6e5",
+      "snapshot_bytes": 5497,
+      "snapshot_at_utc": "2026-12-18T07:02:41.837322+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "flux-schnell-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence apache-2.0. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/272967c4c950e70f11ccb315d451deee8d5ad66d2185b38452ddf665d3bed6e5",
+        "sha256": "272967c4c950e70f11ccb315d451deee8d5ad66d2185b38452ddf665d3bed6e5"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "wan-ti2v5b-api",
+      "public_url": "https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "snapshot_sha256": "f86ed54f4bf71092f9cf7d6b311812f4405c9e263db5b93f6c991d0202883fa6",
+      "snapshot_bytes": 5482,
+      "snapshot_at_utc": "2026-12-18T07:02:42.282356+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "wan-ti2v5b-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence apache-2.0. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/f86ed54f4bf71092f9cf7d6b311812f4405c9e263db5b93f6c991d0202883fa6",
+        "sha256": "f86ed54f4bf71092f9cf7d6b311812f4405c9e263db5b93f6c991d0202883fa6"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "qwen-image-api",
+      "public_url": "https://huggingface.co/api/models/Qwen/Qwen-Image",
+      "snapshot_sha256": "23d07a0bab60ed3a51f231033c43340537d5b5f4f2441ba4b32f25c325d5e163",
+      "snapshot_bytes": 5443,
+      "snapshot_at_utc": "2026-12-18T07:02:42.658749+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "qwen-image-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence apache-2.0. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/23d07a0bab60ed3a51f231033c43340537d5b5f4f2441ba4b32f25c325d5e163",
+        "sha256": "23d07a0bab60ed3a51f231033c43340537d5b5f4f2441ba4b32f25c325d5e163"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "qwen-image-license",
+      "public_url": "https://huggingface.co/Qwen/Qwen-Image/resolve/75e0b4be04f60ec59a75f475837eced720f823b6/LICENSE",
+      "snapshot_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "snapshot_bytes": 11343,
+      "snapshot_at_utc": "2026-12-18T07:02:43.037599+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_LICENCE_TEXT_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_LICENCE_TEXT",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "qwen-image-license",
+      "short_paraphrase": "Revision-pinned rights-holder licence text: Apache2.0 for Qwen-Image; use/distribution conditions and no non-infringement warranty remain separate.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "Qwen/Qwen-Image",
+      "resolved_revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "qwen-image-edit-api",
+      "public_url": "https://huggingface.co/api/models/Qwen/Qwen-Image-Edit-2511",
+      "snapshot_sha256": "84f6235ab158e576325b9441a337f30edab720f551f22d207bee6039589e816d",
+      "snapshot_bytes": 6598,
+      "snapshot_at_utc": "2026-12-18T07:02:43.547264+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "qwen-image-edit-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence apache-2.0. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/84f6235ab158e576325b9441a337f30edab720f551f22d207bee6039589e816d",
+        "sha256": "84f6235ab158e576325b9441a337f30edab720f551f22d207bee6039589e816d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "sdxl-base-api",
+      "public_url": "https://huggingface.co/api/models/stabilityai/stable-diffusion-xl-base-1.0",
+      "snapshot_sha256": "4583c63813086ae3bdda865581bf4d45cd1751b4d1e21f6bdf81142b76646fc0",
+      "snapshot_bytes": 6499,
+      "snapshot_at_utc": "2026-12-18T07:02:43.940270+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "sdxl-base-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence openrail++. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/4583c63813086ae3bdda865581bf4d45cd1751b4d1e21f6bdf81142b76646fc0",
+        "sha256": "4583c63813086ae3bdda865581bf4d45cd1751b4d1e21f6bdf81142b76646fc0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "sdxl-base-license",
+      "public_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/LICENSE.md",
+      "snapshot_sha256": "19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0",
+      "snapshot_bytes": 14109,
+      "snapshot_at_utc": "2026-12-18T07:02:44.339324+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_LICENCE_TEXT_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_LICENCE_TEXT",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "sdxl-base-license",
+      "short_paraphrase": "Revision-pinned rights-holder licence text: CreativeML OpenRAIL++-M for SDXL; use restrictions apply and provider disclaims output rights subject to conditions. Model-card research-intent text requires named interpretation for the actual workflow.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "resolved_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0",
+        "sha256": "19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "sdxl-inpaint-api",
+      "public_url": "https://huggingface.co/api/models/diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+      "snapshot_sha256": "2f14e728ef29a26b2df1147cfd728051a3974295c74d47c81c5ecbe5f7ff377d",
+      "snapshot_bytes": 5200,
+      "snapshot_at_utc": "2026-12-18T07:02:44.842754+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "MODEL_METADATA_ONLY",
+      "source_class": "OFFICIAL_MODEL_METADATA",
+      "snapshot_kind": "raw_http_json",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "sdxl-inpaint-api",
+      "short_paraphrase": "Official model API metadata identifies repo/revision and card licence openrail++. Metadata alone is not full licence text or evidence of the revision actually used at generation.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "resolved_revision": "115134f363124c53c7d878647567d04daf26e41e",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/2f14e728ef29a26b2df1147cfd728051a3974295c74d47c81c5ecbe5f7ff377d",
+        "sha256": "2f14e728ef29a26b2df1147cfd728051a3974295c74d47c81c5ecbe5f7ff377d"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE"
+    },
+    {
+      "id": "flux-schnell-card",
+      "public_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/169573f54945f633efbe126a40a5676b4228363c/README.md",
+      "snapshot_sha256": "89b3ccf9aec62b9bd57e8e500e5475ddc28b64ae899c399ef4aa57c21c189732",
+      "snapshot_bytes": 3977,
+      "snapshot_at_utc": "2026-12-18T07:03:34.270838+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "flux-schnell-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares apache-2.0. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "black-forest-labs/FLUX.1-schnell",
+      "resolved_revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/89b3ccf9aec62b9bd57e8e500e5475ddc28b64ae899c399ef4aa57c21c189732",
+        "sha256": "89b3ccf9aec62b9bd57e8e500e5475ddc28b64ae899c399ef4aa57c21c189732"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "wan-ti2v5b-card",
+      "public_url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/b8fff7315c768468a5333511427288870b2e9635/README.md",
+      "snapshot_sha256": "b7120bb210ab14defe6cabd7ac4bf568d0f5fde42f88ea4ac3cfec9516dc2c0c",
+      "snapshot_bytes": 17633,
+      "snapshot_at_utc": "2026-12-18T07:03:34.657182+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "wan-ti2v5b-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares apache-2.0. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "resolved_revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/b7120bb210ab14defe6cabd7ac4bf568d0f5fde42f88ea4ac3cfec9516dc2c0c",
+        "sha256": "b7120bb210ab14defe6cabd7ac4bf568d0f5fde42f88ea4ac3cfec9516dc2c0c"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "qwen-image-card",
+      "public_url": "https://huggingface.co/Qwen/Qwen-Image/resolve/75e0b4be04f60ec59a75f475837eced720f823b6/README.md",
+      "snapshot_sha256": "c70f9851b364e5d6209305d6f07e065086126132ecc24805c652de45d3d92ca8",
+      "snapshot_bytes": 6778,
+      "snapshot_at_utc": "2026-12-18T07:03:35.307125+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "qwen-image-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares apache-2.0. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "Qwen/Qwen-Image",
+      "resolved_revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/c70f9851b364e5d6209305d6f07e065086126132ecc24805c652de45d3d92ca8",
+        "sha256": "c70f9851b364e5d6209305d6f07e065086126132ecc24805c652de45d3d92ca8"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "qwen-image-edit-card",
+      "public_url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/resolve/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9/README.md",
+      "snapshot_sha256": "9724c194bef2a6d821090f0cd65774962e8f77e3acbfb2a7cbbdd58c92049902",
+      "snapshot_bytes": 7179,
+      "snapshot_at_utc": "2026-12-18T07:03:36.269555+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "qwen-image-edit-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares apache-2.0. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "Qwen/Qwen-Image-Edit-2511",
+      "resolved_revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/9724c194bef2a6d821090f0cd65774962e8f77e3acbfb2a7cbbdd58c92049902",
+        "sha256": "9724c194bef2a6d821090f0cd65774962e8f77e3acbfb2a7cbbdd58c92049902"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "sdxl-base-card",
+      "public_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/README.md",
+      "snapshot_sha256": "40d263065b8a3e9a41996c257e11463fd97ae956ebf4e3f8b9625e0d78183893",
+      "snapshot_bytes": 8668,
+      "snapshot_at_utc": "2026-12-18T07:03:37.087999+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "sdxl-base-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares openrail++. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "resolved_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/40d263065b8a3e9a41996c257e11463fd97ae956ebf4e3f8b9625e0d78183893",
+        "sha256": "40d263065b8a3e9a41996c257e11463fd97ae956ebf4e3f8b9625e0d78183893"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    },
+    {
+      "id": "sdxl-inpaint-card",
+      "public_url": "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1/resolve/115134f363124c53c7d878647567d04daf26e41e/README.md",
+      "snapshot_sha256": "80f91748ac64a5f0a72d7b133fc6a2ff5291a35464ea341960b8c23ea59affa4",
+      "snapshot_bytes": 4861,
+      "snapshot_at_utc": "2026-12-18T07:03:38.194060+00:00",
+      "timestamp_kind": "recorded_request_or_capture_utc",
+      "evidence_status": "PINNED_MODEL_CARD_RESEARCH_ONLY",
+      "source_class": "OFFICIAL_REVISION_PINNED_MODEL_CARD",
+      "snapshot_kind": "raw_http_text",
+      "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+      "private_snapshot_id": "sdxl-inpaint-card",
+      "short_paraphrase": "Revision-pinned rights-holder model card declares openrail++. Current snapshot supports model-card conditions only; actual weights/revision and generation-date linkage remain HOLD.",
+      "use_limit": "Current-source research only; no legal clearance, actual-plan eligibility, generation-date applicability or exclusive copyright determination.",
+      "model_repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+      "resolved_revision": "115134f363124c53c7d878647567d04daf26e41e",
+      "private_snapshot_ref": {
+        "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/80f91748ac64a5f0a72d7b133fc6a2ff5291a35464ea341960b8c23ea59affa4",
+        "sha256": "80f91748ac64a5f0a72d7b133fc6a2ff5291a35464ea341960b8c23ea59affa4"
+      },
+      "hydration_status": "LOCAL_BYTES_HASH_VERIFIED_IGNORED_STORE",
+      "actual_generation_binding": "HOLD: selected output hash, actual model/weights revision and generation date not linked by this current snapshot."
+    }
+  ],
+  "not_verified": [
+    "Actual account plans, monetization admission, claims/strikes, voice-specific account conditions, effective account geoblocking and saved upload settings.",
+    "No signed final-master legal release or final AV review is created by this catalogue."
+  ],
+  "private_store_contract": {
+    "path_convention": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/<snapshot_sha256>",
+    "git_policy": ".local/ ignored; full third-party snapshots remain private and are not committed.",
+    "reader_integration": "Reader accepts @repo refs; actual licence_evidence/snapshot fields must point to the hash-verified origin bytes. This catalog or researcher notes are not a substitute licence body.",
+    "fresh_checkout": "Absent private bytes => HOLD until authorized private evidence hydration and hash verification. Store hydration is not a rights approval.",
+    "large_media": "Actual large source/output media remain in existing hash-addressed media store, with receipts; this documentary store does not duplicate model weights/media."
+  },
+  "updated_at_utc": "2026-12-18T07:10:22.805836+00:00"
+}
