@@ -22,6 +22,11 @@
    "action": "sun"
   },
   {
+   "t": 3.3,
+   "anchor": "rise",
+   "action": "rise"
+  },
+  {
    "t": 5.2,
    "anchor": "west",
    "action": "west"
@@ -100,47 +105,66 @@
   "box": [
    96,
    189,
-   980,
-   416
+   1040,
+   434
   ],
-  "lat_width": 150,
-  "lat_xy": [
-   500,
-   196
-  ],
-  "polar_label": [
-   "at some",
-   "longitudes,",
-   "depends on how",
-   "Earth stopped"
-  ],
-  "band_label": [
-   "western",
-   "half of the",
-   "horizon"
-  ],
-  "cue": "inset"
+  "heading": "schematic",
+  "heading_baseline": 232,
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    116,
+    258
+   ]
+  },
+  "cue": "inset",
+  "labels": [
+   {
+    "text": "at some longitudes,",
+    "xy": [
+     296,
+     280
+    ]
+   },
+   {
+    "text": "depends on how Earth stopped",
+    "xy": [
+     296,
+     328
+    ]
+   },
+   {
+    "text": "western half",
+    "xy": [
+     296,
+     376
+    ]
+   },
+   {
+    "text": "of the horizon",
+    "xy": [
+     296,
+     424
+    ]
+   }
+  ]
  },
  "west": {
   "text": "west",
-  "xy": [
-   1104,
-   296
-  ],
   "cue": "sun",
-  "highlight": "west"
+  "highlight": "west",
+  "baseline": 318
  },
  "sun_arrow": {
-  "tail": [
-   1104,
-   424
-  ],
-  "length": 84,
-  "angle": 90,
-  "cue": "sun"
+  "cue": "sun",
+  "done": "rise",
+  "tail_above": 120,
+  "length": 100,
+  "angle": 90
  },
  "notes": [
-  "Maker's state, not accepted. The viewpoint caption and the credit unit stand from frame 0 (no arrival)."
+  "Maker's state, not accepted. Revision 2 (review of shots 23 and 56): arrow at the Sun, 'west' above it, globe glyph, 'schematic' marking, text-free glyph only on shot 23."
  ],
  "dial": {
   "size": 100,

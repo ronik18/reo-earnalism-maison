@@ -1,0 +1,314 @@
+{
+ "shot": 34,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/shot-34.mov",
+ "clip_sha256": "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23",
+ "frames_dir": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/frames",
+ "lossless_frames": {
+  "count": 156,
+  "frame_hashes_file_sha256": "a09cc61b828619e54444748be13c494cea6d92f3b99483d83bf1fdf486c50388"
+ },
+ "picture_rebuilt_from_source": {
+  "frames_checked": 156,
+  "free_pixels": 281159892,
+  "differing_pixels": 0,
+  "max_diff_code_values": 0,
+  "source_sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+  "filter": "Lanczos (Pillow Image.LANCZOS, fractional box)",
+  "crop_first": [
+   0.0,
+   936.0,
+   3328.0,
+   2808.0
+  ],
+  "crop_last": [
+   128.0,
+   936.0,
+   3456.0,
+   2808.0
+  ]
+ },
+ "reduction": {
+  "frames_checked": 156,
+  "min_source_px_per_output_px": 1.733333,
+  "max": 1.733333
+ },
+ "caption_lossless": {
+  "frames_checked": 156,
+  "frames_identical_to_frame_0_where_the_caption_panel_is_opaque": 156,
+  "opaque_pixels": 100372,
+  "panel_box": [
+   96.0,
+   792.0,
+   993.21875,
+   904.0
+  ],
+  "ink_pixels_min": 13093,
+  "ink_pixels_max": 13093
+ },
+ "inset_clearance": {
+  "frames_checked": 156,
+  "box": [
+   96,
+   189,
+   613,
+   481
+  ],
+  "margin_px": 24,
+  "threshold": "max code value of any channel <= 2 of 255",
+  "worst_code_under_box_and_margin": 1,
+  "worst_frame": 0,
+  "largest_margin_still_black_min_over_frames": 33,
+  "at_frame": 154
+ },
+ "encoded_frames": 156,
+ "after_encoding": {
+  "note": "no pixel-identity claim on the encode (X-EF-H4); differences are the codec's",
+  "picture_max_diff": 41,
+  "picture_mean_diff": 1.3208,
+  "caption_frames_checked": 156,
+  "caption_mean_abs_diff_max": 1.405,
+  "caption_ink_ratio_min": 0.9908,
+  "caption_ink_ratio_max": 0.9914
+ },
+ "frame_to_frame": {
+  "black_space": {
+   "mean_change_before": 0.0,
+   "mean_change_after": 0.0,
+   "codec_churn_mean": 0.0,
+   "codec_churn_p99.9": 0.0,
+   "codec_churn_max": 0.0
+  },
+  "ocean": {
+   "mean_change_before": 1.86,
+   "mean_change_after": 1.88,
+   "codec_churn_mean": 0.596,
+   "codec_churn_p99.9": 6.0,
+   "codec_churn_max": 18.0
+  },
+  "disc": {
+   "mean_change_before": 3.925,
+   "mean_change_after": 3.656,
+   "codec_churn_mean": 1.402,
+   "codec_churn_p99.9": 8.0,
+   "codec_churn_max": 19.7
+  }
+ },
+ "block_boundary_ratio": {
+  "black_space": {
+   "before": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after": {
+    "8": NaN,
+    "16": NaN
+   }
+  },
+  "ocean": {
+   "before": {
+    "8": 0.92,
+    "16": 1.032
+   },
+   "after": {
+    "8": 1.091,
+    "16": 1.194
+   }
+  },
+  "disc": {
+   "before": {
+    "8": 0.997,
+    "16": 0.992
+   },
+   "after": {
+    "8": 0.98,
+    "16": 0.976
+   }
+  }
+ },
+ "black_space": {
+  "region": [
+   100,
+   520,
+   420,
+   760
+  ],
+  "before_values": [
+   1
+  ],
+  "after_values": [
+   1
+  ],
+  "after_max": 1
+ },
+ "glow_banding": {
+  "frames_checked": 32,
+  "mean_abs_diff_max": 0.938,
+  "max_abs_diff": 22,
+  "pixels_per_frame_min": 123782,
+  "profiles": 128,
+  "longest_flat_run_before_max": 48,
+  "longest_flat_run_after_max": 48,
+  "reversals_before_mean": 1.62,
+  "reversals_after_mean": 1.34
+ },
+ "text_encode": {
+  "caption": {
+   "block_ratio_8_before": 1.062,
+   "block_ratio_8_after": 1.106,
+   "max_abs_diff_around_glyphs": 36
+  },
+  "inset": {
+   "block_ratio_8_before": 1.129,
+   "block_ratio_8_after": 1.406,
+   "max_abs_diff_around_glyphs": 95
+  }
+ },
+ "caption_legibility_390": {
+  "cap_height_px_at_1920": 32.0,
+  "cap_height_px_at_390": 6.5,
+  "rule": "at least 6 px (R-E8; PHONE_CAP_MIN)",
+  "frame_0": {
+   "ink_p99_luminance": 0.6313,
+   "panel_p10_luminance": 0.0056,
+   "wcag_ink_vs_panel_at_390": 12.26
+  },
+  "frame_155": {
+   "ink_p99_luminance": 0.6313,
+   "panel_p10_luminance": 0.0056,
+   "wcag_ink_vs_panel_at_390": 12.26
+  },
+  "encoded_390_copy": {
+   "size": [
+    390,
+    220
+   ],
+   "frames": 156,
+   "wcag_min": 12.08,
+   "wcag_max": 12.14,
+   "sha256": "05b210822ebf8fd0813cf5ac87a222e686ff25d2fc0d92035bc1c7704b4c1232"
+  }
+ },
+ "defects": {
+  "D1": {
+   "what": "limb streaks, outer limb band",
+   "box_frame_0": [
+    650,
+    440,
+    890,
+    640
+   ],
+   "box_frame_155": [
+    576.2,
+    440,
+    816.2,
+    640
+   ],
+   "in_window_share_min": 1.0,
+   "frames_in_window": 156,
+   "covered_by_overlay_share_min": 0.0,
+   "covered_by_overlay_share_max": 0.032
+  },
+  "D2": {
+   "what": "wide soft glow outside the limb",
+   "box_frame_0": [
+    1050,
+    30,
+    1290,
+    190
+   ],
+   "box_frame_155": [
+    976.2,
+    30,
+    1216.2,
+    190
+   ],
+   "in_window_share_min": 1.0,
+   "frames_in_window": 156,
+   "covered_by_overlay_share_min": 0.0,
+   "covered_by_overlay_share_max": 0.0
+  },
+  "D3": {
+   "what": "dark flecks at the bottom edge",
+   "box_frame_0": [
+    850,
+    1000,
+    1090,
+    1080
+   ],
+   "box_frame_155": [
+    776.2,
+    1000,
+    1016.2,
+    1080
+   ],
+   "in_window_share_min": 1.0,
+   "frames_in_window": 156,
+   "covered_by_overlay_share_min": 0.0,
+   "covered_by_overlay_share_max": 0.0
+  },
+  "D4": {
+   "what": "brushed thin cloud, lower centre",
+   "box_frame_0": [
+    710,
+    880,
+    1160,
+    1080
+   ],
+   "box_frame_155": [
+    636.2,
+    880,
+    1086.2,
+    1080
+   ],
+   "in_window_share_min": 1.0,
+   "frames_in_window": 156,
+   "covered_by_overlay_share_min": 0.079,
+   "covered_by_overlay_share_max": 0.099
+  },
+  "D5": {
+   "what": "JPEG blocking in smooth ocean",
+   "box_frame_0": [
+    1080,
+    720,
+    1200,
+    800
+   ],
+   "box_frame_155": [
+    1006.2,
+    720,
+    1126.2,
+    800
+   ],
+   "in_window_share_min": 1.0,
+   "frames_in_window": 156,
+   "covered_by_overlay_share_min": 0.0,
+   "covered_by_overlay_share_max": 0.0
+  }
+ },
+ "evidence": {
+  "cues": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-cues.jpg",
+  "390": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-390.png",
+  "inset_caption_1to1": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-overlays-1to1.jpg",
+  "defects": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-defects.jpg",
+  "encode_gain": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-encode-gain.jpg",
+  "cut_33-34": {
+   "picture": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-cut-33-34.jpg",
+   "neighbour_clip": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-33-finished.mp4",
+   "neighbour_sha256": "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f"
+  },
+  "cut_34-35": {
+   "picture": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-34-cut-34-35.jpg",
+   "neighbour_clip": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-clips-rollout2/shot-35-finished.mp4",
+   "neighbour_sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544"
+  }
+ },
+ "evidence_sizes": {
+  "shot-34-cues.jpg": 384759,
+  "shot-34-390.png": 254457,
+  "shot-34-overlays-1to1.jpg": 182935,
+  "shot-34-defects.jpg": 234273,
+  "shot-34-encode-gain.jpg": 47772,
+  "shot-34-cut-33-34.jpg": 248846,
+  "shot-34-cut-34-35.jpg": 257046
+ }
+}

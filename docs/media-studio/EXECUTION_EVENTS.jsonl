@@ -207,3 +207,4 @@
 {"at": "2026-12-18T11:42Z", "package": "WS-F", "event": "merged", "detail": "PR 144 fix head c4029972 merged at d5b62f81 after root's probe re-run; gate suites 135 passed", "model": "principal"}
 {"at": "2026-12-18T11:48Z", "package": "K1", "event": "milestone", "detail": "production-intelligence ledger first capture filed (164 entries; check and query commands; default rule tightened to primary records)", "model": "principal"}
 {"at": "2026-12-18T11:48Z", "package": "P0-08", "event": "review", "detail": "diagram reviews A, B, C filed: 10 clips accepted as clips, 11 sent back in one fix pass", "model": "principal"}
+{"at": "2026-12-18T11:51Z", "package": "P0-08", "event": "handback", "detail": "composite shots 23/56 rev 2b stored (lane suite 231 passed in root's run); shot 34 rev 1 sent back for caption placement", "model": "principal"}

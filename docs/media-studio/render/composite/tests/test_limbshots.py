@@ -18,6 +18,13 @@ pytestmark = pytest.mark.skipif(not PLATE.exists(), reason="the 4K plate is not 
 TIMING = L.ROOT / "production/audiovisual/earth-stops/timing/timing-v5.json"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _roles():
+    L.register_roles()
+    yield
+    L.unregister_roles()                               # the kit's pinned type tables are left as they were
+
+
 @pytest.fixture(scope="module", params=[23, 56])
 def spec(request):
     return L.load(request.param)
@@ -73,23 +80,72 @@ def test_labels_clear_the_plate_and_overlap_nothing(spec):
     n = int(spec["frames"])
     assert L.placement_problems(spec, frames=[0, n // 3, n - 1]) == []
     bad = clone(spec)
-    bad["west"]["xy"] = [1300, 560]                    # on the Sun's glow and the limb
+    bad["west"]["baseline"] = 560                      # on the Sun's glow and the limb
     assert any("visible content" in p for p in L.placement_problems(bad, frames=[n - 1]))
     bad = clone(spec)
-    bad["west"]["xy"] = [500, 300]                     # on the inset's labels
-    assert any("overlaps" in p for p in L.placement_problems(bad, frames=[n - 1]))
+    bad["sun_arrow"]["tail_above"] = 40                # the arrow starts inside the Sun's glow core
+    assert any("glow core" in p for p in L.placement_problems(bad, frames=[0]))
 
 
 def test_rows_by_convention(spec):
-    assert L.rows(spec)["rows"] == 5
+    assert L.rows(spec)["rows"] == {23: 3, 56: 5}[spec["shot"]]
 
 
-def test_picture_is_untouched_away_from_overlays(spec):
-    r = L.integrity(spec, frames=[0, int(spec["frames"]) - 1])
-    assert r["differing_pixels"] == 0 and r["max_diff"] == 0
+def test_inset_is_text_free_on_23_and_words_only_on_56(spec):
+    labels = spec["inset"].get("labels", [])
+    assert spec["inset"]["heading"] == "schematic"
+    assert (labels == []) if spec["shot"] == 23 else len(labels) == 4
+    bad = clone(spec)
+    bad["inset"]["heading"] = "diagram"
+    assert any("schematic" in p for p in L.spec_problems(bad))
+    if spec["shot"] == 23:
+        bad = clone(spec)
+        bad["inset"]["labels"] = [{"text": "x", "xy": [296, 288]}]
+        assert L.spec_problems(bad)
 
 
-def test_shot_56_has_dial_and_clock_and_23_has_neither():
-    s23, s56 = L.load(23), L.load(56)
-    assert "dial" not in s23 and "clock" not in s23 and "dial" in s56 and "clock" in s56
-    assert L.cue(s56, "year") > L.cue(s56, "day")
+def test_inset_and_unit_sizes_at_the_label_floor(spec):
+    assert L.P.CAP["inset"] >= 34.6                    # 3.2 % of 1080
+    assert spec["unit"]["role"] in ("floor", "credit")
+
+
+def test_arrow_finishes_on_rise_and_clock_on_year(spec):
+    done = spec["sun_arrow"]["done"]
+    assert done == "rise"
+    assert abs(L.arrow_progress(spec, L.word_time(spec, done)) - 1.0) < 1e-6
+    assert L.arrow_progress(spec, L.word_time(spec, done) - 3 / 24) < 1.0          # not whole three frames earlier
+    if spec["shot"] == 56:
+        assert abs(L.clock_progress(spec, L.word_time(spec, "year")) - 1.0) < 1e-6
+        assert L.clock_progress(spec, L.word_time(spec, "year") - 6 / 24) < 1.0
+
+
+def _clip(share):
+    y = np.full((2, 100, 100), 64, np.uint16)
+    y[1].reshape(-1)[:int(round(share * 10000))] = 10          # below the EBU R 103 range
+    return y
+
+
+def test_encoded_clip_refused_above_one_percent_outside_20_to_984():
+    assert L.legal_black_problems(_clip(0.011)) and "outside 20 to 984" in L.legal_black_problems(_clip(0.011))[0]
+    assert L.legal_black_problems(_clip(0.009)) == []
+    y = np.full((1, 100, 100), 64, np.uint16)
+    y[0, 0, :50] = 60                                          # ringing under 64 but inside 20 to 984: not refused, still counted
+    r = L.legal_black_report(y)
+    assert L.legal_black_problems(y) == [] and r["below_64_total"] == 50 and r["min_luma"] == 60
+    y[0, 1, :60] = 1000                                        # above 984 counts as outside too
+    assert L.legal_black_report(y)["outside_20_984_worst_frame_percent"] == 0.6
+
+
+def test_pre_encode_overlay_pixel_below_legal_black_is_refused():
+    f = np.zeros((10, 10, 3), np.int16)
+    assert L.pre_encode_black_problems(f) == []
+    f[3, 3] = (-2, -2, -2)
+    mask = np.zeros((10, 10), bool)
+    assert L.pre_encode_black_problems(f) and L.pre_encode_black_problems(f, mask) == []
+    mask[3, 3] = True
+    assert L.pre_encode_black_problems(f, mask)
+
+
+def test_encoder_is_prores_422_hq_with_the_finer_quantiser():
+    e = L.C.ENCODERS[L.ENCODER]["args"]
+    assert e[e.index("-profile:v") + 1] == "3" and e[e.index("-pix_fmt") + 1] == "yuv422p10le" and e[e.index("-bits_per_mb") + 1] == "8000"

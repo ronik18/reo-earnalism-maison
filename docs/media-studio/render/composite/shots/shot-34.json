@@ -1,0 +1,151 @@
+{
+ "shot": 34,
+ "kind": "photograph",
+ "template": "T1 Photograph + T8 Inset",
+ "case_tag": "Today",
+ "ref": "R04",
+ "plan_row": "Case 3, the weather. NASA's 2012 composite of satellite observations of 4 January 2012 in place of plate PL-11 (direction-manifest-v4-amendment-8.md, adopted under contract v4, rows R-E8, R-E5, R-ref-R04, scene es08). Plan v4 row 34 cues: 0.0 [t] lower third 'a picture of a planet heated as ours is today' (amendment 2 wording); 2.4 [planet] ~words 'heated as ours is today' highlighted; 4.8 [not] strike through the lower third; 6.8 [day] words 'a day that lasts a year: not that picture'. Amendment 8 item 4: the lower third sits in a marked inset of the textbook cell of shot 33 ('textbook picture') in the black space beyond the limb glow at the upper left, on screen from the cut. Slow 2D drift to the right.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "lower"
+  },
+  {
+   "t": 2.4,
+   "anchor": "planet",
+   "action": "highlight"
+  },
+  {
+   "t": 4.8,
+   "anchor": "not",
+   "action": "strike"
+  },
+  {
+   "t": 6.8,
+   "anchor": "day",
+   "action": "day",
+   "text": "day"
+  }
+ ],
+ "duration": 8.4,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "photo": {
+  "source": "production/audiovisual/earth-stops/media/shot34-composite/bluemarbleearth_npp_8000.jpg",
+  "source_fallback": "/tmp/claude-0/s/225564268549/scratchpad/shot34photos/BlueMarble2012_West_APOD8000/bluemarbleearth_npp_8000.jpg",
+  "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+  "bytes": 6418120,
+  "size": [
+   8000,
+   8000
+  ],
+  "ops": [
+   "crop",
+   "resample"
+  ],
+  "resample": "lanczos",
+  "window": {
+   "w": 3328,
+   "x0": 0,
+   "y0": 936,
+   "drift_px": 128,
+   "law": "linear"
+  }
+ },
+ "caption": {
+  "text": "NASA composite of satellite observations, 4 January 2012 \u2014 today's rotating Earth.",
+  "lines": [
+   "NASA composite of satellite observations,",
+   "4 January 2012 \u2014 today's rotating Earth."
+  ],
+  "role": "credit",
+  "x": 110,
+  "baselines": [
+   840,
+   884
+  ],
+  "panel": {
+   "pad_x": 14,
+   "pad_top": 16,
+   "pad_bottom": 10,
+   "radius": 10,
+   "colour": "PANEL",
+   "alpha": 1.0
+  }
+ },
+ "inset": {
+  "box": [
+   96,
+   189,
+   613,
+   481
+  ],
+  "heading": "textbook picture",
+  "heading_xy": [
+   114,
+   239
+  ],
+  "glyph": {
+   "kind": "textbook cell of shot 33 (quarter planet, one loop: up at the equator end, poleward aloft, down at the pole end, back along the surface); no text",
+   "size": 72,
+   "xy": [
+    523,
+    203
+   ]
+  },
+  "statements": [
+   {
+    "key": "lower",
+    "text": "a picture of a planet heated as ours is today",
+    "lines": [
+     "a picture of a planet",
+     "heated as ours is today"
+    ],
+    "x": 114,
+    "baselines": [
+     319,
+     363
+    ],
+    "cue": "lower"
+   },
+   {
+    "key": "day",
+    "text": "a day that lasts a year: not that picture",
+    "lines": [
+     "a day that lasts a year:",
+     "not that picture"
+    ],
+    "x": 114,
+    "baselines": [
+     411,
+     455
+    ],
+    "cue": "day"
+   }
+  ],
+  "highlight": {
+   "statement": 0,
+   "line": 1,
+   "words": "heated as ours is today",
+   "cue": "highlight",
+   "colour": "AMBER"
+  },
+  "strike": {
+   "statement": 0,
+   "cue": "strike",
+   "width": 3,
+   "colour": "INK",
+   "rise": 11
+  },
+  "role": "credit",
+  "margin": 24,
+  "black_code_max": 2
+ },
+ "notes": [
+  "Maker's state, not accepted. The picture layer is crop and Lanczos resampling only (a reduction: 3328 source px to 1920, 1.733 source px per output px on every frame); the window moves right 128 source px over the 156 frames at a constant rate (the law of every other still drift in this lane, shot 24 included), so the planet slides left about 74 px.",
+  "The struck-through textbook lower third is inside the marked inset 'textbook picture' at the upper left, under the corner tag, in the black space beyond the limb glow on every frame. The caption is on an opaque dark panel at the lower left: the black space cannot hold the caption in two lines next to the inset (see the hand-back)."
+ ]
+}
