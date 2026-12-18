@@ -237,3 +237,93 @@ Continue production immediately. No further routine owner approval is required f
 Apply the same evidence-backed approach to future equivalent production decisions without reducing cinematic quality, scientific accuracy or legal compliance.
 
 Root's note (not the owner's words). This is a creative decision and a refinement of how R04 is compared, in the same sense as section F for R02 and R03: the row's attributes and its threshold (COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass) are unchanged, and the row does not pass until movement has been judged on real MV-3 footage. It is not a rights clearance: the composite's rights row stays on hold until the source, the published conditions, the regions and the credit wording are on file. Contract v3 stays frozen and untouched; the decision is written into contract v4, which is re-read independently before it is frozen. The last sentence is recorded as a standing rule in `AGENTS.md` and in the skill's `references/autonomy.md`, with the same limits as section I's rule for photographs.
+
+## O. Model-independent autonomous studio: execution order, intelligence transfer, qualification, completion (owner, 18 December 2026, about 10:50 UTC)
+
+Word for word:
+
+Our strategic objective is the permanent transformation of Earnalism into a model-independent, autonomous, commercially sustainable cinematic media production studio.
+
+### Execution order
+
+Phase 1: Complete and lawfully publish Earth flagship, Thakurda V2 and The Selfish Giant V2.
+
+Phase 2: Complete the existing Final Strategic Excellence, Architectural Advancement and Revenue-Driven Optimisation requirements and all applicable open canonical execution-plan packages.
+
+Phase 3: Produce the Bharat at the Crossroads documentary web series and Bicharak Bengali literary adaptation as held-out generalization tests.
+
+Phase 4: Qualify and activate unattended recurring production across all six established profiles.
+
+Do not interrupt the current P0 flagship production with nonessential architectural expansion. Begin capturing reusable production intelligence immediately.
+
+### Permanent intelligence transfer
+
+Systematically extract all validated knowledge acquired throughout the programme, especially from the three benchmark films.
+
+Convert successful approaches, failed experiments, creative decisions, reference evaluations, defect diagnoses, quality controls, recovery methods, research protocols and legal compliance procedures into executable software, machine-readable recipes and reusable production contracts.
+
+Distinguish experimentally validated knowledge from unproven hypotheses. Never promote a failed or merely proposed technique into a default.
+
+### Model independence
+
+Design the architecture so that premium-model intelligence is used predominantly during one-time system improvement, difficult creative decisions and genuine exceptions.
+
+Future productions should be orchestrated by the cheapest adequately qualified models, supported by deterministic software, scoped retrieval, persistent evidence, reusable assets, production templates, structured task packets and validated execution recipes.
+
+Create a task-level model capability registry, cost-aware router and fail-closed fallback mechanism.
+
+Use Fable 5.2 High strategically while allowance is available. Preserve its high-value architectural and creative knowledge through durable repository artifacts.
+
+### Minimum-token production
+
+Eliminate repeated reasoning and unnecessary context consumption.
+
+Use bounded structured outputs, cached research, evidence reuse, exact-hash deduplication and incremental state.
+
+Measure total tokens, compute cost, accepted-media yield and elapsed production time.
+
+Treat major token reduction as an engineering target, never as justification for reduced accuracy or quality.
+
+### Qualification
+
+Build a rigorous paired, blinded qualification suite comparing premium-model and lower-cost production routes on representative and held-out tasks from all six profiles.
+
+Require equivalent mandatory quality, scientific accuracy, literary fidelity, temporal continuity, commercial rights and perceptual performance before selecting a cheaper route.
+
+Escalate genuinely difficult cases or retain HOLD rather than manufacturing acceptance.
+
+### Production scope
+
+Build Bharat at the Crossroads as a research-backed, balanced, cinematic documentary series with persistent season-level continuity.
+
+Build Bicharak as an independently researched, source-faithful Bengali cinematic adaptation using the new literary production capabilities.
+
+Both must demonstrate that the architecture generalizes without requiring excessive premium-model intervention.
+
+### Full studio completion
+
+Reconcile the complete original programme mandate against the canonical traceability matrix and execution plan.
+
+Close all applicable remaining obligations, including model benchmarking, routing, scheduler, durable execution, financial controls, rights, independent acceptance, platform authorization, analytics, revenue optimization, operational failure drills and final handover.
+
+Do not create a duplicate programme or discard previously agreed work.
+
+### Collaboration
+
+Claude owns high-value architectural and creative decisions. Codex owns assigned implementation packages, deterministic automation, tests and operational verification.
+
+Use independent reciprocal review, explicit ownership and durable handoffs.
+
+Continue production and implementation across model allowances without restarting completed tasks.
+
+### Completion
+
+Success requires actual accepted audiovisual content, operational evidence of unattended workflows, tested lower-cost model qualification and a repeatable commercially meaningful production process.
+
+Do not declare the programme complete merely because the code is implemented or the tests pass.
+
+Commit and push verified work through the existing canonical integration protocol.
+
+The ₹9 lakh monthly YouTube revenue goal remains a measurable commercial objective, not a guaranteed result. Optimize continuously using actual channel performance evidence without weakening content quality or legal compliance.
+
+Root's note (not the owner's words). This message sets the order of the whole programme and the properties the finished studio must have. It widens no spending, publishing, rights or acceptance authority: every earlier cap, gate, freeze rule and the owner's release decision stand, and "lawfully publish" in Phase 1 is still publication through the release gate, the owner's release decision and the versioned standing authorisation. It names no new provider and authorises no purchase. How it is carried, with no second programme: the four phases are recorded against the existing packages of `TASK_LEDGER.json` and the rows of `REQUIREMENTS_TRACEABILITY.csv` (a reconciliation, not a new plan); the capture of production intelligence starts now as a machine-readable ledger in the canonical skill in which every entry carries its status (validated, failed, proposed or superseded) and its evidence, and only a validated entry with an independent acceptance may ever be a default; the model capability registry, the cost-aware router with fail-closed fallback, token and cost metering and the paired blinded qualification suite build on the existing model-allocation file and the existing benchmark design (D2) and are Phase 2 work that does not take hands off the Earth flagship; Bharat at the Crossroads and Bicharak are Phase 3 and start after Phase 1's films, as held-out tests that the capture and the router must not have been tuned on. Ownership follows the sentence on collaboration: architecture and creative decisions with the principal, implementation packages, deterministic automation, tests and operational verification with Codex, each registered in `WORKSTREAMS.json` before work starts.

@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T09:23Z",
+ "updated_at": "2026-12-18T10:55Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -365,6 +365,37 @@
    "gpu": "none",
    "handoff": "hand-back on the PR 136 thread naming commit, files, tests and counts; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md",
    "integration": "records and contract text merge from Codex's branch after review; gate and skill changes are made by the integration owner only"
+  },
+  {
+   "id": "WS-G",
+   "title": "Permanent intelligence transfer: the production-intelligence ledger (owner mandate, section O)",
+   "requirements": [
+    "owner mandate O: permanent intelligence transfer",
+    "owner mandate O: minimum-token production (scoped retrieval)"
+   ],
+   "writer": "claude",
+   "reviewer": "codex",
+   "base_commit": "85919cdd58018b0e1431dfde0dab37cdcfa7fe39",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/references/intelligence/**",
+    "skills/earnalism-audiovisual/software/eav/intelligence.py",
+    "skills/earnalism-audiovisual/software/tests/test_intelligence.py"
+   ],
+   "acceptance": "a machine-readable ledger in which every entry has a status (validated, failed, proposed or superseded), its evidence by repository path and a default flag that only a validated entry with an independent acceptance can carry; a checker (eav intelligence-check) that refuses a broken entry; a query by stage and profile that a later film's orchestrator uses in place of re-reading the programme; entries from all three benchmark films; Codex's independent read of a sample for wrongly promoted entries. Not accepted by tests alone: a held-out film (Phase 3) must be seen to use it.",
+   "dependencies": [
+    "the two literary films' Version 2 records are on Codex's branch: their capture follows their hand-back and does not edit Codex's paths",
+    "the mirror under .agents/ is synced by the integration owner after each change"
+   ],
+   "status": "2026-12-18T10:55Z: first capture started by a worker of the integration owner from the Earth flagship's records and the skill's references; nothing committed yet",
+   "next_action": "root reads the worker's hand-back, samples entries against their evidence, runs the checker and tests, syncs the mirror, commits; then asks Codex for an adversarial read of the promotion rule and a sample. The model capability registry, the cost-aware router with fail-closed fallback, token and cost metering and the paired blinded qualification suite are NOT in this workstream: they are Phase 2 packages to be specified by the principal on the existing model-allocation file and benchmark design and assigned to Codex after the reconciliation of section O.",
+   "blocker": "none",
+   "evidence": [
+    "docs/media-studio/OWNER_AMENDMENTS_20261218B.md"
+   ],
+   "gpu": null,
+   "handoff": "none yet",
+   "integration": "not started"
   }
  ]
 }
