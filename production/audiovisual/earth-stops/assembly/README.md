@@ -135,6 +135,21 @@ changed pin: it prints `NOTICE (rehearsal only; a master would refuse)` lines an
 source's `review`); a master built with it has no clip acceptance behind it and is not a release master. It writes the master and `master.sidecar.json` (master,
 EDL, every source, mix, captions, timing and narration hashes, encoder command and ffmpeg version).
 
+### Legal-range limiter, sidecar stamp, malformed inputs (18 December, assembly follow-up)
+
+* Before the delivery encode, in rehearsal and master alike, the joined frames pass a declared limiter (`lutyuv`: luma 16 to 235, chroma
+  16 to 240 at 8 bits; `limiter_levels(bits)` gives the scaled values, 64 to 940 and 64 to 960 at 10 bits). It clips values outside the
+  legal range and leaves in-range pixels bit-identical. The sidecar records it (`limiter`) and, after the encode, the share of
+  out-of-range pixels on frames sampled (every 48th) from the ENCODED file (`out_of_range_report`: luma, chroma, any). That figure is
+  for the whole-film review; there is no pass/fail threshold on it.
+* Every output now has a sidecar (`OUT.sidecar.json`), rehearsal included. It carries `release_master` and, when false, a plain
+  `stamp`: a rehearsal says `REHEARSAL, NOT A RELEASE MASTER`; a master built with `--allow-unreviewed-clips` (or one that plays a slate)
+  says `NOT A RELEASE MASTER` and lists the shots without a clip acceptance. `check_master.py` refuses such a file with that reason
+  (it reads the sidecar beside the file; a file with no sidecar, or a sidecar without `release_master: true`, is refused: it cannot be shown to be a release master. There is no bypass flag).
+* A malformed `review-state.json` or `source-rulings.json` gives one refusal that names the file and the first problem (bad JSON with its
+  line and column, or a part that is not the object or list it must be), from `plan.py`, and a refusal line (not a traceback) from the
+  master gate.
+
 ## Earlier tools (timing v4 era), kept
 
 `check_master.py` states its method in its docstring and prints it: R-F4 from ffprobe plus the atom order (faststart); R-D3 from

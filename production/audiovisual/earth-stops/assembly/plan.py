@@ -109,6 +109,35 @@ def plate_share(timing, plan, exclude=()):
 # ---------------------------------------------------------------------------------------------------------------------
 # The narration master's identity (fails closed)
 
+def read_json_file(path, kind):
+    """The parsed review-state.json (kind 'review') or source-rulings.json (kind 'rulings'); {} when the file is absent.  Raises
+    PlanError naming the file and the FIRST problem (bad JSON with its position, or a part that is not the object it must be)."""
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as e:
+        where = f" at line {e.lineno} column {e.colno}" if isinstance(e, json.JSONDecodeError) else ""
+        why = e.msg if isinstance(e, json.JSONDecodeError) else str(e)
+        raise PlanError(f"{path.name} is not readable JSON: {why}{where}") from None
+    if not isinstance(d, dict):
+        raise PlanError(f"{path.name}: the top level is not a JSON object")
+    parts = ("shots",) if kind == "review" else ("shots", "colour")
+    for part in parts:
+        v = d.get(part, {})
+        if not isinstance(v, dict):
+            raise PlanError(f"{path.name}: '{part}' is not a JSON object")
+        for k, row in v.items():
+            if not isinstance(row, dict):
+                raise PlanError(f"{path.name}: {part}.{k} is not a JSON object")
+            if kind == "review" and not isinstance(row.get("builds", {}), dict):
+                raise PlanError(f"{path.name}: shots.{k}.builds is not a JSON object")
+            if kind == "review" and not isinstance(row.get("accepted_sha256", []), list):
+                raise PlanError(f"{path.name}: shots.{k}.accepted_sha256 is not a list")
+    return d
+
+
 class PlanError(Exception):
     pass
 
@@ -377,8 +406,8 @@ def build_edl(timing_file=None, version=DEFAULT_TIMING_VERSION, media=MEDIA, man
     timing = load_timing(timing_file)
     narr = narration_check(timing_file, version, media=media, sound=sound, hash_file=hash_file)
     plan = load_plan(manifest)
-    state = json.loads(Path(review_file).read_text(encoding="utf-8")) if Path(review_file).is_file() else {}
-    rj = json.loads(Path(rulings_file).read_text(encoding="utf-8")) if Path(rulings_file).is_file() else {}
+    state = read_json_file(review_file, "review")
+    rj = read_json_file(rulings_file, "rulings")
     rulings, colour_rulings = rj.get("shots", {}), rj.get("colour", {})
     finished, seqs, unusable = find_candidates(media)
     moving = {}
@@ -675,7 +704,7 @@ def main(argv=None):
     h = write_edl(edl, a.edl)
     print(f"EDL {a.edl} sha256 {h}")
     if a.board:
-        rs = json.loads(Path(a.review_state).read_text(encoding="utf-8")) if Path(a.review_state).is_file() else {}
+        rs = read_json_file(a.review_state, "review")
         board = board_of(edl, rs)
         Path(a.board).write_text(json.dumps(board, indent=1) + "\n", encoding="utf-8")
         print(f"BOARD {a.board} sha256 {sha256(a.board)}: " + ", ".join(f"{k} {v}" for k, v in board["counts"].items()))

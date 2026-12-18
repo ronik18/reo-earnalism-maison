@@ -187,9 +187,11 @@ def current_review_refusals(edl, review_file=None):
     whatever --allow-unreviewed-clips says; the other non-acceptances are left to the EDL-recorded check, which that flag overrides."""
     review_file = Path(review_file or P.REVIEW_STATE)
     try:
-        state = json.loads(review_file.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return [f"{review_file.name} cannot be read, so no shot's current review can be checked"]
+        state = P.read_json_file(review_file, "review")
+    except P.PlanError as e:
+        return [f"{e}; no shot's current review can be checked"]
+    if not review_file.is_file():
+        return [f"{review_file.name} is missing, so no shot's current review can be checked"]
     bad = []
     for r in edl["shots"]:
         s = r.get("source")
@@ -328,6 +330,71 @@ def mark_filter(size, tmp):
             f"box=1:boxcolor=black@0.7:boxborderw={max(2, size[1] // 180)}:x={size[0] // 60}:y={size[1] // 60}")
 
 
+def limiter_levels(bits=8):
+    """(luma_min, luma_max, chroma_min, chroma_max) of legal (limited) range at `bits`: 16-235 / 16-240 at 8 bits, scaled for more."""
+    s = 1 << (bits - 8)
+    return 16 * s, 235 * s, 16 * s, 240 * s
+
+
+def limiter_filter(bits=8):
+    """The declared legal-range limiter, applied to the film's frames just before the delivery encode (rehearsal and master alike).
+    It clips only values outside the legal range; in-range values pass unchanged."""
+    ly0, ly1, lc0, lc1 = limiter_levels(bits)
+    return f"lutyuv=y='clip(val,{ly0},{ly1})':u='clip(val,{lc0},{lc1})':v='clip(val,{lc0},{lc1})'"
+
+
+def limiter_record(bits=8):
+    ly0, ly1, lc0, lc1 = limiter_levels(bits)
+    return {"name": "legal-range clip", "bit_depth": bits, "luma": [ly0, ly1], "chroma": [lc0, lc1], "filter": limiter_filter(bits),
+            "position": "on the decoded frames, immediately before the delivery encode, after the shots are joined"}
+
+
+OOR_SAMPLE_EVERY = 48       # one frame in 48 (every 2 s) of the encoded file
+
+
+def measure_out_of_range(path, size, every=OOR_SAMPLE_EVERY, bits=8):
+    """REPORT figure for the whole-film review (not a pass/fail threshold): the share of pixels outside the legal range on frames
+    sampled from the ENCODED file: {sampled_frames, luma_share, chroma_share, any_share, ...}.  Chroma counts every U and V sample."""
+    import numpy as np
+    ly0, ly1, lc0, lc1 = limiter_levels(bits)
+    w, h = size
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-i", str(path), "-map", "0:v:0", "-vf",
+           f"select=not(mod(n\\,{every})),format=yuv420p", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "yuv420p", "pipe:1"]
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode != 0:
+        raise BuildError("could not sample the encoded file for the level report: " + r.stderr.decode(errors="replace")[-200:])
+    fb = w * h * 3 // 2
+    n = len(r.stdout) // fb
+    ly = lc = ny = nc = 0
+    for i in range(n):
+        f = np.frombuffer(r.stdout, np.uint8, fb, i * fb)
+        y, c = f[: w * h], f[w * h:]
+        ly += int(((y < ly0) | (y > ly1)).sum())
+        lc += int(((c < lc0) | (c > lc1)).sum())
+        ny += y.size
+        nc += c.size
+    ys, cs = (ly / ny if ny else None), (lc / nc if nc else None)
+    return {"sampled_frames": n, "sample_every_frames": every, "luma_out_of_range_share": ys, "chroma_out_of_range_share": cs,
+            "any_sample_out_of_range_share": ((ly + lc) / (ny + nc) if ny else None),
+            "note": "report figure on the encoded file for the whole-film review; not a pass/fail threshold"}
+
+
+REHEARSAL_STAMP = "REHEARSAL, NOT A RELEASE MASTER: a flow check; never a release candidate"
+OVERRIDE_STAMP = ("NOT A RELEASE MASTER: built with --allow-unreviewed-clips, so at least one clip has no independent clip acceptance; "
+                  "this file is a rehearsal-grade draft")
+
+
+def release_status(edl, mode, allow_unreviewed, slates=()):
+    """{release_master, stamp}: a plain statement carried by the sidecar of every output.  Only a master built without the override,
+    with every shot's clip accepted and no slate, is a release master candidate."""
+    unreviewed = [r["shot"] for r in edl["shots"] if (r.get("source") or {}).get("review") != "ACCEPTED"]
+    if mode == "rehearsal":
+        return {"release_master": False, "stamp": REHEARSAL_STAMP}
+    if slates or allow_unreviewed and unreviewed:
+        return {"release_master": False, "stamp": OVERRIDE_STAMP, "shots_without_clip_acceptance": unreviewed, "slates": list(slates)}
+    return {"release_master": True, "stamp": None}
+
+
 def encoder_cmd(size, audio, out, master_s, preset, crf, threads, captions=None, vf=None):
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{size[0]}x{size[1]}",
            "-framerate", str(P.FPS), "-i", "pipe:0", "-i", str(audio)]
@@ -389,7 +456,7 @@ def run_build(edl, mode, audio, out, size, preset, crf, threads, captions_srt=No
     slates = []
     t0 = time.time()
     with tempfile.TemporaryDirectory(dir=str(out.parent)) as tmp:
-        vf = mark_filter(size, tmp) if mode == "rehearsal" else None
+        vf = limiter_filter() + ("," + mark_filter(size, tmp) if mode == "rehearsal" else "")
         cmd = encoder_cmd(size, audio, out, master_s, preset, crf, threads, captions_srt, vf)
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         try:
@@ -467,6 +534,9 @@ def cmd_rehearsal(a):
     except BuildError as e:
         print("FAILED:", e)
         return 2
+    out = Path(a.out)
+    side = out.with_suffix(".sidecar.json")
+    side.write_text(json.dumps(_sidecar("rehearsal", out, info, size, a, edl, edl_file, res, drift), indent=1) + "\n", encoding="utf-8")
     print(f"rehearsal {a.out}: {info['frames']} frames, {info['duration']:.3f} s, {len(res['slates'])} slates {res['slates']}, "
           f"{res['wall_seconds']} s, sha256 {P.sha256(a.out)}")
     print("REHEARSAL - not a master, not a release candidate")
@@ -499,21 +569,39 @@ def cmd_master(a):
     except BuildError as e:
         print("FAILED:", e)
         return 2
-    sources = {f"{r['shot']:02d}": {k: r["source"][k] for k in ("lane", "folder", "form", "sha256", "pattern", "in_frame", "out_frame", "review", "colour") if k in r["source"]}
-               | ({"files_sha256": r["source"]["files"]} if r["source"]["form"] != "video" else {}) for r in edl["shots"]}
-    sidecar = {"schema": "earth-stops.master-sidecar/1", "built_utc": started, "wall_seconds": res["wall_seconds"],
-               "master": {"file": out.name, "sha256": P.sha256(out), "bytes": out.stat().st_size, "frames": info["frames"],
-                          "size": list(size), "crf": a.crf, "preset": a.preset},
-               "edl": {"file": edl_file.name, "sha256": P.sha256(edl_file)},
-               "timing": edl["timing"], "mix": {"file": Path(a.mix).name, "sha256": P.sha256(a.mix)},
-               "captions": {"file": Path(a.captions).name, "sha256": P.sha256(a.captions), "muxed_as": "mov_text soft track, not burnt in"},
-               "narration_master": edl["narration"], "sources": sources,
-               "allow_unreviewed_clips": bool(a.allow_unreviewed_clips),
-               "encoder": {"ffmpeg_version": ffmpeg_version(), "command": res["command"]}}
+    sidecar = _sidecar("master", out, info, size, a, edl, edl_file, res, [], started)
     side = out.with_suffix(".sidecar.json")
     side.write_text(json.dumps(sidecar, indent=1) + "\n", encoding="utf-8")
     print(f"built {out} ({info['frames']} frames) in {res['wall_seconds']} s; sidecar {side}")
+    print(sidecar["stamp"] if not sidecar["release_master"] else "release master candidate: still needs the independent whole-film review")
     return 0
+
+
+def _sidecar(mode, out, info, size, a, edl, edl_file, res, drift, started=None):
+    """The output's manifest: hashes, the declared limiter, the measured out-of-range share (a report figure), and the plain stamp."""
+    sources = {f"{r['shot']:02d}": {k: r["source"][k] for k in ("lane", "folder", "form", "sha256", "pattern", "in_frame", "out_frame", "review", "colour") if k in r["source"]}
+               | ({"files_sha256": r["source"]["files"]} if r["source"]["form"] != "video" else {})
+               for r in edl["shots"] if r.get("source") and r["state"] == "READY"}
+    allow = bool(getattr(a, "allow_unreviewed_clips", False))
+    status = release_status(edl, mode, allow, res["slates"])
+    try:
+        oor = measure_out_of_range(out, size)
+    except BuildError as e:
+        oor = {"error": str(e)}
+    audio = a.mix if mode == "master" else edl["narration"]["file"]
+    caps = getattr(a, "captions", None)
+    sc = {"schema": "earth-stops.master-sidecar/1", "kind": mode.upper(), "built_utc": started or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          "wall_seconds": res["wall_seconds"], **status,
+          "master": {"file": out.name, "sha256": P.sha256(out), "bytes": out.stat().st_size, "frames": info["frames"],
+                     "size": list(size), "crf": a.crf, "preset": a.preset},
+          "edl": {"file": Path(edl_file).name, "sha256": P.sha256(edl_file)},
+          "timing": edl["timing"], "mix": {"file": Path(audio).name, "sha256": P.sha256(audio)},
+          "captions": ({"file": Path(caps).name, "sha256": P.sha256(caps), "muxed_as": "mov_text soft track, not burnt in"} if caps else None),
+          "narration_master": edl["narration"], "sources": sources, "slates": res["slates"],
+          "allow_unreviewed_clips": allow, "pin_drift": list(drift),
+          "limiter": limiter_record(), "out_of_range_report": oor,
+          "encoder": {"ffmpeg_version": ffmpeg_version(), "command": res["command"]}}
+    return sc
 
 
 # ---- the levels check on a rehearsal file (shot 25 and another diagram shot; shot 24's sky) ------------------------------

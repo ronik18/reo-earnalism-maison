@@ -4,6 +4,9 @@
     python3 check_master.py MASTER.mp4 [--report out.json] [--step-tau 0.10] [--win-tau 0.50] [--win 12]
                             [--exclude-shots 34] [--size-min 1920x1080]
 
+Refused first, with its reason, when the sidecar beside the file (MASTER.sidecar.json) says it is not a release master
+(a rehearsal, an unreviewed-clip override, a slate) or when there is no sidecar; nothing is checked then.
+
 Checks (all read only; nothing is sent anywhere):
   R-F4  ffprobe: width >= 1920 and height >= 1080, 16:9 exactly, H.264 (profile High), yuv420p, 24 fps, AAC at 48 kHz,
         faststart (the moov atom comes before the mdat atom in the file's top-level atoms).
@@ -211,6 +214,23 @@ def diffs(frames, win):
     return step, wn
 
 
+def sidecar_refusal(master):
+    """Why this file must not be checked as a release master, or None.  The sidecar written beside it by assemble.py
+    (MASTER.sidecar.json) says plainly whether it is a release master; a rehearsal, a file built with the unreviewed-clip override
+    or one that plays a slate says it is not.  No sidecar: it cannot be shown to be a release master, so it is refused (no bypass)."""
+    side = Path(master).with_suffix(".sidecar.json")
+    if not side.is_file():
+        return f"no sidecar beside the file ({side.name}): it cannot be shown to be a release master"
+    try:
+        d = json.loads(side.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return f"{side.name} is not readable JSON ({e}); the file's status cannot be established"
+    if not isinstance(d, dict) or d.get("release_master") is not True:
+        stamp = d.get("stamp") if isinstance(d, dict) else None
+        return f"{side.name} says this file is not a release master" + (f": {stamp}" if stamp else " (it carries no release_master statement)")
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("master")
@@ -222,6 +242,12 @@ def main(argv=None):
     ap.add_argument("--exclude-shots", default="")
     ap.add_argument("--size-min", default="1920x1080")
     a = ap.parse_args(argv)
+    why = sidecar_refusal(a.master)
+    if why:
+        print("REFUSED:", why)
+        if a.report:
+            Path(a.report).write_text(json.dumps({"master": str(a.master), "refused": why, "all_pass": False}, indent=1) + "\n", encoding="utf-8")
+        return 1
     timing = P.load_timing(a.timing)
     plan = P.load_plan()
     size_min = tuple(int(x) for x in a.size_min.split("x"))

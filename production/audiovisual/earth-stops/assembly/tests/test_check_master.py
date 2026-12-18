@@ -197,6 +197,7 @@ GOOD_INFO = {"video": {"width": 1920, "height": 1080, "codec_name": "h264", "pro
 
 
 def run_main(monkeypatch, tmp_path, data, returncode=0, probe_frames=None):
+    (tmp_path / "m.sidecar.json").write_text(json.dumps({"release_master": True, "stamp": None}))
     t = P.load_timing()
     mf = t["totals"]["master_frames"]
     monkeypatch.setattr(C, "ffprobe", lambda path: dict(GOOD_INFO, frames=mf if probe_frames is None else probe_frames))
@@ -204,7 +205,7 @@ def run_main(monkeypatch, tmp_path, data, returncode=0, probe_frames=None):
     monkeypatch.setattr(P, "sha256", lambda path: "0" * 64)
     fake_decoder(monkeypatch, data, returncode)
     rep = tmp_path / "report.json"
-    rc = C.main(["m.mp4", "--report", str(rep)])
+    rc = C.main([str(tmp_path / "m.mp4"), "--report", str(rep)])
     return rc, json.loads(rep.read_text())
 
 
@@ -243,3 +244,43 @@ def test_main_passes_a_complete_decodable_fixture(tiny, monkeypatch, tmp_path):
     rc, rep = run_main(monkeypatch, tmp_path, frames_bytes(tiny))
     assert rep["decode"]["pass"] is True and rep["R-D1"]["count"] == 0
     assert rc == 0 and rep["all_pass"] is True
+
+
+# ---- the sidecar's not-a-release-master stamp ----------------------------------------------------------------------------------
+
+def side_for(tmp_path, content):
+    m = tmp_path / "m.mp4"
+    (tmp_path / "m.sidecar.json").write_text(content if isinstance(content, str) else json.dumps(content))
+    return m
+
+
+def test_check_master_refuses_a_file_whose_sidecar_says_rehearsal(tmp_path, capsys):
+    m = side_for(tmp_path, {"release_master": False, "stamp": "REHEARSAL, NOT A RELEASE MASTER: a flow check"})
+    rep = tmp_path / "r.json"
+    assert C.main([str(m), "--report", str(rep)]) == 1
+    assert "REFUSED:" in capsys.readouterr().out
+    d = json.loads(rep.read_text())
+    assert d["all_pass"] is False and "not a release master" in d["refused"] and "REHEARSAL" in d["refused"]
+
+
+def test_check_master_refuses_the_unreviewed_override_stamp_and_a_sidecar_without_a_statement(tmp_path):
+    m = side_for(tmp_path, {"release_master": False, "stamp": "NOT A RELEASE MASTER: built with --allow-unreviewed-clips"})
+    assert "allow-unreviewed-clips" in C.sidecar_refusal(m)
+    m = side_for(tmp_path, {"master": {}})
+    assert "no release_master statement" in C.sidecar_refusal(m)
+    m = side_for(tmp_path, "{broken")
+    assert "not readable JSON" in C.sidecar_refusal(m)
+
+
+def test_check_master_does_not_refuse_a_release_master_sidecar(tmp_path):
+    m = side_for(tmp_path, {"release_master": True, "stamp": None})
+    assert C.sidecar_refusal(m) is None
+
+
+def test_check_master_refuses_a_file_with_no_sidecar(tmp_path, capsys):
+    rep = tmp_path / "r.json"
+    assert C.sidecar_refusal(tmp_path / "other.mp4") == "no sidecar beside the file (other.sidecar.json): it cannot be shown to be a release master"
+    assert C.main([str(tmp_path / "other.mp4"), "--report", str(rep)]) == 1
+    assert "no sidecar beside the file" in capsys.readouterr().out
+    d = json.loads(rep.read_text())
+    assert d["all_pass"] is False and "cannot be shown to be a release master" in d["refused"]

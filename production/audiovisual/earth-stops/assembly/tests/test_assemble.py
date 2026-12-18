@@ -442,7 +442,7 @@ def test_master_refuses_stale_ambiguous_and_each_missing_input(world, monkeypatc
     p = world["media"] / "diagram-clips-x" / "shot-01-finished.mp4"
     p.write_bytes(p.read_bytes() + b"x")
     stale = edl_of(world)
-    assert stale["shots_by_state"]["STALE"] == [1]
+    assert stale["shots_by_state"]["STALE"] == [1], [r["reasons"] for r in stale["shots"] if r["state"] != "READY"]
     assert any("STALE shots: [1]" in x for x in A.master_refusals(stale, ef, h, str(world["wav"]), sha(world["wav"]), str(world["caps"]), (W, H), 18, "fast", False))
 
 
@@ -804,6 +804,7 @@ def test_rehearsal_runs_on_a_changed_review_state_but_says_so(world, monkeypatch
                            include_rebuilt_clips=False))
     monkeypatch.setattr(A, "audio_problem", lambda *a, **k: None)
     monkeypatch.setattr(A, "probe", lambda *a, **k: {})
+    monkeypatch.setattr(A, "_sidecar", lambda *a, **k: {})
     assert A.cmd_rehearsal(a) == 0 and seen.get("ran")
     out = capsys.readouterr().out
     assert "NOTICE (rehearsal only; a master would refuse)" in out and "review-state.json has changed" in out
@@ -865,3 +866,157 @@ def test_colour_hdr_tagged_file_is_stale_end_to_end(world):
     write_manifest(d)
     r = state_of(edl_of(world), 1)
     assert r["state"] == "STALE" and "bt2020/smpte2084" in r["reasons"][0]["text"]
+
+
+# ---- the legal-range limiter and the out-of-range report ---------------------------------------------------------------------
+
+def yuv_frame(y_fn, u, v, n=1):
+    y = np.fromfunction(y_fn, (H, W)).astype(np.uint8)
+    return (y.tobytes() + bytes([u]) * (W * H // 4) + bytes([v]) * (W * H // 4)) * n
+
+
+def through(raw, vf):
+    return subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}",
+                           "-i", "-", "-vf", vf, "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"], input=raw, capture_output=True, check=True).stdout
+
+
+def test_limiter_levels_are_16_235_and_16_240_scaled_for_more_bits():
+    assert A.limiter_levels(8) == (16, 235, 16, 240)
+    assert A.limiter_levels(10) == (64, 940, 64, 960)
+    assert "clip(val,16,235)" in A.limiter_filter() and "clip(val,16,240)" in A.limiter_filter()
+    assert A.limiter_record()["luma"] == [16, 235] and A.limiter_record()["chroma"] == [16, 240]
+
+
+def test_limiter_clips_out_of_range_values_and_leaves_in_range_pixels_alone():
+    ramp = lambda r, c: c % 256                                  # luma 0..191 across the width
+    wide = lambda r, c: (c * 256 // W)                            # 0..255
+    raw = yuv_frame(wide, 2, 254)
+    assert min(raw[: W * H]) < 16 and max(raw[: W * H]) > 235     # the input has excursions in luma and chroma
+    out = through(raw, A.limiter_filter())
+    y, c = np.frombuffer(out[: W * H], np.uint8), np.frombuffer(out[W * H:], np.uint8)
+    assert y.min() >= 16 and y.max() <= 235 and c.min() >= 16 and c.max() <= 240 and len(out) == len(raw)
+    in_range = np.frombuffer(raw[: W * H], np.uint8)
+    keep = (in_range >= 16) & (in_range <= 235)
+    assert (y[keep] == in_range[keep]).all()                      # in-range luma unchanged
+    ok = yuv_frame(lambda r, c_: 16 + (c_ * 219 // W), 100, 200)
+    assert through(ok, A.limiter_filter()) == ok                  # a frame already in range is bit-identical
+
+
+def test_encoder_input_carries_the_limiter_in_rehearsal_and_master_filters(world, monkeypatch):
+    seen = {}
+
+    def spy(size, audio, out, master_s, preset, crf, threads, captions=None, vf=None):
+        seen[spy.mode] = vf
+        raise A.BuildError("stop before any encode")
+    monkeypatch.setattr(A, "encoder_cmd", spy)
+    full_set(world)
+    edl = edl_of(world)
+    for mode in ("rehearsal", "master"):
+        spy.mode = mode
+        with pytest.raises(A.BuildError, match="stop before"):
+            A.run_build(edl, mode, world["wav"], world["tmp"] / f"{mode}.mp4", (W, H), "ultrafast", 18, 1, log=lambda *a: None)
+    assert seen["rehearsal"].startswith(A.limiter_filter()) and "drawtext" in seen["rehearsal"]
+    assert seen["master"] == A.limiter_filter()
+
+
+def test_out_of_range_share_is_measured_on_the_encoded_file_as_a_report_figure(tmp_path):
+    raw = yuv_frame(lambda r, c: (c * 256 // W), 2, 254, n=6)
+    def encode(vf, name):
+        p = tmp_path / name
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}",
+                        "-framerate", "24", "-i", "-", "-vf", vf, "-c:v", "libx264", "-crf", "8", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(p)],
+                       input=raw, check=True)
+        return A.measure_out_of_range(p, (W, H), every=2)
+    raw_rep, lim_rep = encode("null", "raw.mp4"), encode(A.limiter_filter(), "limited.mp4")
+    assert raw_rep["sampled_frames"] == 3 and raw_rep["luma_out_of_range_share"] > 0.1 and raw_rep["chroma_out_of_range_share"] > 0.5
+    assert lim_rep["luma_out_of_range_share"] < 0.02 and lim_rep["luma_out_of_range_share"] < raw_rep["luma_out_of_range_share"] / 10
+    assert "not a pass/fail threshold" in raw_rep["note"] and not any("pass" in k and k != "note" for k in raw_rep)
+
+
+def test_sidecar_records_the_limiter_and_the_report_figure_and_a_clean_master_is_a_release_candidate(world, monkeypatch, capsys):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    a = master_args(world, ef, h)
+    assert A.cmd_master(a) == 0, capsys.readouterr().out
+    side = json.loads(Path(a.out).with_suffix(".sidecar.json").read_text())
+    assert side["limiter"] == A.limiter_record() and "lutyuv" in " ".join(side["encoder"]["command"])
+    assert side["out_of_range_report"]["sampled_frames"] >= 1 and "luma_out_of_range_share" in side["out_of_range_report"]
+    assert side["release_master"] is True and side["stamp"] is None and side["kind"] == "MASTER"
+
+
+# ---- the not-a-release-master stamp ---------------------------------------------------------------------------------------------
+
+def test_master_built_under_the_override_is_stamped_not_a_release_master(world, monkeypatch, capsys):
+    full_set(world, accepted=False)
+    set_dispositions(world, "TAKEN_AS_CLIP")
+    edl, ef, h = prepared(world, monkeypatch)
+    a = master_args(world, ef, h, allow_unreviewed_clips=True)
+    assert A.cmd_master(a) == 0, capsys.readouterr().out
+    side = json.loads(Path(a.out).with_suffix(".sidecar.json").read_text())
+    assert side["release_master"] is False and side["stamp"].startswith("NOT A RELEASE MASTER") and side["allow_unreviewed_clips"] is True
+    assert side["shots_without_clip_acceptance"] == [1, 2, 3, 4]
+    assert "NOT A RELEASE MASTER" in capsys.readouterr().out
+
+
+def test_rehearsal_is_stamped_in_its_sidecar_and_a_slate_never_makes_a_release_master():
+    r = A.release_status({"shots": []}, "rehearsal", False)
+    assert r["release_master"] is False and "NOT A RELEASE MASTER" in r["stamp"]
+    edl = {"shots": [{"shot": 1, "source": {"review": "ACCEPTED"}}]}
+    assert A.release_status(edl, "master", False)["release_master"] is True
+    assert A.release_status(edl, "master", False, slates=[1])["release_master"] is False
+
+
+def test_a_real_rehearsal_writes_a_stamped_sidecar(world, tmp_path, monkeypatch, capsys):
+    put_clip(world, "diagram-clips-x", 1, 12)
+    monkeypatch.setattr(A, "check_inputs", lambda *a, **k: None)
+    monkeypatch.setattr(A, "_common", lambda a: (Path(a.edl), A.load_edl(a.edl)))
+    out = tmp_path / "rehearsal.mp4"
+    rc, _ = run_rehearsal(world, out)
+    assert rc == 0, capsys.readouterr().out
+    side = json.loads(out.with_suffix(".sidecar.json").read_text())
+    assert side["release_master"] is False and side["kind"] == "REHEARSAL" and side["slates"] == [2, 3, 4]
+    assert side["limiter"]["luma"] == [16, 235] and "out_of_range_report" in side and side["master"]["sha256"] == sha(out)
+
+
+# ---- malformed review-state.json / source-rulings.json: one clear refusal naming the file and the first problem -----------------
+
+@pytest.mark.parametrize("text,needle", [("{\"shots\": ", "is not readable JSON: Expecting value"), ("[1]", "the top level is not a JSON object"),
+                                          ("{\"shots\": []}", "'shots' is not a JSON object"),
+                                          ("{\"shots\": {\"3\": 5}}", "shots.3 is not a JSON object"),
+                                          ("{\"shots\": {\"3\": {\"builds\": []}}}", "shots.3.builds is not a JSON object"),
+                                          ("{\"shots\": {\"3\": {\"accepted_sha256\": \"x\"}}}", "shots.3.accepted_sha256 is not a list")])
+def test_malformed_review_state_is_one_clear_refusal_not_a_traceback(world, capsys, text, needle):
+    world["review"].write_text(text)
+    with pytest.raises(P.PlanError, match=needle) as e:
+        edl_of(world)
+    assert "review-state.json" in str(e.value)
+
+
+@pytest.mark.parametrize("text,needle", [("{oops", "is not readable JSON"), ("{\"colour\": {\"a\": 1}}", "colour.a is not a JSON object"),
+                                          ("{\"shots\": 3}", "'shots' is not a JSON object")])
+def test_malformed_rulings_is_one_clear_refusal(world, text, needle):
+    world["rulings"].write_text(text)
+    with pytest.raises(P.PlanError, match=needle) as e:
+        edl_of(world)
+    assert "rulings.json" in str(e.value)
+
+
+def test_plan_main_prints_one_refusal_line_for_a_malformed_file(world, capsys, tmp_path, monkeypatch):
+    world["review"].write_text("{\"shots\": {\"1\": ")
+    real = P.build_edl
+    monkeypatch.setattr(P, "build_edl", lambda **k: real(timing_file=world["timing"], version=5, media=world["media"], sound=world["sound"],
+                                                         review_file=k["review_file"], rulings_file=k["rulings_file"]))
+    rc = P.main(["--edl", str(tmp_path / "e.json"), "--media", str(world["media"]), "--review-state", str(world["review"]),
+                 "--rulings", str(world["rulings"])])
+    out = capsys.readouterr().out
+    assert rc == 1 and out.startswith("REFUSED: review-state.json is not readable JSON") and out.count("\n") == 1
+
+
+def test_master_gate_gives_a_refusal_not_a_traceback_when_review_state_became_malformed(world, monkeypatch):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    world["review"].write_text("{broken")
+    out = refusals(world, edl, ef, h)
+    assert any("review-state.json has changed" in x for x in out)
+    cur = A.current_review_refusals(edl)
+    assert len(cur) == 1 and cur[0].startswith("review-state.json is not readable JSON") and "no shot's current review" in cur[0]
