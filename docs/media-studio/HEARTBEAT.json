@@ -1,13 +1,13 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-18T22:55:02Z",
+  "heartbeat_at": "2026-12-18T23:01:23Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "6015a92bdafcd7d25a55785f286b4c16eb725c91",
+  "head_when_written": "8268712ba7f66e6f3aa317d905f916eb82c1a74b",
   "head_note": "the commit that carries this file is the child of head_when_written",
   "checkpoint_at": "2026-12-18T19:39Z",
   "next_package": "[19:41Z delta: 46 ready, 6 sent back (16, 19, 23, 26, 27, 46), 4 with a reviewer (8, 49, 50, 54), 9 no clip; see shot_board] Shot board of 19:21:51Z (review-state.json as_of) in P0_CRITICAL_PATH.md section 4b (eleventh pass): 45 of 65 ready as clips, all 45 by independent review (none taken by ruling); 4 sent back (23, 26, 27, 46); 7 built and never reviewed (8, 15, 16, 19, 49, 50, 54); 9 with no clip (5, 7, 13 on MV-2; 36, 40, 42, 43, 45 package E; 64 proof only). In order: MV-3 frames 379 to 429 on the second host (then MV-2 there, after its own admission on frames 1 and 119); independent reviews of package C; package E hand-back and fix round 4 for 26, 27, 46; the rebuild of 23; narrow re-checks of the tidy 02 and 03; shot 64's final build; the R04 record on finished shots 61, 64 and PL-1 shot 31; assembly rehearsal (distinct from a master); a person's listen and viewing in one consolidated review package; whole-film review; the release gate.",
-  "next_step": "Read docs/media-studio/CONTINUATION.md (eleventh-pass bullet in section 1, then section 10) and P0_CRITICAL_PATH.md section 4b (eleventh pass and its 19:21Z shot board). Owner instructions P (storage), Q (restart recovery) and R (execution priority; records reconciliation) are in OWNER_AMENDMENTS_20261218B.md. Contract v4 is FROZEN (d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3); v2 and v3 frozen too; none is edited. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0). A DRAFT list of built departures is at docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-10-draft.md (not adopted). Before any render or assembly: df -h / (5.7 GB free at 19:36Z by df; the round 9 reclaim row says 6.0 GB after it, other workers wrote meanwhile). Delta 2026-12-18T19:44Z: 46 of 65 ready; 02 and 03 now use the r4 builds; sent back 16, 19, 23, 26, 27, 46; fix order in decisions row 395; reviews filed: supervision/literary-paper-edit-review-20261218.md and compliance-review5-20261218.md; root is asking the owner for one bounded two-candidate generation leg for Thakurda shot 4 (owner-only).",
+  "next_step": "(2026-12-18T23:00Z) verify MV-2 frames 42-81 on delivery; keep 08/16/19/54 rounds moving; rules 8 re-attack; the shot 4 size question waits for the owner; then 05/07/13 overlay builds once all 226 frames are held",
   "agents_running": [
     "[2026-12-18T19:44Z] Composite worker (maker): fixes in the order of row 395 (15 variant, 16, 19), 23 rebuild with a variant of 56, then package E (36, 40, 42, 43, 45) and fix round 4 for 26, 27, 46",
     "Independent reviewer: package C group B (8, 49, 50, 54)",

@@ -22,7 +22,7 @@
  ],
  "agents_note": "Contracts v2, v3 and v4 are frozen (v4 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3, 10:29:19Z). No external paid job is running. File sets do not overlap as far as WORKSTREAMS.json (read, not changed) says; check_workstreams.py was not run in the ninth pass. Commit by path only after each hand-back.",
  "next_package": "[19:41Z delta: 46 ready, 6 sent back (16, 19, 23, 26, 27, 46), 4 with a reviewer (8, 49, 50, 54), 9 no clip; see shot_board] Shot board of 19:21:51Z (review-state.json as_of) in P0_CRITICAL_PATH.md section 4b (eleventh pass): 45 of 65 ready as clips, all 45 by independent review (none taken by ruling); 4 sent back (23, 26, 27, 46); 7 built and never reviewed (8, 15, 16, 19, 49, 50, 54); 9 with no clip (5, 7, 13 on MV-2; 36, 40, 42, 43, 45 package E; 64 proof only). In order: MV-3 frames 379 to 429 on the second host (then MV-2 there, after its own admission on frames 1 and 119); independent reviews of package C; package E hand-back and fix round 4 for 26, 27, 46; the rebuild of 23; narrow re-checks of the tidy 02 and 03; shot 64's final build; the R04 record on finished shots 61, 64 and PL-1 shot 31; assembly rehearsal (distinct from a master); a person's listen and viewing in one consolidated review package; whole-film review; the release gate.",
- "next_step": "Read docs/media-studio/CONTINUATION.md (eleventh-pass bullet in section 1, then section 10) and P0_CRITICAL_PATH.md section 4b (eleventh pass and its 19:21Z shot board). Owner instructions P (storage), Q (restart recovery) and R (execution priority; records reconciliation) are in OWNER_AMENDMENTS_20261218B.md. Contract v4 is FROZEN (d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3); v2 and v3 frozen too; none is edited. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0). A DRAFT list of built departures is at docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-10-draft.md (not adopted). Before any render or assembly: df -h / (5.7 GB free at 19:36Z by df; the round 9 reclaim row says 6.0 GB after it, other workers wrote meanwhile). Delta 2026-12-18T19:44Z: 46 of 65 ready; 02 and 03 now use the r4 builds; sent back 16, 19, 23, 26, 27, 46; fix order in decisions row 395; reviews filed: supervision/literary-paper-edit-review-20261218.md and compliance-review5-20261218.md; root is asking the owner for one bounded two-candidate generation leg for Thakurda shot 4 (owner-only).",
+ "next_step": "(2026-12-18T23:00Z) verify MV-2 frames 42-81 on delivery; keep 08/16/19/54 rounds moving; rules 8 re-attack; the shot 4 size question waits for the owner; then 05/07/13 overlay builds once all 226 frames are held",
  "then": "After the candidate master: independent whole-film review, release gate decision, the owner's listening and release decision; publication stays with the owner.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
@@ -112,135 +112,13 @@
   "mv3": "second host (Codex, exclusive): frames 1 to 378 and production frame 430 stored privately here (nine media entries in media/moving-mv3-second-host-batches; receipts for 314-324 PASS at 18:24Z and for 325-378 PASS at 19:05Z, 113,797,120 bytes). Frames 379 to 429 are rendering on the owner's computer from 18:59:34Z (Codex's claim, PR 136 comment 7850861263): about 99 s a frame, prefix 385 plus frame 430 at the time, a bounded first-missing-frame resume being prepared, delivery planning range about 20:25 to 20:50Z, 'not a guarantee or film release ETA'. Earlier rates by the same claims: about 75 s a frame cold and about 62 s warm. Root has no objection to a bounded resume (comment 7851052313). Temporal admission condition 24 of 24 met at 16:41Z. Advisory R04 reads accept nothing.",
   "mv2": "second host after MV-3 and its own admission on frames 1 and 119; not started; a two-frame draft v2 (aa6fec20) qualified; its rate on this clip is not measured; reference frames stored in media/moving-mv2-reference"
  },
- "waiting_on_codex": [
-  "[2026-12-18T19:39Z, pass 11] MV-3 frames 379 to 429 (final chunk; its claim of about 99 s a frame, delivery planning range about 20:25 to 20:50Z, not a guarantee or a film ETA); the 314-324 and 325-378 tails are received and stored; a receipt with each tar's sha256 and byte count is owed for the last batch (transfer entry valid to about 23:57Z); MV-2 after MV-3 and its own admission",
-  "[2026-12-18T19:44Z] PR 142 (WS-B2): revise the shot 4 paper edit per root's six changes and the paired alternative (PR 142 comment 7851451735; review `supervision/literary-paper-edit-review-20261218.md`), then plan regeneration and review; any paid leg waits for the owner. The earlier questions to Codex (neighbour's face, shot 1 candidate, loudness figures, sample positions) stand unanswered; record corrections LR2-01 to LR2-05 not re-checked",
-  "an end-card observation of the exact master is still owed at the candidate master",
-  "CR4-09 title-derived schema ids and CR4-03's residue M03 (low; asked of Codex); the sidecar label and diagnostics follow-ups on the assembly gate (P2)",
-  "[2026-12-18T19:44Z] WS-F: close gate findings CR5-01, -02, -04 (P1) and CR5-03 (P2) and the record corrections CR5-05 to CR5-13 and CR5-15 (PR 136 comment 7851452038; `supervision/compliance-review5-20261218.md`); root links the PR 147 records once after the corrected head (CR5-14); until then root records no PASS that cites them"
- ],
+ "waiting_on_codex": "[\"[2026-12-18T19:39Z, pass 11] MV-3 frames 379 to 429 (final chunk; its claim of about 99 s a frame, delivery planning range about 20:25 to 20:50Z, not a guarantee or a film ETA); the 314-324 and 325-378 tails are received and stored; a receipt with each tar's sha256 and byte count is owed for the last batch (transfer entry valid to about 23:57Z); MV-2 after MV-3 and its own admission\", \"[2026-12-18T19:44Z] PR 142 (WS-B2): revise the shot 4 paper edit per root's six changes and the paired alternative (PR 142 comment 7851451735; review `supervision/literary-paper-edit-review-20261218.md`), then plan regeneration and review; any paid leg waits for the owner. The earlier questions to Codex (neighbour's face, shot 1 candidate, loudness figures, sample positions) stand unanswered; record corrections LR2-01 to LR2-05 not re-checked\", 'an end-card observation of the exact master is still owed at the candidate master', \"CR4-09 title-derived schema ids and CR4-03's residue M03 (low; asked of Codex); the sidecar label and diagnostics follow-ups on the assembly gate (P2)\", '[2026-12-18T19:44Z] WS-F: close gate findings CR5-01, -02, -04 (P1) and CR5-03 (P2) and the record corrections CR5-05 to CR5-13 and CR5-15 (PR 136 comment 7851452038; `supervision/compliance-review5-20261218.md`); root links the PR 147 records once after the corrected head (CR5-14); until then root records no PASS that cites them'] || 2026-12-18T23:00Z: PR 136 comments 7855688856 and 7855722577 (section S fixes; shot 4 size question is the owner's)",
  "owner_decisions_recorded": [
   "18 December: NASA photograph approved for shot 24 with six conditions; photographic alternatives standing rule (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section I; decisions row owner_approval_shot24_photograph; commit 47d8e535)",
   "18 December, about 07:28Z: accelerated production mandate for the Earth flagship, mandate J (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section J; decisions row owner_mandate_accelerated_production; commit dcb581ce)",
   "18 December, about 07:39Z: release sprint instruction, section K (docs/media-studio/OWNER_AMENDMENTS_20261218B.md; summarised in AGENTS.md, commit 8f5a9e8f); sets priority and pace and widens no authority"
  ],
- "shot_board": {
-  "at": "2026-12-18T19:41Z (review-state.json as_of)",
-  "read_at": "2026-12-18T19:44Z",
-  "where": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, 'Shot board'; built by hand from production/audiovisual/earth-stops/assembly/review-state.json and source-rulings.json (the review-state file's statuses were not edited by this pass)",
-  "counts": {
-   "ACCEPTED_AS_CLIP": 46,
-   "TAKEN_AS_CLIP (root's ruling; not an acceptance)": 0,
-   "SENT_BACK": 6,
-   "BUILT_WITH_REVIEWER_NEVER_REVIEWED": 4,
-   "NO_CLIP": 9
-  },
-  "ready_as_clips": 46,
-  "shots_by_state": {
-   "SENT_BACK": [
-    16,
-    19,
-    23,
-    26,
-    27,
-    46
-   ],
-   "ACCEPTED": [
-    1,
-    2,
-    3,
-    4,
-    6,
-    9,
-    10,
-    11,
-    12,
-    14,
-    15,
-    17,
-    18,
-    20,
-    21,
-    22,
-    24,
-    25,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    37,
-    38,
-    39,
-    41,
-    44,
-    47,
-    48,
-    51,
-    52,
-    53,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    65
-   ],
-   "BUILT_WITH_REVIEWER": [
-    8,
-    49,
-    50,
-    54
-   ],
-   "NO_CLIP": [
-    5,
-    7,
-    13,
-    36,
-    40,
-    42,
-    43,
-    45,
-    64
-   ]
-  },
-  "never_reviewed_shots": [
-   5,
-   7,
-   8,
-   13,
-   36,
-   40,
-   42,
-   43,
-   45,
-   49,
-   50,
-   54,
-   64
-  ],
-  "never_reviewed_note": "13 shots in review-state.json at 19:41Z; of them 4 are built and with a reviewer (8, 49, 50, 54) and 9 have no clip.",
-  "running_time_s": {
-   "master": 535.58,
-   "clips_ready": 379.64,
-   "not_ready": 155.94,
-   "sent_back": 40.11,
-   "built_with_reviewer": 49.5,
-   "no_clip": 66.33,
-   "note": "durations summed from the board's frame counts at 24 fps"
-  },
-  "changes_since_1806Z": "41 to 45 ready, all by independent review: accepted as clips 01, 37, 59, 61 (row 372, 19:01:17Z), 02 (row 375), 57 (row 378), 24, 34, 56 (row 383, 19:21:51Z, replacing root's taking), 03's tidied build (row 360); sent back 23 (R23c), 26, 27 and 46 (Mediums, row 378); package C stored (rows 385); package E and shot 64 in work; tidy builds of 02 and 03 stored (row 388)",
-  "mismatches_found_against_decisions_log": "re-read at 19:43Z: review-state.json and source-rulings.json agree with rows 392 to 395 for shots 02, 03, 15, 16, 19 (rulings 02 -> 0fa17223, 03 -> 86c06c1c, 15 -> d803b2aa in the r4 and r2 folders). A ruling for shot 23's sent-back build d2163e07 is still present in source-rulings.json (stale); 14 accepted shots have no ruling entry (probably single-build shots; not established).",
-  "a_clip_verdict_is_not_film_acceptance": true,
-  "delta_19_41": "15 accepted (row 394); 02 and 03 now use the r4 tidy builds 0fa17223 and 86c06c1c (rows 392, 393; earlier builds SUPERSEDED); 16 and 19 sent back (19 High R19-01); fix order in row 395"
- },
+ "shot_board": "58 accepted as clips (464.58 s), 4 sent back (08, 16, 19, 54), 3 no clip (05, 07, 13); review-state as of 2026-12-18T22:53:44Z; a clip verdict is never film acceptance",
  "addendum": "{'at': '2026-12-18T08:42Z', 'text': \"Addendum after the eighth pass (2026-12-18T08:42Z; newer than every line below where they differ). (a) Moving clips: the second host (the owner's machine, operated by Codex) is ASSIGNED MV-3 whole (430 frames) and then MV-2 whole (238 frames), admission pending; this container renders MV-1 only and no frame of those two (PR 136 comment 7835227819; decision row moving_clip_ownership; WORKSTREAMS.json WS-E). Basis: its one cold MV-3 frame took 58.87 s surface and 107.91 s atmosphere, and the atmosphere figure is a first-frame cost, so a warm frame there is about a minute; here a 1080 frame is at 240 to 290 s under the present load. Admission is the stills rule on MV-3 frame 430 (its PNG 3543af4a against a reference being rendered here in scratch moving/ref-mv3-f430/); MV-2 leaves this queue only when admission passes; 90 minutes without a new frame count returns the clip in work to this container. (b) Two upload entries were issued to Codex as ciphertext (evidence archive v2 11f84a5d, 95,621,120 bytes, with the new matched R04 proof 2e288c3e and the cloud map's provenance record; the frame-430 PNG); nothing has arrived yet (decision row private_transfer). (c) Shot 24 revision 2 (clip 35f79779) PASSED its independent re-review: R-ref-R03 COMPARABLE on all seven attributes, every on-screen R-E7 clause PASS, the photograph equal on all 88 frames, S24-01 closed; three blind readers all read today's Earth (render/composite/evidence/shot24-finished-review2-20261218.md, shot24-rev2-blind-readings-20261218.md, record render/evidence/attr-record-R-ref-R03-shot24-rev2-20261218.json). Not accepted: revision 3 makes three Low fixes (globe glyph, heading brightness, label whole from frame 0; amendment 7 revision 6; ruling sent to the composite worker) and is reviewed once more; a person's watch with sound is still owed. So every 'shot 24 reviewed NOT FIT' line below describes revision 1. (d) The third adversarial review of Codex's gate (supervision/compliance-review3-20261218.md, PR 143 at d176d0a3) IS filed and dispositioned in supervision/CODEX_FINDINGS.md and PR 136 comment 7834871010: ACCEPT AFTER CHANGES, no P0, three P1 (CR3-01, CR3-02, CR3-03) block integration; Codex's newer head 4a697a45 does not yet carry them. Root re-runs probes Q04, P15 and P02 (scratch compliance-review3/probes/) on the fixing commit, then merges, syncs the mirror, runs the suite and fixes CR-01 and CRR-10. Codex's Earth-support head is 1bc49009. (e) The assembly worker was told to declare every input clip's colour range and tag the master (the diagram clips are untagged, which is the cause of the black-level step at the cut 24 to 25).\"} 2026-12-18T09:23Z: PR 143 (4653893e) re-attacked and MERGED at 3a9a6b2e; CR3-01..03, CRR-01, CRR-02 and the release-origin test failure closed; root's CR-01, CR3-04, CRR-10, CR3-09 closed. Second host paused at its disk floor after two MV-3 frames: MV-3 stays its clip (declared pause), MV-2 is back in the container queue, Colab asked as a prepared fallback (no job started). Shot 34: station photographs cannot match R04's view; a second search looks at far-view NASA imagery. One upload entry issued for Codex's NASA source-conditions evidence (d3e343ce).",
  "addendum_2": {
   "at": "2026-12-18T10:16Z",
@@ -318,5 +196,25 @@
    "WORKSTREAMS.json entries for WS-A1, A3, A4, B1, B2, E, F, G (see its dated notes)"
   ],
   "delta_19_41": "2026-12-18T19:44Z: root filed four reviews (rows 392 to 397) and updated review-state.json and source-rulings.json; this checkpoint was brought into line; item E asks are answered (PR 142 comment 7851451735, PR 136 comment 7851452038)"
+ },
+ "twelfth_pass": {
+  "at": "2026-12-18T23:00Z",
+  "head": "f3d107dd (local and remote)",
+  "shot_board": "58 accepted as clips (464.58 s), 4 sent back (08, 16, 19, 54), 3 no clip (05, 07, 13); review-state as of 2026-12-18T22:53:44Z; a clip verdict is never film acceptance",
+  "moving_clips": "MV-3 complete (frames 1-430, row 408); MV-2 admitted (row 411), frames 1-41 of 226 held (row 438), 42-81 rendering on the owner's computer (its owner's claim)",
+  "release_gate": "rules 7 at 16c6ba48; review 8 CR8-01..04; rules 8 ordered (row 453); interim control stays; HOLD on all eleven gates",
+  "rd4": "OPEN; strict 34.371 per cent without 05, 07, 13 (3.371 s short); 38.035 as planned",
+  "section_s": "one authorised run unspent, nothing forecast or dispatched; PR 148 ac23c9c4; the frame-size question (1344x768 native instead of 1328x1328) is with the owner as one question; independent read verdict OWNER'S DECISION; PR 136 comment 7855722577",
+  "storage": "4.0G free at 23:00Z; round 15 row 451; makers' floor 2.5 GB per the brief",
+  "ledger": "308 rows, last 12:14:25Z, no paid call since the eleventh pass; counted amounts only",
+  "not_established": [
+   "eight stray files in the container's root folder",
+   "why 14 accepted shots have no ruling entry",
+   "MV-2 rate on this clip",
+   "the gate dry run itself (no decisions row)"
+  ],
+  "intelligence_ledger_entries": "not added: folder owned by WS-G",
+  "estimate": "candidate master: evening of 19 Dec to 20 Dec UTC, late end more likely; a planning figure, not a promise",
+  "detail": "P0_CRITICAL_PATH.md section 4b"
  }
 }
