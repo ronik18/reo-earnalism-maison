@@ -229,10 +229,11 @@
     "No scientific accuracy guarantee or native pixel-detail guarantee follows from published-use conditions."
   ],
   "bounded_territory_assessment": {
-    "assessment": "SUPPORTS_CONDITIONAL_WORLDWIDE_COMMERCIAL_EDITORIAL_USE_OF_THE_IDENTIFIED_NASA_NOAA_WORK",
+    "assessment": "CONDITIONS_READ_NO_TERRITORIAL_LIMIT_STATED; NOT_A_CLEARANCE",
     "basis": "Published conditions express no geographic restriction for the described informational/editorial reuse. Commercial nature alone does not create a new permission prerequisite under the read NASA/NOAA conditions.",
-    "scope_limit": "Conditional use-authority assessment; not worldwide public-domain determination, exclusive copyright, indemnity, legal clearance or final-film clearance. Exact asset/scope and credit/nonendorsement decisions remain hash-bound principal records.",
-    "third_party_limit": "A later specific copyright/distribution notice or contradictory actual-source evidence must be reviewed on its terms."
+    "scope_limit": "Conditions-text assessment only. Before any scope review cites this record, the principal must bind the actual intended image bytes to the exact received identity hash; this researcher did not download or independently hash the image. No worldwide public-domain, exclusive copyright, indemnity, legal or final-film clearance follows. Actual credit/nonendorsement and applicable-source notices still require hash-bound review.",
+    "third_party_limit": "A later specific copyright/distribution notice or contradictory actual-source evidence must be reviewed on its terms.",
+    "media_binding_prerequisite": "HOLD_UNTIL_PRINCIPAL_ACTUAL_IMAGE_SHA256_MATCH_AND_SCOPE_REVIEW"
   },
   "current_shot_acceptance": {
     "principal_comment": "7836741665",
@@ -286,5 +287,12 @@
       "sha256": "e844940dc479eaad4de1dacf1b3bcf1b5d244893716b6c37bd82bfaf9312659a",
       "preserved_unchanged": true
     }
+  },
+  "cr5_13_record_correction": {
+    "at": "2026-12-18T20:26:19.085664+00:00",
+    "status": "LABEL_AND_SCOPE_LIMIT_ONLY_NOT_MEDIA_REVIEW",
+    "source_branch_head": "182e3d27d52997f305bb2ad90b1fb91485ca983d",
+    "original_record_sha256": "1106ecc3942cb7bbebb94b38ec7c188ed1d132e4d57f7fe7bf44ab6c2cc88129",
+    "received_identity_not_independently_image_hashed": true
   }
 }
