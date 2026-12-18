@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T18:19:51Z",
+ "as_of_utc": "2026-12-18T18:45:55Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -703,14 +703,19 @@
   "3": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "c355dcbe636c2252e9be978117319738ddd838d64708d051d45c9812b33c3489"
+    "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-03-20261218.md",
    "builds": {
     "c355dcbe636c2252e9be978117319738ddd838d64708d051d45c9812b33c3489": {
-     "disposition": "ACCEPTED_AS_CLIP",
+     "disposition": "SUPERSEDED",
      "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
-     "note": "package D review: ACCEPT AS A CLIP, Lows only (struck Sun stays beside the 'left alone' list for 1.4 s; dial arrowhead swings at entry; dial small on a phone; the plan's push is not built, a declared hold). es02 met. A tidied build (Sun retired at 'gravity', arrowhead fixed) may replace it after a narrow re-check."
+     "note": "package D review: ACCEPT AS A CLIP, Lows only (struck Sun stays beside the 'left alone' list for 1.4 s; dial arrowhead swings at entry; dial small on a phone; the plan's push is not built, a declared hold). es02 met. A tidied build (Sun retired at 'gravity', arrowhead fixed) may replace it after a narrow re-check. Superseded by the tidied build eef10ab4...a121fd after its narrow re-check."
+    },
+    "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-03-20261218.md",
+     "note": "tidied package D build: ACCEPT AS A CLIP on a narrow re-check. Frames 0-51 and 176-220 bit-identical to the first build; differences confined to the dial area. R03-01 and R03-02 closed; R03-03 and R03-04 stand as ruled. New Low R03r2-01: the dial shaft's end shows through the half-transparent head for about 0.3 s at fade in and out (on the real-time viewing list)."
     }
    }
   },
