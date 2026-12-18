@@ -180,3 +180,107 @@ is refused. The score model's Hub id is `ACE-Music/ACE-Step-v1-3.5B` (moved from
 A HOLD names its open items in plain words and the smallest step that closes each (a page to read, a file to hash, a
 listener, an owner or legal confirmation). The pipeline keeps working on everything that does not depend on the open
 item. Nothing with a HOLD or FAIL is published.
+
+## Permanent exact-candidate publication contract (rules 3)
+
+The owner's fifteen requirements are preserved in
+`production/audiovisual/compliance/owner-requirements-20261218.md` and mapped as PC-01–PC-15 in `contract-v1.json`.
+These extend the eleven gates above. `publication_contract.evaluate` contributes to those same gates; it cannot
+issue a separate release verdict. Every new mandatory input missing, stale or unsupported holds the candidate.
+An evidenced incompatible licence, false AI/human claim, prohibited commercial use or known distribution mismatch fails it.
+
+The authoritative title inputs remain `rights/script-clearance.json`, `rights/assets.json`, `rights/disclosure.json`,
+the narration record and the frozen PROVE contract. `rights/publication-contract.json` binds those records to the
+exact final video, master-derived audio, captions, thumbnail, title and description, an exhaustive dependency inventory,
+per-destination actual upload payload/account/reach, source and policy evidence, category/editorial/context assessments,
+independent complete-media review and current monitoring receipts. See the helper's module schema and the expressly
+synthetic disk-backed tests for field examples. No test fixture is production evidence.
+
+Commercial permission, third-party infringement risk, public-domain status and exclusive ownership are separate
+asset reviews. Review decisions bind actual asset/licence/scope hashes. Model output requires the actual provider,
+model/version, generation date, applicable terms revision, generation-time plan entitlement and a matching generation
+receipt. Current plan status does not retrospectively license Free output; cancellation need not extinguish previously
+valid continuing permission. A model licence does not itself warrant training-data rights or exclusive output copyright.
+Original scripts require actual authorship/generation/commission provenance and benchmark/no-copy assessment.
+Adaptations require exact edition/language/translation, author/translator term evidence, added-matter dispositions and
+territorially scoped audiovisual rights. A proven public-domain source does not need an invented estate permission.
+
+`origin: third_party_published_conditions` supports NASA-like published use conditions without pretending that a
+government agency signs licences. `ownership_claim: none_asserted` makes no ownership claim. Retain actual source
+terms, source- and output-hash evidence and known limitations. `attribution` remains the legacy description credit;
+optional `required_credits: [{text, placement: description|on_screen}]` separates a credit from an on-screen caption.
+An on-screen obligation requires exact-master independent observations of all required frames, matching the asset and
+its use locations. This record is not a substitute for inspecting the film. NASA rows also require a package-bound
+non-endorsement/representation review and its line in the actual description. Agency provenance is not AI-image provenance.
+No blanket ownership notice or Content ID registration follows from non-exclusive permission or uncertain AI copyright.
+
+Each category has an explicit editorial representation: science distinguishes facts and uncertainty; hypothetical
+films identify counterfactual assumptions; history labels reconstruction; literature identifies fictional adaptation;
+philosophy attributes arguments/interpretations; mythology identifies the tradition/retelling. Source citations and
+viewer-facing signposting evidence are mandatory, with privacy, likeness, culture, religion, geography, child-safety
+and ethical reviews. Named qualified reviewers decide semantic/legal questions; code validates their recorded scope,
+hashes, dates and disposition, not whether an anonymous assertion is true.
+
+Website regions IN/US/GB/SG/PH/TH are not a social geofence. Public/unlisted YouTube and public Instagram are assessed
+as potentially worldwide unless actual account capability and an applied per-video restriction are verified.
+Six-country-only evidence holds a worldwide release; an express incompatible territorial licence fails it. A normal
+YouTube channel or Instagram country-based minimum age is not proof of geographical exclusion.
+Each destination needs copyright/originality/reused-content, AI disclosure, audience with rationale, age restriction,
+advertiser and relevant monetization decisions. Made-for-kids is a per-video decision, distinct from website account ages
+and 18+ restrictions. Child-directed delivery remains held for the owner's house-audience decision. Program admission is
+required when monetization is requested; an unmonetized first upload does not require YPP admission.
+
+Independent final review covers complete actual video and audio plus the exact captions, thumbnail, title and
+description. Sampling, transcript agreement and technical tests cannot impersonate full inspection. Model reviewers
+need their exact version and known-answer controls approved in the existing provider capability policy for every required
+modality; a title-local self-declaration is insufficient. Existing human-only frozen requirements still bind.
+
+### One final boundary, including manual delivery
+
+Existing social, packaging and promo operations produce drafts. Their `manual_export` functions call
+`releasegate.verify_publication`, as do the release record and private upload adapter. Naked PASS dictionaries,
+custom acceptance callbacks, altered metadata, account substitutions and unreviewed attachments refuse. Uploads recheck
+after the journal lock and use a cheap operation-local evidence/expiry guard around transfers; they do not rehash a movie
+for each chunk. Existing quota, idempotency, uncertain-result and media-descriptor protections remain.
+
+The already registered CLI command provides the final path without another controller:
+
+```
+python3 -m eav.cli release-gate --title-root TITLE --film MASTER
+python3 -m eav.cli release-gate --title-root TITLE --film MASTER --verify \
+  --metadata ACTUAL_PLATFORM_PAYLOAD.json --account-id ACCOUNT --platform youtube --export-package
+```
+
+The second command writes a content-addressed `release/package-<hash>.json` only for the actual reviewed destination.
+It performs no upload and grants no owner release consent. Instagram has no new transport. The existing private-only
+YouTube transport still has no public publication authority. A derivative/Short/promo needs its own exact candidate review.
+
+### Evidence integrity and ongoing changes
+
+`decide` seals documentary snapshots under ignored private `.local/release-evidence/`, with an immutable-by-content
+manifest and exact decision. Large media remain in the existing hash-addressed private media store; the seal records
+their hashes instead of duplicating every render. Verification checks documentary bytes, original evidence and current
+rules, not merely a previously written PASS. Files are read-only and tamper-evident, not a claim of provider WORM
+storage or protection against an administrator deleting/rolling back every copy. Preserve the head/receipts through the
+existing canonical checkpoint and private store. Output paths use scoped no-follow directory descriptors.
+
+Actual first-party licence/policy bodies live under the private snapshot convention in the compliance catalogue;
+a sanitized catalogue, search extract, empty response or researcher note must not impersonate the underlying licence.
+Cross-host restoration must verify each snapshot hash before the gate can use it. Missing private evidence on a new
+host holds the affected release; it does not mean implementation or account provisioning never existed.
+
+`release-gate --title-root TITLE --film MASTER --revalidate-sources` re-fetches each pinned public URL once, with
+bounded response/timeout and no retries or credentials. Changed or unavailable pages open HOLD events; no automatic
+retroactivity/infringement conclusion is inferred. An unchanged body is an observation, not a new legal opinion.
+`--record-event EVENT.json` records supported claims, takedowns, material corrections or policy changes without platform
+action. `rights/publication-events.jsonl` is hash-chained and serialized; lawful resolution is a new evidence-backed
+event. Appending an event invalidates the old monitor receipt and decision. No automatic dispute/counter-notice exists.
+
+Publication requires a current receipt that binds the actual accounts/payloads/event log and an evidenced armed
+recurring mechanism using existing operational scheduling. The receipt records actual observation methods, limitations,
+cadence and next due time. Merely declaring a scheduler or showing a mock test cannot establish live monitoring. No
+published title exists yet; actual per-title activation remains a release prerequisite, not a claimed running service.
+
+All copyright, private-reference, owner-release, scientific, frozen-quality and shared-spending rules remain. The
+contract permits no payment, recharge, budget increase or speculative generation. It does not alter the single shared
+Gemini US$8 soft / US$10 hard budget or the US$2 final-review reserve.

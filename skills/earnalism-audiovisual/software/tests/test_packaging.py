@@ -140,3 +140,59 @@ def test_cli_smoke(tmp_path, stills):
     code, out = run("packaging-pick", "--root", root, "--film", "1", "--title", "1", "--thumbnail", "2",
                     "--by", "Owner", "--quote", "x", "--sha", "f" * 64)
     assert code == 2 and "STOP" in out
+
+
+import tempfile
+import unittest
+from unittest import mock
+
+
+class ManualExportTests(unittest.TestCase):
+    """Boundary orchestration only: mocked PASS is not real title acceptance."""
+    def test_exact_payload_account_and_candidate_reach_canonical_verifier(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            decision = root / "release" / "decision.json"
+            film = root / "candidate.mp4"
+            metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
+            result = {"ok": True, "film_sha256": "a" * 64,
+                      "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
+            with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
+                got = packaging.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
+            verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
+            self.assertEqual(got["status"], "READY_FOR_OWNER_RELEASE")
+            self.assertEqual(got["publication"], result["publication"])
+
+    def test_missing_review_payload_or_account_refuses_before_verification(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            good = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Reviewed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                for field in good:
+                    with self.subTest(field=field), self.assertRaises(releasegate.Refused):
+                        packaging.manual_export(root, root / "candidate.mp4", **{**good, field: None})
+                verify.assert_not_called()
+
+    def test_changed_or_unreviewed_package_and_other_title_refuse(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            args = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Changed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": False, "reasons": ["stale metadata or master"]}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "stale metadata or master"):
+                    packaging.manual_export(root, root / "candidate.mp4", **args)
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                with self.assertRaises(releasegate.Refused):
+                    packaging.manual_export(root, root / "candidate.mp4", **{**args, "decision_path": root / "other-title" / "release" / "decision.json"})
+                verify.assert_not_called()
+
+    def test_child_directed_selection_holds_for_owner_disposition(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": True}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "audience-policy disposition"):
+                    packaging.manual_export(root, root / "candidate.mp4", decision_path=root / "release" / "decision.json",
+                                         metadata={"selfDeclaredMadeForKids": True}, account_id="account")

@@ -149,7 +149,8 @@ class SocialCommandTests(unittest.TestCase):
         self.assertIn(social.HOW_MADE, text)   # the specific, effort-signalling disclosure (distribution strategy)
         checklist = (kit / "youtube-film-01-checklist.md").read_text()
         self.assertIn("Altered or synthetic content: **Yes**", checklist)
-        self.assertIn("not made for kids", checklist)
+        self.assertIn("HOLD", checklist)
+        self.assertIn("per-video rationale", checklist)
         self.assertIn("youtube-film-01.txt", checklist)
         self.assertNotIn("Chapters", text)  # two short units: YouTube would reject them
         self.assertTrue((kit / "quote-1.png").is_file())
@@ -191,3 +192,72 @@ class QuoteCardFallbackTests(unittest.TestCase):
         runs = social._runs("পারে না!", bn, en)
         self.assertEqual(runs[-1], ("!", en))
         self.assertTrue(all(f is bn for r, f in runs[:-1]))
+
+
+class ManualExportTests(unittest.TestCase):
+    """Boundary orchestration only: mocked PASS is not real title acceptance."""
+    def test_exact_payload_account_and_candidate_reach_canonical_verifier(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            decision = root / "release" / "decision.json"
+            film = root / "candidate.mp4"
+            metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
+            result = {"ok": True, "film_sha256": "a" * 64,
+                      "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
+            with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
+                got = social.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
+            verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
+            self.assertEqual(got["status"], "READY_FOR_OWNER_RELEASE")
+            self.assertEqual(got["publication"], result["publication"])
+
+    def test_missing_review_payload_or_account_refuses_before_verification(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            good = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Reviewed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                for field in good:
+                    with self.subTest(field=field), self.assertRaises(releasegate.Refused):
+                        social.manual_export(root, root / "candidate.mp4", **{**good, field: None})
+                verify.assert_not_called()
+
+    def test_changed_or_unreviewed_package_and_other_title_refuse(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            args = dict(decision_path=root / "release" / "decision.json", metadata={"title": "Changed"}, account_id="account")
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": False, "reasons": ["stale metadata or master"]}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "stale metadata or master"):
+                    social.manual_export(root, root / "candidate.mp4", **args)
+            with mock.patch.object(releasegate, "verify_publication", create=True) as verify:
+                with self.assertRaises(releasegate.Refused):
+                    social.manual_export(root, root / "candidate.mp4", **{**args, "decision_path": root / "other-title" / "release" / "decision.json"})
+                verify.assert_not_called()
+
+    def test_child_directed_selection_holds_for_owner_disposition(self):
+        from eav import releasegate
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with mock.patch.object(releasegate, "verify_publication", return_value={"ok": True}, create=True):
+                with self.assertRaisesRegex(releasegate.Refused, "audience-policy disposition"):
+                    social.manual_export(root, root / "candidate.mp4", decision_path=root / "release" / "decision.json",
+                                         metadata={"selfDeclaredMadeForKids": True}, account_id="account")
+
+
+class AudienceChecklistTests(unittest.TestCase):
+    def test_unreviewed_stays_hold_and_each_video_needs_reason(self):
+        self.assertIn("HOLD", social.upload_checklist("film-01", "description.txt"))
+        assessed = social.upload_checklist("film-01", "description.txt", audience={"classification": "adult", "selected": False, "reason": "Mature historical discussion; assessed from full video"})
+        self.assertIn("Mature historical discussion", assessed)
+        self.assertNotIn("HOLD", assessed)
+        child = social.upload_checklist("film-01", "description.txt", audience={"classification": "child_directed", "selected": True, "reason": "Intended for young children"})
+        self.assertIn("Yes, made for kids", child)
+        self.assertIn("HOLD", child)
+
+    def test_contradictory_audience_or_missing_rationale_stays_hold(self):
+        for assessment in ({"classification": "child_directed", "selected": False, "reason": "For children"},
+                           {"classification": "adult", "selected": False, "reason": ""},
+                           {"classification": "unknown", "selected": False, "reason": "Not assessed"}):
+            with self.subTest(assessment=assessment):
+                self.assertIn("HOLD", social.upload_checklist("film-01", "description.txt", audience=assessment))

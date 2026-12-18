@@ -3,8 +3,8 @@
   "version": 1,
   "date": "2026-12-18",
   "status": "PREPARED_FOR_ROOT_INTEGRATION_NOT_IMPLEMENTATION_OR_RELEASE_ACCEPTANCE",
-  "authority": "Owner permanent compliance extension, mapped by Root Integration on 18 December 2026. The fifteen obligations below are paraphrases, not verbatim owner quotations.",
-  "integration": "Extend the existing eleven release gates only. LC numbers are traceability obligations, not a second release engine or fifteen replacement gates.",
+  "authority": "Owner mandatory requirements transcribed verbatim in owner-requirements-20261218.md. PC rows below are Codex mappings and assessments, not owner quotations.",
+  "integration": "Extend the existing eleven gates with exact publication-contract inputs; PC identifiers are traceability only. This map creates no release engine, permission or legal clearance.",
   "existing_gate_ids": [
     "prove.verdict",
     "script.facts",
@@ -19,14 +19,14 @@
     "disclosure.attribution"
   ],
   "responsibility_model": {
-    "code": "Root Integration implements only after the shared-file ownership claim; independent reviewer checks the change.",
-    "records": "The production principal/title producer maintains exact input and candidate records; routine verified updates do not need repeated owner permission.",
+    "code": "Codex implementation ownership was registered at 2f53f78dda2c9b8c2a9bf0195fdef20f39e0219d and handed back to Root Integration for gate/boundary integration and independent review. This writer currently owns compliance records only; no concurrent shared-code edits.",
+    "records": "Codex maintains this catalog/retrospective; the title producer maintains actual used assets and final candidate records. Root integrates. Public-source research is not an owner attestation or rights approval.",
     "named_decisions": "A named qualified reviewer records who, when, scope, evidence and disposition. Owner/legal decisions are required only for irreducible authority or an actual unresolved consequential choice; public-source verification is not owner-only."
   },
   "requirements": [
     {
       "number": 1,
-      "id": "LC-01",
+      "id": "PC-01",
       "mapped_obligation": "Read current canonical state",
       "existing_gates": [
         "prove.verdict",
@@ -43,11 +43,52 @@
       ],
       "code_responsibility": "Recompute current hashes and reject stale or missing mandatory inputs.",
       "record_responsibility": "Canonical title, frozen prove contract, script clearance, assets, disclosure and applicable policy revisions.",
-      "named_decision_responsibility": "Root Integration names the authoritative revision; do not rely on an old lane snapshot."
+      "named_decision_responsibility": "Root Integration names the authoritative revision; do not rely on an old lane snapshot.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 5,
+        "number": 1
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "film_sha256; acceptance_contract"
+        },
+        {
+          "gate_id": "regions.eligibility",
+          "record": "@repo/contracts/publication-policy.json",
+          "field": "whitelist; evidence_sha256"
+        }
+      ],
+      "helper_root": "releasegate._compute / verify_decision / find_repo_root",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "publication contract missing or malformed",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "publication contract does not bind this exact master",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "evidence changed since the decision (stale)",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Canonical policy resolved from trusted module repository, never title-local nearest policy. Exact decision/master/evidence are recomputed."
     },
     {
       "number": 2,
-      "id": "LC-02",
+      "id": "PC-02",
       "mapped_obligation": "Complete every used source and asset chain",
       "existing_gates": [
         "script.facts",
@@ -61,11 +102,52 @@
       ],
       "code_responsibility": "Reconcile the used-in inventory against the exact candidate and packaging; require provenance, rights basis, scope and evidence for every used item.",
       "record_responsibility": "Script/book/translation, dataset, image, footage, font, 3D model, texture, weights, software output, voice, music, SFX, thumbnail and metadata; explicit none-used where appropriate.",
-      "named_decision_responsibility": "Named rights reviewer resolves each actual chain; no blanket rights inference from a generated-output label."
+      "named_decision_responsibility": "Named rights reviewer resolves each actual chain; no blanket rights inference from a generated-output label.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 6,
+        "number": 2
+      },
+      "gate_input": [
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/publication-contract.json",
+          "field": "inventory -> film_sha256; package_sha256; assets[]; role_assets; completeness_review"
+        },
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/assets.json",
+          "field": "assets[].dependencies; used_in; sha256; origin"
+        }
+      ],
+      "helper_root": "publication_contract._Check.inventory",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "authoritative ledger or used-asset inventory absent",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "inventory does not map all six package roles",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "inventory includes assets disconnected from package roles",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Independent completeness judgment binds asset/dependency/role graph; hashes alone cannot discover hidden assets."
     },
     {
       "number": 3,
-      "id": "LC-03",
+      "id": "PC-03",
       "mapped_obligation": "Verify actual provider, model and generation conditions",
       "existing_gates": [
         "script.ownership",
@@ -76,11 +158,58 @@
       ],
       "code_responsibility": "Bind provider terms revision, exact model/voice, generation date and necessary plan entitlement to each generated asset.",
       "record_responsibility": "Authoritative terms snapshots and generation receipts; necessary account-plan evidence at generation, not merely current subscription.",
-      "named_decision_responsibility": "Use real account evidence only where material. Ordinary Anthropic consumer/API output-use convergence does not require a fresh mode attestation."
+      "named_decision_responsibility": "Named reviewer binds applicable terms revision to actual script/asset generation dates. Current ordinary Anthropic modes may have convergent output-use permission under their conditions, but this research does not establish historical applicability or legal clearance.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 7,
+        "number": 3
+      },
+      "gate_input": [
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/assets.json",
+          "field": "assets[].generation.{provider,model,version,at,actual_plan,entitlement}; generation_record; licence_evidence.{url,issuer,version,effective_from}"
+        },
+        {
+          "gate_id": "script.ownership",
+          "record": "rights/script-clearance.json",
+          "field": "original_provenance -> creation_basis; generated_at; entitlement; provider; model; version; actual_plan"
+        }
+      ],
+      "helper_root": "publication_contract._Check.inventory / script",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "licence version/effective date not linked to actual generation",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "actual-plan entitlement does not cover the generation date",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "actual generation receipt does not bind model/version/output",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "commercial authorization unknown/prohibited: commercial_use=no",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Current public terms/card reading is research only. Actual generation-date applicability and paid/non-beta conditions require receipts; no fabricated account eligibility."
     },
     {
       "number": 4,
-      "id": "LC-04",
+      "id": "PC-04",
       "mapped_obligation": "Separate commercial authority, infringement, public domain and exclusivity",
       "existing_gates": [
         "script.originality",
@@ -90,11 +219,53 @@
       ],
       "code_responsibility": "Store four distinct dispositions; require exclusivity evidence only when exclusivity is claimed or required by the actual offer.",
       "record_responsibility": "Commercial-use authority; third-party infringement risk; substantiated public-domain status; copyright subsistence/exclusivity and claim scope.",
-      "named_decision_responsibility": "A named reviewer may leave AI exclusivity undetermined without blocking authorized use when other necessary rights and risk checks are satisfied. PD originals do not need invented estate permission."
+      "named_decision_responsibility": "A named reviewer may leave AI exclusivity undetermined without blocking authorized use when other necessary rights and risk checks are satisfied. PD originals do not need invented estate permission.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 8,
+        "number": 4
+      },
+      "gate_input": [
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/assets.json",
+          "field": "assets[].commercial_use; rights_reviews.{commercial_authorization,public_domain_status,third_party_risk,exclusive_claims}; exclusive_claim"
+        }
+      ],
+      "helper_root": "publication_contract._Check.inventory",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "exclusive-claim review incomplete",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "commercial authorization unknown/prohibited: commercial_use absent/unknown",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "unsupported/inconsistent exclusive claim",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "commercial authorization unknown/prohibited: commercial_use=no",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Use not_claimed with exclusive_claim=false when no exclusivity asserted. Unknown copyright subsistence alone does not defeat evidenced nonexclusive permission; Content ID/all-rights-reserved claims remain prohibited without support."
     },
     {
       "number": 5,
-      "id": "LC-05",
+      "id": "PC-05",
       "mapped_obligation": "Create independently; use benchmark attributes only",
       "existing_gates": [
         "script.originality",
@@ -103,11 +274,42 @@
       ],
       "code_responsibility": "Require benchmark references to identify assessed attributes and distinguish comparison from copied or licensed production inputs.",
       "record_responsibility": "Independent production review covering expression, script, assets and shot sequence; lawful source adaptation identified explicitly.",
-      "named_decision_responsibility": "Named creative reviewer assesses borrowing and contribution. Authorized PD literary adaptation is not automatically prohibited copying."
+      "named_decision_responsibility": "Named creative reviewer assesses borrowing and contribution. Authorized PD literary adaptation is not automatically prohibited copying.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 9,
+        "number": 5
+      },
+      "gate_input": [
+        {
+          "gate_id": "script.originality",
+          "record": "rights/script-clearance.json",
+          "field": "original_provenance -> benchmark_comparison.{script_sha256,attributes_only,copied_content,references}"
+        },
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "independent_review.evidence; context.ethics.evidence"
+        }
+      ],
+      "helper_root": "publication_contract._Check.script / independent / inventory",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "original script lacks bound benchmark-attributes/no-copy comparison",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Original-script route has typed benchmark checks. Full asset/shot-sequence and literary adaptation borrowing remain substantive independent-review judgments; attach comparison evidence, never infer no-copy from syntax."
     },
     {
       "number": 6,
-      "id": "LC-06",
+      "id": "PC-06",
       "mapped_obligation": "Apply category-specific editorial truth standards",
       "existing_gates": [
         "script.facts",
@@ -116,11 +318,47 @@
       ],
       "code_responsibility": "Require editorial category and claim classes with source or rationale; do not report fiction/tradition/reconstruction as observed fact.",
       "record_responsibility": "Science, hypothetical, history, literature, philosophy and mythology; fact, hypothesis, reconstruction, tradition and fiction.",
-      "named_decision_responsibility": "Named domain/editorial reviewer records the relevant truth standard and resolves material factual issues."
+      "named_decision_responsibility": "Named domain/editorial reviewer records the relevant truth standard and resolves material factual issues.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 10,
+        "number": 6
+      },
+      "gate_input": [
+        {
+          "gate_id": "script.facts",
+          "record": "rights/publication-contract.json",
+          "field": "categories; editorial.<category>.{representation,source_citations,audience_signposting,status,by,at,evidence,open}"
+        }
+      ],
+      "helper_root": "publication_contract._Check.run",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "editorial categories malformed or absent",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "facts, assumptions, reconstruction, tradition or fiction not distinguished",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "source citations missing",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Named domain reviewer evaluates actual claims against the relevant factual, hypothetical, historical, literary, philosophical or tradition/fiction standard."
     },
     {
       "number": 7,
-      "id": "LC-07",
+      "id": "PC-07",
       "mapped_obligation": "Pin literary edition, translation and audiovisual adaptation",
       "existing_gates": [
         "script.facts",
@@ -130,11 +368,65 @@
       ],
       "code_responsibility": "Match exact source/edition/revision/body hashes and applicable territory basis; validate translator N/A only for proven original-language source.",
       "record_responsibility": "Per-layer source, translation and adaptation chain, including The Selfish Giant and Thakurda.",
-      "named_decision_responsibility": "Named rights/source reviewer records expiry, licence or other applicable basis. Do not demand original-text permission where PD is substantiated."
+      "named_decision_responsibility": "Named rights/source reviewer records expiry, licence or other applicable basis. Do not demand original-text permission where PD is substantiated.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 11,
+        "number": 7
+      },
+      "gate_input": [
+        {
+          "gate_id": "script.ownership",
+          "record": "rights/script-clearance.json",
+          "field": "copyright_basis; source_record -> source; edition; first_publication; author_term; translation; new_matter; av_rights_basis; territorial_scope_id"
+        },
+        {
+          "gate_id": "regions.eligibility",
+          "record": "rights/script-clearance.json",
+          "field": "public_domain_review.source_record_sha256 or adaptation_grant.{actions,source_record_sha256}; rights_scope"
+        }
+      ],
+      "helper_root": "publication_contract._Check.script / scope",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "exact source edition",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "source first-publication date/territory unidentified",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "author term/right basis not evidenced",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "translator term/right basis unknown",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "source term/grant proof not linked to assessed territorial scope",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Original-language translator N/A is evidence-backed, not default. PD economic rights need no estate licence; author attribution/integrity, added matter and faithful/complete/abridged marketing require the review procedure below.",
+      "semantic_controls_not_yet_observed_in_code": [
+        "Named source-author attribution/integrity and truthful faithful/complete/abridged marketing review. Current helper validates source/new-matter decisions and final package evidence, not a dedicated moral-rights/marketing schema."
+      ]
     },
     {
       "number": 8,
-      "id": "LC-08",
+      "id": "PC-08",
       "mapped_obligation": "Review cultural, historical, personal and audience risks",
       "existing_gates": [
         "script.facts",
@@ -143,11 +435,46 @@
       ],
       "code_responsibility": "Require candidate-specific review and disposition of applicable sensitive categories; do not synthesize a PASS from a generic declaration.",
       "record_responsibility": "Culture, history, geography, religion, factual support, defamation, privacy, likeness and child safety.",
-      "named_decision_responsibility": "Named domain/ethical reviewer assesses actual content. Escalate only a material issue requiring facts, authority or legal judgment."
+      "named_decision_responsibility": "Named domain/ethical reviewer assesses actual content. Escalate only a material issue requiring facts, authority or legal judgment.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 12,
+        "number": 8
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "context.{ethics,privacy,likeness,cultural,religion,geography,child_safety}.{status,by,at,evidence,open,reason}"
+        }
+      ],
+      "helper_root": "publication_contract._Check.run / decision",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "context review: missing/non-PASS/incomplete decision",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "context review: recorded FAIL",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Machine checks hash-bound decision wrappers, not domain expertise or truth. Attach candidate-specific representation evidence with communities/practices, reviewer qualification, findings, measures and disposition; generic declaration cannot substantively close it.",
+      "semantic_controls_not_yet_observed_in_code": [
+        "Named domain reviewer qualifications and substantive representation findings are not machine authenticated; current helper checks context decision/evidence wrappers."
+      ]
     },
     {
       "number": 9,
-      "id": "LC-09",
+      "id": "PC-09",
       "mapped_obligation": "Check YouTube and Instagram publication rules",
       "existing_gates": [
         "prove.verdict",
@@ -158,11 +485,76 @@
       ],
       "code_responsibility": "Require per-destination policy assessment and relevant actual account/settings evidence; separate publication from monetization requests.",
       "record_responsibility": "Copyright, synthetic disclosure, audience classification, advertiser suitability, original/reused-content value and requested monetization program.",
-      "named_decision_responsibility": "Named platform reviewer records classification and rationale. Public thresholds never prove account admission; not-made-for-kids is not an 18+ restriction."
+      "named_decision_responsibility": "Named platform reviewer records classification and rationale. Public thresholds never prove account admission; not-made-for-kids is not an 18+ restriction.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 13,
+        "number": 9
+      },
+      "gate_input": [
+        {
+          "gate_id": "disclosure.attribution",
+          "record": "rights/publication-contract.json",
+          "field": "metadata -> destinations[].{platform,account_id,payload,checks.{ai_disclosure,audience,made_for_kids,age_restriction}}; policies[]"
+        },
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "metadata -> destinations[].checks.{advertiser_suitability,monetization}; monetization_requested"
+        }
+      ],
+      "helper_root": "publication_contract._Check.destinations / payload / policies",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "actual upload payload absent",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "audience classification not stated",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "requested monetization lacks actual program/account admission",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "destination policy topics missing",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "required AI disclosure omitted",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "child-directed decision contradicts upload setting",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "AI assessment contradicts the used-asset provenance",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Per-video audience classification/rationale and actual payload; made-for-kids is not an 18+ control. Check Terms/Community Guidelines, misleading metadata, harmful misinformation, remix rights and third-party sponsorship. Own-site promotion alone is not assumed third-party paid placement; assess actual consideration/relationship.",
+      "semantic_controls_not_yet_observed_in_code": [
+        "Nonblank checks.audience.reason; actual helper currently requires classification and wrapper evidence but no audience rationale field. Root notified; recheck integrated code before closing this item."
+      ]
     },
     {
       "number": 10,
-      "id": "LC-10",
+      "id": "PC-10",
       "mapped_obligation": "Assess actual social distribution, not website geography",
       "existing_gates": [
         "regions.eligibility",
@@ -171,11 +563,58 @@
       ],
       "code_responsibility": "Default ordinary public/unlisted social reach to potentially worldwide unless effective account/video containment is verified; compare rights scope with that reach.",
       "record_responsibility": "Destination, action, visibility, rights territory and verified containment capability/configuration if relied upon.",
-      "named_decision_responsibility": "Owner chooses any necessary concrete restricted distribution or other consequential scope change; no silent shrinking. Six-country website eligibility is not social containment."
+      "named_decision_responsibility": "Owner chooses any necessary concrete restricted distribution or other consequential scope change; no silent shrinking. Six-country website eligibility is not social containment.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 14,
+        "number": 10
+      },
+      "gate_input": [
+        {
+          "gate_id": "regions.eligibility",
+          "record": "rights/publication-contract.json",
+          "field": "metadata -> destinations[].{platform,account_id,visibility,distribution.{scope,territories,capability,applied}}"
+        },
+        {
+          "gate_id": "regions.eligibility",
+          "record": "rights/assets.json",
+          "field": "assets[].rights_scope; script_clearance.rights_scope"
+        }
+      ],
+      "helper_root": "publication_contract._Check.destinations / scope",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "unknown distribution (public/unlisted may be worldwide)",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "actual account geoblock capability not proved",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "saved geoblock not bound to exact package/account/territories",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "rights scope incompatible with actual distribution when recorded as FAIL",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Six website countries do not limit social visibility. Per-title actual social assessment lives in retrospective.social_reach and must be copied/bound to actual destination records only when substantiated. No worldwide acceptance or new owner quote is invented."
     },
     {
       "number": 11,
-      "id": "LC-11",
+      "id": "PC-11",
       "mapped_obligation": "Keep immutable candidate-bound evidence",
       "existing_gates": [
         "prove.verdict",
@@ -192,11 +631,47 @@
       ],
       "code_responsibility": "Hash every relevant input, decision and output; invalidate affected decisions after changes and prevent unverified records from becoming release PASS.",
       "record_responsibility": "Per-title source/licence snapshots, generation receipts, asset hashes, rights classes, credits, disclosure, fact citations and final-master clearance.",
-      "named_decision_responsibility": "Principal maintains records; named reviewers sign actual decisions. Full third-party snapshots stay private; Git stores sanitized catalogue metadata and hashes."
+      "named_decision_responsibility": "Principal maintains records; named reviewers sign actual decisions. Full third-party snapshots stay private; Git stores sanitized catalogue metadata and hashes.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 15,
+        "number": 11
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "release/decision-<hash>.json",
+          "field": "decision_sha256; evidence_sha256; film.sha256"
+        },
+        {
+          "gate_id": "prove.verdict",
+          "record": ".local/release-evidence/",
+          "field": "documentary blobs; manifest; decisions/<decision_sha256>.json receipt"
+        }
+      ],
+      "helper_root": "releasegate.seal_evidence / verify_evidence_bundle / verify_decision",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "sealed documentary evidence package is absent or altered",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "evidence changed since the decision (stale)",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Content addressing/read-only local snapshots detect alteration, not provider WORM or independently authenticated signatures. Large media retained by hash references; documentary origin snapshots stay ignored/private."
     },
     {
       "number": 12,
-      "id": "LC-12",
+      "id": "PC-12",
       "mapped_obligation": "Detect changes and operate the post-publication lifecycle",
       "existing_gates": [
         "prove.verdict",
@@ -213,11 +688,68 @@
       ],
       "code_responsibility": "Compare terms/policy and candidate revisions before publication; route material changes, claims and corrections for reassessment.",
       "record_responsibility": "Freshness check, licence/policy changes, claim/takedown intake, material corrections and affected-version linkage.",
-      "named_decision_responsibility": "Root coordinates review and affected future holds; preserve valid unchanged evidence. Do not autonomously dispute, delete or republish on a stale inference."
+      "named_decision_responsibility": "Root coordinates review and affected future holds; preserve valid unchanged evidence. Do not autonomously dispute, delete or republish on a stale inference.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 16,
+        "number": 12
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "monitoring -> events; receipt.{checked_at,valid_until,sources,recurrence,events_sha256,payload_sha256_by_target}"
+        },
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/publication-events.jsonl",
+          "field": "kind; state; review; resolution; previous_sha256; event_sha256"
+        },
+        {
+          "gate_id": "disclosure.attribution",
+          "record": "rights/publication-contract.json",
+          "field": "policies[].{snapshot,fetched_at,revalidated_at,valid_until,revalidate_within_days}"
+        }
+      ],
+      "helper_root": "publication_contract._Check.monitoring / policies; releasegate.revalidate_sources / record_compliance_event / publication_guard",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "publication monitor/event intake receipt missing",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "recurring monitor cadence/next due/arming not evidenced",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "publication evidence expired during transfer",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "open",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "confirmed_violation",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Actual monitoring methods, limitations and recurrence required; declared plan is not observed monitoring. External claims/corrections require reviewed lawful disposition, not automatic disputes."
     },
     {
       "number": 13,
-      "id": "LC-13",
+      "id": "PC-13",
       "mapped_obligation": "Do not invent disputes or exclusive ownership authority",
       "existing_gates": [
         "script.ownership",
@@ -226,11 +758,63 @@
       ],
       "code_responsibility": "Require explicit authority and supporting evidence for disputes, counter-notices and exclusive ownership claims.",
       "record_responsibility": "Claim scope, platform notice, evidence-backed disposition and named authority for any requested consequential response.",
-      "named_decision_responsibility": "Owner authorizes actual dispute/counter-notice actions; a named rights reviewer assesses the basis. Do not treat every tracking/monetizing claim as infringement or a strike."
+      "named_decision_responsibility": "Owner authorizes actual dispute/counter-notice actions; a named rights reviewer assesses the basis. Do not treat every tracking/monetizing claim as infringement or a strike.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 17,
+        "number": 13
+      },
+      "gate_input": [
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/publication-contract.json",
+          "field": "automatic_disputes:false; issues[]"
+        },
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/assets.json",
+          "field": "assets[].exclusive_claim; rights_reviews.exclusive_claims.result"
+        },
+        {
+          "gate_id": "assets.rights",
+          "record": "rights/publication-events.jsonl",
+          "field": "resolution; review.{lawful_disposition,reason,evidence}"
+        }
+      ],
+      "helper_root": "publication_contract._Check.run / inventory; releasegate.record_compliance_event",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "automatic disputes are forbidden: absent/unknown",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "event resolution lacks its own lawful disposition evidence",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "automatic disputes are forbidden: true",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        },
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "unsupported/inconsistent exclusive claim",
+          "condition_class": "literal_diagnostic_fragment"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "No automatic claim disputes/counter-notices. Undetermined/not-claimed exclusivity prohibits Content ID reference registration, unsupported all-rights-reserved credits, or rights claims against others; it need not block authorized nonexclusive production."
     },
     {
       "number": 14,
-      "id": "LC-14",
+      "id": "PC-14",
       "mapped_obligation": "Test fail-closed behavior with valid controls",
       "existing_gates": [
         "prove.verdict",
@@ -247,11 +831,43 @@
       ],
       "code_responsibility": "Run focused negative and positive tests for missing/stale inputs, unsupported ownership, unauthorized assets, incompatible commercial terms, territory/voice mismatch and missing disclosure.",
       "record_responsibility": "Adversarial results on the implemented version, including valid PD and non-exclusive commercial-use controls.",
-      "named_decision_responsibility": "Independent code reviewer verifies behavior. No fabricated PASS and no implementation-only test substitutes for final-content acceptance."
+      "named_decision_responsibility": "Independent code reviewer verifies behavior. No fabricated PASS and no implementation-only test substitutes for final-content acceptance.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 18,
+        "number": 14
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "code/test receipt for integrated exact SHA",
+          "field": "negative/positive cases; actual filesystem reader; boundary and offline transport probes"
+        }
+      ],
+      "helper_root": "tests.test_publication_contract / test_releasegate / test_youtube_release",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "Material untested boundary or failing required case: integration owner HOLD",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "Reproducible acceptance of known incompatible use: integration defect, no release",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Root owns actual suite receipts. This record-edit pass performs structural catalog/mapping checks only, not a claim those code suites passed or AV acceptance."
     },
     {
       "number": 15,
-      "id": "LC-15",
+      "id": "PC-15",
       "mapped_obligation": "Review the actual final release package independently",
       "existing_gates": [
         "prove.verdict",
@@ -263,13 +879,60 @@
       ],
       "code_responsibility": "Bind independent end-to-end review to the final video, audio, captions, thumbnail, title and description hashes for each destination composition.",
       "record_responsibility": "Actual complete playback/listening and packaging reviews; technical checks, samples, dry runs and intermediate scores remain separate evidence.",
-      "named_decision_responsibility": "Named independent reviewer records the actual review. Owner release authority remains separate; no new approval requirement is inferred for routine verification."
+      "named_decision_responsibility": "Named independent reviewer records the actual review. Owner release authority remains separate; no new approval requirement is inferred for routine verification.",
+      "owner_source": {
+        "path": "owner-requirements-20261218.md",
+        "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+        "line": 19,
+        "number": 15
+      },
+      "gate_input": [
+        {
+          "gate_id": "prove.verdict",
+          "record": "rights/publication-contract.json",
+          "field": "package.{video,audio,captions,thumbnail,title,description}; independent_review.{film_sha256,package_sha256,metadata_record_sha256,reviewed_payload_sha256,reviewed_role_sha256,coverage}"
+        },
+        {
+          "gate_id": "narration.verification",
+          "record": "rights/publication-contract.json",
+          "field": "audio_provenance -> actual take/segment/output binding"
+        }
+      ],
+      "helper_root": "publication_contract._Check.run / independent / audio; releasegate.verify_publication",
+      "hold_if": [
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "final review does not bind",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "full actual playback/listen coverage not established",
+          "condition_class": "literal_diagnostic_fragment"
+        },
+        {
+          "status": "HOLD",
+          "diagnostic_fragment": "audio provenance",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "fail_if": [
+        {
+          "status": "FAIL",
+          "diagnostic_fragment": "Recorded final-content rejection / FAIL review",
+          "condition_class": "labelled_semantic_or_dynamic_diagnostic_condition"
+        }
+      ],
+      "diagnostic_semantics": "Literal fragments or labelled semantic conditions; helper emits gate status/open strings, not PC error codes. No new machine codes are claimed.",
+      "until_implemented": "HOLD affected delivery while any material mandatory condition remains unenforced or unsubstantiated. Code-field presence is not title acceptance.",
+      "implementation_observation": "INPUT_FIELDS_OBSERVED_NOT_INDEPENDENT_TEST_ACCEPTANCE",
+      "review_scope": "Review actual final video/audio plus captions/thumbnail/title/description. Independent qualified multimodal review is allowed unless frozen contract requires human-only; dry-run/intermediate/technical test results are not actual acceptance."
     }
   ],
   "rights_disposition_model": {
     "commercial_use_authority": [
-      "permitted",
-      "forbidden",
+      "yes",
+      "no",
       "unverified"
     ],
     "infringement_risk": [
@@ -283,12 +946,12 @@
       "unverified"
     ],
     "exclusive_copyright": [
-      "substantiated_for_claim",
+      "supported",
       "not_claimed",
-      "undetermined",
-      "contradicted"
+      "unknown",
+      "unsupported"
     ],
-    "rule": "A provider output assignment is not statutory copyright subsistence or a non-infringement guarantee. A PD original needs no economic-copyright licence. Undetermined exclusivity is not automatically a release blocker when no exclusive claim/contract depends on it."
+    "rule": "Store commercial_use=yes/no (unknown/missing => HOLD), rights_reviews decisions and exclusive_claim bool separately. Unknown statutory copyright subsistence with no claim is recorded exclusive_claim=false/result=not_claimed; it is not an assertion of exclusivity. No Content ID registration, unsupported all-rights-reserved notice or claims against others without authority."
   },
   "verdict_semantics": {
     "PASS": "All existing mandatory gates are current and satisfied for the exact candidate and intended delivery; this package issues no such decision.",
@@ -311,7 +974,7 @@
     },
     {
       "case": "Ordinary Anthropic consumer/API ambiguity with both use authorities evidenced",
-      "expected": "No mode-only blocker; preserve actual applicable compliance conditions."
+      "expected": "No mode-only blocker if applicable generation-time terms for the ordinary modes and actual compliance conditions are evidenced; current terms reading alone does not prove that historical premise."
     },
     {
       "case": "AI exclusivity undetermined, not claimed or contractually required",
@@ -338,5 +1001,106 @@
       "expected": "Never substitute for real final AV acceptance."
     }
   ],
-  "implementation_status": "Root owns implementation, test execution, independent code review and integration; this data package does not claim those are done."
+  "implementation_status": "Current helper fields are observed in the working tree, not a claim all code is committed/tested or any title passed. Root owns authoritative integration, test receipts and release state.",
+  "owner_source": {
+    "path": "production/audiovisual/compliance/owner-requirements-20261218.md",
+    "sha256": "7ba2ca97ab40c1ac63b16487930ada8823ade3224f35254a69e28a10147ff326",
+    "kind": "VERBATIM_OWNER_INSTRUCTIONS_SUPPLIED_BY_ROOT_INTEGRATION",
+    "requirements": 15
+  },
+  "code_observation": {
+    "at_utc": "2026-12-18T07:10:22.805836+00:00",
+    "base_head": "1813d1c8b82db877b996d35d4d51eb79a9e129db",
+    "files": [
+      {
+        "path": "skills/earnalism-audiovisual/software/eav/publication_contract.py",
+        "sha256": "719c75826f8183a4745332a8e6ba087062fb4ff88bca3bcf11aa07f7bb8412de"
+      },
+      {
+        "path": "skills/earnalism-audiovisual/software/eav/releasegate.py",
+        "sha256": "ee98409c592fe977ec8159b1f56472560d0d3fc1ca4722d370ec2671ea77f3fa"
+      }
+    ],
+    "limit": "Read-only field inspection; root may change these files after this observation. Revalidate hashes before treating map as current."
+  },
+  "one_door": {
+    "entry_point": "releasegate.verify_publication",
+    "binds": [
+      "exact final master",
+      "actual destination platform/account",
+      "actual metadata payload",
+      "all six final package role hashes",
+      "current evidence/policy/deadline"
+    ],
+    "manual_boundary": "social.manual_export; packaging.manual_export; promo.manual_export; CLI must explicitly invoke final boundary, drafts remain preparatory",
+    "canonical_policy": "releasegate.find_repo_root uses module-owned trusted repository; @repo/contracts/publication-policy.json hash in evidence_sha256",
+    "open_integration": "Root must independently verify all actual publication/manual entry paths in integrated code; method existence is not proof caller hooks execute."
+  },
+  "named_review_procedures": {
+    "representation": {
+      "gate": "prove.verdict",
+      "wrapper": "rights/publication-contract.json -> context.<topic>",
+      "evidence_record_fields": [
+        "film_sha256",
+        "package_sha256",
+        "communities_and_practices",
+        "period_and_geography",
+        "reviewer",
+        "qualification_or_relevant_experience",
+        "sources",
+        "findings",
+        "required_changes",
+        "disposition",
+        "at_utc"
+      ],
+      "triggers": [
+        "literary/folk/mythological/religious representation",
+        "historical class/caste/customs",
+        "identifiable persons/privacy/defamation",
+        "children, injury, death or sexual content",
+        "specific communities, locations or contested factual depiction"
+      ],
+      "criterion": "No demeaning stereotype, misleading invented history/fact or unsafe child depiction; distinguish narrative tradition/reconstruction from factual assertions. Review actual candidate and escalate material unresolved matters. Named reviewer must explain relevant competence; no named PASS is invented here.",
+      "machine_limit": "Current helper checks context decision/evidence wrapper, not the semantic record schema or reviewer qualifications."
+    },
+    "source_author_and_marketing": {
+      "gate": "script.ownership; prove.verdict; disclosure.attribution",
+      "wrapper": "rights/script-clearance.json source_record/new_matter and rights/publication-contract.json context.cultural/ethics evidence plus exact title/description review",
+      "fields": [
+        "exact_source_and_adapted_script_hashes",
+        "author_attribution",
+        "territories",
+        "moral_rights_basis_and_limits",
+        "omissions_additions_translations",
+        "faithful_complete_abridged_claims",
+        "reviewer_and_qualification",
+        "sources",
+        "findings",
+        "disposition"
+      ],
+      "criterion": "Economic-term expiry alone does not clear attribution/integrity. A named source/rights reviewer checks relevant surviving moral rights and actual omissions/additions; an editor verifies complete/faithful/abridged wording against exact adaptation. Never infer fidelity from 32 retained paragraphs or normalized text identity alone. Unresolved material attribution/integrity or misleading marketing => HOLD; proven violation => FAIL.",
+      "specific_source": "PH IP Code193.1/198.1 attribution persists; other territories require their relevant primary moral-rights provisions, including India s57 (not yet archived in this evidence set)."
+    },
+    "institutional_origin": {
+      "gate": "disclosure.attribution plus assets.rights",
+      "source_id": "nasa-media-guidelines",
+      "required": "Credit exact NASA source/third-party contributors truthfully; identify Earnalism rendering/AI transformations as such. Review final credits and no NASA endorsement implication. Suggested explicit line: NASA does not endorse this production. This line is a house implementation control, not a claim NASA mandates exact words.",
+      "machine_limit": "Current helper hashes disclosure/metadata reviews and asset-origin declarations; no dedicated NASA-wording parser is claimed. Required judgment remains HOLD until exact final credits are reviewed."
+    }
+  },
+  "decision_wrapper_rule": {
+    "helper": "publication_contract._Check.decision",
+    "HOLD": [
+      "no typed decision",
+      "missing, unknown or held status",
+      "reviewer/date incomplete",
+      "no evidence",
+      "unresolved items or malformed open list",
+      "N/A requires applicability, reason and evidence"
+    ],
+    "FAIL": [
+      "recorded violation/failure"
+    ],
+    "limit": "Reviewer identity/qualification and semantic truth are recorded judgments, not authenticated by this parser. General PASS decisions do not automatically require a reason field; topic-specific requirements must be explicit."
+  }
 }

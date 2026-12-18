@@ -157,23 +157,23 @@ class OriginTests(Base):
 
     def test_other_rows_judge_as_before_and_rules_moved_on(self):
         doc = self.decide()
-        self.assertEqual(doc["tool"]["rules"], 2)
+        self.assertEqual(doc["tool"]["rules"], rg.RULES)
         self.assertEqual(self.gate(doc, "assets.rights")["status"], "PASS")   # a visual row with neither new field
         self.t.assets["assets"][0].update(ai_generated=True)                  # a model's picture needs them too
         self.t.save()
         self.assertEqual(self.gate(self.decide(write=False), "assets.rights")["status"], "HOLD")
 
-    def test_the_earth_titles_present_assets_file_still_loads_and_its_visual_rows_are_unchanged(self):
-        doc = json.loads(EARTH.read_text(encoding="utf-8"))
+    def test_stable_fixture_rows_preserve_legacy_visual_handling_and_require_ai_origin(self):
+        # Deliberately independent of the live Earth's evolving rights records.
+        from tests.test_releasegate import Title
         with tempfile.TemporaryDirectory() as tmp:
-            from tests.test_releasegate import Title
             t = Title(tmp)
             reader = rg._Reader(t.root, t.repo)
-            for row in doc["assets"]:
+            for row in (t.asset("licensed-data", "data"), t.asset("generated-picture", "visual", ai_generated=True)):
                 status, opens = rg._asset_problems(reader, row)
-                if row["kind"] in ("data", "font", "visual") and row["ai_generated"] is False:
+                if row["ai_generated"] is False:
                     self.assertNotIn("origin", " ".join(opens), row["id"])
-                if row["ai_generated"] is True:
+                else:
                     self.assertIn("origin is not stated", " ".join(opens), row["id"])
 
 

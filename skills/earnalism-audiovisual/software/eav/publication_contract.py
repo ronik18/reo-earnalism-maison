@@ -1,0 +1,1026 @@
+"""Private read-only helper for releasegate's EXISTING eleven gates, not another
+verdict, ledger, controller, legal opinion or permission to publish. Combine its
+contributions by worst status with baseline prove/releasegate; baseline human-only
+requirements are never relaxed. No HTTP, subprocess, credentials or source writes.
+
+API: evaluate(reader, film_sha, active_regions, now=None). Reader has path/note/json/
+seen as in releasegate. now accepts an aware UTC datetime or ISO8601 UTC string.
+Malformed inputs HOLD rather than raise; confirmed FAIL is not downgraded by later
+malformation. Reader.seen bookkeeping is the only intentional mutation.
+
+Input rights/publication-contract.json (eav.publication-contract/1) references:
+- package: exactly video/audio/captions/thumbnail/title/description refs {path,sha256};
+  video/audio carry measured duration_s; optional language/format/mime are preserved.
+- metadata: a file ref (eav.publication-metadata/1) with film_sha256, role_sha256 for
+  all four non-AV roles, artifact_metadata for stated dispatch attributes and
+  destinations. Each destination has platform, account_id, visibility and payload.
+  payload is the actual flat upload metadata: YouTube's exact eight youtube_release
+  fields, not this evidence wrapper. Instagram caption spans explicitly identify
+  title/description text; adapter-specific request validation is not invented here.
+- inventory: a ref (eav.publication-inventory/1) binding film/package hashes, all used
+  canonical ledger IDs/files/dependencies and six role roots. A role root must bind
+  that final artifact's actual hash. Independent completeness review is mandatory.
+- assets_record/script_clearance: hash-bound existing rights/assets.json and
+  rights/script-clearance.json, which remain the authoritative licensing records.
+  Rights approvals bind current asset/licence/scope hashes; licence_evidence records
+  URL, issuer, fetched_at, full_text_verified and version. Generated material binds
+  effective terms and actual provider/model/version/plan/date/entitlement. Derived
+  non-AI material needs tool/version/upstream creation provenance too.
+- source_record in existing clearance for PD/licensed adaptation: exact edition,
+  language/translation, term and first-publication proof, AV basis, new-matter and
+  illustrations dispositions, linked scope. Licensed translation needs documented
+  translation AND audiovisual_adaptation actions. PD needs term evidence, not an
+  invented permission grant. Original scripts use original_provenance with a
+  creation/commission receipt and bound benchmark-attributes/no-copy comparison.
+- audio_provenance: eav.master-audio-extraction/1, actual input/output file hashes,
+  decoded master/extracted PCM equality, measured sample/duration provenance and a
+  bound extraction-verification decision; arbitrary separately supplied audio fails.
+- acceptance_contract: hash-bound existing prove contract; explicit human-only
+  requirements are honored. An independent person OR a capability-validated exact
+  multimodal reviewer may review all six components with actual full AV coverage.
+  Frame sampling or metrics cannot substitute for full playback/listening/analysis.
+- categories/editorial/context/policies/issues: dated hash-bound decisions and fresh
+  authoritative policy-body receipts. The 30-day ceiling is an engineering bound,
+  not a platform rule. N/A needs a reason and evidence. Assessment-only regional
+  coverage yields HOLD globally; an evidenced incompatible licence limit FAILs.
+- monitoring pins rights/publication-events.jsonl and an eav.publication-monitor/1
+  receipt for every release-ready delivery, including private upload. It binds the
+  exact film, payload hashes and event bytes, checked_at/valid_until, actual source
+  receipts/limitations and evidenced recurring mechanism/cadence/next_due. Chained
+  event rows reduce to the latest state per issue only after verification; lawful
+  resolutions need their own proof. Root owns rollback checkpoint/event intake.
+
+Decision shape: {status:PASS|HOLD|FAIL|N/A,by,at:UTC,evidence:[ref],open:[],reason}.
+Final independent_review binds film/package/metadata_record hashes, all role hashes
+and reviewed_payload_sha256 by platform:account. It must not be the producer. Model
+reviewers additionally bind a validated eav.reviewer-capability/1 record supporting
+full video/audio/image/text input, and actual full_video_analysis/full_audio_analysis.
+
+Output has gates, evidence_sha256, earliest valid_until and publication containing
+six verified artifacts, package_sha256, metadata_record_sha256 (wrapper file), targets
+[{platform,channel_id,metadata_sha256}], distribution and payload_sha256_by_target.
+metadata_sha256 ALWAYS hashes canonical actual destination.payload, never a wrapper;
+applied restriction evidence binds that digest without a hash cycle. Sole-target
+identity/digest is mirrored at top level; root selects a target for multiple targets.
+The canonical hash matches youtube_release: sorted JSON, compact separators,
+ensure_ascii=False, allow_nan=False. Package hash is canonical {role:actual SHA}.
+
+See tests/test_publication_contract.py and references/release-compliance.md. These are expressly synthetic syntax probes,
+not real permission, account status, reviewer capability or listening evidence. A
+pure reader cannot authenticate attestations, discover hidden assets or establish
+legal truth; those are required independently reviewed inputs, not inferred facts.
+"""
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import math
+import re
+from urllib.parse import urlsplit
+
+SCHEMA = "eav.publication-contract/1"
+GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership",
+         "assets.rights", "voice.licence", "music.licence", "sound.licence",
+         "narration.verification", "regions.eligibility", "disclosure.attribution")
+ROLES = ("video", "audio", "captions", "thumbnail", "title", "description")
+METADATA_ROLES = ROLES[2:]
+CATEGORIES = {"science", "hypothetical", "history", "literature", "philosophy", "mythology"}
+REPRESENTATION = {"science": "facts_with_uncertainty", "hypothetical": "counterfactual_with_assumptions",
+                  "history": "history_with_labelled_reconstruction", "literature": "fictional_adaptation",
+                  "philosophy": "attributed_argument_or_interpretation", "mythology": "identified_tradition_or_retelling"}
+CONTEXT = ("ethics", "privacy", "likeness", "cultural", "religion", "geography", "child_safety")
+ASSET_KINDS = {"script", "book", "translation", "dataset", "image", "footage", "font", "model", "texture", "weights", "software", "voice", "music", "sound", "thumbnail", "metadata", "visual", "data"}
+KIND_GATE = {"voice": "voice.licence", "music": "music.licence", "sound": "sound.licence"}
+RANK = {"PASS": 0, "HOLD": 1, "FAIL": 2}
+SHA = re.compile(r"^[0-9a-f]{64}$")
+REGION = re.compile(r"^[A-Z]{2}$")
+MAX_POLICY_DAYS = 30
+
+
+def _hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def _time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return dt if dt.tzinfo is not None and dt.utcoffset() == timedelta(0) else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value) and value > 0
+
+
+class _Check:
+    def __init__(self, reader, film_sha, active, now):
+        self.reader, self.film_sha, self.active, self.now = reader, film_sha, active, now
+        self.ai_present = False
+        self.deadlines = []
+        self.human_only = False
+        self.required_sources = set()
+        self.gates = {g: {"status": "PASS", "open": [], "evidence": []} for g in GATES}
+        self.publication = {"artifacts": {}, "package_sha256": None, "metadata_sha256": None, "metadata_record_sha256": None, "distribution": [], "targets": [], "platforms": [], "platform": None, "channel_id": None}
+
+    def add(self, gid, reason, status="HOLD"):
+        g = self.gates[gid]
+        if RANK[status] > RANK[g["status"]]:
+            g["status"] = status
+        if reason not in g["open"]:
+            g["open"].append(reason)
+
+    def evidence(self, gid, path):
+        if path not in self.gates[gid]["evidence"]:
+            self.gates[gid]["evidence"].append(path)
+
+    def date(self, gid, value, label):
+        dt = _time(value)
+        if dt is None or dt > self.now:
+            self.add(gid, label + ": missing, future or non-UTC date")
+            return None
+        return dt
+
+    def ref(self, gid, ref, label):
+        if not isinstance(ref, dict) or not _text(ref.get("path")) or not isinstance(ref.get("sha256"), str) or not SHA.fullmatch(ref["sha256"]):
+            self.add(gid, label + ": no hash-bound file reference")
+            return None
+        path = ref["path"]
+        try:
+            ok = self.reader.note(path) and self.reader.seen.get(path) == ref["sha256"]
+        except Exception:
+            ok = False
+        if not ok:
+            self.add(gid, label + ": file missing/unreadable or hash changed")
+            return None
+        self.evidence(gid, path)
+        return ref["sha256"]
+
+    def doc(self, gid, ref, schema, label, exact_path=None):
+        if exact_path and (not isinstance(ref, dict) or ref.get("path") != exact_path):
+            self.add(gid, label + ": must reference " + exact_path)
+            return {}
+        if not self.ref(gid, ref, label):
+            return {}
+        try:
+            doc, _ = self.reader.json(ref["path"], schema)
+        except Exception:
+            doc = None
+        if not isinstance(doc, dict) or doc.get("schema") != schema or self.reader.seen.get(ref["path"]) != ref["sha256"]:
+            self.add(gid, label + ": malformed/schema mismatch")
+            return {}
+        return doc
+
+    def decision(self, gid, obj, label, na=False, current_expiry=True):
+        if not isinstance(obj, dict):
+            self.add(gid, label + ": no typed decision")
+            return False
+        st = obj.get("status")
+        if st == "FAIL":
+            self.add(gid, label + ": recorded violation/failure", "FAIL")
+        elif st not in ("PASS", "N/A"):
+            self.add(gid, label + ": missing, unknown or held status")
+        good = st == "PASS" or (na and st == "N/A")
+        if st == "N/A" and (not na or not _text(obj.get("reason"))):
+            self.add(gid, label + ": N/A requires applicability, reason and evidence")
+            good = False
+        if not _text(obj.get("by")) or not self.date(gid, obj.get("at"), label):
+            self.add(gid, label + ": reviewer/date incomplete")
+            good = False
+        ev = obj.get("evidence")
+        if not isinstance(ev, list) or not ev:
+            self.add(gid, label + ": no evidence")
+            good = False
+        else:
+            for i, ref in enumerate(ev):
+                if not self.ref(gid, ref, f"{label} evidence {i}"):
+                    good = False
+        if obj.get("open") != []:
+            self.add(gid, label + ": unresolved items or malformed open list")
+            good = False
+        if current_expiry and "valid_until" in obj:
+            self.deadline(gid, obj.get("valid_until"), label)
+        return good
+
+    def deadline(self, gid, value, label):
+        until = _time(value)
+        if until is None or until <= self.now:
+            self.add(gid, label + ": missing/expired UTC validity deadline")
+        if until is not None:
+            self.deadlines.append(until)
+        return until
+
+    def bytes(self, gid, ref, label):
+        if not self.ref(gid, ref, label):
+            return None
+        try:
+            raw = self.reader.path(ref["path"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+                raise ValueError("file changed")
+            return raw
+        except Exception:
+            self.add(gid, label + ": unreadable or changed bytes")
+            return None
+
+    def scope(self, obj, distribution, label):
+        gid = "regions.eligibility"
+        if not isinstance(obj, dict):
+            self.add(gid, label + ": rights distribution scope is unknown")
+            return
+        reviewed = self.decision(gid, obj.get("review"), label + " scope")
+        scope = obj.get("scope")
+        if obj.get("basis") not in ("assessment_coverage", "licence_limit"):
+            self.add(gid, label + ": scope evidence basis unknown")
+        areas = obj.get("territories")
+        platforms = obj.get("platforms")
+        if not isinstance(platforms, list) or not platforms or any(p not in ("youtube", "instagram") for p in platforms):
+            self.add(gid, label + ": licensed/cleared publication platforms unknown")
+        elif any(d["platform"] not in platforms for d in distribution):
+            self.add(gid, label + ": rights do not cover a destination platform", "FAIL" if reviewed and obj.get("basis") == "licence_limit" else "HOLD")
+        if scope == "WORLDWIDE" and areas == []:
+            return
+        if scope != "LIMITED" or not self.regions(areas):
+            self.add(gid, label + ": worldwide rights not established")
+            return
+        for d in distribution:
+            if d["scope"] == "WORLDWIDE" or not set(d["territories"]).issubset(areas):
+                self.add(gid, label + ": rights do not cover the actual publication scope", "FAIL" if reviewed and obj.get("basis") == "licence_limit" else "HOLD")
+
+    @staticmethod
+    def regions(value):
+        return isinstance(value, list) and bool(value) and all(isinstance(x, str) and REGION.fullmatch(x) for x in value) and len(value) == len(set(value))
+
+    def independent(self, obj, producer, label):
+        good = self.decision("prove.verdict", obj, label)
+        if not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
+            self.add("prove.verdict", label + ": independent reviewer distinct from producer required")
+            return False
+        if obj.get("kind") == "person":
+            return good
+        if obj.get("kind") != "multimodal_model" or self.human_only:
+            self.add("prove.verdict", label + ": reviewer type unvalidated or existing contract requires a person")
+            return False
+        cap = self.doc("prove.verdict", obj.get("capability"), "eav.reviewer-capability/1", label + " capability")
+        self.decision("prove.verdict", cap.get("validation"), label + " capability validation")
+        required = {"video", "audio", "image", "text"}
+        modes = cap.get("modalities")
+        if cap.get("reviewer_id") != obj["by"] or not isinstance(modes, list) or not required.issubset(modes):
+            self.add("prove.verdict", label + ": capability lacks actual full AV/image/text inputs")
+        for key in ("provider", "model", "version"):
+            if not _text(obj.get(key)) or obj[key] != cap.get(key) or obj[key].casefold() in ("unknown", "latest", "main"):
+                self.add("prove.verdict", label + ": model identity/version not capability-bound")
+        if cap.get("full_video_input") is not True or cap.get("full_audio_input") is not True:
+            self.add("prove.verdict", label + ": capability supports only sampled or incomplete AV")
+        # Reuse the integration owner's existing capability policy; a title-local
+        # self-declared model capability is never enough to accept the final film.
+        policy, error = self.reader.json("@repo/skills/earnalism-audiovisual/references/provider-spend-policy.json", "eav.provider-spend-policy/1")
+        rv = (((policy or {}).get("providers") or {}).get(obj.get("provider")) or {}).get("review")
+        entry = ((rv or {}).get("models") or {}).get(obj.get("model")) if isinstance(rv, dict) else None
+        if (error or not isinstance(rv, dict) or (rv.get("capability_gate") or {}).get("enforced") is not True
+                or not isinstance(entry, dict) or entry.get("ledger_model_version") != obj.get("version")):
+            self.add("prove.verdict", label + ": model/version absent from canonical capability policy")
+        else:
+            approved = entry.get("capability")
+            for mode in sorted(required):
+                control = approved.get(mode) if isinstance(approved, dict) else None
+                if (not isinstance(control, dict) or control.get("status") != "validated"
+                        or not control.get("relied_on_for") or not _text(control.get("record"))):
+                    self.add("prove.verdict", label + ": canonical known-answer capability missing for " + mode)
+                    continue
+                ref = {"path": "@repo/" + control["record"], "sha256": control.get("record_sha256")}
+                body = self.bytes("prove.verdict", ref, label + " canonical " + mode + " controls")
+                if not isinstance(body, bytes) or str(obj.get("model")).encode() not in body:
+                    self.add("prove.verdict", label + ": canonical control evidence does not bind the reviewed model")
+        return good
+
+    def run(self):
+        try:
+            pub, _ = self.reader.json("rights/publication-contract.json", SCHEMA)
+        except Exception:
+            pub = None
+        if not isinstance(pub, dict) or pub.get("schema") != SCHEMA:
+            for gid in GATES:
+                self.add(gid, "publication contract missing or malformed")
+            return
+        for gid in GATES:
+            self.evidence(gid, "rights/publication-contract.json")
+        if not isinstance(self.film_sha, str) or not SHA.fullmatch(self.film_sha) or pub.get("film_sha256") != self.film_sha:
+            for gid in GATES:
+                self.add(gid, "publication contract does not bind this exact master")
+        if not self.regions(self.active):
+            self.add("regions.eligibility", "active website regions malformed (not social distribution scope)")
+        if not _text(pub.get("producer")):
+            self.add("prove.verdict", "producer identity missing")
+        self.issues(pub.get("issues"))
+        if pub.get("automatic_disputes") is not False:
+            self.add("assets.rights", "automatic disputes are forbidden", "FAIL" if pub.get("automatic_disputes") is True else "HOLD")
+        package = pub.get("package")
+        if not isinstance(package, dict) or set(package) != set(ROLES):
+            self.add("prove.verdict", "package must contain exactly six roles")
+            package = package if isinstance(package, dict) else {}
+        hashes = {}
+        for role in ROLES:
+            h = self.ref("prove.verdict", package.get(role), "package " + role)
+            if h:
+                hashes[role] = h
+                artifact = {"path": package[role]["path"], "sha256": h}
+                for key in ("duration_s", "language", "format", "mime"):
+                    if key in package[role]:
+                        value = package[role][key]
+                        if (key == "duration_s" and not _number(value)) or (key != "duration_s" and not _text(value)):
+                            self.add("prove.verdict", role + ": malformed stated artifact " + key)
+                        else:
+                            artifact[key] = value
+                self.publication["artifacts"][role] = artifact
+        if hashes.get("video") != self.film_sha:
+            self.add("prove.verdict", "package video differs from the exact master")
+        package_sha = _hash(hashes) if len(hashes) == len(ROLES) else None
+        self.publication["package_sha256"] = package_sha
+        meta = self.doc("disclosure.attribution", pub.get("metadata"), "eav.publication-metadata/1", "metadata")
+        meta_sha = (pub.get("metadata") or {}).get("sha256") if meta else None
+        self.publication["metadata_record_sha256"] = meta_sha
+        if meta.get("film_sha256") != self.film_sha or meta.get("role_sha256") != {k: hashes.get(k) for k in METADATA_ROLES}:
+            self.add("disclosure.attribution", "metadata does not bind current master and all four metadata role hashes")
+        expected_attributes = {r: {k: v for k, v in artifact.items() if k in ("language", "format", "mime")} for r, artifact in self.publication["artifacts"].items() if any(k in artifact for k in ("language", "format", "mime"))}
+        if meta.get("artifact_metadata", {}) != expected_attributes:
+            self.add("disclosure.attribution", "caption language/format or thumbnail MIME differs from hashed metadata")
+        destinations = self.destinations(meta, package)
+        self.publication["distribution"] = destinations
+        self.publication["targets"] = [{"platform": d["platform"], "channel_id": d["account_id"], "metadata_sha256": d["metadata_sha256"]} for d in destinations]
+        payload_hashes = {d["platform"] + ":" + d["account_id"]: d["metadata_sha256"] for d in destinations}
+        self.publication["payload_sha256_by_target"] = payload_hashes
+        self.publication["platforms"] = sorted({d["platform"] for d in destinations})
+        if len(destinations) == 1:
+            self.publication["platform"] = destinations[0]["platform"]
+            self.publication["channel_id"] = destinations[0]["account_id"]
+            self.publication["metadata_sha256"] = destinations[0]["metadata_sha256"]
+        self.policies(pub.get("policies"), meta.get("destinations"))
+        self.monitoring(pub.get("monitoring"), payload_hashes)
+        self.audio(pub.get("audio_provenance"), package)
+        contract = self.doc("prove.verdict", pub.get("acceptance_contract"), "eav.prove-contract/1", "acceptance contract")
+        self.human_only = contract.get("human_only_review") is True or (isinstance(contract.get("review_requirements"), dict) and contract["review_requirements"].get("human_only") is True) or any(isinstance(row, dict) and row.get("mandatory") is True and row.get("human_only") is True for row in contract.get("requirements", []) if isinstance(contract.get("requirements"), list))
+        assets = self.doc("assets.rights", pub.get("assets_record"), "eav.asset-rights/1", "asset ledger", "rights/assets.json")
+        clearance = self.doc("script.ownership", pub.get("script_clearance"), "eav.script-clearance/1", "script clearance", "rights/script-clearance.json")
+        self.script(clearance, destinations)
+        bom = self.doc("assets.rights", pub.get("inventory"), "eav.publication-inventory/1", "inventory")
+        self.inventory(bom, assets, hashes, package_sha, pub.get("producer"), destinations)
+        description_bytes = self.bytes("disclosure.attribution", package.get("description"), "final description credits")
+        description_text = description_bytes.decode("utf-8") if isinstance(description_bytes, bytes) else ""
+        used_ids = {row.get("id") for row in bom.get("assets", []) if isinstance(row, dict)}
+        for asset in assets.get("assets", []) if isinstance(assets.get("assets"), list) else []:
+            if not isinstance(asset, dict) or asset.get("id") not in used_ids:
+                continue
+            credit = asset.get("attribution")
+            if credit and (not isinstance(credit, str) or credit not in description_text):
+                self.add("disclosure.attribution", str(asset.get("id")) + ": required credit missing from actual final description")
+            credits = asset.get("required_credits", [])
+            if not isinstance(credits, list):
+                self.add("disclosure.attribution", str(asset.get("id")) + ": required credits must be a placement list")
+                credits = []
+            for required in credits:
+                if (not isinstance(required, dict) or not _text(required.get("text"))
+                        or required.get("placement") not in ("description", "on_screen")):
+                    self.add("disclosure.attribution", "required credit text/placement malformed")
+                    continue
+                if required["placement"] == "description" and required["text"] not in description_text:
+                    self.add("disclosure.attribution", "required final-description credit absent")
+                if required["placement"] == "on_screen":
+                    final_review = pub.get("independent_review") or {}
+                    observations = final_review.get("credit_observations", []) if isinstance(final_review, dict) else []
+                    if not isinstance(observations, list) or not any(isinstance(o, dict)
+                            and o.get("text") == required["text"] and o.get("asset_sha256") == asset.get("sha256")
+                            and o.get("film_sha256") == self.film_sha and o.get("all_required_frames") is True
+                            and o.get("used_in") == asset.get("used_in") for o in observations):
+                        self.add("disclosure.attribution", "required on-screen credit/caption lacks exact-master all-required-frames review")
+            url = asset.get("source_url")
+            host = urlsplit(url).hostname if isinstance(url, str) else None
+            if asset.get("agency") == "NASA" or host == "nasa.gov" or host and host.endswith(".nasa.gov"):
+                disclaimer = asset.get("non_endorsement")
+                self.decision("disclosure.attribution", disclaimer, "NASA attribution/non-endorsement and authentic/derived representation")
+                if (not isinstance(disclaimer, dict) or not _text(disclaimer.get("line"))
+                        or disclaimer["line"] not in description_text or disclaimer.get("package_sha256") != package_sha):
+                    self.add("disclosure.attribution", "NASA use requires the reviewed non-endorsement/representation line in this exact package")
+        if re.search(r"all\s+rights\s+reserved|exclusiv(?:e|ely)\s+owned", description_text, re.I):
+            claims = pub.get("copyright_notice_review")
+            self.decision("script.ownership", claims, "scoped copyright notice")
+            if not isinstance(claims, dict) or claims.get("package_sha256") != package_sha or claims.get("unsupported_exclusive_claims") is not False:
+                self.add("script.ownership", "broad ownership notice lacks exact-package, supported scope assessment")
+        if pub.get("content_id_registration") is True or pub.get("automated_rights_claims") is True:
+            self.add("assets.rights", "Content ID registration/automated claims require a separate supported authority and implemented route; no automatic action is authorized")
+        for d in meta.get("destinations", []) if isinstance(meta.get("destinations"), list) else []:
+            check = ((d.get("checks") or {}).get("ai_disclosure") or {}) if isinstance(d, dict) else {}
+            if check.get("uses_ai") is not self.ai_present:
+                self.add("disclosure.attribution", "AI assessment contradicts the used-asset provenance", "FAIL" if check.get("uses_ai") is False and self.ai_present else "HOLD")
+        cats = pub.get("categories")
+        if not isinstance(cats, list) or not cats or any(c not in CATEGORIES for c in cats) or len(cats) != len(set(cats)):
+            self.add("script.facts", "editorial categories malformed or absent")
+            cats = []
+        editorial = pub.get("editorial")
+        for category in cats:
+            assessment = editorial.get(category) if isinstance(editorial, dict) else None
+            self.decision("script.facts", assessment, category + " editorial review")
+            if not isinstance(assessment, dict) or assessment.get("representation") != REPRESENTATION[category]:
+                self.add("script.facts", category + ": facts, assumptions, reconstruction, tradition or fiction not distinguished")
+                continue
+            sources = assessment.get("source_citations")
+            if not isinstance(sources, list) or not sources:
+                self.add("script.facts", category + ": source citations missing")
+            else:
+                for source in sources:
+                    self.ref("script.facts", source, category + " factual/source citation")
+            self.ref("script.facts", assessment.get("audience_signposting"), category + " viewer-facing representation/signposting review")
+        context = pub.get("context")
+        for topic in CONTEXT:
+            self.decision("prove.verdict", context.get(topic) if isinstance(context, dict) else None, topic + " context review", na=True)
+        review = pub.get("independent_review")
+        self.independent(review, pub.get("producer"), "final package review")
+        if not isinstance(review, dict):
+            return
+        for field, expected in (("film_sha256", self.film_sha), ("package_sha256", package_sha), ("metadata_record_sha256", meta_sha), ("reviewed_payload_sha256", payload_hashes), ("reviewed_role_sha256", hashes)):
+            if expected is None or review.get(field) != expected:
+                self.add("prove.verdict", "final review does not bind " + field)
+        coverage = review.get("coverage")
+        for role, method in (("video", "full_playback"), ("audio", "full_listen")):
+            declared = package.get(role)
+            duration = declared.get("duration_s") if isinstance(declared, dict) else None
+            c = coverage.get(role) if isinstance(coverage, dict) else None
+            if review.get("kind") == "multimodal_model":
+                method = "full_video_analysis" if role == "video" else "full_audio_analysis"
+            if not _number(duration) or not isinstance(c, dict) or c.get("method") != method or c.get("duration_s") != duration or not _number(c.get("observed_s")) or c["observed_s"] < duration:
+                self.add("prove.verdict", role + ": full actual playback/listen coverage not established")
+
+    def destinations(self, meta, package):
+        ds = meta.get("destinations")
+        out, seen = [], set()
+        if not isinstance(ds, list) or not ds:
+            self.add("regions.eligibility", "no publication destinations")
+            return out
+        for d in ds:
+            if not isinstance(d, dict):
+                self.add("regions.eligibility", "malformed destination")
+                continue
+            platform, account = d.get("platform"), d.get("account_id")
+            if platform not in ("youtube", "instagram") or not isinstance(account, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", account) or (platform, account) in seen:
+                self.add("regions.eligibility", "unknown/duplicate platform or missing account")
+                continue
+            seen.add((platform, account))
+            payload_sha = self.payload(d, package)
+            visibility = d.get("visibility")
+            if visibility not in (("public", "unlisted", "private") if platform == "youtube" else ("public", "private")):
+                self.add("regions.eligibility", platform + ": unsupported visibility")
+            dist = d.get("distribution")
+            dist = dist if isinstance(dist, dict) else {}
+            scope, areas = dist.get("scope"), dist.get("territories")
+            if scope == "WORLDWIDE" and areas == []:
+                pass
+            elif scope == "RESTRICTED" and self.regions(areas):
+                cap, applied = dist.get("capability"), dist.get("applied")
+                self.decision("regions.eligibility", cap, platform + " geographic capability")
+                self.decision("regions.eligibility", applied, platform + " applied geographic restriction")
+                wanted = "youtube_content_manager" if platform == "youtube" else "platform_confirmed_geoblock"
+                if not isinstance(cap, dict) or cap.get("available") is not True or cap.get("kind") != wanted or cap.get("account_id") != account:
+                    self.add("regions.eligibility", platform + ": actual account geoblock capability not proved")
+                if not isinstance(applied, dict) or applied.get("account_id") != account or applied.get("film_sha256") != self.film_sha or applied.get("metadata_sha256") != payload_sha or applied.get("territories") != areas:
+                    self.add("regions.eligibility", platform + ": saved geoblock not bound to exact package/account/territories")
+            else:
+                self.add("regions.eligibility", platform + ": unknown distribution (public/unlisted may be worldwide)")
+                scope, areas = "WORLDWIDE", []
+            out.append({"platform": platform, "account_id": account, "visibility": visibility, "scope": "WORLDWIDE" if scope == "WORLDWIDE" else "RESTRICTED", "territories": areas, "metadata_sha256": payload_sha})
+            checks = d.get("checks") if isinstance(d.get("checks"), dict) else {}
+            for name in ("ai_disclosure", "audience", "age_restriction", "advertiser_suitability", "originality", "copyright_claims"):
+                gid = "script.originality" if name == "originality" else "assets.rights" if name == "copyright_claims" else "disclosure.attribution" if name in ("ai_disclosure", "audience", "age_restriction") else "prove.verdict"
+                obj = checks.get(name)
+                self.decision(gid, obj, platform + " " + name)
+                if not isinstance(obj, dict) or obj.get("payload_sha256") != payload_sha:
+                    self.add(gid, platform + " " + name + ": review not bound to the actual upload payload")
+            ai = checks.get("ai_disclosure")
+            if not isinstance(ai, dict) or type(ai.get("required")) is not bool or type(ai.get("selected")) is not bool or not _text(ai.get("reason")) or type(ai.get("uses_ai")) is not bool:
+                self.add("disclosure.attribution", platform + ": AI assessment needs typed uses_ai/required/selected and a reason")
+            elif ai["required"] and not ai["selected"]:
+                self.add("disclosure.attribution", platform + ": required AI disclosure omitted", "FAIL")
+            aud = checks.get("audience")
+            if (not isinstance(aud, dict) or aud.get("classification") not in ("general", "teen", "adult", "child_directed", "mixed_child_directed")
+                    or not _text(aud.get("reason"))):
+                self.add("disclosure.attribution", platform + ": per-video audience classification and rationale not stated")
+            age = checks.get("age_restriction")
+            if not isinstance(age, dict) or type(age.get("selected")) is not bool:
+                self.add("disclosure.attribution", platform + ": age restriction assessment not typed")
+            if platform == "youtube":
+                kids = checks.get("made_for_kids")
+                self.decision("disclosure.attribution", kids, "youtube made_for_kids")
+                if not isinstance(kids, dict) or kids.get("payload_sha256") != payload_sha:
+                    self.add("disclosure.attribution", "youtube audience review not bound to actual upload payload")
+                if not isinstance(kids, dict) or type(kids.get("selected")) is not bool:
+                    self.add("disclosure.attribution", "youtube: made_for_kids selection missing")
+                elif isinstance(aud, dict) and aud.get("classification") in ("general", "teen", "adult", "child_directed", "mixed_child_directed") and kids["selected"] != (aud["classification"] in ("child_directed", "mixed_child_directed")):
+                    self.add("disclosure.attribution", "youtube: child-directed decision contradicts upload setting", "FAIL")
+            requested = d.get("monetization_requested")
+            self.decision("prove.verdict", checks.get("monetization"), platform + " monetization", na=requested is False)
+            monetization = checks.get("monetization")
+            if not isinstance(monetization, dict) or monetization.get("payload_sha256") != payload_sha:
+                self.add("prove.verdict", platform + ": monetization review not payload-bound")
+            if type(requested) is not bool:
+                self.add("prove.verdict", platform + ": monetization action not stated")
+            elif requested:
+                m = checks.get("monetization")
+                if not isinstance(m, dict) or m.get("admitted") is not True or m.get("account_id") != account or not _text(m.get("program")):
+                    self.add("prove.verdict", platform + ": requested monetization lacks actual program/account admission")
+        return out
+
+    def payload(self, destination, package):
+        """Hash the exact dispatcher payload, never the evidence/review wrapper."""
+        gid, platform = "disclosure.attribution", destination.get("platform")
+        payload = destination.get("payload")
+        if not isinstance(payload, dict) or not payload:
+            self.add(gid, str(platform) + ": actual upload payload absent")
+            return None
+        digest = _hash(payload)
+        texts = {}
+        for role in ("title", "description"):
+            raw = self.bytes(gid, package.get(role), role + " actual text")
+            try:
+                texts[role] = raw.decode("utf-8") if raw is not None else None
+            except UnicodeError:
+                texts[role] = None
+                self.add(gid, role + ": text is not UTF-8")
+        checks = destination.get("checks") if isinstance(destination.get("checks"), dict) else {}
+        if platform == "youtube":
+            keys = {"title", "description", "categoryId", "defaultLanguage", "tags", "containsSyntheticMedia", "selfDeclaredMadeForKids", "privacyStatus"}
+            if set(payload) != keys:
+                self.add(gid, "youtube: payload differs from youtube_release metadata fields")
+            for role in texts:
+                if texts[role] is None or payload.get(role) != texts[role]:
+                    self.add(gid, "youtube: actual " + role + " text differs from upload payload")
+            for field, check in (("containsSyntheticMedia", "ai_disclosure"), ("selfDeclaredMadeForKids", "made_for_kids")):
+                reviewed = checks.get(check)
+                if type(payload.get(field)) is not bool or not isinstance(reviewed, dict) or payload[field] is not reviewed.get("selected"):
+                    self.add(gid, "youtube: " + field + " contradicts reviewed decision", "FAIL" if type(payload.get(field)) is bool and isinstance(reviewed, dict) and type(reviewed.get("selected")) is bool else "HOLD")
+            if payload.get("privacyStatus") != destination.get("visibility"):
+                self.add(gid, "youtube: actual privacy flag differs from reviewed visibility", "FAIL")
+            if not isinstance(payload.get("categoryId"), str) or not re.fullmatch(r"[0-9]+", payload["categoryId"]) or not isinstance(payload.get("defaultLanguage"), str) or not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", payload["defaultLanguage"]):
+                self.add(gid, "youtube: category/language absent or malformed")
+            tags = payload.get("tags")
+            if not isinstance(tags, list) or not tags or any(not _text(t) for t in tags):
+                self.add(gid, "youtube: explicit tags absent or malformed")
+            age = checks.get("age_restriction")
+            if isinstance(age, dict) and age.get("selected") is True:
+                applied = age.get("applied")
+                self.decision(gid, applied, "youtube actual age restriction")
+                if not isinstance(applied, dict) or applied.get("payload_sha256") != digest or applied.get("film_sha256") != self.film_sha:
+                    self.add(gid, "youtube: 18+ restriction is not applied by this upload payload")
+        elif platform == "instagram":
+            # Instagram dispatch validation remains the adapter's responsibility. Explicit
+            # caption spans bind both reviewed text files without inventing a separator.
+            caption, spans = payload.get("caption"), destination.get("caption_text_spans")
+            ranges = []
+            for role in texts:
+                span = spans.get(role) if isinstance(spans, dict) else None
+                if not isinstance(caption, str) or not isinstance(span, list) or len(span) != 2 or any(type(x) is not int for x in span) or not 0 <= span[0] < span[1] <= len(caption) or texts[role] is None or caption[span[0]:span[1]] != texts[role]:
+                    self.add(gid, "instagram: " + role + " is not bound to actual caption text")
+                else:
+                    ranges.append(span)
+            if len(ranges) == 2 and max(ranges[0][0], ranges[1][0]) < min(ranges[0][1], ranges[1][1]):
+                self.add(gid, "instagram: title/description caption bindings overlap")
+        return digest
+
+    def audio(self, ref, package):
+        gid = "narration.verification"
+        doc = self.doc(gid, ref, "eav.master-audio-extraction/1", "master audio extraction")
+        self.decision(gid, doc.get("verification"), "actual audio extraction verification")
+        video, audio = package.get("video"), package.get("audio")
+        if not isinstance(video, dict) or not isinstance(audio, dict):
+            self.add(gid, "package AV references incomplete")
+            return
+        for name, expected in (("video", video), ("audio", audio)):
+            value = doc.get(name)
+            if not isinstance(value, dict) or any(value.get(k) != expected.get(k) for k in ("path", "sha256")):
+                self.add(gid, name + ": extraction provenance not bound to exact package artifact")
+            self.ref(gid, value, name + " extraction input/output")
+        a, b = doc.get("master_pcm_sha256"), doc.get("extracted_pcm_sha256")
+        if not isinstance(a, str) or not SHA.fullmatch(a) or a != b or doc.get("method") != "decoded_master_audio" or not _text(doc.get("tool_version")):
+            self.add(gid, "audio is not a verified extraction of the exact master audio stream")
+        n, m, rate = doc.get("master_audio_samples"), doc.get("audio_samples"), doc.get("sample_rate_hz")
+        if type(n) is not int or n <= 0 or n != m or type(rate) is not int or rate <= 0:
+            self.add(gid, "master/extracted audio sample provenance missing or different")
+        else:
+            if not _number(audio.get("duration_s")) or abs(audio["duration_s"] - n / rate) > 1 / rate:
+                self.add(gid, "declared audio duration differs from verified sample provenance")
+        if doc.get("video_duration_s") != video.get("duration_s"):
+            self.add(gid, "declared video duration differs from extraction/probe provenance")
+        verification = doc.get("verification")
+        if not isinstance(verification, dict) or verification.get("film_sha256") != self.film_sha or verification.get("audio_sha256") != audio.get("sha256") or verification.get("master_pcm_sha256") != a:
+            self.add(gid, "audio verification decision not bound to master/extracted bytes")
+
+    def monitoring(self, obj, payload_hashes):
+        gid = "prove.verdict"
+        if not isinstance(obj, dict):
+            self.add(gid, "publication monitor/event intake receipt missing")
+            return
+        events = obj.get("events")
+        if not isinstance(events, dict) or events.get("path") != "rights/publication-events.jsonl":
+            self.add(gid, "monitor must pin rights/publication-events.jsonl")
+        raw = self.bytes(gid, events, "publication events")
+        if raw is not None:
+            try:
+                rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+                previous, ids, latest, kinds = "0" * 64, set(), {}, {}
+                for row in rows:
+                    if not isinstance(row, dict) or not _text(row.get("id")) or row["id"] in ids or not _text(row.get("issue_id")) or row.get("previous_sha256") != previous or row.get("event_sha256") != _hash({k: v for k, v in row.items() if k != "event_sha256"}):
+                        raise ValueError("event chain malformed")
+                    ids.add(row["id"])
+                    issue = row["issue_id"]
+                    if issue in kinds and kinds[issue] != row.get("kind"):
+                        raise ValueError("issue kind changed")
+                    kinds[issue] = row.get("kind")
+                    if row.get("state") == "resolved":
+                        review = row.get("review")
+                        if row.get("resolution") not in ("rights_verified", "withdrawn_by_claimant", "correction_verified", "nonmaterial_change_verified", "authorized_legal_disposition") or not isinstance(review, dict) or review.get("lawful_disposition") is not True or not _text(review.get("reason")) or not self.decision(gid, review, "lawful event resolution"):
+                            self.add(gid, "event resolution lacks its own lawful disposition evidence")
+                            previous = row["event_sha256"]
+                            continue
+                    latest[issue] = row
+                    previous = row["event_sha256"]
+                self.issues(list(latest.values()))
+                for row in rows:
+                    if not isinstance(row, dict) or not _text(row.get("id")):
+                        self.add(gid, "publication event id malformed")
+                    else:
+                        self.date(gid, row.get("at"), "publication event")
+                # Historical rollback detection still needs root's canonical checkpoint.
+                # This pure verifier validates the supplied append-only predecessor chain.
+            except (ValueError, UnicodeError):
+                self.add(gid, "publication event JSONL malformed")
+        receipt = self.doc(gid, obj.get("receipt"), "eav.publication-monitor/1", "monitor receipt")
+        self.decision(gid, receipt.get("review"), "monitor receipt review")
+        checked = self.date(gid, receipt.get("checked_at"), "monitor checked")
+        until = self.deadline(gid, receipt.get("valid_until"), "monitor")
+        if receipt.get("film_sha256") != self.film_sha or receipt.get("payload_sha256_by_target") != payload_hashes or receipt.get("events_sha256") != (events.get("sha256") if isinstance(events, dict) else None):
+            self.add(gid, "monitor receipt does not bind exact film/payloads/current event bytes")
+        sources, observed, observation_times = receipt.get("sources"), set(), []
+        if not isinstance(sources, list) or not sources:
+            self.add(gid, "monitor observation source receipts missing")
+        else:
+            for source in sources:
+                if not isinstance(source, dict) or not _text(source.get("platform")) or not _text(source.get("account_id")) or not _text(source.get("method")) or source.get("method") in ("planned", "unknown", "not_run") or not _text(source.get("limitations")):
+                    self.add(gid, "monitor source method/limitations absent")
+                    continue
+                self.ref(gid, source.get("evidence"), "actual monitor observation")
+                observation_times.append(self.date(gid, source.get("performed_at"), "monitor observation performed"))
+                observed.add(source["platform"] + ":" + source["account_id"])
+            if set(payload_hashes) != observed:
+                self.add(gid, "monitor sources do not cover the actual destination accounts")
+        recurrence = receipt.get("recurrence")
+        if not isinstance(recurrence, dict):
+            self.add(gid, "recurring monitor mechanism evidence missing")
+            return
+        self.ref(gid, recurrence.get("evidence"), "recurring mechanism evidence")
+        self.decision(gid, recurrence.get("review"), "recurring mechanism review")
+        due, cadence = _time(recurrence.get("next_due")), recurrence.get("cadence_seconds")
+        if not _text(recurrence.get("mechanism")) or recurrence.get("armed") is not True or not _number(cadence) or not checked or not until or not due or not self.now < due <= until or due > checked + timedelta(seconds=cadence):
+            self.add(gid, "recurring monitor cadence/next due/arming not evidenced")
+        if checked and _number(cadence) and any(t is None or not timedelta(0) <= checked - t <= timedelta(seconds=cadence) for t in observation_times):
+            self.add(gid, "monitor source observations are stale or later than the monitor receipt")
+        if due is not None:
+            self.deadlines.append(due)
+        self.publication["monitoring"] = {"method_limitations": [x.get("limitations") for x in sources if isinstance(x, dict)] if isinstance(sources, list) else [], "events_sha256": events.get("sha256") if isinstance(events, dict) else None, "receipt_sha256": obj.get("receipt", {}).get("sha256") if isinstance(obj.get("receipt"), dict) else None}
+
+    def policies(self, rows, destinations):
+        known, coverage = set(), {}
+        if not isinstance(rows, list) or not rows:
+            self.add("disclosure.attribution", "policy snapshots/revalidation absent")
+            rows = []
+        for p in rows:
+            if not isinstance(p, dict) or not _text(p.get("id")) or p["id"] in known:
+                self.add("disclosure.attribution", "malformed/duplicate policy receipt")
+                continue
+            known.add(p["id"])
+            coverage[p["id"]] = p
+            label = "policy " + p["id"]
+            self.ref("disclosure.attribution", p.get("snapshot"), label)
+            self.decision("disclosure.attribution", p.get("review"), label)
+            fetched = self.date("disclosure.attribution", p.get("fetched_at"), label + " fetched")
+            checked = self.date("disclosure.attribution", p.get("revalidated_at"), label + " revalidated")
+            until = self.deadline("disclosure.attribution", p.get("valid_until"), label)
+            days = p.get("revalidate_within_days")
+            if type(days) is not int or not 1 <= days <= MAX_POLICY_DAYS or not fetched or not checked or checked < fetched or not until or not checked <= self.now <= until or until - checked > timedelta(days=days) or self.now - checked > timedelta(days=days):
+                self.add("disclosure.attribution", label + ": fresh bounded revalidation not established")
+            url = p.get("url")
+            if not isinstance(url, str) or not re.match(r"^https://(?:support\.google\.com|www\.youtube\.com|about\.fb\.com|(?:www\.|srt\.)?facebook\.com|help\.instagram\.com|www\.meta\.com|transparency\.meta\.com)/", url) or p.get("full_text_verified") is not True:
+                self.add("disclosure.attribution", label + ": authoritative full policy body/source not verified")
+        for d in destinations if isinstance(destinations, list) else []:
+            ps = d.get("policies") if isinstance(d, dict) else None
+            if not isinstance(ps, list) or not ps or any(not isinstance(x, str) or x not in known for x in ps):
+                self.add("disclosure.attribution", "destination lacks its current policy receipt references")
+                continue
+            needed = {"copyright", "synthetic", "audience", "ads", "originality", "distribution"}
+            if d.get("monetization_requested") is True:
+                needed.add("monetization")
+            covered = set()
+            for key in ps:
+                receipt = coverage[key]
+                topics, platforms = receipt.get("topics"), receipt.get("platforms")
+                if isinstance(topics, list) and all(isinstance(x, str) for x in topics) and isinstance(platforms, list) and d.get("platform") in platforms:
+                    covered.update(topics)
+            if not needed.issubset(covered):
+                self.add("disclosure.attribution", "destination policy topics missing: " + ", ".join(sorted(needed - covered)))
+
+    def issues(self, rows):
+        if not isinstance(rows, list):
+            self.add("prove.verdict", "issue/correction/change list missing")
+            return
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict) or row.get("kind") not in ("claim", "takedown", "material_correction", "policy_change") or row.get("state") not in ("open", "resolved", "confirmed_violation"):
+                self.add("prove.verdict", "malformed issue record")
+                continue
+            gid = "script.facts" if row["kind"] == "material_correction" else "disclosure.attribution" if row["kind"] == "policy_change" else "assets.rights"
+            self.decision(gid, row.get("review"), "issue " + str(i))
+            if row["state"] != "resolved":
+                self.add(gid, row["kind"] + ": " + row["state"], "FAIL" if row["state"] == "confirmed_violation" else "HOLD")
+
+    def script(self, doc, distribution):
+        gid = "script.ownership"
+        script_sha = self.ref(gid, doc.get("script"), "cleared script")
+        if script_sha:
+            self.required_sources.add(script_sha)
+        basis = doc.get("copyright_basis")
+        source_sha = None
+        if basis == "original":
+            ref = doc.get("original_provenance")
+            source = self.doc(gid, ref, "eav.original-script-provenance/1", "original script provenance")
+            source_sha = ref.get("sha256") if isinstance(ref, dict) else None
+            route = source.get("creation_basis")
+            if source.get("script_sha256") != script_sha or route not in ("authorship", "generation", "commission"):
+                self.add(gid, "original creation record lacks script binding/provenance route")
+            self.decision(gid, source.get("creation_review"), "original authorship/generation/commission provenance")
+            self.ref(gid, source.get("creation_receipt"), "actual original creation/commission receipt")
+            comparison = source.get("benchmark_comparison")
+            self.decision("script.originality", comparison, "benchmark attributes/no-copy comparison")
+            if not isinstance(comparison, dict) or comparison.get("script_sha256") != script_sha or comparison.get("attributes_only") is not True or comparison.get("copied_content") is not False or not isinstance(comparison.get("references"), list) or not comparison["references"]:
+                self.add("script.originality", "original script lacks bound benchmark-attributes/no-copy comparison")
+            else:
+                for value in comparison["references"]:
+                    self.ref("script.originality", value, "benchmark comparison source")
+            if route == "generation":
+                for field in ("provider", "model", "version", "actual_plan"):
+                    if not _text(source.get(field)) or source[field].casefold() in ("unknown", "latest", "main"):
+                        self.add(gid, "original script generation " + field + " unknown")
+                self.date(gid, source.get("generated_at"), "original script generation")
+                self.decision(gid, source.get("entitlement"), "original script actual-plan entitlement", current_expiry=False)
+        elif basis in ("public_domain_adaptation", "licensed_adaptation", "licensed_translation"):
+            ref = doc.get("source_record")
+            source = self.doc(gid, ref, "eav.adaptation-source/1", "exact adaptation source")
+            source_sha = ref.get("sha256") if isinstance(ref, dict) else None
+            edition_sha = self.ref(gid, source.get("source"), "exact source edition bytes")
+            if edition_sha:
+                self.required_sources.add(edition_sha)
+            edition = source.get("edition")
+            for name in ("id", "title", "author", "language", "publisher", "publication_date"):
+                value = edition.get(name) if isinstance(edition, dict) else None
+                if not _text(value) or value.casefold() in ("unknown", "unverified"):
+                    self.add(gid, "exact source edition " + name + " unidentified")
+            first = source.get("first_publication")
+            self.decision(gid, first, "source first-publication proof")
+            if not isinstance(first, dict) or not _text(first.get("date")) or not isinstance(first.get("territory"), str) or not REGION.fullmatch(first["territory"]):
+                self.add(gid, "source first-publication date/territory unidentified")
+            author = source.get("author_term")
+            self.decision(gid, author.get("review") if isinstance(author, dict) else None, "author term/right proof")
+            if not isinstance(author, dict) or not _text(author.get("basis")) or not self.ref(gid, author.get("facts"), "author term facts"):
+                self.add(gid, "author term/right basis not evidenced")
+            translation = source.get("translation")
+            applies = translation.get("applies") if isinstance(translation, dict) else None
+            self.decision(gid, translation, "source translation identification", na=applies is False)
+            if type(applies) is not bool:
+                self.add(gid, "source translation applicability unknown")
+            elif applies:
+                for name in ("translator", "edition_id", "language"):
+                    if not _text(translation.get(name)):
+                        self.add(gid, "translation " + name + " unidentified")
+                translation_sha = self.ref(gid, translation.get("source"), "exact translation bytes")
+                if translation_sha:
+                    self.required_sources.add(translation_sha)
+                term = translation.get("term")
+                self.decision(gid, term.get("review") if isinstance(term, dict) else None, "translator term/right proof")
+                if not isinstance(term, dict) or not _text(term.get("basis")):
+                    self.add(gid, "translator term/right basis unknown")
+                self.ref(gid, term.get("facts") if isinstance(term, dict) else None, "translator term facts")
+            elif basis == "licensed_translation":
+                self.add(gid, "licensed translation route lacks an identified translation")
+            new = source.get("new_matter")
+            for name in ("illustrations", "other_new_matter"):
+                self.decision(gid, new.get(name) if isinstance(new, dict) else None, "source " + name + " disposition", na=True)
+            scope = doc.get("rights_scope")
+            if not isinstance(scope, dict) or not _text(scope.get("id")) or source.get("territorial_scope_id") != scope["id"]:
+                self.add("regions.eligibility", "source term/grant proof not linked to assessed territorial scope")
+            av_basis = "public_domain" if basis == "public_domain_adaptation" else "licensed_grant"
+            if source.get("av_rights_basis") != av_basis:
+                self.add(gid, "audiovisual rights basis does not match exact source route")
+            if basis == "public_domain_adaptation":
+                pd = doc.get("public_domain_review")
+                self.decision(gid, pd, "public-domain source review")
+                if not isinstance(pd, dict) or pd.get("source_record_sha256") != source_sha:
+                    self.add(gid, "PD determination does not bind this exact source record")
+            else:
+                grant = doc.get("adaptation_grant")
+                self.decision(gid, grant, "documented audiovisual adaptation/translation grant")
+                required = {"audiovisual_adaptation"} | ({"translation"} if basis == "licensed_translation" else set())
+                if not isinstance(grant, dict) or not isinstance(grant.get("actions"), list) or not required.issubset(grant["actions"]) or grant.get("source_record_sha256") != source_sha:
+                    self.add(gid, "licence lacks exact-source audiovisual adaptation/translation grant")
+        else:
+            self.add(gid, "script copyright basis unknown")
+        for name, gate in (("factual_verification", "script.facts"), ("originality", "script.originality"), ("ownership", gid), ("editorial_approval", "prove.verdict"), ("legal_release", "regions.eligibility")):
+            decision = doc.get(name)
+            self.decision(gate, decision, "script " + name)
+            if not isinstance(decision, dict) or decision.get("script_sha256") != script_sha or not source_sha or decision.get("source_record_sha256") != source_sha:
+                self.add(gate, "script " + name + ": decision does not bind exact script/source provenance")
+        self.scope(doc.get("rights_scope"), distribution, "script")
+
+
+    def inventory(self, bom, ledger, hashes, package_sha, producer, distribution):
+        if bom.get("film_sha256") != self.film_sha or package_sha is None or bom.get("package_sha256") != package_sha:
+            self.add("assets.rights", "inventory does not bind this master/package")
+        complete = bom.get("completeness_review")
+        self.independent(complete, producer, "inventory completeness review")
+        if not isinstance(complete, dict) or complete.get("film_sha256") != self.film_sha or complete.get("package_sha256") != package_sha or complete.get("assets_sha256") != _hash({"assets": bom.get("assets"), "role_assets": bom.get("role_assets")}):
+            self.add("assets.rights", "independent inventory review does not bind this asset/dependency/role list")
+        rows, used = ledger.get("assets"), bom.get("assets")
+        if not isinstance(rows, list) or not rows or not isinstance(used, list) or not used:
+            self.add("assets.rights", "authoritative ledger or used-asset inventory absent")
+            return
+        indexed = {}
+        for row in rows:
+            if not isinstance(row, dict) or not _text(row.get("id")) or row["id"] in indexed:
+                self.add("assets.rights", "malformed/duplicate asset ledger row")
+                continue
+            indexed[row["id"]] = row
+            locations = row.get("used_in")
+            if row.get("kind") not in ASSET_KINDS or not (_text(locations) or isinstance(locations, list) and locations and all(_text(x) for x in locations)) or isinstance(locations, str) and locations.casefold() in ("unknown", "all", "any"):
+                self.add("assets.rights", row["id"] + ": unknown asset kind or concrete use locations absent")
+        ids, dependencies = set(), {}
+        for item in used:
+            if not isinstance(item, dict) or not _text(item.get("id")) or item["id"] in ids:
+                self.add("assets.rights", "malformed/duplicate inventory item")
+                continue
+            ident = item["id"]
+            ids.add(ident)
+            row = indexed.get(ident)
+            if row is None:
+                self.add("assets.rights", ident + ": inventory asset missing from ledger")
+                continue
+            gid = KIND_GATE.get(row.get("kind"), "assets.rights")
+            actual = self.ref(gid, item.get("file"), ident + " inventory bytes")
+            if actual is None or actual != row.get("sha256"):
+                self.add(gid, ident + ": inventory bytes differ from authoritative ledger")
+            ds = item.get("dependencies")
+            if not isinstance(ds, list) or any(not _text(x) for x in ds) or len(ds) != len(set(ds)) or ds != row.get("dependencies"):
+                self.add(gid, ident + ": dependencies absent or differ from ledger")
+                ds = []
+            dependencies[ident] = ds
+            licence = row.get("licence_evidence")
+            self.ref(gid, licence, ident + " licence evidence")
+            licence_url = licence.get("url") if isinstance(licence, dict) else None
+            parsed = urlsplit(licence_url) if isinstance(licence_url, str) else None
+            if not isinstance(licence, dict) or not parsed or parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or not _text(licence.get("issuer")) or licence.get("full_text_verified") is not True or not _text(licence.get("version")):
+                self.add(gid, ident + ": authoritative licence source/issuer/body/version not evidenced")
+            self.date(gid, licence.get("fetched_at") if isinstance(licence, dict) else None, ident + " licence fetched")
+            self.date(gid, row.get("licence_read_at"), ident + " licence read")
+            if row.get("commercial_use") != "yes":
+                self.add(gid, ident + ": commercial authorization unknown/prohibited", "FAIL" if row.get("commercial_use") == "no" else "HOLD")
+            reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+            for name in ("commercial_authorization", "public_domain_status", "third_party_risk", "exclusive_claims"):
+                decision = reviews.get(name)
+                self.decision(gid, decision, ident + " " + name, na=name == "public_domain_status")
+                scope = row.get("rights_scope")
+                scope_sha = _hash({k: v for k, v in scope.items() if k != "review"}) if isinstance(scope, dict) else None
+                licence = row.get("licence_evidence")
+                if not isinstance(decision, dict) or decision.get("asset_sha256") != actual or decision.get("licence_sha256") != (licence.get("sha256") if isinstance(licence, dict) else None) or decision.get("rights_scope_sha256") != scope_sha:
+                    self.add(gid, ident + " " + name + ": approval does not bind current asset/licence/scope")
+                if name == "commercial_authorization" and (not isinstance(decision, dict) or not isinstance(licence, dict) or any(decision.get("licence_" + k) != licence.get(k) for k in ("url", "issuer", "fetched_at", "version"))):
+                    self.add(gid, ident + ": authorization lacks actual licence source/issuer/version binding")
+            exclusive = row.get("exclusive_claim")
+            ex = reviews.get("exclusive_claims")
+            result = ex.get("result") if isinstance(ex, dict) else None
+            if type(exclusive) is not bool or result not in ("not_claimed", "supported", "unsupported", "unknown") or result == "unknown":
+                self.add(gid, ident + ": exclusive-claim review incomplete")
+            elif result == "unsupported" or (exclusive and result != "supported") or (not exclusive and result != "not_claimed"):
+                self.add(gid, ident + ": unsupported/inconsistent exclusive claim", "FAIL")
+            self.scope(row.get("rights_scope"), distribution, ident)
+            origin = row.get("origin")
+            if origin not in ("human_authored", "ai_generated", "ai_assisted", "script_synthesised", "third_party_licensed", "third_party_published_conditions", "public_domain"):
+                self.add(gid, ident + ": asset origin/provenance unknown")
+            if origin == "script_synthesised" and not isinstance(row.get("generation"), dict):
+                creation = row.get("creation")
+                if not isinstance(creation, dict) or not _text(creation.get("tool")) or not _text(creation.get("tool_version")) or creation.get("upstream_dependencies") != ds:
+                    self.add(gid, ident + ": derived/software creation tool/version/dependencies missing")
+                else:
+                    self.date(gid, creation.get("at"), ident + " creation")
+                    self.ref(gid, creation.get("receipt"), ident + " actual creation receipt")
+                    verification = creation.get("verification")
+                    self.decision(gid, verification, ident + " creation verification")
+                    expected = {key:indexed.get(key, {}).get("sha256") for key in ds}
+                    if not isinstance(verification, dict) or verification.get("asset_sha256") != actual or verification.get("upstream_sha256") != expected or verification.get("tool_version") != creation.get("tool_version"):
+                        self.add(gid, ident + ": creation approval not bound to output/tool/upstream bytes")
+            ai = row.get("ai_generated")
+            if type(ai) is not bool:
+                self.add(gid, ident + ": AI provenance not typed")
+            self.ai_present = self.ai_present or ai is True
+            if (ai is False and origin in ("ai_generated", "ai_assisted")) or (ai is True and origin == "human_authored"):
+                self.add(gid, ident + ": AI provenance contradicts declared origin", "FAIL")
+            if ai is True or "generation" in row:
+                gen = row.get("generation")
+                if (ai is False and isinstance(gen, dict) and gen.get("model")
+                        and origin in ("human_authored", "public_domain")):
+                    self.add(gid, ident + ": model-generation provenance is falsely labelled non-AI/human or public domain", "FAIL")
+                if not isinstance(gen, dict):
+                    self.add(gid, ident + ": generation provenance missing")
+                else:
+                    for name in ("provider", "model", "version", "actual_plan"):
+                        if not _text(gen.get(name)) or gen[name].strip().casefold() in ("unknown", "unverified", "latest", "main", "master", "default"):
+                            self.add(gid, ident + ": generation " + name + " missing/unpinned")
+                    generated = self.date(gid, gen.get("at"), ident + " generation date")
+                    effective = _time(licence.get("effective_from")) if isinstance(licence, dict) else None
+                    until = _time(licence.get("effective_until")) if isinstance(licence, dict) and "effective_until" in licence else None
+                    authorization = reviews.get("commercial_authorization")
+                    if not generated or not effective or effective > generated or (until is not None and generated > until) or not isinstance(authorization, dict) or authorization.get("generation_at") != gen.get("at"):
+                        self.add(gid, ident + ": licence version/effective date not linked to actual generation")
+                    ent = gen.get("entitlement")
+                    self.decision(gid, ent, ident + " actual-plan entitlement", current_expiry=False)
+                    if isinstance(ent, dict) and (ent.get("plan") != gen.get("actual_plan") or ent.get("provider") != gen.get("provider") or ent.get("model") != gen.get("model") or ent.get("version") != gen.get("version")):
+                        self.add(gid, ident + ": entitlement not bound to actual provider/model/version/plan")
+                    start = _time(ent.get("valid_from")) if isinstance(ent, dict) else None
+                    end = _time(ent.get("valid_until")) if isinstance(ent, dict) else None
+                    if not generated or not start or not end or not start <= generated <= end:
+                        self.add(gid, ident + ": actual-plan entitlement does not cover the generation date")
+                receipt_ref = row.get("generation_record")
+                if self.ref(gid, receipt_ref, ident + " generation receipt"):
+                    try:
+                        receipt = json.loads(self.bytes(gid, receipt_ref, ident + " generation receipt bytes"))
+                    except (ValueError, TypeError):
+                        receipt = None
+                    if (not isinstance(receipt, dict) or not isinstance(gen, dict)
+                            or receipt.get("model") != gen.get("model")
+                            or receipt.get("revision") != gen.get("version")
+                            or receipt.get("output_sha256") != actual):
+                        self.add(gid, ident + ": actual generation receipt does not bind model/version/output")
+        used_hashes = {indexed[key].get("sha256") for key in ids if key in indexed and isinstance(indexed[key].get("sha256"), str)}
+        if not self.required_sources.issubset(used_hashes):
+            self.add("assets.rights", "exact script/book/translation sources are missing from the used-asset graph")
+        for ident, ds in dependencies.items():
+            if any(x not in ids for x in ds):
+                self.add("assets.rights", ident + ": unlisted dependency")
+        # Detect dependency cycles without recursion on untrusted graphs.
+        remaining = {k: set(v) for k, v in dependencies.items()}
+        while remaining:
+            leaves = {k for k, v in remaining.items() if not v}
+            if not leaves:
+                self.add("assets.rights", "asset dependency cycle or unresolved dependency")
+                break
+            remaining = {k: v - leaves for k, v in remaining.items() if k not in leaves}
+        roles = bom.get("role_assets")
+        if not isinstance(roles, dict) or set(roles) != set(ROLES):
+            self.add("assets.rights", "inventory does not map all six package roles")
+        else:
+            linked = set()
+            for role in ROLES:
+                values = roles[role]
+                if not isinstance(values, list) or not values or any(not isinstance(x, str) or x not in ids for x in values):
+                    self.add("assets.rights", role + ": inventory role links missing/invalid")
+                else:
+                    linked.update(values)
+                    if not any(indexed.get(ident, {}).get("sha256") == hashes.get(role) for ident in values):
+                        self.add("assets.rights", role + ": no ledger root binds the actual final component bytes")
+            closure = set(linked)
+            for _ in range(len(ids)):
+                closure.update(x for key in tuple(closure) for x in dependencies.get(key, []))
+            if closure != ids:
+                self.add("assets.rights", "inventory includes assets disconnected from package roles")
+
+
+def evaluate(reader, film_sha, active_regions, now=None):
+    """Read-only gate contributions; malformed records become HOLD, never an exception.
+
+    now is a timezone-aware UTC datetime or an ISO8601 UTC string. Reader's normal
+    evidence bookkeeping (seen) is the only mutation; no source files are changed.
+    """
+    instant = datetime.now(timezone.utc) if now is None else _time(now) if isinstance(now, str) else now
+    valid_now = isinstance(instant, datetime) and instant.tzinfo is not None and instant.utcoffset() == timedelta(0)
+    c = _Check(reader, film_sha, active_regions, instant if valid_now else datetime.now(timezone.utc))
+    try:
+        if not valid_now:
+            for gid in GATES:
+                c.add(gid, "now must be an aware UTC instant")
+        c.run()
+    except Exception as exc:
+        # Unexpected record shapes must not turn an earlier confirmed FAIL into HOLD.
+        for gid in GATES:
+            c.add(gid, "malformed publication evidence: " + type(exc).__name__)
+    deadline = min(c.deadlines).isoformat().replace("+00:00", "Z") if c.deadlines else None
+    c.publication["valid_until"] = deadline
+    seen = getattr(reader, "seen", {})
+    evidence = {k: v for k, v in seen.items() if isinstance(k, str) and isinstance(v, str) and SHA.fullmatch(v)} if isinstance(seen, dict) else {}
+    return {"gates": c.gates, "publication": c.publication, "evidence_sha256": dict(sorted(evidence.items())), "valid_until": deadline}

@@ -16,6 +16,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import os
+import stat
+import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,19 +28,19 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 2                       # raise when a gate's rule changes: an older decision is then stale (2: origin and ownership claim)
+RULES = 3                       # music provenance + final publication contract; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
          "music.licence", "sound.licence", "narration.verification", "regions.eligibility", "disclosure.attribution")
 STATUSES = ("PASS", "HOLD", "FAIL")
 CLEARANCE_DECISIONS = ("editorial_approval", "factual_verification", "originality", "ownership", "legal_release")
-ASSET_KINDS = ("visual", "data", "font", "model", "voice", "music", "sound")
+ASSET_KINDS = ("visual", "data", "script", "book", "translation", "dataset", "image", "footage",
+               "font", "model", "texture", "weights", "software", "voice", "music", "sound", "thumbnail", "metadata")
 ASSET_FIELDS = ("id", "kind", "used_in", "source_url", "licence", "licence_evidence", "commercial_use", "regions",
                 "attribution", "ai_generated")
 HEARERS = ("listener", "audio_model")
-# What a music or sound row is and what ownership it claims (references/release-compliance.md, "Origin and ownership").
-ORIGINS = ("human_authored", "ai_generated", "ai_assisted", "script_synthesised", "third_party_licensed", "public_domain")
+ORIGINS = ("human_authored", "ai_generated", "ai_assisted", "script_synthesised", "third_party_licensed", "third_party_published_conditions", "public_domain")
 OWNERSHIP_CLAIMS = ("none_asserted", "owner_authorised_use", "licensed_use", "dedicated_cc0", "exclusive_owned")
 MODEL_MADE = ("ai_generated", "ai_assisted")          # origins that need the full model-output evidence below
 SOUND_KINDS = ("music", "sound")
@@ -44,6 +48,8 @@ CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
 PLATFORMS = ("youtube", "instagram")
 GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
 _SHA = re.compile(r"^[0-9a-f]{64}$")
+_MODULE_PARENTS = Path(__file__).resolve().parents
+_TRUSTED_REPO = _MODULE_PARENTS[4] if len(_MODULE_PARENTS) > 4 else None
 
 
 class Refused(ValueError):
@@ -65,17 +71,21 @@ def decision_sha256(doc: dict) -> str:
 
 
 def find_repo_root(start):
-    for folder in [Path(start).resolve(), *Path(start).resolve().parents]:
-        if (folder / POLICY).is_file():
-            return folder
-    return None
+    # A title-local file must never replace the integration owner's policy.
+    return _TRUSTED_REPO if _TRUSTED_REPO is not None and (_TRUSTED_REPO / POLICY).is_file() else None
 
 
 class _Reader:
     """Reads files under the title root (or `@repo/` paths under the repository) and remembers each one's sha256."""
 
     def __init__(self, root: Path, repo):
-        self.root, self.repo, self.seen = root, repo, {}
+        self.root, self.repo, self.seen = Path(root).resolve(), Path(repo).resolve() if repo is not None else None, {}
+        self.signatures = {}
+
+    @staticmethod
+    def signature(path):
+        s = path.stat()
+        return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
 
     def path(self, rel: str):
         if not isinstance(rel, str) or not rel:
@@ -94,20 +104,103 @@ class _Reader:
         p = self.path(rel)
         if p is None:
             return False
-        self.seen[rel] = _sha_file(p)
+        before = self.signature(p)
+        if rel in self.seen:
+            if self.signatures[rel] != (str(p), before):
+                raise Refused("evidence changed during verification; retry with stable records")
+            return True
+        digest = _sha_file(p)
+        if before != self.signature(p):
+            raise Refused("evidence changed while it was being read")
+        self.seen[rel] = digest
+        self.signatures[rel] = (str(p), before)
         return True
+
+    def stable(self):
+        for rel, old in self.signatures.items():
+            p = self.path(rel)
+            if p is None or (str(p), self.signature(p)) != old:
+                raise Refused("evidence changed during verification: " + rel)
 
     def json(self, rel: str, schema: str):
         """(document, None) or (None, reason)."""
         if not self.note(rel):
             return None, f"{rel} does not exist"
         try:
-            doc = json.loads(self.path(rel).read_text(encoding="utf-8"))
+            raw = self.path(rel).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != self.seen[rel]:
+                raise Refused("JSON evidence changed while it was being read")
+            doc = json.loads(raw)
         except (OSError, ValueError):
             return None, f"{rel} is not readable JSON"
         if not isinstance(doc, dict) or doc.get("schema") != schema:
             return None, f"{rel} is not a {schema} record"
         return doc, None
+
+
+@contextmanager
+def _safe_directory(root, relative):
+    """Pin each output directory with openat/O_NOFOLLOW; never follow a title symlink."""
+    parts = Path(relative).parts
+    if Path(relative).is_absolute() or any(p in (".", "..") for p in parts):
+        raise Refused("unsafe output directory")
+    fd = None
+    try:
+        fd = os.open(Path(root).resolve(), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        for part in parts:
+            try:
+                os.mkdir(part, 0o700, dir_fd=fd)
+            except FileExistsError:
+                pass
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = child
+    except OSError as exc:
+        if fd is not None:
+            os.close(fd)
+        raise Refused("output directory is unavailable or a symbolic link") from exc
+    try:
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def _write_once(root, relative, raw, mode=0o400):
+    """Create private content once; an existing regular file must contain identical bytes."""
+    rel = Path(relative)
+    with _safe_directory(root, rel.parent) as directory:
+        try:
+            fd = os.open(rel.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode, dir_fd=directory)
+        except FileExistsError:
+            try:
+                fd = os.open(rel.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+                with os.fdopen(fd, "rb") as handle:
+                    st = os.fstat(handle.fileno())
+                    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or handle.read(len(raw) + 1) != raw:
+                        raise Refused("existing private evidence is not the same regular file")
+            except OSError as exc:
+                raise Refused("existing evidence is unavailable or a symbolic link") from exc
+        else:
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(raw); handle.flush(); os.fsync(handle.fileno())
+        os.fsync(directory)
+
+
+def _atomic_record(root, relative, raw):
+    rel = Path(relative)
+    with _safe_directory(root, rel.parent) as directory:
+        name = ".record-" + uuid.uuid4().hex
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+        try:
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(raw); handle.flush(); os.fsync(handle.fileno())
+            os.replace(name, rel.name, src_dir_fd=directory, dst_dir_fd=directory)
+            os.fsync(directory)
+        finally:
+            try:
+                os.unlink(name, dir_fd=directory)
+            except FileNotFoundError:
+                pass
 
 
 def _gate(gid, status, evidence, open_items):
@@ -134,7 +227,8 @@ def _decision(reader, block, name, src):
         status, opens = "HOLD", opens + [f"{name}: no evidence file is named"]
     else:
         for rel in evidence:
-            if not reader.note(rel):
+            name_or_path = rel.get("path") if isinstance(rel, dict) else rel
+            if not reader.note(name_or_path) or (isinstance(rel, dict) and reader.seen.get(name_or_path) != rel.get("sha256")):
                 status, opens = "HOLD", opens + [f"{name}: evidence {rel} does not exist"]
     if status == "PASS" and opens:
         status = "HOLD"                       # a PASS with open items is not a PASS
@@ -313,11 +407,13 @@ def _prove_gate(reader, root, film_sha):
     return _gate("prove.verdict", "FAIL" if word == "REJECTED" else "HOLD", evidence, reasons)
 
 
-def _compute(title_root, film_path, repo_root=None) -> dict:
+def _compute(title_root, film_path, repo_root=None, now=None) -> dict:
     """Everything of the decision document except decided_at and decision_sha256."""
     root = Path(title_root).resolve()
     film = Path(film_path).resolve()
-    repo = Path(repo_root).resolve() if repo_root else find_repo_root(root)
+    repo = find_repo_root(root)
+    if repo_root is not None and Path(repo_root).resolve() != (_TRUSTED_REPO.resolve() if _TRUSTED_REPO is not None else None):
+        raise Refused("repo_root cannot replace the canonical publication policy")
     if not film.is_file():
         raise Refused(f"there is no film file at {film_path}")
     try:
@@ -327,12 +423,14 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
     reader = _Reader(root, repo)
     try:
         policy = json.loads(reader.path(REPO + POLICY).read_text(encoding="utf-8"))
-        active = [str(r) for r in policy["whitelist"]]
-        assert active and len(set(active)) == len(active)
+        active = policy["whitelist"]
+        assert isinstance(active, list) and active and len(set(active)) == len(active)
+        assert all(isinstance(r, str) and re.fullmatch(r"[A-Z]{2}", r) for r in active)
     except (AttributeError, OSError, ValueError, KeyError, TypeError, AssertionError):
         raise Refused(f"{POLICY} with a whitelist of active regions is required") from None
     reader.note(REPO + POLICY)
-    film_sha = _sha_file(film)
+    reader.note(film_rel)
+    film_sha = reader.seen[film_rel]
     gates = [_prove_gate(reader, root, film_sha)]
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
@@ -377,7 +475,7 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
         return _gate(gid, _worst([s for s, _ in mine]), [asrc], opens)
 
     broken = [(s, o) for row, s, o in judged if not isinstance(row, dict) or row.get("kind") not in ASSET_KINDS]
-    g = kind_gate("assets.rights", ("visual", "data", "font", "model"), False)
+    g = kind_gate("assets.rights", tuple(k for k in ASSET_KINDS if k not in ("voice", "music", "sound")), False)
     if broken:
         g = _gate("assets.rights", _worst([g["status"]] + [s for s, _ in broken]), [asrc],
                   g["open"] + [x for _, o in broken for x in o])
@@ -400,10 +498,13 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
             status, opens = "HOLD", opens + ["the count of differences heard by both recognisers is not a recorded whole number"]
         elif both > 0:
             status, opens = "FAIL", opens + [f"{both} difference(s) from the script heard by both recognisers"]
-        if not isinstance(narr.get("recognisers"), list) or len(set(map(str, narr.get("recognisers") or []))) < 2:
+        if (not isinstance(narr.get("recognisers"), list)
+                or not all(isinstance(x, str) and x.strip() for x in narr.get("recognisers", []))
+                or len(set(narr.get("recognisers") or [])) < 2):
             status, opens = _worst([status, "HOLD"]), opens + ["fewer than two independent recognisers"]
         if not isinstance(takes, list) or not takes or not all(
-                isinstance(t, dict) and _SHA.match(str(t.get("sha256"))) for t in takes):
+                isinstance(t, dict) and _SHA.fullmatch(str(t.get("sha256")))
+                and reader.note(t.get("path")) and reader.seen.get(t.get("path")) == t.get("sha256") for t in takes):
             status, opens = _worst([status, "HOLD"]), opens + ["the selected takes are not listed by sha256"]
         if script_sha is None or (narr.get("script") or {}).get("sha256") != script_sha:
             status, opens = _worst([status, "HOLD"]), opens + ["verified against a script other than the cleared one"]
@@ -454,12 +555,13 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
     legal, legal_open = decisions.get("legal_release", ("HOLD", ["legal_release: no decision recorded"]))
     editorial, editorial_open = decisions.get("editorial_approval", ("HOLD", ["editorial_approval: no decision recorded"]))
     per_region = (clearance or {}).get("legal_release", {}).get("regions") if clearance else None
+    malformed_regions = per_region is not None and not isinstance(per_region, dict)
     regions, ropen = {}, list(script_open) + legal_open + editorial_open
     for code in active:
         state = "ELIGIBLE"
         if legal == "FAIL":
             state = "BLOCKED"
-        elif legal != "PASS" or editorial != "PASS" or script_open or assets is None or not rows:
+        elif legal != "PASS" or editorial != "PASS" or script_open or assets is None or not rows or malformed_regions:
             state = "HELD"
         if isinstance(per_region, dict) and per_region.get(code) != "PASS" and state == "ELIGIBLE":
             state = "BLOCKED" if per_region.get(code) == "FAIL" else "HELD"
@@ -479,12 +581,22 @@ def _compute(title_root, film_path, repo_root=None) -> dict:
         ropen = ["an asset is not cleared in every active region (see assets.rights)"]
     gates.append(_gate("regions.eligibility", rstatus, [src, asrc, REPO + POLICY], ropen if rstatus != "PASS" else []))
 
+    from . import publication_contract
+    extra = publication_contract.evaluate(reader, film_sha, active,
+                                          now=now if now is not None else datetime.now(timezone.utc))
+    for g in gates:
+        addition = extra["gates"][g["id"]]
+        g["status"] = _worst([g["status"], addition["status"]])
+        g["evidence"] = sorted(set(g["evidence"] + addition["evidence"]))
+        g["open"] = list(dict.fromkeys(g["open"] + addition["open"]))
+    reader.stable()
     order = {g: i for i, g in enumerate(GATES)}
     gates.sort(key=lambda g: order[g["id"]])
     return {"schema": SCHEMA, "title": root.name,
             "film": {"path": film_rel, "sha256": film_sha, "bytes": film.stat().st_size},
             "verdict": verdict_of(gates, regions), "regions": regions, "gates": gates, "disclosure": disclosure,
-            "attribution": attribution, "evidence_sha256": dict(sorted(reader.seen.items())),
+            "attribution": attribution, "publication": extra["publication"],
+            "evidence_sha256": dict(sorted(reader.seen.items())),
             "tool": {"module": "eav.releasegate", "rules": RULES}}
 
 
@@ -505,17 +617,21 @@ def decision_path(title_root, film_sha256) -> Path:
 
 def decide(title_root, film_path, repo_root=None, now=None, write=True) -> dict:
     """Recompute every gate from the records and write the decision. Takes no status from its caller."""
-    doc = _compute(title_root, film_path, repo_root)
+    doc = _compute(title_root, film_path, repo_root, now=now)
     doc["decided_at"] = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     doc["decision_sha256"] = decision_sha256(doc)
     if write:
-        out = decision_path(Path(title_root).resolve(), doc["film"]["sha256"])
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        receipt = seal_evidence(Path(title_root).resolve(), doc)
+        root = Path(title_root).resolve()
+        _write_once(root, ".local/release-evidence/decisions/" + doc["decision_sha256"] + ".json",
+                    json.dumps(receipt, sort_keys=True).encode())
+        out = decision_path(root, doc["film"]["sha256"])
+        _atomic_record(root, out.relative_to(root),
+                       (json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode())
     return doc
 
 
-def verify_decision(decision_path, film_path, repo_root=None) -> dict:
+def verify_decision(decision_path, film_path, repo_root=None, now=None) -> dict:
     """{"ok", "verdict", "film_sha256", "reasons"}: ok only for a current PASS of the exact master at film_path.
 
     Pure: reads files, writes nothing, does not raise on bad content. The gates are recomputed from the records as they
@@ -524,7 +640,8 @@ def verify_decision(decision_path, film_path, repo_root=None) -> dict:
     out = {"ok": False, "verdict": None, "film_sha256": None, "reasons": []}
     try:
         path = Path(decision_path).resolve()
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        raw_decision = path.read_bytes()
+        doc = json.loads(raw_decision)
     except (OSError, ValueError):
         out["reasons"].append("the decision file is missing or not readable JSON")
         return out
@@ -538,7 +655,7 @@ def verify_decision(decision_path, film_path, repo_root=None) -> dict:
         if (doc.get("tool") or {}).get("rules") != RULES:
             out["reasons"].append("the decision was made under other rules; decide again")
         root = path.parent.parent
-        current = _compute(root, film_path, repo_root)
+        current = _compute(root, film_path, repo_root, now=now)
         out["film_sha256"] = current["film"]["sha256"]
         if (doc.get("film") or {}).get("sha256") != current["film"]["sha256"]:
             out["reasons"].append("the film at film_path is not the master this decision is about")
@@ -558,42 +675,461 @@ def verify_decision(decision_path, film_path, repo_root=None) -> dict:
             out["reasons"].append("the decision has missing or extra fields")
         if doc.get("verdict") != "PASS":
             out["reasons"].append(f"the verdict is {doc.get('verdict')}, not PASS")
+        pin = root / ".local" / "release-evidence" / "decisions" / (str(doc.get("decision_sha256")) + ".json")
+        receipt = json.loads(pin.read_bytes())
+        if not verify_evidence_bundle(root, receipt):
+            out["reasons"].append("the sealed documentary evidence package is absent or altered")
+        else:
+            sealed = json.loads((root / receipt["path"]).read_bytes())
+            if sealed.get("decision") != doc:
+                out["reasons"].append("the sealed package is for another decision")
     except Refused as e:
         out["reasons"].append(str(e))
     except Exception as e:                    # a verifier never raises on bad content: anything unexpected is a refusal
         out["reasons"].append(f"the decision cannot be verified ({type(e).__name__})")
     out["ok"] = not out["reasons"]
+    if out["ok"]:
+        out["decision_file_sha256"] = hashlib.sha256(raw_decision).hexdigest()
+        out["decision_sha256"] = doc["decision_sha256"]
     return out
 
 
+def verify_publication(decision_path, film_path, metadata, channel_id=None,
+                       platform="youtube", repo_root=None, now=None):
+    """The publication boundary: bind the actual request and account to current evidence.
+
+    This is readiness verification, never standing publication consent. The transport
+    must enforce its separate owner authorization and private/public operation rules.
+    """
+    try:
+        before = Path(decision_path).read_bytes()
+    except OSError:
+        before = None
+    out = verify_decision(decision_path, film_path, repo_root=repo_root, now=now)
+    out["publication"] = {}
+    if not out["ok"]:
+        return out
+    try:
+        after = Path(decision_path).read_bytes()
+        if before != after or hashlib.sha256(after).hexdigest() != out.get("decision_file_sha256"):
+            raise Refused("decision changed during publication verification")
+        doc = json.loads(after)
+        if doc.get("decision_sha256") != decision_sha256(doc):
+            raise Refused("decision changed after verification")
+        publication = dict(doc["publication"])
+        digest = hashlib.sha256(json.dumps(metadata, sort_keys=True, ensure_ascii=False,
+                                          separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+        matches = [x for x in publication["targets"] if x.get("platform") == platform
+                   and x.get("channel_id") == channel_id and x.get("metadata_sha256") == digest]
+        if len(matches) != 1 or not isinstance(metadata, dict):
+            raise Refused("actual publication metadata, platform or account differs from reviewed package")
+        publication.update(matches[0])
+        publication["evidence_sha256"] = doc["evidence_sha256"]
+        out["publication"] = publication
+    except (Refused, OSError, ValueError, KeyError, TypeError) as exc:
+        out["ok"] = False
+        out["reasons"].append(str(exc))
+    return out
+
+
+def publication_guard(decision_path, film_path, metadata, channel_id=None, platform="youtube"):
+    """Verify once, then cheaply refuse evidence drift or expiry during an upload.
+
+    No expensive master rehash per chunk. Existing media-descriptor guards still
+    protect upload bytes. Any evidence change requires a fresh full verification.
+    """
+    before = Path(decision_path).read_bytes()
+    got = verify_publication(decision_path, film_path, metadata, channel_id, platform)
+    if not got["ok"]:
+        raise Refused("publication guard refused: " + "; ".join(got["reasons"]))
+    if Path(decision_path).read_bytes() != before:
+        raise Refused("decision changed while arming publication guard")
+    root = Path(decision_path).resolve().parent.parent
+    reader = _Reader(root, find_repo_root(root))
+    evidence = got["publication"]["evidence_sha256"]
+    # The verification already hashed these files. Check once more while arming,
+    # closing the check-to-watch race; subsequent checkpoints use only stat tuples.
+    for rel, digest in evidence.items():
+        if not reader.note(rel) or reader.seen[rel] != digest:
+            raise Refused("evidence changed while arming publication guard")
+    pin = ".local/release-evidence/decisions/" + json.loads(before)["decision_sha256"] + ".json"
+    receipt, error = reader.json(pin, "eav.release-evidence-receipt/1")
+    if error:
+        raise Refused("sealed evidence receipt is missing or changed")
+    if not reader.note(receipt["path"]) or reader.seen[receipt["path"]] != receipt["sha256"]:
+        raise Refused("sealed manifest changed while arming publication guard")
+    manifest = json.loads(reader.path(receipt["path"]).read_bytes())
+    for digest in manifest["snapshots"].values():
+        rel = ".local/release-evidence/blobs/" + digest
+        if not reader.note(rel) or reader.seen[rel] != digest:
+            raise Refused("sealed documentary evidence disappeared")
+    decision = Path(decision_path).resolve()
+    signature = reader.signature(decision)
+    from .publication_contract import _time
+    deadline = _time(got["publication"].get("valid_until"))
+    if deadline is None:
+        raise Refused("publication evidence has no revalidation deadline")
+
+    def checkpoint():
+        try:
+            reader.stable()
+            if reader.signature(decision) != signature:
+                raise Refused("release decision changed during transfer")
+            if datetime.now(timezone.utc) >= deadline:
+                raise Refused("publication evidence expired during transfer")
+        except OSError as exc:
+            raise Refused("publication evidence disappeared during transfer") from exc
+        return True
+
+    checkpoint()
+    return checkpoint
+
+
+def seal_evidence(title_root, decision):
+    """Content-addressed, read-only private evidence snapshot; never a legal approval.
+
+    The existing media store retains large media by hash. This copies the documentary
+    evidence and records media hashes, avoiding a second copy of every render/model.
+    Local permissions are not provider WORM storage: integrity is checked by hashes.
+    The .local directory is already excluded by the repository's existing gitignore.
+    """
+    root = Path(title_root).resolve()
+    if decision.get("decision_sha256") != decision_sha256(decision):
+        raise Refused("cannot seal an invalid decision")
+    reader = _Reader(root, find_repo_root(root))
+    media = {".mp4", ".mkv", ".mov", ".wav", ".mp3", ".flac", ".png", ".jpg", ".jpeg", ".exr",
+             ".tif", ".tiff", ".webp", ".blend", ".pt", ".safetensors", ".bin", ".npy", ".npz"}
+    snapshots, external = {}, {}
+    base = root / ".local" / "release-evidence"
+    for rel, digest in decision.get("evidence_sha256", {}).items():
+        if not reader.note(rel) or reader.seen[rel] != digest:
+            raise Refused("evidence changed before sealing: " + rel)
+        source = reader.path(rel)
+        if source.suffix.lower() in media:
+            external[rel] = digest
+            continue
+        if source.stat().st_size > 32 << 20:
+            raise Refused("documentary snapshot exceeds 32 MiB: " + rel)
+        raw = source.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise Refused("evidence changed while sealing: " + rel)
+        _write_once(root, ".local/release-evidence/blobs/" + digest, raw)
+        snapshots[rel] = digest
+    reader.stable()
+    manifest = {"schema": "eav.release-evidence/1", "decision": decision,
+                "snapshots": snapshots, "media_store_references": external}
+    raw = (json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    target = base / (digest + ".json")
+    _write_once(root, target.relative_to(root), raw)
+    return {"schema": "eav.release-evidence-receipt/1", "path": str(target.relative_to(root)), "sha256": digest,
+            "documentary_snapshots": len(snapshots), "media_references": len(external)}
+
+
+def verify_evidence_bundle(title_root, receipt):
+    """Verify a sealed decision and all preserved documentary bytes without modifying them."""
+    try:
+        reader = _Reader(Path(title_root).resolve(), find_repo_root(title_root))
+        if not isinstance(receipt, dict) or not isinstance(receipt.get("path"), str):
+            return False
+        rel = receipt["path"]
+        if not rel.startswith(".local/release-evidence/") or not reader.note(rel):
+            return False
+        if reader.seen[rel] != receipt["sha256"]:
+            return False
+        doc = json.loads(reader.path(rel).read_bytes())
+        decision = doc["decision"]
+        if doc.get("schema") != "eav.release-evidence/1" or decision.get("decision_sha256") != decision_sha256(decision):
+            return False
+        if not isinstance(doc.get("snapshots"), dict) or not isinstance(doc.get("media_store_references"), dict):
+            return False
+        if {**doc["snapshots"], **doc["media_store_references"]} != decision["evidence_sha256"]:
+            return False
+        for digest in doc["snapshots"].values():
+            if not isinstance(digest, str) or not _SHA.fullmatch(digest):
+                return False
+            rel = ".local/release-evidence/blobs/" + digest
+            if not reader.note(rel) or reader.seen[rel] != digest:
+                return False
+        reader.stable()
+        return True
+    except (OSError, ValueError, KeyError, TypeError, Refused):
+        return False
+
+
+def record_compliance_event(title_root, event, now=None):
+    """Append evidence-backed claim/correction/policy intake. Never contacts a platform.
+
+    The event invalidates the pinned monitoring receipt immediately. A resolution is
+    another reviewed event, never deletion of a claim or an automatic dispute.
+    Hash chaining detects edits, not rollback of the entire log: retain its head in
+    the existing canonical checkpoint/private store, as with the upload journal.
+    """
+    import fcntl
+    from .publication_contract import _time, _hash
+    root = Path(title_root).resolve()
+    if not isinstance(event, dict):
+        raise Refused("a typed event is required")
+    if set(event) - {"id", "issue_id", "kind", "state", "review", "resolution"}:
+        raise Refused("event contains unsupported fields/actions")
+    if any(not isinstance(event.get(k), str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,160}", event[k])
+           for k in ("id", "issue_id")):
+        raise Refused("event and issue IDs are required")
+    if event.get("kind") not in ("claim", "takedown", "material_correction", "policy_change"):
+        raise Refused("unknown event kind")
+    if event.get("state") not in ("open", "resolved", "confirmed_violation"):
+        raise Refused("unknown event state")
+    instant = _time(now) if now is not None else datetime.now(timezone.utc)
+    if instant is None:
+        raise Refused("event time must be UTC")
+    review = event.get("review")
+    if not isinstance(review, dict) or review.get("status") not in ("PASS", "HOLD", "FAIL"):
+        raise Refused("event requires a recorded review")
+    reviewer = review.get("by")
+    when = _time(review.get("at"))
+    if not isinstance(reviewer, str) or not reviewer.strip() or when is None or when > instant:
+        raise Refused("event review needs a reviewer and nonfuture UTC date")
+    reader = _Reader(root, find_repo_root(root))
+    references = review.get("evidence")
+    if not isinstance(references, list) or not references:
+        raise Refused("event review requires hash-bound evidence")
+    for ref in references:
+        if (not isinstance(ref, dict) or not reader.note(ref.get("path"))
+                or reader.seen[ref["path"]] != ref.get("sha256")):
+            raise Refused("event review evidence is missing or changed")
+    if event["state"] == "resolved":
+        if review.get("status") != "PASS" or review.get("open") != []:
+            raise Refused("resolved event requires a complete PASS disposition")
+        if review.get("lawful_disposition") is not True or not isinstance(review.get("reason"), str) or not review["reason"].strip():
+            raise Refused("resolution requires a reasoned lawful disposition")
+        if event.get("resolution") not in ("rights_verified", "withdrawn_by_claimant", "correction_verified",
+                                           "nonmaterial_change_verified", "authorized_legal_disposition"):
+            raise Refused("resolved event requires a supported lawful disposition")
+    with _safe_directory(root, "rights") as directory:
+        try:
+            fd = os.open("publication-events.jsonl", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK,
+                         0o600, dir_fd=directory)
+        except OSError as exc:
+            raise Refused("publication event log is unavailable or a symbolic link") from exc
+        if not stat.S_ISREG(os.fstat(fd).st_mode) or os.fstat(fd).st_nlink != 1:
+            os.close(fd)
+            raise Refused("publication event log must be a private regular file")
+        with os.fdopen(fd, "r+b") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            raw = handle.read()
+            if raw and not raw.endswith(b"\n"):
+                raise Refused("event log is truncated; reconcile before writing")
+            previous, rows = "0" * 64, []
+            for line in raw.splitlines():
+                try:
+                    row = json.loads(line)
+                    digest = row["event_sha256"]
+                    if row["previous_sha256"] != previous or digest != _hash({k: v for k, v in row.items() if k != "event_sha256"}):
+                        raise ValueError("broken event chain")
+                    previous = digest
+                    rows.append(row)
+                except (ValueError, KeyError, TypeError) as exc:
+                    raise Refused("event log integrity failed") from exc
+            matches = [row for row in rows if row["id"] == event["id"]]
+            if matches:
+                old = {k: v for k, v in matches[0].items() if k not in ("at", "previous_sha256", "event_sha256")}
+                if old != event:
+                    raise Refused("event ID is already bound to different evidence")
+                return matches[0]
+            earlier = [row for row in rows if row["issue_id"] == event["issue_id"]]
+            if earlier and any(row["kind"] != event["kind"] for row in earlier):
+                raise Refused("issue ID cannot change kind")
+            reader.stable()
+            row = {**event, "at": instant.isoformat(), "previous_sha256": previous}
+            row["event_sha256"] = _hash(row)
+            handle.seek(0, os.SEEK_END)
+            handle.write((json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
+            handle.flush()
+            os.fsync(handle.fileno())
+            return row
+
+
+def revalidate_sources(title_root, fetch=None, now=None):
+    """Re-fetch pinned public policy/licence pages once each; changes open HOLD events.
+
+    This does not decide whether new terms apply retroactively. A changed response,
+    including a dynamic page, requires a recorded materiality/rights disposition.
+    No retries, paid API requests, account credentials or automatic disputes.
+    Existing scheduling may call this function; it does not start a second scheduler.
+    """
+    from urllib.parse import urlsplit, parse_qsl, unquote
+    from urllib.request import Request, urlopen
+    from .publication_contract import _time, _hash
+    allowed = {"support.google.com", "www.youtube.com", "developers.google.com", "about.fb.com",
+               "www.facebook.com", "srt.facebook.com", "help.instagram.com", "www.meta.com",
+               "transparency.meta.com", "elevenlabs.io", "www.anthropic.com", "docs.anthropic.com",
+               "runwayml.com", "docs.dev.runwayml.com", "help.runwayml.com", "huggingface.co",
+               "github.com", "raw.githubusercontent.com", "www.nasa.gov", "science.nasa.gov",
+               "visibleearth.nasa.gov", "www.noaa.gov", "www.blender.org", "spdx.org",
+               "creativecommons.org", "www.gutenberg.org", "bn.wikisource.org", "wikisource.org",
+               "www.wipo.int", "www.legislation.gov.uk", "www.indiacode.nic.in", "sso.agc.gov.sg",
+               "www.ipophil.gov.ph", "www.ipthailand.go.th"}
+
+    def safe(url):
+        u = urlsplit(url)
+        if (u.scheme != "https" or u.hostname not in allowed or u.username or u.password
+                or u.port not in (None, 443) or u.fragment):
+            raise Refused("not an admitted public rights/policy source")
+        harmless = {"hl", "lang", "language", "oldid", "title", "action", "download", "tab", "revision",
+                    "inline", "view", "section", "sectionid", "provids", "validdate", "docdate", "viewtype", "actid", "id"}
+        for key, value in parse_qsl(u.query, keep_blank_values=True, errors="strict"):
+            for _ in range(4):
+                decoded = unquote(key, errors="strict")
+                if decoded == key:
+                    break
+                key = decoded
+            if key.casefold() not in harmless:
+                raise Refused("source URL query is not an admitted public-document parameter")
+        return url
+
+    def public_fetch(url):
+        # Reject redirects before following them, including private/account hosts.
+        import urllib.request
+        class Redirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                safe(newurl)
+                return super().redirect_request(req, fp, code, msg, headers, newurl)
+        opener = urllib.request.build_opener(Redirect())
+        with opener.open(Request(safe(url), headers={"User-Agent": "Earnalism-rights-revalidation/1"}), timeout=20) as response:
+            if response.status != 200:
+                raise Refused("source did not return HTTP200")
+            raw = response.read((10 << 20) + 1)
+            if not raw or len(raw) > 10 << 20:
+                raise Refused("source body is empty or exceeds 10 MiB")
+            return raw
+
+    instant = _time(now) if now is not None else datetime.now(timezone.utc)
+    if instant is None:
+        raise Refused("source verification time must be UTC")
+    root = Path(title_root).resolve()
+    reader = _Reader(root, find_repo_root(root))
+    contract, why = reader.json("rights/publication-contract.json", "eav.publication-contract/1")
+    assets, awhy = reader.json("rights/assets.json", ASSETS_SCHEMA)
+    if why or awhy:
+        raise Refused(why or awhy)
+    sources = []
+    for p in contract.get("policies", []):
+        if isinstance(p, dict):
+            sources.append(("policy:" + str(p.get("id")), p.get("url"), p.get("snapshot")))
+    for a in assets.get("assets", []):
+        if isinstance(a, dict):
+            ref = a.get("licence_evidence")
+            sources.append(("licence:" + str(a.get("id")), ref.get("url") if isinstance(ref, dict) else None, ref))
+    if not sources:
+        raise Refused("no sources are pinned for revalidation")
+    results, cached = [], {}
+    folder = root / ".local" / "source-checks"
+    for ident, url, ref in sources:
+        if (not isinstance(ref, dict) or not reader.note(ref.get("path"))
+                or reader.seen[ref["path"]] != ref.get("sha256")):
+            raise Refused("source snapshot is absent/changed: " + ident)
+        safe(url)  # Also applies to injected transports: no implicit extra authority.
+        if url not in cached:
+            try:
+                raw = (fetch or public_fetch)(url)
+                if not isinstance(raw, bytes) or not raw or len(raw) > 10 << 20:
+                    raise Refused("source response is not a bounded body")
+                cached[url] = raw
+            except Exception:
+                cached[url] = None
+        raw = cached[url]
+        digest = hashlib.sha256(raw).hexdigest() if raw is not None else None
+        status = "UNCHANGED" if digest == ref["sha256"] else "UNAVAILABLE" if raw is None else "CHANGED"
+        record = {"schema": "eav.source-revalidation/1", "id": ident, "url": url,
+                  "expected_sha256": ref["sha256"], "observed_sha256": digest,
+                  "checked_at": instant.isoformat(), "status": status}
+        if raw is not None:
+            body = folder / (digest + ".snapshot")
+            _write_once(root, body.relative_to(root), raw)
+            record["snapshot"] = {"path": body.relative_to(root).as_posix(), "sha256": digest}
+        serialized = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        record_sha = hashlib.sha256(serialized).hexdigest()
+        report = folder / (record_sha + ".json")
+        _write_once(root, report.relative_to(root), serialized)
+        if status != "UNCHANGED":
+            review = {"status": "HOLD", "by": "eav.releasegate.source-revalidation",
+                      "at": instant.isoformat(), "evidence": [{"path": report.relative_to(root).as_posix(), "sha256": record_sha}],
+                      "open": [status + ": review applicability/materiality before publication"],
+                      "reason": "Response identity changed or could not be established; no retroactivity or infringement verdict inferred."}
+            record_compliance_event(root, {"id": "source-" + record_sha, "issue_id": "source-" + _hash(url),
+                                          "kind": "policy_change", "state": "open", "review": review}, now=instant.isoformat())
+        results.append(record)
+    reader.stable()
+    return {"ok": all(r["status"] == "UNCHANGED" for r in results), "sources": results}
+
+
 def add_parsers(sub) -> None:
-    s = sub.add_parser("release-gate", help="the release decision of one master (PASS, HOLD or FAIL) recomputed from the "
-                                            "title's records; writes release/decision-<12 hex>.json; never publishes")
-    s.add_argument("--title-root", required=True, help="the title root (holds prove/, rights/, voice/)")
-    s.add_argument("--film", required=True, help="the master file, inside the title root")
-    s.add_argument("--verify", action="store_true", help="check the decision already on file instead of writing one")
+    s = sub.add_parser("release-gate", help="recompute or verify the same eleven gates for one exact master; never publish")
+    s.add_argument("--title-root", required=True)
+    s.add_argument("--film", required=True)
+    s.add_argument("--verify", action="store_true")
+    s.add_argument("--metadata", help="JSON of the actual platform request, not its review wrapper")
+    s.add_argument("--account-id", help="exact reviewed destination account/channel")
+    s.add_argument("--platform", choices=("youtube", "instagram"), default="youtube")
+    s.add_argument("--export-package", action="store_true", help="with --verify/--metadata/--account-id: write the verified final manual package under release/; no upload")
+    s.add_argument("--revalidate-sources", action="store_true", help="one bounded public-source recheck; changed/unavailable sources open HOLD events")
+    s.add_argument("--record-event", help="JSON of evidence-backed claim/takedown/correction/policy intake; never dispute")
 
 
 def cmd(args) -> int:
-    """Exit 0 only for PASS (and, with --verify, only for a current PASS of this exact file)."""
+    """Use the existing CLI route for final export, source rechecks and claim intake."""
     try:
+        operations = sum(bool(getattr(args, key, None)) for key in ("revalidate_sources", "record_event"))
+        if operations and (operations > 1 or args.verify or getattr(args, "export_package", False)):
+            raise Refused("select one intake/revalidation operation, or verification/export")
+        if getattr(args, "record_event", None):
+            event = json.loads(Path(args.record_event).read_bytes())
+            row = record_compliance_event(args.title_root, event)
+            print("compliance event recorded: " + row["id"] + "; no platform action taken")
+            return 0
+        if getattr(args, "revalidate_sources", False):
+            result = revalidate_sources(args.title_root)
+            for source in result["sources"]:
+                print(source["id"] + ": " + source["status"])
+            print("Changed or unavailable evidence requires review, not an automatic rights verdict.")
+            return 0 if result["ok"] else 1
+        metadata_file = getattr(args, "metadata", None)
+        account = getattr(args, "account_id", None)
+        export = getattr(args, "export_package", False)
+        if bool(metadata_file) != bool(account) or export and not (args.verify and metadata_file and account):
+            raise Refused("final package verification requires --verify, actual --metadata and --account-id")
+        if metadata_file and not args.verify:
+            raise Refused("metadata is verified against a freshly decided package with --verify")
         if args.verify:
             film_sha = _sha_file(args.film)
-            got = verify_decision(decision_path(Path(args.title_root).resolve(), film_sha), args.film)
+            path = decision_path(Path(args.title_root).resolve(), film_sha)
+            metadata = json.loads(Path(metadata_file).read_bytes()) if metadata_file else None
+            got = (verify_publication(path, args.film, metadata, channel_id=account, platform=getattr(args, "platform", "youtube"))
+                   if metadata_file else verify_decision(path, args.film))
             print(f"release decision for {film_sha[:12]}: {'current PASS' if got['ok'] else 'NOT a current PASS'}")
             for reason in got["reasons"]:
-                print(f"  - {reason}")
-            return 0 if got["ok"] else 1
+                print("  - " + reason)
+            if not got["ok"]:
+                return 1
+            if export:
+                from . import social
+                manifest = social.manual_export(args.title_root, args.film, decision_path=path,
+                                                metadata=metadata, account_id=account, platform=args.platform)
+                root = Path(args.title_root).resolve()
+                raw = (json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=1) + "\n").encode()
+                out = root / "release" / ("package-" + hashlib.sha256(raw).hexdigest() + ".json")
+                _write_once(root, out.relative_to(root), raw, mode=0o600)
+                print("Verified final package written under release/; owner publication authorization remains separate.")
+            return 0
         doc = decide(args.title_root, args.film)
-    except (Refused, OSError) as e:
-        print(f"STOP: {e}")
+    except (Refused, OSError, ValueError, TypeError) as exc:
+        print("STOP: " + str(exc))
         return 2
-    print(f"release decision for {doc['film']['sha256'][:12]}: {doc['verdict']} "
-          f"({decision_path(Path(args.title_root), doc['film']['sha256']).as_posix()})")
-    for g in doc["gates"]:
-        print(f"  {g['status']:4} {g['id']}")
-        for item in g["open"]:
-            print(f"         - {item}")
-    print("  regions: " + ", ".join(f"{k} {v}" for k, v in doc["regions"].items()))
-    print("A PASS is not a publication: publishing needs the owner's release decision.")
+    print(f"release decision for {doc['film']['sha256'][:12]}: {doc['verdict']}")
+    for gate in doc["gates"]:
+        print(f"  {gate['status']:4} {gate['id']}")
+        for item in gate["open"]:
+            print("         - " + item)
+    print("Website regions are not a social geofence; actual destination scope is checked separately.")
+    print("A PASS is not publication consent or a worldwide legal guarantee.")
     return 0 if doc["verdict"] == "PASS" else 1
