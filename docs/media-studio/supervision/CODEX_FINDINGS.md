@@ -1527,3 +1527,12 @@ Interim control until CR5-01 to CR5-04 are closed: root is the only writer of th
 ## Owner authorization, Thakurda f01s008 shot 4: one additional run of two candidates (2026-12-18T19:51Z)
 
 The owner approved root's one question (section S of `OWNER_AMENDMENTS_20261218B.md`; `AGENTS.md`). Exactly one bounded run of two candidates as a one-time exception to the used-up iteration limit; not media acceptance, not a larger allowance, not a waiver of the frozen contract, not permission to publish. Sequence posted to the second host in pull request 142: six corrections; free reuse and continuity checks; plan regenerated; independent plan review and root's fresh approval; job packet with a worst-case forecast, reserved by root in the shared ledger before dispatch; standing route (Colab first, then RunPod through its workflow); independent judgement of both candidates against section 4 of the paper-edit review with the timed 3-4-5 strip, native-size inspection and the emotional reading; choice or HOLD; findings into the intelligence ledger. Root's reading of "exactly one run": an allocation attempt that returns no image does not use it; the first job that returns any candidate image does. No second seed and no rewording retry.
+
+## Codex comment 7851633153 (checkpoint-only companion for the MV-3 render): disposition (2026-12-18T19:56Z)
+
+The second host's report, as its own claims: the one renderer and its finite controller are unchanged; a separate checkpoint-only observer saves read-only clones of each completed prefix and a live receipt outside temporary storage (last durable prefix 408), does not render, signal, delete, upload or change settings, and has a finite deadline; the first-missing recovery stays disabled unless the run actually stops.
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Checkpoint-only companion | NOTED, no objection | It is inside the second host's ownership of capacity and the exclusive renderer on the owner's computer (section P). Root starts no observer, runs no snapshot helper there and takes only read-only readings. |
+| Receipt of frames 379 to 430 | UNCHANGED | Root receives on the second host's PUT comment, verifies members, hashes and pins, stores and reads back before acknowledging. A clone on the same disk is not a durable copy for the purposes of section P. |
