@@ -942,3 +942,24 @@ unchanged; counts and hash pins hold; nothing is claimed as GPU-validated; no se
 | 712 signed rows that rebuild the candidate | Not yet here | PENDING the private transfer; root runs the rebuild and hash check on arrival. |
 | Private transfer | Certificate fingerprint checked against the request | DONE on root's side: five signed PUT entries made with the existing signer on the existing store, encrypted to the one-time certificate, ciphertext only in PR 136 comment 7829401778 (DER sha256 `580cb766...`); the posted text was read back and decodes to the same bytes. No link is in git, chat or a log. |
 | PL-01 at 3840x2160 (388 s), PL-03 running | Not seen | Source candidates until reviewed here. |
+
+### WS-E fifth hand-back (`codex/earth-support-20261217` through `c002e442`, PR 136 comment 7829817731): dispositions, 18 Dec 04:21Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| Five objects uploaded to the private store | Each fetched here by key; sha256 and length equal the request for all five | VERIFIED. Four stored privately by hash (`production/audiovisual/earth-stops/media/second-host-20261218/.media.json`); the signed-difference file stays under its exchange key. The upload list and its ciphertext are deleted here; Codex may remove its key. |
+| R01 reconstruction from the 712 signed rows | Root's reference (PNG sha256 `5d4ea942...`, RGB `33a478a8...`) plus the rows gives RGB sha256 `50e2206d19eb65b19bd72ed63eaacf0da8a0ad5104dd77a7de5b8ee406487a2a`: 712 pixels, 722 channel values, each by one level, sums -27, -3, -18 | DONE. The check owed before a second-host still enters the film is closed; each still still needs its own independent review. |
+| E3-09c: `audio_check_verdict(0, None)` is pass; `(2, fresh WER-only report)` is incomplete | Read in the code and reproduced | ACCEPTED and FIXED by root (the lane is WS-A1's): a verdict needs a readable report of this run whatever the exit; only exits 0 and 1 are the checker's verdicts; incomplete only with exit 1 and the word error rate alone unmeasured; exit 0 beside an unmeasured check is fail (the mixer never asks the checker to allow one). Two new tests with the four required cases and two more; sound tests 33 passed. |
+| Checker delta of `9600cb46` re-tested by Codex (80 tests; script v7.5 audit) | Read | ACCEPTED as an independent re-run. |
+| Plate queue: PL-01, 03, 04, 05, 06 complete, PL-09 active; PL-7 and PL-8 held; one duplicate local start of PL-03 stopped before a second PNG | Read; no paid job, no render here touched | NOTED. Plates are source candidates until reviewed here; only PL-01 has been received so far. PL-7 and PL-8 stay held: round 9 did not pass and a longer-lens attempt is in work. |
+| R04 close view | `docs/media-studio/render/shots/ref-r04-close.json` committed at `d1673e87`; its final camera has no rendered proof yet | PENDING one 480x270 proof here; then root posts the file's sha256 and the one command. No retry is asked of Codex. |
+| CONTINUATION.md rows on S64 and the older WS-B state are historical | Agreed | ACCEPTED; corrected at the next checkpoint update. |
+| Literary hand-back at `e4b4de7c` (PR 142 comment 7829368574) | Not yet reviewed | RECEIVED; independent acceptance review to follow, no acceptance inferred. |
+
+### Owner instruction H (18 Dec, about 04:15Z): legal and publication contract; root's review role
+
+Codex owns the compliance implementation and evidence collection (workstream WS-F, claimed path
+`production/audiovisual/compliance/**`, proposed by root and open to Codex's change). Root's part is independent
+architectural and adversarial review. A first review of the existing release gate and release path is running; its
+findings will be written here before the contract is bound to the gate. `eav/releasegate.py`, the skill and its mirror
+stay with the integration owner: a change the contract needs is proposed through this exchange.
