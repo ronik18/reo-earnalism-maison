@@ -40,7 +40,7 @@ PINS = [
     (P.Layer.amber_mask, "(self) -> 'np.ndarray'"),
     (F.finish_frame, "(params: 'dict', ground: 'np.ndarray', obj: 'np.ndarray') -> 'np.ndarray'"),
     (F.grain, "(params: 'dict', i: 'int') -> 'np.ndarray'"),
-    (RT.retime, "(spec: 'dict', timing: 'dict', tsha: 'str', tname: 'str' = 'timing-v4.json') -> 'dict'"),
+    (RT.retime, "(spec: 'dict', timing: 'dict', tsha: 'str', tname: 'str' = 'timing-v5.json') -> 'dict'"),
     (CM.decode_small, "(path, n_hint=0)"),
     (CM.diffs, "(frames, win)"),
     (CM.change_flags, "(step, win, step_tau, win_tau)"),

@@ -46,7 +46,7 @@ def test_a_cut_moved_to_another_word_is_refused():
     raw = C.load_raw(29)
     raw["cues"][2]["anchor"] = "hot"            # the first proof's High defect: the night side under "hot"
     raw["plan_row"] = raw["plan_row"].replace("3.6 [how]", "3.6 [hot]")          # the spec's own copy of the row cannot save it
-    spec = C.RU.retime_spec(raw, C.RT.load_timing(C.TIMING), "x", "timing-v4.json")
+    spec = C.RU.retime_spec(raw, C.RT.load_timing(C.TIMING), "x", "timing-v5.json")
     probs = R.anchor_problems(spec)
     assert probs and any("not in the plan row" in p for p in probs) and any("missing" in p for p in probs)
     assert any("not in the plan row" in p for p in C.rule_problems(spec))
@@ -249,24 +249,33 @@ def test_prores_output_carries_a_range_tag(tmp_path):
 
 # ------------------------------------------------------------------ shot 18: the cut-away inset
 
+def _extra_statement(spec, y):
+    bad = clone(spec)
+    pace = next(e for e in bad["elements"] if e.get("key") == "pace")
+    ex = clone(pace)
+    ex["key"], ex["at"]["frame"][1], ex["cue"] = "scale", y, "pace"
+    bad["elements"].append(ex)
+    return bad
+
+
 def test_cutaway_counts_three_rows_and_the_five_row_rule_refuses_a_sixth():
     spec = C.load(18)
     assert R.text_rows([{"k": "cutaway", "alpha": 1.0}]) == [-1000.0, -1100.0, -1200.0]
-    bad = clone(spec)
-    for e in bad["elements"]:
-        if e.get("key") == "together":
-            e["at"]["frame"][1] = 0.36                      # a second statement row next to the first
-        if e.get("key") == "pace":
-            e.pop("out"), e.pop("out_offset")               # and the first is never retired
-    assert any("text rows" in p for p in C.check(bad))
+    assert C.max_rows(spec) == 5
+    assert any("text rows" in p for p in C.check(_extra_statement(spec, 0.36)))
 
 
 def test_two_statements_overlapping_in_one_place_are_refused():
-    bad = clone(C.load(18))
-    for e in bad["elements"]:
-        if e.get("key") == "pace":
-            e["out_offset"] = 0.0
-    assert any("stacked" in p for p in C.check(bad))
+    assert any("stacked" in p for p in C.check(_extra_statement(C.load(18), 0.27)))
+
+
+def test_shot_18_last_cue_has_no_text_and_the_statement_holds_to_the_end():
+    spec = C.load(18)
+    last = next(c for c in spec["cues"] if c["action"] == "together")
+    assert "text" not in last and not any(e.get("key") == "together" for e in spec["elements"])
+    pace = next(e for e in spec["elements"] if e.get("key") == "pace")
+    assert "out" not in pace and R.tail_problems(spec) == []
+    assert C.visible_alpha(spec, pace, spec["duration"] - 0.05) == 1.0
 
 
 def test_cutaway_ink_stays_inside_title_safe_and_off_the_tag():
@@ -292,3 +301,18 @@ def test_cutaway_arrivals_are_cue_bound_text():
     assert R.bound_text(spec, "rock") == "rock can flow" and R.bound_text(spec, "section") == "schematic, not to scale"
     assert R.bound_text(spec, "slow") == "slow spin-down"
     assert R.bound_text_problems(spec) == [] and R.anchor_problems(spec, C.RT.load_timing(C.TIMING)) == []
+
+
+# ------------------------------------------------------------------ timing v5
+
+@pytest.mark.parametrize("n", (18, 29, 31, 53))
+def test_built_shots_are_unchanged_between_timing_v4_and_v5(n):
+    v4 = C.ROOT / "production/audiovisual/earth-stops/timing/timing-v4.json"
+    a, b = C.load(n, v4), C.load(n)
+    assert a["frames"] == b["frames"] and a["duration"] == b["duration"]
+    # same cues on the same frames (shot 53's 'earth' word moves 0.02 s, inside frame 49)
+    assert [(c["action"], round(c["t"] * 24)) for c in a["cues"]] == [(c["action"], round(c["t"] * 24)) for c in b["cues"]]
+
+
+def test_the_lane_reads_timing_v5():
+    assert C.TIMING.name == "timing-v5.json" and C.sha256(C.TIMING) == C.TIMING_SHA256

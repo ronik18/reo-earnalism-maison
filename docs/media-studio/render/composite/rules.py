@@ -259,7 +259,7 @@ def has_pause(timing: dict, n: int) -> bool:
 def anchor_problems(spec: dict, timing: dict | None = None, plan_path: Path = PLAN) -> list:
     """R2(d): every cue is a cue of the plan row (same anchor at the same plan time, read from the plan file), and every cue of
     the plan row is in the spec. A '[t]' anchor is a time only where the row writes '[t]'; after 0.0 it also needs a measured
-    pause of the shot in timing-v4."""
+    pause of the shot in timing-v5."""
     plan = plan_row_cues(int(spec["shot"]), plan_path)
     got = [(round(float(c.get("t_plan", c["t"])), 3), str(c["anchor"]).strip()) for c in spec["cues"]]
     out = []
@@ -274,7 +274,7 @@ def anchor_problems(spec: dict, timing: dict | None = None, plan_path: Path = PL
     if timing is not None:
         for t, a in got:
             if a == "t" and t > 0.05 and not has_pause(timing, int(spec["shot"])):
-                out.append(f"cue at {t} is anchored on '[t]' but shot {spec['shot']} has no measured pause in timing-v4")
+                out.append(f"cue at {t} is anchored on '[t]' but shot {spec['shot']} has no measured pause in timing-v5")
     return out
 
 

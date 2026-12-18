@@ -97,3 +97,10 @@ built to one reading.
 No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1, the added credit line
 in reading 4 (a string the Basis already contains), the caption dropped from shot 36 by reading 11, and the stars credit
 withdrawn from 23, 24 and 56 by draft amendment 7. No shot length changes; readings 2 and 3 move cues inside their shots.
+
+## Revision 2, paper edit of plan row 18 (root's ruling, 18 Dec 2026) [changed]
+
+Shot 18's last cue (`[sea]`, plan 14.8) keeps its action (both bulges round out together, drawn in the inset) and loses its
+on-screen text 'rock and sea round out together': the narration says those words at that moment and the picture shows them, and
+two statements cannot both be read for 1.5 s in the 12.0 s shot under the five-row rule. 'slowly enough for the rock to keep
+pace' is no longer retired early and holds to the end of the shot. No shot length changes.

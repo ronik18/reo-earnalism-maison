@@ -18,7 +18,6 @@
     "rock": "rock can flow",
     "slow": "slow spin-down",
     "pace": "slowly enough for the rock to keep pace",
-    "together": "rock and sea round out together",
     "credit": "rendered from satellite data, not a live view or a photograph",
     "lightened": "night side lightened"
   },
@@ -76,8 +75,7 @@
     {
       "t": 14.8,
       "anchor": "sea",
-      "action": "together",
-      "text": "rock and sea round out together"
+      "action": "together"
     }
   ],
   "plates": [
@@ -140,23 +138,7 @@
       },
       "align": "left",
       "colour": "INK",
-      "cue": "pace",
-      "out": "together",
-      "out_offset": -0.45
-    },
-    {
-      "type": "text",
-      "key": "together",
-      "role": "note",
-      "at": {
-        "frame": [
-          0.05,
-          0.27
-        ]
-      },
-      "align": "left",
-      "colour": "AMBER",
-      "cue": "together"
+      "cue": "pace"
     },
     {
       "type": "disclosure",
@@ -187,7 +169,7 @@
       ]
     }
   ],
-  "notes": "The inset disc sits in the right margin; the plate drifts right to left at a constant rate (the disc centre moves from about x 850 to x 750 over the shot) at 1.0 native scale, so the margin widens as the shot goes on; past the plate's edge the frame shows the plate's own empty space. The section draws the sea layer and the rock body as filled, exaggerated equal-volume oblate shapes (equatorial radius r(1 + f/3), polar r(1 - 2f/3); f is a drawing factor kept in this spec, never shown) on a dark disc with a small core; at 'bulge' the bulges (the oblate shape minus the sphere of the same volume) take a lighter tint; at 'shrink' they ease a little; from 'round' both shrink together to round. The dial has no numbers. The inset caption is the row's two strings, 'slow spin-down' as the statement's head and 'schematic, not to scale' under the inset, not the combined form 'slow spin-down (schematic, not to scale)'. The statement ('slow spin-down', 'slowly enough for the rock to keep pace', then the takeaway 'rock and sea round out together' in amber, the shot's one amber) sits over the night half of the plate at the upper left; the credits at the lower left.",
+  "notes": "The inset disc sits in the right margin; the plate drifts right to left at a constant rate (the disc centre moves from about x 850 to x 750 over the shot) at 1.0 native scale, so the margin widens as the shot goes on; past the plate's edge the frame shows the plate's own empty space. The section draws the sea layer and the rock body as filled, exaggerated equal-volume oblate shapes (equatorial radius r(1 + f/3), polar r(1 - 2f/3); f is a drawing factor kept in this spec, never shown) on a dark disc with a small core; at 'bulge' the bulges (the oblate shape minus the sphere of the same volume) take a lighter tint; at 'shrink' they ease a little; from 'round' both shrink together to round. The dial has no numbers. The inset caption is the row's two strings, 'slow spin-down' as the statement's head and 'schematic, not to scale' under the inset, not the combined form 'slow spin-down (schematic, not to scale)'. The statement ('slow spin-down', 'slowly enough for the rock to keep pace', then the takeaway 'rock and sea round out together' in amber, the shot's one amber) sits over the night half of the plate at the upper left; the credits at the lower left. Root's ruling, 18 Dec 2026 (paper edit of plan row 18): the last cue 'sea' keeps its action (both bulges round out together) and drops its text 'rock and sea round out together'; the narration says those words at that moment and the picture shows them. 'slowly enough for the rock to keep pace' holds to the end of the shot.",
   "questions": [
     "PL-5 exists only as an early-round render (plates1, open low defect PL-5-1 from the round 5 review: the haze on the lit side ends in a straight vertical line at the terminator). No fit PL-5 exists, so this proof tests the overlay family, not the plate.",
     "The row's content column gives the inset caption as 'slow spin-down (schematic, not to scale)' while its cues bring 'schematic, not to scale' at 0.0 and 'slow spin-down' at [if]; the cue reading (two separate strings) is built.",

@@ -215,16 +215,19 @@ How the inset is timed: the kit runs on plan seconds; `cutaway_plan_time` maps e
 (piecewise linear), so the dial, bulge, shrink and round start on their own cues and not before. Drawn at 1x by the kit and
 scaled to the 2x overlay (bicubic).
 
-Measured (maker's state, clip `clips-fix2/shot-18.mov`, 288 frames, ProRes 422 HQ): fill_min 0.394; cover of the planet under
-panels 0 and under any ink 0.0415; caption zone 0; framing problems 0; plate difference outside the overlay at most 1 level;
-contrast 8.5 (the amber statement) to 13.6, the unit 10.47; max text rows 5; every cue error 0.000 s except 'together', forced
-by the tail rule from its word at 11.38 s to 10.25 s (1.13 s early); minimum gap between events 0.98 s; longest static run 3
-frames. Viewed: `evidence/shot-18-fix2-cues.jpg`.
+Root's ruling, 18 Dec 2026 (paper edit of plan row 18, recorded in amendment 6 revision 2): the last cue 'sea' keeps its action
+and drops its text 'rock and sea round out together'; 'slowly enough for the rock to keep pace' is never retired and holds to
+the end, so it is read 3.18 s (8.82 s to 12.0 s) and no more than five rows are on screen. This supersedes the earlier
+retire-early (`out_offset`) arrangement and the open rule conflict.
 
-**Open on 18, plainly.** The re-timed shot is 12.0 s. The tail rule forces 'together' to 10.25 s, only 1.43 s after 'pace'
-(8.82 s), and the five-row rule forbids both statements on screen: 'pace' is retired 0.45 s before 'together', so it is read
-for about 1.1 s, under the 1.5 s read the tail rule asks of a text. The two rules cannot both hold at this length; root
-decides (a longer shot, or merging the two statements). No inset cue is bound to its own text beyond the three strings.
+Measured (maker's state, clip `clips-fix2/shot-18.mov`, 288 frames): fill_min 0.394; ink over the planet at most 0.043; caption
+zone 0; framing problems 0; contrast 10.47 (unit) and 13.6 (statement); max text rows 5; every cue error 0.000 s, no forced
+move; minimum gap between events 0.98 s. Viewed: `evidence/shot-18-fix2-cues.jpg`. The clip was built against timing v4;
+timing v5 gives shot 18 the same 288 frames and cue times (test `test_built_shots_are_unchanged_between_timing_v4_and_v5`).
+
+**Timing v5.** The lane reads `production/audiovisual/earth-stops/timing/timing-v5.json` (sha256 66f22aa0..., pinned in
+`composite.TIMING_SHA256`). Shots 18, 29, 31 and 53 have the same frame counts and cue frames as in v4 (shot 53's 'earth' word
+moves 0.02 s, inside frame 49); no rebuild needed.
 
 ## Fix pass 2 (second independent re-review, 18 December 2026)
 
@@ -319,7 +322,7 @@ glyph sprites, mark row, star-dot dial, radius labels, core-filled section, sea-
 1. **What is a text line (R7)?** One baseline row; the disclosure unit counts once and the inset three. Confirm.
 2. **Amendment 6 reading 10**: the unit includes the composite label and the place-only captions; root confirms.
 3. **Shot 53's question** asks for 6 % type; the kit has no such role, so the label role (4.5 %) is used.
-4. **Shot 18**: pace and together cannot both meet the 1.5 s read and the five-row rule at 12.0 s (see above).
+4. **Shot 18**: settled by root's ruling (see above).
 5. **A cut anchored to `"t"`** is refused unless the plan row writes `[t]`.
 5a. **Disc shifts** of about 70 px (31, 53) and 150 to 185 px (29) free the margin for the unit.
 6. **ProRes size**: about 52 to 65 MB per 3 to 4 s shot; the full film in ProRes is large. Confirm it is wanted as the

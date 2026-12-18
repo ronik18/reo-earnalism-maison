@@ -4,7 +4,7 @@ small diagram over it), proof on shots 31, 29 and 18.
 
   composite.py N --check            spec, inputs and sha256, strings, framing on every frame; exits 1 on any problem
   composite.py N --stills 0 40      finished PNG frames into the scratch folder
-  composite.py N                    -> $COMPOSITE_OUT/shot-NN.mp4 (exact timing-v4 frame count, 1920x1080, 24 fps, H.264
+  composite.py N                    -> $COMPOSITE_OUT/shot-NN.mp4 (exact timing-v5 frame count, 1920x1080, 24 fps, H.264
                                        yuv420p) and shot-NN.manifest.json (inputs with sha256, spec, code revision, frames,
                                        wall seconds)
 
@@ -19,7 +19,7 @@ Positions in a shot spec never depend on the plate's pixel size: margin elements
 [x / 1920, baseline y / 1080]); a place on the globe is a latitude and longitude ("geo": [lat, lon]) or a limb position
 angle ("limb": degrees clockwise from screen up), taken through the plate's camera in its Earth lane shot file (geo.py), then
 through the move. The move is in plate-normalised units (centre u, v as fractions of the plate, zoom relative to the plate
-fitted to the frame). Cue times come from timing-v4 through the vector lane's `retime.retime`, applied when the spec loads.
+fitted to the frame). Cue times come from timing-v5 through the vector lane's `retime.retime`, applied when the spec loads.
 """
 from __future__ import annotations
 
@@ -56,7 +56,8 @@ SHOTS = HERE / "shots"
 SCRATCH = Path("/tmp/claude-0/s/225564268549/scratchpad")
 PLATE_ROOT = Path(os.environ.get("COMPOSITE_PLATES", str(SCRATCH / "render")))
 OUT = Path(os.environ.get("COMPOSITE_OUT", str(SCRATCH / "composite")))
-TIMING = RT.TIMING
+TIMING = ROOT / "production/audiovisual/earth-stops/timing/timing-v5.json"      # timing v5 (the vector lane still pins v4)
+TIMING_SHA256 = "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
 
 LEAD = RU.LEAD         # a label starts to fade in this long before its cue ...
 RUN = RU.RUN           # ... and takes this long, so it is full 0.25 s after the cue (brief; vector lane LEAD)
@@ -101,6 +102,8 @@ def load(n: int, timing_path: Path = TIMING) -> dict:
     problems = validate(raw)
     if problems:
         raise CompositeError(f"shot {n}: " + "; ".join(problems))
+    if Path(timing_path) == TIMING and sha256(timing_path) != TIMING_SHA256:
+        raise CompositeError("timing-v5.json does not match its pinned hash")
     timing = RT.load_timing(timing_path)
     # the compositor's own reading tail (entrance + 1.5 s), not the diagram kit's 2.2 s: rules.retime_spec
     return RU.retime_spec(raw, timing, sha256(timing_path), Path(timing_path).name)
