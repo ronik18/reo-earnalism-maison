@@ -15,7 +15,7 @@ R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 Chapter times are the plan of timing-v5 and must be redone against the master. No call to action, no promise, no figure about earnings or reach.
 
 <!-- PASTE-BEGIN -->
-What would happen if Earth stopped rotating? This film takes the question as three separate cases: only the ground stops, the spin fades slowly, or a planet has no spin left anywhere. It separates what is sourced, what is calculated and what is not modelled. It makes no forecast and claims no way to make it happen. For how hot and cold such a planet would get, and for its magnetic field, the sources we opened give no answer, and the film says so.
+What would happen if Earth stopped rotating? This film takes three cases: only the ground stops, the spin fades slowly, or no spin is left anywhere. It separates what is sourced, calculated and not modelled. It makes no forecast and claims no way to do it. On how hot or cold it would get and on the magnetic field, our sources give no answer; the film says so.
 
 Chapters
 0:00 Standing on the equator
@@ -33,10 +33,10 @@ Chapters
 8:00 The real Earth today
 8:39 The ending
 
-How this film was made
-The narration is a synthetic voice. The music is AI-generated. The Earth views are computer renders made by Earnalism from NASA satellite maps, not photographs; the diagrams are drawn; any stars are generated. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Time-lapse speeds, insets and anything marked schematic are illustrations, not measurements. The script was developed with AI assistance.
+How it was made
+The narration is a synthetic voice. The music is AI-generated. The Earth views are computer renders made by Earnalism from NASA satellite maps, not photographs; diagrams are drawn; stars are generated. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map (two days of visible imagery, a third of polar infrared); no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and anything marked schematic are illustrations, not measurements. The script was developed with AI assistance.
 
-Sources (pages opened; each listed once, where first used; the film's arithmetic uses their figures)
+Sources (each listed once)
 Equator: NASA Earth Fact Sheet; Wikipedia: Galilean invariance, Coriolis force.
 Case one: NASA Science, Basics of Space Flight, Chapter 3: Newton's Principles of Mechanics; Wikipedia: Earth's rotation, Equatorial bulge, Angular momentum.
 Case two: Is the Earth round? https://oceanservice.noaa.gov/facts/earth-round.html ; NASA: Earth Facts; Wikipedia: Tidal acceleration, Geoid; The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat, Auclair-Desrotour, Boue, Laskar, 2022), arXiv 2207.00438.

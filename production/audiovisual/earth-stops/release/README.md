@@ -9,7 +9,7 @@ repository; where the files were silent, the gap is listed below and was not fil
 
 | file | what it is |
 |---|---|
-| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,913 characters; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
+| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,995 characters as of 18 December 2026; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
 | `source-labels-v1.json` | For each of the 56 source rows the script's tags cite, the strings the description must contain; the checker ties each string to the row's own title, publisher or address in `sources.md`. |
 | `titles-and-thumbnail-v1.md` | The working title, four alternatives each checked against a script sentence with its over-claiming risk, and the thumbnail brief (no image). |
 | `chapters-v1.json`, `make_chapters.py` | 14 chapters derived from `timing/timing-v5.json` and the contract's scene list. Rebuild: `python3 -I production/audiovisual/earth-stops/release/make_chapters.py --made-at <UTC time>` from the repository root. |
