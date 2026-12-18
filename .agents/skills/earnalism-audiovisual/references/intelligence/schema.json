@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "One production-intelligence ledger entry",
-  "description": "One line of references/intelligence/ledger.jsonl. Keys appear in the order listed in `required`. Rules a schema cannot state (ids unique and rising, validated and default rules, paths that exist, mutual supersede links) are checked by eav/intelligence.py `problems` and `eav intelligence-check`.",
+  "description": "One line of references/intelligence/ledger.jsonl. Keys appear in the order of `properties`; `candidate_evidence` is optional. Rules a schema cannot state (ids unique and rising, validated and default rules, paths that exist and are spelled as listed, pointers that resolve, hash bindings, the typed disposition, mutual supersede links) are checked by eav/intelligence.py `problems` and `eav intelligence-check`.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -117,7 +117,7 @@
       "type": "boolean"
     },
     "promotion": {
-      "description": "null, or the binding of a default to one independent reviewer's acceptance (README, Promotion). The checker also verifies what JSON Schema cannot: the record is a normalised repository path outside the skill's references, its row or file hashes to the recorded sha256, a .jsonl row's kind is in the module's INDEPENDENT_ROW_KINDS, the quote occurs verbatim in the row's outcome or the file, and the quoted sentence holds no word of non-acceptance.",
+      "description": "null, or the entry's typed disposition: its path (references/intelligence/dispositions/<id>.json) and the sha256 of its bytes. The checker loads and verifies the disposition on every check and every query (disposition.schema.json; README, Defaults).",
       "anyOf": [
         {
           "type": "null"
@@ -126,125 +126,148 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "record",
-            "row_at",
-            "row_kind",
-            "row_sha256",
-            "file_sha256",
-            "verdict_quote",
-            "scope"
+            "disposition",
+            "sha256"
           ],
           "properties": {
-            "record": {
+            "disposition": {
               "type": "string",
-              "minLength": 1
+              "pattern": "^skills/earnalism-audiovisual/references/intelligence/dispositions/PI-[0-9]{4,}\\.json$"
             },
-            "row_at": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "row_kind": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "row_sha256": {
-              "anyOf": [
-                {
-                  "type": "null"
-                },
-                {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                }
-              ]
-            },
-            "file_sha256": {
-              "anyOf": [
-                {
-                  "type": "null"
-                },
-                {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                }
-              ]
-            },
-            "verdict_quote": {
+            "sha256": {
               "type": "string",
-              "minLength": 1
-            },
-            "scope": {
-              "type": "string",
-              "minLength": 1
+              "pattern": "^[0-9a-f]{64}$"
             }
-          },
-          "oneOf": [
-            {
-              "properties": {
-                "record": {
-                  "pattern": "\\.jsonl$"
-                },
-                "row_at": {
-                  "type": "string"
-                },
-                "row_kind": {
-                  "enum": [
-                    "independent_review",
-                    "review_result",
-                    "reference_review",
-                    "attr_review_round11",
-                    "attr_review_round12_pl7_1080",
-                    "attr_review_round12_pl7_4k",
-                    "attr_review_round13_photo",
-                    "diagram_review_fix2",
-                    "diagram_review_fix3",
-                    "composite_review4",
-                    "composite_review5",
-                    "shot24_finished_review",
-                    "shot24_rev2_review",
-                    "plates_4k_reviewed",
-                    "r04_matched_review_and_method_change",
-                    "contract_review"
-                  ]
-                },
-                "row_sha256": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                },
-                "file_sha256": {
-                  "type": "null"
-                }
-              }
-            },
-            {
-              "properties": {
-                "record": {
-                  "not": {
-                    "pattern": "\\.jsonl$"
-                  }
-                },
-                "row_at": {
-                  "type": "null"
-                },
-                "row_kind": {
-                  "type": "null"
-                },
-                "row_sha256": {
-                  "type": "null"
-                },
-                "file_sha256": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                }
-              }
-            }
-          ]
+          }
         }
       ]
+    },
+    "candidate_evidence": {
+      "description": "Hash-bound material that may later support a disposition; verified like any source (normalised path, spelling, hash, pointer, allowed row kind, verbatim quote, refusal words) but it never makes a default. Optional; when present a non-empty list.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record",
+          "row_at",
+          "row_kind",
+          "row_sha256",
+          "file_sha256",
+          "verdict_quote",
+          "scope"
+        ],
+        "properties": {
+          "record": {
+            "type": "string",
+            "minLength": 1
+          },
+          "row_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "row_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "row_sha256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            ]
+          },
+          "file_sha256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            ]
+          },
+          "verdict_quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "record": {
+                "pattern": "\\.jsonl$"
+              },
+              "row_at": {
+                "type": "string"
+              },
+              "row_kind": {
+                "enum": [
+                  "independent_review",
+                  "review_result",
+                  "reference_review",
+                  "attr_review_round11",
+                  "attr_review_round12_pl7_1080",
+                  "attr_review_round12_pl7_4k",
+                  "attr_review_round13_photo",
+                  "diagram_review_fix2",
+                  "diagram_review_fix3",
+                  "composite_review4",
+                  "composite_review5",
+                  "shot24_finished_review",
+                  "shot24_rev2_review",
+                  "plates_4k_reviewed",
+                  "r04_matched_review_and_method_change",
+                  "contract_review"
+                ]
+              },
+              "row_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "file_sha256": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "record": {
+                "not": {
+                  "pattern": "\\.jsonl$"
+                }
+              },
+              "row_at": {
+                "type": "null"
+              },
+              "row_kind": {
+                "type": "null"
+              },
+              "row_sha256": {
+                "type": "null"
+              },
+              "file_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        ]
+      }
     },
     "automation": {
       "enum": [

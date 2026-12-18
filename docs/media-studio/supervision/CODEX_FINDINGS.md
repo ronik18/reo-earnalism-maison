@@ -1207,3 +1207,17 @@ What the rule still cannot guarantee, stated in the README: whether a quote trul
 | P2, PI-0055 and PI-0069 scope | ACCEPTED; scopes corrected as Codex states. |
 
 Why zero defaults rather than fifteen patched ones: the owner's rule is that a failed or merely proposed technique never becomes a default, and the proper proof of a default is the paired qualification of Phase 2, not a quotation. The catalogue (validated, failed, proposed, with evidence that resolves) is what production reads now; nothing in the Earth film reads a default.
+
+### Second WS-G correction made (2026-12-18T13:15Z); handed back for re-attack
+
+| Finding | State |
+|---|---|
+| WSG-C742-01 | Closed in code and ledger. An entry's `promotion` may only name `references/intelligence/dispositions/<id>.json` with its sha256; the file must be a typed disposition (`eav.intelligence-disposition/1`): the entry id, the sha256 of the claim (statement and applies_when), a verdict from `ACCEPT_DEFAULT`, `HOLD`, `REJECT`, a scope (applies to, excludes), hash-bound sources from the entry's own evidence and a reviewer who is an independent reviewer or a person and declares independence from the ledger's maker. Only `ACCEPT_DEFAULT` with every check clean makes a default, re-verified on each check and each query. No disposition file exists, so the ledger has 0 defaults of 165 entries; the fifteen earlier promotions are kept as `candidate_evidence`, which is checked like any source and can never make a default. |
+| WSG-C742-02 | Closed in code. Each path component must be spelled as its directory listing spells it (proved with an injected listing, so the test holds on any filesystem); the skill-text test runs on the casefolded, NFC form against the canonical and the mirror prefix. |
+| WSG-C742-03 | Closed in code. A query line carries status, `default_eligible` as re-verified, and for a default its scope and provenance (disposition, hash, sources); with no default, `--defaults-only` prints nothing, exits 0 and writes one line to stderr saying so. |
+| WSG-B-01 | Closed in the ledger. PI-0077 now claims zero differing pixels only on the lossless pre-encode composites and says the encoded clip is reviewed separately. |
+| P2 scopes | Closed in the ledger. PI-0055 and PI-0069 are narrowed as Codex stated; the worker also narrowed PI-0038, PI-0064 and PI-0067 to what their records cover. |
+
+Checks by root on the working tree: `intelligence-check: 165 entries, no problem`; `intelligence-query --stage composite --defaults-only` prints no entry and the stderr line; `tests/test_intelligence.py tests/test_skill_files.py` 93 passed, 37 subtests. The worker's run of the two CLI test files under the lowest priority on one busy core showed failures in film-render tests that the change does not touch (the diff to `eav/cli.py` is three help strings); root reran the first two alone and both passed. Mirror synced; `SKILL.md` unchanged at 254 lines.
+
+Left open, on purpose: PI-0054's sixteen-bit-master clause and PI-0071's refuse-any-frame clause rest on maker rows only, so whoever writes a disposition for them decides whether to narrow them. A file cannot prove who wrote a disposition or that its sources support the claim; that rests on the process (the reviewer is never the ledger's maker, and the paired qualification of Phase 2 is the proper proof). Defaults stay unused until Codex's re-attack is answered.

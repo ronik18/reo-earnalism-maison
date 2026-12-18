@@ -4,7 +4,8 @@ What the programme has learned, one idea per line, so that a later film retrieve
 profile instead of re-reading the programme (owner, 18 December 2026, section O: "Distinguish experimentally validated
 knowledge from unproven hypotheses. Never promote a failed or merely proposed technique into a default.").
 
-- `ledger.jsonl`: one entry per line; `schema.json`: the shape of one entry (JSON Schema 2020-12).
+- `ledger.jsonl`: one entry per line; `schema.json`: the shape of one entry (JSON Schema 2020-12);
+  `disposition.schema.json`: the shape of one disposition; `dispositions/`: one disposition per default.
 - Code: `software/eav/intelligence.py` (`load`, `problems`, `entry_problems`, `query`); tests `software/tests/test_intelligence.py`.
 
 ## Status rules
@@ -18,31 +19,51 @@ knowledge from unproven hypotheses. Never promote a failed or merely proposed te
 
 ## Paths and pointers (every evidence item, default or not)
 
-A path is checked in its normal form before any rule reads it: repository-relative POSIX, no `./`, `..`, leading `/`,
-backslash or doubled separator, no symlink on the way, resolving inside the repository. A pointer must resolve: in a
-`.jsonl` file a row's exact `at` (where rows share it, `<at> <kind>`, then `<at> <kind> | <text of its what>`), naming
-exactly one row; in any other file a string that occurs in it verbatim. An unresolved pointer is a problem.
+A path (evidence, candidate, disposition, source) is checked in its normal form before any rule reads it:
+repository-relative POSIX, no `./`, `..`, leading `/`, backslash or doubled separator, each component spelled exactly
+as its directory listing spells it (a differently cased alias is refused on every filesystem), no symlink on the way,
+resolving inside the repository. The skill-text test compares the casefolded NFC path with both the canonical
+`skills/earnalism-audiovisual/references/` and the mirror `.agents/skills/earnalism-audiovisual/references/`.
+A pointer must resolve: in a `.jsonl` file a row's exact `at` (where rows share it, `<at> <kind>`, then
+`<at> <kind> | <text of its what>`), naming exactly one row; in any other file a string that occurs in it verbatim.
+An unresolved pointer is a problem.
 
-## Promotion: how an entry becomes a default
+## Defaults: a typed disposition, never a quote
 
-`default_eligible: true` is legal only for a `validated` entry with a `promotion`, which binds it to one independent
-reviewer's acceptance: `record` (a normalised path, not the skill's own `references/` texts nor this ledger, and also
-among the entry's evidence), `row_at`, `row_kind` and `row_sha256` (sha256 of the row's line bytes, no newline) for a
-`.jsonl` row or `file_sha256` for a file, `verdict_quote` (at least three words, verbatim in the row's `outcome` or the
-file) and `scope` (one sentence: exactly what was accepted, at what size, medium or host, and what was not). Refused:
-a changed record (hash differs), a row kind outside the list below, a missing quote, and a quote whose sentence holds a
-word of non-acceptance (FIX NEEDED, AFTER FIXES, WITH CHANGES, NOT accepted, BELOW, INSUFFICIENT, FAIL, HOLD,
-sent back, self-report, provisional, pending, PARTLY, PARTIAL, NOT ASSESSED, NOT judged, conditional; any case, as a
-word start). Otherwise `promotion` is null.
+`default_eligible: true` is legal only for a `validated` entry whose `promotion` names its disposition and that file's
+sha256: `dispositions/<id>.json` here, shape `disposition.schema.json` (`eav.intelligence-disposition/1`), closed keys
+in this order:
+- `schema`; `entry_id`; `claim_sha256`: sha256 of the entry's `statement`, a newline and its `applies_when` (UTF-8, as
+  in the ledger), so any later edit of the claim voids the disposition;
+- `verdict`: `ACCEPT_DEFAULT`, `HOLD` or `REJECT`; only `ACCEPT_DEFAULT` makes a default, and anything else, missing
+  or unreadable makes none;
+- `scope`: `applies_to` (non-empty list), `excludes` (list) and `excludes_none_stated` (true only when `excludes`
+  is empty, and then required);
+- `sources`: non-empty list of `record`, `row_at`, `row_kind`, `row_sha256` (sha256 of the row's line bytes, no
+  newline) or `file_sha256`, and `quote` (verbatim, at least three words); each a primary record among the entry's
+  evidence, not the skill's own texts, checked like a candidate (below);
+- `reviewer`: `role` (`independent_reviewer` or `person`), `label` (a role, no personal name),
+  `independent_of_ledger_maker` (literally true); `at` (UTC).
 
-The machine cannot judge meaning. It enforces the structure, the hash binding and the verbatim quote; whether the quote
-truly covers the entry's claim is checked by an independent reader, and an entry whose promotion a reviewer rejects is
-demoted (flag false, promotion null). `query(defaults_only=True)` re-runs the entry's own checks, promotion included,
-against the repository before returning it, and `intelligence-query` refuses to print anything while the ledger has
-any problem. Bind to a static record: a file that is appended daily (a dispositions log) breaks its binding each time.
+The checker loads and verifies the disposition on every check and every query. Metadata cannot authenticate who the
+reviewer was: a disposition is a typed statement by whoever wrote it, and independence rests on the process (the
+ledger's maker never writes one; an independent reviewer or a qualification run does), not on the file. The machine
+cannot judge meaning either: whether the sources truly support the claim is the reviewer's judgement.
 
-Row kinds that may carry a promotion (`INDEPENDENT_ROW_KINDS`; every row of each, read on 18 December 2026, is by its
-own text an independent reviewer's verdict):
+`candidate_evidence` (optional list) keeps hash-bound material for a later disposition: `record`, the row or file
+binding as above, `verdict_quote` and `scope` (one sentence). It is verified like any source and never makes a
+default. A quote, in a candidate or a source, is refused when its sentence holds a word of non-acceptance (FIX NEEDED,
+AFTER FIXES, WITH CHANGES, NOT accepted, BELOW, INSUFFICIENT, FAIL, HOLD, sent back, self-report, provisional,
+pending, PARTLY, PARTIAL, NOT ASSESSED, NOT judged, conditional, rejected, not been validated, unapproved, no
+acceptance, cannot recommend, not recommend; any case, as a word start). These words only refuse: their absence
+accepts nothing. Bind to a static record; a file appended daily breaks its hash each time.
+
+The catalogue has zero defaults: no disposition has been written (18 December 2026, re-attack C742), because a quoted
+verdict is not an acceptance and the proof of a default is the paired qualification of Phase 2 (owner mandate O).
+Fifteen entries keep their candidate evidence.
+
+Row kinds that may be a source or a candidate (`INDEPENDENT_ROW_KINDS`; every row of each, read on 18 December 2026,
+is by its own text an independent reviewer's verdict):
 - `independent_review`: rows written from an independent attack or review (start of the list, by root's ruling).
 - `review_result`: an independent reviewer's verdict recorded by root ("auth: independent reviewer").
 - `reference_review`: independent reviews of finished shots or candidates against a reference row.
@@ -72,17 +93,21 @@ A new kind is added here, in the module and in the schema together, after readin
     python3 -m eav.cli intelligence-query --stage composite --profile earth-flagship --defaults-only
     python3 -m eav.cli intelligence-query --stage picture_render --status failed
 
-One compact JSON line per entry: `id`, `statement`, `applies_when`, `status`, `automation_ref`. A superseded entry is
-shown only when `--status superseded` asks for it. Read the failed entries of a stage before planning it.
+One compact JSON line per entry: `id`, `statement`, `applies_when`, `status`, `default_eligible` (re-verified now),
+`automation_ref`, and for a default its accepted `scope` (`applies_to`, `excludes`) and `provenance` (disposition path
+and sha256, each source's record and hash); otherwise those two are null. With `--defaults-only` and no default, one
+line on stderr says why and the exit is 0. A superseded entry is shown only when `--status superseded` asks for it.
+Read the failed entries of a stage before planning it.
 
 ## What it is not
 
 Not a contract (a film's frozen PROVE contract decides acceptance), not an authority (spending, publishing, rights and
 the owner's picks stay where `AGENTS.md` puts them), not a film's acceptance (a default is a starting method inside the
-scope its promotion states), and not a clearance (`eav release-gate` and the owner's release decision).
+scope its disposition states), and not a clearance (`eav release-gate` and the owner's release decision).
 
 ## Captured so far
 
 18 December 2026: the Earth flagship's decisions and reviews, the skill's lessons and references, the supervision
 findings, and what this checkout holds of Thakurda and The Selfish Giant. Same day, correction pass (findings WSG-01 to
-WSG-03): promotions bound to reviewer records, pointers resolved, defaults re-derived from the records (61 to 17).
+WSG-03): pointers resolved, defaults re-derived from the records (61 to 17, 15 after root's read). Re-attack C742:
+defaults need a typed disposition; none exists, so 0, and six statements were narrowed to their evidence.

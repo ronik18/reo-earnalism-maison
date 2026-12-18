@@ -1,8 +1,8 @@
 """intelligence: the production-intelligence ledger, its checker and its query (eav/intelligence.py).
 
-Each rule has a failing fixture built in a temporary repository; the promotion rules (findings WSG-01 to WSG-03) are
-attacked through the checker, through `query` and through the CLI. One test runs the checker on the real ledger. No
-network, no paid call, nothing written outside the temporary folder."""
+Each rule has a failing fixture built in a temporary repository; the default rules (findings WSG-01 to WSG-03, the
+re-attack C742-01 to C742-03 and WSG-B-01) are attacked through the checker, through `query` and through the CLI. One
+test runs the checker on the real ledger. No network, no paid call, nothing written outside the temporary folder."""
 import contextlib
 import copy
 import hashlib
@@ -17,13 +17,19 @@ from eav import cli, intelligence as I
 
 SKILL = Path(__file__).resolve().parents[2]
 REPO = SKILL.parents[1]
-LEDGER = SKILL / "references" / "intelligence" / "ledger.jsonl"
-SCHEMA = SKILL / "references" / "intelligence" / "schema.json"
+INTEL = SKILL / "references" / "intelligence"
+LEDGER = INTEL / "ledger.jsonl"
+SCHEMA = INTEL / "schema.json"
+DSCHEMA = INTEL / "disposition.schema.json"
 
 REVIEW = ("# Review of shot 1\n"
           "Verdict: shot 1 ACCEPTED as built, no open defect.\n"
           "Producer self-report: FAILED, not independently accepted.\n"
           "Shot 2 FIT AFTER FIXES on its cue.\n")
+# Codex's outcome phrases (C742-01): hash-bound independent rows that do not accept anything.
+REFUSALS = ("The technique was rejected by the reviewer.", "The technique has not been validated by the reviewer.",
+            "The technique is unapproved by the reviewer.", "No acceptance has been recorded for the technique.",
+            "The reviewer cannot recommend the technique.")
 ROWS = [
     {"at": "2026-01-01T00:00Z", "kind": "independent_review", "what": "Independent review of shot 1",
      "outcome": "Shot 1 ACCEPTED as a clip by the reviewer. Shot 2 FIT AFTER FIXES on its cue."},
@@ -31,29 +37,42 @@ ROWS = [
      "outcome": "Shot 1 ACCEPTED by the maker's own check."},
     {"at": "2026-01-02T00:00Z", "kind": "independent_review", "what": "Independent review of shot 3",
      "outcome": "Shot 3 accepted on the cue, pending a hearing with sound."},
-]
+] + [{"at": f"2026-01-0{3 + i}T00:00Z", "kind": "independent_review", "what": f"Independent review {i}",
+      "outcome": text} for i, text in enumerate(REFUSALS)]
+REFUSAL_ROWS = range(3, 3 + len(REFUSALS))
 DECISIONS = "decisions.jsonl"
+MIRROR_TEXT = ".agents/skills/earnalism-audiovisual/references/lessons.md"
 
 
 def row_line(i) -> bytes:
     return json.dumps(ROWS[i]).encode("utf-8")
 
 
-def row_promotion(i, quote, **kw) -> dict:
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def row_candidate(i, quote, **kw) -> dict:
     r = ROWS[i]
-    p = {"record": DECISIONS, "row_at": r["at"], "row_kind": r["kind"],
-         "row_sha256": hashlib.sha256(row_line(i)).hexdigest(), "file_sha256": None, "verdict_quote": quote,
+    p = {"record": DECISIONS, "row_at": r["at"], "row_kind": r["kind"], "row_sha256": sha(row_line(i)),
+         "file_sha256": None, "verdict_quote": quote,
          "scope": "Shot 1 as a clip at proof size; sound and the film are not covered."}
     p.update(kw)
-    return {k: p[k] for k in I.PROMOTION_KEYS}
+    return {k: p[k] for k in I.CANDIDATE_KEYS}
 
 
-def file_promotion(path, quote, text=REVIEW, **kw) -> dict:
+def file_candidate(path, quote, text=REVIEW, **kw) -> dict:
     p = {"record": path, "row_at": None, "row_kind": None, "row_sha256": None,
-         "file_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "verdict_quote": quote,
+         "file_sha256": sha(text.encode("utf-8")), "verdict_quote": quote,
          "scope": "Shot 1 as built; sound and the film are not covered."}
     p.update(kw)
-    return {k: p[k] for k in I.PROMOTION_KEYS}
+    return {k: p[k] for k in I.CANDIDATE_KEYS}
+
+
+def row_source(i, quote) -> dict:
+    r = ROWS[i]
+    return {"record": DECISIONS, "row_at": r["at"], "row_kind": r["kind"], "row_sha256": sha(row_line(i)),
+            "file_sha256": None, "quote": quote}
 
 
 def entry(n=1, **kw) -> dict:
@@ -65,23 +84,53 @@ def entry(n=1, **kw) -> dict:
          "cheapest_adequate": "unknown", "cost_note": None, "supersedes": None, "superseded_by": None, "notes": None}
     for k, v in kw.items():
         e[k] = v
-    return {k: e[k] for k in I.KEYS}
+    return {k: e[k] for k in I.KEYS if k in e}
 
 
-def row_default(n=1, i=0, quote="Shot 1 ACCEPTED as a clip by the reviewer", **kw) -> dict:
-    """A default bound to row i of the fixture's decisions.jsonl."""
-    ev = [{"path": DECISIONS, "kind": "independent_review", "pointer": f"{ROWS[i]['at']} {ROWS[i]['kind']}"}]
-    return entry(n, default_eligible=True, promotion=row_promotion(i, quote), evidence=ev, **kw)
+def row_evidence(*idx) -> list:
+    return [{"path": DECISIONS, "kind": "independent_review", "pointer": f"{ROWS[i]['at']} {ROWS[i]['kind']}"}
+            for i in idx]
 
 
-def file_default(n=1, quote="shot 1 ACCEPTED as built, no open defect", path="review.md", **kw) -> dict:
-    ev = [{"path": path, "kind": "independent_review", "pointer": "# Review of shot 1"}]
-    return entry(n, default_eligible=True, promotion=file_promotion(path, quote), evidence=ev, **kw)
+def candidate_entry(n=1, i=0, quote="Shot 1 ACCEPTED as a clip by the reviewer", **kw) -> dict:
+    """An entry carrying hash-bound candidate evidence from row i, and no disposition."""
+    kw.setdefault("evidence", row_evidence(i))
+    return entry(n, candidate_evidence=[row_candidate(i, quote)], **kw)
+
+
+def disposition(e, **kw) -> dict:
+    d = {"schema": I.DISPOSITION_SCHEMA, "entry_id": e["id"], "claim_sha256": I.claim_sha256(e),
+         "verdict": "ACCEPT_DEFAULT",
+         "scope": {"applies_to": ["shot 1 as a clip at proof size"], "excludes": ["sound", "the film"],
+                   "excludes_none_stated": False},
+         "sources": [row_source(0, "Shot 1 ACCEPTED as a clip by the reviewer")],
+         "reviewer": {"role": "independent_reviewer", "label": "independent clip reviewer",
+                      "independent_of_ledger_maker": True},
+         "at": "2026-01-09T00:00Z"}
+    d.update(kw)
+    return d
+
+
+def default(n=1, edit=None, raw=None, path=None, recorded=None, **kw):
+    """(entry, files): a flagged entry whose promotion names a disposition file. `edit` changes the disposition dict,
+    `raw` replaces its bytes, `path` its place and `recorded` the sha256 the entry records."""
+    kw.setdefault("evidence", row_evidence(0))
+    e = entry(n, default_eligible=True, **kw)
+    d = disposition(e)
+    if edit:
+        edit(d)
+    data = raw if raw is not None else json.dumps(d, indent=1).encode("utf-8")
+    path = path or f"{I.DISPOSITIONS_DIR}/{e['id']}.json"
+    e["promotion"] = {"disposition": path, "sha256": recorded or sha(data)}
+    return e, {path: data}
 
 
 class Repo:
-    """A temporary repository: evidence and review files, a decisions log, a skill reference text, one script and a
-    fake eav command."""
+    """A temporary repository: evidence and review files, a decisions log, the skill's and the mirror's reference
+    text, one script, a fake eav command and any files given (dispositions)."""
+
+    def __init__(self, files=None, setup=None):
+        self.files, self.setup = files or {}, setup
 
     def __enter__(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -93,9 +142,14 @@ class Repo:
         eav = root / "skills" / "earnalism-audiovisual" / "software" / "eav"
         eav.mkdir(parents=True)
         (eav / "cli.py").write_text('COMMANDS = {"release-gate": None}\n', encoding="utf-8")
-        refs = root / "skills" / "earnalism-audiovisual" / "references"
-        refs.mkdir(parents=True)
-        (refs / "lessons.md").write_text(REVIEW, encoding="utf-8")
+        for rel in ("skills/earnalism-audiovisual/references/lessons.md", MIRROR_TEXT):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(REVIEW, encoding="utf-8")
+        for rel, data in self.files.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        if self.setup:
+            self.setup(root)
         self.root = root
         return root
 
@@ -103,17 +157,13 @@ class Repo:
         self._tmp.cleanup()
 
 
-def problems(*entries, setup=None):
-    with Repo() as root:
-        if setup:
-            setup(root)
+def problems(*entries, setup=None, files=None):
+    with Repo(files, setup) as root:
         return I.problems(list(entries), root)
 
 
-def defaults(*entries, setup=None):
-    with Repo() as root:
-        if setup:
-            setup(root)
+def defaults(*entries, setup=None, files=None):
+    with Repo(files, setup) as root:
         return [r["id"] for r in I.query(list(entries), defaults_only=True, repo_root=root)]
 
 
@@ -124,11 +174,9 @@ def run_cli(*argv):
     return rc, out.getvalue(), err.getvalue()
 
 
-def cli_query(*entries, setup=None, extra=("--defaults-only",)):
+def cli_query(*entries, setup=None, files=None, extra=("--defaults-only",)):
     """intelligence-query on a ledger written inside a fixture repository."""
-    with Repo() as root:
-        if setup:
-            setup(root)
+    with Repo(files, setup) as root:
         ledger = root / "ledger.jsonl"
         ledger.write_text("".join(json.dumps(e) + "\n" for e in entries), encoding="utf-8")
         return run_cli("intelligence-query", "--ledger", str(ledger), "--stage", "narration", *extra)
@@ -137,6 +185,18 @@ def cli_query(*entries, setup=None, extra=("--defaults-only",)):
 class Case(unittest.TestCase):
     def assertProblem(self, found, fragment):
         self.assertTrue(any(fragment in p for p in found), f"{fragment!r} not in {found}")
+
+    def assertNoDefault(self, e, files=None, fragment=None):
+        """Not a default by the checker, by query and by the command (which refuses the ledger)."""
+        found = problems(e, files=files)
+        self.assertTrue(found)
+        if fragment:
+            self.assertProblem(found, fragment)
+        self.assertEqual(defaults(e, files=files), [])
+        rc, out, err = cli_query(e, files=files)
+        self.assertEqual((rc, out), (1, ""), err)
+        if fragment:
+            self.assertIn(fragment, err)
 
 
 class TestRules(Case):
@@ -161,6 +221,9 @@ class TestRules(Case):
         self.assertProblem(problems(e), "unknown ['extra']")
         e = entry()
         e = {"kind": e.pop("kind"), **e}
+        self.assertProblem(problems(e), "not in the order")
+        e = candidate_entry()
+        e = {k: e[k] for k in e if k != "candidate_evidence"} | {"candidate_evidence": e["candidate_evidence"]}
         self.assertProblem(problems(e), "not in the order")
 
     def test_profiles(self):
@@ -224,7 +287,7 @@ class TestRules(Case):
 
 
 class TestPaths(Case):
-    """Rule 1: every evidence path is checked in its normal form, inside the repository, with no symlink."""
+    """Every evidence, candidate, disposition and source path: normal form, spelled as listed, inside, no symlink."""
 
     def ev(self, path, pointer="section 1"):
         return entry(evidence=[{"path": path, "kind": "independent_review", "pointer": pointer}])
@@ -250,17 +313,65 @@ class TestPaths(Case):
                 os.symlink(elsewhere, root / "outside")
             self.assertProblem(problems(self.ev("alias.md"), setup=links), "symlink")
             self.assertProblem(problems(self.ev("outside/x.md"), setup=links), "symlink")
-            e = file_default(path="alias.md")
+            e = entry(evidence=[{"path": "alias.md", "kind": "independent_review", "pointer": "# Review"}],
+                      candidate_evidence=[file_candidate("alias.md", "shot 1 ACCEPTED as built, no open defect")])
             self.assertProblem(problems(e, setup=links), "symlink")
 
     def test_dot_slash_cannot_dodge_the_skill_text_rule(self):
-        e = file_default(path="./skills/earnalism-audiovisual/references/lessons.md")
+        path = "./skills/earnalism-audiovisual/references/lessons.md"
+        e = entry(evidence=[{"path": path, "kind": "independent_review", "pointer": "# Review"}],
+                  candidate_evidence=[file_candidate(path, "shot 1 ACCEPTED as built, no open defect")])
         self.assertProblem(problems(e), "normal form")
-        self.assertEqual(defaults(e), [])
+
+    def test_case_alias_is_refused_by_the_listing_walk(self):
+        """C742-02, proven on a case-sensitive host: the listing has `skills`, the caller asks for `Skills`, and an
+        exists stub says the file is there (as a case-insensitive filesystem would)."""
+        alias = "Skills/earnalism-audiovisual/references/lessons.md"
+        asked = []
+
+        def listing(d):
+            asked.append(Path(d).name)
+            return os.listdir(d)
+        with Repo() as root:
+            repo = I._Repo(root, listdir=listing, exists=lambda p: True)
+            self.assertIn("skills", os.listdir(root))
+            rel, why = repo.norm(alias)
+            self.assertIsNone(rel)
+            self.assertIn("not spelled as the directory listing spells it", why)
+            self.assertTrue(asked)
+            self.assertEqual(repo.norm("skills/earnalism-audiovisual/references/lessons.md")[1], None)
+            e = entry(evidence=[{"path": alias, "kind": "independent_review", "pointer": "# Review"}],
+                      candidate_evidence=[file_candidate(alias, "shot 1 ACCEPTED as built, no open defect")])
+            found = I.problems([e], root, _repo=repo)
+            self.assertTrue(any("not spelled" in p for p in found), found)
+            d, files = default(evidence=[{"path": alias, "kind": "independent_review", "pointer": "# Review"}],
+                               edit=lambda x: x.update(sources=[{"record": alias, "row_at": None, "row_kind": None,
+                                                                 "row_sha256": None,
+                                                                 "file_sha256": sha(REVIEW.encode()),
+                                                                 "quote": "shot 1 ACCEPTED as built"}]))
+            for rel_, data in files.items():
+                (root / rel_).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel_).write_bytes(data)
+            self.assertEqual(I.query([d], defaults_only=True, _repo=repo), [])
+            self.assertTrue(any("not spelled" in p for p in I.problems([d], root, _repo=repo)))
+
+    def test_skill_text_test_is_casefolded_and_covers_the_mirror(self):
+        for rel in ("skills/earnalism-audiovisual/references/lessons.md", MIRROR_TEXT,
+                    "SKILLS/Earnalism-Audiovisual/References/x.md", ".Agents/skills/earnalism-audiovisual/REFERENCES/y"):
+            with self.subTest(rel=rel):
+                self.assertTrue(I.is_skill_text(rel))
+        self.assertFalse(I.is_skill_text("docs/review.md"))
+        ev = [{"path": MIRROR_TEXT, "kind": "independent_review", "pointer": "# Review"}]
+        e = entry(evidence=ev, candidate_evidence=[file_candidate(MIRROR_TEXT, "shot 1 ACCEPTED as built")])
+        self.assertProblem(problems(e), "one of the skill's own texts")
+        src = {"record": MIRROR_TEXT, "row_at": None, "row_kind": None, "row_sha256": None,
+               "file_sha256": sha(REVIEW.encode()), "quote": "shot 1 ACCEPTED as built"}
+        d, files = default(evidence=ev, edit=lambda x: x.update(sources=[src]))
+        self.assertNoDefault(d, files, "one of the skill's own texts")
 
 
 class TestPointers(Case):
-    """Rule 2: every pointer must resolve, default or not."""
+    """Every pointer must resolve, default or not."""
 
     def ev(self, path, pointer, **kw):
         return entry(evidence=[{"path": path, "kind": "measurement", "pointer": pointer}], **kw)
@@ -285,105 +396,189 @@ class TestPointers(Case):
         self.assertProblem(problems(e), "does not occur verbatim")
 
 
-class TestPromotion(Case):
-    """Rule 3: a default is legal only with a promotion bound to an independent reviewer's acceptance."""
+class TestCandidates(Case):
+    """Candidate evidence is verified like any source and never makes a default (C742-01)."""
 
-    def test_a_valid_promotion_passes_and_is_returned(self):
-        for e in (row_default(), file_default()):
-            with self.subTest(record=e["promotion"]["record"]):
+    def test_a_sound_candidate_passes_but_is_not_a_default(self):
+        for e in (candidate_entry(),
+                  entry(evidence=[{"path": "review.md", "kind": "independent_review", "pointer": "# Review"}],
+                        candidate_evidence=[file_candidate("review.md", "shot 1 ACCEPTED as built, no open defect")])):
+            with self.subTest(record=e["candidate_evidence"][0]["record"]):
                 self.assertEqual(problems(e), [])
-                self.assertEqual(defaults(e), ["PI-0001"])
-                rc, out, err = cli_query(e)
-                self.assertEqual(rc, 0, err)
-                self.assertEqual([json.loads(l)["id"] for l in out.splitlines()], ["PI-0001"])
-
-    def test_the_flag_without_a_promotion_is_refused(self):
-        e = entry(default_eligible=True)
-        self.assertProblem(problems(e), "needs a promotion")
-        self.assertEqual(defaults(e), [])
-        e = entry(promotion=file_promotion("review.md", "shot 1 ACCEPTED as built, no open defect"),
-                  evidence=[{"path": "review.md", "kind": "independent_review", "pointer": "# Review of shot 1"}])
-        self.assertProblem(problems(e), "only recorded on a default_eligible entry")
-
-    def test_failed_or_proposed_with_the_flag_is_refused_everywhere(self):
-        for status, kind in (("failed", "failed_attempt"), ("proposed", "decision")):
-            with self.subTest(status=status):
-                e = row_default(status=status)
-                e["evidence"].append({"path": "evidence.md", "kind": kind, "pointer": "section 1"})
-                self.assertProblem(problems(e), f"a {status} entry is never default_eligible")
                 self.assertEqual(defaults(e), [])
                 rc, out, err = cli_query(e)
-                self.assertEqual((rc, out), (1, ""))
-                self.assertIn("never default_eligible", err)
+                self.assertEqual((rc, out), (0, ""))
+                self.assertEqual(err.strip(), I.NO_DEFAULT)
 
-    def test_a_self_report_labelled_independent_review_cannot_promote(self):
-        e = file_default(quote="Producer self-report: FAILED, not independently accepted.")
-        self.assertProblem(problems(e), "words of non-acceptance")
-        self.assertEqual(defaults(e), [])
-        rc, out, err = cli_query(e)
-        self.assertEqual((rc, out), (1, ""))
-        e = file_default(quote="not independently accepted")   # the sentence around it still says self-report
-        self.assertProblem(problems(e), "self-report")
+    def test_a_flagged_entry_with_a_clean_hash_bound_row_and_no_disposition_is_not_a_default(self):
+        """The absence of bad words is not an acceptance."""
+        e = candidate_entry(default_eligible=True)
+        self.assertNoDefault(e, fragment="needs a promotion naming a typed independent disposition")
+
+    def test_codex_refusal_rows_never_promote(self):
+        for i in REFUSAL_ROWS:
+            quote = ROWS[i]["outcome"].rstrip(".")
+            with self.subTest(outcome=ROWS[i]["outcome"]):
+                e = candidate_entry(i=i, quote=quote)
+                self.assertProblem(problems(e), "words of non-acceptance")
+                self.assertEqual(defaults(e), [])
+                self.assertNoDefault(candidate_entry(i=i, quote=quote, default_eligible=True),
+                                     fragment="words of non-acceptance")
 
     def test_deny_words_in_the_quote_or_its_sentence(self):
-        self.assertProblem(problems(file_default(quote="Shot 2 FIT AFTER FIXES on its cue.")), "AFTER FIXES")
-        e = row_default(i=2, quote="Shot 3 accepted on the cue")   # same sentence: "pending a hearing"
-        self.assertProblem(problems(e), "pending")
-        self.assertEqual(defaults(e), [])
-        # A deny word in the next sentence of the same row does not refuse the quote.
-        self.assertEqual(problems(row_default(quote="Shot 1 ACCEPTED as a clip by the reviewer")), [])
+        e = entry(evidence=[{"path": "review.md", "kind": "independent_review", "pointer": "# Review"}],
+                  candidate_evidence=[file_candidate("review.md", "Shot 2 FIT AFTER FIXES on its cue.")])
+        self.assertProblem(problems(e), "AFTER FIXES")
+        e["candidate_evidence"] = [file_candidate("review.md", "not independently accepted")]
+        self.assertProblem(problems(e), "self-report")
+        self.assertProblem(problems(candidate_entry(i=2, quote="Shot 3 accepted on the cue")), "pending")
 
-    def test_the_quote_must_occur_verbatim(self):
-        e = row_default(quote="Shot 1 ACCEPTED without reservation")
-        self.assertProblem(problems(e), "does not occur verbatim in the row's outcome")
-        self.assertEqual(defaults(e), [])
-        e = file_default(quote="shot 1 accepted as built")   # case differs
-        self.assertProblem(problems(e), "does not occur verbatim in review.md")
-        self.assertProblem(problems(file_default(quote="ACCEPTED")), "at least 3 words")
+    def test_the_quote_must_occur_verbatim_and_the_kind_be_a_reviewers(self):
+        self.assertProblem(problems(candidate_entry(quote="Shot 1 ACCEPTED without reservation")),
+                           "does not occur verbatim in the row's outcome")
+        self.assertProblem(problems(candidate_entry(quote="ACCEPTED")), "at least 3 words")
+        self.assertProblem(problems(candidate_entry(i=1, quote="Shot 1 ACCEPTED by the maker's own check")),
+                           "is not an independent reviewer's kind")
 
-    def test_a_row_kind_outside_the_allow_list_cannot_promote(self):
-        e = row_default(i=1, quote="Shot 1 ACCEPTED by the maker's own check")
-        self.assertProblem(problems(e), "is not an independent reviewer's kind")
-        self.assertEqual(defaults(e), [])
-        rc, out, err = cli_query(e)
-        self.assertEqual((rc, out), (1, ""))
-
-    def test_a_record_changed_after_binding_breaks_the_promotion(self):
-        def edit_file(root):
-            (root / "review.md").write_text(REVIEW + "A later line.\n", encoding="utf-8")
-
+    def test_a_record_changed_after_binding_is_a_problem(self):
         def edit_row(root):
             changed = dict(ROWS[0], outcome=ROWS[0]["outcome"] + " Amended.")
             lines = [json.dumps(changed).encode("utf-8")] + [row_line(i) for i in range(1, len(ROWS))]
             (root / DECISIONS).write_bytes(b"\n".join(lines) + b"\n")
-        self.assertProblem(problems(file_default(), setup=edit_file), "changed after binding")
-        self.assertEqual(defaults(file_default(), setup=edit_file), [])
-        self.assertProblem(problems(row_default(), setup=edit_row), "changed after binding, or never existed")
-        self.assertEqual(defaults(row_default(), setup=edit_row), [])
-        rc, out, err = cli_query(row_default(), setup=edit_row)
-        self.assertEqual((rc, out), (1, ""))
 
-    def test_the_record_must_be_a_primary_record(self):
-        e = file_default(path="skills/earnalism-audiovisual/references/lessons.md")
-        self.assertProblem(problems(e), "one of the skill's own texts")
-        self.assertEqual(defaults(e), [])
-        e = file_default()
-        e["evidence"] = [{"path": "evidence.md", "kind": "independent_review", "pointer": "section 1"}]
+        def edit_file(root):
+            (root / "review.md").write_text(REVIEW + "A later line.\n", encoding="utf-8")
+        self.assertProblem(problems(candidate_entry(), setup=edit_row), "changed after binding, or never existed")
+        e = entry(evidence=[{"path": "review.md", "kind": "independent_review", "pointer": "# Review"}],
+                  candidate_evidence=[file_candidate("review.md", "shot 1 ACCEPTED as built")])
+        self.assertProblem(problems(e, setup=edit_file), "changed after binding (sha256 differs)")
+
+    def test_candidate_shape(self):
+        e = candidate_entry()
+        e["candidate_evidence"] = []
+        self.assertProblem(problems(e), "non-empty list when present")
+        e = candidate_entry()
+        e["candidate_evidence"][0]["scope"] = "One. Two."
+        self.assertProblem(problems(e), "scope must be one sentence")
+        e = candidate_entry()
+        e["candidate_evidence"][0] = {k: v for k, v in e["candidate_evidence"][0].items() if k != "scope"}
+        self.assertProblem(problems(e), "must have exactly the keys")
+        e = candidate_entry(evidence=[{"path": "evidence.md", "kind": "independent_review", "pointer": "section 1"}])
         self.assertProblem(problems(e), "is not among the entry's evidence")
 
-    def test_promotion_shape(self):
-        e = file_default()
-        e["promotion"] = dict(e["promotion"], row_kind="independent_review")
-        self.assertProblem(problems(e), "row_at, row_kind and row_sha256 null")
-        e = row_default()
-        e["promotion"] = dict(e["promotion"], row_sha256="abc")
-        self.assertProblem(problems(e), "64 lowercase hex")
-        e = row_default()
-        e["promotion"] = {k: v for k, v in e["promotion"].items() if k != "scope"}
-        self.assertProblem(problems(e), "exactly the keys")
-        e = row_default()
-        e["promotion"] = dict(e["promotion"], scope="One. Two.")
-        self.assertProblem(problems(e), "scope must be one sentence")
+
+class TestDisposition(Case):
+    """A default needs a typed ACCEPT_DEFAULT disposition bound to the claim (C742-01, C742-03)."""
+
+    def test_a_valid_disposition_is_a_default_with_its_scope_and_provenance(self):
+        e, files = default()
+        self.assertEqual(problems(e, files=files), [])
+        with Repo(files) as root:
+            recs = I.query([e], defaults_only=True, repo_root=root)
+        self.assertEqual([r["id"] for r in recs], ["PI-0001"])
+        rc, out, err = cli_query(e, files=files)
+        self.assertEqual((rc, err), (0, ""))
+        (rec,) = [json.loads(line) for line in out.splitlines()]
+        self.assertEqual(list(rec), list(I.COMPACT))
+        self.assertIs(rec["default_eligible"], True)
+        self.assertEqual(rec["scope"], {"applies_to": ["shot 1 as a clip at proof size"],
+                                        "excludes": ["sound", "the film"]})
+        path = f"{I.DISPOSITIONS_DIR}/PI-0001.json"
+        self.assertEqual(rec["provenance"], {
+            "disposition": path, "sha256": sha(files[path]),
+            "sources": [{"record": DECISIONS, "row_at": ROWS[0]["at"], "sha256": sha(row_line(0))}]})
+
+    def test_a_non_default_record_says_so(self):
+        rc, out, err = cli_query(entry(), extra=())
+        (rec,) = [json.loads(line) for line in out.splitlines()]
+        self.assertEqual((rec["default_eligible"], rec["scope"], rec["provenance"]), (False, None, None))
+
+    def test_verdicts_other_than_accept_default(self):
+        for verdict, fragment in (("HOLD", "only ACCEPT_DEFAULT makes a default"),
+                                  ("REJECT", "only ACCEPT_DEFAULT makes a default"),
+                                  ("ACCEPT", "is not one of ACCEPT_DEFAULT, HOLD, REJECT"),
+                                  (None, "is not one of")):
+            with self.subTest(verdict=verdict):
+                e, files = default(edit=lambda d: d.update(verdict=verdict))
+                self.assertNoDefault(e, files, fragment)
+
+    def test_missing_field_or_unreadable_file(self):
+        e, files = default(edit=lambda d: d.pop("at"))
+        self.assertNoDefault(e, files, "must have exactly the keys")
+        e, files = default(raw=b"{not json")
+        self.assertNoDefault(e, files, "is not a JSON object")
+        e, files = default(edit=lambda d: d["scope"].pop("excludes_none_stated"))
+        self.assertNoDefault(e, files, "scope must have exactly the keys")
+
+    def test_reviewer_must_be_independent_and_typed(self):
+        e, files = default(edit=lambda d: d["reviewer"].update(independent_of_ledger_maker=False))
+        self.assertNoDefault(e, files, "independent_of_ledger_maker must be true")
+        e, files = default(edit=lambda d: d["reviewer"].update(independent_of_ledger_maker="true"))
+        self.assertNoDefault(e, files, "independent_of_ledger_maker must be true")
+        e, files = default(edit=lambda d: d["reviewer"].update(role="maker"))
+        self.assertNoDefault(e, files, "reviewer role 'maker'")
+
+    def test_a_claim_edited_after_the_disposition_voids_it(self):
+        e, files = default()
+        e["statement"] = "Do the thing on every shot."
+        self.assertNoDefault(e, files, "claim_sha256 does not match")
+        e, files = default()
+        e["applies_when"] = "Always."
+        self.assertNoDefault(e, files, "claim_sha256 does not match")
+
+    def test_a_changed_disposition_file_is_refused(self):
+        e, files = default()
+        path = next(iter(files))
+        files = {path: files[path].replace(b"proof size", b"any size")}
+        self.assertNoDefault(e, files, "changed after the promotion recorded it")
+
+    def test_a_disposition_outside_the_dispositions_folder(self):
+        e, files = default(path="disposition.json")
+        self.assertNoDefault(e, files, "one file per entry in the dispositions folder")
+        e, files = default(path=f"{I.DISPOSITIONS_DIR}/PI-0002.json")
+        self.assertNoDefault(e, files, "one file per entry in the dispositions folder")
+        e, files = default(edit=lambda d: d.update(entry_id="PI-0002"))
+        self.assertNoDefault(e, files, "entry_id 'PI-0002' is not PI-0001")
+
+    def test_a_source_quote_holding_a_refusal_phrase(self):
+        for i in REFUSAL_ROWS:
+            with self.subTest(outcome=ROWS[i]["outcome"]):
+                e, files = default(evidence=row_evidence(0, i),
+                                   edit=lambda d, i=i: d.update(sources=[row_source(i, ROWS[i]["outcome"])]))
+                self.assertNoDefault(e, files, "words of non-acceptance")
+        e, files = default(evidence=row_evidence(2),
+                           edit=lambda d: d.update(sources=[row_source(2, "Shot 3 accepted on the cue")]))
+        self.assertNoDefault(e, files, "pending")
+
+    def test_scope_and_sources_are_typed(self):
+        e, files = default(edit=lambda d: d["scope"].update(excludes=[]))
+        self.assertNoDefault(e, files, "excludes may be empty only with excludes_none_stated true")
+        e, files = default(edit=lambda d: d["scope"].update(excludes=[], excludes_none_stated=True))
+        self.assertEqual(problems(e, files=files), [])
+        e, files = default(edit=lambda d: d["scope"].update(applies_to=[]))
+        self.assertNoDefault(e, files, "applies_to must be a non-empty list")
+        e, files = default(edit=lambda d: d.update(sources=[]))
+        self.assertNoDefault(e, files, "sources must be a non-empty list")
+        e, files = default(edit=lambda d: d.update(sources=[row_source(1, "Shot 1 ACCEPTED by the maker's own")]),
+                           evidence=row_evidence(0, 1))
+        self.assertNoDefault(e, files, "is not an independent reviewer's kind")
+        e, files = default(edit=lambda d: d.update(at="yesterday"))
+        self.assertNoDefault(e, files, "at must be a UTC time")
+        e, files = default(edit=lambda d: d.update(schema="eav.intelligence-disposition/2"))
+        self.assertNoDefault(e, files, "schema must be")
+
+    def test_the_flag_needs_a_validated_entry_and_a_promotion_needs_the_flag(self):
+        for status, kind in (("failed", "failed_attempt"), ("proposed", "decision")):
+            with self.subTest(status=status):
+                e, files = default(status=status)
+                e["evidence"].append({"path": "evidence.md", "kind": kind, "pointer": "section 1"})
+                self.assertNoDefault(e, files, f"a {status} entry is never default_eligible")
+        e, files = default()
+        e["default_eligible"] = False
+        self.assertProblem(problems(e, files=files), "only recorded on a default_eligible entry")
+        e, files = default()
+        e["promotion"] = {"disposition": e["promotion"]["disposition"]}
+        self.assertNoDefault(e, files, "promotion must have exactly the keys")
 
 
 class TestQuery(unittest.TestCase):
@@ -407,13 +602,16 @@ class TestQuery(unittest.TestCase):
         self.assertEqual(self.ids(stage="sound", status="failed"), ["PI-0003"])
         self.assertEqual(self.ids(stage="sound", status=["superseded", "proposed"]), ["PI-0004", "PI-0005"])
 
-    def test_defaults_only_fails_closed_on_the_flag_alone(self):
+    def test_the_flag_alone_never_reports_a_default(self):
         flagged = [dict(e, default_eligible=True) for e in self.ENTRIES]   # flag true, no promotion, any status
-        with Repo() as root:
+        good, files = default(7, stage="sound")
+        with Repo(files) as root:
             self.assertEqual(I.query(flagged, stage="sound", defaults_only=True, repo_root=root), [])
-            good = [row_default(7, stage="sound")]
-            self.assertEqual([r["id"] for r in I.query(flagged + good, stage="sound", defaults_only=True,
-                                                       repo_root=root)], ["PI-0007"])
+            recs = I.query(flagged + [good], stage="sound", repo_root=root)
+            self.assertEqual([(r["id"], r["default_eligible"]) for r in recs],
+                             [("PI-0001", False), ("PI-0002", False), ("PI-0003", False), ("PI-0005", False),
+                              ("PI-0007", True)])
+            self.assertEqual(I.defaults(flagged + [good], root), ["PI-0007"])
 
     def test_load_refuses_a_bad_line(self):
         with tempfile.TemporaryDirectory() as d:
@@ -427,24 +625,20 @@ class TestQuery(unittest.TestCase):
 
 
 class TestRealLedger(unittest.TestCase):
-    def test_real_ledger_has_no_problem(self):
+    def test_real_ledger_has_no_problem_and_zero_defaults(self):
         entries = I.load(LEDGER)
         self.assertGreaterEqual(len(entries), 100)
         self.assertEqual(I.problems(entries, REPO), [])
-
-    def test_real_ledger_keeps_failures_and_every_default_is_promoted(self):
-        entries = I.load(LEDGER)
         self.assertTrue(any(e["status"] == "failed" for e in entries))
-        flagged = [e["id"] for e in entries if e["default_eligible"]]
-        self.assertTrue(flagged)
-        self.assertTrue(all(e["status"] == "validated" and e["promotion"] for e in entries if e["default_eligible"]))
-        self.assertEqual([r["id"] for r in I.query(entries, defaults_only=True, repo_root=REPO)], flagged)
+        self.assertEqual([e["id"] for e in entries if e["default_eligible"] or e["promotion"]], [])
+        self.assertEqual(I.query(entries, defaults_only=True, repo_root=REPO), [])
+        self.assertTrue(any(e.get("candidate_evidence") for e in entries))
 
     def test_schema_matches_the_module(self):
         s = json.loads(SCHEMA.read_text(encoding="utf-8"))
         props = s["properties"]
-        self.assertEqual(s["required"], list(I.KEYS))
         self.assertEqual(list(props), list(I.KEYS))
+        self.assertEqual(s["required"], [k for k in I.KEYS if k not in I.OPTIONAL_KEYS])
         for key, values in (("kind", I.KINDS), ("stage", I.STAGES), ("status", I.STATUSES),
                             ("automation", I.AUTOMATION), ("cheapest_adequate", I.CHEAPEST)):
             self.assertEqual(props[key]["enum"], list(values), key)
@@ -453,14 +647,36 @@ class TestRealLedger(unittest.TestCase):
         promo = props["promotion"]["anyOf"][1]
         self.assertEqual(promo["required"], list(I.PROMOTION_KEYS))
         self.assertEqual(list(promo["properties"]), list(I.PROMOTION_KEYS))
-        self.assertEqual(promo["oneOf"][0]["properties"]["row_kind"]["enum"], list(I.INDEPENDENT_ROW_KINDS))
+        self.assertIn(I.DISPOSITIONS_DIR, promo["properties"]["disposition"]["pattern"])
+        cand = props["candidate_evidence"]["items"]
+        self.assertEqual(cand["required"], list(I.CANDIDATE_KEYS))
+        self.assertEqual(list(cand["properties"]), list(I.CANDIDATE_KEYS))
+        self.assertEqual(cand["oneOf"][0]["properties"]["row_kind"]["enum"], list(I.INDEPENDENT_ROW_KINDS))
 
-    def test_readme_lists_the_allow_list_and_the_deny_words(self):
-        text = (SKILL / "references" / "intelligence" / "README.md").read_text(encoding="utf-8")
-        for kind in I.INDEPENDENT_ROW_KINDS:
-            self.assertIn(f"`{kind}`", text)
+    def test_disposition_schema_matches_the_module(self):
+        d = json.loads(DSCHEMA.read_text(encoding="utf-8"))
+        p = d["properties"]
+        self.assertEqual(d["required"], list(I.DISPOSITION_KEYS))
+        self.assertEqual(list(p), list(I.DISPOSITION_KEYS))
+        self.assertEqual(p["schema"]["const"], I.DISPOSITION_SCHEMA)
+        self.assertEqual(p["verdict"]["enum"], list(I.VERDICTS))
+        self.assertEqual(p["scope"]["required"], list(I.SCOPE_KEYS))
+        self.assertEqual(p["sources"]["items"]["required"], list(I.SOURCE_KEYS))
+        self.assertEqual(p["sources"]["items"]["properties"]["row_kind"]["anyOf"][1]["enum"],
+                         list(I.INDEPENDENT_ROW_KINDS))
+        self.assertEqual(p["reviewer"]["required"], list(I.REVIEWER_KEYS))
+        self.assertEqual(p["reviewer"]["properties"]["role"]["enum"], list(I.REVIEWER_ROLES))
+        self.assertIs(p["reviewer"]["properties"]["independent_of_ledger_maker"]["const"], True)
+
+    def test_readme_lists_the_enums_the_row_kinds_and_the_refusal_words(self):
+        text = " ".join((INTEL / "README.md").read_text(encoding="utf-8").split())
+        for word in (I.INDEPENDENT_ROW_KINDS + I.VERDICTS + I.REVIEWER_ROLES + I.DISPOSITION_KEYS + I.SCOPE_KEYS
+                     + I.SOURCE_KEYS + I.REVIEWER_KEYS + (I.DISPOSITION_SCHEMA,)):
+            self.assertIn(f"`{word}`", text)
         for word in I.DENY_WORDS:
             self.assertIn(word, text)
+        self.assertIn("Metadata cannot authenticate who the reviewer was", text)
+        self.assertIn("zero defaults", text)
 
     def test_profiles_are_the_section_profiles(self):
         sections = json.loads((SKILL / "references" / "section-profiles.json").read_text(encoding="utf-8"))
@@ -483,16 +699,18 @@ class TestCommands(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("is used again", out)
 
-    def test_query_prints_one_compact_line_per_promoted_entry(self):
+    def test_defaults_only_on_the_real_ledger_says_there_is_none(self):
         rc, out, err = run_cli("intelligence-query", "--stage", "composite", "--defaults-only")
-        self.assertEqual(rc, 0, err)
-        lines = [json.loads(l) for l in out.splitlines()]
+        self.assertEqual((rc, out, err), (0, "", I.NO_DEFAULT + "\n"))
+
+    def test_query_prints_compact_records_with_the_verified_answer(self):
+        rc, out, err = run_cli("intelligence-query", "--stage", "composite")
+        self.assertEqual((rc, err), (0, ""))
+        lines = [json.loads(line) for line in out.splitlines()]
         self.assertTrue(lines)
-        full = {e["id"]: e for e in I.load(LEDGER)}
         for rec in lines:
             self.assertEqual(list(rec), list(I.COMPACT))
-            e = full[rec["id"]]
-            self.assertTrue(e["default_eligible"] and e["promotion"] and e["stage"] == "composite")
+            self.assertEqual((rec["default_eligible"], rec["scope"], rec["provenance"]), (False, None, None))
 
     def test_query_refuses_every_query_on_a_ledger_with_a_problem(self):
         bad = entry(3, evidence=[{"path": "evidence.md", "kind": "measurement", "pointer": "nowhere"}])
