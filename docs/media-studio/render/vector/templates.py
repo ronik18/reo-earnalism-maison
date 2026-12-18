@@ -740,7 +740,7 @@ def t7_line(ctx):
 def build_T5(ctx):
     P = ctx.spec.get("params", {})
     obl = float(P.get("oblateness_schematic", 0.92))   # schematic only, never shown as a number
-    cx, cy, a = -3.45, -0.2, 2.25
+    cx, cy, a = -3.45, -0.2, 2.1      # a 2.1 (was 2.25 at ry 0.92): at the true flattening the globe is as tall as before and the spin arrow clears the tag
     b = a * obl
     sec = one(ctx, "section")
     body = Circle(radius=1, fill_color="#16314A", fill_opacity=1, stroke_color=K.EARTH_EDGE,

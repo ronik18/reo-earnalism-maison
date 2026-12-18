@@ -210,7 +210,7 @@ def post_marks(spec, state, out, cam):
 # drawn at its true size ratio to the Earth (0.2725); its distance is not to scale, and `not to scale` stands under it (fix pass 1,
 # V58). Tide flow: arrows just outside the limb run toward the Moon axis on both sides (water is drawn toward the near and the
 # far bulge). The blue spin arrow turns counter-clockwise; the amber brake arrow opposes it (clockwise), on the same side.
-E62 = (850.0, 520.0)
+E62 = (960.0, 532.0)                    # V108: 110 px right and 12 px lower: the title ends at about x 845; the limb there is now about 65 px below its baseline (was 26)
 R62 = 262.0
 MOON62 = (1690.0, 372.0)
 MOONR62 = 0.2725 * R62 * 1.0 + 0.0        # true ratio of the Moon's radius to the Earth's
@@ -250,8 +250,8 @@ def scene_62(spec, t):
         pr.append(L(brake, AMBER, 7.5, 0.97, glow=0.7, head=30 * ease(min(1.0, g_b * 2)), name="brake-arrow"))
     # 'biggest influence' with a leader to the Moon
     a_m = fade(t, c["moon"] - LEAD, 0.35)
-    pr.append(T(spec, "moon", "note", (1590.0, 262.0), INK, a_m, align="right"))
-    lead_a, lead_b = (1602.0, 250.0), (MOON62[0] - MOONR62 * 0.74, MOON62[1] - MOONR62 * 0.72)
+    pr.append(T(spec, "moon", "note", (1590.0, 172.0), INK, a_m, align="right"))   # V108: the Earth moved right, the label sits above the arrows
+    lead_a, lead_b = (1602.0, 160.0), (MOON62[0] - MOONR62 * 0.74, MOON62[1] - MOONR62 * 0.72)
     pr.append(L([lead_a, lead_b], "#0A0F18", 5.0, 0.55 * a_m, name="leader-halo-moon", caps=False))
     pr.append(L([lead_a, lead_b], INK2, 2.5, 0.9 * a_m, name="leader-moon"))
     # fix pass 1 (V58): the Moon's size is true but its distance is not; `not to scale` by the Moon for the whole shot
@@ -383,7 +383,7 @@ def scene_10(spec, t):
     a_ax = fade(t, t_ax - LEAD, 0.35)
     pr.append(L([(X0_10, Y10E - 30), (X0_10, Y10W + 24)], INK2, 3, 0.8 * a_ax, caps=False, name="zero-rule"))
     pr.append(T(spec, "zero", "note", (X0_10 - 22, Y10E + 15), INK, a_ax, align="right"))
-    pr.append(T(spec, "unit", "note", (X0_10 - 64, Y10E + 15), INK, a_ax, align="right"))   # V64: `m/s` beside the rule's 0, away from the wind bar
+    pr.append(T(spec, "unit", "note", (X0_10 - 86, Y10E + 15), INK, a_ax, align="right"))   # V64: `m/s` 24 px clear of the rule's 0 (was 3 px: read `m/s0`)
     # the equator bar
     g_e = hs((t - t_e) / 1.1)
     x_e = X0_10 + Le * g_e
@@ -766,10 +766,11 @@ def words_in(spec, key, role, xy, colour, t, t0, t1, lead=LEAD, dur=0.22):
 
 
 # ================================================================== shot 17: a slower spin, a rounder world (planet_side, oblate)
-# The Earth from the equator, flattened for the drawing (schematic, not to scale, the ratio is the spec's 0.92 and is not shown).
+# The Earth from the equator at the true WGS 84 flattening (F-09; R-B1, V105): polar / equatorial = 0.99664718933, no exaggeration and no
+# factor on screen. The arrows are what is 'schematic, not to scale'.
 # Centrifugal arrows leave the equator both ways; a spin arrow turns round the axis; a timeline carries the estimate.
 C17, R17 = (580.0, 540.0), 280.0       # fix pass 1 (V99): larger planet, centred near x 560 (was R 215 at x 540)
-X17 = 1010.0
+X17 = 1020.0                        # V106: the centrifugal arrows are 60 px long (were 92); the right one ends at x 946, the timeline column starts 74 px clear of its head
 
 
 def scene_17(spec, t):
@@ -777,15 +778,15 @@ def scene_17(spec, t):
     ry = float(spec["params"]["oblateness_schematic"])
     pr = [P.tag(spec)]
     a_s = fade(t, c["section"] + 0.1, 0.5)
-    yb = C17[1] + R17 * ry + 96.0
+    yb = C17[1] + R17 * ry + 82.0
     pr.append(T(spec, "schematic", "note", (C17[0], yb), INK2, a_s, align="centre"))
     # the axis
-    pr.append(L([(C17[0], C17[1] - R17 * ry - 70), (C17[0], C17[1] + R17 * ry + 50)], INK2, 2.2, 0.55 * a_s, dash=(10, 10), caps=False, name="axis"))
+    pr.append(L([(C17[0], C17[1] - R17 * ry - 50), (C17[0], C17[1] + R17 * ry + 2)], INK2, 2.2, 0.55 * a_s, dash=(10, 10), caps=False, name="axis"))
     g_c = hs((t - c["arrow_centrifugal"]) / 0.8)
     a_c = fade(t, c["arrow_centrifugal"] - 0.1, 0.3)
     for sgn in (1, -1):
         x0 = C17[0] + sgn * (R17 + 26)
-        a = arrow_h(x0, x0 + sgn * 92, C17[1], SKY, 9, a_c, "centrifugal", head=32, glow=0.7, grow=g_c)
+        a = arrow_h(x0, x0 + sgn * 60, C17[1], SKY, 9, a_c, "centrifugal", head=32, glow=0.7, grow=g_c)
         if a:
             pr.append(a)
     g_sp = hs((t - c["arrow_spin"]) / 0.9)
@@ -912,7 +913,7 @@ PICTURES[33] = picture_33
 
 # ================================================================== shot 35: today's wind belts, nine bands on a plain disc (planet_side)
 # A plain lit disc with nine equal latitude bands, a turn arrow round its axis; the bands dim at `dim` but stay visible.
-C35, R35 = (520.0, 540.0), 230.0       # fix pass 1 (V99): larger (was R 200 at x 450); the bands lie over the lit Earth (V100)
+C35, R35 = (520.0, 510.0), 215.0       # fix pass 3 (V107): a little smaller and higher so `schematic` clears the limb by 24 px and the takeaway sits 60 px lower
 
 
 @lru_cache(maxsize=64)
@@ -950,18 +951,18 @@ def banded_img(R: int, dim_q: int):
 def scene_35(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec), P.eyebrow(spec, "heading", fade(t, c["heading"], 0.4))]
-    pr.append(T(spec, "schematic", "note", (C35[0], C35[1] + R35 + 46.0), INK2, fade(t, c["disc"] - LEAD, 0.4), align="centre"))   # V101: under the disc
-    pr.append(L([(C35[0], C35[1] - R35 - 60), (C35[0], C35[1] + R35 - 10)], INK2, 2.2, 0.5 * fade(t, c["turn"], 0.5), dash=(10, 10), caps=False, name="axis"))
+    pr.append(T(spec, "schematic", "note", (C35[0], C35[1] + R35 + 70.0), INK2, fade(t, c["disc"] - LEAD, 0.4), align="centre"))   # V101: under the disc
+    pr.append(L([(C35[0], C35[1] - R35 - 34), (C35[0], C35[1] + R35 - 10)], INK2, 2.2, 0.5 * fade(t, c["turn"], 0.5), dash=(10, 10), caps=False, name="axis"))
     g = hs((t - c["turn"]) / 0.9)
-    a = ellipse_arrow((C35[0], C35[1] - R35 - 40), 120, 28, 205, 335, DATA, 7, fade(t, c["turn"] - 0.1, 0.3), "turn-arrow", g=g)
+    a = ellipse_arrow((C35[0], C35[1] - R35 - 28), 120, 28, 205, 335, DATA, 7, fade(t, c["turn"] - 0.1, 0.3), "turn-arrow", g=g)
     if a:
         pr.append(a)
     a_t = fade(t, c["turn"] - LEAD, 0.4)
-    pr.append(T(spec, "turning", "label", (X35, 600.0), INK, a_t))
-    p0, p1 = (X35 - 20, 588.0), (C35[0] + 128, C35[1] - R35 - 28)
+    pr.append(T(spec, "turning", "label", (X35, 580.0), INK, a_t))
+    p0, p1 = (X35 - 20, 568.0), (C35[0] + 128, C35[1] - R35 - 18)
     pr.append(L([p0, p1], "#0A0F18", 5.0, 0.55 * a_t, caps=False, name="leader-halo-turning"))
     pr.append(L([p0, p1], INK2, 2.5, 0.9 * a_t, name="leader-turning"))
-    pr.append(T(spec, "line", "note", (145.0, 880.0), AMBER, fade(t, c["line"] - LEAD, 0.35)))
+    pr.append(T(spec, "line", "note", (145.0, 902.0), AMBER, fade(t, c["line"] - LEAD, 0.35)))   # V107: 20 px lower, the disc 20 px higher: 70 px clear of `schematic`
     return pr, {"dim": 1.0 - 0.55 * hs((t - c["dim"]) / 0.9)}
 
 

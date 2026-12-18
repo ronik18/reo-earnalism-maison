@@ -280,13 +280,26 @@ def test_12_the_ground_stops_at_the_label():
     assert abs(rate(t0 + 0.9)) < 1e-3 and abs(rate(float(d["duration"]) - 0.1)) < 1e-3
 
 
-def test_17_the_flattening_is_the_specs_and_is_not_labelled_as_a_number():
+WGS84_RATIO = 1.0 - 1.0 / 298.257223563      # polar / equatorial radius, fact F-09
+
+
+def test_17_the_flattening_is_wgs84_not_exaggerated_and_not_labelled():
+    """V105 (R-B1): the realistic globe of shot 17 is drawn at the true flattening; no factor or number is shown."""
     d = spec(17)
-    assert float(d["params"]["oblateness_schematic"]) == 0.92
+    assert float(d["params"]["oblateness_schematic"]) == pytest.approx(WGS84_RATIO, abs=1e-9)
     for t in ts(d, 6):
         for p in P.scene(d, t)[0]:
             if p["k"] == "text":
-                assert "0.92" not in p["shown"]
+                assert "0.99" not in p["shown"] and "298" not in p["shown"]
+    # measured from the rendered picture of the shot: the planet's equatorial and polar extents (alpha above one half)
+    import numpy as np
+    ry = float(d["params"]["oblateness_schematic"])
+    img = RO.side_img(PARAMS, RO.R17, 0.3, ry)
+    al = np.asarray(img)[..., 3] > 127 if not isinstance(img, np.ndarray) else (img[..., 3] > 0.5)
+    ys, xs = np.nonzero(al)
+    # the disc without its halo: rows and columns where the alpha is above one half; the halo is fainter than that
+    w_eq, h_pol = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+    assert abs(w_eq * WGS84_RATIO - h_pol) <= 1.0 and abs(h_pol / w_eq - WGS84_RATIO) < 0.004
     pr = prims(17, 8.0)
     cf = line(pr, "centrifugal")
     assert len(cf) == 2 and cf[0]["pts"][-1][0] > cf[0]["pts"][0][0] and cf[1]["pts"][-1][0] < cf[1]["pts"][0][0]    # both ways out
@@ -673,3 +686,52 @@ def test_V54_rendered_amber_stroke_core_matches_the_amber_text_hue_within_12_lev
     mt = np.median(255.0 * tx / tx[:, :1], axis=0)
     assert np.all(np.abs(ms - mt) <= 12.0), (ms, mt)
     assert (s >= 255).sum() == 0
+
+
+@pytest.mark.parametrize("n", ROLLOUT)
+def test_V64_a_unit_label_never_sits_within_20px_of_a_tick_label(n):
+    """V64: `m/s` ran into the rule's `0` (3 px) and read `m/s0`. A text whose key is `unit` keeps 20 px from any `zero` or `tick` label
+    it shares a row with, at every sampled time."""
+    d = spec(n)
+    for t in ts(d, 12):
+        pr = prims(n, t)
+        units = [p for p in pr if p["k"] == "text" and p["key"] == "unit" and p["alpha"] > 0.05]
+        ticks = [p for p in pr if p["k"] == "text" and ("zero" in p["key"] or "tick" in p["key"]) and p["alpha"] > 0.05]
+        for u in units:
+            ub = P.text_box(u)
+            for k in ticks:
+                kb = P.text_box(k)
+                if ub[1] < kb[3] and kb[1] < ub[3]:                     # same row
+                    gap = max(kb[0] - ub[2], ub[0] - kb[2])
+                    assert gap >= 20, (n, t, gap)
+
+
+def test_V64_shot_10_unit_is_clear_of_the_zero():
+    pr = prims(10, 6.0)
+    u = [p for p in pr if p["k"] == "text" and p["key"] == "unit"][0]
+    z = [p for p in pr if p["k"] == "text" and p["key"] == "zero"][0]
+    assert P.text_box(z)[0] - P.text_box(u)[2] >= 20
+
+
+def _disc_of(n):
+    ry = float(spec(17)["params"]["oblateness_schematic"])
+    return {17: (RO.C17, RO.R17 * ry), 35: (RO.C35, RO.R35), 62: (RO.E62, RO.R62)}[n]
+
+
+@pytest.mark.parametrize("n", (17, 35, 62))
+def test_V108_no_title_or_label_stands_within_24px_of_a_planet_limb(n):
+    """V108: the lane's 24 px text-to-limb clearance covers the title (eyebrow) and every other word, on every sampled frame.
+    A word that is joined to the limb by a leader line is the one allowed exception (a leader is not a label on the limb)."""
+    (cx, cy), r = _disc_of(n)
+    d = spec(n)
+    bad = []
+    for t in ts(d, 4):
+        for p in prims(n, t):
+            if p["k"] != "text" or p["alpha"] < 0.05:
+                continue
+            x0, y0, x1, y1 = P.text_box(p)
+            nx, ny = min(max(cx, x0), x1), min(max(cy, y0), y1)
+            gap = math.hypot(nx - cx, ny - cy) - r
+            if gap < 24:
+                bad.append((round(t, 2), p["key"], round(gap, 1)))
+    assert bad == []
