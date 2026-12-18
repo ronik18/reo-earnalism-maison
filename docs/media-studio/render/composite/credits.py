@@ -86,7 +86,10 @@ LITERAL_CREDIT = {59: "rendered from satellite data, not a photograph"}
 LITERAL_LABEL_SHOTS = {26, 27}
 REMAINDER = "rendered, not a photograph"
 # Root's ruling of 18 December 2026 (R46-02, R57-03): every PL-6 shot carries the sea-ice line, word for word, in the unit.
-ICE = "sea ice from a 2002 composite, on a 2004 map"
+ICE = "sea ice added from a separate composite"
+# Root's ruling of 18 December 2026 (R46-r2-02): the plate's day map is a derived file (the ice of one Blue Marble composite laid over water on a
+# different base map; not a measured ice extent). R-A2 allows a number on screen only with a verified source row and the years could not be
+# verified from publisher records in the repository, so the line says what is true without a number, a year or an agency name.
 
 UNIT_ROLE = "floor"                    # the look spec's credit floor: 2.4 per cent of the frame height, 26 px cap
 BASIS_LINES = ("rendered from satellite data,", "not a live view or a photograph")   # the one break, after the comma

@@ -378,3 +378,123 @@ on that computer stay Codex's, root reads there and deletes nothing, no complete
 a clip, and the guard's stop level, the pins, the spending caps and every quality threshold are unchanged. Root's read-only
 reading at 2026-12-18T17:33:24Z: boot at 17:30:50Z, 18,407,584 KiB free on the data volume, no swap in use, no local snapshot,
 no render process running. The request to verify and resume from frame 314 went to Codex in pull request 136 comment 7848313708.
+
+## R. Execution priority refinement: reconciliation, seven Earth priorities, literary dispositions, operating model (owner, 18 December 2026, about 18:52 UTC)
+
+Continue the existing Earnalism P0 production programme under
+the previously approved owner mandates. This is an execution
+priority refinement. Preserve all existing quality, financial,
+legal, safety, ownership and release requirements.
+
+Our immediate objective is the earliest independently accepted,
+lawfully publishable Earth flagship, followed by Thakurda V2
+and The Selfish Giant V2, with meaningful parallel progress.
+
+At your next natural checkpoint, reconcile the current HEAD,
+P0_CRITICAL_PATH.md section 4b, CHECKPOINT.json, HEARTBEAT.json,
+WORKSTREAMS.json, production decisions, review-state.json,
+source-rulings.json and PR136/142 exchanges.
+
+Correct superseded ownership, task, acceptance and dependency
+records. Preserve historical evidence. Do not create another
+dashboard or restart completed work.
+
+IMMEDIATE EARTH PRIORITIES
+
+1. Answer Codex's outstanding MV2 input-provenance request,
+   including exact primary input raw-file and decoded-pixel
+   hashes, modes and dimensions for day, cloud and implicit
+   water-mask inputs bound to the existing reference frames.
+   Verify whether already completed before acting.
+
+2. Drive every outstanding shot that does not depend on missing
+   motion frames through production, corrections and independent
+   review immediately. Preserve accepted builds by hash.
+
+3. Resolve shots 23, 24, 34 and 56, currently working selections
+   without independent clip acceptance where still applicable.
+   The default master-refusal implementation requires accepted
+   clips. Obtain genuine verdicts. Do not use the unreviewed-
+   clip override for a release master.
+
+4. Start an updated assembly rehearsal using current production
+   inputs while other shots are being completed. Verify actual
+   ProRes and H.264 decoding, colour declarations, levels,
+   frame counts, transitions, timing v5, captions and narration
+   synchronization. Keep rehearsal and master states distinct.
+
+5. Complete R04 on finished motion footage, all remaining
+   composite reviews, mix acceptance, narration intelligibility
+   and emotional storytelling assessment.
+
+6. Progress every independent rights and compliance requirement
+   concurrently. Prepare evidence for NASA assets, music,
+   voice, AI-generated assets, source provenance, territorial
+   eligibility, disclosures and final-master credit verification.
+
+7. Consolidate genuinely owner-only listening, viewing and
+   release decisions into the smallest practical evidence-backed
+   review package. Never fabricate a human or legal verdict.
+
+LITERARY FILMS
+
+Codex remains the implementation owner of WS-B1 and WS-B2.
+Provide timely independent creative and technical dispositions
+on its media and targeted production proposals.
+
+For Thakurda, assess a source-faithful revised staging method
+for f01s008 shot 4 after the failed generation and composition
+approaches. Preserve the frozen references and original text.
+
+For The Selfish Giant, independently assess the current
+continuous narration proof, semantic boundaries, source action,
+reference suitability and revised production economics.
+Do not approve an incomplete excerpt or an unqualified route.
+
+OPERATING MODEL
+
+Use high-effort reasoning for hard creative decisions,
+architecture, persistent defects, compliance and acceptance.
+Delegate deterministic implementation, inventories, rendering
+and routine verification to suitable cheaper workers and scripts.
+Preserve the existing 15–20% principal allowance reserve.
+
+Keep one writer per file set and one integration owner.
+Codex owns its assigned implementation branches. Review,
+integrate and mirror verified changes through the existing
+protocol.
+
+Maintain autonomous disk continuity, resumable rendering,
+hash-based deduplication and the shared spending ledger.
+
+Do not wait for Fable exhaustion. Preserve verified checkpoints,
+next executable actions, private media receipts and explicit
+handoffs before approaching allowance limits. Never assume
+automatic model switching.
+
+Avoid nonessential architectural expansion until the P0 films
+are complete. Capture reusable lessons without interrupting
+production.
+
+Preserve each film's applicable acceptance contract, overall
+quality threshold, dimension floors, hard gates, complete
+source fidelity and independent whole-master review.
+
+Commit and push verified cohesive milestones under the existing
+authority. Never publish a HOLD or FAIL candidate or bypass
+required owner authorization.
+
+Continue actual execution without waiting for routine approval.
+Report material milestones, genuine blockers, consumed versus
+authorized resources and evidence-based revised ETAs.
+
+Root's note (not the owner's words). The message calls itself "an execution priority refinement" and widens no authority:
+every quality threshold, spending cap, legal gate, ownership rule and release requirement stands. What it adds is an order of
+work: a reconciliation of the canonical records at the next checkpoint (no new dashboard); seven Earth priorities (the MV-2
+input digests for the second host; every shot that needs no missing motion frame through production and independent review;
+genuine independent clip verdicts for shots 23, 24, 34 and 56, with the unreviewed-clip override never used for a release
+master; an assembly rehearsal kept distinct from a master; R04 on moving footage, the remaining reviews, the mix, narration
+and emotional delivery; rights and compliance evidence in parallel; one smallest owner review package); independent
+dispositions on the two literary films, which stay Codex's to implement; and the operating model (delegation, the principal's
+reserve, one writer per file set, checkpoints before allowance limits). At the time of the message, priority 1 had been
+answered in pull request 136 comment 7850235321.

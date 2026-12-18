@@ -3,7 +3,7 @@
  "kind": "pkgb",
  "template": "T1 Plate + T8 inset",
  "case_tag": "Case 3: no spin left",
- "plan_row": "26: composite label and caption \"today's lights, for place only\"; observer marker on the lit side; Sun arrow on the lit side; year clock with the upper half lit; label 'about half the year'; slow 2D drift to the left (camera left); cues t / Sun (the plan's t / sun / up / half, kept to two arrivals because the reading tail puts a text cue before its word); the labelled latitude inset is not on this clip (README, package B).",
+ "plan_row": "26: composite label and caption \"today's lights, for place only\"; observer marker on the lit side; Sun arrow on the lit side; year clock with the upper half lit; label 'about half the year'; slow 2D drift to the left (camera left); cues t / Sun (the plan's t / sun / up / half, kept to two arrivals because the reading tail puts a text cue before its word); the labelled latitude inset is on this clip and on 27 (root's ruling R26-01), the same in both so the cut does not pop.",
  "cues": [
   {
    "t": 0.0,
@@ -164,6 +164,23 @@
        420
       ]
      ]
+    },
+    {
+     "s": "A",
+     "pts": [
+      [
+       108,
+       478
+      ],
+      [
+       108,
+       226
+      ],
+      [
+       225,
+       226
+      ]
+     ]
     }
    ]
   },
@@ -172,10 +189,10 @@
    "type": "clock",
    "cue": "t",
    "c": [
-    780,
-    372
+    748,
+    366
    ],
-   "r": 72,
+   "r": 60,
    "upper": {
     "cue": "sun",
     "done": "w:half",
@@ -194,12 +211,22 @@
    ]
   },
   {
+   "id": "sunglyph",
+   "type": "sunglyph",
+   "cue": "sun",
+   "c": [
+    590,
+    585
+   ],
+   "r": 14
+  },
+  {
    "id": "sunarrow",
    "type": "arrow",
    "cue": "sun",
    "done": "w:up",
    "from": [
-    480,
+    630,
     585
    ],
    "to": [
@@ -221,8 +248,8 @@
     "the year"
    ],
    "xy": [
-    680,
-    380
+    650,
+    372
    ],
    "colour": "#F7D46A",
    "lead_k": 1.2,

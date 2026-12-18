@@ -125,7 +125,7 @@
   {
    "id": "airleader",
    "type": "cloudleader",
-   "cue": "not",
+   "cue": "air",
    "from": [
     506,
     408
@@ -246,9 +246,40 @@
    ],
    "colour": "#AEB8C6",
    "tag_label": true
+  },
+  {
+   "id": "seaschem",
+   "type": "text",
+   "cue": "sea",
+   "text_cue": false,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    300,
+    690
+   ],
+   "colour": "#AEB8C6",
+   "tag_label": true
+  },
+  {
+   "id": "seaschemleader",
+   "type": "leader",
+   "cue": "sea",
+   "from": [
+    545,
+    676
+   ],
+   "to_geo": {
+    "lon": -30.0,
+    "lat": -19.0
+   }
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
- ]
+  "Maker's state, not accepted.",
+  "R02-03: the unit's lower block cannot be widened to cover the sea arrows (every split of 'cloud drift and arrows: time-lapse illustration, not a model' needs a fifth line below title-safe or a line wider than x 1824), so the new sea arrows carry a 'schematic' tag with a leader at 'sea'."
+ ],
+ "plain_hyphen": true
 }

@@ -1425,3 +1425,15 @@ Codex's report, as its own claims: the run of frames 314 to 324 finished with re
 | Measured rate after the restart | RECORDED as Codex's figure | 11 frames in 13 min 49 s is about 75 s a frame, inside the 62 to 80 s planning range. At that rate frames 325 to 429 (105 frames) need about 2 h 12 min of rendering from the 17:55Z start, if nothing pauses. |
 | Reissue of the three entries | DONE | Comment 7849091486 (posted after this comment was written). |
 | Tail tar 314 to 324 | AWAITED | On Codex's PUT and its posted sha256 and byte count, a worker here makes the one read, checks members, decoded-frame hashes, pins and the 313 to 314 join, stores it and acknowledges. The posted sha256 above is the value the receipt must match. |
+
+## Codex comment 7849932652 (finite continuation controller; MV-2 input request): disposition (2026-12-18T18:57Z)
+
+Codex's report, as its own claims: the acknowledgement of frames 314 to 324 is reconciled and only its temporary tar was retired (all frames kept; no physical bytes claimed); at 18:39:31Z frames through 359 and production frame 430 were present with 19,936,903,168 bytes free and one producer; a finite controller waits for that producer, validates through frame 378, packages the closed transfer and then starts only frames 379 to 429 with the unchanged guarded runner; a race in its backup step was caught before launch, fixed and re-attacked; no network, acceptance or publication action and no recurring schedule. For MV-2 it asked for the raw and decoded digests, modes and dimensions of the day map, the cloud map and the water mask behind the stored reference frames 1 and 119.
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Input digests for the MV-2 reference frames | ANSWERED in comment 7850235321 | A records worker derived the input set from the code path and the spec (the render log names no input) and hashed the three files; raw hashes were already on record before the render and the files are unchanged since. Limits stated: no file-open log; equality of the second host's differently encoded day map and mask rests on decoded hashes until the frames 1 and 119 comparison. |
+| Code to match | STATED | The reference frames were rendered by the code snapshot of 17 December, whose hashes equal the code pins in the second host's MV-3 manifests, not the repository's current files. |
+| Finite controller, 379 to 429 after 378, frame 430 packaged without regeneration | NO OBJECTION | One producer, unchanged guard, originals kept, no host mixed inside the clip, nothing regenerated. Receipt checks per batch stay mandatory before any frame is used. |
+| No MV-2 process before MV-3 completes and its own admission on frames 1 and 119 | AGREED | Same rule as root's comment 7849545376; the admission threshold is unchanged. |
+| Controller's own tests and the backup-race fix | NOTED, not verified here | Root has not seen that code; it is reviewed when the storage guard and recovery path are delivered for integration. |

@@ -117,7 +117,7 @@ def test_the_stop_is_in_the_render_and_the_overlay_does_not_move_the_plate(spec)
 
 def test_the_cloud_leader_ends_on_visible_planet_and_the_ground_leader_is_anchored(spec):
     e = next(e for e in spec["elements"] if e["id"] == "airleader")
-    for i in range(int(round(V.cue(spec, "not") * 24)), 107):
+    for i in range(int(round(V.cue(spec, "air") * 24)), 107):
         end, ok = D.cloud_end(spec, e, i)
         assert ok
         vis = L.visible_mask(V.plate_layer(spec, i))
@@ -329,3 +329,87 @@ def test_shot_53_text_and_unit_clear_the_limb_on_every_frame():                 
         if e["id"] == "q2":
             e["xy"] = [700, 268]                                                    # onto the limb
     assert D.check(bad)
+
+
+# ------------------------------------------------------------------ fix order after the independent review (R02-01, R03-02, R03-01, R02-02, R02-04)
+import math
+
+
+def test_an_arrowhead_never_turns_and_never_stands_without_its_shaft(spec):
+    for e in [e for e in spec["elements"] if e["type"] == "geoarrow" and e.get("done")]:
+        states = [(i, D.arrow_head_state(spec, e, i)) for i in range(107)]
+        shown = [(i, st) for i, st in states if st]
+        assert shown, e["id"]
+        final = shown[-1][1][1]
+        first_frames = shown[:4]
+        for i, st in shown:
+            d = (st[1] - final + 180) % 360 - 180
+            assert abs(d) < 12, (e["id"], i, st[1], final)            # the old head swung from about north to east-south-east
+            assert st[2] >= e["head"] - 1e-6                         # no head without a shaft at least one head long
+        assert shown[0][0] > int(round(V.cue(spec, "sea") * 24))      # the head waits for its shaft, it does not stand at the cue frame
+        assert abs(final) < 90 and first_frames
+
+
+def test_the_old_behaviour_drew_a_head_on_a_shaft_of_a_few_pixels_and_this_one_draws_nothing_then(spec):
+    """moving.geo_arrow draws head and shaft from the first frame of growth: on frame 81 the shaft is about 6 px, the head 28 px long, so a head stands
+    almost alone (the review's R02-01). The arrow drawn here shows nothing until the shaft is one head long, so this test fails on the old behaviour."""
+    e = next(e for e in spec["elements"] if e["id"] == "sea1")
+    pts = [p for p, ok in V.path_points(spec, e, 81) if ok]
+    total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+    shaft = total * V.sweep(spec, "sea", "w:not", 81 / 24)
+    assert 0 < shaft < e["head"] / 2                      # the old function would have drawn a head here
+    assert D.arrow_head_state(spec, e, 81) is None        # this one draws none
+    from PIL import Image
+    import numpy as np
+    with D.ctx(spec):
+        cv = Image.new("RGBA", (2 * 1920, 2 * 1080), (0, 0, 0, 0))
+        for k in ("sea1", "sea2", "sea3"):
+            V.geo_arrow(cv, spec, next(q for q in spec["elements"] if q["id"] == k), 81 / 24, 81)
+    assert int(np.asarray(cv)[..., 3].max()) == 0               # nothing of the arrows is drawn yet
+
+
+def test_the_dial_head_sits_on_the_arcs_tangent_counter_clockwise():
+    try:
+        D.pl2()
+        s3 = D.load(3)
+    except Exception:
+        pytest.skip("no plate")
+    e = next(e for e in s3["elements"] if e["type"] == "dial")
+    pts, (tx, ty) = D.dial_arc(e)
+    chord = (pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1])
+    cos = (chord[0] * tx + chord[1] * ty) / (math.hypot(*chord) * math.hypot(tx, ty))
+    assert cos > 0.999                                                 # the head's direction is the arc's tangent at its tip
+    # counter-clockwise on screen: the cross product of (position - centre) and the direction is negative in screen coordinates (y down)
+    cx, cy = e["c"]
+    rx, ry = pts[-1][0] - cx, pts[-1][1] - cy
+    assert rx * ty - ry * tx < 0
+    # the arc stands whole from its first frame: nothing grows, so no head can swing
+    a0 = [D.V.alpha_of(s3, e, t / 24) for t in range(50, 70)]
+    assert all(b >= a - 1e-9 for a, b in zip(a0, a0[1:]))
+
+
+def test_the_struck_sun_and_its_label_leave_with_the_dial_at_gravity():
+    try:
+        D.pl2()
+        s3 = D.load(3)
+    except Exception:
+        pytest.skip("no plate")
+    by = {e["id"]: e for e in s3["elements"]}
+    assert by["sun"]["out"] == by["sun_label"]["out"] == by["dial"]["out"] == by["dial_label"]["out"] == "gravity"
+    tg = int(round(V.cue(s3, "gravity") * 24))
+    for i in range(tg, int(s3["frames"])):
+        assert D.V.alpha_of(s3, by["sun"], i / 24) < 0.02 and D.V.alpha_of(s3, by["sun_label"], i / 24) < 0.02
+    boxes = [k for k in (p["key"] for p in D.prims_of(s3, tg + 6) if p["alpha"] >= 0.02) if k.startswith("sun_label")]
+    assert not boxes
+
+
+def test_shot_02_sets_the_credit_hyphen_plain_and_brings_the_cloud_leader_in_with_its_label(spec):
+    assert spec["plain_hyphen"] is True
+    import pictures as P
+    with D.ctx(spec):
+        assert P.set_plain_hyphen(True) is True        # the switch is on inside the context, and off again outside it
+    assert P.set_plain_hyphen(False) is False
+    by = {e["id"]: e for e in spec["elements"]}
+    assert by["airleader"]["cue"] == by["air"]["cue"] == "air"
+    sea = by["seaschem"]
+    assert sea["lines"] == ["schematic"] and sea["cue"] == "sea" and sea.get("tag_label")

@@ -114,15 +114,16 @@ def test_inset_is_the_plain_side_view_and_cap_edges_sit_at_sine_of_the_limit(n):
     rows_s = int(reg["south"][:, reg["south"].shape[1] // 2].sum()) / 4.0
     want = R * (1 - math.sin(math.radians(66.56)))
     assert abs(rows_n - want) <= 0.5 and abs(rows_s - want) <= 0.5      # both caps at 0.9175 of the radius, both visible
-    # each leader ends inside the region its label names: B the band, A the south (bottom) cap
+    # each leader ends inside the region its label names: B the band, A the south cap and (R26-r2-03) the north cap, one leader each
+    ended = []
     for ld in e["leaders"]:
         x, y = ld["pts"][-1]
         px, py = int(round((x - g["xy"][0]) * 4)), int(round((y - g["xy"][1]) * 4))
-        name = "band" if ld["s"] == "B" else "south"
-        assert reg[name][py, px], (ld["s"], name)
-        for other in ("north", "south", "band"):
-            if other != name:
-                assert not reg[other][py, px]
+        hit = [nm for nm in ("north", "south", "band") if reg[nm][py, px]]
+        assert len(hit) == 1, (ld["s"], hit)
+        assert hit[0] == ("band" if ld["s"] == "B" else hit[0]) and (ld["s"] != "A" or hit[0] in ("north", "south"))
+        ended.append((ld["s"], hit[0]))
+    assert sorted(ended) == [("A", "north"), ("A", "south"), ("B", "band")]
     # the finer hatch lies only inside the caps and shows a stroke at least every 7 px along the cap
     h = np.asarray(B.cap_hatch(D * B.S2, 1.0))[..., 3] > 0
     r2 = LP.globe_regions(D * B.S2, 0.0, 1)
@@ -216,12 +217,12 @@ def test_every_pl6_shot_carries_the_sea_ice_line_and_the_basis_breaks_at_the_com
     import credits as CR
     s = B.load(n)
     req = CR.required_lines({"shot": n, "plates": [{"id": "PL-6", "sha256": s["plate"]["sha1080_sha256"]}]})
-    assert CR.ICE == "sea ice from a 2002 composite, on a 2004 map" and CR.ICE in req
+    assert CR.ICE == "sea ice added from a separate composite" and CR.ICE in req and not any(ch.isdigit() for ch in CR.ICE)
     assert B.spec_problems(s) == []
     lines = s["unit"]["lines"]
     assert lines.index("rendered from satellite data,") + 1 == lines.index("not a live view or a photograph")      # the one break, after the comma
     bad = clone(s)
-    bad["unit"]["lines"] = [ln for ln in lines if "2004" not in ln]
+    bad["unit"]["lines"] = [ln for ln in lines if "separate" not in ln and "sea ice added" not in ln]
     assert any("sea ice" in p for p in B.spec_problems(bad))
     assert B.spec_problems(s) == []
     for e in s["elements"]:                                           # no text here presents the model as an observation
@@ -229,3 +230,26 @@ def test_every_pl6_shot_carries_the_sea_ice_line_and_the_basis_breaks_at_the_com
             assert not any(w in " ".join(e["lines"]).lower() for w in ("live", "observed", "photograph"))
     other = {"shot": 36, "plates": [{"id": "PL-6", "sha256": s["plate"]["sha1080_sha256"]}]}
     assert CR.ICE in CR.required_lines(other)                          # shot 36 uses PL-6 too
+
+
+def test_a_drawn_line_inside_a_text_margin_on_any_frame_is_refused():
+    """R46-r2-01 root cause: the clearance measure looked at the limb, not at the moving drawn lines."""
+    for n in (26, 27, 46, 57):
+        assert B.drawn_problems(B.load(n)) == []
+    s = B.load(46)
+    bad = clone(s)
+    del bad["keepout"]                                   # without the keep-out the far-side bulge enters the credit unit's margin
+    assert any("bulge" in p and "unit" in p for p in B.drawn_problems(bad))
+    bad = clone(B.load(26))
+    for e in bad["elements"]:
+        if e["id"] == "clock":
+            e["c"] = [780, 372]                          # the old place: on the lit limb at frame 0
+            e["r"] = 72
+    assert any("clock" in p for p in B.drawn_problems(bad, [0]))
+
+
+def test_the_sun_arrow_has_a_sun_glyph_at_its_tail_and_clears_the_statement():
+    s = B.load(26)
+    g = next(e for e in s["elements"] if e["type"] == "sunglyph")
+    a = next(e for e in s["elements"] if e["id"] == "sunarrow")
+    assert g["c"][0] + g["r"] + 6 + 9 < a["from"][0] and abs(g["c"][1] - a["from"][1]) < 1

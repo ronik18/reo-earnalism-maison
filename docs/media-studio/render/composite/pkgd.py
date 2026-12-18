@@ -121,11 +121,79 @@ def window_of(spec, i):
     return still_box(spec, i) if spec.get("kind") == "pkgd-still" else V.window_box(spec, i)
 
 
+def geo_arrow(cv, spec, e, t, i):
+    """moving.geo_arrow with a head that never turns: no head until the shaft is one head long, the head's direction is the chord of the last head-length of the shaft
+    (the final direction), and the arrow's alpha ramps up over the next head length so that nothing pops."""
+    a = V.alpha_of(spec, e, t)
+    if a <= 0.003:
+        return
+    pts = V.path_points(spec, e, i)
+    g = V.sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
+    a = V.fade_out(spec, e.get("out"), t) if e.get("done") else a
+    xy = [p for p, ok in pts if ok]
+    if len(xy) < 2 or g <= 0.003 or a <= 0.003:
+        return
+    seg = [0.0]
+    for p0, p1 in zip(xy, xy[1:]):
+        seg.append(seg[-1] + math.hypot(p1[0] - p0[0], p1[1] - p0[1]))
+    hl, w = e.get("head", 30), e.get("width", 8)
+    tot = seg[-1] * g
+    if tot < hl:
+        return
+    a *= min(1.0, (tot - hl) / hl) if e.get("done") else 1.0
+    if a <= 0.003:
+        return
+
+    def at(d):
+        for k in range(1, len(xy)):
+            if seg[k] >= d or k == len(xy) - 1:
+                f = (d - seg[k - 1]) / max(seg[k] - seg[k - 1], 1e-9)
+                return (xy[k - 1][0] + (xy[k][0] - xy[k - 1][0]) * f, xy[k - 1][1] + (xy[k][1] - xy[k - 1][1]) * f)
+    tip = at(tot)
+    tail = at(tot - hl)
+    ang = math.atan2(tip[1] - tail[1], tip[0] - tail[0])
+    base = (tip[0] - hl * math.cos(ang), tip[1] - hl * math.sin(ang))
+    body = [xy[0]] + [p for k, p in enumerate(xy[1:], 1) if seg[k] <= tot - hl] + [base]
+    colour = e.get("colour", K.SKY)
+    wing = hl * 0.62
+    pa = (base[0] + wing * math.sin(ang), base[1] - wing * math.cos(ang))
+    pb = (base[0] - wing * math.sin(ang), base[1] + wing * math.cos(ang))
+    if len(body) >= 2:
+        B.poly(cv, body, colour, a, w)
+    B.tile(cv, (min(tip[0], pa[0], pb[0]) - 2, min(tip[1], pa[1], pb[1]) - 2, max(tip[0], pa[0], pb[0]) + 2, max(tip[1], pa[1], pb[1]) + 2),
+           lambda d, q: d.polygon([q(tip), q(pa), q(pb)], fill=B.col(colour, a)))
+
+
+def arrow_head_state(spec, e, i):
+    """(tip, direction in degrees, shaft length) of a geoarrow at frame i as geo_arrow draws it, or None while nothing is drawn."""
+    t = i / FPS
+    pts = V.path_points(spec, e, i)
+    xy = [p for p, ok in pts if ok]
+    g = V.sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
+    seg = [0.0]
+    for p0, p1 in zip(xy, xy[1:]):
+        seg.append(seg[-1] + math.hypot(p1[0] - p0[0], p1[1] - p0[1]))
+    hl = e.get("head", 30)
+    tot = seg[-1] * g
+    if len(xy) < 2 or tot < hl:
+        return None
+
+    def at(d):
+        for k in range(1, len(xy)):
+            if seg[k] >= d or k == len(xy) - 1:
+                f = (d - seg[k - 1]) / max(seg[k] - seg[k - 1], 1e-9)
+                return (xy[k - 1][0] + (xy[k][0] - xy[k - 1][0]) * f, xy[k - 1][1] + (xy[k][1] - xy[k - 1][1]) * f)
+    tip, tail = at(tot), at(tot - hl)
+    return tip, math.degrees(math.atan2(tip[1] - tail[1], tip[0] - tail[0])), tot
+
+
 @contextlib.contextmanager
 def ctx(spec):
     """Inside this block moving.py's own functions see this module's still plate (shots 03, 04, 53) and the carried overlays' eased fade (shot 02)."""
-    saved = (V.plate_layer, V.input_file, V.input_frame, V.alpha_of)
+    saved = (V.plate_layer, V.input_file, V.input_frame, V.alpha_of, V.geo_arrow)
     orig_alpha = V.alpha_of
+    hy = P.plain_hyphen(True) if spec.get("plain_hyphen") else contextlib.nullcontext()
+    hy.__enter__()
     try:
         if spec.get("kind") == "pkgd-still":
             V.plate_layer = lambda sp, i: still_layer(sp, i)
@@ -137,9 +205,11 @@ def ctx(spec):
                 return 1.0 - P.ease(t * FPS / float(e["carry_frames"]))
             return orig_alpha(sp, e, t)
         V.alpha_of = alpha
+        V.geo_arrow = geo_arrow
         yield
     finally:
-        V.plate_layer, V.input_file, V.input_frame, V.alpha_of = saved
+        V.plate_layer, V.input_file, V.input_frame, V.alpha_of, V.geo_arrow = saved
+        hy.__exit__(None, None, None)
 
 
 def _w(f):
@@ -306,6 +376,16 @@ def _pol(c, r, deg):
     return (c[0] + r * math.cos(math.radians(deg)), c[1] - r * math.sin(math.radians(deg)))    # counter-clockwise on screen from +x
 
 
+def dial_arc(e):
+    """The rotation arrow's path: a counter-clockwise arc of fixed extent; its head sits on the tangent at the end."""
+    c, r = tuple(e["c"]), float(e["r"])
+    a0, span, rr = float(e.get("a0", 100.0)), float(e.get("span", 270.0)), r * 0.58
+    pts = [_pol(c, rr, a0 + span * k / 60) for k in range(61)]
+    ang = math.radians(a0 + span)
+    t_ = (-math.sin(ang), -math.cos(ang))            # d/dtheta of (cos, -sin): the counter-clockwise direction on screen
+    return pts, t_
+
+
 def draw_dial(cv, spec, e, t):
     a = V.alpha_of(spec, e, t)
     if a <= 0.003:
@@ -313,19 +393,15 @@ def draw_dial(cv, spec, e, t):
     c, r = tuple(e["c"]), float(e["r"])
     B.disc(cv, c, r, K.BG, 0.88 * a, K.LINE, 3)
     B.disc(cv, c, r * 0.26, K.EARTH, a, K.EARTH_EDGE, 2)
-    s = V.sweep(spec, e["cue"], e["dots_cue"], t)
-    if s > 0.003:
-        a0, span, rr = 100.0, 290.0 * s, r * 0.58
-        pts = [_pol(c, rr, a0 + span * k / 60) for k in range(61)]
-        B.poly(cv, pts, K.SKY, a, 5)
-        ang = math.radians(a0 + span)
-        tx, ty = -math.sin(ang), -math.cos(ang)
-        px, py = math.cos(ang), math.sin(ang)
-        tip = (pts[-1][0] + tx * 6, pts[-1][1] + ty * 6)
-        hl, wing = 20, 12
-        tri = [tip, (tip[0] - tx * hl + px * wing, tip[1] - ty * hl - py * wing), (tip[0] - tx * hl - px * wing, tip[1] - ty * hl + py * wing)]
-        B.tile(cv, (min(q[0] for q in tri), min(q[1] for q in tri), max(q[0] for q in tri), max(q[1] for q in tri)),
-               lambda d, q, tri=tri: d.polygon([q(u) for u in tri], fill=B.col(K.SKY, a)))
+    pts, (tx, ty) = dial_arc(e)
+    hl, wing = 20.0, 12.0
+    tip = (pts[-1][0] + tx * 6, pts[-1][1] + ty * 6)
+    nx, ny = -ty, tx
+    base = (tip[0] - tx * hl, tip[1] - ty * hl)
+    B.poly(cv, pts[:-1] + [base], K.SKY, a, 5)
+    tri = [tip, (base[0] + nx * wing, base[1] + ny * wing), (base[0] - nx * wing, base[1] - ny * wing)]
+    B.tile(cv, (min(q[0] for q in tri), min(q[1] for q in tri), max(q[0] for q in tri), max(q[1] for q in tri)),
+           lambda d, q: d.polygon([q(u) for u in tri], fill=B.col(K.SKY, a)))
     ad = V.fade_in(spec, e["dots_cue"], t) * a
     if ad > 0.003:
         for ang, rf, rad in e["dots"]:

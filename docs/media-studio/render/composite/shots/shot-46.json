@@ -77,8 +77,8 @@
   ],
   "lead_k": 1.05,
   "lines": [
-   "sea ice from a 2002",
-   "composite, on a 2004 map",
+   "sea ice added from a",
+   "separate composite",
    "rendered from satellite data,",
    "not a live view or a photograph"
   ]
@@ -124,7 +124,7 @@
    ],
    "xy": [
     760,
-    112
+    100
    ],
    "colour": "#F3EFE6"
   },
@@ -139,7 +139,7 @@
    ],
    "xy": [
     760,
-    170
+    156
    ],
    "colour": "#F3EFE6"
   }
@@ -156,5 +156,6 @@
   "a0": -30,
   "a1": 25,
   "cue": "follows"
- }
+ },
+ "keepout": 27
 }

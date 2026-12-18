@@ -431,6 +431,16 @@ def bulge_end(spec: dict, e: dict, t: float, off) -> tuple:
     return _pol(c, b["a"], ang)
 
 
+def keep_pred(spec: dict, t: float):
+    """Where a ring or bulge stroke may be drawn: inside the band and, when the spec sets 'keepout' (px), not within that many px of any text
+    item of the unit (package B re-review R46-r2-01: the far-side bulge swung into the credit block). A stroke is clipped there, never moved."""
+    km = spec.get("keepout")
+    if not km:
+        return inside_band
+    boxes = [P.text_box(p) for p in text_prims(spec, t) if p["k"] == "text" and p.get("unit") and p["alpha"] >= RU.VISIBLE]
+    return lambda q: inside_band(q) and all(_pt_box(q, b) >= km for b in boxes)
+
+
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
@@ -453,13 +463,13 @@ def canvas(spec: dict, i: int) -> Image.Image:
             arrow(cv, tuple(e["from"]), tuple(e["to"]), e["colour"], 1.0 if e.get("done") else a, e.get("width", 10), e.get("head", 34), g if e.get("done") else 1.0)
         elif ty == "ring":
             pts = ring_points(spec, 0, 360, 900, off)
-            for run in runs(pts, inside_band):
+            for run in runs(pts, keep_pred(spec, t)):
                 poly(cv, run, K.LINE, a * 0.9, 3, dash=(18, 12))
             moon_draw = (e, a)                      # the Moon marker is drawn after every other shape, above the bulge line
         elif ty == "bulge":
             m = bulge_axis_deg(spec, t)
             pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], m)
-            for run in runs(pts, inside_band):
+            for run in runs(pts, keep_pred(spec, t)):
                 poly(cv, run, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
         elif ty == "sunmark":
             c = tuple(e["c"])
@@ -488,6 +498,12 @@ def canvas(spec: dict, i: int) -> Image.Image:
                 tri = [(tipx, tipy), (tipx - tx * hl + px * wing, tipy - ty_ * hl - py * wing), (tipx - tx * hl - px * wing, tipy - ty_ * hl + py * wing)]
                 tile(cv, (min(p[0] for p in tri), min(p[1] for p in tri), max(p[0] for p in tri), max(p[1] for p in tri)),
                      lambda d, q, tri=tri, aa=min(1, s * 4): d.polygon([q(p) for p in tri], fill=col(K.SKY, aa)))
+        elif ty == "sunglyph":                      # a plain Sun (filled disc and eight rays): the tail of a sunlight arrow, so it cannot read as a label's leader
+            c = tuple(e["c"])
+            disc(cv, c, e["r"], K.SUN, a)
+            for k in range(8):
+                ang = 2 * math.pi * k / 8
+                poly(cv, [(c[0] + (e["r"] + 6) * math.cos(ang), c[1] + (e["r"] + 6) * math.sin(ang)), (c[0] + (e["r"] + 15) * math.cos(ang), c[1] + (e["r"] + 15) * math.sin(ang))], K.SUN, a, 4)
         elif ty in EXTRA_DRAW:
             EXTRA_DRAW[ty](cv, e, spec, t, a, off, i)
         elif ty == "leader":
@@ -692,11 +708,74 @@ def placement_problems(spec: dict, frames=None) -> list:
     return out
 
 
+def _pt_box(p, b) -> float:
+    dx = max(b[0] - p[0], 0.0, p[0] - b[2])
+    dy = max(b[1] - p[1], 0.0, p[1] - b[3])
+    return math.hypot(dx, dy)
+
+
+def drawn_lines(spec: dict, i: int) -> dict:
+    """The moving drawn lines of frame i as point lists: the dashed ring and the bulge outline (inside the band they are drawn in), the Moon
+    marker (a ring of points at its knock-out radius), the year clock's outline and the arrows. Leaders are not here: each ends on its label."""
+    t = i / FPS
+    off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
+    out = {}
+    for e in spec["elements"]:
+        if fade(spec, e.get("cue"), t) < RU.VISIBLE:
+            continue
+        if e["type"] == "ring":
+            kp = keep_pred(spec, t)
+            out["ring"] = [p for p in ring_points(spec, 0, 360, 720, off) if kp(p)]
+            mc = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], moon_angle(spec, t))
+            out["moon"] = [(mc[0] + 24 * math.cos(2 * math.pi * k / 24), mc[1] + 24 * math.sin(2 * math.pi * k / 24)) for k in range(24)]
+        elif e["type"] == "bulge":
+            c = (spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1])
+            kp = keep_pred(spec, t)
+            out["bulge"] = [p for p in ellipse_pts(c, e["a"], e["b"], bulge_axis_deg(spec, t), 480) if kp(p)]
+        elif e["type"] == "clock":
+            r = e["r"] + 6
+            out["clock"] = [(e["c"][0] + r * math.cos(2 * math.pi * k / 48), e["c"][1] + r * math.sin(2 * math.pi * k / 48)) for k in range(48)]
+        elif e["type"] == "arrow":
+            n = 12
+            out["arrow:" + e["id"]] = [(e["from"][0] + (e["to"][0] - e["from"][0]) * k / n, e["from"][1] + (e["to"][1] - e["from"][1]) * k / n) for k in range(n + 1)]
+    return out
+
+
+def drawn_problems(spec: dict, frames=None, margin: float = CLEAR) -> list:
+    """Root cause of package B's re-review findings R26-r2-01 and R46-r2-01: the old measure looked at the limb, never at the lines that move.
+    Refuses, on EVERY frame (or the frames given): (a) any drawn line (ring, bulge outline, Moon marker, year clock, arrow) closer than `margin`
+    to the box of a visible text item (the credit unit included; a leader ends on its label and is not a line here); (b) the year clock closer
+    than `margin` to the plate's visible content. Returns the worst case per pair as a message."""
+    out = []
+    nf = int(spec["frames"])
+    for i in (frames if frames is not None else range(nf)):
+        t = i / FPS
+        lines = drawn_lines(spec, i)
+        if not lines:
+            continue
+        boxes = [(p["key"], P.text_box(p)) for p in text_prims(spec, t) if p["k"] == "text" and p["alpha"] >= RU.VISIBLE and p.get("part") != "tag"]
+        for ln, pts in lines.items():
+            for key, b in boxes:
+                if ln.startswith("arrow:") and key.startswith(ln.split(":")[1]):
+                    continue
+                d = min(_pt_box(p, b) for p in pts)
+                if d < margin:
+                    out.append(f"frame {i}: drawn line {ln} is {d:.1f} px from text {key} (at least {margin} px on every frame)")
+        if "clock" in lines and (frames is not None or i % 2 == 0 or i == nf - 1):
+            vis = L.visible_mask(plate_layer(spec, i))
+            d = min(L.box_distance(vis, (p[0], p[1], p[0], p[1])) for p in lines["clock"])
+            if d < margin:
+                out.append(f"frame {i}: the year clock is {d:.1f} px from the plate's visible content (at least {margin} px on every frame)")
+        if len(out) >= 6:
+            break
+    return out
+
+
 def check(spec: dict, frames=None) -> list:
     out = spec_problems(spec)
     if any("missing" in p for p in out):
         return out
-    return out + legibility_problems(spec) + timing_problems(spec) + placement_problems(spec, frames)
+    return out + legibility_problems(spec) + timing_problems(spec) + placement_problems(spec, frames) + drawn_problems(spec)
 
 
 # ------------------------------------------------------------------ integrity and build
