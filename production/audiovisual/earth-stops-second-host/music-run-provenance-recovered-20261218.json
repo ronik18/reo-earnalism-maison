@@ -1,0 +1,65 @@
+{
+  "schema": "eav.music-provenance-delta/1",
+  "canonical_commit": "85919cdd58018b0e1431dfde0dab37cdcfa7fe39",
+  "verdict": "CURRENT_RECORD_CONSISTENCY_VERIFIED; commercial_and_media_acceptance_pending",
+  "audit_receipt_sha256": "d51a194a3ec5c43ad30fb28175988ef3f981ebc717ce2fba1900fbe359ea6c3e",
+  "source_manifest": {
+    "path": "jobs/music-4285f52d/run-manifest.json",
+    "url": "https://github.com/ronik18/reo-earnalism-maison/blob/85919cdd58018b0e1431dfde0dab37cdcfa7fe39/production/audiovisual/earth-stops/jobs/music-4285f52d/run-manifest.json",
+    "sha256": "8531e5efa785d509c77e1a56d5e2752989186ea848f775fd9c8abe8a7f1d05ee",
+    "bytes": 5904,
+    "computed_git_blob_sha1": "46890eb4b7369b2dbb394af2a57a19e23f22cf89",
+    "expected_principal_git_blob_sha1": "46890eb4b7369b2dbb394af2a57a19e23f22cf89",
+    "job_id": "music-4285f52d",
+    "status": "COMPLETE",
+    "declared_output_count": 42,
+    "model": {
+      "repo": "ACE-Music/ACE-Step-v1-3.5B",
+      "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+      "weight_sha256": {
+        "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+        "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+        "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+        "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+      }
+    }
+  },
+  "counts": {
+    "music_assets": 18,
+    "generation_records": 18,
+    "matching_ledger_generation_file_pins": 18,
+    "matching_model_revisions": 18,
+    "matching_four_weight_sets": 18,
+    "matching_ledger_receipt_run_output_hashes": 18,
+    "matching_input_params_pins": 18,
+    "unchanged_outputs_from_earlier_audit": 18,
+    "unique_used_output_files": 18,
+    "unique_used_output_sha256": 18,
+    "prior_missing_actual_revision": 18,
+    "now_missing_actual_revision": 0,
+    "prior_missing_weight_set": 18,
+    "now_missing_weight_set": 0,
+    "manifest_wav_output_count": 21,
+    "manifest_parameter_sidecar_count": 21
+  },
+  "collection_binding": {
+    "pre859_commit": "c71e930f06bdbdd11df2a65dde68511b9f2f3678",
+    "archive_sha256_logged_before_recovery": "59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02",
+    "manifest_member_sha_logged_pre859": false,
+    "principal_reports_byte_exact_member_copy_and_archive_rehash": true,
+    "archive_locally_provided_or_read_by_auditor": false,
+    "archive_member_extraction_reexecuted": false,
+    "independent_scope": "Current canonical manifest hash and exact Gitblob,18generation records and ledger outputs, plus independently read pre859 structured decision archive hash. Inclusion of manifest8531 in archive59d1 remains principal-reported; archive bytes were not supplied in audited local evidence and no archive/media was downloaded."
+  },
+  "remaining_held_or_format_facts": {
+    "all18_commercial_use_unverified": true,
+    "all18_named_rights_reviews_HOLD": true,
+    "actual_generation_datetime_missing_count": 18,
+    "generation_version_exact_equality_false_count": 18,
+    "note": "Ledger generation.version includes recovered SHA in descriptive prose rather than exactly equalling receipt revision. Literal format observation only; no current full-gate execution or invented missing runtime pin. No commercial/source/model/ContentID/listening/release judgement is granted."
+  },
+  "correction": "The earlier09:58 missing-revision/weight finding is superseded by the recovered original-run manifest at85919cdd. It must not be repeated as a current blocker. Historic audit evidence is preserved.",
+  "independent_scope": "All18current generation records/ledger/output/params pins and original build/input pins checked without reading audio, weights, raw provider logs or the archive. Archive membership remains principal-reported, not independently re-extracted.",
+  "not_release_clearance": true,
+  "new_paid_generation_calls": 0
+}
