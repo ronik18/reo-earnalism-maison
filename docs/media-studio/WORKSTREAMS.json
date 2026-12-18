@@ -198,7 +198,8 @@
     "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt (temporary claim, section S; same terms)",
     "skills/earnalism-audiovisual/software/tests/test_thakurda_section_s_job.py (new; temporary claim, section S; same terms)",
     "skills/earnalism-audiovisual/software/eav/importer.py (temporary claim, section S, granted 2026-12-18T20:53Z: ONLY an opt-in native-size and provenance validation path for edit outputs; the default edit, canvas and retouch behaviour stays byte-unchanged; same terms as the other section S claims; returns to WS-A2 when root integrates or declines)",
-    "skills/earnalism-audiovisual/software/eav/adopt.py (temporary claim, section S, granted 2026-12-18T21:37Z: ONLY the refusal of a job carrying section_s that was not imported through the importer, and its test; every other adopt behaviour stays byte-identical; returns to WS-A2 when root integrates or declines)"
+    "skills/earnalism-audiovisual/software/eav/adopt.py (temporary claim, section S, granted 2026-12-18T21:37Z: ONLY the refusal of a job carrying section_s that was not imported through the importer, and its test; every other adopt behaviour stays byte-identical; returns to WS-A2 when root integrates or declines)",
+    "skills/earnalism-audiovisual/software/tests/test_section_s_adopt_sources.py (new; temporary claim, section S: the test of the adopt refusal; same terms)"
    ],
    "acceptance": "frozen contract of the title; the eighteen frozen sheets untouched; scene f01s008 shot 4 high defect resolved on the media or the scene honestly held; WS-A4 acceptance",
    "dependencies": [

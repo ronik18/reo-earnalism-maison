@@ -1,9 +1,9 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-18T22:08:34Z",
+  "heartbeat_at": "2026-12-18T22:14:17Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "e31cbe70d29849ac95ec50838375311c9360ae6f",
+  "head_when_written": "8991c5c5bef15a8646683b832ab8344d73bca53f",
   "head_note": "the commit that carries this file is the child of head_when_written",
   "checkpoint_at": "2026-12-18T19:39Z",
   "next_package": "[19:41Z delta: 46 ready, 6 sent back (16, 19, 23, 26, 27, 46), 4 with a reviewer (8, 49, 50, 54), 9 no clip; see shot_board] Shot board of 19:21:51Z (review-state.json as_of) in P0_CRITICAL_PATH.md section 4b (eleventh pass): 45 of 65 ready as clips, all 45 by independent review (none taken by ruling); 4 sent back (23, 26, 27, 46); 7 built and never reviewed (8, 15, 16, 19, 49, 50, 54); 9 with no clip (5, 7, 13 on MV-2; 36, 40, 42, 43, 45 package E; 64 proof only). In order: MV-3 frames 379 to 429 on the second host (then MV-2 there, after its own admission on frames 1 and 119); independent reviews of package C; package E hand-back and fix round 4 for 26, 27, 46; the rebuild of 23; narrow re-checks of the tidy 02 and 03; shot 64's final build; the R04 record on finished shots 61, 64 and PL-1 shot 31; assembly rehearsal (distinct from a master); a person's listen and viewing in one consolidated review package; whole-film review; the release gate.",
