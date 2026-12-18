@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T11:01Z",
+  "updated": "2026-12-18T11:05Z",
   "statuses": [
     "PENDING",
     "RUNNING",
@@ -250,7 +250,8 @@
         "A2"
       ],
       "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
-      "note": "Entries start unqualified; only M4 evidence moves one up."
+      "note": "Entries start unqualified; only M4 evidence moves one up.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
     },
     {
       "id": "M2",
@@ -264,7 +265,8 @@
         "S1"
       ],
       "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
-      "note": "Reads the provider ledger, never writes balances."
+      "note": "Reads the provider ledger, never writes balances.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
     },
     {
       "id": "M3",
@@ -275,7 +277,8 @@
       "owner": "Codex",
       "depends_on": [],
       "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
-      "note": "Token counts only. The session's usage-cost figure and any provider balance are never stored (owner, 16 December: 'Keep figures out')."
+      "note": "Token counts only. The session's usage-cost figure and any provider balance are never stored (owner, 16 December: 'Keep figures out').",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
     },
     {
       "id": "M4",
@@ -289,7 +292,8 @@
         "M3"
       ],
       "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
-      "note": "Reuses the D2 tooling (fixtures, blind rating, plan arithmetic); D2's own video-model design stays as it is. A route is qualified only on equal mandatory quality, accuracy, fidelity, continuity, rights and perceptual results; an inconclusive result is INSUFFICIENT EVIDENCE."
+      "note": "Reuses the D2 tooling (fixtures, blind rating, plan arithmetic); D2's own video-model design stays as it is. A route is qualified only on equal mandatory quality, accuracy, fidelity, continuity, rights and perceptual results; an inconclusive result is INSUFFICIENT EVIDENCE.",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
     },
     {
       "id": "K1",
@@ -314,7 +318,8 @@
         "M1"
       ],
       "source": "owner mandate, section O (18 December 2026); reconciliation RECONCILIATION_O_20261218.md",
-      "note": ""
+      "note": "",
+      "spec": "docs/media-studio/stack/model-independence-spec.md"
     },
     {
       "id": "T1",
