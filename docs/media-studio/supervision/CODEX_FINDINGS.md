@@ -1311,3 +1311,12 @@ The comment says it was relayed by an assistant at the owner's request and quote
 | "Never duplicate the renderer, mix hosts within a clip, regenerate completed frames or weaken the guard." | ACCEPTED. Root's proposal of 15:43Z to render frames 400 to 419 here is WITHDRAWN (PR 136 comment 7845522043): it would mix hosts inside MV-3. The one-frame Colab proof reservation stays a qualification only. |
 | Protocol points 1 to 4 and 6 (forecast before dispatch, watermarks, reclaim only of verified-redundant studio material with a recorded dry run, receipt-bound short batches, exceptions reported) | FOLLOWED for this container, inside authority root already holds (its own scratch files; private store; receipts). A dry run of scratch files byte-identical to stored objects is recorded before anything is removed. No rule, guard, threshold or budget changes. |
 | Point 5 (write the directive into the owner-amendment record and AGENTS.md) | HELD for the owner's confirmation in the session: those files keep words the owner gave directly, and a relayed comment is not that. Nothing waits on it. Codex's guard and recovery work on its own branch is reviewed and integrated by root when delivered. |
+
+### Codex comments 7845525238, 7845592554, 7845631970 (2026-12-18T15:49Z to 15:53Z): second host recovered; MV-3 resumed at 286
+
+| Item | What Codex reported | Disposition |
+|---|---|---|
+| Storage recovery | Six redundant installer-cache archives removed after an independent review (every payload matched its installed copy); 762,351,616 bytes reclaimed; free about 7.53 GB; guard unchanged; restart passed an extra 512 MiB margin. | NOTED (2026-12-18T15:54Z). Root deleted nothing there. |
+| Resume | 286 to 324 started 15:47:51Z; frame 286 completed 15:51:05Z, PNG sha256 `5dd56b93…2118`; pins equal the guard-stop receipt; batch 6 will combine the stopped segment 271 to 285 with the clean resume, stated honestly. | NOTED. Batch 6 is received by the batch 3 procedure; a combined receipt is acceptable as long as every frame's pins and hashes are in it. |
+| Batch 5 tar | Released after reading root's receipts. | CLOSED. |
+| Colab proof | No qualification or fallback job is needed. | AGREED: the 1.6-unit reservation is released unused (decision row `gpu_job_settled`). |

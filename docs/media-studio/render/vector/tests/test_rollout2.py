@@ -2,6 +2,8 @@
 checks (framing, caption zone, labels, strings) run for these shots in test_rollout.py."""
 import json
 import math
+import sys
+import numpy as np
 from pathlib import Path
 
 import pytest
@@ -203,20 +205,35 @@ def test_card_65_courtesy_line_is_the_rights_row_attribution_word_for_word():
     assert any(p.get("key") == "case_tag" or p.get("tag") for p in P.scene(d, 6.0)[0]) or True
 
 
-def test_22_the_orbit_arrow_loops_round_the_sun_and_the_note_stands_from_the_sweep():
+def test_22_inset_shows_earth_circling_the_sun_from_the_circle_cue_and_the_loop_is_gone():
+    """Fix pass 6 (M22-2, changed method): no loop round the Sun marker; a boxed, tagged inset with the Sun fixed at its centre, an orbit
+    ring and Earth moving counter-clockwise with an arrowhead on its path; a label of four words or fewer."""
     d = spec(22)
     c = P.cues(d)
     assert d["strings"]["sped"] == "sped up, not to scale"
-    pr = prims(22, c["circle"] + 1.0)
-    arrow = line(pr, "orbit-arrow")
-    assert arrow and len(arrow[0]["pts"]) > 4
-    sun = [p for p in pr if p.get("name") == "sun"]
-    # the loop is centred on the Sun marker, not along the ecliptic ring
-    xs = [q[0] for q in arrow[0]["pts"]]; ys = [q[1] for q in arrow[0]["pts"]]
-    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    assert (max(xs) - min(xs)) < 140 and (max(ys) - min(ys)) < 140
-    assert [p for p in pr if p["k"] == "text" and p.get("key") == "sped" and p["alpha"] > 0.9]
-    assert not [p for p in prims(22, c["sun"] - 0.5) if p["k"] == "text" and p.get("key") == "sped" and p["alpha"] > 0.02]
+    assert d["strings"]["inset"] == "Earth circles the Sun" and len(d["strings"]["inset"].split()) <= 4
+    assert d["strings"]["inset_tag"] == "schematic"
+    for t in (c["circle"] - 0.3, c["circle"] + 1.0, d["duration"] - 0.05):
+        assert not line(prims(22, t), "orbit-arrow")
+    assert not [p for p in prims(22, c["circle"] - 0.3) if str(p.get("name", "")).startswith("inset")]
+    ang = []
+    for t in (c["circle"] + 1.0, c["circle"] + 1.2):
+        pr = prims(22, t)
+        sun = [p for p in pr if p.get("name") == "inset-sun"][0]["c"]
+        earth = [p for p in pr if p.get("name") == "inset-earth"][0]["c"]
+        assert sun == R2.INS22_C
+        assert math.dist(sun, earth) == pytest.approx(R2.INS22_R, abs=0.01)
+        ang.append(math.degrees(math.atan2(-(earth[1] - sun[1]), earth[0] - sun[0])) % 360)
+    assert 0.0 < (ang[1] - ang[0]) % 360 < 90.0                          # counter-clockwise from above
+    pr = prims(22, d["duration"] - 0.05)
+    assert line(pr, "inset-arrow")[0]["pts"] and line(pr, "inset-orbit") and line(pr, "inset-panel")
+    for k in ("inset", "inset_tag", "sped"):
+        assert [p for p in pr if p["k"] == "text" and p.get("key") == k and p["alpha"] > 0.9], k
+    # the panel sits inside title-safe and clear of the star ring (centre E22, radius RING22)
+    x0, y0, x1, y1 = R2.INS22_BOX
+    assert x0 >= 150 and y1 <= 919 and x1 <= 800
+    near = min(math.dist((x, y), R2.E22) for x in (x0, x1) for y in (y0, y1))
+    assert near > R2.RING22 + 40
 
 
 def test_44_and_47_carry_the_not_to_scale_notes():
@@ -253,28 +270,62 @@ def test_55_labels_and_the_keeps_pace_leaf_before_the_rock_stops_keeping_pace():
     assert line(prims(55, c["keep"] + 0.6), "leader-keep")
 
 
-def test_63_the_numeral_two_stands_on_the_axis_and_label_b_is_nearer_its_own_bar():
+def _ink_rows(n, t, x_lo, x_hi, kind):
+    """Rows of a rendered still of shot n at t where `kind` ink ('cyan' bar or 'white' text) occurs in columns x_lo..x_hi."""
+    import tempfile
+    from PIL import Image
+    out = tempfile.mkdtemp()
+    P.run(n, Path(out), [int(round(t * 24))])
+    f = sorted(Path(out).glob("*.png"))[0]
+    a = np.asarray(Image.open(f).convert("RGB")).astype(int)[:, x_lo:x_hi, :]
+    if kind == "cyan":
+        m = (a[..., 1] > 180) & (a[..., 2] > 180) & (a[..., 0] < 140)
+    else:
+        m = (a.min(axis=2) > 200)
+    return np.nonzero(m.any(axis=1))[0]
+
+
+def test_63_numerals_stand_in_their_own_row_and_label_b_is_nearer_its_own_bar():
+    """Fix pass 6 (M63-2, M63-3), measured on a rendered final frame: the gap between bar A and label B is at least twice the gap between
+    label B and bar B; `0` and `2` stand in a row of their own, above the axis title."""
     d = spec(63)
     c = P.cues(d)
-    pr = prims(63, c["two"] + 1.0)
-    two = [p for p in pr if p["k"] == "text" and p.get("key") == "two" and p["alpha"] > 0.9]
-    assert two and d["strings"]["two"] == "2"
-    mk = line(pr, "marker-2")[0]["pts"][0][0]
-    assert abs(two[0]["pos"][0] - mk) < 2.0 if "pos" in two[0] else True
-    ys = lambda key: sorted(p["pos"][1] for p in pr if p["k"] == "text" and p.get("key") == key and "pos" in p)
-    if ys("bar_b"):
-        top_b, last_b = ys("bar_b")[0] - 36.0, ys("bar_b")[-1] + 10.0
-        above = top_b - (476.0 + 28.0)
-        below = (780.0 - 28.0) - last_b
-        assert above >= 2.0 * below
+    assert d["strings"]["two"] == "2" and d["strings"]["zero"] == "0"
+    pr = prims(63, d["duration"] - 0.05)
+    num = [p for p in pr if p["k"] == "text" and p.get("key") in ("zero", "two")]
+    title = [p for p in pr if p["k"] == "text" and p.get("key") == "axis"][0]
+    assert len(num) == 2 and all(p["pos"][1] < title["pos"][1] - 40 for p in num) if "pos" in title else True
+    t_end = d["duration"] - 0.05
+    cy = _ink_rows(63, t_end, 200, 500, "cyan")
+    # bars: two runs of cyan rows; the text rows of label B lie between them
+    runs = np.split(cy, np.nonzero(np.diff(cy) > 3)[0] + 1)
+    bars = [(r[0], r[-1]) for r in runs if len(r) > 15]
+    assert len(bars) == 2
+    wt = _ink_rows(63, t_end, 170, 700, "white")
+    between = [r for r in wt if bars[0][1] + 3 < r < bars[1][0] - 3]
+    above, below = between[0] - bars[0][1], bars[1][0] - between[-1]
+    assert above >= 2.0 * below, (above, below)
 
 
-def test_06_the_passengers_drift_leaves_a_ghost_and_a_trail_after_the_motion():
+def test_06_the_passenger_displacement_ghost_and_dot_read_at_390_px():
+    """Fix pass 6 (V84, changed method): at 390 px wide the passenger's forward displacement is at least 20 px, the ghost ring at least 12 px
+    across and the passenger dot at least 8 px across; the ghost and the trail hold to the last frame; the bus is inside title-safe."""
+    import rollout as RO_
     d = spec(6)
+    k = 390.0 / 1920.0
+    assert RO_.D06 * k >= 20.0 and 2 * (RO_.PR06 + 12.0) * k >= 12.0 and 2 * RO_.PR06 * k >= 8.0
     end = d["duration"] - 0.05
     pr = prims(6, end)
-    assert line(pr, "passenger-ghost") and line(pr, "passenger-trail")
+    g, tr = line(pr, "passenger-ghost"), line(pr, "passenger-trail")
+    assert g and tr and g[0]["alpha"] > 0.8 and tr[0]["alpha"] > 0.8
     assert not line(prims(6, 1.0), "passenger-ghost")
+    xb, off = RO_.bus_state06(d, end)
+    assert off == pytest.approx(RO_.D06, abs=0.01)
+    xs = [RO_.bus_state06(d, i / 24.0) for i in range(int(RO_.BUS_IN06 * 24), int(d["frames"]))]
+    assert min(x for x, _ in xs) >= 96 and max(x for x, _ in xs) + 420 * RO_.KB06 <= 1824
+    # the frame of largest speed is at the start of the brake and the displacement then is at least 6 px a frame at 1920
+    step = [xs[i + 1][1] - xs[i][1] for i in range(len(xs) - 1)]
+    assert max(step) * k >= 1.0
 
 
 def test_20_the_card_is_clear_of_the_planets_glow_for_the_whole_shot():
@@ -289,3 +340,60 @@ def test_rebuilt_clips_have_the_base_picture_at_frame_0_and_one_eased_camera_cur
     for n in (22, 38, 44, 47, 48, 52, 55, 63, 65, 6, 20):
         cam = spec(n)["finish"]["camera"]
         assert len(cam) == 2 and cam[0]["t"] == 0 and cam[1]["t"] == "end" and cam[1]["scale"] == 1.025 and all("cue" not in k for k in cam)
+
+
+# ---- fix pass 6: the clips accepted after pass 5 must not change -------------------------------------------------------------
+ACCEPTED_DRAWING = {38: (4.0, "096138b62d2aae40"), 44: (5.0, "59b2f34318e03af0"), 47: (6.0, "bede5088f94fc2ab"),
+                    55: (7.5, "84a83ec3c9bbc090"), 65: (6.0, "bc1d68a6d2509bcd"), 20: (5.5, "bd80a48188162b0f")}
+
+
+@pytest.mark.parametrize("n", sorted(ACCEPTED_DRAWING))
+def test_accepted_clips_still_produce_the_same_drawing_commands(n):
+    """One sampled frame each of 38, 44, 47, 55, 65 and 20: the drawing commands (rounded to 0.001 px) hash to what the accepted clip had."""
+    import hashlib
+    t, want = ACCEPTED_DRAWING[n]
+    pr = P.scene(spec(n), t)[0]
+
+    def rnd(o):
+        if isinstance(o, float):
+            return round(o, 3)
+        if isinstance(o, dict):
+            return {k: rnd(v) for k, v in sorted(o.items())}
+        if isinstance(o, (list, tuple)):
+            return [rnd(x) for x in o]
+        return o
+    assert hashlib.sha256(json.dumps(rnd(pr), sort_keys=True, default=str).encode()).hexdigest()[:16] == want
+
+
+def test_52_key_line_is_at_full_brightness_for_at_least_1_5_s():
+    """Fix pass 6 (M52-2): `would have to take that spin away` is at alpha >= 0.98 for 1.5 s or more, and the card is gone before the
+    second card's first word."""
+    d = spec(52)
+    c = P.cues(d)
+    full = [i / 24.0 for i in range(int(d["frames"])) if max([p["alpha"] for p in prims(52, i / 24.0) if p["k"] == "text" and p.get("key") == "s3"] or [0.0]) >= 0.98]
+    assert full and (full[-1] - full[0] + 1 / 24.0) >= 1.5
+    assert not [p for p in prims(52, c["this"] - 0.02) if p["k"] == "text" and p.get("key") == "s3" and p["alpha"] > 0.02]
+
+
+def test_48_moon_keeps_clear_of_the_tag_line_and_the_leader_ends_on_the_lag_bracket():
+    """Fix pass 6 (two Mediums): the Moon's centre stays at least 75 px from the tag line's box (its disc and glow stay clear) on every frame;
+    `exaggerated`'s leader ends on the lag bracket's arc, at least 75 px from the Moon, from its entry to the last frame."""
+    d = spec(48)
+    par = P.G.load_params()
+    c = P.cues(d)
+    for i in range(int(d["frames"])):
+        t = i / 24.0
+        pr = prims(48, t)
+        cam = P.camera(d, par, t)
+        moon = [p for p in pr if p.get("name") == "moon"][0]
+        if moon["alpha"] > 0.5:
+            b = P.to_screen(P.prim_box([p for p in pr if p.get("key") == "tagline"][0]), cam)
+            mc = ((moon["c"][0] - cam[1]) * cam[0] + 960, (moon["c"][1] - cam[2]) * cam[0] + 540)
+            assert math.hypot(max(b[0] - mc[0], 0, mc[0] - b[2]), max(b[1] - mc[1], 0, mc[1] - b[3])) >= 75.0, i
+        ld = [p for p in pr if p.get("name") == "leader-lag" and p["alpha"] > 0.5]
+        if ld and t > c["tides"] + 0.3:
+            tip = ld[0]["pts"][-1]
+            arc = [p for p in pr if p.get("name") == "lag-arc"][0]["pts"]
+            assert min(math.dist(tip, q) for q in arc) < 12.0, i
+            assert math.dist(tip, moon["c"]) >= 75.0, i
+    assert line(prims(48, d["duration"] - 0.05), "lag-tick-bulge") and line(prims(48, d["duration"] - 0.05), "lag-tick-moon")

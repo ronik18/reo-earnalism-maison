@@ -584,16 +584,23 @@ def test_V80_V83_06_block_and_force_are_gone_before_the_ground_bar_and_the_force
     assert all(p["colour"] != P.K.TAKEAWAY for p in prims(6, c["force"] + 0.3) if p.get("name") == "force-arrow")   # V85
 
 
-def test_V84_06_air_sea_hold_to_8_6_s_and_the_bus_brakes_no_earlier_than_the_word_bus():
+def test_V84_06_air_sea_are_gone_before_the_bus_and_the_bus_brakes_no_earlier_than_the_word_bus():
+    """Fix pass 6 (L06-1, root's ruling): air, sea and ground hold to HOLD06 and have finished fading (0.35 s) before the bus begins to
+    appear; the bus brakes no earlier than the word `bus`; the bus and its passenger are on screen and still relative to each other for
+    at least 1 s before the brake."""
     import json
     d = spec(6)
     for nm in ("air-arrow", "sea-arrow", "ground-bar"):
         assert line(prims(6, RO.HOLD06), nm)[0]["alpha"] >= 0.9
+        assert not [p for p in line(prims(6, RO.BUS_IN06 + 0.01), nm) if p["alpha"] > 0.003]
+    assert RO.BUS_IN06 >= RO.HOLD06 + 0.35 - 1e-9
+    assert not [p for p in prims(6, RO.BUS_IN06 + 0.01) if p["k"] == "text" and p.get("key") in ("air", "sea") and p["alpha"] > 0.003]
     tim = json.loads(TIMING_V5.read_text())
     row = [r for r in tim["shots"] if r["shot"] == 6][0]
     w0, s0 = row["first_word"] - 1, row["start_frame"] / FPS
     bus = [tim["words"]["start_s"][w0 + j] - s0 for j in range(row["words"]) if tim["words"]["text"][w0 + j].lower() == "bus"]
     assert bus and RO.brake06(d) >= bus[0] - 1e-6
+    assert RO.brake06(d) - (RO.BUS_IN06 + 0.35) >= 1.0 - 1e-6          # a full second of bus and passenger at rest relative to each other
 
 
 def test_V81_09_ground_is_a_headless_dim_bar_and_east_is_its_own_marker_apart():

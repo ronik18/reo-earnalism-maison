@@ -102,6 +102,8 @@ def arc_arrow(C, r, a0, a1, colour, width, alpha, name, g=1.0, head=26.0):
 # the true rate in words); it starts at the `sun` cue.
 E22, R22, RING22 = (1170.0, 500.0), 118.0, 300.0
 SUN22_0, SUN22_RATE = 60.0, 17.0
+INS22_C, INS22_R, INS22_RATE = (270.0, 836.0), 66.0, 110.0           # fix pass 6: the inset's Sun-centred orbit (seen from above), Earth's screen rate in degrees a second
+INS22_BOX = (150.0, 690.0, 800.0, 914.0)
 STARS22 = ring_stars(2201, 26, force=(270.0, 150.0))
 
 
@@ -123,16 +125,26 @@ def scene_22(spec, t):
     if t > c["little"] and sd > s_l + 1.0:
         pr.append(L(P.arc_pts(E22, RING22, s_l, sd, n=max(6, int((sd - s_l) / 3))), SUN, 4.0, 0.8 * fade(t, c["little"], 0.4), glow=0.35, name="sun-trail"))
     sp = ring_pt(E22, RING22, sd)
+    pr.append(D(sp, 21, "#04070D", 0.9, glow=0.0, name="sun-ground"))       # fix pass 6 (Low): the Sun hides the star dots under it, it does not blend with them
     pr.append(D(sp, 15, SUN, 1.0, glow=1.0, name="sun"))
-    # fix pass 4 (M22-2): the plan's [circle] cue is Earth's path round the Sun: a small loop arrow round the Sun marker,
-    # counter-clockwise seen from above the north pole, the way Earth goes round the Sun (it replaces the arrow along the Sun's
-    # apparent path, which read as the Sun circling a stopped Earth)
-    g_c = hs((t - c["circle"]) / 0.7)
-    pr += arc_arrow(sp, 50.0, 40.0, 320.0, SKY, 6.0, 0.95 * fade(t, c["circle"] - 0.1, 0.4), "orbit-arrow", g=g_c, head=24)
+    # fix pass 6 (M22-2, changed method): at the plan's [circle] cue a small marked inset, seen from above the Sun: the Sun fixed at its
+    # centre, an orbit ring, Earth as a dot going counter-clockwise round it with an arrowhead on its path, one label of four words.
+    # It stands in its own panel with the tag `schematic`, below the text column, clear of the star ring and the other labels.
+    a_i = fadet(t, c["circle"])
+    if a_i > 0.003:
+        pr.append(L([(INS22_BOX[0], INS22_BOX[1]), (INS22_BOX[2], INS22_BOX[1]), (INS22_BOX[2], INS22_BOX[3]), (INS22_BOX[0], INS22_BOX[3]), (INS22_BOX[0], INS22_BOX[1])],
+                    INK2, 2.5, 0.55 * a_i, caps=False, name="inset-panel"))
+        pr.append(T(spec, "inset_tag", "credit", (INS22_BOX[0] + 20.0, INS22_BOX[1] + 42.0), INK2, a_i))
+        ang = 90.0 + INS22_RATE * max(0.0, t - c["circle"])
+        pr.append(L(P.arc_pts(INS22_C, INS22_R, 0, 360, n=72), DATA, 2.4, 0.75 * a_i, dash=(8, 9), caps=False, name="inset-orbit"))
+        pr.append(D(INS22_C, 15, SUN, a_i, glow=0.9, name="inset-sun"))
+        pr += arc_arrow(INS22_C, INS22_R, ang + 14.0, ang + 52.0, SKY, 4.5, 0.95 * a_i, "inset-arrow", g=1.0, head=18.0)
+        pr.append(D(ring_pt(INS22_C, INS22_R, ang), 11, SKY, a_i, glow=0.6, name="inset-earth"))
+        pr += lines_text(spec, "inset", "note", INS22_C[0] + INS22_R + 86.0, INS22_C[1] - 26.0, 74.0, ("Earth circles", "the Sun"), INK, a_i)
     # fix pass 4 (M22-1): the sweep is sped up; the note stands from the frame it starts
-    pr.append(T(spec, "sped", "credit", (170.0, 706.0), INK2, fadet(t, c["sun"])))
+    pr.append(T(spec, "sped", "credit", (170.0, 626.0), INK2, fadet(t, c["sun"])))
     a_d = fadet(t, c["degree"])
-    pr += lines_text(spec, "degree", "note", 170.0, 560.0, 76.0, ("a little less than", "one degree a day"), INK, a_d)
+    pr += lines_text(spec, "degree", "note", 170.0, 480.0, 76.0, ("a little less than", "one degree a day"), INK, a_d)
     # `east`: a fixed arrow on the right of the ring, pointing the way the Sun goes (counter-clockwise from above)
     a_e = fadet(t, c["eastward"])
     pr += arc_arrow(E22, RING22 + 52.0, -26.0, 26.0, SKY, 6.0, 0.95 * a_e, "east-arrow", g=hs((t - c["eastward"]) / 0.7), head=26)
@@ -475,10 +487,11 @@ RO.SCENES[47] = scene_47
 RO.PICTURES[47] = picture_47
 
 # ---- shot 48: a stopped Earth, the Moon circling, the lagging bulge, one small inward step, the spin arrow starting to grow
-E48, R48, RM48 = (1000.0, 572.0), 150.0, 290.0
+E48, R48, RM48 = (1190.0, 585.0), 150.0, 280.0
 MOON48_FINAL = 25.0            # screen angle at which the Moon is held for the lag drawing
 STEP48 = 44.0                 # fix pass 4 (M48-1): the inward step, 9 px at 390 px wide (was 16 px); the tag line already says "direction only, not to scale"
-LAG48 = 28.0                   # the bulge trails the Moon by this angle: an exaggeration, labelled
+LAGR48 = 58.0                  # radius of the lag bracket, outside the Earth's limb
+LAG48 = 36.0                   # the bulge trails the Moon by this angle: an exaggeration, labelled
 
 
 def moon_theta48(spec, t):
@@ -509,21 +522,23 @@ def scene_48(spec, t):
     pr += arc_arrow(E48, RM48 - 28.0, th + 8.0, th + 38.0, SKY, 6.0, 0.95 * fade(t, c["faster"] - 0.1, 0.4), "moon-arrow", g=hs((t - c["faster"]) / 0.7), head=26.0)
     g_t = hs((t - c["tides"]) / 0.9)
     a_x = fadet(t, c["tides"])
-    if g_t > 0.01:
-        lag = th - LAG48
-        pr.append(L(ellipse_pts(E48, R48 + 38.0 * g_t, R48 - 4.0, lag), DATA, 4.0, 0.9 * g_t, caps=False, name="bulges"))
-        pr += arc_arrow(E48, R48 + 60.0, lag, th, INK2, 3.0, 0.9 * a_x, "lag-arc", g=hs((t - c["tides"]) / 0.9), head=14.0)
-    # fix pass 4 (L48-1): the word and its leader fade in on their own clock (they used to start only when the bulge began to draw)
+    # fix pass 6 (two Mediums): the angle between the bulge axis and the Moon is marked as a bracket (an arc at R48 + 44 with a short radial
+    # tick at each end) and `exaggerated` is led to the middle of that arc, never to the Moon's glow
     lag = th - LAG48
-    mid = ring_pt(E48, R48 + 60.0, th - LAG48 / 2)
+    if g_t > 0.01:
+        pr.append(L(ellipse_pts(E48, R48 + 38.0 * g_t, R48 - 4.0, lag), DATA, 4.0, 0.9 * g_t, caps=False, name="bulges"))
+        pr += arc_arrow(E48, R48 + LAGR48, lag, th - 9.0, INK2, 3.0, 0.9 * a_x, "lag-arc", g=g_t, head=14.0)
+        for nm, a_t in (("lag-tick-bulge", lag), ("lag-tick-moon", th - 9.0)):
+            pr.append(L([ring_pt(E48, R48 + LAGR48 - 14.0, a_t), ring_pt(E48, R48 + LAGR48 + 14.0, a_t)], INK2, 3.0, 0.9 * a_x * g_t, caps=False, name=nm))
+    mid = ring_pt(E48, R48 + LAGR48, lag + (LAG48 - 9.0) * max(g_t, 0.05) / 2)       # the middle of the arc as far as it is drawn
     # the Moon circles through the left half of the picture while the lag is explained: the word stands at the left of the orbit, level
-    # with the Earth, and its short leader runs to the lag arc (clear of the Moon at every frame; it never crosses the Earth)
+    # with the Earth, and its leader runs to the lag arc (clear of the Moon at every frame; it never crosses the Earth)
     w_l = P._advance(spec["strings"]["lagnote"], "note")
     xr = E48[0] - RM48 - 30.0
     pr.append(T(spec, "lagnote", "note", (xr - w_l, E48[1] + 24.0), INK, a_x))
-    pr += leader((xr + 14.0, E48[1] + 10.0), (mid[0] - 6.0, mid[1] + 2.0), a_x, "lag")
+    pr += leader((xr + 14.0, E48[1] + 10.0), (mid[0] - 3.0, mid[1] + 1.0), a_x, "lag")
     g_s = hs((t - c["spin"]) / 4.0)
-    pr += arc_arrow(E48, R48 + 40.0, 250.0, 310.0, SKY, 7.0, 0.95, "spin-arrow", g=g_s, head=26.0)
+    pr += arc_arrow(E48, R48 + 14.0, 250.0, 310.0, SKY, 7.0, 0.95, "spin-arrow", g=g_s, head=26.0)
     return pr, {}
 
 
@@ -539,11 +554,11 @@ RO.PICTURES[48] = picture_48
 
 # ================================================================== shot 63: the day grows, two teal bars (chart)
 AX63 = (200.0, 1700.0)
-Y63 = 832.0
+Y63 = 796.0
 MAX63 = 2.3
 VAL63 = {"a": 1.78, "b": 1.09}
 MARK63 = 2.0
-THICK63 = 56.0
+THICK63 = 40.0
 
 
 def x63(v):
@@ -555,10 +570,12 @@ def scene_63(spec, t):
     pr = [P.tag(spec)]
     a_ax = 1.0                                 # fix pass 4: the base picture is complete at frame 0
     pr.append(L([(AX63[0], Y63), (AX63[1], Y63)], INK2, 3.0, 0.9 * a_ax, caps=False, name="axis"))
-    pr.append(L([(AX63[0], Y63 - 14), (AX63[0], Y63 + 14)], INK2, 3.0, 0.9 * a_ax, caps=False, name="axis-zero"))
-    pr.append(T(spec, "axis", "note", (AX63[0], 905.0), INK, a_ax))
+    pr.append(L([(AX63[0], Y63 - 10), (AX63[0], Y63 + 10)], INK2, 3.0, 0.9 * a_ax, caps=False, name="axis-zero"))
+    pr.append(T(spec, "axis", "note", (AX63[0], 915.0), INK, a_ax))
+    # fix pass 6 (M63-3): the tick values stand in a row of their own, above the axis title: `0` at the origin, `2` at the dashed line
+    pr.append(T(spec, "zero", "note", (AX63[0], 854.0), INK, a_ax, align="centre"))
     # fix pass 4 (M63-2): each label stands nearer its own bar than the other bar (gap above label B is at least twice the gap below it)
-    for key, yc, y0 in (("a", 476.0, 272.0), ("b", 780.0, 582.0)):
+    for key, yc, y0 in (("a", 468.0, 264.0), ("b", 760.0, 577.0)):
         cue = c["ancient"] if key == "a" else c["shorter"]
         g = hs((t - cue) / 1.0)
         if g > 0.001:
@@ -568,9 +585,9 @@ def scene_63(spec, t):
     g_k = hs((t - c["grown"]) / 0.8)
     xk = x63(MARK63)
     if g_k > 0.01:
-        pr.append(L([(xk, 232.0), (xk, 232.0 + (Y63 + 18.0 - 232.0) * g_k)], INK, 3.0, 0.9 * min(1.0, g_k * 2), dash=(10, 10), caps=False, name="marker-2"))
+        pr.append(L([(xk, 232.0), (xk, 232.0 + (Y63 + 12.0 - 232.0) * g_k)], INK, 3.0, 0.9 * min(1.0, g_k * 2), dash=(10, 10), caps=False, name="marker-2"))
     # fix pass 4 (M63-1): the numeral `2` at the foot of the dashed line, and `a little under 2` at the end of bar A, joined to it by a leader
-    pr.append(T(spec, "two", "note", (xk, 905.0), INK, fadet(t, c["grown"]), align="centre"))
+    pr.append(T(spec, "two", "note", (xk, 854.0), INK, fadet(t, c["grown"]), align="centre"))
     xe = x63(VAL63["a"])
     w = P._advance(spec["strings"]["marker"], "note")
     pr.append(T(spec, "marker", "note", (xk - 34.0 - w, 606.0), INK, a_k))
@@ -627,9 +644,12 @@ def scene_52(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
     s = spec["strings"]
-    out_a = 1.0 - fade(t, c["this"] - 0.8, 0.4)       # the first card leaves as the second begins
+    # fix pass 6 (M52-2): the key line `would have to take that spin away` is at full brightness for at least 1.5 s: it begins its fade-in
+    # 0.38 s before its cue word (the lane's 0.4 s rule) and the card leaves late, finishing just before the second card's first word
+    out_a = 1.0 - fade(t, c["this"] - 0.33, 0.25)     # the first card leaves as the second begins
     for key, y, cue in (("s1", 400.0, c["to"]), ("s2", 520.0, c["something"]), ("s3", 640.0, c["take"])):
-        pr.append(T(spec, key, "label", (960.0, y), INK, fadet(t, cue) * out_a, align="centre"))
+        a_in = fade(t, cue - 0.38, 0.3) if key == "s3" else fadet(t, cue)
+        pr.append(T(spec, key, "label", (960.0, y), INK, a_in * out_a, align="centre"))
     # the second card: one string, set on two lines, each word entering in its turn from `this` to `make`
     words = s["s4"].split(" ")
     lines = (" ".join(words[:5]), " ".join(words[5:]))

@@ -898,6 +898,20 @@ Rules applied to every rebuilt clip: the base picture is complete at frame 0 (wh
 
 Not done or not seen: no clip was watched in motion by the maker; the Moon's motion in 48, the interior shimmer in 38 and the ghost in 06 were checked on stills and by tests only. The ghost in 06 is small at 390 px. Contract and rights records were not touched.
 
+## Fix pass 6: five diagram clips (18 December 2026; maker's state, nothing here is accepted)
+Ordered by the root after two independent reviews of fix pass 5. New clips are in scratch `look/rollout2/clips-fix6/` (nothing overwritten); specs stay matched to timing-v5; no numeric factor was added; the pass-5 strings are adopted as plan strings. Shots 38, 44, 47, 55, 65 and 20 are accepted as clips and were not touched: `test_accepted_clips_still_produce_the_same_drawing_commands` pins one sampled frame of each by drawing-command hash.
+
+| id | shot | what changed | maker's measurement |
+|---|---|---|---|
+| M22-2 | 22 | the loop round the Sun is gone. At the `circle` cue a small panel tagged 'schematic' shows the Sun fixed at the centre, a dashed orbit ring and an Earth dot moving counter-clockwise (seen from above the Sun) with an arrowhead on its path; one label, 'Earth circles the Sun'. 'sped up, not to scale' stays. The panel sits inside title-safe, clear of the star ring, the tag and the other labels | framing and label-gap tests pass on every frame; looked at as a 390 px still |
+| L22 | 22 | the Sun marker has a dark disc under it, so it no longer merges with star dots (frames 96 to 120) | looked at on a still at frame 110 |
+| V84 | 06 | the bus appears only after `air` and `sea` have finished fading (gone at 8.25 s, bus fading in 8.25 to 8.6 s) and sits inside title-safe; it is drawn 1.45 times larger; passenger 140 px forward at 1920, ghost ring and trail with arrowhead hold to the last frame. Bus and passenger are on screen and still relative to each other for 1.09 s before the brake (brake not earlier than the word `bus`, as ruled) | last frame: displacement 140 px = 28.4 px at 390; ghost ring 76 px across = 15.4 px at 390; passenger dot 52 px = 10.6 px at 390. Frame of largest speed (frame 234 at 24 fps, 436 px/s at 1920): displacement so far 26.6 px = 5.4 px at 390 |
+| M48 | 48 | the Moon's glow stays clear of the tag line on every frame; the 'exaggerated' leader ends on the lag-angle arc between the bulge axis and the Moon (with a tick on each axis), from entry to the last frame; the spin-up arrow hugs the limb | Moon centre to the tag-line box at least 88.6 px (least at f135); leader tip to the Moon centre at least 91.9 px (least at f240) |
+| M52-2 | 52 | 'would have to take that spin away' holds at full brightness | 1.58 s (3.79 to 5.33 s); cues unchanged |
+| M63-2, M63-3 | 63 | label B sits nearer its own bar than bar A; the axis title is on its own line with the numerals ('0' at the origin, '2' at the dashed line) in a row above it | final frame, from the render: gap above label B about 42 px, below about 10 px (ratio about 4 to 1); numerals clear of ticks and title |
+
+Not done: L63-2 (the marker label on a row of its own) was not cheap; the spin-up arrow's attachment in 48 was judged on stills only. Shot 06's block enters from the left edge as in earlier passes, so 33 early frames have bright pixels in the 60 px side margin (the plan's entering block; nothing else). No clip was watched in motion by the maker.
+
 ## Built / not built
 Built (18): T3 06, 09, 14, 33, 35, 62 · T4 60 · T5 17 · T6 21 · T7 10, 11, 12, 25, 30, 32, 39, 51 · T9 20. NOT built in this pass (no time after the kit work; no spec exists): T3 54 is a plate shot; T4 63; T5 38, 55; T6 22, 28, 44, 47, 48; T9 41, 52, 58, 65. Shot 58 (1.92 s) was therefore not built and it is not known whether it reads in that time. Plate shots (T1 Plate + overlay), not built here, listed: 54, 16, 18, 19, 37, 43, 45, 46, 49, 50, 57; each needs the Blender plate and a T2/T8 overlay or inset made against the plate camera.
 

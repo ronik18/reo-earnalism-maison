@@ -1186,15 +1186,17 @@ def person_layer():
                                   ("rect", (18, 124, 38, 196, 6), "#3A4656", 1.0), ("rect", (42, 124, 62, 196, 6), "#2F3A49", 1.0)])
 
 
-@lru_cache(maxsize=8)
-def bus_layer():
+@lru_cache(maxsize=4)
+def bus_layer(k=1.0):
     w, h = 420, 150
     sh = [("rect", (0, 10, 420, 128, 18), "#B9A25A", 1.0)]
-    for k in range(5):
-        sh.append(("rect", (24 + 76 * k, 26, 84 + 76 * k, 74, 6), "#294A66", 1.0))
+    for j in range(5):
+        sh.append(("rect", (24 + 76 * j, 26, 84 + 76 * j, 74, 6), "#294A66", 1.0))
     sh += [("rect", (0, 88, 420, 96, 2), "#8E7A3C", 1.0), ("ell", (50, 98, 114, 162), "#1C2229", 1.0), ("ell", (300, 98, 364, 162), "#1C2229", 1.0),
            ("ell", (68, 116, 96, 144), "#6F7B8D", 1.0), ("ell", (318, 116, 346, 144), "#6F7B8D", 1.0)]
-    return shape_layer(w, h + 20, sh)
+    if k != 1.0:
+        sh = [(kind, tuple(v * k for v in box), col, al) for kind, box, col, al in sh]          # every length incl. a corner radius scales
+    return shape_layer(int(round(w * k)), int(round((h + 20) * k)), sh)
 
 
 def sphere_dot(r, rgb):
@@ -1207,10 +1209,16 @@ V06 = 235.0
 BW06 = 120
 TAU06 = 0.9                 # the force brings the block to rest over this long
 BLOCK_OUT06 = (5.2, 0.5)    # fix pass 1 (V80): the block leaves (fade start, length) before the ground bar arrives (air cue - 0.4 s)
-HOLD06 = 8.6                # V84 (root's ruling): air, sea and ground hold to here
+HOLD06 = 7.9                # fix pass 6 (V84, L06-1): air, sea and ground hold to here and are gone (0.35 s) before the bus comes in
 BRAKE_LEAD06 = 0.20         # V84 (root's ruling): the bus brakes 0.20 s before `brakes`, on the start of the word `bus`, not earlier
 BUS_TAU06 = 0.6             # the bus stops over this long, so the passenger's drift shows early
-XB0_06 = 61.0               # the bus's left edge at its cue: it comes in on the land left of the shore, clear of the air and sea arrows
+BUS_IN06 = HOLD06 + 0.35    # fix pass 6 (L06-1): the bus begins to appear when air and sea have finished fading
+XB0_06 = 130.0              # the bus's left edge when it appears (inside title-safe)
+KB06 = 1.45                 # fix pass 6 (V84): the bus is drawn 1.45 times larger, so the passenger's lurch reads at 390 px
+D06 = 140.0                 # the passenger's forward displacement inside the bus (px at 1920: 28 px at 390)
+TOFF06 = 0.6                # it slides forward over this long
+PR06 = 26                   # the passenger dot's radius (10 px across at 390)
+PX06, PY06 = 130.0, 50.0    # its starting place in the bus layer at scale 1 (window 2's centre)
 
 
 def block_x06(spec, t):
@@ -1229,18 +1237,16 @@ def brake06(spec) -> float:
 
 
 def bus_state06(spec, t):
-    c = P.cues(spec)
-    tb, tau = c["bus"], BUS_TAU06
-    xb0 = XB0_06
+    """(left edge of the bus, the passenger's forward displacement in the bus). The bus runs at the block's speed from the moment it
+    appears, still relative to its passenger, then brakes (on the brake cue less BRAKE_LEAD06) and the passenger slides forward by D06."""
     tbr = brake06(spec)
+    tau = BUS_TAU06
     if t <= tbr:
-        xb = xb0 + V06 * (t - tb)
-        off = 0.0
-    else:
-        u = min(1.0, (t - tbr) / tau)
-        xb = xb0 + V06 * (tbr - tb) + V06 * tau * (u - u * u / 2.0)
-        off = min(110.0, V06 * (t - tbr) - V06 * tau * (u - u * u / 2.0))
-    return xb, off
+        return XB0_06 + V06 * (t - BUS_IN06), 0.0
+    u = min(1.0, (t - tbr) / tau)
+    xb = XB0_06 + V06 * (tbr - BUS_IN06) + V06 * tau * (u - u * u / 2.0)
+    w = min(1.0, (t - tbr) / TOFF06)
+    return xb, D06 * (1.0 - (1.0 - w) ** 2)          # fastest at the first instant of the brake, easing to rest
 
 
 def scene_06(spec, t):
@@ -1277,20 +1283,20 @@ def scene_06(spec, t):
         pr.append(T(spec, key, "label", (X06_ARROW[0], y - 40), INK, a_k))
     # the bus and its passenger
     xb, off = bus_state06(spec, t)
-    a_bus = fade(t, c["bus"] - 0.4, 0.4)
+    a_bus = fade(t, BUS_IN06, 0.35)
     a_b = fade(t, c["bus"] - LEAD, 0.35) * (1.0 - hs((t - brake06(spec)) / 0.5))
-    ar = arrow_h(xb + 120, xb + 120 + 190, 480.0, SKY, 9, a_b, "bus-arrow", head=30, glow=0.7) if a_b > 0.003 else None
+    ar = arrow_h(xb + 120, xb + 120 + 190, 440.0, SKY, 9, a_b, "bus-arrow", head=30, glow=0.7) if a_b > 0.003 else None
     if ar:
         pr.append(ar)
-        pr.append(T(spec, "east", "note", (xb + 120, 440.0), INK, a_b))
-    # fix pass 4 (V84): the passenger's forward drift stays on screen after the motion: a ghost ring where the passenger sat, and a
-    # trail from it to where the passenger is now (the end state holds what happened)
+        pr.append(T(spec, "east", "note", (xb + 120, 400.0), INK, a_b))
+    # fix pass 6 (V84, changed method): a ghost ring where the passenger sat (it moves with the bus and stays where the bus stops) and a
+    # trail with its arrowhead from the ghost to the passenger; both hold to the last frame
+    gx, gy = xb + PX06 * KB06, YF06 - 150.0 * KB06 + 6.0 + PY06 * KB06
     if off > 0.5 and a_bus > 0.01:
-        k_g = hs(off / 14.0) * a_bus
-        gx, gy = xb + 150.0, YF06 - 110.0
-        pr.append(L(P.arc_pts((gx, gy), 24.0, 0, 360, n=28), INK2, 2.6, 0.8 * k_g, dash=(6, 7), caps=False, name="passenger-ghost"))
-        if off > 30.0:
-            pr.append(L([(gx + 26.0, gy), (gx + off - 24.0, gy)], INK2, 3.0, 0.8 * k_g, caps=False, name="passenger-trail", head=14.0))
+        k_g = hs(off / 12.0) * a_bus
+        pr.append(L(P.arc_pts((gx, gy), PR06 + 12.0, 0, 360, n=36), INK2, 3.2, 0.9 * k_g, dash=(7, 8), caps=False, name="passenger-ghost"))
+        if off > 40.0:
+            pr.append(L([(gx + PR06 + 14.0, gy), (gx + off - PR06 - 8.0, gy)], INK, 4.0, 0.9 * k_g, caps=False, name="passenger-trail", head=18.0))
     return pr, {"bx": bx, "a_blk": a_blk, "wash": fade(t, c["sea"] - 0.2, 0.6) * (1.0 - fade(t, HOLD06, 0.35)),
                 "xb": xb, "off": off, "a_bus": a_bus}
 
@@ -1302,9 +1308,9 @@ def picture_06(spec, st, i, n, params, prev=None):
         contact_shadow(pic, st["bx"] + 80, YF06, 150, 0.55 * st["a_blk"])
         put(pic, cube_layer(BW06, 120, 70), st["bx"], YF06 - 120 - 28, st["a_blk"])
     if st["a_bus"] > 0.01:
-        contact_shadow(pic, st["xb"] + 210, YF06, 420, 0.55 * st["a_bus"])
-        put(pic, bus_layer(), st["xb"], YF06 - 150 + 6, st["a_bus"])
-        put(pic, sphere_dot(20, "#E8D6B8"), st["xb"] + 150 + st["off"], YF06 - 110, st["a_bus"])
+        contact_shadow(pic, st["xb"] + 210 * KB06, YF06, 420 * KB06, 0.55 * st["a_bus"])
+        put(pic, bus_layer(KB06), st["xb"], YF06 - 150 * KB06 + 6, st["a_bus"])
+        put(pic, sphere_dot(PR06, "#E8D6B8"), st["xb"] + PX06 * KB06 - PR06 - 2 + st["off"], YF06 - 150 * KB06 + 6 + PY06 * KB06 - PR06 - 2, st["a_bus"])
     return pic
 
 

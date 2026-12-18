@@ -10,7 +10,8 @@
     "1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015",
     "1.09 ms per century, shorter modern record, 1680 to 2020",
     "a little under 2",
-    "2"
+    "2",
+    "0"
   ],
   "strings": {
     "case_tag": "Today",
@@ -18,7 +19,8 @@
     "bar_a": "1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015",
     "bar_b": "1.09 ms per century, shorter modern record, 1680 to 2020",
     "marker": "a little under 2",
-    "two": "2"
+    "two": "2",
+    "zero": "0"
   },
   "params": {
     "variant": "growth"
@@ -30,7 +32,8 @@
       "action": "axis",
       "t_plan": 0.0,
       "text": [
-        "axis"
+        "axis",
+        "zero"
       ]
     },
     {
@@ -76,7 +79,7 @@
       "t_plan": 11.6
     }
   ],
-  "notes": "Two teal bars from zero on a horizontal axis (0 to 2.2 milliseconds per century): 1.78 and 1.09, drawn to scale; a dashed marker at 2 labelled 'a little under 2'. The axis starts at zero and carries no numerals (the plan gives none), so no zoomed label applies. Fix pass 4 (review B M63-1, M63-2): numeral '2' at the dashed line on the axis; 'a little under 2' at the end of bar A; label B nearer its own bar than bar A.",
+  "notes": "Two teal bars from zero on a horizontal axis (0 to 2.2 milliseconds per century): 1.78 and 1.09, drawn to scale; a dashed marker at 2 labelled 'a little under 2'. The axis starts at zero and carries no numerals (the plan gives none), so no zoomed label applies. Fix pass 4 (review B M63-1, M63-2): numeral '2' at the dashed line on the axis; 'a little under 2' at the end of bar A; label B nearer its own bar than bar A. Fix pass 6 (review B M63-2, M63-3): the axis numerals stand in a row above the axis title (`0` at the origin, a root-adopted tick label, and `2` at the dashed line); bars are 40 px thick so label B can stand at least twice as far from bar A as from its own bar.",
   "duration_plan": 12.0,
   "finish": {
     "ground": "G-space",

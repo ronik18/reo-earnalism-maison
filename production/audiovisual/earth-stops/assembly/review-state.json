@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T14:38Z",
+ "as_of_utc": "2026-12-18T16:02Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -12,9 +12,11 @@
  },
  "shots": {
   "6": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
    "builds": {
     "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c": {
      "disposition": "SENT_BACK",
@@ -25,6 +27,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
      "note": "fix pass 5: FIX NEEDED, V84 not closed: the passenger beat is under 1.5 s and unreadable at 390 px; a further pass is with the maker"
+    },
+    "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+     "note": "fix pass 6: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 2026-12-18T16:02Z)"
     }
    }
   },
@@ -127,9 +134,11 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
   },
   "22": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "117412e545db5e54436979c318dc7ee83a67174c0a30a3d53174fefa920ba996"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
    "builds": {
     "cdbb8c6a3afae0b9c0f0fd1c4945e96b04cab12a826ad21de1bc7b0476c95322": {
      "disposition": "SENT_BACK",
@@ -140,6 +149,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
      "note": "fix pass 5: FIX NEEDED, M22-2 not closed (the loop reads as the Sun spinning); method change ordered; a further pass is with the maker"
+    },
+    "117412e545db5e54436979c318dc7ee83a67174c0a30a3d53174fefa920ba996": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+     "note": "fix pass 6: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 2026-12-18T16:02Z); a one-word label change ('east' to 'eastward', the frozen es06 wording) is ordered as a separate build, and this build stays the clip unless that one is accepted"
     }
    }
   },
@@ -365,7 +379,7 @@
   "48": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
    "builds": {
     "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8": {
      "disposition": "SENT_BACK",
@@ -376,6 +390,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
      "note": "fix pass 5: FIX NEEDED, two new Mediums: Moon glow touches the tag line; leader ends at the Moon's glow; a further pass is with the maker"
+    },
+    "1138b8a42d8dbfeb568eb64cc501a7f68e2bcfd0f2243b06fa2644d5a1bf846b": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+     "note": "fix pass 6: FIX NEEDED, new M48-3: the Moon's glow merges with the end of the word 'exaggerated' at about f190 to f215; earlier findings closed; a further pass is with the maker"
     }
    }
   },
@@ -387,9 +406,11 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
   },
   "52": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "8615a92db68e906b93fd28fa36d63cc5bf44f36e456d731dcbbbe38e7067ff45"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
    "builds": {
     "c85c53aa035ae1711cef1bcabb1bcdd94cfb10bc51546677a9f062addcd879cc": {
      "disposition": "SENT_BACK",
@@ -400,6 +421,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md",
      "note": "fix pass 5: FIX NEEDED, new M52-2: key line at full brightness 0.92 s, nine empty frames after it; a further pass is with the maker"
+    },
+    "8615a92db68e906b93fd28fa36d63cc5bf44f36e456d731dcbbbe38e7067ff45": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+     "note": "fix pass 6: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 2026-12-18T16:02Z)"
     }
    }
   },
@@ -485,9 +511,11 @@
    }
   },
   "63": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "212aca2b3747448ce2af281af78f8ed2a9cb16ea992a85e6537dab28fd045ab3"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
    "builds": {
     "98acecbdeef6ea34cf4622ff21887b7f90057b59b1049073d315541db20224ba": {
      "disposition": "SENT_BACK",
@@ -498,6 +526,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
      "note": "fix pass 5: FIX NEEDED, M63-2 not closed; new M63-3 axis numeral reads as part of the axis title; a further pass is with the maker"
+    },
+    "212aca2b3747448ce2af281af78f8ed2a9cb16ea992a85e6537dab28fd045ab3": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix6-20261218.md",
+     "note": "fix pass 6: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 2026-12-18T16:02Z)"
     }
    }
   },
@@ -522,6 +555,54 @@
      "disposition": "ACCEPTED_AS_CLIP",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md",
      "note": "fix pass 5: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 14:36Z)"
+    }
+   }
+  },
+  "26": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+   "builds": {
+    "53d0370a84a297d8cf703cbd1c7a965609ab47b0bf144ed04ce8670fd0a6e9d3": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+     "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
+    }
+   }
+  },
+  "27": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+   "builds": {
+    "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+     "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
+    }
+   }
+  },
+  "46": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+   "builds": {
+    "17d9543d47988508f410b851f1396205b7e7552faf9e9e56e38be90837cd62db": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+     "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
+    }
+   }
+  },
+  "57": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+   "builds": {
+    "fa544245fab4cd6d26496d5944a3c0eff1320c5a28ef1e8780c0c3ca3f7e5a90": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-finished-review-20261218.md",
+     "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
     }
    }
   }
@@ -581,19 +662,15 @@
   15,
   16,
   19,
-  26,
-  27,
   36,
   37,
   40,
   42,
   43,
   45,
-  46,
   49,
   50,
   54,
-  57,
   59,
   61,
   64
