@@ -50,47 +50,135 @@
      ]
     }
    ]
+  },
+  "offset_px": [
+   426.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
   }
  },
  "unit": {
   "role": "credit",
   "xy": [
    96,
-   372
+   668
   ],
   "lead_k": 1.12,
   "gap_after": [
-   5,
-   7
+   2,
+   3
   ],
   "gap_px": 22,
   "lines": [
-   "rendered and",
-   "composited",
-   "from satellite",
-   "data, not a",
-   "live view or a",
-   "photograph",
-   "night side",
-   "lightened",
-   "today's lights,",
-   "for place only"
+   "composite built from",
+   "satellite data, not a live view",
+   "rendered, not a photograph",
+   "night side lightened",
+   "today's lights, for place only"
   ]
  },
  "elements": [
   {
+   "id": "lat",
+   "type": "latinset",
+   "box": [
+    96,
+    164,
+    372,
+    442
+   ],
+   "heading": "schematic",
+   "heading_baseline": 207,
+   "globe": {
+    "diameter": 200,
+    "tilt_deg": 0,
+    "xy": [
+     132,
+     222
+    ]
+   },
+   "labels": [
+    {
+     "text": "rises in the western",
+     "xy": [
+      388,
+      208
+     ],
+     "s": "B"
+    },
+    {
+     "text": "half of the horizon",
+     "xy": [
+      388,
+      260
+     ],
+     "s": "B"
+    },
+    {
+     "text": "at some longitudes, depends",
+     "xy": [
+      110,
+      500
+     ],
+     "s": "A"
+    },
+    {
+     "text": "on how Earth stopped",
+     "xy": [
+      110,
+      557
+     ],
+     "s": "A"
+    }
+   ],
+   "leaders": [
+    {
+     "s": "B",
+     "pts": [
+      [
+       380,
+       214
+      ],
+      [
+       300,
+       292
+      ]
+     ]
+    },
+    {
+     "s": "A",
+     "pts": [
+      [
+       234,
+       458
+      ],
+      [
+       234,
+       420
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "clock",
    "type": "clock",
-   "cue": "t",
    "c": [
-    1650,
-    300
+    780,
+    372
    ],
    "r": 72,
    "upper": {
     "const": 1.0,
     "colour": "#F7D46A",
-    "alpha": 0.55
+    "alpha": 0.9
    },
    "lower": {
     "cue": "down",

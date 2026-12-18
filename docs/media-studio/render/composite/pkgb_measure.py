@@ -29,6 +29,13 @@ def main():
         fr, a, _ = B.render_frame(spec, i, True)
         pre[i] = fr
         frees.append(a <= 0)
+    regions = dict(REGIONS)
+    if spec["plate"].get("offset_px"):          # off-centre globe (26, 27): the limb bands follow the visible planet of the first frame
+        import limbshots as L
+        ys, xs = np.nonzero(L.visible_mask(B.plate_layer(spec, 0)))
+        regions["limb_left_band"] = (int(xs.min()) + 10, int(xs.min()) + 190, 300, 780)
+        regions["limb_right_band"] = (int(xs.max()) - 190, int(xs.max()) - 10, 300, 780)
+        out["limb_band_columns"] = {"left": [regions["limb_left_band"][0], regions["limb_left_band"][1]], "right": [regions["limb_right_band"][0], regions["limb_right_band"][1]]}
     d_sum, n_px, mx, p = 0.0, 0, 0, []
     for i in range(nf):
         free = M.erode(frees[i])
@@ -37,7 +44,7 @@ def main():
         p.append(float(np.percentile(d, 99.9)))
     out["integrity_after_encoding"] = {"max_diff_code_values": mx, "mean_diff_code_values": round(d_sum / n_px, 4), "p99.9_worst_frame": round(max(p), 1)}
     out["block_boundary_ratio"] = {}
-    for name, (x0, x1, y0, y1) in REGIONS.items():
+    for name, (x0, x1, y0, y1) in regions.items():
         out["block_boundary_ratio"][name] = {lab: {str(n): round(float(np.mean([M.block_ratio(M.gray(arr[i, y0:y1, x0:x1]), n) for i in range(0, nf, 4)])), 3)
                                                    for n in (8, 16)} for lab, arr in (("before_encode", pre), ("after_encode", enc))}
     out["legal_black_Y64_10bit"] = M.legal_black(clip, frees, nf)

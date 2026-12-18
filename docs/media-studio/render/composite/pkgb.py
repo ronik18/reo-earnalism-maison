@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "vector"))
 sys.path.insert(0, str(HERE))
+import limbparts as LP     # noqa: E402  (vector lane, read only: the labelled latitude glyph)
 import limbshots as L      # noqa: E402  (this lane, read only: picture layer, clearance floor, legal-black rules, encoder name)
 import photo as X          # noqa: E402
 import composite as C      # noqa: E402
@@ -91,14 +92,94 @@ def _pol(c, r, deg):
     return (c[0] + r * math.cos(math.radians(deg)), c[1] - r * math.sin(math.radians(deg)))   # deg: counter-clockwise on screen from +x
 
 
+# ------------------------------------------------------------------ the picture layer with a declared black extension (shots 26 and 27)
+# Root's ruling of 18 December 2026 (package B review R26-01): the globe may sit off-centre, at the SAME place on 26 and 27, to make room for the
+# labelled latitude inset. Where the window then runs past the plate's edge, the plate's own sky is extended as constant black, and ONLY if the
+# plate's own sky along that edge measures exactly constant (every pixel equal) - extension_report() measures it and spec_problems() refuses
+# the shot if it does not; the manifest carries the declaration and the measurement. No blending, no invented sky.
+_PADS = {}
+
+# Package E hooks (additive: a spec without 'segments' and an element type not listed here behave exactly as before).
+EXTRA_DRAW = {}     # element type -> fn(cv, e, spec, t, a, off, i): drawn in element order on the 2x canvas
+EXTRA_TEXT = {}     # element type -> fn(spec, e, t, a) -> list of text prims (same shape as the ones text_prims builds)
+
+
+def segment(spec: dict, i: int):
+    """(spec, i) to use for the plate of frame i: a spec with 'segments' (plate dicts with from_frame) plays them one after another as hard
+    cuts, each with its own plate, window keys and frame count; any other spec is returned unchanged."""
+    segs = spec.get("segments")
+    if not segs:
+        return spec, i
+    k = max(j for j, sg in enumerate(segs) if i >= int(sg["from_frame"]))
+    end = int(segs[k + 1]["from_frame"]) if k + 1 < len(segs) else int(spec["frames"])
+    sub = dict(spec, plate=segs[k]["plate"], frames=end - int(segs[k]["from_frame"]))
+    sub.pop("segments")
+    return sub, i - int(segs[k]["from_frame"])
+
+
+def window_box(spec: dict, i: int) -> tuple:
+    spec, i = segment(spec, i)
+    b = L.window_box(spec, i)
+    off = spec["plate"].get("offset_px")
+    if not off:
+        return b
+    k = W / (b[2] - b[0])
+    return (b[0] - off[0] / k, b[1] - off[1] / k, b[2] - off[0] / k, b[3] - off[1] / k)
+
+
+def _overflow(spec: dict) -> tuple:
+    bs = [window_box(spec, i) for i in range(int(spec["frames"]))]
+    return (max(0, int(math.ceil(-min(b[0] for b in bs)))), max(0, int(math.ceil(-min(b[1] for b in bs)))),
+            max(0, int(math.ceil(max(b[2] for b in bs) - 3840))), max(0, int(math.ceil(max(b[3] for b in bs) - 2160))))
+
+
+def plate_layer(spec: dict, i: int) -> np.ndarray:
+    spec, i = segment(spec, i)
+    if not spec["plate"].get("offset_px"):
+        return L.plate_layer(spec, i)
+    sky = tuple(spec["plate"]["extend"]["sky_rgb"])
+    pl, pt, pr, pb = _overflow(spec)
+    key = (spec["plate"]["sha256"], pl, pt, pr, pb)
+    if key not in _PADS:
+        _PADS.clear()
+        src = L.plate_array(spec)
+        im = Image.new("RGB", (src.size[0] + pl + pr, src.size[1] + pt + pb), sky)
+        im.paste(src, (pl, pt))
+        _PADS[key] = im
+    b = window_box(spec, i)
+    return np.asarray(_PADS[key].resize((W, H), Image.LANCZOS, box=(b[0] + pl, b[1] + pt, b[2] + pl, b[3] + pt)), dtype=np.uint8)
+
+
+def extension_report(spec: dict) -> dict:
+    """The declared extension and its measurement: for each side the window crosses, the overflow (plate px at 4K) and whether every pixel of the
+    plate's outermost 64 columns or rows on that side equals the declared sky exactly."""
+    ext = spec["plate"].get("extend")
+    if not ext:
+        return {}
+    sky = tuple(ext["sky_rgb"])
+    a = np.asarray(L.plate_array(spec))
+    pl, pt, pr, pb = _overflow(spec)
+    strips = {"left": a[:, :64], "top": a[:64], "right": a[:, -64:], "bottom": a[-64:]}
+    out = {"declared": ext.get("declared"), "sky_rgb": list(sky), "overflow_px_at_4k": {"left": pl, "top": pt, "right": pr, "bottom": pb}, "sides": {}}
+    for side, ov in (("left", pl), ("top", pt), ("right", pr), ("bottom", pb)):
+        if ov > 0:
+            st = strips[side].reshape(-1, 3)
+            out["sides"][side] = {"pixels_checked": int(st.shape[0]), "pixels_not_equal_to_sky": int((st != np.array(sky)).any(axis=1).sum())}
+    out["exactly_constant"] = all(v["pixels_not_equal_to_sky"] == 0 for v in out["sides"].values())
+    return out
+
+
 def moon_angle(spec, t) -> float:
     m = spec["ring"]
+    if m.get("linear") and m.get("cue"):            # package E: a constant angular rate from the cue to the shot's end (a0 at the cue)
+        t0 = cue(spec, m["cue"])
+        return m["a0"] + (m["a1"] - m["a0"]) * min(max((t - t0) / max(int(spec["frames"]) / FPS - t0, 1e-6), 0.0), 1.0)
     return m["a0"] + (m["a1"] - m["a0"]) * sweep(spec, m["cue"], "end", t) if m.get("cue") else m["a0"]
 
 
 def plate_off(spec, i: int) -> tuple:
     """Screen offset of the globe's centre (plate pixel 1920, 1080 at 4K: the pole of the pole-on plate) from its place at zoom 1 (960, 540)."""
-    bx0, by0, bx1, by1 = L.window_box(spec, i)
+    bx0, by0, bx1, by1 = window_box(spec, i)
     k = W / (bx1 - bx0)
     return ((1920 - bx0) * k - 960.0, (1080 - by0) * k - 540.0)
 
@@ -267,26 +348,103 @@ def text_prims(spec: dict, t: float) -> list:
         extra = u.get("gap_px", 18) * sum(1 for g in gaps if g < j)
         out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + extra), K.INK2, 1.0, unit=True), part="unit"))
     for e in spec["elements"]:
+        if e["type"] == "latinset":
+            a = fade(spec, e.get("cue"), t)
+            out.append(dict(X._prim("heading", e["heading"], "inset", (e["box"][0] + 20, e["heading_baseline"]), K.INK, a), part="inset", tag_label=True, eid=e["id"]))
+            for j, ln in enumerate(e["labels"]):
+                out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, a), part="inset_free", statement=ln.get("s"), attached="leader", eid=e["id"]))
+            continue
+        if e["type"] in EXTRA_TEXT:
+            out += EXTRA_TEXT[e["type"]](spec, e, t, fade(spec, e.get("cue"), t))
+            continue
         if e["type"] != "text":
             continue
         a = fade(spec, e.get("cue"), t)
         lead = P.CAP[e["role"]] / 0.727 * e.get("lead_k", 1.2)
         for j, ln in enumerate(e["lines"]):
-            out.append(dict(X._prim(f"{e['id']}{j}", ln, e["role"], (e["xy"][0], e["xy"][1] + j * lead), e.get("colour", K.INK), a), part="text", eid=e["id"]))
+            out.append(dict(X._prim(f"{e['id']}{j}", ln, e["role"], (e["xy"][0], e["xy"][1] + j * lead), e.get("colour", K.INK), a, **({"align": e["align"]} if e.get("align") else {})),
+                            part="text", eid=e["id"]))
     return out
+
+
+def marker_c(spec, e, i):
+    """Screen centre of a marker: fixed (c), or anchored to a plate pixel (plate_xy, 4K plate coordinates) so it moves with the drift."""
+    if "plate_xy" not in e:
+        return tuple(e["c"])
+    bx0, by0, bx1, by1 = window_box(spec, i)
+    k = W / (bx1 - bx0)
+    return ((e["plate_xy"][0] - bx0) * k, (e["plate_xy"][1] - by0) * k)
+
+
+CAP_HATCH_PITCH_PX = 7.0      # delivery pixels along the row; the shared element's own hatch (20 px at diameter 150) is coarser than a side view's cap is tall
+CAP_HATCH_WIDTH_PX = 2.4
+
+
+def cap_hatch(diameter_ss: int, a: float) -> Image.Image:
+    """A finer hatch over the two polar caps of the plain side view (tilt 0), drawn here and not in the shared element, whose caps at this
+    view are slivers only 0.0825 of the radius tall: the shared element's hatch pitch lets one stroke show, this lets about ten. The caps are the
+    masks of limbparts.globe_regions (the same regions the element shades), never widened; strokes run at 45 degrees (x + y modulo the pitch)."""
+    reg = LP.globe_regions(diameter_ss, 0.0, 1)
+    m = reg["north"] | reg["south"]
+    h, w = m.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    pitch = CAP_HATCH_PITCH_PX * S2
+    stroke = ((xx + yy) % pitch) < CAP_HATCH_WIDTH_PX * S2 * 1.414
+    al = (m & stroke).astype(np.float32)
+    out = np.zeros((h, w, 4), np.uint8)
+    out[..., :3] = P.hexrgb(K.INK)
+    out[..., 3] = (al * 255 * a).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def draw_latinset(cv, e, a):
+    """The labelled latitude inset of shot 56's kit form: a panel headed 'schematic', the tilted latitude globe (band shaded, caps hatched), and
+    one leader from the part each label names to that label (polylines allowed)."""
+    d = ImageDraw.Draw(cv, "RGBA")
+    x0, y0, x1, y1 = [v * S2 for v in e["box"]]
+    d.rounded_rectangle([x0, y0, x1, y1], radius=12 * S2, fill=P.hexrgb(K.PANEL) + (int(255 * a),), outline=P.hexrgb(K.LINE) + (int(255 * a),), width=3 * S2)
+    g = e["globe"]
+    tl = Image.fromarray(LP.lat_globe(int(g["diameter"]) * S2, a, float(g["tilt_deg"])), "RGBA")
+    cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
+    if abs(float(g["tilt_deg"])) < 1e-9:
+        cv.alpha_composite(cap_hatch(int(g["diameter"]) * S2, a), dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
+    colr = P.hexrgb(K.INK) + (int(255 * a),)
+    for ld in e.get("leaders", []):
+        pts = [tuple(q) for q in ld["pts"]]
+        d.line([(q[0] * S2, q[1] * S2) for q in pts], fill=colr, width=3 * S2, joint="curve")
+        ax, ay = pts[0]
+        d.ellipse([ax * S2 - 5 * S2, ay * S2 - 5 * S2, ax * S2 + 5 * S2, ay * S2 + 5 * S2], fill=colr)
+
+
+def bulge_axis_deg(spec: dict, t: float) -> float:
+    """Screen angle (counter-clockwise from +x) of the bulge's long axis: the Moon's angle minus the lag, so a lag of 24 puts the bulge 24 degrees
+    CLOCKWISE of the Moon, behind it as the Moon travels counter-clockwise (vector shot 48: lag = Moon angle minus LAG48)."""
+    b = next(e for e in spec["elements"] if e["type"] == "bulge")
+    return moon_angle(spec, t) - b.get("lag_deg", 0.0)
+
+
+def bulge_end(spec: dict, e: dict, t: float, off) -> tuple:
+    """The point of a leader that ends on the bulge outline: the tip of the long axis, e['to_bulge']['end'] = 'moon_side' or 'far_side'."""
+    b = next(x for x in spec["elements"] if x["type"] == "bulge")
+    c = (spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1])
+    ang = bulge_axis_deg(spec, t) + (180.0 if e["to_bulge"]["end"] == "far_side" else 0.0)
+    return _pol(c, b["a"], ang)
 
 
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
     off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
+    moon_draw = None
     for e in spec["elements"]:
         ty = e["type"]
         a = fade(spec, e.get("cue"), t)
         if ty == "clock":
             clock(cv, e, spec, t)
+        elif ty == "latinset":
+            draw_latinset(cv, e, a)
         elif ty == "marker":
-            c = tuple(e["c"])
+            c = marker_c(spec, e, i)
             disc(cv, c, e["r"] + 4, K.BG, a * 0.9)
             disc(cv, c, e["r"], None, a, K.INK, 4)
             disc(cv, c, e["r"] * 0.38, K.INK, a)
@@ -297,12 +455,9 @@ def canvas(spec: dict, i: int) -> Image.Image:
             pts = ring_points(spec, 0, 360, 900, off)
             for run in runs(pts, inside_band):
                 poly(cv, run, K.LINE, a * 0.9, 3, dash=(18, 12))
-            m = moon_angle(spec, t)
-            mp = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], m)
-            disc(cv, mp, 24, K.BG, a * 0.9)
-            disc(cv, mp, 19, K.INK2, a, K.INK, 2)
+            moon_draw = (e, a)                      # the Moon marker is drawn after every other shape, above the bulge line
         elif ty == "bulge":
-            m = moon_angle(spec, t) - e.get("lag_deg", 0.0)
+            m = bulge_axis_deg(spec, t)
             pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], m)
             for run in runs(pts, inside_band):
                 poly(cv, run, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
@@ -333,11 +488,18 @@ def canvas(spec: dict, i: int) -> Image.Image:
                 tri = [(tipx, tipy), (tipx - tx * hl + px * wing, tipy - ty_ * hl - py * wing), (tipx - tx * hl - px * wing, tipy - ty_ * hl + py * wing)]
                 tile(cv, (min(p[0] for p in tri), min(p[1] for p in tri), max(p[0] for p in tri), max(p[1] for p in tri)),
                      lambda d, q, tri=tri, aa=min(1, s * 4): d.polygon([q(p) for p in tri], fill=col(K.SKY, aa)))
+        elif ty in EXTRA_DRAW:
+            EXTRA_DRAW[ty](cv, e, spec, t, a, off, i)
         elif ty == "leader":
             dx, dy = off if e.get("follows_plate") else (0.0, 0.0)
-            to = (e["to"][0] + dx, e["to"][1] + dy)
+            to = bulge_end(spec, e, t, off) if e.get("to_bulge") else (e["to"][0] + dx, e["to"][1] + dy)
             poly(cv, [tuple(e["from"]), to], K.INK, a, 3)
             disc(cv, to, 5, K.INK, a)
+    if moon_draw:
+        e, a = moon_draw
+        mp = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], moon_angle(spec, t))
+        disc(cv, mp, 24, K.BG, a * 0.9)
+        disc(cv, mp, 19, K.INK2, a, K.INK, 2)
     lay = P.Layer()
     for p in text_prims(spec, t):
         lay.draw(p)
@@ -347,7 +509,7 @@ def canvas(spec: dict, i: int) -> Image.Image:
 
 
 def render_frame(spec, i, want=False):
-    ph = L.plate_layer(spec, i)
+    ph = plate_layer(spec, i)
     fr, a = X.composite_over(ph, canvas(spec, i), 2)
     return (fr, a, ph) if want else fr
 
@@ -375,9 +537,17 @@ def spec_problems(spec: dict) -> list:
         if z < 1.0 - 1e-9 or z > L.PUSH_MAX or z > spec["plate"]["max_zoom"] + 1e-9:
             out.append(f"frame {i}: zoom {z:.3f} is outside 1.0 to {min(L.PUSH_MAX, spec['plate']['max_zoom']):.2f} (the review's window limit for this plate)")
             break
-        if b[0] < -1e-6 or b[1] < -1e-6 or b[2] > 3840 + 1e-6 or b[3] > 2160 + 1e-6:
-            out.append(f"frame {i}: the window leaves the plate")
-            break
+        bb = window_box(spec, i)
+        if bb[0] < -1e-6 or bb[1] < -1e-6 or bb[2] > 3840 + 1e-6 or bb[3] > 2160 + 1e-6:
+            if not spec["plate"].get("extend"):
+                out.append(f"frame {i}: the window leaves the plate")
+                break
+            if (bb[2] - bb[0]) < 2560 - 1e-6:
+                out.append(f"frame {i}: the window is under 2560 px wide")
+                break
+    er = extension_report(spec)
+    if er and not er["exactly_constant"]:
+        out.append(f"the plate's own sky is not exactly constant along the edge the window crosses ({er['sides']}): the extension is refused")
     lines = " ".join(" ".join(spec["unit"]["lines"]).split())
     for r in CR.required_lines({"shot": spec["shot"], "plates": [{"id": spec["plate"]["id"], "sha256": spec["plate"]["sha1080_sha256"]}]}):
         if r not in lines:
@@ -444,7 +614,7 @@ def text_distances(spec: dict, frames=None) -> dict:
     for i in frames:
         i = min(max(i, 0), nf - 1)
         t = i / FPS
-        vis = L.visible_mask(L.plate_layer(spec, i))
+        vis = L.visible_mask(plate_layer(spec, i))
         for p in text_prims(spec, t):
             if p["alpha"] < 0.02 or p.get("part") == "tag":
                 continue
@@ -462,7 +632,7 @@ def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
     res = {}
     for i in frames:
         t = i / FPS
-        ph_ = L.plate_layer(spec, i)
+        ph_ = plate_layer(spec, i)
         vis = L.visible_mask(ph_) if floor is None else (L.luma8(ph_) >= floor)
         off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
         for e in spec["elements"]:
@@ -477,7 +647,7 @@ def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
                 pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], moon_angle(spec, t) - e.get("lag_deg", 0.0), 120)
                 pts = [p for p in pts if inside_band(p)]
             elif e["type"] in ("arrow", "sunmark", "clock", "marker"):
-                c = e.get("c") or e.get("from")
+                c = marker_c(spec, e, i) if e["type"] == "marker" else (e.get("c") or e.get("from"))
                 r = e.get("r", 0)
                 pts = [tuple(e["from"]), tuple(e["to"])] if e["type"] == "arrow" else [(c[0] - r - 6, c[1] - r - 6), (c[0] + r + 6, c[1] + r + 6)]
             if pts:
@@ -493,7 +663,7 @@ def placement_problems(spec: dict, frames=None) -> list:
     for i in frames:
         i = min(max(i, 0), nf - 1)
         t = i / FPS
-        ph = L.plate_layer(spec, i)
+        ph = plate_layer(spec, i)
         vis = L.visible_mask(ph)
         lum = X.luminance(ph)
         prims = [p for p in text_prims(spec, t) if p["alpha"] >= 0.02]
@@ -565,7 +735,7 @@ def build(spec: dict, out_dir: Path) -> dict:
             records.append({"frame": i, "pre_encode_frame_sha256": fh, "composite_sha256": fh,
                             "plate_region_sha256": hashlib.sha256(ph[free].tobytes()).hexdigest(),
                             "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
-                            "window": [round(v, 3) for v in L.window_box(spec, i)], "free_pixels": int(free.sum()),
+                            "window": [round(v, 3) for v in window_box(spec, i)], "free_pixels": int(free.sum()),
                             "differing_pixels": int(((d > 0) & free).sum())})
             yield fr
     C.encode_frames(frames(), nf, path, L.ENCODER)
@@ -573,7 +743,7 @@ def build(spec: dict, out_dir: Path) -> dict:
     m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(time.time() - t0, 1),
          "plate": {k: spec["plate"][k] for k in ("id", "path", "sha256", "size", "sha1080_file", "sha1080_sha256", "max_zoom")},
-         "windows": {"first": L.window_box(spec, 0), "last": L.window_box(spec, nf - 1), "zoom": [L.window(spec, 0)[0], L.window(spec, nf - 1)[0]]},
+         "windows": {"first": window_box(spec, 0), "last": window_box(spec, nf - 1), "zoom": [L.window(spec, 0)[0], L.window(spec, nf - 1)[0]]},
          "spec": {"path": str(spec_path(n).relative_to(ROOT)), "sha256": C.sha256(spec_path(n))},
          "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
@@ -583,6 +753,8 @@ def build(spec: dict, out_dir: Path) -> dict:
                       "text_worst_distance_px_floor_6": text_distances(spec),
                       "shapes_nearest_px": {f"floor_{f}": shape_distances(spec, None, f) for f in (6, 10, 20)}},
          "code": C.code_revision(), "code_files_read_by_the_build": L.modules_read()}
+    if spec["plate"].get("extend"):
+        m["plate_extension"] = extension_report(spec)
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec), "densest_frame": densest(spec)}
     (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")

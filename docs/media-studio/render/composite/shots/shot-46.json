@@ -50,26 +50,37 @@
      "t": "end",
      "zoom": 1.05,
      "centre": [
-      0.5,
+      0.514,
       0.5
      ]
     }
    ]
+  },
+  "offset_px": [
+   260.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
   }
  },
  "unit": {
   "role": "credit",
   "xy": [
-   1520,
-   722
+   110,
+   776
   ],
   "lead_k": 1.05,
   "lines": [
-   "rendered from",
-   "satellite",
-   "data, not a",
-   "live view or a",
-   "photograph"
+   "sea ice from a 2002",
+   "composite, on a 2004 map",
+   "rendered from satellite data,",
+   "not a live view or a photograph"
   ]
  },
  "elements": [
@@ -87,8 +98,8 @@
    "id": "bulge",
    "type": "bulge",
    "cue": "that",
-   "a": 534,
-   "b": 524,
+   "a": 572,
+   "b": 522,
    "lag_deg": 0.0,
    "colour": "#5BB8F0"
   },
@@ -97,8 +108,8 @@
    "type": "sunmark",
    "cue": "ignores",
    "c": [
-    1640,
-    250
+    1760,
+    170
    ],
    "r": 34
   },

@@ -112,7 +112,7 @@ def test_a_whole_statement_moved_onto_its_first_cue_is_refused():
 def test_shot_36_no_longer_needs_the_clouds_caption():
     assert CR.CLOUDS_CAPTION_SHOTS == {23, 56}
     spec = {"shot": 36, "plates": [{"id": "PL-6"}, {"id": "PL-5"}]}
-    assert CR.required_lines(spec) == [CR.BASIS_CREDIT, CR.NIGHT]
+    assert CR.required_lines(spec) == [CR.BASIS_CREDIT, CR.ICE, CR.NIGHT]
 
 
 def test_the_credit_record_is_keyed_to_the_render_sha256():

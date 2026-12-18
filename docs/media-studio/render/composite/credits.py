@@ -35,7 +35,7 @@ PLATE_RECORD = {
     "PL-3": {},
     "PL-4": {},
     "PL-5": {"night_lightened": True},       # plan PL-5: 'the dark half shows faint land albedo (night side lightened)'
-    "PL-6": {},
+    "PL-6": {"sea_ice_line": True},      # confirmed 18 Dec 2026: shots/pl-06.json maps day = day_8k_june_ice (derive_sea_ice.py: the 2002 composite's ice over water on the June 2004 map)
     "PL-7": {"stars_invented": True},        # fail closed (amendment 6 rev 3/4 reading 4): the starred render stays credited until a starless render's sha256 is in RENDER_RECORD
     "PL-8": {"stars_invented": True},        # as PL-7
     "PL-9": {"night_lightened": True, "lights_caption": True},
@@ -80,6 +80,14 @@ MERGED_LINES = ("rendered and composited from satellite data,", "not a live view
 # Basis credit. A per-shot record, so nobody repairs it back to the Basis form; moving.spec_problems refuses the Basis credit on these shots.
 LITERAL_CREDIT = {59: "rendered from satellite data, not a photograph"}
 
+# Root's ruling of 18 December 2026 (independent review of package B, finding on es06): shots 26 and 27 carry the frozen es06 label word for word,
+# COMPOSITE, and the Basis credit's remaining elements once as REMAINDER; the merged 29-N4 line is not used on them. Shot 29 keeps the merge.
+# This is the rule (required_lines), not a per-shot string: a plate whose record has lights_caption takes the literal label on these shots.
+LITERAL_LABEL_SHOTS = {26, 27}
+REMAINDER = "rendered, not a photograph"
+# Root's ruling of 18 December 2026 (R46-02, R57-03): every PL-6 shot carries the sea-ice line, word for word, in the unit.
+ICE = "sea ice from a 2002 composite, on a 2004 map"
+
 UNIT_ROLE = "floor"                    # the look spec's credit floor: 2.4 per cent of the frame height, 26 px cap
 BASIS_LINES = ("rendered from satellite data,", "not a live view or a photograph")   # the one break, after the comma
 SIMILAR_RUN = 4                        # two strings sharing this many words in a row are near-identical
@@ -88,7 +96,10 @@ SIMILAR_RUN = 4                        # two strings sharing this many words in 
 def required_lines(spec: dict) -> list:
     """The credit strings the shot must show, in a fixed order, from the plates it uses (and the shot-level cloud caption)."""
     merged = any(record_of(p).get("lights_caption") for p in spec["plates"])
-    req = [MERGED_CREDIT if merged else BASIS_CREDIT]
+    if merged and int(spec["shot"]) in LITERAL_LABEL_SHOTS:
+        req = [COMPOSITE, REMAINDER]
+    else:
+        req = [MERGED_CREDIT if merged else BASIS_CREDIT]
     for p in spec["plates"]:
         rec = record_of(p)
         if rec.get("night_lightened") and NIGHT not in req:
@@ -97,6 +108,8 @@ def required_lines(spec: dict) -> list:
             req.append(STARS)
         if rec.get("lights_caption") and LIGHTS not in req:
             req.append(LIGHTS)
+        if rec.get("sea_ice_line") and ICE not in req:
+            req.append(ICE)
     if int(spec["shot"]) in CLOUDS_CAPTION_SHOTS:
         req.append(CLOUDS)
     return req
