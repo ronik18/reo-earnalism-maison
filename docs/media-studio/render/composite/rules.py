@@ -371,7 +371,8 @@ def plan_row_cues(n: int, plan_path: Path = PLAN, amend_path: Path | None = None
     """[(plan seconds, anchor)] of shot n's cue column in plan v4's content table (the plan itself, not the spec's copy), with the
     amendment's paper edits for the shot applied."""
     for line in plan_path.read_text(encoding="utf-8").splitlines():
-        if not line.startswith(f"| {n} | T"):
+        # the plan writes shots 1 to 9 as '| 08 | T..' and the rest as '| 12 | T..': both spellings find the row
+        if not line.startswith((f"| {n} | T", f"| {n:02d} | T")):
             continue
         cols = [c.strip() for c in line.strip().strip("|").split(" | ")]
         cues = [(float(t), a.strip()) for t, a in re.findall(r"(\d+(?:\.\d+)?)\s*\[([^\]]+)\]", cols[5])]

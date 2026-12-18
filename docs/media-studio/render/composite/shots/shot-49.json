@@ -115,7 +115,12 @@
   {
    "id": "ring",
    "type": "ring",
-   "cue": "ring"
+   "cue": "ring",
+   "far": {
+    "w_near": 5,
+    "w_far": 2.5,
+    "a_far": 0.5
+   }
   },
   {
    "id": "alt",
@@ -137,14 +142,34 @@
    "id": "spot",
    "type": "spot",
    "cue": "mark",
-   "lon": 30
+   "lon": 5
   },
   {
    "id": "sat",
    "type": "sat",
    "cue": "mark",
-   "lon": 30,
+   "lon": 5,
    "tether": "hover",
+   "with": "spot",
+   "r_near": 16,
+   "r_floor": 10
+  },
+  {
+   "id": "gnd",
+   "type": "arc3d",
+   "on": "ground",
+   "lon0": 14,
+   "lon1": 50,
+   "cue": "mark",
+   "with": "spot"
+  },
+  {
+   "id": "rar",
+   "type": "arc3d",
+   "on": "ring",
+   "lon0": 14,
+   "lon1": 50,
+   "cue": "mark",
    "with": "spot"
   },
   {
@@ -165,6 +190,8 @@
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 3: the far half of the ring is drawn thinner and dimmer (declared 'far' on the ring) and the dot scales with distance toward the true ratio with a floor (r_floor 10 px = 2 px at 390 px wide); a pair of matching arrows (equator of the globe and the ring, both eastward, lon 14 to 50) arrives with the dot; the marked spot is at 5 E so the dot sits at the bottom centre.",
+  "The last window (zoom 0.53, centre 0.5, 0.84404) is shot 50's first."
  ]
 }

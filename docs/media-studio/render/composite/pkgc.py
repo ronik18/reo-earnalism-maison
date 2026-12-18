@@ -86,6 +86,13 @@ tile = B.tile
 
 
 def alpha_of(spec, e, t):
+    if e.get("dissolve"):                    # a cross-dissolve that ends on a cue: 'dur' seconds before it, in (or out when e['out'])
+        d = float(e.get("dur", 0.4))
+        k = P.ease((t - (cue(spec, e["dissolve"]) - d)) / d)
+        a = 1.0 - k if e.get("out") else k
+        if e.get("retire"):
+            a *= 1.0 - fade(spec, e["retire"], t)
+        return a
     a = fade(spec, e.get("cue"), t)
     if e.get("retire"):
         a *= 1.0 - fade(spec, e["retire"], t)
@@ -113,11 +120,26 @@ def plate_pad(spec):
     return _PAD[path]
 
 
-def plate_layer(spec: dict, i: int) -> np.ndarray:
+DITHER_MODE = "tpdf-1-level"
+
+
+def dither_declared(spec) -> bool:
+    return spec["plate"].get("dither") == DITHER_MODE
+
+
+def plate_layer(spec: dict, i: int, plain: bool = False) -> np.ndarray:
+    """The plate window (Lanczos). A spec that declares plate 'dither': 'tpdf-1-level' (R15-01) gets the lane's triangular dither of plus and minus
+    one level (composite.dither_noise, per frame index) on every non-black pixel, so the 8-bit picture does not band; black stays 0. plain=True is
+    the undithered resample the integrity record is measured against."""
     b = L.window_box(spec, i)
     px, py = pad_of(spec)
     box = (b[0] + px, b[1] + py, b[2] + px, b[3] + py)
-    return np.asarray(plate_pad(spec).resize((W, H), Image.LANCZOS, box=box), dtype=np.uint8)
+    ph = np.asarray(plate_pad(spec).resize((W, H), Image.LANCZOS, box=box), dtype=np.uint8)
+    if plain or not dither_declared(spec):
+        return ph
+    v = ph.astype(np.float32)
+    d = np.where(v >= 1.0, C.dither_noise(i, v.shape), 0.0)
+    return np.clip(np.floor(v + d + 0.5), 0, 255).astype(np.uint8)
 
 
 def extended_black_px(spec, i: int) -> int:
@@ -238,10 +260,11 @@ def sea_extent(ins) -> float:
 
 
 def sigma(spec, t: float) -> float:
-    """How far the sea is heaped at the equator (+1) or has slid to the poles (-1); the rock is never moved."""
-    t_heap, t_then, t_tend, t_poles = (cue(spec, k) for k in ("heap", "then", "tend", "poles"))
+    """How far the sea is heaped at the equator (+1) or has slid to the poles (-1). Round 3 (R19-01): the sea stands over the rock's bulge from the
+    first frame and its depth does NOT change at 'heaped' (sigma stays 0 until 'then'); only the poleward slide moves it. The rock is never moved."""
+    t_then, t_tend, t_poles = (cue(spec, k) for k in ("then", "tend", "poles"))
     end = int(spec["frames"]) / FPS
-    ks = [(0.0, 0.0), (t_heap, 0.0), (t_heap + 1.5, 1.0), (t_then, 1.0), (t_tend, 0.8), (t_poles, -0.35), (t_poles + 1.0, -1.0), (max(end, t_poles + 1.1), -1.0)]
+    ks = [(0.0, 0.0), (t_then, 0.0), (t_tend, -0.35), (t_poles, -0.8), (t_poles + 1.0, -1.0), (max(end, t_poles + 1.1), -1.0)]
     xs, ys = zip(*ks)
 
     def raw(x):
@@ -264,7 +287,9 @@ def sea_fields(spec, t):
     return box, dx, dy, r, rr, rr + hh
 
 
-def draw_sea(cv, spec, t):
+def draw_sea(cv, spec, t, a=1.0):
+    if a <= 0.003:
+        return
     box, dx, dy, r, rr, ro = sea_fields(spec, t)
     c_rock, c_sea = cov(rr - r), cov(ro - r)
     nzs = np.sqrt(np.clip(1.0 - (r / ro) ** 2, 0, 1))
@@ -279,7 +304,7 @@ def draw_sea(cv, spec, t):
     rgb = (rock * wr + sea * ws) / tot
     edge = np.clip(1.25 * S2 - np.abs(ro - r) * S2 + 0.5, 0, 1)
     rgb = rgb + (hexf(K.INK) - rgb) * (edge[..., None] * 0.92)
-    put(cv, box, rgb, np.maximum(c_sea * 0.97, edge * 0.92))
+    put(cv, box, rgb, np.maximum(c_sea * 0.97, edge * 0.92) * a)
 
 
 def draw_rockbulge(cv, spec, t, a):
@@ -293,6 +318,81 @@ def draw_rockbulge(cv, spec, t, a):
     rgb = np.broadcast_to(hexf("#E8C9A0"), w.shape + (3,))
     put(cv, box, rgb, w * 0.6 * a)
     poly(cv, ellipse_pts(tuple(cxy), ins["b"], ins["b"], 180), K.INK2, a, 2.5, dash=(14, 10))
+
+
+def draw_seaheap(cv, spec, e, t):
+    """R19-01: marks the heap the sea ALREADY has over the rock's bulge: the part of the sea's shell outside the circle of its polar outer radius,
+    tinted, with that circle dashed. Nothing flows; the depth is unchanged."""
+    a = alpha_of(spec, e, t)
+    if a <= 0.003:
+        return
+    ins = spec["inset"]
+    box, dx, dy, r, rr, ro = sea_fields(spec, t)
+    w = cov(ro - r) * (1.0 - cov(rr - r)) * (1.0 - cov(ins["b"] + ins["h0"] - r))
+    rgb = np.broadcast_to(hexf("#BFE4FF"), w.shape + (3,))
+    put(cv, box, rgb, w * 0.7 * a)
+    poly(cv, ellipse_pts(tuple(ins["c"]), ins["b"] + ins["h0"], ins["b"] + ins["h0"], 180), K.INK2, a, 2.5, dash=(14, 10))
+
+
+@lru_cache(maxsize=4)
+def hold_image(clip, sha, frame, cx, cy, radius, feather):
+    """R19-02: the inset of accepted shot 18, cropped from that clip's own frame (verified by its sha256), as an RGBA disc at 2x canvas size."""
+    import subprocess
+    path = ROOT / clip
+    if C.sha256(path) != sha:
+        raise RuntimeError(f"{clip}: sha256 is not the accepted clip's")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-i", str(path), "-vf", f"select=eq(n\\,{int(frame)})", "-vframes", "1",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    x0, y0, x1, y1 = int(cx - radius), int(cy - radius), int(cx + radius) + 1, int(cy + radius) + 1
+    crop = Image.fromarray(fr[y0:y1, x0:x1].copy(), "RGB").resize((S2 * (x1 - x0), S2 * (y1 - y0)), Image.LANCZOS)
+    yy, xx = np.mgrid[0:crop.height, 0:crop.width]
+    d = np.hypot((xx + 0.5) / S2 - (cx - x0), (yy + 0.5) / S2 - (cy - y0))
+    al = np.clip((radius - d) / feather, 0.0, 1.0)
+    out = crop.convert("RGBA")
+    out.putalpha(Image.fromarray((al * 255 + 0.5).astype(np.uint8), "L"))
+    return out, (x0, y0)
+
+
+def draw_hold(cv, spec, e, t):
+    a = alpha_of(spec, e, t)
+    if a <= 0.003:
+        return
+    im, (x0, y0) = hold_image(e["clip"], e["clip_sha256"], e["frame"], e["c"][0], e["c"][1], e["radius"], e.get("feather", 10))
+    if a < 0.999:
+        im = im.copy()
+        im.putalpha(Image.fromarray((np.asarray(im.getchannel("A"), np.float32) * a + 0.5).astype(np.uint8), "L"))
+    cv.alpha_composite(im, dest=(S2 * x0, S2 * y0))
+
+
+def dial18_prims(c, r, val, alpha, name):
+    """The film's open-arc spin dial exactly as composite.py draws it for shots 18, 02 and 03: an arc over the top from 210 to -30 degrees,
+    a glowing fill to the value, a needle and a hub. No figures."""
+    cx, cy = c
+    a0, a1 = 210.0, -30.0
+    ang = a0 + (a1 - a0) * val
+    return [P.L(P.arc_pts((cx, cy), r, a0, a1), K.LINE, 5, alpha, 0.0, name=name + "-arc"),
+            P.L(P.arc_pts((cx, cy), r, a0, a0 + (a1 - a0) * val), K.SKY, 7, alpha, 0.6, name=name + "-fill"),
+            P.L([(cx, cy), (cx + 0.86 * r * math.cos(math.radians(ang)), cy - 0.86 * r * math.sin(math.radians(ang)))], K.INK, 6, alpha, 0.3,
+                name=name + "-needle", dial_value=float(val)),
+            P.D((cx, cy), 7, K.INK, alpha, 0.0, name=name + "-hub")]
+
+
+def glow_rgba(glow: Image.Image) -> Image.Image:
+    """The layer's glow (RGB, 1x) as additive light on the 2x canvas: Gaussian sigma 7.5 px and gain 1.5, the pair that matches shot 18's own bloom
+    round its dial to within 20 code values on all but about 130 of the 38,400 pixels of the dial's window."""
+    from PIL import ImageFilter
+    g = np.asarray(glow.filter(ImageFilter.GaussianBlur(7.5)), np.float32) * 1.5
+    m = np.clip(g.max(axis=2), 0, 255)
+    a = m / 255.0
+    rgb = np.where(a[..., None] > 0, g * (255.0 / np.maximum(m, 1e-6))[..., None], 0)
+    rgba = np.dstack([np.clip(rgb, 0, 255), m]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA").resize((S2 * W, S2 * H), Image.BILINEAR)
+
+
+def dial18_box(e):
+    r = e["r"]
+    return (e["c"][0] - r - 8, e["c"][1] - r - 8, e["c"][0] + r + 8, e["c"][1] + 10)
 
 
 def arc_arrow(cv, c, r, th0, th1, colour, a, grow, width=7, head=30):
@@ -338,6 +438,14 @@ def dial_image(r_canvas: int, q: int) -> Image.Image:
 
 
 def dial_value(spec, e, t):
+    if e.get("track"):          # a track of (cue + dt, value) knots, eased between: before the first it holds the first, after the last the last
+        ks = [(cue(spec, k["at"]) + k.get("dt", 0.0), float(k["v"])) for k in e["track"]]
+        if t <= ks[0][0]:
+            return ks[0][1]
+        for (ta, va), (tb, vb) in zip(ks, ks[1:]):
+            if t < tb:
+                return va + (vb - va) * P.ease((t - ta) / (tb - ta))
+        return ks[-1][1]
     t0 = cue(spec, e["fall"])
     if "rate" in e:
         return max(0.0, e["v0"] - e["rate"] * max(0.0, t - t0))
@@ -412,7 +520,8 @@ def text_prims(spec: dict, t: float) -> list:
     lead = P.CAP[u["role"]] / 0.727 * u.get("lead_k", 1.15)
     for j, ln in enumerate(u["lines"]):
         kw = {"align": u["align"]} if u.get("align") else {}
-        out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead), K.INK2, 1.0, unit=True, **kw), part="unit"))
+        gap = float(u.get("gap3", 0)) if j == 2 else (float(u.get("gap4", 0)) if j == 3 else 0.0)                      # the third statement set a little apart, as shot 18 sets it
+        out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + gap), K.INK2, 1.0, unit=True, **kw), part="unit"))
     for e in spec["elements"]:
         if e["type"] != "text":
             continue
@@ -424,11 +533,13 @@ def text_prims(spec: dict, t: float) -> list:
     return out
 
 
-def canvas(spec: dict, i: int, text: bool = True) -> Image.Image:
+def canvas(spec: dict, i: int, text: bool = True, skip: tuple = ()) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
     for e in spec["elements"]:
         ty = e["type"]
+        if ty in skip:
+            continue
         a = alpha_of(spec, e, t)
         if ty == "body2d":
             draw_body(cv, spec, a)
@@ -439,23 +550,33 @@ def canvas(spec: dict, i: int, text: bool = True) -> Image.Image:
         elif ty == "leader":
             draw_leader(cv, spec, e, t)
         elif ty == "seamodel":
-            draw_sea(cv, spec, t)
+            draw_sea(cv, spec, t, a)
         elif ty == "rockbulge":
             draw_rockbulge(cv, spec, t, a)
         elif ty == "poleward":
             draw_poleward(cv, spec, e, t)
         elif ty == "dial":
             draw_dial(cv, spec, e, t)
+        elif ty == "seaheap":
+            draw_seaheap(cv, spec, e, t)
+        elif ty == "hold":
+            draw_hold(cv, spec, e, t)
         elif ty == "tile":
             draw_tile(cv, spec, e, t)
         elif ty in DRAWERS:
             DRAWERS[ty](cv, spec, e, t)
+    lay = P.Layer()
+    for e in spec["elements"]:
+        if e["type"] == "dial18" and alpha_of(spec, e, t) > 0.003:
+            for p in dial18_prims(tuple(e["c"]), e["r"], min(max(dial_value(spec, e, t), 0.0), 1.0), alpha_of(spec, e, t), e["id"]):
+                lay.draw(p)
     if text:
-        lay = P.Layer()
         for p in text_prims(spec, t):
             lay.draw(p)
-        cv.alpha_composite(lay.marks)
-        cv.alpha_composite(lay.hud)
+    cv.alpha_composite(lay.marks)
+    cv.alpha_composite(lay.hud)
+    if any(e["type"] == "dial18" for e in spec["elements"]) and lay.glow.getbbox() is not None:
+        cv.alpha_composite(glow_rgba(lay.glow))                 # the film's bloom round the open-arc dial (shot 18 draws it in its finishing pass)
     return cv
 
 
@@ -702,36 +823,105 @@ def ring_box(spec, t):
     return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
+_RANGE = {}
+
+
+def mix_hex(c0, c1, k):
+    """c1 at k=0, c0 at k=1 (hex strings)."""
+    a, b = P.hexrgb(c0), P.hexrgb(c1)
+    return "#%02X%02X%02X" % tuple(int(round(b[i] + (a[i] - b[i]) * min(max(k, 0.0), 1.0))) for i in range(3))
+
+
+def ring_range(spec):
+    """(nearest, farthest) camera distance of the ring in Earth radii: the true spread the far half is drawn smaller and dimmer by."""
+    key = spec["plate"]["geo"]
+    if key not in _RANGE:
+        c = cam(spec)
+        ds = [float(np.linalg.norm(c.world_of_geo(0.0, k * 5.0, RING_H) - c.pos)) for k in range(72)]
+        _RANGE[key] = (min(ds), max(ds))
+    return _RANGE[key]
+
+
+def ring_far(spec, Pw) -> float:
+    """0 at the ring's nearest point, 1 at its farthest (linear in the true distance)."""
+    d0, d1 = ring_range(spec)
+    return min(max((float(np.linalg.norm(Pw - cam(spec).pos)) - d0) / (d1 - d0), 0.0), 1.0)
+
+
 def draw_ring(cv, spec, e, t):
     a = alpha_of(spec, e, t)
     if a <= 0.003:
         return
+    far = e.get("far")
     cur = []
     segs = []
-    for x, y, hid in ring_points(spec, t):
-        if not hid:
-            cur.append((x, y))
+    for k in range(361):
+        (x, y), Pw = at_geo(spec, t, 0.0, float(k), RING_H)
+        if not hidden_by_planet(spec, Pw):
+            cur.append((x, y, ring_far(spec, Pw) if far else 0.0))
         elif cur:
             segs.append(cur)
             cur = []
     if cur:
         segs.append(cur)
     for sg in segs:
-        poly(cv, sg, K.BG, a * 0.45, 9)
-        poly(cv, sg, K.INK2, a, 4)
+        if not far:
+            pts = [(x, y) for x, y, _ in sg]
+            poly(cv, pts, K.BG, a * 0.45, 9)
+            poly(cv, pts, K.INK2, a, 4)
+            continue
+        pts_all = [(x, y) for x, y, _ in sg]
+        poly(cv, pts_all, K.BG, a * 0.45, far["w_near"] + 4)
+        for k0 in range(0, len(sg) - 1, 6):                    # short runs, each at its own distance: far half thinner and dimmer
+            run = sg[k0:k0 + 7]
+            f = sum(r[2] for r in run) / len(run)
+            w = far["w_near"] + (far["w_far"] - far["w_near"]) * f
+            al = a * (1.0 - (1.0 - far["a_far"]) * f)
+            poly(cv, [(x, y) for x, y, _ in run], mix_hex(K.INK2, K.BG, al), 1.0, w)        # opaque, dimmed by colour: no beads where runs meet
 
 
-def lap_s(spec, e):
-    """Seconds one lap takes on screen: the satellite is over the front edge (e['front_from']) when the `reach` cue arrives."""
-    ang = (e["front_from"] - e["lon"]) % 360.0
-    return 360.0 * (cue(spec, e["reach"]) - cue(spec, e["orbit"])) / ang
+def ring_text_distance(spec, t, box) -> float:
+    """Smallest distance from a text box to the drawn ring (its visible points, every half degree)."""
+    best = 1e9
+    for k in range(721):
+        (x, y), Pw = at_geo(spec, t, 0.0, k * 0.5, RING_H)
+        if hidden_by_planet(spec, Pw):
+            continue
+        dx = max(box[0] - x, 0.0, x - box[2])
+        dy = max(box[1] - y, 0.0, y - box[3])
+        best = min(best, math.hypot(dx, dy))
+    return best
+
+
+def span_s(spec) -> float:
+    """Seconds from the first frame to the last: the time one constant-rate lap takes in shot 50 (the dot is back over its start on the last frame)."""
+    return (int(spec["frames"]) - 1) / FPS
 
 
 def sat_lon(spec, e, t):
-    if not e.get("orbit"):
-        return float(e["lon"])
-    f = min(max((t - cue(spec, e["orbit"])) / lap_s(spec, e), 0.0), 1.0)
-    return float(e["lon"]) + 360.0 * f
+    """The satellite's longitude. 'lap': 'span' is one lap at ONE angular rate from the first frame to the last (no clamp, no ease, no stop)."""
+    if e.get("lap") == "span":
+        return float(e["lon"]) + 360.0 * t / span_s(spec)
+    return float(e["lon"])
+
+
+def sat_frac(spec, e, t) -> float:
+    return (sat_lon(spec, e, t) - float(e["lon"])) / 360.0
+
+
+def places_lit_t(spec, e, lon):
+    """The time the dot, and with it the tether's foot, is over `lon`."""
+    s = next(x for x in spec["elements"] if x["type"] == "sat")
+    return span_s(spec) * (((lon - s["lon"]) % 360.0) / 360.0)
+
+
+def dot_radius(spec, e, Pw) -> float:
+    """The dot scales with distance toward the true ratio (nearest/farthest), never below the declared floor that keeps it seen at 390 px."""
+    if not e.get("r_near"):
+        return 11.0
+    d0, _ = ring_range(spec)
+    d = float(np.linalg.norm(Pw - cam(spec).pos))
+    return max(float(e["r_floor"]), float(e["r_near"]) * d0 / d)
 
 
 def draw_sat(cv, spec, e, t):
@@ -740,15 +930,18 @@ def draw_sat(cv, spec, e, t):
         return
     lon = sat_lon(spec, e, t)
     (x, y), Pw = at_geo(spec, t, 0.0, lon, RING_H)
+    r = dot_radius(spec, e, Pw)
     if e.get("tether"):
-        gt = P.ease((t - cue(spec, e["tether"])) / 0.6)
-        if gt > 0.003:
-            (sx, sy), _ = at_geo(spec, t, 0.0, lon)
+        gt = 1.0 if e["tether"] == "start" else P.ease((t - cue(spec, e["tether"])) / 0.6)
+        (sx, sy), Pg = at_geo(spec, t, 0.0, lon)
+        if gt > 0.003 and cam(spec).visible(Pg):                # the foot is on the near hemisphere only
             ex, ey = sx + (x - sx) * gt, sy + (y - sy) * gt
             poly(cv, [(sx, sy), (ex, ey)], K.BG, a * 0.4, 7, dash=(12, 10))
             poly(cv, [(sx, sy), (ex, ey)], K.INK, a * 0.9, 3, dash=(12, 10))
-    disc(cv, (x, y), 15, K.BG, a * 0.6)
-    disc(cv, (x, y), 11, K.SKY, a, outline=K.INK, ow=3)
+    if e.get("r_near") and hidden_by_planet(spec, Pw):          # behind the globe: drawn faint, not removed (it keeps moving)
+        a *= 0.4
+    disc(cv, (x, y), r + 4, K.BG, a * 0.6)
+    disc(cv, (x, y), r, K.SKY, a, outline=K.INK, ow=3)
 
 
 def draw_spot(cv, spec, e, t):
@@ -761,22 +954,81 @@ def draw_spot(cv, spec, e, t):
     disc(cv, (x, y), 3.5, K.INK, a)
 
 
-def places_lit_t(spec, e, lon):
-    s = next(x for x in spec["elements"] if x["type"] == "sat")
-    return cue(spec, s["orbit"]) + lap_s(spec, s) * (((lon - s["lon"]) % 360.0) / 360.0)
-
-
 def draw_places(cv, spec, e, t):
     a = alpha_of(spec, e, t)
     if a <= 0.003:
         return
     for lon in e["lons"]:
         (x, y), Pw = at_geo(spec, t, 0.0, lon)
-        lit = P.ease((t - places_lit_t(spec, e, lon)) / 0.25)
+        lit = P.ease((t - (places_lit_t(spec, e, lon) - 0.125)) / 0.25)        # brightens as the tether's foot passes
         disc(cv, (x, y), 7, K.DATA, a * (1 - lit) * 0.9, outline=K.BG, ow=2)
         if lit > 0.003:
             disc(cv, (x, y), 11, K.SKY, a * lit * 0.35)
             disc(cv, (x, y), 6.5, K.INK, a * lit, outline=K.SKY, ow=2.5)
+
+
+def arc3d_points(spec, e, t, g=1.0, n=40):
+    """The arrow's path: points of the equator (on='ground') or of the ring (on='ring') from lon0 to lon1, or relative to the dot ('follow')."""
+    if e.get("follow"):
+        s = next(x for x in spec["elements"] if x["id"] == e["follow"])
+        l0, l1 = sat_lon(spec, s, t) + e["d0"], sat_lon(spec, s, t) + e["d1"]
+    else:
+        l0, l1 = float(e["lon0"]), float(e["lon1"])
+    h = RING_H if e["on"] == "ring" else 0.0
+    return [at_geo(spec, t, 0.0, l0 + (l1 - l0) * g * k / n, h)[0] for k in range(n + 1)]
+
+
+def curve_arrow(cv, pts, colour, a, width, head):
+    if a <= 0.003 or len(pts) < 3:
+        return
+    (x1, y1), (x0, y0) = pts[-1], pts[-4]
+    n = math.hypot(x1 - x0, y1 - y0) or 1.0
+    tx, ty = (x1 - x0) / n, (y1 - y0) / n
+    px, py = -ty, tx
+    tip = (x1 + tx * 4, y1 + ty * 4)
+    base = (tip[0] - tx * head, tip[1] - ty * head)
+    wing = head * 0.62
+    tri = [tip, (base[0] + px * wing, base[1] + py * wing), (base[0] - px * wing, base[1] - py * wing)]
+    body = pts[:-1] + [base]
+    poly(cv, body, K.BG, a * 0.8, width + 6)
+    poly(cv, body, colour, a, width)
+    tile(cv, (min(q[0] for q in tri) - 2, min(q[1] for q in tri) - 2, max(q[0] for q in tri) + 2, max(q[1] for q in tri) + 2),
+         lambda d, q, tri=tri: d.polygon([q(v) for v in tri], fill=col(colour, a)))
+
+
+def draw_arc3d(cv, spec, e, t):
+    a = alpha_of(spec, e, t)
+    g = P.ease((t - cue(spec, e["cue"])) / 0.6) if e.get("cue") else 1.0
+    if a <= 0.003 or g <= 0.003:
+        return
+    curve_arrow(cv, arc3d_points(spec, e, t, g), K.SKY, a, e.get("width", 6), e.get("head", 26))
+
+
+def gauge_geom(spec, e, t):
+    """Centre and radius of the ring gauge: left of its label, on the label's middle line, as one item with it."""
+    pr = [p for p in text_prims(spec, t) if p.get("eid") == e["of"]][0]
+    b = P.text_box(pr)
+    r = float(e["r"])
+    return (b[0] - float(e.get("gap", 16)) - r, (b[1] + b[3]) / 2.0), r
+
+
+def draw_gauge(cv, spec, e, t):
+    a = alpha_of(spec, next(x for x in spec["elements"] if x["id"] == e["of"]), t)
+    if a <= 0.003:
+        return
+    s = next(x for x in spec["elements"] if x["id"] == e["sat"])
+    f = min(max(sat_frac(spec, s, t), 0.0), 1.0)
+    (cx, cy), r = gauge_geom(spec, e, t)
+    n = 96
+    full = [(cx + r * math.cos(2 * math.pi * k / n - math.pi / 2), cy + r * math.sin(2 * math.pi * k / n - math.pi / 2)) for k in range(n + 1)]
+    poly(cv, full, K.BG, a * 0.5, 9)
+    poly(cv, full, K.INK2, a * 0.45, 4)
+    m = max(2, int(round(n * f)))
+    arc = [(cx + r * math.cos(2 * math.pi * f * k / m - math.pi / 2), cy + r * math.sin(2 * math.pi * f * k / m - math.pi / 2)) for k in range(m + 1)]
+    if f > 0.004:
+        poly(cv, arc, K.INK, a, 6)
+    hx, hy = arc[-1]
+    disc(cv, (hx, hy), 5.5, K.SKY, a, outline=K.INK, ow=2)
 
 
 def draw_strike(cv, spec, e, t):
@@ -793,7 +1045,8 @@ def draw_strike(cv, spec, e, t):
 
 DRAWERS = {"latlines": draw_latlines, "hilite": draw_hilite, "eastarrow": draw_eastarrow, "polemark": draw_polemark, "chart": draw_chart,
            "card": draw_card, "glyphs": draw_glyphs, "bar": draw_bar, "harrow": draw_hline_arrow, "dots": draw_dots, "ring": draw_ring,
-           "sat": draw_sat, "layers": draw_layers, "spot": draw_spot, "places": draw_places, "strike": draw_strike}
+           "sat": draw_sat, "layers": draw_layers, "spot": draw_spot, "places": draw_places, "strike": draw_strike,
+           "arc3d": draw_arc3d, "gauge": draw_gauge}
 
 
 # ------------------------------------------------------------------ the boxes of the drawn shapes (for clearance)
@@ -817,6 +1070,10 @@ def shape_boxes(spec, t) -> dict:
             out[e["id"]] = (ins["c"][0] - rx - 2, ins["c"][1] - ry - 2, ins["c"][0] + rx + 2, ins["c"][1] + ry + 2)
         elif ty == "dial":
             out[e["id"]] = dial_box(e)
+        elif ty == "dial18":
+            out[e["id"]] = dial18_box(e)
+        elif ty == "seaheap":
+            pass
         elif ty == "poleward":
             c = spec["inset"]["c"]
             out[e["id"]] = (c[0] - ARROW_R * math.cos(math.radians(15)) - 8, c[1] - ARROW_R * math.sin(math.radians(48)) - 12,
@@ -825,6 +1082,9 @@ def shape_boxes(spec, t) -> dict:
             out[e["id"]] = chart_box(e)
         elif ty == "card":
             out[e["id"]] = tuple(e["box"])
+        elif ty == "gauge":
+            (cx, cy), r = gauge_geom(spec, e, t)
+            out[e["id"]] = (cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6)
         elif ty == "leader":
             f, to = e["from"], e["to"]
             out[e["id"]] = (min(f[0], to[0]) - 3, min(f[1], to[1]) - 3, max(f[0], to[0]) + 3, max(f[1], to[1]) + 3)
@@ -999,6 +1259,14 @@ def planet_fill(spec, frames=None) -> dict:
     return {"min_disc_share_of_frame": round(lo, 3), "max_overlay_share_of_visible": round(hi, 3)}
 
 
+def label_contrast(colour: str, under_lum: np.ndarray) -> float:
+    """WCAG contrast of a label colour (hex, 0..255 channels) against the brightest 1 per cent of the relative luminance (0..1) behind it.
+    The colour is scaled to 0..1 before rel_lum (round 3: it was passed unscaled, so the gate could never fail)."""
+    fg = float(C.rel_lum(np.array(P.hexrgb(colour), np.float32)[None] / 255.0)[0])
+    bg = float(np.percentile(under_lum, 99))
+    return (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+
+
 def placement_problems(spec: dict, frames=None) -> list:
     out = []
     nf = int(spec["frames"])
@@ -1008,7 +1276,7 @@ def placement_problems(spec: dict, frames=None) -> list:
         t = i / FPS
         ph = plate_layer(spec, i)
         vis = L.visible_mask(ph)
-        fr_nt, _ = X.composite_over(ph, canvas(spec, i, text=False), 2)       # the picture under the text: plate and every drawn shape
+        fr_nt, _ = X.composite_over(ph, canvas(spec, i, text=False, skip=("strike",)), 2)       # the picture under the text: plate and every drawn shape (a strike is the label's own mark, not a background)
         lum = X.luminance(fr_nt)
         prims = [p for p in text_prims(spec, t) if p["alpha"] >= 0.02]
         for p in prims:
@@ -1024,17 +1292,31 @@ def placement_problems(spec: dict, frames=None) -> list:
             if p["alpha"] > 0.999:
                 x0, y0, x1, y1 = [int(round(v)) for v in b]
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
-                bg = float(np.percentile(under, 99))
-                fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
-                if (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05) < C.CONTRAST_MIN:
-                    out.append(f"frame {i}: {p['key']} contrast under {C.CONTRAST_MIN}")
+                ratio = label_contrast(p["colour"], under)
+                if ratio < C.CONTRAST_MIN:
+                    out.append(f"frame {i}: {p['key']} contrast {ratio:.2f} under {C.CONTRAST_MIN}")
         items = [(p["key"], P.text_box(p)) for p in prims]
         for a_i in range(len(items)):
             for b_i in range(a_i + 1, len(items)):
                 if X._overlap((items[a_i][1][0] - 1, items[a_i][1][1] - 1, items[a_i][1][2] + 1, items[a_i][1][3] + 1), items[b_i][1]):
                     out.append(f"frame {i}: {items[a_i][0]} overlaps {items[b_i][0]}")
         for e_ in spec["elements"]:
+            if e_["type"] == "arc3d" and alpha_of(spec, e_, t) > 0.02:                 # an arrow lives on the globe or the ring: safe box and clear of every text
+                pts = arc3d_points(spec, e_, t)
+                ab = (min(q[0] for q in pts) - 14, min(q[1] for q in pts) - 14, max(q[0] for q in pts) + 14, max(q[1] for q in pts) + 14)
+                if not X._inside(ab, P.SAFE) or ab[3] > 905:
+                    out.append(f"frame {i}: arrow {e_['id']} {tuple(round(v) for v in ab)} leaves the safe box {P.SAFE}")
+                for pk, pb in items:                                                    # the path itself (not its bounding box) keeps 10 px off every text
+                    near = min(math.hypot(max(pb[0] - q[0], 0.0, q[0] - pb[2]), max(pb[1] - q[1], 0.0, q[1] - pb[3])) for q in pts)
+                    if near < 10:
+                        out.append(f"frame {i}: text {pk} is {near:.0f} px from arrow {e_['id']} (under 10)")
             if e_["type"] == "ring" and alpha_of(spec, e_, t) > 0.02:
+                for pk, pb in items:                                                    # R50-07: no text closer than CLEAR px to the ring's line
+                    if pk.startswith("unit"):
+                        continue
+                    d = ring_text_distance(spec, t, pb)
+                    if d < CLEAR:
+                        out.append(f"frame {i}: text {pk} is {d:.0f} px from the ring (under {CLEAR})")
                 rb = ring_box(spec, t)
                 if rb[0] < P.SAFE[0] or rb[2] > P.SAFE[2] or rb[1] < P.SAFE[1] or rb[3] > 905:
                     out.append(f"frame {i}: the ring {tuple(round(v) for v in rb)} leaves the safe box {P.SAFE} (or runs below y 905)")
@@ -1043,7 +1325,7 @@ def placement_problems(spec: dict, frames=None) -> list:
                 out.append(f"frame {i}: shape {k} {tuple(round(v) for v in sb)} leaves title-safe on the right")
             if L.box_distance(vis, sb) < CLEAR:
                 out.append(f"frame {i}: shape {k} {tuple(round(v) for v in sb)} is within {CLEAR} px of the plate's visible content")
-            if k in ("dial", "poleward"):
+            if k in ("dial", "dial18", "poleward"):
                 for pk, pb in items:
                     if X._overlap(sb, pb):
                         out.append(f"frame {i}: text {pk} overlaps shape {k}")
@@ -1077,7 +1359,24 @@ def integrity(spec: dict, frames=None) -> dict:
         bad += int(((d > 0) & free).sum())
         mx = max(mx, int(d[free].max()) if free.any() else 0)
         n += int(free.sum())
-    return {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
+    out = {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
+    if dither_declared(spec):
+        out.update(integrity_mode(spec, frames))
+    return out
+
+
+def integrity_mode(spec: dict, frames=None) -> dict:
+    """Declared dither mode: the picture away from overlays is the undithered plate within one level (and no more)."""
+    mx, n, off = 0, 0, 0
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        fr, a, _ = render_frame(spec, i, True)
+        d = np.abs(fr.astype(np.int16) - plate_layer(spec, i, plain=True).astype(np.int16)).max(axis=2)
+        free = a <= 0.0
+        mx = max(mx, int(d[free].max()) if free.any() else 0)
+        off += int(((d > 1) & free).sum())
+        n += int(free.sum())
+    return {"integrity_mode": "within one level", "dither": DITHER_MODE, "free_pixels_vs_undithered_plate": n, "max_diff_vs_undithered_plate": mx,
+            "pixels_more_than_one_level_off": off}
 
 
 def build(spec: dict, out_dir: Path) -> dict:
@@ -1106,6 +1405,10 @@ def build(spec: dict, out_dir: Path) -> dict:
                             "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
                             "window": [round(v, 3) for v in L.window_box(spec, i)], "free_pixels": int(free.sum()),
                             "differing_pixels": int(((d > 0) & free).sum())})
+            if dither_declared(spec):
+                d1 = np.abs(fr.astype(np.int16) - plate_layer(spec, i, plain=True).astype(np.int16)).max(axis=2)
+                records[-1]["max_diff_vs_undithered_plate"] = int(d1[free].max()) if free.any() else 0
+                records[-1]["pixels_more_than_one_level_off"] = int(((d1 > 1) & free).sum())
             if i in (0, dense["frame"], nf - 1):
                 Image.fromarray(fr).save(out_dir / f"shot-{n:02d}-f{i:04d}.png")
             yield fr
@@ -1131,6 +1434,11 @@ def build(spec: dict, out_dir: Path) -> dict:
          "code": C.code_revision(), "code_files_read_by_the_build": L.modules_read()}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec), "densest_frame": dense}
+    if dither_declared(spec):
+        m["frame_records"].update({"integrity_mode": "within one level", "dither": DITHER_MODE,
+                                   "max_diff_vs_undithered_plate": max(r["max_diff_vs_undithered_plate"] for r in records),
+                                   "pixels_more_than_one_level_off_total": sum(r["pixels_more_than_one_level_off"] for r in records),
+                                   "note": "the plate carries the lane's plus-or-minus-one-level dither (R15-01); away from overlays the frame is the undithered plate within one level"})
     (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
     m["frame_records"]["file_sha256"] = C.sha256(out_dir / f"shot-{n:02d}.frame-records.json")
     (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")

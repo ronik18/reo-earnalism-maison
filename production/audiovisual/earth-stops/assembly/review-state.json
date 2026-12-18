@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:29:32Z",
+ "as_of_utc": "2026-12-18T22:53:44Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -924,6 +924,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
      "note": "package C group A review: FIX NEEDED. R16-01 Medium ('about 21 km' and 'schematic, not to scale' 26 px apart and reading as one phrase); R16-02 Medium (the globe shrinks about 3.6 per cent at the cut from 15, whose push ends at zoom 1.04 while 16 starts at 1.0); R15-01 applies (same plate); R16-03 and R15-02 Low. Root's fix order is in decisions.jsonl."
+    },
+    "d53ea306ad216909c3310d4e7bed1986e28a0d44eee41e691f26553761afbac1": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
+     "note": "package C round 3 build, maker's state, stored and with the independent group A reviewer; not accepted."
     }
    },
    "open_items": [
@@ -970,9 +975,11 @@
    ]
   },
   "49": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "602135fc556ab03a4d7859fc0a6ad71d776b6daf15d55257f79ff0dbfd8b6544"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
    "builds": {
     "13d013cef86043191e4745ba2f0972244bc252e6b8b4645b0c33adf6ecc2c88e": {
      "disposition": "SENT_BACK",
@@ -980,20 +987,23 @@
      "note": "package C group B review: FIX NEEDED. R49-01 Medium (the true-perspective ring reads as an off-centre orbit); R49-02 Medium (contract es11's 'the frame turning with the ground' is not visible; root rules it must be shown); three Lows. Root's fix order is in decisions.jsonl."
     },
     "602135fc556ab03a4d7859fc0a6ad71d776b6daf15d55257f79ff0dbfd8b6544": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
-     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
+     "note": "round 3, independent re-review: ACCEPT AS CLIP, no open High or Medium. R49-01 closed (far half of the ring thinner and dimmer, dot scales with distance), R49-02 closed (matching eastward arrows on the equator and the ring), R49-03 closed (dot at bottom centre, about 300 px from the credit). Format, levels, rows never above five, clearances at least 42 px, credit on every frame. Lows carried: R49-04 composition; R49-05 navy-to-black step at the 48 to 49 cut (lane-wide). A clip verdict, never film acceptance."
     }
    },
    "open_items": [
     "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
-    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01; here the 48 to 49 cut), held for the whole-film review",
+    "person's phone-size viewing: the far half of the ring (R3-50-04)"
    ]
   },
   "50": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "296918a0997800e2e5dc30e3f24c89733174310e8e1de6dc7e4becb000db1c44"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
    "builds": {
     "79bc92700de398e23e235ddbdada486a92e8b614f75394ed5a0447eb8e5ddc30": {
      "disposition": "SENT_BACK",
@@ -1001,14 +1011,16 @@
      "note": "package C group B review: FIX NEEDED. R50-01 High: the satellite completes its lap at frame 295 and stands still for 2.75 s under 'ground: not turning', which contract es11 must_not_show 1 forbids. R50-02 Medium (no lap clock, a static label only; root rules the clock is required), R50-03 and R50-04 Medium, four Lows. Root's fix order is in decisions.jsonl."
     },
     "296918a0997800e2e5dc30e3f24c89733174310e8e1de6dc7e4becb000db1c44": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
-     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
+     "note": "round 3, independent re-review: ACCEPT AS CLIP with Lows, no open High or Medium. R50-01 (High) closed: the dot tracked on all 362 frames moves 0.9972 degrees a frame, one exact lap, never stationary, so contract es11 must_not_show 1 is no longer shown. R50-02 closed (lap gauge joined to '23 h 56 min', within 0.01 of the lap), R50-04 closed (opens on 49's last window, shared elements pixel-identical), R50-05, R50-07, R50-08 closed. Lows: R3-50-01 the dashed tether disappears in one frame at frame 80 and returns in one frame at frame 272; R3-50-02 the dot moves from frame 0, not from the plan row's 7.6 s cue (accepted departure); R3-50-03 and R3-50-04 at 390 wide the gauge reads as a small circle and the far half of the ring is faint. A clip verdict, never film acceptance."
     }
    },
    "open_items": [
     "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
-    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01; here the 50 to 51 cut), held for the whole-film review",
+    "person's real-time viewing: the tether leaving at frame 80 and returning at frame 272 in one frame each (R3-50-01); if it reads as a fault the fix is a fade or a clip at the limb",
+    "person's phone-size viewing: the lap gauge and the far half of the ring (R3-50-03, R3-50-04)"
    ]
   },
   "54": {

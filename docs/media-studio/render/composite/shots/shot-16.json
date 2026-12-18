@@ -64,9 +64,9 @@
    "keys": [
     {
      "t": 0.0,
-     "zoom": 1.0,
+     "zoom": 1.0397586697696777,
      "centre": [
-      0.57031,
+      0.5558674556213018,
       0.5
      ]
     },
@@ -79,27 +79,29 @@
      ]
     }
    ]
-  }
+  },
+  "dither": "tpdf-1-level"
  },
  "inset": {
   "c": [
-   1560,
+   1588,
    330
   ],
-  "a": 240,
-  "b": 206
+  "a": 232,
+  "b": 199.4
  },
  "unit": {
   "role": "credit",
   "xy": [
-   1560,
-   745
+   1820,
+   741
   ],
-  "align": "centre",
+  "align": "right",
   "lead_k": 1.15,
   "lines": [
-   "rendered from satellite",
-   "data, not a live view",
+   "rendered from",
+   "satellite data,",
+   "not a live view",
    "or a photograph"
   ]
  },
@@ -119,12 +121,13 @@
     "schematic, not to scale"
    ],
    "xy": [
-    1560,
-    650
+    1820,
+    672
    ],
    "lead_k": 1.2,
-   "align": "centre",
-   "with": "body"
+   "align": "right",
+   "with": "body",
+   "colour": "#AEB8C6"
   },
   {
    "id": "eq",
@@ -143,7 +146,7 @@
     "6,378 km"
    ],
    "xy": [
-    1630,
+    1658,
     382
    ],
    "lead_k": 1.2,
@@ -166,7 +169,7 @@
     "6,357 km"
    ],
    "xy": [
-    1560,
+    1588,
     100
    ],
    "lead_k": 1.2,
@@ -187,7 +190,7 @@
     "about 21 km"
    ],
    "xy": [
-    1800,
+    1820,
     592
    ],
    "lead_k": 1.2,
@@ -199,16 +202,17 @@
    "cue": "diff",
    "label": "diff",
    "from": [
-    1783,
+    1811,
     336
    ],
    "to": [
-    1783,
+    1811,
     552
    ]
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 3 (R16-01, R16-02, R15-01): the caption stands 22 px lower in the caption grey (48 px from 'about 21 km'); the first window is shot 15's last-frame window exactly (zoom 1.0397586697696777, centre 0.5558674556213018, 0.5); plate dither declared. The first window is shot 15's last frame's, so the planet's night side reaches 30 px further right early on: the inset (centre 1588, a 232, b 199.4, same ratio) and its labels moved 28 px right and the caption is right-aligned at x 1820, to keep 24 px from the plate's content."
  ]
 }

@@ -72,18 +72,18 @@
    "keys": [
     {
      "t": 0.0,
-     "zoom": 0.52,
+     "zoom": 0.5298680398437648,
      "centre": [
       0.5,
-      0.84566
+      0.8440614957264957
      ]
     },
     {
      "t": "end",
-     "zoom": 0.52,
+     "zoom": 0.5298680398437648,
      "centre": [
       0.5,
-      0.84566
+      0.8440614957264957
      ]
     }
    ]
@@ -115,7 +115,7 @@
    ],
    "xy": [
     110,
-    250
+    200
    ],
    "lead_k": 1.2,
    "retire": "stopped"
@@ -131,7 +131,7 @@
    ],
    "xy": [
     1810,
-    150
+    100
    ],
    "lead_k": 1.2,
    "align": "right",
@@ -155,30 +155,44 @@
   },
   {
    "id": "ring",
-   "type": "ring"
+   "type": "ring",
+   "far": {
+    "w_near": 5,
+    "w_far": 2.5,
+    "a_far": 0.5
+   }
   },
   {
    "id": "spot",
    "type": "spot",
-   "lon": 30
+   "lon": 5
   },
   {
    "id": "places",
    "type": "places",
    "cue": "sweep",
    "lons": [
-    -60,
-    -30,
-    0
+    -75,
+    -45,
+    -15
    ]
   },
   {
    "id": "sat",
    "type": "sat",
-   "lon": 30,
-   "orbit": "circle",
-   "reach": "sweep",
-   "front_from": -75
+   "lon": 5,
+   "lap": "span",
+   "tether": "start",
+   "r_near": 16,
+   "r_floor": 10
+  },
+  {
+   "id": "rar",
+   "type": "arc3d",
+   "on": "ring",
+   "follow": "sat",
+   "d0": 9,
+   "d1": 45
   },
   {
    "id": "clk",
@@ -195,6 +209,15 @@
    ],
    "lead_k": 1.2,
    "align": "right"
+  },
+  {
+   "id": "gauge",
+   "type": "gauge",
+   "of": "clk",
+   "sat": "sat",
+   "r": 21,
+   "cue": "clock",
+   "with": "clk"
   },
   {
    "id": "hov",
@@ -216,10 +239,12 @@
    "type": "strike",
    "cue": "hovering",
    "of": "hov",
-   "with": "hov"
+   "with": "hov",
+   "delay": 0.0
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 3: the dot moves from the first frame at ONE angular rate (lap 'span') and is back over its start on the last frame; its tether follows it; the places are lit as the tether's foot passes; the gauge and the label '23 h 56 min' are one item; the strike starts on the frame 'hovering' arrives; the first window is shot 49's last frame's window exactly (zoom 0.5298680398437648, centre 0.5, 0.8440614957264957)."
  ]
 }

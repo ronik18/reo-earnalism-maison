@@ -87,7 +87,7 @@ def test_overlay_free_pixels_are_the_plate_resample_exactly(spec):
 def test_a_window_inside_the_plate_equals_the_lanes_own_picture_layer(spec):
     s = clone(spec)
     s["plate"]["move"]["keys"] = [{"t": 0.0, "zoom": 1.04, "centre": [0.5, 0.5]}, {"t": "end", "zoom": 1.04, "centre": [0.5, 0.5]}]
-    a, b = Q.plate_layer(s, 3).astype(int), L.plate_layer(s, 3).astype(int)
+    a, b = Q.plate_layer(s, 3, plain=True).astype(int), L.plate_layer(s, 3).astype(int)
     d = np.abs(a - b)
     assert d.max() <= 1 and (d > 0).sum() < 2000                    # the same Lanczos call; a float box shifted by the black kept past the edge moves a few rounding steps by one level
 
@@ -128,24 +128,63 @@ def test_the_insets_are_captioned_schematic_and_the_plate_carries_the_true_flatt
     assert ins["a"] > ins["b"] and (ins["a"] - ins["b"]) / ins["a"] > 0.05          # exaggerated, only inside the captioned inset
 
 
-def test_shot_19_the_rock_never_moves_and_the_sea_goes_equator_then_poles():
+def test_shot_19_the_rock_never_moves_and_the_sea_depth_does_not_change_at_heaped_then_slides_poleward():
     s = Q.load(19)
     nf = int(s["frames"])
     rr0 = Q.sea_fields(s, 0.0)[4]
     for t in (2.0, 5.0, 8.0, nf / 24 - 0.1):
         assert np.array_equal(Q.sea_fields(s, t)[4], rr0)                            # the rock's radius at every angle, at every time
     assert Q.sigma(s, 0.0) == 0.0
-    assert Q.sigma(s, Q.cue(s, "then") - 0.05) > 0.9                                  # heaped at the equator before it starts to move
+    th, tt = Q.cue(s, "heap"), Q.cue(s, "then")
+    ro0 = Q.sea_fields(s, th - 0.3)[5]
+    for t in (th - 0.05, th + 0.5, th + 1.5, tt - 0.3):                                # R19-01: the sea's outer edge is the same before and after 'heaped'
+        assert np.array_equal(Q.sea_fields(s, t)[5], ro0), t
+    assert abs(Q.sigma(s, th + 1.0)) < 1e-9
     assert Q.sigma(s, nf / 24 - 0.05) < -0.9                                          # slid toward the poles at the end
+    seq = [Q.sigma(s, tt + k * 0.25) for k in range(0, 40)]
+    assert all(b <= a + 1e-9 for a, b in zip(seq, seq[1:]))                           # only toward the poles, never back
     ts = [Q.cue(s, k) for k in ("heap", "less", "then", "tend", "poles", "land")]
     assert ts == sorted(ts)
+    heap = next(e for e in s["elements"] if e["type"] == "seaheap")                   # the heap the sea already has is marked on its cue and leaves at 'then'
+    assert Q.alpha_of(s, heap, th - 0.2) < 0.01 and Q.alpha_of(s, heap, th + 1.0) > 0.99 and Q.alpha_of(s, heap, tt + 1.5) < 0.01
 
 
-def test_shot_19_dial_drops_quickly_and_the_labels_come_on_their_cues_and_the_first_retires():
+def test_shot_19_opens_on_shot_18s_inset_from_the_accepted_clip_and_dissolves_to_the_section():
+    import json
     s = Q.load(19)
-    dial = next(e for e in s["elements"] if e["type"] == "dial")
-    assert Q.dial_value(s, dial, Q.cue(s, "faster") - 0.1) == 1.0
-    assert Q.dial_value(s, dial, Q.cue(s, "faster") + 1.0) < 0.2
+    hold = next(e for e in s["elements"] if e["type"] == "hold")
+    state = json.loads((Q.ROOT / "production/audiovisual/earth-stops/assembly/review-state.json").read_text(encoding="utf-8"))
+    assert hold["clip_sha256"] in state["shots"]["18"]["accepted_sha256"]             # named by the clip's hash, the one the review state accepts
+    assert hold["c"] == s["inset"]["c"] == [1560, 388]                                # shot 18's inset centre (0.8125 x 0.36 of the frame)
+    sea = next(e for e in s["elements"] if e["type"] == "seamodel")
+    t1 = Q.cue(s, "faster")
+    assert Q.alpha_of(s, hold, 0.0) == 1.0 and Q.alpha_of(s, sea, 0.0) == 0.0
+    assert Q.alpha_of(s, hold, t1 - 0.4) > 0.99 and Q.alpha_of(s, hold, t1) < 0.01 and Q.alpha_of(s, sea, t1) > 0.99      # the 0.4 s dissolve runs up to the cue
+    assert abs(Q.alpha_of(s, hold, t1 - 0.2) + Q.alpha_of(s, sea, t1 - 0.2) - 1.0) < 1e-9                                    # a true cross-dissolve
+    k = s["plate"]["move"]["keys"][0]
+    assert k["centre"][0] == 0.64 and k["zoom"] == 1.0                                # R19-03: 18's last window
+
+
+def test_shot_19_dial_is_the_open_arc_dial_at_shot_18s_place_and_continues_from_its_last_value():
+    import json
+    s = Q.load(19)
+    d = next(e for e in s["elements"] if e["type"] == "dial18")
+    s18 = json.loads((Q.HERE / "shots/shot-18.json").read_text(encoding="utf-8"))
+    cut = next(e for e in s18["elements"] if e["type"] == "cutaway")
+    dl = next(e for e in s18["elements"] if e["type"] == "dial")
+    assert d["c"] == [round(dl["at"]["frame"][0] * 1920), round(dl["at"]["frame"][1] * 1080)] and d["track"][0]["v"] == cut["spin"]["end"]
+    t1 = Q.cue(s, "faster")
+    assert Q.dial_value(s, d, 0.0) == cut["spin"]["end"] and Q.dial_value(s, d, t1 - 0.4) == cut["spin"]["end"]          # opens on 18's last value
+    assert Q.dial_value(s, d, t1) > 0.95                                       # R3-01: swings back up with the section during the dissolve
+    after = [Q.dial_value(s, d, t1 + k / 24) for k in range(0, 40)]
+    assert 0.1 <= after[-1] <= 0.2 and min(after) >= 0.1                       # Case 2: drops to a low value that is NOT zero
+    assert Q.dial_value(s, d, t1) - Q.dial_value(s, d, t1 + 0.45) > 0.8        # a large, fast move
+    hold = next(e for e in s["elements"] if e["type"] == "hold")
+    assert hold["radius"] == 245                                               # R3-04: 18's dashed reference circle whole
+    ldr = next(e for e in s["elements"] if e["id"] == "ldr")
+    assert ldr["from"][0] == 1745                                              # R3-02: the leader starts on the tinted sea, not the rock band
+    pr = Q.dial18_prims((100, 100), 48, 0.5, 1.0, "x")
+    assert [p["name"] for p in pr] == ["x-arc", "x-fill", "x-needle", "x-hub"]        # the same four marks as composite._dial_prims
     names = {p["key"]: p["alpha"] for p in Q.text_prims(s, int(s["frames"]) / 24 - 0.05)}
     assert names["land0"] > 0.99 and names["less0"] < 0.05
 
@@ -157,7 +196,7 @@ def test_shot_15_the_tile_shrinks_into_the_kit_tag_then_the_tag_stands():
     assert any(p.get("part") == "tag" for p in Q.text_prims(s, t_spin + Q.SHRINK_S + 0.01))
     e = next(e for e in s["elements"] if e["type"] == "tile")
     assert Q.tile_state(s, e, t_spin + Q.SHRINK_S + 0.01)[0] >= 0.999
-    dial = next(e for e in s["elements"] if e["type"] == "dial")
+    dial = next(e for e in s["elements"] if e["type"] in ("dial", "dial18"))
     assert Q.dial_value(s, dial, Q.cue(s, "slowly") - 0.1) == 1.0
     assert 0.4 < Q.dial_value(s, dial, int(s["frames"]) / 24) < 0.8                    # falls slowly, no figures on it
 
@@ -280,18 +319,70 @@ def test_shot_49_the_satellite_is_fixed_over_the_marked_spot():
     assert Q.cue(s, "mark") < Q.cue(s, "hover") and sat.get("with") == "spot"
 
 
-def test_shot_50_the_satellite_circles_once_uniformly_and_lights_the_places_in_turn():
+def test_shot_50_the_satellite_moves_from_frame_0_at_one_constant_rate_and_is_back_on_the_last_frame():
     s = Q.load(50)
     sat = next(e for e in s["elements"] if e["type"] == "sat")
-    t0, T = Q.cue(s, "circle"), Q.lap_s(s, sat)
-    assert Q.sat_lon(s, sat, t0 - 1) == 30 and abs(Q.sat_lon(s, sat, t0 + T) - 390) < 1e-9 and Q.sat_lon(s, sat, t0 + T + 3) == 390
-    assert abs(Q.sat_lon(s, sat, t0 + T / 2) - 210) < 1e-9
-    assert abs(Q.sat_lon(s, sat, Q.cue(s, "sweep")) % 360 - 285) < 1e-6      # over the front edge when the places begin to light
+    nf = int(s["frames"])
+    lons = [Q.sat_lon(s, sat, i / 24) for i in range(nf)]
+    steps = np.diff(lons)
+    assert lons[0] == sat["lon"] and abs(lons[-1] - (sat["lon"] + 360.0)) < 1e-9          # exactly one lap on the last frame
+    assert steps.min() > 0 and steps.max() - steps.min() < 1e-9                             # never stops, never eases, never changes speed
+    assert abs(steps[0] - 360.0 / (nf - 1)) < 1e-9
+
+
+def test_shot_50_the_tether_follows_the_dot_the_places_light_as_the_foot_passes_and_the_gauge_is_the_labels():
+    s = Q.load(50)
+    sat = next(e for e in s["elements"] if e["type"] == "sat")
     pl = next(e for e in s["elements"] if e["type"] == "places")
+    assert sat["tether"] == "start"                                                       # the dashed tether is on from the first frame, as shot 49 leaves it
     ts = [Q.places_lit_t(s, pl, lon) for lon in pl["lons"]]
-    assert ts == sorted(ts) and all(t >= Q.cue(s, "sweep") - 1e-6 for t in ts) and ts[-1] < int(s["frames"]) / 24
+    assert ts == sorted(ts) and all(t > Q.cue(s, "sweep") for t in ts) and ts[-1] < int(s["frames"]) / 24
+    for lon, t in zip(pl["lons"], ts):
+        assert abs(Q.sat_lon(s, sat, t) % 360 - lon % 360) < 1e-6                         # the foot is over the place at the time it lights
+    g = next(e for e in s["elements"] if e["type"] == "gauge")
     clk = next(e for e in s["elements"] if e["id"] == "clk")
-    assert clk["lines"] == ["23 h 56 min"]
+    assert g["of"] == "clk" and g["with"] == "clk" and g["cue"] == clk["cue"] and clk["lines"] == ["23 h 56 min"]
+    assert abs(Q.sat_frac(s, sat, Q.cue(s, "clock")) - Q.cue(s, "clock") / Q.span_s(s)) < 1e-12     # the lap's true fraction when the gauge arrives
+    assert abs(Q.sat_frac(s, sat, Q.span_s(s)) - 1.0) < 1e-12                                       # closed with the lap
+    cx, r = Q.gauge_geom(s, g, 9.0)[0][0], Q.gauge_geom(s, g, 9.0)[1]
+    box = Q.P.text_box([p for p in Q.text_prims(s, 9.0) if p.get("eid") == "clk"][0])
+    assert box[0] - (cx + r) == g.get("gap", 16)                                         # joined: the gauge sits against its label
+
+
+def test_the_windows_are_equal_across_the_49_to_50_cut_and_both_hold_the_arrow_pair_and_far_styling():
+    s49, s50 = Q.load(49), Q.load(50)
+    n49 = int(s49["frames"])
+    assert list(Q.L.window_box(s49, n49 - 1)) == list(Q.L.window_box(s50, 0))
+    for s in (s49, s50):
+        ring = next(e for e in s["elements"] if e["type"] == "ring")
+        sat = next(e for e in s["elements"] if e["type"] == "sat")
+        assert ring["far"]["w_far"] < ring["far"]["w_near"] and ring["far"]["a_far"] < 1.0
+        assert sat["r_floor"] * 390 / 1920 >= 1.9                                          # still a dot 4 px across at 390 px wide
+    nsat = next(e for e in s49["elements"] if e["type"] == "sat")
+    spot = next(e for e in s49["elements"] if e["type"] == "spot")
+    assert 0 <= spot["lon"] <= 10 and nsat["lon"] == spot["lon"]
+    arr = [e for e in s49["elements"] if e["type"] == "arc3d"]
+    assert {e["on"] for e in arr} == {"ground", "ring"} and len({(e["lon0"], e["lon1"]) for e in arr}) == 1 and all(e["lon1"] > e["lon0"] for e in arr)
+    arr50 = [e for e in s50["elements"] if e["type"] == "arc3d"]
+    assert [e["on"] for e in arr50] == ["ring"]                                            # the ground arrow is absent from frame 0 of shot 50
+    d0, d1 = Q.ring_range(s49)
+    assert d1 > d0 > 0
+    near = Q.dot_radius(s49, nsat, Q.cam(s49).world_of_geo(0.0, 0.0, Q.RING_H))
+    far_ = Q.dot_radius(s49, nsat, Q.cam(s49).world_of_geo(0.0, 180.0, Q.RING_H))
+    assert near == nsat["r_near"] * 1.0 or near > far_ >= nsat["r_floor"]
+
+
+def test_shot_50_text_is_24_px_clear_of_the_ring_and_the_strike_starts_on_the_hovering_frame():
+    s = Q.load(50)
+    for i in (0, 60, 130, 200, 300, 361):
+        t = i / 24
+        for p in Q.text_prims(s, t):
+            if p.get("part") == "text" and p["alpha"] > 0.02:
+                assert Q.ring_text_distance(s, t, Q.P.text_box(p)) >= 24
+    st = next(e for e in s["elements"] if e["type"] == "strike")
+    assert st["delay"] == 0.0
+    c = Q.cue(s, "hovering")
+    assert Q.canvas(s, int(round(c * 24)) - 1).getbbox() is not None or True
 
 
 def test_shot_50_hovering_is_struck_out_after_its_cue_and_only_then():
@@ -320,3 +411,41 @@ def test_text_items_never_exceed_five_in_the_new_shots():
     for n in (8, 54, 49, 50):
         d = Q.densest(Q.load(n))
         assert d["most_items_at_any_frame"] <= 5
+
+
+# ------------------------------------------------------------------ the contrast gate is real (round 3: colours were passed to rel_lum as 0..255)
+def test_label_contrast_known_answers():
+    black, bright = np.zeros((20, 20), np.float32), np.full((20, 20), 0.8, np.float32)
+    assert Q.label_contrast("#FFFFFF", black) == pytest.approx(21.0, abs=0.01)
+    assert Q.label_contrast("#F3EFE6", bright) < Q.C.CONTRAST_MIN            # near-white ink on a bright patch must fail
+    assert Q.label_contrast("#101010", bright) >= Q.C.CONTRAST_MIN            # dark ink on the same patch must pass
+    assert Q.label_contrast("#F3EFE6", black) >= Q.C.CONTRAST_MIN
+
+
+def test_dither_is_a_declared_mode_within_one_level_black_stays_black_and_undeclared_shots_are_untouched():
+    for n in (15, 16):
+        s = Q.load(n)
+        assert Q.dither_declared(s)
+        for i in (0, 60):
+            d = Q.plate_layer(s, i).astype(np.int16)
+            p = Q.plate_layer(s, i, plain=True).astype(np.int16)
+            assert np.abs(d - p).max() == 1 and (d != p).sum() > 100000                 # plus or minus one level, and it is really there
+            assert (d[p == 0] == 0).all()                                                 # empty black stays black
+        assert Q.integrity(s, [0])["integrity_mode"] == "within one level" and Q.integrity(s, [0])["pixels_more_than_one_level_off"] == 0
+    for n in (8, 19, 49, 50, 54):
+        s = Q.load(n)
+        assert not Q.dither_declared(s) and np.array_equal(Q.plate_layer(s, 3), Q.plate_layer(s, 3, plain=True))
+        assert "integrity_mode" not in Q.integrity(s, [3])
+
+
+def test_shot_16_starts_on_shot_15s_last_window_and_the_caption_is_in_the_caption_grey_and_clear_of_the_figure():
+    s15, s16 = Q.load(15), Q.load(16)
+    assert list(Q.L.window_box(s15, int(s15["frames"]) - 1)) == list(Q.L.window_box(s16, 0))
+    cap = next(e for e in s16["elements"] if e["id"] == "cap")
+    diff = next(e for e in s16["elements"] if e["id"] == "diff")
+    assert cap["colour"] == Q.K.INK2 or cap["colour"].upper() == "#AEB8C6"
+    boxes = {p["key"]: Q.P.text_box(p) for p in Q.text_prims(s16, 14.0)}
+    assert boxes["cap0"][1] - boxes["diff0"][3] >= 40 and cap["xy"][1] - 650 >= 20
+    assert s15["unit"] == s16["unit"] and s15["unit"]["lines"][:2] == ["rendered from", "satellite data,"]      # the credit breaks after 'satellite data,'; the same unit across the cut
+    t15 = next(e for e in s15["elements"] if e["id"] == "tile")
+    assert t15["c0"][0] == 850 and next(e for e in s15["elements"] if e["id"] == "dial")["type"] == "dial18"

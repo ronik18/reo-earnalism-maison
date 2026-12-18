@@ -144,6 +144,23 @@ def test_cue_unbound_to_anything_is_not_an_event():
     assert [t for t, _ in R.events(spec)] == [pytest.approx(1.223, abs=1e-3)]   # 'plate' at 0.0 shows nothing new
 
 
+def test_plan_row_cues_finds_a_row_written_with_or_without_the_leading_zero(tmp_path):
+    cue_col = "text 1.0 [alpha] 2.5 [beta]"
+    rows = {"short": f"| 8 | T1 Plate | a | b | c | {cue_col} | x |", "padded": f"| 08 | T1 Plate | a | b | c | {cue_col} | x |",
+            "wide": f"| 12 | T1 Plate | a | b | c | {cue_col} | x |"}
+    for n, kinds in ((8, ("short", "padded")), (12, ("wide",))):
+        for kind in kinds:
+            plan = tmp_path / f"plan-{n}-{kind}.md"
+            plan.write_text("| Shot | T |\n" + rows[kind] + "\n", encoding="utf-8")
+            assert R.plan_row_cues(n, plan, tmp_path / "no-amendment.md") == [(1.0, "alpha"), (2.5, "beta")], (n, kind)
+    with pytest.raises(KeyError):
+        R.plan_row_cues(9, tmp_path / "plan-8-padded.md", tmp_path / "no-amendment.md")
+
+
+def test_the_real_plan_row_of_a_single_digit_shot_is_found_as_written():
+    assert R.plan_row_cues(8)           # '| 08 | T..' in direction-manifest-v4.md, shot 8 (the pkgc shim rewrote it until this fix)
+
+
 # ------------------------------------------------------------------ R5: credits derived from the plate record
 
 def test_the_credit_is_the_basis_string():

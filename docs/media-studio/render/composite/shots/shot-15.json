@@ -63,19 +63,21 @@
      ]
     }
    ]
-  }
+  },
+  "dither": "tpdf-1-level"
  },
  "unit": {
   "role": "credit",
   "xy": [
-   1560,
-   770
+   1820,
+   741
   ],
-  "align": "centre",
+  "align": "right",
   "lead_k": 1.15,
   "lines": [
-   "rendered from satellite",
-   "data, not a live view",
+   "rendered from",
+   "satellite data,",
+   "not a live view",
    "or a photograph"
   ]
  },
@@ -87,14 +89,14 @@
    "text_cue": true,
    "shrink": "spin",
    "c0": [
-    790,
+    850,
     540
    ],
    "s0": 1.45
   },
   {
    "id": "dial",
-   "type": "dial",
+   "type": "dial18",
    "cue": "spin",
    "c": [
     1560,
@@ -124,6 +126,7 @@
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 3 variant (R15-01, R15-02, R15-04): the plate carries the lane's plus-or-minus-one-level dither (declared, integrity 'within one level'); the dial is the film's open-arc design; the credit breaks after 'satellite data,' (right-aligned at x 1820, title-safe); the tile stands 60 px further right. The accepted build d803b2aa is not replaced."
  ]
 }
