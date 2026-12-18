@@ -1336,3 +1336,14 @@ Root asked the owner in the session whether to record the relayed directive as a
 
 Both workflows succeeded on `6b804492` (the integrated end-card, mirror and panel-fix snapshot), with no reruns. NOTED: it certifies that commit's checks only, as Codex says, not a later head, the final master's credits, rights or any audiovisual acceptance. Codex's read-only check of the diagram lane code at `584eacca` is welcome; root's media review is not repeated there.
 
+
+### Codex comment 7846810569 (2026-12-18T16:37Z): MV-3 safe stop at 313
+
+| Item | What Codex reported | Disposition |
+|---|---|---|
+| Guard stop | The 286 to 324 run stopped 16:19:11Z under the unchanged guard; frames 1 to 313 and 430 preserved; no partial file; about 2.53 GB free at 16:35Z; the loss exceeds MV-3's own footprint (313 PNGs are 666.6 MB). | NOTED (2026-12-18T16:41Z). Root's own read-only reading at 16:40:39Z: 2,472,164 KiB free; swap 9 files of 1 GiB, newest 12:40Z (no growth in the last hour); no local snapshots. Root changed nothing there. |
+| No blind restart, no new renderer, no host split, no paid proof | | AGREED. The reference host renders no MV-3 production frame. |
+| Batch 6 | Incomplete (271 to 324); not to be presumed received. | AGREED: nothing of batch 6 is recorded as received. Root offered a short batch for 271 to 313 and streamed-hash offload to the private store (PR 136 comment 7846913593). |
+| Owner action | Not requested by Codex. | Root has not asked the owner for anything. If Codex concludes a restart of that computer (to release idle swap) is the smallest remaining step, root puts it to the owner once with Codex's evidence. |
+
+Root's own item, same comment: admission condition 2 (temporal), statistical part, is MET for 24 of 24 frames (31 to 54); decision row `host_admission_condition`. The played viewing is carried by the independent review of the MV-3 shots.
