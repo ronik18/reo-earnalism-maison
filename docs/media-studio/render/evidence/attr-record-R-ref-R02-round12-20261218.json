@@ -1,0 +1,63 @@
+{
+ "requirement": "R-ref-R02",
+ "reference": {
+  "id": "R02",
+  "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "media/limb-round12/pl07-1080-r12.png",
+   "sha256": "6927b51438434436295aff107ebca05961592b21939c3aae70d7c43b6635de96",
+   "shots": [
+    23,
+    56
+   ]
+  }
+ ],
+ "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the plates)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T06:22:00Z",
+ "attributes": [
+  {
+   "name": "realistic sunrise",
+   "verdict": "COMPARABLE",
+   "evidence": "1920x1080 plate. The Sun sits on the limb and is flattened by refraction (linear half-maximum core 52 x 18 px against a 57 px disc). Its lower rows are reddened and dimmed. Clipping is confined to the Sun: 3,497 px with all channels at 250 or more, 6,400 px with any channel. The halo now takes the disc's own flux-weighted colour (G/R 0.52, B/R 0.22): cream to tan-orange near the core, orange further out. That is the correct colour for a disc whose rows graze 7.5 to 17 km and reads as natural camera glare, not washed out. At full frame and at 390 px wide it reads as an orbital sunrise."
+  },
+  {
+   "name": "atmospheric layering",
+   "verdict": "COMPARABLE",
+   "evidence": "Scale-free measure, unchanged since round 10 (smoothing 0.15 H, prominence 0.15 in ln L, per 10 observed scale heights H). PL-7 at 1080: H 17.5 to 19 px (6.5 to 7.1 km); 1 extremum per column (1.4 to 1.6 per 10 H); R02 at its own scale: 0 to 1 (0 to 1.4). Steepest rise above the peak 1.56 to 1.76 per H against R02's 1.19 to 1.38. Band height 6.4 to 7.1 H against R02's 6.8 to 7.1. The lit cloud-shell top near rows 567 to 585 is steeper (up to 3.0 per H) than anything in R02 and shows as a crisp tan line at 4x: Low."
+  },
+  {
+   "name": "physically accurate light scattering",
+   "verdict": "COMPARABLE",
+   "evidence": "Unbloomed Sun layer, per row in linear light: bottom row G/R 0.24, B/R 0.00; centre rows 0.50 to 0.58 and 0.17 to 0.27; top row 0.79 and 0.66. My own spectral calculation (US Standard Atmosphere, 300 DU ozone, Chappuis band, CIE to linear sRGB, 5772 K Sun) gives about 0.26 and under 0.02 at 7.5 km, 0.43 to 0.63 and 0.06 to 0.23 at 10 to 12 km, 1.17 to 1.32 and 1.23 to 1.63 at 16.7 km. Bottom and centre agree; the top row is redder than the calculation (the model's 8 km Rayleigh scale height, Low, small flux). Per-row colours are identical to round 11; only rows 575 and 578 are dimmed (x0.33, x0.45) by the cloud shell. The rim reading's rise (G/R 0.39, B/R 0.09 at 1080) is bloom from the paler rows above, as the maker says, and stays inside the 10 km pass band. The air reddens correctly toward the horizon and brightens toward the Sun."
+  },
+  {
+   "name": "limb thickness",
+   "verdict": "COMPARABLE",
+   "evidence": "At 2.68 px per km: hard edge measured at rows 603/597/592/593/595 for x 200/400/600/800/1000, predicted 606.5/598.9/593.6/590.5/589.8 (within about 3 px, 1.1 km). Band height 6.4 to 7.1 H, the same proportion as R02 (6.8 to 7.1)."
+  },
+  {
+   "name": "sunrise edge-on at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Disc centre at (1366, 565), about 30 px (0.28 deg) above the hard horizon at that column (594.6 predicted): the refraction lift for a geometric 0.0 deg Sun. The disc straddles the band, flattened to about 0.35, its lowest rows dimmed by the cloud shell."
+  },
+  {
+   "name": "light direction agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Band peak L rises toward the Sun and falls away: 175 at x 40, 211 at 1000, 216 at 1160, 254 at the Sun (x 1320), 221 at 1480, 214 and 210 beyond. Glow, halo and column are centred on the Sun."
+  },
+  {
+   "name": "limb scale agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Horizon position within about 3 px (1.1 km) of the 400 km, 10 deg field geometry at every column measured; heights consistent with 2.68 px per km at 1080."
+  }
+ ],
+ "verdict": "COMPARABLE"
+}
