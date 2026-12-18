@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T21:35:26Z",
+ "as_of_utc": "2026-12-18T21:40:42Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -469,7 +469,7 @@
   "46": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
    "builds": {
     "17d9543d47988508f410b851f1396205b7e7552faf9e9e56e38be90837cd62db": {
      "disposition": "SENT_BACK",
@@ -485,6 +485,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
      "note": "package B round 3: FIX NEEDED, one Medium (R46-r3-01 a left-over piece of the far-side outline about 12 px long below the knock-out, blinking on alternate frames 95-100). The round 2 High (strokes through the credit) is closed: strokes stay 28 px or more from the credit on every frame."
+    },
+    "cd9d696240f2ec76124a156a889eaa8b6309e3b60663b208cdaf31065a5dd31b": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
+     "note": "tide geometry rebuild, independent review: SEND BACK for one Medium (R46-r4-01): from frame 8 to the end the exaggerated outline is drawn with no 'schematic' or 'exaggerated' tag, because the tag retires with shot 45's items while the push makes the lobes their largest. Geometry, the Moon's clear space (at least 21.5 px, over 30 at full zoom) and the 45 to 46 state match all pass. Root's fix order is in decisions.jsonl."
     }
    }
   },
@@ -644,9 +649,9 @@
   "57": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde"
+    "a11a0349586723eb9336ae59671e7cc73c8d378bef3035d1f4bd29300a555c8b"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
    "builds": {
     "fa544245fab4cd6d26496d5944a3c0eff1320c5a28ef1e8780c0c3ca3f7e5a90": {
      "disposition": "SENT_BACK",
@@ -659,13 +664,19 @@
      "note": "package B re-review: no visual defect; FIX NEEDED on records only (the years 2002 and 2004 in the credit line are on-screen numbers without a row in the plan's R-A2 register). Becomes a clip ruling once the register row exists and is verified against the asset's provenance."
     },
     "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
+     "note": "accepted as a clip in round 3; superseded by the tide-geometry variant after the independent comparison: this build draws the Moon 18 px inside the water outline, the relationship root's geometry ruling excludes, and would be the only shot of the film to do so."
+    },
+    "a11a0349586723eb9336ae59671e7cc73c8d378bef3035d1f4bd29300a555c8b": {
      "disposition": "ACCEPTED_AS_CLIP",
-     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
-     "note": "package B round 3: ACCEPT AS A CLIP, no defect found. Pixel-equal to the round 2 build outside the credit unit and 'direction only' with its leader; the credit carries no year or digit; the round 2 register finding is closed."
+     "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
+     "note": "tide-geometry variant, independent comparison with the accepted build: REPLACE. Same rows, captions, cue timing, 24 degree lag and spin; the Moon's halo 47.3 px outside the outline; the filled lobes read as water; credit break matches 43 to 46. Lows: the outline is drawn for 0.8 s before 'exaggerated' arrives on its word (R57t-01); the window holds still where the plan asks a slow drift, declared in the spec (R57t-02); the credit is six short lines (R57t-03). A clip verdict, never film acceptance."
     }
    },
    "open_items": [
-    "Root's ruling after the package E review: a variant with the Moon outside the water outline (the film's one tide geometry) is ordered; the accepted build stands until an independent re-check accepts the variant"
+    "person's real-time viewing: the first 0.8 s before 'exaggerated' arrives; the still window where the plan asked a slow drift",
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
    ]
   },
   "58": {
@@ -1010,33 +1021,50 @@
    ]
   },
   "43": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "04e3b24f10e4749408d1dd83f552b9113baca0e98b5cf1a1c6fb833bc317efa8"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
    "builds": {
     "d16f03585b4b48c295b42ffce460e79ddbd1da2dbb764a3ff95dd4ae24880ebb": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
      "note": "package E review: FIX NEEDED. R43-01 Medium: the two bulges do not read as water and the Moon marker sits inside the water outline, the opposite of accepted shot 44. R43-02, R43-03 Low. Root's ruling (decisions.jsonl, 18 December): one tide geometry for 43, 45, 46 and a 57 variant; a fix pass is with the maker."
+    },
+    "04e3b24f10e4749408d1dd83f552b9113baca0e98b5cf1a1c6fb833bc317efa8": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
+     "note": "tide geometry rebuild, independent review: ACCEPT AS CLIP, Lows only. Outline 1.11 R by 1.005 R, ring 1.23 R, Moon's halo at least 37.1 px outside the outline on every frame, outline axis within 1.2 degrees of the Moon; R43-01 and R43-03 closed; 'far side' reads and its leader crossing the ring is not a defect. Lows: 'far side' arrives 1.0 s before its word (R43-02); the leader is long (R43-r2-01); the credit's line break steps at the 42 to 43 cut (X-r2-01). A clip verdict, never film acceptance."
     }
    },
    "open_items": [
-    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "person's real-time viewing: the early 'far side' label; the credit's line-break step at the 42 to 43 cut"
    ]
   },
   "45": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
    "builds": {
     "f1c160b6b868f810c7614533a9d962edba71dacbf5cd665a2a57834fc3a5766c": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
      "note": "package E review: FIX NEEDED. R45-01 Medium: the Moon's ring sits about 19 px outside the globe and inside the water outline's tips on the whole lap. R45-02 to R45-05 Low. Root's ruling: a wide orbit view with the Moon outside the outline; the shot then no longer counts toward the R-D4 share; a fix pass is with the maker."
+    },
+    "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md",
+     "note": "tide geometry rebuild, independent review: ACCEPT AS CLIP, Lows only. Moon's halo at least 21.1 px outside the outline on every frame (root's working figure for the wide view is 20), outline within 0.4 degrees of the Moon, two lobes read at 1920 and 390 wide; R45-01, R45-02, R45-05 and X-03 closed. Lows: 'schematic' reads as a pair with 'coast' and the outline itself is not labelled (R45-r2-01); panel row 2 at full strength 1.9 s (R45-r2-02); the Moon covers the coast leader on four frames (R45-04). Contract note C-01: at R 380 the planet is 21.9 per cent of the frame, so this shot's seconds do not count toward the rendered-plate share (R-D4); the as-built share is being recounted and the wide view stays only if the film still meets 35 per cent. A clip verdict, never film acceptance."
     }
    },
    "open_items": [
-    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "R-D4: this shot no longer counts toward the rendered-plate share; as-built recount ordered",
+    "person's real-time viewing: row 2 of the panel at 1.9 s; whether a first-time viewer takes 'schematic' as the outline's label"
    ]
   },
   "64": {

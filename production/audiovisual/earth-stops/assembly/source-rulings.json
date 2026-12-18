@@ -220,11 +220,11 @@
    "reason": "the tidy-pass build of shot 02, accepted as a clip by the independent narrow re-check with one new Low (docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md); it replaces b759d60f...62fe. A clip ruling, not a shot or film acceptance."
   },
   "57": {
-   "sha256": "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde",
-   "folder": "composite-packageB-rev3",
+   "sha256": "a11a0349586723eb9336ae59671e7cc73c8d378bef3035d1f4bd29300a555c8b",
+   "folder": "composite-packageB-rev4",
    "by": "root (integration owner)",
-   "at": "2026-12-18T19:14Z",
-   "reason": "the round 3 build of shot 57, accepted as a clip by the independent review with no defect found (docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md). A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-18T21:40Z",
+   "reason": "tide-geometry rebuild, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md); replaces the round 3 build 99181b51, which draws the Moon inside the water outline. A clip ruling, not a shot or film acceptance."
   },
   "15": {
    "sha256": "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105",
@@ -260,6 +260,20 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T21:35Z",
    "reason": "round 2 build on MV-3 file numbers 224 to 419, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md). Replaces the sent-back build 592ac288. A clip ruling, not a shot or film acceptance."
+  },
+  "43": {
+   "sha256": "04e3b24f10e4749408d1dd83f552b9113baca0e98b5cf1a1c6fb833bc317efa8",
+   "folder": "composite-packageE-r2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T21:40Z",
+   "reason": "tide-geometry rebuild, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "45": {
+   "sha256": "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb",
+   "folder": "composite-packageE-r2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T21:40Z",
+   "reason": "tide-geometry rebuild, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md). A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {

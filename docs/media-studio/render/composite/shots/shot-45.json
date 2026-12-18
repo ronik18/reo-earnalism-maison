@@ -1,0 +1,320 @@
+{
+ "shot": 45,
+ "kind": "pkge",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "45: stopped Earth, coast marker fixed on the ground; two bulge outlines; the Moon marker circles the sky ring and the bulges follow it; the highlighted coast marker meets a bulge; timeline rows 'today: every 12 h 25 min' and 'stopped Earth: about every 13.7 days' (direction-manifest-v4.md row 45; contract es10).",
+ "cues": [
+  {
+   "t": 0.8,
+   "anchor": "stopped",
+   "action": "stopped"
+  },
+  {
+   "t": 2.0,
+   "anchor": "bulges",
+   "action": "bulges"
+  },
+  {
+   "t": 2.8,
+   "anchor": "follow",
+   "action": "follow"
+  },
+  {
+   "t": 4.8,
+   "anchor": "coast",
+   "action": "coast"
+  },
+  {
+   "t": 10.0,
+   "anchor": "high",
+   "action": "high"
+  },
+  {
+   "t": 11.6,
+   "anchor": "13.7",
+   "action": "days_row"
+  }
+ ],
+ "duration": 11.125,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+  "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+  "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   335.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured, every pixel equal on all four sides); no blending, no invented sky"
+  },
+  "min_zoom": 0.77
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "coastm",
+   "type": "marker",
+   "cue": "stopped",
+   "r": 15,
+   "plate_xy": [
+    1235,
+    1135
+   ]
+  },
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "bulges",
+   "c": [
+    960,
+    540
+   ],
+   "r": 510
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "bulges",
+   "a": 536,
+   "b": 492,
+   "lag_deg": 0.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "sch",
+   "type": "etext",
+   "cue": "bulges",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    110,
+    632
+   ],
+   "colour": "#F3EFE6",
+   "tag_label": true
+  },
+  {
+   "id": "pulse",
+   "type": "pulse",
+   "cue": "coast",
+   "marker": "coastm",
+   "r0": 22,
+   "r1": 60,
+   "period": 0.55,
+   "cycles": 1,
+   "hold": 25
+  },
+  {
+   "id": "pulse_near",
+   "type": "tippulse",
+   "marker": "coastm",
+   "tip": "near",
+   "period": 0.55,
+   "r0": 28,
+   "r1": 64
+  },
+  {
+   "id": "pulse_far",
+   "type": "tippulse",
+   "marker": "coastm",
+   "tip": "far",
+   "period": 0.55,
+   "r0": 28,
+   "r1": 64
+  },
+  {
+   "id": "coast",
+   "type": "etext",
+   "cue": "coast",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "coast"
+   ],
+   "xy": [
+    110,
+    560
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "coastl",
+   "type": "mleader",
+   "cue": "coast",
+   "from": [
+    300,
+    548
+   ],
+   "to_marker": "coastm"
+  },
+  {
+   "id": "p1",
+   "type": "panel",
+   "cue": "high",
+   "box": [
+    96,
+    170,
+    676,
+    300
+   ]
+  },
+  {
+   "id": "r1",
+   "type": "etext",
+   "cue": "high",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "today:",
+    "every 12 h 25 min"
+   ],
+   "xy": [
+    130,
+    215
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 1,
+   "attached": "panel"
+  },
+  {
+   "id": "p2",
+   "type": "panel",
+   "cue": "days_row",
+   "box": [
+    96,
+    300,
+    676,
+    430
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "etext",
+   "cue": "days_row",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "stopped Earth:",
+    "about every 13.7 days"
+   ],
+   "xy": [
+    130,
+    345
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 2,
+   "attached": "panel"
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    776
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "a separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Tide geometry round 1: wide orbit view, R 380 px (zoom 0.774, a downscale of the 4K plate); the Moon's ring is 1.23 R so that the marker and its halo stay 48 px inside the frame at the top and bottom of the ring (a larger R puts the marker nearer than 48 px to the frame edge at 90 and 270 degrees)."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 510,
+  "a0": 107,
+  "a1": 492.8,
+  "cue": "follow",
+  "linear": true,
+  "ramp_s": 0.6
+ },
+ "band": [
+  0,
+  1080
+ ],
+ "keepout": 27,
+ "tide": {
+  "R1": 491.0,
+  "ring_k": 1.23,
+  "a_k": 1.11,
+  "b_k": 1.005,
+  "fill": 0.2,
+  "min_gap": 21.0,
+  "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+ }
+}
