@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T18:45:55Z",
+ "as_of_utc": "2026-12-18T19:01:17Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -12,14 +12,21 @@
  },
  "shots": {
   "1": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "8a018dcb664fa0b6f1ec81b1c86e5f5df28d1723917f70fc2f2bf328f29c50b2"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
    "builds": {
     "cfca4cfe64c94883b983fe55035866f46368f429b6f3e8ceaaf734bfa22d1f20": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
      "note": "first moving-plate set: FIX NEEDED. R01-01 Medium: 'air moves with you' arrives at 8.08 s instead of 6.96 s, so es01 must_show 3 is not met for the air tag. Lows: title shrink earlier than timing v5's cue; three-frame cross-over of the title; spaced hyphen; lit planet smaller than the geometric disc."
+    },
+    "8a018dcb664fa0b6f1ec81b1c86e5f5df28d1723917f70fc2f2bf328f29c50b2": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+     "note": "round 2: ACCEPT AS A CLIP. R01-01 closed (air tag first ink 6.875 s, full 7.21 s; es01 must_show 3 met), R01-03 and R01-04 closed; R01-02, R01-05, R01-06 stand as ruled; new Low R01-r2-01 (1.0 s at the limit of five items, for a person's viewing)."
     }
    }
   },
@@ -357,14 +364,21 @@
    }
   },
   "37": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "9b0e500c7555589bd81fef315a115e5633008231000d1961b16294dddf294ea3"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
    "builds": {
     "50069e19bb920e86ee25da8e96888c467677493df707cc9a66633828c5f42b79": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
      "note": "first moving-plate set: FIX NEEDED. R37-01 Medium: the inset's colours and fill state contradict shot 38 across the direct cut. Lows: leader ends off the limb; crop near-centred where the plan asks upper-left; spin arrow faint at 390 px. es09 parts met; R04 movement COMPARABLE on this shot."
+    },
+    "9b0e500c7555589bd81fef315a115e5633008231000d1961b16294dddf294ea3": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+     "note": "round 2: ACCEPT AS A CLIP. R37-01 (cut to 38), R37-02 (leader) and R37-05 (spin arrow at 390 px) closed; R37-03 and R37-04 stand as ruled. R04 movement on this footage: COMPARABLE (2.56 px a frame at the disc centre, steady; no swimming)."
     }
    }
   },
@@ -608,14 +622,19 @@
   "59": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "0c28b57856da0eb78d89dd46777ba364d777a61c2e97aa5978e771151fcbb9d4"
+    "7bc5ebfd73821abac2d5e1ede77fb83dbaccc5f0ef056f80d06549f41bd952d3"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
    "builds": {
     "0c28b57856da0eb78d89dd46777ba364d777a61c2e97aa5978e771151fcbb9d4": {
-     "disposition": "ACCEPTED_AS_CLIP",
+     "disposition": "SUPERSEDED",
      "evidence": "docs/media-studio/render/composite/evidence/review-moving1-20261218.md",
-     "note": "first moving-plate set: ACCEPT AS A CLIP, Lows only (spaced hyphen in 'time-lapse'; credit breaks as 'not a / photograph'; 21 words on a 2.9 s shot; green inland water in the plate still visible). es14 met; R04 movement COMPARABLE on this shot. A tidied build may replace it after a narrow re-check."
+     "note": "first moving-plate set: ACCEPT AS A CLIP, Lows only (spaced hyphen in 'time-lapse'; credit breaks as 'not a / photograph'; 21 words on a 2.9 s shot; green inland water in the plate still visible). es14 met; R04 movement COMPARABLE on this shot. A tidied build may replace it after a narrow re-check. Superseded by the round 2 build 7bc5ebfd...52d3."
+    },
+    "7bc5ebfd73821abac2d5e1ede77fb83dbaccc5f0ef056f80d06549f41bd952d3": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+     "note": "round 2: ACCEPT AS A CLIP; the acceptance carries to the new bytes. Besides the plain hyphen the left unit was re-set ('cloud map held fixed' above the credit, 'not a photograph' on one line), which closes R59-01 and R59-02; R59-03 and R59-04 stand (Low)."
     }
    }
   },
@@ -732,6 +751,20 @@
      "note": "package D review: ACCEPT AS A CLIP, Lows only (tiles set under the tag's size; 3.4 s without visible change, inside R-D1). es02 met. A tidied build (tiles at the tag's size) may replace it after a narrow re-check."
     }
    }
+  },
+  "61": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "1abdb66880cebf21b71f337898bc24b6769b04e5462ed9cde297be50b1a4545d"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+   "builds": {
+    "1abdb66880cebf21b71f337898bc24b6769b04e5462ed9cde297be50b1a4545d": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
+     "note": "first review: ACCEPT AS A CLIP, Lows only. Contract v4 es14 shot 61: must_show met, every must_not_show met; marks jitter without axis, baseline, ticks or values. R04 movement: COMPARABLE. Lows R61-01 (no time-lapse line), R61-02 (the manifest names the earlier code file; the maker's rebuild with the final file gave equal bytes), R61-03 (green inland water from the plate), R61-04 (same MV-3 frames and framing as shot 37, about 206 s apart)."
+    }
+   }
   }
  },
  "pending_prove_defects": [
@@ -793,7 +826,6 @@
   49,
   50,
   54,
-  61,
   64
  ]
 }
