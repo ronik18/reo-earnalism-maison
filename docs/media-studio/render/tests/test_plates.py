@@ -306,6 +306,7 @@ def round9_limb_common(v):
 
 
 def test_pl7_sunrise_limb_looks_west_with_the_sun_just_clear_of_the_limb():
+    """Round 11: the Sun's geometric centre on the hard horizon; refraction lifts the drawn disc clear of the limb (README round 11)."""
     v = load("pl-07")
     r, f, h, dip = round9_limb_common(v)
     lon, lat = ahead_lon_lat(v, h)
@@ -313,15 +314,17 @@ def test_pl7_sunrise_limb_looks_west_with_the_sun_just_clear_of_the_limb():
     pitch = -elevation_deg(r, f)
     assert pitch == pytest.approx(19.32, abs=0.05)                                                     # round 10: 10 deg field
     assert 100 * (0.5 - (dip - pitch) / vfov_deg(v)) == pytest.approx(45.0, abs=1.5)                    # limb at 45 per cent of the height
-    assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(-(dip - 0.3), abs=0.05)            # disc centre 0.3 deg above the limb
+    assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(-dip, abs=0.05)                    # round 11: centre on the hard horizon
     B = ES.camera_basis(v["camera"])
     assert sum(B[i][0] * v["sun"]["direction"][i] for i in range(3)) > 0                                # on the right
     la = v["limb_atmosphere"]
     assert v["camera"]["roll_deg"] == 0.0 and la["draw_sun"] and la["glare_core_colour_from_disc"] and la["sun_column"]
-    assert ES.subsolar_point(v, 0.0) == pytest.approx((-69.81, 2.08), abs=0.01)                        # round 10: late March or mid-September
+    assert ES.subsolar_point(v, 0.0) == pytest.approx((-70.11, 2.05), abs=0.01)                        # round 11: late March or mid-September
+    assert v["atmosphere_pass"]["dither_8bit"] and la["tone_map"] == "agx"                          # L2: ordered dither; PL-7 keeps AgX
 
 
-def test_pl8_twilight_limb_looks_east_with_the_sun_two_degrees_below():
+def test_pl8_twilight_limb_looks_east_with_the_sun_one_degree_below():
+    """Round 11: the Sun 1.0 deg below the hard horizon (the geometry the round 10 review judged), the hue-keeping tone map."""
     v = load("pl-08")
     r, f, h, dip = round9_limb_common(v)
     lon, lat = ahead_lon_lat(v, h)
@@ -329,11 +332,13 @@ def test_pl8_twilight_limb_looks_east_with_the_sun_two_degrees_below():
     assert -elevation_deg(r, f) == pytest.approx(18.92, abs=0.05)                                       # round 10: 10 deg field
     assert v["camera"]["roll_deg"] == -25.0                          # camera clockwise: the limb rises toward the right
     s = v["sun"]["direction"]
-    assert elevation_deg(r, s) == pytest.approx(-(dip + 2.0), abs=0.05)                                 # Sun 2 deg below the limb
+    assert elevation_deg(r, s) == pytest.approx(-(dip + 1.0), abs=0.05)                                 # Sun 1 deg below the limb
     sh = ES._unit([s[i] - sum(a * b for a, b in zip(s, r)) * r[i] for i in range(3)])
     assert angle_deg(sh, h) < 0.1                                                                       # straight ahead
     assert v["atmosphere_pass"]["night_side_floor"] == 0.0 and not v["limb_atmosphere"].get("draw_sun")    # M1: no floor-lit day map
-    assert ES.subsolar_point(v, 0.0) == pytest.approx((151.75, -1.86), abs=0.01)                        # near an equinox
+    assert ES.subsolar_point(v, 0.0) == pytest.approx((150.75, -1.78), abs=0.01)                        # near an equinox
+    la = v["limb_atmosphere"]
+    assert la["tone_map"] == "max_rgb_shoulder" and v["exposure"] == 1.0 and (la["tone_toe"], la["tone_white"], la["tone_blue_saturation"]) == (1.3, 0.95, 1.0)
 
 
 def test_pl9_day_and_night_composite_geometry():
@@ -444,7 +449,8 @@ def test_ref_r04_close_is_the_matched_close_view_with_the_heads_look():
 
 @pytest.mark.parametrize("name", ["pl-07", "pl-08"])
 def test_round10_limb_plates_draw_the_limb_at_2_5_to_3_px_per_km_with_a_thin_junge_layer(name):
-    """Round 10 (README): the longer lens resolves the limb's layers; the stratospheric aerosol layer is thin and keeps its optical depth."""
+    """Round 10 (README): the longer lens resolves the limb's layers; the stratospheric aerosol layer keeps its optical depth; round 11:
+    its base stays thin (1.5 km), its top falls off over 4.5 km."""
     v = load(name)
     d = math.dist(v["camera"]["position"], [0, 0, 0])
     f = 540.0 / math.tan(math.radians(vfov_deg(v) / 2.0))                       # px at 1080
@@ -452,4 +458,5 @@ def test_round10_limb_plates_draw_the_limb_at_2_5_to_3_px_per_km_with_a_thin_jun
     assert 2.5 <= px_per_km <= 3.0 and px_per_km == pytest.approx(2.68, abs=0.01)
     la = v["limb_atmosphere"]
     assert la["strat_centre_km"] == 20.5 and la["strat_sigma_km"] == 1.5 and la["strat_tau_550"] == 0.005
-    assert not v["layers"]["stars"] and "(round 10)" in v["notes"]
+    assert la["strat_sigma_upper_km"] == 4.5
+    assert not v["layers"]["stars"] and "(round 11)" in v["notes"]

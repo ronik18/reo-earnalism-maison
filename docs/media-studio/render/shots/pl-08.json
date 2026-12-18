@@ -1,7 +1,7 @@
 {
  "name": "pl-08",
  "seed": 408,
- "notes": "PL-8 (round 10): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading 90 deg), pitch 18.92 deg (the horizon dips 19.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 10 deg; the Sun just set in the east (the film's stopped Earth), straight ahead, 2.0 deg below the hard horizon (subsolar 1.86 S 151.75 E), not drawn; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.0 (the ground past the terminator is unlit; no city lights). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm).",
+ "notes": "PL-8 (round 11): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading 90 deg), pitch 18.92 deg (the horizon dips 19.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 10 deg; the Sun just set in the east (the film's stopped Earth), straight ahead, 1.0 deg below the hard horizon (subsolar 1.78 S 150.75 E), not drawn; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.0 (the ground past the terminator is unlit; no city lights). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm). Round 11: two-sided Junge layer (sigma 1.5 km below 20.5 km, 4.5 km above, tau 0.005 at 550 nm); hue- and saturation-keeping tone map (max_rgb_shoulder) at exposure 1.0.",
  "camera": {
   "position": [
    0.781117,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   -0.820659,
-   0.473078,
-   0.320495
+   -0.812455,
+   0.488351,
+   0.318482
   ],
   "strength": 5.0
  },
@@ -121,7 +121,7 @@
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 2.0,
+ "exposure": 1.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"
@@ -172,8 +172,8 @@
   "sun_bloom_sigma_sun_radii": 0.0,
   "sun_bloom_weight": 0.0,
   "glare_colour_from_base": false,
-  "tone_map": "agx",
-  "tone_toe": 1.0,
+  "tone_map": "max_rgb_shoulder",
+  "tone_toe": 1.3,
   "tone_white": 0.95,
   "tone_blue_saturation": 1.0,
   "night_floor_neutral": false,
@@ -186,6 +186,7 @@
     "weight": 0.1,
     "g_peak": 0.9
    }
-  }
+  },
+  "strat_sigma_upper_km": 4.5
  }
 }

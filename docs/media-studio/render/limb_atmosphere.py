@@ -82,7 +82,14 @@ class LimbAtmosphere(AP.Atmosphere):
         self.g = la["aerosol_g"]
         # stratospheric aerosol, non-absorbing
         self.Sc, self.Sw, self.gS = la["strat_centre_km"], la["strat_sigma_km"], la["strat_g"]
-        self.bS = (la["strat_tau_550"] / (self.Sw * math.sqrt(2.0 * math.pi))) * (550.0 / lam) ** la["strat_angstrom"]
+        # round 11 (optional strat_sigma_upper_km): a two-sided Gaussian, strat_sigma_km below the centre and this above it, normalised
+        # so the vertical optical depth is still strat_tau_550 (README "Earth scene, round 11"). Absent = the symmetric layer, unchanged.
+        self.Su = la.get("strat_sigma_upper_km")
+        if self.Su is None:
+            self.bS = (la["strat_tau_550"] / (self.Sw * math.sqrt(2.0 * math.pi))) * (550.0 / lam) ** la["strat_angstrom"]
+        else:
+            self.bS = ((la["strat_tau_550"] / (0.5 * (self.Sw + self.Su) * math.sqrt(2.0 * math.pi)))
+                       * (550.0 / lam) ** la["strat_angstrom"])
         self.W = AP.spectral_weights(lam, float(ap["solar_temperature_k"]))
         self.delta0 = la["refraction_bending_rad"]
         self.Hn = la["refraction_scale_height_km"]
@@ -248,6 +255,15 @@ class LimbAtmosphere(AP.Atmosphere):
                 "Ttot": np.exp(-cum[:, -1]), "dn": d / np.linalg.norm(d, axis=1, keepdims=True), "rR": rR, "rM": rM, "rS": rS}
 
     # ---- profiles ----
+    def strat(self, h):
+        """Relative density of the stratospheric aerosol layer (1 at its centre). Symmetric (the pass's own) unless
+        strat_sigma_upper_km is set: then sigma strat_sigma_km below the centre and strat_sigma_upper_km above it."""
+        if self.Su is None:
+            return super().strat(h)
+        hc = np.maximum(h, 0.0)
+        sg = np.where(hc > self.Sc, self.Su, self.Sw)
+        return np.exp(-0.5 * ((hc - self.Sc) / sg) ** 2) * self.taper_fn(hc)
+
     def densities(self, h):
         hc = np.maximum(h, 0.0)
         tp = self.taper_fn(hc)

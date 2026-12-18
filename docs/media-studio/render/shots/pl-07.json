@@ -1,7 +1,7 @@
 {
  "name": "pl-07",
  "seed": 407,
- "notes": "PL-7 (round 10): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 19.32 deg (the horizon dips 19.8 deg), vertical FOV 10 deg; the Sun rising in the west (the film's stopped Earth), 4 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.3 deg above the hard horizon (subsolar 2.08 N 69.81 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm).",
+ "notes": "PL-7 (round 11): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 19.32 deg (the horizon dips 19.8 deg), vertical FOV 10 deg; the Sun rising in the west (the film's stopped Earth), 4 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.0 deg above the hard horizon (subsolar 2.05 N 70.11 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm). Round 11: two-sided Junge layer (sigma 1.5 km below 20.5 km, 4.5 km above, tau 0.005 at 550 nm); Sun centre on the hard horizon, lifted clear by refraction; ordered 8-bit dither.",
  "camera": {
   "position": [
    0.781117,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   0.330913,
-   -0.937931,
-   -0.103836
+   0.326212,
+   -0.939734,
+   -0.1024
   ],
   "strength": 5.0
  },
@@ -117,7 +117,8 @@
   "disc_inscatter_limb_cos": 0.12,
   "night_side_floor": 0.006,
   "lens_blur_px": 0.6,
-  "clouds_in_pass": true
+  "clouds_in_pass": true,
+  "dither_8bit": true
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
@@ -193,6 +194,7 @@
    "strength": 0.0005,
    "across_sigma_sun_radii": 1.5,
    "length_sun_radii": 5.0
-  }
+  },
+  "strat_sigma_upper_km": 4.5
  }
 }

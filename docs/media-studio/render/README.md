@@ -105,6 +105,86 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 11: PL-7 and PL-8 after the round 10 attribute review, proofs only (18 December 2026, 05:13 to 05:40 UTC)
+
+Maker's notes, not a review; the independent reviewer judges. Follows `evidence/attr-review-r02-r03-round10-20261218.md` (H1, M1, M2,
+L1, L2 and the R03 rows). Proofs only, at 960 x 540; no 1080 or 4K plate was rendered. Scratch outputs in `r11/` (not in git). Measures:
+the reviewer's round 10 layering rule re-implemented on my outputs (`r11/tools/layers.py`; it reads no reference), scene-linear colours
+read from the linear EXR. Check first: re-compositing the round 10 caches with the lane's own `finish()` steps reproduced the PL-8 proof
+bit for bit, and the PL-7 1080 surface box-reduced to 960 reproduced the reviewer's numbers (Sun centre G/R 0.91, B/R 0.98; top rim
+B/R 1.39; lower rim B/R 0.39; top steepness 3.0 to 3.2 per H).
+
+**H1, PL-7 Sun colour: the stated cause is not the cause.** The Sun disc IS dimmed and coloured per wavelength along its own line of sight
+(`limb_atmosphere.sun_layer` integrates each sample ray's spectral transmittance, 24 wavelengths, the air model's own coefficients), and
+the glare is computed from that transmitted Sun. At the disc centre the transmittance is 0.11 (and 32, 128 or 512 march steps give the same
+colour). What sets the colour is ozone: along a straight tangent ray the slant optical depths at 436 / 547 / 617 / 686 nm are, at 19.2 km
+(the centre at 0.3 deg), Rayleigh 1.76 / 0.71 / 0.44 / 0.29 and ozone (Chappuis band) 0.04 / 1.14 / 1.33 / 0.35. Ozone takes green and red,
+not blue, so it cancels the Rayleigh reddening: Rayleigh alone gives G/R 0.70, B/R 0.26 (the review's 0.18 at 17.5 km is this Rayleigh-only
+figure; mine is 0.19 there), with ozone 0.89, 0.92. The review's "less once ozone is counted" has the sign reversed. The top of the disc
+(about 25 km) measures B/R 1.51 in the Sun layer itself, before any bloom: ozone exceeds the Rayleigh differential there, so transmitted
+sunlight is bluer than the Sun (the physics of the turquoise fringe of total lunar eclipses). Not dispersion (the model's refraction has
+one bending value for every wavelength) and not a sign error. The bloom then mixes the blue top into the lower rim (Sun layer B/R 0.18 at
+the lowest rows, 0.39 in the composite). A tropical ozone profile (peak 26 km, sigma 5.5 km, 260 DU) barely changes this (slant ozone 1.11
+at 547 nm at 19.2 km): the slant column comes from the layer above the tangent. Refraction lowers the true path below the apparent ray by
+about delta x sqrt(R H / 2 pi) = 0.17 km at 19 km and 0.3 km at 14 km, a 2 to 4 per cent change of the Rayleigh depth; not added.
+So a red Sun from orbit is one whose light crosses the air below about 15 km. **Change: the Sun's geometric centre on the hard horizon
+(0.0 deg; round 10: 0.3 deg above).** Refraction lifts the whole disc clear of the limb (no disc pixel hidden; at 1080 the disc spans rows
+554 to 579, tangent 16.7 to 7.5 km, the hard horizon at row 599.5). Sun layer alone at 1080 by centre elevation: 0.3 deg G/R 0.91 B/R 0.97,
+0.1 deg 0.66 / 0.39, 0.05 deg 0.61 / 0.31, 0.0 deg 0.53 / 0.20.
+
+**M1, PL-7 step top: cause (a), the thin Junge layer.** In scene-linear light at x 600 (1080) the band rises from 0.066 at 24.6 km to 0.434
+at 19 km (x 6.6 in 5 km) under a near-flat 25 to 30 km run: the forward-scattering slab of the round 10 layer (symmetric Gaussian, sigma
+1.5 km). Its top steepness is 3.7 to 5.1 per H in linear light against 3.1 to 3.3 in the display, so the tone curve compresses the step, it
+does not make it. Tone alone, on the round 10 render (960): AgX at exposure 0 and -1 gives 4.1 to 4.5 and 4.6 to 5.6 per H, the hue-keeping
+max_rgb_shoulder 3.5 to 4.9; none removes it. The near-uniform pale 11 to 22 km is AgX's shoulder (display L 154 to 201 over a linear
+range of 2.7). **Change: a two-sided layer, new optional key `limb_atmosphere.strat_sigma_upper_km`** (limb_spec.py, limb_atmosphere.py):
+sigma 1.5 km below the 20.5 km centre (the sharp base at the tropopause, kept from round 10) and 4.5 km above it (background aerosol thins
+gradually with height over several km; the value is from my reading of SAGE-era background profiles, not fitted to a dataset, and is
+stated as such), normalised so the vertical optical depth stays 0.005 at 550 nm. Absent, the layer is the symmetric round 10 layer bit
+for bit (tested). With it alone (PL-7, Sun 0.3 deg): top steepness 1.5 to 2.0 per H, extrema still 1 per column.
+
+**PL-7 proof (iteration 2, a full 960 x 540 render `r11/run/r7_s00`, which matches the iteration 1 re-composite to the reported digits):**
+
+| measure | round 10 (960 equivalent) | round 11 | review's pass number or reference |
+|---|---|---|---|
+| Sun centre, scene-linear G/R, B/R | 0.91, 0.98 | **0.525, 0.220** | <= 0.65, <= 0.25 |
+| lower rim / top rim, B/R | 0.39 / 1.39 | **0.065 / 0.40** | lower rim redder than the centre |
+| glow 2 / 2.5 / 3 deg above the Sun, display | (104,74,42) to (46,30,14), hue 30 | (60,26,0), (37,14,0), (23,7,0), hue 26 to 17, sat 1.0 | orange to red |
+| glow 2 to 3 deg along the band (left / right) | neutral blue-white | orange (185,151,109) hue 33 sat 0.41 / neutral | |
+| top steepness per H (5 columns) | 3.0 to 3.2 | 1.56 to 1.75 | R02 1.2 to 1.4 |
+| extrema per column | 1 | 1 | R02 0 to 1 |
+| clipped px, all channels / any >= 250 (960) | 2120 / 3134 | 898 / 2048 | (L1) |
+| glow column above the Sun, longest run of equal codes | 16 px (no dither) | 10 px (ordered dither) | (L2) |
+
+L1: the dimmer, redder Sun (disc energy x 0.32) cuts the clipped area by 58 per cent. L2: PL-7 is now written through the lane's existing
+ordered 8-bit dither (`atmosphere_pass.dither_8bit`); a 10-bit or 16-bit master would remove the posterisation risk entirely. Caveats: the
+drawn Sun ignores the cloud shell (9.6 km); the disc's lowest rows now cross 7.5 to 9.6 km, where real cloud on that tangent would hide
+part of it. The steepness is still above R02's range; I did not tune the upper sigma to reach it.
+
+**PL-8.** Re-tone of the round 10 linear EXR (no render), the existing hue- and saturation-keeping `max_rgb_shoulder` (toe 1.3, white
+0.95, blue saturation 1.0): exposure 0.5 / 1.5 / 2.5 gives orange 2.2 to 14.1 km, white 14.9 to 17.8 km, warm saturation 0.78 (AgX +2:
+0.69), peak L 181 / 220 / 239, along-limb contrast 1.33 / 1.17 / 1.07 (AgX 1.09); still 1 extremum per column and the top steepness rises to
+4.7 to 6.1 per H: the same thin-layer step as PL-7. Iteration 1 (two-sided layer, Sun 1.0 deg as reviewed, max_rgb_shoulder exposure 1.0,
+re-composite on the round 10 surface pass, `r11/p8/up45_mrs_e1.0.png`): red 0 to 1.5 km, orange 2.2 to 14.1 (warm saturation 0.76),
+white 14.9 to 17.1, blue above; peak L 196; along-limb contrast 1.21; top steepness 1.77 to 1.83 per H (R03 2.0 to 3.1); 1 extremum per
+column (R03 2 to 4); 76 per cent exact black. Iteration 2 (a 960 render, Sun 2.5 deg below, `r11/run/r8_s25`): orange 1.5 to 11.9 km,
+warm saturation 0.68, a pink-white 12.6 to 19.3 km zone, 1 extremum, contrast 1.25: no gain. Two iterations: PL-8 stops here. Measured
+cause of what remains: the warm layers are lit only through long, low tangent paths and sit about 1.5 stops under the 15 to 20 km layer
+in scene-linear light at any of these depressions, and the model's layers are horizontally uniform, so a column has one maximum. The
+review's 2 to 4 extrema and cloud-top structure need tropospheric structure seen edge-on: the existing `cloud_tops` key would add it at a
+cost I did not measure, but its heights come from cover through a documented curve, not from measured cloud-top heights, so it would be
+art-directed structure. M2: the ground under the limb is not zero in the model (linear 1e-3 just under the limb falling to 1e-7, the
+twilight sky's light); 31.6 per cent of pixels are exactly 0 in linear (space, which the model gives no airglow: not modelled), the rest
+of the black is the display's quantisation. A toe-free curve with dither would show the twilight under the limb as a few code values;
+airglow from 400 km is far below this exposure and I recommend not adding any.
+
+Files: `limb_spec.py` (optional key and its checks), `limb_atmosphere.py` (`LimbAtmosphere.__init__` coefficient, `strat`),
+`author_shots.py` (round 11 block), `shots/pl-07.json` (Sun 0.0 deg, two-sided layer, dither), `shots/pl-08.json` (Sun 1.0 deg, two-sided
+layer, max_rgb_shoulder at exposure 1.0), `tests/test_round11.py` (new), `tests/test_plates.py` (PL-7 and PL-8 geometry), this section.
+Every other shot file is byte-identical; no tone code changed, so R01, R05, R06 and the clips are untouched.
+
+---
+
 # Earth scene, round 10: R04 close view on the 8192 composite, PL-7 and PL-8 at a longer lens (18 December 2026, 04:14 to 05:00 UTC)
 
 Maker's notes, not a review; an independent reviewer judges the result. Scratch outputs in `r10/` (not in git).

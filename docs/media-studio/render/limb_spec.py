@@ -108,7 +108,12 @@ GLARE_DISC_KEY = "glare_core_colour_from_disc"
 #          Absent = nothing added (bit for bit); needs draw_sun and glare_colour_from_base (it takes the base colour).
 SUN_COLUMN_KEY = "sun_column"
 SUN_COLUMN_KEYS = {"strength": ("n", 0.0, 0.05), "across_sigma_sun_radii": ("n", 0.1, 5.0), "length_sun_radii": ("n", 0.2, 20.0)}
-OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY, SUN_COLUMN_KEY)
+#   strat_sigma_upper_km (round 11, PL-7 and PL-8 step top): the stratospheric aerosol layer becomes a two-sided Gaussian, strat_sigma_km
+#          below strat_centre_km (the sharp base at the tropopause) and this value above it (the gradual decrease of background aerosol
+#          with height), normalised so the vertical optical depth stays strat_tau_550. PHYSICAL shape (README "Earth scene, round 11").
+#          Absent = the symmetric layer (bit for bit).
+STRAT_UPPER_KEY = "strat_sigma_upper_km"
+OPTIONAL_KEYS = ("decks", "forward_peak", "cloud_tops", SUN_ACROSS_KEY, GLARE_DISC_KEY, SUN_COLUMN_KEY, STRAT_UPPER_KEY)
 
 
 def _num(path, x, lo, hi):
@@ -163,6 +168,8 @@ def validate_structure(la, top_km):
             out[GLARE_DISC_KEY] = True
     if la.get(SUN_COLUMN_KEY) is not None:
         out[SUN_COLUMN_KEY] = _keys(f"limb_atmosphere.{SUN_COLUMN_KEY}", la[SUN_COLUMN_KEY], SUN_COLUMN_KEYS)
+    if la.get(STRAT_UPPER_KEY) is not None:
+        out[STRAT_UPPER_KEY] = _num(f"limb_atmosphere.{STRAT_UPPER_KEY}", la[STRAT_UPPER_KEY], 1.0, 10.0)
     return out
 
 
@@ -221,6 +228,8 @@ def validate_limb_atmosphere(la, ap):
         raise LimbSpecError(f"{path}.{GLARE_DISC_KEY}: needs draw_sun, glare_colour_from_base and a glare (glare_strength above 0)")
     if out.get(SUN_COLUMN_KEY) and not (out["draw_sun"] and out["glare_colour_from_base"]):
         raise LimbSpecError(f"{path}.{SUN_COLUMN_KEY}: needs draw_sun and glare_colour_from_base (the column takes the base colour)")
+    if STRAT_UPPER_KEY in out and out["strat_centre_km"] + 4.0 * out[STRAT_UPPER_KEY] > ap["top_km"]:
+        raise LimbSpecError(f"{path}.{STRAT_UPPER_KEY}: the layer must end (centre + 4 x upper sigma) below atmosphere_pass.top_km")
     if out.get("cloud_tops") and ap.get("clouds_in_pass"):
         raise LimbSpecError(f"{path}.cloud_tops: replaces the cloud shell; set atmosphere_pass.clouds_in_pass to false")
     return out

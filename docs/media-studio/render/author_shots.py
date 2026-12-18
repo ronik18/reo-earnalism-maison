@@ -787,6 +787,42 @@ def r10_note(s):
 PLATES6 = [r10_note(r9_pl07(R10_PL7, R10_STRAT)) if _s["name"] == "pl-07" else
            r10_note(r9_pl08(R10_PL8, R10_STRAT)) if _s["name"] == "pl-08" else _s for _s in PLATES6]
 
+# ---------------- round 11: PL-7 and PL-8 after the round 10 attribute review (README "Earth scene, round 11") ----------------
+# Measured causes (README): (1) the round 10 thin Junge layer was a symmetric Gaussian (sigma 1.5 km), so the forward-scattering slab at
+# 18 to 23 km ended in a near-step top in both plates (scene-linear: x 6.6 in 5 km at PL-7; the tone curve only compresses it). It is now
+# two-sided: sigma 1.5 km below its centre (the sharp base at the tropopause) and 4.5 km above it (the gradual decrease of background
+# aerosol with height), the same 0.005 vertical optical depth. (2) PL-7's Sun is already dimmed and coloured per wavelength along its own
+# line of sight; at 0.3 deg above the hard horizon it grazes 12 to 25 km, where the ozone Chappuis band (slant optical depth about 1.1 to 1.4
+# at 550 to 620 nm) cancels the Rayleigh reddening, so the disc is pale. The Sun's geometric centre now sits ON the hard horizon (0.0 deg):
+# refraction lifts the whole disc clear of the limb (lower rim about 7.5 km above it at 1080) and its light crosses 7.5 to 17 km. PL-7 is
+# written with the ordered 8-bit dither (L2). (3) PL-8: the hue- and saturation-keeping tone map (the existing max_rgb_shoulder key, as R03)
+# at exposure 1.0, and the Sun 1.0 deg below the hard horizon, the geometry the round 10 review judged (2.5 deg was tried: warm saturation
+# and layering did not improve).
+R11_STRAT = {**R10_STRAT, "strat_sigma_upper_km": 4.5}
+R11_PL7 = {**R10_PL7, "sun_below_limb": 0.0}
+R11_PL8 = {**R10_PL8, "sun_below_limb": 1.0, "exposure": 1.0}
+R11_PL8_TONE = {"tone_map": "max_rgb_shoulder", "tone_toe": 1.3, "tone_white": 0.95, "tone_blue_saturation": 1.0}
+R11_NOTE = ("Round 11: two-sided Junge layer (sigma 1.5 km below 20.5 km, 4.5 km above, tau 0.005 at 550 nm)")
+
+
+def r11_note(s, extra):
+    s["notes"] = s["notes"].replace("(round 9)", "(round 11)") + " " + R10_NOTE + " " + R11_NOTE + "; " + extra
+    return s
+
+
+def r11_pl07():
+    s = r11_note(r9_pl07(R11_PL7, R11_STRAT), "Sun centre on the hard horizon, lifted clear by refraction; ordered 8-bit dither.")
+    s["notes"] = s["notes"].replace("centre -0.0 deg above", "centre 0.0 deg above")
+    s["atmosphere_pass"] = {**s["atmosphere_pass"], "dither_8bit": True}
+    return s
+
+
+def r11_pl08():
+    return r11_note(r9_pl08(R11_PL8, {**R11_STRAT, **R11_PL8_TONE}), "hue- and saturation-keeping tone map (max_rgb_shoulder) at exposure 1.0.")
+
+
+PLATES6 = [r11_pl07() if _s["name"] == "pl-07" else r11_pl08() if _s["name"] == "pl-08" else _s for _s in PLATES6]
+
 # ---------------- round 9: the three moving clips as timed for timing v4 (production/audiovisual/earth-stops/timing/timing-v4.json) ----------------
 # Each clip is the timing file's frame count plus a 12-frame tail handle. MV-1: the ground turns at 6 deg/s until 11.76 s (the word 'stops' in
 # timing v4) and brakes linearly to rest by 11.96 s (the plan: it stops in 0.2 s at that word); the cloud shell keeps 6 deg/s. MV-2 is rendered at
