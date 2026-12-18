@@ -1,0 +1,70 @@
+{
+  "schema": "eav.ci-lint-proposal-validation/1",
+  "at_utc": "2026-12-18T08:37:24.423979+00:00",
+  "proposal_sha256": "f3c2b7115364ad125c89de6f88ecd2c86948867d68e61805725593888ca43363",
+  "application_method": "Normal3context diff; apply only after recorded ownership or byprincipal; mirror remainsprincipal",
+  "original___file___roots_preserved": true,
+  "repository_files_changed": false,
+  "original_source_tree_digest_before_and_after": "54c27fa7a25c85ce327e3bc842ff7d019d0645c95964f2e3fb64328edd58215a",
+  "controls": [
+    {
+      "case": "unpatched_guard_detects_current_generic_taxonomy",
+      "result": "EXPECTED_REFUSAL",
+      "detail": "publication_contract.py:86 holds the pack id 'history': CATEGORIES = {\"science\", \"hypothetical\", \"history\", \"literature\", \"philosophy\", \"mythology\"}"
+    },
+    {
+      "case": "patched_guard_original_full_actual_EAV_generic_taxonomy",
+      "result": "PASS",
+      "actual_python_modules_scanned": 157
+    },
+    {
+      "case": "separate_history_pack_branch",
+      "result": "EXPECTED_REFUSAL",
+      "detail": "publication_contract.py:1043 holds the pack id 'history': if selected_pack == \"history\":"
+    },
+    {
+      "case": "inline_history_pack_branch",
+      "result": "EXPECTED_REFUSAL",
+      "detail": "publication_contract.py:86 holds the pack id 'history': CATEGORIES = {\"science\", \"hypothetical\", \"history\", \"literature\", \"philosophy\", \"mythology\"}; selected_style = selected_pack == \"history\""
+    },
+    {
+      "case": "different_filename_same_generic_line",
+      "result": "EXPECTED_REFUSAL",
+      "detail": "another_module.py:1 holds the pack id 'history': CATEGORIES = {\"science\", \"hypothetical\", \"history\", \"literature\", \"philosophy\", \"mythology\"}"
+    },
+    {
+      "case": "patched_fixture_full_actual_EAV_title_literal_guard",
+      "result": "PASS",
+      "scanned_files": 168
+    },
+    {
+      "case": "non_title_compliance_excluded_ordinary_title_and_unit_still_detected",
+      "result": "PASS",
+      "directory_names": [
+        "ordinary-title"
+      ],
+      "ordinary_hits": {
+        "a very ordinary tale": 1,
+        "ordinary-title": 1
+      }
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "skills/earnalism-audiovisual/software/tests/test_stylepacks.py",
+      "original_sha256": "522f8e23c76b92ec571c4090b9e9c93682c034bb4d47b29350813ec1d2cfd5b2",
+      "patched_sha256": "535032bae6a68d3d6d676d67754afef9e9256305b483fe1a8da145fbf29eb28a"
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/tests/fixtures/title_literals_pending.json",
+      "original_sha256": "018a511368bbc622bc1d7bc35c29231b53d2047210d5011666ab276a2309ecc5",
+      "patched_sha256": "721f5f46dab6981636d4b9ce85d6f16c67d614fe3b3c99ce763a0239e03a1867"
+    }
+  ],
+  "scope": "Focused ephemeral controls; no CI rerun, repo edit, account/network/provider action or release acceptance.",
+  "status": "QUALIFIED_PROPOSAL_PENDING_PRINCIPAL_PATH_OWNERSHIP; NOT_APPLIED_TO_SHARED_IMPLEMENTATION",
+  "target_code_commit": "4a697a4548a89eec7be8bc62c33dc2737a05f361",
+  "ownership_request_comment": 7835078584,
+  "normalized_patch": "proposed-ci-lint-correction-20261218.patch",
+  "normalized_patch_sha256": "5ada381601eb54e549d003e9bd641b9f3b01d03efa0b26168ccd6ca0520d33bc"
+}
