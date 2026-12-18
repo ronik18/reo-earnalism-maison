@@ -2,6 +2,7 @@
 
 The contract's own verdict is patched here (eav.prove has its own tests); every other gate reads real files."""
 from copy import deepcopy
+from datetime import datetime, timezone
 import hashlib
 import json
 import tempfile
@@ -20,30 +21,37 @@ def sha(data: bytes) -> str:
 
 GENERATION = {"model": "org/music-model", "revision": "r" * 40, "weight_sha256": {"w.safetensors": "e" * 64},
               "seed": 7, "prompt": "a low drone", "steps": 60, "output_sha256": "b" * 64}
-CLAUSE = "Apache-2.0 section 2 grants the right to use the model without a field limit."
-SCORE_LICENCE = "Licence as read.\nApache-2.0 section 2 grants the right to use the model\nwithout a field limit.\nEnd."
+CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"] + " in Source or Object form."
+SCORE_LICENCE = "Licence as read.\n" + CLAUSE.replace("a perpetual,", "a perpetual,\n") + "\nEnd."
 REVIEW_NAMES = ("commercial_authorization", "third_party_risk", "exclusive_claims")
 
 
-def clean_music_record(asset="score", asset_sha="b" * 64, **stem):
+def clean_music_record(asset="score", asset_sha="b" * 64, title_id="demo", **stem):
     """A record of the registered music schema that says PASS for every item of one stem and holds no negative word."""
     entry = {"id": asset, "asset_sha256": asset_sha, "commercial_authorization": "PASS", "third_party_risk": "PASS",
              "exclusive_claims": {"status": "NO_EXCLUSIVE_CLAIM_RECORDED", "result": "not_claimed"},
              "content_id": {"checked": True, "platform_checks": {"youtube": "PASS", "instagram": "PASS"},
-                            "not_applicable": {"youtube": "PASS", "instagram": "PASS"}},
+                            "not_applicable": {"youtube": "PASS", "instagram": "PASS"},
+                            "master_sha256": sha(b"master bytes"),
+                            "upload_identity": {"youtube": "private-upload-youtube", "instagram": "private-upload-instagram"}},
              "monetisation": {"youtube": "eligible_assessed", "instagram": "not_requested"}}
     entry.update(stem)
-    return {"schema": "eav.ws-f-music-evidence/1", "verdict": "REVIEWED", "per_stem": [entry]}
+    doc = {"schema": "eav.ws-f-music-evidence/1", "verdict": "REVIEWED", "per_stem": [entry]}
+    if title_id is not None:
+        doc["title_id"] = title_id
+    return doc
 
 
 def script_record(script_sha, verdict="HOLD; scoped corpus checks only", nested="HOLD_PENDING_INDEPENDENT_CONTEXT_AND_UNINSPECTED_CORPUS",
-                  bound=True):
+                  bound=True, title_id="demo"):
     """A record shaped like the script comparison record (schema eav.script-originality-evidence-handoff/1)."""
     doc = {"schema": "eav.script-originality-evidence-handoff/1",
            "popular_treatments": {"script_sha256": script_sha, "decision": nested},
            "whole_originality_or_legal_clearance": verdict}
     if bound:
         doc["script_sha256"] = script_sha        # CR6-04: the top-level binding the gate now requires
+    if title_id is not None:
+        doc["title_id"] = title_id               # rules 7: every registered record names the title it is for
     return doc
 
 
@@ -61,7 +69,7 @@ def region_record(status="HOLD_BODY_NOT_CAPTURED", clearance="NOT_ESTABLISHED", 
     return doc
 
 
-def music_record(asset="score", asset_sha="b" * 64, **stem):
+def music_record(asset="score", asset_sha="b" * 64, title_id="demo", **stem):
     """A record shaped like the music terms record (schema eav.ws-f-music-evidence/1); its status is HOLD unless changed."""
     entry = {"id": asset, "asset_sha256": asset_sha, "commercial_authorization": "HOLD", "third_party_risk": "HOLD",
              "exclusive_claims": {"status": "NO_EXCLUSIVE_CLAIM_RECORDED", "result": "not_claimed"},
@@ -69,7 +77,26 @@ def music_record(asset="score", asset_sha="b" * 64, **stem):
                             "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan."},
              "monetisation": {"youtube": "HOLD", "instagram": "HOLD"}}
     entry.update(stem)
-    return {"schema": "eav.ws-f-music-evidence/1", "verdict": "HOLD_OUTPUT_CLEARANCE_AND_MONETISATION", "per_stem": [entry]}
+    doc = {"schema": "eav.ws-f-music-evidence/1", "verdict": "HOLD_OUTPUT_CLEARANCE_AND_MONETISATION", "per_stem": [entry]}
+    if title_id is not None:
+        doc["title_id"] = title_id
+    return doc
+
+
+NOTE_REF = {"path": "rights/review.md", "sha256": sha(b"review")}
+MASTER_SHA = sha(b"master bytes")
+
+
+def review_record(item, kind, subject_sha, title_id="demo", verdict="PASS", **over):
+    """A record of the generic registered schema eav.release-review/1 (rules 7); every test record is synthetic."""
+    doc = {"schema": "eav.release-review/1", "title_id": title_id, "subject": {"kind": kind, "sha256": subject_sha},
+           "item": item, "verdict": verdict, "reviewer": "role-reviewer", "producer": "role-producer",
+           "reviewed_at": "2026-12-17T11:00:00Z", "basis": "synthetic test basis, not a real review",
+           "evidence": [dict(NOTE_REF)]}
+    if item.startswith("content_id_"):
+        doc.update(master_sha256=MASTER_SHA, upload_identity="private-upload-" + item.rsplit("_", 1)[1])
+    doc.update(over)
+    return doc
 
 
 SCRIPT_BYTES = b"The script.\n"
@@ -103,7 +130,9 @@ def content_id_entry(platform, **more):
 
 MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim": "owner_authorised_use",
                "generation_record": {"path": "rights/gen.json", "sha256": sha(json.dumps(GENERATION).encode())},
-               "licence_evidence": {"path": "rights/pages/score-licence.txt", "sha256": sha(SCORE_LICENCE.encode())},
+               "licence": "Apache-2.0",
+               "licence_evidence": {"path": "rights/pages/score-licence.txt", "sha256": sha(SCORE_LICENCE.encode()),
+                                    "spdx_id": "Apache-2.0"},
                "rights_reviews": passing_reviews(),
                "commercial_use_clause": CLAUSE,
                # platform checks on the exact master, one entry per distribution platform (CR5-03, CR6-07)
@@ -136,30 +165,51 @@ class Title:
                           "script": {"path": "script.md", "sha256": sha(b"The script.\n")}}
         for name in rg.CLEARANCE_DECISIONS:
             self.clearance[name] = {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z",
-                                    "evidence": ["rights/review.md"], "open": []}
-        # CR6-01: originality and legal release must cite a registered record that itself says PASS
+                                    "evidence": [self.review(name, "script", sha(SCRIPT_BYTES)), "rights/review.md"], "open": []}
+        # originality and legal release may instead cite the older registered records, which say PASS for the exact script
         self.clearance["originality"]["evidence"] = [dict(CLEAN_SCRIPT_REF), "rights/review.md"]
         self.clearance["legal_release"]["evidence"] = [dict(CLEAN_REGION_REF), "rights/review.md"]
-        self.assets = {"schema": rg.ASSETS_SCHEMA, "none_used": {"sound": "no effects in this film"}, "assets": [
+        self.assets = {"schema": rg.ASSETS_SCHEMA, "title": "demo", "none_used": {"sound": "no effects in this film"},
+                       "none_used_review": [self.review("none_used", "master", MASTER_SHA)], "assets": [
             self.asset("day-map", "data", attribution="Earth imagery rendered by Earnalism from NASA Blue Marble data."),
-            self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use"),
+            self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use",
+                       rights_reviews=self.three_reviews("b" * 64, sha(b"licence page"))),
             self.asset("score", "music", **deepcopy(MODEL_MUSIC))]}
         self.disclosure = {"schema": rg.DISCLOSURE_SCHEMA, "synthetic_voice": True,
                            "synthetic_or_altered_picture": "rendered, not photographed",
                            "platform_label": {"required": True, "page": "rights/pages/nasa.html"},
                            "description_credits": ["Earth imagery rendered by Earnalism from NASA Blue Marble data."],
-                           "synthetic_music_or_sound": True, "on_screen_credits": []}
+                           "synthetic_music_or_sound": True, "on_screen_credits": [],
+                           "review_evidence": [self.review("disclosure", "master", MASTER_SHA)]}
         self.narration = {"schema": rg.NARRATION_SCHEMA, "script": {"path": "script.md", "sha256": sha(b"The script.\n")},
                           "recognisers": ["whisper-small.en", "parakeet-tdt-0.6b-v2"], "differences_heard_by_both": 0,
                           "takes": [{"id": "p01", "path": "voice/test-take.wav", "sha256": sha(b"synthetic narration take")}],
                           "hearing": {"status": "PASS", "kind": "listener", "by": "the owner", "at": "2026-12-17T12:00Z"}}
+        self.narration["hearing"]["evidence"] = [self.review("narration_hearing", "narration", self.narration_sha())]
         self.save()
+
+    def narration_sha(self):
+        return rg._narration_sha(sha(SCRIPT_BYTES), self.narration["takes"])
+
+    def review(self, item, kind, subject_sha, **over):
+        """Write a generic review record (rules 7) under compliance/ and return its {path, sha256} reference."""
+        body = json.dumps(review_record(item, kind, subject_sha, **over))
+        rel = f"compliance/rv-{item}-{subject_sha[:10]}.json"
+        self.write(rel, body)
+        return {"path": rel, "sha256": sha(body.encode())}
+
+    def three_reviews(self, asset_sha, licence_sha):
+        return {n: {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z", "open": [],
+                    "evidence": [self.review(n, "asset", asset_sha), "rights/review.md"], "asset_sha256": asset_sha,
+                    "licence_sha256": licence_sha} for n in REVIEW_NAMES}
 
     def asset(self, ident, kind, **more):
         row = {"id": ident, "kind": kind, "used_in": ["all"], "source_url": "https://example.org/x", "sha256": "b" * 64,
                "licence": "terms read", "licence_evidence": {"path": "rights/pages/nasa.html", "sha256": sha(b"licence page")},
                "commercial_use": "yes", "regions": "all-active", "attribution": None, "ai_generated": False, "notes": ""}
         row.update(more)
+        if "rights_review_evidence" not in row:
+            row["rights_review_evidence"] = [self.review("asset_rights", "asset", row["sha256"])]
         return row
 
     def write(self, rel, text):
@@ -379,9 +429,11 @@ class EvidenceContentTests(Base):
         c = self.t.clearance["originality"]
         c["evidence"] = evidence
         self.t.save()
-        return rg._decision(rg._Reader(self.t.root, self.t.repo), c, "originality", "rights/script-clearance.json",
+        reader = rg._Reader(self.t.root, self.t.repo)
+        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        return rg._decision(reader, c, "originality", "rights/script-clearance.json",
                             {"decision": "originality", "script_sha256": sha(b"The script.\n"), "regions": ACTIVE,
-                             "registered": True})
+                             })
 
     def test_probe_g_originality_pass_citing_a_record_that_says_hold_is_refused(self):
         ref = self.put("compliance/script.json", script_record(sha(b"The script.\n")))
@@ -439,16 +491,24 @@ class EvidenceContentTests(Base):
         self.assertEqual(status, "HOLD")
         self.assertTrue(any("cannot be parsed" in o for o in opens), opens)
 
-    def test_unknown_schema_evidence_keeps_its_behaviour_and_is_named_when_something_else_holds(self):
+    def test_unknown_schema_evidence_is_context_that_counts_for_nothing_and_is_named(self):
         self.t.write("rights/note.json", json.dumps({"schema": "some.other/1", "status": "noted"}))
         decision = self.t.clearance["originality"]
         decision["evidence"] = ["rights/review.md", "rights/note.json"]
         reader = rg._Reader(self.t.root, self.t.repo)
-        self.assertEqual(rg._decision(reader, decision, "originality", "x"), ("PASS", []))     # not registered: unchanged
-        self.assertEqual(sorted(reader.unchecked), ["rights/note.json", "rights/review.md"])   # CR6-09: left a trace
-        self.t.clearance["originality"]["open"] = ["one passage close to its source"]
-        self.t.save()
-        status, opens = rg._decision(rg._Reader(self.t.root, self.t.repo), self.t.clearance["originality"], "originality", "x")
+        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        status, opens = rg._decision(reader, decision, "originality", "x", {"decision": "originality", "script_sha256": sha(SCRIPT_BYTES)})
+        self.assertEqual(status, "HOLD")                                        # rules 7: no registered record says PASS
+        self.assertTrue(any("no registered, hash-bound review record" in o for o in opens), opens)
+        self.assertEqual(sorted(reader.unchecked), ["rights/note.json", "rights/review.md"])
+        decision["evidence"] = [self.t.review("originality", "script", sha(SCRIPT_BYTES)), "rights/review.md", "rights/note.json"]
+        reader = rg._Reader(self.t.root, self.t.repo)
+        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        self.assertEqual(rg._decision(reader, decision, "originality", "x", {"decision": "originality", "script_sha256": sha(SCRIPT_BYTES)}),
+                         ("PASS", []))                                          # beside a registered PASS they are only context
+        self.assertEqual(sorted(reader.unchecked), ["rights/note.json", "rights/review.md"])
+        decision["open"] = ["one passage close to its source"]
+        status, opens = rg._decision(reader, decision, "originality", "x", {"decision": "originality", "script_sha256": sha(SCRIPT_BYTES)})
         self.assertEqual(status, "HOLD")
         self.assertTrue(any("evidence content not machine-checked" in o for o in opens), opens)
 

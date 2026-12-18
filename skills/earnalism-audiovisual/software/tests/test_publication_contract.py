@@ -16,6 +16,9 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
+import shutil
+import tempfile
+from unittest import mock
 from eav import publication_contract as pc
 from eav import releasegate as rg
 from pathlib import Path
@@ -59,6 +62,7 @@ class DiskReader:
         self.files = _Files(self.root)
         self.real = rg._Reader(self.root, self.repo)
         self.seen = self.real.seen
+        self.title_id = self.root.name          # the id this synthetic title declares (rights/assets.json "title")
     def reset(self):
         self.real = rg._Reader(self.root, self.repo)
         self.seen = self.real.seen
@@ -94,10 +98,14 @@ def build(root=None, repo=None):
     region_ref = reader.put('rights/regional-record.json', region_record('CAPTURED', 'PASS', title_id=reader.root.name,
                                                                          script_sha=script_ref['sha256']))
     script_record_ref = reader.put('rights/script-originality-record.json',
-                                   script_record(script_ref['sha256'], verdict='PASS', nested='PASS'))
+                                   script_record(script_ref['sha256'], verdict='PASS', nested='PASS', title_id=reader.root.name))
     def scope():
         return {'id':'fixture-scope','basis':'assessment_coverage','scope': 'WORLDWIDE', 'platforms': ['youtube'], 'territories': [],
                 'review': decision(evidence=[dict(region_ref), dict(evidence)])}
+    from tests.test_releasegate import review_record
+    script_review = reader.put('compliance/rv-script_review-%s.json' % script_ref['sha256'][:10],
+                               review_record('script_review', 'script', script_ref['sha256'], title_id=reader.root.name,
+                                             evidence=[dict(evidence)]))
     package = {r: reader.put('fixture/' + r, ('SYNTHETIC role ' + r).encode()) for r in pc.ROLES}
     package['title'] = reader.put('fixture/title', b'Fixture title')
     package['description'] = reader.put('fixture/description', b'Fixture description')
@@ -150,8 +158,9 @@ def build(root=None, repo=None):
               'rights_scope': scope(), **{name: decision() for name in ('factual_verification', 'originality', 'ownership', 'editorial_approval', 'legal_release')}}
     script['originality']['evidence'] = [dict(script_record_ref), dict(evidence)]
     script['legal_release']['evidence'] = [dict(region_ref), dict(evidence)]
-    provenance = {'schema':'eav.original-script-provenance/1', 'script_sha256':script_ref['sha256'], 'creation_basis':'authorship', 'creation_review':decision(), 'creation_receipt':evidence,
-        'benchmark_comparison':decision(script_sha256=script_ref['sha256'], attributes_only=True, copied_content=False, references=[evidence])}
+    provenance = {'schema':'eav.original-script-provenance/1', 'script_sha256':script_ref['sha256'], 'creation_basis':'authorship',
+        'creation_review':decision(evidence=[dict(evidence), dict(script_review)]), 'creation_receipt':evidence,
+        'benchmark_comparison':decision(evidence=[dict(evidence), dict(script_review)], script_sha256=script_ref['sha256'], attributes_only=True, copied_content=False, references=[evidence])}
     original_ref = reader.put('rights/original-provenance.json', provenance)
     script['original_provenance'] = original_ref
     for key in ('factual_verification','originality','ownership','editorial_approval','legal_release'):
@@ -217,14 +226,66 @@ def build(root=None, repo=None):
         'generator':{'kind':'model','provider':'fixture-provider','model':'fixture-model'},
         'takes':[dict(id='fixture-take',path=package['audio']['path'],sha256=package['audio']['sha256'])],
         'hearing':decision(kind='listener')}
-    state = dict(reader=reader, pub=pub, metadata=metadata, inventory=inventory, assets=assets, script=script, film=film, decision=decision, monitor=monitor, audio_provenance=audio_provenance, disclosure=disclosure,narration=narration)
+    state = dict(reader=reader, pub=pub, metadata=metadata, inventory=inventory, assets=assets, script=script, film=film, decision=decision, monitor=monitor, audio_provenance=audio_provenance, disclosure=disclosure,narration=narration, evidence=evidence, script_review=script_review)
     add_source_asset(state, script_ref, 'script-source', 'script')
     refresh(state)
     return state
 
 
+def master_ref(s):
+    """The generic registered review of the master (item publication_review) for a block a test writes into a FILE."""
+    from tests.test_releasegate import review_record
+    return s['reader'].put('compliance/rv-publication_review-%s.json' % s['film'][:10],
+                           review_record('publication_review', 'master', s['film'], title_id=s['reader'].root.name,
+                                         evidence=[dict(s['evidence'])]))
+
+
+def bind_reviews(s):
+    """Rules 7: write the registered review records every PASS of the synthetic contract rests on, from the FINAL state
+    (hashes known), and cite them. Idempotent; call again after a test changes an asset's or the master's bytes."""
+    from tests.test_releasegate import review_record
+    reader, film, ev = s['reader'], s['film'], s['evidence']
+    def rv(item, kind, sha, **over):
+        doc = review_record(item, kind, sha, title_id=reader.root.name, evidence=[dict(ev)], **over)
+        return reader.put('compliance/rv-%s-%s.json' % (item, sha[:10]), doc)
+    registered = lambda block: any(isinstance(r, dict) and str(r.get('path', '')).startswith(('compliance/rv-', 'rights/regional-record', 'rights/script-originality'))
+                                   for r in block.get('evidence', []))
+    master = rv('publication_review', 'master', film)
+    script_sha = s['script']['script']['sha256']
+    for name in ('factual_verification', 'ownership', 'editorial_approval'):
+        s['script'][name]['evidence'] = [rv(name, 'script', script_sha), dict(ev)]
+    for row in s['assets']['assets']:
+        sha = row['sha256']
+        if not isinstance(sha, str):                                  # a test that nulls a row's hash keeps it unreviewable
+            continue
+        row['rights_review_evidence'] = [rv('asset_rights', 'asset', sha)]
+        for name in ('commercial_authorization', 'third_party_risk', 'exclusive_claims'):
+            if isinstance(row.get('rights_reviews'), dict) and isinstance(row['rights_reviews'].get(name), dict):
+                row['rights_reviews'][name]['evidence'] = [rv(name, 'asset', sha), dict(ev)]
+    s['assets']['title'] = reader.root.name
+    s['assets']['none_used_review'] = [rv('none_used', 'master', film)]
+    s['disclosure']['review_evidence'] = [rv('disclosure', 'master', film)]
+    if 'narration' in s and isinstance(s['narration'].get('hearing'), dict):
+        sha = rg._narration_sha(s['narration']['script']['sha256'], s['narration']['takes'])
+        s['narration']['hearing']['evidence'] = [rv('narration_hearing', 'narration', sha), dict(ev)]
+    sref = rv('script_review', 'script', script_sha)
+    stack = [(s[k], sref if k == 'script' else master) for k in ('pub', 'metadata', 'inventory', 'assets', 'script', 'audio_provenance', 'monitor') if k in s]
+    while stack:
+        node, generic = stack.pop()
+        if isinstance(node, dict):
+            if node.get('status') == 'PASS' and isinstance(node.get('evidence'), list) and 'by' in node:
+                node['evidence'] = [r for r in node['evidence'] if not str(r.get('path', '')).startswith(
+                    ('compliance/rv-publication_review', 'compliance/rv-script_review'))]
+                if not registered(node):
+                    node['evidence'] = list(node['evidence']) + [dict(generic)]
+            stack.extend((v, generic) for v in node.values())
+        elif isinstance(node, list):
+            stack.extend((v, generic) for v in node)
+
+
 def refresh(s):
     """Rebind fixture refs after intentional test edits, exercising validators past stale-hash rejection."""
+    bind_reviews(s)
     p, r = s['pub'], s['reader']
     p['metadata'] = r.put('rights/metadata.json', s['metadata'])
     s['inventory']['completeness_review']['assets_sha256'] = pc._hash({'assets':s['inventory']['assets'],'role_assets':s['inventory']['role_assets']})
@@ -254,6 +315,7 @@ def add_source_asset(s, ref, ident, kind):
         review['asset_sha256'] = ref['sha256']
     s['assets']['assets'].append(row)
     s['inventory']['assets'].append({'id':ident,'file':dict(ref),'dependencies':row['dependencies']})
+    bind_reviews(s)
     s['assets']['assets'][0]['dependencies'].append(ident)
     video=s['assets']['assets'][0]
     if isinstance(video.get('creation'),dict):
@@ -262,8 +324,9 @@ def add_source_asset(s, ref, ident, kind):
 
 
 def adaptation(s, basis):
-    dec, r = s['decision'], s['reader']
+    r = s['reader']
     evidence = {'path':'fixture-evidence.txt','sha256':hashlib.sha256(r.files['fixture-evidence.txt']).hexdigest()}
+    dec = lambda **k: s['decision'](**{'evidence': [dict(evidence), dict(s['script_review'])], **k})     # script-level decisions
     book = r.put('fixture/book-source', b'EXPLICIT SYNTHETIC SOURCE EDITION')
     add_source_asset(s, book, 'book-source', 'book')
     term = {'basis':'SYNTHETIC TERM BASIS','facts':evidence,'review':dec()}
@@ -383,7 +446,7 @@ def revision_probes():
     def model_review(s,human_only=False):
         dec=s['decision']; r=s['reader']; review=s['pub']['independent_review']
         cap={'schema':'eav.reviewer-capability/1','reviewer_id':'fixture-validated-model','provider':'fixture-provider','model':'fixture-model','version':'fixture-v1',
-             'modalities':['video','audio','image','text'],'full_video_input':True,'full_audio_input':True,'validation':dec()}
+             'modalities':['video','audio','image','text'],'full_video_input':True,'full_audio_input':True,'validation':dec(evidence=[dict(s['evidence']), master_ref(s)])}
         review.update(kind='multimodal_model',by='fixture-validated-model',provider='fixture-provider',model='fixture-model',version='fixture-v1',capability=r.put('fixture/reviewer-capability.json',cap))
         review['coverage']['video']['method']='full_video_analysis';review['coverage']['audio']['method']='full_audio_analysis'
         controls = r.put('fixture/known-answer-controls.json', {'model':'fixture-model','explicit_synthetic_controls':True})
@@ -403,7 +466,7 @@ def revision_probes():
         dec=s['decision'];rows=[];prev='0'*64
         states=['open','resolved'] if resolve else ['open']
         for n,state in enumerate(states):
-            review=dec()
+            review=dec(evidence=[dict(s['evidence']), master_ref(s)])
             row={'id':'event-'+str(n),'issue_id':'fixture-claim','at':AT,'kind':'claim','state':state,'review':review,'previous_sha256':prev}
             if state=='resolved':
                 review.update(lawful_disposition=not illegal,reason='SYNTHETIC lawful rights disposition')
@@ -557,6 +620,7 @@ def install_contract(title, metadata, channel_id, *, film_path=None):
     title.clearance, title.assets = state['clearance'], state['assets']
     title.disclosure, title.narration = state['disclosure'], state['narration']
     title.film = film
+    bind_reviews(state)
     state.save()
     return state
 
@@ -773,6 +837,8 @@ class FullPublicationIntegrationTests(unittest.TestCase):
             source.update({key: deepcopy(gen[key]) for key in ('provider', 'model', 'version', 'actual_plan', 'entitlement')})
             source['generated_at'] = gen['at']
         source.update(fields)
+        if isinstance(source.get('entitlement'), dict):          # a block copied from a voice row now sits in script context
+            source['entitlement']['evidence'] = [dict(state['evidence']), dict(state['script_review'])]
         updated = state['reader'].put(ref['path'], source)
         state['script']['original_provenance'] = updated
         # Rebind all source approvals explicitly so these probes reach semantics,
@@ -1104,6 +1170,7 @@ def install_narration_assembly(state):
     master['creation']=dict(tool=tool['path'],tool_version=tool['sha256'],at=AT,upstream_dependencies=deps[:],
         verification=dec(asset_sha256=master['sha256'],tool_version=tool['sha256'],upstream_sha256={row['id']:row['sha256'] for row in sources}))
     state['narration']['takes']=heard
+    bind_reviews(state)               # the hearing's review is bound to these takes; rebind before the narration file is pinned
     bundle=dict(selection=selection,timing=timing,assembly=assembly,master=master,sources=sources)
     repin_narration_assembly(state,bundle)
     return bundle
@@ -1421,6 +1488,7 @@ class CR5EvidenceContentTests(unittest.TestCase):
 
     def checker(self):
         reader = rg._Reader(self.title.root, self.title.repo)
+        reader.title_id = "demo"                     # what rights/assets.json of the synthetic title declares
         chk = pc._Check(reader, self.film, self.ACTIVE, NOW)
         chk.cleared_script_sha = hashlib.sha256(b"The script.\n").hexdigest()      # set by script() before the assets run
         return chk
@@ -1461,7 +1529,7 @@ class CR5EvidenceContentTests(unittest.TestCase):
         note = {"path": "rights/review.md", "sha256": hashlib.sha256(b"review").hexdigest()}
         gate = self.check([note])
         self.assertEqual(gate["status"], "HOLD")                            # CR6-01(b): prose can never be the only support
-        self.assertTrue(any("registered schema" in o for o in gate["open"]), gate["open"])
+        self.assertTrue(any("registered, hash-bound review record" in o for o in gate["open"]), gate["open"])
         region = self.put("compliance/regions.json", self.clean_region())
         self.assertEqual(self.check([region, note])["status"], "PASS")      # in addition to a registered record it is allowed
         self.title.write("compliance/broken.json", "{")
@@ -1536,12 +1604,86 @@ class CR6ContractTests(CR5EvidenceContentTests):
         self.assertFalse(any("requests monetisation" in o for g in result(s)["gates"].values() for o in g["open"]))
 
 
+class CR7ContractTests(CR5EvidenceContentTests):
+    """CR7 (rules 7) in the contract layer: every PASS rests on a registered, hash-bound review record."""
+
+    def evaluate(self, s):
+        refresh(s)
+        s["reader"].reset()
+        return pc.evaluate(s["reader"], s["film"], ["IN", "US", "GB", "SG", "PH", "TH"], now=NOW)
+
+    def opens(self, got):
+        return [o for g in got["gates"].values() for o in g["open"]]
+
+    def test_cr7_r2_a_contract_decision_that_cites_only_prose_is_refused_and_the_all_pass_control_passes(self):
+        s = build()
+        self.assertTrue(all(g["status"] == "PASS" for g in result(s)["gates"].values()), "the control reaches PASS")
+        import sys
+        for block in (lambda x: x["pub"]["editorial"]["science"], lambda x: x["pub"]["independent_review"],
+                      lambda x: x["pub"]["policies"][0]["review"], lambda x: x["inventory"]["completeness_review"]):
+            s = build()
+            with mock.patch.object(sys.modules[__name__], "bind_reviews", lambda state: None):
+                block(s)["evidence"] = [dict(s["evidence"])]
+                got = self.evaluate(s)
+            self.assertTrue(any(g["status"] != "PASS" for g in got["gates"].values()))
+            self.assertTrue(any("no registered, hash-bound review record" in o for o in self.opens(got)), self.opens(got)[:3])
+
+    def test_cr7_r3_a_registered_record_for_another_title_or_without_a_declared_title_id_is_refused(self):
+        s = build()
+        refresh(s)
+        s["reader"].reset()
+        s["reader"].title_id = None                                 # the title declares no id
+        got = pc.evaluate(s["reader"], s["film"], ["IN", "US", "GB", "SG", "PH", "TH"], now=NOW)
+        self.assertTrue(any("declares no id" in o for o in self.opens(got)), self.opens(got)[:3])
+        self.assertTrue(any(g["status"] != "PASS" for g in got["gates"].values()))
+
+    def test_cr7_r9_a_not_a_destination_content_id_entry_for_a_destination_is_refused(self):
+        s = build()
+        refresh(s)
+        s["reader"].reset()
+        s["reader"].cid_not_destination = {("score", "instagram")}          # instagram is not a destination of this fixture
+        got = pc.evaluate(s["reader"], s["film"], ["IN", "US", "GB", "SG", "PH", "TH"], now=NOW)
+        self.assertFalse(any("not applicable on" in o for o in self.opens(got)))
+        s["reader"].reset()
+        s["reader"].cid_not_destination = {("score", "youtube")}            # youtube is
+        got = pc.evaluate(s["reader"], s["film"], ["IN", "US", "GB", "SG", "PH", "TH"], now=NOW)
+        self.assertEqual(got["gates"]["music.licence"]["status"], "HOLD")
+        self.assertTrue(any("not applicable on youtube" in o for o in self.opens(got)))
+
+    def test_cr7_r8_a_requested_monetisation_needs_a_note_on_every_used_row(self):
+        s = build()
+        dest = s["metadata"]["destinations"][0]
+        dest["monetization_requested"] = True
+        dest["checks"]["monetization"].update(status="PASS", admitted=True, account_id=dest["account_id"], program="fixture-program")
+        for row in s["assets"]["assets"]:
+            row.pop("monetisation", None)
+        got = self.evaluate(s)
+        self.assertEqual(got["gates"]["assets.rights"]["status"], "HOLD")
+        self.assertTrue(any("monetisation" in o for o in self.opens(got)))
+
+    def test_cr7_the_review_schema_validator_refuses_each_malformed_record(self):
+        from tests.test_releasegate import review_record
+        s = build()
+        r = s["reader"]
+        r.now, r.relied, r.parsed, r.unchecked = NOW, {}, set(), []
+        good = review_record("publication_review", "master", "a" * 64, title_id=r.root.name, evidence=[dict(s["evidence"])])
+        subject = {"decision": "publication_review", "master_sha256": "a" * 64}
+        self.assertEqual(pc.review_refusals(r, dict(good), subject), [])
+        for label, doc in (("extra key", dict(good, extra=1)), ("missing key", {k: v for k, v in good.items() if k != "basis"}),
+                           ("verdict", dict(good, verdict="PASS ")), ("kind", dict(good, subject={"kind": "x", "sha256": "a" * 64})),
+                           ("short hash", dict(good, subject={"kind": "master", "sha256": "abc"})),
+                           ("same role", dict(good, reviewer="Role-Producer", producer="role-producer ")),
+                           ("name-like", dict(good, reviewer="A. Person")), ("item", dict(good, item="made-up"))):
+            self.assertTrue(pc.review_refusals(r, doc, subject), label)
+
+
 def load_tests(loader, tests, pattern):
     """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""
     suite = unittest.TestSuite()
     for name, case in ((n, c) for n, c in globals().items() if isinstance(c, type) and issubclass(c, unittest.TestCase)):
-        if name == "CR6ContractTests":
-            suite.addTests(loader.loadTestsFromNames([t for t in loader.getTestCaseNames(case) if t.startswith("test_cr6")], case))
+        if name in ("CR6ContractTests", "CR7ContractTests"):
+            prefix = "test_cr6" if name == "CR6ContractTests" else "test_cr7"
+            suite.addTests(loader.loadTestsFromNames([t for t in loader.getTestCaseNames(case) if t.startswith(prefix)], case))
         else:
             suite.addTests(loader.loadTestsFromTestCase(case))
     return suite

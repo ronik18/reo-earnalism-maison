@@ -11,7 +11,7 @@ from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
 from tests.test_releasegate import (CLEAN_MUSIC_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, Base, clean_music_record, music_record, sha)
 
 SOFTWARE = Path(__file__).resolve().parents[1]
-LEGACY_CLAUSE = "Explicit synthetic fixture commercial-use grant for every output of this model"
+LEGACY_CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"]
 EARTH_RECORDS = ("rights/assets.json", "rights/disclosure.json", "rights/script-clearance.json",
                  "voice/narration-verification.json")
 
@@ -256,9 +256,14 @@ class OriginTests(Base):
         gate = self.music()
         self.assertEqual(gate["status"], "HOLD")
         text = " ".join(gate["open"])
-        self.assertIn("not a verbatim passage", text)
+        self.assertIn("known grant passage", text)                       # CR7-07: the clause must hold the licence's grant passage
+        row = self.row(commercial_use_clause=MODEL_MUSIC["commercial_use_clause"])   # a good clause but still no reviews
+        row.pop("rights_reviews", None)
+        self.t.save()
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
         for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
-            self.assertIn(name, text)
+            self.assertIn(name, " ".join(gate["open"]))
 
     def clause(self, text):
         row = self.row(commercial_use_clause=text)
@@ -266,12 +271,14 @@ class OriginTests(Base):
         self.t.save()
 
     def test_the_clause_must_be_in_the_licence_text_whitespace_runs_aside(self):
+        grant = rg.GRANT_PASSAGES["Apache-2.0"]
         self.assertEqual(self.music()["status"], "PASS")                  # the fixture clause is in the licence page
-        self.clause("Apache-2.0   section 2 grants\nthe right to use the model without a field limit.")
+        self.clause(grant.replace(", ", ",   ").replace("copyright ", "copyright\n"))
         self.assertEqual(self.music()["status"], "PASS")                  # only runs of whitespace are normalised
-        self.clause("Apache-2.0 section 2 grants the right to use the model")
+        self.clause("Subject to the terms and conditions of this License, each Contributor " + grant)
         self.assertEqual(self.music()["status"], "PASS")                  # a verbatim part of the licence is a quotation
-        for bad in ("apache-2.0 section 2 grants the right to use the model without a field limit.",   # case differs
+        for bad in (grant.upper(),                                        # case differs from the licence page
+                    grant.replace("perpetual", "temporary"),              # not in the licence text
                     "section 2 grants every right to use the model", "a grant", " "):
             self.clause(bad)
             self.assertEqual(self.music()["status"], "HOLD", bad)
@@ -344,6 +351,8 @@ class OriginTests(Base):
         self.t.save()
 
     def test_cr6_01_unregistered_records_that_say_pending_or_not_clearance_cannot_support_a_pass(self):
+        # CR7 (R2, R5): the allowlist.  A record of no registered schema is context: it can never be the support of a PASS,
+        # alone or beside a clean registered record (which alone supports it), and it is named in unchecked_evidence.
         for body in ({"schema": "eav.some-self-check/1", "verdict": "SELF_CHECK_PENDING_INDEPENDENT_REVIEW"},
                      {"schema": "eav.some-policy/1", "note": {"status": "NO_PUBLICATION_CLEARANCE"}, "x": "NOT_CLEARANCE"},
                      {"schema": "eav.some-provenance/1", "acceptance": "commercial_and_media_acceptance_pending",
@@ -353,48 +362,50 @@ class OriginTests(Base):
             self.set_review_evidence([ref])                                       # alone: not a registered record
             gate = self.music()
             self.assertEqual(gate["status"], "HOLD", body)
+            self.assertIn("registered", " ".join(gate["open"]), body)
             self.set_review_evidence([dict(CLEAN_MUSIC_REF), ref])                # beside a clean registered record
-            gate = self.music()
-            starts = [v for v in body.values() if isinstance(v, str) and v.upper().startswith(rg_negative_words())]
-            if starts:                                                            # a value that starts with a negative word
-                self.assertEqual(gate["status"], "HOLD", body)
-                self.assertIn("cannot support a PASS", " ".join(gate["open"]), body)
-        # a note without any negative word is allowed beside a registered record, never alone
+            self.assertEqual(self.music()["status"], "PASS", body)                # context only: the clean record is the support
+            doc = self.decide(write=False)
+            self.assertIn("compliance/unregistered.json", " ".join(map(str, doc["unchecked_evidence"])), body)
         note = self.put("compliance/note.json", {"schema": "eav.some-note/1", "status": "noted"})
         self.set_review_evidence([note])
-        self.assertEqual(self.music()["status"], "HOLD")
+        self.assertEqual(self.music()["status"], "HOLD")                          # never alone
         self.set_review_evidence([dict(CLEAN_MUSIC_REF), note])
         self.assertEqual(self.music()["status"], "PASS")
 
     def test_cr6_01_every_listed_negative_word_is_refused_in_any_evidence_shape(self):
+        # CR7-01/R5: the tripwire walks REGISTERED records only; a registered record holding a negative token anywhere is refused.
         for word in rg_negative_words():
             for shape in ({"x": word}, {"a": {"b": [word]}}, [word], [{"deep": {"k": " " + word.lower() + "_suffix"}}]):
-                ref = self.put("compliance/shape.json", shape)
-                self.set_review_evidence([dict(CLEAN_MUSIC_REF), ref])
+                doc = clean_music_record()
+                doc["history"] = shape
+                ref = self.put("compliance/shape.json", doc)
+                self.set_review_evidence([ref])
                 self.assertEqual(self.music()["status"], "HOLD", (word, shape))
 
     def test_cr6_02_a_hold_record_in_any_disguise_cannot_support_a_pass(self):
         base = music_record()                                                     # says HOLD for every item
-        variants = {"schema removed": ("compliance/a.json", json.dumps({k: v for k, v in base.items() if k != "schema"})),
-                    "schema /2": ("compliance/b.json", json.dumps(dict(base, schema="eav.ws-f-music-evidence/2"))),
-                    "wrapped": ("compliance/c.json", json.dumps({"schema": "x/1", "record": base})),
-                    "top-level list": ("compliance/d.json", json.dumps([base])),
-                    "markdown copy": ("compliance/e.md", json.dumps(base)),
-                    "text copy": ("compliance/f.txt", json.dumps(base, indent=1)),
-                    "json lines": ("compliance/g.jsonl", json.dumps(base) + "\n"),
-                    "upper-case extension": ("compliance/h.JSON", json.dumps(base)),
+        variants = {"schema removed": ("compliance/a.json", json.dumps({k: v for k, v in base.items() if k != "schema"}), False),
+                    "schema /2": ("compliance/b.json", json.dumps(dict(base, schema="eav.ws-f-music-evidence/2")), False),
+                    "wrapped": ("compliance/c.json", json.dumps({"schema": "x/1", "record": base}), False),
+                    "top-level list": ("compliance/d.json", json.dumps([base]), False),
+                    "markdown copy": ("compliance/e.md", json.dumps(base), True),
+                    "text copy": ("compliance/f.txt", json.dumps(base, indent=1), True),
+                    "upper-case extension": ("compliance/h.JSON", json.dumps(base), True),
                     "linking note": ("compliance/i.json", json.dumps({"schema": "eav.review-note/1", "status": "PASS",
-                                                                      "see": "compliance/music.json"}))}
-        for name, (rel, body) in variants.items():
+                                                                      "see": "compliance/music.json"}), False)}
+        for name, (rel, body, registered_copy) in variants.items():
             self.t.write(rel, body)
             ref = {"path": rel, "sha256": sha(body.encode())}
-            self.set_review_evidence([ref])                                       # alone
+            self.set_review_evidence([ref])                                       # alone: never support
             self.assertEqual(self.music()["status"], "HOLD", name)
             self.set_review_evidence([dict(CLEAN_MUSIC_REF), ref])                # beside a clean registered record
             gate = self.music()
-            if name != "linking note":                                            # the note holds no negative word itself
+            if registered_copy:      # a registered record under any extension is read by its content and refused for its HOLD
                 self.assertEqual(gate["status"], "HOLD", name)
-        # a duplicate key and a BOM-prefixed copy
+            else:                    # context that counts for nothing: the clean record alone supports the PASS
+                self.assertEqual(gate["status"], "PASS", name)
+        # a duplicate key refuses the file (R5: a JSON-looking file that does not parse refuses) wherever it is cited
         self.t.write("compliance/dup.json", json.dumps(clean_music_record())[:-1] + ', "schema": "eav.other/1"}')
         dup = {"path": "compliance/dup.json", "sha256": sha(Path(self.t.root, "compliance/dup.json").read_bytes())}
         self.set_review_evidence([dict(CLEAN_MUSIC_REF), dup])
@@ -414,14 +425,15 @@ class OriginTests(Base):
         self.assertEqual(self.music()["status"], "PASS")
 
     def test_cr6_06_the_clause_is_at_least_eight_words_matched_at_word_boundaries_and_attested_by_hash(self):
+        grant = rg.GRANT_PASSAGES["Apache-2.0"]
         for name, clause in (("one word", "apache-2.0"), ("one letter", "e"), ("nbsp", "license:\u00a0apache-2.0"),
                              ("seven words", "Apache-2.0 section 2 grants the right to"),
-                             ("starts mid-word", "pache-2.0 section 2 grants the right to use the model"),
-                             ("ends mid-word", "Apache-2.0 section 2 grants the right to use the mod")):
+                             ("digits are not words", "1 2 3 4 5 6 7 8 9 10 11 12"),
+                             ("starts mid-word", grant[2:]), ("ends mid-word", grant[:-2])):
             self.clause(clause)
             gate = self.music()
             self.assertEqual(gate["status"], "HOLD", name)
-        self.clause("Apache-2.0 section 2 grants the right to use the model")      # ten words, verbatim, hash matches
+        self.clause(grant)                                                         # the grant passage, verbatim, hash matches
         self.assertEqual(self.music()["status"], "PASS")
         row = self.row()
         row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = "0" * 64
@@ -435,7 +447,7 @@ class OriginTests(Base):
         # non-breaking spaces in the licence text equal one space (root's ruling); a quotation across them still matches
         self.t.write("rights/pages/score-licence.txt", SCORE_LICENCE.replace(" ", "\u00a0"))
         row = self.row(licence_evidence={"path": "rights/pages/score-licence.txt",
-                                         "sha256": sha(SCORE_LICENCE.replace(" ", "\u00a0").encode())})
+                                         "sha256": sha(SCORE_LICENCE.replace(" ", "\u00a0").encode()), "spdx_id": "Apache-2.0"})
         for r in row["rights_reviews"].values():
             r["licence_sha256"] = row["licence_evidence"]["sha256"]
         self.clause(MODEL_MUSIC["commercial_use_clause"])
@@ -450,12 +462,13 @@ class OriginTests(Base):
             self.assertIn("for " + ("instagram" if "youtube" in label else "youtube"), " ".join(gate["open"]), label)
         self.row(content_id=both)
         self.assertEqual(self.music()["status"], "PASS")
-        # an evidenced not-applicable entry citing a registered record that says so covers the other platform
-        na = {"method": "not_applicable", "platform": "instagram", "reason": "not distributed there", "at": "2026-12-18T04:00Z",
-              "evidence": [dict(CLEAN_MUSIC_REF)]}
+        # CR7-09: a not-applicable entry carries a reason code; one that names a platform fact needs a registered record
+        na = {"method": "not_applicable", "platform": "instagram", "reason": "platform_has_no_matching_system",
+              "at": "2026-12-18T04:00Z", "evidence": [dict(CLEAN_MUSIC_REF)]}
         self.row(content_id=[both[0], na])
         self.assertEqual(self.music()["status"], "PASS")
         for bad in (dict(na, evidence=[{"path": "rights/review.md", "sha256": sha(b"review")}]),      # prose alone
+                    dict(na, reason="not distributed there"),                                          # free text, not a code
                     dict(na, reason=" "), dict(na, evidence=[]), dict(na, platform="vimeo")):
             self.row(content_id=[both[0], bad])
             self.assertEqual(self.music()["status"], "HOLD", bad)
@@ -463,6 +476,10 @@ class OriginTests(Base):
             "checked": True, "platform_checks": {"youtube": "PASS", "instagram": "PASS"}}))   # no not_applicable field
         self.row(content_id=[both[0], dict(na, evidence=[record])])
         self.assertEqual(self.music()["status"], "HOLD")
+        # not_a_destination needs no record here; the contract layer checks it against the destinations (CR7-09)
+        nd = dict(na, reason="not_a_destination", evidence=[])
+        self.row(content_id=[both[0], nd])
+        self.assertEqual(self.music()["status"], "PASS")
 
     def test_cr6_01_monetisation_eligible_assessed_needs_a_registered_record_that_says_pass(self):
         note = self.put("compliance/note.json", {"schema": "eav.some-note/1", "status": "noted"})
@@ -565,7 +582,11 @@ class ReviewedMusicRealGateTests(unittest.TestCase):
             monetisation={"youtube":"not_requested", "instagram":"not_requested"},
             content_id=[])
         # CR6-01: rights reviews and platform checks cite a registered record that says PASS for this stem
-        clean = writer.put("rights/music-record.json", clean_music_record("music-source", ref["sha256"]))
+        clean = writer.put("rights/music-record.json", clean_music_record("music-source", ref["sha256"],
+            title_id=writer.root.name, content_id={
+                "checked": True, "platform_checks": {"youtube": "PASS", "instagram": "PASS"},
+                "not_applicable": {"youtube": "PASS", "instagram": "PASS"}, "master_sha256": state["film"],
+                "upload_identity": {p: "synthetic-private-upload-" + p for p in ("youtube", "instagram")}}))
         music["content_id"] = [{"checked":True,"method":"platform_checks","platform":p,"upload_identity":"synthetic-private-upload-"+p,
                                 "master_sha256":state["film"],"evidence":[dict(clean)],"result":"no_match",
                                 "at":"2026-12-18T04:00:00Z"} for p in ("youtube","instagram")]
@@ -956,3 +977,290 @@ class ScoreModelIdTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------------------------------------------ CR7 (rules 7): the allowlist
+from tests.test_releasegate import MASTER_SHA, NOTE_REF, SCRIPT_BYTES, review_record, script_record  # noqa: E402
+
+
+class CR7Tests(Base):
+    """Rules 7.  A PASS exists only where a typed, registered, hash-bound review record says exactly PASS for the same item,
+    subject and title; the negative-word scan is only a tripwire on registered records.  Each test is one reviewer probe."""
+
+    def put(self, rel, doc, raw=None):
+        body = raw if raw is not None else json.dumps(doc)
+        data = body if isinstance(body, bytes) else body.encode()
+        target = Path(self.t.root, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        return {"path": rel, "sha256": sha(data)}
+
+    GATE_OF = {"ownership": "script.ownership", "factual_verification": "script.facts",
+               "editorial_approval": "regions.eligibility", "originality": "script.originality"}
+
+    def gid(self, gid, **gate):
+        return self.gate(self.decide(write=False), self.GATE_OF.get(gid.split(".", 1)[-1], gid) if gid.startswith("script.") else gid)
+
+    def row(self, **more):
+        r = self.t.assets["assets"][2]
+        r.update(more)
+        self.t.save()
+        return r
+
+    def music(self):
+        return self.gate(self.decide(write=False), "music.licence")
+
+    def script_sha(self):
+        return sha(SCRIPT_BYTES)
+
+    def cite(self, name, evidence):
+        self.t.clearance[name]["evidence"] = evidence
+        self.t.save()
+
+    # --- R5: the tripwire on registered records ------------------------------------------------------------------------
+    def registered_script(self, **extra):
+        rec = script_record(self.script_sha(), verdict="PASS", nested="PASS")
+        rec.update(extra)
+        return self.put("compliance/script-x.json", rec)
+
+    def test_cr7_01_negative_variants_inside_a_registered_record_are_refused(self):
+        variants = {"zero-width": "\u200bHOLD", "quoted": "'HOLD'", "fullwidth": "\uff28\uff2f\uff2c\uff24",
+                    "cyrillic": "\u041d\u041eLD", "mid string": "status: hold", "not clearance": "NOT CLEARANCE",
+                    "hyphen": "not-cleared", "pending": "commercial_and_media_acceptance_pending",
+                    "blocked": "BLOCKED", "rejected": "REJECTED", "denied": "DENIED", "tbd": "TBD", "draft": "DRAFT",
+                    "withheld": "WITHHELD", "conditional": "CONDITIONAL", "partial": "PARTIAL", "unresolved": "UNRESOLVED",
+                    "open issue": "OPEN_ISSUE", "unknown": "UNKNOWN", "not scanned": "NOT_SCANNED"}
+        for label, word in variants.items():
+            with self.subTest(label):
+                self.cite("originality", [self.registered_script(history={"state": word})])
+                self.assertEqual(self.gid("script.originality")["status"], "HOLD", label)
+        for label, extra in (("key as the word", {"HOLD": "x"}), ("split characters", {"status": ["H", "O", "L", "D"]}),
+                             ("cleared false", {"cleared": False}), ("passed zero", {"passed": 0}),
+                             ("status null", {"status": None}), ("approved false", {"approved": False}),
+                             ("eligible null", {"eligible": None}), ("checked false", {"checked": False}),
+                             ("verdict false", {"verdict": False}), ("clearance 0", {"clearance": 0})):
+            with self.subTest(label):
+                self.cite("originality", [self.registered_script(**extra)])
+                self.assertEqual(self.gid("script.originality")["status"], "HOLD", label)
+        self.cite("originality", [self.registered_script()])                                  # the clean control passes
+        self.assertEqual(self.gid("script.originality")["status"], "PASS")
+
+    def test_cr7_02_deep_oversize_duplicate_and_unparseable_files_refuse_and_decide_never_raises(self):
+        cases = {"100000 deep": "[" * 100000 + "]" * 100000,
+                 "5000 deep with HOLD at the bottom": '{"a":' * 5000 + '"HOLD"' + "}" * 5000,
+                 "over 8 MiB": '{"status": "HOLD", "pad": "' + "x" * (8 * 1024 * 1024) + '"}',
+                 "txt that starts with a brace but does not parse": '{"status": "HOLD",}',
+                 "json with NaN": '{"score": NaN}', "json with a comment": '{"a": 1} // HOLD'}
+        for label, body in cases.items():
+            for ext in ("json", "txt"):
+                with self.subTest(label, ext=ext):
+                    ref = self.put("compliance/odd." + ext, None, raw=body)
+                    self.cite("originality", [dict(self.registered_script()), ref])
+                    doc = self.decide(write=False)                                         # never raises
+                    self.assertEqual(self.gate(doc, "script.originality")["status"], "HOLD", label)
+                    self.assertIn("compliance/odd." + ext, " ".join(self.gate(doc, "script.originality")["open"]))
+        for label, raw in (("utf-16", '{"status": "HOLD"}'.encode("utf-16")), ("latin-1", '{"s": "caf\xe9"}'.encode("latin-1"))):
+            with self.subTest(label):
+                ref = self.put("compliance/odd.txt", None, raw=raw)
+                self.cite("originality", [self.registered_script(), ref])
+                self.assertEqual(self.gid("script.originality")["status"], "HOLD", label)
+        self.t.write("compliance/dup.json", json.dumps(script_record(self.script_sha(), "PASS", "PASS"))[:-1]
+                     + ', "whole_originality_or_legal_clearance": "HOLD"}')
+        self.cite("originality", [self.registered_script(), {"path": "compliance/dup.json", "sha256": sha(
+            Path(self.t.root, "compliance/dup.json").read_bytes())}])
+        self.assertEqual(self.gid("script.originality")["status"], "HOLD")
+
+    # --- R2: every PASS cites a registered record -----------------------------------------------------------------------
+    def test_cr7_03_ownership_factual_verification_and_editorial_approval_need_a_registered_record(self):
+        for name in ("ownership", "factual_verification", "editorial_approval"):
+            for label, evidence in (("prose", [{"path": "rights/review.md", "sha256": sha(b"review")}]),
+                                    ("note json", [self.put("rights/x.json", {"schema": "eav.some-note/1", "status": "noted"})]),
+                                    ("the originality record (wrong item)", [dict(self.registered_script())]),
+                                    ("a bare path", ["rights/review.md"]), ("nothing", [])):
+                with self.subTest(name=name, label=label):
+                    self.cite(name, evidence)
+                    gate = self.gid("script." + name)
+                    self.assertEqual(gate["status"], "HOLD", (name, label))
+                    if evidence:
+                        self.assertIn("registered", " ".join(gate["open"]))
+            self.t.clearance[name]["evidence"] = [self.t.review(name, "script", self.script_sha())]   # a registered PASS record
+            self.t.save()
+            self.assertEqual(self.gid("script." + name)["status"], "PASS", name)
+
+    def test_cr7_04_a_registered_record_must_be_bound_located_and_for_this_title(self):
+        good = review_record("ownership", "script", self.script_sha())
+        for label, ref in (("a repository folder that is not the compliance folder", {"path": "@repo/production/audiovisual/other/forged.json", "sha256": "0" * 64}),
+                           ("another title id", self.put("compliance/other.json", dict(good, title_id="another-title"))),
+                           ("no title id", self.put("compliance/none.json", {k: v for k, v in good.items() if k != "title_id"})),
+                           ("another subject hash", self.put("compliance/subj.json", dict(good, subject={"kind": "script", "sha256": "1" * 64}))),
+                           ("another item", self.put("compliance/item.json", dict(good, item="originality"))),
+                           ("reviewer equals producer", self.put("compliance/same.json", dict(good, reviewer="Role-Producer ", producer="role-producer"))),
+                           ("a person-shaped identifier", self.put("compliance/who.json", dict(good, reviewer="A B"))),
+                           ("an unknown key", self.put("compliance/extra.json", dict(good, extra=1))),
+                           ("verdict PASS with a suffix", self.put("compliance/v.json", dict(good, verdict="PASS_WITH_HOLDS"))),
+                           ("future review", self.put("compliance/future.json", dict(good, reviewed_at="2099-01-01T00:00:00Z"))),
+                           ("no zone", self.put("compliance/nozone.json", dict(good, reviewed_at="2026-12-17T11:00:00"))),
+                           ("empty basis", self.put("compliance/basis.json", dict(good, basis=" "))),
+                           ("an evidence entry with a wrong hash", self.put("compliance/ev.json", dict(good, evidence=[{"path": "rights/review.md", "sha256": "0" * 64}]))),
+                           ("no evidence", self.put("compliance/noev.json", dict(good, evidence=[])))):
+            with self.subTest(label):
+                self.cite("ownership", [ref])
+                self.assertEqual(self.gid("script.ownership")["status"], "HOLD", label)
+        unhashed = self.put("compliance/unhashed.json", good)
+        self.cite("ownership", [unhashed["path"]])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        self.cite("ownership", [{"path": unhashed["path"]}])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        self.cite("ownership", [unhashed])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")                 # the control
+        self.assertTrue(Path(self.t.root, "compliance").is_dir())
+
+    def test_cr7_05_a_title_that_declares_no_id_refuses_every_registered_record(self):
+        self.t.assets.pop("title")
+        self.t.save()
+        gate = self.gid("script.ownership")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("declares no id", " ".join(gate["open"]))
+        self.assertIn("rights/assets.json", " ".join(gate["open"]))
+
+    def test_cr7_06_a_symlink_or_traversal_never_locates_a_record(self):
+        ref = self.put("compliance/ok.json", review_record("ownership", "script", self.script_sha()))
+        other = tempfile.TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        elsewhere = Path(other.name)
+        (elsewhere / "ok.json").write_bytes(Path(self.t.root, ref["path"]).read_bytes())
+        link = Path(self.t.root, "compliance", "link")
+        link.symlink_to(elsewhere, target_is_directory=True)
+        for rel in ("compliance/link/ok.json", "compliance/../compliance/ok.json", "../" + elsewhere.name + "/ok.json", "compliance/ok.json/../ok.json"):
+            self.cite("ownership", [{"path": rel, "sha256": ref["sha256"]}])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", rel)
+
+    def test_cr7_07_nested_registered_evidence_must_itself_say_pass(self):
+        held = self.put("compliance/held.json", music_record())                          # a registered record that says HOLD
+        rec = review_record("ownership", "script", self.script_sha(), evidence=[held])
+        self.cite("ownership", [self.put("compliance/outer.json", rec)])
+        gate = self.gid("script.ownership")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("compliance/held.json", " ".join(gate["open"]))
+        rec = review_record("ownership", "script", self.script_sha(), evidence=[self.put("compliance/clean.json", clean_music_record())])
+        self.cite("ownership", [self.put("compliance/outer.json", rec)])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")                 # a PASS for another item is not PASS for this
+
+    # --- R6: Content ID and monetisation --------------------------------------------------------------------------------
+    def test_cr7_08_content_id_records_for_another_master_or_upload_and_monetisation_pass_are_refused(self):
+        def cid(mutate):
+            rec = clean_music_record()
+            mutate(rec["per_stem"][0]["content_id"])
+            ref = self.put("compliance/m.json", rec)
+            row = self.row()
+            for e in row["content_id"]:
+                e["evidence"] = [ref]
+            self.t.save()
+            return self.music()
+        self.assertEqual(cid(lambda c: None)["status"], "PASS")
+        self.assertEqual(cid(lambda c: c.update(master_sha256="1" * 64))["status"], "HOLD")
+        self.assertEqual(cid(lambda c: c.update(upload_identity={"youtube": "other", "instagram": "other"}))["status"], "HOLD")
+        self.assertEqual(cid(lambda c: c.pop("master_sha256"))["status"], "HOLD")
+        self.assertEqual(cid(lambda c: c.pop("upload_identity"))["status"], "HOLD")
+        rec = clean_music_record(monetisation={"youtube": "PASS", "instagram": "PASS"})
+        self.row(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": [self.put("compliance/m.json", rec)]})
+        self.assertEqual(self.music()["status"], "HOLD")
+
+    # --- R7: the clause route --------------------------------------------------------------------------------------------
+    def clause_from_licence(self, clause, spdx="Apache-2.0"):
+        row = self.row()
+        page = SCORE_LICENCE + "\n" + clause + "\n"
+        row["licence_evidence"] = {**self.put("rights/pages/score-licence.txt", None, raw=page), "spdx_id": spdx}
+        row["licence"] = spdx
+        row["commercial_use_clause"] = clause
+        for r in row["rights_reviews"].values():
+            r["licence_sha256"] = row["licence_evidence"]["sha256"]
+        row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = rg.clause_sha256(clause)
+        self.t.save()
+        return self.music()
+
+    def test_cr7_09_a_clause_must_hold_the_known_grant_passage_of_the_rows_own_licence(self):
+        self.assertEqual(self.clause_from_licence(rg.GRANT_PASSAGES["Apache-2.0"])["status"], "PASS")
+        for label, clause in (("a boilerplate restriction", "you may not use this file except in compliance with the License."),
+                              ("a non-commercial term", "Licensee may not use the Software for any commercial purpose whatsoever."),
+                              ("a ruler line", "- - - - - - - -"), ("digits", "1 2 3 4 5 6 7 8 9 10 11"),
+                              ("the grant passage of another licence", rg.GRANT_PASSAGES["MIT"])):
+            with self.subTest(label):
+                gate = self.clause_from_licence(clause)
+                self.assertEqual(gate["status"], "HOLD", label)
+        gate = self.clause_from_licence(rg.GRANT_PASSAGES["Apache-2.0"], spdx="LicenseRef-Unlisted")     # no table entry
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("known grant passage", " ".join(gate["open"]))
+
+    # --- R8: every row of every kind -------------------------------------------------------------------------------------
+    def test_cr7_10_an_ai_voice_row_with_a_hold_note_and_no_reviews_or_monetisation_note_is_refused(self):
+        row = self.t.assets["assets"][1]
+        row["notes"] = "HOLD: voice licence not checked"
+        for k in ("rights_reviews", "monetisation", "rights_review_evidence"):
+            row.pop(k, None)
+        self.t.save()
+        doc = self.decide(write=False)
+        self.assertNotEqual(doc["verdict"], "PASS")
+        text = " ".join(" ".join(g["open"]) for g in doc["gates"])
+        self.assertIn("narrator", text)
+        row.pop("notes")
+        self.t.save()
+        self.assertNotEqual(self.decide(write=False)["verdict"], "PASS")                 # still: no reviews, no rights record
+
+    def test_cr7_11_a_row_note_restriction_or_attribution_reason_that_says_hold_is_refused(self):
+        for field in ("notes", "restrictions", "attribution_reason"):
+            for text in ("HOLD: not checked", "\u200bPENDING review", "Not-Cleared", "unresolved"):
+                with self.subTest(field=field, text=text):
+                    saved = self.t.assets["assets"][2].get(field)
+                    self.row(**{field: text})
+                    self.assertEqual(self.music()["status"], "HOLD")
+                    self.row(**{field: saved})
+        self.row(notes="Synthetic fixture note.")
+        self.assertEqual(self.music()["status"], "PASS")
+
+    def test_cr7_12_every_asset_row_needs_its_own_rights_record(self):
+        for i in (0, 1, 2):
+            row = self.t.assets["assets"][i]
+            saved = row.pop("rights_review_evidence")
+            self.t.save()
+            doc = self.decide(write=False)
+            self.assertNotEqual(doc["verdict"], "PASS", i)
+            self.assertIn(row["id"], " ".join(" ".join(g["open"]) for g in doc["gates"] if g["status"] != "PASS"))
+            row["rights_review_evidence"] = saved
+        self.t.save()
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+
+    # --- R5/R3: nothing is hidden --------------------------------------------------------------------------------------
+    def test_cr7_13_the_decision_names_the_records_relied_on_and_the_files_seen_only_by_hash(self):
+        doc = self.decide(write=False)
+        self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
+        relied = doc["records_relied_on"]
+        self.assertTrue(relied)
+        for r in relied:
+            self.assertEqual(sorted(r), ["item", "path", "producer", "reviewer", "schema", "sha256"])
+        self.assertIn("eav.release-review/1", {r["schema"] for r in relied})
+        self.assertIn("rights/review.md", doc["unchecked_evidence"] + doc["hash_only_evidence"])
+        self.assertIsInstance(doc["hash_only_evidence"], list)
+
+    def test_cr7_14_a_narration_hearing_pass_without_evidence_is_refused(self):
+        self.t.narration["hearing"].pop("evidence", None)
+        self.t.save()
+        doc = self.decide(write=False)
+        self.assertNotEqual(doc["verdict"], "PASS")
+        self.assertIn("narration", " ".join(" ".join(g["open"]) for g in doc["gates"]).lower())
+
+    def test_cr7_15_disclosure_and_none_used_passes_need_a_review_record(self):
+        saved = self.t.disclosure.pop("review_evidence")
+        self.t.save()
+        self.assertNotEqual(self.decide(write=False)["verdict"], "PASS")
+        self.t.disclosure["review_evidence"] = saved
+        self.t.save()
+        saved = self.t.assets.pop("none_used_review")
+        self.t.save()
+        self.assertNotEqual(self.decide(write=False)["verdict"], "PASS")
+        self.t.assets["none_used_review"] = saved
+        self.t.save()
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+
+    def test_cr7_16_the_rules_number_is_seven(self):
+        self.assertEqual(rg.RULES, 7)

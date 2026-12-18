@@ -97,6 +97,7 @@ import json
 import math
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 SCHEMA = "eav.publication-contract/1"
@@ -141,24 +142,91 @@ def _number(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
-# Evidence the gate reads (CR5-01, CR6-01 to CR6-05, CR6-09). Two rules, both fail closed:
-#  (a) every machine-readable evidence file (JSON of any schema or shape, JSON lines) is walked; a PASS that cites one with a
-#      string value equal to or starting with a NEGATIVE_PREFIXES word is refused, naming the file and the key path. A false
-#      positive holds; that is accepted. A duplicate key in a JSON object is refused.
-#  (b) for a decision the caller marks `registered`, the PASS must cite at least one record of a REGISTERED schema that itself
-#      says exactly PASS for the same item. Prose, notes and unregistered files may be cited in addition, never alone.
+# Evidence the gate reads (rules 7). The control is an ALLOWLIST: a PASS exists only where a typed, registered, hash-bound
+# review record says exactly PASS for exactly that item, that subject (script, asset, master, scope or narration, by sha256)
+# and that title. A negative-word scan survives only as a tripwire, an extra refusal on registered records; it is not the
+# control, because a list of bad words can always be walked round.
+#
+# REGISTERED SCHEMAS. Four, no more:
+#   eav.release-review/1  the generic one, defined by `review_refusals` below. Top-level keys, exactly (an unknown key refuses):
+#       schema, title_id, subject {kind, sha256}, item, verdict, reviewer, producer, reviewed_at, basis, evidence
+#       (content_id_* items also carry master_sha256 and upload_identity, which no other item may carry).
+#       title_id   the title's declared id (rights/assets.json "title"), never the folder name.
+#       subject    kind is one of REVIEW_KINDS and must be the kind the item is about (ITEM_KIND); sha256 is the 64-hex hash of
+#                  the script file, the asset's bytes, the master film, the canonical scope (without its review) or the
+#                  narration (the sha256 of the sorted take hashes with the script hash, see releasegate._narration_sha).
+#       item       one of REVIEW_ITEMS; one record is one item.
+#       verdict    exactly PASS, HOLD or FAIL, no surrounding whitespace; only PASS supports a PASS.
+#       reviewer, producer  non-empty role identifiers (letters, digits, . _ : -), never a personal name; they must differ
+#                  after case-folding and trimming. The gate cannot tell a role from a name that looks like one.
+#       reviewed_at ISO date-time with a zone, not later than the decision's clock plus one day.
+#       basis      non-empty text.
+#       evidence   a non-empty list of {path, sha256}; each file exists and matches; one that is itself a registered record
+#                  must say PASS for the same item (else the citing record is refused). Prose and unregistered files count
+#                  for nothing; they are listed in unchecked_evidence.
+#     A record keeps NO history inside itself: history belongs in a separate file the record cites by hash.
+#   eav.ws-f-music-evidence/1, eav.script-originality-evidence-handoff/1, eav.official-regional-copyright-captures/2
+#       the existing records, kept under their existing per-item checks (`_record_refusals`) and now also bound to the title.
+# BINDING AND LOCATION (every registered record). The citing reference carries the record's sha256 and the file matches; the
+# file lies under the title's own root or under @repo/production/audiovisual/compliance/ (resolved, no symlink, no traversal);
+# title_id equals the id the title declares; it is at most 8 MiB and nests at most 64 deep; it parses without a duplicate key.
+# LIMIT THAT REMAINS. The gate checks form, binding and consistency. It cannot prove that the named reviewer did the review,
+# or that a role identifier is not somebody's alias. A PASS from this gate is not a clearance and not legal advice.
 MUSIC_EVIDENCE = "eav.ws-f-music-evidence/1"
 SCRIPT_EVIDENCE = "eav.script-originality-evidence-handoff/1"
 REGION_EVIDENCE = "eav.official-regional-copyright-captures/2"
-KNOWN_EVIDENCE = (MUSIC_EVIDENCE, SCRIPT_EVIDENCE, REGION_EVIDENCE)
-NEGATIVE_PREFIXES = ("HOLD", "FAIL", "NOT_SCANNED", "UNKNOWN", "NOT_ESTABLISHED", "PENDING", "NOT_CLEARANCE",
-                     "NOT_CAPTURED", "NOT_CLEARED", "INSUFFICIENT")
+REVIEW_SCHEMA = "eav.release-review/1"
+LEGACY_EVIDENCE = (MUSIC_EVIDENCE, SCRIPT_EVIDENCE, REGION_EVIDENCE)
+KNOWN_EVIDENCE = LEGACY_EVIDENCE + (REVIEW_SCHEMA,)
+REVIEW_KINDS = ("script", "asset", "master", "scope", "narration")
+ITEM_KIND = {"ownership": "script", "factual_verification": "script", "editorial_approval": "script",
+             "originality": "script", "legal_release": "script",
+             "commercial_authorization": "asset", "third_party_risk": "asset", "exclusive_claims": "asset",
+             "public_domain_status": "asset", "asset_rights": "asset",
+             "content_id_youtube": "asset", "content_id_instagram": "asset",
+             "content_id_not_applicable_youtube": "asset", "content_id_not_applicable_instagram": "asset",
+             "monetisation_youtube": "asset", "monetisation_instagram": "asset",
+             "scope": "scope", "publication_review": "master", "script_review": "script", "disclosure": "master", "none_used": "master",
+             "narration_hearing": "narration"}
+REVIEW_ITEMS = tuple(ITEM_KIND)
+_REVIEW_KEYS = ("schema", "title_id", "subject", "item", "verdict", "reviewer", "producer", "reviewed_at", "basis", "evidence")
+_ROLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$")
 _STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
-_MAX_SNIFF_BYTES = 8 * 1024 * 1024
+MAX_EVIDENCE_BYTES = 8 * 1024 * 1024
+MAX_DEPTH = 64
+REPO_COMPLIANCE = "@repo/production/audiovisual/compliance/"
+
+# The tripwire. Matched as whole tokens anywhere in a normalised string (NFKC, format and control characters removed, case
+# folded, space/underscore/hyphen one separator), keys as well as values.
+NEGATIVE_PREFIXES = ("HOLD", "FAIL", "NOT_SCANNED", "UNKNOWN", "NOT_ESTABLISHED", "PENDING", "NOT_CLEARANCE",
+                     "NOT_CAPTURED", "NOT_CLEARED", "INSUFFICIENT", "BLOCKED", "REJECTED", "DENIED", "TBD", "DRAFT",
+                     "WITHHELD", "CONDITIONAL", "PARTIAL", "UNRESOLVED", "OPEN_ISSUE")
+STATUS_KEYS = ("status", "verdict", "cleared", "clearance", "approved", "passed", "eligible", "checked")
+_CONFUSABLE = str.maketrans({"\u0410": "a", "\u0412": "b", "\u0415": "e", "\u041a": "k", "\u041c": "m", "\u041d": "h",
+                             "\u041e": "o", "\u0420": "p", "\u0421": "c", "\u0422": "t", "\u0425": "x", "\u0430": "a",
+                             "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x",
+                             "\u0456": "i", "\u0391": "a", "\u0392": "b", "\u0395": "e", "\u0397": "h", "\u0399": "i",
+                             "\u039a": "k", "\u039c": "m", "\u039d": "n", "\u039f": "o", "\u03a1": "p", "\u03a4": "t",
+                             "\u03bf": "o"})
+
+
+def _tokens(text):
+    text = unicodedata.normalize("NFKC", text)
+    text = "".join(c for c in text if unicodedata.category(c) not in ("Cf", "Cc") or c in " \t\n")
+    text = text.translate(_CONFUSABLE).casefold()
+    return [t for t in re.split(r"[^0-9a-z]+", text) if t]
+
+
+_PHRASES = tuple(tuple(_tokens(w)) for w in NEGATIVE_PREFIXES)
+
+
+def _negative_in(text):
+    toks = _tokens(text)
+    return any(toks[i:i + len(p)] == list(p) for p in _PHRASES for i in range(len(toks) - len(p) + 1))
 
 
 def _says_pass(value):
-    """CR6-03: a status is PASS only when it is exactly PASS; no prefix, suffix or qualifier counts."""
+    """A status is PASS only when it is exactly PASS (surrounding whitespace aside); no prefix, suffix or qualifier counts."""
     return isinstance(value, str) and value.strip() == "PASS"
 
 
@@ -169,49 +237,233 @@ def _strict_pairs(pairs):
     return dict(pairs)
 
 
+def _no_constant(name):
+    raise ValueError("the non-JSON constant " + name)
+
+
+def _depth(node):
+    """The nesting depth of a parsed document, counted iteratively."""
+    deepest, stack = 0, [(node, 1)]
+    while stack:
+        cur, d = stack.pop()
+        if isinstance(cur, (dict, list)):
+            deepest = max(deepest, d)
+            stack.extend((v, d + 1) for v in (cur.values() if isinstance(cur, dict) else cur))
+    return deepest
+
+
 def _strict_json(text):
-    return json.loads(text, object_pairs_hook=_strict_pairs)
+    doc = json.loads(text, object_pairs_hook=_strict_pairs, parse_constant=_no_constant)
+    if _depth(doc) > MAX_DEPTH:
+        raise ValueError(f"nested deeper than {MAX_DEPTH} levels")
+    return doc
 
 
-def _negative_values(node, path="", out=None):
-    """Key paths of every string value that equals or starts with a NEGATIVE_PREFIXES word (trimmed, upper-cased)."""
-    out = [] if out is None else out
-    if isinstance(node, dict):
-        for key, value in node.items():
-            _negative_values(value, f"{path}/{key}", out)
-    elif isinstance(node, list):
-        for i, value in enumerate(node):
-            _negative_values(value, f"{path}[{i}]", out)
-    elif isinstance(node, str) and node.strip().upper().startswith(NEGATIVE_PREFIXES):
-        out.append((path or "/", node))
+def tripwire(node):
+    """Why a registered record trips the extra scan: [(key path, why)]. Iterative; over MAX_DEPTH is itself a refusal."""
+    out, stack = [], [(node, "", 0)]
+    while stack:
+        cur, path, depth = stack.pop()
+        if depth > MAX_DEPTH:
+            out.append((path or "/", f"nested deeper than {MAX_DEPTH}"))
+            continue
+        if isinstance(cur, dict):
+            for key, value in cur.items():
+                where = f"{path}/{key}"
+                if isinstance(key, str) and _negative_in(key):
+                    out.append((where, f"the key {key!r} is a negative word"))
+                if isinstance(key, str) and "_".join(_tokens(key)) in STATUS_KEYS \
+                        and (value is None or value is False or (type(value) is int and value == 0)):
+                    out.append((where, f"{key} is {value!r}"))
+                stack.append((value, where, depth + 1))
+        elif isinstance(cur, list):
+            if len(cur) > 1 and all(isinstance(x, str) and len(x) == 1 for x in cur) and _negative_in("".join(cur)):
+                out.append((path or "/", "a negative word spelt out in a list"))
+            for i, value in enumerate(cur):
+                stack.append((value, f"{path}[{i}]", depth + 1))
+        elif isinstance(cur, str) and _negative_in(cur):
+            out.append((path or "/", f"says {cur!r}"))
     return out
 
 
-def _parse_evidence(rel, raw):
-    """(documents, error). Documents are the parsed JSON values (one per line for .jsonl); None when the file is prose."""
+def _looks_json(text):
+    return text.lstrip()[:1] in ("{", "[")
+
+
+def _read_cited(reader, ref):
+    """(rel, sha, document-or-None, refusals, is_json_like). Reads one evidence reference; never raises."""
+    rel = ref.get("path") if isinstance(ref, dict) else ref
+    if not isinstance(rel, str):
+        return None, None, None, [], False
+    p = reader.path(rel)
+    if p is None:
+        return rel, None, None, [], False          # a missing file is reported by the existence check
+    try:
+        if p.stat().st_size > MAX_EVIDENCE_BYTES:
+            return rel, None, None, [f"evidence {rel} is larger than {MAX_EVIDENCE_BYTES} bytes, so its status cannot be read"], True
+        raw = p.read_bytes()
+    except OSError:
+        return rel, None, None, [f"evidence {rel} is unreadable"], False
+    digest = hashlib.sha256(raw).hexdigest()
+    if reader.seen.get(rel) not in (None, digest):
+        return rel, digest, None, [f"evidence {rel} changed while it was being read"], False
     name = rel.lower()
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
-        return None, ("evidence " + rel + " is a JSON file that is not UTF-8, so its status cannot be read") \
-            if name.endswith((".json", ".jsonl")) else None
+        try:                          # another encoding of a JSON-looking file is as unreadable to the gate as a bad parse
+            other = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("latin-1")
+        except UnicodeDecodeError:
+            other = ""
+        bad = name.endswith((".json", ".jsonl")) or _looks_json(other)
+        return rel, digest, None, ([f"evidence {rel} is a JSON file that is not UTF-8, so its status cannot be read"] if bad else []), bad
+    like = name.endswith((".json", ".jsonl")) or _looks_json(text)
+    if not like:
+        return rel, digest, None, [], False
     try:
         if name.endswith(".jsonl"):
-            return [_strict_json(line) for line in text.splitlines() if line.strip()], None
-        if name.endswith(".json"):
-            return [_strict_json(text)], None
-    except ValueError as exc:
-        return None, f"evidence {rel} is a JSON file that cannot be parsed ({exc}), so its status cannot be read"
-    if len(raw) <= _MAX_SNIFF_BYTES and text.lstrip()[:1] in ("{", "["):
-        try:                                  # prose or an odd extension that is really JSON is scanned all the same
-            return [_strict_json(text)], None
-        except ValueError:
-            return None, None
-    return None, None
+            lines = [_strict_json(line) for line in text.splitlines() if line.strip()]
+            return rel, digest, lines, [], True
+        return rel, digest, _strict_json(text), [], True
+    except (ValueError, RecursionError) as exc:
+        return rel, digest, None, [f"evidence {rel} looks like JSON but cannot be parsed ({type(exc).__name__}: {exc}), so its status cannot be read"], True
+
+
+def _located(reader, rel):
+    """Why `rel` may not hold a registered record; None when it may (under the title root or the compliance folder)."""
+    if not isinstance(rel, str) or not rel or rel.startswith("/") or ".." in Path(rel).parts or "\\" in rel:
+        return "its path is not a plain relative path"
+    if rel.startswith("@repo/"):
+        if not rel.startswith(REPO_COMPLIANCE):
+            return "it lies outside the title's own root and outside production/audiovisual/compliance/"
+        base = getattr(reader, "repo", None)
+        parts = Path(rel[len("@repo/"):]).parts
+    else:
+        base, parts = getattr(reader, "root", None), Path(rel).parts
+    if base is None:
+        return "its location cannot be resolved"
+    cur = Path(base)
+    for part in parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return "its path contains a symbolic link"
+    return None
+
+
+def _review_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (ValueError, OverflowError):
+        return None
+    return dt if dt.tzinfo is not None else None
+
+
+def _item_of(subject):
+    item, platform = subject.get("decision"), subject.get("platform")
+    if item in ("content_id", "content_id_not_applicable", "monetisation") and platform in ("youtube", "instagram"):
+        return {"content_id": "content_id_", "content_id_not_applicable": "content_id_not_applicable_",
+                "monetisation": "monetisation_"}[item] + platform
+    return item
+
+
+def _subject_sha(subject, kind):
+    return subject.get({"script": "script_sha256", "asset": "asset_sha256", "master": "master_sha256",
+                        "scope": "scope_sha256", "narration": "narration_sha256"}[kind])
+
+
+def review_refusals(reader, doc, subject, _seen=None):
+    """Why an eav.release-review/1 record does not say PASS for `subject`; [] when it does (see the block comment above)."""
+    out = []
+    item = _item_of(subject)
+    kind = ITEM_KIND.get(item)
+    want = set(_REVIEW_KEYS) | ({"master_sha256", "upload_identity"} if str(item).startswith("content_id_") else set())
+    if set(doc) - want:
+        out.append("has an unknown key: " + ", ".join(sorted(map(str, set(doc) - want))))
+    if want - set(doc):
+        out.append("lacks " + ", ".join(sorted(want - set(doc))))
+    if out:
+        return out
+    if kind is None:
+        return [f"has no registered item for {subject.get('decision')!r}"]
+    title = getattr(reader, "title_id", None)
+    if not _text(title):
+        out.append("cannot be bound to a title: the title declares no id (rights/assets.json must carry a top-level title)")
+    elif doc["title_id"] != title:
+        out.append("is for another title")
+    subj = doc["subject"]
+    sha = _subject_sha(subject, kind)
+    if not isinstance(subj, dict) or set(subj) != {"kind", "sha256"} or subj["kind"] != kind:
+        out.append(f"has no subject of kind {kind}")
+    elif not isinstance(subj["sha256"], str) or not SHA.fullmatch(subj["sha256"]) or not _text(sha) or subj["sha256"] != sha:
+        out.append(f"is about another {kind} (subject sha256 differs)")
+    if doc["item"] != item:
+        out.append(f"is for item {doc['item']!r}, not {item!r}")
+    if doc["verdict"] != "PASS":
+        out.append(f"verdict is {doc['verdict']!r}")
+    people = [doc["reviewer"], doc["producer"]]
+    if not all(isinstance(x, str) and _ROLE.match(x) for x in people):
+        out.append("reviewer and producer must be role identifiers (letters, digits, . _ : -), not names")
+    elif doc["reviewer"].strip().casefold() == doc["producer"].strip().casefold():
+        out.append("reviewer and producer are the same")
+    at = _review_time(doc["reviewed_at"])
+    now = getattr(reader, "now", None) or datetime.now(timezone.utc)
+    if at is None or at > now + timedelta(days=1):
+        out.append("reviewed_at is missing, has no zone or is in the future")
+    if not _text(doc["basis"]):
+        out.append("has no basis")
+    if item.startswith("content_id_"):
+        if doc["master_sha256"] != subject.get("master_sha256"):
+            out.append("names another master_sha256")
+        if not _text(doc["upload_identity"]) or doc["upload_identity"] != subject.get("upload_identity"):
+            out.append("names another upload_identity")
+    seen = set(_seen or ())
+    evidence = doc["evidence"]
+    if not isinstance(evidence, list) or not evidence:
+        out.append("cites no evidence")
+        return out
+    for ref in evidence:
+        if not isinstance(ref, dict) or set(ref) != {"path", "sha256"} or not isinstance(ref["sha256"], str) \
+                or not SHA.fullmatch(ref["sha256"]) or not isinstance(ref["path"], str):
+            out.append(f"cites evidence {ref!r} that is not a {{path, sha256}} reference")
+            continue
+        if ref["path"] in seen:
+            out.append("cites evidence in a loop: " + ref["path"])
+            continue
+        if not reader.note(ref["path"]) or reader.seen.get(ref["path"]) != ref["sha256"]:
+            out.append(f"cites evidence {ref['path']} that is missing or does not match its hash")
+            continue
+        rel, _sha, nested, errors, _like = _read_cited(reader, ref)
+        out += errors
+        for d in nested if isinstance(nested, list) else [nested]:
+            if isinstance(d, dict) and d.get("schema") in KNOWN_EVIDENCE:       # R4: a registered entry must say PASS too
+                out += [f"evidence {rel} {w}" for w in _registered_refusals(reader, rel, d, subject, seen | {ref["path"]})]
+    return out
+
+
+def _registered_refusals(reader, rel, doc, subject, seen=None):
+    """Everything that stops a registered record at `rel` supporting `subject`: location, title, the schema's own checks,
+    and the tripwire. [] when it supports it."""
+    out = []
+    why = _located(reader, rel)
+    if why:
+        out.append(why)
+    if doc.get("schema") == REVIEW_SCHEMA:
+        out += review_refusals(reader, doc, subject, seen)
+    else:
+        title = getattr(reader, "title_id", None)
+        if not _text(title):
+            out.append("cannot be bound to a title: the title declares no id (rights/assets.json must carry a top-level title)")
+        elif doc.get("title_id") != title:
+            out.append("carries no top-level title_id equal to the id this title declares")
+        out += _record_refusals(doc, subject)
+    out += [f"{where}: {why}" for where, why in tripwire(doc)]
+    return out
 
 
 def _record_refusals(doc, subject):
-    """Why a REGISTERED evidence record cannot support a PASS for `subject`; [] when it says exactly PASS for it."""
+    """Why a legacy registered record cannot support a PASS for `subject`; [] when it says exactly PASS for it."""
     schema, decision = doc.get("schema"), subject.get("decision")
     if schema == MUSIC_EVIDENCE:
         asset = subject.get("asset")
@@ -232,13 +484,23 @@ def _record_refusals(doc, subject):
             if decision in ("content_id", "content_id_not_applicable"):
                 key = "platform_checks" if decision == "content_id" else "not_applicable"
                 per_platform = value.get(key) if isinstance(value, dict) else None
+                platform = subject.get("platform")
                 ok = isinstance(value, dict) and value.get("checked") is True and isinstance(per_platform, dict) \
-                    and _says_pass(per_platform.get(subject.get("platform")))
-                return [] if ok else [f"records no PASS in content_id.{key} for {subject.get('platform')} of {asset} ({value!r})"]
+                    and _says_pass(per_platform.get(platform))
+                if not ok:
+                    return [f"records no PASS in content_id.{key} for {platform} of {asset} ({value!r})"]
+                out = []
+                if not _text(subject.get("master_sha256")) or value.get("master_sha256") != subject["master_sha256"]:
+                    out.append(f"content_id of {asset} is not bound to this master (master_sha256)")
+                ids = value.get("upload_identity")
+                if decision == "content_id" and (not isinstance(ids, dict) or not _text(subject.get("upload_identity"))
+                                                 or ids.get(platform) != subject["upload_identity"]):
+                    out.append(f"content_id of {asset} names another upload identity for {platform}")
+                return out
             platforms = subject.get("platforms") or ("youtube", "instagram")
-            ok = isinstance(value, dict) and all(isinstance(value.get(p), str) and value[p].strip() in ("eligible_assessed", "PASS")
+            ok = isinstance(value, dict) and all(isinstance(value.get(p), str) and value[p].strip() == "eligible_assessed"
                                                   for p in platforms)
-            return [] if ok else [f"does not assess monetisation as eligible for {asset} ({value!r})"]
+            return [] if ok else [f"does not assess monetisation as eligible_assessed for {asset} ({value!r})"]
         return [f"has no status for {decision or 'this decision'}" + (f" of {asset}" if asset else "")]
     if schema == SCRIPT_EVIDENCE:
         if decision != "originality":
@@ -247,7 +509,7 @@ def _record_refusals(doc, subject):
         if not _says_pass(doc.get("whole_originality_or_legal_clearance")):
             out.append(f"whole_originality_or_legal_clearance is {doc.get('whole_originality_or_legal_clearance')!r}")
         want = subject.get("script_sha256")
-        if not _text(want) or doc.get("script_sha256") != want:      # CR6-04: a top-level binding, absent is a refusal
+        if not _text(want) or doc.get("script_sha256") != want:      # a top-level binding, absent is a refusal
             out.append("carries no top-level script_sha256 equal to the cleared script's hash")
         nested = {v.get("script_sha256") for v in doc.values() if isinstance(v, dict) and "script_sha256" in v}
         if _text(want) and nested - {want}:
@@ -257,10 +519,6 @@ def _record_refusals(doc, subject):
         if decision not in ("legal_release", "regions", "scope"):
             return [f"has no status for {decision or 'this decision'}"]
         out = []
-        # CR6-05: the record must be bound to this title. The WS-F record of 75b20331 has no such field: its owner must add
-        # a top-level title_id (the title root's name) and script_sha256 or master_sha256 equal to the decision's.
-        if not _text(subject.get("title_id")) or doc.get("title_id") != subject["title_id"]:
-            out.append("carries no top-level title_id equal to this title")
         script, master = subject.get("script_sha256"), subject.get("master_sha256")
         if not ((_text(script) and doc.get("script_sha256") == script) or (_text(master) and doc.get("master_sha256") == master)):
             out.append("carries no top-level script_sha256 or master_sha256 equal to this decision's script or master")
@@ -281,56 +539,67 @@ def _record_refusals(doc, subject):
 
 
 def evidence_refusals(reader, refs, subject):
-    """(refusals, unchecked) for the evidence a PASS cites. `unchecked` lists the files that are not records of a registered
-    schema (CR6-09); they are also added to `reader.unchecked` so the decision document can list them, PASS or not."""
+    """(refusals, unchecked) for the evidence a PASS cites. Every PASS needs support: at least one hash-bound, correctly
+    located registered record that says PASS for this item, subject and title. A registered record that is cited and does
+    not support the item is itself a refusal. `unchecked` lists what no registered schema read (context only, counted for
+    nothing); it is also added to `reader.unchecked` so the decision document lists it, PASS or not. Never raises."""
     subject = dict(subject or {})
-    subject.setdefault("title_id", getattr(getattr(reader, "root", None), "name", None))
     subject.setdefault("master_sha256", getattr(reader, "film_sha", None))
-    refusals, unchecked, supported, registered_seen = [], [], 0, 0
+    item = _item_of(subject)
+    refusals, unchecked, supported = [], [], 0
     trace = getattr(reader, "unchecked", None)
     if trace is None:
         try:
             trace = reader.unchecked = set()
         except AttributeError:
             trace = set()
-    for ref in refs if isinstance(refs, list) else []:
-        rel = ref.get("path") if isinstance(ref, dict) else ref
-        p = reader.path(rel) if isinstance(rel, str) else None
-        if p is None:
-            continue                       # a missing file is reported by the existence check
+    relied = getattr(reader, "relied", None)
+    if relied is None:
         try:
-            raw = p.read_bytes()
-        except OSError:
-            refusals.append(f"evidence {rel} is unreadable")
+            relied = reader.relied = {}
+        except AttributeError:
+            relied = {}
+    if item not in ITEM_KIND:
+        refusals.append(f"no registered review item exists for {subject.get('decision')!r}")
+    for ref in refs if isinstance(refs, list) else []:
+        try:
+            rel, sha, parsed, errors, like = _read_cited(reader, ref)
+        except Exception as exc:                       # noqa: BLE001 - a bad input is a refusal, never a crash
+            refusals.append(f"evidence {ref!r} cannot be read ({type(exc).__name__})")
             continue
-        if reader.seen.get(rel) not in (None, hashlib.sha256(raw).hexdigest()):
-            refusals.append(f"evidence {rel} changed while it was being read")
+        refusals += errors
+        if errors:
             continue
-        docs, error = _parse_evidence(rel, raw)
-        if error:
-            refusals.append(error)
-            continue
-        for d in docs or []:
-            refusals += [f"evidence {rel} {where} says {value!r}, which cannot support a PASS"
-                         for where, value in _negative_values(d)]
-        record = docs[0] if docs and len(docs) == 1 and isinstance(docs[0], dict) and docs[0].get("schema") in KNOWN_EVIDENCE else None
+        hashed = isinstance(ref, dict) and isinstance(ref.get("sha256"), str) and ref["sha256"] == sha and rel is not None
+        docs = parsed if isinstance(parsed, list) and rel and rel.lower().endswith(".jsonl") else [parsed]
+        record = docs[0] if len(docs) == 1 and isinstance(docs[0], dict) and docs[0].get("schema") in KNOWN_EVIDENCE else None
         if record is None:
-            unchecked.append(rel)
-            trace.add(rel)
+            if rel is not None and sha is not None:
+                unchecked.append(rel)
+                trace.add(rel)
             continue
-        registered_seen += 1
-        why = _record_refusals(record, subject)
+        if not hashed:                                  # a registered record cited without its hash supports nothing
+            refusals.append(f"evidence {rel} is a registered record cited without its sha256")
+            continue
+        why = _registered_refusals(reader, rel, record, subject)
         refusals += [f"evidence {rel} ({record['schema']}) {w}" for w in why]
-        supported += not why
-    if subject.get("registered") and not supported:
-        refusals.append("no record of a registered schema that says PASS for this item is cited (prose, notes and "
-                        "unregistered files cannot be the only support)")
+        if not why:
+            supported += 1
+            relied[(rel, item)] = {"path": rel, "sha256": sha, "schema": record["schema"], "item": item,
+                                   "reviewer": record.get("reviewer"), "producer": record.get("producer")}
+    if not supported:
+        refusals.append("no registered, hash-bound review record that says PASS for this item, subject and title is cited "
+                        "(prose, notes and unregistered files count for nothing)")
     return refusals, unchecked
 
 
 class _Check:
     def __init__(self, reader, film_sha, active, now):
         self.reader, self.film_sha, self.active, self.now = reader, film_sha, active, now
+        try:
+            reader.now = now                  # the decision's clock, for reviewed_at
+        except AttributeError:
+            pass
         self.ai_present = False
         self.deadlines = []
         self.human_only = False
@@ -338,6 +607,7 @@ class _Check:
         self.required_ai_sources = set()
         self.required_ai_voice_sources = set()
         self.cleared_script_sha = None
+        self.default_item = "publication_review"      # the generic item a decision without its own subject rests on
         self.monetisation_requested = set()
         self.narration_master_ref = None
         self.narration_master_sha = None
@@ -419,12 +689,12 @@ class _Check:
         if obj.get("open") != []:
             self.add(gid, label + ": unresolved items or malformed open list")
             good = False
-        if st == "PASS" and isinstance(ev, list) and ev:
-            # CR5-01: the cited record's own status for this item must not be HOLD, FAIL, NOT_SCANNED or absent
-            subject = dict(subject or {}, regions=self.active, master_sha256=self.film_sha)
+        if st == "PASS":
+            # rules 7: every PASS needs a registered, hash-bound review record that says PASS for this item and subject
+            subject = dict(subject or {"decision": self.default_item}, regions=self.active, master_sha256=self.film_sha)
             if self.cleared_script_sha:
                 subject.setdefault("script_sha256", self.cleared_script_sha)
-            refusals, unchecked = evidence_refusals(self.reader, ev, subject)
+            refusals, unchecked = evidence_refusals(self.reader, ev if isinstance(ev, list) else [], subject)
             for why in refusals:
                 self.add(gid, f"{label}: PASS refused, {why}")
                 good = False
@@ -459,7 +729,8 @@ class _Check:
         if not isinstance(obj, dict):
             self.add(gid, label + ": rights distribution scope is unknown")
             return
-        reviewed = self.decision(gid, obj.get("review"), label + " scope", subject={"decision": "scope", "asset": label, "registered": True})
+        reviewed = self.decision(gid, obj.get("review"), label + " scope", subject={"decision": "scope", "asset": label,
+                                                                                    "scope_sha256": _hash({k: v for k, v in obj.items() if k != "review"})})
         scope = obj.get("scope")
         if obj.get("basis") not in ("assessment_coverage", "licence_limit"):
             self.add(gid, label + ": scope evidence basis unknown")
@@ -1017,6 +1288,14 @@ class _Check:
                 self.add(gid, row["kind"] + ": " + row["state"], "FAIL" if row["state"] == "confirmed_violation" else "HOLD")
 
     def script(self, doc, distribution, source_required=False, producer=None):
+        """The script's own decisions: those without a named item rest on a script_review record bound to the script."""
+        before, self.default_item = self.default_item, "script_review"
+        try:
+            return self._script(doc, distribution, source_required, producer)
+        finally:
+            self.default_item = before
+
+    def _script(self, doc, distribution, source_required=False, producer=None):
         # Commission is a creation route, not evidence that the script is non-AI.
         # Known AI source hashes must reach inventory's existing generation checks.
         gid = "script.ownership"
@@ -1128,7 +1407,7 @@ class _Check:
         for name, gate in (("factual_verification", "script.facts"), ("originality", "script.originality"), ("ownership", gid), ("editorial_approval", "prove.verdict"), ("legal_release", "regions.eligibility")):
             decision = doc.get(name)
             self.decision(gate, decision, "script " + name, subject={
-                "decision": name, "script_sha256": script_sha, "registered": name in ("originality", "legal_release")})
+                "decision": name, "script_sha256": script_sha})
             if not isinstance(decision, dict) or decision.get("script_sha256") != script_sha or not source_sha or decision.get("source_record_sha256") != source_sha:
                 self.add(gate, "script " + name + ": decision does not bind exact script/source provenance")
         self.scope(doc.get("rights_scope"), distribution, "script")
@@ -1390,8 +1669,7 @@ class _Check:
             for name in ("commercial_authorization", "public_domain_status", "third_party_risk", "exclusive_claims"):
                 decision = reviews.get(name)
                 self.independent(decision, producer, ident + " " + name, na=name == "public_domain_status", gid=gid,
-                                 subject={"decision": name, "asset": ident, "asset_sha256": actual,
-                                          "registered": row.get("kind") == "music"})
+                                 subject={"decision": name, "asset": ident, "asset_sha256": actual})
                 scope = row.get("rights_scope")
                 scope_sha = _hash({k: v for k, v in scope.items() if k != "review"}) if isinstance(scope, dict) else None
                 licence = row.get("licence_evidence")
@@ -1497,13 +1775,22 @@ class _Check:
                             or receipt.get("revision") != gen.get("version")
                             or receipt.get("output_sha256") != actual):
                         self.add(gid, ident + ": actual generation receipt does not bind model/version/output")
-        for ident in ids:                                   # CR6-08: a row's monetisation note must allow what is requested
+        for ident in ids:                                   # CR7-08: when a destination requests monetisation, every used row says so
             row = indexed.get(ident, {})
             note = row.get("monetisation")
             for platform in sorted(self.monetisation_requested):
-                if isinstance(note, dict) and note.get(platform) in ("not_requested", "not_eligible"):
-                    self.add(KIND_GATE.get(row.get("kind"), "assets.rights"),
-                             f"{ident}: a destination requests monetisation on {platform} but the asset records it as {note[platform]}")
+                gate = KIND_GATE.get(row.get("kind"), "assets.rights")
+                value = note.get(platform) if isinstance(note, dict) else None
+                if value not in ("eligible_assessed", "not_requested", "not_eligible"):
+                    self.add(gate, f"{ident}: a destination requests monetisation on {platform} but the asset carries no monetisation note for it")
+                elif value != "eligible_assessed":
+                    self.add(gate, f"{ident}: a destination requests monetisation on {platform} but the asset records it as {value}")
+                else:
+                    why, _ = evidence_refusals(self.reader, note.get("evidence"), {
+                        "decision": "monetisation", "platform": platform, "asset": ident, "asset_sha256": row.get("sha256"),
+                        "platforms": [platform]})
+                    for w in why:
+                        self.add(gate, f"{ident}: monetisation for {platform} refused, {w}")
         used_hashes = {indexed[key].get("sha256") for key in ids if key in indexed and isinstance(indexed[key].get("sha256"), str)}
         if self.narration_master_sha is not None and self.narration_master_sha not in used_hashes:
             self.add("narration.verification", "fixed narration master is missing from the used-asset graph")
@@ -1558,6 +1845,12 @@ def evaluate(reader, film_sha, active_regions, now=None):
         # Unexpected record shapes must not turn an earlier confirmed FAIL into HOLD.
         for gid in GATES:
             c.add(gid, "malformed publication evidence: " + type(exc).__name__)
+    try:                                           # CR7-09: a not_a_destination Content ID entry is true only if it is not one
+        for ident, platform in sorted(getattr(reader, "cid_not_destination", ()) or ()):
+            if platform in (c.publication.get("platforms") or []):
+                c.add("music.licence", f"{ident}: Content ID is recorded as not applicable on {platform}, which is a destination of this publication")
+    except Exception:                              # noqa: BLE001
+        pass
     deadline = min(c.deadlines).isoformat().replace("+00:00", "Z") if c.deadlines else None
     c.publication["valid_until"] = deadline
     seen = getattr(reader, "seen", {})
