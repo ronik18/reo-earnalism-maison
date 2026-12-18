@@ -264,7 +264,8 @@ def find_candidates(media=MEDIA, moving=None):
 #   SUPERSEDED            a later build replaced it (it may have been accepted or sent back in its day)
 #   REVIEWED_NOT_ACCEPTED a review judged it without a clip verdict (never counts as accepted)
 #   WITH_REVIEWER         built and handed to a review that has not answered
-BUILD_DISPOSITIONS = ("ACCEPTED_AS_CLIP", "SENT_BACK", "SUPERSEDED", "REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER")
+#   TAKEN_AS_CLIP        root's ruling takes this build as the clip after a review that stopped short of a clip verdict (never counts as accepted)
+BUILD_DISPOSITIONS = ("ACCEPTED_AS_CLIP", "SENT_BACK", "SUPERSEDED", "REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER", "TAKEN_AS_CLIP")
 
 
 def review_of(shot, sha, state):
@@ -284,7 +285,7 @@ def review_of(shot, sha, state):
             return "ACCEPTED", None, None, ev
         if d in ("SENT_BACK", "SUPERSEDED"):
             return "NOT_ACCEPTED", d, b.get("note", ""), ev
-        if d in ("REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER"):
+        if d in ("REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER", "TAKEN_AS_CLIP"):
             return d, None, b.get("note", ""), ev
     if sha in e.get("accepted_sha256", []):
         return "ACCEPTED", None, None, e.get("evidence")
@@ -521,7 +522,7 @@ class Cache:
 # ---------------------------------------------------------------------------------------------------------------------
 # The shot board: what the film can be assembled from right now (paper only; nothing is decoded again here)
 
-BOARD_STATES = ("READY-ACCEPTED", "READY-UNREVIEWED", "IN-FIX", "MISSING", "STALE", "AMBIGUOUS")
+BOARD_STATES = ("READY-ACCEPTED", "READY-TAKEN", "READY-UNREVIEWED", "IN-FIX", "MISSING", "STALE", "AMBIGUOUS")
 
 # How the moving clips are used (direction manifest v4, 'Use of the frames', with amendment 7 items 7 and 8 for the crops of MV-2);
 # the frame spans and sizes come from the timing and the plan, these strings are the plan's own crop and path words.
@@ -538,11 +539,12 @@ STILL_FROM_MOVING = {3: ("MV-1", 358), 4: ("MV-1", 358), 53: ("MV-1", 358)}   # 
 
 def board_state(row):
     """One of BOARD_STATES for an EDL row: READY-ACCEPTED (a review accepted this exact build; bytes, hash, frames, colour
-    all in order), READY-UNREVIEWED (in order, no clip acceptance), IN-FIX (the build was sent back), MISSING, STALE (any other
+    all in order), READY-TAKEN (root's ruling takes this build as the clip after a review without a clip verdict), READY-UNREVIEWED (in order, no clip acceptance), IN-FIX (the build was sent back), MISSING, STALE (any other
     problem, including a build rebuilt after its review) or AMBIGUOUS (two or more different builds and no ruling)."""
     st = row["state"]
     if st == "READY":
-        return "READY-ACCEPTED" if (row.get("source") or {}).get("review") == "ACCEPTED" else "READY-UNREVIEWED"
+        rv = (row.get("source") or {}).get("review")
+        return "READY-ACCEPTED" if rv == "ACCEPTED" else "READY-TAKEN" if rv == "TAKEN_AS_CLIP" else "READY-UNREVIEWED"
     if st == "STALE" and any(r["code"] == "SENT_BACK" for r in row["reasons"]):
         return "IN-FIX"
     return st
@@ -581,7 +583,7 @@ def board_of(edl, review_state=None, packets=packet_count, now=None, timing=None
                              ("declared by a colour ruling" if col.get("basis") == "ruling" else "undeclared"),
                              "ruled_by": src.get("ruled_by", {}).get("by"), "review": src["review"],
                              "review_evidence": src.get("review_evidence")}
-            if row["state"] in ("READY-ACCEPTED", "READY-UNREVIEWED"):
+            if row["state"].startswith("READY"):
                 pk = packets(src["path"])
                 row["source"]["frames_packets"] = pk
                 if pk != r["frames"] or row["source"]["frames_decoded"] != r["frames"]:
@@ -596,12 +598,16 @@ def board_of(edl, review_state=None, packets=packet_count, now=None, timing=None
             d = {"folder": c["folder"], "form": c["form"], "review": c["review"], "problems": [f"{p['code']}: {p['text']}" for p in c["problems"]]}
             if c["form"] == "video":
                 d.update(file=c["file"], sha256=c["sha256"], frames_decoded=(c.get("probe") or {}).get("frames"), also_in=c.get("also_in", []))
-                if c.get("probe") and c["probe"]["frames"] != r["frames"] and row["state"] not in ("READY-ACCEPTED", "READY-UNREVIEWED"):
+                if c.get("probe") and c["probe"]["frames"] != r["frames"] and not row["state"].startswith("READY"):
                     mism.append({"shot": n, "timing": r["frames"], "decoded": c["probe"]["frames"], "folder": c["folder"], "sha256": c["sha256"][:12]})
             else:
                 d.update(pattern=c["pattern"], frames_available=c.get("frames_available"))
             cands.append(d)
         row["candidates"] = cands
+        if row["state"] == "AMBIGUOUS" and cands and all(any(x.startswith(("SENT_BACK", "SUPERSEDED")) for x in c["problems"]) for c in cands):
+            # every stored build was sent back or superseded: nothing could be picked, the shot is in a fix pass
+            row["state"] = "IN-FIX"
+            row["reasons"].append("NOTE: every stored build was sent back or superseded; none is chosen")
         if r["absent_candidates"]:
             row["absent_from_this_checkout"] = [f"{a['folder']}/{a['file']}" for a in r["absent_candidates"]]
         if r["notes"]:

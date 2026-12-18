@@ -52,6 +52,21 @@ def test_stale_and_ambiguous_are_named_and_both_candidates_listed(world):
     assert b["rows"][1]["source"] is None                                  # never picked silently
 
 
+def test_several_builds_all_sent_back_make_an_in_fix_shot_not_an_ambiguous_one(world):
+    p = put_clip(world, "diagram-clips-a", 1, 12)
+    d = world["media"] / "diagram-clips-b"
+    d.mkdir()
+    ramp_clip(d / "shot-01-finished.mp4", 12, start=3)
+    write_manifest(d)
+    q = d / "shot-01-finished.mp4"
+    review(world, {"1": {"status": "SENT_BACK", "accepted_sha256": [], "evidence": "e", "builds": {
+        sha(p): {"disposition": "SENT_BACK"}, sha(q): {"disposition": "SENT_BACK"}}}})
+    b = board(world)
+    assert b["rows"][0]["state"] == "IN-FIX" and b["rows"][0]["source"] is None and b["ambiguous"] == []
+    review(world, {"1": {"status": "SENT_BACK", "accepted_sha256": [], "evidence": "e", "builds": {sha(p): {"disposition": "SENT_BACK"}}}})
+    assert board(world)["rows"][0]["state"] == "AMBIGUOUS"          # one build nobody has judged: still root's call
+
+
 def test_a_review_without_a_clip_verdict_never_counts_as_accepted(world):
     p = put_clip(world, "diagram-clips-a", 1, 12)
     review(world, {"1": {"status": "WITH_REVIEWER", "accepted_sha256": [], "evidence": "e",
@@ -60,6 +75,13 @@ def test_a_review_without_a_clip_verdict_never_counts_as_accepted(world):
     assert r["state"] == "READY-UNREVIEWED" and r["source"]["review"] == "REVIEWED_NOT_ACCEPTED"
     review(world, {"1": {"status": "WITH_REVIEWER", "accepted_sha256": [], "evidence": "e", "builds": {sha(p): {"disposition": "WITH_REVIEWER"}}}})
     assert board(world)["rows"][0]["source"]["review"] == "WITH_REVIEWER"
+
+
+def test_a_build_taken_as_the_clip_by_ruling_is_ready_but_never_accepted(world):
+    p = put_clip(world, "diagram-clips-a", 1, 12)
+    review(world, {"1": {"status": "TAKEN_AS_CLIP", "accepted_sha256": [], "evidence": "e", "builds": {sha(p): {"disposition": "TAKEN_AS_CLIP"}}}})
+    r = board(world)["rows"][0]
+    assert r["state"] == "READY-TAKEN" and r["source"]["review"] == "TAKEN_AS_CLIP"
 
 
 def test_review_of_dispositions_and_the_unnamed_build():

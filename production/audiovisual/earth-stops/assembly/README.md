@@ -49,12 +49,13 @@ The EDL has four states, which `assemble.py` reads:
 
 ## The shot board
 
-`plan.py --board OUT.json` (`plan.board_of`) reads the EDL and says, shot by shot, what the film can be assembled from now, in six
+`plan.py --board OUT.json` (`plan.board_of`) reads the EDL and says, shot by shot, what the film can be assembled from now, in seven
 board states (`plan.board_state`):
 
 | Board state | Meaning |
 |---|---|
 | READY-ACCEPTED | READY, and an independent review accepted this exact build as a clip (`review-state.json`) |
+| READY-TAKEN | READY, and root's ruling takes this build as the clip after a review that gave no clip verdict (never an acceptance) |
 | READY-UNREVIEWED | READY, but no clip acceptance: never reviewed, with a reviewer, or reviewed without a clip verdict |
 | IN-FIX | the stored build was sent back; a fix pass is under way |
 | MISSING | no usable clip stored |
@@ -70,8 +71,9 @@ never a shot or film acceptance; sound, cuts and real screens were not judged by
 
 One row per reviewed shot: `status` (ACCEPTED_AS_CLIP, SENT_BACK, WITH_REVIEWER, STALE_PROOF), `accepted_sha256` (only builds a review
 file or a root ruling accepted as clips), `evidence`, and `builds`, each build's own disposition: ACCEPTED_AS_CLIP, SENT_BACK,
-SUPERSEDED, REVIEWED_NOT_ACCEPTED (judged without a clip verdict, never counts as accepted), WITH_REVIEWER (built, review not
-answered). A build the row does not name counts as rebuilt after its review and is STALE until re-reviewed. `never_reviewed_shots`
+SUPERSEDED, REVIEWED_NOT_ACCEPTED (judged without a clip verdict, never counts as accepted), TAKEN_AS_CLIP (root's ruling, also never
+an acceptance), WITH_REVIEWER (built, review not answered). `open_items` and `pending_prove_defects` carry what a person or a later
+registration still owes; they accept nothing. A build the row does not name counts as rebuilt after its review and is STALE until re-reviewed. `never_reviewed_shots`
 lists the shots with no row. The tests tie every hash in it to a stored manifest entry of the same shot.
 
 ## Rulings (source-rulings.json, adopted; source-rulings-PROPOSED.json, never read)
