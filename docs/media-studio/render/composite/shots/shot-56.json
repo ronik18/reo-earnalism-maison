@@ -82,16 +82,18 @@
   }
  },
  "unit": {
-  "role": "floor",
+  "role": "credit",
   "xy": [
    110,
-   770
+   776
   ],
   "lines": [
    "rendered from satellite data,",
    "not a live view or a photograph",
    "today's clouds, for place only"
-  ]
+  ],
+  "lead_k": 1.15,
+  "gap3": 0
  },
  "viewcap": {
   "text": "view from a point 400 km above 5 N, held still",
@@ -104,48 +106,76 @@
  "inset": {
   "box": [
    96,
-   189,
-   1040,
-   434
+   164,
+   372,
+   400
   ],
   "heading": "schematic",
-  "heading_baseline": 232,
+  "heading_baseline": 207,
   "globe": {
    "diameter": 150,
    "tilt_deg": 24,
    "xy": [
     116,
-    258
+    226
    ]
   },
   "cue": "inset",
   "labels": [
    {
-    "text": "at some longitudes,",
+    "text": "at some longitudes, depends",
     "xy": [
-     296,
-     280
-    ]
+     404,
+     214
+    ],
+    "s": "A"
    },
    {
-    "text": "depends on how Earth stopped",
+    "text": "on how Earth stopped",
     "xy": [
-     296,
-     328
-    ]
+     404,
+     264
+    ],
+    "s": "A"
    },
    {
-    "text": "western half",
+    "text": "rises in the western half",
     "xy": [
-     296,
-     376
-    ]
+     404,
+     330
+    ],
+    "s": "B"
    },
    {
     "text": "of the horizon",
     "xy": [
-     296,
-     424
+     404,
+     380
+    ],
+    "s": "B"
+   }
+  ],
+  "leaders": [
+   {
+    "s": "A",
+    "from": [
+     232,
+     240
+    ],
+    "to": [
+     394,
+     226
+    ]
+   },
+   {
+    "s": "B",
+    "from": [
+     258,
+     306
+    ],
+    "to": [
+     394,
+     334
     ]
    }
   ]

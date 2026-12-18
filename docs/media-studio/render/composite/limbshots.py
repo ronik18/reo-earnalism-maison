@@ -196,14 +196,14 @@ def text_prims(spec: dict, t: float, i: int = None) -> list:
     vc = spec["viewcap"]
     out.append(dict(X._prim("viewcap", vc["text"], vc["role"], vc["xy"], K.INK, 1.0), part="cap"))
     u = spec["unit"]
-    lead = P.CAP[u["role"]] / 0.727 * 1.3
+    lead = P.CAP[u["role"]] / 0.727 * u.get("lead_k", 1.3)
     for j, ln in enumerate(u["lines"]):
         out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + (14 if j == 2 else 0)), K.INK2, 1.0, unit=True), part="unit"))
     ins = spec["inset"]
     ia = alpha_at(spec, ins["cue"], t)
     out.append(dict(X._prim("heading", ins["heading"], "inset", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, ia), part="inset"))
     for j, ln in enumerate(ins.get("labels", [])):
-        out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, ia), part="inset"))
+        out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, ia), part="inset_free"))
     w = spec["west"]
     wa = alpha_at(spec, w["cue"], t)
     hl = alpha_at(spec, w["highlight"], t)
@@ -229,6 +229,11 @@ def canvas(spec: dict, i: int) -> Image.Image:
         g = ins["globe"]
         tl = Image.fromarray(LP.lat_globe(int(g["diameter"]) * S2, ia, float(g["tilt_deg"])), "RGBA")      # drawn at 2x, not enlarged from 1x
         cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
+        for ld in ins.get("leaders", []):                  # each statement is tied to the part it names: a leader from a point on that part
+            (ax, ay), (bx, by) = ld["from"], ld["to"]
+            col = P.hexrgb(K.INK) + (int(255 * ia),)
+            d.line([ax * S2, ay * S2, bx * S2, by * S2], fill=col, width=3 * S2)
+            d.ellipse([ax * S2 - 5 * S2, ay * S2 - 5 * S2, ax * S2 + 5 * S2, ay * S2 + 5 * S2], fill=col)
     sa = spec["sun_arrow"]
     grow = arrow_progress(spec, t)
     if grow > 0.003:
@@ -284,9 +289,53 @@ def _dilate(mask: np.ndarray, grow: int) -> np.ndarray:
     return np.asarray(im) > 0
 
 
+# The lane's 24 px rule is measured at this floor (root's ruling, 18 December 2026): the 8-bit luma (Rec. 709 weights on the encoded code values)
+# of the plate window at 6 of 255, worst frame of the shot, for every opaque panel and every glyph. One constant, used by the check, the report
+# and the tests. (The earlier floor, 6/255 of linear relative luminance, is about 0.0235 in linear light and lies much nearer the bright limb.)
+VISIBLE_LUMA_8BIT = 6
+
+
+def luma8(ph: np.ndarray) -> np.ndarray:
+    """8-bit luma of a plate window (an h x w x 3 uint8 array), rounded to an integer code value."""
+    return np.rint(ph.astype(np.float64) @ np.array([0.2126, 0.7152, 0.0722]))
+
+
+def visible_mask(ph: np.ndarray) -> np.ndarray:
+    return luma8(ph) >= VISIBLE_LUMA_8BIT
+
+
+def box_distance(vis: np.ndarray, box, limit: int = 96) -> float:
+    """Euclidean distance in px from a box (x0, y0, x1, y1) to the nearest visible pixel (0 when inside); `limit` when none within it."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    h, w = vis.shape
+    cx0, cy0, cx1, cy1 = max(0, x0 - limit), max(0, y0 - limit), min(w, x1 + limit + 1), min(h, y1 + limit + 1)
+    ys, xs = np.nonzero(vis[cy0:cy1, cx0:cx1])
+    if not len(xs):
+        return float(limit)
+    xs = xs + cx0
+    ys = ys + cy0
+    dx = np.maximum(np.maximum(x0 - xs, xs - x1), 0)
+    dy = np.maximum(np.maximum(y0 - ys, ys - y1), 0)
+    return float(min(limit, np.hypot(dx, dy).min()))
+
+
 def _forbidden_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
-    """Pixels within `grow` px of the plate's visible content (relative luminance at or above the visible floor)."""
-    return _dilate(X.luminance(ph) >= VISIBLE_FLOOR, grow)
+    """Pixels within `grow` px of the plate's visible content (8-bit luma at or above VISIBLE_LUMA_8BIT)."""
+    return _dilate(visible_mask(ph), grow)
+
+
+_LZ: dict = {}
+
+
+def legacy_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
+    """The earlier measure (linear relative luminance 6/255), still used for the glyphs that sit on the dark ground or at the Sun (caption,
+    credit unit, 'west'), which are set in the faint glow by design and checked for contrast; the 8-bit rule below governs panels and inset glyphs."""
+    key = (hash(ph.tobytes()), grow)
+    if key not in _LZ:
+        if len(_LZ) > 8:
+            _LZ.clear()
+        _LZ[key] = _dilate(X.luminance(ph) >= VISIBLE_FLOOR, grow)
+    return _LZ[key]
 
 
 def core_zone(ph: np.ndarray) -> np.ndarray:
@@ -352,7 +401,8 @@ def spec_problems(spec: dict) -> list:
     return out
 
 
-INSET_LABELS_56 = ["at some longitudes,", "depends on how Earth stopped", "western half", "of the horizon"]
+RECORD_ONLY_PANEL = {23}    # shot 23's stored layout (revision 2b, taken as the clip) is not re-made: its panel's 8-bit clearance is reported by limb_clearance.py only
+INSET_LABELS_56 = ["at some longitudes, depends", "on how Earth stopped", "rises in the western half", "of the horizon"]   # two statements, A (caps) and B (band)
 
 
 def placement_problems(spec: dict, frames=None) -> list:
@@ -377,8 +427,9 @@ def placement_problems(spec: dict, frames=None) -> list:
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
             if b[3] > C.CAPTION_TOP - 24:
                 out.append(f"frame {i}: {p.get('key')} is within 24 px of the subtitle zone")
-            if zone[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
-                out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} lies within {CLEAR} px of the plate's visible content")
+            zz = zone if p.get("part") in ("inset", "inset_free") else legacy_zone(ph)
+            if zz[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
+                out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} lies within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
             if p["alpha"] > 0.999:
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
                 bg = float(np.percentile(under, 99))
@@ -402,11 +453,26 @@ def placement_problems(spec: dict, frames=None) -> list:
         if out:
             break
     ib = tuple(spec["inset"]["box"])
-    for i in frames:
+    for i in (frames if int(spec["shot"]) not in RECORD_ONLY_PANEL else []):
         i = min(max(i, 0), nf - 1)
         if forbidden_zone(plate_layer(spec, i))[int(ib[1]):int(ib[3]) + 1, int(ib[0]):int(ib[2]) + 1].any():
-            out.append(f"frame {i}: the inset panel is within {CLEAR} px of the plate's visible content")
+            out.append(f"frame {i}: the inset panel is within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
             break
+    for i in frames:                                                   # leaders and statements: 24 px from the visible edge, exact distance
+        i = min(max(i, 0), nf - 1)
+        vis = visible_mask(plate_layer(spec, i))
+        for ld in spec["inset"].get("leaders", []):
+            (ax, ay), (bx, by) = ld["from"], ld["to"]
+            if box_distance(vis, (min(ax, bx), min(ay, by), max(ax, bx), max(ay, by))) < CLEAR:
+                out.append(f"frame {i}: the leader of statement {ld['s']} is within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
+                break
+    ss = {lb["s"] for lb in spec["inset"].get("labels", [])}
+    if ss != {ld["s"] for ld in spec["inset"].get("leaders", [])}:
+        out.append("every statement of the inset has one leader to the part it names")
+    gb = inset_geom(spec)["globe"]
+    for ld in spec["inset"].get("leaders", []):
+        if not X._inside((ld["from"][0] - 1, ld["from"][1] - 1, ld["from"][0] + 1, ld["from"][1] + 1), gb):
+            out.append(f"the leader of statement {ld['s']} does not start on the globe")
     for p in text_prims(spec, nf / FPS, nf - 1):
         if p.get("part") == "inset" and p["alpha"] > 0.02 and not X._inside(P.text_box(p), ib):
             out.append(f"{p['key']} is outside the inset panel")
@@ -434,8 +500,8 @@ def legibility_problems(spec: dict) -> list:
 
 def rows(spec: dict) -> dict:
     """Rows on screen at the end of the shot by the lane convention (tag and the inset's 'schematic' marking not counted): the viewpoint
-    caption 1, the unit 1, 'west' 1, the inset's labels 2 on shot 56 and none on shot 23."""
-    return {"rows": 3 + len(spec["inset"].get("labels", [])) // 2}
+    caption 1, the unit 1, 'west' 1, the inset's two statements on shot 56 (each may take two lines) and none on shot 23."""
+    return {"rows": 3 + len({lb.get("s") for lb in spec["inset"].get("labels", [])})}
 
 
 def words_on_screen(spec: dict) -> int:
@@ -530,6 +596,18 @@ def integrity(spec: dict, frames=None) -> dict:
     return {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
 
 
+def modules_read() -> dict:
+    """sha256 of every code file of the render tree (composite lane and vector lane) that this process has imported, as read by the build."""
+    import hashlib
+    out = {}
+    base = (ROOT / "docs/media-studio/render").resolve()
+    for mod in list(sys.modules.values()):
+        f = getattr(mod, "__file__", None)
+        if f and Path(f).resolve().is_relative_to(base):
+            out[str(Path(f).resolve().relative_to(ROOT))] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+    return dict(sorted(out.items()))
+
+
 def build(spec: dict, out_dir: Path) -> dict:
     errs = check(spec)
     if errs:
@@ -550,7 +628,8 @@ def build(spec: dict, out_dir: Path) -> dict:
             if bad:
                 raise RuntimeError(f"frame {i}: {bad[0]}")
             d = np.abs(fr.astype(np.int16) - ph.astype(np.int16)).max(axis=2)
-            records.append({"frame": i, "composite_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
+            fh = hashlib.sha256(fr.tobytes()).hexdigest()
+            records.append({"frame": i, "pre_encode_frame_sha256": fh, "composite_sha256": fh,
                             "plate_region_sha256": hashlib.sha256(ph[free].tobytes()).hexdigest(),
                             "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
                             "window": [round(v, 3) for v in window_box(spec, i)], "free_pixels": int(free.sum()),
@@ -567,10 +646,11 @@ def build(spec: dict, out_dir: Path) -> dict:
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
          "credit_lines": spec["unit"]["lines"], "viewpoint_caption": spec["viewcap"]["text"],
          "encoder": {"name": ENCODER, "extra": "-bits_per_mb 8000", "colour_atom": tag, "colour_probe": C.probe_colour(path)},
-         "code": C.code_revision()}
+         "code": C.code_revision(), "code_files_read_by_the_build": modules_read()}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec)}
     (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
+    m["frame_records"]["file_sha256"] = C.sha256(out_dir / f"shot-{n:02d}.frame-records.json")
     (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
     return m
 

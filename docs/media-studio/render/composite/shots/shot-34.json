@@ -35,7 +35,6 @@
  "strings": {},
  "photo": {
   "source": "production/audiovisual/earth-stops/media/shot34-composite/bluemarbleearth_npp_8000.jpg",
-  "source_fallback": "/tmp/claude-0/s/225564268549/scratchpad/shot34photos/BlueMarble2012_West_APOD8000/bluemarbleearth_npp_8000.jpg",
   "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
   "bytes": 6418120,
   "size": [
@@ -50,7 +49,7 @@
   "window": {
    "w": 3328,
    "x0": 0,
-   "y0": 936,
+   "y0": 840,
    "drift_px": 128,
    "law": "linear"
   }
@@ -58,42 +57,40 @@
  "caption": {
   "text": "NASA composite of satellite observations, 4 January 2012 \u2014 today's rotating Earth.",
   "lines": [
-   "NASA composite of satellite observations,",
-   "4 January 2012 \u2014 today's rotating Earth."
+   "NASA composite of",
+   "satellite observations,",
+   "4 January 2012 \u2014",
+   "today's rotating Earth."
   ],
   "role": "credit",
-  "x": 110,
+  "x": 372,
   "baselines": [
-   840,
-   884
+   86,
+   130,
+   174,
+   218
   ],
-  "panel": {
-   "pad_x": 14,
-   "pad_top": 16,
-   "pad_bottom": 10,
-   "radius": 10,
-   "colour": "PANEL",
-   "alpha": 1.0
-  }
+  "margin": 24,
+  "black_code_max": 2
  },
  "inset": {
   "box": [
    96,
-   189,
+   252,
    613,
-   481
+   544
   ],
   "heading": "textbook picture",
   "heading_xy": [
    114,
-   239
+   302
   ],
   "glyph": {
    "kind": "textbook cell of shot 33 (quarter planet, one loop: up at the equator end, poleward aloft, down at the pole end, back along the surface); no text",
    "size": 72,
    "xy": [
     523,
-    203
+    266
    ]
   },
   "statements": [
@@ -106,8 +103,8 @@
     ],
     "x": 114,
     "baselines": [
-     319,
-     363
+     382,
+     426
     ],
     "cue": "lower"
    },
@@ -120,8 +117,8 @@
     ],
     "x": 114,
     "baselines": [
-     411,
-     455
+     474,
+     518
     ],
     "cue": "day"
    }
@@ -145,7 +142,12 @@
   "black_code_max": 2
  },
  "notes": [
-  "Maker's state, not accepted. The picture layer is crop and Lanczos resampling only (a reduction: 3328 source px to 1920, 1.733 source px per output px on every frame); the window moves right 128 source px over the 156 frames at a constant rate (the law of every other still drift in this lane, shot 24 included), so the planet slides left about 74 px.",
-  "The struck-through textbook lower third is inside the marked inset 'textbook picture' at the upper left, under the corner tag, in the black space beyond the limb glow on every frame. The caption is on an opaque dark panel at the lower left: the black space cannot hold the caption in two lines next to the inset (see the hand-back)."
- ]
+  "Maker's state (revision 2), not accepted. The picture layer is crop and Lanczos resampling only (a reduction: 3328 source px to 1920, 1.733 source px per output px on every frame); the window moves right 128 source px over the 156 frames at a constant rate (the law of every other still drift in this lane, shot 24 included), so the planet slides left about 74 px.",
+  "Revision 2 (root's ruling of 18 December: the caption leaves the planet): the caption is one unit with no panel, stacked in four lines (broken at spaces; '4 January 2012' and 'today's rotating Earth.' each on one line), to the right of the corner tag at the top, on the black space beyond the limb glow; the inset 'textbook picture' is under it at the left. Both are measured on every frame: the picture under the box grown by 24 px stays at code 2 or less.",
+  "Window moved: revision 1's window (x 0, y 936) cannot hold the tag, the caption and the inset on black space with their margins (an exhaustive search on a 4 px grid over the two legal line breaks found no layout); the window now starts at y 840 (96 source px, about 55 output px, higher), the smallest round move found to leave a margin above 24 px at the inset's lower right corner. Same size (3328 x 1872), same drift, never enlarged; the limb band and the west coast stay in frame. The stills review was made on revision 1's crop.",
+  "The 'day' cue is anchored to the narration's word 'day', word 720 of timing v5 (the 18th of shot 34's 21 words, 703 to 723: 'That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year.'), at 4.9333 s from the shot start; the lane's reading tail (entrance 0.25 s + 1.5 s read) starts it at 4.75 s, a forced move recorded in the retime log. 'planet' is word 709 (1.3733 s), 'not' word 715 (3.8133 s)."
+ ],
+ "rulings": {
+  "rows": "the caption is stacked in four lines to stand on the black space beyond the glow, under root's instruction of 18 December for revision 2 ('You may re-stack it over more lines'); the lane convention counts each caption line, so the rows rise from revision 1's 5 to 7 (9 baselines). Root's ruling on the rows is open."
+ }
 }

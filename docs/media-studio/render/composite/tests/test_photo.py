@@ -246,14 +246,19 @@ def spec34():
 @needs34
 def test_shot34_spec_is_ok_on_sampled_frames(spec34):
     assert X.check34(spec34, frames=[0, 77, 155]) == []
+    assert X.ruled34(spec34) and X.ruled34(spec34)[0].startswith("NOT MET")   # the rows gap is held open, visible, not passed
+    bad = clone(spec34)
+    bad["rulings"] = {}
+    assert any("text rows" in p for p in X.check34(bad, frames=[0]))
     assert spec34["frames"] == 156 and spec34["case_tag"] == "Today"
     assert X.C.sha256(X.source_path34(spec34)) == "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2"
 
 
 @needs34
 def test_shot34_window_is_the_amendments_and_never_enlarges(spec34):
-    assert X.window_box(spec34, 0) == (0.0, 936.0, 3328.0, 2808.0)
-    assert X.window_box(spec34, 155) == (128.0, 936.0, 3456.0, 2808.0)
+    assert X.window_box(spec34, 0) == (0.0, 840.0, 3328.0, 2712.0)            # revision 2: 96 source px higher than revision 1
+    assert X.window_box(spec34, 155) == (128.0, 840.0, 3456.0, 2712.0)
+    assert "source_fallback" not in spec34["photo"] and X.source_path34(spec34) == X.ROOT / spec34["photo"]["source"]
     for i in range(spec34["frames"]):
         assert X.reduction34(spec34, i) >= X.MIN_REDUCTION and abs(X.reduction34(spec34, i) - 3328 / 1920) < 1e-9
     bad = clone(spec34)
@@ -295,8 +300,26 @@ def test_shot34_caption_is_the_rights_rows_string_on_every_frame(spec34):
         bad["caption"]["text"] = s
         assert X.caption_problems34(bad), s
     bad = clone(spec34)
-    bad["caption"]["baselines"] = [900, 944]
+    bad["caption"]["baselines"] = [900, 944, 988, 1032]
     assert X.caption_problems34(bad)
+    bad = clone(spec34)
+    bad["caption"]["lines"] = ["NASA composite of", "satellite observations, 4", "January 2012 \u2014", "today's rotating Earth."]
+    assert any("one line" in p for p in X.caption_problems34(bad))
+    bad = clone(spec34)
+    bad["caption"]["x"] = 200                                               # into the corner tag's clearance
+    assert any("corner tag" in p for p in X.caption_problems34(bad))
+
+
+@needs34
+def test_shot34_credit_record_comes_from_the_rights_row(spec34):
+    rec = X.CR.PHOTO_RECORD[spec34["photo"]["sha256"]]
+    assert rec["on_screen_caption"] == spec34["caption"]["text"] == X.CR.rights_credit("nasa-bm2012-west-8000", "on_screen")
+    assert rec["credits_and_description"] == X.CR.rights_credit("nasa-bm2012-west-8000", "description") is not None
+    assert X.CR.photo_credit_problems(spec34["photo"]["sha256"], {"first": X.window_box(spec34, 0), "last": X.window_box(spec34, 155)},
+                                      spec34["caption"]["text"]) == []
+    bad = clone(spec34)
+    bad["photo"]["window"]["y0"] = 936                                      # a crop the record does not hold
+    assert X.CR.photo_credit_problems(bad["photo"]["sha256"], {"first": X.window_box(bad, 0), "last": X.window_box(bad, 155)}, bad["caption"]["text"])
 
 
 @needs34
@@ -334,9 +357,14 @@ def test_shot34_strike_highlight_and_second_statement_follow_their_cues(spec34):
 def test_shot34_inset_sits_on_black_space_beyond_the_glow(spec34):
     rep = {}
     assert X.clearance_problems34(spec34, frames=[0, 40, 80, 120, 155], report=rep) == [] and rep["worst_code"] <= spec34["inset"]["black_code_max"]
+    assert rep["caption_worst_code"] <= spec34["caption"]["black_code_max"]
+    assert "panel" not in spec34["caption"]                                  # revision 2: nothing over the planet
     bad = clone(spec34)
-    bad["inset"]["box"] = [96, 189, 900, 481]                            # into the glow
+    bad["inset"]["box"] = [96, 252, 900, 544]                            # into the glow
     assert any("glow" in p for p in X.clearance_problems34(bad, frames=[155]))
+    bad = clone(spec34)
+    bad["caption"]["x"] = 700                                                # the caption onto the limb
+    assert any("caption" in p and "glow" in p for p in X.clearance_problems34(bad, frames=[155]))
 
 
 @needs34
@@ -353,3 +381,17 @@ def test_shot34_picture_is_the_rebuilt_crop_away_from_overlays(spec34):
 @needs34
 def test_shot34_has_no_4k_still():
     assert X.main(["34", "--still4k", "/nonexistent"]) == 2
+
+
+def test_shot24_revision4_drift_runs_as_shot_23_and_no_faster(spec):
+    # R24-02: the picture moves right on screen (the window moves left), as on shot 23 before the cut, at revision 3's rate
+    b0, b1 = X.window_box(spec, 0), X.window_box(spec, int(spec["frames"]) - 1)
+    assert b1[0] < b0[0] and abs(b0[0] - b1[0]) == 384 and b0[1] == b1[1]
+    assert {b0, b1} == {(1568.0, 1524.0, 6688.0, 4404.0), (1952.0, 1524.0, 7072.0, 4404.0)}   # revision 3's windows, run in reverse
+
+
+def test_photo_encode_and_code_record():
+    assert X.ENCODER_PHOTO == "prores-hq-bpm8000" and "-bits_per_mb" in X.C.ENCODERS[X.ENCODER_PHOTO]["args"]
+    files = X.code_read([X.SPEC_PATH])["files"]
+    assert "docs/media-studio/render/composite/photo.py" in files and "docs/media-studio/render/composite/shots/shot-24.json" in files
+    assert all(len(v) == 64 for v in files.values())

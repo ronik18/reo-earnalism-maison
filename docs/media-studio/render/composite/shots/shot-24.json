@@ -41,16 +41,16 @@
   "resample": "lanczos",
   "window": {
    "w": 5120,
-   "x0": 1568,
+   "x0": 1952,
    "y0": 1524,
-   "drift_px": 384
+   "drift_px": -384
   }
  },
  "caption": {
-  "text": "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.",
+  "text": "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth.",
   "lines": [
-   "NASA photograph from the ISS, 8 May 2024 —",
-   "an orbital sunset on today’s rotating Earth."
+   "NASA photograph from the ISS, 8 May 2024 \u2014",
+   "an orbital sunset on today\u2019s rotating Earth."
   ],
   "role": "credit",
   "x": 110,
@@ -97,6 +97,7 @@
  "notes": [
   "Maker's state, not accepted. The photograph layer is crop and Lanczos resample only; everything hypothetical is inside the inset.",
   "Revision 2 (review S24-01 to S24-10): inset stripped to four things and moved into the dark top-right; 'Today' and the caption from frame 0; 'sets in the east' fades from frame 0 and is whole at 0.4 s.",
-  "Revision 3 (re-review of revision 2, all Low): the grey band rectangle is replaced by the diagram lane's text-free globe lat_globe(150, tilt 24); the heading is set at the label's own ink; 'sets in the east' is whole from frame 0; a 3840 x 2160 still is written with the globe drawn at 2x."
+  "Revision 3 (re-review of revision 2, all Low): the grey band rectangle is replaced by the diagram lane's text-free globe lat_globe(150, tilt 24); the heading is set at the label's own ink; 'sets in the east' is whole from frame 0; a 3840 x 2160 still is written with the globe drawn at 2x.",
+  "Revision 4 (re-review of revision 3: R24-01, R24-02, both Low): the window moves left (x0 1952 to 1568, the same 384 source px and 1.65 output px per frame as revision 3, so the picture moves right on screen as on shot 23 before the cut; the set of windows is revision 3's, run in reverse); the encode is ProRes 422 HQ with bits_per_mb 8000; the lossless frames are kept with their hashes and the manifest names the sha256 of every code file the build read."
  ]
 }

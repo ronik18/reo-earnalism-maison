@@ -1,0 +1,167 @@
+{
+ "shot": 57,
+ "kind": "pkgb",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "57: pole-on stopped Earth, the Moon marker on the sky ring, a trailing bulge outline (exaggerated), the Earth spin arrow starts to grow, 'direction only' label; slow crop drift (direction-manifest-v4.md row 57).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 1.2,
+   "anchor": "tides",
+   "action": "tides"
+  },
+  {
+   "t": 2.0,
+   "anchor": "begin",
+   "action": "begin"
+  }
+ ],
+ "duration": 3.4167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+  "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+  "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.492,
+      0.504
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1500,
+   700
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite",
+   "data, not a",
+   "live view or a",
+   "photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "t",
+   "c": [
+    960,
+    540
+   ],
+   "r": 530
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "t",
+   "a": 520,
+   "b": 500,
+   "lag_deg": 24.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "exag",
+   "type": "text",
+   "cue": "tides",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "exaggerated"
+   ],
+   "xy": [
+    1500,
+    330
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "spin",
+   "type": "spin",
+   "cue": "begin",
+   "done": "w:up",
+   "c": [
+    960,
+    540
+   ],
+   "r": 170,
+   "a0": 90.0,
+   "span": 250.0
+  },
+  {
+   "id": "dir",
+   "type": "text",
+   "cue": "begin",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "direction only"
+   ],
+   "xy": [
+    1500,
+    610
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "dirleader",
+   "type": "leader",
+   "cue": "begin",
+   "from": [
+    1488,
+    598
+   ],
+   "to": [
+    1135,
+    600
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 530,
+  "a0": 172,
+  "a1": 160,
+  "cue": "t"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "shot": 26,
+ "kind": "pkgb",
+ "template": "T1 Plate + T8 inset",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "26: composite label and caption \"today's lights, for place only\"; observer marker on the lit side; Sun arrow on the lit side; year clock with the upper half lit; label 'about half the year'; slow 2D drift to the left (camera left); cues t / Sun (the plan's t / sun / up / half, kept to two arrivals because the reading tail puts a text cue before its word); the labelled latitude inset is not on this clip (README, package B).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 2.0,
+   "anchor": "Sun",
+   "action": "sun"
+  }
+ ],
+ "duration": 3.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-9",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-09.png",
+  "sha256": "2294a988fc0e2ad40b9326e1aeb1d481d88d0591da5b479e6b19fc4d0b2c31bd",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-09_0001.png",
+  "sha1080_sha256": "018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87",
+  "max_zoom": 1.5,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.06,
+     "centre": [
+      0.51,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.06,
+     "centre": [
+      0.49,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   96,
+   372
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   5,
+   7
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered and",
+   "composited",
+   "from satellite",
+   "data, not a",
+   "live view or a",
+   "photograph",
+   "night side",
+   "lightened",
+   "today's lights,",
+   "for place only"
+  ]
+ },
+ "elements": [
+  {
+   "id": "clock",
+   "type": "clock",
+   "cue": "t",
+   "c": [
+    1690,
+    280
+   ],
+   "r": 72,
+   "upper": {
+    "cue": "sun",
+    "done": "w:half",
+    "colour": "#F7D46A",
+    "alpha": 0.9
+   }
+  },
+  {
+   "id": "observer",
+   "type": "marker",
+   "cue": "t",
+   "c": [
+    760,
+    470
+   ],
+   "r": 15
+  },
+  {
+   "id": "sunarrow",
+   "type": "arrow",
+   "cue": "sun",
+   "done": "w:up",
+   "from": [
+    110,
+    250
+   ],
+   "to": [
+    400,
+    250
+   ],
+   "colour": "#F7D46A",
+   "width": 10,
+   "head": 36
+  },
+  {
+   "id": "half",
+   "type": "text",
+   "cue": "sun",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "about half",
+    "the year"
+   ],
+   "xy": [
+    1590,
+    428
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

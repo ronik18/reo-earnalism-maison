@@ -187,9 +187,38 @@ PHOTO_RECORD = {
         "on_screen_caption": PHOTO_CAPTION,
         # the archive's own credit line, required in the film's credits and in the description (not on screen)
         "credits_and_description": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-        "boxes": {"first": [1568, 1524, 6688, 4404], "last": [1952, 1524, 7072, 4404]},
+        # revision 4: the window runs right to left (the picture moves right on screen, as on shot 23 before the cut)
+        "boxes": {"first": [1952, 1524, 7072, 4404], "last": [1568, 1524, 6688, 4404]},
         "forbidden_on_shot": ["view from a point 400 km above 5 N, held still", BASIS_CREDIT, CLOUDS, STARS, COMPOSITE, LIGHTS, NIGHT],
     },
+}
+
+
+# The composite of shot 34 (owner approval 18 December 2026, section N; contract v4 R-E8). Its two credit lines are read by code from
+# the rights row (production/audiovisual/earth-stops/rights/assets.json, nasa-bm2012-west-8000), never typed here: the on-screen
+# caption and the description credit. A missing row leaves both None, so photo.py --check refuses the shot (fail closed).
+RIGHTS_ASSETS = __import__("pathlib").Path(__file__).resolve().parents[4] / "production/audiovisual/earth-stops/rights/assets.json"
+
+
+def rights_credit(row_id: str, placement: str):
+    import json
+    try:
+        rows = json.loads(RIGHTS_ASSETS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    rows = rows if isinstance(rows, list) else rows.get("assets", rows.get("rows", []))
+    row = next((r for r in rows if isinstance(r, dict) and r.get("id") == row_id), None)
+    texts = [c["text"] for c in (row or {}).get("required_credits", []) if c.get("placement") == placement]
+    return texts[0] if len(texts) == 1 else None
+
+
+PHOTO_RECORD["a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2"] = {
+    "id": "nasa-bm2012-west-8000", "rights_row": "nasa-bm2012-west-8000", "size": [8000, 8000], "observed": "2012-01-04",
+    "on_screen_caption": rights_credit("nasa-bm2012-west-8000", "on_screen"),
+    "credits_and_description": rights_credit("nasa-bm2012-west-8000", "description"),
+    # shot 34 revision 2: the 3328 x 1872 window at y 840, moved right 128 source px over the shot
+    "boxes": {"first": [0, 840, 3328, 2712], "last": [128, 840, 3456, 2712]},
+    "forbidden_on_shot": [BASIS_CREDIT, CLOUDS, STARS, COMPOSITE, LIGHTS, NIGHT],
 }
 
 

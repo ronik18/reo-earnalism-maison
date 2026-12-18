@@ -1,0 +1,154 @@
+{
+ "shot": 46,
+ "kind": "pkgb",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "46: the water follows the Moon, the Sun's tides ignored; lower third 'assumes the water follows the Moon, ignores the Sun's tides'; Moon marker advances round the sky ring and the bulge outlines follow it; at 'ignores' the words 'ignores the Sun's tides' and a dashed Sun marker struck through; slow 2D pull toward the Moon side (direction-manifest-v4.md row 46).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "That",
+   "action": "that"
+  },
+  {
+   "t": 1.6,
+   "anchor": "follows",
+   "action": "follows"
+  },
+  {
+   "t": 3.6,
+   "anchor": "ignores",
+   "action": "ignores"
+  }
+ ],
+ "duration": 4.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+  "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+  "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.488,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1500,
+   700
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite",
+   "data, not a",
+   "live view or a",
+   "photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "that",
+   "c": [
+    960,
+    540
+   ],
+   "r": 530
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "that",
+   "a": 514,
+   "b": 503,
+   "lag_deg": 0.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "capA",
+   "type": "text",
+   "cue": "that",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "assumes the",
+    "water follows",
+    "the Moon,"
+   ],
+   "xy": [
+    96,
+    636
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "capB",
+   "type": "text",
+   "cue": "ignores",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ignores the",
+    "Sun's tides"
+   ],
+   "xy": [
+    96,
+    826
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "sunmark",
+   "type": "sunmark",
+   "cue": "ignores",
+   "c": [
+    1640,
+    250
+   ],
+   "r": 34
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 530,
+  "a0": 222,
+  "a1": 152,
+  "cue": "follows"
+ }
+}

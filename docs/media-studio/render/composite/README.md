@@ -507,3 +507,84 @@ below legal black is refused (`pre_encode_black_problems`, run on every frame of
 (total and the per-frame maximum), the minimum luma and the worst frame's share outside 20 to 984 are still reported for every clip
 (`legal_black_report`, in `limb_measure.py`). The two clips are re-encoded from the same pre-encode frames with `-bits_per_mb 8000` on prores_ks
 (encoder `prores-hq-bpm8000`: same profile, pixel format and tags), which lowers the ringing beside text.
+
+## Shot 34 on NASA's 2012 composite of satellite observations (18 December 2026)
+
+`photo.py` (with `shots/shot-34.json`, `photo_measure.py`, `tests/test_photo.py`, `credits.PHOTO_RECORD`) builds shot 34 (S40, 156 frames of
+timing v5) on NASA's composite of Suomi NPP VIIRS observations of 4 January 2012 (rights row `nasa-bm2012-west-8000`; owner approval of
+18 December 2026, section N; direction-manifest-v4 amendment 8; contract v4 rows R-E8, R-E5, R-ref-R04). The source is the private media at
+`production/audiovisual/earth-stops/media/shot34-composite/bluemarbleearth_npp_8000.jpg` (8000 x 8000, sha256 a2d98cb0...), or
+`$SHOT34_SOURCE` on another host; its hash is checked. Run with `python -I`.
+`photo.py 34 --check | --out DIR | --integrity`; `--still4k` is refused (a 3328 px window would be enlarged at 3840, amendment 8 item 8).
+
+- Picture: crop and Lanczos reduction only. A 3328 x 1872 window at (0, 840) moves right 128 source px at a constant rate (the lane's still
+  drift law); 1.7333 source px per output px on every frame. `--check` refuses any other operation or field on the photo.
+- Caption: the rights row's on-screen credit, read by code, word for word, in four lines broken at spaces ('4 January 2012' and "today's
+  rotating Earth." each on one line), credit role (32 px cap, 6.5 px at 390 px wide), no panel, to the right of the corner tag 'Today'.
+- Inset 'textbook picture' (the textbook cell of shot 33 as a mark) under the caption, on screen from the cut: 'a picture of a planet heated
+  as ours is today', highlighted on 'planet' (word 709), struck on 'not' (word 715), then 'a day that lasts a year: not that picture'
+  (anchored on 'day', word 720, started 0.18 s early by the reading tail; a recorded forced move).
+- Black space: the caption unit and the inset, each grown by 24 px, lie on picture code 2 or less (of 255) on every frame
+  (`clearance_problems34`). Nothing is drawn over the disc or the limb glow.
+- Credit record: keyed to the source sha256 and the crop boxes; both credit lines are read from the rights row, the description credit is
+  not shown on screen.
+- Integrity: every pixel whose overlay alpha is zero equals the picture rebuilt from the source (0 differing pixels over 156 frames). Encode:
+  ProRes 422 HQ (`prores-hq`, as shot 24), BT.709, tv range; the lane's legal-range rule (no overlay pixel below Y 64 before encoding; EBU
+  R 103 on the clip) is applied by the build and by `photo_measure.py`.
+- Measure: `photo_measure.py CLIP --shot 34 --frames DIR --small CLIP390 --out JSON --sheet DIR --name NAME --cut33 MP4 --cut35 MP4`
+  (defect boxes D1 to D5 of the matched-view review are carried through the source to the current window).
+
+### Shot 34 revision 2 (18 December 2026, root's ruling: the caption leaves the planet)
+
+- Revision 1 set the caption on an opaque panel over the lower-left limb. Revision 2 sets it, without a panel, on the black space at the top
+  right of the corner tag; the inset moves under it (box 96,252 to 613,544).
+- At revision 1's window (y 936) no layout holds the tag, the caption and the inset on black space with their margins (exhaustive search on
+  a 4 px grid over both legal line breaks). The window moved 96 source px up (y 840; about 55 output px); same size, drift and reduction. The
+  stills review was made on revision 1's crop. Defect boxes D3 and D4 now lie partly below the frame.
+  Root accepted the move: the R04 still attributes are judged again on the finished shot by the independent reviewer, so the
+  stills review of revision 1's crop is not relied on for this framing.
+- Measured on all 156 frames: caption worst code 1, smallest margin still black 72 px; inset worst code 1, smallest margin still black 32 px
+  (frame 147). Picture rebuilt: 0 differing pixels.
+- Rows: 9 by baseline, 7 by the lane convention (each caption line counts), over the 5 allowed. Held open in the spec (`rulings`), printed by
+  `--check` and written to the manifest. Root does not waive the rule: the entry stays held open and the independent reviewer of the
+  finished shot judges crowding at 1920 and at 390. Words on screen: 33 (accepted by root).
+
+### Shot 34 revision 2b (18 December 2026): the same frames, encoded with `prores-hq-bpm8000`
+
+- `photo.py 34 --out DIR --reuse-frames REV2_FRAMES` renders every frame, requires it to equal revision 2's PNG pixel for pixel, writes
+  the same frame-hash list and encodes those PNGs with ProRes 422 HQ at `-bits_per_mb 8000` (`ENCODER_PHOTO`, the entry that closed
+  the encode defect beside text on shots 23 and 56). No pixel of any frame changes.
+- `photo_measure.py ... --same-as REV2_HASHES --compare REV2_MOV` proves the frame-hash lists equal and measures both encodes of the
+  same frames with the same code (`encode_side_by_side`: picture difference, regions, text, the black beside the caption, legal range
+  and where the pixels below Y 64 lie). The manifest names the sha256 of every code file the build read (`code_read`).
+
+### Shot 24 revision 4 (18 December 2026, after the re-review of revision 3: R24-01 and R24-02, both Low)
+
+- R24-02: the window now runs from x 1952 to x 1568 (revision 3's windows in reverse), so the picture moves right on screen at
+  1.65 px per frame, the direction of shot 23 before the cut (0.63 px per frame) and no faster than revision 3. The set of windows is
+  revision 3's, so the window stays in the source and the clearances are taken over the same pictures; `--check` passes on every
+  frame. The credit record's crop boxes are swapped to match.
+- R24-01: encoded with `prores-hq-bpm8000`; `photo_measure.py CLIP --frames DIR --compare PLAIN_MOV` sets it beside a plain
+  `prores-hq` encode of the same frames (the black beside the caption: 8 x 8 block lifts, pixel lifts, pixels below Y 64).
+- Evidence that lasts: the 88 lossless PNG frames are kept with `shot-24.frames.sha256`, every frame record carries its PNG and RGB
+  sha256, and the manifest names the sha256 of every code file the build read. The 390 px copy is written by the build.
+- Nothing else changes: caption, 'Today', inset, labels and timing as revision 3.
+
+### Shot 56, revision 2c (overlay-only; after the re-review of revision 2b)
+
+The plate windows, the push, the grade and the encoder entry (`prores-hq-bpm8000`) are unchanged; only overlays change, and the frame hashes away
+from them equal revision 2b's.
+
+- One named constant, `limbshots.VISIBLE_LUMA_8BIT = 6`, is the floor of the 24 px rule (root's ruling, 18 December 2026): the 8-bit luma of the plate
+  window at 6 of 255, worst frame of the shot, for every opaque panel and for the inset's glyphs and leaders. The check, the test and
+  `limb_clearance.py` use it, with the exact Euclidean distance (`box_distance`). The earlier floor was 6/255 of linear luminance, which lies much
+  nearer the bright limb. The caption, the credit unit and 'west' sit on the dark ground or at the Sun inside the faint glow by design and keep the
+  earlier measure and the contrast check; their distances at the new floor are reported by `limb_clearance.py`. Shot 23's stored layout (revision 2b,
+  taken as the clip) and shot 24's are not re-made: `limb_clearance.py 23` and `24` report their numbers for the record only.
+- Shot 56's inset is now a small panel with the globe and 'schematic', and two separate statements outside it, each tied by a leader that starts on
+  the part it names: 'at some longitudes, depends on how Earth stopped' from the hatched cap, and 'rises in the western half of the horizon' (the plan's
+  'western half of the horizon' with 'rises in') from the band. The statements are 50 px apart in line pitch and more than 20 px apart between them.
+- The credit unit is set in the 'credit' role (32 px cap, 6.5 px at 390 px wide).
+- The year clock carries no label ('a year' would make six text rows, over R7's five), and 'equator' is not added for the same reason.
+- Each pre-encode frame's sha256 is stored in the frame record (`pre_encode_frame_sha256`), and the manifest names the sha256 of every code file of
+  the render tree that the build imported (`code_files_read_by_the_build`) and of the frame-records file.

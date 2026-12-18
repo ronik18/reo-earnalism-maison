@@ -1,0 +1,106 @@
+{
+ "shot": 27,
+ "kind": "pkgb",
+ "template": "T1 Plate + T8 inset",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "27: night side with city lights, the same composite label and caption plus 'night side lightened'; year clock, its lower half lights for 'down for the other half'; slow 2D drift to the right (direction-manifest-v4.md row 27; amendments 3 and 7).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 0.4,
+   "anchor": "down",
+   "action": "down"
+  }
+ ],
+ "duration": 1.7083,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-10",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-10.png",
+  "sha256": "73d7ca4447eccf17572a4ce53308931da6bef3cadc29e8a9cdb430aa341c8627",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-10_0001.png",
+  "sha1080_sha256": "7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca",
+  "max_zoom": 1.5,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.512,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   96,
+   372
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   5,
+   7
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered and",
+   "composited",
+   "from satellite",
+   "data, not a",
+   "live view or a",
+   "photograph",
+   "night side",
+   "lightened",
+   "today's lights,",
+   "for place only"
+  ]
+ },
+ "elements": [
+  {
+   "id": "clock",
+   "type": "clock",
+   "cue": "t",
+   "c": [
+    1650,
+    300
+   ],
+   "r": 72,
+   "upper": {
+    "const": 1.0,
+    "colour": "#F7D46A",
+    "alpha": 0.55
+   },
+   "lower": {
+    "cue": "down",
+    "done": "w:half.",
+    "colour": "#8FA6BF",
+    "alpha": 0.95
+   }
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

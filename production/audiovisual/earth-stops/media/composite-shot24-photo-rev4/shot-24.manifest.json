@@ -1,0 +1,156 @@
+{
+ "shot": 24,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/shot-24.mov",
+ "clip_sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32",
+ "frames": 88,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 218.1,
+ "source": {
+  "path": "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg",
+  "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+  "size": [
+   8256,
+   5504
+  ]
+ },
+ "crop_boxes": {
+  "first": [
+   1952.0,
+   1524.0,
+   7072.0,
+   4404.0
+  ],
+  "last": [
+   1568.0,
+   1524.0,
+   6688.0,
+   4404.0
+  ]
+ },
+ "photo_ops": [
+  "crop",
+  "resample"
+ ],
+ "resample": "lanczos",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-24.json",
+  "sha256": "779f71d1b55a965ef42d943c13984a4ed0830043df7e87756e8af1ee3aa9f528"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "set",
+   "t": 0.1883,
+   "word_t": 0.1883
+  },
+  {
+   "action": "come",
+   "t": 1.4683,
+   "word_t": 1.4683
+  },
+  {
+   "action": "year",
+   "t": 3.0683,
+   "word_t": 3.0683
+  }
+ ],
+ "caption": "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth.",
+ "credit_record": {
+  "id": "ISS071-E-067117",
+  "credits_and_description": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+ },
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "ffmpeg_args": [
+   "-c:v",
+   "prores_ks",
+   "-profile:v",
+   "3",
+   "-pix_fmt",
+   "yuv422p10le",
+   "-vendor",
+   "apl0",
+   "-bits_per_mb",
+   "8000"
+  ],
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "clip_390": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/shot-24-390.mp4",
+ "clip_390_sha256": "a9132e7eac9de252e73d08d4c10c9976ecb357c052cf826b0f850652b9f52628",
+ "frames_dir": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/frames",
+ "frame_hashes": {
+  "path": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/shot-24.frames.sha256",
+  "sha256": "06165817bfc926792d17db6a508573334a31e4a4388f7eb5ae0ee8398b91269b"
+ },
+ "code": {
+  "git_head": "db3fded82aeaae60ad44725834a83f7bb725dc72",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "f5cbe4a90c0f70e430905babe90020a9d4234df6c06e68b1f36f48350f834886",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_clearance.py": "b54e52ce7069b19f16918de398d9cd31dd0f930c649a381e6c4463eb85f652f8",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "dbcc58c8fae32a35ab8aa9e7a4966445157d748a26ac99a7b055890f212bfd12",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+   "docs/media-studio/render/composite/photo_measure.py": "8b5fcd0ac77254e97d3c1b060ca8a2394f2d55d11a40f9a0de4af0e8d65e7554",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "code_read": {
+  "git_head": "db3fded82aeaae60ad44725834a83f7bb725dc72",
+  "note": "sha256 of each file as read by this build; nothing was edited between the build and the hand-back",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "f5cbe4a90c0f70e430905babe90020a9d4234df6c06e68b1f36f48350f834886",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limbshots.py": "dbcc58c8fae32a35ab8aa9e7a4966445157d748a26ac99a7b055890f212bfd12",
+   "docs/media-studio/render/composite/photo.py": "45e357437d5f0cf8ec95bda2579a7580c222c953041db112fa9d9a283c6e8185",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/composite/shots/shot-24.json": "779f71d1b55a965ef42d943c13984a4ed0830043df7e87756e8af1ee3aa9f528",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+   "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+   "docs/media-studio/render/vector/limbparts.py": "2c3dd0864c44309edaae860177b3709072ef5936ffca67568209b09a9b6c56bd",
+   "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "production/audiovisual/earth-stops/rights/assets.json": "d522bd374152cb55d3f401513386bb8242a072b3d8931c105926d99dca921903",
+   "production/audiovisual/earth-stops/timing/timing-v5.json": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+  }
+ },
+ "frame_records": {
+  "count": 88,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "words_on_screen": 26,
+  "rows": {
+   "baselines": 5,
+   "convention": 5
+  }
+ }
+}

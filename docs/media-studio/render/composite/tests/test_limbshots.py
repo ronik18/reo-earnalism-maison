@@ -149,3 +149,42 @@ def test_pre_encode_overlay_pixel_below_legal_black_is_refused():
 def test_encoder_is_prores_422_hq_with_the_finer_quantiser():
     e = L.C.ENCODERS[L.ENCODER]["args"]
     assert e[e.index("-profile:v") + 1] == "3" and e[e.index("-pix_fmt") + 1] == "yuv422p10le" and e[e.index("-bits_per_mb") + 1] == "8000"
+
+
+def test_visible_floor_is_one_named_constant_at_8_bit_luma_6():
+    assert L.VISIBLE_LUMA_8BIT == 6
+    ph = np.zeros((20, 20, 3), np.uint8)
+    ph[5, 5] = (6, 6, 6)
+    ph[10, 10] = (5, 5, 5)
+    v = L.visible_mask(ph)
+    assert v[5, 5] and not v[10, 10]                      # 6 of 255 is visible, 5 is not
+    assert L.box_distance(v, (5, 12, 8, 14), limit=50) == 7.0
+    assert L.box_distance(v, (0, 0, 19, 19), limit=50) == 0.0
+
+
+def test_panel_and_free_statements_clear_the_6_of_255_edge_on_the_worst_frame():
+    spec = L.load(56)
+    n = int(spec["frames"])
+    assert L.placement_problems(spec, frames=[0, n // 2, n - 1]) == []
+    bad = clone(spec)
+    b = bad["inset"]["box"]
+    bad["inset"]["box"] = [b[0], b[1], b[2], b[3] + 60]    # a taller panel runs into the faint top of the atmosphere
+    assert any("inset panel" in p for p in L.placement_problems(bad, frames=[n - 1]))
+
+
+def test_two_separate_statements_each_with_a_leader_from_the_globe():
+    s = L.load(56)
+    ins = s["inset"]
+    assert {lb["s"] for lb in ins["labels"]} == {"A", "B"} == {ld["s"] for ld in ins["leaders"]}
+    assert [lb["text"] for lb in ins["labels"]] == L.INSET_LABELS_56
+    bad = clone(s)
+    bad["inset"]["leaders"] = bad["inset"]["leaders"][:1]
+    assert any("one leader" in p for p in L.placement_problems(bad, frames=[0]))
+    bad = clone(s)
+    bad["inset"]["leaders"][0]["from"] = [600, 600]
+    assert any("does not start on the globe" in p for p in L.placement_problems(bad, frames=[0]))
+
+
+def test_credit_unit_is_at_least_6_px_cap_at_390():
+    s = L.load(56)
+    assert s["unit"]["role"] == "credit" and L.P.cap_px("credit") * 390 / 1920 >= 6.0

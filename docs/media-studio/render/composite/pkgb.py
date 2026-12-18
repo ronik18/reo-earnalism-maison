@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Package B: shots 26, 27, 46 and 57 on the round-8g plates (PL-9, PL-10, PL-6) at 4K (contract v3; amendments 1, 3, 6, 7).
+
+  pkgb.py N --check | --out DIR | --integrity | --report | --still DIR --frame F      (N = 26, 27, 46 or 57; run with python -I)
+
+The picture layer is the 3840 x 2160 plate cut by a window (zoom 1.0 to 1.1 and a centre, so a plate pixel is never enlarged at 1080
+delivery) and resampled with Lanczos to 1920 x 1080, and nothing else: no finish, no shadow, no bloom, no grain, no dither. The overlays
+(corner tag, the credit unit, captions, labels, markers, arrows, the year clock, the sky ring with the Moon marker and the tidal-bulge
+outlines) are drawn on a 2x canvas and composited with straight alpha; where an overlay's alpha is zero the frame is the plate's own
+resampled pixel exactly (`integrity`). This module reuses the picture-layer, clearance and legal-black functions of limbshots.py (read
+only) and the lane's encoder entry; no code of the other lanes is changed. Maker's state: engineering clips, not accepted shots.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "vector"))
+sys.path.insert(0, str(HERE))
+import limbshots as L      # noqa: E402  (this lane, read only: picture layer, clearance floor, legal-black rules, encoder name)
+import photo as X          # noqa: E402
+import composite as C      # noqa: E402
+import credits as CR       # noqa: E402
+import pictures as P       # noqa: E402
+import rules as RU         # noqa: E402
+import tokens as K         # noqa: E402
+
+ROOT = C.ROOT
+W, H, FPS = C.W, C.H, C.FPS
+S2 = 2
+CLEAR = 24
+SHOTS = (26, 27, 46, 57)
+PLATES = {"PL-9": "9", "PL-10": "10", "PL-6": "6"}
+CAP_390 = 390 / 1920
+RING_Y = (200, 929)       # the sky ring is drawn only between the corner tag's rows and the caption zone
+
+
+def spec_path(n):
+    return HERE / "shots" / f"shot-{n:02d}.json"
+
+
+def load(n: int) -> dict:
+    L.register_roles()
+    raw = json.loads(spec_path(n).read_text(encoding="utf-8"))
+    stub = [{"type": "text", "cue": e["cue"]} for e in raw["elements"] if e.get("text_cue") and e.get("cue")]
+    r2 = dict(raw, elements=stub)
+    timing = C.RT.load_timing(C.TIMING)
+    s = RU.retime_spec(r2, timing, C.sha256(C.TIMING), Path(C.TIMING).name)
+    row = next(r for r in timing["shots"] if r["shot"] == s["shot"])
+    w0 = row["first_word"] - 1
+    s["shot_words"] = [[timing["words"]["text"][w0 + j], round(timing["words"]["start_s"][w0 + j] - row["start_frame"] / FPS, 4)] for j in range(row["words"])]
+    for k, v in raw.items():
+        if k not in s or k in ("plate", "unit", "elements", "notes", "kind", "plates", "plan_text", "strings", "ring", "plan_row"):
+            s[k] = v
+    return s
+
+
+def cue(spec, a):
+    return None if a is None else C.cue_time(spec, a)
+
+
+def word_t(spec, action) -> float:
+    if action.startswith("w:"):                     # a word of the shot's narration, by its text (first match), from timing v5
+        return float(next(t for w, t in spec["shot_words"] if RU.RT.norm(w) == RU.RT.norm(action[2:])))
+    c = next(c for c in spec["cues"] if c["action"] == action)
+    return float(c.get("word_t") if c.get("word_t") is not None else c["t"])
+
+
+def fade(spec, action, t):
+    return 1.0 if action is None else X.ease_in(t, cue(spec, action))
+
+
+def sweep(spec, a0, a1, t):
+    """0 to 1 from cue a0's time to the word of cue a1 (or the shot's end when a1 is 'end')."""
+    t0 = cue(spec, a0)
+    t1 = int(spec["frames"]) / FPS if a1 == "end" else word_t(spec, a1)
+    return P.ease((t - t0) / max(t1 - t0, 1e-6))
+
+
+# ------------------------------------------------------------------ geometry
+def _pol(c, r, deg):
+    return (c[0] + r * math.cos(math.radians(deg)), c[1] - r * math.sin(math.radians(deg)))   # deg: counter-clockwise on screen from +x
+
+
+def moon_angle(spec, t) -> float:
+    m = spec["ring"]
+    return m["a0"] + (m["a1"] - m["a0"]) * sweep(spec, m["cue"], "end", t) if m.get("cue") else m["a0"]
+
+
+def ring_points(spec, a0=0, a1=360, n=720):
+    r = spec["ring"]
+    pts = []
+    for k in range(n + 1):
+        p = _pol(r["c"], r["r"], a0 + (a1 - a0) * k / n)
+        pts.append(p)
+    return pts
+
+
+def inside_band(p) -> bool:
+    return RING_Y[0] <= p[1] <= RING_Y[1]
+
+
+def runs(pts, keep):
+    cur, out = [], []
+    for p in pts:
+        if keep(p):
+            cur.append(p)
+        elif cur:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ------------------------------------------------------------------ drawing helpers (2x canvas, each primitive on its own tile)
+def tile(cv, box, fn, pad=16):
+    x0, y0 = max(0, int(math.floor(box[0])) - pad), max(0, int(math.floor(box[1])) - pad)
+    x1, y1 = min(W, int(math.ceil(box[2])) + pad), min(H, int(math.ceil(box[3])) + pad)
+    if x1 <= x0 or y1 <= y0:
+        return
+    tl = Image.new("RGBA", (S2 * (x1 - x0), S2 * (y1 - y0)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tl, "RGBA")
+
+    def q(p):
+        return ((p[0] - x0) * S2, (p[1] - y0) * S2)
+    fn(d, q)
+    cv.alpha_composite(tl, dest=(S2 * x0, S2 * y0))
+
+
+def col(c, a):
+    return P.hexrgb(c) + (int(round(255 * min(max(a, 0.0), 1.0))),)
+
+
+def poly(cv, pts, colour, a, width, dash=None, closed=False):
+    if a <= 0.003 or len(pts) < 2:
+        return
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    box = (min(xs) - width, min(ys) - width, max(xs) + width, max(ys) + width)
+
+    def fn(d, q):
+        c = col(colour, a)
+        seg = list(pts) + ([pts[0]] if closed else [])
+        if not dash:
+            d.line([q(p) for p in seg], fill=c, width=int(width * S2), joint="curve")
+            for p in (seg[0], seg[-1]):
+                x, y = q(p)
+                d.ellipse([x - width * S2 / 2, y - width * S2 / 2, x + width * S2 / 2, y + width * S2 / 2], fill=c)
+            return
+        on, off = dash
+        acc, draw = 0.0, True
+        cur = [seg[0]]
+        for p0, p1 in zip(seg, seg[1:]):
+            ln = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+            pos = 0.0
+            while pos < ln:
+                step = min((on if draw else off) - acc, ln - pos)
+                pos += step
+                acc += step
+                f = pos / max(ln, 1e-9)
+                pt = (p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f)
+                if draw:
+                    cur.append(pt)
+                if acc >= (on if draw else off) - 1e-9:
+                    if draw and len(cur) > 1:
+                        d.line([q(u) for u in cur], fill=c, width=int(width * S2))
+                    cur = [pt]
+                    draw = not draw
+                    acc = 0.0
+        if draw and len(cur) > 1:
+            d.line([q(u) for u in cur], fill=c, width=int(width * S2))
+    tile(cv, box, fn)
+
+
+def disc(cv, c, r, fill, a, outline=None, ow=3):
+    if a <= 0.003:
+        return
+
+    def fn(d, q):
+        x, y = q(c)
+        if fill:
+            d.ellipse([x - r * S2, y - r * S2, x + r * S2, y + r * S2], fill=col(fill, a))
+        if outline:
+            d.ellipse([x - r * S2, y - r * S2, x + r * S2, y + r * S2], outline=col(outline, a), width=int(ow * S2))
+    tile(cv, (c[0] - r, c[1] - r, c[0] + r, c[1] + r), fn)
+
+
+def arrow(cv, p0, p1, colour, a, width=10, head=34, grow=1.0):
+    if a <= 0.003 or grow <= 0.003:
+        return
+    tip = (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)
+    ang = math.atan2(tip[1] - p0[1], tip[0] - p0[0])
+    hl = min(head, math.hypot(tip[0] - p0[0], tip[1] - p0[1]))
+    base = (tip[0] - hl * math.cos(ang), tip[1] - hl * math.sin(ang))
+    wing = hl * 0.62
+    pa = (base[0] + wing * math.sin(ang), base[1] - wing * math.cos(ang))
+    pb = (base[0] - wing * math.sin(ang), base[1] + wing * math.cos(ang))
+    poly(cv, [p0, base], colour, a, width)
+
+    def fn(d, q):
+        d.polygon([q(tip), q(pa), q(pb)], fill=col(colour, a))
+    tile(cv, (min(tip[0], pa[0], pb[0], p0[0]) - 2, min(tip[1], pa[1], pb[1], p0[1]) - 2, max(tip[0], pa[0], pb[0], p0[0]) + 2, max(tip[1], pa[1], pb[1], p0[1]) + 2), fn)
+
+
+def clock(cv, e, spec, t):
+    """A year clock: one disc, the upper half and the lower half each filled by its own sweep (left tip round to the right tip)."""
+    c = e["c"]
+    r = e["r"]
+    a = fade(spec, e.get("cue"), t)
+    if a <= 0.003:
+        return
+    disc(cv, c, r + 6, K.BG, a * 0.92, K.LINE, 3)
+    for half in ("upper", "lower"):
+        h = e.get(half)
+        if not h:
+            continue
+        s = h["const"] if "const" in h else sweep(spec, h["cue"], h["done"], t)
+        if s <= 0.003:
+            continue
+        sgn = 1 if half == "upper" else -1
+        n = max(2, int(120 * s))
+        pts = [(c[0] - r * math.cos(math.radians(180 * s * k / n)), c[1] - sgn * r * math.sin(math.radians(180 * s * k / n))) for k in range(n + 1)]
+        # a pie from the left tip: the wedge between the horizontal diameter's left half and the sweeping radius
+        wedge = [tuple(c)] + pts
+        xs = [p[0] for p in wedge]
+        ys = [p[1] for p in wedge]
+
+        def fn(d, q, wedge=wedge, hc=h["colour"], aa=a * h.get("alpha", 1.0)):
+            d.polygon([q(p) for p in wedge], fill=col(hc, aa))
+        tile(cv, (min(xs), min(ys), max(xs), max(ys)), fn)
+    poly(cv, [(c[0] - r, c[1]), (c[0] + r, c[1])], K.LINE, a, 2)
+
+
+def ellipse_pts(c, a_, b_, rot_deg, n=240):
+    out = []
+    cr, sr = math.cos(math.radians(rot_deg)), math.sin(math.radians(rot_deg))
+    for k in range(n + 1):
+        th = 2 * math.pi * k / n
+        x, y = a_ * math.cos(th), b_ * math.sin(th)
+        out.append((c[0] + x * cr + y * sr, c[1] - x * sr + y * cr))
+    return out
+
+
+# ------------------------------------------------------------------ the overlay of one frame
+def text_prims(spec: dict, t: float) -> list:
+    out = []
+    tg = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
+    out.append(dict(tg, part="tag"))
+    u = spec["unit"]
+    lead = P.CAP[u["role"]] / 0.727 * u.get("lead_k", 1.15)
+    gaps = list(u.get("gap_after", []))
+    for j, ln in enumerate(u["lines"]):
+        extra = u.get("gap_px", 18) * sum(1 for g in gaps if g < j)
+        out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + extra), K.INK2, 1.0, unit=True), part="unit"))
+    for e in spec["elements"]:
+        if e["type"] != "text":
+            continue
+        a = fade(spec, e.get("cue"), t)
+        lead = P.CAP[e["role"]] / 0.727 * e.get("lead_k", 1.2)
+        for j, ln in enumerate(e["lines"]):
+            out.append(dict(X._prim(f"{e['id']}{j}", ln, e["role"], (e["xy"][0], e["xy"][1] + j * lead), e.get("colour", K.INK), a), part="text", eid=e["id"]))
+    return out
+
+
+def canvas(spec: dict, i: int) -> Image.Image:
+    t = i / FPS
+    cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
+    ring = spec.get("ring")
+    for e in spec["elements"]:
+        ty = e["type"]
+        a = fade(spec, e.get("cue"), t)
+        if ty == "clock":
+            clock(cv, e, spec, t)
+        elif ty == "marker":
+            c = tuple(e["c"])
+            disc(cv, c, e["r"] + 4, K.BG, a * 0.9)
+            disc(cv, c, e["r"], None, a, K.INK, 4)
+            disc(cv, c, e["r"] * 0.38, K.INK, a)
+        elif ty == "arrow":
+            g = sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
+            arrow(cv, tuple(e["from"]), tuple(e["to"]), e["colour"], 1.0 if e.get("done") else a, e.get("width", 10), e.get("head", 34), g if e.get("done") else 1.0)
+        elif ty == "ring":
+            ring = e
+            pts = ring_points(spec, 0, 360, 900)
+            for run in runs(pts, inside_band):
+                poly(cv, run, K.LINE, a * 0.9, 3, dash=(18, 12))
+            m = moon_angle(spec, t)
+            mp = _pol(ring["c"], ring["r"], m)
+            disc(cv, mp, 24, K.BG, a * 0.9)
+            disc(cv, mp, 19, K.INK2, a, K.INK, 2)
+        elif ty == "bulge":
+            m = moon_angle(spec, t) - e.get("lag_deg", 0.0)
+            pts = ellipse_pts(spec["ring"]["c"], e["a"], e["b"], m)
+            poly(cv, pts, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
+        elif ty == "sunmark":
+            c = tuple(e["c"])
+            poly(cv, [(c[0] + e["r"] * math.cos(2 * math.pi * k / 120), c[1] + e["r"] * math.sin(2 * math.pi * k / 120)) for k in range(121)],
+                 K.SUN, a, 4, dash=(12, 9))
+            for k in range(8):
+                ang = 2 * math.pi * k / 8
+                poly(cv, [(c[0] + (e["r"] + 7) * math.cos(ang), c[1] + (e["r"] + 7) * math.sin(ang)), (c[0] + (e["r"] + 19) * math.cos(ang), c[1] + (e["r"] + 19) * math.sin(ang))], K.SUN, a, 4)
+            s = sweep(spec, e["cue"], e["done"], t) if e.get("done") else a
+            poly(cv, [(c[0] - e["r"] - 14, c[1] + e["r"] + 14), (c[0] - e["r"] - 14 + 2 * (e["r"] + 14) * min(max(s, 0), 1), c[1] + e["r"] + 14 - 2 * (e["r"] + 14) * min(max(s, 0), 1))], K.INK, a, 6)
+        elif ty == "spin":
+            s = sweep(spec, e["cue"], e["done"], t)
+            if s > 0.003:
+                c, r = tuple(e["c"]), e["r"]
+                a0 = e.get("a0", 90.0)
+                span = e["span"] * s
+                pts = [_pol(c, r, a0 + span * k / 80) for k in range(81)]
+                poly(cv, pts, K.BG, 0.9 * min(1, s * 4), 16)
+                poly(cv, pts, K.SKY, min(1, s * 4), 10)
+                tp = pts[-1]
+                ang = math.radians(a0 + span)
+                tx, ty_ = -math.sin(ang), -math.cos(ang)         # counter-clockwise tangent in screen coordinates
+                px, py = math.cos(ang), math.sin(ang)
+                hl, wing = 38, 24
+                tipx, tipy = tp[0] + tx * 8, tp[1] + ty_ * 8
+                tri = [(tipx, tipy), (tipx - tx * hl + px * wing, tipy - ty_ * hl - py * wing), (tipx - tx * hl - px * wing, tipy - ty_ * hl + py * wing)]
+                tile(cv, (min(p[0] for p in tri), min(p[1] for p in tri), max(p[0] for p in tri), max(p[1] for p in tri)),
+                     lambda d, q, tri=tri, aa=min(1, s * 4): d.polygon([q(p) for p in tri], fill=col(K.SKY, aa)))
+        elif ty == "leader":
+            poly(cv, [tuple(e["from"]), tuple(e["to"])], K.INK, a, 3)
+            disc(cv, tuple(e["from"]), 5, K.INK, a)
+    lay = P.Layer()
+    for p in text_prims(spec, t):
+        lay.draw(p)
+    cv.alpha_composite(lay.marks)
+    cv.alpha_composite(lay.hud)
+    return cv
+
+
+def render_frame(spec, i, want=False):
+    ph = L.plate_layer(spec, i)
+    fr, a = X.composite_over(ph, canvas(spec, i), 2)
+    return (fr, a, ph) if want else fr
+
+
+# ------------------------------------------------------------------ rules
+def frames_to_check(spec):
+    nf = int(spec["frames"])
+    cf = [int(round(c["t"] * FPS)) for c in spec["cues"]]
+    return sorted(set(list(range(0, nf, max(1, nf // 24))) + [nf - 1] + [min(nf - 1, c) for c in cf] + [min(nf - 1, c + 6) for c in cf]))
+
+
+def spec_problems(spec: dict) -> list:
+    out = []
+    pl = spec["plate"]
+    path = ROOT / pl["path"]
+    if not path.exists():
+        return [f"plate {pl['path']} is missing"]
+    if C.sha256(path) != pl["sha256"]:
+        out.append("the plate's sha256 is not the one the spec names")
+    if Image.open(path).size != (3840, 2160):
+        out.append("the plate is not 3840 x 2160")
+    for i in range(int(spec["frames"])):
+        z, cu, cv = L.window(spec, i)
+        b = L.window_box(spec, i)
+        if z < 1.0 - 1e-9 or z > L.PUSH_MAX or z > spec["plate"]["max_zoom"] + 1e-9:
+            out.append(f"frame {i}: zoom {z:.3f} is outside 1.0 to {min(L.PUSH_MAX, spec['plate']['max_zoom']):.2f} (the review's window limit for this plate)")
+            break
+        if b[0] < -1e-6 or b[1] < -1e-6 or b[2] > 3840 + 1e-6 or b[3] > 2160 + 1e-6:
+            out.append(f"frame {i}: the window leaves the plate")
+            break
+    lines = " ".join(" ".join(spec["unit"]["lines"]).split())
+    for r in CR.required_lines({"shot": spec["shot"], "plates": [{"id": spec["plate"]["id"], "sha256": spec["plate"]["sha1080_sha256"]}]}):
+        if r not in lines:
+            out.append(f"credit line {r!r} is required and is not in the unit")
+    if spec["unit"]["role"] not in (CR.UNIT_ROLE, "credit"):
+        out.append("the unit is set at the credit floor or one step above it")
+    texts = [ln for e in spec["elements"] if e["type"] == "text" for ln in e["lines"]]
+    for ln in texts:
+        if any(w in ln.lower() for w in ("live", "observed", "photograph")) and spec["shot"] in (46, 57):
+            out.append(f"text {ln!r} must not present the model as an observation")
+    return out
+
+
+def legibility_problems(spec: dict) -> list:
+    out = []
+    for p in text_prims(spec, int(spec["frames"]) / FPS):
+        if p["k"] != "text" or p.get("part") in ("tag",):
+            continue
+        cap = P.cap_px(p["role"])
+        need = X.PHONE_CAP_MIN if p["role"] in ("credit", "inset") else C.PHONE_LABEL_CAP_MIN
+        if cap < need:
+            out.append(f"{p['key']}: cap height {cap:.1f} px is under {need} (6 or 8 px at 390 px wide)")
+    return out
+
+
+def rows(spec: dict) -> dict:
+    """Text rows on screen at the end: the corner tag not counted; the unit counts 1 (one block); each text element counts once."""
+    return {"rows": 1 + len([e for e in spec["elements"] if e["type"] == "text"])}
+
+
+def words_on_screen(spec: dict) -> int:
+    n = 0
+    for p in text_prims(spec, int(spec["frames"]) / FPS):
+        if p["alpha"] > 0.02:
+            txt = spec["case_tag"] if p.get("part") == "tag" else p["shown"]
+            n += sum(1 for w in txt.split() if any(ch.isalnum() for ch in w))
+    return n
+
+
+def timing_problems(spec: dict) -> list:
+    out = []
+    ts = sorted(float(c["t"]) for c in spec["cues"])
+    if any(b - a < RU.EVENT_GAP - 1e-9 for a, b in zip(ts, ts[1:])):
+        out.append("two arrivals closer than 0.4 s (look spec 7)")
+    for c in spec["cues"]:
+        if c.get("word_t") is not None and c["t"] > c["word_t"] + RU.FRAME_TOL:
+            out.append(f"cue {c['action']} is later than its word")
+    if rows(spec)["rows"] > RU.MAX_LINES:
+        out.append(f"{rows(spec)['rows']} text rows (at most {RU.MAX_LINES})")
+    return out
+
+
+def text_distances(spec: dict, frames=None) -> dict:
+    """Exact Euclidean distance from each text element's box to the nearest visible plate pixel (8-bit luma at VISIBLE_LUMA_8BIT), worst frame."""
+    nf = int(spec["frames"])
+    frames = frames if frames is not None else range(nf)
+    worst = {}
+    for i in frames:
+        i = min(max(i, 0), nf - 1)
+        t = i / FPS
+        vis = L.visible_mask(L.plate_layer(spec, i))
+        for p in text_prims(spec, t):
+            if p["alpha"] < 0.02 or p.get("part") == "tag":
+                continue
+            d = L.box_distance(vis, P.text_box(p))
+            k = p.get("eid") or (p["part"] + ":" + p["shown"])
+            if k not in worst or d < worst[k][0]:
+                worst[k] = (round(d, 1), i)
+    return {k: {"worst_distance_px": v[0], "frame": v[1]} for k, v in worst.items()}
+
+
+def shape_distances(spec: dict, frames=None) -> dict:
+    """For the drawn shapes (ring, Moon, bulge outlines, arrows, clock, markers): the nearest approach of sampled points to the visible edge."""
+    nf = int(spec["frames"])
+    frames = frames if frames is not None else sorted(set(range(0, nf, max(1, nf // 12))) | {nf - 1})
+    res = {}
+    for i in frames:
+        t = i / FPS
+        vis = L.visible_mask(L.plate_layer(spec, i))
+        for e in spec["elements"]:
+            pts = []
+            if e["type"] == "ring":
+                pts = [p for p in ring_points(spec, 0, 360, 360) if inside_band(p)]
+                m = _pol(e["c"], e["r"], moon_angle(spec, t))
+                for nm, ps in (("moon", [m]),):
+                    d = min(L.box_distance(vis, (p[0] - 24, p[1] - 24, p[0] + 24, p[1] + 24)) for p in ps)
+                    res.setdefault("moon", []).append(d)
+            elif e["type"] == "bulge":
+                pts = ellipse_pts(spec["ring"]["c"], e["a"], e["b"], moon_angle(spec, t) - e.get("lag_deg", 0.0), 120)
+                pts = [p for p in pts if inside_band(p)]
+            elif e["type"] in ("arrow", "sunmark", "clock", "marker"):
+                c = e.get("c") or e.get("from")
+                r = e.get("r", 0)
+                pts = [tuple(e["from"]), tuple(e["to"])] if e["type"] == "arrow" else [(c[0] - r - 6, c[1] - r - 6), (c[0] + r + 6, c[1] + r + 6)]
+            if pts:
+                d = min(L.box_distance(vis, (p[0], p[1], p[0], p[1])) for p in pts[::2])
+                res.setdefault(e["id"], []).append(d)
+    return {k: round(min(v), 1) for k, v in res.items()}
+
+
+def placement_problems(spec: dict, frames=None) -> list:
+    out = []
+    nf = int(spec["frames"])
+    frames = frames if frames is not None else frames_to_check(spec)
+    for i in frames:
+        i = min(max(i, 0), nf - 1)
+        t = i / FPS
+        ph = L.plate_layer(spec, i)
+        vis = L.visible_mask(ph)
+        lum = X.luminance(ph)
+        prims = [p for p in text_prims(spec, t) if p["alpha"] >= 0.02]
+        for p in prims:
+            if p.get("part") == "tag":
+                continue
+            b = P.text_box(p)
+            if not X._inside(b, P.SAFE):
+                out.append(f"frame {i}: {p['key']} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
+            if L.box_distance(vis, b) < CLEAR:
+                out.append(f"frame {i}: {p['key']} {tuple(round(v) for v in b)} is within {CLEAR} px of the plate's visible content (8-bit luma {L.VISIBLE_LUMA_8BIT})")
+            if p["alpha"] > 0.999:
+                x0, y0, x1, y1 = [int(round(v)) for v in b]
+                under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
+                bg = float(np.percentile(under, 99))
+                fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
+                if (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05) < C.CONTRAST_MIN:
+                    out.append(f"frame {i}: {p['key']} contrast under {C.CONTRAST_MIN}")
+        items = [(p["key"], P.text_box(p)) for p in prims]
+        for a_i in range(len(items)):
+            for b_i in range(a_i + 1, len(items)):
+                if X._overlap((items[a_i][1][0] - 1, items[a_i][1][1] - 1, items[a_i][1][2] + 1, items[a_i][1][3] + 1), items[b_i][1]):
+                    out.append(f"frame {i}: {items[a_i][0]} overlaps {items[b_i][0]}")
+        if out:
+            break
+    return out
+
+
+def check(spec: dict, frames=None) -> list:
+    out = spec_problems(spec)
+    if any("missing" in p for p in out):
+        return out
+    return out + legibility_problems(spec) + timing_problems(spec) + placement_problems(spec, frames)
+
+
+# ------------------------------------------------------------------ integrity and build
+def integrity(spec: dict, frames=None) -> dict:
+    bad, mx, n = 0, 0, 0
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        fr, a, ph = render_frame(spec, i, True)
+        free = a <= 0.0
+        d = np.abs(fr.astype(np.int16) - ph.astype(np.int16)).max(axis=2)
+        bad += int(((d > 0) & free).sum())
+        mx = max(mx, int(d[free].max()) if free.any() else 0)
+        n += int(free.sum())
+    return {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
+
+
+def build(spec: dict, out_dir: Path) -> dict:
+    errs = check(spec)
+    if errs:
+        raise RuntimeError("; ".join(errs[:6]))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    n = int(spec["shot"])
+    nf = int(spec["frames"])
+    path = out_dir / f"shot-{n:02d}.mov"
+    t0 = time.time()
+    records = []
+
+    def frames():
+        for i in range(nf):
+            fr, a, ph = render_frame(spec, i, True)
+            free = a <= 0.0
+            bad = L.pre_encode_black_problems(fr, ~free)
+            if bad:
+                raise RuntimeError(f"frame {i}: {bad[0]}")
+            d = np.abs(fr.astype(np.int16) - ph.astype(np.int16)).max(axis=2)
+            fh = hashlib.sha256(fr.tobytes()).hexdigest()
+            records.append({"frame": i, "pre_encode_frame_sha256": fh, "composite_sha256": fh,
+                            "plate_region_sha256": hashlib.sha256(ph[free].tobytes()).hexdigest(),
+                            "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
+                            "window": [round(v, 3) for v in L.window_box(spec, i)], "free_pixels": int(free.sum()),
+                            "differing_pixels": int(((d > 0) & free).sum())})
+            yield fr
+    C.encode_frames(frames(), nf, path, L.ENCODER)
+    tag = C.tag_colr_range(path)
+    m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
+         "wall_seconds": round(time.time() - t0, 1),
+         "plate": {k: spec["plate"][k] for k in ("id", "path", "sha256", "size", "sha1080_file", "sha1080_sha256", "max_zoom")},
+         "windows": {"first": L.window_box(spec, 0), "last": L.window_box(spec, nf - 1), "zoom": [L.window(spec, 0)[0], L.window(spec, nf - 1)[0]]},
+         "spec": {"path": str(spec_path(n).relative_to(ROOT)), "sha256": C.sha256(spec_path(n))},
+         "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
+         "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
+         "credit_lines": spec["unit"]["lines"],
+         "encoder": {"name": L.ENCODER, "extra": "-bits_per_mb 8000", "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "code": C.code_revision(), "code_files_read_by_the_build": L.modules_read()}
+    m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
+                          "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec)}
+    (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
+    m["frame_records"]["file_sha256"] = C.sha256(out_dir / f"shot-{n:02d}.frame-records.json")
+    (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
+    return m
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("shot", type=int)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--integrity", action="store_true")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--still", type=Path)
+    ap.add_argument("--frame", type=int, default=0)
+    a = ap.parse_args(argv)
+    spec = load(a.shot)
+    if a.check:
+        errs = check(spec)
+        for e in errs:
+            print("pkgb check:", e)
+        print(f"shot {a.shot}: {'FAILED' if errs else 'ok'}")
+        return 1 if errs else 0
+    if a.report:
+        print(json.dumps({"text": text_distances(spec), "shapes": shape_distances(spec), "rows": rows(spec), "words": words_on_screen(spec),
+                          "cues": [(c["action"], c["t"], c.get("word_t")) for c in spec["cues"]]}, indent=1))
+        return 0
+    if a.integrity:
+        print(json.dumps(integrity(spec)))
+        return 0
+    if a.still:
+        a.still.mkdir(parents=True, exist_ok=True)
+        p = a.still / f"shot-{a.shot:02d}-f{a.frame:04d}.png"
+        Image.fromarray(render_frame(spec, a.frame)).save(p)
+        print(p)
+        return 0
+    if a.out:
+        print(json.dumps(build(spec, a.out)))
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

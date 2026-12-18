@@ -2,7 +2,8 @@
 """Shot 24 on the NASA photograph (owner approval of 18 December 2026; amendment 7 revision 2, item 2).
 
   photo.py 24 --check                     spec, source hash, crop and resample only, caption, inset, record, clearance; exits 1 on any problem
-  photo.py 24 --out DIR                   DIR/shot-24.mov (ProRes 422 HQ, 1920 x 1080, 24 fps, timing-v5 frame count), manifest, integrity
+  photo.py 24 --out DIR                   DIR/shot-24.mov (ProRes 422 HQ, bits_per_mb 8000, 1920 x 1080, 24 fps, timing-v5 frame count),
+                                          the lossless PNG frames and their hashes, a 390 px copy, manifest, integrity
   photo.py 24 --still4k DIR [--frame 0]   one 3840 x 2160 still (photograph layer at its own 0.75 scale, overlays drawn at 2x)
   photo.py 24 --integrity                 the composited frames against the photograph rebuilt from the source (exact away from overlays)
 
@@ -53,6 +54,35 @@ ENDORSE = re.compile(r"endorse|approved by nasa|sponsored by|in partnership with
 COMPASS = re.compile(r"\b(north|south|east|west|eastern|western)\b", re.I)
 
 
+# The encode of shots 24 (revision 4) and 34 (revision 2b): the lane's ProRes 422 HQ entry with -bits_per_mb 8000, the setting that
+# closed the encode defect beside text on shots 23 and 56 (root, 18 December 2026; review R24-01). Same profile, pixel format and tags.
+ENCODER_PHOTO = "prores-hq-bpm8000"
+
+
+def code_read(extra=()) -> dict:
+    """sha256 of every file under the repository that this process has loaded as code (each module of the lane, the vector lane and
+    the rules), and of `extra` data files: named in a build's manifest so the build can be re-derived from exactly what it read."""
+    files = set()
+    for m in list(sys.modules.values()):
+        f = getattr(m, "__file__", None)
+        if f:
+            fp = Path(f).resolve()
+            if ROOT in fp.parents:
+                files.add(fp)
+    files |= {Path(e).resolve() for e in extra if Path(e).exists()}
+    return {"git_head": C.code_revision()["git_head"], "note": "sha256 of each file as read by this build; nothing was edited between the build and the hand-back",
+            "files": {str(f.relative_to(ROOT)): C.sha256(f) for f in sorted(files)}}
+
+
+def write_390(pattern: str, out: Path) -> Path:
+    """The 390 px wide review copy of a shot, from its lossless PNG frames (Lanczos, BT.709, H.264 crf 16)."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "1", "-framerate", str(FPS), "-i", pattern,
+                    "-vf", "scale=390:-2:flags=lanczos,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int",
+                    *C.BT709, "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart",
+                    str(out)], check=True)
+    return out
+
+
 class PhotoError(RuntimeError):
     pass
 
@@ -81,7 +111,8 @@ def cue(spec, action) -> float:
 # ------------------------------------------------------------------ the photograph layer: crop and resample only
 
 def window_box(spec: dict, i: int, nf: int | None = None) -> tuple:
-    """The crop box (x0, y0, x1, y1) in source pixels for frame i: a 16:9 window of constant size moved right at a constant rate."""
+    """The crop box (x0, y0, x1, y1) in source pixels for frame i: a 16:9 window of constant size moved at a constant rate (right for a
+    positive drift_px, left for a negative one)."""
     ph = spec["photo"]["window"]
     nf = nf or int(spec["frames"])
     w = float(ph["w"])
@@ -553,21 +584,37 @@ def build(spec: dict, out_dir: Path) -> dict:
     path = out_dir / "shot-24.mov"
     t0 = time.time()
     import hashlib
-    records = []
+    import limbshots as L                      # the lane's legal-range rule; imported here, it imports this module
+    records, lines = [], []
+    fdir = out_dir / "frames"                  # revision 4: the lossless frames are kept, so pixel identity can be re-derived
+    fdir.mkdir(parents=True, exist_ok=True)
+    for i in range(nf):
+        fr, a, _ = render_frame(spec, i, True)
+        rebuilt = photo_layer(spec, i)
+        free = a <= 0.0
+        bad = L.pre_encode_black_problems(fr, ~free)
+        if bad:
+            raise PhotoError(f"frame {i}: {bad[0]}")
+        d = np.abs(fr.astype(np.int16) - rebuilt.astype(np.int16)).max(axis=2)
+        pth = fdir / f"shot-24-f{i:04d}.png"
+        Image.fromarray(fr).save(pth, compress_level=3)
+        if not np.array_equal(np.asarray(Image.open(pth).convert("RGB")), fr):
+            raise PhotoError(f"frame {i}: the PNG does not read back equal")
+        fsha = C.sha256(pth)
+        lines.append(f"{fsha}  {pth.name}")
+        records.append({"frame": i, "png": pth.name, "png_sha256": fsha, "composite_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
+                        "crop_box": list(window_box(spec, i)),
+                        "photograph_region_sha256": hashlib.sha256(rebuilt[free].tobytes()).hexdigest(),
+                        "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
+                        "free_pixels": int(free.sum()), "differing_pixels": int(((d > 0) & free).sum())})
+    (out_dir / "shot-24.frames.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def frames():
         for i in range(nf):
-            fr, a, _ = render_frame(spec, i, True)
-            rebuilt = photo_layer(spec, i)
-            free = a <= 0.0
-            d = np.abs(fr.astype(np.int16) - rebuilt.astype(np.int16)).max(axis=2)
-            records.append({"frame": i, "composite_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
-                            "photograph_region_sha256": hashlib.sha256(rebuilt[free].tobytes()).hexdigest(),
-                            "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
-                            "free_pixels": int(free.sum()), "differing_pixels": int(((d > 0) & free).sum())})
-            yield fr
-    C.encode_frames(frames(), nf, path, C.DEFAULT_ENCODER)
+            yield np.asarray(Image.open(fdir / f"shot-24-f{i:04d}.png").convert("RGB"))
+    C.encode_frames(frames(), nf, path, ENCODER_PHOTO)
     tag = C.tag_colr_range(path)
+    small = write_390(str(fdir / "shot-24-f%04d.png"), out_dir / "shot-24-390.mp4")
     wall = time.time() - t0
     m = {"shot": 24, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(wall, 1),
@@ -580,8 +627,11 @@ def build(spec: dict, out_dir: Path) -> dict:
          "caption": spec["caption"]["text"],
          "credit_record": {"id": CR.PHOTO_RECORD[spec["photo"]["sha256"]]["id"],
                            "credits_and_description": CR.PHOTO_RECORD[spec["photo"]["sha256"]]["credits_and_description"]},
-         "encoder": {"name": C.DEFAULT_ENCODER, "colour_atom": tag, "colour_probe": C.probe_colour(path)},
-         "code": C.code_revision()}
+         "encoder": {"name": ENCODER_PHOTO, "ffmpeg_args": C.ENCODERS[ENCODER_PHOTO]["args"], "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "clip_390": str(small), "clip_390_sha256": C.sha256(small),
+         "frames_dir": str(fdir), "frame_hashes": {"path": str(out_dir / "shot-24.frames.sha256"), "sha256": C.sha256(out_dir / "shot-24.frames.sha256")},
+         "code": C.code_revision(),
+         "code_read": code_read([SPEC_PATH, C.TIMING, CR.RIGHTS_ASSETS])}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records),
                           "words_on_screen": words_on_screen(spec), "rows": row_report(spec)}
@@ -598,7 +648,9 @@ def build(spec: dict, out_dir: Path) -> dict:
 # layer is the source cut by the amendment's window (x 0, y 936, 3328 x 1872 source px) moved right 128 source px over the shot at a
 # constant rate, and resampled with Lanczos to 1920 x 1080: a reduction on every frame (1.733 source px per output px), never an
 # enlargement. The struck-through textbook lower third sits in the marked inset 'textbook picture' (the textbook cell of shot 33)
-# in the black space beyond the limb glow; the caption names the picture for what it is, on every frame.
+# in the black space beyond the limb glow; the caption names the picture for what it is, on every frame. Revision 2: the caption
+# is one unit with no panel, also on the black space beyond the glow (measured as the inset is, on every frame), so nothing lies
+# over the planet; to make room for it the window sits 96 source px higher than revision 1's (y 840 in place of 936).
 
 SHOT34 = 34
 SPEC34_PATH = HERE / "shots" / "shot-34.json"
@@ -609,13 +661,14 @@ HEADING34 = "textbook picture"
 STATEMENTS34 = ("a picture of a planet heated as ours is today", "a day that lasts a year: not that picture")
 FRAMES34 = 156                    # timing v5, shot 34 (S40)
 MIN_REDUCTION = 1.0               # source px per output px on every frame: never an enlargement
-PHOTO34_FIELDS = {"source", "source_fallback", "sha256", "bytes", "size", "ops", "resample", "window"}
+PHOTO34_FIELDS = {"source", "sha256", "bytes", "size", "ops", "resample", "window"}
 WINDOW34_FIELDS = {"w", "x0", "y0", "drift_px", "law"}
 # strings that may not appear on this shot: the plate credits (amendment 8 items 6), and anything that calls the composite a
 # photograph, a live view or the stopped Earth (R-E8)
 FORBIDDEN34 = (CR.BASIS_CREDIT, CR.STARS, CR.CLOUDS, CR.COMPOSITE, CR.LIGHTS, CR.NIGHT, "rendered from satellite data",
                "photograph", "live", "stopped", "no spin", "case 3")
 TAG_CLEAR = P.TAG_CLEAR
+CAPTION34_KEEP = ("4 January 2012", "today's rotating Earth.")   # each stays on one line when the caption is re-stacked
 
 
 def load34(timing_path: Path = C.TIMING) -> dict:
@@ -626,20 +679,16 @@ def load34(timing_path: Path = C.TIMING) -> dict:
     s = RU.retime_spec(raw, timing, C.sha256(timing_path), Path(timing_path).name)
     for k in ("photo", "caption", "inset", "kind", "notes"):
         s[k] = raw[k]
+    s["rulings"] = raw.get("rulings", {})
     return s
 
 
 def source_path34(spec: dict) -> Path:
-    """The source file: $SHOT34_SOURCE if set, else the repository path when the private media is in place, else the recorded
-    fallback. Whichever is used, its sha256 must equal the spec's (spec_problems34)."""
+    """The source file: $SHOT34_SOURCE if set (another host's copy), else the repository path of the private media. Whichever is
+    used, its sha256 must equal the spec's (spec_problems34)."""
     import os
     env = os.environ.get("SHOT34_SOURCE")
-    if env:
-        return Path(env)
-    p = ROOT / spec["photo"]["source"]
-    if p.exists():
-        return p
-    return Path(spec["photo"].get("source_fallback", str(p)))
+    return Path(env) if env else ROOT / spec["photo"]["source"]
 
 
 def photo_layer34(spec: dict, i: int, size=(W, H)) -> np.ndarray:
@@ -668,11 +717,18 @@ def caption34_prims(spec: dict) -> list:
     return [_prim("caption", ln, cap["role"], (cap["x"], y), K.INK, 1.0, part="caption") for ln, y in zip(cap["lines"], cap["baselines"])]
 
 
-def caption_panel34(spec: dict) -> tuple:
-    pn = spec["caption"]["panel"]
+def caption_unit34(spec: dict) -> tuple:
+    """The caption as one unit: the box around all its lines (and its panel, when it has one). Clearance, overlap and the subtitle
+    zone are measured on this box."""
     bs = [P.text_box(p) for p in caption34_prims(spec)]
-    return (min(b[0] for b in bs) - pn["pad_x"], min(b[1] for b in bs) - pn["pad_top"],
-            max(b[2] for b in bs) + pn["pad_x"], max(b[3] for b in bs) + pn["pad_bottom"])
+    b = (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
+    pn = spec["caption"].get("panel")
+    if not pn:
+        return b
+    return (b[0] - pn["pad_x"], b[1] - pn["pad_top"], b[2] + pn["pad_x"], b[3] + pn["pad_bottom"])
+
+
+caption_panel34 = caption_unit34   # revision 1's name
 
 
 def statement_prims34(spec: dict, k: int, alpha: float, colours=None) -> list:
@@ -784,9 +840,10 @@ def _canvas34(spec: dict, prims: list, with_glyph: bool) -> Image.Image:
     from PIL import ImageDraw
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
     d = ImageDraw.Draw(cv, "RGBA")
-    pn = spec["caption"]["panel"]
-    x0, y0, x1, y1 = [v * S2 for v in caption_panel34(spec)]
-    d.rounded_rectangle([x0, y0, x1, y1], radius=pn["radius"] * S2, fill=P.hexrgb(getattr(K, pn["colour"])) + (int(round(255 * pn["alpha"])),))
+    pn = spec["caption"].get("panel")
+    if pn:                                     # revision 2 has none: the caption stands on the black space beyond the glow
+        x0, y0, x1, y1 = [v * S2 for v in caption_unit34(spec)]
+        d.rounded_rectangle([x0, y0, x1, y1], radius=pn["radius"] * S2, fill=P.hexrgb(getattr(K, pn["colour"])) + (int(round(255 * pn["alpha"])),))
     x0, y0, x1, y1 = [v * S2 for v in spec["inset"]["box"]]
     d.rounded_rectangle([x0, y0, x1, y1], radius=12 * S2, fill=P.hexrgb(K.PANEL) + (int(255 * INSET_FILL),),
                         outline=P.hexrgb(K.LINE) + (255,), width=3 * S2)
@@ -882,11 +939,22 @@ def caption_problems34(spec: dict) -> list:
         b = P.text_box(p)
         if not _inside(b, P.SAFE):
             out.append(f"caption line {p['shown']!r} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
-    pb = caption_panel34(spec)
+    for keep in CAPTION34_KEEP:
+        if not any(keep in ln for ln in cap["lines"]):
+            out.append(f"{keep!r} is broken across lines: it stays on one line")
+    pb = caption_unit34(spec)
     if pb[3] > C.CAPTION_TOP - CLEAR or pb[0] < 0 or pb[2] > W:
-        out.append(f"the caption panel {tuple(round(v) for v in pb)} is within {CLEAR} px of the subtitle zone (row {C.CAPTION_TOP}) or off frame")
-    if spec["caption"]["panel"]["alpha"] < 1.0:
-        out.append("the caption panel is opaque (alpha 1)")
+        out.append(f"the caption unit {tuple(round(v) for v in pb)} is within {CLEAR} px of the subtitle zone (row {C.CAPTION_TOP}) or off frame")
+    if not _inside(pb, P.SAFE):
+        out.append(f"the caption unit {tuple(round(v) for v in pb)} is outside title-safe {P.SAFE}")
+    if cap.get("panel") and cap["panel"]["alpha"] < 1.0:
+        out.append("a caption panel, where there is one, must be opaque (alpha 1)")
+    tbx = P.tag_box({"strings": {}, "case_tag": spec["case_tag"]})
+    if _overlap(pb, (tbx[0] - TAG_CLEAR, tbx[1] - TAG_CLEAR, tbx[2] + TAG_CLEAR, tbx[3] + TAG_CLEAR)):
+        out.append(f"the caption is within {TAG_CLEAR} px of the corner tag")
+    for k in ("margin", "black_code_max"):
+        if k not in cap:
+            out.append(f"the caption has no {k!r}: it is measured on the black space as the inset is")
     return out
 
 
@@ -931,8 +999,9 @@ def inset_problems34(spec: dict, frames=None) -> list:
     tbx = P.tag_box({"strings": {}, "case_tag": spec["case_tag"]})
     if _overlap(box, (tbx[0] - TAG_CLEAR, tbx[1] - TAG_CLEAR, tbx[2] + TAG_CLEAR, tbx[3] + TAG_CLEAR)):
         out.append(f"the inset is within {TAG_CLEAR} px of the corner tag")
-    if _overlap(box, caption_panel34(spec)):
-        out.append("the inset covers the caption")
+    cb = caption_unit34(spec)
+    if _overlap(box, (cb[0] - CLEAR, cb[1] - CLEAR, cb[2] + CLEAR, cb[3] + CLEAR)):
+        out.append(f"the inset is within {CLEAR} px of the caption")
     if not _inside(box, (0, 0, W, C.CAPTION_TOP - CLEAR)):
         out.append("the inset leaves the frame or reaches the subtitle zone")
     return out
@@ -962,21 +1031,26 @@ def black_under(ph: np.ndarray, box, margin: int) -> int:
 
 
 def clearance_problems34(spec: dict, frames=None, report: dict | None = None) -> list:
-    """The inset and a margin around it lie on the black space beyond the limb glow on every frame: no code value above
-    black_code_max (of 255, any channel) of the picture under the inset grown by `margin` px."""
+    """The inset and the caption unit, each with a margin around it, lie on the black space beyond the limb glow on every frame:
+    no code value above black_code_max (of 255, any channel) of the picture under the box grown by `margin` px. `report` gets the
+    worst code and its frame for each (and, as before, for the inset under worst_code / worst_frame)."""
     out = []
-    ins = spec["inset"]
-    worst, at = -1, None
+    units = {"inset": (spec["inset"]["box"], spec["inset"]["margin"], spec["inset"]["black_code_max"]),
+             "caption": (caption_unit34(spec), spec["caption"].get("margin", CLEAR), spec["caption"].get("black_code_max", spec["inset"]["black_code_max"]))}
+    worst = {k: (-1, None) for k in units}
     for i in (frames if frames is not None else range(int(spec["frames"]))):
-        v = black_under(photo_layer34(spec, i), ins["box"], ins["margin"])
-        if v > worst:
-            worst, at = v, i
-        if v > ins["black_code_max"]:
-            out.append(f"frame {i}: the picture under the inset and its {ins['margin']} px margin reaches code {v} (> {ins['black_code_max']}): "
-                       "the limb glow reaches the inset")
+        ph = photo_layer34(spec, i)
+        for k, (box, m, top) in units.items():
+            v = black_under(ph, box, m)
+            if v > worst[k][0]:
+                worst[k] = (v, i)
+            if v > top:
+                out.append(f"frame {i}: the picture under the {k} and its {m} px margin reaches code {v} (> {top}): the limb glow reaches the {k}")
+        if out:
             break
     if report is not None:
-        report.update({"worst_code": worst, "worst_frame": at})
+        report.update({"worst_code": worst["inset"][0], "worst_frame": worst["inset"][1],
+                       "caption_worst_code": worst["caption"][0], "caption_worst_frame": worst["caption"][1]})
     return out
 
 
@@ -1038,8 +1112,21 @@ def check34(spec: dict, frames=None) -> list:
         return out
     out += caption_problems34(spec) + inset_problems34(spec, frames) + wording_problems34(spec) + timing_problems34(spec)
     out += clearance_problems34(spec, frames) + contrast_problems34(spec)
-    if row_report34(spec)["convention"] > RU.MAX_LINES:
+    nf = int(spec["frames"])
+    out += CR.photo_credit_problems(spec["photo"]["sha256"], {"first": window_box(spec, 0, nf), "last": window_box(spec, nf - 1, nf)},
+                                    spec["caption"]["text"])
+    if row_report34(spec)["convention"] > RU.MAX_LINES and "rows" not in spec.get("rulings", {}):
         out.append(f"{row_report34(spec)['convention']} text rows (at most {RU.MAX_LINES})")
+    return out
+
+
+def ruled34(spec: dict) -> list:
+    """Rules this shot does not meet and that are held open by a recorded instruction (spec 'rulings'), not passed: printed by
+    --check and written to the manifest, so the gap stays visible until root rules on it."""
+    out = []
+    if row_report34(spec)["convention"] > RU.MAX_LINES and "rows" in spec.get("rulings", {}):
+        out.append(f"NOT MET, held open: {row_report34(spec)['convention']} text rows by the lane convention (at most {RU.MAX_LINES}); "
+                   f"{spec['rulings']['rows']}")
     return out
 
 
@@ -1057,28 +1144,35 @@ def integrity34(spec: dict, frames=None) -> dict:
     return {"frames": len(fl), "free_pixels": npx, "differing_pixels": bad, "max_diff": maxd}
 
 
-def build34(spec: dict, out_dir: Path, png_level: int = 3) -> dict:
-    """156 lossless PNG frames, their hashes, per-frame records, the ProRes 422 HQ review encode (BT.709, as shot 24) and a 390 px
-    wide copy. The encode is made from the PNG frames as written."""
+def build34(spec: dict, out_dir: Path, png_level: int = 3, reuse: Path | None = None) -> dict:
+    """156 lossless PNG frames, their hashes, per-frame records, the ProRes 422 HQ review encode (ENCODER_PHOTO, BT.709) and a 390 px
+    wide copy. The encode is made from the PNG frames as written. With `reuse` (an earlier build's frames folder) no frame is written:
+    each frame is rendered and must equal that folder's PNG pixel for pixel, and the encode is made from those PNGs."""
     import hashlib
     errs = check34(spec)
     if errs:
         raise PhotoError("; ".join(errs[:6]))
     nf = int(spec["frames"])
-    fdir = out_dir / "frames"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fdir = Path(reuse) if reuse else out_dir / "frames"
     fdir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     records, lines = [], []
+    import limbshots as L                      # the lane's legal-range rule (root, 18 December 2026); imported here, it imports this module
     for i in range(nf):
         fr, a, _ = render_frame34(spec, i, True)
         rebuilt = photo_layer34(spec, i)
         free = a <= 0.0
+        bad = L.pre_encode_black_problems(fr, ~free)
+        if bad:
+            raise PhotoError(f"frame {i}: {bad[0]}")
         d = np.abs(fr.astype(np.int16) - rebuilt.astype(np.int16)).max(axis=2)
         pth = fdir / f"shot-34-f{i:04d}.png"
-        Image.fromarray(fr).save(pth, compress_level=png_level)
+        if not reuse:
+            Image.fromarray(fr).save(pth, compress_level=png_level)
         back = np.asarray(Image.open(pth).convert("RGB"))
         if not np.array_equal(back, fr):
-            raise PhotoError(f"frame {i}: the PNG does not read back equal")
+            raise PhotoError(f"frame {i}: the PNG {'of ' + str(fdir) + ' ' if reuse else ''}is not the frame this code renders")
         fsha = C.sha256(pth)
         lines.append(f"{fsha}  {pth.name}")
         records.append({"frame": i, "png": pth.name, "png_sha256": fsha, "rgb_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
@@ -1094,13 +1188,9 @@ def build34(spec: dict, out_dir: Path, png_level: int = 3) -> dict:
     def frames():
         for i in range(nf):
             yield np.asarray(Image.open(fdir / f"shot-34-f{i:04d}.png").convert("RGB"))
-    C.encode_frames(frames(), nf, path, C.DEFAULT_ENCODER)
+    C.encode_frames(frames(), nf, path, ENCODER_PHOTO)
     tag = C.tag_colr_range(path)
-    small = out_dir / "shot-34-390.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-framerate", str(FPS), "-i", str(fdir / "shot-34-f%04d.png"),
-                    "-vf", "scale=390:-2:flags=lanczos,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int",
-                    *C.BT709, "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart",
-                    str(small)], check=True)
+    small = write_390(str(fdir / "shot-34-f%04d.png"), out_dir / "shot-34-390.mp4")
     wall = time.time() - t0
     m = {"shot": 34, "clip": str(path), "clip_sha256": C.sha256(path), "clip_390": str(small), "clip_390_sha256": C.sha256(small),
          "frames": nf, "fps": FPS, "size": [W, H], "wall_seconds": round(wall, 1),
@@ -1113,11 +1203,16 @@ def build34(spec: dict, out_dir: Path, png_level: int = 3) -> dict:
          "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]], "retime_log": spec.get("retime_log"),
          "caption": spec["caption"]["text"],
-         "encoder": {"name": C.DEFAULT_ENCODER, "ffmpeg_args": C.ENCODERS[C.DEFAULT_ENCODER]["args"], "colour_atom": tag, "colour_probe": C.probe_colour(path)},
-         "code": C.code_revision()}
+         "encoder": {"name": ENCODER_PHOTO, "ffmpeg_args": C.ENCODERS[ENCODER_PHOTO]["args"], "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "frames_reused_from": str(reuse) if reuse else None,
+         "code": C.code_revision(),
+         "code_read": code_read([SPEC34_PATH, C.TIMING, CR.RIGHTS_ASSETS])}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records),
-                          "words_on_screen": words_on_screen34(spec), "rows": row_report34(spec)}
+                          "words_on_screen": words_on_screen34(spec), "rows": row_report34(spec), "held_open": ruled34(spec)}
+    m["credit_record"] = {k: CR.PHOTO_RECORD[spec["photo"]["sha256"]][k] for k in ("id", "rights_row", "boxes")}
+    m["layout"] = {"tag": list(P.tag_box({"strings": {}, "case_tag": spec["case_tag"]})), "caption_unit": list(caption_unit34(spec)),
+                   "inset": list(spec["inset"]["box"])}
     (out_dir / "shot-34.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
     return m
 
@@ -1128,6 +1223,8 @@ def main34(a) -> int:
         errs = check34(spec)
         for e in errs:
             print("photo check:", e)
+        for e in ruled34(spec):
+            print("photo check (held open):", e)
         print(f"shot 34: {'FAILED' if errs else 'ok'}")
         return 1 if errs else 0
     if a.integrity:
@@ -1137,7 +1234,7 @@ def main34(a) -> int:
         print("shot 34 is not delivered from a 3840 window (amendment 8 item 8): its 3328 px window would be enlarged at 3840")
         return 2
     if a.out:
-        print(json.dumps(build34(spec, a.out)))
+        print(json.dumps(build34(spec, a.out, reuse=a.reuse_frames)))
         return 0
     return 2
 
@@ -1150,6 +1247,7 @@ def main(argv=None) -> int:
     ap.add_argument("--still4k", type=Path)
     ap.add_argument("--frame", type=int, default=0)
     ap.add_argument("--integrity", action="store_true")
+    ap.add_argument("--reuse-frames", type=Path, help="shot 34: encode an earlier build's frames after checking each equals this code's render")
     a = ap.parse_args(argv)
     if a.shot == SHOT34:
         return main34(a)
