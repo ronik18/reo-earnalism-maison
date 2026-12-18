@@ -4,8 +4,8 @@
  "branch": "codex/release-compliance-20261218",
  "status": "TARGETED_VERIFIED_WITH_LIMITATIONS_PENDING_PRINCIPAL_REVIEW_AND_INTEGRATION",
  "implementation_file_sha256": {
-  "skills/earnalism-audiovisual/software/eav/releasegate.py": "ab7f830261382e65e50b125b5b238c5d9c70531bd5d1934259542c50036b2ce9",
-  "skills/earnalism-audiovisual/software/eav/publication_contract.py": "1708db03eda9de7f52498f4fae37a958445ba3a7fac87d54ba02c8411caed77b",
+  "skills/earnalism-audiovisual/software/eav/releasegate.py": "a5ed231ec77e6e8f89843ae0231c4975637e39902dfc63e1f25154eb0cce308b",
+  "skills/earnalism-audiovisual/software/eav/publication_contract.py": "a042de4f9e967ac9abab8138b4c8d8ae54ef3e30e5edf923c51fd8e40e08114b",
   "skills/earnalism-audiovisual/software/eav/release_record.py": "3825269c1e0203fa2839db9f4a3d3dd41308c99f2bd0f8cb86e6ce53273f9b99",
   "skills/earnalism-audiovisual/software/eav/youtube_release.py": "207a14e12da224d00b38a024039ac0d08e89cd2c6e922ef2dccae76d801d083b",
   "skills/earnalism-audiovisual/software/eav/social.py": "c415b1d08c10e6cb6820277e1f4a9354f3fc64fbb8b7882d090a6df06f91a9eb",
@@ -26,10 +26,10 @@
  },
  "personally_rerun": {
   "coupled_suites": {
-   "passed": 164,
-   "subtests_passed": 59,
-   "seconds": 8.32,
-   "scope": "six gate/origin/contract/integration/record/upload suites; original66case matrices preserved; added real11gate/verifier AI-chain probes and concurrent event-create handoff regressions; synthetic evidence is not real legal/media clearance"
+   "passed": 180,
+   "subtests_passed": 88,
+   "seconds": 12.78,
+   "scope": "Root independently reran six focused suites afterallthree CR3P1 fixes, mirrortrust correction, actualEarthrecordsmoke; actual11gate/verifier/manualexport positive+negativecontrols. Synthetic fixtures do notclearrealmedia."
   },
   "manual_draft_export_suites": {
    "passed": 58,
@@ -51,7 +51,7 @@
   "credits": "required_credits list separates description/on_screen; actual-master credit_observations required for all_required_frames",
   "existing_cli": "release-gate --verify --metadata actualpayload.json --account-id reviewed-account --platform youtube|instagram --export-package; no cli.py edits"
  },
- "updated_at": "2026-12-18T08:26:17.318780+00:00",
+ "updated_at": "2026-12-18T08:57:39.837489+00:00",
  "post_d176_corrections": [
   {
    "id": "original-script-ai-chain",
@@ -75,5 +75,12 @@
   "eav": "IN_PROGRESS at08:21Z; final result not yet claimed",
   "new_head": "TO_BE_ASSIGNED_BY_THIS_COMMIT; exact-head rerun required after push",
   "mirror": "Principal alone owns canonical mirror sync and integration"
+ },
+ "review3": {
+  "source_commit": "242fa1977dedb297a987a07b348eb267611aab54",
+  "P1": "CR3-01/02/03 corrected; principalQ04/P15/P02reattackpending",
+  "additional": "CR3-09/14/16 corrected; remainingP2/P3 explicitlydispositioned inreview-dispositions, notsilentlyclosed",
+  "file_ownership": "Helper/tests, gate/tests andregisteredWS-Dpaths only; no CLI/mirror/lint/sharedstate edit",
+  "CI": "4a697a45 PostgreSQLSUCCESS,EAVpending; acceptedf39lintpatch+mirror appliedbyprincipalatcanonicalmerge, noPR143mirrorcommit requested"
  }
 }

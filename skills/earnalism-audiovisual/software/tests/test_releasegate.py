@@ -614,3 +614,64 @@ def test_sealed_blob_symlink_escape_is_not_accepted_even_with_identical_bytes(ti
     external = tmp_path / "outside-snapshot"; external.write_bytes(blob.read_bytes())
     blob.unlink(); blob.symlink_to(external)
     assert not rg.verify_evidence_bundle(root, receipt)
+
+
+# CR3-09: exercise the import-time anchor in real supported directory layouts.
+def _load_releasegate_copy(repo, *, mirror=False, canonical=True):
+    import importlib.util
+    source = Path(rg.__file__).read_bytes()
+    suffix = Path("skills/earnalism-audiovisual/software/eav/releasegate.py")
+    normal = repo / suffix
+    if canonical:
+        normal.parent.mkdir(parents=True, exist_ok=True)
+        normal.write_bytes(source)
+    target = repo / ".agents" / suffix if mirror else normal
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source)
+    spec = importlib.util.spec_from_file_location("eav._policy_anchor_probe", target)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize("mirror", [False, True])
+def test_normal_and_mirror_imports_ignore_planted_policies(tmp_path, mirror):
+    repo = tmp_path / "repo"
+    module = _load_releasegate_copy(repo, mirror=mirror)
+    root = repo / "title"
+    put(repo, rg.POLICY, {"whitelist": ACTIVE})
+    put(repo / ".agents", rg.POLICY, {"whitelist": ["US"]})
+    put(root, rg.POLICY, {"whitelist": ["IN"]})
+    put(root, "master.mp4", b"UNREGISTERED SYNTHETIC MASTER")
+    assert module.find_repo_root(root) == repo
+    doc = module.decide(root, root / "master.mp4", now=NOW, write=False)
+    assert set(doc["regions"]) == set(ACTIVE)
+    assert doc["evidence_sha256"]["@repo/" + rg.POLICY] == sha((repo / rg.POLICY).read_bytes())
+    for planted in (root, repo / ".agents"):
+        with pytest.raises(module.Refused, match="cannot replace"):
+            module.decide(root, root / "master.mp4", repo_root=planted, now=NOW, write=False)
+
+
+def test_mirror_does_not_fall_back_to_a_planted_agents_policy(tmp_path):
+    repo = tmp_path / "repo"
+    module = _load_releasegate_copy(repo, mirror=True)
+    root = repo / "title"
+    put(repo / ".agents", rg.POLICY, {"whitelist": ["US"]})
+    put(root, rg.POLICY, {"whitelist": ["IN"]})
+    put(root, "master.mp4", b"UNREGISTERED SYNTHETIC MASTER")
+    assert module.find_repo_root(root) is None
+    with pytest.raises(module.Refused, match="whitelist of active regions is required"):
+        module.decide(root, root / "master.mp4", now=NOW, write=False)
+
+
+def test_a_standalone_mirror_without_canonical_skill_is_not_trusted(tmp_path):
+    repo = tmp_path / "repo"
+    module = _load_releasegate_copy(repo, mirror=True, canonical=False)
+    put(repo, rg.POLICY, {"whitelist": ACTIVE})
+    put(repo / ".agents", rg.POLICY, {"whitelist": ["US"]})
+    assert module.find_repo_root(repo) is None
+
+
+def test_unsupported_module_layout_does_not_search_ancestors_for_policy(tmp_path):
+    put(tmp_path, rg.POLICY, {"whitelist": ["US"]})
+    assert rg._canonical_repo(tmp_path / "eav/releasegate.py") is None

@@ -48,8 +48,22 @@ CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
 PLATFORMS = ("youtube", "instagram")
 GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
 _SHA = re.compile(r"^[0-9a-f]{64}$")
-_MODULE_PARENTS = Path(__file__).resolve().parents
-_TRUSTED_REPO = _MODULE_PARENTS[4] if len(_MODULE_PARENTS) > 4 else None
+def _canonical_repo(module_file):
+    """Anchor supported canonical/mirror installs to the canonical skill, never a nearby policy."""
+    module = Path(module_file).resolve()
+    suffix = Path("skills/earnalism-audiovisual/software/eav/releasegate.py")
+    if module.parts[-len(suffix.parts):] != suffix.parts:
+        return None
+    repo = module.parents[len(suffix.parts) - 1]
+    if repo.name == ".agents":
+        repo = repo.parent
+    canonical = repo / suffix
+    if repo.name == ".agents" or not canonical.is_file() or canonical.resolve() != canonical:
+        return None
+    return repo
+
+
+_TRUSTED_REPO = _canonical_repo(__file__)
 
 
 class Refused(ValueError):

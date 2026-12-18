@@ -32,6 +32,16 @@ Input rights/publication-contract.json (eav.publication-contract/1) references:
   translation AND audiovisual_adaptation actions. PD needs term evidence, not an
   invented permission grant. Original scripts use original_provenance with a
   creation/commission receipt and bound benchmark-attributes/no-copy comparison.
+  Literature/mythology or a used book/translation requires this source route, or
+  original_fiction with an independent script/source-bound no-prior-adaptation review.
+- Context PASS decisions are independent and bind actual film/package hashes,
+  communities_and_practices, reviewer_competence, findings and disposition.
+  Cultural/religion review is mandatory for literary, mythic, historical or philosophical
+  representation; child_safety.depicts_children is typed and child review cannot be
+  waived for depicted children or a non-adult audience. Other N/A needs independent,
+  candidate-bound applicability findings, competence and a concrete reason.
+- Known AI or synthetic voice/music cannot have selected:false disclosure. The standing
+  house rule requires containsSyntheticMedia:true for every YouTube payload.
 - audio_provenance: eav.master-audio-extraction/1, actual input/output file hashes,
   decoded master/extracted PCM equality, measured sample/duration provenance and a
   bound extraction-verification decision; arbitrary separately supplied audio fails.
@@ -257,8 +267,8 @@ class _Check:
     def regions(value):
         return isinstance(value, list) and bool(value) and all(isinstance(x, str) and REGION.fullmatch(x) for x in value) and len(value) == len(set(value))
 
-    def independent(self, obj, producer, label):
-        good = self.decision("prove.verdict", obj, label)
+    def independent(self, obj, producer, label, na=False):
+        good = self.decision("prove.verdict", obj, label, na=na)
         if not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
             self.add("prove.verdict", label + ": independent reviewer distinct from producer required")
             return False
@@ -368,8 +378,14 @@ class _Check:
         self.human_only = contract.get("human_only_review") is True or (isinstance(contract.get("review_requirements"), dict) and contract["review_requirements"].get("human_only") is True) or any(isinstance(row, dict) and row.get("mandatory") is True and row.get("human_only") is True for row in contract.get("requirements", []) if isinstance(contract.get("requirements"), list))
         assets = self.doc("assets.rights", pub.get("assets_record"), "eav.asset-rights/1", "asset ledger", "rights/assets.json")
         clearance = self.doc("script.ownership", pub.get("script_clearance"), "eav.script-clearance/1", "script clearance", "rights/script-clearance.json")
-        self.script(clearance, destinations)
         bom = self.doc("assets.rights", pub.get("inventory"), "eav.publication-inventory/1", "inventory")
+        used_source_ids = {item.get("id") for item in bom.get("assets", []) if isinstance(item, dict)} if isinstance(bom.get("assets"), list) else set()
+        source_categories = pub.get("categories") if isinstance(pub.get("categories"), list) else []
+        source_assets = assets.get("assets") if isinstance(assets.get("assets"), list) else []
+        source_required = (any(category in ("literature", "mythology") for category in source_categories)
+                           or any(isinstance(row, dict) and row.get("id") in used_source_ids and row.get("kind") in ("book", "translation")
+                                  for row in source_assets))
+        self.script(clearance, destinations, source_required=source_required, producer=pub.get("producer"))
         self.inventory(bom, assets, hashes, package_sha, pub.get("producer"), destinations)
         description_bytes = self.bytes("disclosure.attribution", package.get("description"), "final description credits")
         description_text = description_bytes.decode("utf-8") if isinstance(description_bytes, bytes) else ""
@@ -414,10 +430,17 @@ class _Check:
                 self.add("script.ownership", "broad ownership notice lacks exact-package, supported scope assessment")
         if pub.get("content_id_registration") is True or pub.get("automated_rights_claims") is True:
             self.add("assets.rights", "Content ID registration/automated claims require a separate supported authority and implemented route; no automatic action is authorized")
+        disclosure, disclosure_error = self.reader.json("rights/disclosure.json", "eav.disclosure/1")
+        self.evidence("disclosure.attribution", "rights/disclosure.json")
+        if disclosure_error:
+            self.add("disclosure.attribution", "actual synthetic disclosure record missing or malformed")
+        synthetic = self.ai_present or any((disclosure or {}).get(field) is True for field in ("synthetic_voice", "synthetic_music_or_sound"))
         for d in meta.get("destinations", []) if isinstance(meta.get("destinations"), list) else []:
             check = ((d.get("checks") or {}).get("ai_disclosure") or {}) if isinstance(d, dict) else {}
             if check.get("uses_ai") is not self.ai_present:
                 self.add("disclosure.attribution", "AI assessment contradicts the used-asset provenance", "FAIL" if check.get("uses_ai") is False and self.ai_present else "HOLD")
+            if check.get("selected") is False and (synthetic or check.get("uses_ai") is True):
+                self.add("disclosure.attribution", "known AI or synthetic media disclosure omitted", "FAIL")
         cats = pub.get("categories")
         if not isinstance(cats, list) or not cats or any(c not in CATEGORIES for c in cats) or len(cats) != len(set(cats)):
             self.add("script.facts", "editorial categories malformed or absent")
@@ -426,7 +449,8 @@ class _Check:
         for category in cats:
             assessment = editorial.get(category) if isinstance(editorial, dict) else None
             self.decision("script.facts", assessment, category + " editorial review")
-            if not isinstance(assessment, dict) or assessment.get("representation") != REPRESENTATION[category]:
+            expected = "original_fiction" if category in ("literature", "mythology") and clearance.get("copyright_basis") == "original_fiction" else REPRESENTATION[category]
+            if not isinstance(assessment, dict) or assessment.get("representation") != expected:
                 self.add("script.facts", category + ": facts, assumptions, reconstruction, tradition or fiction not distinguished")
                 continue
             sources = assessment.get("source_citations")
@@ -437,8 +461,32 @@ class _Check:
                     self.ref("script.facts", source, category + " factual/source citation")
             self.ref("script.facts", assessment.get("audience_signposting"), category + " viewer-facing representation/signposting review")
         context = pub.get("context")
+        context = context if isinstance(context, dict) else {}
+        child = context.get("child_safety")
+        depicts_children = child.get("depicts_children") if isinstance(child, dict) else None
+        if type(depicts_children) is not bool:
+            self.add("prove.verdict", "child-safety review must state typed depicts_children")
+        audiences = [((d.get("checks") or {}).get("audience") or {}).get("classification")
+                     for d in meta.get("destinations", []) if isinstance(d, dict)] if isinstance(meta.get("destinations"), list) else []
+        cultural = any(REPRESENTATION.get(category) in ("fictional_adaptation", "identified_tradition_or_retelling",
+                       "history_with_labelled_reconstruction", "attributed_argument_or_interpretation") for category in cats)
+        mandatory = {"cultural", "religion"} if cultural else set()
+        if depicts_children is True or any(audience != "adult" for audience in audiences):
+            mandatory.add("child_safety")
         for topic in CONTEXT:
-            self.decision("prove.verdict", context.get(topic) if isinstance(context, dict) else None, topic + " context review", na=True)
+            obj = context.get(topic)
+            self.independent(obj, pub.get("producer"), topic + " independent context review", na=topic not in mandatory)
+            if isinstance(obj, dict) and obj.get("status") in ("PASS", "N/A"):
+                groups, findings = obj.get("communities_and_practices"), obj.get("findings")
+                dispositions = ("not_applicable",) if obj["status"] == "N/A" else ("no_material_issue", "resolved_for_candidate")
+                if obj["status"] == "N/A" and (not _text(obj.get("reason")) or obj["reason"].strip().casefold() in ("n/a", "na", "none", "unknown", "not applicable")):
+                    self.add("prove.verdict", topic + ": candidate-specific N/A applicability reason required")
+                if (not isinstance(groups, list) or not groups or not all(_text(x) for x in groups)
+                        or not _text(obj.get("reviewer_competence")) or not isinstance(findings, list)
+                        or not findings or not all(_text(x) for x in findings)
+                        or obj.get("disposition") not in dispositions
+                        or obj.get("film_sha256") != self.film_sha or obj.get("package_sha256") != package_sha):
+                    self.add("prove.verdict", topic + ": meaningful candidate-bound context findings/competence/disposition missing")
         review = pub.get("independent_review")
         self.independent(review, pub.get("producer"), "final package review")
         if not isinstance(review, dict):
@@ -555,6 +603,8 @@ class _Check:
             keys = {"title", "description", "categoryId", "defaultLanguage", "tags", "containsSyntheticMedia", "selfDeclaredMadeForKids", "privacyStatus"}
             if set(payload) != keys:
                 self.add(gid, "youtube: payload differs from youtube_release metadata fields")
+            if payload.get("containsSyntheticMedia") is False:
+                self.add(gid, "youtube: standing house synthetic-content disclosure must be selected", "FAIL")
             for role in texts:
                 if texts[role] is None or payload.get(role) != texts[role]:
                     self.add(gid, "youtube: actual " + role + " text differs from upload payload")
@@ -744,7 +794,7 @@ class _Check:
             if row["state"] != "resolved":
                 self.add(gid, row["kind"] + ": " + row["state"], "FAIL" if row["state"] == "confirmed_violation" else "HOLD")
 
-    def script(self, doc, distribution):
+    def script(self, doc, distribution, source_required=False, producer=None):
         # Commission is a creation route, not evidence that the script is non-AI.
         # Known AI source hashes must reach inventory's existing generation checks.
         gid = "script.ownership"
@@ -753,10 +803,19 @@ class _Check:
             self.required_sources.add(script_sha)
         basis = doc.get("copyright_basis")
         source_sha = None
-        if basis == "original":
+        if source_required and basis not in ("public_domain_adaptation", "licensed_adaptation", "licensed_translation", "original_fiction"):
+            self.add(gid, "literary/mythological or book/translation input requires adaptation evidence or independently reviewed original fiction")
+        if basis in ("original", "original_fiction"):
             ref = doc.get("original_provenance")
             source = self.doc(gid, ref, "eav.original-script-provenance/1", "original script provenance")
             source_sha = ref.get("sha256") if isinstance(ref, dict) else None
+            if basis == "original_fiction":
+                original = doc.get("original_fiction_review")
+                good = self.independent(original, producer, "original fiction no-prior-source review")
+                if (not good or not isinstance(original, dict) or original.get("no_preexisting_source_adapted") is not True
+                        or not _text(original.get("reason")) or original.get("script_sha256") != script_sha
+                        or original.get("source_record_sha256") != source_sha):
+                    self.add(gid, "original fiction lacks independent bound no-preexisting-source determination")
             route = source.get("creation_basis")
             if source.get("script_sha256") != script_sha or route not in ("authorship", "generation", "commission"):
                 self.add(gid, "original creation record lacks script binding/provenance route")
