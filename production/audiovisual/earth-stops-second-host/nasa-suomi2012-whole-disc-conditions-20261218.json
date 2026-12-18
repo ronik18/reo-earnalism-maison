@@ -1,0 +1,290 @@
+{
+  "schema": "eav.nasa-published-conditions-family/1",
+  "at_utc": "2026-12-18T10:09:33.665172+00:00",
+  "reviewer": "Codex WS-E; source-specific published-conditions assessment, not legal clearance",
+  "principal_request": {
+    "canonical_commit": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48",
+    "comments": [
+      "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7836410587",
+      "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7836741665"
+    ],
+    "scope": "New whole-disc image conditions evidence only. Principal owns source adoption, contractv4/direction amendment8, exact final shot and rights-ledger decisions."
+  },
+  "status": "SOURCE_CONDITIONS_ASSESSED_PRINCIPAL_MEDIA_IDENTITY_RECORDED_FINAL_CANDIDATE_NOT_APPROVED",
+  "is_release_decision": false,
+  "family": "Suomi NPP VIIRS Blue Marble2012 whole-disc composite",
+  "commercial_classification": "COMMERCIAL_EDITORIAL assumed as the stricter case; no subscription/account/model applies to this published image",
+  "source_evidence": [
+    {
+      "id": "nasa-media-guidelines-334560d5",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+      "bytes": 319377,
+      "retrieved_at_utc": "2026-12-18T07:02:33.987054+00:00",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "reused_existing_private_snapshot": true,
+      "raw_in_git": false,
+      "locator": "Informational/factual use and COMMERCIAL USE; credit, third-party copyright, person/mark and nonendorsement conditions"
+    },
+    {
+      "id": "nasa-gsfc-blue-marble2012",
+      "url": "https://science.nasa.gov/image-detail/amf-gsfc_20171208_archive_e001386/",
+      "sha256": "4e53300a09a896078b86c19a1de9aae0b2997025487b1c2322b2320d142ae6f0",
+      "bytes": 243272,
+      "retrieved_at_utc": "2026-12-18T09:53:47.885754+00:00",
+      "local_snapshot_write_at_utc": null,
+      "timestamp_limit": null,
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "private_archive_member": "nasa-gsfc-blue-marble2012.html",
+      "locator": "Description4January2012 and source Credit; explicit NASA image use policy link; archive metadata below Download",
+      "raw_in_git": false,
+      "evidence_role": "RELATED_WORK_CONTEXT_NOT_EXACT_PRINCIPAL_MEDIA_BYTE_BINDING"
+    },
+    {
+      "id": "nasa-svs-npp-blue-marble",
+      "url": "https://science.nasa.gov/svs/npp-blue-marble-2/",
+      "sha256": "41d7a56da041fe756ffb1178ce759ad6448587429adfc0fe7502f06d3b0beb01",
+      "bytes": 364581,
+      "retrieved_at_utc": "2026-12-18T09:53:47.843920+00:00",
+      "local_snapshot_write_at_utc": null,
+      "timestamp_limit": null,
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "private_archive_member": "nasa-svs-npp-blue-marble.html",
+      "locator": "Description; Downloads npp.jpg8000x8000; Credits: visualizer and project support",
+      "raw_in_git": false,
+      "evidence_role": "RELATED_WORK_CONTEXT_NOT_EXACT_PRINCIPAL_MEDIA_BYTE_BINDING"
+    },
+    {
+      "id": "noaa-digital-media-conditions",
+      "url": "https://sos.noaa.gov/copyright/",
+      "sha256": "bd16519cc168377e2eb10e7c56f00ea0e2309619546461fd96742067fb5d7d00",
+      "bytes": 29248,
+      "retrieved_at_utc": null,
+      "local_snapshot_write_at_utc": "2026-12-18T09:53:10.642450+00:00",
+      "timestamp_limit": "Initial concurrent fetch wrote successful HTML before the second request failed403; no per-request UTC receipt survived. File-write UTC is observable, not represented as exact response time.",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "private_archive_member": "noaa-digital-media-conditions.html",
+      "locator": "Use of Digital Media created by NOAA / General Digital Media Conditions; Photography; Third Party Use of Digital Media (page edited28May2009)",
+      "raw_in_git": false
+    },
+    {
+      "id": "nasa-apod2012-january30",
+      "url": "https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/",
+      "sha256": "072f3564a35dc95841916a47089291783041cee7e598e8e21235c94c7014e78c",
+      "bytes": 272460,
+      "retrieved_at_utc": "2026-12-18T10:07:56.592449+00:00",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "evidence_role": "EXACT_PRINCIPAL_SOURCE_PAGE",
+      "private_archive_member": "nasa-apod2012-january30.html",
+      "raw_in_git": false,
+      "locator": "Image URL and Credit table; four-orbit digitally projected composite",
+      "principal_reported_snapshot_sha256": "ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace",
+      "principal_snapshot_independently_read": false,
+      "snapshot_comparison": "Own fetched HTML hash differs from principal-reported HTML hash. Own raw snapshot is independently archived; no byte identity or semantic-diff result is invented for the unavailable principal snapshot."
+    },
+    {
+      "id": "nasa-blue-marble2012-article",
+      "url": "https://www.nasa.gov/image-article/blue-marble-2012/",
+      "sha256": "e5081a9357c218e749c8a5119777e467f261c237cd6eeaebf7b9a477aaf47f01",
+      "bytes": 273286,
+      "retrieved_at_utc": "2026-12-18T10:07:55.685019+00:00",
+      "source_class": "OFFICIAL_ORIGIN_HTML",
+      "evidence_role": "EXACT_PRINCIPAL_SOURCE_PAGE",
+      "private_archive_member": "nasa-blue-marble2012-article.html",
+      "raw_in_git": false,
+      "locator": "Image article description4January2012; Image Credit at end of article",
+      "principal_reported_snapshot_sha256": "b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c",
+      "principal_snapshot_independently_read": false,
+      "snapshot_comparison": "Own fetched HTML hash differs from principal-reported HTML hash. Own raw snapshot is independently archived; no byte identity or semantic-diff result is invented for the unavailable principal snapshot."
+    }
+  ],
+  "source_items": [
+    {
+      "id": "nasa-suomi2012-whole-disc8000",
+      "identity": "NASA-published Blue Marble composite from multiple Suomi NPP VIIRS swaths; exact NASA Blue Marble2012 article dates swaths4January2012; exact APOD article describes four orbits",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2012/january/bluemarbleearth_npp_8000.jpg",
+      "dimensions": [
+        8000,
+        8000
+      ],
+      "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+      "bytes": 6418120,
+      "media_binding_status": "PRINCIPAL_RECEIVED_IDENTITY; independently fetched exact APOD source-page link; media bytes not fetched or independently hashed by WS-E",
+      "source_page_ids": [
+        "nasa-apod2012-january30",
+        "nasa-blue-marble2012-article"
+      ],
+      "source_page_limits": "The exact APOD article independently links this precise8000-file URL and describes a four-orbit montage digitally projected onto a globe. The exact NASA Blue Marble2012 article describes4January2012 swaths and publishes the same credit but links its own smaller earth_full.jpg copy; no equality of those distinct media files is asserted.",
+      "conditions_refs": [
+        "NASA-C1",
+        "NASA-C2",
+        "NASA-C3",
+        "NOAA-C1",
+        "NOAA-C2",
+        "NOAA-C3"
+      ],
+      "credit_block": "suomi2012-published-credit",
+      "assessment": "SUPPORTS_CONDITIONAL_COMMERCIAL_EDITORIAL_USE_OF_IDENTIFIED_NASA_NOAA_WORK; principal-received media identity recorded, not independently media-hashed",
+      "origin": "third_party_published_conditions",
+      "ownership_claim": "none_asserted",
+      "exclusive_claim": false,
+      "file_name": "bluemarbleearth_npp_8000.jpg",
+      "media_identity_provenance": {
+        "received_from": "Principal exact identity relayed by root in assigned followup18December2026",
+        "received_fields": [
+          "file_name",
+          "source_url",
+          "sha256",
+          "bytes",
+          "dimensions"
+        ],
+        "independent_media_hash_verification": false,
+        "media_fetch_in_this_task": false,
+        "principal_raw_image_receipt_archived_by_WS_E": false
+      },
+      "related_work_context_source_ids": [
+        "nasa-svs-npp-blue-marble",
+        "nasa-gsfc-blue-marble2012"
+      ],
+      "other_media_url_not_bound_to_this_hash": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030000/a030002/npp.jpg"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "NASA-C1",
+      "evidence_id": "nasa-media-guidelines-334560d5",
+      "paraphrase": "NASA permits factual informational/editorial reuse under its guidelines without misleading endorsement; commercial editorial use within a published work is the assessed case."
+    },
+    {
+      "id": "NASA-C2",
+      "evidence_id": "nasa-media-guidelines-334560d5",
+      "paraphrase": "Acknowledge NASA and retain relevant source credit; protected NASA identifiers are separate from the imagery."
+    },
+    {
+      "id": "NASA-C3",
+      "evidence_id": "nasa-media-guidelines-334560d5",
+      "paraphrase": "Specifically marked third-party material, recognizable people, promotional endorsement and merchandise uses need their separate applicable conditions; the factual film does not adopt those uses."
+    },
+    {
+      "id": "NOAA-C1",
+      "evidence_id": "noaa-digital-media-conditions",
+      "paraphrase": "The general NOAA-created digital-media conditions include data, visualizations and pictures and allow educational/informational uses. They request NOAA acknowledgement."
+    },
+    {
+      "id": "NOAA-C2",
+      "evidence_id": "noaa-digital-media-conditions",
+      "paraphrase": "Do not imply NOAA or employee endorsement of a commercial product/service/activity or mislead the public. Preserve specific copyright/distribution notices; recognizable-person commercial publicity/privacy is separate."
+    },
+    {
+      "id": "NOAA-C3",
+      "evidence_id": "noaa-digital-media-conditions",
+      "paraphrase": "Third-party-owned SOS media may carry narrower uses; that section does not turn identified NASA/NOAA imagery into third-party-owned content. Predominantly government-derived copyrighted works need a notice identifying incorporated government material under the page’s17USC403 guidance."
+    }
+  ],
+  "credit_blocks": [
+    {
+      "id": "suomi2012-published-credit",
+      "source_evidence_id": "nasa-blue-marble2012-article",
+      "source_credit_line": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+      "placement": "description or end credits; final actual placement is principal-owned",
+      "suggested_identity_caption": "Earth composite from Suomi NPP VIIRS data,4January2012. Crop and presentation by Earnalism.",
+      "suggested_nonendorsement": "Neither NASA nor NOAA reviewed or endorsed this film.",
+      "wording_status": "The source credit is transcribed; caption/nonendorsement are proposed accurate production wording, not source-prescribed verbatim clauses.",
+      "corroborating_source_evidence_ids": [
+        "nasa-apod2012-january30"
+      ]
+    }
+  ],
+  "distinct_authorship_and_risk_checks": {
+    "NASA_source_policy_applicability": "The exact APOD and NASA Blue Marble2012 pages publish and attribute the identified NASA/NOAA image. The related GSFC description explicitly links NASA image-use policy. Reused NASA media guidelines and NOAA-created digital-media conditions were read; no image-specific external copyright/distribution restriction was identified in the exact two article bodies. The whole APOD page, its explanatory prose and unrelated material are not licensed by this image-only assessment.",
+    "NOAA_scope": "Official NOAA Science On a Sphere page states general conditions for NOAA-created digital media. It supplies a published policy basis for the NOAA data contribution; it is not a product-specific signed licence or evidence that a separate unseen dataset has been cleared.",
+    "contributor_roles": [
+      {
+        "name": "Norman Kuring",
+        "role": "NASA/GSFC visualizer in SVS credits; included in published image credit",
+        "disposition": "Credit as published. Naming a visualizer is not by itself an additional personal-permission prerequisite."
+      },
+      {
+        "name": "Eric Sokolowsky",
+        "organisation": "Global Science and Technology,Inc.",
+        "role": "SVS project support",
+        "disposition": "A non-federal company is named for project support. No image copyright/ownership claim or specific restriction is attached to that support credit in the read page. This assessment does not infer independent ownership, nor pretend that every credited role is a federal employee."
+      },
+      {
+        "name": "Robert Nemiroff and Jerry Bonnell",
+        "organisations": "MTU and UMCP, as shown in APOD authors/editor table",
+        "role": "APOD explanatory article authors/editors; distinct from the image-credit authorship",
+        "disposition": "The image-only production use does not copy their article text. Their byline is not represented as an additional creator/licence for this image."
+      }
+    ],
+    "recognizable_person": "No person is the named subject of this whole-disc source. This task did not download/view the media; final actual image/credits/overlays remain package review. A textual source credit is not use of a person’s likeness.",
+    "marks": "No logo/emblem rights are granted; factual NASA/NOAA text attribution is distinct from marks or endorsement.",
+    "training_or_exclusive_claims": "No source exclusivity, Content ID registration of this source, or general permission for new model training is inferred.",
+    "NOAA_check_status": "NOAA remains in the true published source credit. A blocked current checker is not bypassed or relabelled PASS by this research; the archived official NOAA digital-media terms are evidence for the responsible reviewer, separate from a gate/checker result."
+  },
+  "data_and_transform_limits": [
+    "This is a historical multi-swath composite, not a single-exposure photograph, live view or actual camera recording from the film’s hypothetical vantage.",
+    "4January2012 is the observation description in the exact NASA Blue Marble2012 article and related source descriptions; exact APOD article is dated30January2012 and says four orbits earlier that month. Related SVS publication17July2012 and GSFC archive Taken8December2017 are separate page metadata.",
+    "Crop, reduction, motion, encoded sharpness and any added presentation are Earnalism choices. They must not imply NASA/NOAA produced or validated the finished shot. No derived media/output hash or motion acceptance is established in this evidence-only task.",
+    "No scientific accuracy guarantee or native pixel-detail guarantee follows from published-use conditions."
+  ],
+  "bounded_territory_assessment": {
+    "assessment": "SUPPORTS_CONDITIONAL_WORLDWIDE_COMMERCIAL_EDITORIAL_USE_OF_THE_IDENTIFIED_NASA_NOAA_WORK",
+    "basis": "Published conditions express no geographic restriction for the described informational/editorial reuse. Commercial nature alone does not create a new permission prerequisite under the read NASA/NOAA conditions.",
+    "scope_limit": "Conditional use-authority assessment; not worldwide public-domain determination, exclusive copyright, indemnity, legal clearance or final-film clearance. Exact asset/scope and credit/nonendorsement decisions remain hash-bound principal records.",
+    "third_party_limit": "A later specific copyright/distribution notice or contradictory actual-source evidence must be reviewed on its terms."
+  },
+  "current_shot_acceptance": {
+    "principal_comment": "7836741665",
+    "still_attributes": "COMPARABLE on five still attributes at1920, two narrowly, as reported by principal; not independently re-rated by this conditions task",
+    "movement": "NOT_ACCEPTED_FROM_STILL; finished cut/encoded shot and MV-3 movement review still required",
+    "contract": "Principal adopting contractv4 and direction amendment8; frozenv3, row thresholds and procedure unchanged",
+    "fallback": "WORLDVIEW_GIBS_SINGLE_DATE_MOSAIC_FETCH_WITHDRAWN; not fetched"
+  },
+  "canonical_presence_observation": {
+    "at_commit": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48",
+    "asset_record": "production/audiovisual/earth-stops/rights/assets.json",
+    "observation": "Exact GitHub-pinned44-row file read; no row matching the whole-disc hash abbreviation or4January2012 image was present. No conclusion that the image receipt does not exist elsewhere. Principal reports holding image and page hashes.",
+    "review_path": "docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md",
+    "review_path_read": "GitHub404 at pinned4a; the latest principal comment is the acceptance-status source until actual persisted review is supplied.",
+    "identity_followup": "After the pinned4a read, principal supplied full image identity and the exact two page URLs/hashes through root. That received identity is now recorded above without pretending the pinned4a asset row or missing review file contained it."
+  },
+  "capture_limits": [
+    {
+      "url": "https://www.noaa.gov/noaa-collections/photo-library",
+      "origin_fetch": "403 once; no repeat",
+      "evidence_class": "WEB_TOOL_EXTRACT_ONLY_NOT_PINNED_ORIGIN_BYTES",
+      "use": "Supporting context only, not essential archived-use authority and not claimed as this source’s collection licence."
+    }
+  ],
+  "new_raw_snapshot_archive": {
+    "file_name": "eav-nasa-suomi2012-source-conditions-snapshots-20261218-v2.tar.gz",
+    "sha256": "e0942b7b69968d0ba0595dd7fa957dd9872927b06c426cdf11542cf0d83b7d61",
+    "bytes": 173458,
+    "members": [
+      "nasa-gsfc-blue-marble2012.html",
+      "nasa-svs-npp-blue-marble.html",
+      "noaa-digital-media-conditions.html",
+      "nasa-apod2012-january30.html",
+      "nasa-blue-marble2012-article.html",
+      "DOWNLOADS.json"
+    ],
+    "storage_class": "PRIVATE_RAW_HTML_AND_FETCH_MANIFEST_NOT_FOR_GIT",
+    "reused_NASA334_excluded": true,
+    "media_included": false
+  },
+  "rights_ledger_changes": false,
+  "source_modification_or_render": false,
+  "media_downloaded": false,
+  "source_snapshots_in_git": false,
+  "code_or_mirror_changes": false,
+  "revision_note": {
+    "previous_record_sha256": "8196cf26165a709f531beba8d986656ad510378d8fc6af056098114c42c1cc4a",
+    "change": "Resolved pending exact image identity using principal-supplied receipt fields; independently captured exact two NASA pages and verified the precise APOD image link, not the media bytes. Related previously discovered8000npp.jpg is retained only as context.",
+    "previous_private_archive": {
+      "file_name": "eav-nasa-suomi2012-source-conditions-snapshots-20261218.tar.gz",
+      "sha256": "e844940dc479eaad4de1dacf1b3bcf1b5d244893716b6c37bd82bfaf9312659a",
+      "preserved_unchanged": true
+    }
+  }
+}

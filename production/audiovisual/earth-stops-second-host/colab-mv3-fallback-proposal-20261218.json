@@ -1,0 +1,198 @@
+{
+  "schema": "eav.colab-mv3-fallback-proposal/1",
+  "prepared_at": "2026-12-18T09:58:26.910559+00:00",
+  "status": "PREPARED_CONTROL_ONLY_NOT_STAGED_NOT_DISPATCHED",
+  "execution_authorized": true,
+  "principal_request": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7836154764",
+  "canonical_ref": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48",
+  "local_review_checkout": "d3e343ce401904540ee917f77b62a98ccd5a268b",
+  "ownership": {
+    "clip": "MV3",
+    "exclusive_owner": "Mac lane, paused; fallback not claimed or running",
+    "MV2": "RETURNED to principal cloud queue",
+    "90minute_return_rule": "suspended during declared pause",
+    "dispatch_condition": "Principal logs exact bounded forecast and exclusive-owner reconciliation; if Mac resumes first do not start Colab"
+  },
+  "scope": {
+    "frame": 430,
+    "frame_count": 1,
+    "width": 2560,
+    "height": 1440,
+    "samples": 48,
+    "render_device": "CYCLES-CPU",
+    "renderer_commit": "a3e0e5643e422da6d3cc4b9da62046a36606be25",
+    "shot_sha256": "5fb3c6d48f529e54188a4cb818c24e8d5a11c40e4c29b6dc82b11655f4d269d1",
+    "GPU_render_change": "NONE; any GPU render fork requires independent review before sequence",
+    "rejected_local_shot": "Local checkout shot a94a50ba is419frames. Canonical4a10 bytes independently fetched/hash-verified as assigned5fb3c6d4/430; stage those exact bytes."
+  },
+  "existing_mechanism": {
+    "installed_cli": "google-colab-cli0.8.1",
+    "supported_route": "Existing colab exec -s <existing-session> -f <proof.py> --timeout0; supplied Python is executed in existing runtime kernel",
+    "runtime_options": "Installed resolve_runtime_options supports CPU when --gpu/--tpu omitted and --high-mem shape. Allocation, entitlement and RAM are untested. Principal decides/runtime type must be declared before forecast.",
+    "EAV_builder_limit": "scripts/colab_cli_job.py SUPPORTED intersects exchange.KINDS and modal_run.RUNNABLE_KINDS; Earth render unsupported. No kind/adapter/ledger extension prepared.",
+    "dispatcher_limit": "Do not use eav_batch.sh: existing operations\u00a713 states its90s/unbounded loop does not implement six3.5min attempts. No dispatcher was written.",
+    "GPU_allocation_rule": "If principal selects GPU runtime, existing standing six allocation attempts3.5min apart applies; no attempts in this preparation and no automatic RunPod fallback here.",
+    "lifecycle": "Operator uses existing CLI; allocates only after principal forecast, verifies actual hardware/rate, and stops runtime after success/failure. Proof file does not allocate or stop runtime."
+  },
+  "proof_artifact": {
+    "path": "colab-mv3-frame430-proof-20261218.py",
+    "sha256": "803b18aa74f1625ff2f20a16822ebbb9d898ead58778e5a2af8cd8b668fefc4e",
+    "default": "inert; no execution unless EAV_RUN_MV3_FRAME430=1",
+    "execution": "one subprocess earth_scene.py --frames430430;30min render timeout; no code/spec overrides, installs or network",
+    "preflight": "exact18module closure+shot+4production-data hashes, no unpinned Python files/symlink escapes, bpy5.3.1,24GiB availableRAM and16GiB free runtime disk after staging",
+    "output": "PNG+decodedRGB hashes, file sizes, timing receipt, actual package versions and hardwareCPUcount. All admission/transport remain pending. No local-Mac input archive."
+  },
+  "bootstrap_requirements": {
+    "OS": "Linux Colab; actual version unobserved",
+    "python": "Exact bpy5.3.1 wheel must be available for runtime Python/platform; do not silently substitute Blender version",
+    "packages": [
+      "bpy==5.3.1",
+      "numpy (principal supplies/qualifies version)",
+      "OpenEXR (principal supplies/qualifies version)",
+      "Pillow (principal supplies/qualifies version)"
+    ],
+    "models_or_weights": [],
+    "not_needed": [
+      "Manim",
+      "torch",
+      "generative model",
+      "new auth or SSH key",
+      "Drive auth for proof execution"
+    ],
+    "qualification": "HOLD until principal provides/validates bootstrap package closure or package lock and runtime import/CPU-version receipt. No wheel downloaded or installed in this task."
+  },
+  "input_manifest_request": {
+    "runtime_root": "/content/eav-mv3-proof",
+    "code_directory": "code/ exact18a3modules",
+    "shot_file": "shot/mv-3.json exact5fb3c6d4",
+    "data_directory": "data/",
+    "manifest_file": "runtime-inputs.json",
+    "manifest_example": {
+      "schema": "eav.mv3-proof-runtime-inputs/1",
+      "renderer_commit": "a3e0e5643e422da6d3cc4b9da62046a36606be25",
+      "frame": 430,
+      "principal_forecast_record": null,
+      "mac_not_resumed": false,
+      "code_sha256": {
+        "atmosphere_pass.py": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61",
+        "fetch_earth_data.py": "b85e9d17f7480585d6af24de5546267e255396d148fe0287cdccc321cd488caf",
+        "day_length_chart.py": "6479cf3e5d481781e96997e3903d7d2af673ca65b9937a84d5c3874fee73bd3c",
+        "derive_sea_ice.py": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887",
+        "derive_day_8k.py": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15",
+        "derive_water_mask.py": "3114b5eec3b69fc3164ca728f5ad85e05117bf5ab92335b956963fee1d6532cc",
+        "fetch_earth_map.py": "b9d99eacc53bc5df051ad242d51c54056bc08f90f9599d4bf3173f52e5850c91",
+        "prepare_earth_data.py": "0f74fc1d4817f06a268fbe7e6189b6fbcde4568c63ae32263c3c08a8ba88bfc8",
+        "check_registration.py": "d6e08008244ff918b9f3a5702f655a061010dd9fc6102385ce100ca9867f53cd",
+        "author_shots.py": "50a002a642afd258f017d21601d4c8cdfa67df6fa9f88dbca3ec983f9dfc76bb",
+        "clean_cloud_map.py": "2a1a127171206112caa01a42509710b19be6112f425dddd2554a71cd844d1ccc",
+        "earth_spec.py": "17cf8590a3a12adac65996a633972f3747504bb684bbb91aff53e63b7a760f4f",
+        "derive_night_soft.py": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9",
+        "limb_spec.py": "5e1b108925cba60513303f500a93d708820d8a131bc622f6d4af9dadd092b855",
+        "derive_cloud_map.py": "9be984c978f0580843b36370d1231a88af5834dced55cfef854b737c5418afc9",
+        "limb_atmosphere.py": "50e8ccb33bf3ac13a925359298ba0bf3e3206808140b8b1e4177a08b53ddd5cc",
+        "earth_scene.py": "5866a34b202be165a683a2c5ef3a1b53aeba803e2b43410168c2e4db4ae0e470",
+        "earth_spin.py": "de8cdf526745be50455f84410d2d9ab312d1a1698cac7385e495b508fbae07ec"
+      },
+      "data_sha256": {
+        "day_8192.png": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+        "water_mask.png": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+        "night_soft.png": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5",
+        "cloud_combined_2048.tif": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c"
+      }
+    },
+    "principal_must_supply": [
+      "Existing private-store objects/entries staged directly onto Colab, with exact byte sizes/hashes; no signed URLs in tracked files.",
+      "Exact matching-production-input frame430 reference PNG and decoded RGB pins, dimensions/samples and timing. Old water482bd732 qualification is NOT that reference.",
+      "Bootstrap package-lock/hash closure or actual qualified environment receipt.",
+      "Existing runtime-side private GET/PUT transport invocation and output entry; current EAV exchange builder does not accept Earth jobs.",
+      "Recorded forecast reference and Mac-not-resumed/exclusive clip reconciliation."
+    ],
+    "no_new_transport": "Proof script consumes already-staged files and retains outputs for existing private-store operator route; no GET/PUT adapter implemented."
+  },
+  "forecast_first_proof_only": {
+    "type": "conservative hard-cap proposal, not measured Colab throughput or reservation",
+    "total_cap_seconds": 5400,
+    "parts_seconds": {
+      "runtime_setup_and_private_input_stage": 2700,
+      "one_frame_render": 1800,
+      "private_export": 600,
+      "cleanup_and_release": 300
+    },
+    "units_per_hour": {
+      "CPU": 0.07,
+      "L4_CPU_renderer": 3.2,
+      "A100_CPU_renderer": 4.5
+    },
+    "CU_cap_at_recorded_rates": {
+      "CPU": 0.105,
+      "L4_CPU_renderer": 4.8,
+      "A100_CPU_renderer": 6.75
+    },
+    "rates_source": {
+      "path": "production/audiovisual/rates.json",
+      "revision": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48",
+      "git_blob_sha1": "451612892b0c631d3f0d7661e52e7c7ecce38631",
+      "sha256": "d38aa06f84c46a6d8b0112b2eef91959427d1fa8b3749ceafd39bd02bb2ce44b"
+    },
+    "limits": [
+      "CPU0.07CU/h is historical owner measurement, not actual current runtime/account quote.",
+      "L43.2/A1004.5 rates bill allocatedGPU runtime even though render remainsCPU; GPU allocation does not accelerate pinned CPU code.",
+      "No actual CU balance/rate, entitlement, hostRAM, allocation delay or billing checked. Principal logs forecast and verifies funded headroom before dispatch.",
+      "Input transfer/setup must stop/reconcile at its bound; proof render child killed at30min. CLI/VM release requires existing operator lifecycle."
+    ]
+  },
+  "scratch": {
+    "Colab_free_after_staging_GiB_min": 16,
+    "available_RAM_GiB_min": 24,
+    "runtime_input_payload_allowance_GiB": 2,
+    "bootstrap_venv_wheel_cache_allowance_GiB": 6,
+    "single_frame_outputs_allowance_MiB": 256,
+    "basis": "Unmeasured conservative bounds. Mac observed frame430 outputs total~80MiB; production owned scratch peak66.5MB. No Colab peak measured. Principal must supply actual input byte inventory.",
+    "Mac": "No large zip, bootstrap install or media copy prepared; existing5.201GiB observation is not adequate to resume Mac production."
+  },
+  "admission": {
+    "unchanged_rule": "Native8bitRGB max absolute difference<=2, mean absolute channel difference<0.01, no visible limb/terminator/cloud structure at4x difference gain; principal independent review required.",
+    "if_different": "Independent reviewer judges exact same contract rows; no sequence before disposition. GPU renderer change is outside this proposal.",
+    "current": "NOT_RENDERED_NOT_ADMITTED; no equivalence claim"
+  },
+  "full_clip": "HOLD. No fullclip CU/time forecast or dispatch. After frame430 admission and explicit same-owner continuation, measure representative consecutive warm frames, report actualCPU/RAM/scratch/rate, then recompute remaining unrendered frames from the one registry and deliver54frame tars via existing store; delete only after principal hash confirmation.",
+  "checks": {
+    "source_hashes": "canonical shot independently verified; code pins copied from existing production run record, revalidated by script before/after any authorized run",
+    "script_compile": "PASS",
+    "default_execution": "PASS: inert rc0; no render/allocation/network/output directory",
+    "live_runtime": "NOT_TESTED",
+    "paid_calls": 0,
+    "allocation_attempts": 0,
+    "resources_reserved": 0,
+    "keys_generated": 0,
+    "activated_on_Mac": "PASS: rc2 before input/media/subprocess operations",
+    "manifest_code_closure": "PASS: all18fixedmodulepins and all4fixedproductioninputpins exactly agree"
+  },
+  "handoff_blockers": [
+    "Principal forecast and one-owner disposition not yet logged for Colab.",
+    "Runtime/bootstrap capability and actual account rate not qualified.",
+    "Runtime input/expected-reference/output transport entries not supplied or staged."
+  ],
+  "preparation_does_not_establish": [
+    "Colab allocation",
+    "runtime admission",
+    "first-frame completion",
+    "motion quality",
+    "rights or film acceptance"
+  ],
+  "authorization_update": {
+    "at": "2026-12-18T10:10:25Z",
+    "principal_forecast": "PR1367836901469; decisions.jsonl09:54Z gpu_job_forecast",
+    "owner_restart_priority": "PR1367837054908 and7837265468",
+    "single_frame_only": 430,
+    "ceiling_compute_units": "1.6",
+    "max_session_minutes": 30,
+    "allocation_attempts_max": 6,
+    "allocation_spacing_minutes": "3.5",
+    "no_RunPod_fallback": true,
+    "Mac_restart_preferred": "If >=8GiB stable free, do not dispatchColab; if Mac doesnotrestart, existingoneframeforecast applies immediately",
+    "not_full_clip_authority": "Independentadmission and separatelyloggedforecast required",
+    "capacity_warning": "Earlier90min/A100proposals are not authorized by this30min1.6CUrow; allocatedrate mustfitrowbeforework",
+    "unresolved_preparation_blockers_remain": true
+  }
+}

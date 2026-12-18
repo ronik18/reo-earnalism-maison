@@ -1,0 +1,267 @@
+{
+  "schema": "eav.music-narration-rights-route-disposition/1",
+  "observed_at_utc": "2026-12-18T09:59:23.748377+00:00",
+  "authority": {
+    "request": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7836741665",
+    "request_updated_at_utc": "2026-12-18T09:49:11Z",
+    "canonical_commit": "4a10f5f6686350125088ec0d1cd145d8a9cf6a48"
+  },
+  "status": "READ_ONLY_DISPOSITION_AND_MINIMUM_CHANGE_PROPOSAL; NO_RIGHTS_CLEARANCE",
+  "verified_baseline": {
+    "asset_rows": 44,
+    "assets_sha256": "ebc617407f5cc1fbb17f3913e40a61c71a670f66b98e75653ddc1113fa5526a3",
+    "releasegate_sha256": "a5ed231ec77e6e8f89843ae0231c4975637e39902dfc63e1f25154eb0cce308b",
+    "publication_contract_sha256": "a042de4f9e967ac9abab8138b4c8d8ae54ef3e30e5edf923c51fd8e40e08114b",
+    "music_rows": 18,
+    "all_generation_record_pins_match": true,
+    "all_ledger_receipt_private_manifest_hashes_match": true,
+    "missing_actual_revision_count": 18,
+    "missing_weight_hash_count": 18,
+    "takes_selected_count": 12,
+    "master_takes_count": 12,
+    "narration_verification_takes_count": 12,
+    "same_selected_id_sets": true,
+    "same_master_vs_verification_hash_map": true,
+    "master_binds_takes_record_sha": true,
+    "master_sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
+    "binary_audio_reverified": false,
+    "sound_script_sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2",
+    "owner_record_sha256": "9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0",
+    "both_sound_owner_quotes_match_section_G3_whitespace_normalized": true
+  },
+  "answers": [
+    {
+      "question": 1,
+      "topic": "ACE-Step permissive licence, output commercial-use assessment",
+      "verdict": "AGREE_WITH_A_NARROW_REVIEWED_ROUTE; ACTUAL_STEMS_STILL_BLOCKED_ON_RUN_PROVENANCE_AND_REVIEW",
+      "primary_finding": {
+        "code_commit": "1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+        "candidate_weights_card_revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+        "weights_licence_evidence": "Pinned model-card front matter and Model Details declare Apache-2.0; separate LICENSE endpoint returned404. The declaration is real evidence, not proof a separate weights licence body was fetched.",
+        "output_finding": "No separate output-specific commercial fee or field-of-use grant/restriction was identified in these exact texts. Apache licences the identified Work/code/declared weights; it does not itself allocate copyright or guarantee non-infringing generated audio.",
+        "wording_correction": "Do not say outputs have no restrictions: the card and README address protected material, originality, cultural sensitivity and AI disclosure. Record the narrower absence finding while preserving those stated conditions.",
+        "license_sections": "Apache2.0 sections1-4 Work/Derivative Works/grants/redistribution,6 trademarks,7-8 warranty/liability; model card Uses/Ethical Considerations; code README License & Disclaimer."
+      },
+      "actual_code": {
+        "legacy": "releasegate.py261-265 requires commercial_use yes;380-381 also demands a quoted commercial_use_clause for AI sound. An absent output-specific grant cannot truthfully be quoted.",
+        "coupled": "publication_contract.py961-978 already requires a bound commercial_authorization review and separate public_domain_status/third_party_risk/exclusive_claims reviews;1008-1043 checks generation, entitlement and output binding. Existing reviews must be completed, not duplicated."
+      },
+      "minimum_change": [
+        "Keep the explicit-grant route. Add a closed alternative commercial_authorization basis such as open_weights_no_extra_output_commercial_restriction_identified; unknown bases HOLD.",
+        "For that basis, reuse the existing independent commercial_authorization review bound to current asset, exact licence/card document set, actual model revision and rights scope. Require full primary bodies and a reasoned finding of no additional commercial restriction, not a fabricated quotation or a licence-label-only PASS.",
+        "Let that validated basis satisfy the legacy commercial_use_clause branch. Keep commercial_use no =>FAIL, unknown =>HOLD, AI disclosure/originality/third-party/similarity reviews and none_asserted ownership. No exclusive claim or automatic Content ID registration.",
+        "Treat non-metered open-weights authorization as an evidenced source-licence basis, not as a fictitious paid-provider plan. Separate the hosted-service entitlement branch where necessary; preserve actual run provenance and generation-date linkage to applicable pinned terms."
+      ],
+      "actual_remaining_blocker": "All18 recorded music runs explicitly lack retained actual weights revision and weight hashes. Their build manifest says resolved-at-run-time; the candidate82cd card revision is expressly not the recorded production revision. Do not substitute it or backfill guessed hashes. Existing cached snapshot/weight files and contemporaneous logs may be recovered read-only only if they establish the actual run; if unavailable, record unresolved provenance, do not waive or launch another job.",
+      "acceptance_tests": [
+        "A fully bound permissive-route synthetic control can satisfy commercial authorization without inventing an output-grant quote.",
+        "Missing body/card/reviewer binding, unknown basis, changed model/asset/scope, or missing actual revision/weights HOLD; an express incompatible commercial prohibition FAILs.",
+        "Known AI falsely human/exclusive remains FAIL; omitted disclosure/originality/similarity review remains HOLD; stale terms/reviews cannot be reused."
+      ]
+    },
+    {
+      "question": 2,
+      "topic": "Twelve selected narration takes and joined master",
+      "verdict": "USE_A_TYPED_HASH_BOUND_TAKE_SET_PLUS_ASSEMBLY_BINDING; NO_BARE_OUTPUT_HASH_ALLOWLIST",
+      "actual_evidence": {
+        "takes_record": {
+          "path": "voice/takes-20261217/takes-v5.json",
+          "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0",
+          "bytes": 9423
+        },
+        "master_assembly_record": {
+          "path": "sound/narration-master-v5.json",
+          "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa",
+          "bytes": 6958
+        },
+        "narration_verification_record": {
+          "path": "voice/narration-verification.json",
+          "sha256": "dbb3ee61ba10765b2504f89590663452ef9eeeee7ee398a5443115018d3ea5bf",
+          "bytes": 6565
+        },
+        "selected_count": 12,
+        "selected_ids_and_hashes_agree_between_master_and_verification": true,
+        "master_pins_selection_record": true,
+        "joined_master_sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
+        "model_id": "eleven_v4",
+        "binary_or_listening_verification_in_this_task": false
+      },
+      "actual_code": "publication_contract.py1039-1043 requires one receipt.model/revision/output_sha256 to equal one asset hash. The two current voice/model descriptor rows have sha256 null and empty dependencies; a hash-list relaxation alone will not supply their missing concrete inventory/graph binding.",
+      "minimum_change": [
+        "Retain single-output validation. Add a narrowly typed adapter for the existing takes-selection/master record schemas; use a small hash-bound wrapper only if necessary. Bind the takes record path/hash and exact selected id/path/hash set to readable files and narration-verification takes.",
+        "Bind the joined master separately to the existing assembly receipt, its output hash, ordered selected inputs and timing hash. The joined WAV is deterministic assembly, not an ElevenLabs generation output. Preserve existing master-audio extraction/final-review checks.",
+        "For each concrete used narration asset, require membership in that exact verified selected-output set; duplicates, missing/extra/unselected takes and an unrelated master refuse. Keep actual file hashes/asset DAG mandatory. Resolve conceptual voice/model descriptor rows through correct source/tool and output dependencies rather than treating null hashes as cleared audio.",
+        "Use provider-reported model/version and actual generation/entitlement evidence for each generated take; do not apply open-weight seed/weight/steps fields to hosted speech or demand unavailable provider internals. Do not invent missing generation dates or historical paid-plan status."
+      ],
+      "remaining_records": "The ledger still has generation.version/actual_plan/at null for narration. The takes selection is not itself proof of historical commercial entitlement. Existing current-plan lookup is not historical generation-date evidence.",
+      "acceptance_tests": [
+        "Valid12selected takes+assembly pass the binding control; unchanged legacy single-output case still works.",
+        "Changed/missing take, duplicate id/hash entry, rejected take substituted, output-set extras, wrong takes-record pin, changed timing or master hash HOLD/FAIL.",
+        "Provider-generation versus assembly records remain distinct; missing genuine entitlement/date evidence holds independently of hash-set support."
+      ]
+    },
+    {
+      "question": 3,
+      "topic": "Credible pre-upload similarity evidence",
+      "verdict": "BOUNDED_INDEPENDENT_SIMILARITY_REVIEW_ACCEPTABLE; NOT_YOUTUBE_CONTENT_ID_CLEARANCE",
+      "primary_fact": "YouTube documents Content ID matching against rights-holder reference files when a video is uploaded; this task neither uploaded nor ran its scanner. No public offline Content ID result is claimed.",
+      "method_proposal": [
+        "Review each of the18actual stem hashes in full through an independent listener/audio reviewer; record recognizable melody, lyrics, sampled recordings, artist imitation and source-reference concerns, with specific comparisons and dispositions.",
+        "Where an existing lawfully accessible comparison corpus is available, an offline near-identical recording fingerprint scan (for example Chromaprint) can supplement listening. Pin tool/version, corpus files/hash manifest, covered duration, configuration, output hash and raw result; include a known-match control and a genuinely distinct control. Do not imply fingerprint calculation alone searched a database.",
+        "Describe actual coverage and limitations. Chromaprint targets near-identical recordings, not all melodies, compositions, short samples or transformed copies. Pairwise checks among our18stems test duplicates, not third-party originality.",
+        "Use existing content_id container with an explicit method label preupload_similarity_review_not_youtube_content_id and hash-bound report evidence inside the existing third_party_risk review. no_match means no match observed within the declared completed method/scope, not worldwide clearance. A listening-only method must be labelled as such; never claim an unperformed corpus scan.",
+        "Any unresolved recognizable match, failed control, incomplete evidence or genuinely inconclusive result stays HOLD/FAIL under the existing rules. Do not require an impossible global-repertoire guarantee or automatically reject a completed bounded review solely because its corpus is not global."
+      ],
+      "minimum_gate_change": "Existing fields already permit a descriptive method and match/no_match/inconclusive. No unlisted upload or new service is needed to support an honestly recorded similarity method. Clarify diagnostics/docs to say Content ID or similarity review, and reuse current bound third_party_risk decision/evidence instead of creating a second clearance framework. Bind the report to the exact output hashes; a free-text no_match alone is not substantive review.",
+      "current_status": "All18 music rows currently have checked false. This disposition executes no listening, fingerprint scan, corpus search or platform check.",
+      "not_authorised": [
+        "No unlisted/private/public upload.",
+        "No new external audio-search API, purchase or provider call.",
+        "No automated dispute, claim registration or exclusive-rights assertion."
+      ],
+      "acceptance_tests": [
+        "A real evidence-backed bounded-review fixture with declared coverage can satisfy this existing branch.",
+        "Blank method/evidence, wrong output hash, fabricated scanner claim, empty scan labelled database search, failed controls or inconclusive result hold; known unresolved match fails."
+      ]
+    },
+    {
+      "question": 4,
+      "topic": "Owner-authorised deterministic sounds versus CC0",
+      "verdict": "OWNER_AUTHORISED_USE_ALREADY_SUPPORTED; NO_DEDICATION_REQUIRED",
+      "actual_evidence": {
+        "sound_asset_ids": [
+          "sound-synth-interface-tick",
+          "sound-synth-soft-whoosh"
+        ],
+        "owner_record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md sectionG item3",
+        "owner_record_sha256": "9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0",
+        "owner_quote_binding": "Both current row quotes are present after whitespace normalization. They authorize creation/use, not a public-domain dedication.",
+        "generating_script": {
+          "path": "sound/sfx/make_sfx.py",
+          "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2",
+          "bytes": 6671
+        },
+        "draft_licences_record": {
+          "path": "sound/sfx/licences.json",
+          "sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+          "bytes": 2682
+        },
+        "draft_limit": "The synthesis draft labels samples CC0. It is not an owner dedication and must not override the explicit owner_authorised_use basis."
+      },
+      "actual_code": {
+        "legacy": "releasegate.py366-374 expressly accepts script_synthesised with dedicated_cc0 OR owner_authorised_use, hash-bound script and cited owner words. G3 does not need to be relabelled CC0.",
+        "coupled_gap": "publication_contract.py985-996 requires deterministic generation/creation proof, but1008+ applies model/provider/plan entitlement to any row containing generation. Simply adding the demanded deterministic generation dict can route local synthesis through inapplicable hosted-model fields."
+      },
+      "minimum_change": [
+        "Do not change the accepted owner_authorised_use enum or demand a CC0 declaration. Point the authoritative use-basis evidence at the actual G3 record, preserving the synthesis draft as historical provenance rather than a licence grant.",
+        "Finish the existing creation receipt/review bound to exact sound output, script hash/version, seed/parameters, actual upstream inputs and owner authorization. Do not invent absent timestamp/library-version evidence.",
+        "Make deterministic creation and model/provider generation mutually appropriate branches: use existing creation manifest for script_synthesised, enforce the relevant output/tool/upstream binding and keep hosted-plan/model rules on model-made outputs. No second rights framework or blanket bypass."
+      ],
+      "acceptance_tests": [
+        "Actual or synthetic G3-authorized deterministic sound with bound creation evidence passes its origin/use branch without CC0 or a paid-provider plan.",
+        "Missing/changed script/output/owner quote/creation receipt holds. False CC0 dedication, invented exclusive rights or model audio relabelled deterministic refuses."
+      ]
+    }
+  ],
+  "source_index": {
+    "canonical_files": [
+      {
+        "path": "skills/earnalism-audiovisual/software/eav/releasegate.py",
+        "bytes": 64801,
+        "sha256": "a5ed231ec77e6e8f89843ae0231c4975637e39902dfc63e1f25154eb0cce308b"
+      },
+      {
+        "path": "skills/earnalism-audiovisual/software/eav/publication_contract.py",
+        "bytes": 81856,
+        "sha256": "a042de4f9e967ac9abab8138b4c8d8ae54ef3e30e5edf923c51fd8e40e08114b"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/rights/assets.json",
+        "bytes": 274843,
+        "sha256": "ebc617407f5cc1fbb17f3913e40a61c71a670f66b98e75653ddc1113fa5526a3"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/voice/narration-verification.json",
+        "bytes": 6565,
+        "sha256": "dbb3ee61ba10765b2504f89590663452ef9eeeee7ee398a5443115018d3ea5bf"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/voice/takes-20261217/takes-v5.json",
+        "bytes": 9423,
+        "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/sound/narration-master-v5.json",
+        "bytes": 6958,
+        "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/jobs/music-4285f52d/build-manifest.json",
+        "bytes": 753,
+        "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+      },
+      {
+        "path": "docs/media-studio/OWNER_AMENDMENTS_20261218.md",
+        "bytes": 9568,
+        "sha256": "9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0"
+      },
+      {
+        "path": "production/audiovisual/earth-stops/sound/sfx/make_sfx.py",
+        "bytes": 6671,
+        "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+      }
+    ],
+    "reused_ACE_primary_sources": [
+      {
+        "file": "weights-model-card.txt",
+        "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+        "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+        "bytes": 3513,
+        "retrieved_at_utc": "2026-12-18T03:30:28.397703+00:00"
+      },
+      {
+        "file": "ace-code-license.txt",
+        "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+        "sha256": "1402dd74e3b2fecdfc7cd4427a924b93cbd134eb96f09d0df80dcd01fc29102a",
+        "bytes": 11359,
+        "retrieved_at_utc": "2026-12-18T03:29:53.363669+00:00"
+      },
+      {
+        "file": "ace-code-readme.txt",
+        "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+        "sha256": "7a3de19b5471d434b1222c82f4bd93c0c4de46bf4b3726441f55a2771f52b9eb",
+        "bytes": 18797,
+        "retrieved_at_utc": "2026-12-18T03:29:53.926355+00:00"
+      }
+    ],
+    "preupload_method_sources": [
+      {
+        "file": "youtube-content-id-help.html",
+        "url": "https://support.google.com/youtube/answer/2797370?hl=en",
+        "fetched_at_utc": "2026-12-18T09:56:58.503839+00:00",
+        "status": 200,
+        "bytes": 1660775,
+        "sha256": "6b1840c86570a1f290ee45cd2c11a64cb1e12d1d11f1a217a707f632a000592e"
+      },
+      {
+        "file": "chromaprint-readme.txt",
+        "url": "https://raw.githubusercontent.com/acoustid/chromaprint/3b38c100022bdfb49be7797c4828a476f1621d55/README.md",
+        "fetched_at_utc": "2026-12-18T09:56:59.386905+00:00",
+        "status": 200,
+        "bytes": 4738,
+        "sha256": "fcc714b281579c3f7b8651f079f152538d11b22ca2b512834aaab0bd1359a39e"
+      }
+    ],
+    "generation_receipts": "All18generation_record path/hash references in pinned assets.json were fetched at the same canonical commit and compared to output hashes in its private-media manifest; summary above. Full individual audit remains private, not a new rights decision."
+  },
+  "safeguards": {
+    "source_code_edits": 0,
+    "Earth_rights_edits": 0,
+    "shared_state_or_ledger_edits": 0,
+    "paid_or_model_provider_calls": 0,
+    "audio_reads_or_uploads": 0,
+    "new_jobs": 0,
+    "commit_or_push": false,
+    "clearance_or_acceptance_claim": false
+  }
+}
