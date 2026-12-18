@@ -390,3 +390,32 @@ Last run (fix pass 3): 160 passed in about 80 s; `tests/test_fix2.py` holds the 
 ## Shot 18 final build (18 December 2026, 05:4x UTC)
 
 Built on the cutaway's final inset (`rock_label=True`, no head). Inset width 440 at (0.825, 0.36) (ink inside title-safe: the 'schematic' line is the widest, 478 px, 1345 to 1823); dial at (0.825, 0.10); plate crop unchanged. New rule `inset_planet_problems` (in `--check`): the ball and the dial keep 24 px from the planet's lit disc on every frame. Clip sha256 b1d37e5c00e4c551e577b0a2c3bf75aede148bc83546671fc08a1c95c40cf28e, 288 frames; maker's state, not accepted.
+
+
+## Fix pass 4 (fourth independent review, 18 December 2026; root accepted every finding)
+
+Rules added to `--check` (each with a test that a broken spec is refused):
+- `spin_problems` (18-N1): one schedule drives the dial and the inset's shape. The spin s(t) is 1.0 until the cue 'dial', then falls at one steady rate (no ease)
+  to 0.18 at the cue 'together'; the drawn flattening is f0 * s^2 on every frame (passed to the kit through `schedule=`, so no kit change is needed); the dial
+  shows the same s; the dial's rate of fall never increases. A cut-away with no spin schedule is refused.
+- `inset_label_problems` (18-N2): an inset's label ('rock can flow', the kit's) and its caption are at least 40 px apart and of different roles.
+- `kit_text_prims` + `text_clearance_problems` + `phone_problems`: labels the kit draws inside the inset are held to the clearance, night-side and contrast
+  rules, and every non-unit text has a cap height of at least 6 px at 390 px wide.
+- `inset_planet_problems`: measured from the inset's actual ink (outline ellipse, round ball, leader column, dial), not a circle of 0.4615 times the width.
+- The limb is the VISIBLE atmosphere edge: `atmosphere_px` (the glow's thickness on the plate, to 6 levels of 255) and `visible_hit` grow the solid edge; the text,
+  unit and inset rules use it. 'Night side or dark ocean' is a real test: 99th percentile of the plate's relative luminance under and within 24 px of text
+  over the planet at most 0.004 (a statement over dim lit land is refused even at high contrast).
+- Forced arrivals (29-L3): `cue_forced`; words the tail moved ahead of the voice arrive as whole lines in one entrance (box opens first, words fade in
+  together, full by frame 64 in shot 29); `reveal_order_problems` also refuses unequal alpha inside one forced burst.
+- Credits (`credits.RENDER_RECORD`): the record is keyed to the render's sha256; PL-7 and PL-8 fail closed with 'stars invented' until a starless render's
+  sha256 is entered.
+- Paper edits: `rules.paper_edits` reads machine-readable `PAPER-EDIT shot N: [t anchor] -> [t anchor]` lines of the amendment; only such a line lets a cue
+  leave the plan row's list. Shot 18's statement cue is on the spoken word 'slowly' by that line (18-L5).
+- Shot 18: ball present from frame 0 (18-L3); one alignment in the right column, centred on x 0.8125 (18-L4); the head is gone; 'rock can flow' leaves 0.35 s
+  before the statement. Shot 31: plate centre 0.4725, unit at y 0.803 (visible-edge measure). Not done by this lane: 18-L6 (the 'bulge' cue tints the whole
+  ball) belongs to the diagram lane's `cutaway.py`.
+
+Fix pass 4, later finding (diagram lane V116/V117): shot 18's label 'rock can flow' is now set by this lane (note role, cap 44 px, 8.9 px at 390 px wide) with a
+leader from a point inside the rock (`leader` with `inset`: a start inside the named inset's ball is a feature; a bare frame point is still refused). The kit's own
+label (cap 37 px, 7.6 px at 390) is refused by `phone_problems` (statements and labels at least 8 px at 390; credit-role captions at least 6). Real gaps to the
+visible atmosphere edge on the composited frames 36 to 287 (not an assumed drift): ball, outline and leader column 48 px or more, label 72 px, caption 42 px, unit 74 px.

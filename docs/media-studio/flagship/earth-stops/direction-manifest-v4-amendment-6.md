@@ -1,13 +1,15 @@
-# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revision 3, 18 December 2026)
+# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revision 3 and revision 4, 18 December 2026)
 
-Status: DRAFT, revision 3, prepared for root to adopt. Not adopted. Revision 3 applies root's rulings on the third independent
+Status: DRAFT, revision 4, prepared for root to adopt after a short independent read. Not adopted. Revision 4 applies root's acceptance of the findings of the
+fourth independent review (`docs/media-studio/render/composite/evidence/review4-fix3-20261218.md`); its changes are marked [changed in rev 4]; the history of
+revisions 1 to 3 below is kept. Revision 3 applies root's rulings on the third independent
 review (`docs/media-studio/render/composite/evidence/review3-fix2-20261218.md`); its changes are marked [rev 3]. Revision 2 answers the independent re-review of the
 fix-pass-1 proofs (`docs/media-studio/render/composite/evidence/review2-fix1-20261218.md`) and root's dispositions of
 18 December 2026 in `production/audiovisual/earth-stops/decisions.jsonl`. Plan v4 (`direction-manifest-v4.md`) and amendments
 1 to 5 are unchanged. No picture is accepted by this file.
 
 Marks: **[kept]** the reading stands as in revision 1; **[changed]** rewritten or extended in revision 2 (what changed is said
-in the line that follows it).
+in the line that follows it); **[changed in rev 4]** rewritten or extended in revision 4.
 
 ## Why
 
@@ -20,7 +22,8 @@ built to one reading.
 ## Readings
 
 1. **Plate credit.** [kept] Every plate shot carries the Basis string 'rendered from satellite data, not a live view or a
-   photograph', also where a row's content column gives the shorter form (rows 31 and 59). One credit, one wording. It is set
+   photograph', also where a row's content column gives the shorter form (rows 31 and 59). One credit, one wording. [changed in rev 4] Except shots 26, 27 and
+   29, where reading 10 merges it with the composite label into one credit. It is set
    in two lines broken after 'satellite data,' (the break is the same on every plate shot).
 
 2. **Cues and the reading tail.** [kept] A cue sits on its anchor word. It moves earlier only as far as the look spec's rule
@@ -33,6 +36,12 @@ built to one reading.
    voice says "hot". The panel grows with its words: no empty box waits on screen. [changed, additions only] Every word of the
    panel lies inside the panel box on every frame: the box leads, and each group of words wipes in behind the box edge, so no
    box edge cuts a word.
+   [changed in rev 4] Reveal order and timing. On every frame the visible words of a word-revealed panel (words fading in included) are a prefix
+   in reading order: no later word is more visible than an earlier one. A word arrives on its spoken word where the reading tail allows; words the
+   tail forces earlier arrive together, as whole lines, in one entrance at the latest legal frame, never as a reveal faster than speech (no
+   one-word-per-frame wipe). In shot 29: 'Not modelled:' (frame 4) and 'how hot' (frame 45) stay on their words; 'and how cold' and 'that world
+   would get' are one entrance on the cut frame 59 (the box opens from frame 55, the words fade in from 59 and are full by 64). The compositor
+   checks both on every frame.
 
 4. **Credit additions.** [changed: rewritten from the compositor's plate record, `credits.PLATE_RECORD`, which decides per
    plate and not per shot list. Revision 1 mixed two different credits and left out shot 36.]
@@ -40,11 +49,12 @@ built to one reading.
      PL-10. In the record these are the shots 18, 19 (PL-5), 26 (PL-9), 27 (PL-10), 29 (PL-9 then PL-10) and 36 after its cut
      (PL-5).
    - 'stars invented' is added for a shot that shows a plate with invented star points. PL-7 and PL-8 are being re-authored
-     with no stars (draft amendment 7 item 4), so the credit no longer applies to shots 23, 24 and 56. The only plate left in
-     the record that carries invented stars is PL-11, so the credit applies to shot 34 alone. It is not a dead rule yet, but it
-     ends if PL-11 is also re-made without stars; the entry is then removed from the record.
+     with no stars (draft amendment 7 item 4), so the credit will no longer apply to shots 23, 24 and 56 once a starless PL-7 and PL-8 render is accepted and used [changed in rev 4]. [changed in rev 4] Until then the credit applies to shot 34 (PL-11) and to the shots that show a starred PL-7 or PL-8 render (23, 24, 56). It ends for a plate when its
+     starless render is accepted and its sha256 is recorded.
    - [rev 3] The record is keyed to the plate render used (its sha256), not to the plate id: until a starless PL-7 or PL-8 render
-     is accepted and used, 'stars invented' stays on the shots that show the starred render (23, 24, 56).
+     is accepted and used, 'stars invented' stays on the shots that show the starred render (23, 24, 56). [changed in rev 4] The code follows: `credits.RENDER_RECORD`
+     is keyed by sha256, a render with no entry falls back to its plate id's conservative record, and PL-7 and PL-8 carry 'stars invented' there until a
+     starless render's sha256 is entered.
    - Revision 1's list "18, 19, 23, 24, 27, 34, 56 plus 26 and 29" is withdrawn: 23, 24, 34 and 56 used plates with invented
      stars, not a lightened night side.
    - The place-only captions follow the record too: 'today's lights, for place only' with PL-9 and PL-10 (shots 26, 27, 29);
@@ -58,12 +68,13 @@ built to one reading.
    leave as the next arrives, so that with the standing disclosure unit the shot never shows more than five rows (reading 10).
 
 7. **Inset captions.** [kept; one addition] 'slow spin-down (schematic, not to scale)' is the inset's caption and sits with the
-   inset: 'schematic, not to scale' from the first frame, 'slow spin-down' added above it at its cue [rev 3: in shot 18 the head is removed, see the paper edit of row 18]. The same placing holds for
+   inset: 'schematic, not to scale' from the first frame, 'slow spin-down' added above it at its cue [rev 3: in shot 18 the head is removed, see the paper edit of row 18; 16, 19 and 37 keep this reading]. The same placing holds for
    the inset captions of 16, 19 ('faster than rock can flow (schematic, not to scale, not a prediction)') and 37.
 
 8. **Inset picture.** [kept] An inset cross-section follows look spec 11.3 like every other sectional picture: a shaded,
    curved cut-away with motion in the material, large enough to read at phone size. The flat disc of the first proof is not
    rolled out. The bulge is drawn only from its cue and its change is visible at phone size.
+   [changed in rev 4] R-B1 governs rendered globes (plates and realistic globes): they carry the WGS 84 flattening. A stylised cut-away inset captioned 'schematic, not to scale' is a diagram, not a globe shot, and may draw an exaggerated outline only inside the captioned inset. This reading is the principal's and is put to the independent re-read of contract v3; if that read disagrees, a factor label is added inside the inset.
 
 9. **Checks before building.** [changed] The compositor checks, before a shot is built: one new element in any 0.4 s (look
    spec 7); a cut on its own anchor word; and, new in revision 2,
@@ -89,7 +100,14 @@ built to one reading.
     lights, the crescent or the limb, and its contrast against what lies under it is at least 4.5. The check measures what
     lies under the unit on every frame, which covers every plate of the shot. Earlier statements dim or leave.
     [rev 3] For all other text: no glyph of any statement, label or caption lies on the limb or within 24 px of it on any frame;
-    text the plan sets over the planet lies wholly on the night side or dark ocean, more than 24 px from the limb, at contrast
+    [changed in rev 4] 'the limb' is the outer edge of the visible atmosphere where it meets the sky, not the solid surface (the compositor takes the
+    solid edge grown by the glow's measured thickness, where the plate's luminance falls to 6 levels of 255); the same measure serves the disclosure unit
+    and the inset. 'Night side or dark ocean' is tested as such: text over the planet is refused where the plate under it and within 24 px of it has a
+    luminance above a floor (99th percentile of relative luminance above 0.004), so a statement over dim lit land is refused even at high contrast.
+    Labels the diagram kit draws inside an inset are text to the viewer and are held to the same rules (clearance, night side, contrast, and a cap height
+    of at least 6 px at 390 px wide), and the inset's actual ink (its outline, its leader column and its dial) keeps 24 px from the visible planet.
+    An inset's label and its caption are at least 40 px apart and differ in role, so that they cannot read as one phrase.
+    Text the plan sets over the planet lies wholly on the night side or dark ocean, more than 24 px from the limb, at contrast
     4.5 or more; the check measures it on every frame like the unit (the words of a panel are held to it too: an opaque box does
     not hide the limb, and a rule that passes because a panel hides the limb is refused, root 18 December 2026). Ink boxes are per glyph.
 
@@ -105,9 +123,9 @@ built to one reading.
     - N-10's "crop and camera path differ at every reuse" holds for 40, 42, 43, 45, 46 and 57.
 
 No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1, the merged credit of reading 10,
-'rock and sea round out together' removed from shot 18 by the paper edit below, the added credit line
-in reading 4 (a string the Basis already contains), the caption dropped from shot 36 by reading 11, and the stars credit
-withdrawn from 23, 24 and 56 by draft amendment 7. No shot length changes; readings 2 and 3 move cues inside their shots.
+'rock and sea round out together' and 'slow spin-down' removed from shot 18 by the paper edit below, the added credit line
+in reading 4 (a string the Basis already contains), the caption dropped from shot 36 by reading 11, and, [changed in rev 4] when a starless PL-7 and PL-8 render
+is accepted and used, the stars credit withdrawn from 23, 24 and 56 by draft amendment 7 (not before). No shot length changes; readings 2 and 3 move cues inside their shots.
 
 ## Revision 2, paper edit of plan row 18 (root's ruling, 18 Dec 2026) [changed]
 
@@ -128,3 +146,24 @@ disclosure unit. Rows are met by sequencing, not by shortening: 'rock can flow' 
 flow' the statement is not yet there). The statement stays three lines at the look spec's note size: the two-line form is about
 790 px wide and at most 485 px of night side lie clear of the limb (about 420 px of sky at the left); fitting it in the sky would take
 about 910 px at the left and leave no margin for the inset. Three short lines also read better at 390 px.
+
+## Revision 4, paper edit of plan row 18 [changed in rev 4]
+
+Root's rulings on the fourth review (18 December 2026), applied to row 18:
+
+- The inset's rock body, cut faces and sea round out together with the sea, visibly at phone size, in step with the dial: the flattening follows the spin on
+  every frame (the drawn flattening is f0 times the square of the dial's value), and the dial never falls faster after 'slowly' than before it (one
+  schedule, one steady rate of fall from its cue 'spin' to the word 'sea', no ease and no key between). The ball is on screen from the first frame; its caption
+  and dial fade in with it.
+- 'rock can flow' leaves 0.35 s before the statement arrives (the statement's three lines arrive in one entrance on one cue), not "before the statement's
+  last line arrives".
+- The statement's cue is re-anchored from the plan row's [keep] to the spoken word 'slowly' (root's choice, conditional on the five-text-row rule, the
+  1.5 s reading rule and the 0.35 s departure of 'rock can flow' all still holding; the compositor checks all three: at most five rows on every frame, the
+  statement at full alpha for about 4.5 s, 'rock can flow' leaving 0.35 s before the cue). The machine-readable edit follows; if it is removed the plan row's
+  own cue [keep] applies again and the cue returns to it:
+
+PAPER-EDIT shot 18: [11.2 keep] -> [8.8 slowly]
+
+- 'rock can flow' and 'schematic, not to scale' are at least 40 px apart (reading 10); the right-hand column (dial, ball, label, caption, disclosure unit) is
+  centred on one axis.
+- Not part of this edit, noted for the diagram worker: the 'bulge' cue should tint the equatorial bulge of both layers, not the whole ball (18-L6).

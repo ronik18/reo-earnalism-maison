@@ -36,14 +36,35 @@ PLATE_RECORD = {
     "PL-4": {},
     "PL-5": {"night_lightened": True},       # plan PL-5: 'the dark half shows faint land albedo (night side lightened)'
     "PL-6": {},
-    "PL-7": {},                              # re-authored with NO stars (draft amendment 7 item 4): 'stars invented' withdrawn for 23, 24, 56
-    "PL-8": {},
+    "PL-7": {"stars_invented": True},        # fail closed (amendment 6 rev 3/4 reading 4): the starred render stays credited until a starless render's sha256 is in RENDER_RECORD
+    "PL-8": {"stars_invented": True},        # as PL-7
     "PL-9": {"night_lightened": True, "lights_caption": True},
     "PL-10": {"night_lightened": True, "lights_caption": True},
     "PL-11": {"stars_invented": True},       # plan PL-11: faint invented star points; the only plate left that carries the credit (shot 34)
     "PL-12": {},
     "PL-13": {},
 }
+# The record that decides a shot's lines is keyed to the RENDER'S sha256 (amendment 6 revision 3, reading 4; review 4 roll-out item 1), not to
+# the plate id: a re-rendered plate under the same id is a different render and needs its own entry. A render with no entry here falls
+# back to its plate id's conservative record above (so a starred PL-7 or PL-8 render keeps its 'stars invented' line until a starless
+# render is accepted, its sha256 entered here with {}).
+RENDER_RECORD = {
+    "0668022bbe342934f6e0b9f9e191e834a61cf99966d439dbf926af98e330d0b3": ("PL-1", {}),
+    "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502": ("PL-5", {"night_lightened": True}),
+    "018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87": ("PL-9", {"night_lightened": True, "lights_caption": True}),
+    "7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca": ("PL-10", {"night_lightened": True, "lights_caption": True}),
+    "0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe": ("PL-2", {}),
+}
+
+
+def record_of(plate: dict) -> dict:
+    """The facts of one plate render: by its sha256 where the render is recorded, else the plate id's conservative record."""
+    sha = plate.get("sha256")
+    if sha in RENDER_RECORD:
+        return RENDER_RECORD[sha][1]
+    return PLATE_RECORD[plate["id"]]
+
+
 CLOUDS_CAPTION_SHOTS = {23, 56}        # shot 36 dropped its caption: it uses PL-6, which has no cloud layer (reading 11)
 
 # 29-N4 (root's decision, 18 Dec 2026): where one unit covers a plate with the composite label (26, 27, 29), the Basis credit and the
@@ -59,10 +80,10 @@ SIMILAR_RUN = 4                        # two strings sharing this many words in 
 
 def required_lines(spec: dict) -> list:
     """The credit strings the shot must show, in a fixed order, from the plates it uses (and the shot-level cloud caption)."""
-    merged = any(PLATE_RECORD[p["id"]].get("lights_caption") for p in spec["plates"])
+    merged = any(record_of(p).get("lights_caption") for p in spec["plates"])
     req = [MERGED_CREDIT if merged else BASIS_CREDIT]
     for p in spec["plates"]:
-        rec = PLATE_RECORD[p["id"]]
+        rec = record_of(p)
         if rec.get("night_lightened") and NIGHT not in req:
             req.append(NIGHT)
         if rec.get("stars_invented") and STARS not in req:
@@ -106,6 +127,10 @@ def credit_problems(spec: dict) -> list:
             out.append(f"string {k!r} is {s!r}: the credit is the Basis form {BASIS_CREDIT!r} (amendment 6 reading 1)")
         if s == COMPOSITE:
             out.append(f"string {k!r} is the separate composite label: it is merged into {MERGED_CREDIT!r} (29-N4)")
+    for p in spec["plates"]:
+        sha = p.get("sha256")
+        if sha in RENDER_RECORD and RENDER_RECORD[sha][0] != p["id"]:
+            out.append(f"plate {p['id']} carries the sha256 of the render recorded for {RENDER_RECORD[sha][0]}: the credit record is keyed to the render")
     req = required_lines(spec)
     keys_of = {s: [k for k, v in spec["strings"].items() if v == s] for s in req}
     for need in req:

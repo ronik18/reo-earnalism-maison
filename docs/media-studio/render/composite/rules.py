@@ -242,13 +242,31 @@ def row_problems(prims: list, t: float) -> list:
 
 # ------------------------------------------------------------------ fix pass 2: the plan row's own cues
 
-def plan_row_cues(n: int, plan_path: Path = PLAN) -> list:
-    """[(plan seconds, anchor)] of shot n's cue column in plan v4's content table (the plan itself, not the spec's copy)."""
+AMENDMENT = PLAN.parent / "direction-manifest-v4-amendment-6.md"
+PAPER_EDIT = re.compile(r"^PAPER-EDIT shot (\d+): \[(\d+(?:\.\d+)?) ([^\]]+)\] -> \[(\d+(?:\.\d+)?) ([^\]]+)\]", re.M)
+
+
+def paper_edits(n: int, amend_path: Path | None = None) -> list:
+    """[(from (t, anchor), to (t, anchor))] the amendment's machine-readable PAPER-EDIT lines for shot n: the only way a cue of the plan
+    row may be re-anchored (root's decision, written in the amendment; a spec cannot move a cue by itself)."""
+    path = AMENDMENT if amend_path is None else amend_path
+    if not Path(path).exists():
+        return []
+    return [((float(a), b.strip()), (float(c), d.strip())) for sn, a, b, c, d in PAPER_EDIT.findall(Path(path).read_text(encoding="utf-8"))
+            if int(sn) == n]
+
+
+def plan_row_cues(n: int, plan_path: Path = PLAN, amend_path: Path | None = None) -> list:
+    """[(plan seconds, anchor)] of shot n's cue column in plan v4's content table (the plan itself, not the spec's copy), with the
+    amendment's paper edits for the shot applied."""
     for line in plan_path.read_text(encoding="utf-8").splitlines():
         if not line.startswith(f"| {n} | T"):
             continue
         cols = [c.strip() for c in line.strip().strip("|").split(" | ")]
-        return [(float(t), a.strip()) for t, a in re.findall(r"(\d+(?:\.\d+)?)\s*\[([^\]]+)\]", cols[5])]
+        cues = [(float(t), a.strip()) for t, a in re.findall(r"(\d+(?:\.\d+)?)\s*\[([^\]]+)\]", cols[5])]
+        for old, new in paper_edits(n, amend_path):
+            cues = [new if (abs(t - old[0]) < 0.05 and a == old[1]) else (t, a) for t, a in cues]
+        return cues
     raise KeyError(f"shot {n} has no row in {plan_path.name}")
 
 
@@ -256,11 +274,11 @@ def has_pause(timing: dict, n: int) -> bool:
     return any(p.get("shot") == n and float(p.get("measured_ms") or p.get("applied_ms") or 0) > 0 for p in timing.get("pauses", []))
 
 
-def anchor_problems(spec: dict, timing: dict | None = None, plan_path: Path = PLAN) -> list:
+def anchor_problems(spec: dict, timing: dict | None = None, plan_path: Path = PLAN, amend_path: Path | None = None) -> list:
     """R2(d): every cue is a cue of the plan row (same anchor at the same plan time, read from the plan file), and every cue of
     the plan row is in the spec. A '[t]' anchor is a time only where the row writes '[t]'; after 0.0 it also needs a measured
     pause of the shot in timing-v5."""
-    plan = plan_row_cues(int(spec["shot"]), plan_path)
+    plan = plan_row_cues(int(spec["shot"]), plan_path, amend_path)
     got = [(round(float(c.get("t_plan", c["t"])), 3), str(c["anchor"]).strip()) for c in spec["cues"]]
     out = []
     for t, a in got:
@@ -383,7 +401,15 @@ def leader_problems(spec: dict) -> list:
             out.append(f"leader {e['id']!r}: colour {e.get('colour')!r} width {e.get('width')!r}; a leader is {LEADER_COLOUR} "
                        f"and {LEADER_WIDTH:g} px")
         if "limb" not in e["from"] and "geo" not in e["from"]:
-            out.append(f"leader {e['id']!r} starts at {e['from']}: a leader starts at a feature (limb or place), not a frame point")
+            ins = next((x for x in spec["elements"] if x.get("id") == e.get("inset") and x["type"] == "cutaway"), None)
+            inside = False
+            if ins is not None and "frame" in e["from"]:     # a feature of a diagram inset: a point inside its ball, not a bare frame point
+                dx = e["from"]["frame"][0] * 1920 - ins["at"]["frame"][0] * 1920
+                dy = e["from"]["frame"][1] * 1080 - ins["at"]["frame"][1] * 1080
+                inside = (dx * dx + dy * dy) ** 0.5 < 0.455 * float(ins["width"]) * 0.97
+            if not inside:
+                out.append(f"leader {e['id']!r} starts at {e['from']}: a leader starts at a feature (limb or place, or a point inside the "
+                           "inset the leader names with `inset`), not a frame point")
         if e.get("label") not in labels:
             out.append(f"leader {e['id']!r} names no label of the shot (`label`: one of {sorted(labels)})")
         elif e["label"] in seen:

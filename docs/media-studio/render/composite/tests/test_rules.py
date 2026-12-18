@@ -157,7 +157,7 @@ def test_the_credit_is_the_basis_string():
 def test_plate_record_matches_the_plan_and_the_earth_lane_shot_files():
     rec = CR.PLATE_RECORD
     assert {k for k, v in rec.items() if v.get("night_lightened")} == {"PL-5", "PL-9", "PL-10"}
-    assert {k for k, v in rec.items() if v.get("stars_invented")} == {"PL-11"}
+    assert {k for k, v in rec.items() if v.get("stars_invented")} == {"PL-7", "PL-8", "PL-11"}      # fail closed until a starless render is recorded
     assert {k for k, v in rec.items() if v.get("lights_caption")} == {"PL-9", "PL-10"}
     assert CR.CLOUDS_CAPTION_SHOTS == {23, 56}
     shots = HERE.parent / "shots"

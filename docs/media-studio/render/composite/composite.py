@@ -344,7 +344,8 @@ def _plate_rgb(path: str) -> np.ndarray:
     return np.asarray(Image.open(path).convert("RGB"), dtype=np.float32) / 255.0
 
 
-def atmosphere_band(rgb: np.ndarray, cam, angle_deg: float, reach: float = 40.0, step: float = 0.25, frac: float = 0.10) -> float:
+def atmosphere_band(rgb: np.ndarray, cam, angle_deg: float, reach: float = 40.0, step: float = 0.25, frac: float = 0.10,
+                    floor: float | None = None) -> float:
     """Thickness, in plate pixels, of the lit atmosphere band outside the limb at a position angle: from the geometric limb
     outward to where the luminance, after its peak at the rim, falls below `frac` of that peak. Measured on the plate itself
     (bilinear samples along the radial ray), so a thicker band on a larger render is found, not assumed."""
@@ -364,7 +365,7 @@ def atmosphere_band(rgb: np.ndarray, cam, angle_deg: float, reach: float = 40.0,
     near = (s >= -1.0) & (s <= 8.0)
     k_pk = int(np.argmax(np.where(near, lum, -1.0)))
     peak = float(lum[k_pk])
-    below = np.where((s > s[k_pk]) & (lum < frac * peak))[0]
+    below = np.where((s > s[k_pk]) & (lum < (frac * peak if floor is None else floor)))[0]
     return float(s[below[0]]) if len(below) else float(reach)
 
 
@@ -421,13 +422,34 @@ def _group_width(parts, role, last_in_line) -> float:
     return w
 
 
-def _travel(spec, lines, role, t) -> dict:
+FORCED_ENTRANCE = 0.3     # share of a forced arrival's 0.25 s entrance in which its box (and the room for every line) opens; the words then fade in together
+
+FORCED_TEXT_END = 0.9      # the words are fully there at this share of the entrance
+
+
+def cue_forced(spec, action) -> bool:
+    """A cue the reading tail moved ahead of its spoken word (the retimed cue is more than half a frame before the word)."""
+    if action is None:
+        return False
+    for c in spec["cues"]:
+        if c["action"] == action:
+            return c.get("word_t") is not None and float(c["t"]) < float(c["word_t"]) - RU.FRAME_TOL
+    return False
+
+
+def _forced_line(e, spec, cue) -> bool:
+    return cue_forced(spec, cue) and e.get("forced_arrival", "line") != "wipe"
+
+
+def _travel(spec, lines, role, t, e=None) -> dict:
     """Edge travel of every group, in READING ORDER across lines: groups that arrive on one cue (or on one frame, after a forced
     move) wipe in one after the other, line by line, so a later word is never more visible than an earlier one. {(line, group): px}."""
     seq = []
     for li, ln in enumerate(lines):
         gs = _groups(ln, spec)
         for gi, (cue, parts) in enumerate(gs):
+            if e is not None and _forced_line(e, spec, cue):
+                continue                                  # a forced arrival is whole lines in one entrance, not a wipe
             seq.append((li, gi, cue, _group_width(parts, role, gi == len(gs) - 1)))
     out, i = {}, 0
     while i < len(seq):
@@ -460,20 +482,24 @@ def panel_geometry(spec, e, t) -> dict:
     x0, y0 = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     lines = panel_lines(e)
     widths, vis, full = [], [], []
-    trav = _travel(spec, lines, role, t)
+    trav = _travel(spec, lines, role, t, e)
     for li, ln in enumerate(lines):
         w, fw = 0.0, 0.0
         gs = _groups(ln, spec)
         for gi, (cue, parts) in enumerate(gs):
             gw = _group_width(parts, role, gi == len(gs) - 1)
             a = appear(spec, cue, t)
-            if (trav[(li, gi)] > 0.003) if wipe else (a > 0.003):
+            if wipe and _forced_line(e, spec, cue):
+                if a > 0.003:
+                    w = max(w, fw + gw * min(1.0, a / FORCED_ENTRANCE))
+            elif (trav[(li, gi)] > 0.003) if wipe else (a > 0.003):
                 w = max(w, fw + (min(gw, trav[(li, gi)]) if wipe else gw * a))     # the group sits after the FULL widths before it
             fw += gw
         widths.append(w)
         full.append(fw)
         if wipe:     # the line's height is complete before its first word can show (a word shows once the edge is past its end)
-            vis.append(max((min(1.0, trav[(li, gi)] / (2 * WIPE_PX)) for gi in range(len(gs))), default=0.0))
+            vis.append(max((min(1.0, (appear(spec, gs[gi][0], t) / FORCED_ENTRANCE) if _forced_line(e, spec, gs[gi][0])
+                                else trav[(li, gi)] / (2 * WIPE_PX)) for gi in range(len(gs))), default=0.0))
         else:
             vis.append(max((appear(spec, cue, t) for _, cue in ln), default=0.0))
     first = vis[0] if vis else 0.0
@@ -495,7 +521,7 @@ def _panel_prims(spec, e, t, alpha):
     a0 = float(alpha) * g["first"]
     out = [{"k": "panel", "name": e["key"] + "-panel", "box": g["box"], "final_box": g["final"], "colour": K.PANEL,
             "alpha": a0 * float(e.get("opacity", 0.86)), "edge": K.LINE, "picture": False}]
-    _tr = _travel(spec, g["lines"], role, t)
+    _tr = _travel(spec, g["lines"], role, t, e)
     for li, ln in enumerate(g["lines"]):
         x = x0 + g["pad"][0]
         base = y0 + g["pad"][1] + g["cap"] + li * g["lead"]
@@ -504,7 +530,8 @@ def _panel_prims(spec, e, t, alpha):
             a = appear(spec, cue, t)
             gw = _group_width(parts, role, gi == len(gs) - 1)
             text = "".join(parts)
-            tr = _tr[(li, gi)]
+            forced = g["wipe"] and _forced_line(e, spec, cue)
+            tr = None if forced else _tr[(li, gi)]
             if not g["wipe"]:
                 for part in parts:
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part, "role": role,
@@ -512,16 +539,17 @@ def _panel_prims(spec, e, t, alpha):
                                 "align": "left", "panel": True, "piece": True, "unboxed": float(e.get("opacity", 0.86)) <= 0.0})
                     x += P._advance(part, role)
                 continue
-            edge = tr
+            edge = tr if tr is not None else 0.0
             pos = 0
             for word in text.split(" "):
                 if word:
                     wx = P._advance(text[:pos], role)
                     wend = P._advance(text[:pos + len(word)], role)
-                    k = min(1.0, max(0.0, (edge - wend) / WIPE_PX))
+                    k = min(1.0, max(0.0, (a - FORCED_ENTRANCE) / (FORCED_TEXT_END - FORCED_ENTRANCE))) if forced else min(1.0, max(0.0, (edge - wend) / WIPE_PX))
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": word, "role": role,
                                 "xy": (x + wx, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * k),
                                 "align": "left", "panel": True, "piece": True, "wipe_end": x + wend,
+                                "forced": cue_forced(spec, cue), "burst": round(cue_time(spec, cue) * FPS) if cue else None,
                                 "unboxed": float(e.get("opacity", 0.86)) <= 0.0})
                 pos += len(word) + 1
             x += P._advance(text, role)
@@ -551,13 +579,18 @@ def _dial_prims(spec, e, t, alpha):
     """A spin dial with no numbers: a quarter-to-three-quarter arc and a needle whose position follows the schedule."""
     cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     r = float(e["r"]) * H
-    val = schedule(spec, e["value"], t)
+    if e.get("spin_of"):                                   # one schedule with the inset's shape (review 4, 18-N1)
+        val = spin_at(spec, next(x for x in spec["elements"] if x.get("id") == e["spin_of"]), t)
+        if val is None:
+            raise CompositeError(f"dial {e['id']!r} follows {e['spin_of']!r}, which has no spin schedule")
+    else:
+        val = schedule(spec, e["value"], t)
     a0, a1 = 210.0, -30.0                          # degrees, counter-clockwise from +x: the arc runs over the top
     ang = a0 + (a1 - a0) * val
     out = [P.L(P.arc_pts((cx, cy), r, a0, a1), K.LINE, 5, alpha, 0.0, name=e["id"] + "-arc"),
            P.L(P.arc_pts((cx, cy), r, a0, a0 + (a1 - a0) * val), K.SKY, 7, alpha, 0.6, name=e["id"] + "-fill"),
            P.L([(cx, cy), (cx + 0.86 * r * math.cos(math.radians(ang)), cy - 0.86 * r * math.sin(math.radians(ang)))],
-               K.INK, 6, alpha, 0.3, name=e["id"] + "-needle"),
+               K.INK, 6, alpha, 0.3, name=e["id"] + "-needle", dial_value=float(val)),
            P.D((cx, cy), 7, K.INK, alpha, 0.0, name=e["id"] + "-hub")]
     return out
 
@@ -627,14 +660,44 @@ def cutaway_box(e) -> tuple:
     return (cx - half, y0, cx + half, y0 + L["h"])
 
 
+def spin_at(spec, e, t: float) -> float | None:
+    """One schedule for the cut-away's dial and its shape (review 4, 18-N1): the spin s(t) is 1.0 until the cue `spin.from`, falls
+    at ONE steady rate (no ease, no key between) to `spin.end` at the cue `spin.to`, and holds. The drawn flattening is f0 * s^2
+    (hydrostatic: the flattening of a rotating fluid body goes with the square of its spin), so the shape follows the dial on every
+    frame and the dial never falls faster later than it does earlier."""
+    sp = e.get("spin")
+    if not sp:
+        return None
+    ta, tb = cue_time(spec, sp["from"]), cue_time(spec, sp["to"])
+    k = min(1.0, max(0.0, (t - ta) / max(tb - ta, 1e-6)))
+    return float(sp.get("start", 1.0)) + (float(sp["end"]) - float(sp.get("start", 1.0))) * k
+
+
+def kit_label_box(e, alpha_rock: float):
+    """Ink box (px) of the rock label the kit draws inside the inset, and its font scale, from the kit's own layout."""
+    import cutaway as CW
+    L = CW.section_layout(int(e["width"]))
+    cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    x0, y0 = cx - L["c"][0], cy - L["c"][1]
+    b = L["rock_label_box"]
+    return (x0 + b[0], y0 + b[1], x0 + b[2], y0 + b[3]), L["k"], y0 + L["rock_label_y"]
+
+
 def _cutaway_prims(spec, e, t, alpha):
     cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     ro = e.get("rock_out")                                  # the rock label leaves on a cue (a row for the next statement)
     rock = 1.0 - (appear(spec, ro["cue"], t, float(ro.get("offset", 0.0))) if ro else 0.0)
     rock_on = appear(spec, next((a for a in e.get("cue_text", {}) if e["cue_text"][a] == "rock"), None), t) * rock
-    n = 3 if e.get("kit", {}).get("captions", True) else (1 if rock_on >= RU.VISIBLE else 0)
-    return [{"k": "cutaway", "name": e["id"], "c": (cx, cy), "width": int(e["width"]), "t_plan": cutaway_plan_time(spec, t),
-             "alpha": float(alpha), "box": cutaway_box(e), "kit": dict(e.get("kit", {})), "rock_keep": float(rock), "rows": n}]
+    kit = e.get("kit", {})
+    n = 3 if kit.get("captions", True) else ((1 if rock_on >= RU.VISIBLE else 0) if kit.get("rock_label") else 0)
+    s = spin_at(spec, e, t)
+    f0 = float(e.get("spin", {}).get("f0", 0.28))
+    out = {"k": "cutaway", "name": e["id"], "c": (cx, cy), "width": int(e["width"]), "t_plan": cutaway_plan_time(spec, t),
+           "alpha": float(alpha), "box": cutaway_box(e), "kit": dict(e.get("kit", {})), "rock_keep": float(rock), "rows": n,
+           "label_alpha": float(rock_on) * float(alpha)}
+    if s is not None:
+        out.update({"spin": s, "f0": f0, "f": f0 * s * s})
+    return [out]
 
 
 def leader_prims(spec, e, alpha, view, cam, band_px=0.0):
@@ -712,6 +775,13 @@ def draw_special(lay: P.Layer, p: dict):
         kw = {k: v for k, v in p.get("kit", {}).items() if k in ok}            # only what the kit offers (captions, dial, ...)
         sch = CW.section_schedule(p["t_plan"])
         sch["rock_label"] = sch["rock_label"] * p.get("rock_keep", 1.0)
+        sch["vis"] = 1.0                                  # the ball is there from frame 0 (18-L3); the caption, dial and ball fade together on the cue
+        sch["bulge"] = 1.0
+        if "spin" in p:                                   # one schedule: the drawn flattening is f0 * s^2 (18-N1)
+            reveal = CW._sstep(p["t_plan"], CW.CUE["bulge"], CW.CUE["bulge"] + 0.8)
+            sch["f"] = p["f"]
+            sch["tint"] = reveal * p["spin"] ** 2
+            sch["dial"] = p["spin"]
         if "schedule" in ok:
             kw["schedule"] = sch
         rgba = CW.section_inset(width=w, t=p["t_plan"], **kw)              # straight RGBA, uint8
@@ -860,6 +930,8 @@ def render_frame(spec, params, i, cams=None, want_debug=False):
 # ------------------------------------------------------------------ checks shared with measure.py and the tests
 
 def text_box(p):
+    if p.get("box"):                      # a label drawn by the cut-away kit: its own ink box
+        return tuple(p["box"])
     return P.text_box(dict(p, runs=None))
 
 
@@ -989,6 +1061,42 @@ def plate_under(p: dict, i: int, view: View, box):
     return out, u, v
 
 
+_BAND_CACHE: dict = {}
+VISIBLE_FLOOR = 6.0 / 255.0     # the glow is visible out to where the plate's luminance falls to 6 levels of 255 (the contour the independent reviews measured)
+
+
+def atmosphere_px(p: dict, cam, i: int = 0) -> float:
+    """Thickness (plate px) of the visible atmosphere glow beyond the solid limb: the median of the bands measured at 12 position
+    angles (angles on the dark side never fall below the cut and are left out). The limb of the text-clearance rules is the
+    OUTER edge of this band, where the glow meets the sky (amendment 6 revision 4, reading 10)."""
+    key = (str(plate_frame_path(p, i)), p.get("sha256"))
+    if key not in _BAND_CACHE:
+        rgb = _plate_rgb(str(plate_frame_path(p, i)))
+        vals = [atmosphere_band(rgb, cam, a, floor=VISIBLE_FLOOR) for a in range(0, 360, 30)]
+        vals = [v for v in vals if 0.2 < v < 20.0]
+        _BAND_CACHE[key] = float(np.median(vals)) if vals else 0.0
+    return _BAND_CACHE[key]
+
+
+def visible_hit(cam, p: dict, view, i: int, u, v):
+    """Where the planet's VISIBLE disc is: the solid ellipsoid grown by the atmosphere band (plate px times the view's scale),
+    on the sample grid of `plate_under` (square growth, so it errs on the side of the planet)."""
+    hit = cam.hit(u, v)
+    rpx = atmosphere_px(p, cam, i) * view.scale
+    r = int(math.floor(rpx / GRID))
+    if rpx <= 0 or not hit.any():
+        return hit
+    out = hit.copy()
+    n0, n1 = hit.shape
+    for dy in range(-r - 1, r + 2):
+        for dx in range(-r - 1, r + 2):
+            if (dx or dy) and math.hypot(dx, dy) * GRID <= rpx + 1e-9:
+                sy0, sy1 = max(0, dy), n0 + min(0, dy)
+                sx0, sx1 = max(0, dx), n1 + min(0, dx)
+                out[sy0:sy1, sx0:sx1] |= hit[sy0 - dy:sy1 - dy, sx0 - dx:sx1 - dx]
+    return out
+
+
 def unit_frame_report(spec: dict, i: int, cams=None) -> dict:
     """What lies under the disclosure unit at frame i: planet pixels (within CLEAR_PX of any unit line), and the contrast of the
     unit's ink against the plate there."""
@@ -1009,7 +1117,7 @@ def unit_frame_report(spec: dict, i: int, cams=None) -> dict:
         gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(g[0]))), min(W, int(math.ceil(g[2]))) + 1, GRID) + 0.5,
                              np.arange(max(0, int(math.floor(g[1]))), min(H, int(math.ceil(g[3]))) + 1, GRID) + 0.5)
         dist = np.hypot(np.maximum(np.maximum(b[0] - gx, gx - b[2]), 0), np.maximum(np.maximum(b[1] - gy, gy - b[3]), 0))
-        planet += int((cams[k].hit(u, v) & (dist < CLEAR_PX)).sum())
+        planet += int((visible_hit(cams[k], p, view, i, u, v) & (dist < CLEAR_PX)).sum())
         lb_max = max(lb_max, float(np.percentile(rel_lum(rgb).ravel(), 99)))
     lt = float(rel_lum(np.array(P.hexrgb(prims[0]["colour"]), np.float32) / 255))
     hi, lo = max(lt, lb_max), min(lt, lb_max)
@@ -1063,6 +1171,8 @@ _DESC = set("gjpqy,;()")
 def glyph_boxes(q) -> list:
     """Ink boxes of the characters of a text prim: each character's advance wide, cap height above the baseline, and a descender
     below it for the letters that have one (the line box is generous at its corners, and the limb must clear glyphs, not boxes)."""
+    if q.get("glyphs"):
+        return list(q["glyphs"])
     b = text_box(q)
     s, role = q["shown"], q["role"]
     tot = max(P._advance(s, role), 1e-6)
@@ -1085,6 +1195,194 @@ def _box_dist(boxes, gx, gy):
     return d
 
 
+NIGHT_LUM_MAX = 0.004       # 'night side or dark ocean': the 99th percentile of the plate's relative luminance under (and within 24 px of) text over the planet
+PHONE_CAP_MIN = 29.5        # credit-role captions: cap height at 1080 p, 6 px at 390 px wide (the floor-role unit is exempt: it has its own rule)
+PHONE_LABEL_CAP_MIN = 39.5  # statements and labels (every other role): 8 px at 390 px wide, so the kit's own rock label (cap 37, 7.6 px) is refused
+INSET_LABEL_GAP = 40.0      # an inset's label and its caption are at least this far apart (one cap height plus leading of the label role)
+
+
+def kit_text_prims(prims: list) -> list:
+    """The labels the cut-away kit draws INSIDE its tile ('rock can flow'), as text prims for the checks only (they are never drawn
+    twice): their ink box, a glyph box and the cap height at the kit's size, so they are held to the clearance, contrast and phone
+    rules like every other text (review 4, roll-out item 4)."""
+    import cutaway as CW
+    out = []
+    for q in prims:
+        if q["k"] != "cutaway" or q.get("label_alpha", 0.0) < 0.02 or not q.get("kit", {}).get("rock_label"):
+            continue
+        L = CW.section_layout(q["width"])
+        x0, y0 = q["c"][0] - L["c"][0], q["c"][1] - L["c"][1]
+        b = L["rock_label_box"]
+        box = (x0 + b[0], y0 + b[1], x0 + b[2], y0 + b[3])
+        out.append({"k": "text", "key": "rock_label", "text": CW.STR_ROCK, "shown": CW.STR_ROCK, "role": "note",
+                    "xy": ((box[0] + box[2]) / 2, y0 + L["rock_label_y"]), "colour": K.INK, "alpha": q["label_alpha"],
+                    "align": "centre", "box": box, "glyphs": [box], "cap_px": P.CAP["note"] * L["k"], "kit": True})
+    return out
+
+
+def inset_ink_regions(width: int, c: tuple) -> dict:
+    """The inset's actual ink, from the kit's own drawing: the ball with its dashed outline (an ellipse, today's flattening, the
+    outline's stroke included), the leader's column under it, and the dial's disc. Centre c is the ball's centre (px)."""
+    import cutaway as CW
+    L = CW.section_layout(width)
+    a_s = CW.SEC_R["sea"] * (1 - CW.SEC_F0) ** (-1.0 / 3.0) * L["R"]
+    c_s = CW.SEC_R["sea"] * (1 - CW.SEC_F0) ** (2.0 / 3.0) * L["R"]
+    se, ce = math.sin(math.radians(CW.SEC_ELEV)), math.cos(math.radians(CW.SEC_ELEV))
+    ry = math.sqrt((c_s * ce) ** 2 + (a_s * se) ** 2)
+    stroke = max(3.0, 0.0075 * width) / 2 + 1.0
+    b = L["rock_label_box"]
+    r0 = CW.SEC_R["sea"] * L["R"] + 1.5                 # the round ball (the end of the fall) is taller than today's oblate outline
+    return {"ellipse": (c[0], c[1], a_s + stroke, ry + stroke), "circle": (c[0], c[1], r0 + stroke),
+            "column": (c[0] - 0.12 * width, c[1] + ry, c[0] + 0.12 * width, c[1] - L["c"][1] + b[1])}
+
+
+def inset_planet_problems(spec: dict, cams=None, frames=None) -> list:
+    """The cut-away's ball (with its dashed outline), the leader's column and its dial keep CLEAR_PX from the planet's VISIBLE disc on
+    every frame, measured from the inset's actual ink (its outline ellipse and column), not a circle of its width."""
+    els = [e for e in spec["elements"] if e["type"] in ("cutaway", "dial")]
+    if not els:
+        return []
+    cams = cams or cameras(spec)
+    out, flagged = [], set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        for e in els:
+            cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+            if e["type"] == "cutaway":
+                reg = inset_ink_regions(int(e["width"]), (cx, cy))
+                ex, ey, ea, eb = reg["ellipse"]
+                cr = reg["circle"][2]
+                col = reg["column"]
+                box = (min(ex - ea, col[0]) - CLEAR_PX, ey - max(eb, cr) - CLEAR_PX, max(ex + ea, col[2]) + CLEAR_PX,
+                       max(ey + max(eb, cr), col[3]) + CLEAR_PX)
+            else:
+                r = float(e["r"]) * H
+                ex, ey, ea, eb = cx, cy, r, r
+                cr = 0.0
+                col = None
+                box = (cx - r - CLEAR_PX, cy - r - CLEAR_PX, cx + r + CLEAR_PX, cy + r + CLEAR_PX)
+            rgb, u, v = plate_under(p, i, view, box)
+            gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(box[0]))), min(W, int(math.ceil(box[2]))) + 1, GRID) + 0.5,
+                                 np.arange(max(0, int(math.floor(box[1]))), min(H, int(math.ceil(box[3]))) + 1, GRID) + 0.5)
+            near = ((gx - ex) / (ea + CLEAR_PX)) ** 2 + ((gy - ey) / (eb + CLEAR_PX)) ** 2 < 1.0
+            if cr:
+                near |= (gx - ex) ** 2 + (gy - ey) ** 2 < (cr + CLEAR_PX) ** 2
+            if col is not None:
+                near |= (gx > col[0] - CLEAR_PX) & (gx < col[2] + CLEAR_PX) & (gy > col[1] - CLEAR_PX) & (gy < col[3] + CLEAR_PX)
+            on = int((visible_hit(cams[k], p, view, i, u, v) & near).sum())
+            if on and (e.get("id"), p["id"]) not in flagged:
+                flagged.add((e.get("id"), p["id"]))
+                out.append(f"t={t:.2f} (frame {i}, {p['id']}) the {e['type']} {e.get('id')!r} lies within {CLEAR_PX} px of the planet "
+                           f"({on} planet sample points): move the inset or the plate")
+    return out
+
+
+def inset_label_problems(spec: dict, frames=None) -> list:
+    """18-N2: an inset's label and its caption are separated by at least INSET_LABEL_GAP px and differ in role, so they cannot read as
+    one two-line phrase. The label is the kit's ('rock can flow'); the caption is the compositor's text tied to the inset by `with`."""
+    ins = [e for e in spec["elements"] if e["type"] == "cutaway"]
+    if not ins:
+        return []
+    cams = None
+    out, flagged = [], set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        cams = cams or cameras(spec)
+        pr = scene(spec, t, view, cams[k], p, i)
+        own = {x["key"] for x in spec["elements"] if x["type"] == "text" and x.get("inset_label")}
+        labs = kit_text_prims(pr) + [dict(q, box=(q["xy"][0] - P._advance(q["shown"], q["role"]) / 2, q["xy"][1] - P.CAP[q["role"]],
+                                                  q["xy"][0] + P._advance(q["shown"], q["role"]) / 2, q["xy"][1]))
+                                     for q in pr if q["k"] == "text" and q["key"] in own and q["alpha"] >= 0.3]
+        for lab in labs:
+            for e in ins:
+                keys = {x["key"] for x in spec["elements"] if x.get("with") == e["id"] and x["type"] == "text" and not x.get("inset_label")}
+                for q in pr:
+                    if q["k"] == "text" and q["key"] in keys and q["alpha"] >= 0.3:
+                        gap = (q["xy"][1] - P.CAP[q["role"]]) - lab["box"][3]
+                        if q["role"] == lab["role"] and ("role", q["key"]) not in flagged:
+                            flagged.add(("role", q["key"]))
+                            out.append(f"t={t:.2f} the inset's label and its caption {q['shown']!r} are both of the {q['role']!r} role")
+                        if gap < INSET_LABEL_GAP and (q["key"], "gap") not in flagged:
+                            flagged.add((q["key"], "gap"))
+                            out.append(f"t={t:.2f} (frame {i}) the inset's label {lab['shown']!r} and its caption {q['shown']!r} are "
+                                       f"{gap:.0f} px apart (at least {INSET_LABEL_GAP:.0f}): they would read as one phrase")
+    return out
+
+
+def phone_problems(spec: dict, cams=None, frames=None) -> list:
+    """Phone-size legibility (review 4, roll-out item 4): every text that is not the disclosure unit or the case tag, the kit's labels
+    included, has a cap height of at least PHONE_CAP_MIN px at 1080 p (6 px at 390 px wide) while it is on screen."""
+    cams = cams or cameras(spec)
+    out, flagged = [], set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        pr = scene(spec, t, view, cams[k], p, i)
+        for q in pr + kit_text_prims(pr):
+            if q["k"] != "text" or q.get("unit") or q["key"] == "case_tag" or q["alpha"] < 0.3:
+                continue
+            cap = q.get("cap_px", P.CAP[q["role"]])
+            floor = PHONE_CAP_MIN if q["role"] == "credit" else PHONE_LABEL_CAP_MIN
+            if cap < floor and q["key"] not in flagged:
+                flagged.add(q["key"])
+                out.append(f"t={t:.2f} text {q['shown']!r} has a cap height of {cap:.1f} px at 1080 p ({cap * 390 / W:.1f} px at 390 px wide): "
+                           f"at least {floor} ({floor * 390 / W:.1f}) for a {q['role']} text")
+    return out
+
+
+def spin_problems(spec: dict, cams=None, frames=None, tol: float = 0.002) -> list:
+    """18-N1: one schedule drives the dial and the inset's shape. On every frame the drawn flattening equals f0 * s^2 (s: the dial's
+    drawn value) within `tol`, the dial's drawn value equals the inset's spin, and the dial's rate of fall never increases."""
+    ins = [e for e in spec["elements"] if e["type"] == "cutaway"]
+    if not ins:
+        return []
+    cams = cams or cameras(spec)
+    out = []
+    prev, prev_d, nfall = None, None, 0
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        pr = scene(spec, t, view, cams[k], p, i)
+        cut = next((q for q in pr if q["k"] == "cutaway"), None)
+        dial = next((q for q in pr if q.get("dial_value") is not None), None)
+        if cut is None or "spin" not in cut:
+            if cut is not None and not out:
+                out.append("the cut-away has no spin schedule: its shape must be driven by the dial's (one schedule, f = f0 * s^2)")
+            continue
+        s = float(dial["dial_value"]) if dial is not None else cut["spin"]
+        if abs(s - cut["spin"]) > 0.02 and (i, "dial") not in out:
+            out.append(f"t={t:.2f} (frame {i}) the dial shows {s:.3f} but the inset's spin is {cut['spin']:.3f}")
+        want = cut["f0"] * s * s
+        if abs(cut["f"] - want) > tol:
+            out.append(f"t={t:.2f} (frame {i}) the drawn flattening {cut['f']:.4f} is not f0*s^2 = {want:.4f} (spin {s:.3f}): the shape is out of step with the dial")
+        if prev is not None:
+            d = prev - s
+            if d < -1e-6:
+                out.append(f"t={t:.2f} (frame {i}) the dial rises ({prev:.4f} to {s:.4f})")
+            if nfall >= 2 and prev_d is not None and d > prev_d + 1e-4:      # the first falling frame is partial (the fall starts inside it)
+                out.append(f"t={t:.2f} (frame {i}) the dial falls faster ({d:.5f} a frame) than a frame earlier ({prev_d:.5f}): "
+                           "the fall never speeds up after 'slowly'")
+            if d > 1e-6:
+                nfall += 1
+            prev_d = d
+        prev = s
+    return out[:12]
+
+
 def reveal_order_problems(spec: dict, cams=None, frames=None, eps: float = 0.02) -> list:
     """Reveal order (root, 18 December): on every frame the words of a word-revealed text (a panel) that are visible or fading in
     form a PREFIX of the text in reading order (line by line, left to right): no later word is more visible than an earlier one."""
@@ -1101,47 +1399,23 @@ def reveal_order_problems(spec: dict, cams=None, frames=None, eps: float = 0.02)
             if q["k"] == "text" and q.get("piece"):
                 words.setdefault(q["key"], []).append(q)
         for key, ws in words.items():
+            burst = {}
+            for q in ws:
+                if q.get("forced"):
+                    burst.setdefault(q["burst"], []).append(q)
+            for bf, qs in burst.items():
+                al = [q["alpha"] for q in qs]
+                if max(al) - min(al) > eps and (key, "forced", bf) not in flagged:
+                    flagged.add((key, "forced", bf))
+                    out.append(f"t={t:.2f} (frame {i}) {key!r}: words the reading tail moved ahead of the voice (cue frame {bf}) do not "
+                               f"arrive together (alpha {min(al):.2f} to {max(al):.2f}): a forced arrival is whole lines in one entrance, "
+                               "never a word-by-word wipe")
             ws = sorted(ws, key=lambda q: (round(q["xy"][1]), q["xy"][0]))          # reading order
             for a, b in zip(ws, ws[1:]):
                 if b["alpha"] > a["alpha"] + eps and (key, a["shown"], b["shown"]) not in flagged:
                     flagged.add((key, a["shown"], b["shown"]))
                     out.append(f"t={t:.2f} (frame {i}) {key!r}: the word {b['shown']!r} (alpha {b['alpha']:.2f}) is more visible than "
                                f"the word {a['shown']!r} before it (alpha {a['alpha']:.2f}); words must arrive in reading order")
-    return out
-
-
-def inset_planet_problems(spec: dict, cams=None, frames=None) -> list:
-    """The cut-away's ball (with its dashed outline) and its dial keep CLEAR_PX from the planet's lit disc on every frame: no planet
-    sample lies inside the circle of the ball's widest ink or of the dial, grown by CLEAR_PX. Measured on the plate like the text."""
-    els = [e for e in spec["elements"] if e["type"] in ("cutaway", "dial")]
-    if not els:
-        return []
-    cams = cams or cameras(spec)
-    out, flagged = [], set()
-    for i in (frames if frames is not None else range(int(spec["frames"]))):
-        t = i / FPS
-        k = active_plate(spec, t)
-        p = spec["plates"][k]
-        info = plate_info(p, i)
-        view = View(info["w"], info["h"], *move_at(p, spec, t))
-        for e in els:
-            cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
-            if e["type"] == "cutaway":
-                import cutaway as CW
-                L = CW.section_layout(int(e["width"]))
-                r = 0.4615 * int(e["width"])
-            else:
-                r = float(e["r"]) * H
-            r += CLEAR_PX
-            rgb, u, v = plate_under(p, i, view, (cx - r, cy - r, cx + r, cy + r))
-            gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(cx - r))), min(W, int(math.ceil(cx + r))) + 1, GRID) + 0.5,
-                                 np.arange(max(0, int(math.floor(cy - r))), min(H, int(math.ceil(cy + r))) + 1, GRID) + 0.5)
-            near = (gx - cx) ** 2 + (gy - cy) ** 2 < r * r
-            on = int((cams[k].hit(u, v) & near).sum())
-            if on and (e.get("id"), p["id"]) not in flagged:
-                flagged.add((e.get("id"), p["id"]))
-                out.append(f"t={t:.2f} (frame {i}, {p['id']}) the {e['type']} {e.get('id')!r} lies within {CLEAR_PX} px of the planet "
-                           f"({on} planet sample points): move the inset or the plate")
     return out
 
 
@@ -1160,7 +1434,8 @@ def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
         p = spec["plates"][k]
         info = plate_info(p, i)
         view = View(info["w"], info["h"], *move_at(p, spec, t))
-        for q in scene(spec, t, view, cams[k], p, i):
+        pr = scene(spec, t, view, cams[k], p, i)
+        for q in pr + kit_text_prims(pr):
             if q["k"] != "text" or q.get("unit") or q["key"] == "case_tag" or q["alpha"] < 0.3:
                 continue
             b = text_box(q)
@@ -1169,7 +1444,7 @@ def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
             gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(g[0]))), min(W, int(math.ceil(g[2]))) + 1, GRID) + 0.5,
                                  np.arange(max(0, int(math.floor(g[1]))), min(H, int(math.ceil(g[3]))) + 1, GRID) + 0.5)
             near = _box_dist(glyph_boxes(q), gx, gy) < CLEAR_PX
-            hit = cams[k].hit(u, v)
+            hit = visible_hit(cams[k], p, view, i, u, v)
             on, off = int((hit & near).sum()), int((~hit & near).sum())
             key = (q.get("shown") or q["key"], p["id"])
             if on and off:
@@ -1182,6 +1457,10 @@ def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
                 lt = float(rel_lum(np.array(P.hexrgb(q["colour"]), np.float32) / 255))
                 lb = float(np.percentile(rel_lum(rgb[near]).ravel(), 99))
                 c = (max(lt, lb) + 0.05) / (min(lt, lb) + 0.05)
+                if lb > NIGHT_LUM_MAX and (key, "lit") not in flagged:
+                    flagged.add((key, "lit"))
+                    out.append(f"t={t:.2f} (frame {i}, {p['id']}) text {q.get('shown')!r} lies over the lit face of the planet (the plate under "
+                               f"it has a luminance of {lb:.3f}, above {NIGHT_LUM_MAX}): it belongs on the night side or dark ocean")
                 if c < CONTRAST_MIN and (key, "c") not in flagged:
                     flagged.add((key, "c"))
                     out.append(f"t={t:.2f} (frame {i}, {p['id']}) text {q.get('shown')!r} over the planet has contrast {c:.2f} "
@@ -1248,6 +1527,7 @@ def check(spec) -> list:
     errs += reveal_order_problems(spec, cams)
     if not [e for e in errs if "disclosure unit" in e and "exactly one" in e]:
         errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams) + text_clearance_problems(spec, cams) + inset_planet_problems(spec, cams)
+        errs += inset_label_problems(spec) + phone_problems(spec, cams) + spin_problems(spec, cams)
     return errs
 
 

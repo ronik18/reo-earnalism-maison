@@ -60,8 +60,8 @@
    "action": "fall"
   },
   {
-   "t": 11.2,
-   "anchor": "keep",
+   "t": 8.8,
+   "anchor": "slowly",
    "action": "pace",
    "text": "slowly enough for the rock to keep pace"
   },
@@ -112,23 +112,22 @@
    "id": "inset",
    "at": {
     "frame": [
-     0.825,
+     0.8125,
      0.36
     ]
    },
    "width": 440,
    "cue": "section",
-   "cue_text": {
-    "rock": "rock"
-   },
    "kit": {
     "captions": false,
-    "dial": false,
-    "rock_label": true
+    "dial": false
    },
-   "rock_out": {
-    "cue": "pace",
-    "offset": -0.35
+   "spin": {
+    "from": "dial",
+    "to": "together",
+    "start": 1.0,
+    "end": 0.18,
+    "f0": 0.28
    }
   },
   {
@@ -137,30 +136,13 @@
    "with": "inset",
    "at": {
     "frame": [
-     0.825,
+     0.8125,
      0.1
     ]
    },
    "r": 0.045,
    "cue": "section",
-   "value": [
-    [
-     "section",
-     1.0
-    ],
-    [
-     "dial",
-     1.0
-    ],
-    [
-     "fall",
-     0.72
-    ],
-    [
-     "round+1.6",
-     0.18
-    ]
-   ]
+   "spin_of": "inset"
   },
   {
    "type": "text",
@@ -187,10 +169,10 @@
    "id": "disclosure",
    "role": "floor",
    "colour": "INK2",
-   "align": "right",
+   "align": "centre",
    "at": {
     "frame": [
-     0.95,
+     0.8125,
      0.745
     ]
    },
@@ -212,12 +194,54 @@
   },
   {
    "type": "text",
+   "key": "rock",
+   "role": "note",
+   "at": {
+    "frame": [
+     0.8125,
+     0.5954
+    ]
+   },
+   "align": "centre",
+   "colour": "INK",
+   "cue": "rock",
+   "out": "pace",
+   "out_offset": -0.35,
+   "with": "inset",
+   "inset_label": true
+  },
+  {
+   "type": "leader",
+   "id": "rock_leader",
+   "from": {
+    "frame": [
+     0.7874,
+     0.4058
+    ]
+   },
+   "to": {
+    "frame": [
+     0.7874,
+     0.5454
+    ]
+   },
+   "colour": "INK",
+   "width": 3,
+   "cue": "rock",
+   "out": "pace",
+   "out_offset": -0.35,
+   "label": "rock",
+   "with": "inset",
+   "inset": "inset"
+  },
+  {
+   "type": "text",
    "key": "scale",
    "role": "credit",
    "at": {
     "frame": [
-     0.825,
-     0.6383
+     0.8125,
+     0.664
     ]
    },
    "align": "centre",
@@ -226,9 +250,10 @@
    "with": "inset"
   }
  ],
- "notes": "Shot 18 (maker's state, BUILT with the cutaway's final inset, NOT ACCEPTED; ruling of 18 December): PL-5 plates6, centre 0.585 to 0.64. Cut-away inset by the vector lane's `section_inset`, kit captions and dial off, `rock_label` on; the compositor sets 'schematic, not to scale' (cue 'section') and the dial. The head 'slow spin-down' is removed. 'rock can flow' leaves 0.35 s before the cue 'pace' (`rock_out`), after about 8 s of reading, and the three-line statement 'slowly enough / for the rock / to keep pace' (night side, clear of the limb on every frame, holds to the end) then arrives; with the unit and 'schematic' that is at most five rows on every frame (`--check` passes). A two-line statement does not fit clear of the limb (about 790 px against 485 px of night side). The last cue 'sea' keeps its action and has no text. Placement: inset width 440 centred at (0.825, 0.36), dial above it at (0.825, 0.10) r 0.045, 'schematic' under the 'rock can flow' label; plate crop unchanged (0.585 to 0.64). New check `inset_planet_problems`: the ball and dial keep 24 px from the lit disc on every frame (measured gap 88 px ball, 339 px dial).",
+ "notes": "Shot 18 (fix pass 4, maker's state, NOT ACCEPTED): PL-5 plates6 crop unchanged (centre 0.585 to 0.64). The cut-away inset is the vector lane's `section_inset` (captions, dial and label off), width 440 at (0.8125, 0.36). One schedule drives the dial and the shape: spin s falls at one steady rate from the cue 'dial' to the cue 'together' (1.0 to 0.18), the drawn flattening is 0.28*s^2 on every frame (passed through `schedule=`), the dial shows the same s; the ball is present from frame 0 and its caption and dial fade in with it. The composite lane sets 'rock can flow' (note role, 44 px cap, 8.9 px at 390 px wide; the kit's own label is 7.6 px and is refused) with a leader from a point in the rock down to it, and 'schematic, not to scale' 40 px or more under it; both leave/stay as before: the label and its leader leave 0.35 s before the statement. The statement 'slowly enough / for the rock / to keep pace' (three lines on the night side) is on the spoken word 'slowly' by the paper edit of amendment 6 revision 4 (plan row cue [keep] re-anchored); with the label gone, 'schematic' and the unit it is five rows on every frame. The right column (dial, ball, label, caption, unit) is centred on x 0.8125. The last cue 'sea' keeps its action and has no text. Real gaps to the visible atmosphere edge, frames 36 to 287: ball, outline and leader column 48 px or more; 'rock can flow' 72 px; 'schematic' 42 px; unit 74 px.",
  "questions": [
-  "PL-5 (plates6) has no recorded fitness verdict."
+  "PL-5 (plates6) has no recorded fitness verdict.",
+  "18-L6: the 'bulge' cue should tint the equatorial bulge of both layers (the vector lane's cutaway.py), not the whole ball."
  ],
  "status": "REBUILT with the final inset, NOT ACCEPTED",
  "hold_reasons": [
