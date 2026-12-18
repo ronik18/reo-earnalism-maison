@@ -1,39 +1,37 @@
 {
- "at": "2026-12-18T04:26:00Z",
+ "at": "2026-12-18T05:38:00Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "57ed0429 (Heartbeat; pushed and verified; read with git log -1)",
+ "last_verified_remote_commit_before_this_checkpoint": "adc91ae8 (diagram lane fix pass 2 and music job build; verified with git ls-remote)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [],
- "uncommitted_work": "Files of the running makers only: docs/media-studio/render/vector/ (diagram lane pass 2 with the cutaway fix), docs/media-studio/render/composite/ and the draft plan amendment 6 (composite fix pass 3), docs/media-studio/render/ outside vector/ and composite/ (Earth lane round 10), skills/earnalism-audiovisual/ with its mirror (music-rights change), and the draft production/audiovisual/earth-stops/prove/contract-v3.json (generated, not frozen). Commit each by path only after its worker hands back and root has run its tests.",
+ "uncommitted_work": "Files of running workers only: docs/media-studio/render/ outside vector/ and composite/ (limb round 11: limb_atmosphere.py, limb_spec.py, shots/pl-07.json, shots/pl-08.json, author_shots.py, tests/test_round11.py), docs/media-studio/render/composite/ (shot 18 final clip), the skill backlog under skills/earnalism-audiovisual/software/eav/ (prove.py, cli.py), and the draft production/audiovisual/earth-stops/prove/contract-v3.json (untracked on purpose, not frozen). Commit each by path only after its worker hands back and root has run its tests.",
  "active_external_jobs": [],
  "do_not_touch": [
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "Earth lane round 10: limb plates PL-7 and PL-8 with a longer lens, at most two proof rounds per plate (maker; docs/media-studio/render/ outside vector/ and composite/)",
-  "Composite fix pass 3 (maker; docs/media-studio/render/composite/ and the draft amendment 6)",
-  "Diagram lane pass 2 with the shot 18 cutaway physics fix (maker; docs/media-studio/render/vector/)",
-  "Skill music-rights writer: truthful rights classes for AI-made music and the review tool's default model (maker; skills/earnalism-audiovisual/ and its mirror, one writer)",
-  "Compliance gate and release-path adversarial review, owner instruction H (read-only reviewer; writes nothing in the repository)",
-  "Independent read of the draft contract v3 (read-only reviewer; writes nothing in the repository)",
-  "Detached render queue, not an agent: moving clips MV-1 (about frame 72 of 370), MV-2 and MV-3 queued (scratch moving/full/, log queue.log)",
+  "Earth lane round 11: limb plates PL-7 (Sun-path extinction) and PL-8 (hue-keeping tone curve), at most two proof iterations per plate, no full render before a proof meets the reviewer's numbers (worker; docs/media-studio/render/ outside vector/ and composite/)",
+  "Composite shot 18: final clip against the new cut-away (worker; docs/media-studio/render/composite/)",
+  "Skill backlog: prove-freeze refuses an all-zero budget or open holds; check that an attribute row's procedure is the standard one (worker; skills/earnalism-audiovisual/software/eav/prove.py and cli.py)",
+  "Checkpoint writer (this update; the five state documents only)",
+  "Detached render queue, not an agent: moving clips MV-1 (frame 105 of 370 at 05:34Z), MV-2 (238) and MV-3 (430) queued (scratch moving/full/, log queue.log)",
   "Codex (own branches, paths in WORKSTREAMS.json): WS-B1, WS-B2, WS-C, WS-D, WS-E, WS-F"
  ],
- "agents_note": "Five makers or readers and one render queue are running here and Codex holds six workstreams; the file sets above do not overlap. Commit by path only after each hand-back.",
- "next_package": "Act on hand-backs in the order they come: Earth round 10 (then the independent attribute re-review of PL-7 and PL-8, or a redesign decision), composite fix pass 3 and the vector cutaway fix (then the independent re-review and amendment 6), the skill music-rights change, the contract v3 read (then the freeze only on the owner's quotes of amendment sections D, F and G item 1), the compliance review's findings (file in supervision/CODEX_FINDINGS.md). Also: choose the R04 longitude, review PL-01 at 3840 and Codex's literary hand-back.",
- "next_step": "Read docs/media-studio/CONTINUATION.md (third pass) and P0_CRITICAL_PATH.md section 4b (18 December 04:26Z), then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft.",
+ "agents_note": "Four workers and one render queue are running here and Codex holds six workstreams; the file sets above do not overlap (check_workstreams.py: problems none). Commit by path only after each hand-back.",
+ "next_package": "Act on hand-backs in the order they come: limb round 11 (then the independent attribute re-review of PL-7 and PL-8, or a redesign decision), composite shot 18 (then independent re-review of shots 31, 29, 18 and amendment 6), the skill backlog, an independent review of the gate rules version 2 changes. Independent re-review of the diagram clips (pass 2). Music: six Colab attempts when the owner's computer answers, then RunPod. Compliance: Codex answers CRR-01 to CRR-25 and pushes its gate branch; the principal re-attacks it. Also: choose the R04 longitude, review PL-01 at 3840 and Codex's nine finished stills.",
+ "next_step": "Read docs/media-studio/CONTINUATION.md (fourth pass) and P0_CRITICAL_PATH.md section 4b, then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v2 stays the frozen contract; contract v3 is a draft. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; a later owner message goes into a new file.",
  "then": "After the candidate master: independent whole-film review, release gate decision, the owner's listening and release decision; publication stays with the owner.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
-  "independent read of contract v3 before freeze",
   "independent re-review of the diagram shots changed by fix passes 1 and 2, once all 18 have clips",
   "independent re-review of composite fix pass 2 (shots 31, 29, 18), then roll-out to the other plate shots, limb shots 23, 24, 56 first",
   "the three v4 moving shot files into the Earth lane through author_shots.py (before any moving clip is accepted)",
   "3840 plates PL-1, 3 to 7, 9 to 12 after the moving clips (or on the owner's Mac if Codex's host is admitted)",
   "message to Codex: the renderer's own run-to-run noise (15 pixels by one level at 1080p) as the admission baseline for the second host",
-  "timing v5 once (end card 8.0 s; any narration change), then re-time the lanes"
+  "timing v5 once (end card 8.0 s; any narration change), then re-time the lanes",
+  "independent review of the gate rules version 2 changes (2f53f78d)"
  ],
- "dashboard": "P0_CRITICAL_PATH.md section 4b (18 December 04:26Z) is the current dashboard for both agents",
+ "dashboard": "P0_CRITICAL_PATH.md section 4b (2026-12-18T05:38:00Z) is the current dashboard for both agents",
  "worker_register": {
   "at": "2026-12-18T02:38Z",
   "why": "Owner, 18 December 2026: 'Verify that the five active workers have non-overlapping responsibilities and comply with the authorized concurrency and resource limits.'",
@@ -89,14 +87,34 @@
    "machine": "4 cores, about 15 GB of the disk allowance free at the start; makers stop under 6 GB free",
    "spend": "no paid call in any brief: no GPU job, no Gemini request, no narration credits, no network"
   },
-  "incident": "The container restarted at about 02:24Z on 18 December. Files and git state survived; every process died. The render queue was restarted at 02:27Z from frame 20 of MV-1 (the 19 finished frames were checked and kept). If it happens again: read scratch moving/full/queue.log and restart with the command in the Earth title's decisions.jsonl row of 02:4xZ ('Moving Earth clips')."
+  "incident": "The container restarted at about 02:24Z on 18 December. Files and git state survived; every process died. The render queue was restarted at 02:27Z from frame 20 of MV-1 (the 19 finished frames were checked and kept). If it happens again: read scratch moving/full/queue.log and restart with the command in the Earth title's decisions.jsonl row of 02:4xZ ('Moving Earth clips').",
+  "superseded_note": "The register below is the 02:38Z version, kept as history; the live set is agents_running."
  },
  "continuation": {
   "file": "docs/media-studio/CONTINUATION.md",
-  "written": "2026-12-18 about 03:35Z; brought up to date at about 2026-12-18T04:26Z (third pass)",
-  "media": "twelve groups stored privately by sha256 (the eleven of the second pass plus second-host-20261218); manifests under production/audiovisual/earth-stops/media/",
+  "written": "2026-12-18 about 03:35Z; brought up to date at about 2026-12-18T05:38:00Z (fourth pass)",
+  "media": "fourteen groups stored privately by sha256 (adds limb-round10 and diagram-clips-fix2); manifests under production/audiovisual/earth-stops/media/",
   "not_stored": "MV-1 frames after 48 (steps to store them run by run are in CONTINUATION.md section 6); composite-proofs-fix2/shot-18.mov must be pushed again after its rebuild",
-  "document_commit": "57ed0429",
-  "ledger_counts": "Gemini counted US$1.21 of the US$10 hard limit, RunPod US$7.47 of US$15, Runway US$0 of US$50 (counted amounts, not balances)"
- }
+  "document_commit": "adc91ae8",
+  "ledger_counts": "Gemini counted US$1.21 of the US$10 hard limit, RunPod US$7.47 of US$15, Runway US$0 of US$50 (counted amounts, not balances; unchanged this stretch)"
+ },
+ "active_external_jobs_note": "None running. The music job music-4285f52d (production/audiovisual/earth-stops/jobs/) is built and NOT dispatched; 4.85 Colab units are reserved under the title's 60-unit cap. Blocked: the six Colab attempts run on the owner's computer, which stopped answering at 04:52Z; no attempt made; RunPod only after six answered attempts.",
+ "frozen_or_bound_files": {
+  "docs/media-studio/OWNER_AMENDMENTS_20261218.md": "sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0, bound by production/audiovisual/earth-stops/rights/script-commission.json; never edit or append; new owner messages go into a new file"
+ },
+ "moving_clips": {
+  "at": "2026-12-18T05:34:36Z",
+  "mv_1_frames_done": 105,
+  "mv_1_frames_total": 370,
+  "frames_remaining_all_three": 933,
+  "seconds_per_frame_under_load": "215 average since 02:30Z; 130 over the last 40; 89 over the last 20",
+  "estimate_hours_all_three": "about 36 to 53 (an estimate under load; 1440p taken as 1.8 times 1080p)",
+  "restart": "CORES=0,1,2,3 setsid nohup bash /tmp/claude-0/s/225564268549/scratchpad/moving/bin/full_queue.sh mv-1:370 mv-2:238 mv-3:430"
+ },
+ "waiting_on_codex": [
+  "nine finished 4K stills upload (entry expires 10:56Z)",
+  "one 1920x1080 proof of the R04 close view",
+  "record corrections LR2-01 to LR2-05 on PR 142",
+  "gate branch codex/release-compliance-20261218 and answers to CRR-01 to CRR-25"
+ ]
 }
