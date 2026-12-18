@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T21:10Z",
+ "as_of_utc": "2026-12-18T21:35:26Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -253,7 +253,7 @@
   "26": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r4-20261218.md",
    "builds": {
     "53d0370a84a297d8cf703cbd1c7a965609ab47b0bf144ed04ce8670fd0a6e9d3": {
      "disposition": "SENT_BACK",
@@ -269,13 +269,18 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
      "note": "package B round 3: FIX NEEDED, three Mediums (R26-r3-01 the Sun glyph touches 'stopped' and reads as part of statement A; R26-r3-02 the second leader's start dot merges with 'at'; R26-r3-04 statement A has two leaders, so the frame holds six items by the rule's own words from frame 44, and the reviewer finds it overloaded) and one Low. The round 2 clock finding is closed. Root's ruling and fix order are in decisions.jsonl."
+    },
+    "0107f18edae985c2982c0e610649be58a7506e2bd19a00eefd70c98c7158f6be": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r4-20261218.md",
+     "note": "round 4 independent review: SEND BACK for one Medium (the north-cap branch of the leader runs parallel to the inset's border about 8 px inside it and reads as an inner frame; at 390 wide it merges with the border, so only the south cap visibly carries the label). All round 3 findings closed; the 26 to 27 cut matches; rows never over five. One Low: the stepped-down statement is dimmer than the credit lines. Root's method change and fix order are in decisions.jsonl."
     }
    }
   },
   "27": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r4-20261218.md",
    "builds": {
     "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd": {
      "disposition": "SENT_BACK",
@@ -291,6 +296,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
      "note": "package B round 3: FIX NEEDED, one Medium (R27-r3-01 the second leader's start dot merges with 'at', new in round 3) and one Low; the same fix as shot 26 so the cut stays identical."
+    },
+    "6982cd0afbe8b4d600dc57b25839a14913d4eb6dc2909fc6c3eb06710b771117": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r4-20261218.md",
+     "note": "round 4 independent review: SEND BACK for one Medium (the north-cap branch of the leader runs parallel to the inset's border about 8 px inside it and reads as an inner frame; at 390 wide it merges with the border, so only the south cap visibly carries the label). All round 3 findings closed; the 26 to 27 cut matches; rows never over five. One Low: the stepped-down statement is dimmer than the credit lines. Root's method change and fix order are in decisions.jsonl."
     }
    }
   },
@@ -1030,19 +1040,27 @@
    ]
   },
   "64": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-shot64-final-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "cd3713eace0a65f72502cec06399c6e4ef60c58bf2d285185b90c85fefdb81f5"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md",
    "builds": {
     "592ac2881ff5539f921ce8572033569a5b7a1a382d2d1513c8af1192d9ae3324": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-shot64-final-20261218.md",
      "note": "final build on MV-3 frames 224 to 419, independent review: SEND BACK for R64-01 Medium (the required sentence is complete at full strength for 1.0 s, under the lane's 1.5 s reading rule, during a six-row stretch over the five-row limit); R64-02 Low (halo touches the top and bottom frame rows at the opening); three more Lows. R04 movement on this moving footage: COMPARABLE. No temporal defect found in 196 frames; the batch join cannot be seen. Root's fix order is in decisions.jsonl."
+    },
+    "cd3713eace0a65f72502cec06399c6e4ef60c58bf2d285185b90c85fefdb81f5": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md",
+     "note": "round 2, independent re-check: ACCEPT AS CLIP. R64-01 closed (the whole sentence at full strength for 40 frames, 1.667 s, over the lane's 1.5 s reading rule; legible at 1920, 480 and 390 wide); R64-02 closed (push starts at 1.076; no visible crop, the glow grazes the frame edge for about half a second). Rows by the rule's text: five items on frames 116 to 129 using the panel exception once; no frame reaches six. Hand-over of sentence and panel is clean. R04 movement unchanged: COMPARABLE (residual 0.007 px a frame, correlation at least 0.983). Lows carried: the exit cue on 'standstill' is root's paper edit (amendment 10 draft); 'not at a standstill' at full strength exactly 3.00 s; no time-lapse line (viewing list); frames 116 to 129 need the person's real-time viewing that the panel exception requires. A clip verdict, never film acceptance."
     }
    },
    "open_items": [
     "sound, sync, pacing, real-time playback by a person, rights and the whole master were not assessed",
-    "R64-04: no time-lapse line on the film's last picture, on the person's viewing list with shots 37 and 61"
+    "R64-04: no time-lapse line on the film's last picture, on the person's viewing list with shots 37 and 61",
+    "frames 116 to 129 (4.83 to 5.38 s) use the row rule's panel exception: a person's real-time viewing is owed"
    ]
   }
  },

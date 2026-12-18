@@ -253,6 +253,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T20:28Z",
    "reason": "package E build, accepted as a clip by the independent package E review (docs/media-studio/render/composite/evidence/packageE-review-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "64": {
+   "sha256": "cd3713eace0a65f72502cec06399c6e4ef60c58bf2d285185b90c85fefdb81f5",
+   "folder": "composite-moving-shot64-r2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T21:35Z",
+   "reason": "round 2 build on MV-3 file numbers 224 to 419, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md). Replaces the sent-back build 592ac288. A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {

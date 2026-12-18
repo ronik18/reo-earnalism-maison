@@ -409,12 +409,12 @@ def test_plain_hyphen_key_drives_the_switch_and_time_lapse_has_no_widened_hyphen
 def test_shot_64_window_is_a_reverse_push_that_never_enlarges_and_keeps_the_disc_large():
     s = V.load(64)
     w = s["source"]["window"]
-    assert w["zoom"] == 1.08 and w["zoom_end"] == 1.0
+    assert w["zoom"] == 1.076 and w["zoom_end"] == 1.0
     boxes = [V.window_box(s, i) for i in range(int(s["frames"]))]
     widths = [b[2] - b[0] for b in boxes]
     assert all(b >= a - 1e-9 for a, b in zip(widths, widths[1:]))                     # the window only widens: a pull-back
     assert boxes[-1] == (0.0, 0.0, 2560.0, 1440.0)
-    assert abs(widths[0] - 2560 / 1.08) < 1e-6
+    assert abs(widths[0] - 2560 / 1.076) < 1e-6
     assert all(1920 / wd <= 1.0 for wd in widths)                                     # never an enlargement
     assert all(0.92 * 1080 * (2560 / wd) >= 938 for wd in widths)                     # the disc (92 per cent of the height at zoom 1) stays at least 938 px
 
@@ -453,16 +453,20 @@ def test_shot_64_statements_are_the_contracts_strings_word_for_word():
     assert s["case_tag"] == "Today"
 
 
-def test_shot_64_final_statement_stays_through_the_hold_for_at_least_three_seconds_and_is_never_with_the_first():
+def test_shot_64_sentence_is_complete_at_full_strength_for_the_read_time_and_the_panel_keeps_three_seconds():
     s = V.load(64)
-    stand = next(e for e in s["elements"] if e["id"] == "stand")
-    assert "out" not in stand and s["timing_row"]["duration_s"] - V.cue(s, stand["cue"]) >= 3.0
     n = int(s["frames"])
-    for i in range(n):
-        t = i / V.FPS
-        a_first = max(V.alpha_of(s, e, t) for e in s["elements"] if e["id"] in ("brake", "match"))
-        assert not (a_first >= 0.05 and V.alpha_of(s, stand, t) >= 0.05)            # one statement at a time: the rows never pile up
+    stand = next(e for e in s["elements"] if e["id"] == "stand")
+    sent = [e for e in s["elements"] if e["id"] in ("brake", "match")]
+    assert "out" not in stand and s["timing_row"]["duration_s"] - V.cue(s, stand["cue"]) >= 3.0
+    full = [i for i in range(n) if all(V.alpha_of(s, e, i / V.FPS) > 0.999 for e in sent)]
+    assert (full[-1] - full[0] + 1) / V.FPS >= V.RU.READ_S                         # complete at full strength for the 1.5 s read time
+    assert full[0] / V.FPS <= 3.9 and (full[-1] + 1) / V.FPS >= 5.08               # and until 'month' has been spoken (4.88 s) plus the read time
+    assert (n - [i for i in range(n) if V.alpha_of(s, stand, i / V.FPS) > 0.999][0]) / V.FPS >= 3.0
     assert V.alpha_of(s, stand, n / V.FPS - 1e-6) > 0.999
+    sb = [V.P.text_box(p) for p in V.text_prims(s, 5.0) if p.get("eid") in ("brake", "match")]
+    pb = [b for eid, b, a in V.panels(s, 7.0) if eid == "stand"]
+    assert sb and pb and max(b[3] for b in sb) < pb[0][1]                             # the sentence stands wholly above the panel: they never share a place
 
 
 def test_shot_64_has_no_head_or_leader_and_no_number_and_no_agency():
@@ -472,17 +476,23 @@ def test_shot_64_has_no_head_or_leader_and_no_number_and_no_agency():
     assert not any(ch.isdigit() for ch in shown) and "NASA" not in shown
 
 
-def test_shot_64_text_rows_pass_five_only_with_the_declared_exception_and_never_pass_six():
+def test_shot_64_never_shows_more_than_five_rows_and_declares_no_exception():
     s = V.load(64)
-    assert s["r7_declared_rows"] == 6 and not s["time_lapse_label"]
-    worst = max(V.RU.row_report(V.text_prims(s, i / V.FPS))["items"] for i in range(int(s["frames"])))
-    assert worst == 6
-    d = V.declared_exceptions(s)
-    assert d and d[0]["max_rows"] == 6 and d[0]["status"] == "awaiting root's ruling"
-    assert V.declared_exceptions(V.load(59)) == []
-    s2 = clone(s)
-    s2["r7_declared_rows"] = 5
-    assert any("text items" in p for p in V.timing_problems(s2))
+    assert "r7_declared_rows" not in s and not s["time_lapse_label"]
+    assert max(V.RU.row_report(V.text_prims(s, i / V.FPS))["items"] for i in range(int(s["frames"]))) <= 5
+    assert V.declared_exceptions(s) == [] and V.timing_problems(s) == []
+
+
+def test_shot_64_push_starts_where_the_halo_clears_the_frame_edges():
+    s = V.load(64)
+    w = s["source"]["window"]
+    assert w["zoom"] == 1.076 and w["zoom_end"] == 1.0
+    import numpy as np
+    for i in (0, 9):
+        pl = V.plate_layer(s, i).astype(float)
+        y = 0.2126 * pl[..., 0] + 0.7152 * pl[..., 1] + 0.0722 * pl[..., 2]
+        rows = np.where((y >= 18).any(axis=1))[0]
+        assert rows.min() >= 2 and 1079 - rows.max() >= 2
 
 
 def test_the_proof_limit_only_applies_when_asked_and_a_proof_is_marked():
