@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T18:06:08Z",
+ "as_of_utc": "2026-12-18T18:19:51Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -234,9 +234,9 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
   },
   "26": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
    "builds": {
     "53d0370a84a297d8cf703cbd1c7a965609ab47b0bf144ed04ce8670fd0a6e9d3": {
      "disposition": "SENT_BACK",
@@ -244,16 +244,16 @@
      "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
     },
     "7c343d8897f772496ceffb1621e1d876229b64dd22a38d02323395505cdb171d": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
-     "note": "package B rebuild (maker's state), stored privately; with the independent reviewer for a re-review; not accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+     "note": "package B re-review: FIX NEEDED, two Mediums (the year clock lies over the lit limb on frames 0-22 and stays under the 24 px clearance; the Sun arrow runs directly under 'on how Earth stopped' and reads as its pointer) and Lows; first-review findings R26-02 and R26-03 closed."
     }
    }
   },
   "27": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
    "builds": {
     "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd": {
      "disposition": "SENT_BACK",
@@ -261,9 +261,9 @@
      "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
     },
     "b0120614b7533231b54e307bd6aae449b661fc313e922fb62947b11abe9b3bce": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
-     "note": "package B rebuild (maker's state), stored privately; with the independent reviewer for a re-review; not accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+     "note": "package B re-review: ACCEPT AS A CLIP, Lows only. Root's ruling: rebuilt together with shot 26, because the clock moves on 26 and the two shots must match across their cut; this build is not used beside a rebuilt 26."
     }
    }
   },
@@ -421,9 +421,9 @@
    }
   },
   "46": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
    "builds": {
     "17d9543d47988508f410b851f1396205b7e7552faf9e9e56e38be90837cd62db": {
      "disposition": "SENT_BACK",
@@ -431,9 +431,9 @@
      "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
     },
     "9053ade964527d8a3e11448d5867680b0c27232ec8b594750978b2277fbfbac9": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
-     "note": "package B rebuild (maker's state), stored privately; with the independent reviewer for a re-review; not accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+     "note": "package B re-review: FIX NEEDED, one High (frames 96-114: the far-side bulge outline swings into the credit block and runs through a word); first-review findings on the bulges, the drift and the Moon crossing closed; the credit years await a register row."
     }
    }
   },
@@ -582,9 +582,9 @@
    ]
   },
   "57": {
-   "status": "WITH_REVIEWER",
+   "status": "REVIEWED_NOT_ACCEPTED",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
    "builds": {
     "fa544245fab4cd6d26496d5944a3c0eff1320c5a28ef1e8780c0c3ca3f7e5a90": {
      "disposition": "SENT_BACK",
@@ -592,9 +592,9 @@
      "note": "package B review: FIX NEEDED; root's rulings and the fix order are in decisions.jsonl (18 December); a fix pass is with the maker"
     },
     "1b120d097824d9d108bb0dc7139b6b81f6f1a59b4ed916a6e5cc8ed2781b86d8": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev2/.media.json",
-     "note": "package B rebuild (maker's state), stored privately; with the independent reviewer for a re-review; not accepted"
+     "disposition": "REVIEWED_NOT_ACCEPTED",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+     "note": "package B re-review: no visual defect; FIX NEEDED on records only (the years 2002 and 2004 in the credit line are on-screen numbers without a row in the plan's R-A2 register). Becomes a clip ruling once the register row exists and is verified against the asset's provenance."
     }
    }
   },
