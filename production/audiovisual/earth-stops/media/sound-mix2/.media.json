@@ -1,0 +1,25 @@
+{
+ "files": {
+  "mix1-then-mix2-ab-176s-to-216s-256k.m4a": {
+   "bytes": 2730652,
+   "key": "media/sha256/62/62119c38e8e31a1dc47ec60c86e16bd73f36ae0be18bffd923a2f88884e0c9ef.m4a",
+   "sha256": "62119c38e8e31a1dc47ec60c86e16bd73f36ae0be18bffd923a2f88884e0c9ef"
+  },
+  "mix2-excerpt-120s-256k.m4a": {
+   "bytes": 4144547,
+   "key": "media/sha256/d5/d5f4f414e9a7714902d2b82b27818836ba25fb6915552d63033c7808d726c16b.m4a",
+   "sha256": "d5f4f414e9a7714902d2b82b27818836ba25fb6915552d63033c7808d726c16b"
+  },
+  "mix2-master-24bit.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/cf/cf5fd62306a715eb504c68ed9b530b298c1d5f86aac4d1a93233031384e156be.wav",
+   "sha256": "cf5fd62306a715eb504c68ed9b530b298c1d5f86aac4d1a93233031384e156be"
+  },
+  "mix2-master-256k.m4a": {
+   "bytes": 18646365,
+   "key": "media/sha256/94/945ccc8d8f9c36ee425c2bd172806822321939f3588ea22ca6c3e842109dd5a9.m4a",
+   "sha256": "945ccc8d8f9c36ee425c2bd172806822321939f3588ea22ca6c3e842109dd5a9"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

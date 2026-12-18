@@ -227,8 +227,10 @@ def cue_segments(R, T, plan):
     return out
 
 
-def build_bed(R, T, plan, stems_dir, sfx_dir, total_s, bed_lufs, fx_db, end_card_tone, log=print):
-    """Returns (music float32 (n,2), fx float32 (n,2), info dict)."""
+def build_bed(R, T, plan, stems_dir, sfx_dir, total_s, bed_lufs, fx_db, end_card_tone, log=print, flat=False, level_out=None):
+    """Returns (music float32 (n,2), fx float32 (n,2), info dict).
+    flat=True leaves the plan's energy levels and floor pulls OUT of the music (only the cue's own 0.3 s edges remain) and, when level_out is a float32
+    array of the master's length, writes the plan's level in dB there (-120 outside cues): mix 2 automates the bed level itself and uses that as a hint."""
     n_total = s(total_s)
     music = np.zeros((n_total, 2), np.float32)
     fx = np.zeros((n_total, 2), np.float32)
@@ -278,7 +280,9 @@ def build_bed(R, T, plan, stems_dir, sfx_dir, total_s, bed_lufs, fx_db, end_card
         db = envelope_db(pts, a, b, ia, n)
         db = floor_pull(db, ia, floors, plan["level_db"]["1"], plan["floor_ramp_s"])
         e_in, e_out = use.get("in", plan["edge_in_s"]), use.get("out", plan["edge_out_s"])
-        g = (10 ** (db / 20)) * edge_gain(n, 0, n, s(e_in), s(e_out))
+        g = (1.0 if flat else (10 ** (db / 20))) * edge_gain(n, 0, n, s(e_in), s(e_out))
+        if level_out is not None:
+            level_out[ia:ib] = db
         music[ia:ib] += (acc * g.astype(np.float32)[:, None]).astype(np.float32)
         info["cues"][cid] = {"in_s": round(a, 3), "out_s": round(b, 3), "in_sample": ia, "out_sample": ib,
                              "segments": [{"mood": m, "from_s": round(t0, 3), "to_s": round(t1, 3), "window_start_s": round(w, 3)} for m, t0, t1, w in rows],
