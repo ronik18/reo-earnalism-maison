@@ -397,3 +397,45 @@ def test_48_moon_keeps_clear_of_the_tag_line_and_the_leader_ends_on_the_lag_brac
             assert min(math.dist(tip, q) for q in arc) < 12.0, i
             assert math.dist(tip, moon["c"]) >= 75.0, i
     assert line(prims(48, d["duration"] - 0.05), "lag-tick-bulge") and line(prims(48, d["duration"] - 0.05), "lag-tick-moon")
+
+
+def _seg_dist(p, a, b):
+    ax, ay = a
+    bx, by = b
+    dx, dy = bx - ax, by - ay
+    if dx == dy == 0:
+        return math.dist(p, a)
+    u = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(p[0] - ax - u * dx, p[1] - ay - u * dy)
+
+
+def test_48_moon_track_keeps_clear_of_the_word_exaggerated_and_its_leader_on_every_frame():
+    """Fix pass 7 (M48-3): walk every frame; the Moon's centre less its glow stays at least 40 px from the word's box and from the leader's
+    foot, and at least 30 px from the leader's whole line; the leader still ends on the lag arc."""
+    d = spec(48)
+    glow = 28.0
+    seen = 0
+    for i in range(int(d["frames"])):
+        pr = prims(48, i / 24.0)
+        word = [p for p in pr if p["k"] == "text" and p.get("key") == "lagnote"][0]
+        if word["alpha"] < 0.003:
+            continue
+        seen += 1
+        mo = [p for p in pr if p.get("name") == "moon"][0]["c"]
+        b = P.prim_box(word)
+        dx, dy = max(b[0] - mo[0], 0.0, mo[0] - b[2]), max(b[1] - mo[1], 0.0, mo[1] - b[3])
+        assert math.hypot(dx, dy) - glow >= 40.0, i
+        ld = line(pr, "leader-lag")[0]["pts"]
+        assert math.dist(mo, ld[0]) - glow >= 40.0, i
+        assert min(_seg_dist(mo, ld[j], ld[j + 1]) for j in range(len(ld) - 1)) - glow >= 30.0, i
+        arc = line(pr, "lag-arc")
+        if arc and word["alpha"] > 0.9:
+            assert min(math.dist(ld[-1], q) for q in arc[0]["pts"]) < 25.0, i
+    assert seen > 100
+
+
+def test_22_arrow_label_reads_eastward_so_the_three_pieces_give_the_contract_label():
+    d = spec(22)
+    assert " ".join(d["strings"][k] for k in ("degree", "east", "fixed")).replace("a little less than one degree a day", "a little less than one degree a day") == \
+        "a little less than one degree a day eastward against the fixed stars"
+    assert d["strings"]["east"] == "eastward" and "eastward" in d["plan_text"] and "east" not in d["plan_text"]

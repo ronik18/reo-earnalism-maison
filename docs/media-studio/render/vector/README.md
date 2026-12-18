@@ -912,6 +912,18 @@ Ordered by the root after two independent reviews of fix pass 5. New clips are i
 
 Not done: L63-2 (the marker label on a row of its own) was not cheap; the spin-up arrow's attachment in 48 was judged on stills only. Shot 06's block enters from the left edge as in earlier passes, so 33 early frames have bright pixels in the 60 px side margin (the plan's entering block; nothing else). No clip was watched in motion by the maker.
 
+## Fix pass 7: shots 48 and 22 (18 December 2026; maker's state, nothing here is accepted)
+Two small jobs after the fix pass 6 review. New clips are in scratch `look/rollout2/clips-fix7/` (only 22 and 48; nothing overwritten, the fix-pass-6 build of 22 stays the accepted clip unless the new one passes a narrow re-check). Shots 06, 52, 63 and the other accepted clips were not rebuilt.
+
+| id | shot | what changed | maker's measurement |
+|---|---|---|---|
+| M48-3 | 48 | the word `exaggerated` stands above the orbit (it was at the left of the orbit, where the Moon passes). Its leader leaves the foot of the word, follows the orbit on its outside as a thin line and runs in along the radius of the lag arc's middle, so it meets the arc from outside and crosses neither the bulge nor the Earth. The Moon is always ahead of the arc, so it never meets the leader | walked on every frame the word is visible: Moon centre to the word's box at least 190 px (least at f153), to the leader's foot at least 218 px, to the leader's whole line at least 90 px (about 60 px beyond the Moon's glow; least at f283); the test requires 40, 40 and 30 px beyond a 28 px glow |
+| L48 (b) | 48 | the lag arc, its two ticks and the arrowhead are drawn thicker (4.5 px lines, was 3) | judged on a 390 px still only |
+| L48 (a) | 48 | NOT changed: the spin-up arrow stays below and parallel to the Moon's arrow. Moving it risks the Earth-limb and Moon clearances, so it was left | |
+| contract wording | 22 | the arrow label string `east` is now `eastward`; the three cue-timed pieces read 'a little less than one degree a day', 'eastward', 'against the fixed stars'. The longer word ran 5 px past title-safe, so only that label moved 20 px left | frames match the fix-pass-6 build until f237 (the label's cue); after that, of the pixels that differ by more than 40 luma levels 325,080 are inside x 1536 to 1806, y 455 to 502 (the label) and 252 in all (at most 27 on a frame) lie elsewhere, which is encoder drift |
+
+Tests added: `test_48_moon_track_keeps_clear_of_the_word_exaggerated_and_its_leader_on_every_frame` (walks every frame) and `test_22_arrow_label_reads_eastward_so_the_three_pieces_give_the_contract_label`.
+
 ## Built / not built
 Built (18): T3 06, 09, 14, 33, 35, 62 · T4 60 · T5 17 · T6 21 · T7 10, 11, 12, 25, 30, 32, 39, 51 · T9 20. NOT built in this pass (no time after the kit work; no spec exists): T3 54 is a plate shot; T4 63; T5 38, 55; T6 22, 28, 44, 47, 48; T9 41, 52, 58, 65. Shot 58 (1.92 s) was therefore not built and it is not known whether it reads in that time. Plate shots (T1 Plate + overlay), not built here, listed: 54, 16, 18, 19, 37, 43, 45, 46, 49, 50, 57; each needs the Blender plate and a T2/T8 overlay or inset made against the plate camera.
 

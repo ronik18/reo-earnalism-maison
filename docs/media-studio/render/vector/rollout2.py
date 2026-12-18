@@ -53,6 +53,13 @@ def leader(a, b, alpha, name):
             L([a, b], INK2, 2.5, 0.9 * alpha, name="leader-" + name, caps=False)]
 
 
+def leader_path(start, pts, alpha, name):
+    """A leader of several points (start, then pts), drawn as the plain leader is: a dark halo under a thin light line."""
+    q = [start] + list(pts)
+    return [L(q, "#0A0F18", 5.0, 0.55 * alpha, name="leader-halo-" + name, caps=False),
+            L(q, INK2, 2.5, 0.9 * alpha, name="leader-" + name, caps=False)]
+
+
 def lines_text(spec, key, role, x, y0, lead, lines, colour, alpha, align="left"):
     """One string set on several lines (the same string, wrapped): each line is its own primitive with shown=line."""
     return [T(spec, key, role, (x, y0 + lead * j), colour, alpha, shown=ln, align=align) for j, ln in enumerate(lines)]
@@ -148,7 +155,7 @@ def scene_22(spec, t):
     # `east`: a fixed arrow on the right of the ring, pointing the way the Sun goes (counter-clockwise from above)
     a_e = fadet(t, c["eastward"])
     pr += arc_arrow(E22, RING22 + 52.0, -26.0, 26.0, SKY, 6.0, 0.95 * a_e, "east-arrow", g=hs((t - c["eastward"]) / 0.7), head=26)
-    pr.append(T(spec, "east", "note", (E22[0] + RING22 + 52.0 + 28.0, E22[1] + 15.0), INK, a_e))
+    pr.append(T(spec, "east", "note", (E22[0] + RING22 + 52.0 + 8.0, E22[1] + 15.0), INK, a_e))
     a_f = fadet(t, c["fixed"])
     pr.append(T(spec, "fixed", "note", (E22[0], 893.0), INK, a_f, align="centre"))
     pr += leader((E22[0], 843.0), (E22[0], 812.0), a_f, "fixed")
@@ -492,6 +499,8 @@ MOON48_FINAL = 25.0            # screen angle at which the Moon is held for the 
 STEP48 = 44.0                 # fix pass 4 (M48-1): the inward step, 9 px at 390 px wide (was 16 px); the tag line already says "direction only, not to scale"
 LAGR48 = 58.0                  # radius of the lag bracket, outside the Earth's limb
 LAG48 = 36.0                   # the bulge trails the Moon by this angle: an exaggeration, labelled
+LEAD_OUT48 = 26.0                   # the leader's bend lies this far outside the Moon's original orbit
+LAGNOTE48 = (1090.0, 262.0)          # fix pass 7: left end and baseline of the word `exaggerated`
 
 
 def moon_theta48(spec, t):
@@ -527,16 +536,23 @@ def scene_48(spec, t):
     lag = th - LAG48
     if g_t > 0.01:
         pr.append(L(ellipse_pts(E48, R48 + 38.0 * g_t, R48 - 4.0, lag), DATA, 4.0, 0.9 * g_t, caps=False, name="bulges"))
-        pr += arc_arrow(E48, R48 + LAGR48, lag, th - 9.0, INK2, 3.0, 0.9 * a_x, "lag-arc", g=g_t, head=14.0)
+        pr += arc_arrow(E48, R48 + LAGR48, lag, th - 9.0, INK2, 4.5, 0.95 * a_x, "lag-arc", g=g_t, head=18.0)
         for nm, a_t in (("lag-tick-bulge", lag), ("lag-tick-moon", th - 9.0)):
-            pr.append(L([ring_pt(E48, R48 + LAGR48 - 14.0, a_t), ring_pt(E48, R48 + LAGR48 + 14.0, a_t)], INK2, 3.0, 0.9 * a_x * g_t, caps=False, name=nm))
+            pr.append(L([ring_pt(E48, R48 + LAGR48 - 14.0, a_t), ring_pt(E48, R48 + LAGR48 + 14.0, a_t)], INK2, 4.5, 0.95 * a_x * g_t, caps=False, name=nm))
     mid = ring_pt(E48, R48 + LAGR48, lag + (LAG48 - 9.0) * max(g_t, 0.05) / 2)       # the middle of the arc as far as it is drawn
-    # the Moon circles through the left half of the picture while the lag is explained: the word stands at the left of the orbit, level
-    # with the Earth, and its leader runs to the lag arc (clear of the Moon at every frame; it never crosses the Earth)
-    w_l = P._advance(spec["strings"]["lagnote"], "note")
-    xr = E48[0] - RM48 - 30.0
-    pr.append(T(spec, "lagnote", "note", (xr - w_l, E48[1] + 24.0), INK, a_x))
-    pr += leader((xr + 14.0, E48[1] + 10.0), (mid[0] - 3.0, mid[1] + 1.0), a_x, "lag")
+    # fix pass 7 (M48-3): the Moon circles through the left half while the lag is explained, so the word stands above the orbit, where the
+    # Moon is not when the word is on screen (it has passed the top before the word appears); its leader runs down to the lag arc
+    pr.append(T(spec, "lagnote", "note", LAGNOTE48, INK, a_x))
+    # the leader leaves the foot of the word, follows the Moon's orbit on its outside (never inside it, so it crosses neither the bulge nor
+    # the Earth) as far as the radius of the arc's middle, then runs in along that radius to the arc; the Moon is ahead of the arc, so it
+    # never meets the leader
+    ang_m = math.degrees(math.atan2(-(mid[1] - E48[1]), mid[0] - E48[0])) % 360.0
+    r_o = RM48 + LEAD_OUT48
+    a_s = 100.0                                    # the leader's foot, on the orbit's outside, just under the word
+    n_s = max(2, int(abs(ang_m - a_s) / 4.0))
+    path = [ring_pt(E48, r_o, a_s + (ang_m - a_s) * j / n_s) for j in range(n_s + 1)]
+    path.append(ring_pt(E48, math.dist(mid, E48) + 5.0, ang_m))
+    pr += leader_path(ring_pt(E48, r_o, a_s), path, a_x, "lag")
     g_s = hs((t - c["spin"]) / 4.0)
     pr += arc_arrow(E48, R48 + 14.0, 250.0, 310.0, SKY, 7.0, 0.95, "spin-arrow", g=g_s, head=26.0)
     return pr, {}

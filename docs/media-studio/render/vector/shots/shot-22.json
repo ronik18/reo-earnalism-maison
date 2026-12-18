@@ -9,7 +9,7 @@
     "no turning",
     "stop the turning",
     "a little less than one degree a day",
-    "east",
+    "eastward",
     "against the fixed stars",
     "a little less than one degree a day, eastward, against the fixed stars",
     "sped up, not to scale",
@@ -21,7 +21,7 @@
     "noturn": "no turning",
     "stop": "stop the turning",
     "degree": "a little less than one degree a day",
-    "east": "east",
+    "east": "eastward",
     "fixed": "against the fixed stars",
     "sped": "sped up, not to scale",
     "inset": "Earth circles the Sun",
@@ -108,7 +108,7 @@
       ]
     }
   ],
-  "notes": "Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim. Fix pass 4 (review A M22-1, M22-2): the orbit arrow now loops round the Sun marker at the 'circle' cue (Earth's path round the Sun, not an arrow along the Sun's apparent path); the on-screen note 'sped up, not to scale' (root ruling, not a plan string) stands from the 'sun' cue, when the sweep starts. Base picture complete at frame 0; one eased camera push. The scale note (M22-2) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale. Fix pass 6 (review A M22-2, root's ruling): the loop round the Sun marker is gone; at the `circle` cue a small boxed inset (tag 'schematic') shows the Sun fixed at the centre, an orbit ring, Earth as a dot going counter-clockwise with an arrowhead on its path, and the label 'Earth circles the Sun' (root-adopted plan string, from the narration 'because we still circle it'). The Sun marker now hides the star dots under it (Low, frames 96-120).",
+  "notes": "Fix pass 7: the arrow label reads `eastward` so the three cue-timed pieces read exactly the label frozen in contract v4 scene es06. Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim. Fix pass 4 (review A M22-1, M22-2): the orbit arrow now loops round the Sun marker at the 'circle' cue (Earth's path round the Sun, not an arrow along the Sun's apparent path); the on-screen note 'sped up, not to scale' (root ruling, not a plan string) stands from the 'sun' cue, when the sweep starts. Base picture complete at frame 0; one eased camera push. The scale note (M22-2) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale. Fix pass 6 (review A M22-2, root's ruling): the loop round the Sun marker is gone; at the `circle` cue a small boxed inset (tag 'schematic') shows the Sun fixed at the centre, an orbit ring, Earth as a dot going counter-clockwise with an arrowhead on its path, and the label 'Earth circles the Sun' (root-adopted plan string, from the narration 'because we still circle it'). The Sun marker now hides the star dots under it (Low, frames 96-120).",
   "duration_plan": 15.2,
   "finish": {
     "ground": "G-space",
