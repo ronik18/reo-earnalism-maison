@@ -275,3 +275,48 @@ class Seed(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AttributeComparison(unittest.TestCase):
+    """Owner, 18 Dec 2026: a reference requirement may name attributes and a framing; the default stays matched view."""
+    REF = {"id": "R02", "teaches": "cloud texture"}
+
+    def test_the_seed_stays_matched_view_and_has_no_new_key(self):
+        for sid in IDS:
+            for r in sections.contract_seed(sid)["reference_requirements"]:
+                self.assertEqual(set(r), {"id", "area", "kind", "mandatory", "text", "threshold", "procedure"})
+                self.assertEqual(r["procedure"], sections.REFERENCE_PROCEDURE)
+
+    def test_the_helper_builds_a_row_that_a_contract_accepts(self):
+        r = sections.attribute_requirement(self.REF, ["cloud texture", {"name": "drift", "needs_motion": True,
+                                                                         "mandatory": False}], "the film's own shot")
+        self.assertEqual(r["comparison"], "attributes")
+        self.assertEqual(r["threshold"], sections.REFERENCE_THRESHOLD)
+        self.assertEqual(r["procedure"], sections.REFERENCE_PROCEDURE_ATTRIBUTES)
+        self.assertEqual(r["attributes"][0], {"name": "cloud texture", "mandatory": True, "needs_motion": False})
+        self.assertIn("drift", r["text"])
+        self.assertEqual(prove._comparison_problems(r), [])
+
+    def test_the_helper_refuses_no_attributes_no_framing_and_no_mandatory_attribute(self):
+        with self.assertRaises(sections.ProfilesError):
+            sections.attribute_requirement(self.REF, [], "f")
+        with self.assertRaises(sections.ProfilesError):
+            sections.attribute_requirement(self.REF, ["a"], " ")
+        with self.assertRaises(sections.ProfilesError):
+            sections.attribute_requirement(self.REF, [{"name": "a", "mandatory": False}], "f")
+        with self.assertRaises(sections.ProfilesError):
+            sections.attribute_requirement(self.REF, ["a", "a"], "f")
+
+    def test_a_profile_reference_that_lists_attributes_seeds_attribute_mode(self):
+        doc = document()
+        ref = doc["profiles"][0]["references"][0]
+        ref["attributes"], ref["framing"] = [{"name": "cloud texture"}, {"name": "light"}], "the film's own shot"
+        path = Path(tempfile.mkdtemp()) / "p.json"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        rows = {r["id"]: r for r in sections.contract_seed("earth-flagship", path)["reference_requirements"]}
+        self.assertEqual(rows[f"R-ref-{ref['id']}"]["comparison"], "attributes")
+        self.assertNotIn("comparison", next(r for i, r in rows.items() if i != f"R-ref-{ref['id']}"))
+        ref["framing"] = ""
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        with self.assertRaises(sections.ProfilesError):
+            sections.load(path)

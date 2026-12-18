@@ -33,6 +33,8 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import sections
+
 CONTRACT_SCHEMA = "eav.prove-contract/1"
 VERSIONS_SCHEMA = "eav.prove-versions/1"
 TRACE_SCHEMA = "eav.prove-traceability/1"
@@ -77,9 +79,10 @@ SPEND_KEYS = {"iterations": "iterations_max", "colab_cu": "colab_cu_max", "modal
 CONTRACT_KEYS = ("schema", "version", "title", "production_prompt", "audience", "promise", "journey", "requirements",
                  "rejection_criteria", "scenes", "scorecard", "gates", "budget", "notes", "supersedes", "frozen",
                  "section", "section_profiles")
-REQUIREMENT_KEYS = ("id", "area", "text", "kind", "mandatory", "threshold", "procedure", "approved_deviations")
+REQUIREMENT_KEYS = ("id", "area", "text", "kind", "mandatory", "threshold", "procedure", "approved_deviations",
+                    "comparison", "attributes", "framing", "authority")
 # What a new contract version may not change in a requirement that stays mandatory without the owner's words.
-REQUIREMENT_TERMS = ("area", "kind", "text", "threshold", "procedure")
+REQUIREMENT_TERMS = ("area", "kind", "text", "threshold", "procedure", "comparison", "attributes", "framing")
 # The ledgers a row reaches only under a frozen contract: a row in one of them shows that a contract was frozen.
 LEDGERS_UNDER_A_CONTRACT = ("tests.jsonl", "scores.jsonl", "gates.jsonl")
 # An evidence that is a description, not a file, starts with this word, so that nobody takes it for a file.
@@ -330,7 +333,6 @@ def skeleton(title, production_prompt, section=None) -> dict:
                        "wall_hours_max": 0},
             "frozen": None}
     if section is not None:
-        from . import sections
         try:
             seed = sections.contract_seed(section)
         except sections.ProfilesError as e:
@@ -400,6 +402,66 @@ def _deviation_problems(where, requirement) -> list:
     return problems
 
 
+def comparison_of(requirement) -> str:
+    """How a reference requirement is compared: "matched_view" (the default, and what a requirement without the field
+    means) or "attributes" (references/reference-comparison.md)."""
+    return requirement.get("comparison", "matched_view")
+
+
+def _comparison_problems(r) -> list:
+    """The problems of a requirement's optional comparison fields. A requirement that names none is a matched-view
+    requirement and has none. In attribute mode the threshold is the matched-view threshold, word for word, and the
+    text names every attribute, so a threshold cannot be softened and an attribute cannot be dropped unseen."""
+    mode = comparison_of(r)
+    if mode not in sections.COMPARISONS:
+        return [f"comparison {_one_of(mode, sections.COMPARISONS)}"]
+    if mode == "matched_view":
+        return [f"{k} belongs to comparison \"attributes\", and this requirement compares at a matched view"
+                for k in ("attributes", "framing") if k in r]
+    problems = list(sections.attribute_problems(r.get("attributes"), r.get("framing")))
+    if r.get("threshold") != sections.REFERENCE_THRESHOLD:
+        problems.append("an attribute comparison keeps the reference threshold unchanged: "
+                        f"{sections.REFERENCE_THRESHOLD!r}")
+    text = _text(r.get("text")).lower()
+    problems += [f"attribute {a['name']!r} is not named in the text" for a in r.get("attributes") or []
+                 if isinstance(a, dict) and _text(a.get("name")) and _text(a.get("name")).lower() not in text]
+    return problems
+
+
+def method_problems(old, new) -> list:
+    """How contract `new` changes the comparison method of a mandatory requirement of `old`, where the change is not
+    allowed whatever the owner says: a matched-view requirement turned into attributes needs an `authority` on the
+    new requirement (the owner's words, which the freeze records beside the relaxation) and an unchanged threshold.
+    The names-in-text rule is validate_contract's. [] when nothing is wrong."""
+    problems, kept = [], _by(new.get("requirements"), "id")
+    for r in old.get("requirements", []):
+        mine = kept.get(r.get("id"))
+        if not (r.get("mandatory") and mine and comparison_of(r) == "matched_view" and comparison_of(mine) == "attributes"):
+            continue
+        rid = r.get("id")
+        if not _text(mine.get("authority")):
+            problems.append(f"requirement {rid} changes from matched view to attributes without an authority: the "
+                            "new requirement must carry the owner's own words in `authority`")
+        if mine.get("threshold") != r.get("threshold"):
+            problems.append(f"requirement {rid} changes its threshold together with its method: the threshold stays "
+                            "word for word")
+    return problems
+
+
+def reference_method_changes(root, doc) -> list:
+    """method_problems against the contract `doc` supersedes; [] for a first version or an unreadable predecessor."""
+    supersedes = doc.get("supersedes")
+    if not isinstance(supersedes, dict) or not isinstance(supersedes.get("version"), int):
+        return []
+    path = contract_path(root, supersedes["version"])
+    if not path.is_file():
+        return []
+    try:
+        return method_problems(_load(path), doc)
+    except (KeyError, TypeError, AttributeError):
+        return []
+
+
 def validate_contract(doc) -> list:
     """Every problem of a contract document, as sentences; [] when it can be frozen."""
     if not isinstance(doc, dict):
@@ -448,6 +510,7 @@ def validate_contract(doc) -> list:
                 if not _text(r.get(key)):
                     problems.append(f"{where}: a mandatory requirement needs a {key}")
         problems += _deviation_problems(where, r)
+        problems += [f"{where}: {m}" for m in _comparison_problems(r)]
 
     rejections = _list_of_dicts(doc, "rejection_criteria", problems)
     for xid in _twice([x.get("id") for x in rejections]):
@@ -772,6 +835,9 @@ def freeze(root, version=None, by=None, now=None, owner_quote=None) -> dict:
         old = None if below else _load(contract_path(root, version - 1))
         if below or old["frozen"]["sha256"] != supersedes.get("sha256"):
             raise Refused("; ".join(below) or f"contract v{version - 1} changed after it was frozen")
+        method = method_problems(old, doc)
+        if method:
+            raise Refused(f"contract v{version} changes a comparison method: " + "; ".join(method))
         lowered = validate_supersession(old, doc)
         if lowered:
             if not _text(owner_quote):

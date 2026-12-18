@@ -13975,7 +13975,7 @@ SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", 
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
-ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
+ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare", "ref-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -14838,7 +14838,7 @@ def _parser():
 
 # The reference pipeline (owner, 14 Dec 2026) is built in lanes that each own one module; a lane's module defines
 # register(add, commands): add(name, **kw) makes a subcommand with --root, and commands maps its name to cmd(args).
-LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove")
+LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion", "cli_prove", "cli_refcompare")
 
 
 BUILD_NEXT = ("job", "supersede", "close")   # lesson 13: their "Next:" names the job this run built, else the newest open one

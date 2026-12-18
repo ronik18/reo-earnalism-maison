@@ -401,6 +401,19 @@
       "gate": null,
       "status": "open",
       "defect_kind": null
+    },
+    {
+      "id": "LR-030",
+      "date": "2026-12-18",
+      "title": "A reference is judged by its attributes at the film's own framing when the framing differs",
+      "what": "Matched-view comparison asked a scientifically framed shot to be read against a differently framed reference. The owner approved attribute-based comparison with the same threshold; the method is the contract's, fixed before the work is judged, and a mandatory attribute that cannot be assessed keeps INSUFFICIENT EVIDENCE.",
+      "evidence": "docs/media-studio/OWNER_AMENDMENTS_20261217.md section F (18 Dec 2026)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_refcompare.py::test_a_matched_view_requirement_refuses_an_attribute_record"
+      },
+      "status": "gated"
     }
   ]
 }

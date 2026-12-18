@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T03:29:50Z",
+ "updated_at": "2026-12-18T04:17:26Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -322,6 +322,36 @@
    "gpu": null,
    "handoff": "PR 136 comment 7821247811; branch codex/earth-support-20261217 at c35e2391; dispositions in supervision/CODEX_FINDINGS.md",
    "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
+  },
+  {
+   "id": "WS-F",
+   "title": "Permanent legal, copyright, ethical representation and commercial publication contract: compliance implementation and evidence collection",
+   "requirements": [
+    "owner instruction H (18 December 2026)",
+    "owner clarifications A item 5 (compliance records, PASS/HOLD/FAIL)",
+    "owner authorization G items 2 and 3 (script and music rights evidence)",
+    "U21, U26 (publication authority, platform policy)"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d1673e87",
+   "branch": "to be named by Codex in its hand-back (a codex/ branch from the work branch head)",
+   "claimed_paths": [
+    "production/audiovisual/compliance/**"
+   ],
+   "acceptance": "F-1: the contract text, versioned, with every obligation traceable to a check, a record or a named human decision; nothing in it stated as legal advice or as a worldwide clearance. F-2: evidence records by hash for copyright provenance, literary adaptations (source edition, public-domain status per territory), AI-generated and AI-assisted assets (provider and model licence, generation record, disclosure), truthful representation (no NASA endorsement, no invented footage shown as real, synthetic-content labels), cultural sensitivity review, YouTube monetisation and Instagram rules, each dated and sourced from the platform's or rights holder's own page. F-3: the website's six-region whitelist (contracts/publication-policy.json) and the reach of social publication are kept as two separate questions; a film on YouTube or Instagram is treated as visible everywhere unless a platform restriction is set and verified. F-4: no unresolved material rights or compliance issue can reach publication: every obligation maps to a gate of eav/releasegate.py or to a refusal in the release path, proven by adversarial tests; a missing, stale or unreadable record is HOLD or FAIL, never PASS. F-5: the principal's independent architectural and adversarial review has no open High finding.",
+   "dependencies": [
+    "eav/releasegate.py and its records (integration owner's file: a change the contract needs is proposed through the exchange, never edited by Codex)",
+    "WS-D release path (the verifier that must call the gate)",
+    "contracts/publication-policy.json (root integration; read only)"
+   ],
+   "status": "2026-12-18T04:17Z: registered on the owner's instruction H. Codex's contract has not been delivered to the repository yet; the principal's first adversarial review of the existing release gate and release path is started so its findings reach Codex before the contract is bound to the gate.",
+   "next_action": "Codex: name the branch, confirm or change the claimed path, deliver the contract draft and its evidence index. Claude: adversarial review of the gate and release path now (findings in supervision/), then of the contract when delivered; integrate any gate change it proves necessary.",
+   "blocker": "none",
+   "evidence": "docs/media-studio/OWNER_AMENDMENTS_20261218.md section H",
+   "gpu": "none",
+   "handoff": "hand-back on the PR 136 thread naming commit, files, tests and counts; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md",
+   "integration": "records and contract text merge from Codex's branch after review; gate and skill changes are made by the integration owner only"
   }
  ]
 }
