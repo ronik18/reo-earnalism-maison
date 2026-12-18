@@ -16,7 +16,7 @@ import limbshots as L   # noqa: E402
 PLATES = B.ROOT / "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218"
 pytestmark = pytest.mark.skipif(not (PLATES / "pl-06.png").exists(), reason="the 4K plates are not in this checkout")
 SIDE = (26, 27)
-EXPECT = {26: ("PL-9", 91, 1.5), 27: ("PL-10", 41, 1.5), 46: ("PL-6", 115, 1.2), 57: ("PL-6", 82, 1.2)}
+EXPECT = {26: ("PL-9", 91, 1.5), 27: ("PL-10", 41, 1.5), 57: ("PL-6", 82, 1.2)}
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -76,12 +76,12 @@ def test_placement_passes_on_the_sampled_frames_and_refuses_a_text_over_the_limb
 
 
 def test_no_text_calls_the_model_an_observation():
-    for n in (46, 57):
+    for n in (57,):
         s = B.load(n)
         for e in s["elements"]:
             if e["type"] == "text":
                 assert not any(w in " ".join(e["lines"]).lower() for w in ("live", "observed", "photograph"))
-    bad = B.load(46)
+    bad = B.load(57)
     next(e for e in bad["elements"] if e["type"] == "text")["lines"] = ["a live view"]
     assert any("observation" in p for p in B.spec_problems(bad))
 
@@ -123,7 +123,7 @@ def test_inset_is_the_plain_side_view_and_cap_edges_sit_at_sine_of_the_limit(n):
         assert len(hit) == 1, (ld["s"], hit)
         assert hit[0] == ("band" if ld["s"] == "B" else hit[0]) and (ld["s"] != "A" or hit[0] in ("north", "south"))
         ended.append((ld["s"], hit[0]))
-    assert sorted(ended) == [("A", "north"), ("A", "south"), ("B", "band")]
+    assert sorted(ended) == [("A", "south"), ("B", "band")]          # round 5: the north branch is gone; a legend swatch ties the statement to both caps
     # the finer hatch lies only inside the caps and shows a stroke at least every 7 px along the cap
     h = np.asarray(B.cap_hatch(D * B.S2, 1.0))[..., 3] > 0
     r2 = LP.globe_regions(D * B.S2, 0.0, 1)
@@ -175,7 +175,7 @@ def test_year_label_is_bound_to_the_clock_by_colour_and_set_apart_from_the_horiz
 
 
 # ------------------------------------------------------------------ shots 46 and 57: the Moon, the trailing bulge, the PL-6 credit line
-TIDE = (46, 57)
+TIDE = (57,)
 
 
 @pytest.mark.parametrize("n", TIDE)
@@ -212,7 +212,7 @@ def test_exaggerated_leader_ends_on_the_bulge_outline_on_57():
     assert txt["lines"] == ["exaggerated"]
 
 
-@pytest.mark.parametrize("n", (46, 57))
+@pytest.mark.parametrize("n", (57,))
 def test_every_pl6_shot_carries_the_sea_ice_line_and_the_basis_breaks_at_the_comma(n):
     import credits as CR
     s = B.load(n)
@@ -234,12 +234,8 @@ def test_every_pl6_shot_carries_the_sea_ice_line_and_the_basis_breaks_at_the_com
 
 def test_a_drawn_line_inside_a_text_margin_on_any_frame_is_refused():
     """R46-r2-01 root cause: the clearance measure looked at the limb, not at the moving drawn lines."""
-    for n in (26, 27, 46, 57):
+    for n in (26, 27, 57):
         assert B.drawn_problems(B.load(n)) == []
-    s = B.load(46)
-    bad = clone(s)
-    del bad["keepout"]                                   # without the keep-out the far-side bulge enters the credit unit's margin
-    assert any("bulge" in p and "unit" in p for p in B.drawn_problems(bad))
     bad = clone(B.load(26))
     for e in bad["elements"]:
         if e["id"] == "clock":
@@ -253,3 +249,135 @@ def test_the_sun_arrow_has_a_sun_glyph_at_its_tail_and_clears_the_statement():
     g = next(e for e in s["elements"] if e["type"] == "sunglyph")
     a = next(e for e in s["elements"] if e["id"] == "sunarrow")
     assert g["c"][0] + g["r"] + 6 + 9 < a["from"][0] and abs(g["c"][1] - a["from"][1]) < 1
+
+
+# ------------------------------------------------------------------ package B round 4
+def _inset(s):
+    return next(e for e in s["elements"] if e["type"] == "latinset")
+
+
+@pytest.mark.parametrize("n", SIDE)
+def test_statement_a_has_one_leader_start_forked_to_the_two_caps_and_clear_of_text_and_heading(n):
+    """R26-r3-02 / R26-r3-03 / R26-r3-04: one start for statement A, 8 px or more clear of its text; the fork starts on that leader; no run within 24 px of 'schematic'."""
+    s = B.load(n)
+    e = _inset(s)
+    a_leaders = [ld for ld in e["leaders"] if ld["s"] == "A"]
+    assert len(a_leaders) == 1 and not a_leaders[0].get("fork")          # round 5: one short stub from the south cap, no branch and no bracket
+    assert B.inset_leader_problems(s) == []
+    prims = [p for p in B.text_prims(s, 3.0) if p["k"] == "text" and p.get("part") != "tag"]
+    start = next(ld for ld in a_leaders if not ld.get("fork"))["pts"][0]
+    assert min(B._pt_box(tuple(start), B.P.text_box(p)) for p in prims) - 5 >= 8                # the dot's edge stands 8 px clear
+    head = next(B.P.text_box(p) for p in prims if p.get("part") == "inset")
+    for ld in e["leaders"]:
+        for a, b in zip(ld["pts"], ld["pts"][1:]):
+            assert B._seg_box(a, b, head) >= 24
+    bad = clone(s)                                       # the round-3 form: a second start beside the text, a run 19 px under the heading
+    bad["elements"][[x["id"] for x in bad["elements"]].index(e["id"])]["leaders"].append({"s": "A", "pts": [[108, 478], [108, 226], [225, 226]]})
+    probs = B.inset_leader_problems(bad)
+    assert any("starts" in p for p in probs) and any("heading" in p for p in probs) and any("leader starts" in p for p in probs)
+
+
+@pytest.mark.parametrize("n", SIDE)
+def test_both_leaders_of_a_are_drawn_once_with_one_dot(n):
+    """Pixel proof of one start: a dot is drawn only at the first point of the leader that is not a fork."""
+    import numpy as np
+    s = B.load(n)
+    cv = np.asarray(B.canvas(s, 60 if n == 26 else 20))
+    sx, sy = 234 * B.S2, 450 * B.S2
+    assert cv[sy, sx, 3] > 100                                      # the one start dot
+    jx, jy = 234 * B.S2, 436 * B.S2
+    assert cv[jy, jx - 12 * B.S2, 3] > 100                          # the fork's branch leaves the stem to the left
+    assert cv[236 * B.S2, 108 * B.S2, 3] > 100 or cv[300 * B.S2, 108 * B.S2, 3] > 100
+
+
+def test_the_sun_glyph_and_its_arrow_stand_24_px_from_every_text_on_every_frame():
+    """R26-r3-01: the glyph (touching 'stopped') is a drawn line of its own in the clearance check."""
+    s = B.load(26)
+    assert B.drawn_problems(s) == []
+    assert any(k.startswith("sun:") for k in B.drawn_lines(s, 60))
+    glyph = next(e for e in s["elements"] if e["type"] == "sunglyph")
+    boxes = [B.P.text_box(p) for p in B.text_prims(s, 3.0) if p["k"] == "text" and p.get("part") != "tag"]
+    assert min(B._pt_box(p, b) for p in B.drawn_lines(s, 60)["sun:" + glyph["id"]] for b in boxes) >= 24
+    bad = clone(s)
+    for e in bad["elements"]:
+        if e["type"] == "sunglyph":
+            e["c"] = [590, 585]                          # the round-3 place: touching 'stopped'
+    assert any("sun:" in p for p in B.drawn_problems(bad, [60]))
+
+
+def test_statement_a_steps_down_to_the_credit_colour_when_b_arrives_and_stays_readable():
+    """Round 5: the stepped statement takes the credit lines' own colour (K.INK2, 10.5:1), never dimmer than the credits, below B's full strength."""
+    s = B.load(26)
+    e = _inset(s)
+    tb = B.cue(s, "b")
+    col = lambda st, t: B.inset_colour(s, e, st, t)               # noqa: E731
+    lv = lambda st, t: B.inset_level(s, e, st, t)                 # noqa: E731
+    t0 = tb - B.RU.LEAD
+    assert col("A", 0.0) == B.K.INK and col("A", t0) == B.K.INK and col("A", t0 + B.RETIRE_RUN_S).upper() == B.K.INK2.upper() and col("A", 3.7).upper() == B.K.INK2.upper()
+    assert lv("A", 0.0) == 1.0 and lv("A", 3.7) == 1.0 and lv("B", t0) == 0.0 and lv("B", tb + 0.6) == 1.0
+    assert B.cue(s, "sun") - tb >= 0.4 and tb > 0.4
+    assert B.legibility_problems(s) == []
+    u = [p for p in B.text_prims(s, 3.7) if p.get("part") == "unit"][0]
+    a = [p for p in B.text_prims(s, 3.7) if p.get("statement") == "A"][0]
+    assert a["colour"].upper() == u["colour"].upper()                # the same colour as the credit lines
+    assert [p for p in B.text_prims(s, 3.7) if p.get("statement") == "B"][0]["colour"] == B.K.INK
+    s27 = B.load(27)
+    assert B.inset_colour(s27, _inset(s27), "A", 0.0).upper() == B.K.INK2.upper()
+    bad = clone(s)
+    _inset(bad)["stage"]["A"] = {"const": 0.28}                    # the kit's own 0.28: ink on black is 2.1:1
+    assert any("contrast" in p for p in B.legibility_problems(bad))
+
+
+def test_the_legend_swatch_uses_the_caps_hatch_and_sits_at_the_start_of_the_first_line():
+    s = B.load(26)
+    e = _inset(s)
+    lb = e["labels"][2]
+    sw = lb["swatch"]
+    assert sw["w"] >= 30 and sw["h"] >= B.P.cap_px("inset") - 1 and lb["xy"][0] > sw["x"] + sw["w"] and e["labels"][3]["xy"][0] == lb["xy"][0]
+    im = np_arr(B.hatch_swatch(sw["w"], sw["h"], 1.0, (80, 95, 112)))
+    caps = np_arr(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0))
+    # the same stroke rule: strokes of the swatch and of the caps sit on the same (x + y) modulo pitch lattice
+    import numpy as np
+    pitch = int(B.CAP_HATCH_PITCH_PX * B.S2)
+    ys, xs = np.nonzero(caps[..., 3] > 200)
+    assert (((xs + ys) % pitch) < B.CAP_HATCH_WIDTH_PX * B.S2 * 1.414).all()
+    ys, xs = np.nonzero((im[..., :3] == np.array(B.P.hexrgb(B.K.INK))).all(axis=2))
+    assert len(xs) > 0 and (((xs + ys) % pitch) < B.CAP_HATCH_WIDTH_PX * B.S2 * 1.414).all()
+
+
+def np_arr(img):
+    import numpy as np
+    return np.asarray(img)
+
+
+def test_the_26_to_27_cut_holds_the_inset_identical():
+    """Shot 27 opens on the inset exactly as 26 ends: panel, globe, both leaders, both statements at the same levels."""
+    import numpy as np
+    a = np.asarray(B.canvas(B.load(26), 90))
+    b = np.asarray(B.canvas(B.load(27), 0))
+    for box in ((96, 150, 860, 275), (80, 455, 780, 580), (96, 636, 540, 930)):          # the inset and heading; statement A; the credit unit
+        x0, y0, x1, y1 = [v * B.S2 for v in box]
+        assert np.array_equal(a[y0:y1, x0:x1], b[y0:y1, x0:x1]), box
+
+
+def test_the_horizon_statement_is_in_view_with_its_leader_in_every_frame_after_its_cue():
+    s = B.load(26)
+    e = _inset(s)
+    tb = B.cue(s, "b")
+    for i in range(int(s["frames"])):
+        t = i / B.FPS
+        prims = [p for p in B.text_prims(s, t) if p.get("statement") in ("A", "B")]
+        full = {p["statement"] for p in prims if p["alpha"] > 0.999}
+        stepped = {p["statement"] for p in prims if p["colour"].upper() == B.K.INK2.upper()}
+        if t >= tb + 0.6:
+            assert "B" in full and "A" in stepped and "A" not in {p["statement"] for p in prims if p["colour"] == B.K.INK}
+        if t == 0:
+            assert "A" in full
+
+
+def test_other_specs_are_not_touched_by_the_new_options():
+    for n in (26, 27, 57):
+        s = B.load(n)
+        assert "ease" not in s and "min_run_px" not in s and B.morph(s, 0.2) is s
+    s = B.load(57)
+    assert B.window_params(s, 10) == L.window(s, 10)

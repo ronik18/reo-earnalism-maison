@@ -1,19 +1,19 @@
 {
  "shot": 46,
- "kind": "pkgb",
+ "kind": "pkge",
  "template": "T1 Plate + T6 orbit",
  "case_tag": "Case 3: no spin left",
- "plan_row": "46: the water follows the Moon, the Sun's tides ignored; lower third 'assumes the water follows the Moon, ignores the Sun's tides'; Moon marker advances round the sky ring and the bulge outlines follow it; at 'ignores' the words 'ignores the Sun's tides' and a dashed Sun marker struck through; slow 2D pull toward the Moon side (direction-manifest-v4.md row 46).",
+ "plan_row": "46: the water follows the Moon, the Sun's tides ignored; lower third 'assumes the water follows the Moon, ignores the Sun's tides'; Moon marker advances round the sky ring and the bulge outlines follow it; at 'ignores' the words 'ignores the Sun's tides' and a dashed Sun marker struck through; slow 2D pull toward the Moon side (direction-manifest-v4.md row 46). Tide geometry round 1: opens on 45's last state and eases in.",
  "cues": [
   {
    "t": 0.0,
-   "anchor": "That",
-   "action": "that"
+   "anchor": "t",
+   "action": "t"
   },
   {
-   "t": 1.6,
-   "anchor": "follows",
-   "action": "follows"
+   "t": 0.8,
+   "anchor": "assumes",
+   "action": "assumes"
   },
   {
    "t": 3.6,
@@ -66,8 +66,9 @@
     0,
     0
    ],
-   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
-  }
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured, every pixel equal on all four sides); no blending, no invented sky"
+  },
+  "min_zoom": 0.77
  },
  "unit": {
   "role": "credit",
@@ -76,18 +77,12 @@
    776
   ],
   "lead_k": 1.05,
-  "lines": [
-   "sea ice added from a",
-   "separate composite",
-   "rendered from satellite data,",
-   "not a live view or a photograph"
-  ]
+  "lines": []
  },
  "elements": [
   {
    "id": "ring",
    "type": "ring",
-   "cue": "that",
    "c": [
     960,
     540
@@ -97,55 +92,270 @@
   {
    "id": "bulge",
    "type": "bulge",
-   "cue": "that",
    "a": 572,
    "b": 522,
    "lag_deg": 0.0,
    "colour": "#5BB8F0"
   },
   {
+   "id": "c_coastm",
+   "type": "marker",
+   "r": 15,
+   "plate_xy": [
+    1235,
+    1135
+   ],
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_sch",
+   "type": "etext",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    110,
+    632
+   ],
+   "colour": "#F3EFE6",
+   "tag_label": true
+  },
+  {
+   "id": "c_coast",
+   "type": "etext",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "coast"
+   ],
+   "xy": [
+    110,
+    560
+   ],
+   "colour": "#F3EFE6",
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_coastl",
+   "type": "mleader",
+   "from": [
+    300,
+    548
+   ],
+   "to_marker": "c_coastm",
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_p1",
+   "type": "panel",
+   "box": [
+    96,
+    170,
+    676,
+    300
+   ],
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_r1",
+   "type": "etext",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "today:",
+    "every 12 h 25 min"
+   ],
+   "xy": [
+    130,
+    215
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 1,
+   "attached": "panel",
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_p2",
+   "type": "panel",
+   "box": [
+    96,
+    300,
+    676,
+    430
+   ],
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_r2",
+   "type": "etext",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "stopped Earth:",
+    "about every 13.7 days"
+   ],
+   "xy": [
+    130,
+    345
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 2,
+   "attached": "panel",
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c_hold",
+   "type": "pulse",
+   "cue": "t",
+   "marker": "c_coastm",
+   "r0": 22,
+   "r1": 60,
+   "hold": 25,
+   "hold_only": true,
+   "retire": {
+    "cue": "assumes",
+    "lead": 0.48,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "pa",
+   "type": "panel",
+   "cue": "assumes",
+   "box": [
+    96,
+    170,
+    560,
+    300
+   ]
+  },
+  {
+   "id": "ra",
+   "type": "etext",
+   "cue": "assumes",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "assumes the water",
+    "follows the Moon,"
+   ],
+   "xy": [
+    130,
+    215
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 11,
+   "attached": "panel"
+  },
+  {
+   "id": "pb",
+   "type": "panel",
+   "cue": "ignores",
+   "box": [
+    96,
+    300,
+    560,
+    430
+   ]
+  },
+  {
+   "id": "rb",
+   "type": "etext",
+   "cue": "ignores",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ignores the",
+    "Sun's tides"
+   ],
+   "xy": [
+    130,
+    345
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 12,
+   "attached": "panel"
+  },
+  {
    "id": "sunmark",
    "type": "sunmark",
    "cue": "ignores",
    "c": [
-    1760,
-    170
+    1790,
+    120
    ],
    "r": 34
   },
   {
-   "id": "capA",
-   "type": "text",
-   "cue": "that",
-   "text_cue": true,
-   "role": "inset",
-   "lines": [
-    "assumes the water follows the Moon,"
-   ],
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
    "xy": [
-    760,
-    100
+    110,
+    776
    ],
-   "colour": "#F3EFE6"
-  },
-  {
-   "id": "capB",
-   "type": "text",
-   "cue": "ignores",
-   "text_cue": true,
-   "role": "inset",
+   "lead_k": 1.05,
    "lines": [
-    "ignores the Sun's tides"
-   ],
-   "xy": [
-    760,
-    156
-   ],
-   "colour": "#F3EFE6"
+    {
+     "text": "sea ice added from",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "a separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Replaces the round-4 order 'open on 45's last window, ring 510' by root's tide ruling (one geometry at every scale)."
  ],
  "ring": {
   "c": [
@@ -153,9 +363,39 @@
    540
   ],
   "r": 545,
-  "a0": -30,
-  "a1": 25,
-  "cue": "follows"
+  "continue": {
+   "shot": 45,
+   "decel_s": 2.2,
+   "final_rate": 1.5
+  }
  },
- "keepout": 27
+ "keepout": 27,
+ "ease": {
+  "start": 0.25,
+  "dur": 1.5,
+  "zoom": 0.7739307535641547,
+  "centre": [
+   0.5,
+   0.5
+  ],
+  "offset_px": [
+   335.0,
+   0.0
+  ],
+  "declared": "frame 0 is shot 45's last state: the same window (zoom 0.7739, centre .5, offset 335), ring 1.23 R, outline and the Moon's angle one frame step on, moving at 45's rate; then an eased push of 1.5 s starting at frame 6 to this shot's own framing"
+ },
+ "min_run_px": 40,
+ "band": [
+  0,
+  1080
+ ],
+ "tide": {
+  "R1": 491.0,
+  "ring_k": 1.23,
+  "a_k": 1.11,
+  "b_k": 1.005,
+  "fill": 0.2,
+  "min_gap": 21.0,
+  "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+ }
 }

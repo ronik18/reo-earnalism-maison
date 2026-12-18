@@ -45,13 +45,21 @@ CAP_390 = 390 / 1920
 RING_Y = (200, 929)       # the sky ring is drawn only between the corner tag's rows and the caption zone
 
 
-def spec_path(n):
-    return HERE / "shots" / f"shot-{n:02d}.json"
+def spec_path(n, variant=None):
+    return HERE / "shots" / (f"shot-{n:02d}.json" if not variant else f"shot-{n:02d}-{variant}.json")
 
 
-def load(n: int) -> dict:
+def spec_file(spec: dict) -> Path:
+    return spec_path(int(spec["shot"]), spec.get("variant"))
+
+
+def out_name(spec: dict) -> str:
+    return f"shot-{int(spec['shot']):02d}" + (f"-{spec['variant']}" if spec.get("variant") else "")
+
+
+def load(n: int, variant=None) -> dict:
     L.register_roles()
-    raw = json.loads(spec_path(n).read_text(encoding="utf-8"))
+    raw = json.loads(spec_path(n, variant).read_text(encoding="utf-8"))
     stub = [{"type": "text", "cue": e["cue"]} for e in raw["elements"] if e.get("text_cue") and e.get("cue")]
     r2 = dict(raw, elements=stub)
     timing = C.RT.load_timing(C.TIMING)
@@ -74,6 +82,15 @@ def word_t(spec, action) -> float:
         return float(next(t for w, t in spec["shot_words"] if RU.RT.norm(w) == RU.RT.norm(action[2:])))
     c = next(c for c in spec["cues"] if c["action"] == action)
     return float(c.get("word_t") if c.get("word_t") is not None else c["t"])
+
+
+def retire_factor(spec, e, t) -> float:
+    """1 until the element's retire cue (less its lead), then a fade out over dur seconds; an element without 'retire' is 1."""
+    r = e.get("retire")
+    if not r:
+        return 1.0
+    t1 = cue(spec, r["cue"]) - float(r.get("lead", 0.6))
+    return 1.0 - P.ease((t - t1) / float(r.get("dur", 0.35)))
 
 
 def fade(spec, action, t):
@@ -117,18 +134,84 @@ def segment(spec: dict, i: int):
     return sub, i - int(segs[k]["from_frame"])
 
 
+def _smooth(u: float) -> float:
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3.0 - 2.0 * u)
+
+
+def window_params(spec: dict, i: int) -> tuple:
+    """(zoom, cu, cv) of frame i. A spec with an 'ease' block (shot 46) holds the window the block names (the last window of shot 45) until
+    ease['start'] seconds, then eases to the shot's own key over ease['dur'] seconds (smooth-step; zoom geometric); a spec without it is
+    limbshots.window."""
+    spec, i = segment(spec, i)
+    z, cu, cv = L.window(spec, i)
+    ez = spec.get("ease")
+    if ez:
+        t0, d = float(ez.get("start", 0.0)), float(ez["dur"])
+        if i / FPS < t0 + d:
+            u = _smooth((i / FPS - t0) / d)
+            z0, c0 = float(ez["zoom"]), ez["centre"]
+            return z0 * (z / z0) ** u, c0[0] + (cu - c0[0]) * u, c0[1] + (cv - c0[1]) * u
+    return z, cu, cv
+
+
+GLOBE_R1 = 491.0          # the globe's on-screen radius at zoom 1.0 on the PL-6 plate (px at 1920 x 1080); R = GLOBE_R1 x zoom
+
+
+def globe_R(spec: dict, i: int) -> float:
+    return float(spec["tide"].get("R1", GLOBE_R1)) * window_params(spec, i)[0]
+
+
+def morph(spec: dict, t: float) -> dict:
+    """The spec as it stands at time t. A spec with a 'tide' block draws one schematic at every scale (root's ruling after the package E review):
+    with R the globe's on-screen radius in that frame, the Moon's ring is ring_k x R (1.23), the water outline has semi-axes a_k x R (1.11) and
+    b_k x R (1.005). Any other spec is returned unchanged."""
+    td = spec.get("tide")
+    if not td:
+        return spec
+    i = min(max(int(round(t * FPS)), 0), int(spec["frames"]) - 1)
+    R = globe_R(spec, i)
+    els = []
+    for e in spec["elements"]:
+        if e["type"] == "ring":
+            e = dict(e, r=td["ring_k"] * R)
+        elif e["type"] == "bulge":
+            e = dict(e, a=td["a_k"] * R, b=td["b_k"] * R)
+        els.append(e)
+    return dict(spec, elements=els, ring=dict(spec["ring"], r=td["ring_k"] * R), tide_R=R)
+
+
+def offset_params(spec: dict, i: int):
+    """The plate's screen offset (px) at frame i: the spec's offset_px, eased from ease['offset_px'] when the ease block names one."""
+    spec, i = segment(spec, i)
+    off = spec["plate"].get("offset_px")
+    ez = spec.get("ease")
+    if ez and ez.get("offset_px") and off and i / FPS < float(ez.get("start", 0.0)) + float(ez["dur"]):
+        u = _smooth((i / FPS - float(ez.get("start", 0.0))) / float(ez["dur"]))
+        return [ez["offset_px"][0] + (off[0] - ez["offset_px"][0]) * u, ez["offset_px"][1] + (off[1] - ez["offset_px"][1]) * u]
+    return off
+
+
 def window_box(spec: dict, i: int) -> tuple:
     spec, i = segment(spec, i)
-    b = L.window_box(spec, i)
-    off = spec["plate"].get("offset_px")
+    if spec.get("ease"):
+        z, cu, cv = window_params(spec, i)
+        bw, bh = 3840 / z, 2160 / z
+        b = (cu * 3840 - bw / 2, cv * 2160 - bh / 2, cu * 3840 + bw / 2, cv * 2160 + bh / 2)
+    else:
+        b = L.window_box(spec, i)
+    off = offset_params(spec, i)
     if not off:
         return b
     k = W / (b[2] - b[0])
     return (b[0] - off[0] / k, b[1] - off[1] / k, b[2] - off[0] / k, b[3] - off[1] / k)
 
 
-def _overflow(spec: dict) -> tuple:
-    bs = [window_box(spec, i) for i in range(int(spec["frames"]))]
+def _overflow(spec: dict, ease: bool = True) -> tuple:
+    """Padding (plate px at 4K) the windows of the shot need. With ease=False an 'ease' block is ignored: a frame past the ease uses the pad the
+    shot would have had without it, so its pixels stay exactly what they were (the resize of a different-sized source differs in the last bits)."""
+    sp = spec if ease or not spec.get("ease") else {k: v for k, v in spec.items() if k != "ease"}
+    bs = [window_box(sp, i) for i in range(int(sp["frames"]))]
     return (max(0, int(math.ceil(-min(b[0] for b in bs)))), max(0, int(math.ceil(-min(b[1] for b in bs)))),
             max(0, int(math.ceil(max(b[2] for b in bs) - 3840))), max(0, int(math.ceil(max(b[3] for b in bs) - 2160))))
 
@@ -138,7 +221,8 @@ def plate_layer(spec: dict, i: int) -> np.ndarray:
     if not spec["plate"].get("offset_px"):
         return L.plate_layer(spec, i)
     sky = tuple(spec["plate"]["extend"]["sky_rgb"])
-    pl, pt, pr, pb = _overflow(spec)
+    ez = spec.get("ease")
+    pl, pt, pr, pb = _overflow(spec, ease=bool(ez) and i / FPS < float(ez.get("start", 0.0)) + float(ez["dur"]))
     key = (spec["plate"]["sha256"], pl, pt, pr, pb)
     if key not in _PADS:
         _PADS.clear()
@@ -169,10 +253,37 @@ def extension_report(spec: dict) -> dict:
     return out
 
 
+_CONT = {}
+
+
+def _continue(spec: dict) -> tuple:
+    """(a0, v0): shot 46's Moon takes up where shot 45's ends. a0 is 45's last-frame angle one frame step on, v0 its rate (degrees per second) at its end,
+    both from 45's own moon_angle (never typed)."""
+    c = spec["ring"]["continue"]
+    key = (int(c["shot"]),)
+    if key not in _CONT:
+        s0 = load(int(c["shot"]))
+        t1 = (int(s0["frames"]) - 1) / FPS
+        v = (moon_angle(s0, t1) - moon_angle(s0, t1 - 0.02)) / 0.02
+        _CONT[key] = (moon_angle(s0, t1) + v / FPS, v)
+    return _CONT[key]
+
+
 def moon_angle(spec, t) -> float:
     m = spec["ring"]
+    if m.get("continue"):                           # counter-clockwise from the other shot's last state, slowing from its rate to final_rate over decel_s
+        a0, v0 = _continue(spec)
+        T, vf = float(m["continue"]["decel_s"]), float(m["continue"]["final_rate"])
+        tau = max(t, 0.0)
+        return a0 + (v0 * tau - (v0 - vf) * tau * tau / (2.0 * T) if tau < T else v0 * T - (v0 - vf) * T / 2.0 + vf * (tau - T))
     if m.get("linear") and m.get("cue"):            # package E: a constant angular rate from the cue to the shot's end (a0 at the cue)
         t0 = cue(spec, m["cue"])
+        if m.get("ramp_s"):                       # constant acceleration for ramp_s seconds from rest, then a constant rate (no pop into motion)
+            T = float(m["ramp_s"])
+            L_ = max(int(spec["frames"]) / FPS - t0, 1e-6)
+            v = (m["a1"] - m["a0"]) / max(L_ - T / 2.0, 1e-6)
+            tau = min(max(t - t0, 0.0), L_)
+            return m["a0"] + v * (tau * tau / (2.0 * T) if tau < T else tau - T / 2.0)
         return m["a0"] + (m["a1"] - m["a0"]) * min(max((t - t0) / max(int(spec["frames"]) / FPS - t0, 1e-6), 0.0), 1.0)
     return m["a0"] + (m["a1"] - m["a0"]) * sweep(spec, m["cue"], "end", t) if m.get("cue") else m["a0"]
 
@@ -205,6 +316,18 @@ def runs(pts, keep):
     if cur:
         out.append(cur)
     return out
+
+
+def _plen(pts) -> float:
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+
+
+def kept_runs(spec: dict, pts, keep) -> list:
+    """The pieces of an outline that a stroke clip (band, keep-out) leaves, in order. A spec with 'min_run_px' (package B round 4, shot 46: the
+    12 px left-over piece that blinked on frames 95 to 100) drops every piece shorter than that, so an outline ends once and stays ended."""
+    rs = runs(pts, keep)
+    m = float(spec.get("min_run_px", 0))
+    return [r for r in rs if _plen(r) >= m] if m else rs
 
 
 # ------------------------------------------------------------------ drawing helpers (2x canvas, each primitive on its own tile)
@@ -337,6 +460,42 @@ def ellipse_pts(c, a_, b_, rot_deg, n=240):
 
 
 # ------------------------------------------------------------------ the overlay of one frame
+RETIRED_LEVEL = 0.55      # the kit's retired level is 0.28 (kit.Dim), but ink at 0.28 on black is 2.1:1, under the lane's 4.5:1 (composite.CONTRAST_MIN):
+                          # 0.55 is the smallest round level that passes (5.6:1), so a stepped-down statement is dimmed and still readable
+RETIRE_RUN_S = 0.6
+
+
+def inset_level(spec: dict, e: dict, s, t: float) -> float:
+    """Strength of the labelled inset's statement s at time t (package B round 4). e['stage'][s] may carry: 'cue' (the statement arrives on that
+    cue), 'dim' (it steps down to the retired level from that cue over RETIRE_RUN_S) or 'const' (it stands at that level from the first frame).
+    An inset without 'stage' is at full strength throughout, exactly as before."""
+    st = (e.get("stage") or {}).get(s)
+    if not st:
+        return 1.0
+    lv = 1.0
+    if "cue" in st:
+        lv *= fade(spec, st["cue"], t)
+    if "const" in st:
+        lv *= float(st["const"])
+    if "dim" in st and "dim_colour" not in st:
+        u = _smooth((t - (cue(spec, st["dim"]) - RU.LEAD)) / RETIRE_RUN_S)      # it starts as the arriving statement starts to fade in
+        lv *= 1.0 - (1.0 - RETIRED_LEVEL) * u
+    return lv
+
+
+def inset_colour(spec: dict, e: dict, s, t: float) -> str:
+    """Ink colour of statement s (round 5): a statement that steps down by 'dim_colour' goes from the kit's ink to that kit colour (the credit lines'
+    own colour, K.INK2) instead of fading its alpha, so it is never dimmer than the credits; 'colour_const' stands at that colour from the first frame."""
+    st = (e.get("stage") or {}).get(s) or {}
+    if "colour_const" in st:
+        return getattr(K, st["colour_const"])
+    if "dim_colour" in st:
+        u = _smooth((t - (cue(spec, st["dim"]) - RU.LEAD)) / RETIRE_RUN_S)
+        a, b = P.hexrgb(K.INK), P.hexrgb(getattr(K, st["dim_colour"]))
+        return "#%02X%02X%02X" % tuple(int(round(x + (y - x) * u)) for x, y in zip(a, b))
+    return K.INK
+
+
 def text_prims(spec: dict, t: float) -> list:
     out = []
     tg = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
@@ -352,7 +511,7 @@ def text_prims(spec: dict, t: float) -> list:
             a = fade(spec, e.get("cue"), t)
             out.append(dict(X._prim("heading", e["heading"], "inset", (e["box"][0] + 20, e["heading_baseline"]), K.INK, a), part="inset", tag_label=True, eid=e["id"]))
             for j, ln in enumerate(e["labels"]):
-                out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, a), part="inset_free", statement=ln.get("s"), attached="leader", eid=e["id"]))
+                out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], inset_colour(spec, e, ln.get("s"), t), a * inset_level(spec, e, ln.get("s"), t)), part="inset_free", statement=ln.get("s"), attached="leader", eid=e["id"]))
             continue
         if e["type"] in EXTRA_TEXT:
             out += EXTRA_TEXT[e["type"]](spec, e, t, fade(spec, e.get("cue"), t))
@@ -376,8 +535,8 @@ def marker_c(spec, e, i):
     return ((e["plate_xy"][0] - bx0) * k, (e["plate_xy"][1] - by0) * k)
 
 
-CAP_HATCH_PITCH_PX = 7.0      # delivery pixels along the row; the shared element's own hatch (20 px at diameter 150) is coarser than a side view's cap is tall
-CAP_HATCH_WIDTH_PX = 2.4
+CAP_HATCH_PITCH_PX = 15.0      # delivery pixels along the row; the shared element's own hatch (20 px at diameter 150) is coarser than a side view's cap is tall
+CAP_HATCH_WIDTH_PX = 5.0
 
 
 def cap_hatch(diameter_ss: int, a: float) -> Image.Image:
@@ -397,7 +556,24 @@ def cap_hatch(diameter_ss: int, a: float) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
-def draw_latinset(cv, e, a):
+def hatch_swatch(w: int, h: int, a: float, fill) -> Image.Image:
+    """The legend key of the polar-cap statement (round 5): a w x h swatch in the caps' own hatch (same pitch, stroke width, ink and 45 degree
+    direction as cap_hatch) on the globe's own shade, with the globe outline's colour as its outline."""
+    W_, H_ = w * S2, h * S2
+    yy, xx = np.mgrid[0:H_, 0:W_]
+    pitch = CAP_HATCH_PITCH_PX * S2
+    stroke = ((xx + yy) % pitch) < CAP_HATCH_WIDTH_PX * S2 * 1.414
+    out = np.zeros((H_, W_, 4), np.uint8)
+    out[..., :3] = fill
+    out[..., 3] = 255
+    out[stroke, :3] = P.hexrgb(K.INK)
+    im = Image.fromarray(out, "RGBA")
+    ImageDraw.Draw(im).rectangle([0, 0, W_ - 1, H_ - 1], outline=P.hexrgb(K.LINE) + (255,), width=3 * S2)
+    im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    return im
+
+
+def draw_latinset(cv, e, a, spec=None, t=0.0):
     """The labelled latitude inset of shot 56's kit form: a panel headed 'schematic', the tilted latitude globe (band shaded, caps hatched), and
     one leader from the part each label names to that label (polylines allowed)."""
     d = ImageDraw.Draw(cv, "RGBA")
@@ -408,12 +584,27 @@ def draw_latinset(cv, e, a):
     cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
     if abs(float(g["tilt_deg"])) < 1e-9:
         cv.alpha_composite(cap_hatch(int(g["diameter"]) * S2, a), dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
-    colr = P.hexrgb(K.INK) + (int(255 * a),)
+    for lb in e.get("labels", []):
+        sw = lb.get("swatch")
+        if sw:
+            g_ = e["globe"]
+            base = LP.lat_globe(int(g_["diameter"]) * S2, 1.0, float(g_["tilt_deg"]))
+            fill = tuple(int(v) for v in base[int(g_["diameter"] * S2 * 0.2), int(g_["diameter"] * S2 * 0.5), :3])
+            sa = a * (fade(spec, e["stage"][lb["s"]]["cue"], t) if spec is not None and "cue" in (e.get("stage", {}).get(lb["s"]) or {}) else 1.0)
+            cv.alpha_composite(hatch_swatch(int(sw["w"]), int(sw["h"]), sa, fill), dest=(int(sw["x"] * S2), int((lb["xy"][1] - sw["h"]) * S2)))
     for ld in e.get("leaders", []):
+        la = a * (inset_level(spec, e, ld.get("s"), t) if spec is not None else 1.0)
+        if la <= 0.003:
+            continue
+        lay = Image.new("RGBA", cv.size, (0, 0, 0, 0))       # drawn on its own layer and composited, so a stepped-down leader blends over the panel
+        dl = ImageDraw.Draw(lay, "RGBA")
+        colr = P.hexrgb(inset_colour(spec, e, ld.get("s"), t) if spec is not None else K.INK) + (int(255 * la),)
         pts = [tuple(q) for q in ld["pts"]]
-        d.line([(q[0] * S2, q[1] * S2) for q in pts], fill=colr, width=3 * S2, joint="curve")
-        ax, ay = pts[0]
-        d.ellipse([ax * S2 - 5 * S2, ay * S2 - 5 * S2, ax * S2 + 5 * S2, ay * S2 + 5 * S2], fill=colr)
+        dl.line([(q[0] * S2, q[1] * S2) for q in pts], fill=colr, width=3 * S2, joint="curve")
+        if not ld.get("fork"):                               # a branch of the one leader of its statement: no second start dot
+            ax, ay = pts[0]
+            dl.ellipse([ax * S2 - 5 * S2, ay * S2 - 5 * S2, ax * S2 + 5 * S2, ay * S2 + 5 * S2], fill=colr)
+        cv.alpha_composite(lay)
 
 
 def bulge_axis_deg(spec: dict, t: float) -> float:
@@ -431,6 +622,19 @@ def bulge_end(spec: dict, e: dict, t: float, off) -> tuple:
     return _pol(c, b["a"], ang)
 
 
+def fill_lobes(cv, c, a_, b_, rot, R, alpha, colour):
+    """The water, as a light translucent fill between the limb and the outline on both lobes: the outline's ellipse filled at `alpha`, the globe's
+    disc (radius R) cut out of it, so no land or ice detail is covered (tide rule, root's ruling after the package E review)."""
+    pts = ellipse_pts(c, a_, b_, rot, 360)
+    box = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+    def fn(d, q):
+        d.polygon([q(p) for p in pts], fill=col(colour, alpha))
+        x, y = q(c)
+        d.ellipse([x - R * S2, y - R * S2, x + R * S2, y + R * S2], fill=(0, 0, 0, 0))
+    tile(cv, box, fn, pad=4)
+
+
 def keep_pred(spec: dict, t: float):
     """Where a ring or bulge stroke may be drawn: inside the band and, when the spec sets 'keepout' (px), not within that many px of any text
     item of the unit (package B re-review R46-r2-01: the far-side bulge swung into the credit block). A stroke is clipped there, never moved."""
@@ -443,6 +647,7 @@ def keep_pred(spec: dict, t: float):
 
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
+    spec = morph(spec, t)
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
     off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
     moon_draw = None
@@ -452,8 +657,9 @@ def canvas(spec: dict, i: int) -> Image.Image:
         if ty == "clock":
             clock(cv, e, spec, t)
         elif ty == "latinset":
-            draw_latinset(cv, e, a)
+            draw_latinset(cv, e, a, spec, t)
         elif ty == "marker":
+            a = a * retire_factor(spec, e, t)
             c = marker_c(spec, e, i)
             disc(cv, c, e["r"] + 4, K.BG, a * 0.9)
             disc(cv, c, e["r"], None, a, K.INK, 4)
@@ -463,13 +669,16 @@ def canvas(spec: dict, i: int) -> Image.Image:
             arrow(cv, tuple(e["from"]), tuple(e["to"]), e["colour"], 1.0 if e.get("done") else a, e.get("width", 10), e.get("head", 34), g if e.get("done") else 1.0)
         elif ty == "ring":
             pts = ring_points(spec, 0, 360, 900, off)
-            for run in runs(pts, keep_pred(spec, t)):
+            for run in kept_runs(spec, pts, keep_pred(spec, t)):
                 poly(cv, run, K.LINE, a * 0.9, 3, dash=(18, 12))
             moon_draw = (e, a)                      # the Moon marker is drawn after every other shape, above the bulge line
         elif ty == "bulge":
             m = bulge_axis_deg(spec, t)
             pts = ellipse_pts((spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], m)
-            for run in runs(pts, keep_pred(spec, t)):
+            if spec.get("tide") and spec["tide"].get("fill"):
+                fill_lobes(cv, (spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1]), e["a"], e["b"], m, spec["tide_R"],
+                           a * float(spec["tide"]["fill"]), e.get("colour", K.SKY))
+            for run in kept_runs(spec, pts, keep_pred(spec, t)):
                 poly(cv, run, e.get("colour", K.SKY), a * 0.95, 4, dash=e.get("dash"))
         elif ty == "sunmark":
             c = tuple(e["c"])
@@ -548,10 +757,10 @@ def spec_problems(spec: dict) -> list:
     if Image.open(path).size != (3840, 2160):
         out.append("the plate is not 3840 x 2160")
     for i in range(int(spec["frames"])):
-        z, cu, cv = L.window(spec, i)
-        b = L.window_box(spec, i)
-        if z < 1.0 - 1e-9 or z > L.PUSH_MAX or z > spec["plate"]["max_zoom"] + 1e-9:
-            out.append(f"frame {i}: zoom {z:.3f} is outside 1.0 to {min(L.PUSH_MAX, spec['plate']['max_zoom']):.2f} (the review's window limit for this plate)")
+        z, cu, cv = window_params(spec, i)
+        zmin = float(spec["plate"].get("min_zoom", 1.0))      # a declared downscale (shot 45's wide orbit view) is a plate field, never a default
+        if z < zmin - 1e-9 or z > L.PUSH_MAX or z > spec["plate"]["max_zoom"] + 1e-9:
+            out.append(f"frame {i}: zoom {z:.3f} is outside {zmin:.2f} to {min(L.PUSH_MAX, spec['plate']['max_zoom']):.2f} (the review's window limit for this plate)")
             break
         bb = window_box(spec, i)
         if bb[0] < -1e-6 or bb[1] < -1e-6 or bb[2] > 3840 + 1e-6 or bb[3] > 2160 + 1e-6:
@@ -577,8 +786,25 @@ def spec_problems(spec: dict) -> list:
     return out
 
 
+def _steady_levels(e: dict) -> dict:
+    """The level each statement of the inset settles at (const and the dim target), for the contrast check."""
+    out = {}
+    for k, st in (e.get("stage") or {}).items():
+        lv = float(st.get("const", 1.0)) * (RETIRED_LEVEL if "dim" in st and "dim_colour" not in st else 1.0)
+        out[k] = lv
+    return out
+
+
 def legibility_problems(spec: dict) -> list:
     out = []
+    for e in spec["elements"]:
+        if e["type"] == "latinset":
+            for k, lv in _steady_levels(e).items():                 # a stepped-down statement stands on black: its ink at that level keeps 4.5:1
+                st = e["stage"][k]
+                ink = getattr(K, st.get("dim_colour") or st.get("colour_const") or "INK")
+                c = np.array(P.hexrgb(ink), np.float32)[None] / 255.0 * lv
+                if (float(C.rel_lum(c)[0]) + 0.05) / 0.05 < C.CONTRAST_MIN:
+                    out.append(f"statement {k} settles at level {lv:.2f}: its contrast on black is under {C.CONTRAST_MIN}")
     for p in text_prims(spec, int(spec["frames"]) / FPS):
         if p["k"] != "text" or p.get("part") in ("tag",):
             continue
@@ -641,13 +867,15 @@ def text_distances(spec: dict, frames=None) -> dict:
     return {k: {"worst_distance_px": v[0], "frame": v[1]} for k, v in worst.items()}
 
 
-def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
+def shape_distances(spec_in: dict, frames=None, floor: int = None) -> dict:
     """For the drawn shapes (ring, Moon, bulge outlines, arrows, clock, markers): the nearest approach of sampled points to the visible edge."""
+    spec = spec_in
     nf = int(spec["frames"])
     frames = frames if frames is not None else sorted(set(range(0, nf, max(1, nf // 12))) | {nf - 1})
     res = {}
     for i in frames:
         t = i / FPS
+        spec = morph(spec_in, t)
         ph_ = plate_layer(spec, i)
         vis = L.visible_mask(ph_) if floor is None else (L.luma8(ph_) >= floor)
         off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
@@ -718,6 +946,7 @@ def drawn_lines(spec: dict, i: int) -> dict:
     """The moving drawn lines of frame i as point lists: the dashed ring and the bulge outline (inside the band they are drawn in), the Moon
     marker (a ring of points at its knock-out radius), the year clock's outline and the arrows. Leaders are not here: each ends on its label."""
     t = i / FPS
+    spec = morph(spec, t)
     off = plate_off(spec, i) if spec.get("ring") else (0.0, 0.0)
     out = {}
     for e in spec["elements"]:
@@ -725,16 +954,20 @@ def drawn_lines(spec: dict, i: int) -> dict:
             continue
         if e["type"] == "ring":
             kp = keep_pred(spec, t)
-            out["ring"] = [p for p in ring_points(spec, 0, 360, 720, off) if kp(p)]
+            out["ring"] = [p for r_ in kept_runs(spec, ring_points(spec, 0, 360, 720, off), kp) for p in r_] if spec.get("min_run_px") else [p for p in ring_points(spec, 0, 360, 720, off) if kp(p)]
             mc = _pol((e["c"][0] + off[0], e["c"][1] + off[1]), e["r"], moon_angle(spec, t))
             out["moon"] = [(mc[0] + 24 * math.cos(2 * math.pi * k / 24), mc[1] + 24 * math.sin(2 * math.pi * k / 24)) for k in range(24)]
         elif e["type"] == "bulge":
             c = (spec["ring"]["c"][0] + off[0], spec["ring"]["c"][1] + off[1])
             kp = keep_pred(spec, t)
-            out["bulge"] = [p for p in ellipse_pts(c, e["a"], e["b"], bulge_axis_deg(spec, t), 480) if kp(p)]
+            pb_ = ellipse_pts(c, e["a"], e["b"], bulge_axis_deg(spec, t), 480)
+            out["bulge"] = [p for r_ in kept_runs(spec, pb_, kp) for p in r_] if spec.get("min_run_px") else [p for p in pb_ if kp(p)]
         elif e["type"] == "clock":
             r = e["r"] + 6
             out["clock"] = [(e["c"][0] + r * math.cos(2 * math.pi * k / 48), e["c"][1] + r * math.sin(2 * math.pi * k / 48)) for k in range(48)]
+        elif e["type"] == "sunglyph":
+            r = e["r"] + 17                                  # the rays reach r + 15 and are 4 px wide
+            out["sun:" + e["id"]] = [(e["c"][0] + r * math.cos(2 * math.pi * k / 32), e["c"][1] + r * math.sin(2 * math.pi * k / 32)) for k in range(32)]
         elif e["type"] == "arrow":
             n = 12
             out["arrow:" + e["id"]] = [(e["from"][0] + (e["to"][0] - e["from"][0]) * k / n, e["from"][1] + (e["to"][1] - e["from"][1]) * k / n) for k in range(n + 1)]
@@ -771,11 +1004,125 @@ def drawn_problems(spec: dict, frames=None, margin: float = CLEAR) -> list:
     return out
 
 
+MOON_HALO = 24.0           # the Moon marker's dark halo (its knock-out radius)
+EDGE_MARGIN = 48.0         # the marker and its halo stay this far inside every frame edge
+
+
+def tide_state(spec: dict, i: int) -> dict:
+    """Frame i of a tide shot: globe radius, the Moon's centre, the nearest approach of the Moon's centre to the water outline (and the gap from the
+    marker's halo to the outline), and the marker's room to each frame edge."""
+    t = i / FPS
+    sp = morph(spec, t)
+    off = plate_off(sp, i)
+    rg = next(e for e in sp["elements"] if e["type"] == "ring")
+    c = (sp["ring"]["c"][0] + off[0], sp["ring"]["c"][1] + off[1])
+    m = _pol(c, rg["r"], moon_angle(sp, t))
+    bu = next(e for e in sp["elements"] if e["type"] == "bulge")
+    pts = ellipse_pts(c, bu["a"], bu["b"], bulge_axis_deg(sp, t), 720)
+    d = min(math.hypot(p[0] - m[0], p[1] - m[1]) for p in pts)
+    inside = _in_ellipse(m, c, bu["a"], bu["b"], bulge_axis_deg(sp, t))
+    return {"R": sp["tide_R"], "moon": m, "centre": c, "gap_px": (-d if inside else d) - MOON_HALO,
+            "edge_px": min(m[0], m[1], W - m[0], H - m[1]) - MOON_HALO}
+
+
+def _in_ellipse(p, c, a_, b_, rot_deg) -> bool:
+    cr, sr = math.cos(math.radians(rot_deg)), math.sin(math.radians(rot_deg))
+    dx, dy = p[0] - c[0], p[1] - c[1]
+    x, y = dx * cr - dy * sr, -(dx * sr + dy * cr)
+    return (x / a_) ** 2 + (y / b_) ** 2 <= 1.0
+
+
+def tide_report(spec: dict) -> dict:
+    """Worst case over every frame: the smallest gap from the Moon's halo to the outline, the smallest room to a frame edge, and the nearest
+    approach to an edge (frame and Moon position)."""
+    g = e_ = None
+    for i in range(int(spec["frames"])):
+        s_ = tide_state(spec, i)
+        if g is None or s_["gap_px"] < g[0]:
+            g = (round(s_["gap_px"], 1), i)
+        if e_ is None or s_["edge_px"] < e_[0]:
+            e_ = (round(s_["edge_px"], 1), i, [round(v, 1) for v in s_["moon"]])
+    return {"min_gap_halo_to_outline_px": {"px": g[0], "frame": g[1]}, "min_edge_room_px": {"px": e_[0], "frame": e_[1], "moon_xy": e_[2]}}
+
+
+def tide_problems(spec: dict) -> list:
+    """The tide rule on EVERY frame: the Moon (marker and halo) is outside the water outline by tide['min_gap'] px or more and EDGE_MARGIN px inside
+    every frame edge; the ring's arc around the Moon and the outline's tip nearest the Moon are never clipped by the band or a keep-out."""
+    td = spec.get("tide")
+    out = []
+    if not td:
+        return out
+    for i in range(int(spec["frames"])):
+        t = i / FPS
+        st = tide_state(spec, i)
+        if st["gap_px"] < float(td["min_gap"]) - 1e-6:
+            out.append(f"frame {i}: the Moon's halo is {st['gap_px']:.1f} px from the water outline (at least {td['min_gap']})")
+        if st["edge_px"] < EDGE_MARGIN - 1e-6:
+            out.append(f"frame {i}: the Moon marker is {st['edge_px']:.1f} px from a frame edge (at least {EDGE_MARGIN:.0f})")
+        sp = morph(spec, t)
+        kp = keep_pred(sp, t)
+        mang = moon_angle(sp, t)
+        rg = next(e for e in sp["elements"] if e["type"] == "ring")
+        c = st["centre"]
+        if not all(kp(_pol(c, rg["r"], mang + d_)) for d_ in (-6, -3, 0, 3, 6)):
+            out.append(f"frame {i}: the ring is clipped at the Moon's own place")
+        bu = next(e for e in sp["elements"] if e["type"] == "bulge")
+        ax = bulge_axis_deg(sp, t)
+        if not kp(_pol(c, bu["a"], ax)):
+            out.append(f"frame {i}: the outline's tip nearest the Moon is clipped")
+        if len(out) >= 6:
+            break
+    return out
+
+
+LEADER_START_CLEAR = 13.0     # px from the start's centre to its text: the 5 px dot stands 8 px clear (package B round 4, R26-r3-02)
+LEADER_RUN_CLEAR = 24.0       # px from a leader's run to the inset's heading (R26-r3-03)
+
+
+def _seg_box(a, b, box) -> float:
+    n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 2))
+    return min(_pt_box((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n), box) for k in range(n + 1))
+
+
+def inset_leader_problems(spec: dict) -> list:
+    """The labelled inset's leaders: one start (dot) for each statement, at least LEADER_START_CLEAR px from every text of the shot; no run
+    closer than LEADER_RUN_CLEAR px to the heading; a fork's branch starts on a point of its statement's own leader (never a second dot)."""
+    out = []
+    ins = [e for e in spec["elements"] if e["type"] == "latinset"]
+    if not ins:
+        return out
+    e = ins[0]
+    prims = [p for p in text_prims(spec, int(spec["frames"]) / FPS) if p["k"] == "text" and p.get("part") != "tag"]
+    heading = next(P.text_box(p) for p in prims if p.get("part") == "inset")
+    starts = {}
+    for ld in e["leaders"]:
+        if not ld.get("fork"):
+            starts.setdefault(ld["s"], []).append(tuple(ld["pts"][0]))
+            d0 = min(_pt_box(tuple(ld["pts"][0]), P.text_box(p)) for p in prims)
+            need = float(ld.get("start_clear", LEADER_START_CLEAR))      # the horizon leader keeps the 8 px its round-3 review passed
+            if d0 < need:
+                out.append(f"leader of statement {ld['s']} starts {d0:.1f} px from a text (at least {need:.0f} px)")
+        else:
+            on = any(_seg_box(a, b, (ld['pts'][0][0], ld['pts'][0][1], ld['pts'][0][0], ld['pts'][0][1])) < 0.5
+                     for o in e["leaders"] if o is not ld and o["s"] == ld["s"] and not o.get("fork") for a, b in zip(o["pts"], o["pts"][1:]))
+            if not on:
+                out.append(f"a fork of statement {ld['s']} does not start on that statement's own leader")
+        for a, b in zip(ld["pts"], ld["pts"][1:]):
+            d = _seg_box(a, b, heading)
+            if d < LEADER_RUN_CLEAR:
+                out.append(f"a leader of statement {ld['s']} runs {d:.1f} px from the heading (at least {LEADER_RUN_CLEAR:.0f} px)")
+                break
+    for s_, v in starts.items():
+        if len(v) != 1:
+            out.append(f"statement {s_} has {len(v)} leader starts (one, forked)")
+    return out
+
+
 def check(spec: dict, frames=None) -> list:
     out = spec_problems(spec)
     if any("missing" in p for p in out):
         return out
-    return out + legibility_problems(spec) + timing_problems(spec) + placement_problems(spec, frames) + drawn_problems(spec)
+    return out + inset_leader_problems(spec) + tide_problems(spec) + legibility_problems(spec) + timing_problems(spec) + placement_problems(spec, frames) + drawn_problems(spec)
 
 
 # ------------------------------------------------------------------ integrity and build
@@ -822,7 +1169,7 @@ def build(spec: dict, out_dir: Path) -> dict:
     m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(time.time() - t0, 1),
          "plate": {k: spec["plate"][k] for k in ("id", "path", "sha256", "size", "sha1080_file", "sha1080_sha256", "max_zoom")},
-         "windows": {"first": window_box(spec, 0), "last": window_box(spec, nf - 1), "zoom": [L.window(spec, 0)[0], L.window(spec, nf - 1)[0]]},
+         "windows": {"first": window_box(spec, 0), "last": window_box(spec, nf - 1), "zoom": [window_params(spec, 0)[0], window_params(spec, nf - 1)[0]]},
          "spec": {"path": str(spec_path(n).relative_to(ROOT)), "sha256": C.sha256(spec_path(n))},
          "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
