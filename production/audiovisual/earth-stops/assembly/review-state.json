@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:41Z",
+ "as_of_utc": "2026-12-18T19:47Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -862,6 +862,70 @@
     "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
     "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review"
    ]
+  },
+  "8": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "builds": {
+    "c945554364e8a753dcefa4f23a94c9897cf65e44eb37b20ca6cdc90cec128b22": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+     "note": "package C group B review: FIX NEEDED. R08-01 Medium (from 'forty-five' the amber highlight covers the 45-degree east arrow, so the short-against-long comparison is lost); R08-02 and R08-03 Low. Values, cosine curve and drift check out; es03 met. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+   ]
+  },
+  "49": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "builds": {
+    "13d013cef86043191e4745ba2f0972244bc252e6b8b4645b0c33adf6ecc2c88e": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+     "note": "package C group B review: FIX NEEDED. R49-01 Medium (the true-perspective ring reads as an off-centre orbit); R49-02 Medium (contract es11's 'the frame turning with the ground' is not visible; root rules it must be shown); three Lows. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+   ]
+  },
+  "50": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "builds": {
+    "79bc92700de398e23e235ddbdada486a92e8b614f75394ed5a0447eb8e5ddc30": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+     "note": "package C group B review: FIX NEEDED. R50-01 High: the satellite completes its lap at frame 295 and stands still for 2.75 s under 'ground: not turning', which contract es11 must_not_show 1 forbids. R50-02 Medium (no lap clock, a static label only; root rules the clock is required), R50-03 and R50-04 Medium, four Lows. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+   ]
+  },
+  "54": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "builds": {
+    "67843d3958addad7fcaa0a21e7ad6a7c5374fffd913ac59e6cddf6d17c2c7acc": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+     "note": "package C group B review: FIX NEEDED. R54-01 Medium ('back to the rock' reads as one line with '1,674 km/h'); R54-02 Medium (air, sea and core arrows cannot be told apart); R54-03 Medium (an empty card for the first second after the cut from 53); three Lows. This build is held locally only: the private store refuses a file of its size until the parts feature lands. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
+   ]
   }
  },
  "pending_prove_defects": [
@@ -910,16 +974,12 @@
  "never_reviewed_shots": [
   5,
   7,
-  8,
   13,
   36,
   40,
   42,
   43,
   45,
-  49,
-  50,
-  54,
   64
  ]
 }
