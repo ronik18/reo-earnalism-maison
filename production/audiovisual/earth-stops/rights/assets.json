@@ -7056,7 +7056,7 @@
   {
    "id": "nasa-bm2012-west-8000",
    "kind": "visual",
-   "used_in": "shot 34 (planned, not built: the picture of the shot, a crop of this file, in place of plate PL-11; direction-manifest-v4-amendment-8.md, proposed; contract v4 row R-E8, draft)",
+   "used_in": "shot 34 (built: revision 2b, clip sha256 a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579, taken as the working clip on 18 December 2026 after an independent review of the picture; not accepted as a shot: the review with sound, R-ref-R04's movement on the moving footage and this row's rights reviews are open. The picture of the shot is a crop of this file, in place of plate PL-11; direction-manifest-v4-amendment-8.md, adopted; contract v4 row R-E8, frozen)",
    "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2012/january/bluemarbleearth_npp_8000.jpg",
    "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
    "licence": "NASA Images and Media Usage Guidelines (NASA does not sign licences; its published conditions of use) and, for the Suomi NPP data, the second agency's published digital-media conditions. Both were read for this image by Codex (record below). They are conditions, not a licence signed to Earnalism, and no worldwide or exclusive right is claimed.",
@@ -7081,7 +7081,7 @@
    "agency": "NASA",
    "exclusive_claim": false,
    "dependencies": [],
-   "regions_basis": "None: no published-conditions record for this image is on file, so no region is listed. Not a clearance.",
+   "regions_basis": "None: the published-conditions record for this image is on Codex's branch (see licence_evidence.pending) and is not merged into this branch, and no named reviewer has recorded a scope decision, so no region is listed. Not a clearance.",
    "rights_scope": {
     "id": "nasa-bm2012-west-8000-published-conditions",
     "basis": "assessment_coverage",

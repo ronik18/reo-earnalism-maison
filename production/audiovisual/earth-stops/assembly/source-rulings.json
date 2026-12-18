@@ -38,11 +38,11 @@
    "reason": "the build an independent review found FIT"
   },
   "24": {
-   "sha256": "ca95c44188ed49d14d93e42536a85f650f4091b2f1fcd86d770cf5ef1aced954",
-   "folder": "composite-shot24-photo-rev3",
+   "sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32",
+   "folder": "composite-shot24-photo-rev4",
    "by": "root (integration owner)",
-   "at": "2026-12-18T12:10Z",
-   "reason": "revision 3 replaces revision 2 as the working build: the independent re-review found it COMPARABLE on all seven R-ref-R03 attributes with no on-screen clause of R-E7 failing; it stands until revision 4 (the same picture rebuilt with kept frame hashes and the higher-rate encode that closes R24-01, and the drift at the cut from shot 23 looked at) is built and re-checked; docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md"
+   "at": "2026-12-18T14:22Z",
+   "reason": "revision 4 replaces revision 3 as the clip: the independent review found its crop windows equal to revision 3's in reverse order (so the COMPARABLE verdict on R-ref-R03 carries over), 0 differing pixels outside the overlays on 11 rebuilt frames, R24-01 (black beside the caption) and R24-02 (direction at cut 23 to 24) closed, every on-screen clause of R-E7 met; open Lows R24-03 (speed step at the cut) and the cut 24 to 25 go to a person's real-time viewing; docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md. A clip ruling, not a shot acceptance: sound clauses of R-E7 and the rights row are open."
   },
   "17": {
    "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
@@ -71,6 +71,20 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T13:57Z",
    "reason": "revision 2c is the build the independent re-check found identical to revision 2b outside the two changed regions (so its COMPARABLE verdict on R-ref-R02 carries over on pixel identity), with both Mediums closed (R56-01 panel 26.0 px clear at the floor, S56-03 two statements) and only Low findings left; the rows count (R56-06) is settled by root's ruling on the lane's row rule and stays flagged for a person's real-time viewing; docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md"
+  },
+  "34": {
+   "sha256": "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579",
+   "folder": "composite-shot34-rev2b",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:22Z",
+   "reason": "revision 2b is taken as the clip on the picture: the independent review found 0 differing pixels outside the overlays on 16 rebuilt frames, a clean encode, every on-screen clause of R-E8 met, and R-ref-R04's five still attributes COMPARABLE on this shot (three narrowly); open: S34-01 (Medium, crowding: 32 words and 9 baselines, reading time at the minimum; root ruled the four-line source caption one item, so 4 items by the rule) and Lows S34-02, S34-08 for a person's real-time viewing; D1, D2, D4 recorded at Medium, Medium and Low, to be entered with prove-defect when the master version is registered; docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md. A clip ruling, not a shot acceptance: R-ref-R04 movement (MV-3 footage only), the first-time-viewer question with sound and the rights row (HOLD) are open."
+  },
+  "33": {
+   "sha256": "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f",
+   "folder": "diagram-clips-fix2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T14:22Z",
+   "reason": "the only stored build of shot 33 and the one the independent review of the fix-pass-2 clips accepted as a clip (docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md); recorded so the build is named and not chosen by file time"
   }
  },
  "colour": {
