@@ -1781,3 +1781,20 @@ Review: `release-gate-reattack-cr9-20261218.md` (the same independent reviewer; 
 | Real title | HOLD on all eleven gates for honest reasons; open items rose in assets, music and sound because every row string is now scanned and hashes must be attested. No producer is declared in `rights/assets.json`: root adds that line when the first registered record is written, not before. |
 
 Not checked by the review and still open: the contract layer fuzzed field by field; the CLI command that writes a decision; master bindings on the real master. They are named in the next re-attack's scope. Nothing here is legal advice or a clearance.
+
+
+## Pull request 148 final delta `0bc4aadc`: in the integration tree, not dispatchable (2026-12-18T23:57Z)
+
+The five claimed files are applied byte for byte at `0bc4aadcd84172aad61f71d8a8cfc5ee8466e2a9` (each equals its blob) with root's command-line side, and mirrored. This is integration for re-attack, not acceptance: the temporary claims stay with WS-B2 until the re-attack is filed and disposed of, and nothing may be built, reserved or dispatched from it.
+
+| Point | State |
+|---|---|
+| R3-01 the Modal and RunPod request path ignored the register | Root's side: the run gate is checked first and the attempt is marked started as the last step before the request file is written, after the upload, the preflight, the envelope check and the ledger reservation; a failed write after the mark says so and keeps the reservation. |
+| R3-02 close and supersede | Supersede of the section S job is refused outright. Close calls `mark_section_s_closed` before the closing event and before any unit is settled; a run already void is not marked, because the marker would spend the replacement. Import calls the return marker before the imported and ended refusals. |
+| R3-04 folder route | `destination_root` is passed at both `record_source` calls and at the `folder_source` call; the command-line refusal of a section S folder stays as a second layer. |
+| Void with the pinned ledger | The command line has no caller of `record_section_s_void`; none was invented. The register refuses a missing ledger or one at another path (tested through the register). Who calls the void, and from where, is settled before any dispatch. |
+| Title-literals guard | Not weakened. The six new hits (five in `colab_jobs.py`, one in `importer.py`) are in the guard's pending list, count for count, as a root request to the workstream that wrote them. |
+| Root's runs | Section S command line, job and adopt-source tests with the adopt, importer, budget, Modal ledger and fix-guard sets: 302 passed, 143 subtests. `test_cli`, `test_chunks`, `test_exchange`: 220 passed (the worker's run). |
+| Second reader's notes for the re-attack | `mark_section_s_closed` is an alias of the return marker and its docstring speaks of calling it before supersede, which would spend the run; the destination evidence refuses any raw folder whose output bytes equal a registered file, which may over-refuse an ordinary return that shares a receipt. |
+
+Still before any run: the owner's answer on the size, the 1328 checks changed or kept accordingly, new approval bindings and job review, the contract note on RunPod spend, the worst-case forecast, the ledger reservation.

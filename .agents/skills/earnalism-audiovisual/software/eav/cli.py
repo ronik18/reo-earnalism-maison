@@ -5140,6 +5140,11 @@ def cmd_import(args):
     job = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
     if job is None:
         raise Stop(f"unknown job {args.job_id}", f"{PROG} status --root {rec.root}")
+    try:   # R3-02: a return of the section S job spends its run even when the job is imported, closed or superseded
+        colab_jobs.mark_section_s_return(rec, args.job_id)
+    except ValueError as e:
+        raise Stop(f"job {args.job_id}: the section S run register could not be updated for this return: {e}",
+                   "Hold for the owner: nothing was imported", code=4)
     if job["imported"]:
         raise Stop(f"job {args.job_id} is already imported", f"{PROG} status --root {rec.root}")
     if _ended(job) or job["unfinished"]:
@@ -6040,7 +6045,123 @@ def _import_advisory(rec, job):
                   + f": {'; '.join(r['reasons'])}")
 
 
-def _modal_job(rec, job_id, ledger) -> dict:
+def _section_s_ids(data) -> set:
+    """Job ids the record's durable evidence ties to the section S exception: the run register, an artifact's
+    meta or an event's detail carrying the section S authority hash. Read only."""
+    auth = colab_jobs._SECTION_S_AUTHORITY
+    ids = set()
+    register = data.get("section_s_run")
+    for run in (register.get("runs") if isinstance(register, dict) and isinstance(register.get("runs"), list) else []):
+        if isinstance(run, dict) and isinstance(run.get("job_id"), str):
+            ids.add(run["job_id"])
+    for a in data.get("artifacts", []):
+        meta = a.get("meta") or {}
+        if isinstance(meta, dict) and meta.get("section_s_authority") == auth and isinstance(meta.get("job_id"), str):
+            ids.add(meta["job_id"])
+    for e in data.get("events", []):
+        d = e.get("detail") or {}
+        if isinstance(d, dict) and isinstance(d.get("job_id"), str) \
+                and (d.get("authority_sha256") == auth or d.get("section_s_authority") == auth):
+            ids.add(d["job_id"])
+    return ids
+
+
+def _is_section_s_job(rec, job) -> bool:
+    """True when the job is the one-time section S job: its job.json or build manifest carries "section_s", or the
+    record's register / authority marks its id. An ordinary job is False and nothing else is read."""
+    if job["job_id"] in _section_s_ids(rec.data):
+        return True
+    if "section_s" in _job_json(job):
+        return True
+    try:
+        manifest = _json(job["manifest"]) if job.get("manifest") else {}
+    except (OSError, ValueError):
+        manifest = {}
+    return isinstance(manifest, dict) and "section_s" in manifest
+
+
+def _section_s_run_of(rec, job_id):
+    """(register, this job's run) read through colab_jobs; Stop when the register cannot be read or does not know it."""
+    try:
+        register, run = colab_jobs._section_s_registered_job(rec, job_id)
+    except ValueError as e:
+        raise Stop(f"job {job_id} is a section S job and its run register cannot be read: {e}. Nothing was requested.",
+                   "Hold for the owner: never run a section S job without its register")
+    if run is None:
+        raise Stop(f"job {job_id} carries section S but the record's run register has no entry for it. Nothing was "
+                   "requested.", "Hold for the owner: never run a section S job without its register")
+    return register, run
+
+
+def _section_s_run_gate(rec, job_id, backend, stage):
+    """The section S exception CHECK of modal-request ("request") and modal-run ("run"; "dry" = its --dry-run):
+    Modal is refused outright; RunPod only for THIS job id as the register's runpod run, with its packet verified
+    and the run in state built ("request", "dry") or attempt_started ("run", set by modal-request). Nothing is
+    marked here; modal-request marks as its last step before the request file (_section_s_mark_started)."""
+    register, run = _section_s_run_of(rec, job_id)
+    if backend != "runpod":
+        raise Stop(f"job {job_id} is the section S job: Modal is never used for it (only the RunPod fallback after "
+                   "the recorded void). Nothing was requested.", "Hold for the owner: section S has one generation run")
+    if run["route"] != "runpod":
+        raise Stop(f"job {job_id} is the section S Colab run, not the RunPod replacement; it is not run on RunPod. "
+                   "Nothing was requested.", "Hold for the owner: the Colab run is dispatched from Colab only")
+    want = "attempt_started" if stage == "run" else "built"
+    if run["state"] != want:
+        raise Stop(f"job {job_id} is the section S RunPod run in state {run['state']}, not {want}; its one attempt is "
+                   "not available again. Nothing was requested.", "Hold for the owner: never rerun or redispatch section S")
+    try:
+        colab_jobs._section_s_packet(rec, run)
+    except ValueError as e:
+        raise Stop(f"section S packet of {job_id} does not verify: {e}. Nothing was requested.",
+                   "Never run a bundle that changed since it was built")
+
+
+def _section_s_mark_started(root, job_id):
+    """The one mark of the exception, made by modal-request as its last step before the request file is written."""
+    try:
+        marked = colab_jobs.mark_section_s_attempt_started(
+            Record.load(root), job_id, f"eav modal-request --backend runpod {job_id}")
+    except ValueError as e:
+        raise Stop(f"section S attempt of {job_id} was not marked started: {e}. Nothing was requested.",
+                   "Hold for the owner: never start section S without its register mark")
+    if marked is not True:
+        raise Stop(f"section S attempt of {job_id} was not marked started. Nothing was requested.",
+                   "Hold for the owner: never start section S without its register mark")
+
+
+def _refuse_section_s_folder(rec, src):
+    """R3-04: a raw pilot folder never passed import_job, so it cannot carry section S outputs into this record,
+    whatever its self-attested job.json says: refused when its job id is in the record's section S register or
+    authority evidence, when an item carries a section S marker (variant, native_size, source_derivative, a "--v-"
+    key), or when one of its files or its inputs.zip is a packet hash of the register."""
+    reasons = []
+    if src.job_id in _section_s_ids(rec.data):
+        reasons.append("its job id is registered as a section S job in this record")
+    items = (src.job or {}).get("items") if isinstance(src.job, dict) else None
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        marks = [k for k in ("variant", "native_size", "source_derivative") if k in item]
+        if isinstance(item.get("key"), str) and "--v-" in item["key"]:
+            marks.append("a --v- key")
+        if marks:
+            reasons.append(f"item {item.get('key')!r} carries section S markers ({', '.join(marks)})")
+            break
+    register = rec.data.get("section_s_run")
+    packet_hashes = set()
+    for run in (register.get("runs") if isinstance(register, dict) and isinstance(register.get("runs"), list) else []):
+        for ref in ((run or {}).get("packet") or {}).values() if isinstance(run, dict) else []:
+            if isinstance(ref, dict) and isinstance(ref.get("sha256"), str):
+                packet_hashes.add(ref["sha256"])
+    seen = {sha for _, sha in src.files.values()} | {src.prov.get("input_zip_sha256")}
+    if packet_hashes & seen:
+        reasons.append("a file or its inputs.zip is a registered section S packet hash")
+    if reasons:
+        raise adopt.Refused(f"{src.job_id}: a raw folder cannot be adopted as section S output ({'; '.join(reasons)}); "
+                            "section S outputs enter only through import_job into this record")
+
+
+def _modal_job(rec, job_id, ledger, backend="modal", stage="run") -> dict:
     """The checks before Modal is ever contacted (modal-run, modal-request): the job exists, is
     neither imported nor ended, is runnable there and its inputs.zip matches the build manifest.
     The re-run guard ported from the HTTPS route: a job id already settled on the pinned ledger, or
@@ -6088,6 +6209,8 @@ def _modal_job(rec, job_id, ledger) -> dict:
         raise Stop(f"job {job_id} already finished on Modal (done, not imported yet); it is imported, "
                    "never run again", f"{how}. If it can never be imported: {PROG} close {job_id} "
                    f"--root {rec.root} --reason \"<what happened>\", then rebuild it")
+    if _is_section_s_job(rec, job):   # R3-01: the register decides (checks only; modal-request marks later)
+        _section_s_run_gate(rec, job_id, backend, stage)
     return dict(job, built_sha256=built)
 
 
@@ -6298,9 +6421,9 @@ def cmd_modal_run(args):
                    "and push it to the integration branch. Nothing was run, contacted or recorded.",
                    f"{PROG} modal-request {args.job_id} --root {args.root} --colab-units <CU>", code=3)
     rec = _record(args.root)
-    job = _modal_job(rec, args.job_id, _ledger(rec, args))
     req_path = modal_requests.request_path(rec.root, args.job_id)
     backend = modal_requests.backend(modal_requests.read_request(req_path)) if req_path.is_file() else "modal"
+    job = _modal_job(rec, args.job_id, _ledger(rec, args), backend, "dry" if args.dry_run else "run")
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
         plan = _plan_or_stop(args, _ledger(rec, args), job, backend)
         print(json.dumps({**plan, "dry_run": True, "forecast_usd": round(plan["forecast_usd"], 4),
@@ -6414,7 +6537,8 @@ def cmd_modal_request(args):
     if not modal_requests.valid_job_id(args.job_id):
         raise Stop(f"job id {args.job_id!r} does not match {modal_requests.JOB_ID_RE.pattern}; the "
                    "workflow refuses such a request", f"{PROG} status --root {rec.root}")
-    job = _modal_job(rec, args.job_id, _ledger(rec, args))
+    backend = getattr(args, "backend", None) or "modal"
+    job = _modal_job(rec, args.job_id, _ledger(rec, args), backend, "request")
     path = modal_requests.request_path(rec.root, args.job_id)
     old = None
     if path.is_file():
@@ -6443,7 +6567,6 @@ def cmd_modal_request(args):
     if inputs["sha256"] != job["built_sha256"]:
         raise Stop(f"inputs.zip of {args.job_id} changed while it was stored; nothing was requested",
                    "Never run a bundle that changed since it was built; supersede it and rebuild")
-    backend = getattr(args, "backend", None) or "modal"
     if backend == "runpod" and job["kind"] not in modal_run.RUNNABLE_KINDS:
         raise Stop(f"{job['kind']} jobs cannot run on RunPod", f"{PROG} status --root {rec.root}")
     if job["kind"] in LEARN_KINDS:   # spec 3.5: `eav learn` before every generation request
@@ -6460,7 +6583,11 @@ def cmd_modal_request(args):
     except BaseException:   # the title ledger refused or failed: the envelope row must not stay reserved
         _envelope_undo(envelope, "the title ledger did not take the request")
         raise
+    marked = False
     try:
+        if _is_section_s_job(rec, job):   # the very last check: after reserve, preflight, envelope and R2 push
+            _section_s_mark_started(rec.root, args.job_id)
+            marked = True
         modal_requests.write_request(path, {
             "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
             "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -6470,6 +6597,10 @@ def cmd_modal_request(args):
             **({"provider_key": envelope["key"]} if envelope else {}),
             "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
     except BaseException:  # no request file: the row it would carry must not stay pending
+        if marked:   # the run is spent: keep the reservation counted in full and never un-mark in code
+            print(f"The section S run of {args.job_id} is MARKED STARTED but the request file was not written and "
+                  "nothing was sent. Its reservation stays counted; root must reconcile this by hand.")
+            raise
         _envelope_undo(envelope, "the request file was not written")
         try:
             ledger.release_pending_modal(run_id)
@@ -7084,6 +7215,11 @@ def _end_job(args, how, job_id=None):
     job = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
     if job is None:
         raise Stop(f"unknown job {job_id}", f"{PROG} status --root {rec.root}")
+    section_s = _is_section_s_job(rec, job)
+    if how == "supersede" and section_s:
+        raise Stop(f"job {job_id} is the section S job; it is never superseded. The only way to release its one run is "
+                   "the recorded six-attempt no-GPU void (colab_jobs.record_section_s_void), then the RunPod replacement",
+                   f"Nothing was changed: {PROG} status --root {rec.root}")
     if how == "supersede" and job["chunk"] and not getattr(args, "group", False):
         raise Stop(f"job {job_id} is chunk {job['chunk']['index']} of {job['chunk']['of']} of group "
                    f"{job['chunk']['group']}; one chunk is never superseded alone (the group would "
@@ -7112,6 +7248,14 @@ def _end_job(args, how, job_id=None):
     ledger = _ledger(rec, args)
     if how == "close":
         _no_pending_modal(rec, ledger, job_id, "closed")
+        if section_s:   # R3-02: a closed section S job has run: spend the register before any CU is settled
+            _, run = _section_s_run_of(rec, job_id)
+            if run["state"] != "void":   # a void run never ran; closing it must not spend the replacement
+                try:
+                    colab_jobs.mark_section_s_closed(rec, job_id)
+                except ValueError as e:
+                    raise Stop(f"job {job_id} is a section S job and its run could not be marked spent: {e}. Nothing "
+                               "was settled.", "Hold for the owner: never close section S without spending its register")
     if how == "supersede" and ledger.is_modal_job(job_id):
         raise Stop(f"job {job_id} ran on Modal; supersede is for never-run jobs",
                    f"{PROG} close {job_id} --root {rec.root} --reason \"...\" (--units only for "
@@ -12740,7 +12884,8 @@ def _adopt_sources(rec, spec, base):
                                     f'({{"{job_id}": {{"root": "<title root>"}}}} or {{"folder": "<pilot job folder>"}})')
             if row["adopted"]:
                 raise adopt.Refused(f"{job_id} is itself an adoption: adopt from the job that made the files")
-            src = adopt.record_source(rec.root, row, rec.data["artifacts"], _job_json(row), "this record")
+            src = adopt.record_source(rec.root, row, rec.data["artifacts"], _job_json(row), "this record",
+                                     destination_root=rec.root)
         elif isinstance(where, dict) and where.get("root"):
             root = (base / where["root"]).resolve()
             if not (root / "record.json").is_file():
@@ -12751,10 +12896,13 @@ def _adopt_sources(rec, spec, base):
             row = next((j for j in _jobs(other) if j["job_id"] == job_id), None)
             if row is None:
                 raise adopt.Refused(f"{job_id} is not a job of the record at {root}")
-            src = adopt.record_source(other.root, row, other.data["artifacts"], _job_json(row), _relpath(root, rec.root))
+            src = adopt.record_source(other.root, row, other.data["artifacts"], _job_json(row), _relpath(root, rec.root),
+                                     destination_root=rec.root)
         elif isinstance(where, dict) and where.get("folder"):
             folder = (base / where["folder"]).resolve()
-            src = adopt.folder_source(folder, job_id, _relpath(folder, rec.root))
+            src = adopt.folder_source(folder, job_id, _relpath(folder, rec.root),
+                                       destination_root=rec.root)
+            _refuse_section_s_folder(rec, src)
         else:
             raise adopt.Refused(f'"sources" entry of {job_id} needs "root" or "folder"')
         cache[job_id] = src
