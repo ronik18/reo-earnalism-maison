@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:38Z",
+ "at": "2026-12-18T03:34:53Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "102a15d0 (two later local commits are pushed with this checkpoint)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -88,5 +88,11 @@
    "spend": "no paid call in any brief: no GPU job, no Gemini request, no narration credits, no network"
   },
   "incident": "The container restarted at about 02:24Z on 18 December. Files and git state survived; every process died. The render queue was restarted at 02:27Z from frame 20 of MV-1 (the 19 finished frames were checked and kept). If it happens again: read scratch moving/full/queue.log and restart with the command in the Earth title's decisions.jsonl row of 02:4xZ ('Moving Earth clips')."
+ },
+ "continuation": {
+  "file": "docs/media-studio/CONTINUATION.md",
+  "written": "2026-12-18 about 03:35Z",
+  "media": "nine groups, 67 files, stored privately by sha256; manifests under production/audiovisual/earth-stops/media/; media-check ok at 03:45Z",
+  "not_stored": "the pinned render snapshot of a3e0e564 and the render data folder (rebuild by recipe); MV-1 frames after 48; script v7.5, timing v5 and captions v5 (in work)"
  }
 }

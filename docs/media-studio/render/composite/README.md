@@ -195,13 +195,72 @@ Shot 29's night-side plate is the re-rendered `plates5/pl-10_0001.png` (sha256 7
 `plates3` file on the coordinator's message of 17 December; its sha256 is in the manifest. Shot 29's PL-9 is
 `plates4/pl-09_0001.png`; shot 31's PL-1 is `plates4/pl-01_0001.png`; shot 53's PL-2 is `plates4/pl-02_0355.png`.
 
-**The rebuilt shots 31, 29 and 53 are the maker's state. They are not accepted.** Shot 18 is HOLD and was not rebuilt.
+**The rebuilt shots 31, 29 and 53 are the maker's state. They are not accepted.** Shot 18 was rebuilt in fix pass 2 (see below).
 
-## Shot 18: HOLD
+## Shot 18 (fix pass 2): rebuilt, not accepted
 
-The spec carries `status: HOLD` with seven reasons (review NOT FIT; the cut-away inset from the diagram kit's writer; the
-PL-5 re-make; amendment 6 readings 7, 8 and 10; the credit and row layout). It waits for: the cut-away inset (diagram kit
-writer, vector lane) and the PL-5 re-make (Earth lane).
+The HOLD's seven reasons, one by one: (1) the independent review's NOT FIT was a redesign, and the redesign is built, but no
+independent re-review of it exists, so this reason stays open and the spec's status is `REBUILT, NOT ACCEPTED` (the
+compositor refuses only `HOLD`); (2) the cut-away inset exists (vector lane `cutaway.section_inset`), drawn through the new
+`cutaway` element; (3) the plate is the plates6 render (`plates6/pl-05_0001.png`, sha256 25e59fad...), not plates1; (4)
+'slow spin-down' is a caption of the inset; (5) the flat disc is gone; (6) one statement at a time ('pace' is retired before
+'together' arrives, `out_offset -0.45`); (7) the credit is the disclosure unit with 'night side lightened'.
+
+Layout: the disc is moved left (plate centre 0.585 to 0.64, drifting right to left as the row says) so the right margin is
+free; the inset's ball is centred at x 1590, width 440 (ink 1387 to 1793, title-safe), and the 40 px gap of 18-L3 to the limb
+holds; the three inset strings and the unit sit under it; the statement is one row at the upper left. Rows on screen: the
+inset counts as three, the unit as one, one statement: five.
+
+How the inset is timed: the kit runs on plan seconds; `cutaway_plan_time` maps each re-timed cue to its plan time
+(piecewise linear), so the dial, bulge, shrink and round start on their own cues and not before. Drawn at 1x by the kit and
+scaled to the 2x overlay (bicubic).
+
+Measured (maker's state, clip `clips-fix2/shot-18.mov`, 288 frames, ProRes 422 HQ): fill_min 0.394; cover of the planet under
+panels 0 and under any ink 0.0415; caption zone 0; framing problems 0; plate difference outside the overlay at most 1 level;
+contrast 8.5 (the amber statement) to 13.6, the unit 10.47; max text rows 5; every cue error 0.000 s except 'together', forced
+by the tail rule from its word at 11.38 s to 10.25 s (1.13 s early); minimum gap between events 0.98 s; longest static run 3
+frames. Viewed: `evidence/shot-18-fix2-cues.jpg`.
+
+**Open on 18, plainly.** The re-timed shot is 12.0 s. The tail rule forces 'together' to 10.25 s, only 1.43 s after 'pace'
+(8.82 s), and the five-row rule forbids both statements on screen: 'pace' is retired 0.45 s before 'together', so it is read
+for about 1.1 s, under the 1.5 s read the tail rule asks of a text. The two rules cannot both hold at this length; root
+decides (a longer shot, or merging the two statements). No inset cue is bound to its own text beyond the three strings.
+
+## Fix pass 2 (second independent re-review, 18 December 2026)
+
+Rules now enforced by `--check` (each with a test in `tests/test_fix2.py` that a breaking spec is refused):
+
+- **R2**: each cue's anchor and plan time must equal the plan row's own cue list (read from plan v4, not from the spec; a
+  `[t]` anchor is a time only where the row writes `[t]`); a cue is never later than its word; the reading tail (a text cue
+  at least 1.75 s before the shot's end); at most one new element per 0.4 s (unrelated arrivals on one frame refused unless a
+  plate cut is among them; a leader arrives with its label); what a cue brings in equals the cue's `text`.
+- **R5**: the credit is visible on every plate of a shot for the whole shot: alpha at least 0.98 on every frame, contrast at
+  least 4.5 against the brightest 1 per cent of the plate under it.
+- **R6** as the first review wrote it: leader in INK, 3 px, starting on a `limb` or `geo` feature, one leader per label, a
+  band in (0,1) for a limb feature, no separate marker, and the leader ends within 30 px of its label.
+- **Disclosure layout**: the standing credit and disclosure are ONE `disclosure` element in the new `floor` role (26 px cap,
+  2.4 % of the frame height): never cued, retired, dimmed or tied to one plate; the Basis credit broken after its comma; the
+  composite label and place-only captions inside the unit; no required string also set as a separate text; no two strings
+  sharing four words on adjacent lines; planet-free by 24 px and contrast on every plate and frame. It counts as one row.
+- `credits.CLOUDS_CAPTION_SHOTS = {23, 56}` (shot 36 dropped); stars only on PL-11 (PL-7 and PL-8 are re-authored without
+  stars, draft amendment 7 item 4); night side lightened on PL-5, PL-9, PL-10.
+- ProRes output carries the limited colour range and bt709 colour tags (the mov's `colr` atom is rewritten from `nclc` to
+  `nclx` with the range flag; ffprobe reads tv, bt709 on all three).
+- The panel now wipes word by word behind its leading box edge, so no word is ever outside its box (29-N3).
+
+Shots (maker's state, clips in `/tmp/claude-0/s/225564268549/scratchpad/composite/clips-fix2/`, not in the repository):
+
+| shot | finding | state | measure |
+|---|---|---|---|
+| 31 | 31-N1 credit three lines, touching the limb | fixed | two-line unit bottom left; disc moved about 70 px right; contrast 10.47; fill 0.345 |
+| 29 | 29-N2 four lines over the night side, near-identical stack, lone line | fixed | one six-line unit, disc moved 150 to 185 px right; contrast 10.47; rows 2 |
+| 29 | 29-N3 panel box lagging its words | fixed | glyphs inside the box on every frame; viewed |
+| 53 | 53-N1 question off-centre, contrast 2.42; 53-N2 credit on the limb | fixed on single frames only | question top left on near black, contrast 16.5 to 18.3; unit as 31; **final clip not built** |
+
+Shot 53's plate is stale: `pl-02_0355.png`, to be replaced by frame 358 of MV-1 when rendered. Cover (R-D4) fills remain above
+one third. Evidence: `evidence/shot-31-fix2-cues.jpg`, `shot-29-fix2-cues.jpg`, `shot-53-fix2-cues.jpg` (stills from the stale
+plate), `shot-18-fix2-cues.jpg`. Amendment 6 revision 2 (DRAFT) is
+`../../flagship/earth-stops/direction-manifest-v4-amendment-6.md`.
 
 ## Plate shots that remain
 
@@ -224,7 +283,7 @@ moving clips MV-1, MV-2, MV-3 exist only as timing test frames. Those marked 384
 | 13 | MV-2 1.6-9.2 | lower-third panel (built element) | MV-2 frames only | yes (moving) |
 | 15 | PL-4 | tile to tag, spin dial | tile-to-tag; a current PL-4 | yes |
 | 16 | PL-4 | section inset with radius labels | radius labels; a current PL-4 | yes |
-| 18 | PL-5 | T5 | HOLD: cut-away inset; PL-5 re-make | yes |
+| 18 | PL-5 (plates6) | cut-away inset | rebuilt, not accepted: independent re-review | yes |
 | 19 | PL-5 | same inset, sea slides poleward | sea state separate from the rock; PL-5 re-make | yes |
 | 23 | PL-7 | horizon labels, Sun arrow, latitude inset | T8 latitude inset; arrows; clouds caption (R5) | no |
 | 24 | PL-8 | latitude inset, year clock | T8 insets; a current PL-8 | no |
@@ -257,12 +316,12 @@ glyph sprites, mark row, star-dot dial, radius labels, core-filled section, sea-
 
 ## Open questions for root
 
-1. **What is a text line (R7)?** I read it as one baseline row (baselines within 2 px); strings on one baseline count once,
-   the case tag does not count. Shot 29 has 5 rows. If a line is each string, 29 is over.
-2. **PL-7's night floor is 0.006**, so it is not listed as night-side lightened; confirm the record.
+1. **What is a text line (R7)?** One baseline row; the disclosure unit counts once and the inset three. Confirm.
+2. **Amendment 6 reading 10**: the unit includes the composite label and the place-only captions; root confirms.
 3. **Shot 53's question** asks for 6 % type; the kit has no such role, so the label role (4.5 %) is used.
-4. **Shot 29's right text block crosses PL-10's thin lit crescent** at the end (readable, least contrast 5.72, but busy).
-5. **A cut anchored to `"t"` is refused**, so any shot whose cut has no word anchor needs one written in.
+4. **Shot 18**: pace and together cannot both meet the 1.5 s read and the five-row rule at 12.0 s (see above).
+5. **A cut anchored to `"t"`** is refused unless the plan row writes `[t]`.
+5a. **Disc shifts** of about 70 px (31, 53) and 150 to 185 px (29) free the margin for the unit.
 6. **ProRes size**: about 52 to 65 MB per 3 to 4 s shot; the full film in ProRes is large. Confirm it is wanted as the
    intermediate, or choose x264 10-bit (0.72 % pulse, 6.6 MB).
 7. **Caption zone and lower-third panels** (rows 929+): panels stay above 905. Same question for 13, 34, 40, 42, 45, 46.
@@ -277,4 +336,4 @@ pins the vector-lane function signatures the compositor imports, the char-for-ch
 counts against timing-v4, the 0.25 s rule, framing on every frame of the built shots, the HOLD refusal of shot 18, plate
 preservation, moves, the native limit, sequences and the 16:9 rule. `tests/test_rules.py` covers R1, R2, R5, R7, dim and
 out; `tests/test_overlay.py` the leader, atmosphere band, panel growth, the 24 px clearance, the dither and the pulse.
-Last run: 108 passed in about 35 s (pytest, tests/).
+Last run (fix pass 2): 149 passed in about 46 s (pytest, tests/); `tests/test_fix2.py` holds the fix-pass-2 rule tests.

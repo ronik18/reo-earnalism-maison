@@ -77,6 +77,9 @@ def panel_mask(prims):
         elif p["k"] == "inset":
             (cx, cy), r = p["c"], p["r"]
             m |= (xs - cx) ** 2 + (ys - cy) ** 2 <= r * r
+        elif p["k"] == "cutaway":
+            x0, y0, x1, y1 = p["box"]
+            m |= (xs >= x0) & (xs < x1) & (ys >= y0) & (ys < y1)
     return m
 
 

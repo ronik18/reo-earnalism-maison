@@ -3,7 +3,7 @@
 Use this at the start of any session, after a restart, a model change or a quota reset.
 
 1. Read `AGENTS.md` (owner rules) and the root `CLAUDE.md`.
-2. Read `docs/media-studio/CHECKPOINT.json` and `TASK_LEDGER.json`. Do not read the conversation history of earlier sessions.
+2. Read `docs/media-studio/CONTINUATION.md` (owner, 18 Dec 2026: the durable hand-over; any capable model or Codex can continue from it cold), then `docs/media-studio/CHECKPOINT.json` and `TASK_LEDGER.json`. Do not read the conversation history of earlier sessions.
 3. Check the repository: `git fetch origin claude/wonderful-bardeen-s9k90x`, compare with the checkpoint's commit, merge if the remote moved (never reset, stash or force).
 4. Check external jobs named in the checkpoint before starting any new one, so nothing is paid for twice:
    the runner log on the owner's Mac, the title's `allowance-ledger.json`, and `decisions.jsonl`.

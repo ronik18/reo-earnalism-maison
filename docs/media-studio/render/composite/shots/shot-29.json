@@ -64,7 +64,7 @@
             "t": 0.0,
             "zoom": 0.965,
             "centre": [
-              0.5,
+              0.3995,
               0.5
             ]
           },
@@ -72,7 +72,7 @@
             "t": "cut",
             "zoom": 1.0,
             "centre": [
-              0.512,
+              0.4115,
               0.5
             ]
           }
@@ -92,7 +92,7 @@
             "t": "cut",
             "zoom": 0.98,
             "centre": [
-              0.508,
+              0.4135,
               0.5
             ]
           },
@@ -100,7 +100,7 @@
             "t": "end",
             "zoom": 0.98,
             "centre": [
-              0.496,
+              0.4015,
               0.5
             ]
           }
@@ -109,63 +109,6 @@
     }
   ],
   "elements": [
-    {
-      "type": "text",
-      "key": "lights",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.95,
-          0.2315
-        ]
-      },
-      "align": "right",
-      "colour": "INK2"
-    },
-    {
-      "type": "text",
-      "key": "night",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.05,
-          0.2315
-        ]
-      },
-      "align": "left",
-      "colour": "INK2"
-    },
-    {
-      "type": "text",
-      "key": "composite",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.95,
-          0.2824
-        ]
-      },
-      "align": "right",
-      "colour": "INK2"
-    },
-    {
-      "type": "text",
-      "key": "credit",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.95,
-          0.3333
-        ]
-      },
-      "align": "right",
-      "lines": [
-        "rendered from satellite data,",
-        "not a live view or a photograph"
-      ],
-      "leading": 1.25,
-      "colour": "INK2"
-    },
     {
       "type": "panel",
       "key": "panel",
@@ -201,6 +144,46 @@
         {
           "text": " that world would get",
           "cue": "would"
+        }
+      ]
+    },
+    {
+      "type": "disclosure",
+      "id": "disclosure",
+      "role": "floor",
+      "colour": "INK2",
+      "align": "left",
+      "at": {
+        "frame": [
+          0.05,
+          0.2056
+        ]
+      },
+      "leading": 1.3,
+      "lines": [
+        {
+          "key": "composite",
+          "shown": "composite built from satellite data,"
+        },
+        {
+          "key": "composite",
+          "shown": "not a live view"
+        },
+        {
+          "key": "lights",
+          "shown": "today's lights, for place only"
+        },
+        {
+          "key": "credit",
+          "shown": "rendered from satellite data,"
+        },
+        {
+          "key": "credit",
+          "shown": "not a live view or a photograph"
+        },
+        {
+          "key": "night",
+          "shown": "night side lightened"
         }
       ]
     }

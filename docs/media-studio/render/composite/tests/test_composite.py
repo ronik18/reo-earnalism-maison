@@ -57,7 +57,9 @@ def test_kit_constants_are_pinned():
     assert P.SAFE == (96, 54, 1824, 929)
     assert P.TAG_CLEAR == 40
     assert P.LEADING_MIN_EM == 0.25
-    assert P.CAP == {"hero": 104, "unit": 57, "label": 49, "key": 49, "note": 44, "eyebrow": 35, "tag": 42, "credit": 32}
+    assert {k: v for k, v in P.CAP.items() if k != "floor"} == {"hero": 104, "unit": 57, "label": 49, "key": 49, "note": 44,
+                                                                "eyebrow": 35, "tag": 42, "credit": 32}
+    assert P.CAP["floor"] == 26 and C.FLOOR_CAP == 26       # the look spec's credit floor, added by the compositor
     assert callable(G.load_params) and callable(RT.load_timing)
     params = G.load_params()
     for k in ("shadow", "bloom", "grain", "encode"):
@@ -129,13 +131,13 @@ def test_framing_on_every_frame(n):
     assert probs == [], probs[:5]
 
 
-def test_shot_18_is_held_and_refuses_to_build():
+def test_shot_18_is_rebuilt_but_not_accepted():
+    """The HOLD was lifted for the compositor only: the remaining reason (no independent re-review) is recorded."""
     spec = C.load(18)
-    assert spec["status"] == "HOLD" and len(spec["hold_reasons"]) >= 5 and spec["waits_for"]
-    probs = C.check(spec)
-    assert len(probs) == 1 and probs[0].startswith("HOLD:")
-    with pytest.raises(C.CompositeError, match="HOLD"):
-        C.run(18, stills=[0])
+    assert spec["status"] != "HOLD" and "NOT ACCEPTED" in spec["status"]
+    assert spec["hold_reasons"] and spec["waits_for"] == ["independent re-review of the rebuilt shot 18"]
+    assert spec["plates"][0]["source"] == "plates6/pl-05_0001.png"
+    assert C.check(spec) == []
 
 
 # ------------------------------------------------------------------ synthetic plates

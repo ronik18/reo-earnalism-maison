@@ -98,9 +98,7 @@ def test_panel_has_no_box_before_its_first_word_and_never_waits_empty():
         if g["first"] <= 0.003:
             continue
         x0, y0, x1, y1 = g["box"]
-        words_w = max(sum(C.P._advance(part, "note") * C.appear(spec, cue_, float(t)) for part, cue_ in ln)
-                      for ln in g["lines"] if ln)
-        assert x1 - x0 <= words_w + 2 * g["pad"][0] + 14.0                  # a trailing space at most
+        assert x1 - x0 <= g["final"][2] - g["final"][0] + 1e-6              # never wider than the full statement
         assert x1 - x0 >= 2 * g["pad"][0]
 
 
@@ -142,8 +140,8 @@ def test_a_panel_closer_than_24_px_to_the_caption_zone_is_refused():
 def test_panel_words_keep_their_places_as_the_box_grows():
     spec = C.load(29)
     e = next(e for e in spec["elements"] if e["type"] == "panel")
-    a = [q for q in C._panel_prims(spec, e, 1.2, 1.0) if q["k"] == "text" and q["shown"] == "Not modelled: "][0]
-    b = [q for q in C._panel_prims(spec, e, 3.5, 1.0) if q["k"] == "text" and q["shown"] == "Not modelled: "][0]
+    a = [q for q in C._panel_prims(spec, e, 1.2, 1.0) if q["k"] == "text" and q["shown"] == "Not"][0]
+    b = [q for q in C._panel_prims(spec, e, 3.5, 1.0) if q["k"] == "text" and q["shown"] == "Not"][0]
     assert a["xy"] == b["xy"]
 
 

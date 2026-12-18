@@ -40,7 +40,7 @@
             "t": 0.0,
             "zoom": 0.96,
             "centre": [
-              0.5,
+              0.4635,
               0.5
             ]
           },
@@ -48,7 +48,7 @@
             "t": "end",
             "zoom": 1.0,
             "centre": [
-              0.5,
+              0.4635,
               0.5
             ]
           }
@@ -67,12 +67,13 @@
       "to": {
         "frame": [
           0.8562,
-          0.1741
+          0.1485
         ]
       },
       "colour": "INK",
       "width": 3,
-      "cue": "label"
+      "cue": "label",
+      "label": "label"
     },
     {
       "type": "text",
@@ -81,7 +82,7 @@
       "at": {
         "frame": [
           0.95,
-          0.1185
+          0.0912
         ]
       },
       "align": "right",
@@ -94,23 +95,28 @@
       "cue": "label"
     },
     {
-      "type": "text",
-      "key": "credit",
-      "role": "credit",
+      "type": "disclosure",
+      "id": "disclosure",
+      "role": "floor",
+      "colour": "INK2",
+      "align": "left",
       "at": {
         "frame": [
-          0.95,
-          0.7454
+          0.05,
+          0.7907
         ]
       },
-      "align": "right",
+      "leading": 1.3,
       "lines": [
-        "rendered from",
-        "satellite data, not a",
-        "live view or a photograph"
-      ],
-      "leading": 1.25,
-      "colour": "INK2"
+        {
+          "key": "credit",
+          "shown": "rendered from satellite data,"
+        },
+        {
+          "key": "credit",
+          "shown": "not a live view or a photograph"
+        }
+      ]
     }
   ],
   "notes": "Push 0.96 to 1.00 of the plate fitted to the frame, constant rate, centred on the disc: the plate is never upsampled (scale at most 1.0 native on this 1920 plate); below 1.0 the frame shows the plate's own empty space past its edge (allowed only because every border pixel of the plate is black). The marker sits on the lit right limb at position angle 52 degrees and moves with the push. The label and the credit are wrapped into lines that join to the plan strings with single spaces; the credit sits in the lower right margin clear of the disc and above the caption zone.",

@@ -157,9 +157,9 @@ def test_the_credit_is_the_basis_string():
 def test_plate_record_matches_the_plan_and_the_earth_lane_shot_files():
     rec = CR.PLATE_RECORD
     assert {k for k, v in rec.items() if v.get("night_lightened")} == {"PL-5", "PL-9", "PL-10"}
-    assert {k for k, v in rec.items() if v.get("stars_invented")} == {"PL-7", "PL-8", "PL-11"}
+    assert {k for k, v in rec.items() if v.get("stars_invented")} == {"PL-11"}
     assert {k for k, v in rec.items() if v.get("lights_caption")} == {"PL-9", "PL-10"}
-    assert CR.CLOUDS_CAPTION_SHOTS == {23, 36, 56}
+    assert CR.CLOUDS_CAPTION_SHOTS == {23, 56}
     shots = HERE.parent / "shots"
     for pid, v in rec.items():
         f = json.loads((shots / f"pl-{int(pid[3:]):02d}.json").read_text(encoding="utf-8"))
@@ -180,9 +180,11 @@ def test_built_shots_carry_every_required_line(n):
 
 def test_a_shot_without_its_night_side_line_is_refused():
     spec = clone(spec_of(29))
-    spec["elements"] = [e for e in spec["elements"] if e.get("key") != "night"]
+    for e in spec["elements"]:
+        if e.get("type") == "disclosure":
+            e["lines"] = [ln for ln in e["lines"] if ln["key"] != "night"]
     probs = CR.credit_problems(spec)
-    assert probs and CR.NIGHT in probs[0]
+    assert probs and any(CR.NIGHT in p for p in probs)
 
 
 def test_the_short_credit_form_is_refused():
@@ -195,7 +197,7 @@ def test_the_short_credit_form_is_refused():
 def test_a_credit_that_only_appears_on_a_cue_is_refused():
     spec = clone(spec_of(31))
     for e in spec["elements"]:
-        if e.get("key") == "credit":
+        if e.get("type") == "disclosure":
             e["cue"] = "label"
     assert any("every frame" in p for p in CR.credit_problems(spec))
 
@@ -214,7 +216,7 @@ def test_rows_group_text_on_one_baseline():
 
 def test_more_than_five_lines_at_once_is_refused():
     prims = [_prim(100 + 50 * k, f"l{k}") for k in range(6)]
-    assert R.row_problems(prims, 1.0) and "6 text lines" in R.row_problems(prims, 1.0)[0]
+    assert R.row_problems(prims, 1.0) and "6 text rows" in R.row_problems(prims, 1.0)[0]
     assert R.row_problems(prims[:5], 1.0) == []
 
 

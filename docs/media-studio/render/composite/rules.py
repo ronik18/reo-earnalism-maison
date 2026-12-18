@@ -7,12 +7,26 @@ R1  The reading tail of a composited label is the compositor's own entrance plus
     forces it earlier; every forced move is written in the spec (`forced_moves`, `retime_log`) and in the manifest.
 R2  `--check` refuses (a) more than one new element in any 0.4 s, (b) a plate cut that is not on its anchor word, (c) a cue
     earlier than its word that has no recorded tail reason.
-R7  `--check` refuses more than five lines of text on screen at once, credit included. A line is one row of text, that is,
-    one baseline: strings set on one baseline with a clear gap between them are one row (the tag is a pill, not text).
+R7  `--check` refuses more than five rows of text on screen at once. A row is one baseline: strings set on one baseline with a
+    clear gap between them are one row (the tag is a pill, not text). The standing disclosure unit (credits.py) counts as ONE
+    item however many baselines it has (amendment 6 reading 10, revision 2).
+
+Fix pass 2 (independent re-review of 18 December 2026) adds, each with a test that a breaking spec is refused by `--check`:
+R2  (d) every cue's anchor and plan time are the plan row's own, read from plan v4 and not from the spec's copy of the row
+        (`anchor_problems`): a spec may not move a cut to another word; a '[t]' anchor is a time only where the plan row writes
+        '[t]' (at 0.0, or inside a measured pause of the shot);
+    (e) a cue is never later than its word (`late_problems`);
+    (f) a cue that shows text starts at least TAIL_TEXT before the end (`tail_problems`), after the forced moves;
+    (g) arrivals on one frame are one event only when they are one picture change: a plate cut with the words that come with it,
+        or the pieces of one statement (`simultaneous_problems`); and what a cue brings in is the text the plan row gives that cue
+        (`bound_text_problems`), so a whole statement cannot be moved onto its first cue.
+R6  one leader per label, one colour and width, starting at a feature (limb or place, never a frame point) and ending at its
+    label (`leader_problems`).
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +40,8 @@ ENTRANCE = RUN - LEAD    # 0.25 s: the compositor's own entrance
 READ_S = 1.5             # look spec 7: every required fact is fully visible for at least 1.5 s
 TAIL_TEXT = ENTRANCE + READ_S      # 1.75 s: the latest a text cue may start before the end of its shot
 TAIL_OTHER = RT.TAIL               # 0.5 s for a cue that shows no text (the vector lane's own value)
+ROOT = Path(__file__).resolve().parents[4]
+PLAN = ROOT / "docs/media-studio/flagship/earth-stops/direction-manifest-v4.md"
 FRAME_TOL = 0.5 / FPS + 1e-9       # a cut or cue within half a frame of its word is on the word
 EVENT_GAP = 0.4          # look spec 7: at most one new element in any 0.4 s
 MAX_LINES = 5            # amendment 6 reading 10
@@ -45,6 +61,8 @@ def bound_cues(spec: dict) -> dict:
         eid = e.get("id") or e.get("key")
         if e.get("cue"):
             out.setdefault(e["cue"], []).append(("element", eid))
+        for act in e.get("cue_text", {}):                  # the cut-away inset brings its captions on their own cues
+            out.setdefault(act, []).append(("element", eid))
         for pc in e.get("pieces", []):
             if pc.get("cue"):
                 out.setdefault(pc["cue"], []).append(("piece", eid))
@@ -61,6 +79,8 @@ def shows_text(spec: dict, action: str) -> bool:
         return True
     for e in spec.get("elements", []):
         if e.get("type") == "text" and e.get("cue") == action:
+            return True
+        if e.get("type") == "cutaway" and action in e.get("cue_text", {}):
             return True
         if e.get("type") == "panel" and (e.get("cue") == action or any(pc.get("cue") == action for pc in e.get("pieces", []))):
             return True
@@ -177,13 +197,6 @@ def events(spec: dict) -> list:
     return out
 
 
-def event_problems(spec: dict) -> list:
-    """R2(a): no more than one new element in any 0.4 s."""
-    ev = events(spec)
-    return [f"{a[1]} at {a[0]:.3f} s and {b[1]} at {b[0]:.3f} s: two new elements within {b[0] - a[0]:.2f} s (at most one in "
-            f"any {EVENT_GAP} s, look spec 7)" for a, b in zip(ev, ev[1:]) if b[0] - a[0] < EVENT_GAP - 1e-9]
-
-
 def cut_problems(spec: dict) -> list:
     """R2(b): a plate cut is on its anchor word (within half a frame)."""
     out = []
@@ -204,17 +217,177 @@ def cut_problems(spec: dict) -> list:
 # ------------------------------------------------------------------ R7: lines of text at once
 
 def text_rows(prims: list) -> list:
-    """Baselines (px) of the text on screen, one entry per row; the tag and text that has faded out are not counted."""
-    ys = sorted(float(p["xy"][1]) for p in prims
-                if p["k"] == "text" and p["key"] != "case_tag" and p["alpha"] >= VISIBLE)
+    """Baselines (px) of the text on screen, one entry per row; the tag and text that has faded out are not counted. The
+    disclosure unit (prims flagged "unit") counts as one item: one entry, however many baselines it spans."""
+    vis = [p for p in prims if p["k"] == "text" and p["key"] != "case_tag" and p["alpha"] >= VISIBLE]
+    ys = sorted(float(p["xy"][1]) for p in vis if not p.get("unit"))
     rows: list = []
     for y in ys:
         if rows and y - rows[-1] <= ROW_TOL:
             continue
         rows.append(y)
+    unit = [float(p["xy"][1]) for p in vis if p.get("unit")]
+    if unit:
+        rows.append(min(unit))
+    for p in prims:                                    # the cut-away inset sets three strings under its ball
+        if p["k"] == "cutaway" and p["alpha"] >= VISIBLE:
+            rows += [-1000.0 - 100 * j for j in range(3)]
     return rows
 
 
 def row_problems(prims: list, t: float) -> list:
     n = len(text_rows(prims))
-    return [f"t={t:.2f} {n} text lines on screen (at most {MAX_LINES}, credit included)"] if n > MAX_LINES else []
+    return [f"t={t:.2f} {n} text rows on screen (at most {MAX_LINES}; the disclosure unit counts as one)"] if n > MAX_LINES else []
+
+
+# ------------------------------------------------------------------ fix pass 2: the plan row's own cues
+
+def plan_row_cues(n: int, plan_path: Path = PLAN) -> list:
+    """[(plan seconds, anchor)] of shot n's cue column in plan v4's content table (the plan itself, not the spec's copy)."""
+    for line in plan_path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith(f"| {n} | T"):
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        return [(float(t), a.strip()) for t, a in re.findall(r"(\d+(?:\.\d+)?)\s*\[([^\]]+)\]", cols[5])]
+    raise KeyError(f"shot {n} has no row in {plan_path.name}")
+
+
+def has_pause(timing: dict, n: int) -> bool:
+    return any(p.get("shot") == n and float(p.get("measured_ms") or p.get("applied_ms") or 0) > 0 for p in timing.get("pauses", []))
+
+
+def anchor_problems(spec: dict, timing: dict | None = None, plan_path: Path = PLAN) -> list:
+    """R2(d): every cue is a cue of the plan row (same anchor at the same plan time, read from the plan file), and every cue of
+    the plan row is in the spec. A '[t]' anchor is a time only where the row writes '[t]'; after 0.0 it also needs a measured
+    pause of the shot in timing-v4."""
+    plan = plan_row_cues(int(spec["shot"]), plan_path)
+    got = [(round(float(c.get("t_plan", c["t"])), 3), str(c["anchor"]).strip()) for c in spec["cues"]]
+    out = []
+    for t, a in got:
+        if not any(abs(t - pt) < 0.05 and a == pa for pt, pa in plan):
+            word = "a time" if a == "t" else f"the word {a!r}"
+            out.append(f"cue at plan time {t} on {word} is not in the plan row's cue list {plan}: a spec may not move a cue "
+                       "to another word, and '[t]' is a time only where the row writes '[t]'")
+    for pt, pa in plan:
+        if not any(abs(t - pt) < 0.05 and a == pa for t, a in got):
+            out.append(f"the plan row's cue {pt} [{pa}] is missing from the spec")
+    if timing is not None:
+        for t, a in got:
+            if a == "t" and t > 0.05 and not has_pause(timing, int(spec["shot"])):
+                out.append(f"cue at {t} is anchored on '[t]' but shot {spec['shot']} has no measured pause in timing-v4")
+    return out
+
+
+def late_problems(spec: dict) -> list:
+    """R2(e): a cue is never later than its word."""
+    return [f"cue {c['action']!r} at {float(c['t']):.3f} s is later than its word {c['anchor']!r} ({c['word_t']:.3f} s, "
+            f"{float(c['t']) - c['word_t']:+.3f} s)" for c in spec["cues"]
+            if c.get("word_t") is not None and float(c["t"]) > c["word_t"] + FRAME_TOL]
+
+
+def tail_problems(spec: dict) -> list:
+    """R1/R2(f): a cue that shows text starts at least TAIL_TEXT before the end of the shot (a cue that shows none, TAIL_OTHER)."""
+    out = []
+    for c in spec["cues"]:
+        if c["action"] not in bound_cues(spec) and not c.get("text"):
+            continue
+        latest = latest_for(spec, c["action"])
+        if float(c["t"]) > latest + 1e-6:
+            out.append(f"cue {c['action']!r} at {float(c['t']):.3f} s leaves less than {tail_for(spec, c['action'])} s of "
+                       f"reading (latest {latest:.3f} s)")
+    return out
+
+
+def _norm_words(s: str) -> list:
+    return re.sub(r"[^a-z0-9' ]+", " ", s.lower()).split()
+
+
+def bound_text(spec: dict, action: str) -> str:
+    """The words that arrive on a cue: a text element's string, a panel piece's text."""
+    out = []
+    for e in spec.get("elements", []):
+        if e.get("type") == "text" and e.get("cue") == action:
+            out.append(spec["strings"][e["key"]])
+        if e.get("type") == "cutaway" and action in e.get("cue_text", {}):
+            out.append(spec["strings"][e["cue_text"][action]])
+        for pc in e.get("pieces", []):
+            if pc.get("cue") == action:
+                out.append(pc["text"])
+    return " ".join(out)
+
+
+def bound_text_problems(spec: dict) -> list:
+    """What a cue brings in is the text the plan row gives that cue (`text` on the cue), apart from the word 'and' that has no
+    cue of its own: a statement may not be moved onto an earlier cue, and a text may not arrive on a cue that shows none."""
+    out = []
+    for c in spec["cues"]:
+        got = _norm_words(bound_text(spec, c["action"]))
+        if got[:1] == ["and"]:
+            got = got[1:]
+        want = _norm_words(c.get("text", ""))
+        if got != want:
+            out.append(f"cue {c['action']!r} brings in {' '.join(got)!r} but the plan row gives it {c.get('text')!r}")
+    return out
+
+
+def simultaneous_problems(spec: dict) -> list:
+    """R2(a'): arrivals on one frame are one event only when they are one picture change: a plate cut with the words that come
+    with it, or the pieces of one statement. Two different elements arriving on one frame are two new elements."""
+    bound = bound_cues(spec)
+    alias = {e["id"]: e["label"] for e in spec.get("elements", []) if e.get("type") == "leader" and e.get("label")}
+    by_frame: dict = {}
+    for c in spec["cues"]:
+        if c["action"] in bound:
+            by_frame.setdefault(round(float(c["t"]) * FPS), []).append(c["action"])
+    out = []
+    for f, acts in sorted(by_frame.items()):
+        arrivals = [x for a in acts for x in bound[a]]
+        kinds = {k for k, _ in arrivals}
+        names = {alias.get(i, i) for k, i in arrivals if k != "plate"}      # a leader arrives with its label
+        if "plate" in kinds:
+            continue                                   # a cut and the words that come with it
+        if len(names) > 1:
+            out.append(f"frame {f} ({f / FPS:.3f} s): {sorted(map(str, names))} all arrive on one frame; that is "
+                       f"{len(names)} new elements, not one picture change")
+    return out
+
+
+def event_problems(spec: dict) -> list:
+    """R2(a): no more than one new element in any 0.4 s (and no unrelated arrivals on one frame)."""
+    ev = events(spec)
+    return [f"{a[1]} at {a[0]:.3f} s and {b[1]} at {b[0]:.3f} s: two new elements within {b[0] - a[0]:.2f} s (at most one in "
+            f"any {EVENT_GAP} s, look spec 7)" for a, b in zip(ev, ev[1:]) if b[0] - a[0] < EVENT_GAP - 1e-9] \
+        + simultaneous_problems(spec)
+
+
+# ------------------------------------------------------------------ fix pass 2: R6, the leader
+
+LEADER_COLOUR = "INK"
+LEADER_WIDTH = 3.0
+
+
+def leader_problems(spec: dict) -> list:
+    """R6, as the first review wrote it: one continuous stroke, one colour (INK) and width (3 px), attached at the feature the
+    label names (a position on the limb or a place on the globe, never a bare frame point) and running to its label; one
+    leader per label, no separate tick or marker."""
+    out = []
+    labels = {e["key"] for e in spec["elements"] if e["type"] == "text"}
+    seen: list = []
+    for e in spec["elements"]:
+        if e["type"] in ("limb_marker", "geo_marker"):
+            out.append(f"{e.get('id')}: a separate marker is not allowed beside a leader (R6: one continuous stroke)")
+        if e["type"] != "leader":
+            continue
+        if e.get("colour", LEADER_COLOUR) != LEADER_COLOUR or float(e.get("width", LEADER_WIDTH)) != LEADER_WIDTH:
+            out.append(f"leader {e['id']!r}: colour {e.get('colour')!r} width {e.get('width')!r}; a leader is {LEADER_COLOUR} "
+                       f"and {LEADER_WIDTH:g} px")
+        if "limb" not in e["from"] and "geo" not in e["from"]:
+            out.append(f"leader {e['id']!r} starts at {e['from']}: a leader starts at a feature (limb or place), not a frame point")
+        if e.get("label") not in labels:
+            out.append(f"leader {e['id']!r} names no label of the shot (`label`: one of {sorted(labels)})")
+        elif e["label"] in seen:
+            out.append(f"label {e['label']!r} has two leaders")
+        seen.append(e.get("label"))
+        if "limb" in e["from"] and not 0.0 < float(e["from"].get("band", 0.0)) < 1.0:
+            out.append(f"leader {e['id']!r}: a limb feature is reached inside the atmosphere band (`band` between 0 and 1)")
+    return out

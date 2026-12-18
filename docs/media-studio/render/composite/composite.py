@@ -62,6 +62,12 @@ LEAD = RU.LEAD         # a label starts to fade in this long before its cue ...
 RUN = RU.RUN           # ... and takes this long, so it is full 0.25 s after the cue (brief; vector lane LEAD)
 CAPTION_TOP = RU.CAPTION_TOP   # look spec 2: rows 929 to 1079 are the viewer caption zone
 SAFE = P.SAFE
+# The look spec's credit floor (section 4): 2.4 per cent of the frame height, 26 px cap, Inter Regular. The kit's `credit` role is
+# larger (32 px); the disclosure unit is set at the floor, so the role is added to the kit's tables here (this process only; the
+# vector lane's file is not touched). tests/test_composite.py pins the kit's own eight roles and this ninth.
+FLOOR_CAP = 26
+P.FACE.setdefault("floor", "Inter-Regular.otf")
+P.CAP.setdefault("floor", FLOOR_CAP)
 MAX_STATIC_S = 5.6     # plan table 2: longest gap between counted changes
 NATIVE_LIMIT = 1.0     # never above 1.0 native scale on a plate of 3840 px or more
 FINAL_PLATE_W = 3840
@@ -120,13 +126,21 @@ def validate(spec: dict) -> list:
             out.append(f"element {e.get('id') or e.get('key')}: dim needs a cue of the spec and an alpha in [0, 1)")
         if e.get("key") and e["key"] not in spec.get("strings", {}):
             out.append(f"element {e.get('id')}: key {e['key']!r} has no string")
-        if e.get("lines"):
+        if e.get("lines") and e.get("type") != "disclosure":
             joined = " ".join(e["lines"])
             if joined != spec["strings"].get(e["key"]):
                 out.append(f"element {e['key']}: lines {e['lines']!r} do not join to the plan string")
         for pc in e.get("pieces", []):
             if pc.get("cue") and pc["cue"] not in actions:
                 out.append(f"panel piece {pc['text']!r}: cue {pc['cue']!r} is not a cue of the spec")
+        if e.get("type") == "disclosure":
+            for ln in e.get("lines", []):
+                if ln.get("key") not in spec.get("strings", {}) or ln["shown"] not in spec["strings"][ln["key"]]:
+                    out.append(f"disclosure line {ln.get('shown')!r}: not part of string {ln.get('key')!r}")
+            for k in {ln["key"] for ln in e.get("lines", [])}:
+                joined = " ".join(ln["shown"] for ln in e["lines"] if ln["key"] == k)
+                if joined != spec["strings"].get(k):
+                    out.append(f"disclosure lines of {k!r} join to {joined!r}, not the plan string")
         if e.get("type") == "panel":
             joined = "".join(pc["text"] for pc in e["pieces"])
             if joined.replace("\n", " ") != spec["strings"][e["key"]]:
@@ -164,11 +178,11 @@ def key_time(spec, k) -> float:
     return cue_time(spec, k)
 
 
-def appear(spec, action, t) -> float:
+def appear(spec, action, t, offset: float = 0.0) -> float:
     tc = cue_time(spec, action)
     if tc is None:
         return 1.0
-    return P.ease((t - (tc - LEAD)) / RUN)
+    return P.ease((t - (tc + offset - LEAD)) / RUN)
 
 
 def visible_alpha(spec, e, t) -> float:
@@ -176,7 +190,7 @@ def visible_alpha(spec, e, t) -> float:
     that stays on screen but steps back while the next one is read; amendment 6 reading 10)."""
     a = appear(spec, e.get("cue"), t)
     if e.get("out"):
-        a *= 1.0 - appear(spec, e["out"], t)
+        a *= 1.0 - appear(spec, e["out"], t, float(e.get("out_offset", 0.0)))
     if e.get("dim"):
         a *= 1.0 - (1.0 - float(e["dim"]["alpha"])) * appear(spec, e["dim"]["cue"], t)
     return a
@@ -381,42 +395,69 @@ def panel_lines(e) -> list:
     return lines
 
 
+WIPE_PX = 24.0     # a word shows only once the box edge is past its end, and fades in over this much more box travel
+
+
+def _groups(ln, spec) -> list:
+    """Consecutive parts of one line that arrive on one cue, or on cues that fall on one frame (after a forced move two cues
+    can share a frame): [(cue, [parts])]. They wipe in as one."""
+    out = []
+    key = lambda c: None if c is None else round(cue_time(spec, c) * FPS)
+    for part, cue in ln:
+        if out and key(out[-1][0]) == key(cue):
+            out[-1][1].append(part)
+        else:
+            out.append((cue, [part]))
+    return out
+
+
+def _group_width(parts, role, last_in_line) -> float:
+    w = sum(P._advance(p_, role) for p_ in parts)
+    if last_in_line:
+        w -= P._advance(parts[-1], role) - P._advance(parts[-1].rstrip(), role)
+    return w
+
+
 def panel_geometry(spec, e, t) -> dict:
-    """A panel grows with its words: top-left fixed at e["at"]["frame"], width = the widest line of the words that have
-    arrived (each counted by how far its fade has come, so the box and the words move together), height = the lines that have
-    started. No box exists before its first word and none waits empty (29-M1; amendment 6 reading 3)."""
+    """A panel grows with its words: top-left fixed at e["at"]["frame"]; per line the box is as wide as the words that have
+    arrived. With a box (opacity above 0) the box LEADS the words (29-N3): a group of pieces that arrive on one cue wipes in
+    with the box edge, the box edge travelling the group's width plus WIPE_PX while each word shows only once the edge has
+    passed its end, so every visible glyph lies inside the box on every frame and no box edge cuts a word. Without a box the
+    group simply fades in. No box exists before its first word and none waits empty (29-M1; amendment 6 reading 3)."""
     role = e.get("role", "note")
     cap = P.CAP[role]
     lead = cap / 0.727 * 1.22
     pad_x = float(e.get("pad", 0.024)) * W
     pad_y = float(e.get("pad_y", 34))
+    wipe = float(e.get("opacity", 0.86)) > 0
     x0, y0 = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     lines = panel_lines(e)
-    widths, vis = [], []
+    widths, vis, full = [], [], []
     for ln in lines:
-        w = 0.0
-        last = None
-        for part, cue in ln:
+        w, fw = 0.0, 0.0
+        gs = _groups(ln, spec)
+        for gi, (cue, parts) in enumerate(gs):
+            gw = _group_width(parts, role, gi == len(gs) - 1)
             a = appear(spec, cue, t)
-            w += P._advance(part, role) * a
             if a > 0.003:
-                last = (part, a)
-        if last:
-            w -= (P._advance(last[0], role) - P._advance(last[0].rstrip(), role)) * last[1]
+                w = max(w, fw + (min(gw, a * (gw + WIPE_PX)) if wipe else gw * a))     # the group sits after the FULL widths before it
+            fw += gw
         widths.append(w)
+        full.append(fw)
         vis.append(max((appear(spec, cue, t) for _, cue in ln), default=0.0))
     first = vis[0] if vis else 0.0
     n_vis = max(sum(vis), 1e-9)
     h = 2 * pad_y + cap + max(n_vis - 1.0, 0.0) * lead
     w = 2 * pad_x + max(widths)
-    full_w = 2 * pad_x + max(sum(P._advance(part, role) for part, _ in ln) - (P._advance(ln[-1][0], role) - P._advance(ln[-1][0].rstrip(), role)) for ln in lines if ln)
+    full_w = 2 * pad_x + max(full)
     full_h = 2 * pad_y + cap + (len(lines) - 1) * lead
     return {"box": (x0, y0, x0 + w, y0 + h), "final": (x0, y0, x0 + full_w, y0 + full_h), "lines": lines, "lead": lead,
-            "pad": (pad_x, pad_y), "first": first, "cap": cap}
+            "pad": (pad_x, pad_y), "first": first, "cap": cap, "wipe": wipe}
 
 
 def _panel_prims(spec, e, t, alpha):
-    """Lower-third panel: a dark rounded plate that grows with its words, which arrive piece by piece on their cues."""
+    """Lower-third panel: a dark rounded plate that grows with its words, which arrive group by group on their cues, each group
+    word by word behind the box edge (or fading in, where there is no box)."""
     g = panel_geometry(spec, e, t)
     role = e.get("role", "note")
     x0, y0, x1, y1 = g["box"]
@@ -426,12 +467,49 @@ def _panel_prims(spec, e, t, alpha):
     for li, ln in enumerate(g["lines"]):
         x = x0 + g["pad"][0]
         base = y0 + g["pad"][1] + g["cap"] + li * g["lead"]
-        for part, cue in ln:
-            a = alpha * appear(spec, cue, t)
-            out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part,
-                        "role": role, "xy": (x, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(a),
-                        "align": "left", "panel": True, "piece": True})
-            x += P._advance(part, role)
+        gs = _groups(ln, spec)
+        for gi, (cue, parts) in enumerate(gs):
+            a = appear(spec, cue, t)
+            gw = _group_width(parts, role, gi == len(gs) - 1)
+            text = "".join(parts)
+            if not g["wipe"]:
+                for part in parts:
+                    out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part, "role": role,
+                                "xy": (x, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * a),
+                                "align": "left", "panel": True, "piece": True})
+                    x += P._advance(part, role)
+                continue
+            edge = a * (gw + WIPE_PX)
+            pos = 0
+            for word in text.split(" "):
+                if word:
+                    wx = P._advance(text[:pos], role)
+                    wend = P._advance(text[:pos + len(word)], role)
+                    k = min(1.0, max(0.0, (edge - wend) / WIPE_PX)) if a < 1.0 else 1.0
+                    out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": word, "role": role,
+                                "xy": (x + wx, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * k),
+                                "align": "left", "panel": True, "piece": True, "wipe_end": x + wend})
+                pos += len(word) + 1
+            x += P._advance(text, role)
+    return out
+
+
+def _unit_prims(spec, e, alpha):
+    """The standing disclosure unit: every line at one role (the credit floor), one alignment, one block. Lines of different
+    strings are set apart by a small gap so the block reads as a few statements, not one run of text."""
+    role = e.get("role", "floor")
+    col = COLOURS[e.get("colour", "INK2")]
+    x, y = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    lead = P.CAP[role] / 0.727 * float(e.get("leading", 1.3))
+    gap = float(e.get("group_gap", 14))
+    out, last = [], None
+    for k, ln in enumerate(e["lines"]):
+        if last is not None and ln["key"] != last:
+            y += gap
+        last = ln["key"]
+        out.append({"k": "text", "key": ln["key"], "text": spec["strings"][ln["key"]], "shown": ln["shown"], "role": role,
+                    "xy": (x, y + k * lead), "colour": col, "alpha": float(alpha), "align": e.get("align", "left"),
+                    "line_of": len(e["lines"]), "panel": False, "unit": True})
     return out
 
 
@@ -479,6 +557,48 @@ def _section_prims(spec, e, t, alpha):
     return out
 
 
+CUTAWAY_PLAN = {"section": "section", "rock": "mantle", "dial": "spin", "bulge": "bulge", "shrink": "eased", "slow": "if",
+                "fall": "slowly", "pace": "keep", "round": "round"}      # the spec's cue action -> the kit's plan-row anchor
+CUTAWAY_FADE = 1.6                                                       # the kit's last move, 'round' + 1.6 s
+
+
+def cutaway_plan_time(spec, t: float) -> float:
+    """The cut-away kit runs on plan-row seconds; the compositor's cues are re-timed to the words. A piecewise-linear map
+    sends each re-timed cue time to its plan time, so every change in the inset starts on its own cue and no sooner."""
+    import numpy as np
+    import cutaway as CW
+    xs, ys = [0.0], [0.0]
+    for act, anchor in CUTAWAY_PLAN.items():
+        ct = cue_time(spec, act)
+        if ct is None or anchor not in CW.CUE or act == "section":
+            continue
+        if ct > xs[-1] + 1e-6 and CW.CUE[anchor] > ys[-1]:
+            xs.append(float(ct))
+            ys.append(float(CW.CUE[anchor]))
+    xs.append(xs[-1] + CUTAWAY_FADE)                 # the last move's own length, at the plan's rate
+    ys.append(ys[-1] + CUTAWAY_FADE)
+    xs.append(xs[-1] + 60.0)
+    ys.append(ys[-1] + 60.0)
+    return float(np.interp(t, xs, ys))
+
+
+def cutaway_box(e) -> tuple:
+    """Ink box of the inset (px): the ball and the widest caption, the dial at the top, the last caption's descenders."""
+    import cutaway as CW
+    w = int(e["width"])
+    L = CW.section_layout(w)
+    cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    x0, y0 = cx - L["c"][0], cy - L["c"][1]
+    half = 0.4615 * w
+    return (cx - half, y0, cx + half, y0 + L["h"])
+
+
+def _cutaway_prims(spec, e, t, alpha):
+    cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+    return [{"k": "cutaway", "name": e["id"], "c": (cx, cy), "width": int(e["width"]), "t_plan": cutaway_plan_time(spec, t),
+             "alpha": float(alpha), "box": cutaway_box(e)}]
+
+
 def leader_prims(spec, e, alpha, view, cam, band_px=0.0):
     """One leader: a single continuous stroke of one colour and width from the named feature to the label. A feature on the
     limb is reached at its atmosphere band (`"band": 0.5` is the middle of the band measured on the plate), so the stroke
@@ -499,6 +619,8 @@ def scene(spec: dict, t: float, view: View, cam, plate=None, i: int = 0) -> list
             prims += _text_prims(spec, e, a, view, cam)
         elif typ == "panel":
             prims += _panel_prims(spec, e, t, a)
+        elif typ == "disclosure":
+            prims += _unit_prims(spec, e, a)
         elif typ == "geo_marker":
             prims.append(P.D(_xy({"geo": e["geo"]}, view, cam), float(e.get("r", 6)), COLOURS[e.get("colour", "INK")], a,
                              0.4, name=e["id"]))
@@ -511,6 +633,8 @@ def scene(spec: dict, t: float, view: View, cam, plate=None, i: int = 0) -> list
             prims += _dial_prims(spec, e, t, a)
         elif typ == "section":
             prims += _section_prims(spec, e, t, a)
+        elif typ == "cutaway":
+            prims += _cutaway_prims(spec, e, t, a)
         else:
             raise CompositeError(f"unknown element type {typ}")
     return prims
@@ -539,6 +663,21 @@ def draw_special(lay: P.Layer, p: dict):
         return
     if p["k"] == "inset":
         tile, (x0, y0) = section_tile(p)
+        lay.marks.alpha_composite(tile, dest=(2 * x0, 2 * y0))
+        return
+    if p["k"] == "cutaway":
+        import cutaway as CW
+        w = p["width"]
+        L = CW.section_layout(w)
+        rgba = CW.section_inset(width=w, t=p["t_plan"])              # straight RGBA, uint8
+        a = rgba[..., 3:4].astype(np.float32) / 255 * min(p["alpha"], 1.0)
+        pm = np.concatenate([rgba[..., :3].astype(np.float32) / 255 * a, a], axis=2)
+        pm2 = np.stack([np.array(Image.fromarray(pm[..., c], "F").resize((2 * pm.shape[1], 2 * pm.shape[0]), Image.BICUBIC))
+                        for c in range(4)], axis=2)
+        a2 = np.clip(pm2[..., 3:4], 0, 1)
+        col = np.where(a2 > 1e-6, pm2[..., :3] / np.maximum(a2, 1e-6), 0)
+        tile = Image.fromarray((np.concatenate([np.clip(col, 0, 1), a2], axis=2) * 255 + 0.5).astype(np.uint8), "RGBA")
+        x0, y0 = int(round(p["c"][0] - L["c"][0])), int(round(p["c"][1] - L["c"][1]))
         lay.marks.alpha_composite(tile, dest=(2 * x0, 2 * y0))
 
 
@@ -616,9 +755,9 @@ def _dashed_circle(c, r, n=96):
 
 def overlay_layers(spec, prims, params):
     lay = P.Layer()
-    order = sorted(prims, key=lambda p: 0 if p["k"] in ("panel", "inset") else 1)
+    order = sorted(prims, key=lambda p: 0 if p["k"] in ("panel", "inset", "cutaway") else 1)
     for p in order:
-        if p["k"] in ("panel", "inset"):
+        if p["k"] in ("panel", "inset", "cutaway"):
             draw_special(lay, p)
             continue
         if p["k"] == "text" and p["key"] == "case_tag":
@@ -700,6 +839,8 @@ def framing_problems(spec, t, cams=None) -> list:
         elif q["k"] == "inset":
             (x, y), r = q["c"], q["r"]
             b = (x - r, y - r, x + r, y + r)
+        elif q["k"] == "cutaway":
+            b = q["box"]
         elif q["k"] == "text":
             b = text_box(q)
             texts.append((b, q))
@@ -767,9 +908,141 @@ def shown_strings(spec, t, cams=None) -> set:
     return {q["text"] for q in scene(spec, t, view, cams[k], p, int(round(t * FPS))) if q["k"] == "text" and q["alpha"] > 0.02}
 
 
+# ------------------------------------------------------------------ the disclosure unit: what lies under it (fix pass 2)
+
+CLEAR_PX = 24             # a credit line keeps this far from the planet (its limb, lit face, city lights, crescent)
+CONTRAST_MIN = 4.5        # WCAG, against the brightest 1 per cent of what lies under the line and its clearance
+GRID = 3                  # px between samples of the plate under a line
+LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
+
+
+def _lin(c):
+    c = np.asarray(c, np.float32)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def rel_lum(rgb):
+    return _lin(rgb) @ LUMA
+
+
+def plate_under(p: dict, i: int, view: View, box):
+    """The moved plate under a screen box, sampled every GRID px (bilinear on the plate itself, black beyond its edge):
+    (rgb float samples, plate-normalised u, v of each sample)."""
+    rgb = _plate_rgb(str(plate_frame_path(p, i)))
+    ph, pw = rgb.shape[:2]
+    x0, y0 = max(0, int(math.floor(box[0]))), max(0, int(math.floor(box[1])))
+    x1, y1 = min(W, int(math.ceil(box[2]))), min(H, int(math.ceil(box[3])))
+    X, Y = np.meshgrid(np.arange(x0, x1 + 1, GRID) + 0.5, np.arange(y0, y1 + 1, GRID) + 0.5)
+    u, v = view.to_plate(X, Y)
+    px, py = u * pw - 0.5, v * ph - 0.5
+    ok = (px >= 0) & (px <= pw - 1) & (py >= 0) & (py <= ph - 1)
+    ix, iy = np.clip(np.floor(px).astype(int), 0, pw - 2), np.clip(np.floor(py).astype(int), 0, ph - 2)
+    fx, fy = (px - ix)[..., None], (py - iy)[..., None]
+    out = (rgb[iy, ix] * (1 - fx) * (1 - fy) + rgb[iy, ix + 1] * fx * (1 - fy) + rgb[iy + 1, ix] * (1 - fx) * fy
+           + rgb[iy + 1, ix + 1] * fx * fy)
+    out[~ok] = 0.0
+    return out, u, v
+
+
+def unit_frame_report(spec: dict, i: int, cams=None) -> dict:
+    """What lies under the disclosure unit at frame i: planet pixels (within CLEAR_PX of any unit line), and the contrast of the
+    unit's ink against the plate there."""
+    cams = cams or cameras(spec)
+    t = i / FPS
+    k = active_plate(spec, t)
+    p = spec["plates"][k]
+    info = plate_info(p, i)
+    view = View(info["w"], info["h"], *move_at(p, spec, t))
+    prims = [q for q in scene(spec, t, view, cams[k], p, i) if q["k"] == "text" and q.get("unit")]
+    if not prims:
+        return {"frame": i, "plate": p["id"], "lines": 0, "alpha_min": 0.0, "planet_px": 0, "contrast": None}
+    boxes = [text_box(q) for q in prims]
+    planet, lb_max = 0, 0.0
+    for b in boxes:
+        g = (b[0] - CLEAR_PX, b[1] - CLEAR_PX, b[2] + CLEAR_PX, b[3] + CLEAR_PX)
+        rgb, u, v = plate_under(p, i, view, g)
+        gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(g[0]))), min(W, int(math.ceil(g[2]))) + 1, GRID) + 0.5,
+                             np.arange(max(0, int(math.floor(g[1]))), min(H, int(math.ceil(g[3]))) + 1, GRID) + 0.5)
+        dist = np.hypot(np.maximum(np.maximum(b[0] - gx, gx - b[2]), 0), np.maximum(np.maximum(b[1] - gy, gy - b[3]), 0))
+        planet += int((cams[k].hit(u, v) & (dist < CLEAR_PX)).sum())
+        lb_max = max(lb_max, float(np.percentile(rel_lum(rgb).ravel(), 99)))
+    lt = float(rel_lum(np.array(P.hexrgb(prims[0]["colour"]), np.float32) / 255))
+    hi, lo = max(lt, lb_max), min(lt, lb_max)
+    return {"frame": i, "plate": p["id"], "lines": len(prims), "alpha_min": min(q["alpha"] for q in prims),
+            "planet_px": planet, "contrast": round((hi + 0.05) / (lo + 0.05), 2),
+            "box": tuple(round(v) for v in (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes),
+                                            max(b[3] for b in boxes)))}
+
+
+def disclosure_problems(spec: dict, cams=None, frames=None) -> list:
+    """R5 and the disclosure-layout rule, measured on every frame of every plate of the shot: every required credit line is
+    on screen at full alpha, with contrast of 4.5 or more, and nothing of the planet (its limb, lit face, city lights or
+    crescent) lies within CLEAR_PX of any line of the unit."""
+    cams = cams or cameras(spec)
+    req = CR.required_lines(spec)
+    out = []
+    flagged: set = set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        shown = {}
+        for q in scene(spec, t, view, cams[k], p, i):
+            if q["k"] == "text" and q.get("unit"):
+                shown.setdefault(q["text"], []).append(q["alpha"])
+        for need in req:
+            a = shown.get(need)
+            if not a or min(a) < 0.98:
+                if (need, "alpha") not in flagged:
+                    flagged.add((need, "alpha"))
+                    out.append(f"t={t:.2f} (frame {i}, {p['id']}) credit line {need!r} is "
+                               f"{'missing' if not a else f'dimmed to alpha {min(a):.2f}'}: every required line is fully "
+                               "visible on every plate for the whole shot")
+        r = unit_frame_report(spec, i, cams)
+        if r["planet_px"] and ("planet", p["id"]) not in flagged:
+            flagged.add(("planet", p["id"]))
+            out.append(f"t={t:.2f} (frame {i}, {p['id']}) the disclosure unit {r['box']} has {r['planet_px']} sample points of the "
+                       f"planet within {CLEAR_PX} px: it must lie in empty sky or beyond the limb, clear of the lit face, "
+                       "city lights and the crescent")
+        if r["contrast"] is not None and r["contrast"] < CONTRAST_MIN and ("contrast", p["id"]) not in flagged:
+            flagged.add(("contrast", p["id"]))
+            out.append(f"t={t:.2f} (frame {i}, {p['id']}) the disclosure unit has contrast {r['contrast']} (at least {CONTRAST_MIN})")
+    return out
+
+
+def leader_attach_problems(spec: dict, cams=None, every: int = 6) -> list:
+    """R6: the leader ends at its label (within 30 px of one of the label's lines) on the frames where it is visible."""
+    cams = cams or cameras(spec)
+    out = []
+    for i in list(range(0, int(spec["frames"]), every)) + [int(spec["frames"]) - 1]:
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        prims = scene(spec, t, view, cams[k], p, i)
+        for e in spec["elements"]:
+            if e["type"] != "leader":
+                continue
+            ld = next((q for q in prims if q.get("name") == e["id"]), None)
+            if ld is None or ld["alpha"] < 0.5:
+                continue
+            lab = [text_box(q) for q in prims if q["k"] == "text" and q["key"] == e["label"] and q["alpha"] > 0.5]
+            ex, ey = ld["pts"][-1]
+            d = min((max(b[0] - ex, 0, ex - b[2]) ** 2 + max(b[1] - ey, 0, ey - b[3]) ** 2) ** 0.5 for b in lab) if lab else 1e9
+            if d > 30:
+                out.append(f"t={t:.2f} leader {e['id']!r} ends {d:.0f} px from its label {e['label']!r} (at most 30)")
+                break
+    return out
+
+
 def rule_problems(spec) -> list:
-    """The reading rules that need no plate: R2 (events, cuts, early cues) and R5 (credits)."""
-    return RU.event_problems(spec) + RU.cut_problems(spec) + RU.cue_problems(spec) + CR.credit_problems(spec)
+    """The reading rules that need no plate: R2 (events, cuts, early and late cues, the plan row's own anchors), R5 (credits) and R6."""
+    return (RU.event_problems(spec) + RU.cut_problems(spec) + RU.cue_problems(spec) + RU.late_problems(spec)
+            + RU.tail_problems(spec) + RU.bound_text_problems(spec)
+            + RU.anchor_problems(spec, RT.load_timing(TIMING)) + CR.credit_problems(spec) + RU.leader_problems(spec))
 
 
 def check(spec) -> list:
@@ -792,6 +1065,8 @@ def check(spec) -> list:
     for i in range(int(spec["frames"])):
         errs += framing_problems(spec, i / FPS, cams)
     errs += line_problems(spec, cams)
+    if not [e for e in errs if "disclosure unit" in e and "exactly one" in e]:
+        errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams)
     return errs
 
 
@@ -868,6 +1143,66 @@ def encode_frames(frames, nf: int, path: Path, encoder: str = DEFAULT_ENCODER):
     return path
 
 
+_BOX_CONTAINERS = {b"moov", b"trak", b"mdia", b"minf", b"stbl"}
+
+
+def _atoms(data, start, end):
+    pos = start
+    while pos + 8 <= end:
+        size = int.from_bytes(data[pos:pos + 4], "big")
+        typ = bytes(data[pos + 4:pos + 8])
+        if size < 8:
+            return
+        yield pos, size, typ
+        pos += size
+
+
+def _find_colr(data, start, end, ancestors, parent=None):
+    for pos, size, typ in _atoms(data, start, end):
+        if typ == b"colr":
+            return ancestors + [(pos, size, typ)]
+        sub = None
+        if typ in _BOX_CONTAINERS:
+            sub = _find_colr(data, pos + 8, pos + size, ancestors + [(pos, size, typ)], typ)
+        elif typ == b"stsd":
+            sub = _find_colr(data, pos + 16, pos + size, ancestors + [(pos, size, typ)], typ)
+        elif parent == b"stsd":                       # a video sample entry: 78 bytes of its own header, then its atoms
+            sub = _find_colr(data, pos + 8 + 78, pos + size, ancestors + [(pos, size, typ)], b"entry")
+        if sub:
+            return sub
+    return None
+
+
+def tag_colr_range(path: Path, full_range: bool = False) -> dict:
+    """ffmpeg's mov muxer writes the QuickTime `nclc` colour atom, which names primaries, transfer and matrix but has no range
+    (ffprobe: color_range unknown). Rewrite it as the `nclx` atom with the range flag set to limited ('tv') range, and grow
+    the atoms around it by the one extra byte. Only done where the movie box follows the media data (no chunk offset moves)."""
+    data = bytearray(Path(path).read_bytes())
+    chain = _find_colr(data, 0, len(data), [])
+    if not chain:
+        raise CompositeError(f"{path}: no colr atom to tag")
+    pos, size, _ = chain[-1]
+    if bytes(data[pos + 8:pos + 12]) != b"nclc":
+        return {"colr": bytes(data[pos + 8:pos + 12]).decode(), "changed": False}
+    mdat = [q for q, _, t in _atoms(data, 0, len(data)) if t == b"mdat"]
+    if not mdat or mdat[0] > chain[0][0]:
+        raise CompositeError(f"{path}: the movie box comes before the media data; refusing to move the chunk offsets")
+    prim, trc, mat = data[pos + 12:pos + 14], data[pos + 14:pos + 16], data[pos + 16:pos + 18]
+    new = (19).to_bytes(4, "big") + b"colr" + b"nclx" + bytes(prim) + bytes(trc) + bytes(mat) + bytes([0x80 if full_range else 0x00])
+    data[pos:pos + size] = new
+    for apos, asize, _ in chain[:-1]:
+        data[apos:apos + 4] = (asize + 1).to_bytes(4, "big")
+    Path(path).write_bytes(bytes(data))
+    return {"colr": "nclx", "range": "pc" if full_range else "tv", "changed": True}
+
+
+def probe_colour(path: Path) -> dict:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=pix_fmt,color_range,color_space,color_transfer,color_primaries", "-of", "json", str(path)],
+                       capture_output=True, text=True).stdout
+    return json.loads(r)["streams"][0]
+
+
 def run(n: int, out_dir: Path = OUT, stills=None, encoder: str = DEFAULT_ENCODER) -> Path | list:
     spec = load(n)
     errs = check(spec)
@@ -887,9 +1222,11 @@ def run(n: int, out_dir: Path = OUT, stills=None, encoder: str = DEFAULT_ENCODER
         return written
     path = out_dir / f"shot-{n:02d}.{ENCODERS[encoder]['ext']}"
     encode_frames((render_frame(spec, params, i, cams) for i in range(nf)), nf, path, encoder)
+    tagged = tag_colr_range(path) if ENCODERS[encoder]["ext"] == "mov" else None
     wall = time.time() - t0
     m = manifest(spec, path, wall, nf)
-    m["encoder"] = {"name": encoder, "ffmpeg_args": ENCODERS[encoder]["args"], "dither": "TPDF +-1 level on the 8-bit conversion (to_u8)"}
+    m["encoder"] = {"name": encoder, "ffmpeg_args": ENCODERS[encoder]["args"], "dither": "TPDF +-1 level on the 8-bit conversion (to_u8)",
+                    "colour_atom": tagged, "colour_probe": probe_colour(path)}
     (out_dir / f"shot-{n:02d}.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
     return path
 

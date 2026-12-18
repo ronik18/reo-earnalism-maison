@@ -1,0 +1,294 @@
+"""Fix pass 2 (independent re-review of 18 December 2026): each rule has a test that a breaking spec is refused by the check."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+import composite as C           # noqa: E402
+import credits as CR            # noqa: E402
+import rules as R               # noqa: E402
+
+BUILT = (31, 29, 53)
+
+
+def clone(x):
+    return json.loads(json.dumps(x))
+
+
+def cue(spec, action):
+    return next(c for c in spec["cues"] if c["action"] == action)
+
+
+def unit(spec):
+    return next(e for e in spec["elements"] if e.get("type") == "disclosure")
+
+
+# ------------------------------------------------------------------ R2: anchors are the plan row's own
+
+@pytest.mark.parametrize("n", BUILT)
+def test_built_shots_match_the_plan_rows_cue_lists(n):
+    spec = C.load(n)
+    assert R.anchor_problems(spec, C.RT.load_timing(C.TIMING)) == []
+    assert R.late_problems(spec) == [] and R.tail_problems(spec) == [] and R.bound_text_problems(spec) == []
+
+
+def test_the_plan_row_is_read_from_the_plan_not_from_the_spec():
+    assert R.plan_row_cues(29) == [(0.0, "nothing"), (2.8, "hot"), (3.6, "how"), (4.0, "cold"), (5.2, "would")]
+    assert R.plan_row_cues(31) == [(0.0, "t"), (1.2, "earth")]
+
+
+def test_a_cut_moved_to_another_word_is_refused():
+    raw = C.load_raw(29)
+    raw["cues"][2]["anchor"] = "hot"            # the first proof's High defect: the night side under "hot"
+    raw["plan_row"] = raw["plan_row"].replace("3.6 [how]", "3.6 [hot]")          # the spec's own copy of the row cannot save it
+    spec = C.RU.retime_spec(raw, C.RT.load_timing(C.TIMING), "x", "timing-v4.json")
+    probs = R.anchor_problems(spec)
+    assert probs and any("not in the plan row" in p for p in probs) and any("missing" in p for p in probs)
+    assert any("not in the plan row" in p for p in C.rule_problems(spec))
+
+
+def test_a_label_moved_to_another_word_is_refused():
+    raw = C.load_raw(31)
+    raw["cues"][1]["anchor"] = "moon"
+    assert R.anchor_problems(raw)
+
+
+def test_a_t_anchor_is_a_time_only_where_the_plan_row_writes_t():
+    raw = C.load_raw(29)
+    raw["cues"][2]["anchor"] = "t"              # frees the cut from its word; the row ties it to [how]
+    assert any("not in the plan row" in p for p in R.anchor_problems(raw))
+    ok = C.load_raw(31)
+    assert R.anchor_problems(ok) == []          # 31 writes 0.0 [t]
+    ok["cues"][0]["t"] = ok["cues"][0]["t_plan"] = 0.4
+    assert R.anchor_problems(ok)
+
+
+def test_a_cue_later_than_its_word_is_refused():
+    spec = clone(C.load(29))
+    cue(spec, "hot")["t"] = cue(spec, "hot")["word_t"] + 0.79      # the re-review's case: 0.79 s late
+    probs = R.late_problems(spec)
+    assert probs and "later than its word" in probs[0]
+    assert R.late_problems(C.load(29)) == []
+
+
+def test_a_text_cue_inside_the_reading_tail_is_refused():
+    spec = clone(C.load(31))
+    cue(spec, "label")["t"] = spec["duration"] - 1.0
+    assert any("reading" in p for p in R.tail_problems(spec))
+
+
+def test_unrelated_arrivals_on_one_frame_are_refused():
+    spec = clone(C.load(53))
+    for e in spec["elements"]:
+        if e.get("key") == "caption":
+            e["cue"] = "earth"                   # the caption arrives with the question's second line
+    assert any("one frame" in p for p in R.event_problems(spec))
+    assert R.event_problems(C.load(53)) == []
+
+
+def test_a_leader_arrives_with_its_label_and_a_cut_with_its_words():
+    assert R.event_problems(C.load(31)) == [] and R.event_problems(C.load(29)) == []
+
+
+def test_a_whole_statement_moved_onto_its_first_cue_is_refused():
+    spec = clone(C.load(29))
+    for e in spec["elements"]:
+        if e.get("type") == "panel":
+            for pc in e["pieces"]:
+                pc["cue"] = "panel"
+    probs = R.bound_text_problems(spec)
+    assert probs and any("hot" in p for p in probs)
+
+
+# ------------------------------------------------------------------ R5 and the disclosure unit
+
+def test_shot_36_no_longer_needs_the_clouds_caption():
+    assert CR.CLOUDS_CAPTION_SHOTS == {23, 56}
+    spec = {"shot": 36, "plates": [{"id": "PL-6"}, {"id": "PL-5"}]}
+    assert CR.required_lines(spec) == [CR.BASIS_CREDIT, CR.NIGHT]
+
+
+def test_stars_invented_is_left_only_on_pl_11():
+    assert {k for k, v in CR.PLATE_RECORD.items() if v.get("stars_invented")} == {"PL-11"}
+    for shot, plates in ((23, ["PL-7"]), (24, ["PL-8"]), (56, ["PL-7"])):
+        assert CR.STARS not in CR.required_lines({"shot": shot, "plates": [{"id": p} for p in plates]})
+    assert CR.STARS in CR.required_lines({"shot": 34, "plates": [{"id": "PL-11"}]})
+
+
+@pytest.mark.parametrize("n", BUILT)
+def test_built_shots_have_one_unit_at_the_floor(n):
+    spec = C.load(n)
+    assert CR.credit_problems(spec) == []
+    assert unit(spec)["role"] == "floor" and C.P.CAP["floor"] == 26
+
+
+@pytest.mark.parametrize("field,value", [("cue", "label"), ("out", "label"), ("plate", 0), ("dim", {"cue": "label", "alpha": 0.4})])
+def test_a_unit_that_is_not_on_every_frame_of_every_plate_is_refused(field, value):
+    spec = clone(C.load(31))
+    unit(spec)[field] = value
+    assert any("every frame of every plate" in p for p in CR.credit_problems(spec))
+
+
+def test_a_credit_set_in_another_role_is_refused():
+    spec = clone(C.load(31))
+    unit(spec)["role"] = "credit"
+    assert any("credit floor" in p for p in CR.credit_problems(spec))
+
+
+def test_a_credit_split_out_of_the_unit_is_refused():
+    spec = clone(C.load(29))
+    spec["elements"].append({"type": "text", "key": "night", "role": "floor", "at": {"frame": [0.8, 0.2]}, "align": "left"})
+    assert any("never split" in p for p in CR.credit_problems(spec))
+    spec = clone(C.load(29))
+    unit(spec)["lines"] = [ln for ln in unit(spec)["lines"] if ln["key"] != "night"]
+    assert any("night side lightened" in p for p in CR.credit_problems(spec))
+
+
+def test_two_near_identical_lines_stacked_are_refused():
+    spec = clone(C.load(29))
+    lines = unit(spec)["lines"]
+    unit(spec)["lines"] = [ln for ln in lines if ln["key"] == "composite"] + [ln for ln in lines if ln["key"] == "credit"] + \
+        [ln for ln in lines if ln["key"] not in ("composite", "credit")]
+    assert any("adjacent lines" in p for p in CR.credit_problems(spec))
+
+
+def test_the_basis_credit_breaks_after_the_comma_only():
+    spec = clone(C.load(31))
+    unit(spec)["lines"] = [{"key": "credit", "shown": "rendered from"}, {"key": "credit", "shown": "satellite data, not a"},
+                           {"key": "credit", "shown": "live view or a photograph"}]
+    assert any("broken after the comma" in p for p in CR.credit_problems(spec))
+
+
+def test_a_unit_over_the_planet_is_refused_by_the_check():
+    spec = clone(C.load(31))
+    unit(spec)["at"]["frame"] = [0.35, 0.5]              # over the lit face
+    probs = C.disclosure_problems(spec, frames=[0, 36, 73])
+    assert probs and "planet" in probs[0]
+
+
+def test_a_unit_touching_the_limb_is_refused_but_24_px_clear_passes():
+    spec = clone(C.load(31))
+    cams = C.cameras(spec)
+    rep = C.unit_frame_report(spec, 73, cams)
+    assert rep["planet_px"] == 0 and rep["contrast"] >= C.CONTRAST_MIN
+    unit(spec)["at"]["frame"] = [0.20, 0.7907]           # the right end of the lines now meets the limb
+    assert C.unit_frame_report(spec, 73, cams)["planet_px"] > 0
+
+
+@pytest.mark.parametrize("n", BUILT)
+def test_every_frame_of_every_plate_keeps_the_unit_clear_and_visible(n):
+    spec = C.load(n)
+    assert C.disclosure_problems(spec) == []
+
+
+def test_a_dimmed_unit_fails_the_frame_check_too():
+    spec = clone(C.load(31))
+    spec["cues"].append({"t": 1.0, "anchor": "t", "action": "dimmer", "t_plan": 1.0})
+    unit(spec)["dim"] = {"cue": "dimmer", "alpha": 0.4}
+    assert any("dimmed" in p for p in C.disclosure_problems(spec, frames=[0, 60]))
+
+
+def test_the_unit_counts_as_one_row():
+    def pr(y, unit_=False):
+        return {"k": "text", "key": "k", "shown": "k", "text": "k", "role": "floor", "xy": (0, float(y)), "alpha": 1.0, "unit": unit_}
+    prims = [pr(100 + 50 * k, True) for k in range(6)] + [pr(500), pr(600)]
+    assert len(R.text_rows(prims)) == 3
+    assert R.row_problems([pr(100 + 50 * k) for k in range(6)], 1.0)
+
+
+# ------------------------------------------------------------------ R6: the leader
+
+def test_the_leader_must_be_ink_3_px_from_a_feature_to_its_label():
+    assert R.leader_problems(C.load(31)) == []
+    for edit in ({"width": 5}, {"colour": "SKY"}, {"from": {"frame": [0.5, 0.5]}}, {"label": "nothing"}):
+        spec = clone(C.load(31))
+        next(e for e in spec["elements"] if e["type"] == "leader").update(edit)
+        assert R.leader_problems(spec), edit
+    spec = clone(C.load(31))
+    spec["elements"].append(dict(next(e for e in spec["elements"] if e["type"] == "leader"), id="second"))
+    assert any("two leaders" in p for p in R.leader_problems(spec))
+
+
+def test_a_leader_that_does_not_reach_its_label_is_refused():
+    spec = clone(C.load(31))
+    next(e for e in spec["elements"] if e["type"] == "leader")["to"] = {"frame": [0.5, 0.9]}
+    assert C.leader_attach_problems(spec)
+    assert C.leader_attach_problems(C.load(31)) == []
+
+
+# ------------------------------------------------------------------ the panel box leads its words (29-N3)
+
+def test_every_visible_panel_glyph_lies_inside_its_box_on_every_frame():
+    spec = C.load(29)
+    e = next(e for e in spec["elements"] if e["type"] == "panel")
+    for i in range(int(spec["frames"])):
+        pr = C._panel_prims(spec, e, i / 24, 1.0)
+        box = pr[0]["box"]
+        for q in pr[1:]:
+            if q["alpha"] > 0.02:
+                assert C.text_box(q)[2] <= box[2] + 0.5, (i, q["shown"])
+
+
+# ------------------------------------------------------------------ ProRes colour tags
+
+def test_prores_output_carries_a_range_tag(tmp_path):
+    frames = (np.full((C.H, C.W, 3), 90, np.uint8) for _ in range(3))
+    out = tmp_path / "t.mov"
+    C.encode_frames(frames, 3, out, "prores-hq")
+    assert C.probe_colour(out).get("color_range", "unknown") == "unknown"
+    assert C.tag_colr_range(out)["range"] == "tv"
+    c = C.probe_colour(out)
+    assert (c["color_range"], c["color_space"], c["color_transfer"], c["color_primaries"]) == ("tv", "bt709", "bt709", "bt709")
+    assert subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "null", "-"]).returncode == 0
+
+
+# ------------------------------------------------------------------ shot 18: the cut-away inset
+
+def test_cutaway_counts_three_rows_and_the_five_row_rule_refuses_a_sixth():
+    spec = C.load(18)
+    assert R.text_rows([{"k": "cutaway", "alpha": 1.0}]) == [-1000.0, -1100.0, -1200.0]
+    bad = clone(spec)
+    for e in bad["elements"]:
+        if e.get("key") == "together":
+            e["at"]["frame"][1] = 0.36                      # a second statement row next to the first
+        if e.get("key") == "pace":
+            e.pop("out"), e.pop("out_offset")               # and the first is never retired
+    assert any("text rows" in p for p in C.check(bad))
+
+
+def test_two_statements_overlapping_in_one_place_are_refused():
+    bad = clone(C.load(18))
+    for e in bad["elements"]:
+        if e.get("key") == "pace":
+            e["out_offset"] = 0.0
+    assert any("stacked" in p for p in C.check(bad))
+
+
+def test_cutaway_ink_stays_inside_title_safe_and_off_the_tag():
+    spec = C.load(18)
+    e = next(e for e in spec["elements"] if e["type"] == "cutaway")
+    x0, y0, x1, y1 = C.cutaway_box(e)
+    assert C.SAFE[0] <= x0 and x1 <= C.SAFE[2] and C.SAFE[1] <= y0 and y1 <= C.CAPTION_TOP
+    bad = clone(spec)
+    next(e for e in bad["elements"] if e["type"] == "cutaway")["at"]["frame"][0] = 0.97
+    assert any("outside title-safe" in p for p in C.check(bad))
+
+
+def test_the_inset_follows_the_retimed_cues_not_the_plan_seconds():
+    spec = C.load(18)
+    assert C.cutaway_plan_time(spec, 0.0) == 0.0
+    assert abs(C.cutaway_plan_time(spec, C.cue_time(spec, "rock")) - 1.2) < 1e-6
+    assert abs(C.cutaway_plan_time(spec, C.cue_time(spec, "bulge")) - 4.8) < 1e-6
+    assert C.cutaway_plan_time(spec, 0.5) < C.cutaway_plan_time(spec, 1.0) < C.cutaway_plan_time(spec, 3.0)
+
+
+def test_cutaway_arrivals_are_cue_bound_text():
+    spec = C.load(18)
+    assert R.bound_text(spec, "rock") == "rock can flow" and R.bound_text(spec, "section") == "schematic, not to scale"
+    assert R.bound_text(spec, "slow") == "slow spin-down"
+    assert R.bound_text_problems(spec) == [] and R.anchor_problems(spec, C.RT.load_timing(C.TIMING)) == []
