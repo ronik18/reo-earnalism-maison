@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:06:49Z",
+ "as_of_utc": "2026-12-18T22:21:02Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -917,6 +917,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
      "note": "package C group A review: FIX NEEDED. R19-01 High (science): from the cue 'heaped' the inset's sea deepens at the equator before sliding poleward, which shows water flowing toward the equator while the spin falls; the narration says the spin-down would leave the sea heaped. R19-02, -03, -04 Medium at the cut from 18 (inset drawn two ways; 32 px position jump; dial design, place and reading and the credit's size and place change). R19-05 Low. Root's fix order is in decisions.jsonl."
+    },
+    "3f8d31fb961ccd7885995aee37dae43a300ac7c88930c8c45cf05ebe46f91778": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
+     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
     }
    },
    "open_items": [
@@ -949,6 +954,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
      "note": "package C group B review: FIX NEEDED. R49-01 Medium (the true-perspective ring reads as an off-centre orbit); R49-02 Medium (contract es11's 'the frame turning with the ground' is not visible; root rules it must be shown); three Lows. Root's fix order is in decisions.jsonl."
+    },
+    "602135fc556ab03a4d7859fc0a6ad71d776b6daf15d55257f79ff0dbfd8b6544": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
+     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
     }
    },
    "open_items": [
@@ -965,6 +975,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
      "note": "package C group B review: FIX NEEDED. R50-01 High: the satellite completes its lap at frame 295 and stands still for 2.75 s under 'ground: not turning', which contract es11 must_not_show 1 forbids. R50-02 Medium (no lap clock, a static label only; root rules the clock is required), R50-03 and R50-04 Medium, four Lows. Root's fix order is in decisions.jsonl."
+    },
+    "296918a0997800e2e5dc30e3f24c89733174310e8e1de6dc7e4becb000db1c44": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
+     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
     }
    },
    "open_items": [

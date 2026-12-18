@@ -40,7 +40,7 @@ def test_the_current_identity_is_reproduced_from_the_files_as_they_stand():
     assert L.layout_identity(s) == a["layout_sha256"] and s["plate"]["sha256"] == a["plate_sha256"]
     assert L.C.sha256(L.spec_path(23)) == a["spec_file_sha256"]       # the spec file is as it was when the ruling was re-bound
     assert L.panel_exempt(s)
-    assert a["clip_sha256"] is None                                   # the rebuilt clip is a candidate under review, never recorded as accepted
+    assert a["clip_sha256"] == "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862"      # the clip the independent re-check accepted
     import datetime
     datetime.date.fromisoformat(a["ruled"])                           # a real calendar date
 

@@ -234,3 +234,54 @@ def test_the_exception_does_not_reach_other_shots_or_parts(spec, monkeypatch):
     assert any("west" in p and "visible content" in p for p in L.placement_problems(bad, frames=[_frames_whole(spec)[1]]))
     monkeypatch.setattr(L, "GLARE_EXCEPTION", set())
     assert any("west" in p and "visible content" in p for p in L.placement_problems(spec, frames=[_frames_whole(spec)[1]]))
+
+
+def _west_figures(n, i):
+    """(gate figure, figure measured on the rendered frame) for the 'west' label of shot n at frame i. The measured one reads the finished frame: the
+    words are the pixels that differ from the same frame drawn without words; the background is the brightest 1 per cent of what stays, two pixels
+    or more from any word pixel; the text luminance is the words' own 90th percentile."""
+    s = L.load(n)
+    ph = L.plate_layer(s, i)
+    fr = L.render_frame(s, i)
+    fr_nt, _ = L.X.composite_over(ph, L.canvas(s, i, text=False), 2)
+    p = [q for q in L.text_prims(s, i / L.FPS, i) if q.get("part") == "west"][0]
+    x0, y0, x1, y1 = [int(round(v)) for v in L.P.text_box(p)]
+    m = L.UNDER_MARGIN
+    sl = (slice(y0 - m, y1 + m), slice(x0 - m, x1 + m))
+    gate = L.label_contrast(p["colour"], L.X.luminance(fr_nt)[sl])
+    words = np.abs(fr.astype(np.int16) - fr_nt.astype(np.int16)).max(axis=2)[sl] > 0
+    lf = L.X.luminance(fr)[sl]
+    bg = float(np.percentile(lf[~L._dilate(words, 2)], 99))
+    fg = float(np.percentile(lf[words], 90))
+    return gate, (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+
+
+@pytest.mark.parametrize("n,i", [(23, 74), (56, 158)])
+def test_the_gates_contrast_figure_is_what_the_rendered_frame_shows_within_a_stated_tolerance(n, i):
+    gate, measured = _west_figures(n, i)
+    assert abs(gate - measured) <= 0.35            # tolerance: the gate reads the box plus 2 px; the frame measure excludes 2 px round each word
+    assert 4.5 <= measured < 6.0                   # and neither is the 8.7 or 8.6 the stage-less figure suggested: the figure is about 5
+
+
+def test_the_gate_reads_the_frame_without_words_and_a_shape_under_a_label_is_seen():
+    s = L.load(23)
+    i = 74
+    ph = L.plate_layer(s, i)
+    fr_nt, _ = L.X.composite_over(ph, L.canvas(s, i, text=False), 2)
+    c0 = L.canvas(s, i)
+    c1 = L.canvas(s, i, text=False)
+    assert c0.getbbox() != c1.getbbox() or not np.array_equal(np.asarray(c0), np.asarray(c1))      # the words are what text=False removes
+    # a bright shape moved under the label shows in the figure the gate reads
+    p = [q for q in L.text_prims(s, i / L.FPS, i) if q.get("part") == "west"][0]
+    x0, y0, x1, y1 = [int(round(v)) for v in L.P.text_box(p)]
+    bright = fr_nt.copy()
+    bright[y0:y1, x0:x1] = 255
+    assert L.label_contrast(p["colour"], L.X.luminance(bright)[y0 - 2:y1 + 2, x0 - 2:x1 + 2]) < L.C.CONTRAST_MIN
+
+
+def test_the_default_canvas_is_unchanged_by_the_text_switch():
+    s = L.load(23)
+    import hashlib
+    expect = {0: "120e984310d54b60625a1f46e22d36f961372a298854b8e6a330f780a157ebce", 74: "a0099831912cf800e22949291eb95ebcb416f47d736fbae4533114d4aecdc280"}
+    for i, h in expect.items():      # the pre-encode frame hashes the accepted clip's build recorded
+        assert hashlib.sha256(L.render_frame(s, i).tobytes()).hexdigest() == h

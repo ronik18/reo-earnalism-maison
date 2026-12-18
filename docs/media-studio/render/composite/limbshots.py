@@ -216,7 +216,7 @@ def line_prims(spec: dict, t: float) -> list:
     return []
 
 
-def canvas(spec: dict, i: int) -> Image.Image:
+def canvas(spec: dict, i: int, text: bool = True) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
     d = ImageDraw.Draw(cv, "RGBA")
@@ -249,7 +249,7 @@ def canvas(spec: dict, i: int) -> Image.Image:
                 arr = LP.spin_dial(int(e["size"]) * S2, 0.0, a) if key == "dial" else LP.year_clock(int(e["size"]) * S2, clock_progress(spec, t), a)
                 cv.alpha_composite(Image.fromarray(arr, "RGBA"), dest=(int(e["xy"][0] * S2), int(e["xy"][1] * S2)))
     lay = P.Layer()
-    for p in text_prims(spec, t, i) + line_prims(spec, t):
+    for p in (text_prims(spec, t, i) + line_prims(spec, t)) if text else []:        # text=False: the picture under the words (nothing else differs)
         lay.draw(p)
     cv.alpha_composite(lay.marks)
     cv.alpha_composite(lay.hud)
@@ -408,13 +408,13 @@ def spec_problems(spec: dict) -> list:
 LAYOUT_KEYS = ("shot", "case_tag", "frames", "plate", "unit", "viewcap", "inset", "west", "sun_arrow", "dial", "clock", "cues")
 # The record keeps every identity ever ruled on, so that a superseded one is visible and refused. Shot 23's ruling was re-bound by root on the date
 # in "ruled" (read from the system clock when the record was written): the inset, its panel and the plate are unchanged, only the credit unit and
-# the 'west' label moved (R23c-01, R23c-02). The "current" identity is the rebuilt layout, whose clip is a candidate under review, not an accepted
-# clip (clip_sha256 stays empty until an independent re-check accepts one). Shot 56 has no entry: its panel passes the full check, and the variant
+# the 'west' label moved (R23c-01, R23c-02). The "current" identity is the rebuilt layout; its clip_sha256 is the clip the independent re-check accepted
+# (root, 18 December 2026; the spec_file_sha256 below follows the note correction of R23r3-03, which no render reads). Shot 56 has no entry: its panel passes the full check, and the variant
 # with 'west' under the Sun needs no exemption.
 ACCEPTED_PANEL = {23: {"current": {"layout_sha256": "0133ee9a93f4e4b4f25c7ef721b1fa396f5d45b52031fc3d5ac9950aa027a9b1",
                                    "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
-                                   "spec_file_sha256": "9f42d84c34d0b43242352e4df6801837bb88375f911f7d22a60590547614aa43",
-                                   "clip_sha256": None, "ruled": "2026-12-18",
+                                   "spec_file_sha256": "bea7c0e6a5e53691b3db806646529a2693ae5bc895cec0a84943efaaf903ea63",
+                                   "clip_sha256": "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862", "ruled": "2026-12-18",
                                    "reason": "unit to the credit size and 'west' under the Sun; the panel is not moved"},
                        "superseded": [{"layout_sha256": "c318b7447050632f692c864c571f82ecef91747f0ca0b8697a8c8122ddc609ba",
                                        "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
@@ -450,6 +450,9 @@ INSET_LABELS_56 = ["at some longitudes, depends", "on how Earth stopped", "rises
 GLARE_EXCEPTION = {(23, "west"), (56, "west")}
 
 
+UNDER_MARGIN = 2      # px round a label's box that count as 'behind' it: the anti-aliased halo, not a panel's border a few px away (R23r3-02; was 6)
+
+
 def label_contrast(colour: str, under_lum: np.ndarray) -> float:
     """WCAG contrast of a label colour (hex) against the brightest 1 per cent of the relative luminance behind it (0..1 values)."""
     fg = float(C.rel_lum(np.array(P.hexrgb(colour), np.float32)[None] / 255.0)[0])     # colours are 0..255: to 0..1 before rel_lum
@@ -469,7 +472,8 @@ def placement_problems(spec: dict, frames=None) -> list:
         t = i / FPS
         ph = plate_layer(spec, i)
         zone = forbidden_zone(ph)
-        lum = X.luminance(ph)
+        fr_nt, _ = X.composite_over(ph, canvas(spec, i, text=False), 2)
+        lum = X.luminance(fr_nt)           # R23r3-02: the finished frame without its words (plate and every drawn shape), not the bare plate
         for p in text_prims(spec, t, i):
             if p["alpha"] < 0.02 or p.get("part") == "tag":
                 continue
@@ -484,7 +488,7 @@ def placement_problems(spec: dict, frames=None) -> list:
             if zz is not None and zz[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} lies within {CLEAR} px of the plate's visible content (8-bit luma {VISIBLE_LUMA_8BIT})")
             if p["alpha"] > 0.999:
-                under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
+                under = lum[max(0, y0 - UNDER_MARGIN):y1 + UNDER_MARGIN, max(0, x0 - UNDER_MARGIN):x1 + UNDER_MARGIN]
                 ratio = label_contrast(p["colour"], under)
                 if ratio < C.CONTRAST_MIN:
                     out.append(f"frame {i}: {p.get('key')} contrast {ratio:.2f}")
