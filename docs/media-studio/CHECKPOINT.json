@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:16:00Z",
+ "at": "2026-12-18T11:55Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
  "last_verified_remote_commit_before_this_checkpoint": "8f5a9e8f (the seventh pass; remote head read with git ls-remote at 08:24Z; the contract v3 freeze 16236f09 is below it). Local, pushed with the commit that carries the eighth pass: 97083c64 (shot 24 finished-shot review filed; music job settled)",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
@@ -164,11 +164,10 @@
   "text": "Addendum, ninth reading (2026-12-18T10:16Z; asked for by the owner in section M of OWNER_AMENDMENTS_20261218B.md; newer than every line below where they differ). (a) Storage, verified by root on the owner's computer (df -k, data volume): 3.0 GiB free at 10:00Z, 2.96 GiB at 10:03:46Z, 2.93 GiB at 10:08:35Z, then, after Codex's owner-authorised cleanup, 7.62 GiB at 10:11:59Z and 8.14 GiB at 10:14:44Z (guard 6 GiB; restart figure 8 GiB). Root deleted nothing there. This container: 16 GB free at 10:12Z. (b) Frame counts as they are: MV-3 (430 frames, 2560x1440, the second host's, exclusive): 2 frames made, none since the declared pause of 08:53Z; NOT yet resumed at this reading (restart terms acknowledged by Codex, PR 136 comment 7837106464: df at 8 GiB or more immediately before the start, production-input frame 430 first, then the first missing frame, frames 1 and 2 kept). MV-1 (370 frames, 1920x1080, this container): 241 made at 10:15Z, queue never stopped. MV-2 (238 frames, 2560x1440, this container's queue behind MV-1): 0. (c) Measured throughput: this container, MV-1, from queue.log: frames 223 to 231 took 156 to 281 s each (load 10 to 12, three workers on four cores); frames 232 to 241 took 102 to 123 s each, mean 110 s (load about 7). The second host's only MV-3 measurement is still the cold frame of 08:41Z (58.87 s surface, 107.91 s atmosphere); its warm rate at 2560x1440 is NOT measured and is asked for with the restart. MV-2's rate here is not measured either (1.8 times the 1080 rate is an assumption). (d) Colab: the single-frame qualification of MV-3 (reservation row of 09:54Z, ceiling 1.6 units, no RunPod fallback) is NOT dispatched, because the owner allows it only 'If sufficient stable storage cannot be reclaimed' and storage was reclaimed; the reservation stays reserved and unused until MV-3 is admitted on the second host, then it is released. No full clip goes to Colab without the frame's independent admission and a second forecast with its own ceiling. (e) Hand-offs: nine upload entries (frame 430 and eight batches of 54 frames) issued to Codex's new certificate at 10:15Z (PR 136 comment 7837372902); the NASA conditions archive was received and verified at 09:54Z. (f) Shot 34 and R04 (owner, sections M and N): NASA's 2012 satellite composite is approved for shot 34 and R04 is judged by its named attributes at the film's own framing; movement only on real MV-3 footage; an attribute that cannot be judged is INSUFFICIENT EVIDENCE. Contract v4 revision 2 is drafted (maker's state; prove-check asks for the owner's quote on three changed items, as it should) and is with an independent reader; it is NOT frozen. The composite's rights row stays HOLD. R04 does not pass until MV-3 footage exists, so MV-3 is on the critical path twice. (g) Since the eighth pass (see decisions.jsonl for each): Codex's gate (PR 143) merged and the whole suite is green in CI on 160d784b; rights rows moved to the merged schema (45 rows; every gate HOLD, none FAIL); finished shots 23 and 56 judged COMPARABLE for R-ref-R02 with Medium overlay defects, revision 2 in build; shot 24 revision 3 built and stored, re-review pending; mix 2 handed back in maker's state (loudness and margin rows met by meter; the strict word-error row not met on three of four recogniser runs, mostly number forms; one possible masked phrase at 178.8 s; nobody has listened). (h) Revised estimate (planning figures, not promises): MV-1's remaining 129 frames at 110 to 185 s end between about 14:10Z and 16:50Z on 18 December. MV-3 on the second host, if it restarts by about 10:30Z: 428 frames at 60 to 120 s (assumed until measured) end between about 17:40Z on 18 December and 00:50Z on 19 December. MV-2 in this container after MV-1 at an assumed 200 to 330 s a frame ends between about 03:25Z and 14:40Z on 19 December; if the second host's measured warm rate is 90 s or less, root offers it MV-2 whole after MV-3 (before this container's frame 1 of MV-2, never both), which would end MV-2 hours earlier and free this container's cores for the composite and diagram workers. After the last clip: overlays, review and one fix pass of the moving-frame shots, 3 to 8 h; then assembly, mix 3, the whole-film independent review, timestamped corrections and a second review, 8 to 16 h. Candidate master: between the evening of 19 December and 20 December (UTC), against the earlier 20 to 21 December; the composite and diagram roll-out of the shots that have no clip yet (the board below is of 08:26Z and is refreshed at the workers' next hand-backs) and the review rounds can move it later, and nothing is accepted to meet it. Publication window 22 to 24 December unchanged; it still needs the owner's release decision, a person's listen, the rights rows and the publication authorisation."
  },
  "moving_clips_now": {
-  "at": "2026-12-18T10:16Z",
-  "mv1": "241 of 370 at 10:15Z, this container, 102 to 123 s a frame over the last ten",
-  "mv2": "0 of 238, queued here behind MV-1",
-  "mv3": "2 of 430 on the second host, not resumed at this reading; restart allowed at 8 GiB free (8.14 GiB read at 10:14:44Z)",
-  "colab": "single-frame reservation of 09:54Z (1.6 units) not dispatched; released when MV-3 is admitted on the second host"
+  "at": "2026-12-18T11:55Z",
+  "mv1": "container, frame 273 of 370, about 2 min a frame; queue stops by STOP file after MV-1",
+  "mv3": "second host; batch 1 (1-54) verified here; 55-108 rendering; frame 150 and temporal condition open; reference frames 31-54 rendering here (detached ref_mv3_run.sh, DONE file)",
+  "mv2": "second host after MV-3; reference frames 1 and 119 rendering here (ref_mv2.sh)"
  },
  "contract_v4": "FROZEN by root 2026-12-18T10:29:19Z, frozen.sha256 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3 (file sha256 2cf38001...c247); supersedes v3; three relaxations recorded with the owner's words (sections M and N); accepts no picture; v2 and v3 frozen and untouched",
  "mv3_host_admission": {
@@ -191,9 +190,18 @@
   "authority_note": "sets order and architecture; widens no spending, publishing, rights or acceptance authority"
  },
  "pr144": {
-  "head": "d19f3984",
-  "verdict": "MERGE AFTER FIXES (review supervision/compliance-review4-20261218.md)",
-  "blocks_merge": "CR4-02",
-  "after_merge": "root: master_assembly rebind in voice/narration-verification.json and the record edits of the review's section 4; remove scratch worktree wt-pr144 without --force"
+  "head": "c4029972",
+  "state": "MERGED at d5b62f81 after root's probe re-run",
+  "closed": "CR4-01, CR4-02, CR4-04",
+  "open": "CR4-03 residue M03 (tracked); CR4-09 title-derived schema ids (asked of Codex; one counted pending entry in tests/fixtures/title_literals_pending.json)",
+  "root_next": "worker binding voice chain, music and sound records to the final interface (scratch brief-rights-records-final-interface.md); publication-contract.json waits for the master"
+ },
+ "lanes_now": {
+  "at": "2026-12-18T11:55Z",
+  "diagram": "reviews A/B/C filed; accepted as clips 28,41,58,09,25,30,32,60,17,35; fix pass on 22,38,44,47,48,52,55,63,65,06,20 with the maker (new clips to scratch clips-fix4)",
+  "composite": "23/56 rev 2b and 24 rev 3 with an independent reviewer (scratch brief-finished-rereview-23-24-56.md); shot 34 rev 2 (caption into black space) with its maker; package B (26, 27, 46, 57) after shot 34 hands back",
+  "sound": "mix 3 model hearing filed (advisory); R-C1 open for a person",
+  "rights": "records worker running; music/voice/sound reviews by a non-producer still missing",
+  "intelligence": "ledger first capture filed (WS-G); Codex asked for an adversarial read"
  }
 }
