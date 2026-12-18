@@ -4965,6 +4965,132 @@
     "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
     "what": "section G item 3 (music and sound), word for word; an authority to use Earnalism's own sounds, not a dedication and not an exclusive-ownership claim"
    }
+  },
+  {
+   "id": "nasa-bm2012-west-8000",
+   "kind": "visual",
+   "used_in": "shot 34 (planned, not built: the picture of the shot, a crop of this file, in place of plate PL-11; direction-manifest-v4-amendment-8.md, proposed)",
+   "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2012/january/bluemarbleearth_npp_8000.jpg",
+   "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+   "licence": "NASA Images and Media Usage Guidelines are the expected route (NASA does not sign licences; its published conditions of use). Expected, not yet read for this image: the image's own pages and NOAA's terms for the Suomi NPP data are not snapshotted, so no condition is relied on yet.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host",
+    "pending": "the image's own NASA pages (science.nasa.gov page sha256 ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace, nasa.gov page sha256 b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c) and NOAA's terms for the Suomi NPP data are not yet snapshotted; the published-conditions record for this image is not on file"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "NASA Earth Observatory image, using Suomi NPP VIIRS data, 4 January 2012.",
+   "ai_generated": false,
+   "notes": "NASA 'Blue Marble 2012' western-hemisphere composite, bluemarbleearth_npp_8000.jpg: 8000 x 8000 RGB JPEG, 6,418,120 bytes. Source page https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/ (page sha256 ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace); second NASA page https://www.nasa.gov/image-article/blue-marble-2012/ (sha256 b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c). What it is: a composite of Suomi NPP VIIRS satellite swaths of 4 January 2012, projected on a globe by NASA; it is not a single photograph, and NASA added a soft glow outside the limb. The data are from the NASA/NOAA Suomi NPP satellite, so NOAA's terms are also to be read. NASA's page prints a longer credit that also names an individual; that name is not written here, and the exact required credit wording is settled when the published-conditions record for this image is on file. Alteration: crop and Lanczos resampling only (window x 0, y 936, w 3328, h 1872 of the source, moving right by 64 source pixels over the shot, resampled to 1920 x 1080; no rotation, grade, sharpening, dither or painted pixels). It is captioned as what it is on every frame of shot 34 and nothing presents it as a stopped Earth. Independent matched-view review: docs/media-studio/render/evidence/earth-ref-r04-composite-review-20261218.md (COMPARABLE with R04 on the five still attributes at 1920; Medium defects D1 and D2; movement not judged). Authority: owner approval of 18 December 2026, section I standing rule for photographic alternatives, and mandate J item 5 (docs/media-studio/OWNER_AMENDMENTS_20261218B.md). This row is HOLD: commercial use is unverified, no region is listed, and no named review is recorded; the published-conditions record for this image is not on file (requested from Codex). Not legal advice and not a clearance. ROOT 2026-12-18T09:52Z: the caption and the description credit name NASA only. The agency initials of the satellite's second operator are kept out of the description and the caption while the script clearance's identification-clause question is open (release/check_package.py refuses them, fail closed); whether the required credit must name that agency is settled by the published-conditions record for this image, and the row is HOLD until then.",
+   "origin": "third_party_published_conditions",
+   "ownership_claim": "none_asserted",
+   "agency": "NASA",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "regions_basis": "None: no published-conditions record for this image is on file, so no region is listed. Not a clearance.",
+   "rights_scope": {
+    "id": "nasa-bm2012-west-8000-published-conditions",
+    "basis": "assessment_coverage",
+    "scope": "LIMITED",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "No scope is established for this image: the published-conditions record for it is not on file, so no region and no worldwide coverage is claimed. This shell is not an assessment, not a licence and not legal advice.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no published-conditions record for this image is on file and no named reviewer has recorded a scope decision"
+     ]
+    }
+   },
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "6ae7b178d57e88d28d1633622b89d08bf5a7a3b267450f7d99a9fd88eb69366a",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "licence_issuer": "NASA",
+     "licence_fetched_at": "2026-12-18T07:02:33Z",
+     "licence_version": "web page capture, no version number published (snapshot sha256 334560d5)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "6ae7b178d57e88d28d1633622b89d08bf5a7a3b267450f7d99a9fd88eb69366a"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "6ae7b178d57e88d28d1633622b89d08bf5a7a3b267450f7d99a9fd88eb69366a"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "6ae7b178d57e88d28d1633622b89d08bf5a7a3b267450f7d99a9fd88eb69366a",
+     "result": "not_claimed"
+    }
+   },
+   "non_endorsement": {
+    "status": "HOLD",
+    "by": null,
+    "at": null,
+    "evidence": [],
+    "open": [
+     "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
+    ],
+    "line": "Neither NASA nor NOAA reviewed or endorsed this film.",
+    "package_sha256": null
+   },
+   "required_credits": [
+    {
+     "text": "NASA composite of Suomi NPP satellite data, 4 January 2012, projected as a globe — today's rotating Earth.",
+     "placement": "on_screen"
+    },
+    {
+     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data, 4 January 2012.",
+     "placement": "description"
+    }
+   ]
   }
  ],
  "schema_migration": {
