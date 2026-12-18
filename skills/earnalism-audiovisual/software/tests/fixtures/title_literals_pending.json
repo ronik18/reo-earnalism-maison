@@ -24,5 +24,13 @@
  "non_title_dir_prefixes": [
   "elevenlabs-audition"
  ],
- "pending": []
+ "pending": [
+  {
+   "file": "publication_contract.py",
+   "literal": "earth-stops",
+   "task": "R2",
+   "count": 5,
+   "why": "Schema ids of existing typed records of one title (takes selection, timing, narration master) named inside the narration-chain check merged from the compliance workstream on 18 December 2026. Not title routing: another title's records are refused, which fails closed. Root request to that workstream: derive the id's title part from the gated title, then remove this entry."
+  }
+ ]
 }

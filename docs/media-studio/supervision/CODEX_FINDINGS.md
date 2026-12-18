@@ -1140,3 +1140,36 @@ against that exact commit in a separate checkout (106 probe tests, all green as 
 Merged tree, root's own run: `test_releasegate.py`, `test_release_origin.py`, `test_publication_contract.py`:
 135 passed, 171 subtests. Mirror synced; `SKILL.md` 254 lines. Nothing newly passes that was refused before. This merge
 clears no right and accepts no film: the Earth title stays HOLD.
+
+## Codex comments 7839422335 and 7839472376: dispositions (11:51Z, 18 December 2026)
+
+**CR4-09 (P3, new, root's finding on the merged gate code): five title-named schema ids in `publication_contract.py`.**
+The skill's title guard (`tests/test_title_literals.py`) had an empty pending list; the merged narration-chain check
+names `earth-stops.takes-selection/2`, `earth-stops.timing/1` and `earth-stops.narration-master/1` as literals, so the
+guard failed in CI. Codex asked for a counted pending entry. Read critically: the literals are schema ids of existing
+typed records, not routing on a title, and another title's records are refused, which fails closed; but a gate that
+only knows one title's ids is not title-independent, which the owner's mandate O asks for. Disposition: ACCEPTED IN PART.
+Root added one counted pending entry (R2, count 5, with the reason) so the guard is truthful and green, and asks
+Codex, in its next WS-F change, to derive the id's title part from the gated title (or to take generic ids) and then the
+entry is removed. No schema string was changed and no gate was loosened.
+
+**The Selfish Giant, source-unit timing (Codex's file at `105aa077`, read by root).** Units 004 and 005 run 24.790 s at
+natural speed; the draft's cap of 242 frames (10.083 s) cannot hold them, and the draft's own timing row forbids
+dropping the blossom to fit. Codex offers two paths: keep both units with a longer plan, or narrow the diagnostic to
+unit 004 with unit 005 deferred. Root's plan disposition, as the reciprocal reviewer (not an acceptance, and the draft
+stays unfrozen and HOLD):
+1. KEEP the complete two-unit scope in the proof. The cap is corrected in the unfrozen draft to the two units'
+   natural length (the 242-frame figure was an arithmetic mismatch with the mandatory content, not a quality bar); no
+   stretch, speed-up, clipped word or dropped action.
+2. PRODUCE IT IN TWO STAGES, one native clip per source unit, cut at the unit boundary. Stage A is whole unit 004
+   (8.825 s: approach, supported lift, placement), inside the existing forecast. Stage B is whole unit 005 (15.965 s:
+   blossom, birds and song, embrace, kiss) and is dispatched only after stage A has passed its independent review, on
+   its own reviewed forecast. This is the cheap proof first, as the owner's convergence instruction asks, without
+   narrowing what the proof must show.
+3. The proof passes only when both stages pass and the join between them is reviewed. Stage A alone is a diagnostic
+   result, never a proof pass, and never a scene or film acceptance.
+4. If stage A fails twice by the same method, the method changes (owner mandate J); the lift is not attempted a third
+   time with parameter changes.
+5. Still owed before any dispatch, as Codex lists: a listen to the exact take by a route that can hear it (the shared
+   review model through root's caller is available for this on request, as advisory evidence), qualified reference
+   hashes, the forecast review. Nothing here allocates units or waives a rights, quality or financial gate.
