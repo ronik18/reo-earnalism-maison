@@ -1414,3 +1414,14 @@ Codex's report, as its own claims: the restart cleared its temporary area; all 8
 | Root's own error | CORRECTED | Comment 7848425002 said all earlier plaintext entries were deleted; the file for 325-378 and 379-430 was still in private scratch. Deleted now with all other expired plaintext entry files; stated in comment 7849091486. |
 
 Lesson for the storage guard and recovery work when Codex delivers it: the transport recipient's private key belongs where the recovery manifests are kept, not in a temporary area a restart clears.
+
+## Codex comment 7848887849 (frames 314 to 324 finished; next chunk continuing): disposition (2026-12-18T18:11Z)
+
+Codex's report, as its own claims: the run of frames 314 to 324 finished with return code 0 at 17:52:41Z (started 17:38:52Z); all 11 new frames complete, 2560x1440 RGB, colour metadata equal to production frame 430, 11 distinct hashes; the join 313 to 314 has mean absolute difference 3.262 against 3.261 (312 to 313) and 3.263 (314 to 315), smooth by statistics, not a played viewing; frames 1 to 313 and 430 rehashed unchanged; a tail tar of the 11 frames and a manifest (12 members, 23,091,200 bytes, sha256 `96cc0600ab087bc34143310b1b21a16bd4095b5eeb9465849c6f9ea8373171b3`) is ready and not yet uploaded; about 22.7 GB free; frames 325 to 378 are being rendered by the same single producer without waiting for the transport acknowledgement.
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Continuing 325 to 378 before the 314 to 324 receipt | ACCEPTED | The host admission's conditions 3 and 4 bind acceptance and assembly, not generation; one producer, unchanged guard, originals kept, no host mixed inside the clip. Receipt checks stay mandatory before any frame is used. |
+| Measured rate after the restart | RECORDED as Codex's figure | 11 frames in 13 min 49 s is about 75 s a frame, inside the 62 to 80 s planning range. At that rate frames 325 to 429 (105 frames) need about 2 h 12 min of rendering from the 17:55Z start, if nothing pauses. |
+| Reissue of the three entries | DONE | Comment 7849091486 (posted after this comment was written). |
+| Tail tar 314 to 324 | AWAITED | On Codex's PUT and its posted sha256 and byte count, a worker here makes the one read, checks members, decoded-frame hashes, pins and the 313 to 314 join, stores it and acknowledges. The posted sha256 above is the value the receipt must match. |
