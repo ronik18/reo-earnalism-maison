@@ -78,7 +78,7 @@
       "dur_plan": 0.9
     }
   ],
-  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change). Fix pass 1 (V90): the shells' thicknesses stand for no figure, so the cut-away carries 'schematic, not to scale' next to it for the whole shot (amendment 1 rule 2; use listed here as rule 3 asks).",
+  "notes": "The card text is the case tile; at 6.0 it shrinks into the corner tag position (no second copy of the string). The outline pulse at 1.6 is a highlight (does not count as a change). Fix pass 1 (V90): the shells' thicknesses stand for no figure, so the cut-away carries 'schematic, not to scale' next to it for the whole shot (amendment 1 rule 2; use listed here as rule 3 asks). Fix pass 4 (review C V89): the card sits clear of the planet's glow for the whole shot (globe moved right); the schematic note is complete at frame 0. Camera: the same eased two-key push (1.0 to 1.025) but with no look shift, because the look shift of the other rebuilt clips carries this shot's bus arrow (06) and the card (20) out of the safe box or within 40 px of the tag.",
   "duration_plan": 7.0,
   "frames": 204,
   "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
@@ -91,7 +91,7 @@
     "picture": "rollout",
     "camera": [
       {
-        "t": 0.0,
+        "t": 0,
         "scale": 1.0,
         "look": [
           0,
@@ -99,8 +99,8 @@
         ]
       },
       {
-        "t": 8.5,
-        "scale": 1.02,
+        "t": "end",
+        "scale": 1.025,
         "look": [
           0,
           0

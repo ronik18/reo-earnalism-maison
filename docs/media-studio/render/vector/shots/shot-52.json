@@ -8,15 +8,15 @@
     "Case 3: no spin left",
     "To stop the whole planet",
     "something outside Earth",
-    "take that spin away",
     "This film does not claim any way to make it happen",
-    "Something outside Earth would have to take that spin away"
+    "Something outside Earth would have to take that spin away",
+    "would have to take that spin away"
   ],
   "strings": {
     "case_tag": "Case 3: no spin left",
     "s1": "To stop the whole planet",
     "s2": "something outside Earth",
-    "s3": "take that spin away",
+    "s3": "would have to take that spin away",
     "s4": "This film does not claim any way to make it happen"
   },
   "params": {
@@ -72,7 +72,7 @@
       "t_plan": 9.2
     }
   ],
-  "notes": "Card on the slow star ground. The plan row names its heading 'Something outside Earth would have to take that spin away' but its cue strings are 'To stop the whole planet', 'something outside Earth', 'take that spin away': the cue strings are what is drawn (they are the spoken words). At [this] the card swaps to 'This film does not claim any way to make it happen', its words entering in turn to [make]; 'claim' turns amber at its cue.",
+  "notes": "Card on the slow star ground. The plan row names its heading 'Something outside Earth would have to take that spin away' but its cue strings are 'To stop the whole planet', 'something outside Earth', 'take that spin away': the cue strings are what is drawn (they are the spoken words). At [this] the card swaps to 'This film does not claim any way to make it happen', its words entering in turn to [make]; 'claim' turns amber at its cue. Fix pass 4 (review B M52-1): the first card now carries the plan row's whole sentence (s3 is 'would have to take that spin away'), on the same cues.",
   "duration_plan": 11.9,
   "finish": {
     "ground": "G-space",
@@ -82,16 +82,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

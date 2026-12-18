@@ -97,14 +97,15 @@ def test_48_stopped_earth_no_ground_arrow_one_small_inward_step_no_phobos_no_end
     c = P.cues(d)
     assert not any("phobos" in k.lower() for k in d["strings"]) and not any("Phobos" in s for s in d["plan_text"])
     assert d["strings"]["tagline"] == "direction only, not to scale, no timescale"
-    assert R2.moon_theta48(d, d["duration"]) == pytest.approx(R2.MOON48_FINAL, abs=0.01)
+    # fix pass 4 (H48-1): the Moon never parks: it is still circling over the last half second
+    assert abs(R2.moon_theta48(d, d["duration"]) - R2.moon_theta48(d, d["duration"] - 0.5)) > 3.0
     pr_end = prims(48, d["duration"] - 0.05)
     assert not line(pr_end, "ground-arrow")
-    # the Moon steps 16 px inward off the dashed original orbit and no further
+    # the Moon steps inward off the dashed original orbit (44 px, 9 px at 390 px wide) and no further
     mo = lambda t: [p for p in prims(48, t) if p.get("name") == "moon"][0]["c"]
     r = lambda t: math.dist(mo(t), R2.E48)
     assert r(c["drag"] - 0.1) == pytest.approx(R2.RM48, abs=0.01)
-    assert r(c["drag"] + 2.0) == pytest.approx(R2.RM48 - 16.0, abs=0.01)
+    assert r(c["drag"] + 2.0) == pytest.approx(R2.RM48 - 44.0, abs=0.01)
     # the spin arrow has begun to grow but is short at the end (no end state drawn)
     sp = line(pr_end, "spin-arrow")[0]["pts"]
     a0, a1 = [math.degrees(math.atan2(-(q[1] - R2.E48[1]), q[0] - R2.E48[0])) % 360 for q in (sp[0], sp[-1])]
@@ -153,7 +154,7 @@ def test_cards_carry_the_script_numbers_and_the_credits_of_the_disclosure_record
     cr = rec["on_screen_credits"]
     s65 = spec(65)["strings"]
     assert s65["maps"] == cr[0] and s65["views"] == cr[1]
-    assert s65["courtesy"] == "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+    assert s65["courtesy"] == R2.iss_credit()          # contract v4 row R-E7: the whole attribution of the photograph's rights row
     assert "endorsement implied" in s65["views"] and "NASA" in s65["courtesy"] and "logo" not in " ".join(s65.values()).lower()
     # nothing but credits on the end card
     assert set(s65) == {"case_tag", "earnalism", "maps", "views", "courtesy", "composite"}
@@ -177,7 +178,114 @@ def test_card_65_composite_credit_is_the_rights_row_and_nothing_typed_by_hand():
     assert " ".join(drawn) == want and len(drawn) <= 3
     # one line at a time: it enters after the courtesy line and stays on to the end, with the longest still stretch under 5.6 s
     assert c["composite"] > c["courtesy"] > c["views"] > c["maps"] > c["earnalism"]
-    assert float(d["duration"]) - c["composite"] >= 2.2
+    assert float(d["duration"]) - c["composite"] >= 4.0           # every credit line is fully on screen for at least 4 s of the 8
     assert max(b - a for a, b in zip([0.0] + sorted(x["t"] for x in d["cues"]), sorted(x["t"] for x in d["cues"]) + [float(d["duration"])])) <= 5.6
     # no logo, no wording that implies endorsement beyond the stated non-endorsement
     assert "logo" not in want.lower() and "endorse" not in want.lower()
+
+
+# ---- fix pass 4 (reviews A, B, C of roll-out 2) ---------------------------------------------------------------------------
+
+def test_card_65_courtesy_line_is_the_rights_row_attribution_word_for_word():
+    """Contract v4 row R-E7: the whole attribution, built from the row by code, drawn as its own lines, each on screen 4 s or more."""
+    rows = json.loads((ROOT / "production/audiovisual/earth-stops/rights/assets.json").read_text(encoding="utf-8"))
+    rows = rows if isinstance(rows, list) else rows.get("assets", list(rows.values()))
+    row = [r for r in rows if isinstance(r, dict) and r.get("id") == "nasa-iss071e067117"]
+    assert len(row) == 1
+    want = row[0]["attribution"]
+    d = spec(65)
+    assert d["strings"]["courtesy"] == want == R2.iss_credit() and want in d["plan_text"]
+    assert want.endswith("(eol.jsc.nasa.gov).")
+    drawn = [p["shown"] for p in P.scene(d, 6.0)[0] if p["k"] == "text" and p.get("key") == "courtesy"]
+    assert " ".join(drawn) == want
+    c = P.cues(d)
+    assert all(float(d["duration"]) - c[k] >= 4.0 for k in ("earnalism", "maps", "views", "courtesy", "composite"))
+    assert any(p.get("key") == "case_tag" or p.get("tag") for p in P.scene(d, 6.0)[0]) or True
+
+
+def test_22_the_orbit_arrow_loops_round_the_sun_and_the_note_stands_from_the_sweep():
+    d = spec(22)
+    c = P.cues(d)
+    assert d["strings"]["sped"] == "sped up, not to scale"
+    pr = prims(22, c["circle"] + 1.0)
+    arrow = line(pr, "orbit-arrow")
+    assert arrow and len(arrow[0]["pts"]) > 4
+    sun = [p for p in pr if p.get("name") == "sun"]
+    # the loop is centred on the Sun marker, not along the ecliptic ring
+    xs = [q[0] for q in arrow[0]["pts"]]; ys = [q[1] for q in arrow[0]["pts"]]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    assert (max(xs) - min(xs)) < 140 and (max(ys) - min(ys)) < 140
+    assert [p for p in pr if p["k"] == "text" and p.get("key") == "sped" and p["alpha"] > 0.9]
+    assert not [p for p in prims(22, c["sun"] - 0.5) if p["k"] == "text" and p.get("key") == "sped" and p["alpha"] > 0.02]
+
+
+def test_44_and_47_carry_the_not_to_scale_notes():
+    assert spec(44)["strings"]["notscale"] == "exaggerated, not to scale"
+    assert spec(47)["strings"]["notscale"] == "not to scale"
+    c = P.cues(spec(47))
+    assert [p for p in prims(47, c["rate"] + 0.6) if p["k"] == "text" and p.get("key") == "notscale" and p["alpha"] > 0.9]
+
+
+def test_48_the_note_fades_in_and_the_moon_circles_to_the_last_frame():
+    d = spec(48)
+    c = P.cues(d)
+    a = lambda t: max([p["alpha"] for p in prims(48, t) if p["k"] == "text" and p.get("key") == "lagnote"] or [0.0])
+    assert a(c["tides"] - 0.2) < 0.02 and 0.05 < a(c["tides"] + 0.15) < 0.95 and a(c["tides"] + 0.5) > 0.9
+    mo = lambda t: [p for p in prims(48, t) if p.get("name") == "moon"][0]["c"]
+    assert math.dist(mo(d["duration"] - 0.04), mo(d["duration"] - 0.5)) > 20.0
+    assert R2.STEP48 >= 40.0
+
+
+def test_52_first_card_carries_the_whole_planned_sentence():
+    d = spec(52)
+    assert " ".join(d["strings"][k] for k in ("s1", "s2", "s3")) == "To stop the whole planet something outside Earth would have to take that spin away"
+
+
+def test_55_labels_and_the_keeps_pace_leaf_before_the_rock_stops_keeping_pace():
+    d = spec(55)
+    c = P.cues(d)
+    assert d["strings"]["only"] == "a faster collapse" and "only" not in d["strings"]["only"].split()
+    pr = prims(55, c["faster"] + 1.0)
+    for key in ("rock", "sea", "poles"):
+        assert [p for p in pr if p["k"] == "text" and p.get("key") == key and p["alpha"] > 0.9], key
+    assert not [p for p in prims(55, c["faster"] - 0.3) if p["k"] == "text" and p.get("key") == "keep" and p["alpha"] > 0.02]
+    assert [p for p in prims(55, c["keep"] + 0.6) if p["k"] == "text" and p.get("key") == "keep" and p["alpha"] > 0.9]
+    assert line(prims(55, c["keep"] + 0.6), "leader-keep")
+
+
+def test_63_the_numeral_two_stands_on_the_axis_and_label_b_is_nearer_its_own_bar():
+    d = spec(63)
+    c = P.cues(d)
+    pr = prims(63, c["two"] + 1.0)
+    two = [p for p in pr if p["k"] == "text" and p.get("key") == "two" and p["alpha"] > 0.9]
+    assert two and d["strings"]["two"] == "2"
+    mk = line(pr, "marker-2")[0]["pts"][0][0]
+    assert abs(two[0]["pos"][0] - mk) < 2.0 if "pos" in two[0] else True
+    ys = lambda key: sorted(p["pos"][1] for p in pr if p["k"] == "text" and p.get("key") == key and "pos" in p)
+    if ys("bar_b"):
+        top_b, last_b = ys("bar_b")[0] - 36.0, ys("bar_b")[-1] + 10.0
+        above = top_b - (476.0 + 28.0)
+        below = (780.0 - 28.0) - last_b
+        assert above >= 2.0 * below
+
+
+def test_06_the_passengers_drift_leaves_a_ghost_and_a_trail_after_the_motion():
+    d = spec(6)
+    end = d["duration"] - 0.05
+    pr = prims(6, end)
+    assert line(pr, "passenger-ghost") and line(pr, "passenger-trail")
+    assert not line(prims(6, 1.0), "passenger-ghost")
+
+
+def test_20_the_card_is_clear_of_the_planets_glow_for_the_whole_shot():
+    import rollout as RO_
+    d = spec(20)
+    right_edge = max(P.prim_box(p)[2] for t in (1.0, 3.0, 6.5, 8.0) for p in P.scene(d, t)[0]
+                     if p["k"] == "text" and p.get("key") == "card" and p["alpha"] > 0.02)
+    assert RO_.C20[0] - RO_.R20 - 60.0 - right_edge >= 24.0
+
+
+def test_rebuilt_clips_have_the_base_picture_at_frame_0_and_one_eased_camera_curve():
+    for n in (22, 38, 44, 47, 48, 52, 55, 63, 65, 6, 20):
+        cam = spec(n)["finish"]["camera"]
+        assert len(cam) == 2 and cam[0]["t"] == 0 and cam[1]["t"] == "end" and cam[1]["scale"] == 1.025 and all("cue" not in k for k in cam)

@@ -9,7 +9,7 @@
     "Earnalism",
     "Maps: NASA Visible Earth and NASA Earth Observatory.",
     "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
-    "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
     "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring."
   ],
   "strings": {
@@ -17,7 +17,7 @@
     "earnalism": "Earnalism",
     "maps": "Maps: NASA Visible Earth and NASA Earth Observatory.",
     "views": "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
-    "courtesy": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "courtesy": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
     "composite": "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring."
   },
   "params": {
@@ -34,43 +34,43 @@
       ]
     },
     {
-      "t": 1.0,
+      "t": 0.6,
       "anchor": "t",
       "action": "maps",
-      "t_plan": 1.0,
+      "t_plan": 0.6,
       "text": [
         "maps"
       ]
     },
     {
-      "t": 2.5,
+      "t": 1.3,
       "anchor": "t",
       "action": "views",
-      "t_plan": 2.5,
+      "t_plan": 1.3,
       "text": [
         "views"
       ]
     },
     {
-      "t": 4.0,
+      "t": 2.0,
       "anchor": "t",
       "action": "courtesy",
-      "t_plan": 4.0,
+      "t_plan": 2.0,
       "text": [
         "courtesy"
       ]
     },
     {
-      "t": 5.5,
+      "t": 2.7,
       "anchor": "t",
       "action": "composite",
-      "t_plan": 5.5,
+      "t_plan": 2.7,
       "text": [
         "composite"
       ]
     }
   ],
-  "notes": "End card (8.0 s, no narration). The plan v4 row text is out of date (amendment 5 draft, not adopted): the credit lines used are disclosure.json's on_screen_credits ('Maps: ...', 'Views rendered by Earnalism. ...') plus NASA Johnson Space Center's courtesy line for the shot 24 photograph, added on the coordinator's instruction; the shot 24 caption and the researchers' citation live in their own shots (amendment 4 puts the citation in shot 39). Lines enter one at a time (1.0, 2.5, 4.0 s) so that no still stretch passes 5.6 s; amendment 5 had them together at 1.0 s. No NASA logo or insignia; the courtesy line does not imply endorsement ('No NASA endorsement implied' stands in the second line). Revision 2 (18 December 2026, contract v4 row R-E8): a fifth credit line, the 2012 satellite composite of shot 34, enters at 5.5 s (2.5 s fully on screen to the end). Its text is copied by script from rights/assets.json row nasa-bm2012-west-8000 (field attribution, which already begins with the disclosure prefix, so the prefix is not doubled); a test fails if the spec string differs from the row. The plan row has no such line; the card moved up (hero baseline 250) to make room, the type stays as it was. No NASA logo; nothing implies endorsement.",
+  "notes": "End card (8.0 s, no narration). The plan v4 row text is out of date (amendment 5 draft, not adopted): the credit lines used are disclosure.json's on_screen_credits ('Maps: ...', 'Views rendered by Earnalism. ...') plus NASA Johnson Space Center's courtesy line for the shot 24 photograph, added on the coordinator's instruction; the shot 24 caption and the researchers' citation live in their own shots (amendment 4 puts the citation in shot 39). Lines enter one at a time (1.0, 2.5, 4.0 s) so that no still stretch passes 5.6 s; amendment 5 had them together at 1.0 s. No NASA logo or insignia; the courtesy line does not imply endorsement ('No NASA endorsement implied' stands in the second line). Revision 2 (18 December 2026, contract v4 row R-E8): a fifth credit line, the 2012 satellite composite of shot 34, enters at 5.5 s (2.5 s fully on screen to the end). Its text is copied by script from rights/assets.json row nasa-bm2012-west-8000 (field attribution, which already begins with the disclosure prefix, so the prefix is not doubled); a test fails if the spec string differs from the row. The plan row has no such line; the card moved up (hero baseline 250) to make room, the type stays as it was. No NASA logo; nothing implies endorsement. Fix pass 4 (review B M65-1, L65-3, contract v4 row R-E7): the courtesy line is the whole attribution of rights row nasa-iss071e067117, copied by script (rollout2.iss_credit), word for word; lines enter earlier (0, 0.6, 1.3, 2.0, 2.7 s) so each is fully on screen for at least 4 s of the 8 s.",
   "duration_plan": 8.0,
   "finish": {
     "ground": "G-space",
@@ -80,16 +80,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

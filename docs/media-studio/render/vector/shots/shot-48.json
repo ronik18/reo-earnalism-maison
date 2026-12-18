@@ -72,7 +72,7 @@
       "t_plan": 12.8
     }
   ],
-  "notes": "Stopped Earth (no ground arrow), the Moon marker circling on a dashed orbit, a bulge that trails the Moon by an exaggerated angle (labelled 'exaggerated'), one small inward step (16 px) against the dashed original orbit, and the Earth spin arrow starting to grow (no end state). Amendment 2 removes the Phobos inset. The line 'direction only, not to scale, no timescale' sits under the corner tag. Amendment 1 rule 2 applies: the exaggerations are stated in the tag line.",
+  "notes": "Stopped Earth (no ground arrow), the Moon marker circling on a dashed orbit, a bulge that trails the Moon by an exaggerated angle (labelled 'exaggerated'), one small inward step (16 px) against the dashed original orbit, and the Earth spin arrow starting to grow (no end state). Amendment 2 removes the Phobos inset. The line 'direction only, not to scale, no timescale' sits under the corner tag. Amendment 1 rule 2 applies: the exaggerations are stated in the tag line. Fix pass 4 (review A H48-1, M48-1, L48-1): the Moon keeps orbiting to the last frame; the inward step is 44 px; the 'exaggerated' note fades in at its cue instead of appearing at once; tagline and orbit are there from frame 0.",
   "duration_plan": 17.4,
   "finish": {
     "ground": "G-space",
@@ -82,16 +82,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

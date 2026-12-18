@@ -8,13 +8,19 @@
     "Case 2: a slow fade",
     "schematic, not to scale",
     "the rock keeps pace",
-    "only a faster collapse"
+    "a faster collapse",
+    "rock",
+    "sea",
+    "poles"
   ],
   "strings": {
     "case_tag": "Case 2: a slow fade",
     "caption": "schematic, not to scale",
     "keep": "the rock keeps pace",
-    "only": "only a faster collapse"
+    "only": "a faster collapse",
+    "rock": "rock",
+    "sea": "sea",
+    "poles": "poles"
   },
   "params": {
     "variant": "fade"
@@ -33,7 +39,10 @@
       "t": 0.8333,
       "anchor": "faded",
       "action": "faded",
-      "t_plan": 1.2
+      "t_plan": 1.2,
+      "text": [
+        "rock"
+      ]
     },
     {
       "t": 2.5933,
@@ -48,7 +57,10 @@
       "t": 4.0333,
       "anchor": "round",
       "action": "round",
-      "t_plan": 5.6
+      "t_plan": 5.6,
+      "text": [
+        "sea"
+      ]
     },
     {
       "t": 5.9933,
@@ -56,7 +68,8 @@
       "action": "faster",
       "t_plan": 8.4,
       "text": [
-        "only"
+        "only",
+        "poles"
       ]
     },
     {
@@ -72,7 +85,7 @@
       "t_plan": 12.0
     }
   ],
-  "notes": "Polar cross-section drawn flat (sea outside, rock inside), the spin dial (limbparts.spin_dial, no figures) falling slowly from [faded]; from [round] the rock and sea bulges shrink together; from [faster] the dial collapses and from [send] to [poles] the sea alone goes spherical while the rock keeps its slower shape, so the water stands thicker at the poles. The shot 18 inset asset was not reused: it has no polar phase. The plan row names 'only' as the cue word, which is not a word of the shot; the cue is anchored on 'faster'.",
+  "notes": "Polar cross-section drawn flat (sea outside, rock inside), the spin dial (limbparts.spin_dial, no figures) falling slowly from [faded]; from [round] the rock and sea bulges shrink together; from [faster] the dial collapses and from [send] to [poles] the sea alone goes spherical while the rock keeps its slower shape, so the water stands thicker at the poles. The shot 18 inset asset was not reused: it has no polar phase. The plan row names 'only' as the cue word, which is not a word of the shot; the cue is anchored on 'faster'. Fix pass 4 (review B H55-1, M55-1): the label reads 'a faster collapse' (script v7.5 change C30 removed 'only'); rock, sea and poles are labelled; 'the rock keeps pace' is led to the rock and leaves before the rock visibly stops keeping pace.",
   "duration_plan": 12.4,
   "finish": {
     "ground": "G-space",
@@ -82,16 +95,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

@@ -71,7 +71,7 @@
       "t_plan": 11.6
     }
   ],
-  "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names.",
+  "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names. Fix pass 4 (review C V84, VC1): the passenger's forward drift stays on screen as a ghost ring and trail after the motion; the sea arrow and label sit lower, clear of the sea line; the eyebrow is complete at frame 0. Camera: the same eased two-key push (1.0 to 1.025) but with no look shift, because the look shift of the other rebuilt clips carries this shot's bus arrow (06) and the card (20) out of the safe box or within 40 px of the tag.",
   "duration_plan": 12.0,
   "frames": 258,
   "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
@@ -83,7 +83,7 @@
     "picture": "rollout",
     "camera": [
       {
-        "t": 0.0,
+        "t": 0,
         "scale": 1.0,
         "look": [
           0,
@@ -91,8 +91,8 @@
         ]
       },
       {
-        "t": 10.7,
-        "scale": 1.02,
+        "t": "end",
+        "scale": 1.025,
         "look": [
           0,
           0

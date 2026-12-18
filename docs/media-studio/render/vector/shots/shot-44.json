@@ -8,12 +8,14 @@
     "Today",
     "high tide about",
     "every 12 h 25 min",
-    "high tide about every 12 h 25 min"
+    "high tide about every 12 h 25 min",
+    "exaggerated, not to scale"
   ],
   "strings": {
     "case_tag": "Today",
     "high": "high tide about",
-    "every": "every 12 h 25 min"
+    "every": "every 12 h 25 min",
+    "notscale": "exaggerated, not to scale"
   },
   "params": {
     "variant": "tideday"
@@ -23,7 +25,10 @@
       "t": 0.0,
       "anchor": "t",
       "action": "earth",
-      "t_plan": 0.0
+      "t_plan": 0.0,
+      "text": [
+        "notscale"
+      ]
     },
     {
       "t": 1.6517,
@@ -56,7 +61,7 @@
       "t_plan": 7.6
     }
   ],
-  "notes": "Top-down turning Earth (counter-clockwise from above), two tide bulges drawn as an ellipse on the Moon axis, a coast marker carried through the near and far bulge every half turn (the marker swells while it is in a bulge). The Earth's turning rate is a drawing choice. The plan row's label 'high tide about every 12 h 25 min' is split at its cues: 'high tide about' at [high], 'every 12 h 25 min' at [12]. The Moon is a marker, no scale claim.",
+  "notes": "Top-down turning Earth (counter-clockwise from above), two tide bulges drawn as an ellipse on the Moon axis, a coast marker carried through the near and far bulge every half turn (the marker swells while it is in a bulge). The Earth's turning rate is a drawing choice. The plan row's label 'high tide about every 12 h 25 min' is split at its cues: 'high tide about' at [high], 'every 12 h 25 min' at [12]. The Moon is a marker, no scale claim. Fix pass 4 (review A M44-1): note 'exaggerated, not to scale' for the tide ellipse, on from frame 0 (root ruling, not a plan string). The scale note (M44-1) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale.",
   "duration_plan": 8.0,
   "finish": {
     "ground": "G-space",
@@ -66,16 +71,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

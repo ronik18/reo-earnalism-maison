@@ -6,11 +6,13 @@
   "plan_row": "direction-manifest-v4.md table 2, shot 47",
   "plan_text": [
     "Today",
-    "3.8 cm a year"
+    "3.8 cm a year",
+    "not to scale"
   ],
   "strings": {
     "case_tag": "Today",
-    "rate": "3.8 cm a year"
+    "rate": "3.8 cm a year",
+    "notscale": "not to scale"
   },
   "params": {
     "variant": "moondrift"
@@ -40,11 +42,12 @@
       "action": "rate",
       "t_plan": 4.8,
       "text": [
-        "rate"
+        "rate",
+        "notscale"
       ]
     }
   ],
-  "notes": "Today's turning Earth from above with its blue spin arrow; the amber brake arrow opposes it from [brakes]; the Moon marker drifts out 100 px from a dashed ring left at its start. The drift on screen is a hugely exaggerated drawing; the label gives the true rate. The plan gives no scale caption for this shot.",
+  "notes": "Today's turning Earth from above with its blue spin arrow; the amber brake arrow opposes it from [brakes]; the Moon marker drifts out 100 px from a dashed ring left at its start. The drift on screen is a hugely exaggerated drawing; the label gives the true rate. The plan gives no scale caption for this shot. Fix pass 4 (review A M47-1): note 'not to scale' for the Moon's motion, entering with the '3.8 cm a year' label (root ruling, not a plan string). The scale note (M47-1) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale.",
   "duration_plan": 6.4,
   "finish": {
     "ground": "G-space",
@@ -54,16 +57,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

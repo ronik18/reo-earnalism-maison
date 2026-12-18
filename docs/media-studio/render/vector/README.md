@@ -178,7 +178,7 @@ Medium
 | V57 | 25 | PARTLY | bars on an empty field, never touching the planet | dashed leads from the limb to each bar's start in both rows; the field below is still mostly dark (not measured again) | 60, 151 |
 | V58 | 62 | FIXED | Moon read as at scale distance | `not to scale` under the Moon from frame 0 (amendment 1 rule 3) | 0, 140 |
 | V59 | 32 | FIXED | the takeaway dimmed with the rest | `dim = 1.0`; ratio and Earth full on the last frame; test `test_V52_...` | 120, 165 |
-| V82 | 06, 09 | FIXED (06), NOT ATTEMPTED (09) | 06 on a bare floor slab | 06 is a horizon section: sky gradient with stars thinning to the horizon, haze, a sea band with depth and a lit surface line, ground with strata to the frame foot. 09 keeps its slab | 06 0, 150, 257 |
+| V82 | 06, 09 | FIXED (06), 09 AS SHOWN (see Fix pass 5 below) | 06 on a bare floor slab | 06 is a horizon section: sky gradient with stars thinning to the horizon, haze, a sea band with depth and a lit surface line, ground with strata to the frame foot. 09's base, as the accepted clip shows it, is a sky gradient over a ground band, with no dark star field under a slab; this row used to say 09 kept its slab, which was wrong | 06 0, 150, 257 |
 | V83 | 06 | FIXED | force arrow stayed after the block stopped | force arrow last frame 114; block at rest at 114.96 (force + 0.9 s) | 100, 114, 115 |
 | V84 | 06 | PARTLY (ruling) | passenger drift on screen under 1 s | the bus brakes 0.20 s before its cue word `brakes`, exactly at the start of the word `bus` (9.69 s); passenger drift on screen 1.02 s. Reaching 1.5 s would need braking 0.48 s before `bus` begins, which the ruling forbids; air, sea and ground hold full to 8.6 s; test `test_V84_...` | 232, 245, 257 |
 | V89 | 20 | PARTLY | `ft` and the halo of `le` on the globe limb for about 7.8 s | globe moved 110 px right (centre 1260, 480): the card's last letter now clears the globe's disc by about 5 px but still sits on the outer atmosphere glow | 60, 150 |
@@ -876,6 +876,27 @@ Frame check: all 18 videos rendered, ffprobe frame count equals `frames` for eve
 
 ## Transparent render
 `render.sh N --transparent`: transparent background, ambient dots and stars left out (they are registered `ambient`). Container: QuickTime .mov, codec qtrle (Animation), pix_fmt argb. Checked on shot 62: 146 frames, a decoded frame has alpha 0 to 255 and 84 per cent fully transparent pixels. ProRes 4444 was not used (the Manim 0.22 transparent path writes qtrle). Only shot 62 was checked.
+
+## Fix pass 5: roll-out 2 fixes (18 December 2026; maker's state, nothing here is accepted)
+Ordered by the root from reviews A, B and C of roll-out 2. New clips are in scratch `look/rollout2/clips-fix4/` (nothing overwritten); specs stay matched to timing-v5. Shots 28, 41, 58, 09, 25, 30, 32, 60, 17 and 35 stand as accepted clips and were not rebuilt. Eleven were rebuilt: 22, 38, 44, 47, 48, 52, 55, 63, 65, 06, 20.
+
+Rules applied to every rebuilt clip: the base picture is complete at frame 0 (whatever stood at 0 is the base: no fade-in of the first marks), and the camera is one eased curve over the shot, `finish.camera` = two keys (t 0, scale 1.0) to (end, scale 1.025, look 0.1/-0.1), so there is no change of speed at cue 1. Shots 06 and 20 use the same two keys with no look shift: the look shift put 06's bus arrow outside title-safe and 20's card within 40 px of the tag.
+
+| id | shot | what changed |
+|---|---|---|
+| M22-1, M22-2 | 22 | the orbit arrow is a loop round the Sun marker at the `circle` cue (Earth's path round the Sun); the note "sped up, not to scale" stands from the `sun` cue |
+| H38-1, M38-1 | 38 | the interior is a lit, textured, curved cut-away (crust, mantle with slow shimmer, outer core streaming along the columns, inner core, light falloff); labels "liquid iron", "columns", "axis" are words of narration passage 8 |
+| M44-1 | 44 | note "exaggerated, not to scale" for the tide ellipse |
+| M47-1 | 47 | note "not to scale" with the 3.8 cm label |
+| H48-1, M48-1, L48-1 | 48 | the Moon keeps orbiting to the last frame (speed eases to 14 degrees a second, never zero); the inward step is 44 px (was 16); "exaggerated" fades in with its leader; the word stands at the left of the orbit so its leader never crosses the Earth |
+| M52-1 | 52 | the first card carries the plan row's whole sentence ("would have to take that spin away") |
+| H55-1, M55-1 | 55 | "a faster collapse" (script v7.5 change C30 removed "only"); rock, sea and poles labelled; "the rock keeps pace" is led to the rock and leaves before the collapse starts |
+| M63-1, M63-2 | 63 | the numeral 2 on the axis at the dashed line; "a little under 2" at the end of bar A with a leader; label B nearer bar B than bar A |
+| M65-1, L65-3 | 65 | the courtesy line is the whole `attribution` of rights row nasa-iss071e067117, word for word, built from the row by code (`rollout2.iss_credit`); lines enter at 0, 0.6, 1.3, 2.0 and 2.7 s so each is on screen for 4 s or more of the 8 s |
+| V84, VC1 | 06 | the passenger's forward drift leaves a ghost ring and a trail on screen after the motion; the sea arrow and label sit 30 px lower, clear of the sea line |
+| V89 | 20 | the globe sits 140 px further right so the card clears its glow |
+
+Not done or not seen: no clip was watched in motion by the maker; the Moon's motion in 48, the interior shimmer in 38 and the ghost in 06 were checked on stills and by tests only. The ghost in 06 is small at 390 px. Contract and rights records were not touched.
 
 ## Built / not built
 Built (18): T3 06, 09, 14, 33, 35, 62 · T4 60 · T5 17 · T6 21 · T7 10, 11, 12, 25, 30, 32, 39, 51 · T9 20. NOT built in this pass (no time after the kit work; no spec exists): T3 54 is a plate shot; T4 63; T5 38, 55; T6 22, 28, 44, 47, 48; T9 41, 52, 58, 65. Shot 58 (1.92 s) was therefore not built and it is not known whether it reads in that time. Plate shots (T1 Plate + overlay), not built here, listed: 54, 16, 18, 19, 37, 43, 45, 46, 49, 50, 57; each needs the Blender plate and a T2/T8 overlay or inset made against the plate camera.

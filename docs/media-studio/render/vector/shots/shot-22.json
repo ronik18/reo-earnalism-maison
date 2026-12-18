@@ -11,7 +11,8 @@
     "a little less than one degree a day",
     "east",
     "against the fixed stars",
-    "a little less than one degree a day, eastward, against the fixed stars"
+    "a little less than one degree a day, eastward, against the fixed stars",
+    "sped up, not to scale"
   ],
   "strings": {
     "case_tag": "Case 3: no spin left",
@@ -19,7 +20,8 @@
     "stop": "stop the turning",
     "degree": "a little less than one degree a day",
     "east": "east",
-    "fixed": "against the fixed stars"
+    "fixed": "against the fixed stars",
+    "sped": "sped up, not to scale"
   },
   "params": {
     "variant": "sunstars"
@@ -53,7 +55,10 @@
       "t": 5.4167,
       "anchor": "Sun",
       "action": "sun",
-      "t_plan": 6.4
+      "t_plan": 6.4,
+      "text": [
+        "sped"
+      ]
     },
     {
       "t": 7.6567,
@@ -95,7 +100,7 @@
       ]
     }
   ],
-  "notes": "Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim.",
+  "notes": "Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim. Fix pass 4 (review A M22-1, M22-2): the orbit arrow now loops round the Sun marker at the 'circle' cue (Earth's path round the Sun, not an arrow along the Sun's apparent path); the on-screen note 'sped up, not to scale' (root ruling, not a plan string) stands from the 'sun' cue, when the sweep starts. Base picture complete at frame 0; one eased camera push. The scale note (M22-2) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale.",
   "duration_plan": 15.2,
   "finish": {
     "ground": "G-space",
@@ -105,16 +110,8 @@
         "t": 0,
         "scale": 1.0,
         "look": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "cue": 1,
-        "scale": 1.012,
-        "look": [
-          0.05,
-          0.0
+          0,
+          0
         ]
       },
       {

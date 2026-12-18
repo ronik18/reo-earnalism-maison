@@ -1245,7 +1245,7 @@ def bus_state06(spec, t):
 
 def scene_06(spec, t):
     c = P.cues(spec)
-    pr = [P.tag(spec), P.eyebrow(spec, "title", fade(t, c["title"] + 0.1, 0.4))]
+    pr = [P.tag(spec), P.eyebrow(spec, "title", 1.0 if c["title"] <= 1e-6 else fade(t, c["title"] + 0.1, 0.4))]   # fix pass 4: whatever stands at t = 0 is the base picture
     bx = block_x06(spec, t)
     a_blk = 1.0 - fade(t, *BLOCK_OUT06)          # V86: opaque from off frame; V80: gone before the ground bar arrives
     # the block's arrow and its label `east` (constant speed, so the arrow keeps its length until the force)
@@ -1268,7 +1268,7 @@ def scene_06(spec, t):
     # the stopped ground bar with the air and the sea carrying on east
     a_g = fade(t, c["air"] - 0.4, 0.4) * (1.0 - fade(t, HOLD06, 0.35))
     pr.append(L([(250, YF06 + 40), (1650, YF06 + 40)], STOPPED, 14, 0.95 * a_g, caps=True, name="ground-bar"))
-    for key, y, ck in (("air", 440.0, "air"), ("sea", 620.0, "sea")):
+    for key, y, ck in (("air", 440.0, "air"), ("sea", 650.0, "sea")):          # fix pass 4 (VC1): the sea arrow and label 30 px lower, clear of the sea surface line
         g = hs((t - c[ck]) / 0.8)
         a_k = fade(t, c[ck] - LEAD, 0.35) * (1.0 - fade(t, HOLD06, 0.35))
         ar = arrow_h(X06_ARROW[0], X06_ARROW[1], y, SKY, 9, a_k, key + "-arrow", head=30, glow=0.7, grow=g)
@@ -1283,6 +1283,14 @@ def scene_06(spec, t):
     if ar:
         pr.append(ar)
         pr.append(T(spec, "east", "note", (xb + 120, 440.0), INK, a_b))
+    # fix pass 4 (V84): the passenger's forward drift stays on screen after the motion: a ghost ring where the passenger sat, and a
+    # trail from it to where the passenger is now (the end state holds what happened)
+    if off > 0.5 and a_bus > 0.01:
+        k_g = hs(off / 14.0) * a_bus
+        gx, gy = xb + 150.0, YF06 - 110.0
+        pr.append(L(P.arc_pts((gx, gy), 24.0, 0, 360, n=28), INK2, 2.6, 0.8 * k_g, dash=(6, 7), caps=False, name="passenger-ghost"))
+        if off > 30.0:
+            pr.append(L([(gx + 26.0, gy), (gx + off - 24.0, gy)], INK2, 3.0, 0.8 * k_g, caps=False, name="passenger-trail", head=14.0))
     return pr, {"bx": bx, "a_blk": a_blk, "wash": fade(t, c["sea"] - 0.2, 0.6) * (1.0 - fade(t, HOLD06, 0.35)),
                 "xb": xb, "off": off, "a_bus": a_bus}
 
@@ -1413,7 +1421,7 @@ def cut_arrow(C, RS, key, a0, a1, colour, width, alpha, name, glow=0.5):
 # The case card stands on the left over the lit cut-away (core, sea, air named with leaders as in shot 14, each layer turning east);
 # at `final_label` every layer comes to rest (the flow eases to nothing, the arrows fade) and `spin: none` stands; at `settle` the
 # card dissolves in place while the corner tag (the same string) fades in.
-C20 = (1260.0, 480.0)       # fix pass 1 (V89): 110 px right, so the card's last letters clear the globe
+C20 = (1400.0, 480.0)       # fix pass 4 (V89): 140 px further right, so the card's last letters clear the globe and its glow
 R20 = 420.0
 RATE20 = {"air": 9.0, "sea": 7.0, "core": 8.0}
 LX20 = 640.0
@@ -1454,12 +1462,12 @@ def scene_20(spec, t):
         pr.append(L([(LX20 + 14, base - P.CAP["note"] / 2), end], INK2, 2.5, 0.9 * a, name="leader-" + key))
     pr.append(T(spec, "none", "label", (LX20, 885.0), AMBER, fade(t, t_stop - LEAD, 0.4), align="right"))
     # V90: the shells' thicknesses stand for no figure (amendment 1 rule 2), next to the globe for the whole shot
-    pr.append(T(spec, "schematic", "credit", SCHEM20, INK2, fade(t, 0.0, 0.4), align="right"))
+    pr.append(T(spec, "schematic", "credit", SCHEM20, INK2, 1.0, align="right"))
     stop = {k: t_stop for k in RATE20}
     return pr, {"flow": cut_flow(RATE20, stop, t, 0.9)}
 
 
-SCHEM20 = (1800.0, 884.0)
+SCHEM20 = (1770.0, 884.0)
 
 
 def picture_20(spec, st, i, n, params, prev=None):

@@ -38,6 +38,11 @@ def fadet(t, tc, dur=0.35):
     return fade(t, tc - LEAD, dur)
 
 
+def f0(t, tc=0.0, dur=0.35):
+    """Fix pass 4: whatever the cue puts at t = 0 is the base picture and is complete at frame 0 (no build over the first frames)."""
+    return 1.0 if tc <= 1e-6 else fadet(t, tc, dur)
+
+
 def _add(pr, x):
     if x is not None:
         pr.append(x)
@@ -107,21 +112,25 @@ def sun_deg22(spec, t):
 def scene_22(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    pr.append(L(P.arc_pts(E22, RING22, 0, 360, n=120), DATA, 2.2, 0.55 * fade(t, 0.0, 0.5), dash=(10, 14), caps=False, name="ecliptic"))
+    pr.append(L(P.arc_pts(E22, RING22, 0, 360, n=120), DATA, 2.2, 0.55, dash=(10, 14), caps=False, name="ecliptic"))
     lock = ease((t - c["stars"]) / 0.6)
-    pr += draw_stars(E22, RING22, STARS22, (0.35 + 0.65 * lock) * fade(t, 0.0, 0.5), lock)
-    pr.append(T(spec, "noturn", "note", (E22[0], E22[1] + R22 + 70.0), INK, fade(t, 0.0, 0.5), align="centre"))
+    pr += draw_stars(E22, RING22, STARS22, (0.35 + 0.65 * lock), lock)
+    pr.append(T(spec, "noturn", "note", (E22[0], E22[1] + R22 + 70.0), INK, 1.0, align="centre"))
     pr.append(T(spec, "stop", "label", (170.0, 330.0), INK, fadet(t, c["stop"])))
     sd = sun_deg22(spec, t)
-    a_sun = fade(t, 0.0, 0.5)
     # the trail the Sun has made since `little` (it advances along the ecliptic)
     s_l = sun_deg22(spec, c["little"])
     if t > c["little"] and sd > s_l + 1.0:
         pr.append(L(P.arc_pts(E22, RING22, s_l, sd, n=max(6, int((sd - s_l) / 3))), SUN, 4.0, 0.8 * fade(t, c["little"], 0.4), glow=0.35, name="sun-trail"))
-    pr.append(D(ring_pt(E22, RING22, sd), 15, SUN, a_sun, glow=1.0, name="sun"))
-    # the arrow round the ecliptic, ahead of the Sun (counter-clockwise from above = eastward)
+    sp = ring_pt(E22, RING22, sd)
+    pr.append(D(sp, 15, SUN, 1.0, glow=1.0, name="sun"))
+    # fix pass 4 (M22-2): the plan's [circle] cue is Earth's path round the Sun: a small loop arrow round the Sun marker,
+    # counter-clockwise seen from above the north pole, the way Earth goes round the Sun (it replaces the arrow along the Sun's
+    # apparent path, which read as the Sun circling a stopped Earth)
     g_c = hs((t - c["circle"]) / 0.7)
-    pr += arc_arrow(E22, RING22 + 38.0, sd + 10.0, sd + 44.0, SKY, 6.0, 0.95 * fade(t, c["circle"] - 0.1, 0.4), "orbit-arrow", g=g_c, head=26)
+    pr += arc_arrow(sp, 50.0, 40.0, 320.0, SKY, 6.0, 0.95 * fade(t, c["circle"] - 0.1, 0.4), "orbit-arrow", g=g_c, head=24)
+    # fix pass 4 (M22-1): the sweep is sped up; the note stands from the frame it starts
+    pr.append(T(spec, "sped", "credit", (170.0, 706.0), INK2, fadet(t, c["sun"])))
     a_d = fadet(t, c["degree"])
     pr += lines_text(spec, "degree", "note", 170.0, 560.0, 76.0, ("a little less than", "one degree a day"), INK, a_d)
     # `east`: a fixed arrow on the right of the ring, pointing the way the Sun goes (counter-clockwise from above)
@@ -212,23 +221,27 @@ CORE_OUT, CORE_IN = 0.546, 0.19          # outer core and inner core radii as sh
 COL38 = (0.26, 0.36, 0.46)               # x offsets of the six columns, shares of the radius
 
 
+COLX38 = sorted([sgn * v for v in COL38 for sgn in (-1, 1)])            # the six columns left to right, in shares of the radius
+COLDIR38 = [1 if j % 2 == 0 else -1 for j in range(6)]                  # arrows alternate up (+1) and down (-1) from left to right
+
+
 def _column38(k, g):
-    """Column k (0..5): a vertical chord of the outer core at x = +/- COL38[k // 2] R, as a line grown to the share g; alternate arrows run up and down."""
-    x = (-1 if k % 2 else 1) * COL38[k // 2] * R38
+    """Column k (0..5, left to right): a vertical chord of the outer core at x = COLX38[k] R, grown to the share g; alternate arrows run up and down."""
+    x = COLX38[k] * R38
     half = math.sqrt((CORE_OUT * R38) ** 2 - x * x) * 0.86
-    ys = (C38[1] + half, C38[1] - half) if k % 3 != 1 else (C38[1] - half, C38[1] + half)
+    ys = (C38[1] + half, C38[1] - half) if COLDIR38[k] > 0 else (C38[1] - half, C38[1] + half)
     return (C38[0] + x, ys[0]), (C38[0] + x, ys[0] + (ys[1] - ys[0]) * g)
+
+
+X38 = {"liquid": (250.0, 430.0), "columns": (1330.0, 330.0)}
+AXL38 = (985.0, 826.0)                   # the `axis` label, under the foot of the axis line
 
 
 def scene_38(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    a0 = fade(t, 0.0, 0.5)
-    for rr, nm in ((1.0, "surface"), (CORE_OUT, "core-edge"), (CORE_IN, "inner-edge")):
-        pr.append(L(P.arc_pts(C38, R38 * rr, 0, 360, n=96), INK2 if rr == 1.0 else LINE_, 3.0 if rr == 1.0 else 2.4, 0.9 * a0, caps=False, name=nm))
-    pr.append(T(spec, "caption", "credit", (C38[0], C38[1] + R38 + 62.0), INK2, fade(t, 0.0, 0.5), align="centre"))
+    pr.append(T(spec, "caption", "credit", (C38[0], C38[1] + R38 + 92.0), INK2, 1.0, align="centre"))
     _add(pr, RO.ellipse_arrow((C38[0], C38[1] - R38 - 52.0), 130, 14, 200, 340, SKY, 7.0, 0.95 * fade(t, c["section"] + 0.4, 0.6), "spin-arrow", g=hs((t - c["section"] - 0.4) / 0.8), head=24.0))
-    g_c = hs((t - c["columns"]) / 1.3)
     for k in range(6):
         gk = hs(((t - c["columns"]) - 0.12 * k) / 1.0)
         if gk > 0.02:
@@ -238,18 +251,78 @@ def scene_38(spec, t):
     if g_x > 0.02:
         y_a, y_b = C38[1] - R38 - 64.0, C38[1] + R38 + 14.0
         pr.append(L([(C38[0], y_a), (C38[0], y_a + (y_b - y_a) * g_x)], INK, 3.0, 0.9 * min(1.0, g_x * 3), dash=(14, 12), caps=False, name="axis"))
-    return pr, {"fill": hs((t - c["liquid"]) / 1.0)}
+    # fix pass 4 (M38-1): the words the narration says, nothing more (script passage 8: 'liquid iron', 'columns along the axis')
+    a_l = fadet(t, c["liquid"])
+    pr.append(T(spec, "liquid", "label", X38["liquid"], INK, a_l))
+    pr += leader((X38["liquid"][0] + P._advance("liquid iron", "label") + 14.0, X38["liquid"][1] - 14.0), (C38[0] - 132.0, C38[1] - 48.0), a_l, "liquid")
+    a_c = fadet(t, c["columns"])
+    pr.append(T(spec, "columns", "label", X38["columns"], INK, a_c))
+    xc = COLX38[5] * R38
+    pr += leader((X38["columns"][0] - 14.0, X38["columns"][1] - 14.0), (C38[0] + xc + 8.0, C38[1] - 70.0), a_c, "columns")
+    pr.append(T(spec, "axis", "note", AXL38, INK, fadet(t, c["axis"])))
+    return pr, {"fill": hs((t - c["liquid"]) / 1.0), "flow": hs((t - c["columns"]) / 1.3), "t": t}
 
 
 LINE_ = K.LINE
 
 
+def interior38(t, fill, flow):
+    """Fix pass 4 (H38-1): a lit, textured cut-away of Earth's interior (look spec 11 items 1 and 3), numpy, one frame. The cut face
+    shows crust, mantle (warm rock, a slow shimmer), the outer core (liquid iron: streaks that run along the axis and, once the columns
+    are drawn, up on one side of each column and down on the next) and the solid inner core. Shell radii are the true shares
+    (CORE_OUT, CORE_IN); the colours are schematic."""
+    import cutaway as CA
+    n = int(2 * R38 + 24)
+    c0 = n / 2.0
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    x, y = (xx - c0 + 0.5) / R38, (yy - c0 + 0.5) / R38
+    r = np.sqrt(x * x + y * y)
+    tex = CA._rock_noise(11)
+    big = CA._fbm(x * 0.9 + 0.3, y * 0.9 + 0.1 + 0.015 * t, 11, tex)
+    mid = CA._fbm(x * 2.6 - 0.2 + 0.02 * t, y * 2.6 + 0.4, 11, tex)
+    fine = CA._fbm(x * 7.0, y * 7.0 + 0.5, 11, tex)
+    mantle_t = 0.55 * big + 0.3 * mid + 0.15 * fine
+    mantle = np.stack([0.50 + 0.55 * mantle_t, 0.20 + 0.28 * mantle_t, 0.10 + 0.10 * mantle_t], -1) * (0.62 + 0.38 * np.clip((r - CORE_OUT) / (0.97 - CORE_OUT), 0, 1))[..., None] ** 0.0
+    heat = np.clip(1.0 - (r - CORE_OUT) / (0.97 - CORE_OUT), 0, 1) ** 1.6                      # hotter next to the core
+    mantle = mantle * (0.55 + 0.75 * heat)[..., None] + np.array([0.20, 0.05, 0.0]) * heat[..., None]
+    crust = np.stack([0.20 + 0.25 * fine, 0.17 + 0.18 * fine, 0.14 + 0.14 * fine], -1)
+    # the outer core: streaks along the axis, columns alternate their direction
+    nearest = np.abs(x[..., None] - np.array(COLX38, np.float32)[None, None, :]).argmin(-1)
+    sgn = np.array(COLDIR38, np.float32)[nearest]                                   # the direction of the nearest column's arrow
+    fl = flow * 0.30 * t
+    st = CA._fbm(x * 9.0, y * 1.1 + fl * sgn, 17, CA._rock_noise(17))
+    st2 = CA._fbm(x * 15.0 + 0.3, y * 1.6 + 1.4 * fl * sgn, 23, CA._rock_noise(23))
+    liq_t = 0.6 * st + 0.4 * st2
+    liquid = np.stack([0.72 + 0.28 * liq_t, 0.36 + 0.34 * liq_t, 0.10 + 0.14 * liq_t], -1)
+    dull = np.stack([0.30 + 0.12 * mid, 0.17 + 0.07 * mid, 0.10 + 0.05 * mid], -1)               # before it is filled: solid-looking rock-brown
+    outer = dull * (1 - fill) + liquid * fill
+    inner_t = CA._fbm(x * 12.0 + 0.1, y * 12.0, 29, CA._rock_noise(29))
+    inner = np.stack([0.86 + 0.12 * inner_t, 0.80 + 0.14 * inner_t, 0.62 + 0.18 * inner_t], -1)
+    col = mantle
+    col = np.where((r > 0.955)[..., None], crust, col)
+    col = np.where((r <= CORE_OUT)[..., None], outer, col)
+    col = np.where((r <= CORE_IN)[..., None], inner, col)
+    # soft boundary seams and a lit sphere's shading on the cut face (light from the upper left; edges fall off)
+    for rb, wd, dk in ((CORE_OUT, 0.010, 0.55), (CORE_IN, 0.010, 0.55), (0.955, 0.010, 0.6)):
+        seam = np.exp(-((r - rb) / wd) ** 2)
+        col = col * (1 - dk * seam)[..., None]
+    light = 1.0 + 0.22 * (-0.6 * x - 0.8 * y) - 0.38 * np.clip(r, 0, 1) ** 3
+    glow = (1.0 + 0.5 * fill * np.exp(-((r / CORE_OUT) ** 2) * 2.5))[..., None]
+    col = np.clip(col * light[..., None] * glow, 0, 1)
+    alpha = np.clip((1.0 - r) * R38 + 0.5, 0, 1)
+    return col, alpha, c0
+
+
 def picture_38(spec, st, i, n, params, prev=None):
     pic = G.view("G-space", params, i, n)
-    _disc_layer(pic, C38, R38, R38, "#2A3341", 0.95, shade=0.35)                       # the rock: mantle and crust
-    f = st["fill"]
-    _disc_layer(pic, C38, CORE_OUT * R38, CORE_OUT * R38, "#6F86A3", 0.88 * f, shade=0.25)   # the liquid iron, filled at its cue
-    _disc_layer(pic, C38, CORE_IN * R38, CORE_IN * R38, "#B8C3D1", 0.95, shade=0.3)    # the solid inner core
+    col, alpha, c0 = interior38(st["t"], st["fill"], st["flow"])
+    h = col.shape[0]
+    x0, y0 = int(round(C38[0] - c0)), int(round(C38[1] - c0))
+    # a soft shadow of the cut-away on the ground
+    sh = np.clip((1.0 - np.sqrt(((np.mgrid[0:h, 0:h][1] - c0) / R38) ** 2 + ((np.mgrid[0:h, 0:h][0] - c0 - 14) / R38) ** 2)) * 6 + 0.5, 0, 1) * 0.35
+    reg = pic[y0:y0 + h, x0:x0 + h]
+    reg *= (1 - sh[..., None])
+    reg[:] = reg * (1 - alpha[..., None]) + col * alpha[..., None]
     return pic
 
 
@@ -286,14 +359,29 @@ def scene_55(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
     fr, fs = flat55(spec, t)
-    a0 = fade(t, 0.0, 0.5)
+    a0 = 1.0                                   # fix pass 4: the base picture is complete at frame 0
     a_s, b_s = axes55(fs, R55)
     a_r, b_r = axes55(fr, R55 * ROCK55)
     pr.append(L(ellipse_pts(C55, a_s, b_s, 0.0, n=96), INK2, 3.0, 0.9 * a0, caps=False, name="sea-edge"))
     pr.append(L(ellipse_pts(C55, a_r, b_r, 0.0, n=96), LINE_, 2.4, 0.9 * a0, caps=False, name="rock-edge"))
-    pr.append(T(spec, "caption", "credit", (C55[0], C55[1] + R55 * 1.08 + 70.0), INK2, fade(t, 0.0, 0.5), align="centre"))
-    pr += lines_text(spec, "keep", "note", 170.0, 400.0, 76.0, ("the rock", "keeps pace"), INK, fadet(t, c["keep"]))
-    pr += lines_text(spec, "only", "note", 1350.0, 400.0, 76.0, ("only a faster", "collapse"), INK, fadet(t, c["faster"]))
+    pr.append(T(spec, "caption", "credit", (C55[0], C55[1] + R55 * 1.08 + 70.0), INK2, 1.0, align="centre"))
+    # fix pass 4 (M55-1): the shapes are named. `rock` stands in the rock; `sea` is joined to the sea ring by a leader; the poles are named
+    # at the thickening of the sea (words of the narration: rock, sea, poles)
+    pr.append(T(spec, "rock", "label", (C55[0], C55[1] + 17.0), INK, fadet(t, c["faded"]), align="centre"))
+    a_sea = fadet(t, c["round"])
+    pr.append(T(spec, "sea", "label", (1350.0, 620.0), INK, a_sea))
+    ps = (C55[0] + a_s * math.cos(math.radians(-14.0)), C55[1] - b_s * math.sin(math.radians(-14.0)))
+    pr += leader((1336.0, 596.0), (ps[0] + 6.0, ps[1] + 2.0), a_sea, "sea")
+    a_p = fadet(t, c["faster"])
+    pr.append(T(spec, "poles", "label", (C55[0] + 170.0, C55[1] - 0.86 * b_s - 22.0), INK, a_p))
+    pr.append(T(spec, "poles", "label", (1240.0, 826.0), INK, a_p))
+    pr += leader((1226.0, 800.0), (C55[0] + 54.0, C55[1] + b_s + 6.0), a_p, "poles")
+    # `the rock keeps pace` is joined to the rock and leaves the screen before the rock stops keeping pace (the collapse begins at `faster`)
+    a_k = fadet(t, c["keep"]) * (1.0 - fade(t, c["faster"] - 0.9, 0.4))
+    pr += lines_text(spec, "keep", "note", 170.0, 400.0, 76.0, ("the rock", "keeps pace"), INK, a_k)
+    pk = (C55[0] - a_r * math.cos(math.radians(24.0)), C55[1] - b_r * math.sin(math.radians(24.0)))
+    pr += leader((550.0, 452.0), (pk[0] - 4.0, pk[1] + 2.0), a_k, "keep")
+    pr += lines_text(spec, "only", "note", 1350.0, 400.0, 76.0, ("a faster", "collapse"), INK, fadet(t, c["faster"]))
     # the spin arrow keeps its place; the dial (a part drawn into the picture) carries the falling spin
     _add(pr, RO.ellipse_arrow((C55[0], C55[1] - R55 * 1.08 - 46.0), 120, 13, 200, 340, SKY, 7.0, 0.95 * a0, "spin-arrow", g=1.0, head=24.0))
     return pr, {"dial": max(0.0, dial55(spec, t)), "fr": fr, "fs": fs}
@@ -327,8 +415,10 @@ def phi44(t):
 def scene_44(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    a0 = fade(t, 0.0, 0.5)
+    a0 = 1.0                                   # fix pass 4: the base picture is complete at frame 0
     pr.append(L(ellipse_pts(E44, R44 + 40.0, R44 - 4.0, 0.0), DATA, 4.0, 0.9 * a0, caps=False, name="bulges"))
+    # fix pass 4 (M44-1, amendment 1 rule 2): the bulge drawing is exaggerated, and the picture says so, next to the ellipse
+    pr.append(T(spec, "notscale", "credit", (E44[0], E44[1] + R44 + 40.0 + 62.0), INK2, a0, align="centre"))
     pr.append(L([(E44[0] + R44 + 52.0, E44[1]), (MOON44[0] - 40.0, MOON44[1])], DATA, 2.2, 0.55 * a0, dash=(10, 12), caps=False, name="moon-axis"))
     pr.append(D(MOON44, 17, INK, a0, glow=0.7, name="moon"))
     ph = phi44(t)
@@ -362,7 +452,7 @@ def moon_x47(spec, t):
 def scene_47(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    a0 = fade(t, 0.0, 0.5)
+    a0 = 1.0                                   # fix pass 4: the base picture is complete at frame 0
     pr += arc_arrow(E47, R47 + 36.0, 250.0, 292.0, SKY, 7.0, 0.95 * a0, "spin-arrow", g=1.0, head=28.0)
     g_b = hs((t - c["brakes"]) / 0.7)
     pr += arc_arrow(E47, R47 + 70.0, 292.0, 250.0, AMBER, 7.5, 0.97, "brake-arrow", g=g_b, head=30.0)
@@ -370,6 +460,8 @@ def scene_47(spec, t):
         pr.append(L(P.arc_pts(MOON47_0, 24.0, 0, 360, n=24), INK2, 2.2, 0.55 * fade(t, c["drifts"] - 0.1, 0.4), dash=(6, 7), caps=False, name="moon-start"))
     pr.append(D((moon_x47(spec, t), MOON47_0[1]), 17, INK, a0, glow=0.7, name="moon"))
     pr.append(T(spec, "rate", "label", (1100.0, 400.0), INK, fadet(t, c["rate"]), runs=[("3.8", "label"), ("\u2009cm a year", "note")]))
+    # fix pass 4 (M47-1, amendment 1 rule 3): the Moon's drift is drawn hugely larger than it is; the note stands under the figure
+    pr.append(T(spec, "notscale", "credit", (1100.0, 400.0 + 76.0), INK2, fadet(t, c["rate"])))
     return pr, {"rot": math.radians(ROT47 * t)}
 
 
@@ -383,8 +475,9 @@ RO.SCENES[47] = scene_47
 RO.PICTURES[47] = picture_47
 
 # ---- shot 48: a stopped Earth, the Moon circling, the lagging bulge, one small inward step, the spin arrow starting to grow
-E48, R48, RM48 = (1000.0, 610.0), 150.0, 290.0
+E48, R48, RM48 = (1000.0, 572.0), 150.0, 290.0
 MOON48_FINAL = 25.0            # screen angle at which the Moon is held for the lag drawing
+STEP48 = 44.0                 # fix pass 4 (M48-1): the inward step, 9 px at 390 px wide (was 16 px); the tag line already says "direction only, not to scale"
 LAG48 = 28.0                   # the bulge trails the Moon by this angle: an exaggeration, labelled
 
 
@@ -393,7 +486,8 @@ def moon_theta48(spec, t):
     t0, t_hold = c["moon"], c["tides"] + 0.6
     n = 400
     ts = np.linspace(t0, t0 + 20.0, n + 1)
-    w = 30.0 * (1.0 - np.array([hs((x - (c["tides"] - 0.5)) / 1.4) for x in ts]))
+    # fix pass 4 (H48-1): the Moon slows while the lag is explained but keeps circling to the last frame (it never parks)
+    w = 30.0 - 16.0 * np.array([hs((x - (c["tides"] - 0.5)) / 1.4) for x in ts])
     th = np.concatenate([[0.0], np.cumsum((w[1:] + w[:-1]) / 2 * (ts[1] - ts[0]))])
     total = float(th[-1])
     x = min(max(t, t0), t0 + 20.0)
@@ -404,24 +498,30 @@ def scene_48(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
     tb = P.tag_box(spec)
-    pr.append(T(spec, "tagline", "credit", (170.0, tb[3] + P.TAG_CLEAR + 70.0), INK2, fade(t, 0.0, 0.5)))
-    a0 = fade(t, 0.0, 0.5)
+    pr.append(T(spec, "tagline", "credit", (170.0, tb[3] + P.TAG_CLEAR + 70.0), INK2, 1.0))
+    a0 = 1.0                                   # fix pass 4: the base picture is complete at frame 0
     pr.append(T(spec, "run", "label", (170.0, 420.0), INK, fadet(t, c["run"])))
     pr.append(L(P.arc_pts(E48, RM48, 0, 360, n=120), DATA, 2.2, 0.55 * a0, dash=(10, 14), caps=False, name="orbit"))
     a_m = fade(t, c["moon"] - 0.05, 0.3)
     th = moon_theta48(spec, t)
-    rm = RM48 - 16.0 * hs((t - c["drag"]) / 0.9)
+    rm = RM48 - STEP48 * hs((t - c["drag"]) / 0.9)
     pr.append(D(ring_pt(E48, rm, th), 17, INK, a_m, glow=0.7, name="moon"))
-    pr += arc_arrow(E48, RM48 + 30.0, th + 8.0, th + 38.0, SKY, 6.0, 0.95 * fade(t, c["faster"] - 0.1, 0.4), "moon-arrow", g=hs((t - c["faster"]) / 0.7), head=26.0)
+    pr += arc_arrow(E48, RM48 - 28.0, th + 8.0, th + 38.0, SKY, 6.0, 0.95 * fade(t, c["faster"] - 0.1, 0.4), "moon-arrow", g=hs((t - c["faster"]) / 0.7), head=26.0)
     g_t = hs((t - c["tides"]) / 0.9)
+    a_x = fadet(t, c["tides"])
     if g_t > 0.01:
         lag = th - LAG48
         pr.append(L(ellipse_pts(E48, R48 + 38.0 * g_t, R48 - 4.0, lag), DATA, 4.0, 0.9 * g_t, caps=False, name="bulges"))
-        a_x = fadet(t, c["tides"])
-        pr += arc_arrow(E48, R48 + 74.0, lag, th, INK2, 3.0, 0.9 * a_x, "lag-arc", g=hs((t - c["tides"]) / 0.9), head=14.0)
-        mid = ring_pt(E48, R48 + 74.0, th - LAG48 / 2)
-        pr.append(T(spec, "lagnote", "note", (E48[0] + RM48 + 78.0, E48[1] - 48.0), INK, a_x))
-        pr += leader((E48[0] + RM48 + 68.0, E48[1] - 58.0), (mid[0] + 8.0, mid[1] - 4.0), a_x, "lag")
+        pr += arc_arrow(E48, R48 + 60.0, lag, th, INK2, 3.0, 0.9 * a_x, "lag-arc", g=hs((t - c["tides"]) / 0.9), head=14.0)
+    # fix pass 4 (L48-1): the word and its leader fade in on their own clock (they used to start only when the bulge began to draw)
+    lag = th - LAG48
+    mid = ring_pt(E48, R48 + 60.0, th - LAG48 / 2)
+    # the Moon circles through the left half of the picture while the lag is explained: the word stands at the left of the orbit, level
+    # with the Earth, and its short leader runs to the lag arc (clear of the Moon at every frame; it never crosses the Earth)
+    w_l = P._advance(spec["strings"]["lagnote"], "note")
+    xr = E48[0] - RM48 - 30.0
+    pr.append(T(spec, "lagnote", "note", (xr - w_l, E48[1] + 24.0), INK, a_x))
+    pr += leader((xr + 14.0, E48[1] + 10.0), (mid[0] - 6.0, mid[1] + 2.0), a_x, "lag")
     g_s = hs((t - c["spin"]) / 4.0)
     pr += arc_arrow(E48, R48 + 40.0, 250.0, 310.0, SKY, 7.0, 0.95, "spin-arrow", g=g_s, head=26.0)
     return pr, {}
@@ -453,11 +553,12 @@ def x63(v):
 def scene_63(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    a_ax = fade(t, 0.0, 0.5)
+    a_ax = 1.0                                 # fix pass 4: the base picture is complete at frame 0
     pr.append(L([(AX63[0], Y63), (AX63[1], Y63)], INK2, 3.0, 0.9 * a_ax, caps=False, name="axis"))
     pr.append(L([(AX63[0], Y63 - 14), (AX63[0], Y63 + 14)], INK2, 3.0, 0.9 * a_ax, caps=False, name="axis-zero"))
-    pr.append(T(spec, "axis", "note", (AX63[0], 905.0), INK, fade(t, 0.0, 0.5)))
-    for key, yc, y0 in (("a", 476.0, 272.0), ("b", 770.0, 566.0)):
+    pr.append(T(spec, "axis", "note", (AX63[0], 905.0), INK, a_ax))
+    # fix pass 4 (M63-2): each label stands nearer its own bar than the other bar (gap above label B is at least twice the gap below it)
+    for key, yc, y0 in (("a", 476.0, 272.0), ("b", 780.0, 582.0)):
         cue = c["ancient"] if key == "a" else c["shorter"]
         g = hs((t - cue) / 1.0)
         if g > 0.001:
@@ -468,7 +569,12 @@ def scene_63(spec, t):
     xk = x63(MARK63)
     if g_k > 0.01:
         pr.append(L([(xk, 232.0), (xk, 232.0 + (Y63 + 18.0 - 232.0) * g_k)], INK, 3.0, 0.9 * min(1.0, g_k * 2), dash=(10, 10), caps=False, name="marker-2"))
-    pr.append(T(spec, "marker", "note", (xk, 205.0), INK, a_k, align="centre"))
+    # fix pass 4 (M63-1): the numeral `2` at the foot of the dashed line, and `a little under 2` at the end of bar A, joined to it by a leader
+    pr.append(T(spec, "two", "note", (xk, 905.0), INK, fadet(t, c["grown"]), align="centre"))
+    xe = x63(VAL63["a"])
+    w = P._advance(spec["strings"]["marker"], "note")
+    pr.append(T(spec, "marker", "note", (xk - 34.0 - w, 606.0), INK, a_k))
+    pr += leader((xe, 546.0), (xe, 514.0), a_k, "marker")
     return pr, {}
 
 
@@ -603,14 +709,28 @@ def wrap2(text: str, role: str = "note", max_w: float = 1560.0) -> list:
     raise ValueError("cannot wrap")
 
 
+ISS_ROW_ID = "nasa-iss071e067117"
+
+
+def iss_credit() -> str:
+    """The end-card courtesy line: the `attribution` field of the rights row `nasa-iss071e067117`, word for word (contract v4 row R-E7)."""
+    import json
+    rows = json.load(open(_REPO / "production/audiovisual/earth-stops/rights/assets.json"))
+    rows = rows if isinstance(rows, list) else rows.get("assets", list(rows.values()))
+    row = [r for r in rows if isinstance(r, dict) and r.get("id") == ISS_ROW_ID]
+    if len(row) != 1 or not row[0].get("attribution"):
+        raise ValueError("rights row %s or its attribution is missing" % ISS_ROW_ID)
+    return row[0]["attribution"]
+
+
 def scene_65(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    pr.append(T(spec, "earnalism", "hero", (960.0, 250.0), INK, fadet(t, c["earnalism"]), align="centre"))
-    pr.append(T(spec, "maps", "note", (960.0, 360.0), INK, fadet(t, c["maps"]), align="centre"))
-    pr += lines_text(spec, "views", "note", 960.0, 450.0, 74.0, ("Views rendered by Earnalism. Synthetic narration.", "No NASA endorsement implied."), INK, fadet(t, c["views"]), align="centre")
-    pr += lines_text(spec, "courtesy", "note", 960.0, 620.0, 74.0, ("Image courtesy of the Earth Science and", "Remote Sensing Unit, NASA Johnson Space Center"), INK, fadet(t, c["courtesy"]), align="centre")
-    pr += lines_text(spec, "composite", "note", 960.0, 790.0, 74.0, wrap2(spec["strings"]["composite"]), INK, fadet(t, c["composite"]), align="centre")
+    pr.append(T(spec, "earnalism", "hero", (960.0, 230.0), INK, fadet(t, c["earnalism"]), align="centre"))
+    pr.append(T(spec, "maps", "note", (960.0, 320.0), INK, fadet(t, c["maps"]), align="centre"))
+    pr += lines_text(spec, "views", "note", 960.0, 404.0, 74.0, ("Views rendered by Earnalism. Synthetic narration.", "No NASA endorsement implied."), INK, fadet(t, c["views"]), align="centre")
+    pr += lines_text(spec, "courtesy", "note", 960.0, 562.0, 74.0, wrap2(spec["strings"]["courtesy"], "note", 1650.0), INK, fadet(t, c["courtesy"]), align="centre")
+    pr += lines_text(spec, "composite", "note", 960.0, 794.0, 74.0, wrap2(spec["strings"]["composite"]), INK, fadet(t, c["composite"]), align="centre")
     return pr, {}
 
 
