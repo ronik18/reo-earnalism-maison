@@ -1,7 +1,7 @@
 {
  "name": "pl-08",
  "seed": 408,
- "notes": "PL-8 (round 9): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading 90 deg), pitch 18.0 deg (the horizon dips 19.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 20 deg; the Sun just set in the east (the film's stopped Earth), straight ahead, 2.0 deg below the hard horizon (subsolar 1.86 S 151.75 E), not drawn; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.0 (the ground past the terminator is unlit; no city lights).",
+ "notes": "PL-8 (round 10): twilight limb from the same point, 400 km above 5 N 40 E 'held still', looking EAST (heading 90 deg), pitch 18.92 deg (the horizon dips 19.8 deg), roll -25 deg (camera clockwise: the limb rises to the right), vertical FOV 10 deg; the Sun just set in the east (the film's stopped Earth), straight ahead, 2.0 deg below the hard horizon (subsolar 1.86 S 151.75 E), not drawn; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.0 (the ground past the terminator is unlit; no city lights). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm).",
  "camera": {
   "position": [
    0.781117,
@@ -9,11 +9,11 @@
    -0.237688
   ],
   "target": [
-   -7.0984,
-   5.987434,
-   2.885067
+   -7.180335,
+   5.850958,
+   2.906122
   ],
-  "lens_mm": 57.42172842362931,
+  "lens_mm": 115.7292795654586,
   "up": [
    0.734823,
    0.640342,
@@ -121,7 +121,7 @@
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 4.0,
+ "exposure": 2.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"
@@ -150,8 +150,8 @@
   "aerosol_ssa": 0.95,
   "aerosol_g": 0.75,
   "strat_tau_550": 0.005,
-  "strat_centre_km": 20.0,
-  "strat_sigma_km": 4.0,
+  "strat_centre_km": 20.5,
+  "strat_sigma_km": 1.5,
   "strat_angstrom": 1.5,
   "strat_g": 0.7,
   "refraction_bending_rad": 0.0201,

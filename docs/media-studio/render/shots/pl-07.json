@@ -1,7 +1,7 @@
 {
  "name": "pl-07",
  "seed": 407,
- "notes": "PL-7 (round 9): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 18.9 deg (the horizon dips 19.8 deg), vertical FOV 20 deg; the Sun rising in the west (the film's stopped Earth), 8 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.3 deg above the hard horizon (subsolar 5.83 N 70.25 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED).",
+ "notes": "PL-7 (round 10): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 19.32 deg (the horizon dips 19.8 deg), vertical FOV 10 deg; the Sun rising in the west (the film's stopped Earth), 4 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.3 deg above the hard horizon (subsolar 2.08 N 69.81 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm).",
  "camera": {
   "position": [
    0.781117,
@@ -9,11 +9,11 @@
    -0.237688
   ],
   "target": [
-   3.980368,
-   -8.640929,
-   -1.932485
+   3.915318,
+   -8.666898,
+   -1.910861
   ],
-  "lens_mm": 57.42172842362931,
+  "lens_mm": 115.7292795654586,
   "up": [
    0.734823,
    0.640342,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   0.348777,
-   -0.936329,
-   -0.040543
+   0.330913,
+   -0.937931,
+   -0.103836
   ],
   "strength": 5.0
  },
@@ -121,7 +121,7 @@
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 2.75,
+ "exposure": 1.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"
@@ -150,8 +150,8 @@
   "aerosol_ssa": 0.95,
   "aerosol_g": 0.75,
   "strat_tau_550": 0.005,
-  "strat_centre_km": 20.0,
-  "strat_sigma_km": 4.0,
+  "strat_centre_km": 20.5,
+  "strat_sigma_km": 1.5,
   "strat_angstrom": 1.5,
   "strat_g": 0.7,
   "refraction_bending_rad": 0.0201,

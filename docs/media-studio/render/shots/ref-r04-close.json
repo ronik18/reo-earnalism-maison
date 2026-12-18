@@ -1,17 +1,17 @@
 {
  "name": "ref-r04-close",
  "seed": 104,
- "notes": "View MATCHED TO R04 (round 9): the close oblique view of rounds 1 to 6 (commit aebcdcc6: 0.9 R, 35 mm), mirrored so the limb falls where R04 has it: 0.9 R above 6 S 88 E looking toward 14 N 64 E, over the Arabian Sea, India and the Bay of Bengal, subsolar 10 N 46 E, no stars; look, atmosphere and layers as ref-r04. NEEDS THE 8192 CLOUD MAP: maps.clouds = clouds_8k (clouds_composite_8192.png, a composite derived on the second host from a public-domain Blue Marble source, not NASA's cloud layer); with the 2048 map this view is a framing proof only. Attribute: global cloud patterns (R04).",
+ "notes": "View MATCHED TO R04 (round 9): the close oblique view of rounds 1 to 6 (commit aebcdcc6: 0.9 R, 35 mm), mirrored so the limb falls where R04 has it: 0.9 R above 6 S 82 W looking toward 14 N 106 W, over Mexico, the Gulf of Mexico, Cuba, Central America and the eastern Pacific, subsolar 10 N 124 W, no stars; look, atmosphere and layers as ref-r04. NEEDS THE 8192 CLOUD MAP: maps.clouds = clouds_8k (clouds_composite_8192.png, a composite derived on the second host from a public-domain Blue Marble source, not NASA's cloud layer); with the 2048 map this view is a framing proof only. Attribute: global cloud patterns (R04).",
  "camera": {
   "position": [
-   -0.018499,
-   1.888441,
-   -0.208447
+   0.162276,
+   -1.871202,
+   -0.286825
   ],
   "target": [
-   0.486482,
-   0.872096,
-   0.052759
+   -0.149145,
+   -0.932708,
+   0.328346
   ],
   "lens_mm": 35,
   "up": [
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   0.696726,
-   0.708411,
-   -0.112811
+   -0.436177,
+   -0.816443,
+   0.378379
   ],
   "strength": 5.0
  },
@@ -33,7 +33,7 @@
   "tilt_deg": 23.44,
   "azimuth_deg": 0.0
  },
- "start_lon_deg": 88.0,
+ "start_lon_deg": -82.0,
  "spin": {
   "rate_deg_per_s": [
    [
