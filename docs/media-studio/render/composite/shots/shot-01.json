@@ -41,7 +41,7 @@
    "action": "lapse"
   },
   {
-   "t": 6.96,
+   "t": 6.0,
    "anchor": "Calm",
    "action": "calm"
   },
@@ -349,6 +349,11 @@
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
- ]
+  "Maker's state, not accepted.",
+  "R01-01: the 'calm' cue's plan offset is 6.0 s (the first 'Calm', word index 15 at 0.4 s a word), so the retimer puts it on the first 'Calm' at 6.96 s; the earlier value 6.96 in the t field was read as a plan offset and chose the second 'calm' (8.08 s) by nearest word step.",
+  "R01-02: the title shrink stays at 2.36 to 2.80 s, deliberately: the shrink's cue is unspoken (the plan's 3.0 s is its plan offset); the move needs 0.4 s of quiet after the 'moving' word at 1.96 s and must be over 0.4 s before the readout word '1,674' at 3.20 s (look spec 7, two arrivals not closer than 0.4 s), so 2.36 to 2.80 is the only slot; 3.0 would put the bar's arrival 0.24 s from the readout's.",
+  "R01-03: the title-to-bar cross-over is a softened one: the outgoing block is gone before the incoming one reaches a fifth of its strength.",
+  "plain_hyphen: true turns on the text layout's plain-hyphen switch (pictures.plain_hyphen) for this shot's drawing and measuring, so the hyphen of 'time-lapse' is not widened by tabular figures (R59-01, R01-04)."
+ ],
+ "plain_hyphen": true
 }

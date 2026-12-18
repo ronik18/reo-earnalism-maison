@@ -1,0 +1,126 @@
+{
+ "shot": 61,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "61: today's turning Earth on the full-disc view; the turn arrow beside the globe shrinks [slowing]; a row of unlabelled marks appears in the right margin [length]; the marks jitter [single]; caption 'single days vary, size not shown' [cannot]; no axis, no number (direction-manifest-v4.md row 61 as amended by amendment 2: the text 'NASA adds' is removed and the caption reads 'single days vary, size not shown', as contract v4 es14 must_show 2 has it). MV-3 file numbers 70-223, locked full frame as shot 59.",
+ "cues": [
+  {
+   "t": 2.8,
+   "anchor": "slowing",
+   "action": "slowing"
+  },
+  {
+   "t": 4.0,
+   "anchor": "length",
+   "action": "length"
+  },
+  {
+   "t": 5.2,
+   "anchor": "single",
+   "action": "single"
+  },
+  {
+   "t": 6.4,
+   "anchor": "cannot",
+   "action": "cannot"
+  }
+ ],
+ "duration": 7.2,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": false,
+ "source": {
+  "clip": "MV-3",
+  "file_first": 70,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-3.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "provisional: second-host conditional production admission (temporal condition checked on 11 of 24 reference frames, all within limits)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   730
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "turn",
+   "type": "geoarrow",
+   "lat": 0.0,
+   "lon0": 3.5,
+   "lon1": 63.5,
+   "locked": true,
+   "colour": "#5BB8F0",
+   "width": 8,
+   "head": 34,
+   "keyline": 3,
+   "shrink": {
+    "cue": "slowing",
+    "seconds": 1.2,
+    "to": 0.45
+   }
+  },
+  {
+   "id": "days",
+   "type": "marks",
+   "cue": "length",
+   "jitter_cue": "single",
+   "n": 7,
+   "x0": 1513.5,
+   "dx": 40,
+   "y": 683,
+   "r": 9,
+   "amp": 22,
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "cannot",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "single days vary,",
+    "size not shown"
+   ],
+   "xy": [
+    1808,
+    812
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "lead_k": 1.15
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. Proof still only (the full clip is built after a look).",
+  "The caption is the contract's string (es14 must_show 2) 'single days vary, size not shown'; the plan row's older 'individual days vary' is superseded by amendment 2. No 'NASA' text (amendment 2; es14 must_not_show). No number, no axis, no label on the marks.",
+  "The turn arrow stands from frame 0 and shrinks at [slowing]; the marks arrive at [length] and jitter from [single] (smooth, irregular, at most 2.3 Hz); the caption arrives at [cannot].",
+  "Group: the row of marks stands directly above its caption panel (lowest jitter position 50 px above the panel's top edge, centred on the panel's width) so they read as one captioned group."
+ ]
+}

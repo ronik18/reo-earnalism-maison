@@ -998,3 +998,57 @@ def test_21_sun_line_arrives_before_the_arc_and_the_arc_before_its_note():
                 first.setdefault(nm, t)
     assert first["sun-line"] < first["angle-arc"] <= first["exaggerated"] + 0.05
     assert first["exaggerated"] >= ts - 0.15
+
+
+# ---- the opt-in plain-hyphen switch (a hyphen between letters is not widened by tabular figures)
+def _txt(s, role="note"):
+    return {"k": "text", "key": "x", "text": s, "shown": s, "role": role, "xy": (100.0, 200.0), "colour": "#F3EFE6", "alpha": 1.0}
+
+
+def _paint_arr(s):
+    import numpy as np
+    lay = P.Layer()
+    lay.draw(_txt(s))
+    return np.asarray(lay.marks)
+
+
+def test_plain_hyphen_is_off_by_default_and_changes_nothing():
+    import numpy as np
+    s = "time-lapse: about 1,400 times real speed, 3-4"
+    f = P.font("note")
+    assert P._advance(s, "note") == f.getlength(s, features=["tnum"])
+    a = _paint_arr(s)
+    with P.plain_hyphen(False):
+        assert np.array_equal(a, _paint_arr(s))
+    assert P.set_plain_hyphen(False) is False
+
+
+def test_plain_hyphen_on_sets_letter_hyphen_letter_plain_and_keeps_tabular_digits():
+    f = P.font("note")
+    plain = f.getlength("-", features=["-tnum"])
+    assert plain < f.getlength("-", features=["tnum"]) - 5.0                      # the tabular hyphen is wider
+    s = "time-lapse: about 1,400 times real speed"
+    off = P._advance(s, "note")
+    with P.plain_hyphen():
+        on = P._advance(s, "note")
+        assert on == pytest.approx(
+            f.getlength("time", features=["tnum"]) + plain + f.getlength("lapse: about 1,400 times real speed", features=["tnum"]))
+        assert P._advance("1,400", "note") == f.getlength("1,400", features=["tnum"])         # digits stay tabular
+        assert P._advance("3-4", "note") == f.getlength("3-4", features=["tnum"])             # a hyphen between digits is unchanged
+        assert P._advance("-5", "note") == f.getlength("-5", features=["tnum"])               # a minus sign is unchanged
+        assert P._advance("a-1", "note") == f.getlength("a-1", features=["tnum"])
+    assert on < off - 5.0
+    assert P._advance(s, "note") == off                                                       # the context manager restored the switch
+
+
+def test_plain_hyphen_measure_and_paint_agree():
+    import numpy as np
+    s = "time-lapse: about 1,400 times"
+    with P.plain_hyphen():
+        box = P.text_box(_txt(s))
+        arr = _paint_arr(s)
+    cols = np.nonzero(arr[..., 3].max(axis=0) > 40)[0] / 2.0
+    assert box[2] - cols.max() < 12.0 and cols.max() <= box[2] + 6.0                         # the ink ends where the measured box ends
+    with P.plain_hyphen():
+        w = P._advance(s, "note")
+    assert box[2] - box[0] == pytest.approx(w)

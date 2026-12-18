@@ -12,7 +12,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "vector")]
 import moving as V      # noqa: E402
 import limbshots as L   # noqa: E402
 
-EXPECT = {59: ("MV-3", 1, 69), 37: ("MV-3", 70, 140), 1: ("MV-1", 1, 251)}
+EXPECT = {59: ("MV-3", 1, 69), 37: ("MV-3", 70, 140), 1: ("MV-1", 1, 251), 61: ("MV-3", 70, 154)}
 
 
 def _have(n):
@@ -217,3 +217,173 @@ def test_shot_01_title_shrinks_and_travels_into_the_bar_as_one_move():
 def test_shot_01_row_rule_holds_through_the_move():
     s = V.load(1)
     assert V.timing_problems(s) == []
+
+
+# ---- fixes of 18 December 2026 (review of the first set: R37-01, R37-02, R37-05, R01-01, R01-03, R59-02) and the contract tie
+import json     # noqa: E402
+import math     # noqa: E402
+
+CONTRACT_V4 = V.ROOT / "production/audiovisual/earth-stops/prove/contract-v4.json"
+
+
+def test_the_typed_sentence_is_in_the_frozen_contracts_es09_item_word_for_word():
+    c = json.loads(CONTRACT_V4.read_text(encoding="utf-8"))
+    sc = next(x for x in c["scenes"] if x["scene"] == "es09")
+    items = [m for m in sc["must_show"] if "plain text line" in m]
+    assert len(items) == 1
+    assert CONTRACT_SENTENCE in items[0]
+    assert V.contract_sentence(37) == CONTRACT_SENTENCE                       # the code takes it from the contract, not from the spec
+    assert V.expected_sentence(V.load(37)) == CONTRACT_SENTENCE
+
+
+def test_a_spec_with_both_the_field_and_the_lines_changed_to_another_sentence_is_refused():
+    if not _have(37):
+        pytest.skip("no frames")
+    s = V.load(37)
+    other = "Earth's field comes from its slow spin alone"
+    bad = clone(s)
+    bad["required_sentence"] = other
+    e = _sent(bad)
+    e["lines"] = ["Earth's field", "comes from its", "slow spin alone"]
+    assert " ".join(" ".join(e["lines"]).split()) == other and bad["required_sentence"] == other      # the spec is consistent with itself
+    probs = V.spec_problems(bad)
+    assert any("contract" in p for p in probs)
+    assert V.sentence_problems(bad, e) != []                                  # the caption unit is lost: counted per baseline again
+    assert not any(p.get("caption_unit_checked") for p in V.text_prims(bad, 1.0) if p.get("eid") == "sent")
+    only_field = clone(s)
+    only_field["required_sentence"] = other
+    assert any("contract" in p for p in V.spec_problems(only_field))
+
+
+def test_shot_01_air_tag_arrives_on_the_first_calm_of_timing_v5():
+    s = V.load(1)
+    row = next(r for r in V.C.RT.load_timing(V.C.TIMING)["shots"] if r["shot"] == 1)
+    timing = V.C.RT.load_timing(V.C.TIMING)
+    w0 = row["first_word"] - 1
+    calm = [timing["words"]["start_s"][w0 + j] - row["start_frame"] / 24 for j in range(row["words"])
+            if V.RU.RT.norm(timing["words"]["text"][w0 + j]) == "calm"]
+    assert len(calm) == 2
+    cue = next(c for c in s["cues"] if c["action"] == "calm")
+    assert abs(float(cue["t"]) - calm[0]) < 1e-3 and abs(float(cue["word_t"]) - calm[0]) < 1e-3
+    air = next(e for e in s["elements"] if e["id"] == "air")
+    assert air["cue"] == "calm"
+    assert V.alpha_of(s, air, calm[0] - V.RU.LEAD - 0.05) == 0.0 and V.alpha_of(s, air, calm[0] + 0.5) > 0.99
+
+
+def test_shot_01_never_shows_more_than_five_items_from_5_to_10_seconds():
+    s = V.load(1)
+    for sec in range(5, 10):
+        for i in range(sec * 24, (sec + 1) * 24):
+            assert V.RU.row_report(V.text_prims(s, i / 24))["items"] <= 5
+
+
+def test_shot_01_title_and_bar_never_overlap_above_about_a_fifth_each():
+    s = V.load(1)
+    for k in range(50, 80):
+        pr = V.text_prims(s, k / 24)
+        at = max([p["alpha"] for p in pr if p.get("eid") == "title"] + [0.0])
+        ab = max([p["alpha"] for p in pr if p.get("eid") == "bar"] + [0.0])
+        assert min(at, ab) <= 0.20 + 1e-9
+
+
+def test_shot_37_inset_is_shot_38s_own_picture_at_its_opening_state():
+    import numpy as np
+    import rollout2 as R38      # the vector lane's own cut-away of shot 38 (read only)
+    v38 = json.loads((HERE.parent / "vector/shots/shot-38.json").read_text(encoding="utf-8"))
+    liquid = next(c for c in v38["cues"] if c["action"] == "liquid")["t"]
+    assert R38.hs((0.0 - liquid) / 1.0) == 0.0                                # 38 opens with the outer core not yet filled
+    col, alpha, c0 = R38.interior38(0.0, 0.0, 0.0)
+    s = V.load(37)
+    e = next(x for x in s["elements"] if x["type"] == "inset")
+    cv = np.asarray(V.canvas(s, 120)).astype(np.float32)                      # the 2x canvas, the inset fully in
+    cx, cy, r = 2 * e["c"][0], 2 * e["c"][1], 2 * e["r"]
+    yy, xx = np.mgrid[0:cv.shape[0], 0:cv.shape[1]]
+    rr = np.hypot(xx - cx, yy - cy) / r                                       # 0 at the centre, 1 at the disc's edge
+    ys, xs = np.mgrid[0:col.shape[0], 0:col.shape[1]]
+    r38 = np.hypot(xs - c0, ys - c0) / R38.R38
+    for lo, hi in ((0.0, 0.12), (0.25, 0.5), (0.62, 0.92)):                   # inner core, outer core, mantle (shares of the radius)
+        a = cv[(rr >= lo) & (rr < hi)][:, :3].mean(axis=0)
+        b = (col[(r38 >= lo) & (r38 < hi)] * 255.0).mean(axis=0)
+        assert np.abs(a - b).max() < 3.0, (lo, hi, a, b)
+
+
+def test_shot_37_leader_ends_on_the_limb_and_the_arrow_has_a_keyline():
+    s = V.load(37)
+    lead = next(e for e in s["elements"] if e["id"] == "magleader")
+    p0, p1 = V.leader_ends(s, lead, 50)
+    cx, cy, r = V.disc_geometry(s)
+    assert abs(math.hypot(p1[0] - cx, p1[1] - cy) - (r - 2.0)) < 0.5          # on the planet's geometric limb, two pixels in
+    assert next(e for e in s["elements"] if e["id"] == "spinarrow")["keyline"] > 0
+
+
+def test_shot_59_credit_stands_on_lines_that_do_not_orphan_the_article():
+    s = V.load(59)
+    lines = s["unit"]["lines"]
+    assert "not a photograph" in lines and not any(ln.strip() in ("not a", "not") for ln in lines)
+    assert V.spec_problems(s) == []
+
+
+def test_shot_61_caption_is_the_contracts_string_and_nothing_is_numbered_or_labelled():
+    import re
+    c = json.loads(CONTRACT_V4.read_text(encoding="utf-8"))
+    es14 = next(x for x in c["scenes"] if x["scene"] == "es14")
+    item = next(m for m in es14["must_show"] if "jittering row of marks" in m)
+    cap = re.search(r"captioned '(.+?)'", item).group(1)
+    s = V.load(61)
+    e = next(x for x in s["elements"] if x["id"] == "cap")
+    assert " ".join(" ".join(e["lines"]).split()) == cap == "single days vary, size not shown"
+    marks = next(x for x in s["elements"] if x["type"] == "marks")
+    assert "lines" not in marks and "text" not in marks                              # the marks are unlabelled
+    shown = " ".join(ln for x in V.text_elements(s) for ln in x["lines"]) + " " + " ".join(s["unit"]["lines"])
+    assert not any(ch.isdigit() for ch in shown) and "NASA" not in shown            # no figure, no axis, no agency string
+    assert V.spec_problems(s) == []
+
+
+def test_shot_61_marks_jitter_smoothly_and_stay_clear_of_the_planet_row():
+    s = V.load(61)
+    m = next(x for x in s["elements"] if x["type"] == "marks")
+    tj = V.cue(s, m["jitter_cue"])
+    a0, p0 = V.marks_state(s, m, tj - 0.05)
+    assert all(abs(q[1] - m["y"]) < 1e-6 for q in p0)                               # level until the jitter cue
+    prev, worst, moved = None, 0.0, False
+    for k in range(int(tj * 24), 154):
+        a, pts = V.marks_state(s, m, k / 24)
+        assert all(abs(q[1] - m["y"]) <= m["amp"] + 1e-6 for q in pts)
+        if prev:
+            worst = max(worst, max(abs(q[1] - r[1]) for q, r in zip(pts, prev)))
+            moved = moved or any(abs(q[1] - r[1]) > 0.5 for q, r in zip(pts, prev))
+        prev = pts
+    assert moved and worst < 0.5 * m["amp"] * 2                                     # moves, but never a whole swing in one frame
+
+
+def test_plain_hyphen_key_drives_the_switch_and_time_lapse_has_no_widened_hyphen():
+    P = V.P
+    assert P._PLAIN_HYPHEN is False
+    for n in (1, 59):
+        s = V.load(n)
+        assert s["plain_hyphen"] is True
+        seen = []
+        orig = P.text_box
+
+        def spy(p, _o=orig):
+            seen.append(P._PLAIN_HYPHEN)
+            return _o(p)
+        P.text_box = spy
+        try:
+            V.text_distances(s, [60]) if n == 1 else V.text_distances(s, [10])
+        finally:
+            P.text_box = orig
+        assert seen and all(seen)                                              # on while this shot is measured
+        assert P._PLAIN_HYPHEN is False                                        # restored afterwards
+        lapse = next(e for e in s["elements"] if e["id"] == "lapse")
+        first = lapse["lines"][0]
+        assert first.startswith("time-lapse")
+        wide = P._advance("time-lapse", "inset")
+        with P.plain_hyphen(True):
+            plain = P._advance("time-lapse", "inset")
+        assert wide - plain > 5.0                                              # the tabular hyphen was about 9 px wider
+        prims = [p for p in V.text_prims(s, 7.0 if n == 1 else 1.5) if p.get("eid") == "lapse"]
+        with P.plain_hyphen(True):
+            assert abs(P.text_box(prims[0])[2] - P.text_box(prims[0])[0] - P._advance(prims[0]["shown"], prims[0]["role"])) < 1e-6
+    for n in (37, 61):
+        assert not V.load(n).get("plain_hyphen")

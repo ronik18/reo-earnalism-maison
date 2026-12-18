@@ -46,21 +46,20 @@
   "role": "credit",
   "xy": [
    110,
-   570
+   472
   ],
   "lead_k": 1.12,
   "gap_after": [
-   3
+   2
   ],
   "gap_px": 22,
   "lines": [
-   "rendered from",
-   "satellite data,",
-   "not a",
-   "photograph",
    "cloud map held",
    "fixed: weather",
-   "not animated"
+   "not animated",
+   "rendered from",
+   "satellite data,",
+   "not a photograph"
   ]
  },
  "elements": [
@@ -96,6 +95,8 @@
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
- ]
+  "Maker's state, not accepted.",
+  "plain_hyphen: true turns on the text layout's plain-hyphen switch (pictures.plain_hyphen) for this shot's drawing and measuring, so the hyphen of 'time-lapse' is not widened by tabular figures (R59-01, R01-04)."
+ ],
+ "plain_hyphen": true
 }

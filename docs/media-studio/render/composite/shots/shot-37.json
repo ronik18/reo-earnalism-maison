@@ -105,10 +105,11 @@
     452,
     238
    ],
-   "to": [
-    496,
-    238
-   ]
+   "to_limb": {
+    "y": 238,
+    "side": "left",
+    "inside": 2
+   }
   },
   {
    "id": "spinarrow",
@@ -120,7 +121,8 @@
    "locked": true,
    "colour": "#5BB8F0",
    "width": 8,
-   "head": 32
+   "head": 32,
+   "keyline": 3
   },
   {
    "id": "core",
@@ -154,7 +156,11 @@
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Fix 1 (review R37-01): the inset is shot 38's own cut-away picture at the state 38 opens with (rollout2.interior38 at t 0, the outer core not yet filled, no flow), scaled by one Lanczos pass, so the direct cut 37 to 38 reads as one picture. The inset therefore arrives unfilled; 38 fills the core at its own 'liquid' cue.",
+  "R37-02: the 'magnetic field' leader ends on the planet's geometric limb (render camera), not in empty sky. R37-05: the spin arrow has a thin dark keyline.",
+  "R37-03: the plan's crop toward the upper left was tried and refused: it moves the planet toward the right margin that holds the sentence and the inset (clearances 42.6 px for the sentence and 8.0 px for the inset at zoom 1.04 origin (0,0); text on the planet from zoom 1.10). The present window (zoom 1.04, disc 1035 px) stands.",
+  "R37-04: no time-lapse line is added (root's ruling)."
  ],
  "required_sentence": "Earth's field comes from its fast spin together with a core of molten iron and nickel"
 }

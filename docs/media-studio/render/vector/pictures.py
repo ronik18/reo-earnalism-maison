@@ -21,6 +21,7 @@ import math
 import os
 import subprocess
 import sys
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -97,11 +98,55 @@ def text_box(prim) -> tuple:
     return (x, y - top, x + width, y + desc)
 
 
+_PLAIN_HYPHEN = False        # off by default: every existing spec draws and measures as before (tabular figures widen the hyphen)
+
+
+def set_plain_hyphen(on: bool) -> bool:
+    """Switch the plain-hyphen layout on or off; returns the previous setting. On: a hyphen between two letters is set without tnum."""
+    global _PLAIN_HYPHEN
+    prev, _PLAIN_HYPHEN = _PLAIN_HYPHEN, bool(on)
+    return prev
+
+
+@contextmanager
+def plain_hyphen(on: bool = True):
+    """`with pictures.plain_hyphen(): ...` for a shot whose spec carries "plain_hyphen": true (a builder turns it on for that shot only)."""
+    prev = set_plain_hyphen(on)
+    try:
+        yield
+    finally:
+        set_plain_hyphen(prev)
+
+
+def _pieces(txt: str) -> list:
+    """[(piece, tabular)]: with the switch on, a hyphen between two letters is its own piece set without tnum; otherwise one tabular piece."""
+    if not _PLAIN_HYPHEN or "-" not in txt:
+        return [(txt, True)]
+    out, cur = [], ""
+    for i, ch in enumerate(txt):
+        if ch == "-" and 0 < i < len(txt) - 1 and txt[i - 1].isalpha() and txt[i + 1].isalpha():
+            if cur:
+                out.append((cur, True))
+            out.append(("-", False))
+            cur = ""
+        else:
+            cur += ch
+    if cur:
+        out.append((cur, True))
+    return out
+
+
+def _piece_len(f, piece: str, tab: bool) -> float:
+    return f.getlength(piece, features=["tnum"]) if tab else f.getlength(piece, features=["-tnum"])
+
+
 def _advance(txt: str, role: str) -> float:
     f = font(role)
     if role == "eyebrow":
         return sum(f.getlength(ch, features=["tnum"]) for ch in txt) + EYEBROW_TRACK * CAP[role] / 0.727 * (len(txt) - 1)
-    return f.getlength(txt, features=["tnum"])
+    if not _PLAIN_HYPHEN:
+        return f.getlength(txt, features=["tnum"])
+    return sum(_piece_len(f, pc, tab) for pc, tab in _pieces(txt))
 
 
 # ------------------------------------------------------------------ primitives
@@ -237,9 +282,13 @@ class Layer:
                     for ch in txt:
                         d.text((X(x), Y(base)), ch, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
                         x += font(role).getlength(ch) + sp
-                else:
+                elif not _PLAIN_HYPHEN:
                     d.text((X(x), Y(base)), txt, font=f, fill=col + (a,), anchor="ls", features=["tnum"])
                     x += _advance(txt, role)
+                else:
+                    for pc, tab in _pieces(txt):
+                        d.text((X(x), Y(base)), pc, font=f, fill=col + (a,), anchor="ls", features=["tnum"] if tab else ["-tnum"])
+                        x += _piece_len(font(role), pc, tab)
             return
         if p["k"] == "disc":
             (x, y), r = p["c"], p["r"]

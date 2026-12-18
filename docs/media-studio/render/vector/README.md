@@ -877,6 +877,11 @@ Frame check: all 18 videos rendered, ffprobe frame count equals `frames` for eve
 ## Transparent render
 `render.sh N --transparent`: transparent background, ambient dots and stars left out (they are registered `ambient`). Container: QuickTime .mov, codec qtrle (Animation), pix_fmt argb. Checked on shot 62: 146 frames, a decoded frame has alpha 0 to 255 and 84 per cent fully transparent pixels. ProRes 4444 was not used (the Manim 0.22 transparent path writes qtrle). Only shot 62 was checked.
 
+## Text layout: plain hyphen (opt-in)
+All text is drawn and measured with tabular figures (tnum), which also widens a hyphen (about 31 px against 22 px at label size). `pictures.plain_hyphen()` (a context manager; or `pictures.set_plain_hyphen(True/False)`, which returns the previous setting) is OFF by default, so every existing spec is unchanged.
+With it ON a hyphen between two letters is drawn and measured without tnum (`_pieces`, shared by `_advance` and `Layer._paint`, so boxes stay true); digits, a hyphen between digits, a minus sign and everything else keep tnum.
+A builder uses it for a shot whose spec carries `"plain_hyphen": true`: `with pictures.plain_hyphen(bool(spec.get("plain_hyphen"))): ...` around the measuring and drawing. No vector spec turns it on.
+
 ## Fix pass 5: roll-out 2 fixes (18 December 2026; maker's state, nothing here is accepted)
 Ordered by the root from reviews A, B and C of roll-out 2. New clips are in scratch `look/rollout2/clips-fix4/` (nothing overwritten); specs stay matched to timing-v5. Shots 28, 41, 58, 09, 25, 30, 32, 60, 17 and 35 stand as accepted clips and were not rebuilt. Eleven were rebuilt: 22, 38, 44, 47, 48, 52, 55, 63, 65, 06, 20.
 

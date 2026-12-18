@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Moving-clip shots: 01 (MV-1 file numbers 1-251), 37 (MV-3 70-209) and 59 (MV-3 1-69), 1920 x 1080 (contract v3/v4; amendments 2, 6, 7).
+"""Moving-clip shots: 01 (MV-1 file numbers 1-251), 37 (MV-3 70-209), 59 (MV-3 1-69) and 61 (MV-3 70-223), 1920 x 1080 (contract v3/v4; amendments 2, 6, 7).
 
-  moving.py N --check | --out DIR | --integrity | --report | --still DIR --frame F      (N = 1, 37 or 59; run with python -I)
+  moving.py N --check | --out DIR | --integrity | --report | --still DIR --frame F      (N = 1, 37, 59 or 61; run with python -I)
 
 The picture layer is the rendered frame of the clip, taken whole (shot 01: the render is 1920 x 1080 and is used 1:1, no resampling at all) or
 cut by a locked window of at most 1.15 times (MV-3 is 2560 x 1440) and resampled with Lanczos to 1920 x 1080, and nothing else: no finish,
@@ -16,11 +16,13 @@ the type roles are those of rules.py, limbshots.py and pkgb.py, read only.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import io
 import json
 import math
 import os
+import re
 import sys
 import tarfile
 import time
@@ -47,7 +49,7 @@ ROOT = C.ROOT
 W, H, FPS = C.W, C.H, C.FPS
 S2 = 2
 CLEAR = 24
-SHOTS = (1, 37, 59)
+SHOTS = (1, 37, 59, 61)
 OUT_S = 0.2                         # a statement that leaves is gone before the next one begins to arrive
 MV1_DIR_ENV = "EAV_MV1_FRAMES"
 MV1_DIR_DEFAULT = "/tmp/claude-0/s/225564268549/scratchpad/moving/full/mv-1"
@@ -56,10 +58,43 @@ SIDEREAL_DAY_S = 86164.2            # F-02.2 (the direction manifest's time-laps
 CROP_MAX = 1.15 + 1e-9              # the order's limit for MV-3 (no enlargement beyond a 1.15 crop)
 TIME_LAPSE_LABEL = "time-lapse: about 1,400 times real speed"
 HELD_CLOUD_LINE = "cloud map held fixed: weather not animated"
+CONTRACT = ROOT / "production/audiovisual/earth-stops/prove/contract-v4.json"      # frozen, read only
+CONTRACT_SENTENCE_SCENE = {37: "es09"}         # shot -> the contract scene whose must_show carries the plain-text line for that shot
+
+
+def plain_hyphen_for(fn):
+    """Run fn(spec, ...) with the text layout's plain-hyphen switch (pictures.plain_hyphen, off by default) set from the spec's `plain_hyphen`
+    key, for that shot's drawing and measuring only; the previous setting is restored afterwards."""
+    @functools.wraps(fn)
+    def wrapper(spec, *a, **k):
+        with P.plain_hyphen(bool(spec.get("plain_hyphen"))):
+            return fn(spec, *a, **k)
+    return wrapper
 
 
 def spec_path(n):
     return HERE / "shots" / f"shot-{n:02d}.json"
+
+
+# ------------------------------------------------------------------ the frozen contract (read only)
+def contract_sentence(shot: int):
+    """The plain-text sentence the frozen contract requires for the shot, read from its scene's must_show item ("The plain text line '...',
+    not set as a quotation"); None for a shot the contract holds no such line for. The spec's own required_sentence is only a cross-check."""
+    sid = CONTRACT_SENTENCE_SCENE.get(int(shot))
+    if sid is None:
+        return None
+    c = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    sc = next(x for x in c["scenes"] if x["scene"] == sid)
+    item = next(m for m in sc["must_show"] if "plain text line '" in m)
+    m = re.search(r"plain text line '(.+?)', not set as a quotation", item)
+    if not m:
+        raise ValueError(f"contract scene {sid}: the plain text line is not quoted as expected")
+    return m.group(1)
+
+
+def expected_sentence(spec) -> str:
+    cs = contract_sentence(spec["shot"])
+    return cs if cs is not None else spec.get("required_sentence", "")
 
 
 # ------------------------------------------------------------------ the spec
@@ -106,7 +141,7 @@ def fade_out(spec, action, t):
 def alpha_of(spec, e, t):
     if e.get("morph_in"):
         m = next(q for q in spec["elements"] if q["id"] == e["morph_in"])
-        return morph_state(spec, m, t)[1] * fade_out(spec, e.get("out"), t)
+        return xfade_bar(morph_state(spec, m, t)[1]) * fade_out(spec, e.get("out"), t)
     return fade_in(spec, e.get("cue"), t) * fade_out(spec, e.get("out"), t)
 
 
@@ -245,7 +280,7 @@ def screen(spec, i: int, lon: float, lat: float, radius: float = 1.0):
 
 def path_points(spec, e, i: int):
     """Screen points of a geo path (a parallel from lon0 to lon1 at lat). 'locked' paths are computed once, at the frame of their cue."""
-    fi = int(round(cue(spec, e["cue"]) * FPS)) if e.get("locked") else i
+    fi = (int(round(cue(spec, e["cue"]) * FPS)) if e.get("cue") else 0) if e.get("locked") else i
     fi = min(max(fi, 0), int(spec["frames"]) - 1)
     n = 24
     return [screen(spec, fi, e["lon0"] + (e["lon1"] - e["lon0"]) * k / n, e["lat"]) for k in range(n + 1)]
@@ -259,6 +294,9 @@ def geo_arrow(cv, spec, e, t, i):
     pts = path_points(spec, e, i)
     g = sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
     a = fade_out(spec, e.get("out"), t) if e.get("done") else a
+    if e.get("shrink"):                      # the arrow stands whole and shortens at its cue (shot 61, [slowing]): a schematic change, no figure
+        sh_ = e["shrink"]
+        g *= 1.0 - (1.0 - float(sh_["to"])) * P.ease((t - cue(spec, sh_["cue"])) / float(sh_["seconds"]))
     xy = [p for p, ok in pts if ok]
     if len(xy) < 2 or g <= 0.003 or a <= 0.003:
         return
@@ -282,18 +320,81 @@ def geo_arrow(cv, spec, e, t, i):
     base = (tip[0] - hl * math.cos(ang), tip[1] - hl * math.sin(ang))
     body = [p for p in use[:-1] if math.hypot(p[0] - tip[0], p[1] - tip[1]) > hl * 0.8] + [base]
     colour = e.get("colour", K.SKY)
-    if len(body) >= 2:
-        B.poly(cv, body, colour, a, w)
     wing = hl * 0.62
     pa = (base[0] + wing * math.sin(ang), base[1] - wing * math.cos(ang))
     pb = (base[0] - wing * math.sin(ang), base[1] + wing * math.cos(ang))
+    if e.get("keyline"):
+        # a thin dark keyline under the stroke and the head, so a blue arrow reads at 390 px over bright cloud (R37-05); the arrow itself is unchanged
+        kl, kc = float(e["keyline"]), e.get("keyline_colour", K.BG)
+        if len(body) >= 2:
+            B.poly(cv, body, kc, a * 0.85, w + 2 * kl)
+        gx, gy = (tip[0] + pa[0] + pb[0]) / 3.0, (tip[1] + pa[1] + pb[1]) / 3.0
+        big = [(gx + (q[0] - gx) * (1 + 2.2 * kl / hl), gy + (q[1] - gy) * (1 + 2.2 * kl / hl)) for q in (tip, pa, pb)]
+        B.tile(cv, (min(q[0] for q in big) - 2, min(q[1] for q in big) - 2, max(q[0] for q in big) + 2, max(q[1] for q in big) + 2),
+               lambda d, q: d.polygon([q(big[0]), q(big[1]), q(big[2])], fill=B.col(kc, a * 0.85)))
+    if len(body) >= 2:
+        B.poly(cv, body, colour, a, w)
     B.tile(cv, (min(tip[0], pa[0], pb[0]) - 2, min(tip[1], pa[1], pb[1]) - 2, max(tip[0], pa[0], pb[0]) + 2, max(tip[1], pa[1], pb[1]) + 2),
            lambda d, q: d.polygon([q(tip), q(pa), q(pb)], fill=B.col(colour, a)))
 
 
+def disc_geometry(spec, i: int = 0):
+    """(centre x, centre y, radius) of the planet's geometric disc in the delivery frame, from the render's own camera (the planet's centre
+    and the apparent radius of a unit sphere at the camera's distance)."""
+    v, Bm, cam = geo(spec)
+    d = [-cam["position"][k] for k in range(3)]
+    Xc = sum(d[k] * Bm[k][0] for k in range(3))
+    Yc = sum(d[k] * Bm[k][1] for k in range(3))
+    Zc = sum(d[k] * Bm[k][2] for k in range(3))
+    sw, sh = spec["source"]["size"]
+    f = cam["lens_mm"] / cam.get("sensor_mm", 36.0) * sw
+    sx, sy = sw / 2 + f * Xc / (-Zc), sh / 2 - f * Yc / (-Zc)
+    dist = math.sqrt(sum(c * c for c in cam["position"]))
+    rpx = f * math.tan(math.asin(1.0 / dist))
+    bx0, by0, bx1, by1 = window_box(spec, i)
+    k = W / (bx1 - bx0)
+    return ((sx - bx0) * k, (sy - by0) * k, rpx * k)
+
+
+def limb_point(spec, i: int, y: float, side: str = "left", inside: float = 2.0):
+    """The point of the geometric limb on the row y (the left or right edge of the disc), `inside` px in from the edge, so that a leader
+    ends ON the planet it names (rule R6)."""
+    cx, cy, r = disc_geometry(spec, i)
+    dx = math.sqrt(max((r - inside) ** 2 - (y - cy) ** 2, 0.0))
+    return (cx - dx if side == "left" else cx + dx, y)
+
+
 def leader_ends(spec, e, i):
-    to = tuple(e["to"]) if "to" in e else screen(spec, i, e["to_geo"]["lon"], e["to_geo"]["lat"])[0]
+    if "to_limb" in e:
+        lm = e["to_limb"]
+        to = limb_point(spec, i, lm["y"], lm.get("side", "left"), lm.get("inside", 2.0))
+    else:
+        to = tuple(e["to"]) if "to" in e else screen(spec, i, e["to_geo"]["lon"], e["to_geo"]["lat"])[0]
     return tuple(e["from"]), to
+
+
+MARK_HOLD_S, MARK_MOVE_S = 0.42, 0.18      # a mark keeps its place for 0.42 s, then moves to its next place in 0.18 s (about 4 frames): no strobing
+
+
+def _mark_value(seg: int, k: int) -> float:
+    """A deterministic pseudo-random value in -1..1 for the k-th mark in its seg-th hold (the same on every build)."""
+    return ((math.sin(seg * 12.9898 + k * 78.233) * 43758.5453) % 1.0) * 2.0 - 1.0
+
+
+def marks_state(spec, e, t):
+    """(alpha, [(x, y)]) of a row of unlabelled marks: they arrive at e['cue'] and from e['jitter_cue'] each jumps, smoothly, between
+    irregular heights (the days vary; their size is not shown: no axis, no number, no label)."""
+    a = alpha_of(spec, e, t)
+    tj = cue(spec, e["jitter_cue"])
+    amp = float(e["amp"]) * P.ease((t - tj) / 0.4)
+    pts = []
+    for k in range(int(e["n"])):
+        u = max(t - tj, 0.0) / (MARK_HOLD_S + MARK_MOVE_S) + 0.37 * k
+        seg = int(math.floor(u))
+        f = P.ease(((u - seg) * (MARK_HOLD_S + MARK_MOVE_S) - MARK_HOLD_S) / MARK_MOVE_S)
+        dy = amp * (_mark_value(seg, k) * (1.0 - f) + _mark_value(seg + 1, k) * f)
+        pts.append((float(e["x0"]) + k * float(e["dx"]), float(e["y"]) + dy))
+    return a, pts
 
 
 def inset_geom(e):
@@ -301,14 +402,39 @@ def inset_geom(e):
     return (c[0] - r - p, c[1] - r - p, c[0] + r + p, c[1] + r + p)
 
 
+_INSET = {}
+
+
+def interior_38():
+    """Shot 38's cut-away picture at the state 38 OPENS with (frame 0: t = 0, the outer core not yet filled, no flow), taken from the
+    vector lane's own function (rollout2.interior38, read only): crust, textured red-orange mantle, the dull brown outer core, the cream
+    inner core, at 38's true shell shares (CORE_OUT, CORE_IN). Returns (rgb float array, alpha, centre offset, radius in that array's px)."""
+    import rollout2 as R38      # noqa: E402  (vector lane, read only)
+    col, alpha, c0 = R38.interior38(0.0, 0.0, 0.0)
+    return col, alpha, c0, R38.R38
+
+
+def inset_tile(r: float):
+    """The inset's disc as a 2x RGBA tile of radius r (delivery px), 38's picture scaled by one Lanczos pass. Cached."""
+    if r not in _INSET:
+        col, alpha, c0, R = interior_38()
+        rgba = np.dstack([np.clip(col * 255.0 + 0.5, 0, 255).astype(np.uint8), np.clip(alpha * 255.0 + 0.5, 0, 255).astype(np.uint8)])
+        n = rgba.shape[0]
+        size = int(round(n * (r * S2) / R))
+        _INSET[r] = Image.fromarray(rgba, "RGBA").resize((size, size), Image.LANCZOS)
+    return _INSET[r]
+
+
 def draw_inset(cv, e, a):
     c, r = tuple(e["c"]), e["r"]
     x0, y0, x1, y1 = inset_geom(e)
     B.tile(cv, (x0, y0, x1, y1), lambda d, q: d.rounded_rectangle([q((x0, y0)), q((x1, y1))], radius=14 * S2, fill=B.col(K.PANEL, 0.94 * a),
                                                                   outline=B.col(K.LINE, a), width=2 * S2), pad=4)
-    B.disc(cv, c, r, K.EARTH, a, K.EARTH_EDGE, 3)                              # crust and mantle, schematic
-    B.disc(cv, c, r * 0.60, K.AMBER, a, None)                                    # the liquid outer core, filled
-    B.disc(cv, c, r * 0.27, K.DATA, a, K.INK2, 2)                                # the solid inner core
+    tl = inset_tile(r).copy()
+    if a < 0.999:
+        al = np.asarray(tl.getchannel("A"), dtype=np.float32) * a
+        tl.putalpha(Image.fromarray(np.clip(al + 0.5, 0, 255).astype(np.uint8)))
+    cv.alpha_composite(tl, dest=(int(round(S2 * c[0] - tl.width / 2.0)), int(round(S2 * c[1] - tl.height / 2.0))))
 
 
 def panel_box(prims, pad=16):
@@ -330,6 +456,17 @@ def morph_role(cap: float) -> str:
 
 
 XFADE_S = 0.125          # the last part of the move, in which the title's lines settle into the bar's two lines
+XFADE_OVERLAP = 0.30     # the share of the cross-over in which both blocks show; each is at most about 20 per cent strength there (R01-03)
+
+
+def xfade_title(x: float) -> float:
+    """Strength of the outgoing title block over the cross-over (x: 0 to 1 linear): out by the time the bar has come up to a fifth."""
+    return 1.0 - P.ease(x / (0.5 + XFADE_OVERLAP / 2.0))
+
+
+def xfade_bar(x: float) -> float:
+    """Strength of the incoming bar over the cross-over."""
+    return P.ease((x - (0.5 - XFADE_OVERLAP / 2.0)) / (0.5 + XFADE_OVERLAP / 2.0))
 
 
 def morph_elements(spec):
@@ -341,7 +478,7 @@ def morph_state(spec, e, t):
     xfade is the eased cross-over of the last XFADE_S seconds (0 = the title's block, 1 = the bar's own two lines)."""
     t0, t1 = cue(spec, e["start"]), cue(spec, e["end"])
     s = P.ease((t - t0) / max(t1 - t0, 1e-6))
-    xf = P.ease((t - (t1 - XFADE_S)) / XFADE_S)
+    xf = min(max((t - (t1 - XFADE_S)) / XFADE_S, 0.0), 1.0)            # linear progress of the cross-over; xfade_title / xfade_bar turn it into strengths
     tgt = next(q for q in spec["elements"] if q["id"] == e["to"])
     fr = e["from"]
     cap1 = P.CAP[tgt["role"]]
@@ -353,9 +490,10 @@ def morph_state(spec, e, t):
     return s, xf, cap, x, y0, lead0 + (lead1 - lead0) * s
 
 
+@plain_hyphen_for
 def morph_prims(spec, e, t):
     s, xf, cap, x, y0, lead = morph_state(spec, e, t)
-    a = fade_in(spec, e.get("cue"), t) * (1.0 - xf)
+    a = fade_in(spec, e.get("cue"), t) * xfade_title(xf)
     role = morph_role(cap)
     return [dict(X._prim(f"{e['id']}{j}", ln, role, (x, y0 + j * lead), e.get("colour", K.INK), a), part="text", eid=e["id"])
             for j, ln in enumerate(e["from"]["lines"])]
@@ -370,9 +508,9 @@ _SENT = {}
 
 def sentence_problems(spec, e) -> list:
     """Exception (d) of rules.py R7 for the one plain-text sentence the contract requires for the shot (root's ruling, 18 December 2026, shot 37, es09)."""
-    key = (spec["shot"], json.dumps(e, sort_keys=True), spec.get("required_sentence"), int(spec["frames"]))
+    key = (spec["shot"], json.dumps(e, sort_keys=True), expected_sentence(spec), int(spec["frames"]))
     if key not in _SENT:
-        _SENT[key] = RU.caption_unit_problems(_sentence_frames(spec, e), spec.get("required_sentence", ""))
+        _SENT[key] = RU.caption_unit_problems(_sentence_frames(spec, e), expected_sentence(spec))
     return _SENT[key]
 
 
@@ -387,6 +525,7 @@ def _raw_prims(spec, e, t):
     return out
 
 
+@plain_hyphen_for
 def element_prims(spec, e, t):
     if e["type"] == "morph":
         return morph_prims(spec, e, t)
@@ -410,6 +549,7 @@ def element_prims(spec, e, t):
     return out
 
 
+@plain_hyphen_for
 def text_prims(spec: dict, t: float) -> list:
     out = []
     tg = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
@@ -425,6 +565,7 @@ def text_prims(spec: dict, t: float) -> list:
     return out
 
 
+@plain_hyphen_for
 def panels(spec, t):
     """(element id, box, alpha) of the panels that stand behind a text element."""
     out = []
@@ -436,6 +577,7 @@ def panels(spec, t):
     return out
 
 
+@plain_hyphen_for
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
@@ -459,6 +601,10 @@ def canvas(spec: dict, i: int) -> Image.Image:
             B.disc(cv, p1, 5, K.INK, a)
         elif ty == "inset":
             draw_inset(cv, e, a)
+        elif ty == "marks":
+            ma, pts = marks_state(spec, e, t)
+            for q in pts:
+                B.disc(cv, q, e["r"], e.get("colour", K.INK), ma)
     lay = P.Layer()
     for p in text_prims(spec, t):
         lay.draw(p)
@@ -467,6 +613,7 @@ def canvas(spec: dict, i: int) -> Image.Image:
     return cv
 
 
+@plain_hyphen_for
 def render_frame(spec, i, want=False):
     ph = plate_layer(spec, i)
     fr, a = X.composite_over(ph, canvas(spec, i), 2)
@@ -528,6 +675,13 @@ def spec_problems(spec: dict) -> list:
             out.append(f"the unit must carry {HELD_CLOUD_LINE!r} while the time-lapse label is on screen")
     elif labels:
         out.append("a time-lapse label is on a shot that does not declare one")
+    cs = contract_sentence(spec["shot"])
+    if cs is not None:
+        if spec.get("required_sentence") != cs:
+            out.append(f"required_sentence differs from the frozen contract's plain-text line for shot {spec['shot']} ({cs!r})")
+        sents = [e for e in spec["elements"] if e.get("sentence")]
+        if len(sents) != 1 or " ".join(" ".join(sents[0]["lines"]).split()) != cs:
+            out.append(f"the sentence element of shot {spec['shot']} does not read the frozen contract's line word for word")
     for e in spec["elements"]:
         if e.get("sentence"):
             out += [f"sentence {e['id']}: {q}" for q in sentence_problems(spec, e)]
@@ -540,6 +694,7 @@ def spec_problems(spec: dict) -> list:
     return out
 
 
+@plain_hyphen_for
 def legibility_problems(spec: dict) -> list:
     out = []
     for p in text_prims(spec, 0.0):
@@ -552,12 +707,14 @@ def legibility_problems(spec: dict) -> list:
     return out
 
 
+@plain_hyphen_for
 def rows(spec: dict, t=None) -> dict:
     r = RU.row_report(text_prims(spec, int(spec["frames"]) / FPS - 1e-6 if t is None else t))
     return {"rows": r["items"], "baselines_plain": r["baselines_plain"], "words": r["words"], "exception_b_statements": r["exception_b"],
             "uses_exception_b": bool(r["exception_b"])}
 
 
+@plain_hyphen_for
 def densest(spec: dict) -> dict:
     best = None
     for i in range(int(spec["frames"])):
@@ -570,6 +727,7 @@ def densest(spec: dict) -> dict:
             "needs_real_time_viewing": best[2]["needs_real_time_viewing"]}
 
 
+@plain_hyphen_for
 def timing_problems(spec: dict) -> list:
     out = []
     ts = sorted(float(c["t"]) for c in spec["cues"])
@@ -586,6 +744,7 @@ def timing_problems(spec: dict) -> list:
     return out
 
 
+@plain_hyphen_for
 def text_distances(spec: dict, frames=None) -> dict:
     nf = int(spec["frames"])
     frames = frames if frames is not None else range(nf)
@@ -611,6 +770,7 @@ def text_distances(spec: dict, frames=None) -> dict:
     return {k: {"worst_distance_px": v[0], "frame": v[1]} for k, v in worst.items()}
 
 
+@plain_hyphen_for
 def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
     """The drawn ground shapes (markers, arrows, leader ends): the nearest approach of their sampled points to the visible edge."""
     nf = int(spec["frames"])
@@ -631,12 +791,15 @@ def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
                 pts = [p for p, ok in path_points(spec, e, i) if ok]
             elif e["type"] == "leader":
                 pts = [leader_ends(spec, e, i)[1]]
+            elif e["type"] == "marks":
+                pts = marks_state(spec, e, t)[1]
             if pts:
                 d = min(L.box_distance(vis, (p[0], p[1], p[0], p[1])) for p in pts[::3] + [pts[-1]])
                 res.setdefault(e["id"], []).append(d)
     return {k: round(min(v), 1) for k, v in res.items()}
 
 
+@plain_hyphen_for
 def placement_problems(spec: dict, frames=None) -> list:
     out = []
     nf = int(spec["frames"])
@@ -707,6 +870,7 @@ def check(spec: dict, frames=None) -> list:
 
 
 # ------------------------------------------------------------------ integrity and build
+@plain_hyphen_for
 def integrity(spec: dict, frames=None) -> dict:
     bad, mx, n = 0, 0, 0
     for i in (frames if frames is not None else range(int(spec["frames"]))):
@@ -719,6 +883,7 @@ def integrity(spec: dict, frames=None) -> dict:
     return {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
 
 
+@plain_hyphen_for
 def build(spec: dict, out_dir: Path) -> dict:
     errs = check(spec)
     if errs:
