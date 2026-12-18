@@ -1,0 +1,60 @@
+{
+  "schema": "earth-stops.r04-independent-still-review/1",
+  "reviewed_head": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+  "reviewer": "Codex independent sound_review agent",
+  "scope": "Perceptual comparison of one still only; no motion, complete AV, legal or release acceptance.",
+  "artifact": {
+    "sha256_verified": "100941b5fad1ccdc072695bc06f96794d07409c4566f7c8ca0dab2df3c57d3c5"
+  },
+  "reference": {
+    "sha256_verified": "54384f0a532ef6e6e4b10154090e88f282e85e4840047b2eecce1c71f0689173"
+  },
+  "contract": {
+    "id": "R-ref-R04",
+    "source": "production/audiovisual/earth-stops/prove/contract-v2.json",
+    "procedure": "side-by-side at matched view and resolution; stills support still attributes only"
+  },
+  "verdict": "BELOW",
+  "acceptance": false,
+  "reason": "The output stages a complete globe with large black margins; the frozen reference is a close oblique view whose Earth extends beyond three frame edges. R04 has no framing waiver. Fine cloud-edge equivalence at the reference ground scale is not demonstrated by this distant whole-disc image.",
+  "observations": [
+    {
+      "attribute": "planetary staging",
+      "verdict": "BELOW",
+      "visible": "Whole-disc frontal presentation differs materially from the reference close oblique crop. A narrower crop of this rendered frame cannot restore the missing source sampling at reference ground scale."
+    },
+    {
+      "attribute": "cloud morphology and edges",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "visible": "The Indian Ocean contains varied broken cloudlets and coherent curved cloud bands; cloud-free gaps remain visible. This is plausible morphology. Larger bright continental cloud masses look comparatively flat, and their apparent sharpness at whole-disc scale does not establish the reference close-view edge criterion."
+    },
+    {
+      "attribute": "layer separation and optical depth",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "visible": "Land remains readable through and between cloud fields. The still does not independently demonstrate cloud height, volumetric separation or movement; broad bright regions over northern Asia mix visually with snow/ice."
+    },
+    {
+      "attribute": "texture leakage",
+      "verdict": "NO OBVIOUS DEFECT OBSERVED",
+      "visible": "At the displayed full-frame resolution I see no unmistakable duplicate coastline, continental colour imprint or rectangular composite boundary carried by the clouds. This observation cannot certify that the inversion is free of leakage at close ground scale."
+    },
+    {
+      "attribute": "terminator",
+      "verdict": "NO OBVIOUS DEFECT OBSERVED",
+      "visible": "The left limb transitions gradually into darkness; no hard rectangular day/night seam is obvious. This lighting arrangement is different from the largely sunlit reference and is not a matched terminator comparison."
+    },
+    {
+      "attribute": "polar regions",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "visible": "Broad pale northern coverage and dense bright southern cloud fields are visible. No conspicuous radial pole pinch or straight UV seam is apparent at this view, but snow/cloud ambiguity and small apparent scale prevent a close polar-detail acceptance."
+    }
+  ],
+  "source_evaluation_read": "docs/media-studio/render/evidence/cloud-source-evaluation-20261217.md",
+  "source_evaluation_implication": "Its section 5 explicitly rejects whole-disc framing as proof of the close R04 criterion. Its earlier 3840-source edge figures and extrapolation to 8192 are historical, not measurements of this artifact.",
+  "metrics": {
+    "new_edge_metric_run": false,
+    "reason": "Existing reviewer edge.py was not found in the readable checkout or temporary file listing. No replacement threshold or invented measurement used."
+  },
+  "next_evidence": "One R04 proof at the frozen reference close oblique staging and matched ground scale/resolution; compare cloud edges with the existing reviewer method and inspect cloud/snow separation. Motion remains independently untested.",
+  "reciprocal_review": "This independent perceptual review does not validate transcription correctness or provenance of the new 8192 derivation; another reviewer must check those exact derivation inputs/code/output hashes."
+}

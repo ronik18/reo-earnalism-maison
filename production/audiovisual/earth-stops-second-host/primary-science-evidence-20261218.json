@@ -1,0 +1,165 @@
+{
+  "schema": "eav.e4-primary-source-research/1",
+  "recorded_utc": "2026-12-18T03:28:29.138227+00:00",
+  "review_head": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+  "scope": "Read-only E4 primary-source research; no canonical edits, uploads, paid calls, provider mutations or browser control.",
+  "S64": {
+    "disposition": "PRIMARY_DENOMINATOR_VERIFIED; final sentence disposition still requires exact principal script hash and full numerator derivation binding",
+    "report": {
+      "url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf",
+      "bytes": 5509262,
+      "sha256": "5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822",
+      "http_status": 200,
+      "magic": "%PDF-1.7",
+      "title": "2025 Statistical Review of World Energy",
+      "author": "Energy Institute",
+      "edition": 74,
+      "pdf_page_count": 76,
+      "primary_source_basis": "Full EI report distributed by its named coauthor KPMG on its official assets domain; not a secondary summary/table.",
+      "byte_identity_caveat": "EI-hosted original returned403; byte identity with that inaccessible copy is not asserted.",
+      "verified_pages": [
+        {
+          "pdf_page_1_based": 1,
+          "printed_page": "cover",
+          "purpose": "2025 and74th edition confirmed visually"
+        },
+        {
+          "pdf_page_1_based": 15,
+          "printed_page": 13,
+          "purpose": "Total energy supply; Total World row2024=592.22EJ confirmed visually"
+        },
+        {
+          "pdf_page_1_based": 16,
+          "printed_page": 14,
+          "purpose": "Total energy supply by fuel;2024 column group; Total World row; all6components and total confirmed visually"
+        },
+        {
+          "pdf_page_1_based": 71,
+          "printed_page": 69,
+          "purpose": "Methodology:2025 physical energy content/TES method; efficiencies and conversion treatment confirmed visually"
+        }
+      ]
+    },
+    "six_lines": [
+      {
+        "fuel": "Oil",
+        "year": 2024,
+        "value": "199.05",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      },
+      {
+        "fuel": "Natural gas",
+        "year": 2024,
+        "value": "148.60",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      },
+      {
+        "fuel": "Coal",
+        "year": 2024,
+        "value": "165.06",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      },
+      {
+        "fuel": "Nuclear energy",
+        "year": 2024,
+        "value": "30.74",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      },
+      {
+        "fuel": "Hydroelectricity",
+        "year": 2024,
+        "value": "16.03",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      },
+      {
+        "fuel": "Renewables",
+        "year": 2024,
+        "value": "32.74",
+        "unit": "EJ",
+        "pdf_page_1_based": 16,
+        "printed_page": 14,
+        "locator": "Total World row;2024 column group"
+      }
+    ],
+    "world_total": {
+      "year": 2024,
+      "value": "592.22",
+      "unit": "EJ",
+      "joules": "592.22e18",
+      "measure": "Total Energy Supply, physical energy content accounting",
+      "reported_directly": true,
+      "component_sum_equals_reported_total": true
+    },
+    "method_scope": "Commercially traded fuels including modern renewables used for electricity; input heat for nuclear/combustible non-fossil generation and gross electrical output for non-combustible renewables, with detailed geothermal/CSP efficiencies on printed69. This is TES, not electricity generation, final useful energy or the old fossil-fuel-equivalent measure.",
+    "calculation": {
+      "given_numerator_J": "2.137e29",
+      "denominator_J_per_year": "592.22e18",
+      "ratio_years": "360845631.6909256695147073723",
+      "rounded_script_order": "roughly360millionyears",
+      "numerator_independently_verified_in_this_subtask": false
+    },
+    "discovery": {
+      "EI_archive": "https://www.energyinst.org/statistical-review/resources-and-data-downloads",
+      "EI_2025_PDF": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf",
+      "EI_2025_workbook": "https://www.energyinst.org/__data/assets/excel_doc/0008/1656215/EI-Stats-Review-ALL-data.xlsx",
+      "KPMG_official_context": "https://kpmg.com/sg/en/campaigns/you-can-with-ai/ai-in-energy.html",
+      "KPMG_context_evidence": "Page names2025/74th edition; current fullPDF indexed on same official domain.",
+      "failed_bounded_fetches": [
+        "EI PDF403",
+        "EI alternate hostname redirects then403",
+        "EI2025workbook403",
+        "oldKPMG/tr asset404"
+      ],
+      "stop_rule": "No further retries against failedEI assets after verified official coauthor fullPDF acquired. No2026report figures used."
+    }
+  },
+  "integration_instructions": [
+    "Root/principal alone persists canonical source rows, exact scriptv7.5 and decisions; this receipt changes none.",
+    "Bind S64 source row to actualofficialcoauthorPDF hash and physicalPDF16/printed14; use physicalPDF15/printed13 directtotal and physicalPDF71/printed69 methodology.",
+    "After principal persists exactv7.5script/readingcopy, independently hash and verify exactS43/S64sentence bindings; do not transfer oldv7.4approval by filename.",
+    "This is factual source verification, not legal clearance, exclusivity, voice/AV acceptance or publication permission. Owner commissioned-script authority and nonexclusive status are not independently adjudicated here."
+  ],
+  "root_verification": {
+    "at": "2026-12-18T03:30:03.018266+00:00",
+    "PDF_bytes_sha256_matches": true,
+    "root_visually_read_PDF_pages": [
+      16,
+      71
+    ],
+    "S64_primary_denominator_EJ": 592.22,
+    "S64_recomputed_spin_energy_J": 2.1367984099534152e+29,
+    "S64_recomputed_equivalent_years": 360811591.96808875,
+    "approximation": "Uses existing A2 convention I=0.3308*M*equatorial_radius^2 and rigid-body kinetic energy; approximate, not exact geophysical inertia or extractable energy. NASA lists normalization without explicit radius convention; mean-radius alternative shifts about0.22%, immaterial to roughly360million wording.",
+    "NASA_constants": {
+      "URL": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef",
+      "bytes": 5490,
+      "opened": true
+    },
+    "S11_corrected_wording_verdict": "SUPPORTED for v7.3/v7.4: fastest wind speed LISTED by NASA, not absolute observed surface record; ratio465.10/100=4.65. Original surface qualifier remains unsupported.",
+    "S46_corrected_wording_verdict": "SUPPORTED for joint rotation plus core qualitative wording of v7.3/v7.4; no spin working-on-core mechanism or field-instantly-vanishes inference.",
+    "NASA_field_source": {
+      "URL": "https://science.nasa.gov/earth/facts/",
+      "sha256": "89e15f79cc88c2368c19093c4652323af353d35ccb141b5818b0242d4cb3f28c",
+      "bytes": 332223,
+      "opened": true
+    },
+    "current_v7_5_binding": "PENDING principal exact script/reading-copy commit; no invented final hash"
+  },
+  "S43_ownership": "Principal independent S43 reader; existing source work retained privately but not duplicated in this handoff."
+}

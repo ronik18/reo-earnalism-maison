@@ -1,0 +1,122 @@
+{
+  "schema": "earnalism.codex.r04-proof/1",
+  "status": "COMPLETE",
+  "started_at": "2026-12-18T03:22:35.198589+00:00",
+  "code_commit": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+  "code": [
+    {
+      "file": "docs/media-studio/render/atmosphere_pass.py",
+      "sha256": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61"
+    },
+    {
+      "file": "docs/media-studio/render/fetch_earth_data.py",
+      "sha256": "b85e9d17f7480585d6af24de5546267e255396d148fe0287cdccc321cd488caf"
+    },
+    {
+      "file": "docs/media-studio/render/day_length_chart.py",
+      "sha256": "6479cf3e5d481781e96997e3903d7d2af673ca65b9937a84d5c3874fee73bd3c"
+    },
+    {
+      "file": "docs/media-studio/render/derive_sea_ice.py",
+      "sha256": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887"
+    },
+    {
+      "file": "docs/media-studio/render/derive_day_8k.py",
+      "sha256": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15"
+    },
+    {
+      "file": "docs/media-studio/render/derive_water_mask.py",
+      "sha256": "0b02442a2363caaaf99632bb4d373758bab7de72735f2982929720482e155c0e"
+    },
+    {
+      "file": "docs/media-studio/render/fetch_earth_map.py",
+      "sha256": "b9d99eacc53bc5df051ad242d51c54056bc08f90f9599d4bf3173f52e5850c91"
+    },
+    {
+      "file": "docs/media-studio/render/prepare_earth_data.py",
+      "sha256": "0f74fc1d4817f06a268fbe7e6189b6fbcde4568c63ae32263c3c08a8ba88bfc8"
+    },
+    {
+      "file": "docs/media-studio/render/check_registration.py",
+      "sha256": "d6e08008244ff918b9f3a5702f655a061010dd9fc6102385ce100ca9867f53cd"
+    },
+    {
+      "file": "docs/media-studio/render/author_shots.py",
+      "sha256": "cf9b3da0c5d02bf6ae7f74c8cd07ed04efa166dd7d39c190a553aa8b414afaf5"
+    },
+    {
+      "file": "docs/media-studio/render/clean_cloud_map.py",
+      "sha256": "2a1a127171206112caa01a42509710b19be6112f425dddd2554a71cd844d1ccc"
+    },
+    {
+      "file": "docs/media-studio/render/earth_spec.py",
+      "sha256": "607ecf9f259ef89337604bae981f2f66887d4fcc0c0cc4b6c7744c425f302794"
+    },
+    {
+      "file": "docs/media-studio/render/derive_night_soft.py",
+      "sha256": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9"
+    },
+    {
+      "file": "docs/media-studio/render/limb_spec.py",
+      "sha256": "a4da1c75f6f8d1cfe8eae427da791aff752153a2d3f982ecbce2757c506f482e"
+    },
+    {
+      "file": "docs/media-studio/render/derive_cloud_map.py",
+      "sha256": "9be984c978f0580843b36370d1231a88af5834dced55cfef854b737c5418afc9"
+    },
+    {
+      "file": "docs/media-studio/render/limb_atmosphere.py",
+      "sha256": "4c5b43b6407843014c793cf29c052d727aa5ffa9c8861b321e786260b44d0887"
+    },
+    {
+      "file": "docs/media-studio/render/earth_scene.py",
+      "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+    },
+    {
+      "file": "docs/media-studio/render/earth_spin.py",
+      "sha256": "de8cdf526745be50455f84410d2d9ab312d1a1698cac7385e495b508fbae07ec"
+    },
+    {
+      "file": "docs/media-studio/render/shots/ref-r04.json",
+      "sha256": "6246241279e9b238160f0a94ff054966d4a3d6d000c8c9b6304829fca6ab3da2"
+    }
+  ],
+  "source_composite_sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+  "clear_NASA_composite_sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+  "derived_cloud_sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+  "derived_cloud_size": [
+    8192,
+    4096
+  ],
+  "method": "cloud-source-evaluation section3: K2.45 inversion; darkest clear channel; brightness, latitude and existing-cloud gates; wrapped bicubic lowpass detail only. Proof is derived ESTIMATE, not original NASA cloud layer.",
+  "resampling_note": "Implementation newly transcribes documented method; principal private derivation script unavailable. Requires reciprocal review before adoption.",
+  "metrics": {
+    "reduced_cloud_correlation": 0.9983026856093088,
+    "reduced_cloud_MAE_levels": 2.2456107139587402,
+    "clear_sky_above_point1_fraction": 0.0
+  },
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "frames": [
+    1
+  ],
+  "local_CPU_only": true,
+  "provider_calls": 0,
+  "accepted": false,
+  "release_rights": "HOLD",
+  "production_use": false,
+  "return_code": 0,
+  "wall_seconds": 150.16265875007957,
+  "finished_at": "2026-12-18T03:25:10.073224+00:00",
+  "code_unchanged": true,
+  "output_sha256": "100941b5fad1ccdc072695bc06f96794d07409c4566f7c8ca0dab2df3c57d3c5",
+  "output_bytes": 1250092,
+  "output_size": [
+    1920,
+    1080
+  ],
+  "independent_review": "r04-independent-review-20261218.json",
+  "transfer_status": "Exact PNG and derived cloud bytes preserved in owner private CAS; not received by principal yet. No lossy preview substitutes for original bytes.",
+  "script_sha256": "cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff"
+}
