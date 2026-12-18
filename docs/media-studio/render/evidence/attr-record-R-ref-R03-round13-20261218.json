@@ -1,0 +1,59 @@
+{
+ "requirement": "R-ref-R03",
+ "reference": {
+  "id": "R03",
+  "sha256": "b39d04f397514c23585bd31a86a5f7de9bcc257d9c90c2d5dc348cd407fe5246"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "shot24-photo/stills/B_win5120_down_1920.png",
+   "sha256": "bc4df5405106fd7e00b268b2caaa1cc13e13fce9abc48dc5b64ec48ee2f15881",
+   "shots": [
+    24
+   ]
+  },
+  {
+   "file": "shot24-photo/stills/B_win5120_down_3840.png",
+   "sha256": "fb9c6a3a2e6a918cd7e4fb54ccc625315a8c886946577f8f05d6735495673be1",
+   "shots": [
+    24
+   ]
+  }
+ ],
+ "framing": "Proposed redesign of shot 24 (not yet in the contract): NASA photograph iss071e067117 (ISS, about 415 km, 116 mm, an orbital sunset, 8 May 2024), ungraded, 16:9 window 5120 x 2880 px from source box (1568,1524)-(6688,4404), Lanczos to 3840 x 2160 and 1920 x 1080, with the 4.8 s slow 2D drift; judged as a still. It replaces plate PL-8, which the contract's framing for this row names.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make or prepare the stills)",
+  "independent": true,
+  "maker": false
+ },
+ "at": "2026-12-18T06:58:00Z",
+ "attributes": [
+  {
+   "name": "sophisticated twilight gradients",
+   "verdict": "COMPARABLE",
+   "evidence": "Hue run from the ground up: black, red, orange, gold, a white core at the glow, pale blue, dark navy, black. Scale-free layering (as rounds 10 to 12): 2 to 8 brightness extrema per column (R03 at its own scale 2 to 5, re-measured); brightness along the limb falls 1.85:1 away from the glow (R03 1.61:1; the PL-8 render was 1.09:1). The warm half has more structure than the reference: several lit cloud and aerosol layers with cloud silhouettes. Shortfall: the cool band is pale. Blue pixels have median saturation 0.31 against 0.92 in R03, and saturated blue is 15 % of the band against 46 %. Recorded as defect B-M1; it does not decide the attribute, because every stage of the gradient is present and smooth."
+  },
+  {
+   "name": "natural atmospheric glow",
+   "verdict": "COMPARABLE",
+   "evidence": "A real photograph: every fade is smooth and monotonic, with no bloom added. Clipped (any channel at 250 or above) 0.93 % of the frame against 3.1 % in R03. The glow is centred on the sunset point and fades along the limb."
+  },
+  {
+   "name": "restrained, realistic limb without artificial outlines",
+   "verdict": "COMPARABLE",
+   "evidence": "No outline. The luminance profile across the top edge of the bright band rises monotonically, with no dark undershoot ring (no sharpening halo) at native pixels. Steepest rise above the peak is 1.3 to 2.1 per scale height against R03's 2.1 to 3.0. The core is clipped on 0.93 % of the frame, a third of the reference's 3.1 %. The pale band (lum>=150, sat<0.40: 48 % of band pixels against R03's 10 %) is judged under gradients as a colour shortfall; it is not glare. I differ here from the 17 December review, which counted the same pale share as lack of restraint."
+  },
+  {
+   "name": "physically thin limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Real atmosphere from about 415 km: the bright band reaches about 29 km above the hard edge and faint blue reaches about 37 km higher (116 mm on a 35.9 mm, 8256 px sensor gives 11.4 px per km at the limb natively, 4.3 px per km in this framing at 1920). Framing note: this window is 1.6 times the plan's lens scale (2.69 px per km at 1920); the plan's lens is about the whole 8256 px frame."
+  },
+  {
+   "name": "no neon halo",
+   "verdict": "COMPARABLE",
+   "evidence": "No glow outside the band, nothing saturated beyond the reference: blue median saturation 0.31, and the warm core is not a rim brighter than the band. Nothing is drawn."
+  }
+ ],
+ "verdict": "COMPARABLE"
+}

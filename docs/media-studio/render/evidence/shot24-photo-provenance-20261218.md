@@ -1,0 +1,40 @@
+# Provenance record: two NASA photographs prepared for a proof of shot 24 (preparation only)
+
+Prepared 18 December 2026 from files saved on 17 December 2026. This is a factual record of what was read. It is **not a clearance**, it is not legal advice,
+and it does not say that NASA reviewed, approved or endorses this film or anything else. Nothing here was checked on the network today.
+Nothing of the stills was edited beyond crop, Lanczos resampling and (for the "matched" variants of photo B only) one exposure gain and one white-balance gain per channel;
+see `operations.json`, `matched_gains.json`, `measure.json`.
+
+## Photo A: iss068e051172
+- NASA page (article carrying the same picture): https://www.nasa.gov/image-article/soft-hues-of-an-orbital-sunrise-above-pacific-ocean/ (canonical address in the saved page; saved as `_pages/a_051172.html`).
+- NASA file record named in the 17 December evaluation: https://www.nasa.gov/image-detail/gmt041_ehdc1_7548-3/ (media id 930575, upload 2025/12/iss068e051172.jpg). The saved copy `_pages/d_051172.html` turned out to be NASA's generic images page, so the record's own fields are **not** in the saved material; they are taken from `evaluation.md` only.
+- Credit as quoted from the saved article page: byline "NASA"; date "Feb 14, 2023" (publication); title "The soft hues of an orbital sunrise above the Pacific Ocean".
+- Caption quoted from the saved page: "iss068e051172 (Feb. 10, 2023) — The soft hues of an orbital sunrise begins revealing the cloud tops above the Pacific Ocean northeast of New Zealand as the International Space Station orbited 260 miles above."
+- The article shows no "Image Credit" line in the saved text. Date taken: 10 February 2023 (caption). EXIF DateTimeOriginal 2023:02:10 16:04:31 (time zone not stated).
+- File: 917405 bytes, 4928 x 2768 px, sha256 `57d74928be6913a2ab28428d2f7e06e962dbea51e231fc72b5021a787ee52d45` (re-verified today).
+- EXIF present (not stripped): Make NIKON CORPORATION; Model NIKON D4; LensModel "28.0-300.0 mm f/3.5-5.6"; FocalLength 300 mm (35 mm equivalent 300); ExposureTime 0.6 s; FNumber 11; ISO 200; ExposureBias -0.67; DateTimeOriginal 2023:02:10 16:04:31; file DateTime 2023:02:10 13:48:59; Software "Adobe Photoshop 23.0 (Windows)"; ImageDescription "GMT041_EHDC1_7548"; UserComment "TBD 99.5F"; sRGB ICC profile; XMP and Photoshop blocks present (not read in full). The Photoshop software tag shows the file was saved by an editor; what was changed is unknown.
+
+## Photo B: iss071e067117
+- NASA page: https://www.nasa.gov/image-detail/iss071e067117/ (saved as `_pages/d_067117.html`).
+- Credit as quoted from the saved page: "Image Credit: NASA" (field "Image Credit": "NASA"); "Taken May 8, 2024"; "Size 8256x5504px"; tag "International Space Station".
+- Caption quoted from the saved page: "iss071e067117 (May 8, 2024) --- The last rays of an orbital sunset illuminate Earth's atmosphere and reveal the cloud tops in this photograph from the International Space Station as it orbited 258 miles above the Atlantic Ocean."
+- File: 1729636 bytes, 8256 x 5504 px, sha256 `cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd` (re-verified today).
+- EXIF present (not stripped): Make NIKON CORPORATION; Model NIKON Z 9; LensModel "VR 50-500mm f/4.5-6.3G"; FocalLength 116 mm; ExposureTime 0.00125 s (1/800); FNumber 10; ISO 250; DateTimeOriginal 2024:05:08 23:06:50 (OffsetTime +00:00); file DateTime 2024:05:10 11:27:17; Software "Adobe Photoshop 23.5 (Windows)"; ImageDescription "GMT129_23_31_[crew member named in the file metadata]_High Beta Sunset - Moon - Stars - Some Brackets - Some in camera HDR jpegs with RAWs saved" (this text suggests a processed composite or bracketed processing; the file itself is one JPEG, and the description names a crew member in metadata only: no person is visible in the frame, and the name is not used in the caption mock); sRGB ICC profile; XMP and Photoshop blocks present (not read in full).
+
+## Usage conditions as quoted from the saved NASA guidelines page (`_pages/guidelines.html`, "NASA Images and Media Usage Guidelines", https://www.nasa.gov/nasa-brand-center/images-and-media/)
+> NASA content – images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format – generally are not subject to copyright in the United States. You may use this material for educational or informational purposes, including photo collections, textbooks, public exhibits, computer graphical simulations and Internet Web pages. This general permission extends to personal Web pages.
+> News outlets, schools, and text-book authors may use NASA content without needing explicit permission, subject to compliance with these guidelines. NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission. NASA should be acknowledged as the source of the material. NASA occasionally uses copyright-protected material of third parties with permission on its website. Those images will be marked identified as copyright protected with the name of the copyright holder. NASA’s use does not convey any rights to others to use the same material. Those wishing to use copyright protected material of third parties must contact the copyright holder directly.
+> The NASA Insignia, Logotype, identifiers, and imagery are not in the public domain. The use of the Insignia, Logotype and NASA identifiers is protected by law, and imagery is made available for use consistent with
+> For use of NASA images clearances may be necessary for images that include any NASA logos or NASA employees to be used as cover art or in promotional content.  Otherwise, NASA imagery can be generally used editorially within published works that are not promotional in nature.
+> If the NASA material is to be used for commercial purposes, including advertisements, it must not explicitly or implicitly convey NASA’s endorsement of commercial goods or services.
+> If a NASA image, audio, video or media includes an identifiable person, using the media for commercial purposes may infringe that person’s right of privacy or publicity, and permission should be obtained from the person.
+> Astronauts or employees who are currently employed by NASA cannot have their names, likenesses or other personality traits displayed or position title used on any commercial products, advertisements, promotional material or commercial product packaging.
+
+## What is NOT verified
+- Photo A: the 4928 px file's own NASA record shows no credit line in the material I hold; the credit comes from the NASA article that carries the same picture (a 1041 px copy was compared on 17 December: mean absolute difference 1.3/255 after downscaling, i.e. the same picture; that is a comparison with NASA's own article attachment, not with an archive original).
+- Neither file was compared with NASA's original archive files (eol.jsc.nasa.gov or similar); the nasa.gov uploads were re-encoded by NASA's site (one shared JPEG quantisation table) and Photoshop-edited; fine detail may be softer than the originals.
+- No Wikimedia Commons licence or checksum was read (the host answered HTTP 429 on 17 December).
+- No full-size inspection for dust, hidden marks or third-party content beyond a preview-size look; no people or logos were seen at preview size.
+- Use outside the United States is not judged. Commercial use, and whether a monetised YouTube film counts as "commercial" under the quoted guidelines, is not judged. Whether the named crew member in B's metadata raises any personal-name question is not judged.
+- Alteration: the stills are crops and rescalings (and optional gain-matched copies) of NASA photographs; whether and how this must be disclosed is not judged. The caption wording in the mock is a proposal only.
+- Nothing here is a rights clearance, an accuracy check of the scene (the photographs show today's Earth, not an Earth that stopped rotating), or an endorsement by NASA.
