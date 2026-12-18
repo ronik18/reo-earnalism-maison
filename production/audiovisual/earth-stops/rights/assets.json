@@ -2425,10 +2425,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:56:32Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 11 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -2560,10 +2561,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:57:08Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: none.",
    "rights_reviews": {
@@ -2694,10 +2696,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:57:52Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: leading silence 0.54 s.",
    "rights_reviews": {
@@ -2831,10 +2834,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:58:38Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.67 at 107.1 BPM (a drone should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
@@ -2964,10 +2968,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:59:38Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 8 of 12 (strongest G); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3097,10 +3102,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T08:00:10Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3230,10 +3236,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T08:00:43Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3363,10 +3370,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:56:42Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.79 at 120.0 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3497,10 +3505,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:57:42Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3631,10 +3640,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:57:25Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3765,10 +3775,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:58:03Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -3900,10 +3911,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:59:28Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -4033,10 +4045,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:59:49Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.77 at 42.3 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 8 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -4166,10 +4179,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T08:00:31Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: music ends at 46.4 s of 55.0 s (trailing silence 8.6 s): use only 0 to 46.4 s.",
    "rights_reviews": {
@@ -4299,10 +4313,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:58:14Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.76 at 115.4 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
@@ -4432,10 +4447,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T07:59:03Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -4565,10 +4581,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T08:00:55Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: true peak +0.6 dBTP before scaling (inter-sample over; scaled down in the mix); pulse 0.71 at 76.9 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 4 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
@@ -4698,10 +4715,11 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
+    "version": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
     "actual_plan": "not applicable: open weights, no provider plan",
-    "at": null,
-    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
+    "at": "2026-12-18T08:01:07Z",
+    "version_note": "weights revision of the resolved repository ACE-Music/ACE-Step-v1-3.5B, recorded by the run in its own manifest (jobs/music-4285f52d/run-manifest.json)",
+    "at_source": "modification time of this output file inside the run's hand-back archive (outputs.tar, sha256 59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02 as logged at collection); the run's manifest carries no clock time. Root's log of the session: 07:50:35Z to 08:01:23Z on 18 December 2026."
    },
    "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.64 at 187.5 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
