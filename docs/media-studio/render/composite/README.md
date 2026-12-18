@@ -385,3 +385,8 @@ counts against timing-v4, the 0.25 s rule, framing on every frame of the built s
 preservation, moves, the native limit, sequences and the 16:9 rule. `tests/test_rules.py` covers R1, R2, R5, R7, dim and
 out; `tests/test_overlay.py` the leader, atmosphere band, panel growth, the 24 px clearance, the dither and the pulse.
 Last run (fix pass 3): 160 passed in about 80 s; `tests/test_fix2.py` holds the fix-pass rule tests.
+
+
+## Shot 18 final build (18 December 2026, 05:4x UTC)
+
+Built on the cutaway's final inset (`rock_label=True`, no head). Inset width 440 at (0.825, 0.36) (ink inside title-safe: the 'schematic' line is the widest, 478 px, 1345 to 1823); dial at (0.825, 0.10); plate crop unchanged. New rule `inset_planet_problems` (in `--check`): the ball and the dial keep 24 px from the planet's lit disc on every frame. Clip sha256 b1d37e5c00e4c551e577b0a2c3bf75aede148bc83546671fc08a1c95c40cf28e, 288 frames; maker's state, not accepted.

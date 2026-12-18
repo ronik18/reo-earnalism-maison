@@ -1110,6 +1110,41 @@ def reveal_order_problems(spec: dict, cams=None, frames=None, eps: float = 0.02)
     return out
 
 
+def inset_planet_problems(spec: dict, cams=None, frames=None) -> list:
+    """The cut-away's ball (with its dashed outline) and its dial keep CLEAR_PX from the planet's lit disc on every frame: no planet
+    sample lies inside the circle of the ball's widest ink or of the dial, grown by CLEAR_PX. Measured on the plate like the text."""
+    els = [e for e in spec["elements"] if e["type"] in ("cutaway", "dial")]
+    if not els:
+        return []
+    cams = cams or cameras(spec)
+    out, flagged = [], set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        for e in els:
+            cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
+            if e["type"] == "cutaway":
+                import cutaway as CW
+                L = CW.section_layout(int(e["width"]))
+                r = 0.4615 * int(e["width"])
+            else:
+                r = float(e["r"]) * H
+            r += CLEAR_PX
+            rgb, u, v = plate_under(p, i, view, (cx - r, cy - r, cx + r, cy + r))
+            gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(cx - r))), min(W, int(math.ceil(cx + r))) + 1, GRID) + 0.5,
+                                 np.arange(max(0, int(math.floor(cy - r))), min(H, int(math.ceil(cy + r))) + 1, GRID) + 0.5)
+            near = (gx - cx) ** 2 + (gy - cy) ** 2 < r * r
+            on = int((cams[k].hit(u, v) & near).sum())
+            if on and (e.get("id"), p["id"]) not in flagged:
+                flagged.add((e.get("id"), p["id"]))
+                out.append(f"t={t:.2f} (frame {i}, {p['id']}) the {e['type']} {e.get('id')!r} lies within {CLEAR_PX} px of the planet "
+                           f"({on} planet sample points): move the inset or the plate")
+    return out
+
+
 def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
     """Reading 10 (revision 3): no glyph of any statement, label or caption (the disclosure unit has its own rule and the case tag is exempt; the words of a panel are NOT: its opaque box does not hide
     the limb from this rule, root's ruling of 18 December) lies on the limb or within CLEAR_PX of it on any frame. Text over the planet
@@ -1212,7 +1247,7 @@ def check(spec) -> list:
     errs += line_problems(spec, cams)
     errs += reveal_order_problems(spec, cams)
     if not [e for e in errs if "disclosure unit" in e and "exactly one" in e]:
-        errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams) + text_clearance_problems(spec, cams)
+        errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams) + text_clearance_problems(spec, cams) + inset_planet_problems(spec, cams)
     return errs
 
 

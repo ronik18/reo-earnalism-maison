@@ -409,3 +409,22 @@ def _view(spec, i):
     p = spec["plates"][k]
     info = C.plate_info(p, i)
     return (C.View(info["w"], info["h"], *C.move_at(p, spec, t)), C.cameras(spec)[k], p, i)
+
+
+def test_the_inset_keeps_24_px_from_the_planets_lit_disc_on_every_frame():
+    spec = C.load(18)
+    assert C.inset_planet_problems(spec, frames=range(0, int(spec["frames"]), 12)) == []
+    bad = clone(spec)
+    for e in bad["elements"]:
+        if e.get("id") == "inset":
+            e["at"]["frame"][0] = 0.62                                       # the ball over the planet's edge
+    probs = C.inset_planet_problems(bad, frames=range(0, 60, 12))
+    assert probs and "planet" in probs[0]
+    assert any("planet sample points" in p for p in C.check(bad))
+
+
+def test_shot_18_ink_stays_inside_the_title_safe_edge():
+    spec = C.load(18)
+    assert not [p for p in C.check(spec) if "title-safe" in p]
+    e = next(e for e in spec["elements"] if e["type"] == "cutaway")
+    assert C.cutaway_box(e)[2] <= C.SAFE[2] and C.cutaway_box(e)[0] >= C.SAFE[0]

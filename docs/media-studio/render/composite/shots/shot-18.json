@@ -112,8 +112,8 @@
    "id": "inset",
    "at": {
     "frame": [
-     0.8229,
-     0.4722
+     0.825,
+     0.36
     ]
    },
    "width": 440,
@@ -137,11 +137,11 @@
    "with": "inset",
    "at": {
     "frame": [
-     0.8229,
-     0.1389
+     0.825,
+     0.1
     ]
    },
-   "r": 0.055,
+   "r": 0.045,
    "cue": "section",
    "value": [
     [
@@ -216,8 +216,8 @@
    "role": "credit",
    "at": {
     "frame": [
-     0.8229,
-     0.6963
+     0.825,
+     0.6383
     ]
    },
    "align": "centre",
@@ -226,12 +226,11 @@
    "with": "inset"
   }
  ],
- "notes": "Shot 18 (maker's state, NOT built; ruling of 18 December): PL-5 plates6, centre 0.585 to 0.64. Cut-away inset by the vector lane's `section_inset`, kit captions and dial off, `rock_label` on; the compositor sets 'schematic, not to scale' (cue 'section') and the dial. The head 'slow spin-down' is removed. 'rock can flow' leaves 0.35 s before the cue 'pace' (`rock_out`), after about 8 s of reading, and the three-line statement 'slowly enough / for the rock / to keep pace' (night side, clear of the limb on every frame, holds to the end) then arrives; with the unit and 'schematic' that is at most five rows on every frame (`--check` passes). A two-line statement does not fit clear of the limb (about 790 px against 485 px of night side). The last cue 'sea' keeps its action and has no text. The final clip waits for the cutaway (rock_label, rock_label_box, ball_top).",
+ "notes": "Shot 18 (maker's state, BUILT with the cutaway's final inset, NOT ACCEPTED; ruling of 18 December): PL-5 plates6, centre 0.585 to 0.64. Cut-away inset by the vector lane's `section_inset`, kit captions and dial off, `rock_label` on; the compositor sets 'schematic, not to scale' (cue 'section') and the dial. The head 'slow spin-down' is removed. 'rock can flow' leaves 0.35 s before the cue 'pace' (`rock_out`), after about 8 s of reading, and the three-line statement 'slowly enough / for the rock / to keep pace' (night side, clear of the limb on every frame, holds to the end) then arrives; with the unit and 'schematic' that is at most five rows on every frame (`--check` passes). A two-line statement does not fit clear of the limb (about 790 px against 485 px of night side). The last cue 'sea' keeps its action and has no text. Placement: inset width 440 centred at (0.825, 0.36), dial above it at (0.825, 0.10) r 0.045, 'schematic' under the 'rock can flow' label; plate crop unchanged (0.585 to 0.64). New check `inset_planet_problems`: the ball and dial keep 24 px from the lit disc on every frame (measured gap 88 px ball, 339 px dial).",
  "questions": [
-  "PL-5 (plates6) has no recorded fitness verdict.",
-  "The final clip needs the cutaway's rock_label option, rock_label_box and ball_top keys."
+  "PL-5 (plates6) has no recorded fitness verdict."
  ],
- "status": "REBUILT, NOT ACCEPTED",
+ "status": "REBUILT with the final inset, NOT ACCEPTED",
  "hold_reasons": [
   "remaining reason 1 of the original HOLD: the independent review of 17 December 2026 judged the first proof NOT FIT; this is a redesign (cut-away inset, plates6 plate, one disclosure unit, one statement at a time) and no independent re-review of it exists yet, so it is the maker's state only"
  ],
