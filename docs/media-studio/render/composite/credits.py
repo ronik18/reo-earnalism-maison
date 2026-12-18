@@ -54,6 +54,9 @@ RENDER_RECORD = {
     "018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87": ("PL-9", {"night_lightened": True, "lights_caption": True}),
     "7ea487bc25b31d316d1989b0cbe3397715cc8d62e64c4e59aa5f79ee95dbe7ca": ("PL-10", {"night_lightened": True, "lights_caption": True}),
     "0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe": ("PL-2", {}),
+    # PL-7 at 3840 x 2160 (limb-round12-4k): amendment 7 item 1 (no star points) and item 4 (the credit is withdrawn while the picture has no generated stars);
+    # the independent review found it COMPARABLE on all seven attributes at 1080 and at 4K. Shots 23 and 56 use this file.
+    "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316": ("PL-7", {}),
 }
 
 

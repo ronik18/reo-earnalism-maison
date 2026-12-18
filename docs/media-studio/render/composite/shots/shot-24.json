@@ -4,11 +4,23 @@
  "template": "T1 Photograph + T8 Inset",
  "case_tag": "Today",
  "ref": "R03",
- "plan_row": "Case 3: no spin left. NASA photograph ISS071-E-067117 (amendment 7 revision 2, item 2) in place of plate PL-8. 0.0 [set] label 'sets in the east' inside the schematic inset; 2.0 [come] year clock appears inside the inset; 4.4 [year] year clock completes one lap. Slow 2D drift.",
+ "plan_row": "Case 3: no spin left. NASA photograph ISS071-E-067117 (amendment 7 revision 2, item 2) in place of plate PL-8. 0.0 [set] label 'sets in the east' inside the schematic inset (revision 2: the inset holds only its heading, a text-free latitude-band glyph, 'sets in the east' and the year clock labelled 'a year'; the labelled latitude inset moved to shot 26); 2.0 [come] year clock appears inside the inset; 4.4 [year] year clock completes one lap. Slow 2D drift.",
  "cues": [
-  {"t": 0.0, "anchor": "set", "action": "set"},
-  {"t": 2.0, "anchor": "come", "action": "come"},
-  {"t": 4.4, "anchor": "year", "action": "year"}
+  {
+   "t": 0.0,
+   "anchor": "set",
+   "action": "set"
+  },
+  {
+   "t": 2.0,
+   "anchor": "come",
+   "action": "come"
+  },
+  {
+   "t": 4.4,
+   "anchor": "year",
+   "action": "year"
+  }
  ],
  "duration": 4.8,
  "plates": [],
@@ -18,27 +30,70 @@
  "photo": {
   "source": "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg",
   "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
-  "size": [8256, 5504],
-  "ops": ["crop", "resample"],
+  "size": [
+   8256,
+   5504
+  ],
+  "ops": [
+   "crop",
+   "resample"
+  ],
   "resample": "lanczos",
-  "window": {"w": 5120, "x0": 1568, "y0": 1524, "drift_px": 384}
+  "window": {
+   "w": 5120,
+   "x0": 1568,
+   "y0": 1524,
+   "drift_px": 384
+  }
  },
  "caption": {
-  "text": "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth.",
-  "lines": ["NASA photograph from the ISS, 8 May 2024 \u2014", "an orbital sunset on today\u2019s rotating Earth."],
-  "role": "credit", "x": 110, "baselines": [846, 890]
+  "text": "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth.",
+  "lines": [
+   "NASA photograph from the ISS, 8 May 2024 —",
+   "an orbital sunset on today’s rotating Earth."
+  ],
+  "role": "credit",
+  "x": 110,
+  "baselines": [
+   846,
+   890
+  ]
  },
  "inset": {
-  "box": [736, 56, 1824, 440],
+  "box": [
+   1200,
+   56,
+   1824,
+   340
+  ],
   "heading": "schematic: a stopped Earth",
-  "heading_baseline": 96,
-  "lat_width": 240, "lat_xy": [1150, 114],
-  "band_label": ["western half", "of the horizon"],
-  "polar_label": ["at some", "longitudes,", "depends on how", "Earth stopped"],
-  "sets_label": "sets in the east", "sets_xy": [1420, 410],
-  "clock": {"size": 100, "xy": [790, 326]}
+  "heading_baseline": 108,
+  "lat_width": 110,
+  "lat_xy": [
+   1228,
+   128
+  ],
+  "sets_label": "sets in the east",
+  "sets_xy": [
+   1372,
+   218
+  ],
+  "sets_fade_s": 0.4,
+  "clock": {
+   "size": 80,
+   "xy": [
+    1372,
+    240
+   ]
+  },
+  "year_label": "a year",
+  "year_xy": [
+   1472,
+   296
+  ]
  },
  "notes": [
-  "Maker's state, not accepted. The photograph layer is crop and Lanczos resample only; everything hypothetical is inside the inset."
+  "Maker's state, not accepted. The photograph layer is crop and Lanczos resample only; everything hypothetical is inside the inset.",
+  "Revision 2 (review S24-01 to S24-10): inset stripped to four things and moved into the dark top-right; 'Today' and the caption from frame 0; 'sets in the east' fades from frame 0 and is whole at 0.4 s."
  ]
 }

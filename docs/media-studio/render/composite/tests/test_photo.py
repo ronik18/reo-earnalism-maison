@@ -104,10 +104,10 @@ def test_everything_hypothetical_is_inside_the_inset(spec):
 def test_the_inset_clears_the_band_and_the_caption(spec):
     assert X.clearance_problems(spec, frames=[0, 30, 60, 87]) == []
     bad = clone(spec)
-    bad["inset"]["box"][3] = 520                                              # down onto the limb band
+    bad["inset"]["box"][3] = 640                                              # down onto the limb band
     assert any("band" in p for p in X.clearance_problems(bad, frames=[0]))
     bad = clone(spec)
-    bad["caption"]["baselines"] = [400, 444]
+    bad["caption"]["x"], bad["caption"]["baselines"] = 1300, [200, 244]
     assert any("covers the caption" in p for p in X.clearance_problems(bad, frames=[0]))
 
 
@@ -176,3 +176,39 @@ def test_4k_still_uses_the_photograph_at_its_own_scale(spec):
     assert ph.shape == (2160, 3840, 3)
     fr = X.render_still_4k(spec, 0)
     assert fr.shape == (2160, 3840, 3)
+
+
+# ---- revision 2 (independent finished-shot review S24-01 to S24-10)
+
+def test_word_ceiling_and_the_inset_text_set(spec):
+    assert X.words_on_screen(spec) <= X.WORD_CEILING and X.words_on_screen(spec) == 26
+    shown = sorted(p["shown"] for p in X.frame_prims(spec, 87) if p["k"] == "text" and p.get("part") == "inset")
+    assert shown == sorted(["schematic: a stopped Earth", "sets in the east", "a year"])
+    bad = clone(spec)
+    bad["inset"]["year_label"] = "1 day = 1 year, at some longitudes"
+    assert X.inset_problems(bad, frames=[87])
+    # the old labelled latitude inset (band and polar notes, leaders) no longer belongs to this shot
+    assert not any(p["k"] != "text" and p.get("part") == "inset" for p in X.frame_prims(spec, 87))
+
+
+def test_tag_caption_and_heading_are_whole_from_frame_0_and_the_label_fades_from_frame_0(spec):
+    f0 = {p["key"]: p["alpha"] for p in X.frame_prims(spec, 0) if p["k"] == "text"}
+    assert f0["case_tag"] >= 0.999 and f0["caption"] >= 0.999 and f0["heading"] >= 0.999 and f0["sets"] == 0.0
+    sets = [{p["key"]: p["alpha"] for p in X.frame_prims(spec, i) if p["k"] == "text"}["sets"] for i in range(0, 14)]
+    assert sets[1] > 0.0 and sets[12] >= 0.999 and all(b >= a for a, b in zip(sets, sets[1:]))
+    bad = clone(spec)
+    bad["inset"]["sets_fade_s"] = 1.5
+    assert any("'sets in the east'" in p for p in X.inset_problems(bad, frames=[87]))
+
+
+def test_the_inset_sits_in_the_dark_top_right_and_is_opaque(spec):
+    b = spec["inset"]["box"]
+    assert b[0] >= 1100 and b[1] < 100 and (b[2] - b[0]) * (b[3] - b[1]) < 0.5 * 1088 * 384
+    assert X.INSET_FILL == 1.0
+    top, _ = X.band_extent(X.photo_layer(spec, 0), b[0], b[2])
+    assert b[3] + X.CLEAR <= top
+
+
+def test_every_frame_equals_the_photograph_away_from_overlays(spec):
+    r = X.integrity(spec)
+    assert r["frames"] == 88 and r["differing_pixels"] == 0 and r["max_diff"] == 0

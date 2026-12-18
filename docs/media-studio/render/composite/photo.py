@@ -47,7 +47,7 @@ ALLOWED_OPS = ["crop", "resample"]
 MIN_WINDOW = 3840                 # a window narrower than this would enlarge a source pixel at 3840 delivery
 PHONE_CAP_MIN = C.PHONE_CAP_MIN   # 6 px at 390 px wide, credit role
 CLEAR = 24                        # px: the inset and the caption keep this far from the photograph's visible band
-INSET_FILL = 0.90                 # alpha of the inset's panel
+INSET_FILL = 1.0                  # alpha of the inset's panel: an opaque dark ground, so it reads as a separate drawn panel (revision 2)
 VISIBLE_FLOOR = C.VISIBLE_FLOOR   # relative luminance 6/255: the visible edge, as the plate rules
 ENDORSE = re.compile(r"endorse|approved by nasa|sponsored by|in partnership with|official nasa|nasa logo|meatball|nasa worm|insignia|logotype", re.I)
 COMPASS = re.compile(r"\b(north|south|east|west|eastern|western)\b", re.I)
@@ -137,8 +137,9 @@ def geometry(spec: dict) -> dict:
 
 
 def static_prims(spec: dict) -> list:
-    """Text and line primitives that stand on every frame: the tag, the caption, the inset's heading and its two plan labels."""
-    g = geometry(spec)
+    """Text primitives that stand on every frame from frame 0: the tag, the caption and the inset's heading. Revision 2 (review S24-01):
+    the inset holds only its heading, a latitude-band glyph with no text, 'sets in the east' and the year clock labelled 'a year'; no
+    leader, bracket or polar note."""
     ins, cap = spec["inset"], spec["caption"]
     out = []
     tagp = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
@@ -146,31 +147,17 @@ def static_prims(spec: dict) -> list:
     for ln, y in zip(cap["lines"], cap["baselines"]):
         out.append(_prim("caption", ln, cap["role"], (cap["x"], y), K.INK, 1.0, part="caption"))
     out.append(_prim("heading", ins["heading"], "credit", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK2, 1.0, part="inset"))
-    k = g["layout"]["k"]
-    tx_pol = ins["box"][0] + 20
-    for j, ln in enumerate(ins["polar_label"]):
-        out.append(_prim(f"polar{j}", ln, "credit", (tx_pol, g["n_y"] + 40 + 48 * j), K.INK, 1.0, part="inset"))
-    pol_r = max(P.text_box(p)[2] for p in out if str(p.get("key", "")).startswith("polar"))
-    bxl = g["latbox"][0] - 18 * k                     # the polar bracket stands left of the box
-    tx_band = g["latbox"][2] + 28
-    for j, ln in enumerate(ins["band_label"]):
-        out.append(_prim(f"band{j}", ln, "credit", (tx_band, g["mid"] - 6 + 44 * j), K.INK, 1.0, part="inset"))
-    xil = g["latbox"][0] + 4
-    xir = g["latbox"][2] - 4
-    wd = 2.6
-    segs = [((xil, g["n_y"]), (bxl, g["n_y"])), ((xil, g["s_y"]), (bxl, g["s_y"])),
-            ((bxl, g["n_y"]), (bxl, g["s_y"])), ((bxl, g["n_y"]), (pol_r + 8, g["n_y"])),
-            ((xir, g["mid"]), (tx_band - 10, g["mid"]))]   # the band label's own line runs inside the inset, to the shaded band
-    for pts in segs:
-        out.append(dict(P.L(pts, K.INK, wd, 1.0, 0.0), part="inset", key="bracket"))
     return out
 
 
 def dynamic_prims(spec: dict, t: float) -> list:
+    """'sets in the east' starts its fade at frame 0 and is whole after sets_fade_s (before the word 'east' ends); 'a year' arrives with
+    the clock."""
     ins = spec["inset"]
     out = []
-    a = ease_in(t, cue(spec, "set"))
+    a = P.ease(t / float(ins["sets_fade_s"]))
     out.append(_prim("sets", ins["sets_label"], "credit", ins["sets_xy"], K.INK, a, part="inset"))
+    out.append(_prim("year", ins["year_label"], "credit", ins["year_xy"], K.INK, ease_in(t, cue(spec, "come")), part="inset"))
     return out
 
 
@@ -382,6 +369,18 @@ def inset_problems(spec: dict, frames=None) -> list:
     g = geometry(spec)
     if not _inside(g["latbox"], box):
         out.append("the latitude box is outside the inset")
+    shown = sorted(p["shown"] for p in frame_prims(spec, int(spec["frames"]) - 1) if p["k"] == "text" and p.get("part") == "inset")
+    if shown != sorted([ins["heading"], "sets in the east", "a year"]):
+        out.append(f"the inset's text is {shown}: only the heading, 'sets in the east' and 'a year' (revision 2)")
+    if any(p["k"] != "text" and p.get("part") == "inset" for p in frame_prims(spec, 0)):
+        out.append("the inset carries a line, bracket or leader: only the heading, the glyph, the label and the clock")
+    f0 = {p["key"]: p["alpha"] for p in frame_prims(spec, 0) if p["k"] == "text"}
+    if f0.get("case_tag", 1.0) < 0.999 or f0.get("caption", 0) < 0.999 or f0.get("heading", 0) < 0.999:
+        out.append("the tag, the caption and the heading are not at full strength on frame 0")
+    if frame_prims(spec, 1) and {p["key"]: p["alpha"] for p in frame_prims(spec, 1) if p["k"] == "text"}["sets"] <= 0.0:
+        out.append("'sets in the east' has not started to fade by frame 1 (it starts at frame 0)")
+    if {p["key"]: p["alpha"] for p in frame_prims(spec, 12) if p["k"] == "text"}["sets"] < 0.999:
+        out.append("'sets in the east' is not whole by frame 12, before the word 'east' ends")
     for p in static_prims(spec):
         if p["k"] == "text" and p.get("part") == "inset" and p["role"] != "credit":
             out.append(f"inset text {p['shown']!r} is not in the credit role")
@@ -487,6 +486,21 @@ def timing_problems(spec: dict) -> list:
     return out
 
 
+def words_on_screen(spec: dict, i: int | None = None) -> int:
+    """Words of every text on screen at its fullest (frame i, default the last), counting each space-separated token that has a letter or
+    a digit (the dash is not a word)."""
+    i = int(spec["frames"]) - 1 if i is None else i
+    n = 0
+    for p in frame_prims(spec, i):
+        if p["k"] == "text" and p["alpha"] >= RU.VISIBLE:
+            txt = spec["case_tag"] if p.get("key") == "case_tag" else p["shown"]
+            n += sum(1 for w in txt.split() if re.search(r"\w", w))
+    return n
+
+
+WORD_CEILING = 28          # revision 2: about 26 words on screen (the review found 38 too many for 3.67 s)
+
+
 def row_report(spec: dict) -> dict:
     """Text rows on screen. By baseline (every baseline counts) and by the lane's convention (the inset counts as the three rows of
     the cut-away inset: heading and its labels are one bounded unit)."""
@@ -501,6 +515,8 @@ def check(spec: dict, frames=None) -> list:
         return out
     out += caption_problems(spec, frames) + inset_problems(spec, frames) + clearance_problems(spec, frames) + tag_problems(spec) + contrast_problems(spec) \
         + timing_problems(spec)
+    if words_on_screen(spec) > WORD_CEILING:
+        out.append(f"{words_on_screen(spec)} words on screen (at most {WORD_CEILING})")
     if row_report(spec)["convention"] > RU.MAX_LINES:
         out.append(f"{row_report(spec)['convention']} text rows (at most {RU.MAX_LINES})")
     return out
@@ -541,7 +557,21 @@ def build(spec: dict, out_dir: Path) -> dict:
     nf = int(spec["frames"])
     path = out_dir / "shot-24.mov"
     t0 = time.time()
-    C.encode_frames((render_frame(spec, i) for i in range(nf)), nf, path, C.DEFAULT_ENCODER)
+    import hashlib
+    records = []
+
+    def frames():
+        for i in range(nf):
+            fr, a, _ = render_frame(spec, i, True)
+            rebuilt = photo_layer(spec, i)
+            free = a <= 0.0
+            d = np.abs(fr.astype(np.int16) - rebuilt.astype(np.int16)).max(axis=2)
+            records.append({"frame": i, "composite_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
+                            "photograph_region_sha256": hashlib.sha256(rebuilt[free].tobytes()).hexdigest(),
+                            "composite_region_sha256": hashlib.sha256(fr[free].tobytes()).hexdigest(),
+                            "free_pixels": int(free.sum()), "differing_pixels": int(((d > 0) & free).sum())})
+            yield fr
+    C.encode_frames(frames(), nf, path, C.DEFAULT_ENCODER)
     tag = C.tag_colr_range(path)
     wall = time.time() - t0
     m = {"shot": 24, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
@@ -557,6 +587,10 @@ def build(spec: dict, out_dir: Path) -> dict:
                            "credits_and_description": CR.PHOTO_RECORD[spec["photo"]["sha256"]]["credits_and_description"]},
          "encoder": {"name": C.DEFAULT_ENCODER, "colour_atom": tag, "colour_probe": C.probe_colour(path)},
          "code": C.code_revision()}
+    m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
+                          "differing_pixels_total": sum(r["differing_pixels"] for r in records),
+                          "words_on_screen": words_on_screen(spec), "rows": row_report(spec)}
+    (out_dir / "shot-24.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
     (out_dir / "shot-24.manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
     return m
 

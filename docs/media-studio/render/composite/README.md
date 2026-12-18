@@ -442,6 +442,20 @@ download. `photo.py 24 --check | --out DIR | --still4k DIR | --integrity`.
 - Interface request for the diagram lane (not blocking): a `lat_inset` variant whose two plan labels are set outside the box at the credit
   role, or a width-to-height aspect other than 1.3, so the labels can be legible at 390 px inside the box.
 
+### Shot 24 revision 2 (18 December 2026, after the independent finished-shot review S24-01 to S24-10)
+The method changed, not a parameter: the shot's risk was a first-time viewer taking the real west-north-west sunset for the stopped Earth's
+eastern sunset. The photograph, its 5120 px window, the drift, the owner's caption (full size, every frame), the corner tag `Today` and the
+rule that nothing labels or points into the photograph are unchanged.
+- The inset holds four things only: its heading 'schematic: a stopped Earth', a latitude-band glyph with no text and no leader, 'sets in the east'
+  and the year clock labelled 'a year'. The labelled latitude inset (band and polar labels) leaves shot 24 for shot 26. It is smaller (600 x 284 px,
+  against 1088 x 384), opaque, and sits in the dark top-right: the brightest code value of the photograph under it is 4 of 255 (it was 32 under the old box).
+- Hierarchy: the tag, the caption and the heading are at full strength on frame 0; 'sets in the east' starts to fade at frame 0 and is whole at
+  0.4 s (frame 10), before the word 'east' ends; 'a year' arrives with the clock at 'come'. Words on screen at the fullest: 26 (tag 1, caption 15,
+  heading 4, 'sets in the east' 4, 'a year' 2); `WORD_CEILING` is 28 and `--check` refuses more.
+- `--out` writes a record of all 88 frames (`shot-24.frame-records.json`: sha256 of each composite frame, of the photograph region and of the same region
+  rebuilt from the source, and the differing-pixel count) so the pre-encode equality can be re-derived on every frame.
+- Draft amendment 6 names shot 24 only for the stars credit, so no line of it changes.
+
 ### From review 5 (18 December 2026)
 - 18-L8: the inset's gaps are to be reported for every frame of shot 18, not frames 36 to 287: frame 0 is the tightest (ball 46 px, caption 35.5 px from the
   visible atmosphere edge), still above the rule.
