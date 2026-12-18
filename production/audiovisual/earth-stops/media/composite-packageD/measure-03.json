@@ -1,0 +1,124 @@
+{
+ "shot": 3,
+ "frames": 221,
+ "frames_expected": 221,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 14,
+  "mean_diff_code_values": 0.2022,
+  "p99.9_worst_frame": 4.0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 0.977,
+    "16": 0.914
+   },
+   "after_encode": {
+    "8": 0.976,
+    "16": 0.914
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 532289,
+  "below_64_under_or_near_overlays": 302,
+  "below_64_total": 532591,
+  "below_64_max_per_frame": 2988,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ },
+ "densest_frame": {
+  "frame": 177,
+  "items": 5,
+  "words": 29,
+  "words_include_tag": true,
+  "baselines_plain": 6,
+  "exception_b": [
+   "caption"
+  ],
+  "needs_real_time_viewing": true
+ },
+ "text_clearance_floor_6": {
+  "unit:rendered from": {
+   "worst_distance_px": 29.0,
+   "frame": 180
+  },
+  "unit:satellite data,": {
+   "worst_distance_px": 29.1,
+   "frame": 220
+  },
+  "unit:not a live view": {
+   "worst_distance_px": 34.4,
+   "frame": 220
+  },
+  "unit:or a photograph": {
+   "worst_distance_px": 44.1,
+   "frame": 195
+  },
+  "caption": {
+   "worst_distance_px": 96.0,
+   "frame": 2
+  },
+  "panel:caption": {
+   "worst_distance_px": 96.0,
+   "frame": 2
+  },
+  "dial_label": {
+   "worst_distance_px": 25.7,
+   "frame": 140
+  },
+  "sun_label": {
+   "worst_distance_px": 96.0,
+   "frame": 108
+  },
+  "gravity": {
+   "worst_distance_px": 96.0,
+   "frame": 143
+  },
+  "moon": {
+   "worst_distance_px": 96.0,
+   "frame": 166
+  },
+  "orbit": {
+   "worst_distance_px": 96.0,
+   "frame": 177
+  }
+ },
+ "clearance_minimum_px": 25.7,
+ "cue_frames": {
+  "precisely": 5,
+  "turning": 55,
+  "distant": 78,
+  "not": 110,
+  "gravity": 145,
+  "moon": 168,
+  "orbit": 179
+ },
+ "input_continuity": {
+  "still_plate_file": 358,
+  "all_frames_use_it": true,
+  "count": 221
+ }
+}

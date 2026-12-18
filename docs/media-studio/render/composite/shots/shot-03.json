@@ -1,0 +1,274 @@
+{
+ "shot": 3,
+ "kind": "pkgd-still",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "03: caption 'Earth held still for the question'; text 'Stop Earth turning against the distant stars'; rotation arrow round the axis; star dots; Sun icon struck through; 'gravity: left alone' [gravity], 'the Moon: left alone' [moon], 'our orbit: left alone' [orbit]; slow 2D push in toward the lower-left limb.",
+ "cues": [
+  {
+   "t": 0.193,
+   "anchor": "Precisely",
+   "action": "precisely"
+  },
+  {
+   "t": 2.273,
+   "anchor": "turning",
+   "action": "turning"
+  },
+  {
+   "t": 3.233,
+   "anchor": "distant",
+   "action": "distant"
+  },
+  {
+   "t": 4.593,
+   "anchor": "not",
+   "action": "not"
+  },
+  {
+   "t": 6.033,
+   "anchor": "gravity",
+   "action": "gravity"
+  },
+  {
+   "t": 6.993,
+   "anchor": "Moon",
+   "action": "moon"
+  },
+  {
+   "t": 7.793,
+   "anchor": "orbit",
+   "action": "orbit"
+  }
+ ],
+ "duration": 9.2083,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 358,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "move": {
+  "from": {
+   "zoom": 1.0,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "to": {
+   "zoom": 1.0,
+   "shift": [
+    4,
+    -6
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted.",
+  "Contract v4 es02 must_show, quoted: stopped globe with caption 'Earth held still for the question'; dial 'turning against the stars' with fixed star dots and the Sun icon struck through with 'not the Sun'; three labels 'gravity', 'the Moon', 'our orbit' each marked 'left alone'; three tiles in spoken order 'Case 1: the ground stops', 'Case 2: a slow fade', 'Case 3: no spin left' holding through the pause; case tag on both shots 'Today'.",
+  "Plate PL-2 = MV-1 file 358, the last frame of shot 02, held still: the cloud layer is frozen, so the credit unit is the Basis credit alone.",
+  "The plan's separate text 'Stop Earth turning against the distant stars' is not drawn (it is not a contract string, and the margin beside the planet cannot hold it at the credit floor within the row budget); the dial label carries the idea.",
+  "The plan's push-in toward the lower-left limb needs a window below 1.0 zoom from the identity start, which is refused for 1080 material; the move is a drift of a few pixels only."
+ ],
+ "elements": [
+  {
+   "id": "caption",
+   "type": "text",
+   "cue": "precisely",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth held still",
+    "for the question"
+   ],
+   "xy": [
+    112,
+    790
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2
+  },
+  {
+   "id": "dial",
+   "type": "dial",
+   "cue": "turning",
+   "dots_cue": "distant",
+   "out": "gravity",
+   "c": [
+    1690,
+    270
+   ],
+   "r": 62,
+   "dots": [
+    [
+     20,
+     1.0,
+     4
+    ],
+    [
+     62,
+     1.0,
+     3
+    ],
+    [
+     104,
+     1.0,
+     4
+    ],
+    [
+     147,
+     1.0,
+     3
+    ],
+    [
+     190,
+     1.0,
+     4
+    ],
+    [
+     233,
+     1.0,
+     3
+    ],
+    [
+     276,
+     1.0,
+     4
+    ],
+    [
+     319,
+     1.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "dial_label",
+   "type": "text",
+   "cue": "turning",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "turning against",
+    "the stars"
+   ],
+   "xy": [
+    1480,
+    400
+   ],
+   "colour": "#F3EFE6",
+   "out": "gravity"
+  },
+  {
+   "id": "sun",
+   "type": "sunicon",
+   "cue": "not",
+   "out": "orbit",
+   "c": [
+    1740,
+    118
+   ],
+   "r": 26
+  },
+  {
+   "id": "sun_label",
+   "type": "text",
+   "cue": "not",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "not the Sun"
+   ],
+   "xy": [
+    1405,
+    130
+   ],
+   "colour": "#F3EFE6",
+   "out": "orbit"
+  },
+  {
+   "id": "gravity",
+   "type": "text",
+   "cue": "gravity",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "gravity: left alone"
+   ],
+   "xy": [
+    110,
+    215
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "moon",
+   "type": "text",
+   "cue": "moon",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "the Moon: left alone"
+   ],
+   "xy": [
+    110,
+    275
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "orbit",
+   "type": "text",
+   "cue": "orbit",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "our orbit: left alone"
+   ],
+   "xy": [
+    110,
+    335
+   ],
+   "colour": "#F3EFE6"
+  }
+ ]
+}

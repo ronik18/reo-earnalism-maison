@@ -14,7 +14,7 @@ import composite as C           # noqa: E402
 import credits as CR            # noqa: E402
 import rules as R               # noqa: E402
 
-BUILT = (31, 29, 53)
+BUILT = (31, 29)
 
 
 def clone(x):
@@ -83,17 +83,18 @@ def test_a_text_cue_inside_the_reading_tail_is_refused():
     assert any("reading" in p for p in R.tail_problems(spec))
 
 
-def test_unrelated_arrivals_on_one_frame_are_refused():
-    spec = clone(C.load(53))
-    for e in spec["elements"]:
-        if e.get("key") == "caption":
-            e["cue"] = "earth"                   # the caption arrives with the question's second line
-    assert any("one frame" in p for p in R.event_problems(spec))
-    assert R.event_problems(C.load(53)) == []
-
-
 def test_a_leader_arrives_with_its_label_and_a_cut_with_its_words():
     assert R.event_problems(C.load(31)) == [] and R.event_problems(C.load(29)) == []
+
+
+def test_unrelated_arrivals_on_one_frame_are_refused():
+    # Kept when shot 53 moved to the package D format: the rule is the lane's, so it is tested on shot 18.
+    spec = clone(C.load(18))
+    for e in spec["elements"]:
+        if e.get("key") == "pace":
+            e["cue"] = "section"                 # the pace line arrives on the frame the inset arrives
+    assert any("one frame" in p for p in R.event_problems(spec))
+    assert R.event_problems(C.load(18)) == []
 
 
 def test_a_whole_statement_moved_onto_its_first_cue_is_refused():
@@ -344,7 +345,7 @@ def test_cutaway_arrivals_are_cue_bound_text():
 
 # ------------------------------------------------------------------ timing v5
 
-@pytest.mark.parametrize("n", (18, 29, 31, 53))
+@pytest.mark.parametrize("n", (18, 29, 31))
 def test_built_shots_are_unchanged_between_timing_v4_and_v5(n):
     v4 = C.ROOT / "production/audiovisual/earth-stops/timing/timing-v4.json"
     a, b = C.load(n, v4), C.load(n)
@@ -389,12 +390,6 @@ def test_a_panels_words_are_held_to_the_limb_rule_its_box_does_not_hide_the_limb
     next(e for e in bad["elements"] if e["type"] == "panel")["at"]["frame"] = [0.3, 0.5]      # the caption over the disc, its box behind it
     probs = C.text_clearance_problems(bad, frames=range(60, 101, 8))
     assert probs and any("lies on the limb or within 24 px" in p for p in probs)
-
-
-def test_shot_53_is_refused_while_its_plate_is_stale_and_its_text_clears_the_limb():
-    spec = C.load(53)
-    assert any("STALE" in p for p in C.check(spec))
-    assert C.text_clearance_problems(spec) == []
 
 
 def test_panel_words_arrive_in_reading_order_across_a_line_break():

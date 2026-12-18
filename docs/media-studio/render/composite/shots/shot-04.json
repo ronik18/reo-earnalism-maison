@@ -1,0 +1,183 @@
+{
+ "shot": 4,
+ "kind": "pkgd-still",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "04: text 'Three cases' and the caption [three]; tiles at [solid] 'Case 1: the ground stops', [slow] 'Case 2: a slow fade', [planet] 'Case 3: no spin left'; pause at [t]; plate drifts slowly left to right.",
+ "cues": [
+  {
+   "t": 0.185,
+   "anchor": "Three",
+   "action": "three"
+  },
+  {
+   "t": 1.705,
+   "anchor": "solid",
+   "action": "solid"
+  },
+  {
+   "t": 4.025,
+   "anchor": "slow",
+   "action": "slow"
+  },
+  {
+   "t": 5.465,
+   "anchor": "planet",
+   "action": "planet"
+  }
+ ],
+ "duration": 9.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 358,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "move": {
+  "from": {
+   "zoom": 1.0,
+   "shift": [
+    4,
+    -6
+   ]
+  },
+  "to": {
+   "zoom": 1.0,
+   "shift": [
+    8,
+    -14
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted.",
+  "Contract v4 es02 must_show, quoted: caption 'Earth held still for the question'; three tiles in spoken order 'Case 1: the ground stops', 'Case 2: a slow fade', 'Case 3: no spin left' holding through the pause; case tag on both shots 'Today'.",
+  "Plate PL-2 held still; Basis credit alone. Starts on the picture shot 03 ends on.",
+  "The plate's drift is a few pixels (the plan's left-to-right drift cannot be larger without moving the planet into the labels or leaving the plate).",
+  "The caption stands from frame 0 (it is on screen at the end of shot 03 on the same plate); the plan's cue [three] is applied to 'Three cases' only."
+ ],
+ "elements": [
+  {
+   "id": "caption",
+   "type": "text",
+   "cue": null,
+   "text_cue": false,
+   "role": "inset",
+   "lines": [
+    "Earth held still",
+    "for the question"
+   ],
+   "xy": [
+    112,
+    790
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2
+  },
+  {
+   "id": "three",
+   "type": "text",
+   "cue": "three",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Three cases"
+   ],
+   "xy": [
+    110,
+    222
+   ],
+   "colour": "#F3EFE6",
+   "out": "solid"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "cue": "solid",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "Case 1: the ground stops"
+   ],
+   "xy": [
+    112,
+    207
+   ],
+   "colour": "#F3EFE6",
+   "panel": true,
+   "pad": 15
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "cue": "slow",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "Case 2: a slow fade"
+   ],
+   "xy": [
+    112,
+    287
+   ],
+   "colour": "#F3EFE6",
+   "panel": true,
+   "pad": 15
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "cue": "planet",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "Case 3: no spin left"
+   ],
+   "xy": [
+    112,
+    367
+   ],
+   "colour": "#F3EFE6",
+   "panel": true,
+   "pad": 15
+  }
+ ]
+}

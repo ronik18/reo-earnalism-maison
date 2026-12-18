@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T17:35:44Z",
+ "as_of_utc": "2026-12-18T17:42:55Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -507,11 +507,16 @@
    }
   },
   "53": {
-   "status": "STALE_PROOF",
+   "status": "WITH_REVIEWER",
    "accepted_sha256": [],
-   "problem_code": "STALE_PROOF",
-   "problem": "the stored fix-pass-1 proof is built on plate frame 355 of an older timing (PL-2 is now MV-1 frame 358, not yet rendered); never reviewed as a finished shot",
-   "evidence": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, shot 53 (composite shot 53: spec only; the stale fix-pass-1 proof)"
+   "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+   "builds": {
+    "6b98e2df7d31ff64120726d04a15917e7924efa4e2ca01c01a84b0998b16fce7": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+     "note": "package D build (maker's state), stored privately; with the independent reviewer; not accepted; replaces the stale fix-pass-1 proof (built on an older timing's plate frame)"
+    }
+   }
   },
   "55": {
    "status": "ACCEPTED_AS_CLIP",
@@ -660,6 +665,42 @@
      "note": "fix pass 5: ACCEPT AS A CLIP, Lows only; root takes it as the clip (source-rulings.json, 14:36Z)"
     }
    }
+  },
+  "2": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+   "builds": {
+    "c80f6150f8d00b4597a777ec9a61a709c3d82eccecfac23c57207362759d3b29": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+     "note": "package D build (maker's state), stored privately; with the independent reviewer; not accepted"
+    }
+   }
+  },
+  "3": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+   "builds": {
+    "c355dcbe636c2252e9be978117319738ddd838d64708d051d45c9812b33c3489": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+     "note": "package D build (maker's state), stored privately; with the independent reviewer; not accepted"
+    }
+   }
+  },
+  "4": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+   "builds": {
+    "fe711c87464b697de2943010ac82b870173ada0c12b9a9e247c0a2800e25de0f": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageD/.media.json",
+     "note": "package D build (maker's state), stored privately; with the independent reviewer; not accepted"
+    }
+   }
   }
  },
  "pending_prove_defects": [
@@ -706,9 +747,6 @@
  ],
  "pending_prove_defects_note": "to be entered with eav prove-defect when a version of the film's master is registered; until then the review file is the record and R-E8 is not claimed met",
  "never_reviewed_shots": [
-  2,
-  3,
-  4,
   5,
   7,
   8,

@@ -11,7 +11,7 @@ import composite as C           # noqa: E402
 import credits as CR            # noqa: E402
 import rules as R               # noqa: E402
 
-BUILT = (31, 29, 53)
+BUILT = (31, 29)
 
 
 def spec_of(n):
@@ -169,7 +169,6 @@ def test_plate_record_matches_the_plan_and_the_earth_lane_shot_files():
 
 def test_required_lines_per_shot():
     assert CR.required_lines(spec_of(31)) == [CR.BASIS_CREDIT]
-    assert CR.required_lines(spec_of(53)) == [CR.BASIS_CREDIT]
     assert CR.required_lines(spec_of(29)) == [CR.MERGED_CREDIT, CR.NIGHT, CR.LIGHTS]      # 29-N4: one merged credit line
 
 

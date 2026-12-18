@@ -1,0 +1,107 @@
+{
+ "shot": 53,
+ "frames": 91,
+ "frames_expected": 91,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 14,
+  "mean_diff_code_values": 0.1967,
+  "p99.9_worst_frame": 4.0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": 1.224,
+    "16": 0.034
+   },
+   "after_encode": {
+    "8": 1.222,
+    "16": 0.038
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 0.897,
+    "16": 1.037
+   },
+   "after_encode": {
+    "8": 0.896,
+    "16": 1.036
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 216067,
+  "below_64_under_or_near_overlays": 134,
+  "below_64_total": 216201,
+  "below_64_max_per_frame": 2686,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ },
+ "densest_frame": {
+  "frame": 47,
+  "items": 4,
+  "words": 25,
+  "words_include_tag": true,
+  "baselines_plain": 5,
+  "exception_b": [
+   "caption"
+  ],
+  "needs_real_time_viewing": true
+ },
+ "text_clearance_floor_6": {
+  "unit:rendered from": {
+   "worst_distance_px": 33.0,
+   "frame": 87
+  },
+  "unit:satellite data,": {
+   "worst_distance_px": 33.0,
+   "frame": 89
+  },
+  "unit:not a live view": {
+   "worst_distance_px": 37.5,
+   "frame": 90
+  },
+  "unit:or a photograph": {
+   "worst_distance_px": 46.6,
+   "frame": 90
+  },
+  "caption": {
+   "worst_distance_px": 96.0,
+   "frame": 0
+  },
+  "q1": {
+   "worst_distance_px": 85.0,
+   "frame": 88
+  },
+  "panel:caption": {
+   "worst_distance_px": 96.0,
+   "frame": 0
+  },
+  "q2": {
+   "worst_distance_px": 36.4,
+   "frame": 88
+  }
+ },
+ "clearance_minimum_px": 33.0,
+ "cue_frames": {
+  "open": 0,
+  "earth": 49
+ },
+ "input_continuity": {
+  "still_plate_file": 358,
+  "all_frames_use_it": true,
+  "count": 91
+ }
+}

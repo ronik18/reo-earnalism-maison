@@ -1,135 +1,135 @@
 {
-  "shot": 53,
-  "template": "T1 Plate + T2 Overlay",
-  "case_tag": "Today",
-  "ref": "-",
-  "plan_row": "Caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?' over the stopped globe. | 0.0 [t] question text and the caption; 2.0 [earth] words 'Earth stopped rotating' appear | Slow 2D push in toward the equator. | PL-2 | none (framing)",
-  "plan_text": [
-    "What would happen if Earth stopped rotating?",
-    "Earth held still for the question",
-    "rendered from satellite data, not a live view or a photograph"
-  ],
-  "strings": {
-    "question": "What would happen if Earth stopped rotating?",
-    "caption": "Earth held still for the question",
-    "credit": "rendered from satellite data, not a live view or a photograph"
+ "shot": 53,
+ "kind": "pkgd-still",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "53: caption and question [t]; words 'Earth stopped rotating' appear [earth]; slow 2D push in toward the equator.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "open"
   },
-  "duration": 3.2,
-  "cues": [
-    {
-      "t": 0.0,
-      "anchor": "t",
-      "action": "plate"
-    },
-    {
-      "t": 2.0,
-      "anchor": "earth",
-      "action": "earth",
-      "text": "Earth stopped rotating"
-    }
+  {
+   "t": 2.022,
+   "anchor": "Earth",
+   "action": "earth"
+  }
+ ],
+ "duration": 3.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 358,
+  "size": [
+   1920,
+   1080
   ],
-  "plates": [
-    {
-      "id": "PL-2",
-      "source": "plates4/pl-02_0355.png",
-      "sha256": "0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe",
-      "shot_file": "pl-02.json",
-      "from": null,
-      "move": {
-        "ease": "none",
-        "keys": [
-          {
-            "t": 0.0,
-            "zoom": 0.96,
-            "centre": [
-              0.31,
-              0.5
-            ]
-          },
-          {
-            "t": "end",
-            "zoom": 1.0,
-            "centre": [
-              0.31,
-              0.5
-            ]
-          }
-        ]
-      },
-      "stale": "replace pl-02_0355.png by frame 358 of MV-1 (the last frame of shot 02) when it is rendered; then remove this key"
-    }
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
   ],
-  "elements": [
-    {
-      "type": "panel",
-      "key": "question",
-      "at": {
-        "frame": [
-          0.05,
-          0.1861
-        ]
-      },
-      "pad": 0,
-      "pad_y": 0,
-      "role": "label",
-      "opacity": 0,
-      "colour": "INK",
-      "pieces": [
-        {
-          "text": "What would happen if"
-        },
-        {
-          "text": "\nEarth stopped rotating?",
-          "cue": "earth"
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "key": "caption",
-      "role": "credit",
-      "at": {
-        "frame": [
-          0.05,
-          0.6
-        ]
-      },
-      "align": "left",
-      "lines": [
-        "Earth held still",
-        "for the question"
-      ],
-      "leading": 1.25,
-      "colour": "INK"
-    },
-    {
-      "type": "disclosure",
-      "id": "disclosure",
-      "role": "floor",
-      "colour": "INK2",
-      "align": "left",
-      "at": {
-        "frame": [
-          0.05,
-          0.7907
-        ]
-      },
-      "leading": 1.3,
-      "lines": [
-        {
-          "key": "credit",
-          "shown": "rendered from satellite data,"
-        },
-        {
-          "key": "credit",
-          "shown": "not a live view or a photograph"
-        }
-      ]
-    }
+  "lead_k": 1.12,
+  "gap_after": [
+   3
   ],
-  "notes": "Plate PL-2 (plates4 frame 355 of MV-1; STALE, to be replaced by frame 358 of MV-1 when rendered, coordinator ruling; the final clip of 53 is not built and the check refuses the stale plate). Push 0.96 to 1.00 at constant rate, never above 1.0 native, the plate centre moved to 0.31 (about 295 px of disc shift to the right) so the left of the frame is empty sky and the night side. The question is two label-role lines at the left under the tag, 'What would happen if' on screen from frame 0 and 'Earth stopped rotating?' arriving on 'Earth' (2.047 s; the 1.75 s reading tail puts the latest cue at 2.042 s, inside half a frame); it is a panel without a box (opacity 0), so its glyphs are held to the text-clearance rule: wholly in empty sky, at least 24 px from the limb on every frame (reading 10, revision 3). The caption 'Earth held still for the question' (credit role, INK) is at the left above the disclosure unit (two floor-role lines, bottom left). Rows: five at most. On the real frame 358 re-run the check: it measures that the end of 'rotating?' stays off the lit clouds and the limb.",
-  "questions": [
-    "The row asks for question text of 'about 6 per cent' of the frame; the kit's largest non-hero role is the label at 4.5 per cent (hero is 9.6 and is the one figure of a shot). The label role is used.",
-    "The disc is shifted about 295 px to the right (plate centre 0.31) so the question and the caption can stand in empty sky clear of the limb; the independent review judges whether it still reads as the plan's 91 per cent disc."
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
   ]
+ },
+ "move": {
+  "from": {
+   "zoom": 0.965,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "to": {
+   "zoom": 1.0,
+   "shift": [
+    0,
+    0
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted.",
+  "Contract v4 es13 must_show, quoted: caption 'Earth held still for the question' and the question 'What would happen if Earth stopped rotating?'; tag 'Today'.",
+  "Plate PL-2 held still; Basis credit alone.",
+  "The push-in runs from zoom 0.965 to 1.0 (a window below 1.0 shows the plate's own black border; a rendered pixel is never enlarged)."
+ ],
+ "elements": [
+  {
+   "id": "caption",
+   "type": "text",
+   "cue": "open",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth held still",
+    "for the question"
+   ],
+   "xy": [
+    112,
+    790
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2
+  },
+  {
+   "id": "q1",
+   "type": "text",
+   "cue": "open",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "What would happen if"
+   ],
+   "xy": [
+    112,
+    215
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "q2",
+   "type": "text",
+   "cue": "earth",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth stopped rotating?"
+   ],
+   "xy": [
+    112,
+    268
+   ],
+   "colour": "#F3EFE6"
+  }
+ ]
 }

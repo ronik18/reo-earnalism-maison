@@ -16,8 +16,8 @@ import measure as M             # noqa: E402
 
 P, F, G, RT, K, CM = C.P, C.F, C.G, C.RT, C.K, M.CM
 PLAN = C.ROOT / "docs/media-studio/flagship/earth-stops"
-PROOFS = (31, 29, 18, 53)         # 18 is HOLD: its strings and frame count are still tested, it is not built
-BUILT = (31, 29, 53)
+PROOFS = (31, 29, 18)            # 18 is HOLD: its strings and frame count are still tested, it is not built
+BUILT = (31, 29)
 
 
 # ------------------------------------------------------------------ pins: fail loudly if another lane changes a signature
@@ -129,8 +129,6 @@ def test_label_is_full_a_quarter_second_after_its_cue():
 def test_framing_on_every_frame(n):
     spec = C.load(n)
     probs = C.check(spec)
-    if n == 53:
-        probs = [x for x in probs if "STALE" not in x]          # the plate is stale until MV-1 frame 358 is rendered
     assert probs == [], probs[:5]
 
 
@@ -266,7 +264,7 @@ def real_plate_or_skip(spec):
             pytest.skip("rendered plates are not in the scratch folder")
 
 
-@pytest.mark.parametrize("n,i", [(31, 40), (29, 100), (53, 60)])
+@pytest.mark.parametrize("n,i", [(31, 40), (29, 100)])
 def test_proof_frame_keeps_the_plate(n, i):
     spec = C.load(n)
     real_plate_or_skip(spec)

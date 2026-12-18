@@ -688,3 +688,16 @@ MV-3 frames are provisional until the temporal condition of the second-host admi
   question bar as one continuous eased move (0.44 s, from the 'shrink' cue to the 'bar' cue): its three lines scale from a 40 px cap to the bar's 32 px
   cap and move to the bar's place; the plan's bar words are the title's words, but the bar sets them in two lines, so over the last 0.125 s of the
   move the three lines settle into the bar's two (a short cross-over at partial strength, never both whole). The bar then stays until the stop.
+
+## Package D: shots 02, 03, 04 and 53 (pkgd.py, pkgd_measure.py)
+
+Maker's state, not accepted. Shot 02 is MV-1 files 252 to 358, used 1:1 (no resampling). Shots 03, 04 and 53 use the still plate PL-2, which is MV-1 file 358
+(the last frame of shot 02, the cloud layer frozen), cropped and Lanczos-resampled only; a window below 1.0 zoom or a shift is allowed only because the
+plate's border is black (checked), and a rendered pixel is never enlarged (zoom 0.95 to 1.0).
+
+- Credit: every shot carries the Basis credit. Shot 02 adds `cloud drift: time-lapse illustration, not a model` (four lines under the Basis lines); the three
+  still shots carry the Basis credit alone.
+- Shot 02 carries shot 01's last-frame standing overlays (air and sea labels, their leaders, the three sea arrows) from frame 0, read from shot 01's spec at load
+  time, and fades them together over frames 0 to 10; none is drawn from frame 11.
+- Shot 03 draws a dial ('turning against the stars', fixed invented star dots) and a Sun icon struck through ('not the Sun'); these are schematic marks.
+- Run: `python -B pkgd.py N --check | --report | --cut | --integrity | --still DIR --frame I | --out DIR`, then `python -I pkgd_measure.py N CLIP`.
