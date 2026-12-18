@@ -1,0 +1,35 @@
+{
+  "id": "A_NEIGHBOUR",
+  "status": "PAPER_CANDIDATE_PREPARED_NOT_DISPATCHED",
+  "shot": "f01s008-4",
+  "subject": "the rightmost neighbour of the frozen group sheet, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders reaction close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight",
+  "framing": "close-up",
+  "conditioning": [
+    {
+      "role": "only identity conditioning image",
+      "sha256": "014e6dd906502fb53e987f9275f528defcd0b84c8febd9e42275914e4956aeb7",
+      "status": "CONDITIONING_ONLY_NOT_DELIVERY_APPROVAL",
+      "origin": "exact identity derivative of frozen group; bbox[865,295,1130,615]",
+      "dimensions": [
+        265,
+        320
+      ]
+    }
+  ],
+  "conditioning_must_not_expand": true,
+  "prompt": "the rightmost neighbour of the frozen group sheet, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders reaction close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues. Maintain the source speaking/listening relationship across shots 3 to 4 to 5. No standing substitution, pasted face, forced rotation or hidden continuity repair. The still must satisfy the fixed section 4 criteria; no present acceptance is implied.",
+  "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
+  "parameters_proposed_not_approved": {
+    "model": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+    "native_width": 1328,
+    "native_height": 1328,
+    "steps": 40,
+    "true_cfg_scale": 4.0,
+    "seed": 1788442679,
+    "images": 1,
+    "precision": "bf16",
+    "min_vram_gib": 70
+  },
+  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024."
+}

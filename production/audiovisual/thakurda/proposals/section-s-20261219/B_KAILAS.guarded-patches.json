@@ -1,0 +1,92 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "expected_input_sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+  "expected_rows_sha256": "dbaee95e03fee0e71e28b15da7314af39d58361eb0a7dd462250a52fe64a13cb",
+  "input_patch": [
+    {
+      "op": "test",
+      "path": "/shots/3/beats",
+      "value": [
+        5,
+        5
+      ]
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/subject",
+      "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/subject",
+      "value": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, in a three-quarter seated reaction close-up with his seat relationship visible, looking screen-left and slightly down toward the neighbour speaking off screen, his expression tender and engaged rather than the proud chin-raised shot 1 or pleased shot 8, in plain bright daylight"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/framing",
+      "value": "medium shot"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/framing",
+      "value": "close-up"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/bible_refs",
+      "value": [
+        "kailas",
+        "neighbours"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/bible_refs",
+      "value": [
+        "kailas"
+      ]
+    }
+  ],
+  "rows_patch": [
+    {
+      "op": "test",
+      "path": "/shots/3/key",
+      "value": "f01s008-4"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/subject",
+      "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/subject",
+      "value": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, in a three-quarter seated reaction close-up with his seat relationship visible, looking screen-left and slightly down toward the neighbour speaking off screen, his expression tender and engaged rather than the proud chin-raised shot 1 or pleased shot 8, in plain bright daylight"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/framing",
+      "value": "medium shot"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/framing",
+      "value": "close-up"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/cast",
+      "value": [
+        "kailas-everyday",
+        "neighbours-default"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/cast",
+      "value": [
+        "kailas-everyday"
+      ]
+    }
+  ]
+}

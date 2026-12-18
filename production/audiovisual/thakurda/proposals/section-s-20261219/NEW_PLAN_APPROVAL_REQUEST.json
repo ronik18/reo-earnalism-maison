@@ -1,0 +1,41 @@
+{
+  "schema": "eav.thakurda-paper-plan-review-request/1",
+  "status": "PREPARED_NOT_APPROVED",
+  "alternatives": [
+    {
+      "id": "A_NEIGHBOUR",
+      "input_file": "A_NEIGHBOUR.input.json",
+      "input_sha256": "2ca7ab82c1a753424dac77567d3e937c9e147c03e79e24b6cd3125cc3cd586ce",
+      "rows_file": "A_NEIGHBOUR.rows.json",
+      "rows_sha256": "605c64adb3fe981cb7edcce677f4d7d72e2f0b0943eb230ac19a309e7c7a3c49",
+      "plan_file": "A_NEIGHBOUR.plan.UNAPPROVED.json",
+      "plan_file_sha256": "614ffc87a4063c5da9e834a7de90354243eb9ef59bf7fe119f473d1edfa29401",
+      "canonical_plan_shots_sha256": "b6c414d05e5710a5c49054fc9e1393f3c7a2360856d67c60a08a4b9e5b76c436"
+    },
+    {
+      "id": "B_KAILAS",
+      "input_file": "B_KAILAS.input.json",
+      "input_sha256": "11e6946a1178beea1328d667de17374ebb7c4f6ed9b91e9db44029cc23ac423f",
+      "rows_file": "B_KAILAS.rows.json",
+      "rows_sha256": "167069ab86eecb679053f8c9cbf1b622ad33aee9e56c3182d95bc9a8b2e64e14",
+      "plan_file": "B_KAILAS.plan.UNAPPROVED.json",
+      "plan_file_sha256": "99d4ea9abd7ff40f9189357286a795a2de09c33988799d18cac957ab8bc6ba7d",
+      "canonical_plan_shots_sha256": "6c976866ff5eb7fe33fc8dd669161b3d79090d1f9d8e7b5d67cd0ab7693721e5"
+    }
+  ],
+  "existing_command": "python3 -m eav.cli plan-shots --root <owned-title-root> --film 1 --scene f01s008 --bible <owned-title-root>/specs/world-bible.json --rates production/audiovisual/rates.json",
+  "after_independent_review_command": "same plan-shots command plus --approve --by <actual-author> --reviewer <actual-independent-reviewer>",
+  "command_scope": "Existing route only; run separately against each reviewed candidate input in owned branch/staging, no old approved block carried into outputs. Caller-specific current Record/scene-timing/heard/policy checks are not replaced by pure plan() execution.",
+  "dependencies": [
+    "Exact current source/plan.json scene anchors and text",
+    "Current measured narration timing and breath_min",
+    "World bible and all18frozen references unchanged",
+    "Candidate-specific input/rows and full exact planner output",
+    "Current rates/ledger/orchestration/reference-v1 lint and shared-media policy",
+    "Independent source-fidelity, native3→4→5 continuity and fixedsection4review"
+  ],
+  "independent_review": "PENDING",
+  "fresh_root_plan_approval": "PENDING",
+  "generation_route_review": "PENDING",
+  "financial_reservation": "NONE"
+}

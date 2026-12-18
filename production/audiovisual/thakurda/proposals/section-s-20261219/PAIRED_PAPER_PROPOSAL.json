@@ -1,0 +1,88 @@
+{
+  "schema": "eav.literary-paper-edit-proposal/2",
+  "created_at": "2026-12-18T20:04:29.742622+00:00",
+  "proposed_repository_path": "production/audiovisual/thakurda/proposals/section-s-20261219/PAIRED_PAPER_PROPOSAL.json",
+  "status": "PREPARED_NOT_DISPATCHED; INDEPENDENT_REVIEW_AND_NEW_PLAN_APPROVAL_REQUIRED; SCENE_HOLD",
+  "supersedes_paper_proposal_sha256": "9435541568086892bf831ef84523587ccea99735a07b15b0ee8fad68a267521e",
+  "public_literary_head": "893100c479edd2ca07096341bfeaa97fe5141387",
+  "source_ref": "89df5eb9",
+  "authority": {
+    "file": "docs/media-studio/OWNER_AMENDMENTS_20261218B.md",
+    "sha256": "0344361dfc7feaf4b5022276bbc14753d73baac3e93465686308fc17fa169c31",
+    "section": "S",
+    "scope": "Exactly one bounded run, two named alternatives, f01s008-4 only; no additional seed/reroll/run. First image consumes exception. Unknown outcome must reconcile, never automatically resubmit.",
+    "review_comments": [
+      "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7851451735",
+      "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7851645516"
+    ]
+  },
+  "six_corrections": {
+    "speaks_not_attends": "Candidate A explicitly speaks/addresses Kailas off screen, with open speaking mouth.",
+    "eyeline": "A looks screen-right and slightly up. B looks screen-left and slightly down.",
+    "hair_age_spacing": "A uses exactly short grey hair and about 45.",
+    "identity_count": "Three recurring neighbour identities and character age are the frozen visual plan choices; the original source requires visiting neighbours but does not require exactly three specific faces in shot4. No source mandate is invented.",
+    "review_identity": "Self-check schema eav.implementer-paper-self-check/1 is implementer Codex only; independent/root review is PENDING.",
+    "paired_alternative": "B is emotionally engaged, genuinely seated Kailas; separate prompt, conditioning, input/rows and unapproved regenerated plan."
+  },
+  "source_pins": [
+    {
+      "path": "production/audiovisual/thakurda/jobs/edit-thakurda-v2-f01s008-round5-20261217/edit.ipynb",
+      "sha256": "7dc751bea798c96e3102087af4a429a610f364b7832b2c41e673f9376a203098",
+      "git_blob": "3046dbc2d25917f32529561690eb693e204eb830",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/film/film-01/shots/f01s008.input.json",
+      "sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+      "git_blob": "0168abffcfe84328f6d12791c2b66103b023c20e",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/rows.json",
+      "sha256": "dbaee95e03fee0e71e28b15da7314af39d58361eb0a7dd462250a52fe64a13cb",
+      "git_blob": "47ca40f92380ced6cb20dbe2fbc0e4dd556802db",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/specs/world-bible.json",
+      "sha256": "e9431d1712dcbbcb0ad9c724672b0a8e5487a9a07d3ba16d9f97d5b46f97e240",
+      "git_blob": "00d6b7391db37a435e0e7b64dddb37cd3b23de22",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/plan.json",
+      "sha256": "192f87972f47b12c8de58ee5979c286c1ecce0df498c1aa86041818e3acc75e7",
+      "git_blob": "2773b30c321c89422bfe9a4122dff804cdb1bf18",
+      "ref": "89df5eb9"
+    }
+  ],
+  "source_anchors": [
+    "74d0f9fb-534f-4712-aed3-e2c91997af58",
+    "f276b75f-ace1-4e02-99a6-119b7bf688b7"
+  ],
+  "source_interpretation": "Both alternatives retain the exact existing narration and 3.674-second slot. A shows the neighbour speaking; B shows Kailas receiving the same off-screen address. Neither invents dialogue or deletes the required visit/greeting context. Narrative fitness remains subject to independent review.",
+  "plan_choice_not_source_fact": "about 45 and three recurring neighbour identities derive from frozen visual planning, not numeric age/identity-count claims in source text.",
+  "fixed_criteria": {
+    "file": "FIXED_SECTION4_CRITERIA.md",
+    "sha256": "9aba910a66b6567b4faffda48041c21cd904794351688e97d20ba3fb1f1cfa9a",
+    "source_review_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+    "verbatim": true
+  },
+  "candidates": [
+    {
+      "id": "A_NEIGHBOUR",
+      "file": "A_NEIGHBOUR.candidate.json",
+      "sha256": "792c5d028cc01fb2cea054461729ffd871fc4c263184850f199e1ecec504f779"
+    },
+    {
+      "id": "B_KAILAS",
+      "file": "B_KAILAS.candidate.json",
+      "sha256": "a36452facd21f3070ae33327cf1a08bacc52e4b70eba586315d26c38eff66a36"
+    }
+  ],
+  "timing_preservation": "all nine other shots and all nonchanged shot4 fields equal original; timing/narration/camera/sound unchanged",
+  "unchanged_scope": "All18 frozen references, source/narration/scene timing, other shots, culture/period/identity/light/space, sound and quality standards unchanged. No crop is frozen as new canon.",
+  "selection": "Only after native independent review against verbatim section4. If both pass choose superior, tie neighbour. If neither passes HOLD; no third method/composite/reworded retry. No still/motion/scene/film or publication acceptance inferred.",
+  "resource_state": "No job built, no ledger reservation, allocation, generation, GPU/model load, render, provider call or public write.",
+  "public_package_scope": "Separate unapproved proposal only; no default input, approved plan, frozen reference, source or narration overwritten."
+}

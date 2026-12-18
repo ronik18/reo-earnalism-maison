@@ -1,0 +1,55 @@
+{
+  "schema": "eav.implementer-paper-self-check/1",
+  "actor": "Codex implementer",
+  "created_at": "2026-12-18T20:04:29.742622+00:00",
+  "status": "SELF_CHECK_ONLY_NOT_INDEPENDENT_OR_ROOT_REVIEW",
+  "checks": [
+    {
+      "candidate": "A_NEIGHBOUR",
+      "pure_planner_executed": true,
+      "planner_source_sha256": "59edba157925ce7268e7433d819f70c7ee510fbefbca1c4dec6a598978902304",
+      "callouts_source_sha256": "4dd72ee72d20f827fdd8b0be19822a1a64160603977b0024f42c2784d9929d97",
+      "input_sha256": "2ca7ab82c1a753424dac77567d3e937c9e147c03e79e24b6cd3125cc3cd586ce",
+      "plan_file_sha256": "614ffc87a4063c5da9e834a7de90354243eb9ef59bf7fe119f473d1edfa29401",
+      "canonical_plan_shots_sha256": "b6c414d05e5710a5c49054fc9e1393f3c7a2360856d67c60a08a4b9e5b76c436",
+      "planner_check": [],
+      "full_cli_run": false,
+      "approval": null,
+      "preservation_checks": "all nine other shots and all nonchanged shot4 fields equal original; timing/narration/camera/sound unchanged",
+      "slot_seconds": [
+        "15.489",
+        "19.163"
+      ],
+      "duration_seconds": "3.674",
+      "voice_end_seconds": "18.989",
+      "pause_end_seconds": "19.338"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "pure_planner_executed": true,
+      "planner_source_sha256": "59edba157925ce7268e7433d819f70c7ee510fbefbca1c4dec6a598978902304",
+      "callouts_source_sha256": "4dd72ee72d20f827fdd8b0be19822a1a64160603977b0024f42c2784d9929d97",
+      "input_sha256": "11e6946a1178beea1328d667de17374ebb7c4f6ed9b91e9db44029cc23ac423f",
+      "plan_file_sha256": "99d4ea9abd7ff40f9189357286a795a2de09c33988799d18cac957ab8bc6ba7d",
+      "canonical_plan_shots_sha256": "6c976866ff5eb7fe33fc8dd669161b3d79090d1f9d8e7b5d67cd0ab7693721e5",
+      "planner_check": [],
+      "full_cli_run": false,
+      "approval": null,
+      "preservation_checks": "all nine other shots and all nonchanged shot4 fields equal original; timing/narration/camera/sound unchanged",
+      "slot_seconds": [
+        "15.489",
+        "19.163"
+      ],
+      "duration_seconds": "3.674",
+      "voice_end_seconds": "18.989",
+      "pause_end_seconds": "19.338"
+    }
+  ],
+  "full_cli_limits": [
+    "Pure canonical plan() and check() only; no Record/ledger/file generation or full CLI validation.",
+    "Independent fidelity/continuity review and full existing plan-shots command remain pending.",
+    "Any exact approved input/plan must be rebuilt from chosen alternative; no old approval carryover."
+  ],
+  "provider_calls": 0,
+  "media_processed": 0
+}
