@@ -14,6 +14,7 @@
     "applies_when",
     "status",
     "default_eligible",
+    "promotion",
     "automation",
     "automation_ref",
     "evidence",
@@ -115,6 +116,136 @@
     "default_eligible": {
       "type": "boolean"
     },
+    "promotion": {
+      "description": "null, or the binding of a default to one independent reviewer's acceptance (README, Promotion). The checker also verifies what JSON Schema cannot: the record is a normalised repository path outside the skill's references, its row or file hashes to the recorded sha256, a .jsonl row's kind is in the module's INDEPENDENT_ROW_KINDS, the quote occurs verbatim in the row's outcome or the file, and the quoted sentence holds no word of non-acceptance.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record",
+            "row_at",
+            "row_kind",
+            "row_sha256",
+            "file_sha256",
+            "verdict_quote",
+            "scope"
+          ],
+          "properties": {
+            "record": {
+              "type": "string",
+              "minLength": 1
+            },
+            "row_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "row_kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "row_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "file_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "verdict_quote": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "record": {
+                  "pattern": "\\.jsonl$"
+                },
+                "row_at": {
+                  "type": "string"
+                },
+                "row_kind": {
+                  "enum": [
+                    "independent_review",
+                    "review_result",
+                    "reference_review",
+                    "attr_review_round11",
+                    "attr_review_round12_pl7_1080",
+                    "attr_review_round12_pl7_4k",
+                    "attr_review_round13_photo",
+                    "diagram_review_fix2",
+                    "diagram_review_fix3",
+                    "composite_review4",
+                    "composite_review5",
+                    "shot24_finished_review",
+                    "shot24_rev2_review",
+                    "plates_4k_reviewed",
+                    "r04_matched_review_and_method_change",
+                    "contract_review"
+                  ]
+                },
+                "row_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "file_sha256": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "record": {
+                  "not": {
+                    "pattern": "\\.jsonl$"
+                  }
+                },
+                "row_at": {
+                  "type": "null"
+                },
+                "row_kind": {
+                  "type": "null"
+                },
+                "row_sha256": {
+                  "type": "null"
+                },
+                "file_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
     "automation": {
       "enum": [
         "none",
@@ -150,7 +281,7 @@
           "path": {
             "type": "string",
             "minLength": 1,
-            "description": "repository-relative path that exists"
+            "description": "repository-relative POSIX path in normal form, no symlink, that exists"
           },
           "kind": {
             "enum": [
@@ -166,7 +297,7 @@
           "pointer": {
             "type": "string",
             "minLength": 1,
-            "description": "a short locator: a decisions.jsonl `at` and `kind`, a heading, a finding id"
+            "description": "must resolve: for a .jsonl record a row's exact `at` (or `<at> <kind>`, or `<at> <kind> | <text of its what>` where rows share them), naming exactly one row; for any other file a string that occurs in it verbatim"
           }
         }
       }
@@ -240,6 +371,29 @@
         "properties": {
           "default_eligible": {
             "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "default_eligible": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "promotion": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "promotion": {
+            "type": "null"
           }
         }
       }

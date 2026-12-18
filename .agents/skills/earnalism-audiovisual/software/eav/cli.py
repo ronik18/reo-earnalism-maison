@@ -14868,13 +14868,17 @@ def _parser():
     s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
     from . import intelligence as _intelligence   # light: json, re and pathlib only
     s = sub.add_parser("intelligence-check", help="check the production-intelligence ledger (references/intelligence/): "
-                                                 "schema, ids, status and default rules, evidence paths, supersede links")
+                                                 "schema, ids, status and default rules, evidence paths and "
+                                                 "pointers, promotions, supersede links")
     s.add_argument("--ledger", help="the ledger file (default: the skill's references/intelligence/ledger.jsonl)")
     s = sub.add_parser("intelligence-query", help="the ledger entries for one stage, one compact JSON line each "
-                                                 "(id, statement, applies_when, status, automation_ref)")
+                                                 "(id, statement, applies_when, status, automation_ref); the "
+                                                 "whole ledger is checked first and nothing is printed if it fails")
+    s.add_argument("--ledger", help="the ledger file (default: the skill's references/intelligence/ledger.jsonl)")
     s.add_argument("--stage", required=True, choices=_intelligence.STAGES)
     s.add_argument("--profile", help="a section profile id, or all (entries for every profile always match)")
-    s.add_argument("--defaults-only", action="store_true", help="only entries that may be used as a default")
+    s.add_argument("--defaults-only", action="store_true",
+                   help="only validated entries whose promotion to a default is bound and checked")
     s.add_argument("--status", nargs="+", choices=_intelligence.STATUSES,
                    help="only these statuses (default: every status except superseded)")
     for module in LANE_MODULES:   # reference pipeline lanes (14 Dec 2026): each registers its own commands
